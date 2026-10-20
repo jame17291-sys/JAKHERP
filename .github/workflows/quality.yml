@@ -27,12 +27,10 @@ jobs:
           node-version: '22'
       - name: Check publication safety
         run: python -B scripts/verify_publish_tree.py --root . --json
-      - name: Check addon structure
-        run: python -B -m unittest discover -s tests -p test_addon_static.py
-      - name: Check portable native path guards
-        run: python -B -m unittest discover -s tests -p test_portable_paths.py
-      - name: Check publication safeguards
-        run: python -B -m unittest discover -s tests -p test_publish_tree.py
+      - name: Install source-check dependencies from the pinned Python 3.12 basis
+        run: python -m pip install polib==1.1.1 Pillow==10.2.0 libsass==0.22.0 lxml==5.2.1 MarkupSafe==2.1.5
+      - name: Check source, controls, Designer, translations and deployment boundaries
+        run: python -B -m unittest discover -s tests -p 'test_*.py'
       - name: Check native navigation and language behavior
         run: |
           node tests/test_navigation_frontend.mjs
@@ -40,5 +38,123 @@ jobs:
           node tests/test_language_switch_frontend.mjs
           node tests/test_routes_frontend.mjs
           node tests/test_crm_guidance_frontend.mjs
+          node tests/test_designer_frontend.mjs
+          node tests/test_admin_identity_frontend.mjs
+          node tests/test_editor_spreadsheet_identity_frontend.mjs
+          node tests/test_ui_identity_frontend.mjs
       - name: Record scope
         run: echo 'Source checks only. Native database/RTL, container build, data migration, hosting and production acceptance remain separate.'
+
+  website-and-gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, verified official tag
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4, verified official tag
+        with:
+          node-version: '22'
+      - name: Build and test the English/Arabic website
+        working-directory: website
+        run: |
+          npm ci
+          npm run build
+          node --test tests/*.test.mjs scripts/*.test.mjs server/*.test.mjs
+      - name: Regenerate and check the gateway route map
+        working-directory: gateway
+        run: |
+          node build-routes.mjs
+          node --test build-routes.test.mjs
+          cmp marketing-routes.conf marketing-routes.candidate.conf
+      - name: Record scope
+        run: echo 'Website/gateway source checks only. Tests use injected mail; no enquiry is sent and nothing is deployed.'
+
+  native-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      JAKH_NATIVE_SOURCE: ${{ github.workspace }}/work/ci-source/odoo-20.0.post20261012
+      JAKH_RTLCSS: ${{ github.workspace }}/work/ci-rtlcss/node_modules/.bin/rtlcss
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install isolated-runner native prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16 libpq-dev libldap2-dev libsasl2-dev fonts-noto-core ruby
+      - name: Obtain and verify the exact vendor source
+        run: |
+          python -B - <<'PY'
+          from hashlib import sha256
+          import json
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          from urllib.request import urlopen
+          spec = json.loads(Path('vendor.lock.json').read_text())['odoo']
+          url = urlsplit(spec['url'])
+          assert url.scheme == 'https' and url.netloc == 'nightly.odoo.com'
+          Path('work').mkdir(exist_ok=True)
+          digest, size = sha256(), 0
+          with urlopen(spec['url'], timeout=60) as response, Path('work/ci-vendor.tar.gz').open('xb') as archive:
+              while chunk := response.read(1024 * 1024):
+                  size += len(chunk)
+                  assert size <= spec['bytes'], 'Vendor response exceeds pinned size'
+                  digest.update(chunk)
+                  archive.write(chunk)
+          assert size == spec['bytes'] and digest.hexdigest() == spec['sha256'], 'Vendor integrity mismatch'
+          PY
+          python -B scripts/prepare_source.py --archive work/ci-vendor.tar.gz --destination work/ci-source
+      - name: Install reviewed runtime and offline RTL compiler
+        run: |
+          python -m pip install -r "$JAKH_NATIVE_SOURCE/requirements.txt"
+          python -m pip install --no-deps --require-hashes -r deploy/requirements-jakh.lock.txt
+          python -B scripts/install_rtlcss.py --destination work/ci-rtlcss
+          echo "$(dirname "$JAKH_RTLCSS")" >> "$GITHUB_PATH"
+      - name: Check actual native source and RTL behavior
+        run: python -B -m unittest discover -s tests -p 'test_*.py'
+      - name: Prepare a new synthetic target and run all eight addons
+        run: |
+          python -B - <<'PY'
+          from pathlib import Path
+          import shutil
+          target = Path('work/ci').absolute()
+          assert not target.exists(), 'CI target must be new'
+          assert len(str(target / 'socket').encode()) < 100, 'Choose a shorter CI socket path'
+          assert any(shutil.which(name) for name in ('google-chrome', 'chromium', 'chromium-browser')), 'Native PDF regression needs a sandboxed browser; do not silently skip it'
+          PY
+          python -B scripts/native_staging.py prepare --root work/ci --source "$JAKH_NATIVE_SOURCE" --postgres /usr/lib/postgresql/16 --python "$(command -v python)" --pg-port 17918 --http-base-port 8934
+          python -B scripts/native_staging.py install --root work/ci --customer a --modules base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer
+          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer
+      - name: Require completed native coverage, not only a successful process exit
+        run: |
+          python -B - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, 'scripts')
+          from check_native_test_log import check_log
+          import json
+          logs = list(Path('work/ci').glob('tests-a-*.log'))
+          assert len(logs) == 1, 'One fresh native test log required'
+          print(json.dumps(check_log(logs[0].read_text()), sort_keys=True))
+          PY
+      - name: Stop only this job's synthetic PostgreSQL cluster
+        if: always()
+        run: |
+          if [ -f work/ci/staging.json ]; then
+            python -B scripts/native_staging.py pg-stop --root work/ci
+          fi
+      - name: Record acceptance boundary
+        run: echo 'Synthetic native/source/RTL regression only; no production secrets, customer DB, business sign-off, localization or service-SLA acceptance. Private logs/configuration/state are not uploaded.'

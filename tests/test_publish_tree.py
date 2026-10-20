@@ -74,6 +74,31 @@ class TestPublicationCandidate(unittest.TestCase):
         self.assertEqual(read, ['README.md'])
         self.assertIn('excluded-runtime-or-private-path', self.categories(report))
 
+    def test_website_gateway_and_handover_admit_only_exact_reviewed_exceptions(self):
+        allowed = ['website/src/App.jsx', 'website/.npmrc', 'website/deploy/runtime/package.json',
+                   'website/deploy/runtime/package-lock.json', 'website/public/assets/index-a1.js.br',
+                   'website/public/assets/index-a1.css.gz', 'gateway/nginx.conf',
+                   'gateway/marketing-routes.conf', 'handover/operations/pending-review/fixes.patch']
+        for path in allowed:
+            self.assertIsNone(publish.path_rejection(path), path)
+        self.assertIsNone(publish.path_rejection('website/deploy/runtime', directory=True))
+        rejected = ['website/deploy/runtime/server.conf', 'website/deploy/runtime/sessions/a.json',
+                    'website/.env', 'website/server/.npmrc', 'website/public/data.sql.gz',
+                    'website/public/assets/dump.gz', 'website/public/assets/nested/app.js.br',
+                    'gateway/conf.d/private.conf', 'deploy/customer.conf', 'handover/secrets/owner',
+                    'website/node_modules/vite/index.js', 'handover/pgdata/PG_VERSION']
+        for path in rejected:
+            self.assertIsNotNone(publish.path_rejection(path), path)
+        self.put('website/.npmrc', 'fund=false\n//registry.example/:_authToken=' + 'q' * 32 + '\n')
+        self.assertIn('npm-credential', self.categories(publish.inspect(self.root, mode='tree')))
+        self.put('website/.npmrc', 'fund=false\naudit=false\n')
+        self.assertTrue(publish.inspect(self.root, mode='tree')['ok'])
+        self.put('handover/operations/frozen.py', "ROOT = '/ho" + "me/operator/.jakh-releases/r1'\n")
+        self.put('scripts/live.py', "ROOT = '/ho" + "me/operator/.jakh-releases/r1'\n")
+        issues = {(issue['path'], issue['category']) for issue in publish.inspect(self.root, mode='tree')['issues']}
+        self.assertIn(('handover/operations/frozen.py', 'historical-machine-path'), issues)
+        self.assertIn(('scripts/live.py', 'machine-runtime-path'), issues)
+
     def test_unsafe_relative_paths(self):
         for path in ['', '../README.md', '/tmp/README.md', 'scripts/../README.md',
                      'scripts\\file.py', 'scripts//file.py', 'scripts/./file.py', 'scripts/new\nline.py']:

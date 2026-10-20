@@ -1,0 +1,209 @@
+.platform-modules {
+  color: var(--ink, #14242f);
+}
+
+.platform-module {
+  padding-block: clamp(48px, 6vw, 88px);
+  border-block-start: 1px solid var(--line, #e1e7e8);
+  background: #fff;
+}
+
+.platform-module:nth-child(even) {
+  background: #f4f8f7;
+}
+
+.platform-module-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: 'copy media';
+  align-items: center;
+  gap: clamp(36px, 5vw, 76px);
+}
+
+.platform-module:nth-child(even) .platform-module-inner {
+  grid-template-areas: 'media copy';
+}
+
+.platform-module-copy {
+  grid-area: copy;
+  min-inline-size: 0;
+}
+
+.platform-module-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 19px;
+  color: var(--teal, #326c6a);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .085em;
+}
+
+.platform-module-eyebrow > span {
+  flex: 0 0 auto;
+  padding-inline-end: 12px;
+  border-inline-end: 1px solid #b9cfcc;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.platform-module h2 {
+  max-inline-size: 24ch;
+  margin: 0;
+  font-size: clamp(29px, 2.5vw, 38px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.platform-module-intro {
+  margin: 21px 0 0;
+  color: #4c6068;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.platform-module-details {
+  margin: 28px 0 0;
+}
+
+.platform-module-details > div {
+  padding-block: 16px;
+  border-block-start: 1px solid #dbe5e3;
+}
+
+.platform-module-details dt {
+  margin-block-end: 7px;
+  color: var(--teal-dark, #235653);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.platform-module-details dd {
+  margin: 0;
+  color: #4c6068;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.platform-module-records {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform-module-records li {
+  position: relative;
+  padding-inline-start: 12px;
+}
+
+.platform-module-records li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: .78em;
+  inline-size: 4px;
+  block-size: 4px;
+  border-radius: 50%;
+  background: var(--teal, #326c6a);
+  content: '';
+}
+
+.platform-module-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 25px;
+  margin-block-start: 9px;
+}
+
+.platform-module-link,
+.platform-module-tour-link {
+  display: inline-flex;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 9px;
+  color: var(--teal-dark, #235653);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.platform-module-tour-link {
+  color: #4c6068;
+  font-weight: 400;
+}
+
+.platform-module-link:hover,
+.platform-module-tour-link:hover {
+  text-decoration: underline;
+}
+
+.platform-module-link:focus-visible,
+.platform-module-tour-link:focus-visible {
+  border-radius: 2px;
+  outline: 3px solid var(--teal, #326c6a);
+  outline-offset: 5px;
+}
+
+.platform-module-media {
+  grid-area: media;
+  min-inline-size: 0;
+}
+
+.platform-module-media .platform-module-figure {
+  inline-size: 100%;
+  margin: 0;
+  box-shadow: 0 16px 45px -20px #183c3a30;
+}
+
+.platform-module-media .platform-module-figure img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.platform-module-caption {
+  margin: 17px 0 0;
+  color: #5b6d74;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.platform-modules[dir='rtl'] .platform-module-eyebrow,
+.platform-modules[dir='rtl'] .platform-module h2 {
+  letter-spacing: 0;
+}
+
+.platform-modules[dir='rtl'] .platform-module h2 {
+  max-inline-size: 22ch;
+  line-height: 1.4;
+}
+
+@media (max-width: 800px) {
+  .platform-module-inner,
+  .platform-module:nth-child(even) .platform-module-inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'copy' 'media';
+    gap: 29px;
+  }
+
+  .platform-module h2,
+  .platform-modules[dir='rtl'] .platform-module h2 {
+    max-inline-size: 26ch;
+    font-size: clamp(28px, 6vw, 36px);
+  }
+
+  .platform-module-intro {
+    font-size: 16px;
+  }
+}

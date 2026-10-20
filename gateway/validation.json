@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "scope": "Local source consolidation only; no cloud operation, email or production change.",
+  "published_nginx_sha256": "1ef425cb0e268388431c907199655622d869a5510a5beddb923666d89399144b",
+  "preserved_published_map_sha256": "046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7",
+  "candidate_map_sha256": "046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7",
+  "candidate_exactly_matches_published_r6": true,
+  "canonical_pages": 56,
+  "declared_redirects": 114,
+  "rebuilt_html_exact_matches": 56,
+  "retained_asset_file_entries_verified": 62,
+  "website_tests_passed": 49,
+  "gateway_tests_passed": 14,
+  "gateway_tests_skipped": 1,
+  "gateway_skipped_reason": "Optional nginx -t unavailable: local Docker/pinned image absent. Runtime syntax verification not claimed.",
+  "stale_manifest_refusal_and_native_route_tests_passed": true,
+  "generator_refuses_published_map_overwrite": true
+}

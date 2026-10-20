@@ -1,0 +1,206 @@
+{
+  "base": "437b1ea1bf05251b60baaea2123658681d2c4c5b",
+  "commit": "4bb0fe6cd73a3d4171ccb90538a89385f128f8d6",
+  "summary": {
+    "already-identical": 2,
+    "already-subsumed": 1,
+    "clean-merge-candidate-requires-review": 9,
+    "overlap-conflict-requires-review": 11,
+    "unique-pending-change": 21
+  },
+  "files": [
+    {
+      "path": ".github/workflows/quality.yml",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "README.md",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_assurance/__manifest__.py",
+      "status": "already-identical"
+    },
+    {
+      "path": "addons/jakh_assurance/i18n/ar.po",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_assurance/models/assurance.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_assurance/models/documents.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_assurance/tests/test_assurance.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_assurance/views/assurance_views.xml",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_core/__manifest__.py",
+      "status": "already-subsumed"
+    },
+    {
+      "path": "addons/jakh_core/i18n/ar.po",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_core/models/construction_setup.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_core/models/dashboard.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_core/static/src/dashboard.js",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_core/static/src/dashboard.xml",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_core/workflow.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_estimate/__manifest__.py",
+      "status": "already-identical"
+    },
+    {
+      "path": "addons/jakh_estimate/models/boq_intake.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_estimate/models/estimate.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_estimate/tests/test_estimate.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_operations/__manifest__.py",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/i18n/ar.po",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/boq_location_budget.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_operations/models/certificate_completion.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/closeout_guards.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_operations/models/construction_dimensions.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_operations/models/construction_reporting.py",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/contract_revision.py",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/execution_controls.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/material_workflow.py",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/procurement.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/project_control.py",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/reporting_workflow.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/models/subcontract_workflow.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_operations/tests/test_construction_reporting.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_operations/tests/test_context_integrity.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "addons/jakh_operations/wizard/financial_report.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_workflow/__manifest__.py",
+      "status": "clean-merge-candidate-requires-review"
+    },
+    {
+      "path": "addons/jakh_workflow/handover.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "deploy/review-verification.json",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "requirements/REVIEW-FIXES.md",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "requirements/acceptance-matrix.json",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "tests/test_addon_static.py",
+      "status": "unique-pending-change"
+    },
+    {
+      "path": "tests/test_dashboard_frontend.mjs",
+      "status": "overlap-conflict-requires-review"
+    },
+    {
+      "path": "tests/test_review_controls.py",
+      "status": "unique-pending-change"
+    }
+  ],
+  "applied_to_maintained_source": "reconciled-by-hand-2026-10-20",
+  "deployed": false,
+  "reconciliation": {
+    "date": "2026-10-20",
+    "record": "erp/requirements/REVIEW-FIXES.md",
+    "not_carried_over": {
+      ".github/workflows/quality.yml": "superseded: CI already discovers all tests/test_*.py",
+      "deploy/review-verification.json": "historical receipt of the old branch, not of this merge",
+      "manifest versions": "replaced by new bumps above the 20 October release"
+    },
+    "checks": {
+      "portable_python": "246 run, 0 skipped, 0 failed",
+      "frontend_suites": "9 passed",
+      "native_tagged": "285 run, 0 failures, 0 errors, new synthetic database jakh_staging_a"
+    },
+    "committed": false
+  }
+}

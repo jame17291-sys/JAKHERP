@@ -1,0 +1,30 @@
+{
+  "action": "prepare-only",
+  "automatic_exposure_permitted": false,
+  "automatic_rollback_permitted": false,
+  "external_execution_performed": false,
+  "files": {
+    "final_controller.py": {
+      "bytes": 15077,
+      "sha256": "87dad7161fcd49d1806b5241688e8a543ae2667772dfb1dd116d9d8142839d2c"
+    },
+    "login_recovery.py": {
+      "bytes": 25738,
+      "sha256": "8b04dd1c6341329ffec7ed9aaf56870dc5b75013d19539bfbc783d2f658a9e76"
+    }
+  },
+  "health_probe": "Candidate existing internal Docker NET IPv4:8069; requested loopback port retained as metadata only",
+  "prior_manifest_sha256": "a2e14242ec79cb6a961b6ebf69eb33d5adebd6d5f83a235c36cb9807de504f9a",
+  "release": "jakh-login-option1-20261020-r4",
+  "reviewed_dependencies": {
+    "a3_directory": "/home/jame17291/.jakh-releases/login-option1-20261020-r4-operator-a3",
+    "controller.py": "e0d5d5214e27f6c70c2f3657ae0c748e36e300ef4420bc3c12b174f6b8d5e29b",
+    "migrate_login.py": "112bbcaead773ac72f019d8c605a14543504a46cc5ca8868d1cf709e77e158a0",
+    "operator-manifest.json": "3d28d1201013ef16919701a5bb7558355110ee44147061a36e7bcd1c7aefaac4",
+    "promoted_launcher.py": "b787d0463543dfed726276b3a5387a6b41b0fb5f94968165b537488fbc3cd056"
+  },
+  "revision": "r2",
+  "same_retained_database_and_data": true,
+  "schema": 1,
+  "source_only": true
+}

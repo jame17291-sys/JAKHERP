@@ -1,0 +1,203 @@
+[
+  {
+    "id": "tendering-estimating",
+    "title": {
+      "en": "Tendering and estimating",
+      "ar": "المناقصات والتقدير"
+    },
+    "modules": [
+      "tendering"
+    ],
+    "secondaryWorkflows": [
+      "projects-contracts",
+      "cost-control-finance-reporting"
+    ],
+    "articleSlugs": [
+      "boq-resource-based-estimating"
+    ],
+    "buyer": {
+      "en": "Estimators and commercial teams who need to explain bid rates and hand over the agreed basis",
+      "ar": "فرق التقدير والإدارة التجارية التي تحتاج إلى تفسير أسعار العطاء وتسليم الأساس المتفق عليه"
+    },
+    "value": {
+      "en": "Keep each bid rate traceable to its quantity, resource build-up and approved study instead of handing over only an Excel total.",
+      "ar": "اربط كل سعر في العطاء بكميته وتفاصيل موارده والدراسة المعتمدة بدلاً من تسليم إجمالي Excel فقط."
+    },
+    "capabilities": {
+      "en": [
+        "Review multiple Excel BOQs with file, sheet and row references before committing intake",
+        "Separate direct resource costs, indirect allowances and selling-price decisions",
+        "Compare estimate versions and repeated-building exceptions before approval",
+        "Create linked handover records from the frozen approved study; release budgets separately"
+      ],
+      "ar": [
+        "راجع عدة ملفات Excel للكميات مع مراجع الملف والورقة والصف قبل اعتماد الاستيراد",
+        "افصل تكاليف الموارد المباشرة والبدلات غير المباشرة وقرارات سعر البيع",
+        "قارن إصدارات الدراسة واستثناءات المباني المتكررة قبل الاعتماد",
+        "أنشئ سجلات تسليم مترابطة من الدراسة المعتمدة والمجمدة، واعتمد إطلاق الميزانيات بصورة مستقلة"
+      ]
+    }
+  },
+  {
+    "id": "projects-contracts",
+    "title": {
+      "en": "Projects and contracts",
+      "ar": "المشاريع والعقود"
+    },
+    "modules": [
+      "projects",
+      "contracts"
+    ],
+    "secondaryWorkflows": [
+      "tendering-estimating",
+      "commercial-certificates-variations"
+    ],
+    "articleSlugs": [
+      "tender-to-project-handover"
+    ],
+    "buyer": {
+      "en": "Project managers and commercial teams turning an award into a reviewed delivery plan",
+      "ar": "مديرو المشاريع والفرق التجارية التي تحول الترسية إلى خطة تنفيذ خاضعة للمراجعة"
+    },
+    "value": {
+      "en": "Give delivery teams a traceable draft cost basis, then control budget release separately from contract revenue and quotation confirmation.",
+      "ar": "امنح فرق التنفيذ أساس تكلفة مترابطاً في حالة مسودة، ثم اضبط إطلاق الميزانية بصورة مستقلة عن إيراد العقد وتأكيد عرض السعر."
+    },
+    "capabilities": {
+      "en": [
+        "Follow the approved estimate to its draft quotation, commercial contract and awarded project",
+        "Organise execution by company, project, WBS, cost code and building or zone",
+        "Keep the contract sales scope separate from the execution cost budget",
+        "Preserve the original budget and controlled revisions rather than overwriting the starting basis"
+      ],
+      "ar": [
+        "تتبع الدراسة المعتمدة إلى مسودة عرض السعر والعقد التجاري والمشروع الناتج عن الترسية",
+        "نظم التنفيذ حسب الشركة والمشروع وهيكل العمل ورمز التكلفة والمبنى أو المنطقة",
+        "افصل نطاق مبيعات العقد عن ميزانية تكلفة التنفيذ",
+        "احتفظ بالميزانية الأصلية والمراجعات المنضبطة بدلاً من استبدال أساس البداية"
+      ]
+    }
+  },
+  {
+    "id": "procurement-site-operations",
+    "title": {
+      "en": "Procurement and site operations",
+      "ar": "المشتريات وعمليات الموقع"
+    },
+    "modules": [
+      "procurement",
+      "site"
+    ],
+    "secondaryWorkflows": [
+      "commercial-certificates-variations",
+      "cost-control-finance-reporting"
+    ],
+    "articleSlugs": [
+      "construction-material-receipt-issue-return-bills"
+    ],
+    "buyer": {
+      "en": "Buyers, stores and site teams reconciling orders, deliveries, consumption and supplier bills",
+      "ar": "فرق الشراء والمخازن والموقع التي تطابق الطلبات والتوريدات والاستهلاك وفواتير الموردين"
+    },
+    "value": {
+      "en": "Explain what was ordered, received, used and returned before treating a delivery or payment as project consumption.",
+      "ar": "وضّح ما طُلب واستُلم واستُخدم وأُعيد قبل معاملة التوريد أو السداد كاستهلاك للمشروع."
+    },
+    "capabilities": {
+      "en": [
+        "Follow budget-controlled requisitions into linked purchase orders",
+        "Record partial deliveries, site issues and unused-material returns separately",
+        "Compare supplier bills with receipts, previous bills and credits",
+        "Keep project cost context, site resource records and configured document or quality controls linked"
+      ],
+      "ar": [
+        "تتبع طلبات الشراء الخاضعة للميزانية إلى أوامر الشراء المرتبطة",
+        "سجل التوريدات الجزئية والصرف للموقع وإرجاع المواد غير المستخدمة بصورة مستقلة",
+        "قارن فواتير المورد بالاستلامات والفواتير السابقة والإشعارات الدائنة",
+        "اربط سياق تكلفة المشروع وسجلات موارد الموقع وضوابط المستندات أو الجودة المعدّة"
+      ]
+    }
+  },
+  {
+    "id": "commercial-certificates-variations",
+    "title": {
+      "en": "Certificates, variations and closeout",
+      "ar": "المستخلصات والتغييرات والإقفال"
+    },
+    "modules": [
+      "contracts",
+      "site",
+      "finance"
+    ],
+    "secondaryWorkflows": [
+      "projects-contracts",
+      "cost-control-finance-reporting"
+    ],
+    "articleSlugs": [
+      "subcontract-certificates-retention",
+      "owner-variations-final-account"
+    ],
+    "buyer": {
+      "en": "Quantity surveyors, commercial managers and finance teams following earned work and deductions to settlement",
+      "ar": "حاصرو الكميات ومديرو الإدارة التجارية والفرق المالية التي تتبع الأعمال المستحقة والاستقطاعات حتى التسوية"
+    },
+    "value": {
+      "en": "Keep unbilled approved changes, measured work, certificate deductions and payment evidence visible as different stages.",
+      "ar": "أبقِ التغييرات المعتمدة غير المفوترة والأعمال المقاسة واستقطاعات المستخلصات ومستندات السداد واضحة كمراحل مختلفة."
+    },
+    "capabilities": {
+      "en": [
+        "Link accepted subcontract work, service entries, certificates and supplier-bill evidence",
+        "Follow owner measurements and approved additions or omissions separately from original scope",
+        "Show retention and qualifying paid-advance recovery as distinct certificate components",
+        "Review linked billing, payment, retention and field evidence before final account or closeout"
+      ],
+      "ar": [
+        "اربط أعمال الباطن المقبولة وإدخالات الخدمات والمستخلصات ومستندات فواتير المورد",
+        "تتبع قياسات العميل والإضافات أو الحذوفات المعتمدة بصورة مستقلة عن النطاق الأصلي",
+        "أظهر المحتجزات واسترداد الدفعات المقدمة المؤهلة والمدفوعة كمكونات مستقلة في المستخلص",
+        "راجع الفوترة والسداد والمحتجزات والأدلة الميدانية المرتبطة قبل الحساب الختامي أو الإقفال"
+      ]
+    }
+  },
+  {
+    "id": "cost-control-finance-reporting",
+    "title": {
+      "en": "Cost control, finance and reporting",
+      "ar": "رقابة التكلفة والمالية والتقارير"
+    },
+    "modules": [
+      "finance",
+      "reports"
+    ],
+    "secondaryWorkflows": [
+      "projects-contracts",
+      "commercial-certificates-variations"
+    ],
+    "articleSlugs": [
+      "construction-budget-commitment-actual-forecast"
+    ],
+    "buyer": {
+      "en": "Finance leads and project controls teams investigating overruns and the expected cost to finish",
+      "ar": "مسؤولو المالية ورقابة المشاريع الذين يراجعون التجاوزات والتكلفة المتوقعة لإتمام الأعمال"
+    },
+    "value": {
+      "en": "Review the expected completion cost without confusing posted actuals, outstanding commitments and remaining work.",
+      "ar": "راجع التكلفة المتوقعة عند الإتمام دون الخلط بين الفعلي المرحل والالتزامات المتبقية والأعمال المتبقية."
+    },
+    "capabilities": {
+      "en": [
+        "Review approved budgets, posted actuals, commitments and forecasts within the selected company",
+        "Distinguish physical progress from certified and billed progress",
+        "Follow posted accounting and reconciled payment evidence behind the project figures",
+        "Export permission-aware reports with field-specific currencies, CSV values and printable HTML"
+      ],
+      "ar": [
+        "راجع الميزانيات المعتمدة والفعلي المرحل والالتزامات والتوقعات ضمن الشركة المحددة",
+        "ميّز الإنجاز الفعلي عن الإنجاز المعتمد والمفوتر",
+        "تتبع القيود المرحلة ومستندات السداد المسوّاة خلف أرقام المشروع",
+        "صدّر تقارير تراعي الصلاحيات وعملة كل حقل وقيم CSV مع طباعة HTML"
+      ]
+    }
+  }
+]

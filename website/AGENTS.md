@@ -1,0 +1,64 @@
+# Prototype Instructions
+
+Run the local server yourself and open the preview in the browser available to this environment. Do not give the user server-start instructions when you can run it.
+
+Before making substantial visual changes, use the Product Design plugin's `get-context` skill when the visual source is unclear or no longer matches the current goal. When the user gives durable prototype-specific design feedback, preferences, or decisions, record them in `AGENTS.md`.
+
+When implementing from a selected generated mock, treat that image as the source of truth for layout, component anatomy, density, spacing, color, typography, visible content, and hierarchy.
+
+Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
+
+## Selected JAKH ERP target
+- User selected the SECOND displayed Option 2 image: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-ab051e9b-5334-420a-91b9-164369eebbfa.png.
+- Faithful white/teal centered hero, illustrative project dashboard, lifecycle row. English/Arabic with RTL.
+- Keep site lean; no invented pricing, testimonials, customer counts, compliance or installs. Dashboard uses labelled sample data.
+- Sign in links to https://jakh.net/web/login?login_version=20261016-csrf2 so browsers retaining the former month-cached login form fetch a fresh native form. Preserve native session and CSRF protection. Contact/demo enquiries require private server-side SMTP; do not expose recipient address in public assets and do not claim sent unless SMTP accepts it.
+- This is a local review prototype. Do not deploy without user instruction. Root requests production-ready robots/sitemap metadata for the separate public host routes; no production SEO changes are applied here.
+
+## Product-detail feedback (2026-10-16)
+- The website is now published with user authorization. Routine improvements to this authorized release may be deployed while preserving the private ERP and rollback path.
+- Each module must explain concrete business value and show substantive workflow snapshots, not a one-line teaser. Cover all eight modules in English and Arabic, including Reports and Settings.
+- Use clearly labelled illustrative sample data grounded in implemented source capabilities; never publish private business records. Keep rich module previews loaded on demand to preserve initial page speed.
+
+## Website direction feedback (2026-10-17)
+- User rejects the current long one-page product exploration pattern and its up/down section jumps. They want proper dedicated pages and a clearer commercial website.
+- User clarified that “vlogs” meant written blog articles for Google discovery. A phased plan was requested; no replacement visual direction has been selected yet.
+- Preserve existing source as the starting point until a new visual target and page architecture are selected. The earlier Option 2 mock describes the existing design, not an accepted future redesign.
+
+## Selected replacement concept (2026-10-17)
+- The user selected the FIRST DISPLAYED new concept, Connected Contractor: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png.
+- This exact image is the visual source for the replacement: asymmetric white/teal construction-photo hero with a real dashboard on the right, five genuinely linked workflow pages, sales-order evidence, practical guides, dark CTA and restrained footer.
+- Use genuine separate locale-prefixed pages, equivalent-page language links and per-route SSR/hydration; the earlier Option 2 remains historical only.
+- Keep the existing private enquiry API contract and exact native login. Use authentic fictional-data product screenshots, no invented customers, results, pricing or editorial identities. Record actual article publication dates when the articles are launched.
+
+## New website concepts (2026-10-17)
+- Three fresh concepts were displayed independently. The user selected the first displayed new concept (Connected Contractor), explicitly superseding the earlier historical Option 2.
+- Displayed order: 1 = exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png; 2 = exec-8be34806-ed22-4195-80f0-3489ac160137.png; 3 = exec-5a6dc5cf-b6c7-4915-a64d-65d367727fef.png, under /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/.
+- Concepts use actual fictional live ERP dashboard and sales-order evidence. Generated UI is a visual reference; implementation must embed the real screenshots and preserve truthful copy.
+- Article cards need distinct covers relevant to each topic. Choose covers by article identity, preserving the same cover across English/Arabic and related-guide lists; do not rotate two generic photographs by card position.
+- Desktop top navigation opens its dropdown when the mouse enters the label or arrow. Keep the dropdown usable while moving into it; retain touch click controls, keyboard disclosure/Escape and focus handling in English and Arabic.
+- The routing foundation in scripts/site-routes.mjs and page-content.mjs defines 36 canonical EN/AR routes and per-page hydration. App and renderPage are now wired to substantive per-route templates; responsive implementation and browser design QA use the selected first concept. Full build and validation must pass before deployment.
+
+## Buyer clarity feedback (2026-10-17)
+- Replace abstract ERP promises with contractor outcomes: estimate-to-budget handover, late cost overruns, unbilled variations, retention, certificates and subcontract payments. Label worked examples as fictional.
+- Public research must include an ungated product tour and sample report. Demo and Contact forms serve distinct purposes; optional phone, role and company size qualify demo requests. Keep the Website honeypot visually hidden and out of accessibility navigation.
+- User confirms replies within one day, 30-minute demonstrations and an indicative approximately three-month implementation subject to complexity/scope. Annual support is30%ofsoftwarelicencevalue; do not invent licence prices or SLA targets. Supporthours/severitytargets belong inagreedproposal.
+- User has no public address or booking URL and requests form-based demo/contact. Do not invent these details or display the receiving email.
+- Regional copy must distinguish demonstrated EN/AR RTL/project controls from country tax/e-invoicing/WPS/Arabic-print/currency requirements that need scoping and acceptance. No unsupported compliance badge.
+- Add practical implementation/security/data-migration details, privacy/terms, footertrust, reciprocalhreflang, socialpreview, truthfulSoftwareApplication schema, informativeimagealt and ten substantial localized guides with distincttopiccovers.
+
+## Platform depth and copy feedback (2026-10-17)
+- Use supported contractor vocabulary visibly and naturally: BOQ, interim certificates, retention, variation orders, progress billing, subcontractor payments and cost-to-complete. Keep certification, invoicing, posting and payment states distinct.
+- Platform must explain the user task, system output and related downstream records for each workflow, with actual fictional-data ERP screenshots and links to dedicated detail pages. Retain the existing six-stage click-through tour.
+- Give Home, Platform, Implementation and individual workflows specific outcomes and relevant next actions. Do not repeat a generic closing block across these pages.
+- Explain Designer with practical examples of form fields, report columns/filters and follow-up tasks. Avoid unexplained phrases such as "bounded activities" and do not imply automatic approval, bank transfer or posting.
+
+## Whole-site subscription revision (2026-10-18)
+- Preserve the selected Connected Contractor design and current native ERP boundaries. This task fixes the existing whole website, not a new visual direction.
+- Owner confirms the software subscription is $7 USD per user per month, all apps included. This supersedes legacy licence-based software pricing. No app tiers or invented annual billing/discounts/trial/cancellation/minimum-seat claims.
+- Hosting is on Google Cloud. Requirements and cost are discussed per project and hosting is paid directly to Google, not JAKH. Clearly separate software subscription from hosting.
+- JAKH has no customers yet. Use actual product evidence and labelled demo data; do not invent customers, pilots, logos, results or company biographies.
+- Phone, business email and address will be provided later. Omit those blocks for now and preserve working form-based contact.
+- Existing one-day replies, 30-minute demos and indicative ~three-month implementation were previously owner-confirmed in the source conversation; preserve with appropriate scope qualification unless owner updates them.
+- Ongoing support inclusion and implementation charges remain unconfirmed. Remove the legacy 30%-of-licence support statement from this subscription revision without implying included/free support or implementation.
+- Add equivalent Pricing and About pages, update navigation/metadata, simplify demo intake, make the educational checklist ungated, and fix the confirmed heading/image overlap and mobile text readability. Keep all ten existing substantive guides and their distinct covers.

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "source_archive": "jakh-subscription-editable-source-r6.tar.gz",
+  "source_archive_sha256": "c7ff7fb30dfdf35234ca0ef6b0f7c9c2a33b865350a5488f39a1602e6161e2d7",
+  "source_manifest_note": "source-manifest-r6.json is the untouched historical R6 source receipt. This cleaned checkout differs only by the changes recorded here and README maintenance documentation.",
+  "removed_unused_source_files": [
+    {
+      "path": "src/ModulePreview.jsx",
+      "bytes": 6696,
+      "sha256": "e1ab2d5ae50f4cfe3d00e060d57a55c50037c16d5862f1798a6f49c52ec662cd",
+      "reason": "Unreachable legacy one-page module preview: no import from client/SSR entry points, current router, scripts or tests. The three files reference only one another."
+    },
+    {
+      "path": "src/moduleContent.js",
+      "bytes": 44645,
+      "sha256": "b3fdb4ca852e00ef823afc70f716af43b4aad8b8900bd07638fa19e1a9b7db76",
+      "reason": "Unreachable legacy one-page module preview: no import from client/SSR entry points, current router, scripts or tests. The three files reference only one another."
+    },
+    {
+      "path": "src/module-preview.css",
+      "bytes": 11622,
+      "sha256": "09b9b086a77af3bef7c9ad76ca7543bbd682a9b43cab88ddb7ba332332770da9",
+      "reason": "Unreachable legacy one-page module preview: no import from client/SSR entry points, current router, scripts or tests. The three files reference only one another."
+    }
+  ],
+  "added_secret_free_files": [
+    ".npmrc",
+    "server/.env.example"
+  ],
+  "retained_assets_note": "deploy/retained-assets.json and its public/assets files are intentional compatibility assets for old cached website HTML, not unreachable source code. Preserve until an explicitly reviewed cache retirement.",
+  "readme_sha256": "161a60d9dd9ecad00ddec53506669a078479160c4ea493f55c7d3fdadb8ff5c2",
+  "validation": {
+    "node": "v24.15.0",
+    "npm": "11.12.1",
+    "build": "npm run build",
+    "build_passed": true,
+    "canonical_pages": 56,
+    "main_css": "assets/index-D00L5F9k.css",
+    "main_js": "assets/index-N9_P4QGb.js",
+    "test_command": "node --test scripts/*.test.mjs tests/*.test.mjs server/*.test.mjs",
+    "tests_passed": 49,
+    "tests_failed": 0,
+    "tests_used_injected_mail_transport": true,
+    "real_email_sent": false,
+    "production_unchanged": true,
+    "rebuilt_html_byte_matches_to_published_packet": 56,
+    "rebuilt_html_byte_mismatches": [],
+    "cache_compatibility_manifest_entries_verified": 62,
+    "canonical_gateway_map_exact_match": true
+  },
+  "added_cache_compatibility_assets": [
+    {
+      "path": "assets/index-D00L5F9k.css",
+      "bytes": 55407,
+      "sha256": "4b2c9877a61deeca91299c628713c4969e3492fd0e01c1c463a7fd80bfa3b088",
+      "source_release": "Published R6 current main asset retained for future builds"
+    },
+    {
+      "path": "assets/index-D00L5F9k.css.br",
+      "bytes": 9199,
+      "sha256": "c51fe6a6ef2fef3f91ce2c7d117c697188cfff778cbe983b60749358831a1786",
+      "source_release": "Published R6 current main asset retained for future builds"
+    },
+    {
+      "path": "assets/index-D00L5F9k.css.gz",
+      "bytes": 10482,
+      "sha256": "62ca56a396f7ef5f43f5c8ba006f91a215ba18e19c8fbf80d554a636291a7301",
+      "source_release": "Published R6 current main asset retained for future builds"
+    },
+    {
+      "path": "assets/index-DnyO9FV6.js",
+      "bytes": 387769,
+      "sha256": "73f3d28d8910976dce50e1076b972f4f3c95cb21805a889db9287ae9df8e482e",
+      "source_release": "R5 retained by published R6"
+    },
+    {
+      "path": "assets/index-DnyO9FV6.js.br",
+      "bytes": 94303,
+      "sha256": "17bf8d8e114408b3674413f7ff9fa557d6f320c292e438ffc77c8b3cbc5990c5",
+      "source_release": "R5 retained by published R6"
+    },
+    {
+      "path": "assets/index-DnyO9FV6.js.gz",
+      "bytes": 112595,
+      "sha256": "06d5afeb1acb011d678d0f334ec4e8fa1ca146f823191953beacbdab031ae659",
+      "source_release": "R5 retained by published R6"
+    },
+    {
+      "path": "assets/index-N9_P4QGb.js",
+      "bytes": 399614,
+      "sha256": "af1755bb1db911b39eb4b0c8491266dc29aae96e6ac80a4d6ac10c39b123ca81",
+      "source_release": "Published R6 current main asset retained for future builds"
+    },
+    {
+      "path": "assets/index-N9_P4QGb.js.br",
+      "bytes": 95806,
+      "sha256": "8aebb9f31206f977c69123164e457df10721b50740f2f0480c6c448e1c221c66",
+      "source_release": "Published R6 current main asset retained for future builds"
+    },
+    {
+      "path": "assets/index-N9_P4QGb.js.gz",
+      "bytes": 115005,
+      "sha256": "9ccdc5dec34d0a68720616c4c77c9d1e7c6737777f52a608888f1cfd14ec3bc1",
+      "source_release": "Published R6 current main asset retained for future builds"
+    },
+    {
+      "path": "assets/index-vrP0InM_.css",
+      "bytes": 44822,
+      "sha256": "e012539457184f1da7e14962b2a59400a55434c43131de45308548910d67cfd7",
+      "source_release": "R5 retained by published R6"
+    },
+    {
+      "path": "assets/index-vrP0InM_.css.br",
+      "bytes": 7865,
+      "sha256": "80b5d274de8a0d8c62dea5deb961fe1b2a6a49791fd4a100333e6b1536a89fac",
+      "source_release": "R5 retained by published R6"
+    },
+    {
+      "path": "assets/index-vrP0InM_.css.gz",
+      "bytes": 8949,
+      "sha256": "05a3bd7c0570b8dafddfce5b5c1387587f1a5d58a81edd39089e8234e262a085",
+      "source_release": "R5 retained by published R6"
+    }
+  ],
+  "retained_assets_manifest_sha256": "11e66429d43ea8820de23984370ed9b402c826c59f9fc88d65748816c2a7065a"
+}

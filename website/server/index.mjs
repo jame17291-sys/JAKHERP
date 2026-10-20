@@ -1,0 +1,171 @@
+import { createReadStream, readFileSync } from 'node:fs';
+import { realpath, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { dirname, extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createEnquiryMiddleware } from './enquiries.mjs';
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
+  '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8', '.woff2': 'font/woff2', '.csv': 'text/csv; charset=utf-8',
+};
+// Vite's generated JS/CSS bundles use an eight-character content hash. Public
+// images keep stable names, so they must not inherit an immutable asset policy.
+const FINGERPRINTED_BUNDLE = /^\/assets\/[^/]+-[A-Za-z0-9_-]{8}\.(?:js|css|woff2)$/;
+const COMPRESSIBLE = /\.(?:html|js|css|json|svg|txt|xml|csv)$/;
+// These public examples are downloads, not canonical pages or an HTML directory.
+const PUBLIC_DOWNLOADS = new Set([
+  '/downloads/jakh-cost-report-en.html', '/downloads/jakh-cost-report-ar.html',
+  '/downloads/jakh-cost-report-en.csv', '/downloads/jakh-cost-report-ar.csv',
+  '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
+]);
+
+function routeRegistry(root) {
+  // Built from scripts/site-routes.mjs; runtime ships no build tooling/content DB.
+  const manifest = JSON.parse(readFileSync(resolve(root, 'site-routes.json'), 'utf8'));
+  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 56
+      || manifest.nativeSignInHref !== 'https://jakh.net/web/login?login_version=20261016-csrf2'
+      || manifest.unknownMarketingStatus !== 404 || !Array.isArray(manifest.redirects)) throw new Error('Build the reviewed public route registry before serving.');
+  const pages = new Map(), redirects = new Map(), ids = new Set();
+  for (const page of manifest.pages) {
+    if (!['en', 'ar'].includes(page.locale) || !page.id?.startsWith(`${page.locale}.`)
+        || !new RegExp(`^/${page.locale}/(?:[a-z0-9-]+/)*$`).test(page.path)
+        || page.file !== `${page.path.slice(1)}index.html` || pages.has(page.path) || ids.has(page.id)) throw new Error('Invalid canonical marketing path.');
+    pages.set(page.path, page.file);
+    ids.add(page.id);
+  }
+  for (const id of ids) if (!ids.has(`${id.startsWith('en.') ? 'ar' : 'en'}.${id.slice(3)}`)) throw new Error('Incomplete paired marketing registry.');
+  const expectedAliases = new Map([['/', '/en/'], ['/index.html', '/en/']]);
+  for (const path of pages.keys()) {
+    expectedAliases.set(path.slice(0, -1), path);
+    expectedAliases.set(`${path}index.html`, path);
+  }
+  for (const item of manifest.redirects) {
+    if (item.status !== 308 || !pages.has(item.to) || !/^\/[a-z0-9./-]*$/.test(item.from)
+        || item.from.includes('..') || redirects.has(item.from) || pages.has(item.from)
+        || expectedAliases.get(item.from) !== item.to) throw new Error('Invalid exact marketing redirect.');
+    redirects.set(item.from, item.to);
+  }
+  if (redirects.size !== expectedAliases.size) throw new Error('Incomplete marketing redirect registry.');
+  return { pages, redirects };
+}
+
+// Compression is performed during the build. Requests only stream a prepared
+// file, so a busy page or SMTP request cannot block on synchronous compression.
+function acceptedEncodings(header) {
+  const weights = new Map();
+  for (const entry of (header || '').toLowerCase().split(',')) {
+    const [name, ...parameters] = entry.trim().split(';');
+    if (!name) continue;
+    const parameter = parameters.find(value => value.trim().startsWith('q='));
+    const value = parameter ? parameter.trim().slice(2) : '1';
+    weights.set(name, /^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(value) ? Number(value) : 0);
+  }
+  return name => weights.get(name) ?? (name === 'identity' ? (weights.get('*') === 0 ? 0 : 1) : weights.get('*') ?? 0);
+}
+
+async function representation(target, realRoot, header) {
+  const quality = acceptedEncodings(header);
+  const candidates = COMPRESSIBLE.test(target)
+    ? [['br', '.br'], ['gzip', '.gz'], ['identity', '']]
+    : [['identity', '']];
+  const ranked = candidates.filter(([name]) => quality(name) > 0)
+    .sort((a, b) => quality(b[0]) - quality(a[0]));
+  for (const [encoding, suffix] of ranked) {
+    const file = target + suffix;
+    try {
+      const actual = await realpath(file);
+      if (!actual.startsWith(realRoot + sep)) continue;
+      const info = await stat(file);
+      if (info.isFile()) return { file, info, encoding };
+    } catch { /* A sidecar is optional; try the next acceptable representation. */ }
+  }
+  return null;
+}
+
+/** Keep the standalone listener private; put a reviewed TLS reverse proxy in front. */
+export function createLandingServer({ env = process.env, transport, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
+  const root = resolve(distDir);
+  const routes = routeRegistry(root);
+  const enquiries = createEnquiryMiddleware({ env, transport });
+  const server = createServer((req, res) => {
+    const staticHandler = async () => {
+      if (!['GET', 'HEAD'].includes(req.method)) {
+        res.writeHead(405, { Allow: 'GET, HEAD' }); res.end(); return;
+      }
+      try {
+        const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+        if (path.includes('\0') || path.split('/').some(part => part.startsWith('.')) || /\.(?:br|gz)$/.test(path)) throw new Error('invalid-path');
+        if (routes.redirects.has(path)) {
+          res.writeHead(308, { Location: routes.redirects.get(path), 'Cache-Control': 'no-cache' });
+          res.end();
+          return;
+        }
+        const page = routes.pages.get(path);
+        const download = PUBLIC_DOWNLOADS.has(path);
+        if (/^\/+downloads(?:\/|$)/i.test(path) && !download) throw new Error('unknown-download');
+        if (!page && !download && (/^\/(?:en|ar)(?:\/|$)/.test(path) || /\.(?:html|csv)$/i.test(path))) throw new Error('unknown-page');
+        const routeFile = page ? `/${page}` : path;
+        const target = resolve(root, `.${routeFile}`);
+        if (target !== root && !target.startsWith(root + sep)) throw new Error('invalid-path');
+        const [realRoot, realTarget] = await Promise.all([realpath(root), realpath(target)]);
+        if (!realTarget.startsWith(realRoot + sep)) throw new Error('invalid-path');
+        if (!(await stat(target)).isFile()) throw new Error('missing-file');
+        const selected = await representation(target, realRoot, req.headers['accept-encoding']);
+        if (!selected) {
+          res.writeHead(406, { Vary: 'Accept-Encoding', 'Content-Type': 'text/plain; charset=utf-8' });
+          res.end(req.method === 'HEAD' ? undefined : 'No acceptable representation.');
+          return;
+        }
+        const { info, encoding } = selected;
+        const etag = `W/"${info.size.toString(16)}-${info.mtimeMs.toString(16)}-${encoding}"`;
+        const headers = {
+          'Content-Type': MIME[extname(target)] || 'application/octet-stream',
+          'Content-Length': info.size,
+          'X-Content-Type-Options': 'nosniff',
+          'Referrer-Policy': 'strict-origin-when-cross-origin',
+          'Cache-Control': routes.pages.has(path)
+            ? 'public, max-age=0, s-maxage=300, must-revalidate'
+            : FINGERPRINTED_BUNDLE.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache',
+          ETag: etag,
+          ...(download ? { 'X-Robots-Tag': 'noindex, follow' } : {}),
+          ...(download && extname(path) === '.csv' ? { 'Content-Disposition': `attachment; filename="${path.slice('/downloads/'.length)}"` } : {}),
+          ...(COMPRESSIBLE.test(target) ? { Vary: 'Accept-Encoding' } : {}),
+          ...(encoding !== 'identity' ? { 'Content-Encoding': encoding } : {}),
+        };
+        if ((req.headers['if-none-match'] || '').split(',').some(value => value.trim() === etag || value.trim() === '*')) {
+          delete headers['Content-Length'];
+          res.writeHead(304, headers); res.end(); return;
+        }
+        res.writeHead(200, headers);
+        if (req.method === 'HEAD') return res.end();
+        const stream = createReadStream(selected.file);
+        stream.on('error', () => res.destroy());
+        stream.pipe(res);
+      } catch {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+        res.end(req.method === 'HEAD' ? undefined : 'Page not found.');
+      }
+    };
+    enquiries(req, res, staticHandler).catch(() => {
+      if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end('{"ok":false,"message":"We could not process your enquiry. Please try again later."}');
+    });
+  });
+  server.requestTimeout = 20_000;
+  server.headersTimeout = 10_000;
+  server.keepAliveTimeout = 5_000;
+  return server;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const host = process.env.HOST || '127.0.0.1';
+  const port = Number(process.env.PORT || 4173);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT');
+  createLandingServer().listen(port, host, () => {
+    console.log(`JAKH landing server listening on ${host}:${port}`);
+  });
+}

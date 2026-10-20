@@ -25,14 +25,15 @@ MAX_FILES = 20000
 MAX_TOTAL_BYTES = 1024 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 50 * 1024 * 1024
 MAX_ARCHIVE_MEMBERS = 5000
-SOURCE_DIRECTORIES = {'addons', 'deploy', 'requirements', 'scripts', 'tests', 'docs', '.github'}
+SOURCE_DIRECTORIES = {'addons', 'deploy', 'requirements', 'scripts', 'tests', 'docs', '.github',
+                      'website', 'gateway', 'handover'}
 ROOT_FILES = {'LICENSE', 'COPYRIGHT', 'NOTICE', 'COPYING', 'AUTHORS', 'vendor.lock.json',
               '.gitignore', '.gitattributes', '.dockerignore', '.editorconfig',
               '.env.example', '.env.template', 'requirements.txt', 'pyproject.toml'}
 SOURCE_SUFFIXES = {'.py', '.js', '.mjs', '.cjs', '.ts', '.xml', '.csv', '.po', '.pot',
                    '.json', '.md', '.html', '.txt', '.css', '.scss', '.yaml', '.yml',
                    '.toml', '.sh', '.sql', '.svg', '.png', '.jpg', '.jpeg', '.gif',
-                   '.webp', '.ico', '.ttf', '.woff', '.woff2'}
+                   '.webp', '.ico', '.ttf', '.woff', '.woff2', '.jsx', '.patch'}
 SPECIAL_SOURCE_NAMES = {'Dockerfile', 'Dockerfile.dockerignore', 'LICENSE', 'license',
                         'COPYRIGHT', 'NOTICE', 'COPYING', 'AUTHORS', '.gitignore',
                         '.dockerignore', '.env.example', '.env.template'}
@@ -48,6 +49,11 @@ PRIVATE_SUFFIXES = {'.key', '.pem', '.p12', '.pfx', '.jks', '.keystore', '.log',
 VENDOR_ARCHIVES = {'escalade-3.1.1.tgz', 'nanoid-3.3.11.tgz', 'picocolors-1.1.1.tgz',
     'postcss-8.5.6.tgz', 'rtlcss-4.3.0.tgz', 'source-map-js-1.2.1.tgz', 'strip-json-comments-3.1.1.tgz'}
 LOCK_PATH = 'deploy/rtlcss/package-lock.json'
+# Exact website/gateway source paths that the generic private-path rules would
+# otherwise reject. Content is still scanned for secrets like every other file.
+WEBSITE_RUNTIME_MANIFESTS = {'package.json', 'package-lock.json'}
+WEBSITE_NPM_CONFIG = PurePosixPath('website/.npmrc')
+WEBSITE_PRECOMPRESSED = PurePosixPath('website/public/assets')
 
 # Patterns are deliberately high confidence. Report categories and paths only.
 SECRET_PATTERNS = [
@@ -57,6 +63,8 @@ SECRET_PATTERNS = [
     ('slack-token', re.compile(r'\bxox[baprs]-[A-Za-z0-9-]{20,}\b')),
     ('aws-access-key', re.compile(r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b')),
     ('google-api-key', re.compile(r'\bAIza[A-Za-z0-9_-]{35}\b')),
+    ('npm-credential', re.compile(r'(?im)^\s*(?://\S*?:)?_(?:authToken|auth|password)\s*='
+        r'|\bnpm_[A-Za-z0-9]{36}\b')),
     ('google-oauth-secret', re.compile(r'\bGOCSPX-[A-Za-z0-9_-]{24,}\b')),
     ('credential-url', re.compile(r'(?i)\b(?:postgres(?:ql)?|mysql|redis|amqps?|https?)://'
         r'[^\s/:@]+:(?!\$\{|<)(?!password@|example@|replace[-_]me@|changeme@)[^\s/@?#]{8,}@')),
@@ -95,6 +103,17 @@ def path_rejection(path, *, directory=False):
         return 'unsafe-path'
     parts = relative.parts
     lower = [part.lower() for part in parts]
+    if parts[:3] == ('website', 'deploy', 'runtime'):
+        # Production dependency manifests for the website image, not runtime state.
+        if len(parts) == 3 or (len(parts) == 4 and parts[3] in WEBSITE_RUNTIME_MANIFESTS):
+            return None
+    if relative == WEBSITE_NPM_CONFIG:
+        return None
+    if (relative.parent == WEBSITE_PRECOMPRESSED and relative.suffix in {'.gz', '.br'}
+            and relative.stem.endswith(('.js', '.css'))):
+        return None
+    if len(parts) == 2 and parts[0] == 'gateway' and relative.suffix == '.conf':
+        return None
     if any(part in EXCLUDED_PARTS for part in lower):
         return 'excluded-runtime-or-private-path'
     if 'data' in lower and not (len(parts) >= 3 and parts[0] == 'addons' and parts[2] == 'data'
@@ -139,7 +158,9 @@ def scan_content(path, payload):
             (b'-- PostgreSQL database dump', b'-- MySQL dump', b'SQLite format 3\x00')):
         issues.append(Issue(str(path), 'database-dump-content'))
     if MACHINE_PATH.search(text):
-        documentation = PurePosixPath(str(path).split('!', 1)[-1]).suffix.lower() in {'.md', '.html'}
+        # handover/ holds frozen release references that are never executed from Git.
+        documentation = (PurePosixPath(str(path).split('!', 1)[-1]).suffix.lower() in {'.md', '.html'}
+                         or PurePosixPath(str(path)).parts[:1] == ('handover',))
         issues.append(Issue(str(path), 'historical-machine-path' if documentation else 'machine-runtime-path',
                             'warning' if documentation else 'error'))
     return issues

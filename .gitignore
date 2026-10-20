@@ -16,3 +16,10 @@ secrets/
 *.sql.gz
 *.pem
 *.key
+# Website/gateway source lives here too. Their reviewed Nginx configs are
+# source, not private Odoo configs; all other *.conf files stay ignored.
+!/gateway/*.conf
+/website/.openai/
+/website/dist/
+/website/.ssr/
+/gateway/marketing-routes.candidate.conf

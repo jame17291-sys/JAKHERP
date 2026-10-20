@@ -1,0 +1,556 @@
+[
+  {
+    "id": "en.home",
+    "path": "/en/",
+    "locale": "en",
+    "kind": "home",
+    "key": "home",
+    "title": "Construction ERP for UAE & Saudi Contractors | JAKH",
+    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates and cost control. $7 USD per user per month, all apps included."
+  },
+  {
+    "id": "en.platform",
+    "path": "/en/platform/",
+    "locale": "en",
+    "kind": "platform",
+    "key": "platform",
+    "title": "Construction ERP Apps: BOQ to Cost Control",
+    "description": "Explore JAKH apps for estimating, project budgets, procurement, interim certificates, retention and cost-to-complete, with real screens and illustrative data."
+  },
+  {
+    "id": "en.solutions",
+    "path": "/en/solutions/",
+    "locale": "en",
+    "kind": "workflow-hub",
+    "key": "solutions",
+    "title": "Construction ERP Workflows for Contractors",
+    "description": "Explore five connected JAKH workflows: tendering, projects, procurement and site operations, certificates and variations, and cost control."
+  },
+  {
+    "id": "en.implementation",
+    "path": "/en/implementation/",
+    "locale": "en",
+    "kind": "implementation",
+    "key": "implementation",
+    "title": "Construction ERP Implementation & Data Preparation",
+    "description": "Plan JAKH workflows, data migration, user validation and Google Cloud hosting. Indicative implementation is about three months, subject to scope and complexity."
+  },
+  {
+    "id": "en.resources",
+    "path": "/en/resources/",
+    "locale": "en",
+    "kind": "resource-index",
+    "key": "resources",
+    "title": "Construction ERP Guides: BOQ, Costs & Certificates",
+    "description": "Read practical guides on BOQ estimating, project handover, budgets, materials, certificates, variations and retention, with clearly labelled fictional examples."
+  },
+  {
+    "id": "en.demo",
+    "path": "/en/demo/",
+    "locale": "en",
+    "kind": "demo-form",
+    "key": "demo",
+    "title": "Request a 30-Minute Construction ERP Demo",
+    "description": "Explore JAKH around your contracting workflow in a 30-minute demonstration. Tell us your priority; we reply within one day."
+  },
+  {
+    "id": "en.contact",
+    "path": "/en/contact/",
+    "locale": "en",
+    "kind": "contact-form",
+    "key": "contact",
+    "title": "Contact JAKH About Your Contracting ERP Requirements",
+    "description": "Use the JAKH contact form to discuss product fit, project requirements, Google Cloud hosting or implementation. We reply within one day."
+  },
+  {
+    "id": "en.workflow.tendering-estimating",
+    "path": "/en/solutions/tendering-estimating/",
+    "locale": "en",
+    "kind": "workflow",
+    "key": "workflow.tendering-estimating",
+    "title": "Construction Tendering & BOQ Estimating",
+    "description": "Review BOQ quantities, resource pricing and estimate versions, then trace the approved tender basis into the project handover.",
+    "workflowId": "tendering-estimating"
+  },
+  {
+    "id": "en.workflow.projects-contracts",
+    "path": "/en/solutions/projects-contracts/",
+    "locale": "en",
+    "kind": "workflow",
+    "key": "workflow.projects-contracts",
+    "title": "Construction Projects, Contracts & Cost Budgets",
+    "description": "Connect the accepted estimate to project structure and contract scope. Keep sales value, execution cost budget and release decisions distinct.",
+    "workflowId": "projects-contracts"
+  },
+  {
+    "id": "en.workflow.procurement-site-operations",
+    "path": "/en/solutions/procurement-site-operations/",
+    "locale": "en",
+    "kind": "workflow",
+    "key": "workflow.procurement-site-operations",
+    "title": "Construction Procurement & Site Material Control",
+    "description": "Follow project requirements, purchase orders, material receipts, site issues and returns, with supplier bills kept distinct from physical movement.",
+    "workflowId": "procurement-site-operations"
+  },
+  {
+    "id": "en.workflow.commercial-certificates-variations",
+    "path": "/en/solutions/commercial-certificates-variations/",
+    "locale": "en",
+    "kind": "workflow",
+    "key": "workflow.commercial-certificates-variations",
+    "title": "Construction Certificates, Variations & Retention",
+    "description": "Follow accepted work, interim certificates, variation orders, retention and settlement evidence while keeping certification, billing and payment distinct.",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "en.workflow.cost-control-finance-reporting",
+    "path": "/en/solutions/cost-control-finance-reporting/",
+    "locale": "en",
+    "kind": "workflow",
+    "key": "workflow.cost-control-finance-reporting",
+    "title": "Construction Cost Control, Finance & Reporting",
+    "description": "Review approved budgets, commitments, posted actual costs and forecast final cost as separate measures, with the records behind each figure.",
+    "workflowId": "cost-control-finance-reporting"
+  },
+  {
+    "id": "en.article.boq-resource-based-estimating",
+    "path": "/en/resources/boq-resource-based-estimating/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.boq-resource-based-estimating",
+    "title": "How to build a BOQ estimate your project team can explain",
+    "description": "Build a traceable construction estimate from BOQ quantities, resource costs, indirect allowances and reviewed versions, with a worked example.",
+    "workflowId": "tendering-estimating",
+    "articleSlug": "boq-resource-based-estimating"
+  },
+  {
+    "id": "en.article.tender-to-project-handover",
+    "path": "/en/resources/tender-to-project-handover/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.tender-to-project-handover",
+    "title": "Tender to project handover: keep the award connected to delivery",
+    "description": "A practical contractor handover checklist linking the approved estimate, commercial BOQ, project WBS, responsibilities and open assumptions.",
+    "workflowId": "projects-contracts",
+    "articleSlug": "tender-to-project-handover"
+  },
+  {
+    "id": "en.article.construction-budget-commitment-actual-forecast",
+    "path": "/en/resources/construction-budget-commitment-actual-forecast/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.construction-budget-commitment-actual-forecast",
+    "title": "Budget, commitment, actual and forecast: four numbers a contractor must separate",
+    "description": "Understand construction budget, committed cost, posted actuals and forecast final cost, with a worked example that avoids double counting.",
+    "workflowId": "cost-control-finance-reporting",
+    "articleSlug": "construction-budget-commitment-actual-forecast"
+  },
+  {
+    "id": "en.article.subcontract-certificates-retention",
+    "path": "/en/resources/subcontract-certificates-retention/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.subcontract-certificates-retention",
+    "title": "Subcontract certificates and retention: follow accepted work through to payment",
+    "description": "Connect subcontract orders, accepted service entries, payment certificates, retention, advance recovery and supplier bills without losing the source trail.",
+    "workflowId": "commercial-certificates-variations",
+    "articleSlug": "subcontract-certificates-retention"
+  },
+  {
+    "id": "en.article.construction-material-receipt-issue-return-bills",
+    "path": "/en/resources/construction-material-receipt-issue-return-bills/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.construction-material-receipt-issue-return-bills",
+    "title": "Material control from receipt to site issue, return and supplier bill",
+    "description": "Follow construction materials from approved demand through receipts, site consumption, returns and bills, with quantities and cost examples.",
+    "workflowId": "procurement-site-operations",
+    "articleSlug": "construction-material-receipt-issue-return-bills"
+  },
+  {
+    "id": "en.article.owner-variations-final-account",
+    "path": "/en/resources/owner-variations-final-account/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.owner-variations-final-account",
+    "title": "From owner variation to final account: keep change separate and finish the evidence trail",
+    "description": "Track owner changes from scope and pricing to approved measurement, invoicing, settlement and a controlled construction final account.",
+    "workflowId": "commercial-certificates-variations",
+    "articleSlug": "owner-variations-final-account"
+  },
+  {
+    "id": "ar.home",
+    "path": "/ar/",
+    "locale": "ar",
+    "kind": "home",
+    "key": "home",
+    "title": "برنامج ERP للمقاولات في الإمارات والسعودية | JAKH",
+    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات وضبط التكلفة. 7 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
+  },
+  {
+    "id": "ar.platform",
+    "path": "/ar/platform/",
+    "locale": "ar",
+    "kind": "platform",
+    "key": "platform",
+    "title": "تطبيقات ERP للمقاولات: من جدول الكميات إلى ضبط التكلفة",
+    "description": "استكشف تطبيقات JAKH للتقدير وميزانيات المشاريع والمشتريات والمستخلصات والمحتجزات والتكلفة المتبقية للإكمال، بشاشات فعلية وبيانات توضيحية."
+  },
+  {
+    "id": "ar.solutions",
+    "path": "/ar/solutions/",
+    "locale": "ar",
+    "kind": "workflow-hub",
+    "key": "solutions",
+    "title": "مسارات عمل ERP للمقاولات",
+    "description": "استكشف خمسة مسارات مترابطة في JAKH: العطاءات والمشاريع والمشتريات وعمليات الموقع والمستخلصات والتغييرات وضبط التكلفة."
+  },
+  {
+    "id": "ar.implementation",
+    "path": "/ar/implementation/",
+    "locale": "ar",
+    "kind": "implementation",
+    "key": "implementation",
+    "title": "تنفيذ ERP للمقاولات وإعداد البيانات",
+    "description": "خطط لمسارات JAKH وترحيل البيانات وقبول المستخدمين واستضافة Google Cloud. المدة الاسترشادية نحو ثلاثة أشهر حسب النطاق والتعقيد."
+  },
+  {
+    "id": "ar.resources",
+    "path": "/ar/resources/",
+    "locale": "ar",
+    "kind": "resource-index",
+    "key": "resources",
+    "title": "أدلة ERP للمقاولات: جداول الكميات والتكاليف والمستخلصات",
+    "description": "اقرأ أدلة عملية عن التقدير وتسليم المشروع والميزانية والمواد والمستخلصات والتغييرات والمحتجزات، مع أمثلة افتراضية موضحة."
+  },
+  {
+    "id": "ar.demo",
+    "path": "/ar/demo/",
+    "locale": "ar",
+    "kind": "demo-form",
+    "key": "demo",
+    "title": "اطلب عرضًا لبرنامج ERP للمقاولات لمدة 30 دقيقة",
+    "description": "استكشف JAKH وفق مسار عملك في المقاولات خلال عرض توضيحي مدته 30 دقيقة. أخبرنا بأولويتك، ونرد خلال يوم واحد."
+  },
+  {
+    "id": "ar.contact",
+    "path": "/ar/contact/",
+    "locale": "ar",
+    "kind": "contact-form",
+    "key": "contact",
+    "title": "تواصل مع JAKH بشأن متطلبات ERP للمقاولات",
+    "description": "استخدم نموذج تواصل JAKH لمناقشة ملاءمة المنتج ومتطلبات المشروع واستضافة Google Cloud أو التنفيذ. نرد خلال يوم واحد."
+  },
+  {
+    "id": "ar.workflow.tendering-estimating",
+    "path": "/ar/solutions/tendering-estimating/",
+    "locale": "ar",
+    "kind": "workflow",
+    "key": "workflow.tendering-estimating",
+    "title": "عطاءات المقاولات وتقدير جداول الكميات",
+    "description": "راجع كميات جدول الأعمال وتسعير الموارد وإصدارات الدراسة، ثم تتبع أساس العطاء المعتمد ضمن تسليم المشروع.",
+    "workflowId": "tendering-estimating"
+  },
+  {
+    "id": "ar.workflow.projects-contracts",
+    "path": "/ar/solutions/projects-contracts/",
+    "locale": "ar",
+    "kind": "workflow",
+    "key": "workflow.projects-contracts",
+    "title": "مشاريع المقاولات والعقود وميزانيات التكلفة",
+    "description": "اربط الدراسة المعتمدة بهيكل المشروع ونطاق العقد، وافصل قيمة البيع وميزانية تكلفة التنفيذ وقرارات إصدار الميزانية.",
+    "workflowId": "projects-contracts"
+  },
+  {
+    "id": "ar.workflow.procurement-site-operations",
+    "path": "/ar/solutions/procurement-site-operations/",
+    "locale": "ar",
+    "kind": "workflow",
+    "key": "workflow.procurement-site-operations",
+    "title": "مشتريات المقاولات وضبط مواد الموقع",
+    "description": "تتبع احتياجات المشروع وأوامر الشراء واستلام المواد وصرفها وإرجاعها، مع فصل فواتير المورد عن حركة المواد الفعلية.",
+    "workflowId": "procurement-site-operations"
+  },
+  {
+    "id": "ar.workflow.commercial-certificates-variations",
+    "path": "/ar/solutions/commercial-certificates-variations/",
+    "locale": "ar",
+    "kind": "workflow",
+    "key": "workflow.commercial-certificates-variations",
+    "title": "مستخلصات المقاولات وأوامر التغيير والمحتجزات",
+    "description": "تتبع الأعمال المقبولة والمستخلصات المرحلية وأوامر التغيير والمحتجزات ومستندات التسوية، مع فصل الاعتماد والفوترة والسداد.",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "ar.workflow.cost-control-finance-reporting",
+    "path": "/ar/solutions/cost-control-finance-reporting/",
+    "locale": "ar",
+    "kind": "workflow",
+    "key": "workflow.cost-control-finance-reporting",
+    "title": "ضبط تكلفة المقاولات والمالية والتقارير",
+    "description": "راجع الميزانيات المعتمدة والالتزامات والتكاليف الفعلية المرحلة والتكلفة النهائية المتوقعة كمقاييس مستقلة مع المستندات وراء كل رقم.",
+    "workflowId": "cost-control-finance-reporting"
+  },
+  {
+    "id": "ar.article.boq-resource-based-estimating",
+    "path": "/ar/resources/boq-resource-based-estimating/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.boq-resource-based-estimating",
+    "title": "كيف تبني تقديراً لجدول الكميات يستطيع فريق المشروع شرحه",
+    "description": "دليل عملي لبناء تقدير مقاولات مترابط من الكميات وتكاليف الموارد والمصاريف غير المباشرة والإصدارات المعتمدة، مع مثال توضيحي.",
+    "workflowId": "tendering-estimating",
+    "articleSlug": "boq-resource-based-estimating"
+  },
+  {
+    "id": "ar.article.tender-to-project-handover",
+    "path": "/ar/resources/tender-to-project-handover/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.tender-to-project-handover",
+    "title": "تسليم العطاء إلى المشروع: حافظ على ارتباط الترسية بالتنفيذ",
+    "description": "قائمة عملية لتسليم مشروع مقاولات تربط الدراسة المعتمدة وجدول العقد وهيكل الأعمال والمسؤوليات والافتراضات المفتوحة.",
+    "workflowId": "projects-contracts",
+    "articleSlug": "tender-to-project-handover"
+  },
+  {
+    "id": "ar.article.construction-budget-commitment-actual-forecast",
+    "path": "/ar/resources/construction-budget-commitment-actual-forecast/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.construction-budget-commitment-actual-forecast",
+    "title": "الميزانية والالتزامات والفعلي والتوقع: أربعة أرقام يجب فصلها في المقاولات",
+    "description": "افهم الفرق بين ميزانية المشروع والالتزامات والتكاليف الفعلية المرحلة والتكلفة النهائية المتوقعة، بمثال يوضح تجنب العد المزدوج.",
+    "workflowId": "cost-control-finance-reporting",
+    "articleSlug": "construction-budget-commitment-actual-forecast"
+  },
+  {
+    "id": "ar.article.subcontract-certificates-retention",
+    "path": "/ar/resources/subcontract-certificates-retention/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.subcontract-certificates-retention",
+    "title": "مستخلصات المقاول الباطن والمحتجزات: تتبع العمل المقبول حتى السداد",
+    "description": "اربط أوامر المقاول الباطن ومحاضر قبول الأعمال والمستخلصات والمحتجزات واسترداد المقدم وفواتير المورد ضمن مسار واضح.",
+    "workflowId": "commercial-certificates-variations",
+    "articleSlug": "subcontract-certificates-retention"
+  },
+  {
+    "id": "ar.article.construction-material-receipt-issue-return-bills",
+    "path": "/ar/resources/construction-material-receipt-issue-return-bills/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.construction-material-receipt-issue-return-bills",
+    "title": "ضبط المواد من الاستلام إلى الصرف للموقع والإرجاع وفاتورة المورد",
+    "description": "تتبع مواد المقاولات من الاحتياج المعتمد إلى الاستلام والاستهلاك والإرجاع والفواتير، مع مثال يوضح الكميات وأثر التكلفة.",
+    "workflowId": "procurement-site-operations",
+    "articleSlug": "construction-material-receipt-issue-return-bills"
+  },
+  {
+    "id": "ar.article.owner-variations-final-account",
+    "path": "/ar/resources/owner-variations-final-account/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.owner-variations-final-account",
+    "title": "من أمر العميل التغييري إلى الحساب الختامي: افصل التغيير وأكمل أثر المستندات",
+    "description": "تتبع تغييرات العميل من النطاق والتسعير إلى القياس المعتمد والفوترة والتحصيل والحساب الختامي المنضبط للمشروع.",
+    "workflowId": "commercial-certificates-variations",
+    "articleSlug": "owner-variations-final-account"
+  },
+  {
+    "id": "en.tour",
+    "path": "/en/product-tour/",
+    "locale": "en",
+    "kind": "tour",
+    "key": "tour",
+    "title": "Construction ERP Product Tour & Sample Cost Report",
+    "description": "Explore six real JAKH product screens with illustrative data. Download the fictional cost-control example without a form before requesting a demo."
+  },
+  {
+    "id": "en.gcc",
+    "path": "/en/gcc-contractors/",
+    "locale": "en",
+    "kind": "regional",
+    "key": "gcc",
+    "title": "Construction ERP for UAE & Saudi Arabia",
+    "description": "Explore JAKH English and Arabic project controls. Scope country-specific tax, e-invoicing, WPS and hosting requirements before implementation."
+  },
+  {
+    "id": "en.privacy",
+    "path": "/en/privacy/",
+    "locale": "en",
+    "kind": "privacy",
+    "key": "privacy",
+    "title": "JAKH Website Privacy Notice",
+    "description": "How JAKH uses information submitted through demo and contact forms, handles website enquiries and responds to requests about your data."
+  },
+  {
+    "id": "en.terms",
+    "path": "/en/terms/",
+    "locale": "en",
+    "kind": "terms",
+    "key": "terms",
+    "title": "JAKH website terms",
+    "description": "Terms for public website information, fictional product examples and enquiries; commercial software terms are agreed separately."
+  },
+  {
+    "id": "ar.tour",
+    "path": "/ar/product-tour/",
+    "locale": "ar",
+    "kind": "tour",
+    "key": "tour",
+    "title": "جولة ERP للمقاولات ونموذج تقرير التكلفة",
+    "description": "استكشف ست شاشات فعلية من JAKH ببيانات توضيحية. نزّل مثال ضبط التكلفة الافتراضي دون نموذج قبل طلب عرض توضيحي."
+  },
+  {
+    "id": "ar.gcc",
+    "path": "/ar/gcc-contractors/",
+    "locale": "ar",
+    "kind": "regional",
+    "key": "gcc",
+    "title": "برنامج ERP للمقاولات في الإمارات والسعودية",
+    "description": "استكشف ضوابط مشاريع JAKH بالإنجليزية والعربية، وحدد متطلبات الضرائب والفوترة الإلكترونية وحماية الأجور والاستضافة قبل التنفيذ."
+  },
+  {
+    "id": "ar.privacy",
+    "path": "/ar/privacy/",
+    "locale": "ar",
+    "kind": "privacy",
+    "key": "privacy",
+    "title": "إشعار خصوصية موقع JAKH",
+    "description": "كيفية استخدام JAKH للمعلومات المقدمة عبر نماذج العرض والتواصل والتعامل مع استفسارات الموقع والرد على طلباتك المتعلقة ببياناتك."
+  },
+  {
+    "id": "ar.terms",
+    "path": "/ar/terms/",
+    "locale": "ar",
+    "kind": "terms",
+    "key": "terms",
+    "title": "شروط استخدام موقع JAKH",
+    "description": "شروط معلومات الموقع والأمثلة التجريبية والاستفسارات؛ تُتفق شروط البرنامج التجارية بصورة مستقلة."
+  },
+  {
+    "id": "en.article.variation-billing-register",
+    "path": "/en/resources/variation-billing-register/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.variation-billing-register",
+    "title": "A variation billing register that separates approval, certification and cash",
+    "description": "Build a variation billing register that distinguishes proposals, agreed changes, measured work, invoices and receipts without counting the same value twice.",
+    "articleSlug": "variation-billing-register",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "ar.article.variation-billing-register",
+    "path": "/ar/resources/variation-billing-register/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.variation-billing-register",
+    "title": "سجل فوترة أوامر التغيير: افصل الاعتماد والمستخلص والتحصيل",
+    "description": "أنشئ سجل متابعة لأوامر التغيير يميز العرض والاعتماد والقياس والفاتورة والتحصيل، مع تسوية الفروق ومنع تكرار قيمة العمل.",
+    "articleSlug": "variation-billing-register",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "en.article.progress-payment-certificates",
+    "path": "/en/resources/progress-payment-certificates/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.progress-payment-certificates",
+    "title": "Progress payment certificates: reconcile cumulative work to the current claim",
+    "description": "Prepare a progress payment certificate from cumulative quantities, prior approvals and contract deductions, with a fictional gross-to-net example.",
+    "articleSlug": "progress-payment-certificates",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "ar.article.progress-payment-certificates",
+    "path": "/ar/resources/progress-payment-certificates/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.progress-payment-certificates",
+    "title": "مستخلصات الدفعات المرحلية: من القياس التراكمي إلى مطالبة الفترة",
+    "description": "أعد مستخلص الدفعة المرحلية من الكميات التراكمية والاعتمادات السابقة والاستقطاعات، مع مثال افتراضي لتسوية الإجمالي والصافي.",
+    "articleSlug": "progress-payment-certificates",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "en.article.subcontract-valuation-evidence",
+    "path": "/en/resources/subcontract-valuation-evidence/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.subcontract-valuation-evidence",
+    "title": "Subcontract valuation: agree quantities before approving the certificate",
+    "description": "Review subcontract claims against accepted quantities, order limits and prior billing, then follow the approved certificate to the supplier bill.",
+    "articleSlug": "subcontract-valuation-evidence",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "ar.article.subcontract-valuation-evidence",
+    "path": "/ar/resources/subcontract-valuation-evidence/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.subcontract-valuation-evidence",
+    "title": "تقييم أعمال مقاول الباطن: اتفق على الكميات قبل اعتماد المستخلص",
+    "description": "راجع مطالبة مقاول الباطن مقابل الكميات المقبولة وحدود الأمر والفوترة السابقة، ثم تتبع المستخلص المعتمد إلى فاتورة المورد.",
+    "articleSlug": "subcontract-valuation-evidence",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "en.article.retention-release-checklist",
+    "path": "/en/resources/retention-release-checklist/",
+    "locale": "en",
+    "kind": "article",
+    "key": "article.retention-release-checklist",
+    "title": "Retention release: reconcile the balance, evidence and approval",
+    "description": "Use a contract-specific retention release checklist to reconcile posted balances, prior releases, outstanding evidence and the linked financial document.",
+    "articleSlug": "retention-release-checklist",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "ar.article.retention-release-checklist",
+    "path": "/ar/resources/retention-release-checklist/",
+    "locale": "ar",
+    "kind": "article",
+    "key": "article.retention-release-checklist",
+    "title": "الإفراج عن الاحتجاز: سو الرصيد والمستندات والاعتماد",
+    "description": "استخدم قائمة مراجعة للإفراج عن الاحتجاز تربط الرصيد المرحل والإفراجات السابقة والمستندات المطلوبة والاعتماد والمستند المالي.",
+    "articleSlug": "retention-release-checklist",
+    "workflowId": "commercial-certificates-variations"
+  },
+  {
+    "id": "en.pricing",
+    "path": "/en/pricing/",
+    "locale": "en",
+    "kind": "pricing",
+    "key": "pricing",
+    "title": "JAKH ERP Pricing: $7 USD per User per Month",
+    "description": "JAKH software is $7 USD per user per month, all apps included. Google Cloud hosting is scoped per project and paid directly to Google, separately."
+  },
+  {
+    "id": "en.about",
+    "path": "/en/about/",
+    "locale": "en",
+    "kind": "about",
+    "key": "about",
+    "title": "About JAKH ERP for Contracting Teams",
+    "description": "Learn what JAKH ERP helps contracting teams manage. Inspect real product screens, software subscription pricing and implementation requirements."
+  },
+  {
+    "id": "ar.pricing",
+    "path": "/ar/pricing/",
+    "locale": "ar",
+    "kind": "pricing",
+    "key": "pricing",
+    "title": "أسعار JAKH ERP: 7 دولارات لكل مستخدم شهريًا",
+    "description": "اشتراك JAKH بسعر 7 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. تُحدد استضافة Google Cloud لكل مشروع وتُدفع مباشرة إلى Google بصورة منفصلة."
+  },
+  {
+    "id": "ar.about",
+    "path": "/ar/about/",
+    "locale": "ar",
+    "kind": "about",
+    "key": "about",
+    "title": "عن JAKH ERP لفرق المقاولات",
+    "description": "تعرّف على ما يساعد JAKH ERP فرق المقاولات على إدارته، وراجع شاشات المنتج الفعلية وأسعار الاشتراك ومتطلبات التنفيذ."
+  }
+]

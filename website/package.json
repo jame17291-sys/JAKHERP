@@ -1,0 +1,24 @@
+{
+  "name": "jakh-landing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .ssr && node scripts/prepare-sites-build.mjs && node scripts/build-locales.mjs && node scripts/precompress.mjs",
+    "preview": "vite preview",
+    "test:sites": "node --test tests/sites-worker.test.mjs",
+    "start": "node server/index.mjs",
+    "test:backend": "node --test server/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "@vitejs/plugin-react": "5.0.4",
+    "nodemailer": "^10.1.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "vite": "6.4.2",
+    "@fontsource/noto-sans-arabic": "5.3.0"
+  }
+}

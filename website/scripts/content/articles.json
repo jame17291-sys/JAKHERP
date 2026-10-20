@@ -1,0 +1,1594 @@
+[
+  {
+    "slug": "boq-resource-based-estimating",
+    "title": "How to build a BOQ estimate your project team can explain",
+    "metaDescription": "Build a traceable construction estimate from BOQ quantities, resource costs, indirect allowances and reviewed versions, with a worked example.",
+    "lead": "A tender total is useful only if the team can explain how it was built. Procurement needs quantities, the site team needs workable assumptions, and commercial managers need a defensible cost baseline. A resource-based BOQ estimate connects these questions before the bid becomes a commitment.",
+    "readingMinutes": 4,
+    "language": "en",
+    "relatedWorkflow": "tendering-estimating",
+    "sourceLinks": [
+      {
+        "title": "RICS New Rules of Measurement",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+        "supports": "Distinguishes estimating/cost planning and detailed measurement; no claim of JAKH certification."
+      },
+      {
+        "title": "RICS Cost Prediction professional standard",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition",
+        "supports": "Scope definition and reliable inputs underpin cost prediction."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Start with a clear measurement basis",
+        "paragraphs": [
+          "Before pricing, agree what each BOQ item measures. Record its code, description, primary unit, quantity and drawing or specification revision. A concrete item measured in cubic metres cannot be compared directly with a quotation per truckload without a checked conversion. Keep exclusions beside the affected item, rather than burying them in an unrelated email.",
+          "The [RICS New Rules of Measurement](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm) separate cost planning from detailed measurement. A measurable quantity and a priced resource assumption answer different questions. Choose the measurement basis required for your project and apply it consistently; using software does not establish compliance with a measurement standard."
+        ]
+      },
+      {
+        "heading": "Build the rate from resources",
+        "paragraphs": [
+          "Consider a fictional concrete package of 500 m³. Per cubic metre, the estimator allows 250 currency units for materials, 80 for labour, 40 for plant and 30 for specialist work. The direct unit cost is 400, producing a direct package cost of 200,000. These are invented training figures, not UAE or Saudi market rates.",
+          "The useful review is behind those four numbers. Which specification was priced? What crew output supports the labour allowance? Does the plant allowance include mobilisation or only working time? Is specialist work already included in a supplier quotation? Assign a source date and an owner to each important assumption so another person can challenge it before approval.",
+          "The [RICS Cost Prediction standard](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition) connects prediction quality with scope, skills and inputs. Keep the basis and reviewer of each important assumption visible."
+        ]
+      },
+      {
+        "heading": "Separate indirect cost from selling price",
+        "paragraphs": [
+          "Now allocate a fictional indirect allowance of 20,000 to that package. The cost basis becomes 220,000, or 440 per m³. For a simple illustration, a 15% markup on cost produces a selling rate of 506 and a total of 253,000. The resulting margin on sales is about 13%, not 15%. State which basis a percentage uses.",
+          "Keep site indirect costs, company overhead and profit visible as separate decisions. Avoid counting supervision both in a labour resource rate and again in an indirect pool unless the split is deliberate and explained. A high selling price can conceal duplication just as easily as a low price can conceal an omission."
+        ]
+      },
+      {
+        "heading": "Check repeated buildings and exceptions",
+        "paragraphs": [
+          "A repeated villa type is a useful starting pattern, not proof that every villa has identical quantities. If one building needs 550 m³ instead of 500, record its exception against the original BOQ identity. Duplicating the entire study creates competing copies that are harder to review.",
+          "The same principle applies to work sections and BOQ groups. Confirm whether a heading is only a grouping label or a priced parent whose value is allocated to children. Adding the parent and all its allocated children would count the same scope twice. Check a sample of these relationships before comparing tender totals."
+        ]
+      },
+      {
+        "heading": "Review workbook intake before committing it",
+        "paragraphs": [
+          "A spreadsheet import should be a review point. Check the sheet, heading row, units, product references, cost codes and expected totals. Reconcile source rows to the preview, including zero-value lines and unusual quantities. Resolve exceptions before importing the batch.",
+          "JAKH’s reviewed BOQ intake preserves workbook, sheet and row provenance. This intake rejects formula cells; provide reviewed values and retain the original calculation workbook separately. The import review should explain where values came from, rather than making an unexplained workbook appear authoritative."
+        ]
+      },
+      {
+        "heading": "Freeze a decision that can survive handover",
+        "paragraphs": [
+          "An approved version should preserve the quantities, rate assumptions and source identities that management accepted. If the tender changes, prepare the appropriate revision and compare it with the earlier basis. Editing the only spreadsheet after submission makes later explanations harder.",
+          "JAKH estimating supports resource assemblies, separate pricing allowances, repeated-building overrides and versioned approval. Its handover uses the frozen approved study. These controls preserve the decision trail; they do not validate productivity assumptions or replace an independent commercial review."
+        ]
+      },
+      {
+        "heading": "A practical estimate review checklist",
+        "paragraphs": [
+          "Ask the estimator and future project manager to explain one high-value item together. Each should follow its quantity to a source and its rate to a stated assumption. Repeat that check for the items carrying the greatest uncertainty, rather than relying on the grand total alone."
+        ],
+        "bullets": [
+          "Confirm quantity, unit, scope revision and building exceptions.",
+          "Check resource output, quotation dates, inclusions and exclusions.",
+          "Reconcile direct costs, indirect allowances, overhead and profit.",
+          "Check that parent groups and child allocations are not counted twice.",
+          "Record the approved version and unresolved assumptions for handover."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "boq-resource-based-estimating",
+    "title": "كيف تبني تقديراً لجدول الكميات يستطيع فريق المشروع شرحه",
+    "metaDescription": "دليل عملي لبناء تقدير مقاولات مترابط من الكميات وتكاليف الموارد والمصاريف غير المباشرة والإصدارات المعتمدة، مع مثال توضيحي.",
+    "lead": "لا تكفي معرفة إجمالي العطاء إذا لم يستطع الفريق تفسير كيفية احتسابه. فالمشتريات تحتاج إلى كميات واضحة، والموقع يحتاج إلى افتراضات قابلة للتنفيذ، والإدارة التجارية تحتاج إلى أساس تكلفة يمكن الرجوع إليه. يربط التقدير المبني على الموارد هذه الأسئلة قبل أن يتحول العرض إلى التزام بالتنفيذ.",
+    "readingMinutes": 4,
+    "language": "ar",
+    "relatedWorkflow": "tendering-estimating",
+    "sourceLinks": [
+      {
+        "title": "القواعد الجديدة للقياس من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+        "supports": "يميز التقدير وتخطيط التكلفة عن القياس التفصيلي، من دون ادعاء اعتماد JAKH."
+      },
+      {
+        "title": "معيار توقع التكلفة من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition",
+        "supports": "وضوح النطاق وموثوقية المدخلات لتوقع التكلفة."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "حدد أساس القياس قبل التسعير",
+        "paragraphs": [
+          "ابدأ بمراجعة ما يقيسه كل بند في جدول الكميات. سجل رمز البند ووصفه ووحدته الأساسية وكميته وإصدار المخطط أو المواصفة الذي استند إليه. لا تقارن بند خرسانة بالمتر المكعب بعرض مورد محسوب لكل شاحنة من دون تحويل واضح ومراجع. وضع الاستثناءات بجوار البند يجعلها جزءاً من قرار التسعير بدلاً من بقائها في رسالة لا يقرأها فريق التنفيذ.",
+          "تميز [القواعد الجديدة للقياس من RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm) بين تخطيط التكلفة والقياس التفصيلي. والكمية المقاسة وافتراض تكلفة المورد يجيبان عن سؤالين مختلفين. اختر أساس القياس المناسب للمشروع وطبقه باستمرار؛ فوجود برنامج لا يثبت بمفرده الالتزام بمعيار قياس معين."
+        ]
+      },
+      {
+        "heading": "كوّن سعر البند من موارده",
+        "paragraphs": [
+          "لنفترض حزمة خرسانة خيالية كميتها 500 متر مكعب. افترض لكل متر مكعب 250 وحدة نقدية للمواد، و80 للعمالة، و40 للمعدات، و30 للأعمال التخصصية. تصبح التكلفة المباشرة للوحدة 400، وإجمالي التكلفة المباشرة 200,000. هذه أرقام تدريبية مختلقة، ولا تمثل أسعار السوق في الإمارات أو السعودية أو نتيجة حققها عميل.",
+          "تتركز المراجعة المفيدة خلف هذه الأرقام: ما المواصفة التي سُعرت؟ وما الإنتاجية التي تبرر تكلفة الطاقم؟ وهل يشمل بدل المعدات التعبئة والنقل أم وقت التشغيل فقط؟ وهل تدخل الأعمال التخصصية بالفعل ضمن عرض المورد؟ عيّن مسؤولاً عن كل افتراض مهم، وسجل تاريخ مصدره حتى يستطيع المراجع مناقشته قبل الاعتماد.",
+          "يربط [معيار توقع التكلفة من RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition) جودة التوقع بوضوح النطاق والمهارات والمدخلات. لذلك احتفظ بأساس الافتراض ومسؤول مراجعته."
+        ]
+      },
+      {
+        "heading": "افصل تكلفة التنفيذ عن قرار البيع",
+        "paragraphs": [
+          "إذا خصصنا للحزمة مصاريف غير مباشرة خيالية قدرها 20,000، يصبح أساس التكلفة 220,000، أي 440 للمتر المكعب. ولشرح الفرق الحسابي فقط، تؤدي إضافة 15% على التكلفة إلى سعر بيع 506 وإجمالي بيع 253,000. هامش الربح على قيمة المبيعات هنا يقارب 13%، وليس 15%. يجب توضيح أساس كل نسبة.",
+          "أظهر مصاريف الموقع غير المباشرة والمصاريف العامة للشركة والربح كقرارات منفصلة. راجع مثلاً ما إذا كانت تكلفة الإشراف مدرجة في سعر العمالة ثم أضيفت مرة أخرى إلى المصاريف غير المباشرة. لا يكفي ارتفاع السعر النهائي لإثبات صحة التقدير؛ فقد يخفي تكرار التكلفة كما قد يخفي السعر المنخفض بنداً ناقصاً."
+        ]
+      },
+      {
+        "heading": "راجع المباني المتكررة والاستثناءات",
+        "paragraphs": [
+          "يساعد نموذج الفيلا المتكررة على بدء التقدير، لكنه لا يثبت تطابق جميع الفلل. إذا احتاج أحد المباني إلى 550 متراً مكعباً بدلاً من 500، فسجل اختلافه على هوية بند الكميات الأصلية. إنشاء نسخة كاملة مستقلة من الدراسة لكل استثناء يزيد احتمال تضارب النسخ أو اعتماد إحداها مع إغفال الأخرى.",
+          "طبّق الفكرة نفسها على المجموعات والبنود التابعة. حدد ما إذا كان عنوان المجموعة مجرد تنظيم للعرض، أم بنداً رئيسياً مسعراً توزع قيمته على بنود فرعية. جمع قيمة الأصل وكل القيم الموزعة منه يعيد احتساب النطاق نفسه. افحص هذه العلاقات قبل مقارنة إجماليات العطاءات أو مناقشة الخصومات."
+        ]
+      },
+      {
+        "heading": "اجعل استيراد الملف نقطة مراجعة",
+        "paragraphs": [
+          "راجع الورقة المختارة وصف العناوين والوحدات ومراجع المنتجات ورموز التكلفة والإجماليات المتوقعة. طابق عينة من صفوف المصدر مع المعاينة، بما فيها البنود ذات القيمة الصفرية والكميات غير المعتادة. لا تجعل ظهور البيانات في شاشة الاستيراد بديلاً عن فحص معناها ومصدرها.",
+          "يحتفظ استيراد جدول الكميات المراجع في JAKH بمرجع الملف والورقة والصف، ويتطلب مراجعة الربط قبل الإضافة إلى الدراسة. يرفض هذا المسار خلايا المعادلات؛ لذا قدم قيماً مراجعَة واحتفظ بملف الحساب الأصلي بصورة مستقلة. يجب أن يستطيع المقدر شرح كيفية الوصول إلى القيمة، لا الاكتفاء بالقول إنها جاءت من ملف."
+        ]
+      },
+      {
+        "heading": "جمّد أساس القرار قبل التسليم",
+        "paragraphs": [
+          "يجب أن يحفظ الإصدار المعتمد الكميات وافتراضات الأسعار وهويات المصدر التي قبلتها الإدارة. وعند تعديل العرض، استخدم الإصدار المناسب وقارنه بالأساس السابق. تغيير الملف الوحيد بعد التقديم يجعل تفسير الفروق اللاحقة أصعب، حتى لو بقي إجمالي العرض قريباً من قيمته الأولى.",
+          "يدعم تقدير JAKH تجميع الموارد وبدلات التسعير المنفصلة واستثناءات المباني والإصدارات المعتمدة. ويستند التسليم إلى الدراسة المجمدة. تحفظ هذه الضوابط أثر القرار، لكنها لا تثبت دقة الإنتاجية المفترضة ولا تحل محل المراجعة التجارية المستقلة."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة عملية قبل الاعتماد",
+        "paragraphs": [
+          "اطلب من المقدر ومدير المشروع المستقبلي شرح بند مرتفع القيمة معاً. يجب أن يتمكن كل منهما من الرجوع بالكمية إلى مصدر، وبالسعر إلى افتراض واضح. كرر الاختبار للبنود الأعلى غموضاً، ولا تعتمد على الاطمئنان إلى الإجمالي العام وحده.",
+          "راجع أيضاً دقة التقريب بين سعر الوحدة وإجمالي البند. قد يتغير الناتج عند ضرب كمية كبيرة في سعر مقرب؛ لذلك اختبر أثر الدقة المستخدمة قبل اعتماد الإجمالي أو تفسير فرق صغير بين الدراسة والعرض التجاري."
+        ],
+        "bullets": [
+          "أكد الكمية والوحدة وإصدار النطاق واستثناءات المباني.",
+          "راجع الإنتاجية وتواريخ العروض والمشمول والمستثنى.",
+          "طابق التكاليف المباشرة وغير المباشرة والمصاريف العامة والربح.",
+          "تحقق من عدم تكرار المجموعات والتوزيعات الفرعية.",
+          "سجل الإصدار المعتمد والافتراضات المفتوحة لتسليم المشروع."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tender-to-project-handover",
+    "title": "Tender to project handover: keep the award connected to delivery",
+    "metaDescription": "A practical contractor handover checklist linking the approved estimate, commercial BOQ, project WBS, responsibilities and open assumptions.",
+    "lead": "Winning a tender changes the questions the team must answer. The estimator explains how the offer was priced; the project manager must turn that decision into controlled work. A useful handover preserves the approved numbers and the reasoning behind them, with responsibility for every unresolved point.",
+    "readingMinutes": 4,
+    "language": "en",
+    "relatedWorkflow": "projects-contracts",
+    "sourceLinks": [
+      {
+        "title": "CIOB Construction Client Guide, third edition",
+        "url": "https://www.ciob.org/media/3135/download",
+        "supports": "Project responsibilities, information management and lifecycle coordination."
+      },
+      {
+        "title": "RICS Cost Prediction professional standard",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition",
+        "supports": "Scope definition and reliable inputs underpin cost prediction."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Treat handover as a decision point",
+        "paragraphs": [
+          "A folder of tender files is not, by itself, a handover. Bring estimating, delivery, procurement, commercial and finance together around the same award basis. Confirm what was accepted, what changed during negotiation and which assumptions remain open. Give every unresolved item an owner and a review date.",
+          "The [CIOB Construction Client Guide](https://www.ciob.org/media/3135/download) emphasises clear responsibilities and managed information across the project lifecycle. For a contractor, the practical application is to make the transition explicit: identify who receives the baseline and who is authorised to resolve each outstanding decision."
+        ]
+      },
+      {
+        "heading": "Name the exact approved study",
+        "paragraphs": [
+          "Use one identifiable approved estimate version. Preserve its BOQ quantities, units, resource assumptions and pricing allowances. Review the award and negotiated qualifications against that version. A commercial difference needs an explanation; it should not disappear into a replacement file with the same name.",
+          "Imagine a fictional package submitted at 2.4 million currency units and awarded after a scope adjustment at 2.35 million. Identify the affected items and the authorised adjustment. A blanket reduction across every budget line might make the total agree while creating unrealistic delivery allowances. These are illustrative figures, not a project result or market benchmark."
+        ]
+      },
+      {
+        "heading": "Separate revenue from the execution budget",
+        "paragraphs": [
+          "The customer’s contract value is not the project’s spending allowance. A selling rate includes commercial decisions that differ from the resources needed to deliver the work. Preserve the awarded revenue quantities and rates, and separately release the cost budget the delivery team will manage.",
+          "A fictional work section might carry 600,000 in contract revenue and 480,000 in approved cost budget. Those values need different controls. Treating 600,000 as purchasing capacity would consume the intended contribution before the first requisition. The project manager should understand both figures and know which approved process can change each."
+        ]
+      },
+      {
+        "heading": "Map the work once",
+        "paragraphs": [
+          "Agree the relationship between the commercial BOQ, project WBS and cost codes used for execution. Add building or floor locations where the project needs that detail. The mapping should help teams ask the same question about a package even when their documents serve different purposes.",
+          "A requisition, accepted subcontract service entry and cost report should identify the relevant project and work section. Consistent identities matter more than identical document layouts. Resolve ambiguous or overly broad WBS buckets before purchasing starts, while their effect is still easy to explain."
+        ]
+      },
+      {
+        "heading": "Hand over assumptions as well as totals",
+        "paragraphs": [
+          "Procurement needs quotation validity, lead-time assumptions and supply exclusions. The site team needs planned methods, access assumptions and the basis of productivity allowances. Finance needs the approved treatment of advances, retention and billing controls. A demonstration configuration is not an agreed company accounting policy.",
+          "Use a short exception register instead of expecting everyone to discover risks in hundreds of attachments. Record what is unresolved, why it matters, who will decide and the evidence needed. Discuss the first procurement package before releasing it. An uncertainty is manageable when it is visible; a silently assumed answer is much harder to control.",
+          "The [RICS Cost Prediction standard](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition) connects prediction quality with scope, skills and inputs. Keep the basis and reviewer of each important assumption visible."
+        ]
+      },
+      {
+        "heading": "Follow the connected records in JAKH",
+        "paragraphs": [
+          "JAKH’s estimate-to-commercial handover creates a linked project, draft WBS cost basis, draft quotation and commercial contract from the approved study. The commercial BOQ retains approved source identities and award costs. Repeating the controlled handover returns the existing linked result instead of creating a second project.",
+          "WBS budget release, quotation confirmation, finance configuration and contract activation remain separate controlled actions. Use the source and downstream record links to review evidence after handover. Opening a smart button should make evidence easier to find; it should not approve an order, post an invoice or change a workflow state."
+        ]
+      },
+      {
+        "heading": "Run a handover acceptance meeting",
+        "paragraphs": [
+          "Ask a project manager who did not prepare the estimate to explain one package back to the estimator. Can they find its quantity, cost budget, pricing assumption and procurement route? Use the gaps in that conversation to improve the record before the package is released."
+        ],
+        "bullets": [
+          "Identify the accepted estimate version and award adjustments.",
+          "Separate contract revenue from the execution cost budget.",
+          "Confirm project, WBS, cost code and location mappings.",
+          "Assign owners for procurement, site and finance assumptions.",
+          "Record unresolved issues, evidence, review dates and acceptance."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tender-to-project-handover",
+    "title": "تسليم العطاء إلى المشروع: حافظ على ارتباط الترسية بالتنفيذ",
+    "metaDescription": "قائمة عملية لتسليم مشروع مقاولات تربط الدراسة المعتمدة وجدول العقد وهيكل الأعمال والمسؤوليات والافتراضات المفتوحة.",
+    "lead": "بعد الفوز بالعطاء تتغير الأسئلة التي يحتاج الفريق إلى الإجابة عنها. يشرح المقدر كيف سُعر العرض، بينما يحول مدير المشروع هذا القرار إلى عمل خاضع للرقابة. يحفظ التسليم المفيد الأرقام المعتمدة وأسبابها، ويحدد المسؤول عن كل نقطة لم تُحسم بعد.",
+    "readingMinutes": 4,
+    "language": "ar",
+    "relatedWorkflow": "projects-contracts",
+    "sourceLinks": [
+      {
+        "title": "دليل عميل البناء من CIOB، الإصدار الثالث",
+        "url": "https://www.ciob.org/media/3135/download",
+        "supports": "مسؤوليات المشروع وإدارة المعلومات والتنسيق عبر دورة المشروع."
+      },
+      {
+        "title": "معيار توقع التكلفة من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition",
+        "supports": "وضوح النطاق وموثوقية المدخلات لتوقع التكلفة."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "عامل التسليم كنقطة قرار",
+        "paragraphs": [
+          "مجلد ملفات العطاء ليس تسليماً كاملاً بمفرده. اجمع التقدير والتنفيذ والمشتريات والشؤون التجارية والمالية حول أساس الترسية نفسه. وضح ما قُبل وما تغير أثناء التفاوض والافتراضات التي بقيت مفتوحة. يحتاج كل موضوع غير محسوم إلى مسؤول وموعد مراجعة، حتى لا ينتقل إلى الموقع كأنه حقيقة متفق عليها.",
+          "يؤكد [دليل عميل البناء من CIOB](https://www.ciob.org/media/3135/download) أهمية وضوح المسؤوليات وإدارة المعلومات عبر دورة المشروع. والتطبيق العملي لدى المقاول هو تحديد من يستلم الأساس المعتمد، ومن يملك صلاحية حسم القرارات المتبقية، وما الدليل الذي سيعتمد عليه."
+        ]
+      },
+      {
+        "heading": "سمّ الدراسة المعتمدة بدقة",
+        "paragraphs": [
+          "استخدم إصداراً معتمداً يمكن التعرف إليه بوضوح. احتفظ بكمياته ووحداته وافتراضات موارده وبدلات تسعيره. راجع الترسية والتحفظات الناتجة عن التفاوض مقابل هذا الإصدار. لا ينبغي أن يختفي فرق تجاري داخل ملف بديل يحمل الاسم نفسه من دون بيان مصدره أو اعتماد أثره.",
+          "في مثال خيالي، قدم مقاول عرضاً بقيمة 2.4 مليون وحدة نقدية، ثم رست الحزمة بعد تعديل النطاق بقيمة 2.35 مليون. يجب تحديد البنود المتأثرة والتعديل المصرح به. قد يخفض تنزيل نسبة موحدة من كل بنود الميزانية الإجمالي إلى الرقم المطلوب، لكنه يخلق بدلات تنفيذ غير واقعية. الأرقام توضيحية وليست معياراً للسوق."
+        ]
+      },
+      {
+        "heading": "افصل الإيراد عن ميزانية التنفيذ",
+        "paragraphs": [
+          "قيمة عقد العميل ليست سماحاً للمشروع بإنفاق المبلغ نفسه. يتضمن سعر البيع قرارات تجارية تختلف عن الموارد المطلوبة للتنفيذ. احفظ كميات وأسعار الإيراد عند الترسية، وأصدر بصورة مستقلة ميزانية التكلفة التي سيعمل بها فريق المشروع.",
+          "قد يحقق قسم عمل خيالي إيراد عقد قدره 600,000، بينما تبلغ ميزانية تكلفته المعتمدة 480,000. يحتاج الرقمان إلى ضوابط مختلفة. اعتبار الإيراد قدرة شراء متاحة يستهلك المساهمة المخططة قبل مراجعة أول طلب شراء. يجب أن يعرف مدير المشروع الرقمين، والمسار المعتمد لتغيير كل منهما عند الحاجة."
+        ]
+      },
+      {
+        "heading": "اربط تقسيم العمل مرة واحدة",
+        "paragraphs": [
+          "اتفق على العلاقة بين جدول كميات العقد وهيكل تجزئة الأعمال ورموز التكلفة المستخدمة أثناء التنفيذ. أضف مواقع المباني أو الأدوار عندما يحتاج المشروع إلى هذه التفاصيل. يجب أن يساعد الربط الأقسام على مناقشة الحزمة نفسها رغم اختلاف أغراض مستنداتها وأشكالها.",
+          "ينبغي أن يشير طلب الشراء ومحضر استلام عمل المقاول الباطن وتقرير التكلفة إلى المشروع وقسم العمل الصحيحين. ثبات الهوية أهم من إجبار الجميع على نموذج مستند واحد. عالج الأقسام العامة أكثر من اللازم أو التصنيفات الغامضة قبل بدء الشراء، حين يسهل توضيح أثرها وتصحيحها."
+        ]
+      },
+      {
+        "heading": "سلّم الافتراضات مع الإجماليات",
+        "paragraphs": [
+          "تحتاج المشتريات إلى صلاحية عروض الأسعار وافتراضات مدد التوريد واستثناءات المورد. ويحتاج الموقع إلى طرق التنفيذ المتصورة وقيود الوصول وأساس الإنتاجية. وتحتاج المالية إلى المعالجة المعتمدة للدفعات المقدمة والمحتجزات وضوابط الفوترة. إعداد المثال التجريبي لا يمثل سياسة محاسبية معتمدة للشركة.",
+          "استخدم سجل استثناءات مختصراً بدلاً من توقع اكتشاف الجميع للمخاطر داخل مئات المرفقات. سجل الموضوع وسبب أهميته وصاحب القرار والأدلة المطلوبة. ناقش أول حزمة شراء قبل إطلاقها. يمكن إدارة عدم اليقين عندما يكون ظاهراً، أما الجواب الذي افترضه شخص بصمت فقد يسبب خلافاً بعد بدء التنفيذ.",
+          "يربط [معيار توقع التكلفة من RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition) جودة التوقع بوضوح النطاق والمهارات والمدخلات. لذلك احتفظ بأساس الافتراض ومسؤول مراجعته."
+        ]
+      },
+      {
+        "heading": "اتبع المستندات المترابطة في JAKH",
+        "paragraphs": [
+          "ينشئ مسار التسليم في JAKH مشروعاً مرتبطاً وأساس تكلفة لهيكل العمل بحالة مسودة وعرض سعر مسودة وعقداً تجارياً من الدراسة المعتمدة. يحتفظ جدول العقد بهويات المصدر وتكاليف الترسية. وتعيد المحاولة المنضبطة النتيجة المرتبطة الموجودة بدلاً من إنشاء مشروع ثانٍ.",
+          "يبقى إطلاق ميزانية هيكل العمل وتأكيد عرض السعر وإعداد المالية وتفعيل العقد إجراءات مستقلة خاضعة للضوابط. استخدم روابط المصدر والمستندات اللاحقة لمراجعة الأدلة بعد التسليم. وظيفة الزر الذكي هي الوصول إلى المستند المرتبط؛ ولا ينبغي أن يعتمد أمراً أو يرحل فاتورة أو يغير حالة إجراء لمجرد فتحه."
+        ]
+      },
+      {
+        "heading": "اختبر اكتمال التسليم في اجتماع قصير",
+        "paragraphs": [
+          "اطلب من مدير مشروع لم يعد الدراسة أن يشرح حزمة واحدة للمقدر: أين كميتها وميزانيتها وافتراض سعرها ومسار شرائها؟ استخدم الفجوات التي تظهر في النقاش لتحسين سجل التسليم قبل إصدار الحزمة، وليس بعد بدء التزامات الموردين.",
+          "أثناء الإعداد، اختبر حزمة تجريبية صغيرة من المصدر إلى طلب الشراء قبل تعميم الأسلوب على المشروع كله. اطلب من ممثل كل قسم فتح مستنده المرتبط وشرح ما يستلمه وما يرسله للمرحلة التالية. إذا احتاج الفريق إلى إعادة إدخال هوية العمل يدوياً، فراجع الربط وملكية البيانات قبل اعتماد طريقة التشغيل.",
+          "احفظ مع سجل التسليم فهرساً مختصراً للمستندات المرجعية وإصداراتها. إذا احتاج الموقع إلى مخطط أحدث، فحدد أثره على النطاق والكميات وافتراضات التكلفة قبل اعتباره بديلاً تلقائياً عن المخطط الذي بُني عليه قرار الترسية."
+        ],
+        "bullets": [
+          "حدد إصدار الدراسة المقبول وتسويات الترسية.",
+          "افصل إيراد العقد عن ميزانية تكلفة التنفيذ.",
+          "أكد روابط المشروع وهيكل الأعمال ورمز التكلفة والموقع.",
+          "عيّن مسؤولي افتراضات الشراء والموقع والمالية.",
+          "سجل المواضيع المفتوحة وأدلتها ومواعيد مراجعتها وقبولها."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "construction-budget-commitment-actual-forecast",
+    "title": "Budget, commitment, actual and forecast: four numbers a contractor must separate",
+    "metaDescription": "Understand construction budget, committed cost, posted actuals and forecast final cost, with a worked example that avoids double counting.",
+    "lead": "A project can be within its purchasing budget and still be heading for a loss. It can also show low posted costs while substantial work has already been received. A useful cost review separates the approved allowance, commitments, actual costs and the latest forecast, then explains how the numbers connect.",
+    "readingMinutes": 4,
+    "language": "en",
+    "relatedWorkflow": "cost-control-finance-reporting",
+    "sourceLinks": [
+      {
+        "title": "RICS Cost Reporting",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting",
+        "supports": "Cost reporting considers the budget and factors affecting expected outturn cost."
+      },
+      {
+        "title": "RICS Cost Prediction professional standard",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition",
+        "supports": "Scope definition and reliable inputs underpin cost prediction."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Give each number a specific job",
+        "paragraphs": [
+          "The budget is the approved cost allowance for the defined work. A commitment records an authorised obligation, such as a released purchasing package. Actual cost is the cost recognised through the relevant posted accounting source. Forecast final cost is the team’s current approved expectation for completing the work. They describe different stages of the same commercial story.",
+          "[RICS Cost Reporting](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting) discusses budgets and factors affecting the likely outturn cost. The practical lesson is to ask what completion is expected to cost, rather than reporting only what has been spent. Record the reporting date and the basis used for each column."
+        ]
+      },
+      {
+        "heading": "Use one work package and one reporting date",
+        "paragraphs": [
+          "Before comparing totals, align the company, project, WBS, currency and cut-off date. A supplier bill posted after month end should not silently appear in an earlier snapshot. A broad commitment from several buildings should not be compared with the budget for one floor. Identify any scope mismatch before investigating a variance.",
+          "Take a fictional package with an approved budget of 1,000,000 currency units. Its authorised order totals 600,000. Of that same ordered scope, 250,000 has become posted actual cost, leaving 350,000 of the order not yet recognised in that actual figure. These amounts are invented and exclude tax."
+        ]
+      },
+      {
+        "heading": "Avoid adding the same obligation twice",
+        "paragraphs": [
+          "Suppose the team expects a further 300,000 for work not covered by the order. An illustrative completion estimate is 250,000 actual cost, plus 350,000 outstanding ordered scope, plus 300,000 remaining uncommitted work: a total of 900,000. This leaves an expected 100,000 against the approved budget, subject to the assumptions being sound.",
+          "Adding the full 600,000 order to 250,000 actual cost and 300,000 remaining work would produce 1,150,000. That calculation counts the invoiced portion of the order twice. Check how your report defines commitments: original, approved, cancelled, consumed and outstanding values must not be treated as interchangeable."
+        ]
+      },
+      {
+        "heading": "Keep received work visible before billing",
+        "paragraphs": [
+          "A receipt or approved service entry can reveal exposure before a supplier bill is posted. Ask whether materials have arrived, subcontract work has been accepted or site resources have been used but not yet billed. These records help the team investigate timing gaps; they do not automatically become a second actual-cost amount.",
+          "For example, 40,000 of accepted work could sit inside the outstanding 350,000 already allowed above. Adding another 40,000 to the forecast would repeat the same expected cost. The review should identify the related order and accounting status before deciding whether an additional allowance is needed."
+        ]
+      },
+      {
+        "heading": "Make the forecast a reviewed judgement",
+        "paragraphs": [
+          "A forecast needs remaining quantities, expected productivity, unresolved changes and known package risks. Explain the movement from the previous forecast. A changed completion date or a revised method can affect costs without creating a purchase order immediately. Assign an owner to the assumption and a date for checking it.",
+          "Treat the comparison as a management conversation: the budget asks what was authorised; commitments ask what has been obliged; actuals ask what is recognised; the forecast asks what completion is expected to cost. A cash forecast answers a further question about timing of receipts and payments. It should not be substituted for project profitability.",
+          "The [RICS Cost Prediction standard](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition) connects prediction quality with scope, skills and inputs. Keep the basis and reviewer of each important assumption visible."
+        ]
+      },
+      {
+        "heading": "Read the JAKH report according to its basis",
+        "paragraphs": [
+          "JAKH project control keeps budget revisions, commitments, received exposure, actual cost and approved forecasts as distinct source-linked facts. Posted actuals retain their accounting evidence. The report uses the latest approved final-cost forecast; where none exists, it uses the revised budget. That fallback is a reporting basis, not proof that delivery will finish on budget.",
+          "Refresh snapshots after approved business changes and review their as-of date. Drill into contributing sources instead of correcting a report total manually. Keep the project-control view and the accounting ledger reconciled without treating them as the same record or assigning accounting states merely to make a dashboard look complete."
+        ]
+      },
+      {
+        "heading": "A monthly package review checklist",
+        "paragraphs": [
+          "Select the packages with the largest movements or unresolved exposure, then record decisions and responsible people. A concise explanation attached to a reviewed forecast is more useful than a large variance report with no follow-up."
+        ],
+        "bullets": [
+          "Confirm company, WBS, scope, currency and reporting date.",
+          "Identify whether commitment values are gross or outstanding.",
+          "Trace actuals to posted sources and investigate received-but-unbilled work.",
+          "Remove overlaps between actuals, commitments and remaining allowances.",
+          "Approve the revised forecast and explain its movement from the previous review."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "construction-budget-commitment-actual-forecast",
+    "title": "الميزانية والالتزامات والفعلي والتوقع: أربعة أرقام يجب فصلها في المقاولات",
+    "metaDescription": "افهم الفرق بين ميزانية المشروع والالتزامات والتكاليف الفعلية المرحلة والتكلفة النهائية المتوقعة، بمثال يوضح تجنب العد المزدوج.",
+    "lead": "قد يبقى المشروع داخل حدود ميزانية الشراء بينما يتجه إلى خسارة. وقد يظهر تكلفة فعلية منخفضة رغم استلام أعمال كثيرة لم تفوتر بعد. تفصل المراجعة المفيدة بين السماح المعتمد والالتزامات والتكاليف الفعلية وآخر توقع، ثم تشرح العلاقة بين الأرقام بدلاً من جمعها بلا مراجعة.",
+    "readingMinutes": 4,
+    "language": "ar",
+    "relatedWorkflow": "cost-control-finance-reporting",
+    "sourceLinks": [
+      {
+        "title": "دليل تقارير التكلفة من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting",
+        "supports": "تناقش تقارير التكلفة الميزانية والعوامل المؤثرة في التكلفة المتوقعة عند النهاية."
+      },
+      {
+        "title": "معيار توقع التكلفة من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition",
+        "supports": "وضوح النطاق وموثوقية المدخلات لتوقع التكلفة."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "حدد وظيفة كل رقم",
+        "paragraphs": [
+          "الميزانية هي سماح التكلفة المعتمد لنطاق عمل محدد. ويعكس الالتزام تعهداً مصرحاً به، مثل حزمة شراء صدرت عبر المسار المعتمد. أما الفعلي فهو التكلفة المثبتة من خلال المصدر المحاسبي المرحل المناسب. والتكلفة النهائية المتوقعة هي تقدير الفريق المعتمد حالياً لما سيتطلبه إكمال العمل. تمثل هذه الأرقام مراحل مختلفة من القصة التجارية نفسها.",
+          "يناقش [دليل تقارير التكلفة من RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting) الميزانية والعوامل المؤثرة في التكلفة المتوقعة عند النهاية. عملياً، اسأل كم يُتوقع أن يتكلف الإكمال، وليس فقط كم أُنفق. سجل تاريخ التقرير وأساس كل عمود حتى يستطيع قارئ آخر فهم المقارنة."
+        ]
+      },
+      {
+        "heading": "وحّد الحزمة وتاريخ التقرير",
+        "paragraphs": [
+          "قبل مقارنة الإجماليات، وحّد الشركة والمشروع وقسم هيكل الأعمال والعملة وتاريخ القطع. لا تُدخل فاتورة رُحلت بعد نهاية الشهر في لقطة سابقة من دون بيان. ولا تقارن التزاماً يغطي عدة مبانٍ بميزانية دور واحد. يجب معالجة اختلاف النطاق قبل تفسيره كتجاوز أو وفر.",
+          "لنفترض حزمة خيالية ميزانيتها المعتمدة 1,000,000 وحدة نقدية، وأمرها المصرح به 600,000. أصبح من النطاق المطلوب نفسه مبلغ 250,000 تكلفة فعلية مرحلة، وبقي 350,000 من الأمر لم يدخل في هذا الفعلي. جميع الأرقام افتراضية وتستبعد الضريبة، ولا تمثل بيانات مشروع حقيقي أو نسباً مطلوبة للمقاولين."
+        ]
+      },
+      {
+        "heading": "تجنب احتساب الالتزام نفسه مرتين",
+        "paragraphs": [
+          "إذا توقع الفريق 300,000 إضافية لأعمال لم يشملها الأمر، يمكن شرح توقع الإكمال في المثال هكذا: 250,000 فعلي، و350,000 متبقية من النطاق المطلوب، و300,000 عمل متبقٍ غير ملتزم به. يصبح الإجمالي المتوقع 900,000، مع فرق متوقع قدره 100,000 عن الميزانية، بشرط صحة الافتراضات المستخدمة.",
+          "أما جمع كامل الأمر، أي 600,000، مع الفعلي 250,000 والأعمال المتبقية 300,000 فينتج 1,150,000. هنا أُعيد احتساب الجزء الذي دخل بالفعل في التكلفة الفعلية. اسأل دائماً ما إذا كان التقرير يعرض الالتزام الأصلي أو المعتمد أو المتبقي. لا تتعامل مع القيم الملغاة والمستهلكة والقائمة كأنها معنى واحد."
+        ]
+      },
+      {
+        "heading": "أظهر الأعمال المستلمة قبل الفوترة",
+        "paragraphs": [
+          "قد يكشف إذن الاستلام أو محضر العمل المعتمد عن تعرض للتكلفة قبل ترحيل فاتورة المورد. اسأل عما وصل من مواد أو قُبل من أعمال مقاول باطن أو استُخدم من موارد ولم يفوتر بعد. تساعد هذه المستندات على تفسير فجوة التوقيت، لكنها لا تتحول تلقائياً إلى مبلغ فعلي ثانٍ يضاف إلى التقرير.",
+          "قد تتضمن قيمة 350,000 المتبقية في المثال عملاً مقبولاً بمبلغ 40,000. إضافة هذا المبلغ مرة أخرى إلى التوقع تكرر التكلفة المتوقعة نفسها. اربطه بالأمر وبحالته المحاسبية أولاً، ثم قرر ما إذا كان هناك تعرض إضافي لم يشمله التقدير السابق."
+        ]
+      },
+      {
+        "heading": "اجعل التوقع حكماً خاضعاً للمراجعة",
+        "paragraphs": [
+          "يتطلب التوقع كميات متبقية وإنتاجية متوقعة وتغييرات غير محسومة ومخاطر معروفة للحزمة. اشرح انتقاله من آخر توقع معتمد. فقد يؤثر تأخر الإكمال أو تغيير طريقة التنفيذ في التكلفة قبل صدور أمر شراء جديد. عيّن مسؤولاً عن الافتراض وموعداً لفحصه، بدلاً من ترك نسبة احتياطية مجهولة المصدر.",
+          "تسأل الميزانية عما سُمح به، ويسأل الالتزام عما جرى التعهد به، ويسأل الفعلي عما أُثبت، ويسأل التوقع عن تكلفة الوصول إلى النهاية. ويجيب توقع النقد عن سؤال آخر يتعلق بتوقيت المقبوضات والمدفوعات. انخفاض رصيد نقدي أو ارتفاعه لا يفسر وحده ربحية المشروع أو قيمة العمل المتبقي.",
+          "يربط [معيار توقع التكلفة من RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/rics-cost-prediction-professional-statement-global-1st-edition) جودة التوقع بوضوح النطاق والمهارات والمدخلات. لذلك احتفظ بأساس الافتراض ومسؤول مراجعته."
+        ]
+      },
+      {
+        "heading": "اقرأ تقرير JAKH وفق أساسه",
+        "paragraphs": [
+          "يفصل ضبط المشروع في JAKH بين تعديلات الميزانية والالتزامات والتعرض المستلم والفعلي والتوقعات المعتمدة، مع الاحتفاظ بروابط مصادرها. يستند الفعلي إلى الأدلة المحاسبية المرحلة. ويستخدم التقرير آخر توقع تكلفة نهائية معتمد؛ وعند غيابه يستخدم الميزانية المعدلة. هذا البديل أساس عرض، وليس دليلاً على أن التنفيذ سينتهي ضمن الميزانية.",
+          "حدّث اللقطات بعد القرارات المعتمدة، وراجع تاريخها قبل المقارنة. انتقل إلى المستندات المساهمة بدلاً من تصحيح إجمالي التقرير يدوياً. حافظ على المطابقة بين منظور ضبط المشروع والدفتر المحاسبي، من دون معاملتهما كسجل واحد أو تغيير حالات المحاسبة لجعل لوحة المعلومات تبدو مكتملة."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة شهرية للحزمة",
+        "paragraphs": [
+          "ابدأ بالحزم ذات التحركات الكبيرة أو التعرضات غير المحسومة. ثم سجل القرار والمسؤول والمتابعة المطلوبة. تفسير مختصر لتوقع تمت مراجعته أنفع من تقرير فروق كبير لا يتبعه إجراء واضح أو موعد للتحقق من الافتراضات.",
+          "عند مناقشة فرق شهري، افصل تغير التوقيت عن تغير التكلفة المتوقعة. فاتورة وصلت متأخرة قد تفسر حركة الفعلي، بينما انخفاض إنتاجية متوقع قد يغير تكلفة الإكمال. يحتاج السببان إلى تفسيرين وإجراءين مختلفين، حتى لو ظهرا في الفترة نفسها."
+        ],
+        "bullets": [
+          "أكد الشركة وقسم العمل والنطاق والعملة وتاريخ القطع.",
+          "حدد ما إذا كانت الالتزامات إجمالية أم متبقية.",
+          "تتبع الفعلي إلى المصادر المرحلة وافحص المستلم غير المفوتر.",
+          "أزل التداخل بين الفعلي والالتزامات وبدلات الأعمال المتبقية.",
+          "اعتمد التوقع المعدل واشرح تغيره عن المراجعة السابقة."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "subcontract-certificates-retention",
+    "title": "Subcontract certificates and retention: follow accepted work through to payment",
+    "metaDescription": "Connect subcontract orders, accepted service entries, payment certificates, retention, advance recovery and supplier bills without losing the source trail.",
+    "lead": "A subcontract payment should be explainable from the work accepted on site. The order defines the commercial basis, the service entry records accepted work, the certificate applies agreed financial controls, and the supplier bill enters accounting. Keeping those steps connected makes deductions and outstanding balances easier to review.",
+    "readingMinutes": 4,
+    "language": "en",
+    "relatedWorkflow": "commercial-certificates-variations",
+    "sourceLinks": [
+      {
+        "title": "RICS Interim Valuations and Payment",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment",
+        "supports": "Distinguishes valuation, payment mechanisms and retention as topics requiring a defined process."
+      },
+      {
+        "title": "Official invoice posting and reconciliation documentation",
+        "url": "https://www.odoo.com/documentation/20.0/applications/finance/accounting/customer_invoices.html",
+        "supports": "Draft creation, posting, payment and reconciliation are separate stages in the accounting foundation."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Separate acceptance, certification and accounting",
+        "paragraphs": [
+          "An order confirms what has been instructed commercially. A service entry records the quantity of work accepted against that order. A payment certificate applies the approved finance agreement to that accepted quantity. A supplier bill and its posting are further steps. One document should not silently stand in for all four.",
+          "[RICS Interim Valuations and Payment](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment) treats valuation, payment mechanisms and retention as connected but distinct subjects. The workflow below is an operational example. Actual percentages, caps, eligibility and release conditions must come from the applicable subcontract and your authorised commercial and finance decisions."
+        ]
+      },
+      {
+        "heading": "Anchor acceptance to the subcontract order",
+        "paragraphs": [
+          "Use the right project, WBS, purchase order line, unit and supplier. Record evidence that explains the accepted quantity, such as the relevant measurement or inspection reference. Review what was previously accepted and any approved correction before approving more work. This prevents a new service entry from repeating quantities already covered by another record.",
+          "In a fictional example, 200 units of installation are accepted at an approved rate of 500 currency units. The gross accepted value is 100,000. This illustration excludes tax and uses invented quantities and prices. Its purpose is to show the document relationship, not recommend a commercial rate or standard deduction."
+        ]
+      },
+      {
+        "heading": "Explain the route from gross to net",
+        "paragraphs": [
+          "Assume, only for this example, that the approved agreement permits retention of 10,000 and recovery of 20,000 from an advance already paid and available for recovery. The net amount before tax is 70,000: gross value of 100,000 less those two controls. The certificate should show each component separately.",
+          "The 20,000 recovery is not another discount on the accepted work. It reduces an advance balance under the agreed process. The 10,000 retention remains a controlled balance rather than an unexplained short payment. If no qualifying paid advance is available, entering an advance ceiling alone should not justify recovering money from the subcontractor."
+        ]
+      },
+      {
+        "heading": "Keep retention and advance balances separate",
+        "paragraphs": [
+          "Monitor how much has been retained, how much has been released, what advance was paid and what has been recovered. Review caps and pending certificates before approving another deduction. A certificate that looks correct alone can still be wrong when added to the history of the agreement.",
+          "If the fictional 10,000 retention later becomes eligible for release, record a separate reviewed release linked to the agreement. Do not recreate the original installation cost. Also distinguish the subcontract’s retention from retention held by the main-contract customer: they have different counterparties and should not be assumed to move together."
+        ]
+      },
+      {
+        "heading": "Create the bill, then verify settlement",
+        "paragraphs": [
+          "After approval, the bill should retain the accepted work and certificate identities. Finance reviews and posts it through the accounting workflow, then records payment and reconciliation. A draft bill is not a posted cost, and a payment instruction is not evidence that the bill is settled.",
+          "Keep corrections traceable. Where work or billing must be reversed, use the authorised correction and accounting process rather than deleting accepted history or editing a paid certificate. The reviewer should be able to explain both the original transaction and the correcting record from the same agreement.",
+          "The [accounting workflow documentation](https://www.odoo.com/documentation/20.0/applications/finance/accounting/customer_invoices.html) separates draft invoices, posting, payment and reconciliation. Keep that distinction in a subcontract-payment review while applying the company’s specific supplier-bill controls."
+        ]
+      },
+      {
+        "heading": "Follow the implemented JAKH chain",
+        "paragraphs": [
+          "JAKH subcontract finance links an approved finance agreement to the subcontract order. A payment certificate derives from accepted service work, checks available quantities, applies retention limits and available paid-advance recovery, and creates a linked supplier bill. Advance and retention release documents are tracked separately.",
+          "The application’s role and company controls still apply at every step. Technical acceptance does not grant access to financial values. Native bill posting and payment reconciliation remain finance activities; the presence of a navigation button does not transfer approval authority to the person viewing it."
+        ]
+      },
+      {
+        "heading": "A certificate review checklist",
+        "paragraphs": [
+          "Before approving a payment, ask whether another reviewer could reproduce its gross-to-net explanation using the linked records. Resolve a missing source or unexplained deduction before moving the certificate forward."
+        ],
+        "bullets": [
+          "Confirm supplier, order line, project, WBS, unit and accepted quantity.",
+          "Check previous acceptances, corrections and already billed quantities.",
+          "Review approved retention rates, caps and balances.",
+          "Verify that advance recovery has a qualifying paid source.",
+          "Trace certificate to bill, posting, payment and reconciliation.",
+          "Keep later retention release and corrective records linked to the same agreement."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "subcontract-certificates-retention",
+    "title": "مستخلصات المقاول الباطن والمحتجزات: تتبع العمل المقبول حتى السداد",
+    "metaDescription": "اربط أوامر المقاول الباطن ومحاضر قبول الأعمال والمستخلصات والمحتجزات واسترداد المقدم وفواتير المورد ضمن مسار واضح.",
+    "lead": "يجب أن يمكن تفسير دفعة المقاول الباطن انطلاقاً من العمل المقبول في الموقع. يحدد الأمر الأساس التجاري، ويسجل محضر الاستلام العمل المقبول، ويطبق المستخلص الضوابط المالية المتفق عليها، ثم تدخل فاتورة المورد إلى المحاسبة. يحافظ الترابط بين هذه المراحل على وضوح الاستقطاعات والأرصدة المفتوحة.",
+    "readingMinutes": 4,
+    "language": "ar",
+    "relatedWorkflow": "commercial-certificates-variations",
+    "sourceLinks": [
+      {
+        "title": "دليل التقييمات المرحلية والدفع من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment",
+        "supports": "يميز التقييم وآليات الدفع والمحتجزات كموضوعات تحتاج إلى عملية واضحة."
+      },
+      {
+        "title": "وثائق الفوترة والترحيل والتسوية المحاسبية",
+        "url": "https://www.odoo.com/documentation/20.0/applications/finance/accounting/customer_invoices.html",
+        "supports": "الفاتورة المسودة والترحيل والدفع والمطابقة مراحل مختلفة في الأساس المحاسبي."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "افصل القبول والمستخلص والمحاسبة",
+        "paragraphs": [
+          "يثبت الأمر ما جرى إسناده تجارياً. ويسجل محضر استلام الأعمال الكمية المقبولة مقابل ذلك الأمر. ويطبق مستخلص الدفع الاتفاقية المالية المعتمدة على الكمية المقبولة. ثم تأتي فاتورة المورد وترحيلها كخطوتين إضافيتين. لا ينبغي أن يؤدي مستند واحد وظائف هذه المراحل كلها بصمت، أو أن يصبح وجود فاتورة دليلاً بديلاً عن قبول الأعمال.",
+          "يتناول [دليل RICS للتقييمات المرحلية والدفع](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment) التقييم وآليات الدفع والمحتجزات كموضوعات مترابطة ومتميزة. المسار هنا مثال تشغيلي؛ أما النسب والسقوف والأهلية وشروط الصرف فتؤخذ من عقد المقاول الباطن وقرارات الفريق التجاري والمالي المخول."
+        ]
+      },
+      {
+        "heading": "اربط القبول بأمر المقاول الباطن",
+        "paragraphs": [
+          "استخدم المشروع وقسم العمل وبند أمر الشراء والوحدة والمورد الصحيحين. سجل دليلاً يشرح الكمية المقبولة، مثل مرجع القياس أو الفحص المناسب. راجع الكميات المقبولة سابقاً والتصحيحات المعتمدة قبل قبول عمل إضافي. الهدف أن يمثل كل محضر عملاً معروفاً، لا أن يعيد تقديم كمية غطاها مستند آخر.",
+          "في مثال خيالي، قُبلت 200 وحدة تركيب بسعر معتمد قدره 500 وحدة نقدية. تكون القيمة الإجمالية للعمل المقبول 100,000. يستبعد المثال الضريبة، وجميع كمياته وأسعاره مختلقة. الغرض شرح علاقة المستندات، لا اقتراح سعر تجاري أو استقطاع قياسي أو حكم على عقد معين."
+        ]
+      },
+      {
+        "heading": "اشرح الانتقال من الإجمالي إلى الصافي",
+        "paragraphs": [
+          "لنفترض، في هذا المثال فقط، أن الاتفاقية المعتمدة تسمح بحجز 10,000 واسترداد 20,000 من دفعة مقدمة سُددت فعلاً وأصبحت متاحة للاسترداد. يصبح الصافي قبل الضريبة 70,000: إجمالي 100,000 بعد طرح المبلغين. يجب عرض كل مكون منفصلاً حتى لا يظهر الفرق كأنه تخفيض غير مفسر من قيمة العمل.",
+          "استرداد 20,000 ليس خصماً تجارياً جديداً على الأعمال المقبولة؛ إنه تخفيض لرصيد مقدم وفق العملية المعتمدة. والمحتجز 10,000 يبقى رصيداً خاضعاً للمتابعة. وإذا لم يوجد مقدم مدفوع مؤهل للاسترداد، فلا يكفي إدخال سقف للمقدم لتبرير استقطاع من المقاول الباطن."
+        ]
+      },
+      {
+        "heading": "تابع المحتجزات والمقدم كلّاً على حدة",
+        "paragraphs": [
+          "راجع المبلغ المحجوز وما صُرف منه، والمقدم المدفوع وما استُرد منه. افحص السقوف والمستخلصات المعلقة قبل اعتماد استقطاع جديد. فقد يبدو المستخلص صحيحاً منفرداً، بينما يكشف جمعه مع تاريخ الاتفاقية عن تكرار أو تجاوز للرصيد المتاح.",
+          "إذا أصبح المحتجز الخيالي 10,000 مؤهلاً للصرف لاحقاً، فسجل عملية صرف مستقلة خاضعة للمراجعة ومرتبطة بالاتفاقية. لا تعِد إنشاء تكلفة التركيب الأصلية. وافصل أيضاً بين محتجز المقاول الباطن والمحتجز لدى عميل العقد الرئيسي؛ فالطرفان والاتفاقيتان مختلفان، ولا ينبغي افتراض تحرك الرصيدين تلقائياً معاً."
+        ]
+      },
+      {
+        "heading": "أنشئ الفاتورة ثم تحقق من التسوية",
+        "paragraphs": [
+          "بعد الاعتماد، يجب أن تحتفظ الفاتورة بهوية العمل المقبول والمستخلص المصدر. تراجعها المالية وترحلها عبر المحاسبة، ثم تسجل الدفع والمطابقة. الفاتورة المسودة ليست تكلفة مرحلة، وتعليمات الدفع ليست وحدها دليلاً على تسوية الرصيد. راجع حالة المصدر المحاسبي الفعلية عند إعداد تقرير المصروفات أو الذمم.",
+          "حافظ على أثر التصحيح إذا احتاج العمل أو الفوترة إلى عكس. استخدم المسار المخول للتصحيح والقيد المحاسبي بدلاً من حذف التاريخ المقبول أو تعديل مستخلص مدفوع. يجب أن يستطيع المراجع تفسير العملية الأصلية والمستند المصحح من الاتفاقية نفسها، من دون إعادة بناء القصة من رسائل متفرقة.",
+          "تفصل [وثائق الفوترة المحاسبية](https://www.odoo.com/documentation/20.0/applications/finance/accounting/customer_invoices.html) بين المسودة والترحيل والدفع والمطابقة. حافظ على هذا الفصل عند مراجعة سداد المقاول الباطن، مع تطبيق ضوابط فواتير المورد الخاصة بالشركة."
+        ]
+      },
+      {
+        "heading": "اتبع المسار المنفذ في JAKH",
+        "paragraphs": [
+          "يربط مسار مالية المقاولين الباطن في JAKH اتفاقية مالية معتمدة بأمر الإسناد. يشتق مستخلص الدفع من العمل المقبول، ويتحقق من الكميات المتاحة، ويطبق حدود المحتجز واسترداد المقدم المدفوع المتاح، ثم ينشئ فاتورة مورد مرتبطة. وتتابع الدفعات المقدمة وعمليات صرف المحتجزات بمستندات مستقلة.",
+          "تبقى ضوابط الصلاحيات والشركة مطبقة في كل مرحلة. لا يمنح قبول الكمية صلاحية الاطلاع على القيم المالية. ويظل ترحيل الفواتير ومطابقة المدفوعات من أعمال المالية. كما أن زر الانتقال إلى مستند مرتبط لا ينقل سلطة اعتماده إلى الشخص الذي يشاهده."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة قبل اعتماد المستخلص",
+        "paragraphs": [
+          "اسأل إن كان مراجع آخر يستطيع إعادة تفسير الإجمالي والاستقطاعات والصافي من المستندات المرتبطة. عالج أي مصدر مفقود أو استقطاع غامض قبل نقل المستخلص إلى المرحلة التالية، وسجل سبب القرار بحيث يبقى مفهوماً عند المراجعة اللاحقة.",
+          "افحص التقريب عند توزيع الاستقطاعات بين عدة مستخلصات، وراجع الرصيد المتاح قبل آخر دفعة. لا تنسخ خصم الفترة السابقة تلقائياً؛ فقد تغير القبول أو رصيد المقدم أو مقدار المحتجز الباقي إلى السقف. سجل طريقة احتساب الفرق حتى يستطيع المراجع تفسيره من تاريخ الاتفاقية."
+        ],
+        "bullets": [
+          "أكد المورد وبند الأمر والمشروع وقسم العمل والوحدة والكمية المقبولة.",
+          "افحص القبول السابق والتصحيحات والكميات المفوترة من قبل.",
+          "راجع نسب المحتجز وسقوفه وأرصدته المعتمدة.",
+          "تحقق من وجود مصدر مدفوع مؤهل لاسترداد المقدم.",
+          "تتبع المستخلص إلى الفاتورة والترحيل والدفع والمطابقة.",
+          "اربط صرف المحتجزات والتصحيحات اللاحقة بالاتفاقية نفسها."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "construction-material-receipt-issue-return-bills",
+    "title": "Material control from receipt to site issue, return and supplier bill",
+    "metaDescription": "Follow construction materials from approved demand through receipts, site consumption, returns and bills, with quantities and cost examples.",
+    "lead": "A supplier delivery, a site issue and a supplier bill describe different events. Treating them as the same event makes stock difficult to reconcile and job costs difficult to trust. A connected material process preserves the quantity trail and explains when each accounting effect is recognised.",
+    "readingMinutes": 4,
+    "language": "en",
+    "relatedWorkflow": "procurement-site-operations",
+    "sourceLinks": [
+      {
+        "title": "Official inventory movement and valuation documentation",
+        "url": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/inventory_valuation/operations_valuation.html",
+        "supports": "Stock moves track source-to-destination movement; operation type and configuration affect valuation."
+      },
+      {
+        "title": "Official purchasing and bill-control documentation",
+        "url": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/purchase.html",
+        "supports": "The purchasing foundation documents orders and bill-control policies; JAKH-specific additional controls were checked in its implementation."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Start with demand that identifies the work",
+        "paragraphs": [
+          "A site request should name the project, WBS, BOQ item, location, product, unit and required date. Explain why the material is needed and check usable stock before preparing a shortage requisition. A supplier order should meet an approved need, rather than becoming the first place where the need is documented.",
+          "Use a recognisable product and one checked unit of measure. If the site requests bags but the supplier quotes pallets, review the conversion before approval. A similar description is not enough to establish that two products or units are interchangeable. Keep quantity changes on the controlled source instead of correcting only the purchase order."
+        ]
+      },
+      {
+        "heading": "Record what physically arrived",
+        "paragraphs": [
+          "At receipt, compare the delivery with the approved order. Record the product, actual quantity and receiving location, including partial deliveries. Keep the delivery reference and any relevant evidence. An order for 100 units is not evidence that 100 units reached the warehouse.",
+          "The [official inventory valuation documentation](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/inventory_valuation/operations_valuation.html) distinguishes stock movement types and their valuation effects. For project control, the practical point is to preserve both locations and the operation’s purpose. Receipt into company stock and consumption on a project are different movements; the accounting treatment also depends on the configured workflow."
+        ]
+      },
+      {
+        "heading": "Follow a simple quantity example",
+        "paragraphs": [
+          "Consider a fictional order for 100 bags at 50 currency units per bag. Only 80 bags arrive initially. The received quantity is 80, the received value at this illustrative rate is 4,000, and 20 ordered bags remain undelivered. If the site then consumes 60 bags, 20 of those received bags remain in stock.",
+          "If 10 unused bags are returned from the site to the warehouse, net site consumption becomes 50 and warehouse stock becomes 30. The physical balance is 80 received less 50 net consumed, leaving 30. These are invented quantities and values, excluding tax; actual valuation must follow the company’s approved accounting configuration."
+        ]
+      },
+      {
+        "heading": "Do not charge the same material twice",
+        "paragraphs": [
+          "In that example, net job consumption is 2,500 at the assumed unit cost, while the remaining stock is 1,500. Charging the full received 4,000 to the job and another 2,500 for consumption would repeat the same material cost. Equally, paying the supplier does not create a second site-consumption event.",
+          "In the configured JAKH stocked-material workflow, supplier billing capitalises the material and a posted site-consumption journal charges job cost through the controlled issue. Finance must configure and review the valuation accounts and journal. A physical receipt should not be described as a posted project expense merely because goods are now on site."
+        ]
+      },
+      {
+        "heading": "Distinguish a site return from a supplier return",
+        "paragraphs": [
+          "A site return brings unused material back into company-controlled stock. It is not automatically a claim for a supplier credit. A supplier return sends goods back against their original receipt and may require a separate accounting correction. Keep both operations linked to their own source documents.",
+          "JAKH material matching checks the controlled PO identity, product, unit, supplier, company and actual completed receipts. The receipt trail matters when reviewing a bill or a return; replacing a product description or manually changing a received counter should not substitute for the underlying movement."
+        ]
+      },
+      {
+        "heading": "Keep the bill and the stock trail connected",
+        "paragraphs": [
+          "The fictional supplier may bill the 80 received bags at the approved rate, while the other 20 remain an outstanding order quantity. Finance should investigate a bill for all 100 before posting it through this controlled flow. Review credits and previous bills as part of the same matching exercise.",
+          "JAKH site-material control supports shortage requisitions, partial issues, stock evidence and controlled returns. Use those linked records to explain quantities, then review the bill and posted valuation evidence separately. Warehouse, site and finance responsibilities stay distinct even when the documents are connected.",
+          "The [purchasing documentation](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/purchase.html) covers purchase orders and vendor-bill controls as related parts of procurement. Check your actual configuration; an order does not replace receipt evidence or invoice review."
+        ]
+      },
+      {
+        "heading": "A weekly material reconciliation checklist",
+        "paragraphs": [
+          "Choose high-value or fast-moving materials and reconcile their complete chain. Investigate the first mismatch at its source; an inventory adjustment should not become a routine substitute for missing receipts, issues or returns."
+        ],
+        "bullets": [
+          "Match demand, approved order, product and unit.",
+          "Confirm actual receipts and outstanding order quantities.",
+          "Reconcile received stock, net issues, returns and stock on hand.",
+          "Distinguish a return from site from a return to the supplier.",
+          "Match supplier bills and credits with approved quantities and receipts.",
+          "Trace job cost to posted valuation evidence and avoid double charging."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "construction-material-receipt-issue-return-bills",
+    "title": "ضبط المواد من الاستلام إلى الصرف للموقع والإرجاع وفاتورة المورد",
+    "metaDescription": "تتبع مواد المقاولات من الاحتياج المعتمد إلى الاستلام والاستهلاك والإرجاع والفواتير، مع مثال يوضح الكميات وأثر التكلفة.",
+    "lead": "يصف توريد المورد والصرف للموقع وفاتورة المورد أحداثاً مختلفة. معاملتها كحدث واحد تصعّب مطابقة المخزون وفهم تكلفة المشروع. تحافظ دورة المواد المترابطة على أثر الكمية، وتشرح متى يُثبت الأثر المحاسبي لكل عملية، ومن المسؤول عن اعتمادها ومراجعتها.",
+    "readingMinutes": 4,
+    "language": "ar",
+    "relatedWorkflow": "procurement-site-operations",
+    "sourceLinks": [
+      {
+        "title": "وثائق حركات المخزون وتقييمها",
+        "url": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/inventory_valuation/operations_valuation.html",
+        "supports": "تتبع حركات المخزون المصدر والوجهة، ويتأثر التقييم بنوع العملية والإعدادات."
+      },
+      {
+        "title": "وثائق المشتريات وأوامر الشراء وضوابط الفواتير",
+        "url": "https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/purchase.html",
+        "supports": "يوثق أساس المشتريات أوامر الشراء وضوابط الفواتير كجزأين مرتبطين؛ وضوابط JAKH الإضافية مراجعة في المصدر."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "ابدأ باحتياج يحدد العمل المقصود",
+        "paragraphs": [
+          "يجب أن يسمي طلب الموقع المشروع وقسم هيكل الأعمال وبند الكميات والموقع والمنتج والوحدة وتاريخ الحاجة. اشرح سبب الطلب وافحص المخزون القابل للاستخدام قبل إعداد طلب شراء للعجز. ينبغي أن يلبي أمر المورد احتياجاً معتمداً، لا أن يكون أول مكان يظهر فيه هذا الاحتياج أو كميته.",
+          "استخدم منتجاً معروفاً ووحدة قياس مراجعة. إذا طلب الموقع أكياساً بينما عرض المورد سعراً لكل منصة، فراجع التحويل قبل الاعتماد. تشابه الوصف لا يثبت قابلية استبدال منتجين أو وحدتين. احتفظ بتعديلات الكمية في المصدر الخاضع للرقابة، بدلاً من تصحيح أمر الشراء وحده وترك طلب الموقع على قيمته القديمة."
+        ]
+      },
+      {
+        "heading": "سجل ما وصل فعلياً",
+        "paragraphs": [
+          "قارن التسليم بالأمر المعتمد عند الاستلام. سجل المنتج والكمية الفعلية وموقع الاستلام، بما فيها التوريدات الجزئية. احفظ مرجع إذن التسليم وأي دليل مناسب. صدور أمر بمئة وحدة لا يثبت وصول مئة وحدة إلى المخزن، كما لا يثبت ظهور شاحنة في الموقع قبول محتوياتها كلها.",
+          "تميز [وثائق حركات المخزون وتقييمها](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/inventory/inventory_valuation/operations_valuation.html) بين أنواع الحركة وآثار التقييم. عملياً، احفظ موقع المصدر والوجهة وغرض العملية. فالاستلام في مخزون الشركة والاستهلاك في المشروع حركتان مختلفتان، كما تتوقف المعالجة المحاسبية على المسار والإعدادات المعتمدة."
+        ]
+      },
+      {
+        "heading": "اتبع مثالاً بسيطاً للكميات",
+        "paragraphs": [
+          "لنفترض أمراً خيالياً بمئة كيس بسعر 50 وحدة نقدية للكيس. وصل أولاً 80 كيساً فقط. تصبح الكمية المستلمة 80، وقيمتها عند السعر التوضيحي 4,000، وتبقى 20 كيساً مطلوبة لم تصل. إذا استهلك الموقع 60 كيساً بعد ذلك، يبقى 20 كيساً من الكمية المستلمة في المخزون.",
+          "إذا أعاد الموقع عشرة أكياس غير مستخدمة إلى المخزن، يصبح صافي الاستهلاك 50 كيساً ورصيد المخزن 30. المعادلة المادية هي 80 مستلمة ناقص 50 مستهلكة بالصافي، فتتبقى 30. الكميات والأسعار خيالية وتستبعد الضريبة؛ أما القيمة المحاسبية الفعلية فتتبع إعدادات الشركة المعتمدة وأدلتها المرحلة."
+        ]
+      },
+      {
+        "heading": "لا تحمل المادة نفسها على المشروع مرتين",
+        "paragraphs": [
+          "في المثال، تبلغ تكلفة صافي الاستهلاك 2,500 عند سعر الوحدة المفترض، وتبقى قيمة مخزون قدرها 1,500. تحميل كامل المستلم 4,000 على المشروع ثم إضافة 2,500 للاستهلاك يعيد تحميل المادة نفسها. وسداد المورد لا ينشئ بدوره حركة استهلاك ثانية، بل يعالج تسوية التزام مالي.",
+          "في مسار مواد المخزون المهيأ في JAKH، تثبت فوترة المورد قيمة المواد في المخزون، ويحمل قيد استهلاك موقع مرحل التكلفة على العمل عبر الصرف المنضبط. يجب أن تعد المالية حسابات التقييم واليومية وتراجعها. لا تصف إذن الاستلام المادي كتلفة مشروع مرحلة لمجرد وجود البضاعة في الموقع أو ربطها بطلب شراء."
+        ]
+      },
+      {
+        "heading": "افصل الإرجاع من الموقع عن الإرجاع للمورد",
+        "paragraphs": [
+          "يعيد إرجاع الموقع المواد غير المستخدمة إلى مخزون تسيطر عليه الشركة. وهو لا ينشئ تلقائياً مطالبة بإشعار دائن من المورد. أما الإرجاع للمورد فيرسل البضاعة خارج الشركة مقابل مصدر استلامها الأصلي، وقد يحتاج إلى تصحيح محاسبي مستقل. احتفظ لكل عملية برابطها وسببها ودليلها الصحيح.",
+          "يتحقق ضبط مطابقة المواد في JAKH من هوية أمر الشراء المعتمد والمنتج والوحدة والمورد والشركة والاستلامات المكتملة فعلياً. تهم هذه الأدلة عند مراجعة فاتورة أو إرجاع. تغيير الوصف أو تعديل عداد مستلم يدوياً لا يعوض حركة المخزون المصدر ولا يفسر تاريخها."
+        ]
+      },
+      {
+        "heading": "اربط الفاتورة بأثر المخزون",
+        "paragraphs": [
+          "يمكن للمورد الخيالي فوترة الأكياس الثمانين المستلمة بالسعر المعتمد، بينما تبقى العشرون الأخرى كمية طلب مفتوحة. ينبغي للمالية فحص فاتورة بالمئة كلها قبل ترحيلها في هذا المسار المنضبط. تشمل المراجعة الإشعارات الدائنة والفواتير السابقة حتى لا تتجاوز الكمية المتاحة للفوترة بعد التصحيحات.",
+          "يدعم مسار مواد الموقع في JAKH طلبات العجز والصرف الجزئي وأدلة المخزون والإرجاع المنضبط. استخدم المستندات المرتبطة لشرح الكمية، ثم راجع الفاتورة وأثر التقييم المرحل بصورة منفصلة. تبقى مسؤوليات المخزن والموقع والمالية متميزة، رغم اتصال سجلاتها بالمشروع نفسه.",
+          "تعرض [وثائق المشتريات](https://www.odoo.com/documentation/20.0/applications/inventory_and_mrp/purchase.html) أوامر الشراء وضوابط فواتير المورد ضمن مسار المشتريات. راجع إعداداتكم الفعلية؛ فوجود أمر لا يغني عن دليل الاستلام أو مراجعة الفاتورة."
+        ]
+      },
+      {
+        "heading": "قائمة مطابقة أسبوعية للمواد",
+        "paragraphs": [
+          "اختر المواد الأعلى قيمة أو الأسرع حركة وطابق سلسلتها كاملة. افحص أول اختلاف عند مصدره بدلاً من تصحيح الإجمالي فقط. لا تجعل تسوية الجرد بديلاً روتينياً عن مستندات الاستلام أو الصرف أو الإرجاع المفقودة، وسجل المسؤول عن معالجة كل فرق.",
+          "إذا صرف المخزن المنتج نفسه لمشروعين، فطابق حركات كل مشروع وموقع على حدة قبل جمعها. قد يبدو إجمالي مخزون الشركة صحيحاً رغم تحميل كمية على المشروع الخطأ. افحص أيضاً مرجع الإرجاع الأصلي بدلاً من نقله إلى مشروع آخر لمجرد توافق الكمية."
+        ],
+        "bullets": [
+          "طابق الاحتياج والأمر المعتمد والمنتج والوحدة.",
+          "أكد الاستلام الفعلي والكميات المطلوبة التي لم تصل.",
+          "طابق المستلم وصافي الصرف والإرجاع والمخزون المتبقي.",
+          "افصل الإرجاع من الموقع عن الإرجاع إلى المورد.",
+          "طابق فواتير المورد والإشعارات الدائنة مع الكميات والأدلة.",
+          "تتبع تكلفة المشروع إلى التقييم المرحل وتجنب التحميل المزدوج."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "owner-variations-final-account",
+    "title": "From owner variation to final account: keep change separate and finish the evidence trail",
+    "metaDescription": "Track owner changes from scope and pricing to approved measurement, invoicing, settlement and a controlled construction final account.",
+    "lead": "A small change can become a large commercial problem when its scope, approval and measurement are recorded in different places. The final account then becomes an exercise in reconstructing history. A connected variation process keeps the original award visible and gives each later change its own evidence trail.",
+    "readingMinutes": 4,
+    "language": "en",
+    "relatedWorkflow": "commercial-certificates-variations",
+    "sourceLinks": [
+      {
+        "title": "RICS Valuing Change",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change",
+        "supports": "Change terminology and valuation depend on the applicable contract form and conditions."
+      },
+      {
+        "title": "RICS Final Account Procedures",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures",
+        "supports": "Final accounts establish the final contract-price adjustment and require preparation and agreement."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "Identify the change before discussing its value",
+        "paragraphs": [
+          "Record what changed, where it applies, the source instruction or drawing reference, and the affected project, WBS and BOQ item. Distinguish additional scope from an omission or correction. Give the record a clear owner and status so that an unresolved proposal cannot be mistaken for an approved addition.",
+          "[RICS Valuing Change](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change) explains that change is defined and valued within the relevant contract conditions. An ERP status is an internal process record. The authorised commercial team must establish the appropriate contractual basis; software approval alone does not establish entitlement."
+        ]
+      },
+      {
+        "heading": "Preserve the original award",
+        "paragraphs": [
+          "Keep the frozen awarded quantities and rates readable. Record later changes through their controlled route instead of editing the approved baseline until it matches the latest conversation. That separation allows a project manager to explain what was originally sold and what was subsequently authorised.",
+          "For a fictional contract originally valued at 1,000,000 currency units, an approved addition of 60,000 and an approved omission of 20,000 produce a revised value of 1,040,000. The reconciliation should retain all three components. These invented amounts exclude tax and do not illustrate a specific contract’s valuation rules."
+        ]
+      },
+      {
+        "heading": "Separate approval from measurement",
+        "paragraphs": [
+          "An approved variation value is not necessarily work already completed or an invoice already posted. Keep the authorised quantity and rate separate from cumulative measured quantity, previously certified quantity and the current period movement. This makes the remaining scope visible without repeatedly billing the full approved value.",
+          "Suppose the fictional 60,000 addition covers 120 units at 500 each. If 80 units are cumulatively measured, the measured value is 40,000 and 40 units remain. The next certificate must consider the previous cumulative measurement; entering another 80 as new period work would overstate progress."
+        ]
+      },
+      {
+        "heading": "Follow certification through billing and collection",
+        "paragraphs": [
+          "After the appropriate reviews, the customer certificate should carry the variation measurement alongside the relevant contract evidence. Finance then creates and posts its linked invoice. Payment and reconciliation provide further evidence of settlement. Keep certified value, posted billing and collected cash distinguishable in reports.",
+          "Also consider the cost side. An owner-approved selling value does not automatically authorise a supplier order or establish the final cost of delivering the change. Review its procurement, resource and forecast effects through their own approved paths, using the same project and work identities."
+        ]
+      },
+      {
+        "heading": "Prepare the final account throughout delivery",
+        "paragraphs": [
+          "[RICS Final Account Procedures](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures) describes preparation and agreement of the final contract-price adjustment. Operationally, start that preparation while work is still progressing: reconcile the original award, approved changes, measured work, billing and outstanding commercial items regularly rather than waiting for the final month.",
+          "At closeout, investigate unfinished tasks, open document reviews, unresolved site actions, incomplete purchase quantities and supplier balances. Check advances and retention as separate balances. Completing the physical scope does not by itself explain every unpaid invoice, unrecovered advance or retained amount."
+        ]
+      },
+      {
+        "heading": "Use JAKH closeout checks as a review gate",
+        "paragraphs": [
+          "JAKH’s final-account workflow checks cumulative BOQ completion, full certification of relevant owner variations, posted and reconciled customer invoices, advance recovery and retention settlement. It also checks unresolved operational work and supplier commitments before the authorised director can close the contract and project.",
+          "Closure preserves readable evidence while guarding further work. A later correction follows the documented reopening process; it should not be achieved by directly editing the closed flag or overwriting an accepted history. These are the application’s implemented controls, not a certificate that every contractual, engineering or regulatory obligation has been discharged."
+        ]
+      },
+      {
+        "heading": "A variation-to-closeout review checklist",
+        "paragraphs": [
+          "For each open change, ask what remains between its current status and final settlement. Assign that next step to a named person. At the final-account meeting, use a reconciliation that another reviewer can follow from source records rather than a total supported only by memory.",
+          "Before the closeout meeting, trace one change from its source to the last accounting document. Ask site, commercial and finance representatives to explain its status independently. If they give different answers, identify the missing decision or timing difference before approving the final account. This checks the actual connection between records, rather than the number of attachments on a screen."
+        ],
+        "bullets": [
+          "Identify the instruction, affected scope and original award reference.",
+          "Separate proposed, priced, approved and measured quantities or values.",
+          "Reconcile cumulative variation measurement with earlier certificates.",
+          "Trace certified work to posted invoices and reconciled receipts.",
+          "Resolve supplier balances, advances, retention and open project actions.",
+          "Approve the final account and preserve the complete correction and closure history."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "owner-variations-final-account",
+    "title": "من أمر العميل التغييري إلى الحساب الختامي: افصل التغيير وأكمل أثر المستندات",
+    "metaDescription": "تتبع تغييرات العميل من النطاق والتسعير إلى القياس المعتمد والفوترة والتحصيل والحساب الختامي المنضبط للمشروع.",
+    "lead": "قد يتحول تغيير صغير إلى مشكلة تجارية كبيرة عندما يتوزع نطاقه واعتماده وقياسه على أماكن متفرقة. عندها يصبح الحساب الختامي محاولة لإعادة بناء التاريخ. يحفظ مسار التغييرات المترابط الترسية الأصلية، ويعطي كل تغيير لاحق هويته وأدلته ومساره حتى التسوية.",
+    "readingMinutes": 4,
+    "language": "ar",
+    "relatedWorkflow": "commercial-certificates-variations",
+    "sourceLinks": [
+      {
+        "title": "دليل تقييم التغيير من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change",
+        "supports": "يرتبط تعريف التغيير وتقييمه بنموذج العقد المعني وشروطه."
+      },
+      {
+        "title": "دليل إجراءات الحساب الختامي من RICS",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures",
+        "supports": "تتناول الحسابات الختامية التسوية النهائية لقيمة العقد والتحضير والاتفاق عليها."
+      }
+    ],
+    "sections": [
+      {
+        "heading": "عرّف التغيير قبل مناقشة قيمته",
+        "paragraphs": [
+          "سجل ما تغير وأين ينطبق ومرجع التعليمات أو المخطط المصدر والمشروع وقسم العمل وبند الكميات المتأثر. افصل النطاق الإضافي عن الحذف أو التصحيح، وعيّن مسؤولاً وحالة واضحة. يجب ألا يبدو اقتراح لم يحسم بعد كإضافة معتمدة بسبب عنوان مختصر أو ظهوره في كشف إجمالي.",
+          "يوضح [دليل RICS لتقييم التغيير](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change) أن تعريف التغيير وتقييمه يرتبطان بشروط العقد المعني. حالة النظام سجل لإجراء داخلي. ويحدد الفريق التجاري المخول الأساس التعاقدي المناسب؛ فاعتماد البرنامج بمفرده لا يثبت الاستحقاق أو يحسم تفسير العقد."
+        ]
+      },
+      {
+        "heading": "احتفظ بالترسية الأصلية",
+        "paragraphs": [
+          "أبق الكميات والأسعار المجمدة عند الترسية قابلة للقراءة. وسجل التغييرات اللاحقة عبر مسارها المنضبط، بدلاً من تعديل الأساس المعتمد حتى يطابق آخر نقاش. يستطيع مدير المشروع بهذه الطريقة شرح ما بيع أصلاً، وما جرى التصريح به لاحقاً، ومتى اتخذ كل قرار.",
+          "إذا كانت قيمة عقد خيالي 1,000,000 وحدة نقدية، ثم اعتمدت إضافة قدرها 60,000 وحذف قدره 20,000، تصبح القيمة المعدلة 1,040,000. يجب أن تحتفظ المطابقة بالمكونات الثلاثة لا بالنتيجة فقط. الأرقام مختلقة وتستبعد الضريبة، ولا تمثل قواعد تقييم عقد معين أو حالة مشروع أو نتيجة عميل."
+        ]
+      },
+      {
+        "heading": "افصل الاعتماد عن القياس",
+        "paragraphs": [
+          "اعتماد قيمة تغيير لا يعني بالضرورة تنفيذها كلها أو ترحيل فاتورتها. افصل الكمية والسعر المصرح بهما عن الكمية المقاسة تراكمياً، وما سبق اعتماده في المستخلصات، وحركة الفترة الحالية. يظهر النطاق المتبقي بوضوح بهذه الطريقة، من دون إعادة فوترة القيمة المعتمدة كاملة في كل فترة.",
+          "لنفترض أن الإضافة الخيالية البالغة 60,000 تغطي 120 وحدة بسعر 500. إذا قيس 80 وحدة تراكمياً، تصبح القيمة المقاسة 40,000 وتبقى 40 وحدة. يجب أن يراعي المستخلص التالي القياس التراكمي السابق؛ فتقديم ثمانين وحدة أخرى كعمل جديد للفترة سيبالغ في الإنجاز ويضعف إمكان مطابقة المستخلصات."
+        ]
+      },
+      {
+        "heading": "تتبع المستخلص إلى الفوترة والتحصيل",
+        "paragraphs": [
+          "بعد المراجعات المناسبة، يحمل مستخلص العميل قياس التغيير مع أدلة العقد المرتبطة. ثم تنشئ المالية الفاتورة وترحلها. ويوفر الدفع والمطابقة أدلة أخرى على التسوية. أبق القيمة المعتمدة في المستخلص والفوترة المرحلة والنقد المحصل متميزة في التقارير، حتى يمكن تفسير فروق التوقيت بدلاً من إخفائها.",
+          "راجع جانب التكلفة أيضاً. اعتماد العميل لسعر بيع التغيير لا يصرح تلقائياً بأمر مورد ولا يحدد تكلفة تنفيذه النهائية. افحص أثره في الشراء والموارد والتوقعات عبر المسارات المعتمدة لكل منها، وباستخدام هويات المشروع والعمل نفسها. وجود إيراد إضافي لا يثبت وحده المحافظة على المساهمة المخططة."
+        ]
+      },
+      {
+        "heading": "ابدأ تجهيز الحساب الختامي أثناء التنفيذ",
+        "paragraphs": [
+          "يتناول [دليل RICS لإجراءات الحساب الختامي](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures) إعداد التسوية النهائية لقيمة العقد والاتفاق عليها. التطبيق التشغيلي هو بدء التحضير أثناء تقدم العمل: طابق الترسية والتغييرات المعتمدة والقياسات والفوترة والمواضيع المفتوحة دورياً، بدلاً من تركها جميعاً للشهر الأخير.",
+          "افحص عند الإقفال المهام غير المنجزة ومراجعات المستندات المفتوحة وإجراءات الموقع غير المحسومة وكميات الشراء الناقصة وأرصدة الموردين. وراجع المقدم والمحتجزات كأرصدة مستقلة. اكتمال النطاق المادي لا يشرح وحده كل فاتورة غير مسددة أو مقدم لم يسترد أو مبلغ ما زال محتجزاً."
+        ]
+      },
+      {
+        "heading": "استخدم ضوابط إقفال JAKH كبوابة مراجعة",
+        "paragraphs": [
+          "يتحقق مسار الحساب الختامي في JAKH من اكتمال القياس التراكمي لبنود العقد، واستكمال مستخلصات تغييرات العميل المعنية، وترحيل فواتير العميل ومطابقتها، واسترداد المقدم وتسوية المحتجزات. ويفحص العمل التشغيلي المفتوح والتزامات الموردين قبل إقفال العقد والمشروع بواسطة المسؤول المخول.",
+          "يحفظ الإقفال الأدلة قابلة للقراءة ويحميها من إضافة عمل جديد خارج المسار. ويتبع التصحيح اللاحق إجراء إعادة فتح موثقاً، بدلاً من تعديل مؤشر الإقفال مباشرة أو الكتابة فوق التاريخ المقبول. هذه ضوابط التطبيق المنفذة؛ وليست شهادة بانتهاء كل التزام تعاقدي أو هندسي أو تنظيمي يخص المشروع."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة من التغيير إلى الإقفال",
+        "paragraphs": [
+          "اسأل لكل تغيير مفتوح عما تبقى بين حالته الحالية وتسويته النهائية، ثم عيّن صاحب الخطوة التالية. استخدم في اجتماع الحساب الختامي مطابقة يستطيع مراجع آخر تتبعها من المستندات، لا إجمالياً يعتمد على ذاكرة المشاركين أو ملف لا يوضح مصدر أرقامه.",
+          "جرّب قبل اجتماع الإقفال تتبع تغيير واحد من مصدره حتى آخر مستند محاسبي. اطلب من مسؤول الموقع شرح القياس، ومن المسؤول التجاري شرح أساس القيمة، ومن المالية شرح الرصيد والتسوية. إذا اختلف تفسيرهم لحالة التغيير، فسجل الفجوة وصاحب الإجراء قبل اعتماد الحساب الختامي. هذا الفحص يختبر الترابط الفعلي بين السجلات، ولا يقتصر على وجود مرفقات أو أزرار انتقال. واحتفظ بتاريخ اللقطة حتى لا تُقارن تسوية حديثة بتقرير قديم أو يُفسر اختلاف توقيت التحديث كتغيير جديد في النطاق."
+        ],
+        "bullets": [
+          "حدد التعليمات والنطاق المتأثر ومرجع الترسية الأصلية.",
+          "افصل المقترح والمسعر والمعتمد والمقاس من القيم والكميات.",
+          "طابق القياس التراكمي للتغيير مع المستخلصات السابقة.",
+          "تتبع العمل المعتمد إلى الفواتير المرحلة والتحصيلات المطابقة.",
+          "عالج أرصدة الموردين والمقدم والمحتجزات وإجراءات المشروع المفتوحة.",
+          "اعتمد الحساب الختامي واحفظ تاريخ التصحيح والإقفال كاملاً."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "variation-billing-register",
+    "language": "en",
+    "title": "A variation billing register that separates approval, certification and cash",
+    "metaDescription": "Build a variation billing register that distinguishes proposals, agreed changes, measured work, invoices and receipts without counting the same value twice.",
+    "lead": "A variation register should explain what the commercial team can do next. A single column called value cannot tell an owner whether a change is awaiting agreement, ready for measurement, already billed or still unpaid. Separate those positions while keeping the instruction, scope and original record connected.",
+    "sections": [
+      {
+        "heading": "Define the register before adding the first row",
+        "paragraphs": [
+          "Give each change a stable reference, project, contract, affected work package and responsible person. Record the instruction or request, drawing revision and scope description. Subsequent quotations, approvals and certificates must point to the same change even when its description develops. A renamed spreadsheet row is a weak identity for that chain.",
+          "Separate the contractor’s proposal from the agreed amount and record evidence for both decisions. [RICS Valuing Change](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change) explains that change terminology and valuation depend on the contract conditions. Use the route applicable to your project; a register status cannot create contractual entitlement."
+        ]
+      },
+      {
+        "heading": "Give commercial amounts different meanings",
+        "paragraphs": [
+          "Use distinct fields for proposed value, approved value, certified gross, posted billing and matched receipts. Specify currency, reporting date and whether each amount is gross, net or tax inclusive. These figures describe successive positions. Adding them together would usually count the same underlying work several times.",
+          "Keep rejected, withdrawn and superseded proposals distinguishable from work awaiting a decision. When a revised approval replaces an earlier proposal, preserve the reference and revision history but count current approved scope once. Different document numbers do not justify including both versions in the approved total."
+        ]
+      },
+      {
+        "heading": "Work through one fictional change",
+        "paragraphs": [
+          "Consider an invented fit-out change priced initially at 100 units at 180 currency units, or 18,000. The reviewed approval covers 90 units at the same rate: 16,200. Explain the difference of 1,800 as a proposal-versus-agreement difference. These training figures are not market prices or a suggested settlement.",
+          "At the reporting date, 60 approved units have been measured: certified gross is 10,800. The approved, unmeasured balance is 5,400. That balance is not automatically an overdue receivable. Check execution, supporting measurement and the next assessment before treating it as a bill awaiting collection."
+        ]
+      },
+      {
+        "heading": "Reconcile billing and cash on the same basis",
+        "paragraphs": [
+          "Suppose this fictional certificate deducts 5% retention, with no other adjustments and before applicable tax. Its net invoice is 10,260. A matched receipt of 6,000 leaves 4,260 against that invoice. Keep gross certification, the net invoice and cash separate; their difference has an explained basis.",
+          "If an invoice includes original work and several variations, do not allocate its entire receipt to one variation because that reference appears on the document. Use an explicit allocation basis or label cash as contract level. A useful report can admit that a variation-level cash allocation is unavailable."
+        ]
+      },
+      {
+        "heading": "Make exceptions drive the weekly meeting",
+        "paragraphs": [
+          "Review missing decisions, missing measurement evidence, approved work awaiting certification and posted invoices awaiting matching. Give each exception an owner, next action and review date. Keep that internal follow-up date separate from any contractual deadline, which must be established from the actual agreement and circumstances.",
+          "[RICS Cost Reporting](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting) addresses the purpose and format of construction cost reports. For this operational register, choose columns that answer a review question. Thirty amounts with no action owner can be less useful than a short, source-linked exception list."
+        ]
+      },
+      {
+        "heading": "Follow the implemented record chain",
+        "paragraphs": [
+          "JAKH links approved owner variations to cumulative client measurements and the resulting native invoice. Contract and project navigation help a reviewer reach those records. A tailored register should reconcile to that chain while financial permissions and company scope continue to apply.",
+          "Approval, certification, invoice posting and payment reconciliation remain separate actions. An approved variation is not cash received; a draft invoice is not posted billing. If a tailored register needs another decision date or allocation field, define and review that requirement rather than assuming every suggested column already exists."
+        ]
+      },
+      {
+        "heading": "A variation billing register review checklist",
+        "paragraphs": [
+          "Choose one change at the meeting and trace its instruction to the latest commercial position. Explain differences without editing the original award or moving values between unrelated contracts. Record the reporting cut-off and retain the reviewed extract so next week’s team can explain movements as well as balances."
+        ],
+        "bullets": [
+          "Keep one change identity and a traceable current revision.",
+          "Record proposals and approvals separately with supporting decisions.",
+          "Reconcile approved and cumulative measured quantities.",
+          "State gross, net, tax and currency bases.",
+          "Link posted invoices and explain any cash allocation.",
+          "Assign unresolved differences an owner and next action."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS Valuing Change",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change",
+        "supports": "Change terminology and valuation depend on the relevant contract."
+      },
+      {
+        "title": "RICS Cost Reporting",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting",
+        "supports": "The purpose and format of construction cost reports."
+      }
+    ]
+  },
+  {
+    "slug": "variation-billing-register",
+    "language": "ar",
+    "title": "سجل فوترة أوامر التغيير: افصل الاعتماد والمستخلص والتحصيل",
+    "metaDescription": "أنشئ سجل متابعة لأوامر التغيير يميز العرض والاعتماد والقياس والفاتورة والتحصيل، مع تسوية الفروق ومنع تكرار قيمة العمل.",
+    "lead": "ينبغي أن يوضح سجل أوامر التغيير الخطوة التجارية التالية، لا أن يعرض مبالغ فقط. فخانة واحدة باسم القيمة لا تبين إن كان التغيير ينتظر الاتفاق أو القياس أو الفوترة أو التحصيل. افصل هذه المواقف مع إبقاء التعليمات والنطاق وسجل المصدر مترابطة.",
+    "sections": [
+      {
+        "heading": "حدد هوية التغيير قبل إدخال الأرقام",
+        "paragraphs": [
+          "خصص لكل تغيير مرجعاً ثابتاً ومشروعاً وعقداً وحزمة عمل ومسؤول متابعة. اربطه بطلب التغيير أو التعليمات ومراجعة الرسم ووصف النطاق. تحتاج العروض والاعتمادات والمستخلصات اللاحقة إلى التغيير نفسه حتى إن تطور وصفه؛ فلا تعتمد على رقم صف يتغير عند الفرز.",
+          "افصل عرض المقاول عن القيمة المتفق عليها، واحتفظ بمستند كل قرار. توضح [إرشادات RICS لتقييم التغيير](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change) أن المصطلحات وأسس التقييم تتبع شروط العقد المعني. تحديد حالة داخل السجل لا ينشئ استحقاقاً تعاقدياً ولا يغني عن مسار المراجعة الخاص بالمشروع."
+        ]
+      },
+      {
+        "heading": "اجعل لكل مبلغ معنى مستقلاً",
+        "paragraphs": [
+          "ميز القيمة المقترحة والمعتمدة والإجمالي المعتمد بالمستخلص والفوترة المرحلة والمقبوضات المطابقة. حدد العملة وتاريخ التقرير وما إذا كان الرقم إجمالياً أو صافياً أو شاملاً للضريبة. هذه مواقف متتابعة للعمل نفسه؛ جمعها معاً يكرر القيمة بدلاً من إظهار حجم أعمال جديد.",
+          "أبق المقترحات المرفوضة والمسحوبة والمستبدلة منفصلة عما ينتظر القرار. إذا حلت مراجعة معتمدة محل عرض سابق، احفظ المرجع والتاريخ، لكن احتسب النطاق المعتمد الحالي مرة واحدة. اختلاف رقم المستند لا يبرر إدراج المراجعتين في إجمالي الأعمال المعتمدة."
+        ]
+      },
+      {
+        "heading": "تتبع مثالاً افتراضياً واحداً",
+        "paragraphs": [
+          "نفترض تغييراً تدريبياً في التشطيبات عُرض بكمية 100 وحدة وسعر 180 وحدة نقدية، أي 18,000. شمل الاعتماد 90 وحدة بالسعر نفسه، أي 16,200. يظهر فرق 1,800 كفرق بين العرض والاتفاق مع سببه. هذه أرقام افتراضية وليست أسعار سوق أو تسوية لعقد حقيقي.",
+          "عند تاريخ التقرير قيس 60 من الوحدات المعتمدة، فيكون إجمالي المستخلص 10,800، ويتبقى نطاق معتمد غير مقاس بقيمة 5,400. لا يصبح الرصيد تلقائياً ديناً متأخراً، بل يستدعي مراجعة التنفيذ ومستندات القياس والتقييم التالي قبل التعامل معه كفاتورة مستحقة التحصيل."
+        ]
+      },
+      {
+        "heading": "سو الفوترة والتحصيل على أساس موحد",
+        "paragraphs": [
+          "إذا حُسم احتجاز افتراضي بنسبة 5% دون تعديلات أخرى وقبل الضريبة الواجبة، يصبح صافي الفاتورة 10,260. وتترك دفعة مطابقة بقيمة 6,000 رصيداً قدره 4,260. احتفظ بالإجمالي والصافي والتحصيل في خانات مستقلة؛ فالفروق بينها لها أساس واضح ولا تدل تلقائياً على خطأ.",
+          "إذا جمعت الفاتورة أعمال العقد الأصلي وتغييرات متعددة، فلا تنسب كامل الدفعة إلى تغيير واحد لمجرد ورود مرجعه فيها. استخدم قاعدة تخصيص معلنة أو اعرض التحصيل على مستوى العقد. التصريح بعدم توافر تخصيص موثوق أدق من إنتاج رقم تفصيلي لا تدعمه المستندات."
+        ]
+      },
+      {
+        "heading": "اجعل الاستثناءات أساس اجتماع المتابعة",
+        "paragraphs": [
+          "راجع البنود التي تفتقر إلى قرار أو مستند قياس، والأعمال المعتمدة التي لم تدخل مستخلصاً، والفواتير المرحلة التي تنتظر المطابقة. حدد لكل استثناء مسؤولاً وإجراءً تالياً وتاريخ مراجعة داخلياً. لا تخلط هذا التاريخ بمهلة تعاقدية تستلزم مراجعة الاتفاق والوقائع.",
+          "تتناول [إرشادات RICS لتقارير التكلفة](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting) غرض التقرير وشكله. اختر في سجل المتابعة خانات تجيب عن أسئلة عملية؛ فقائمة قصيرة بالفروق ومسؤوليها ومستنداتها أنفع من جدول مزدحم دون جهة تتولى معالجة الاستثناءات."
+        ]
+      },
+      {
+        "heading": "اتبع سلسلة السجلات المنفذة",
+        "paragraphs": [
+          "يربط JAKH تغييرات المالك المعتمدة بقياسات العميل التراكمية والفاتورة الأصلية الناتجة. وتساعد روابط العقد والمشروع على الرجوع إلى هذه السجلات، مع تطبيق صلاحيات الاطلاع المالي ونطاق الشركة. ينبغي أن تتطابق أرقام السجل المخصص مع هذه السلسلة.",
+          "يبقى الاعتماد والقياس وترحيل الفاتورة ومطابقة الدفعة إجراءات منفصلة. لا تصف تغييراً معتمداً بأنه مبلغ محصل، ولا فاتورة مسودة بأنها فوترة مرحلة. إذا احتاج السجل تاريخ قرار أو خانة تخصيص إضافية، فحدد المتطلب وراجعه بدلاً من افتراض وجود كل خانة مقترحة مسبقاً."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة سجل فوترة التغييرات",
+        "paragraphs": [
+          "اختر تغييراً واحداً وتتبع تعليماته وآخر موقف تجاري له. فسر الفروق دون تعديل الترسية الأصلية أو نقل قيم بين عقود غير مترابطة. احفظ تاريخ القطع ونسخة المراجعة لتفسير الحركة في الاجتماع التالي."
+        ],
+        "bullets": [
+          "ثبت هوية التغيير والمراجعة الحالية.",
+          "افصل العرض والاعتماد ومستندات قراراتهما.",
+          "سو الكميات المعتمدة والمقاسة تراكمياً.",
+          "وضح أساس الإجمالي والصافي والضريبة والعملة.",
+          "اربط الفواتير وفسر تخصيص التحصيل إن وجد.",
+          "عين مسؤولاً وإجراءً تالياً لكل فرق."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS Valuing Change",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/valuing-change",
+        "supports": "Change terminology and valuation depend on the relevant contract."
+      },
+      {
+        "title": "RICS Cost Reporting",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting",
+        "supports": "The purpose and format of construction cost reports."
+      }
+    ]
+  },
+  {
+    "slug": "progress-payment-certificates",
+    "language": "en",
+    "title": "Progress payment certificates: reconcile cumulative work to the current claim",
+    "metaDescription": "Prepare a progress payment certificate from cumulative quantities, prior approvals and contract deductions, with a fictional gross-to-net example.",
+    "lead": "The current payment claim is easier to explain when it starts with work measured to date and shows what has already been certified. A clean certificate separates cumulative quantity, the current period, contractual deductions and the invoice finance will post. That separation makes the review useful to project and accounts teams.",
+    "sections": [
+      {
+        "heading": "Agree the assessment basis and cut-off",
+        "paragraphs": [
+          "Record the contract, assessment date, covered work, measurement basis and reviewers before calculating the period value. Identify the drawings, inspections and quantity sheets supporting the assessment. State how work after the cut-off will carry forward instead of quietly including it to reach a target claim.",
+          "[RICS Interim Valuations and Payment](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment) distinguishes valuation, payment mechanisms and retention. Use the actual contract to establish the applicable process and timing. This practical example does not prescribe payment deadlines, retention rates or tax treatment for UAE or Saudi projects."
+        ]
+      },
+      {
+        "heading": "Carry cumulative quantities forward once",
+        "paragraphs": [
+          "Start each item with its previous approved quantity, then record the total measured to the new cut-off. The difference is the current-period quantity. Include unchanged items so the complete position remains visible. A blank line may mean no change, an omitted item or missing evidence.",
+          "For a fictional floor finish priced at 120 currency units per square metre, prior approved quantity is 350 m² and new cumulative quantity is 500 m². Cumulative gross is 60,000, prior gross is 42,000 and current-period gross is 18,000. These invented amounts explain the calculation; they are not market rates."
+        ]
+      },
+      {
+        "heading": "Explain the route from gross to net",
+        "paragraphs": [
+          "Assume, solely for this example, 5% retention and 10% advance recovery on period gross, with neither cap reached. Retention is 900 and recovery is 1,800. With a documented deduction of 300, net before applicable tax is 15,000. Keep the approved basis and reason for every deduction visible.",
+          "Check balances before applying percentages. A retention cap or a nearly recovered advance can make a flat spreadsheet formula incorrect. Do not reduce measured quantity to force a total to match a preferred net claim. That changes the execution record while concealing the separate financial adjustment."
+        ]
+      },
+      {
+        "heading": "Keep original work and changes identifiable",
+        "paragraphs": [
+          "Preserve each contract item’s identity, agreed unit and rate. [RICS New Rules of Measurement](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm) distinguishes detailed measurement from cost planning. Choose the appropriate basis; a number copied from a tender summary is not itself evidence of completed site work.",
+          "Measure an approved owner variation against its own scope and limit. Keep pending changes out of approved measurements until they follow the required review route. Where original scope is omitted, review its adjustment instead of certifying both the original full quantity and a replacement as unrelated additions."
+        ]
+      },
+      {
+        "heading": "Resolve corrections through a visible sequence",
+        "paragraphs": [
+          "Compare new cumulative quantities with the latest approved certificate and permitted scope. Investigate decreases, unexpected jumps and changed rates. A correction may be legitimate, but reviewers need its reason and supporting record. Do not edit an earlier approved certificate simply to make the new worksheet easier to prepare.",
+          "Maintain one assessment chronology, naming the previous certificate and current date so finance can reproduce the movement. Check an unchanged item and a changed item as well as the grand total. This can expose a duplicated carry-forward that a total-only review misses. Record the outcome and the reviewer rather than relying on a temporary highlight."
+        ]
+      },
+      {
+        "heading": "Follow approval through the native invoice",
+        "paragraphs": [
+          "JAKH prepares draft cumulative measurement lines from previous approved quantities and includes eligible approved owner variations. Approval checks measurement limits and sequence before recording the certified position. A financial user then creates the linked native invoice through the controlled certificate action. The underlying measurement remains available for review.",
+          "Creating an invoice does not prove posting, sending, payment or reconciliation. Review its state, currency and configured taxes separately. Label approved certification, posted billing and matched receipts according to their own basis. A button opening the invoice provides navigation; it does not demonstrate that cash reached the bank."
+        ]
+      },
+      {
+        "heading": "A progress certificate review checklist",
+        "paragraphs": [
+          "Ask the reviewer to explain the claim from source quantity to period movement and net invoice basis. Assign each unresolved issue an owner before advancing the assessment. Retain the approved evidence pack so the next period starts from the same accepted position."
+        ],
+        "bullets": [
+          "Confirm contract, cut-off and measurement evidence.",
+          "Reconcile every cumulative line to the previous certificate.",
+          "Check period differences, units and scope limits.",
+          "Keep approved variations distinct from pending changes.",
+          "Recalculate retention, recovery, caps and documented deductions.",
+          "Verify actual invoice posting and settlement state."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS Interim Valuations and Payment",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment",
+        "supports": "Valuation, payment mechanisms and retention are separate process topics."
+      },
+      {
+        "title": "RICS New Rules of Measurement",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+        "supports": "Detailed measurement differs from construction cost planning."
+      }
+    ]
+  },
+  {
+    "slug": "progress-payment-certificates",
+    "language": "ar",
+    "title": "مستخلصات الدفعات المرحلية: من القياس التراكمي إلى مطالبة الفترة",
+    "metaDescription": "أعد مستخلص الدفعة المرحلية من الكميات التراكمية والاعتمادات السابقة والاستقطاعات، مع مثال افتراضي لتسوية الإجمالي والصافي.",
+    "lead": "تسهل مراجعة المطالبة الحالية حين تبدأ بالأعمال المقاسة حتى التاريخ وتوضح ما سبق اعتماده. يفصل المستخلص الواضح الكمية التراكمية وحركة الفترة والاستقطاعات والفاتورة التي سترحلها المالية. بذلك يستطيع فريق المشروع والحسابات تفسير الرقم نفسه من مصدره.",
+    "sections": [
+      {
+        "heading": "حدد أساس التقييم وتاريخ القطع",
+        "paragraphs": [
+          "حدد العقد وتاريخ التقييم والأعمال المشمولة وأساس القياس ومسؤولي المراجعة. اربط الرسومات والفحوص وكشوف الكميات الداعمة، ووضح إدراج الأعمال اللاحقة لتاريخ القطع في الفترة التالية بدلاً من إضافتها دون بيان للوصول إلى قيمة مستهدفة.",
+          "تتناول [إرشادات RICS للتقييمات والدفعات المرحلية](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment) القياس وآليات السداد والاحتجاز كموضوعات منفصلة. راجع العقد الفعلي لتحديد الإجراءات والمواعيد. لا يقرر المثال مهلة دفع أو نسبة احتجاز أو معاملة ضريبية لمشروعات الإمارات أو السعودية."
+        ]
+      },
+      {
+        "heading": "رحل الكميات التراكمية مرة واحدة",
+        "paragraphs": [
+          "ابدأ كل بند بالكمية السابقة المعتمدة، ثم سجل الإجمالي المقاس حتى تاريخ القطع الجديد. الفرق هو كمية الفترة الحالية. احتفظ بالبنود الثابتة ليظهر الموقف الكامل؛ فالسطر الخالي قد يعني عدم وجود حركة أو إسقاط بند أو نقص مستندات.",
+          "في مثال أرضيات افتراضي بسعر 120 وحدة نقدية للمتر المربع، بلغت الكمية السابقة 350 م² والجديدة تراكمياً 500 م². يصبح الإجمالي التراكمي 60,000 والسابق 42,000 وإجمالي الفترة 18,000. هذه أرقام مختلقة لشرح الحساب، وليست أسعاراً استرشادية."
+        ]
+      },
+      {
+        "heading": "وضح الانتقال من الإجمالي إلى الصافي",
+        "paragraphs": [
+          "نفترض للمثال فقط احتجازاً 5% واسترداد مقدمة 10% من إجمالي الفترة، دون بلوغ أي سقف. يبلغ الاحتجاز 900 والاسترداد 1,800. ومع استقطاع موثق قدره 300، يكون الصافي قبل الضريبة الواجبة 15,000. احفظ الأساس المعتمد وسبب كل استقطاع.",
+          "راجع الأرصدة والسقوف قبل تطبيق النسب. قد تجعل نهاية رصيد المقدمة أو سقف الاحتجاز معادلة النسبة الثابتة خاطئة. لا تخفض الكمية المقاسة لإجبار الصافي على رقم مرغوب؛ فهذا يغير سجل التنفيذ ويخفي تسوية مالية ينبغي عرضها مستقلة."
+        ]
+      },
+      {
+        "heading": "ميز الأعمال الأصلية والتغييرات",
+        "paragraphs": [
+          "حافظ على هوية بند العقد ووحدته وسعره. تميز [قواعد القياس الجديدة لدى RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm) بين القياس التفصيلي وتخطيط التكلفة. اختر الأساس المناسب؛ فنسخ كمية من ملخص العطاء لا يثبت وحده العمل المنفذ في الموقع.",
+          "قس تغيير المالك المعتمد ضمن نطاقه وحدوده. لا تدخل تغييراً معلقاً في القياسات المعتمدة قبل استكمال المراجعة المطلوبة. وإذا حُذف نطاق أصلي، راجع تسويته بدلاً من اعتماد كامل البند والعمل البديل كإضافتين مستقلتين."
+        ]
+      },
+      {
+        "heading": "عالج التصحيحات في تسلسل ظاهر",
+        "paragraphs": [
+          "قارن الكميات الجديدة بآخر مستخلص معتمد والنطاق المسموح. تحقق من الانخفاضات والقفزات وتغيير السعر. قد يكون التصحيح مبرراً، لكن المراجع يحتاج إلى سببه ومستنده. لا تعدل مستخلصاً سابقاً معتمداً لمجرد تسهيل الكشف الجديد.",
+          "حدد المستخلص السابق وتاريخ التقييم الجديد حتى تعيد المالية احتساب الحركة. افحص بنداً ثابتاً وبنداً تغير إلى جانب الإجمالي؛ فقد يكشف ذلك تكرار الترحيل الذي تخفيه مراجعة المجموع فقط. احفظ النتيجة واسم المراجع بدلاً من الاعتماد على تظليل مؤقت للخلايا."
+        ]
+      },
+      {
+        "heading": "تتبع الاعتماد إلى الفاتورة الأصلية",
+        "paragraphs": [
+          "يجهز JAKH قياسات مسودة تراكمية من الكميات السابقة المعتمدة، مع تغييرات المالك المعتمدة المؤهلة. ويتحقق الاعتماد من الحدود والتسلسل قبل تسجيل موقف الفترة. ثم ينشئ المستخدم المالي الفاتورة المرتبطة من إجراء المستخلص المنضبط، مع بقاء القياسات متاحة للمراجعة.",
+          "إنشاء الفاتورة لا يثبت ترحيلها أو إرسالها أو سدادها أو مطابقتها. راجع حالتها وعملتها وضرائبها منفصلة. ميز أساس الاعتماد والفوترة المرحلة والمقبوضات المطابقة؛ فزر فتح الفاتورة وسيلة انتقال وليس دليلاً على وصول النقد إلى البنك."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة المستخلص المرحلي",
+        "paragraphs": [
+          "اطلب تفسير المطالبة من كمية المصدر إلى حركة الفترة وصافي الفاتورة. عين مسؤولاً للمسائل المفتوحة قبل اعتماد المرحلة التالية، واحفظ المستندات حتى تبدأ الفترة اللاحقة من الموقف المقبول نفسه."
+        ],
+        "bullets": [
+          "أكد العقد وتاريخ القطع ومستندات القياس.",
+          "سو كل بند مع المستخلص السابق.",
+          "تحقق من فرق الفترة والوحدة وحدود النطاق.",
+          "افصل التغيير المعتمد عن المعلق.",
+          "أعد حساب النسب والسقوف والاستقطاعات الموثقة.",
+          "راجع ترحيل الفاتورة وتسويتها الفعلية."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS Interim Valuations and Payment",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment",
+        "supports": "Valuation, payment mechanisms and retention are separate process topics."
+      },
+      {
+        "title": "RICS New Rules of Measurement",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+        "supports": "Detailed measurement differs from construction cost planning."
+      }
+    ]
+  },
+  {
+    "slug": "subcontract-valuation-evidence",
+    "language": "en",
+    "title": "Subcontract valuation: agree quantities before approving the certificate",
+    "metaDescription": "Review subcontract claims against accepted quantities, order limits and prior billing, then follow the approved certificate to the supplier bill.",
+    "lead": "A subcontract claim can arrive with a persuasive total and weak quantity evidence. The main contractor needs a repeatable review connecting subcontract scope, accepted site work and prior billing. Agreeing the quantity position first makes the financial certificate easier to explain and less dependent on private spreadsheets.",
+    "sections": [
+      {
+        "heading": "Build the evidence pack around the order line",
+        "paragraphs": [
+          "Identify the subcontract or purchase order line, scope revision, unit, location and work package. Gather the claim, measurement sheet, inspection or acceptance and agreed exclusions. A description such as masonry works is rarely enough to distinguish repeated areas, rework and a later scope extension. Keep source references available to the reviewer.",
+          "[RICS New Rules of Measurement](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm) separates detailed building-work measurement from cost planning. Apply the agreed basis consistently. Do not compare the supplier’s gross wall area with accepted net area without explaining openings and deductions, or assume differently described quantities are directly comparable."
+        ]
+      },
+      {
+        "heading": "Separate claimed, accepted and billable quantities",
+        "paragraphs": [
+          "The claim is the supplier’s submission; acceptance is the reviewed record of work; billable quantity must also consider prior billing and agreed scope. These are different checkpoints. A supervisor’s confirmation should not silently become finance approval, and certificate approval is not a bank payment.",
+          "Use one reporting cut-off. If a measurement arrives later, record the intended treatment and carry it through the appropriate controlled assessment. Different dates on different spreadsheet tabs can make a certificate appear reconcilable even when its inputs cover different periods. Record any deferred quantities rather than losing them between periods."
+        ]
+      },
+      {
+        "heading": "Reconcile one fictional work package",
+        "paragraphs": [
+          "Suppose an invented subcontract line covers 300 m² at 80 currency units per m². The supplier claims cumulative completion of 240 m²; accepted records support 220 m². If 150 m² was previously billed against this line, the supported remaining quantity is 70 m², giving current gross value of 5,600.",
+          "The 20 m² difference between claimed and accepted work needs an explanation, not automatic rejection or approval. It may concern incomplete work, missing evidence, a location mismatch or a submitted change. Record the issue with an owner. These fictional figures demonstrate a review and do not establish an actual subcontract entitlement."
+        ]
+      },
+      {
+        "heading": "Keep financial adjustments after the work valuation",
+        "paragraphs": [
+          "For this example only, assume 5% retention, 10% advance recovery and a documented deduction of 60, before applicable tax and with no cap reached. Retention is 280, recovery is 560 and the net amount is 4,700. Show gross quantity-based valuation first, then each adjustment with its approved basis.",
+          "The previous bill may contain its own retention and recovery. Carry those balances separately from previously billed quantity. Subtracting a previous net payment from a new gross valuation mixes quantity, deductions and cash. The certificate can be wrong even when its final total happens to look plausible."
+        ]
+      },
+      {
+        "heading": "Make corrections and scope increases traceable",
+        "paragraphs": [
+          "If accepted work must be reduced, preserve the original acceptance and follow the appropriate correction or reversal process. Identify bills that relied on the work before changing the position. Editing accepted quantity after billing can leave site and finance reviewing different versions of the same event.",
+          "For work exceeding the existing order, establish whether an amendment or separate approved scope is needed. Do not increase an original rate or unrelated line to fit a supplier total. Keep measurement corrections, extra scope and deductions distinguishable so a later reviewer can understand why each value moved."
+        ]
+      },
+      {
+        "heading": "Connect the review to the implemented records",
+        "paragraphs": [
+          "JAKH uses approved service entries for accepted subcontract work and checks remaining accepted and billed quantities. Its subcontract certificate and linked supplier bill retain the work reference for finance. Retention and recovery controls remain separate from quantity evidence, with company scope and user permissions still applied.",
+          "[RICS Cost Reporting](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting) addresses construction cost reporting and expected outturn. For a package review, compare accepted cost, remaining commitment and forecast on an explicit basis. Creating a supplier bill remains separate from posting and payment matching; do not treat every open document as another cost to add."
+        ]
+      },
+      {
+        "heading": "A subcontract valuation review checklist",
+        "paragraphs": [
+          "Have site and commercial reviewers explain one order line together. The handoff should tell finance what was accepted, what is disputed and which adjustments were approved. Accounts should not need to infer quantities from a supplier total or rely on a verbal assurance that the differences were checked."
+        ],
+        "bullets": [
+          "Match the current order line, scope, unit and location.",
+          "Reconcile claimed work, net acceptance and prior billing.",
+          "Keep unsupported or additional work in an exception record.",
+          "Review retention, recovery, caps and deductions separately.",
+          "Use controlled corrections and amendments; preserve history.",
+          "Verify actual supplier bill posting and payment matching."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS New Rules of Measurement",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+        "supports": "Detailed measurement differs from cost planning."
+      },
+      {
+        "title": "RICS Cost Reporting",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting",
+        "supports": "Construction cost reports and expected outturn."
+      }
+    ]
+  },
+  {
+    "slug": "subcontract-valuation-evidence",
+    "language": "ar",
+    "title": "تقييم أعمال مقاول الباطن: اتفق على الكميات قبل اعتماد المستخلص",
+    "metaDescription": "راجع مطالبة مقاول الباطن مقابل الكميات المقبولة وحدود الأمر والفوترة السابقة، ثم تتبع المستخلص المعتمد إلى فاتورة المورد.",
+    "lead": "قد يقدم مقاول الباطن مطالبة بإجمالي مقنع بينما لا تثبت مستنداتها الكميات بوضوح. يحتاج المقاول الرئيسي إلى مراجعة تربط نطاق التعاقد والأعمال المقبولة في الموقع وما سبق فوترته. يسهل الاتفاق على الكميات أولاً تفسير المستخلص المالي ويقلل الاعتماد على جداول شخصية.",
+    "sections": [
+      {
+        "heading": "اجمع المستندات حول بند الأمر",
+        "paragraphs": [
+          "حدد بند عقد الباطن أو أمر الشراء ومراجعة النطاق والوحدة والموقع وحزمة العمل. اجمع المطالبة وكشف القياس ومحضر الفحص أو القبول والاستثناءات. لا يكفي وصف عام مثل أعمال مبانٍ لتمييز المناطق المتكررة وإعادة التنفيذ والنطاق المضاف. أبق المراجع الأصلية متاحة للمراجع.",
+          "تفصل [قواعد القياس الجديدة لدى RICS](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm) القياس التفصيلي عن تخطيط التكلفة. طبق الأساس المتفق عليه؛ فلا تقارن مساحة حائط إجمالية بمساحة صافية مقبولة دون تفسير الفتحات والاستقطاعات، ولا تفترض قابلية المقارنة بين كميات مختلفة الوصف."
+        ]
+      },
+      {
+        "heading": "افصل المطلوب والمقبول والقابل للفوترة",
+        "paragraphs": [
+          "المطالبة تقديم المورد، والقبول سجل العمل الذي تمت مراجعته، أما القابل للفوترة فيتأثر بالفوترة السابقة والنطاق المتفق عليه. هذه نقاط تحقق مختلفة. تأكيد المشرف للتقدم لا ينشئ اعتماداً مالياً تلقائياً، واعتماد المستخلص لا يعني حصول دفعة بنكية.",
+          "استخدم تاريخ قطع موحداً. إذا ورد قياس لاحق، وثق طريقة التعامل معه وأدرجه في التقييم المناسب. اختلاف تواريخ أوراق الجدول قد يخفي أن المدخلات تخص فترات مختلفة. سجل الكميات المؤجلة حتى لا تضيع بين تقييمين أو تعاد المطالبة بها دون تفسير."
+        ]
+      },
+      {
+        "heading": "سو حزمة عمل افتراضية",
+        "paragraphs": [
+          "نفترض بنداً تدريبياً بكمية 300 م² وسعر 80 وحدة نقدية للمتر المربع. يطالب المورد بإنجاز تراكمي 240 م²، وتدعم سجلات القبول 220 م². إذا سبق إصدار فواتير عن 150 م² للبند نفسه، تبقى كمية مدعومة قدرها 70 م² وقيمة حالية إجمالية 5,600.",
+          "يحتاج فرق 20 م² بين المطلوب والمقبول إلى تفسير، لا إلى رفض أو قبول تلقائي. قد يتعلق بعمل ناقص أو مستند غير متاح أو اختلاف موقع أو تغيير معروض. سجل المسألة ومسؤول متابعتها. الأرقام افتراضية لشرح المراجعة ولا تقرر استحقاق عقد فعلي."
+        ]
+      },
+      {
+        "heading": "اعرض التسويات بعد تقييم العمل",
+        "paragraphs": [
+          "للمثال فقط، نفترض احتجازاً 5% واسترداد مقدمة 10% واستقطاعاً موثقاً قدره 60، قبل الضريبة الواجبة ودون بلوغ سقف. يبلغ الاحتجاز 280 والاسترداد 560 والصافي 4,700. اعرض القيمة المبنية على الكمية أولاً، ثم كل تسوية وأساسها المعتمد.",
+          "قد تتضمن الفاتورة السابقة احتجازاً واسترداداً خاصين بها. رحل هذه الأرصدة منفصلة عن الكمية التي سبق فوترتها. طرح صافي المدفوع سابقاً من إجمالي تقييم جديد يخلط الكمية والاستقطاعات والنقد، وقد يكون المستخلص خاطئاً رغم معقولية مجموعه ظاهرياً."
+        ]
+      },
+      {
+        "heading": "احفظ أثر التصحيح وزيادة النطاق",
+        "paragraphs": [
+          "إذا لزم تخفيض عمل سبق قبوله، احفظ القبول الأصلي واتبع التصحيح أو العكس المناسب. حدد الفواتير التي استندت إليه قبل تغيير الموقف. تعديل كمية مقبولة بعد الفوترة قد يجعل الموقع والمالية يراجعان نسختين مختلفتين من الواقعة نفسها.",
+          "للعمل الزائد عن الأمر، تحقق من الحاجة إلى تعديل أو نطاق مستقل معتمد. لا ترفع سعر بند أصلي أو غير مرتبط لتطابق إجمالي المورد. ميز التصحيح الكمي وإضافة النطاق والاستقطاع حتى يفهم المراجع اللاحق سبب حركة كل مبلغ."
+        ]
+      },
+      {
+        "heading": "اربط المراجعة بالسجلات المنفذة",
+        "paragraphs": [
+          "يستخدم JAKH محاضر خدمة معتمدة لإثبات العمل المقبول ويتحقق من الكميات المقبولة والمتبقية بعد الفوترة. يحتفظ المستخلص وفاتورة المورد المرتبطة بمرجع العمل للمالية. وتبقى ضوابط الاحتجاز والاسترداد مستقلة عن مستندات الكمية مع تطبيق الصلاحيات ونطاق الشركة.",
+          "تتناول [إرشادات RICS لتقارير التكلفة](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting) مبادئ التقرير والتكلفة المتوقعة عند الإتمام. قارن التكلفة المقبولة والالتزام المتبقي والتوقع على أساس معلن. إنشاء فاتورة المورد مختلف عن ترحيلها ومطابقتها؛ فلا تضف كل مستند مفتوح كتكلفة جديدة."
+        ]
+      },
+      {
+        "heading": "قائمة مراجعة تقييم مقاول الباطن",
+        "paragraphs": [
+          "اطلب من مراجعي الموقع والتجاري شرح بند واحد معاً. بين للمالية ما قُبل وما بقي محل خلاف والتسويات المعتمدة، دون أن تضطر الحسابات إلى استنتاج الكميات من إجمالي المورد أو الاعتماد على تأكيد شفهي فقط."
+        ],
+        "bullets": [
+          "اربط المطالبة ببند الأمر والنطاق والوحدة والموقع.",
+          "سو المطلوب وصافي المقبول وما سبق فوترته.",
+          "وثق العمل الإضافي وغير المدعوم كاستثناء.",
+          "راجع النسب والسقوف والاستقطاعات مستقلة.",
+          "استخدم إجراءات التصحيح والتعديل مع حفظ التاريخ.",
+          "تحقق من ترحيل فاتورة المورد ومطابقة سدادها."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS New Rules of Measurement",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/nrm",
+        "supports": "Detailed measurement differs from cost planning."
+      },
+      {
+        "title": "RICS Cost Reporting",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/cost-reporting",
+        "supports": "Construction cost reports and expected outturn."
+      }
+    ]
+  },
+  {
+    "slug": "retention-release-checklist",
+    "language": "en",
+    "title": "Retention release: reconcile the balance, evidence and approval",
+    "metaDescription": "Use a contract-specific retention release checklist to reconcile posted balances, prior releases, outstanding evidence and the linked financial document.",
+    "lead": "A retention balance is a financial record; permission to release it is a separate review. Before preparing the next payment document, agree which contract balance is available, which conditions have been satisfied and who can approve release. A completed project photograph cannot answer those questions on its own.",
+    "sections": [
+      {
+        "heading": "Start with the actual contract conditions",
+        "paragraphs": [
+          "Record the retention basis, cap, release conditions, required evidence and approval authority from the agreement. Identify customer retention receivable separately from retention held from a subcontractor. They may concern the same project but involve different counterparties, source documents and cash directions. Do not use one agreement’s approval as evidence for another.",
+          "[RICS Interim Valuations and Payment](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment) includes retention in the payment process. It does not establish one release percentage or timetable for every project. Practical completion, a passing date or final account agreement should not be assumed to satisfy every condition of the actual contract."
+        ]
+      },
+      {
+        "heading": "Reconcile posted source documents first",
+        "paragraphs": [
+          "Start with retention actually recorded on posted customer invoices or supplier bills. Reconcile control accounts and contract references, including credits and corrections. Show previous releases and approved pending requests separately. A certificate can describe a deduction before its invoice is posted; explain timing rather than counting both as separate retained amounts.",
+          "Use contract currency for the source reconciliation and label company-currency conversion separately. Resolve any amount that cannot be traced to its counterparty and agreement. A project-wide ledger balance may contain several agreements with different release conditions. Record the reporting date and keep the reviewed extract so later movements remain explainable."
+        ]
+      },
+      {
+        "heading": "Work through a fictional release balance",
+        "paragraphs": [
+          "Imagine a training subcontract with 10,000 currency units of posted retention, previous posted releases of 3,000 and an approved pending release of 2,000. Retention still held is 7,000; only 5,000 is unreserved by that pending request. A proposed additional release of 4,000 is within this arithmetic limit, subject to contractual and approval checks.",
+          "When that new 4,000 release is posted, retention still held becomes 3,000. The earlier pending request of 2,000 still matters; it has not disappeared because another document was processed. These invented figures explain why the held balance and the amount available for a new request differ. They establish no actual entitlement to payment."
+        ]
+      },
+      {
+        "heading": "Collect evidence for the decision",
+        "paragraphs": [
+          "Gather completion or handover evidence required by the agreement, outstanding-work or defect status, relevant approvals and agreed unresolved amounts. Link each item to its source and the person confirming it. An internal checklist organises this review; it does not replace a certificate or decision required by the contract.",
+          "[RICS Final Account Procedures](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures) discusses preparing and agreeing the final contract-price adjustment. Keep that agreement and the release decision as related but distinct records. Where release depends on an agreed final account, link its decision explicitly instead of inferring approval from a folder labelled closed."
+        ]
+      },
+      {
+        "heading": "Keep release, invoicing and settlement distinct",
+        "paragraphs": [
+          "Approval records a controlled release decision. The linked invoice or supplier bill records its financial document; posting and payment reconciliation establish separate states. Review accounts and applicable taxes through normal finance controls. Do not alter completed-work quantities to manufacture a balancing release value or disguise a financial adjustment.",
+          "A payment document is not proof of bank clearance. Use the organisation’s normal reconciliation process and retain appropriate external evidence. Management reporting should distinguish a posted release, matched payment and bank-confirmed movement according to what was verified. Keeping that distinction visible helps project and finance teams explain outstanding balances consistently."
+        ]
+      },
+      {
+        "heading": "Use JAKH controls within the evidence review",
+        "paragraphs": [
+          "JAKH supports controlled customer and subcontract retention-release documents linked to the relevant contract or agreement. Financial controls check available posted retention; subcontract release checks also consider pending releases. Native invoices or bills remain in the chain, with company isolation and financial permissions still applied.",
+          "Software does not inspect the building, resolve a disputed contractual entitlement or automatically release retention when a date arrives. Assign evidence review and approval to appropriate people. Closeout controls should help explain a remaining balance, rather than encourage a journal whose only purpose is making a report display zero."
+        ]
+      },
+      {
+        "heading": "A retention release meeting checklist",
+        "paragraphs": [
+          "Review one proposed release with project, commercial and finance representatives. Each should identify their evidence and decision responsibility before the next financial document is prepared. Assign any missing evidence to an owner and retain the reviewed reconciliation with the release decision."
+        ],
+        "bullets": [
+          "Confirm agreement, counterparty, currency and release conditions.",
+          "Reconcile posted retention, credits, prior releases and pending requests.",
+          "Link completion, defect and approval evidence.",
+          "Document unresolved issues and authorised decisions.",
+          "Check release amount, control accounts and financial document.",
+          "Track posting and settlement separately; preserve the remaining balance."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS Interim Valuations and Payment",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment",
+        "supports": "Retention is part of the defined payment process."
+      },
+      {
+        "title": "RICS Final Account Procedures",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures",
+        "supports": "Preparing and agreeing the final contract-price adjustment."
+      }
+    ]
+  },
+  {
+    "slug": "retention-release-checklist",
+    "language": "ar",
+    "title": "الإفراج عن الاحتجاز: سو الرصيد والمستندات والاعتماد",
+    "metaDescription": "استخدم قائمة مراجعة للإفراج عن الاحتجاز تربط الرصيد المرحل والإفراجات السابقة والمستندات المطلوبة والاعتماد والمستند المالي.",
+    "lead": "رصيد الاحتجاز سجل مالي، أما السماح بالإفراج عنه فقرار يحتاج إلى مراجعة مستقلة. قبل إعداد مستند الدفع التالي، اتفق على رصيد العقد المتاح والشروط التي تحققت وجهة الاعتماد. صورة المشروع المكتمل لا تكفي وحدها لإثبات هذه الأمور أو الاستحقاق.",
+    "sections": [
+      {
+        "heading": "ابدأ بشروط الاتفاق الفعلي",
+        "paragraphs": [
+          "سجل أساس الاحتجاز وسقفه وشروط الإفراج والمستندات المطلوبة وصلاحية الاعتماد من الاتفاق المعني. افصل المستحق من العميل عما يحتجز من الباطن؛ فقد يتعلقان بالمشروع نفسه لكن يختلف الطرف المقابل والمصدر واتجاه النقد. لا تستخدم اعتماد اتفاق لإثبات تحقق شروط اتفاق آخر.",
+          "تدرج [إرشادات RICS للتقييمات والدفعات المرحلية](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment) الاحتجاز ضمن آلية الدفع، دون تحديد نسبة أو موعد مناسب لكل مشروع. لا تفترض أن الاستلام أو مرور تاريخ أو الاتفاق على الحساب الختامي يحقق تلقائياً جميع شروط العقد الفعلي."
+        ]
+      },
+      {
+        "heading": "سو المستندات المرحلة أولاً",
+        "paragraphs": [
+          "ابدأ بالاحتجاز المسجل في فواتير العميل أو المورد المرحلة. طابق حسابات الرقابة ومراجع العقود مع الإشعارات والتصحيحات. اعرض الإفراجات السابقة والطلبات المعتمدة المعلقة منفصلة. قد يظهر الاستقطاع في المستخلص قبل ترحيل فاتورته؛ فسر التوقيت بدلاً من احتساب المستندين كرصيدين مستقلين.",
+          "استخدم عملة الاتفاق في تسوية المصدر ووضح التحويل إلى عملة الشركة. عالج المبلغ الذي لا يمكن ربطه بالطرف والاتفاق. قد يجمع رصيد أستاذ المشروع اتفاقات متعددة بشروط مختلفة. سجل تاريخ التقرير واحفظ نسخة المراجعة لتفسير أي حركة لاحقة."
+        ]
+      },
+      {
+        "heading": "تتبع رصيد إفراج افتراضياً",
+        "paragraphs": [
+          "نفترض عقد باطن تدريبياً به احتجاز مرحل 10,000 وحدة نقدية وإفراجات مرحلة سابقة 3,000 وطلب إفراج معتمد معلق 2,000. يبقى محتجزاً 7,000، لكن غير المحجوز للطلب المعلق هو 5,000 فقط. يقع طلب جديد 4,000 ضمن الحد الحسابي، مع بقاء تحقق العقد والاعتماد منفصلاً.",
+          "إذا رُحل الإفراج الجديد 4,000، يصبح الاحتجاز المتبقي 3,000. ويظل الطلب المعلق السابق 2,000 واجب المراعاة؛ فلا يختفي بسبب معالجة مستند آخر. يوضح المثال المختلق اختلاف الرصيد المحتجز عن المتاح لطلب جديد، ولا يقرر استحقاقاً فعلياً للدفع."
+        ]
+      },
+      {
+        "heading": "اجمع مستندات قرار الإفراج",
+        "paragraphs": [
+          "جهز أدلة الإنجاز أو التسليم المطلوبة في الاتفاق، وحالة العمل أو العيوب المتبقية والاعتمادات والمبالغ غير المحسومة. اربط كل عنصر بمصدره وبالمسؤول عن تأكيده. تنظم القائمة الداخلية المراجعة لكنها لا تستبدل شهادة أو قراراً يتطلبه العقد.",
+          "تتناول [إرشادات RICS للحساب الختامي](https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures) إعداد التعديل النهائي لقيمة العقد والاتفاق عليه. احفظ هذا الاتفاق وقرار الإفراج كسجلين مرتبطين ومختلفين. إذا اشترط العقد حساباً ختامياً متفقاً عليه، فاربط قراره صراحة بدلاً من استنتاجه من مجلد موصوف بأنه مغلق."
+        ]
+      },
+      {
+        "heading": "افصل الإفراج عن الفوترة والتسوية",
+        "paragraphs": [
+          "يسجل الاعتماد قرار إفراج منضبطاً، وتسجل فاتورة العميل أو المورد المستند المالي. ثم يكون للترحيل ومطابقة السداد وضع مستقل. راجع الحسابات والضرائب الواجبة عبر المالية المعتادة. لا تغير كميات مكتملة لاصطناع مبلغ يوازن الإفراج أو يخفي تسوية مالية.",
+          "مستند الدفع وحده لا يثبت المقاصة البنكية. اتبع إجراءات المطابقة واحتفظ بالدليل الخارجي المناسب. ينبغي أن يميز التقرير بين إفراج مرحل ودفعة مطابقة وحركة مؤكدة من البنك بحسب ما تحقق فعلياً. يساعد ذلك الموقع والمالية على تفسير الأرصدة المتبقية بصورة متسقة."
+        ]
+      },
+      {
+        "heading": "استخدم ضوابط JAKH ضمن المراجعة",
+        "paragraphs": [
+          "يدعم JAKH مستندات إفراج منضبطة لاحتجاز العميل والباطن مرتبطة بالعقد أو الاتفاق. تتحقق الضوابط المالية من الاحتجاز المرحل المتاح، وتراعي ضوابط الباطن الطلبات المعلقة أيضاً. وتبقى الفواتير الأصلية ضمن السلسلة مع فصل الشركات والصلاحيات المالية.",
+          "لا يفحص البرنامج المبنى ولا يحسم استحقاقاً متنازعاً عليه ولا يفرج تلقائياً عن الرصيد عند مرور تاريخ. أسند الأدلة والاعتماد إلى المختصين. يجب أن تساعد ضوابط الإغلاق على تفسير المتبقي، لا أن تدفع إلى قيد غايته الوحيدة إظهار صفر في التقرير."
+        ]
+      },
+      {
+        "heading": "قائمة اجتماع مراجعة الإفراج",
+        "paragraphs": [
+          "راجع طلباً واحداً بمشاركة المشروع والتجاري والمالية. ينبغي أن يحدد كل ممثل دليله ومسؤوليته قبل تجهيز المستند المالي. عين مسؤولاً لما ينقص واحفظ التسوية التي تمت مراجعتها مع قرار الإفراج."
+        ],
+        "bullets": [
+          "أكد الاتفاق والطرف والعملة وشروط الإفراج.",
+          "سو الاحتجاز والإشعارات والإفراجات والطلبات المعلقة.",
+          "اربط مستندات الإنجاز والعيوب والاعتماد.",
+          "وثق المسائل المفتوحة والقرارات المخولة.",
+          "راجع مبلغ الإفراج وحساباته ومستنده المالي.",
+          "افصل الترحيل والتسوية واحفظ المتبقي."
+        ]
+      }
+    ],
+    "relatedWorkflow": "commercial-certificates-variations",
+    "readingMinutes": 4,
+    "sourceLinks": [
+      {
+        "title": "RICS Interim Valuations and Payment",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/interim-valuations-and-payment",
+        "supports": "Retention is part of the defined payment process."
+      },
+      {
+        "title": "RICS Final Account Procedures",
+        "url": "https://www.rics.org/profession-standards/rics-standards-and-guidance/sector-standards/construction-standards/black-book/final-account-procedures",
+        "supports": "Preparing and agreeing the final contract-price adjustment."
+      }
+    ]
+  }
+]

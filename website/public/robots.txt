@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /web
+Disallow: /jakh
+Disallow: /api
+Sitemap: https://jakh.net/sitemap.xml

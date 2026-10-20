@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict';
+import { access, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import test from 'node:test';
+import { ROUTES, NATIVE_SIGN_IN_HREF, resolvePage, pageFile } from '../scripts/site-routes.mjs';
+import { loadPage } from '../scripts/page-content.mjs';
+
+const dist = fileURLToPath(new URL('../dist/client/', import.meta.url));
+const decode = text => text.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const downloads = new Set([
+  '/downloads/jakh-cost-report-en.html', '/downloads/jakh-cost-report-ar.html',
+  '/downloads/jakh-cost-report-en.csv', '/downloads/jakh-cost-report-ar.csv',
+  '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
+]);
+
+test('all56 actual built page bodies are substantive with one H1 and matching hydration', async () => {
+  const bodies = new Set();
+  for (const route of ROUTES) {
+    const html = await readFile(join(dist, pageFile(route)), 'utf8');
+    const body = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
+    assert.equal((body.match(/<h1\b/g) || []).length, 1, route.path);
+    assert.ok(body.length > 1500, route.path);bodies.add(body);
+    assert.ok(html.includes(`lang="${route.locale}" dir="${route.locale === 'ar' ? 'rtl' : 'ltr'}"`));
+    const page = JSON.parse(html.match(/<script id="jakh-page-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(page.id, route.id);
+    if (route.kind === 'article') {
+      const content = decode(body.replace(/<[^>]*>/g, ''));
+      assert.ok(content.includes(page.article.lead), route.path);
+      for (const section of page.article.sections) assert.ok(content.includes(section.heading), `${route.path}: ${section.heading}`);
+    }
+    if (route.kind === 'workflow') {
+      assert.equal((body.match(/class="snapshot"/g) || []).length, 2);
+      for (const capability of page.workflow.capabilities) assert.ok(decode(body.replace(/<[^>]*>/g, '')).includes(capability));
+    }
+    assert.ok(html.includes(NATIVE_SIGN_IN_HREF));
+  }
+  assert.equal(bodies.size, 56, 'No repeated homepage presented as a separate page');
+});
+
+test('actual page anchors and images resolve to canonical pages, native login, section IDs or real assets', async () => {
+  for (const route of ROUTES) {
+    const html = await readFile(join(dist, pageFile(route)), 'utf8');
+    const body = html.split('<script id="jakh-page-data"')[0];
+    for (const match of body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+      const href = decode(match[1]);
+      if (href === NATIVE_SIGN_IN_HREF || href.startsWith('https://') && !href.startsWith('https://jakh.net')) continue;
+      const url = new URL(href, 'https://jakh.net' + route.path);
+      if (url.pathname.startsWith('/assets/') || downloads.has(url.pathname)) { await access(join(dist, url.pathname.slice(1)));continue; }
+      assert.ok(resolvePage(url.pathname), `${route.path}: broken page link ${href}`);
+      if (url.hash && url.pathname === route.path) assert.ok(body.includes(`id="${url.hash.slice(1)}"`), `${route.path}: broken section ${href}`);
+    }
+    for (const match of body.matchAll(/<img\b[^>]*\bsrc="([^"]+)"[^>]*>/g)) {
+      assert.ok(match[1].startsWith('/assets/'));
+      await access(join(dist, match[1].slice(1)));
+      assert.match(match[0], /\bwidth="\d+"/);assert.match(match[0], /\bheight="\d+"/);
+    }
+  }
+});
+
+test('home hydration excludes guide bodies, forms preserve backend contract and launch dates are never manufactured', async () => {
+  for (const locale of ['en', 'ar']) {
+    const home = await loadPage(resolvePage(`/${locale}/`));assert.equal(home.article, null);
+    for (const kind of ['demo', 'contact']) {
+      const html = await readFile(join(dist, locale, kind, 'index.html'), 'utf8');
+      for (const name of ['name', 'email', 'company', 'message', 'website']) assert.ok(html.includes(`name="${name}"`));
+      assert.ok(!html.includes('mailto:'));assert.ok(!html.includes('@yahoo.com'));
+    }
+  }
+  const original = JSON.parse(await readFile(new URL('../scripts/content/articles.json', import.meta.url)));
+  assert.equal(original.length, 20);
+  for (const article of original) {
+    if (article.datePublished) assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(!article.author || typeof article.author === 'string');
+  }
+});

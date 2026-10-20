@@ -1,0 +1,2088 @@
+diff --git a/.github/workflows/quality.yml b/.github/workflows/quality.yml
+index a5b7ac6..bcd8a6f 100644
+--- a/.github/workflows/quality.yml
++++ b/.github/workflows/quality.yml
+@@ -29,6 +29,8 @@ jobs:
+         run: python -B scripts/verify_publish_tree.py --root . --json
+       - name: Check addon structure
+         run: python -B -m unittest discover -s tests -p test_addon_static.py
++      - name: Check workflow and attachment guard regressions
++        run: python -B -m unittest discover -s tests -p test_review_controls.py
+       - name: Check portable native path guards
+         run: python -B -m unittest discover -s tests -p test_portable_paths.py
+       - name: Check publication safeguards
+diff --git a/README.md b/README.md
+index 32b9b88..e29264c 100644
+--- a/README.md
++++ b/README.md
+@@ -120,6 +120,8 @@ or cleanse Git history. Never add runtime state, secret files or a workspace ZIP
+ 
+ ## Delivery and acceptance records
+ 
++- [16 October source-review fixes and validation boundaries](requirements/REVIEW-FIXES.md)
++
+ - [15-step contracting completion register](requirements/construction-completion-15.json)
+ - [42-gap SOW acceptance matrix](requirements/acceptance-matrix.json)
+ - [Requirements traceability](requirements/traceability.json)
+diff --git a/addons/jakh_assurance/__manifest__.py b/addons/jakh_assurance/__manifest__.py
+index 34d5980..7115a84 100644
+--- a/addons/jakh_assurance/__manifest__.py
++++ b/addons/jakh_assurance/__manifest__.py
+@@ -1,6 +1,6 @@
+ {
+     'name': 'JAKH Quality, HSE and Document Control',
+-    'version': '20.0.2.0.0',
++    'version': '20.0.2.0.1',
+     'category': 'Construction',
+     'summary': 'Controlled documents, inspections, NCRs, permits and corrective actions',
+     'author': 'JAKH', 'license': 'LGPL-3',
+diff --git a/addons/jakh_assurance/i18n/ar.po b/addons/jakh_assurance/i18n/ar.po
+index 44a088f..69551a4 100644
+--- a/addons/jakh_assurance/i18n/ar.po
++++ b/addons/jakh_assurance/i18n/ar.po
+@@ -1057,3 +1057,25 @@ msgstr "يجب أن يتبع تخصص المخطط كيانه القانوني."
+ #: code:addons/jakh_assurance/models/construction_context.py:0
+ msgid "The drawing location must belong to its project."
+ msgstr "يجب أن يتبع موقع المخطط مشروعه."
++
++#. module: jakh_assurance
++#. odoo-python
++#: code:addons/jakh_assurance/models/assurance.py:0
++msgid "A permit cannot be started before its approved start time."
++msgstr "لا يمكن بدء التصريح قبل وقت البدء المعتمد."
++
++#. module: jakh_assurance
++#. odoo-python
++#: code:addons/jakh_assurance/models/documents.py:0
++msgid "Files on locked controlled records are immutable."
++msgstr "لا يمكن تعديل الملفات المرتبطة بالسجلات الخاضعة للرقابة والمقفلة."
++
++#. module: jakh_assurance
++#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__pending_days
++msgid "Pending review age (days)"
++msgstr "مدة انتظار المراجعة (بالأيام)"
++
++#. module: jakh_assurance
++#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
++msgid "Completed Document Turnaround"
++msgstr "مدة إنجاز مراجعات المستندات المكتملة"
+diff --git a/addons/jakh_assurance/models/assurance.py b/addons/jakh_assurance/models/assurance.py
+index fc2029a..2c1ba9e 100644
+--- a/addons/jakh_assurance/models/assurance.py
++++ b/addons/jakh_assurance/models/assurance.py
+@@ -1,5 +1,6 @@
+ from odoo import api, fields, models
+ from odoo.exceptions import AccessError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ 
+ class AssuranceCase(models.Model):
+@@ -62,7 +63,8 @@ class AssuranceCase(models.Model):
+     @api.model_create_multi
+     def create(self, vals_list):
+         protected = {'submitted_at', 'resolved_at', 'closed_at', 'verified_by_id'}
+-        if any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list):
++        if (has_server_defaults(self.env, protected | {'state'})
++                or any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list)):
+             raise AccessError(self.env._('Create draft actions; workflow timestamps are server-controlled.'))
+         return super().create(vals_list)
+ 
+@@ -92,6 +94,16 @@ class AssuranceCase(models.Model):
+         self.invalidate_recordset(['state'])
+         if self.state not in expected:
+             raise ValidationError(self.env._('This action is not valid in the current workflow state.'))
++        if self.kind == 'permit' and state == 'in_progress':
++            # Recheck after the row lock: waiting must not activate an expired
++            # permit, and stored UTC timestamps must not be shifted twice.
++            now = fields.Datetime.now()
++            if not self.permit_start or not self.permit_end:
++                raise ValidationError(self.env._('A permit requires a start and end time.'))
++            if now < self.permit_start:
++                raise ValidationError(self.env._('A permit cannot be started before its approved start time.'))
++            if now >= self.permit_end:
++                raise ValidationError(self.env._('An expired permit cannot be started.'))
+         super(AssuranceCase, self).write({'state': state, **(values or {})})
+         self.env['jakh.audit.event']._append(self.company_id, 'assurance.' + state, self, {'kind': self.kind})
+         return True
+@@ -105,8 +117,6 @@ class AssuranceCase(models.Model):
+     def action_start(self):
+         self._require_reviewer()
+         self.ensure_one()
+-        if self.kind == 'permit' and self.permit_end <= fields.Datetime.now():
+-            raise ValidationError(self.env._('An expired permit cannot be started.'))
+         return self._transition(('submitted',), 'in_progress')
+ 
+     def action_resolve(self):
+diff --git a/addons/jakh_assurance/models/documents.py b/addons/jakh_assurance/models/documents.py
+index 3101caf..d0e9cdc 100644
+--- a/addons/jakh_assurance/models/documents.py
++++ b/addons/jakh_assurance/models/documents.py
+@@ -1,5 +1,7 @@
+ from odoo import api, fields, models
+ from odoo.exceptions import AccessError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
++from odoo.tools import SQL
+ 
+ 
+ class Document(models.Model):
+@@ -63,6 +65,7 @@ class DocumentRevision(models.Model):
+     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False)
+     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.document.revision')], string='Files')
+     cycle_days = fields.Float(compute='_compute_cycle', store=True, aggregator='avg')
++    pending_days = fields.Float(compute='_compute_pending_days', string='Pending review age (days)')
+ 
+     _revision_unique = models.Constraint('UNIQUE(document_id, name)', 'Revision must be unique within a document.')
+ 
+@@ -71,9 +74,27 @@ class DocumentRevision(models.Model):
+         for row in self:
+             row.cycle_days = (row.completed_at - row.submitted_at).total_seconds() / 86400 if row.completed_at and row.submitted_at else 0
+ 
++    @api.depends('submitted_at', 'completed_at')
++    def _compute_pending_days(self):
++        now = fields.Datetime.now()
++        for row in self:
++            row.pending_days = max(0, (now - row.submitted_at).total_seconds() / 86400) if row.submitted_at and not row.completed_at else 0
++
++    def _read_group_select(self, table, aggregate_spec):
++        # Both ordinary groups and native pivot grouping sets use this hook.
++        # Filter only the average: backlog counts and other measures still
++        # include pending records. Native field-access checks run first.
++        expression = super()._read_group_select(table, aggregate_spec)
++        if aggregate_spec == 'cycle_days:avg':
++            return SQL('%s FILTER (WHERE %s IS NOT NULL AND %s IS NOT NULL)',
++                       expression, table['submitted_at'], table['completed_at'])
++        return expression
++
+     @api.model_create_multi
+     def create(self, vals_list):
+-        if any(vals.get('state', 'draft') != 'draft' or set(vals) & {'submitted_at', 'completed_at', 'approved_by_id'} for vals in vals_list):
++        protected = {'submitted_at', 'completed_at', 'approved_by_id'}
++        if (has_server_defaults(self.env, protected | {'state'})
++                or any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list)):
+             raise AccessError(self.env._('Create a draft revision; lifecycle values are server-controlled.'))
+         return super().create(vals_list)
+ 
+@@ -127,47 +148,66 @@ class DocumentRevision(models.Model):
+ class Attachment(models.Model):
+     _inherit = 'ir.attachment'
+ 
++    def _jakh_controlled_attachment_states(self):
++        return {
++            'jakh.document.revision': ('draft',),
++            'jakh.assurance.case': ('draft', 'submitted', 'in_progress', 'resolved'),
++        }
++
+     def _jakh_lock_resource(self, resource):
+         resource.check_access('write')
+         resource.flush_recordset()
+-        # The table comes only from the two fixed controlled model types below.
+-        self.env.cr.execute('SELECT id FROM "%s" WHERE id = ANY(%%s) FOR UPDATE' % resource._table, [resource.ids])
++        # Model names come only from the trusted controlled-model registry.
++        self.env.cr.execute('SELECT id FROM "%s" WHERE id = ANY(%%s) ORDER BY id FOR UPDATE' % resource._table, [resource.ids])
+         self.env.cr.execute('UPDATE "%s" SET id=id WHERE id = ANY(%%s)' % resource._table, [resource.ids])
+         resource.invalidate_recordset(['state'])
+ 
++    def _jakh_check_attachment_targets(self, targets):
++        states = self._jakh_controlled_attachment_states()
++        grouped = {}
++        for model, identifier in targets:
++            if model in states and identifier:
++                if type(identifier) is not int or identifier < 1:
++                    raise ValidationError(self.env._('The controlled attachment requires an existing record.'))
++                grouped.setdefault(model, set()).add(identifier)
++        # A fixed lock order protects both ends of cross-record relinking.
++        for model in sorted(grouped):
++            identifiers = sorted(grouped[model])
++            resources = self.env[model].browse(identifiers).exists()
++            if set(resources.ids) != set(identifiers):
++                raise ValidationError(self.env._('The controlled attachment requires an existing record.'))
++            self._jakh_lock_resource(resources)
++            if any(resource.state not in states[model] for resource in resources):
++                raise ValidationError(self.env._('Files on locked controlled records are immutable.'))
++
+     def _jakh_check_attachment_lock(self):
+-        for attachment in self:
+-            if attachment.res_model == 'jakh.document.revision' and attachment.res_id:
+-                revision = self.env['jakh.document.revision'].browse(attachment.res_id).exists()
+-                self._jakh_lock_resource(revision)
+-                if revision.state != 'draft':
+-                    raise ValidationError(self.env._('Files in submitted or approved revisions are immutable.'))
+-            if attachment.res_model == 'jakh.assurance.case' and attachment.res_id:
+-                case = self.env['jakh.assurance.case'].browse(attachment.res_id).exists()
+-                self._jakh_lock_resource(case)
+-                if case.state in ('closed', 'cancelled'):
+-                    raise ValidationError(self.env._('Closed verification evidence is immutable.'))
++        self._jakh_check_attachment_targets([(row.res_model, row.res_id) for row in self])
+ 
+     @api.model_create_multi
+     def create(self, vals_list):
++        defaults = self.default_get(['res_model', 'res_id', 'public'])
++        states = self._jakh_controlled_attachment_states()
++        targets = [(vals.get('res_model', defaults.get('res_model')),
++                    vals.get('res_id', defaults.get('res_id'))) for vals in vals_list]
++        if any(vals.get('res_model', defaults.get('res_model')) in states
++               and vals.get('public', defaults.get('public')) for vals in vals_list):
++            raise AccessError(self.env._('Controlled files cannot be made public.'))
++        self._jakh_check_attachment_targets(targets)
+         for vals in vals_list:
+-            model = vals.get('res_model')
+-            if model in ('jakh.document.revision', 'jakh.assurance.case') and vals.get('res_id'):
+-                resource = self.env[model].browse(vals['res_id']).exists()
+-                if not resource:
+-                    raise ValidationError(self.env._('The controlled attachment requires an existing record.'))
+-                self._jakh_lock_resource(resource)
+-                if (model == 'jakh.document.revision' and resource.state != 'draft') or (model == 'jakh.assurance.case' and resource.state in ('closed', 'cancelled')):
+-                    raise ValidationError(self.env._('Cannot add files to a locked record.'))
++            if vals.get('res_model', defaults.get('res_model')) in states:
+                 vals['public'] = False
+         return super().create(vals_list)
+ 
+     def write(self, vals):
+-        self._jakh_check_attachment_lock()
+-        if vals.get('public') and any(row.res_model in ('jakh.document.revision', 'jakh.assurance.case') for row in self):
++        states = self._jakh_controlled_attachment_states()
++        current = [(row.res_model, row.res_id) for row in self]
++        proposed = [(vals.get('res_model', row.res_model), vals.get('res_id', row.res_id)) for row in self]
++        if vals.get('public') and any(model in states for model, identifier in current + proposed):
+             raise AccessError(self.env._('Controlled files cannot be made public.'))
+-        if vals.get('res_model') in ('jakh.document.revision', 'jakh.assurance.case'):
+-            raise AccessError(self.env._('Attach new files from the controlled record instead of relinking files.'))
++        self._jakh_check_attachment_targets(current + proposed)
++        if any(model in states for model, identifier in proposed):
++            # Also privatize an existing public upload linked to a draft record.
++            vals = {**vals, 'public': False}
+         return super().write(vals)
+ 
+     def unlink(self):
+diff --git a/addons/jakh_assurance/tests/test_assurance.py b/addons/jakh_assurance/tests/test_assurance.py
+index f0ed10a..93da4b0 100644
+--- a/addons/jakh_assurance/tests/test_assurance.py
++++ b/addons/jakh_assurance/tests/test_assurance.py
+@@ -1,3 +1,5 @@
++from datetime import timedelta
++from freezegun import freeze_time
+ from odoo import fields
+ from odoo.exceptions import AccessError, ValidationError
+ from odoo.tests import TransactionCase, tagged
+@@ -64,3 +66,78 @@ class TestJakhAssurance(TransactionCase):
+                 'document_id': self.document.id, 'name': 'B', 'summary': 'Unsafe direct approval',
+                 'reviewer_id': self.reviewer.id, 'due_date': fields.Date.today(), 'state': 'approved',
+             })
++
++    def _revision(self, name):
++        return self.env['jakh.document.revision'].with_user(self.author).create({
++            'document_id': self.document.id, 'name': name, 'summary': 'Reviewed attachment regression',
++            'reviewer_id': self.reviewer.id, 'due_date': fields.Date.today()})
++
++    def test_context_defaults_cannot_forge_revision_or_assurance_lifecycle(self):
++        for model, names in {
++            'jakh.document.revision': ('state', 'submitted_at', 'completed_at', 'approved_by_id'),
++            'jakh.assurance.case': ('state', 'submitted_at', 'resolved_at', 'closed_at', 'verified_by_id'),
++        }.items():
++            records = self.env[model].with_user(self.author)
++            for name in names:
++                for value in (False, 'approved' if name == 'state' else 1):
++                    with self.subTest(model=model, name=name, value=value), self.assertRaises(AccessError), self.cr.savepoint():
++                        records.with_context(**{'default_' + name: value}).create({})
++
++    def test_attachment_relink_checks_destination_and_context_defaults(self):
++        approved = self._revision('LOCKED')
++        self._file(approved._name, approved)
++        approved.action_submit(); approved.with_user(self.reviewer).action_approve()
++        draft = self._revision('DRAFT')
++        attachment = self._file(draft._name, draft)
++        for values in ({'res_id': approved.id}, {'res_model': approved._name, 'res_id': approved.id}):
++            with self.subTest(values=values), self.assertRaises(ValidationError), self.cr.savepoint():
++                attachment.write(values)
++        self.assertEqual(attachment.res_id, draft.id)
++        with self.assertRaises(ValidationError), self.cr.savepoint():
++            self.env['ir.attachment'].with_user(self.author).with_context(
++                default_res_model=approved._name, default_res_id=approved.id).create({'name': 'Context upload', 'raw': b'fixture'})
++        with self.assertRaises(AccessError), self.cr.savepoint():
++            self.env['ir.attachment'].with_user(self.author).with_context(
++                default_res_model=draft._name, default_res_id=draft.id, default_public=True).create({'name': 'Public default', 'raw': b'fixture'})
++        private = self.env['ir.attachment'].with_user(self.author).with_context(
++            default_res_model=draft._name, default_res_id=draft.id).create({'name': 'Private fixture', 'raw': b'fixture'})
++        self.assertFalse(private.public)
++        upload = self.env['ir.attachment'].with_user(self.author).create({'name': 'Unlinked upload', 'raw': b'fixture', 'public': True})
++        upload.write({'res_model': draft._name, 'res_id': draft.id})
++        self.assertFalse(upload.public)
++        with self.assertRaises(AccessError), self.cr.savepoint():
++            upload.write({'public': True})
++
++    def test_permit_start_and_expiry_are_enforced_at_the_transition(self):
++        now = fields.Datetime.to_datetime('2026-10-16 08:00:00')
++        values = {'name': 'Future permit', 'kind': 'permit', 'project_id': self.project.id,
++                  'due_date': now.date(), 'description': '<p>Synthetic permit</p>',
++                  'permit_start': now + timedelta(hours=1), 'permit_end': now + timedelta(hours=2)}
++        permit = self.env['jakh.assurance.case'].with_user(self.reviewer).create(values)
++        expired = self.env['jakh.assurance.case'].with_user(self.reviewer).create({**values, 'name': 'Expired permit'})
++        permit.action_submit(); expired.action_submit()
++        with freeze_time(now), self.assertRaises(ValidationError), self.cr.savepoint():
++            permit.action_start()
++        with freeze_time(now + timedelta(hours=1)):
++            permit.action_start()
++        self.assertEqual(permit.state, 'in_progress')
++        with freeze_time(now + timedelta(hours=2)), self.assertRaises(ValidationError), self.cr.savepoint():
++            expired.action_start()
++
++    def test_turnaround_average_excludes_pending_but_retains_zero_day_completions(self):
++        with freeze_time('2026-10-01 08:00:00'):
++            completed = self._revision('AVG-5'); self._file(completed._name, completed); completed.action_submit()
++        with freeze_time('2026-10-03 08:00:00'):
++            pending = self._revision('AVG-PENDING'); self._file(pending._name, pending); pending.action_submit()
++        with freeze_time('2026-10-06 08:00:00'):
++            completed.with_user(self.reviewer).action_approve()
++            immediate = self._revision('AVG-0'); self._file(immediate._name, immediate); immediate.action_submit()
++            immediate.with_user(self.reviewer).action_approve()
++        revisions = completed | pending | immediate
++        domain = [('id', 'in', revisions.ids)]
++        self.assertEqual(revisions._read_group(domain, [], ['cycle_days:avg', '__count']), [(2.5, 3)])
++        self.assertEqual(revisions._read_group(domain, [], ['__count']), [(3,)])
++        self.assertEqual(revisions._read_grouping_sets(domain, [[]], ['cycle_days:avg', '__count']), [[(2.5, 3)]])
++        with freeze_time('2026-10-08 08:00:00'):
++            pending.invalidate_recordset(['pending_days'])
++            self.assertEqual(pending.pending_days, 5)
+diff --git a/addons/jakh_assurance/views/assurance_views.xml b/addons/jakh_assurance/views/assurance_views.xml
+index 40b7ccc..17ccf04 100644
+--- a/addons/jakh_assurance/views/assurance_views.xml
++++ b/addons/jakh_assurance/views/assurance_views.xml
+@@ -8,10 +8,10 @@
+   <record id="view_document_list" model="ir.ui.view"><field name="name">jakh.document.list</field><field name="model">jakh.document</field><field name="arch" type="xml"><list><field name="code"/><field name="name"/><field name="kind"/><field name="project_id"/><field name="jurisdiction"/><field name="authority" optional="show"/><field name="standard_edition" optional="show"/></list></field></record>
+   <record id="view_document_form" model="ir.ui.view"><field name="name">jakh.document.form</field><field name="model">jakh.document</field><field name="arch" type="xml"><form><sheet><group><field name="name"/><field name="code"/><field name="project_id"/><field name="wbs_id" domain="[('project_id', '=', project_id)]"/><field name="kind"/><field name="jurisdiction"/><field name="authority"/><field name="standard_edition"/><field name="effective_date"/></group><notebook><page string="Revision Register"><field name="revision_ids" context="{'default_project_id': project_id}"><list><field name="name"/><field name="reviewer_id"/><field name="due_date"/><field name="state" widget="badge"/><field name="submitted_at"/><field name="completed_at"/></list></field></page></notebook></sheet><chatter/></form></field></record>
+   <record id="action_documents" model="ir.actions.act_window"><field name="name">Drawings, Submittals &amp; Specifications</field><field name="res_model">jakh.document</field><field name="view_mode">list,form</field></record>
+-  <record id="view_revision_list" model="ir.ui.view"><field name="name">jakh.document.revision.list</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><list><field name="document_id"/><field name="name"/><field name="project_id"/><field name="reviewer_id"/><field name="due_date"/><field name="state" widget="badge"/><field name="cycle_days" optional="show"/><field name="submitted_at" optional="hide"/></list></field></record>
+-  <record id="view_revision_form" model="ir.ui.view"><field name="name">jakh.document.revision.form</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><form><header><button name="action_submit" string="Submit Revision" type="object" class="btn-primary" invisible="state != 'draft'"/><button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'submitted'"/><button name="action_reject" string="Reject" type="object" invisible="state != 'submitted'"/><field name="state" widget="statusbar"/></header><sheet><group><field name="document_id" readonly="state != 'draft'"/><field name="name" readonly="state != 'draft'"/><field name="reviewer_id" readonly="state != 'draft'"/><field name="due_date" readonly="state != 'draft'"/><field name="project_id"/><field name="submitted_at"/><field name="completed_at"/><field name="approved_by_id"/><field name="cycle_days"/></group><field name="summary" readonly="state != 'draft'"/><div class="alert alert-info">Attach the revision file before submission. Submitted files and revision metadata are locked; changes require a new revision.</div></sheet><chatter/></form></field></record>
++  <record id="view_revision_list" model="ir.ui.view"><field name="name">jakh.document.revision.list</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><list><field name="document_id"/><field name="name"/><field name="project_id"/><field name="reviewer_id"/><field name="due_date"/><field name="state" widget="badge"/><field name="cycle_days" optional="show" invisible="not completed_at"/><field name="completed_at" column_invisible="True"/><field name="pending_days" optional="show" invisible="completed_at or not submitted_at"/><field name="submitted_at" optional="hide"/></list></field></record>
++  <record id="view_revision_form" model="ir.ui.view"><field name="name">jakh.document.revision.form</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><form><header><button name="action_submit" string="Submit Revision" type="object" class="btn-primary" invisible="state != 'draft'"/><button name="action_approve" string="Approve" type="object" class="btn-primary" invisible="state != 'submitted'"/><button name="action_reject" string="Reject" type="object" invisible="state != 'submitted'"/><field name="state" widget="statusbar"/></header><sheet><group><field name="document_id" readonly="state != 'draft'"/><field name="name" readonly="state != 'draft'"/><field name="reviewer_id" readonly="state != 'draft'"/><field name="due_date" readonly="state != 'draft'"/><field name="project_id"/><field name="submitted_at"/><field name="completed_at"/><field name="approved_by_id"/><field name="cycle_days" invisible="not completed_at"/><field name="pending_days" invisible="completed_at or not submitted_at"/></group><field name="summary" readonly="state != 'draft'"/><div class="alert alert-info">Attach the revision file before submission. Submitted files and revision metadata are locked; changes require a new revision.</div></sheet><chatter/></form></field></record>
+   <record id="view_revision_search" model="ir.ui.view"><field name="name">jakh.document.revision.search</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><search><field name="document_id"/><field name="reviewer_id"/><field name="project_id"/><filter name="submitted" string="Awaiting Review" domain="[('state', '=', 'submitted')]"/><filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/><filter name="group_reviewer" string="Reviewer" context="{'group_by': 'reviewer_id'}"/><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/></search></field></record>
+-  <record id="view_revision_pivot" model="ir.ui.view"><field name="name">jakh.document.revision.pivot</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><pivot string="Document Turnaround"><field name="reviewer_id" type="row"/><field name="state" type="col"/><field name="cycle_days" type="measure"/></pivot></field></record>
++  <record id="view_revision_pivot" model="ir.ui.view"><field name="name">jakh.document.revision.pivot</field><field name="model">jakh.document.revision</field><field name="arch" type="xml"><pivot string="Completed Document Turnaround"><field name="reviewer_id" type="row"/><field name="state" type="col"/><field name="cycle_days" type="measure"/></pivot></field></record>
+   <record id="action_revisions" model="ir.actions.act_window"><field name="name">Document Lifecycle &amp; Turnaround</field><field name="res_model">jakh.document.revision</field><field name="view_mode">list,form,pivot,graph</field></record>
+   <record id="action_document_turnaround" model="ir.actions.act_window"><field name="name">Completed Review Turnaround</field><field name="res_model">jakh.document.revision</field><field name="view_mode">pivot,graph,list,form</field><field name="domain">[('state', 'in', ['approved', 'rejected'])]</field></record>
+   <menuitem id="menu_cases" name="Quality &amp; HSE Actions" parent="jakh_core.menu_assurance" action="action_cases" sequence="10"/>
+diff --git a/addons/jakh_core/__manifest__.py b/addons/jakh_core/__manifest__.py
+index 6ac49ab..a92de47 100644
+--- a/addons/jakh_core/__manifest__.py
++++ b/addons/jakh_core/__manifest__.py
+@@ -1,6 +1,6 @@
+ {
+     'name': 'JAKH Construction Foundation',
+-    'version': '20.0.2.0.0',
++    'version': '20.0.2.0.1',
+     'category': 'Construction',
+     'summary': 'Unified contracting ERP, typed WBS and cost codes, shared module navigation',
+     'author': 'JAKH',
+diff --git a/addons/jakh_core/i18n/ar.po b/addons/jakh_core/i18n/ar.po
+index bf5f638..12a48f9 100644
+--- a/addons/jakh_core/i18n/ar.po
++++ b/addons/jakh_core/i18n/ar.po
+@@ -1304,3 +1304,33 @@ msgid ""
+ msgstr ""
+ "لا يمكن تغيير عملة الكيان القانوني بعد إصدار موازنة إنشائية أو تسجيل وقائع "
+ "رقابة المشروع."
++
++#. module: jakh_core
++#. odoo-javascript
++#: code:addons/jakh_core/static/src/dashboard.xml:0
++msgid "Project pages"
++msgstr "صفحات المشاريع"
++
++#. module: jakh_core
++#. odoo-javascript
++#: code:addons/jakh_core/static/src/dashboard.xml:0
++msgid "Previous projects"
++msgstr "المشاريع السابقة"
++
++#. module: jakh_core
++#. odoo-javascript
++#: code:addons/jakh_core/static/src/dashboard.xml:0
++msgid "Next projects"
++msgstr "المشاريع التالية"
++
++#. module: jakh_core
++#. odoo-javascript
++#: code:addons/jakh_core/static/src/dashboard.xml:0
++msgid "Totals include all permitted active projects."
++msgstr "تشمل الإجماليات جميع المشاريع النشطة المسموح بالوصول إليها."
++
++#. module: jakh_core
++#. odoo-javascript
++#: code:addons/jakh_core/static/src/dashboard.xml:0
++msgid "No active projects match your current access."
++msgstr "لا توجد مشاريع نشطة تطابق صلاحيات الوصول الحالية."
+diff --git a/addons/jakh_core/models/construction_setup.py b/addons/jakh_core/models/construction_setup.py
+index 47b1208..c45c609 100644
+--- a/addons/jakh_core/models/construction_setup.py
++++ b/addons/jakh_core/models/construction_setup.py
+@@ -1,6 +1,7 @@
+ """Shared execution locations and native accounting cost-centre setup."""
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ 
+ class ProjectLocation(models.Model):
+@@ -112,7 +113,7 @@ class Wbs(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         names = {'analytic_account_id', 'company_id', 'currency_id'}
+-        if any(set(values) & names for values in values_list) or any(self.env.context.get('default_' + name) for name in names):
++        if any(set(values) & names for values in values_list) or has_server_defaults(self.env, names):
+             raise AccessError(_('WBS accounting and legal-entity links are derived from the project.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_core/models/dashboard.py b/addons/jakh_core/models/dashboard.py
+index f3592d1..938efe8 100644
+--- a/addons/jakh_core/models/dashboard.py
++++ b/addons/jakh_core/models/dashboard.py
+@@ -7,7 +7,7 @@ class Dashboard(models.AbstractModel):
+     _description = 'Permission-aware JAKH Dashboard'
+ 
+     @api.model
+-    def get_data(self):
++    def get_data(self, project_offsets=None, project_limit=20):
+         if not self.env.user.has_group('base.group_user'):
+             raise AccessError(self.env._('An internal account is required.'))
+         today = fields.Date.to_string(fields.Date.context_today(self))
+@@ -19,7 +19,7 @@ class Dashboard(models.AbstractModel):
+         candidates = [
+             (self.env._('Active projects'), 'project.project', [('active', '=', True)], 'jakh_core.action_projects'),
+             (self.env._('Open opportunities'), 'crm.lead', [('type', '=', 'opportunity'), ('active', '=', True), ('probability', '<', 100)], 'jakh_core.action_crm'),
+-            (self.env._('Estimates awaiting approval'), 'jakh.estimate', [('state', '=', 'submitted')], 'jakh_estimate.action_estimate'),
++            (self.env._('Estimates awaiting approval'), 'jakh.estimate', [('state', '=', 'review')], 'jakh_estimate.action_estimate'),
+             (self.env._('Requisitions awaiting approval'), 'jakh.purchase.request', [('state', '=', 'submitted')], 'jakh_operations.action_purchase_requests'),
+             (self.env._('Certificates awaiting approval'), 'jakh.payment.certificate', [('state', '=', 'submitted')], 'jakh_operations.action_payment_certificates'),
+             (self.env._('Priced variations awaiting approval'), 'jakh.project.variation', [('state', '=', 'priced')], 'jakh_operations.action_variations'),
+@@ -53,7 +53,8 @@ class Dashboard(models.AbstractModel):
+         portfolio = []
+         if ('jakh.construction.control' in self.env and any(self.env.user.has_group('jakh_core.' + role)
+                 for role in ('group_manager', 'group_project_manager', 'group_finance'))):
+-            portfolio = self.env['jakh.construction.control'].get_portfolio()
++            portfolio = self.env['jakh.construction.control'].get_portfolio(
++                project_offsets=project_offsets, project_limit=project_limit)
+         return {
+             'companies': self.env.companies.mapped('name'),
+             'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
+diff --git a/addons/jakh_core/static/src/dashboard.js b/addons/jakh_core/static/src/dashboard.js
+index c5a4a06..47219e4 100644
+--- a/addons/jakh_core/static/src/dashboard.js
++++ b/addons/jakh_core/static/src/dashboard.js
+@@ -11,7 +11,7 @@ import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
+ export class JakhDashboard extends Component {
+     static template = "jakh_core.Dashboard";
+     props = useProps(standardActionServiceProps);
+-    state = proxy({ loading: true, error: "", data: { cards: [], companies: [], portfolio: [] } });
++    state = proxy({ loading: true, error: "", projectOffsets: {}, data: { cards: [], companies: [], portfolio: [] } });
+     refreshRevision = 0;
+ 
+     setup() {
+@@ -37,7 +37,9 @@ export class JakhDashboard extends Component {
+         this.state.loading = true;
+         this.state.error = "";
+         try {
+-            const data = await this.orm.call("jakh.dashboard", "get_data", []);
++            const data = await this.orm.call("jakh.dashboard", "get_data", [], {
++                project_offsets: { ...this.state.projectOffsets }, project_limit: 20,
++            });
+             if (revision === this.refreshRevision) {
+                 this.state.data = data;
+             }
+@@ -73,6 +75,14 @@ export class JakhDashboard extends Component {
+ 
+     openModule(module) { return this.menu.selectMenu(module.destination); }
+ 
++    async pageProjects(company, direction) {
++        if (this.state.loading || ![-1, 1].includes(direction)
++                || (direction === -1 && !company.has_previous)
++                || (direction === 1 && !company.has_next)) return;
++        this.state.projectOffsets[String(company.company_id)] = Math.max(0, company.offset + direction * company.limit);
++        await this.refresh();
++    }
++
+     formatAmount(amount, currency) {
+         return new Intl.NumberFormat(user.context.lang?.replace("_", "-") || "en", {
+             style: "currency", currency, maximumFractionDigits: 2,
+diff --git a/addons/jakh_core/static/src/dashboard.xml b/addons/jakh_core/static/src/dashboard.xml
+index 10f74a1..d535433 100644
+--- a/addons/jakh_core/static/src/dashboard.xml
++++ b/addons/jakh_core/static/src/dashboard.xml
+@@ -16,9 +16,13 @@
+           <div class="jakh-kpi-grid"><button t-foreach="company.cards" t-as="card" t-key="card.label" class="jakh-kpi" t-on-click="() => this.openCard(card)"><strong><bdi t-out="this.formatAmount(card.amount, company.currency)"/></strong><span t-out="card.label"/><small>Open contributing records</small></button></div>
+           <div class="jakh-project-control-table" tabindex="0" role="region" aria-label="Project performance table">
+             <table class="table align-middle"><thead><tr><th>Project</th><th>Revised budget</th><th>Forecast final cost</th><th>Forecast margin</th><th>Physical progress</th><th>Certified financial progress</th><th>CPI</th><th>SPI</th><th/></tr></thead>
+-              <tbody><tr t-foreach="company.projects" t-as="project" t-key="project.id"><th scope="row" t-out="project.name"/><td><bdi t-out="this.formatAmount(project.revised_budget, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_final_cost, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_margin, company.currency)"/></td><td><bdi t-out="this.formatIndex(project.physical_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.financial_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.cost_performance_index)"/></td><td><bdi t-out="this.formatIndex(project.schedule_performance_index)"/></td><td><button class="btn btn-link" t-on-click="() => this.openConstruction(project, company)">Open control report</button></td></tr></tbody>
++              <tbody><tr t-if="!company.projects.length"><td colspan="9" class="text-muted">No active projects match your current access.</td></tr><tr t-foreach="company.projects" t-as="project" t-key="project.id"><th scope="row" t-out="project.name"/><td><bdi t-out="this.formatAmount(project.revised_budget, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_final_cost, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_margin, company.currency)"/></td><td><bdi t-out="this.formatIndex(project.physical_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.financial_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.cost_performance_index)"/></td><td><bdi t-out="this.formatIndex(project.schedule_performance_index)"/></td><td><button class="btn btn-link" t-on-click="() => this.openConstruction(project, company)">Open control report</button></td></tr></tbody>
+             </table>
+           </div>
++          <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap" role="group" aria-label="Project pages">
++            <small role="status"><bdi><span t-out="company.range_start"/>–<span t-out="company.range_end"/> / <span t-out="company.project_count"/></bdi> · <span>Totals include all permitted active projects.</span></small>
++            <div class="d-flex gap-2"><button class="btn btn-outline-primary" t-att-disabled="this.state.loading or !company.has_previous" t-on-click="() => this.pageProjects(company, -1)">Previous projects</button><button class="btn btn-outline-primary" t-att-disabled="this.state.loading or !company.has_next" t-on-click="() => this.pageProjects(company, 1)">Next projects</button></div>
++          </div>
+           <p class="text-muted">Physical progress is weighted by original WBS budget; missing approved progress is Undefined. Financial progress is certified gross divided by revised contract value. CPI/SPI use earned value, not billing. Each company and currency remains separate.</p>
+         </section>
+         <section aria-labelledby="jakh-overview-heading">
+diff --git a/addons/jakh_core/workflow.py b/addons/jakh_core/workflow.py
+new file mode 100644
+index 0000000..1a6e1ec
+--- /dev/null
++++ b/addons/jakh_core/workflow.py
+@@ -0,0 +1,10 @@
++"""Shared input checks for server-owned workflow values.
++
++Odoo applies context defaults after custom create overrides. Presence matters:
++False, zero and empty collections are still caller-supplied protected values.
++Keep this module free of framework imports so the boundary can be tested offline.
++"""
++
++
++def has_server_defaults(env, names):
++    return any('default_' + name in env.context for name in names)
+diff --git a/addons/jakh_estimate/__manifest__.py b/addons/jakh_estimate/__manifest__.py
+index 8e0b7c5..05191ab 100644
+--- a/addons/jakh_estimate/__manifest__.py
++++ b/addons/jakh_estimate/__manifest__.py
+@@ -1,6 +1,6 @@
+ {
+     'name': 'JAKH Construction Estimates',
+-    'version': '20.0.2.0.0',
++    'version': '20.0.2.0.1',
+     'author': 'JAKH',
+     'summary': 'Controlled BOQ studies, repeated buildings and native sales/project handover',
+     'description': 'Construction estimating with controlled BOQ intake, resource build-ups, repeated-building quantities, reviewed revisions and approved contract/project handover.',
+diff --git a/addons/jakh_estimate/models/boq_intake.py b/addons/jakh_estimate/models/boq_intake.py
+index 1e7949e..b42df3e 100644
+--- a/addons/jakh_estimate/models/boq_intake.py
++++ b/addons/jakh_estimate/models/boq_intake.py
+@@ -9,6 +9,7 @@ from openpyxl import load_workbook
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .estimate import FINANCIAL, _window
+ from ..services.costing import calculate_estimate, json_value
+@@ -69,7 +70,7 @@ class BoqImportBatch(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         self.env['jakh.estimate']._check_editor()
+-        if any(set(values) & self._server_fields for values in values_list):
++        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
+             raise AccessError(_('Intake results and workflow are assigned by reviewed actions.'))
+         records = super().create(values_list)
+         records.mapped('estimate_id')._ensure_mutable()
+diff --git a/addons/jakh_estimate/models/estimate.py b/addons/jakh_estimate/models/estimate.py
+index dd79458..734cf0f 100644
+--- a/addons/jakh_estimate/models/estimate.py
++++ b/addons/jakh_estimate/models/estimate.py
+@@ -4,6 +4,7 @@ from uuid import uuid4
+ 
+ from odoo import api, fields, models, Command, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ from odoo.tools import SQL
+ 
+ from ..services.costing import calculate_estimate, compare_versions, json_value, _decimal, MAX_AMOUNT, MAX_QUANTITY
+@@ -181,9 +182,11 @@ class JakhEstimate(models.Model):
+     def create(self, values_list):
+         self._check_editor()
+         protected = {'approved_version_id', 'approved_by_id', 'approved_at', 'sale_order_id', 'project_id', 'origin_estimate_id', 'cost_amount', 'sell_amount', 'margin_amount', 'budget_amount', 'unallocated_indirect_amount', 'pricing_basis', 'version_ids'}
++        if has_server_defaults(self.env, protected | {'state'}):
++            raise AccessError(_('Create a draft estimate; controlled references are assigned by workflow actions.'))
+         for values in values_list:
+             _validate_numbers(self.env, values, {'indirect_amount': MAX_AMOUNT, 'overhead_percent': 1000, 'profit_percent': 1000, 'header_markup_percent': 1000})
+-            if values.get('state', 'draft') != 'draft' or any(values.get(key) for key in protected):
++            if values.get('state', 'draft') != 'draft' or set(values) & protected:
+                 raise AccessError(_('Create a draft estimate; controlled references are assigned by workflow actions.'))
+             if not values.get('name') or values['name'] in ('New', self.env._('New')):
+                 values['name'] = self.env['ir.sequence'].next_by_code('jakh.estimate') or f'EST-{uuid4().hex[:12]}'
+@@ -421,9 +424,9 @@ class JakhEstimateLine(models.Model):
+         protected = {'total_quantity', 'secondary_quantity', 'effective_unit_cost', 'cost_amount', 'sell_amount', 'selling_unit_rate', 'indirect_allocated', 'budget_total'}
+         for values in values_list:
+             _validate_numbers(self.env, values, {'quantity': MAX_QUANTITY, 'unit_cost': MAX_QUANTITY, 'allocation_percent': 100, 'item_markup_percent': 1000})
+-        if any(protected.intersection(values) for values in values_list):
++        if has_server_defaults(self.env, protected) or any(protected.intersection(values) for values in values_list):
+             raise AccessError(_('Calculated line amounts are assigned by the costing service.'))
+-        if any(values.get('import_row_id') for values in values_list):
++        if has_server_defaults(self.env, {'import_row_id'}) or any('import_row_id' in values for values in values_list):
+             raise AccessError(_('Imported source references are assigned by reviewed intake.'))
+         self.env['jakh.estimate'].browse([values['estimate_id'] for values in values_list])._ensure_mutable()
+         return super().create(values_list)
+@@ -664,7 +667,7 @@ class SaleOrder(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(values.get('jakh_estimate_id') for values in values_list):
++        if has_server_defaults(self.env, {'jakh_estimate_id'}) or any(values.get('jakh_estimate_id') for values in values_list):
+             raise AccessError(_('Create an estimate-linked quotation through the approved estimate handover.'))
+         return super().create(values_list)
+ 
+@@ -709,7 +712,7 @@ class ProjectProject(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(values.get('jakh_estimate_id') for values in values_list):
++        if has_server_defaults(self.env, {'jakh_estimate_id'}) or any(values.get('jakh_estimate_id') for values in values_list):
+             raise AccessError(_('Create an estimate-linked project through the approved estimate handover.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_estimate/tests/test_estimate.py b/addons/jakh_estimate/tests/test_estimate.py
+index d103a13..24036e1 100644
+--- a/addons/jakh_estimate/tests/test_estimate.py
++++ b/addons/jakh_estimate/tests/test_estimate.py
+@@ -29,6 +29,33 @@ class TestEstimateWorkflow(TransactionCase):
+         estimate.with_user(self.manager).action_approve()
+         return estimate.with_user(self.manager)
+ 
++    def test_dashboard_counts_and_opens_estimates_in_review(self):
++        dashboard = self.env['jakh.dashboard'].with_user(self.manager)
++        action = 'jakh_estimate.action_estimate'
++        before = next(card['count'] for card in dashboard.get_data()['cards'] if card['action'] == action)
++        estimate = self._estimate()
++        estimate.action_submit()
++        card = next(card for card in dashboard.get_data()['cards'] if card['action'] == action)
++        self.assertEqual(estimate.state, 'review')
++        self.assertEqual(card['count'], before + 1)
++        contributors = self.env['jakh.estimate'].with_user(self.manager).search(card['domain'])
++        self.assertIn(estimate, contributors)
++        self.assertEqual(len(contributors), card['count'])
++        estimate.with_user(self.manager).action_approve()
++        after = next(card['count'] for card in dashboard.get_data()['cards'] if card['action'] == action)
++        self.assertEqual(after, before)
++
++    def test_estimate_and_source_links_reject_context_owned_workflow_values(self):
++        for model, names in {
++            'jakh.estimate': ('state', 'approved_version_id', 'approved_by_id', 'approved_at', 'sale_order_id', 'project_id'),
++            'jakh.estimate.line': ('import_row_id', 'cost_amount', 'total_quantity'),
++            'jakh.boq.import.batch': ('state', 'reviewed_by', 'row_ids', 'fingerprint'),
++            'sale.order': ('jakh_estimate_id',), 'project.project': ('jakh_estimate_id',),
++        }.items():
++            for name in names:
++                with self.subTest(model=model, field=name), self.assertRaises(AccessError), self.cr.savepoint():
++                    self.env[model].with_user(self.manager).with_context(**{'default_' + name: False}).create({})
++
+     def test_costing_versions_and_approval_lock(self):
+         estimate = self._estimate()
+         self.assertAlmostEqual(estimate.cost_amount, 11000)
+diff --git a/addons/jakh_operations/__manifest__.py b/addons/jakh_operations/__manifest__.py
+index 1ad1637..10a1359 100644
+--- a/addons/jakh_operations/__manifest__.py
++++ b/addons/jakh_operations/__manifest__.py
+@@ -1,7 +1,7 @@
+ {
+     'name': 'JAKH Contracting Operations',
+     'description': 'Connected contracting operations: approved project budgets, subcontract service acceptance, posted resource costs, controlled advances and retention, reporting and final accounts.',
+-    'version': '20.0.5.0.0',
++    'version': '20.0.5.0.1',
+     'author': 'JAKH',
+     'license': 'LGPL-3',
+     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account'],
+diff --git a/addons/jakh_operations/i18n/ar.po b/addons/jakh_operations/i18n/ar.po
+index ec65541..fbbdc1e 100644
+--- a/addons/jakh_operations/i18n/ar.po
++++ b/addons/jakh_operations/i18n/ar.po
+@@ -12616,3 +12616,15 @@ msgid ""
+ "state edit."
+ msgstr ""
+ "اعتمد استلام المواد من إجراء المخزون في النظام، وليس بتعديل الحالة مباشرةً."
++
++#. module: jakh_operations
++#. odoo-python
++#: code:addons/jakh_operations/models/construction_reporting.py:0
++msgid "Choose between 1 and 50 projects per dashboard page."
++msgstr "اختر من مشروع واحد إلى ٥٠ مشروعًا لكل صفحة في لوحة المعلومات."
++
++#. module: jakh_operations
++#. odoo-python
++#: code:addons/jakh_operations/models/construction_reporting.py:0
++msgid "Dashboard project offsets must be non-negative integers by company."
++msgstr "يجب أن تكون إزاحات صفحات المشاريع أعدادًا صحيحة غير سالبة لكل شركة."
+diff --git a/addons/jakh_operations/models/boq_location_budget.py b/addons/jakh_operations/models/boq_location_budget.py
+index 6806965..a64dd90 100644
+--- a/addons/jakh_operations/models/boq_location_budget.py
++++ b/addons/jakh_operations/models/boq_location_budget.py
+@@ -8,6 +8,7 @@ from decimal import Decimal
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .procurement import FINANCIAL, lock_records, require_role
+ from .construction_dimensions import check_dimensions
+@@ -58,8 +59,7 @@ class BoqLocationBudget(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, _ALLOCATION_ROLES)
+-        if any(set(values) & (self._server_fields | self._derived_fields) for values in values_list) or any(
+-                self.env.context.get('default_' + name) not in (None, False) for name in self._server_fields | self._derived_fields):
++        if any(set(values) & (self._server_fields | self._derived_fields) for values in values_list) or has_server_defaults(self.env, self._server_fields | self._derived_fields):
+             raise AccessError(_('Create draft allocation plans; approval and scope snapshots are server assigned.'))
+         allocations = super().create(values_list)
+         allocations.project_id._jakh_assert_open()
+@@ -229,8 +229,7 @@ class BoqLocationBudgetLine(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, _ALLOCATION_ROLES)
+-        if any(set(values) & {'company_id', 'currency_id'} for values in values_list) or any(
+-                self.env.context.get('default_' + name) not in (None, False) for name in ('company_id', 'currency_id')):
++        if any(set(values) & {'company_id', 'currency_id'} for values in values_list) or has_server_defaults(self.env, {'company_id', 'currency_id'}):
+             raise AccessError(_('Allocation row company and currency are derived from the approved source scope.'))
+         plans = self.env['jakh.boq.location.budget'].browse([
+             values.get('allocation_id', self.env.context.get('default_allocation_id')) for values in values_list
+diff --git a/addons/jakh_operations/models/certificate_completion.py b/addons/jakh_operations/models/certificate_completion.py
+index 71b01bd..e5b8046 100644
+--- a/addons/jakh_operations/models/certificate_completion.py
++++ b/addons/jakh_operations/models/certificate_completion.py
+@@ -8,6 +8,7 @@ import json
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .commercial import PaymentCertificate as OriginalCertificate
+ from .commercial import MeasurementLine as OriginalMeasurement
+@@ -246,7 +247,7 @@ class CertificateQuantitySnapshot(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
++        if has_server_defaults(self.env, QUANTITY_SNAPSHOTS) or any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
+             raise AccessError(_('Quantity evidence is frozen by certificate approval only.'))
+         return super().create(values_list)
+ 
+@@ -267,7 +268,7 @@ class CertificateVariationQuantitySnapshot(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
++        if has_server_defaults(self.env, QUANTITY_SNAPSHOTS) or any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
+             raise AccessError(_('Quantity evidence is frozen by certificate approval only.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_operations/models/closeout_guards.py b/addons/jakh_operations/models/closeout_guards.py
+index c0ec2a2..64e9ff2 100644
+--- a/addons/jakh_operations/models/closeout_guards.py
++++ b/addons/jakh_operations/models/closeout_guards.py
+@@ -1,6 +1,7 @@
+ """Keep closed project evidence readable while guarding new operational work."""
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .procurement import lock_records, require_role
+ 
+@@ -10,6 +11,13 @@ class ProjectCloseGuard(models.Model):
+ 
+     jakh_workflow_closed = fields.Boolean(readonly=True, copy=False, string='Commercially closed')
+ 
++    @api.model_create_multi
++    def create(self, values_list):
++        if (has_server_defaults(self.env, {'jakh_workflow_closed'})
++                or any('jakh_workflow_closed' in values for values in values_list)):
++            raise AccessError(_('Project closure and reopening require the approved final-account workflow.'))
++        return super().create(values_list)
++
+     def _jakh_assert_open(self):
+         self.check_access('read')
+         lock_records(self, budget=True)
+diff --git a/addons/jakh_operations/models/construction_dimensions.py b/addons/jakh_operations/models/construction_dimensions.py
+index d8d869b..d65f555 100644
+--- a/addons/jakh_operations/models/construction_dimensions.py
++++ b/addons/jakh_operations/models/construction_dimensions.py
+@@ -1,11 +1,11 @@
+ """One BOQ/location identity from requisition through posted project cost."""
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ 
+ def reject_derived_dimensions(env, values_list, names):
+-    if any(set(values) & set(names) for values in values_list) or any(
+-            env.context.get('default_' + name) for name in names):
++    if any(set(values) & set(names) for values in values_list) or has_server_defaults(env, names):
+         raise AccessError(_('Derived construction dimensions are assigned by their approved source documents only.'))
+ 
+ 
+diff --git a/addons/jakh_operations/models/construction_reporting.py b/addons/jakh_operations/models/construction_reporting.py
+index bddc2cb..8feaddd 100644
+--- a/addons/jakh_operations/models/construction_reporting.py
++++ b/addons/jakh_operations/models/construction_reporting.py
+@@ -16,6 +16,7 @@ import xlsxwriter
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .procurement import form_action, lock_records, require_role
+ from .reporting_workflow import REPORT_ROLES, OriginalDelivery, _totals
+@@ -301,32 +302,53 @@ class ConstructionControl(models.AbstractModel):
+         return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted native payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.')
+ 
+     @api.model
+-    def get_portfolio(self):
++    def get_portfolio(self, project_offsets=None, project_limit=20):
+         require_role(self.env, REPORT_ROLES)
++        if type(project_limit) is not int or not 1 <= project_limit <= 50:
++            raise ValidationError(_('Choose between 1 and 50 projects per dashboard page.'))
++        if project_offsets is None:
++            project_offsets = {}
++        if not isinstance(project_offsets, dict) or any(
++                not isinstance(key, str) or not key.isdecimal()
++                or type(value) is not int or value < 0 for key, value in project_offsets.items()):
++            raise ValidationError(_('Dashboard project offsets must be non-negative integers by company.'))
+         as_of = fields.Date.context_today(self)
+         sections = []
+         for company in self.env.companies:
+-            projects = self.env['project.project'].search([('company_id', '=', company.id), ('active', '=', True)])
++            Project = self.env['project.project']
++            project_domain = [('company_id', '=', company.id), ('active', '=', True)]
++            count = Project.search_count(project_domain)
++            offset = min(project_offsets.get(str(company.id), 0), max(0, ((count - 1) // project_limit) * project_limit))
++            projects = Project.search(project_domain, order='name,id', offset=offset, limit=project_limit)
+             overview = []
+             for project in projects:
+                 summary = self._summary(project, as_of)
+                 overview.append({'id': project.id, 'name': project.display_name,
+                                  **{key: summary[key] for key in ('revised_budget', 'forecast_final_cost', 'forecast_margin',
+                                                                  'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index')}})
+-            domain = [('company_id', '=', company.id), ('project_id', 'in', projects.ids), ('date', '<=', as_of)]
+-            facts = self.env['jakh.project.control.entry'].search(domain)
++            # Totals cover the entire permitted active portfolio, not just the
++            # visible page. Native grouped queries retain record/field rules
++            # and avoid materializing every historical fact in Python.
++            domain = [('company_id', '=', company.id), ('project_id.active', '=', True), ('date', '<=', as_of)]
++            kinds = ['commitment', 'actual_cost', 'certified_revenue', 'billed_revenue']
++            totals = dict(self.env['jakh.project.control.entry']._read_group(
++                domain + [('entry_type', 'in', kinds)], ['entry_type'], ['amount:sum']))
+             cards = []
+             for kind, label in [('commitment', _('Approved commitments')), ('actual_cost', _('Posted project costs')),
+                                 ('certified_revenue', _('Certified gross')), ('billed_revenue', _('Posted billing gross'))]:
+-                amount = float(sum((_number(fact.amount) for fact in facts if fact.entry_type == kind), Decimal(0)))
++                amount = float(totals.get(kind, 0))
+                 cards.append({'label': label, 'amount': amount, 'action': 'jakh_operations.action_control_entries',
+                               'domain': domain + [('entry_type', '=', kind)]})
+-            alerts = self.env['jakh.project.threshold.alert'].search([
+-                ('company_id', '=', company.id), ('project_id', 'in', projects.ids), ('state', 'in', ['open', 'escalated']),
+-            ])
++            alert_domain = [('company_id', '=', company.id), ('project_id.active', '=', True),
++                            ('state', 'in', ['open', 'escalated'])]
++            alert_count = self.env['jakh.project.threshold.alert'].search_count(alert_domain)
+             sections.append({'company': company.display_name, 'company_id': company.id, 'currency': company.currency_id.name,
+-                             'cards': cards, 'projects': overview, 'alerts': len(alerts),
+-                             'alert_domain': [('id', 'in', alerts.ids)], 'as_of': str(as_of)})
++                             'cards': cards, 'projects': overview, 'alerts': alert_count,
++                             'alert_domain': alert_domain, 'as_of': str(as_of),
++                             'project_count': count, 'offset': offset, 'limit': project_limit,
++                             'has_previous': offset > 0, 'has_next': offset + project_limit < count,
++                             'range_start': offset + 1 if count else 0,
++                             'range_end': min(offset + project_limit, count)})
+         return sections
+ 
+ 
+@@ -369,8 +391,7 @@ class ConstructionReport(models.TransientModel):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, REPORT_ROLES)
+-        if any(set(values) & self._output_fields for values in values_list) or any(
+-                self.env.context.get('default_' + name) not in (None, False) for name in self._output_fields):
++        if any(set(values) & self._output_fields for values in values_list) or has_server_defaults(self.env, self._output_fields):
+             raise AccessError(_('Generate construction report outputs through the report actions.'))
+         return super().create(values_list)
+ 
+@@ -865,8 +886,7 @@ class ProjectThresholdPolicy(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, REPORT_ROLES)
+-        if any(set(values) & self._server_fields for values in values_list) or any(
+-                self.env.context.get('default_' + name) not in (None, False) for name in self._server_fields):
++        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
+             raise AccessError(_('Use the controlled project threshold actions.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_operations/models/contract_revision.py b/addons/jakh_operations/models/contract_revision.py
+index 4772ed9..61d9326 100644
+--- a/addons/jakh_operations/models/contract_revision.py
++++ b/addons/jakh_operations/models/contract_revision.py
+@@ -11,6 +11,7 @@ from decimal import Decimal
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .project_control import ProjectVariation as OriginalVariation
+ from .procurement import FINANCIAL, creation_parents, form_action, lock_editable, lock_records, require_role
+@@ -146,7 +147,7 @@ class ContractBOQRevision(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+-        if any(set(values) & self._server_fields for values in values_list):
++        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
+             raise AccessError(_('BOQ revision workflow evidence is assigned by server actions.'))
+         records = super().create(values_list)
+         for record in records:
+@@ -310,7 +311,8 @@ class ContractBOQRevisionLine(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any('variation_id' in values or not _finite(values, ('quantity', 'unit_price', 'direct_unit_cost')) for values in values_list):
++        if (has_server_defaults(self.env, {'variation_id'})
++                or any('variation_id' in values or not _finite(values, ('quantity', 'unit_price', 'direct_unit_cost')) for values in values_list)):
+             raise AccessError(_('BOQ changes require finite amounts and workflow-controlled source links.'))
+         parents = creation_parents(self, values_list, 'revision_id', 'jakh.contract.boq.revision')
+         lock_editable(parents, ('draft',), _('Only draft BOQ revision items can be edited.'))
+@@ -375,7 +377,8 @@ class ContractBOQReport(models.TransientModel):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(set(values) & {'original_value', 'revised_value', 'generated_at', 'line_ids'} for values in values_list):
++        if (has_server_defaults(self.env, {'original_value', 'revised_value', 'generated_at', 'line_ids'})
++                or any(set(values) & {'original_value', 'revised_value', 'generated_at', 'line_ids'} for values in values_list)):
+             raise AccessError(_('Generate current BOQ evidence from the approved contract sources.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_operations/models/execution_controls.py b/addons/jakh_operations/models/execution_controls.py
+index e24eb04..12b46a3 100644
+--- a/addons/jakh_operations/models/execution_controls.py
++++ b/addons/jakh_operations/models/execution_controls.py
+@@ -16,6 +16,7 @@ from dateutil.relativedelta import relativedelta
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults as _has_server_defaults
+ 
+ from .procurement import FINANCIAL, form_action, lock_records, require_role
+ 
+@@ -28,11 +29,6 @@ def _finite_input(values, names):
+         return False
+ 
+ 
+-def _has_server_defaults(env, names):
+-    """RPC defaults are input too; readonly is not a server-side safeguard."""
+-    return any('default_' + name in env.context for name in names)
+-
+-
+ def _require_project_scope(record):
+     """Check the reusable customer/company/project/WBS boundary."""
+     if record.company_id not in record.env.companies:
+diff --git a/addons/jakh_operations/models/material_workflow.py b/addons/jakh_operations/models/material_workflow.py
+index 0441790..2a512a0 100644
+--- a/addons/jakh_operations/models/material_workflow.py
++++ b/addons/jakh_operations/models/material_workflow.py
+@@ -2,6 +2,7 @@
+ import math
+ from odoo import api, fields, models, Command, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ from .procurement import form_action, lock_records, require_role
+ from .construction_dimensions import check_dimensions
+ 
+@@ -24,7 +25,7 @@ def _factory_model(model):
+ def _source_create_guard(env, values_list):
+     if env.context.get('_jakh_material_flow') is not _MATERIAL_FLOW and (
+             any(any(values.get(name) for name in _SOURCE_FIELDS) for values in values_list)
+-            or any(env.context.get('default_' + name) for name in _SOURCE_FIELDS)):
++            or has_server_defaults(env, _SOURCE_FIELDS)):
+         raise AccessError(_('Material stock links are created by approved issue or return actions only.'))
+ 
+ 
+@@ -85,7 +86,7 @@ class MaterialRequest(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         if (any(set(values) & self._server_fields for values in values_list)
+-                or any(self.env.context.get('default_' + name) for name in self._server_fields)):
++                or has_server_defaults(self.env, self._server_fields)):
+             raise AccessError(_('Create draft site demands; workflow fields are server assigned.'))
+         for values in values_list:
+             for name in ('quantity', 'issue_quantity'):
+@@ -455,7 +456,7 @@ class MaterialReturn(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement'])
+-        if any(self.env.context.get('default_' + name) for name in self._server_fields):
++        if has_server_defaults(self.env, self._server_fields):
+             raise AccessError(_('Return provenance and approval are assigned by the material workflow only.'))
+         for values in values_list:
+             if set(values) & self._server_fields:
+@@ -655,36 +656,7 @@ class MaterialValuationJournalLine(models.Model):
+ class MaterialReturnAttachment(models.Model):
+     _inherit = 'ir.attachment'
+ 
+-    @api.model_create_multi
+-    def create(self, values_list):
+-        for values in values_list:
+-            if values.get('res_model') == 'jakh.material.return' and values.get('res_id'):
+-                document = self.env['jakh.material.return'].browse(values['res_id']).exists()
+-                document.check_access('read')
+-                if values.get('public'):
+-                    raise AccessError(_('Material-return evidence must remain private.'))
+-                if document and document.state != 'draft':
+-                    raise UserError(_('Return evidence is locked after submission.'))
+-        return super().create(values_list)
+-
+-    def write(self, values):
+-        for attachment in self:
+-            targets = [(attachment.res_model, attachment.res_id),
+-                       (values.get('res_model', attachment.res_model), values.get('res_id', attachment.res_id))]
+-            for model, identifier in targets:
+-                if model == 'jakh.material.return' and identifier:
+-                    document = self.env[model].browse(identifier).exists()
+-                    document.check_access('read')
+-                    if document and document.state != 'draft':
+-                        raise UserError(_('Return evidence is locked after submission.'))
+-                    if values.get('public'):
+-                        raise AccessError(_('Material-return evidence must remain private.'))
+-        return super().write(values)
+-
+-    def unlink(self):
+-        for attachment in self.filtered(lambda row: row.res_model == 'jakh.material.return' and row.res_id):
+-            document = self.env[attachment.res_model].browse(attachment.res_id).exists()
+-            document.check_access('read')
+-            if document and document.state != 'draft':
+-                raise UserError(_('Return evidence is locked after submission.'))
+-        return super().unlink()
++    def _jakh_controlled_attachment_states(self):
++        # Reuse the same source/destination locks, context-default resolution
++        # and privacy checks as controlled Quality/HSE documents.
++        return {**super()._jakh_controlled_attachment_states(), 'jakh.material.return': ('draft',)}
+diff --git a/addons/jakh_operations/models/procurement.py b/addons/jakh_operations/models/procurement.py
+index 67598b9..97cc4c9 100644
+--- a/addons/jakh_operations/models/procurement.py
++++ b/addons/jakh_operations/models/procurement.py
+@@ -1,5 +1,6 @@
+ from odoo import api, fields, models, Command, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ from ..services import commitment, availability
+ 
+ FINANCIAL = 'jakh_core.group_financial'
+@@ -71,6 +72,9 @@ class PurchaseRequest(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
++        protected = {'state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'}
++        if has_server_defaults(self.env, protected):
++            raise AccessError(_('Workflow values are assigned by server actions.'))
+         for vals in values_list:
+             if any(key in vals for key in ('approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id')) or vals.get('state', 'draft') != 'draft':
+                 raise AccessError(_('Workflow values are assigned by server actions.'))
+@@ -272,7 +276,7 @@ class PurchaseOrder(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values):
+-        if any(vals.get('jakh_request_id') for vals in values) or self.env.context.get('default_jakh_request_id'):
++        if any(vals.get('jakh_request_id') for vals in values) or has_server_defaults(self.env, {'jakh_request_id'}):
+             raise AccessError(_('Create linked POs through the approved requisition.'))
+         return super().create(values)
+ 
+@@ -312,7 +316,7 @@ class PurchaseOrderLine(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values):
+-        if any(vals.get('jakh_request_line_id') for vals in values) or self.env.context.get('default_jakh_request_line_id'):
++        if any(vals.get('jakh_request_line_id') for vals in values) or has_server_defaults(self.env, {'jakh_request_line_id'}):
+             raise AccessError(_('Create linked PO lines through the approved requisition.'))
+         orders = creation_parents(self, values, 'order_id', 'purchase.order')
+         orders.check_access('read')
+diff --git a/addons/jakh_operations/models/project_control.py b/addons/jakh_operations/models/project_control.py
+index 995550d..b792dc0 100644
+--- a/addons/jakh_operations/models/project_control.py
++++ b/addons/jakh_operations/models/project_control.py
+@@ -11,6 +11,7 @@ from decimal import Decimal
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .procurement import FINANCIAL, form_action, lock_records, require_role
+ 
+@@ -244,7 +245,8 @@ class ProjectBudgetRevision(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+-        if any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list):
++        if (has_server_defaults(self.env, self._server_fields)
++                or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
+             raise AccessError(_('Budget-revision workflow values are assigned by server actions.'))
+         return super().create(values_list)
+ 
+@@ -339,7 +341,8 @@ class ProjectForecast(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+-        if any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list):
++        if (has_server_defaults(self.env, self._server_fields)
++                or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
+             raise AccessError(_('Forecast workflow values are assigned by server actions.'))
+         return super().create(values_list)
+ 
+@@ -444,7 +447,8 @@ class ProjectVariation(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+-        if any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list):
++        if (has_server_defaults(self.env, self._server_fields)
++                or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
+             raise AccessError(_('Variation workflow values are assigned by server actions.'))
+         return super().create(values_list)
+ 
+@@ -608,7 +612,8 @@ class ProjectControlReport(models.TransientModel):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+-        if any(set(values) & {'line_ids', 'scope_note'} for values in values_list):
++        if (has_server_defaults(self.env, {'line_ids', 'scope_note'})
++                or any(set(values) & {'line_ids', 'scope_note'} for values in values_list)):
+             raise AccessError(_('Generate project-control output from approved and posted sources.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_operations/models/reporting_workflow.py b/addons/jakh_operations/models/reporting_workflow.py
+index 4f15e64..cd8d689 100644
+--- a/addons/jakh_operations/models/reporting_workflow.py
++++ b/addons/jakh_operations/models/reporting_workflow.py
+@@ -13,6 +13,7 @@ from dateutil.relativedelta import relativedelta
+ 
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .execution_controls import (
+     ProjectCashForecast as OriginalCashForecast,
+@@ -550,7 +551,8 @@ class CashflowPolicy(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_finance'])
+-        if any(set(values) & {'approved_by', 'approved_at'} or values.get('state', 'draft') != 'draft' for values in values_list):
++        if (has_server_defaults(self.env, {'state', 'approved_by', 'approved_at'})
++                or any(set(values) & {'approved_by', 'approved_at'} or values.get('state', 'draft') != 'draft' for values in values_list)):
+             raise AccessError(_('Cash-flow policy approval is assigned by server actions.'))
+         return super().create(values_list)
+ 
+@@ -660,7 +662,7 @@ class FinancialReport(models.TransientModel):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(set(values) & self._output_fields for values in values_list):
++        if has_server_defaults(self.env, self._output_fields) or any(set(values) & self._output_fields for values in values_list):
+             raise AccessError(_('Financial report totals are generated from posted journal items.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_operations/models/subcontract_workflow.py b/addons/jakh_operations/models/subcontract_workflow.py
+index a1a9435..6f9ccb4 100644
+--- a/addons/jakh_operations/models/subcontract_workflow.py
++++ b/addons/jakh_operations/models/subcontract_workflow.py
+@@ -10,6 +10,7 @@ from decimal import Decimal
+ 
+ from odoo import api, fields, models, Command, _
+ from odoo.exceptions import AccessError, UserError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ from .procurement import FINANCIAL, form_action, lock_records, require_role
+ from .procurement import PurchaseOrderLine as ApprovedPurchaseOrderLine
+@@ -36,7 +37,8 @@ class PurchaseOrderLine(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(set(values) & {'jakh_requires_ses', 'jakh_amendment_id'} for values in values_list):
++        if (has_server_defaults(self.env, {'jakh_requires_ses', 'jakh_amendment_id'})
++                or any(set(values) & {'jakh_requires_ses', 'jakh_amendment_id'} for values in values_list)):
+             raise AccessError(_('Subcontract matching and amendment references are assigned by server actions.'))
+         return super().create(values_list)
+ 
+@@ -246,7 +248,7 @@ class SubcontractServiceReversal(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_finance'])
+-        if any(set(values) & self._server_fields for values in values_list):
++        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
+             raise AccessError(_('Service correction workflow values are assigned by server actions.'))
+         return super().create(values_list)
+ 
+@@ -323,7 +325,7 @@ class AccountMove(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values_list):
+-        if any(values.get('jakh_service_entry_id') for values in values_list):
++        if has_server_defaults(self.env, {'jakh_service_entry_id'}) or any(values.get('jakh_service_entry_id') for values in values_list):
+             raise AccessError(_('Create service-entry bills through the approved service entry.'))
+         return super().create(values_list)
+ 
+@@ -431,7 +433,7 @@ class SubcontractAmendment(models.Model):
+     @api.model_create_multi
+     def create(self, values_list):
+         require_role(self.env, ['group_manager', 'group_procurement', 'group_finance'])
+-        if any(set(values) & self._server_fields for values in values_list):
++        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
+             raise AccessError(_('Subcontract amendment workflow values are assigned by server actions.'))
+         return super().create(values_list)
+ 
+diff --git a/addons/jakh_operations/tests/test_construction_reporting.py b/addons/jakh_operations/tests/test_construction_reporting.py
+index 254cebc..03b383a 100644
+--- a/addons/jakh_operations/tests/test_construction_reporting.py
++++ b/addons/jakh_operations/tests/test_construction_reporting.py
+@@ -86,6 +86,32 @@ class TestConstructionReporting(TransactionCase):
+         policy.action_approve()
+         return policy
+ 
++    def test_portfolio_pages_bound_detail_and_preserve_full_permission_scoped_totals(self):
++        Project = self.env['project.project'].with_user(self.manager)
++        Project.create([{'name': 'AAAA dashboard page %s' % number, 'company_id': self.company.id,
++                         'privacy_visibility': 'employees'} for number in range(3)])
++        before = next(section for section in self.control.get_portfolio(project_limit=2)
++                      if section['company_id'] == self.company.id)
++        baseline = next(card['amount'] for card in before['cards'] if ('entry_type', '=', 'actual_cost') in card['domain'])
++        self._fact('actual_cost', 123, 'off-page-dashboard-cost')
++        first = next(section for section in self.control.get_portfolio(project_limit=2)
++                     if section['company_id'] == self.company.id)
++        second = next(section for section in self.control.get_portfolio(
++            project_limit=2, project_offsets={str(self.company.id): 2}) if section['company_id'] == self.company.id)
++        self.assertEqual(len(first['projects']), 2)
++        self.assertNotIn(self.project.id, [project['id'] for project in first['projects']])
++        self.assertTrue(first['has_next']); self.assertFalse(first['has_previous'])
++        self.assertTrue(second['has_previous'])
++        self.assertFalse({project['id'] for project in first['projects']} & {project['id'] for project in second['projects']})
++        self.assertEqual(first['cards'], second['cards'])
++        card = next(card for card in first['cards'] if ('entry_type', '=', 'actual_cost') in card['domain'])
++        self.assertEqual(card['amount'], baseline + 123)
++        facts = self.env['jakh.project.control.entry'].with_user(self.manager).search(card['domain'])
++        self.assertEqual(sum(facts.mapped('amount')), card['amount'])
++        for limit, offsets in [(0, None), (51, None), (True, None), (2, {'1': -1}), (2, {'1': True}), (2, {1: 0})]:
++            with self.subTest(limit=limit, offsets=offsets), self.assertRaises(ValidationError):
++                self.control.get_portfolio(project_limit=limit, project_offsets=offsets)
++
+     def test_dimensions_reconcile_once_and_do_not_fabricate_historical_allocations(self):
+         self._fact('commitment', 500, 'building-a-commitment')
+         self._fact('actual_cost', 200, 'building-a-actual')
+diff --git a/addons/jakh_operations/tests/test_context_integrity.py b/addons/jakh_operations/tests/test_context_integrity.py
+index 6168fa2..b9c7f87 100644
+--- a/addons/jakh_operations/tests/test_context_integrity.py
++++ b/addons/jakh_operations/tests/test_context_integrity.py
+@@ -102,6 +102,31 @@ class TestConstructionContextIntegrity(TransactionCase):
+             with self.subTest(field=name), self.assertRaises(AccessError), self.cr.savepoint():
+                 self.env['account.move.line'].with_user(self.manager).with_context(**{'default_' + name: value}).create({})
+ 
++    def test_older_workflows_and_report_outputs_reject_context_defaults_including_false(self):
++        protected = {
++            'jakh.purchase.request': ('state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'),
++            'jakh.project.budget.revision': ('state', 'approved_by', 'approved_at', 'approved_delta'),
++            'jakh.project.forecast': ('state', 'approved_by', 'approved_at'),
++            'jakh.project.variation': ('state', 'approved_by', 'approved_at'),
++            'jakh.subcontract.service.reversal': ('state',),
++            'jakh.subcontract.amendment': ('state',),
++            'jakh.cashflow.policy': ('state', 'approved_by', 'approved_at'),
++            'jakh.project.control.report': ('line_ids', 'scope_note'),
++            'jakh.financial.report': ('line_ids', 'scope_note'),
++            'jakh.construction.report': ('cost_line_ids', 'xlsx_attachment_id'),
++            'purchase.order.line': ('jakh_requires_ses', 'jakh_amendment_id'),
++            'account.move': ('jakh_service_entry_id',),
++            'jakh.project.contract': ('jakh_estimate_id',),
++            'project.project': ('jakh_workflow_closed',),
++            'jakh.contract.boq.revision': ('state',),
++            'jakh.contract.boq.revision.line': ('variation_id',),
++            'jakh.contract.boq.report': ('original_value', 'line_ids'),
++        }
++        for model, names in protected.items():
++            for name in names:
++                with self.subTest(model=model, name=name), self.assertRaises(AccessError), self.cr.savepoint():
++                    self.env[model].with_user(self.manager).with_context(**{'default_' + name: False}).create({})
++
+     def test_legitimate_draft_source_data_remains_usable_and_audited_acceptance_is_not_skipped(self):
+         progress = self.env['jakh.project.schedule.progress'].with_user(self.pm).create(self._data('jakh.project.schedule.progress'))
+         self.assertEqual(progress.state, 'draft')
+diff --git a/addons/jakh_operations/wizard/financial_report.py b/addons/jakh_operations/wizard/financial_report.py
+index b555e85..81b6c03 100644
+--- a/addons/jakh_operations/wizard/financial_report.py
++++ b/addons/jakh_operations/wizard/financial_report.py
+@@ -2,6 +2,7 @@ from collections import defaultdict
+ from decimal import Decimal
+ from odoo import api, fields, models, _
+ from odoo.exceptions import AccessError, UserError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ from ..models.procurement import require_role, form_action
+ from ..services import aging_bucket
+ 
+@@ -26,7 +27,7 @@ class FinancialReport(models.TransientModel):
+ 
+     @api.model_create_multi
+     def create(self, values):
+-        if any(set(value) & {'scope_note', 'line_ids'} for value in values):
++        if has_server_defaults(self.env, {'scope_note', 'line_ids'}) or any(set(value) & {'scope_note', 'line_ids'} for value in values):
+             raise AccessError(_('Generate report output from posted journal items.'))
+         return super().create(values)
+ 
+diff --git a/addons/jakh_workflow/__manifest__.py b/addons/jakh_workflow/__manifest__.py
+index 9d1d166..74abec3 100644
+--- a/addons/jakh_workflow/__manifest__.py
++++ b/addons/jakh_workflow/__manifest__.py
+@@ -1,5 +1,5 @@
+ {
+-    'name': 'JAKH Estimate-to-Commercial Handover', 'version': '20.0.2.0.0',
++    'name': 'JAKH Estimate-to-Commercial Handover', 'version': '20.0.2.0.1',
+     'author': 'JAKH', 'license': 'LGPL-3',
+     'depends': ['jakh_estimate', 'jakh_operations'],
+     'data': ['views/handover_views.xml'], 'installable': True,
+diff --git a/addons/jakh_workflow/handover.py b/addons/jakh_workflow/handover.py
+index 1d47082..53e0485 100644
+--- a/addons/jakh_workflow/handover.py
++++ b/addons/jakh_workflow/handover.py
+@@ -2,6 +2,7 @@ from decimal import Decimal, InvalidOperation
+ 
+ from odoo import api, fields, models, Command
+ from odoo.exceptions import AccessError, ValidationError
++from odoo.addons.jakh_core.workflow import has_server_defaults
+ 
+ 
+ class Estimate(models.Model):
+@@ -55,7 +56,7 @@ class Contract(models.Model):
+ 
+     @api.model_create_multi
+     def create(self, values):
+-        if any(row.get('jakh_estimate_id') for row in values):
++        if has_server_defaults(self.env, {'jakh_estimate_id'}) or any(row.get('jakh_estimate_id') for row in values):
+             raise AccessError(self.env._('Create estimate-linked contracts through approved handover.'))
+         return super().create(values)
+ 
+diff --git a/deploy/review-verification.json b/deploy/review-verification.json
+new file mode 100644
+index 0000000..5d66997
+--- /dev/null
++++ b/deploy/review-verification.json
+@@ -0,0 +1,53 @@
++{
++  "reviewedOn": "2026-10-16",
++  "baseCommit": "437b1ea1bf05251b60baaea2123658681d2c4c5b",
++  "branch": "fix/review-controls",
++  "patchVersions": {
++    "jakh_core": "20.0.2.0.1",
++    "jakh_assurance": "20.0.2.0.1",
++    "jakh_estimate": "20.0.2.0.1",
++    "jakh_operations": "20.0.5.0.1",
++    "jakh_workflow": "20.0.2.0.1"
++  },
++  "scope": "Source fixes and available regression checks; no deployed application or customer data changed.",
++  "portablePython": {
++    "run": 152,
++    "passed": 151,
++    "skipped": 1,
++    "failures": 0,
++    "errors": 0,
++    "skipReason": "Optional Ruby/Psych YAML parser is not installed."
++  },
++  "standaloneArithmetic": {
++    "estimatingPassed": 14,
++    "operationsPassed": 9
++  },
++  "frontend": {
++    "scriptsPassed": [
++      "navigation",
++      "dashboard",
++      "language_switch",
++      "routes",
++      "crm_guidance"
++    ]
++  },
++  "sourceAndRtl": {
++    "pinnedOdooArchiveHashVerified": true,
++    "actualReviewedRtlCompilerUsed": true,
++    "nativeLayoutSourceChecksPassed": true
++  },
++  "nativeDatabase": {
++    "status": "not-run",
++    "reason": "Sandbox cannot launch PostgreSQL under a separate unprivileged account; native tagged regressions were added but not executed."
++  },
++  "testEnvironmentLimits": [
++    "Matching psycopg2-binary distribution used only in the isolated test environment.",
++    "Optional python-ldap binding excluded from the local test environment because LDAP system headers are unavailable; auth_ldap is not in the selected runtime profile. No upstream requirement or deployment pin was changed."
++  ],
++  "browserVerified": false,
++  "containerBuildAccepted": false,
++  "productionAccepted": false,
++  "customerUatSigned": false,
++  "upgradeGuide": "../requirements/REVIEW-FIXES.md",
++  "publicationCheck": "Run the tracked/staged publication checker before commit and push; one preserved upstream README historical-path warning remains. Git history was not scanned by that checker."
++}
+diff --git a/requirements/REVIEW-FIXES.md b/requirements/REVIEW-FIXES.md
+new file mode 100644
+index 0000000..e37b46a
+--- /dev/null
++++ b/requirements/REVIEW-FIXES.md
+@@ -0,0 +1,55 @@
++# Source-review corrections — 16 October 2026
++
++These changes correct source defects found in the review of commit
++`437b1ea1bf05251b60baaea2123658681d2c4c5b`. They have not been deployed to
++JAKH.net, installed into a customer database, or accepted for production.
++
++| Finding | Change | Regression evidence |
++|---|---|---|
++| Server-owned values accepted through context defaults | Shared presence-based check in `jakh_core.workflow`, used by older approval, source-link, quantity-snapshot, reporting and post-award revision guards; false/zero defaults are also input | `test_context_integrity.py`, `test_estimate.py`, `test_assurance.py` |
++| Controlled attachments could change parent without checking destination | Resolve native defaults during upload, check both current/proposed parents in a fixed lock order, require write access, validate existence, and keep linked files private; material-return evidence uses the same implementation | `test_assurance.py`, existing material-return regressions |
++| Future permit could start early | Validate complete start/end window after the transition lock, including start and expiry boundaries | `test_assurance.py` |
++| Estimate approval card queried a nonexistent state | Count `review` estimates and retain the exact drill-down domain | `test_estimate.py` |
++| Pending reviews diluted turnaround averages | Restrict average queries to timestamped completions, retain genuine zero-day completions, and expose pending review age separately | `test_assurance.py` |
++| Unbounded dashboard detail and Python ledger totals | Server-enforced pages of at most 50 projects (20 in the client), per-company paging, native permission-scoped grouped totals for the full active portfolio, and count-based alert queries | `test_construction_reporting.py`, `test_dashboard_frontend.mjs` |
++| Older acceptance matrix appeared to contradict later engineering work | Explicit links from every SOW scenario to the newer implementation steps and tests; human acceptance fields stay unsigned | `test_addon_static.py` |
++
++The maintained theme, native navigation, language switch, financial separation,
++source links, ledgers and approval roles are preserved. New messages and paging
++controls have Arabic translations. The five changed addons carry patch-version
++increments so an authorized installation can load the updated views and fields.
++
++## Verification and remaining acceptance
++
++Run the repository Python suite with the verified native source, libsass and the
++reviewed RTL compiler available. Run all five frontend scripts in README.md,
++the estimating/operations arithmetic tests and the publication checker. See
++`deploy/review-verification.json` for the checks reproduced for this patch.
++
++The new native database tests are source changes, not passing native evidence.
++This sandbox cannot start PostgreSQL as a separate unprivileged account. A
++fresh, marked, stopped synthetic acceptance target is required to run them.
++Do not weaken database process isolation or repurpose retained customer/demo
++state to bypass that limitation.
++
++Before deployment, reproduce the full tagged suite and actual English/Arabic
++screens and exports on the selected host. Test attachment uploads/relinks,
++future/expired permits, role/company restrictions, zero/pending review averages,
++and first/next/last dashboard pages. Verify every page uses identical full-scope
++card totals and permission-matching drill-downs. Measure dashboard query counts,
++latency and memory with representative project/ledger volumes; pagination and
++database aggregation are not a measured performance SLA.
++
++After an authorized coordinated database-plus-filestore backup, upgrade the
++changed addons through the deployment's reviewed offline upgrade procedure:
++`jakh_core`, `jakh_estimate`, `jakh_assurance`, `jakh_operations`, `jakh_workflow`.
++Rebuild runtime assets and verify the pending-age field and translated paging
++controls. This document does not authorize that production operation. Rebuilding
++or reverting source does not revert database changes; preserve a recoverable
++matched backup and follow the existing relocation and deployment guides.
++
++Keep production hosting, identity/MFA, independent security review, finance and
++customer UAT, residency, recovery objectives, live integrations and tax/localization
++acceptance open until their required evidence and authorized approvals exist.
++Historical native test counts remain historical and are not replaced by the
++portable checks reproduced here.
+diff --git a/requirements/acceptance-matrix.json b/requirements/acceptance-matrix.json
+index 54c3704..49e3261 100644
+--- a/requirements/acceptance-matrix.json
++++ b/requirements/acceptance-matrix.json
+@@ -14,6 +14,393 @@
+     "productionAcceptance": false,
+     "limits": "Does not close unrelated estimating/import, supplier scorecard, escalation, material-planning, asset/WIP or statutory reporting gaps; real vendor/identity/tax/hosting acceptance is external evidence, not a synthetic fixture."
+   },
++  "engineeringReconciliation": {
++    "reconciledOn": "2026-10-16",
++    "implementationRegister": "construction-completion-15.json",
++    "policy": "gapScenarios.state tracks customer/SOW acceptance. Linked engineering implementation and tests do not change that state or constitute customer, native regression, deployment or production sign-off. Read each linked step boundary and acceptance criterion together.",
++    "coverage": {
++      "TND-01": {
++        "implementationSteps": [
++          3
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_multifile_preview_review_atomic_commit_and_retry",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_named_mapping_and_total_reconciliation_errors"
++        ]
++      },
++      "TND-02": {
++        "implementationSteps": [
++          5
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
++          "addons/jakh_estimate/tests/test_estimate.py"
++        ]
++      },
++      "TND-03": {
++        "implementationSteps": [
++          5
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
++          "addons/jakh_estimate/tests/test_estimate.py"
++        ]
++      },
++      "TND-04": {
++        "implementationSteps": [
++          3
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_multifile_preview_review_atomic_commit_and_retry",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_named_mapping_and_total_reconciliation_errors"
++        ]
++      },
++      "TND-05": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "TND-06": {
++        "implementationSteps": [
++          5
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
++          "addons/jakh_estimate/tests/test_estimate.py"
++        ]
++      },
++      "TND-07": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "TND-08": {
++        "implementationSteps": [
++          5
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
++          "addons/jakh_estimate/tests/test_estimate.py"
++        ]
++      },
++      "TND-09": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "TND-10": {
++        "implementationSteps": [
++          5
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
++          "addons/jakh_estimate/tests/test_estimate.py"
++        ]
++      },
++      "TND-11": {
++        "implementationSteps": [
++          5
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
++          "addons/jakh_estimate/tests/test_estimate.py"
++        ]
++      },
++      "TND-12": {
++        "implementationSteps": [
++          4
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_costing_standalone.py",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover"
++        ]
++      },
++      "TND-13": {
++        "implementationSteps": [
++          3
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_multifile_preview_review_atomic_commit_and_retry",
++          "addons/jakh_estimate/tests/test_boq_intake.py::test_named_mapping_and_total_reconciliation_errors"
++        ]
++      },
++      "PLN-01": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "PLN-02": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "PLN-03": {
++        "implementationSteps": [
++          10
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_assurance/tests/test_assurance.py",
++          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
++        ]
++      },
++      "PLN-04": {
++        "implementationSteps": [
++          8
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_subcontract_workflow.py",
++          "addons/jakh_operations/tests/test_subcontract_cash_workflow.py",
++          "addons/jakh_operations/tests/test_end_to_end.py"
++        ]
++      },
++      "PLN-05": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "PLN-06": {
++        "implementationSteps": [
++          10,
++          14
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_assurance/tests/test_assurance.py",
++          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined",
++          "addons/jakh_operations/tests/test_integration_mapping.py",
++          "addons/jakh_operations/tests/test_actual_integration.py",
++          "addons/jakh_operations/tests/test_integration_http.py"
++        ]
++      },
++      "PLN-07": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "PLN-08": {
++        "implementationSteps": [
++          14
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_integration_mapping.py",
++          "addons/jakh_operations/tests/test_actual_integration.py",
++          "addons/jakh_operations/tests/test_integration_http.py"
++        ]
++      },
++      "EXE-01": {
++        "implementationSteps": [
++          7
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_material_completion.py",
++          "addons/jakh_operations/tests/test_material_matching.py"
++        ]
++      },
++      "EXE-02": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "EXE-03": {
++        "implementationSteps": [
++          7,
++          8
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_material_completion.py",
++          "addons/jakh_operations/tests/test_material_matching.py",
++          "addons/jakh_operations/tests/test_subcontract_workflow.py",
++          "addons/jakh_operations/tests/test_subcontract_cash_workflow.py",
++          "addons/jakh_operations/tests/test_end_to_end.py"
++        ]
++      },
++      "EXE-04": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "EXE-05": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "EXE-06": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "TOF-01": {
++        "implementationSteps": [
++          10
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_assurance/tests/test_assurance.py",
++          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
++        ]
++      },
++      "TOF-02": {
++        "implementationSteps": [
++          10
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_assurance/tests/test_assurance.py",
++          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
++        ]
++      },
++      "TOF-03": {
++        "implementationSteps": [
++          10
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_assurance/tests/test_assurance.py",
++          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
++        ]
++      },
++      "TOF-04": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "TOF-05": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "PRC-01": {
++        "implementationSteps": [
++          1
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_core/tests/test_construction_setup.py",
++          "addons/jakh_operations/tests/test_boq_location_budget.py"
++        ]
++      },
++      "PRC-02": {
++        "implementationSteps": [
++          13
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_operations.py",
++          "addons/jakh_operations/tests/test_context_integrity.py",
++          "addons/jakh_operations/tests/test_ledger_retry_integrity.py",
++          "addons/jakh_operations/tests/test_integration_http.py"
++        ]
++      },
++      "PRC-03": {
++        "implementationSteps": [
++          13
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_operations.py",
++          "addons/jakh_operations/tests/test_context_integrity.py",
++          "addons/jakh_operations/tests/test_ledger_retry_integrity.py",
++          "addons/jakh_operations/tests/test_integration_http.py"
++        ]
++      },
++      "PRC-04": {
++        "implementationSteps": [
++          13
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_operations.py",
++          "addons/jakh_operations/tests/test_context_integrity.py",
++          "addons/jakh_operations/tests/test_ledger_retry_integrity.py",
++          "addons/jakh_operations/tests/test_integration_http.py"
++        ]
++      },
++      "PRC-05": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "PRC-06": {
++        "implementationSteps": [
++          7
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_material_completion.py",
++          "addons/jakh_operations/tests/test_material_matching.py"
++        ]
++      },
++      "COM-01": {
++        "implementationSteps": [
++          11,
++          12
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_construction_reporting.py",
++          "addons/jakh_operations/tests/test_boq_location_budget.py",
++          "addons/jakh_operations/tests/test_pdf_renderer.py",
++          "addons/jakh_operations/tests/test_reporting_workflow.py",
++          "tests/test_dashboard_frontend.mjs"
++        ]
++      },
++      "COM-02": {
++        "implementationSteps": [
++          6
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_contract_revision.py::test_addition_preserves_baseline_and_publishes_once",
++          "addons/jakh_operations/tests/test_contract_revision.py::test_unperformed_omission_reduces_scope_without_double_invoice_deduction"
++        ]
++      },
++      "COM-03": {
++        "implementationSteps": [],
++        "engineeringStatus": "separate-sow-scope",
++        "tests": []
++      },
++      "COM-04": {
++        "implementationSteps": [
++          2,
++          6,
++          8,
++          9
++        ],
++        "engineeringStatus": "see-linked-engineering-steps",
++        "tests": [
++          "addons/jakh_operations/tests/test_certificate_completion.py::test_full_route_return_resubmit_and_no_finance_bypass",
++          "addons/jakh_operations/tests/test_contract_revision.py::test_addition_preserves_baseline_and_publishes_once",
++          "addons/jakh_operations/tests/test_contract_revision.py::test_unperformed_omission_reduces_scope_without_double_invoice_deduction",
++          "addons/jakh_operations/tests/test_subcontract_workflow.py",
++          "addons/jakh_operations/tests/test_subcontract_cash_workflow.py",
++          "addons/jakh_operations/tests/test_end_to_end.py",
++          "addons/jakh_operations/tests/test_certificate_completion.py::test_quantity_snapshots_include_variations_and_preserve_prior_certificate",
++          "addons/jakh_operations/tests/test_closeout_workflow.py"
++        ]
++      }
++    }
++  },
+   "gapScenarios": [
+     {"id":"TND-01","owner":"Estimating","state":"planned","acceptance":"Map customer-specific workbook columns to typed BOQ fields; preview unmapped/invalid rows; reject errors before committing; reconcile row counts, quantities and totals."},
+     {"id":"TND-02","owner":"Estimating","state":"partial","acceptance":"Compare two approved study versions; identify added/removed/changed lines using stable identities; reconcile quantities, rates and selling-value deltas; drill to both versions.","technicalEvidence":["addons/jakh_estimate/tests/test_estimate.py::test_costing_versions_and_approval_lock"]},
+diff --git a/tests/test_addon_static.py b/tests/test_addon_static.py
+index 47fb799..4a67ce5 100644
+--- a/tests/test_addon_static.py
++++ b/tests/test_addon_static.py
+@@ -131,6 +131,19 @@ class AddonStructure(unittest.TestCase):
+         self.assertIsNone(matrix['signOff']['customerApprover'])
+         self.assertIsNone(matrix['signOff']['approvedOn'])
+ 
++    def test_engineering_coverage_reconciles_with_steps_without_accepting_sow(self):
++        matrix = json.loads((ROOT / 'requirements/acceptance-matrix.json').read_text())
++        completion = json.loads((ROOT / 'requirements/construction-completion-15.json').read_text())
++        coverage = matrix['engineeringReconciliation']['coverage']
++        self.assertEqual(set(coverage), {row['id'] for row in matrix['gapScenarios']})
++        for identifier, row in coverage.items():
++            linked = [step for step in completion['steps'] if identifier in step.get('relatedSowGaps', [])]
++            self.assertEqual(row['implementationSteps'], [step['step'] for step in linked])
++            for evidence in row['tests']:
++                self.assertTrue((ROOT / evidence.split('::')[0]).is_file(), evidence)
++        self.assertFalse(completion['customerUatSigned'])
++        self.assertFalse(completion['productionAccepted'])
++
+ 
+ if __name__ == '__main__':
+     unittest.main()
+diff --git a/tests/test_dashboard_frontend.mjs b/tests/test_dashboard_frontend.mjs
+index d8848e0..cdfeb3f 100644
+--- a/tests/test_dashboard_frontend.mjs
++++ b/tests/test_dashboard_frontend.mjs
+@@ -36,4 +36,31 @@ assert.equal(opened.context.lang, 'en_US');
+ context.user.context.lang = 'ar_001';
+ assert.match(dashboard.formatAmount(250, 'AED'), /د\.إ\./);
+ assert.equal(dashboard.formatIndex(null), 'Undefined');
+-console.log('Dashboard drill-down and project control: 17 assertions passed (exact scope, native actions, English/Arabic amounts, undefined indices).');
++const calls = [];
++dashboard.orm = { call: async (...args) => { calls.push(args); return { cards: [], companies: [], portfolio: [] }; } };
++dashboard.state.loading = false;
++const company = { company_id: 4, offset: 0, limit: 20, has_previous: false, has_next: true };
++await dashboard.pageProjects(company, 1);
++assert.equal(dashboard.state.projectOffsets['4'], 20);
++assert.equal(calls.at(-1)[3].project_offsets['4'], 20);
++assert.equal(calls.at(-1)[3].project_limit, 20);
++await dashboard.pageProjects({ company_id: 5, offset: 20, limit: 20, has_previous: true, has_next: false }, -1);
++assert.equal(dashboard.state.projectOffsets['5'], 0);
++assert.equal(dashboard.state.projectOffsets['4'], 20);
++const previousCount = calls.length;
++await dashboard.pageProjects(company, -1);
++await dashboard.pageProjects(company, 2);
++dashboard.state.loading = true;
++await dashboard.pageProjects(company, 1);
++assert.equal(calls.length, previousCount, 'Reject unavailable pages, invalid directions and repeated clicks while loading');
++dashboard.state.loading = false;
++const pending = [];
++dashboard.orm.call = () => new Promise((resolve) => pending.push(resolve));
++const older = dashboard.refresh();
++const newer = dashboard.refresh();
++pending[1]({ cards: [{ label: 'Current page' }], companies: [], portfolio: [] });
++await newer;
++pending[0]({ cards: [{ label: 'Stale page' }], companies: [], portfolio: [] });
++await older;
++assert.equal(dashboard.state.data.cards[0].label, 'Current page');
++console.log('Dashboard drill-down, project paging and stale-response regressions passed.');
+diff --git a/tests/test_review_controls.py b/tests/test_review_controls.py
+new file mode 100644
+index 0000000..d8812af
+--- /dev/null
++++ b/tests/test_review_controls.py
+@@ -0,0 +1,160 @@
++"""Exercise real workflow guards with adversarial inputs and mocked ORM boundaries.
++
++Native access rules and complete transactions have separate tagged addon tests.
++"""
++import ast
++import importlib.util
++import sqlite3
++from datetime import datetime, timedelta
++from pathlib import Path
++from types import SimpleNamespace
++import unittest
++
++ROOT = Path(__file__).resolve().parents[1]
++spec = importlib.util.spec_from_file_location('workflow_checks', ROOT / 'addons/jakh_core/workflow.py')
++workflow = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(workflow)
++
++
++class AccessError(Exception):
++    pass
++
++
++class ValidationError(Exception):
++    pass
++
++
++class Environment:
++    def __init__(self, context=None, models=None):
++        self.context = context or {}
++        self.models = models or {}
++        self.locked_ids = []
++        self.cr = SimpleNamespace(execute=lambda query, args: self.locked_ids.extend(args[0]))
++
++    def __getitem__(self, name):
++        return self.models.get(name, SimpleNamespace(_check_editor=lambda: None))
++
++    def _(self, value): return value
++
++
++class Boundary:
++    def create(self, values): return values
++    def _read_group_select(self, table, spec):
++        return 'AVG(cycle_days)' if spec == 'cycle_days:avg' else 'COUNT(*)'
++    def _check_editor(self): pass
++    def __iter__(self): return iter(self.rows)
++
++    def write(self, values):
++        self.forwarded_values = values
++        return True
++
++
++def load_guard(path, class_name, methods):
++    """Compile repository methods with a controlled base, preserving super()."""
++    tree = ast.parse((ROOT / 'addons' / path).read_text())
++    node = next(item for item in tree.body if isinstance(item, ast.ClassDef) and item.name == class_name)
++    node.bases = [ast.Name(id='Boundary', ctx=ast.Load())]
++    node.body = [item for item in node.body if
++                 (isinstance(item, ast.FunctionDef) and item.name in methods) or
++                 (isinstance(item, ast.Assign) and any(isinstance(target, ast.Name) and target.id == '_server_fields' for target in item.targets))]
++    for method in node.body:
++        if isinstance(method, ast.FunctionDef): method.decorator_list = []
++    namespace = {'Boundary': Boundary, 'AccessError': AccessError, 'ValidationError': ValidationError,
++                 '_': lambda value: value, 'has_server_defaults': workflow.has_server_defaults,
++                 'require_role': lambda *args: None, '_validate_numbers': lambda *args: None,
++                 'SQL': lambda text, *args: text % args,
++                 'MAX_AMOUNT': 10**12, 'MAX_QUANTITY': 10**12}
++    exec(compile(ast.fix_missing_locations(ast.Module(body=[node], type_ignores=[])), path, 'exec'), namespace)
++    return namespace[class_name]
++
++
++class ReviewControls(unittest.TestCase):
++    def test_false_zero_and_empty_defaults_are_protected_input(self):
++        for value in (False, None, 0, '', [], {}):
++            self.assertTrue(workflow.has_server_defaults(Environment({'default_state': value}), {'state'}))
++        self.assertFalse(workflow.has_server_defaults(Environment({'default_title': 'Draft'}), {'state'}))
++
++    def test_older_creation_guards_reject_context_defaults(self):
++        cases = [
++            ('jakh_assurance/models/documents.py', 'DocumentRevision', 'state'),
++            ('jakh_assurance/models/assurance.py', 'AssuranceCase', 'verified_by_id'),
++            ('jakh_estimate/models/estimate.py', 'JakhEstimate', 'approved_version_id'),
++            ('jakh_estimate/models/estimate.py', 'JakhEstimateLine', 'import_row_id'),
++            ('jakh_estimate/models/boq_intake.py', 'BoqImportBatch', 'reviewed_by'),
++            ('jakh_operations/models/procurement.py', 'PurchaseRequest', 'reserved_amount'),
++            ('jakh_operations/models/project_control.py', 'ProjectBudgetRevision', 'approved_delta'),
++            ('jakh_operations/models/project_control.py', 'ProjectForecast', 'state'),
++            ('jakh_operations/models/project_control.py', 'ProjectVariation', 'state'),
++            ('jakh_operations/models/subcontract_workflow.py', 'SubcontractServiceReversal', 'state'),
++            ('jakh_operations/models/subcontract_workflow.py', 'SubcontractAmendment', 'state'),
++            ('jakh_operations/models/contract_revision.py', 'ContractBOQRevision', 'state'),
++            ('jakh_operations/models/closeout_guards.py', 'ProjectCloseGuard', 'jakh_workflow_closed'),
++        ]
++        for path, name, field in cases:
++            Guard = load_guard(path, name, {'create'})
++            for value in (False, 0, 'approved'):
++                instance = Guard(); instance.env = Environment({'default_' + field: value})
++                with self.subTest(model=name, value=value), self.assertRaises(AccessError):
++                    instance.create([{}])
++
++    def test_attachment_relink_checks_both_ends_and_privatizes_uploads(self):
++        Guard = load_guard('jakh_assurance/models/documents.py', 'Attachment', {
++            '_jakh_controlled_attachment_states', '_jakh_lock_resource', '_jakh_check_attachment_targets', 'create', 'write'})
++
++        class Resources(list):
++            _table = 'jakh_document_revision'
++            @property
++            def ids(self): return [record.id for record in self]
++            def exists(self): return self
++            def check_access(self, operation): self.requested_access = operation
++            def flush_recordset(self): pass
++            def invalidate_recordset(self, names): pass
++
++        records = {1: SimpleNamespace(id=1, state='draft'), 2: SimpleNamespace(id=2, state='approved')}
++        model = SimpleNamespace(browse=lambda identifiers: Resources(records[i] for i in identifiers if i in records))
++        attachment = Guard(); attachment.env = Environment(models={'jakh.document.revision': model})
++        attachment.rows = [SimpleNamespace(res_model='jakh.document.revision', res_id=1)]
++        with self.assertRaises(ValidationError): attachment.write({'res_id': 2})
++        self.assertEqual(set(attachment.env.locked_ids), {1, 2})
++        attachment.rows = [SimpleNamespace(res_model=False, res_id=False)]
++        attachment.write({'res_model': 'jakh.document.revision', 'res_id': 1})
++        self.assertFalse(attachment.forwarded_values['public'])
++        with self.assertRaises(AccessError):
++            attachment.write({'res_model': 'jakh.document.revision', 'res_id': 1, 'public': True})
++        attachment.default_get = lambda names: {'res_model': 'jakh.document.revision', 'res_id': 2}
++        with self.assertRaises(ValidationError): attachment.create([{'name': 'Default-linked upload'}])
++
++    def test_turnaround_average_and_backlog_count_have_independent_denominators(self):
++        Guard = load_guard('jakh_assurance/models/documents.py', 'DocumentRevision', {'_read_group_select'})
++        table = {'submitted_at': 'submitted_at', 'completed_at': 'completed_at'}
++        average = Guard()._read_group_select(table, 'cycle_days:avg')
++        count = Guard()._read_group_select(table, '__count')
++        with sqlite3.connect(':memory:') as database:
++            database.execute('CREATE TABLE reviews (cycle_days REAL, submitted_at TEXT, completed_at TEXT)')
++            database.executemany('INSERT INTO reviews VALUES (?, ?, ?)', [
++                (5, '2026-10-01', '2026-10-06'), (0, '2026-10-03', None), (0, '2026-10-06', '2026-10-06')])
++            self.assertEqual(database.execute('SELECT ' + average + ', ' + count + ' FROM reviews').fetchone(), (2.5, 3))
++
++    def test_permit_window_is_checked_under_the_transition_lock(self):
++        Guard = load_guard('jakh_assurance/models/assurance.py', 'AssuranceCase', {'_transition'})
++        now = datetime(2026, 10, 16, 8)
++        permit = Guard(); permit.id = 1; permit.kind = 'permit'; permit.state = 'submitted'
++        permit.company_id = object()
++        permit.env = Environment(models={'jakh.audit.event': SimpleNamespace(_append=lambda *args: None)})
++        permit.env.cr.execute = lambda *args: None
++        permit.ensure_one = lambda: None
++        permit.check_access = lambda *args: None
++        permit.invalidate_recordset = lambda *args: None
++        Guard._transition.__globals__['fields'] = SimpleNamespace(Datetime=SimpleNamespace(now=lambda: now))
++        for start, end in [(now + timedelta(hours=1), now + timedelta(hours=2)),
++                           (now - timedelta(hours=1), now), (False, False)]:
++            permit.permit_start, permit.permit_end = start, end
++            with self.subTest(start=start, end=end), self.assertRaises(ValidationError):
++                permit._transition(('submitted',), 'in_progress')
++        permit.permit_start = now; permit.permit_end = now + timedelta(hours=1)
++        permit._transition(('submitted',), 'in_progress')
++        self.assertEqual(permit.forwarded_values['state'], 'in_progress')
++
++
++if __name__ == '__main__':
++    unittest.main()

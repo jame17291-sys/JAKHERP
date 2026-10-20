@@ -1,0 +1,81 @@
+# JAKH ERP — continuation instructions
+
+GitHub (`jame17291-sys/JAKHERP`, **private**) is the source of truth. The owner
+works from several devices: commit and push finished, verified work as part of
+each task so the next device starts from it. Read this file, `AGENTS.md`,
+`handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
+
+## Working with GitHub
+
+- Start every session with `git pull --ff-only`. Never reset, force-push or
+  rewrite pushed history.
+- Before every push, confirm the repo is still private: an unauthenticated
+  `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/jame17291-sys/JAKHERP`
+  must print `404`. Handover docs contain the origin server IP and host
+  identities; if it prints `200`, stop and tell the owner.
+- Before committing, stage and run
+  `python -B scripts/verify_publish_tree.py --root . --json`; it must be `ok`.
+- Commit as `jame17291-sys <jame17291-sys@users.noreply.github.com>`.
+- Never commit secrets, databases, filestores, `.env` files, `work/`, virtual
+  environments, caches or the laptop's `private-recovery/` folder.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| repo root | Maintained ERP: eight addons, tests, scripts, deploy notes, CI |
+| `website/` | Published R6 English/Arabic website (React/Vite/SSR, Node enquiry server); read `website/AGENTS.md` |
+| `gateway/` | Nginx config, preserved production route map, candidate-map generator |
+| `handover/docs/` | Current handover, development/framework setup, cleanup notes |
+| `handover/operations/` | Pending-review provenance and frozen 20 Oct login release helpers (reference only, never rerun) |
+| `handover/WORKSPACE-*.md`, `START-PROMPT.md` | The original laptop workspace instructions and start prompt |
+
+The handover docs were written for the laptop workspace, where this repo was the
+`erp/` subfolder beside `website/`, `gateway/`, `docs/`, `.venv/` and
+`.local-tools/`. Read a path such as `erp/addons/...` as `addons/...` here, and
+`docs/HANDOVER.md` as `handover/docs/HANDOVER.md`. `framework/`, `evidence/`,
+`.venv`, `.local-tools`, `.cache` and `private-recovery/` exist only on that
+laptop and are not in Git; regenerate tools as below.
+
+## Setting up a new device
+
+The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
+
+1. Python 3.12+ virtual environment. Fetch the Odoo source from the URL pinned in
+   `vendor.lock.json`, verify it, and unpack it with `scripts/prepare_source.py`.
+   Install its `requirements.txt` plus `deploy/requirements-jakh.lock.txt`
+   (`--no-deps --require-hashes`).
+2. Install the reviewed RTL compiler: `python -B scripts/install_rtlcss.py --destination work/rtlcss`.
+3. Export `JAKH_NATIVE_SOURCE` (unpacked source) and `JAKH_RTLCSS` (compiler), then
+   run `python -B -m unittest discover -s tests -p 'test_*.py'` and each
+   `node tests/test_*_frontend.mjs`.
+4. Native business tests need PostgreSQL 16 and a **new** synthetic cluster via
+   `scripts/native_staging.py prepare/install/test` (see CI). Never use live or
+   retained practice data.
+5. Website: `cd website && npm ci && npm run build && node --test tests/*.test.mjs scripts/*.test.mjs server/*.test.mjs`;
+   then `cd ../gateway && node build-routes.mjs && node --test build-routes.test.mjs`.
+
+## Product and safety rules (summary of the handover)
+
+- English/Arabic contracting ERP on a maintained Odoo Community 20 foundation with
+  canonical `jakh_erp` imports and intentional legacy compatibility. Keep original
+  licences, attribution, security, transactions, dynamic registrations and
+  compatibility code; branding is not clean-room authorship.
+- Business flow: tender → BOQ/estimate → award/handover → contract/project/WBS
+  budget → procurement/material/subcontract → measurements/certificates →
+  invoices/posting/payments → final account. Certificate approval, invoicing,
+  posting and payment stay distinct. Keep document links, approvals, company/project
+  scoping and least privilege.
+- Website offer: $7 USD/user/month, all apps; Google Cloud hosting is separate.
+  No invented customers, testimonials, addresses, phone numbers or compliance
+  claims. Never display the private enquiry recipient or SMTP credentials.
+- Production (re-observe before any remote change): GCP project
+  `project-ac4b53c4-ae4e-44ca-a52`, VM `instance-20261015-185136` (us-central1-a),
+  reached through Google Cloud Shell; the owner enters passphrases privately,
+  never in chat. Container/volume names and image pins are in
+  `deploy/CURRENT-RELEASE.md` and `handover/docs/HANDOVER.md`. Never start a stopped
+  old ERP against the live data, rerun historical controllers, or treat
+  `deploy/compose.yaml` / `gateway/compose.reference.yaml` as the live deployment.
+- Do not claim tax/e-invoicing/WPS, bank/payroll transport, MFA, monitoring,
+  backups/RPO/RTO, load or independent security acceptance without evidence.
+  Report only checks that actually ran.

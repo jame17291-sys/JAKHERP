@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!deploy/
+!deploy/runtime/
+!deploy/runtime/package.json
+!deploy/runtime/package-lock.json
+!server/
+!server/index.mjs
+!server/enquiries.mjs
+!dist/
+!dist/client/
+!dist/client/**

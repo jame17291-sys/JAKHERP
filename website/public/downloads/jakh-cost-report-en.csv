@@ -1,0 +1,7 @@
+﻿"Metric (fictional educational sample; not an ERP export)","Amount (currency units excluding tax)","Definition / basis"
+"Approved budget","1000000","The agreed cost baseline for this fictional scope."
+"Posted actual cost","250000","Costs already recognised in the example. Excludes amounts still shown as outstanding commitments."
+"Outstanding commitment","350000","Unfulfilled committed cost remaining after amounts already recognised as actual. Not the original order total."
+"Uncommitted remaining work","300000","Reviewed forecast of remaining work not already included in actuals or outstanding commitments."
+"Forecast at completion","900000","Posted actual + outstanding commitment + uncommitted remaining work."
+"Headroom to budget","100000","Approved budget less forecast at completion. Positive here means forecast cost is below budget."

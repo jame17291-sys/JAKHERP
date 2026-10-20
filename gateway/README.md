@@ -1,0 +1,83 @@
+# Public website gateway
+
+The recorded production configuration routes 56 canonical English/Arabic pages,
+114 declared redirects and explicit public assets/downloads to the separate Node
+website. The website serves genuine 404 responses for unknown locale/download
+paths. Every other path remains with the native ERP, including `/web/login`,
+`/jakh`, `/web/assets`, module static resources, RPC, reports and `/websocket`.
+
+## Preserved production references
+
+- `nginx.conf`: unchanged published gateway configuration. SHA256
+  `1ef425cb0e268388431c907199655622d869a5510a5beddb923666d89399144b`.
+- `marketing-routes.conf`: exact published R6 map. SHA256
+  `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`.
+- `compose.reference.yaml`: nonsecret reference to the existing two-service
+  topology, updated for this folder layout and requiring an explicitly verified
+  website image. It is not an instruction to replace running services. Live
+  identities, private environment locations and release receipts must be inspected
+  before constructing a deployment plan. Do not run an unrestricted Compose up
+  against production or recreate the ERP as part of a website update.
+
+Only the gateway joins both the marketing bridge and `deploy_private`. Website
+IP is `172.30.42.20`; gateway marketing IP is `172.30.42.10`. The website has no
+published host port and no database-network membership. The gateway listens on
+loopback behind the existing TLS ingress. SMTP settings remain outside source.
+
+## Prepare a separate candidate map
+
+Build `../website` first, then run:
+
+```sh
+node build-routes.mjs
+node --test build-routes.test.mjs
+```
+
+The generator reads the shared source route registry and the exact built
+`../website/dist/client/site-routes.json`, verifies canonical files, SEO files,
+six fixed downloads and real packaged assets, and writes only
+`marketing-routes.candidate.conf`. It refuses stale/broadened manifests, unsafe
+route syntax, escaping symlinks and attempts to overwrite the preserved published
+map. Inspect differences and prepare a reviewed website-only release separately;
+no command here publishes, reloads Nginx or changes Cloudflare.
+
+The tests cover current registry counts without freezing obsolete page totals,
+all public/native routing boundaries, retained packaged assets, missing/unsafe
+files, unchanged Nginx security directives, and preservation of the recorded map.
+An optional Nginx syntax test uses only an already local pinned Docker image; it
+reports skipped when Docker/image is absent. Actual deployment still requires
+`nginx -t` against the observed running gateway before reload.
+
+## Cache, enquiry and login boundaries
+
+Canonical public marketing HTML receives `public, max-age=0, s-maxage=300,
+must-revalidate`. Browsers revalidate and Cloudflare must respect origin TTLs;
+HTML eligibility enumerates exact canonical paths only. Aliases revalidate,
+unknown marketing pages stay uncached and private application pages remain
+`no-store`. Keep private cache bypasses and native session/CSRF handling intact.
+Never enable a shared response cache for the ERP/login or all requests.
+
+`POST /api/enquiries` remains the one exact enquiry endpoint, with an 8 KiB body
+limit, origin and rate checks, hidden honeypot and private server-only mail
+settings. It is `no-store` and `noindex`. Nginx overwrites forwarding headers and
+accepts connecting-IP assertions only from the exact configured host gateway IPs.
+Do not broaden proxy trust or log enquiry bodies, addresses or SMTP exceptions.
+
+## Retain serving assets before each release
+
+`../website/deploy/retained-assets.json` lists compatibility files physically in
+`../website/public/assets`. Vite copies these automatically into the build;
+`build-locales.mjs` prerenders pages and does not fetch old files. This handover
+retains both old cached-browser assets and the main JS/CSS of published R5/R6,
+including compressed sidecars. Current R6 code rebuilds the same names/bytes;
+future code changes keep the saved prior main files available.
+
+Before every later release, inventory the actual serving image, save any newly
+serving content-hashed JS/CSS/fonts and their sidecars that are missing from the
+retention set, record their SHA256 values and verify all retained paths appear in
+the candidate map. Do not copy secrets or overwrite an existing filename with
+unequal bytes. Retire compatibility files only after a separate cache review.
+Purge only changed canonical public URLs after origin verification. Website
+rollback restores website image/configuration/map only; it never restores an ERP
+business database. File bind mounts preserve their original inode, so a host-side
+rename alone is insufficient to replace the map observed by an existing gateway.

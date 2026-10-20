@@ -1,0 +1,73 @@
+# REFERENCE TOPOLOGY: inspect live identities and prepare a reviewed deployment plan before use.
+name: jakh-public
+
+services:
+  website:
+    image: ${JAKH_WEBSITE_IMAGE:?Set the verified immutable website image}
+    build:
+      context: ../website
+      dockerfile: Dockerfile
+    env_file:
+      - ${JAKH_MAIL_ENV_FILE:?Set the existing private SMTP environment file}
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4173
+      PUBLIC_ORIGIN: https://jakh.net
+      TRUST_PROXY_LOOPBACK: 'false'
+      TRUST_PROXY_IP: 172.30.42.10
+    networks:
+      marketing:
+        ipv4_address: 172.30.42.20
+    read_only: true
+    tmpfs: ['/tmp:rw,nosuid,noexec,size=8m']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, node, -e, "require('node:http').get('http://127.0.0.1:4173/en/', r=>{r.resume();process.exit(r.statusCode===200?0:1)}).on('error',()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+  gateway:
+    image: nginx:1.30.6-alpine
+    user: '101:101'
+    entrypoint: [nginx]
+    command: [-g, 'daemon off;']
+    ports:
+      - '127.0.0.1:${JAKH_GATEWAY_PORT:-8911}:8080'
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./marketing-routes.conf:/etc/nginx/marketing-routes.conf:ro
+    networks:
+      marketing:
+        ipv4_address: 172.30.42.10
+      erp: {}
+    depends_on:
+      website: {condition: service_healthy}
+    read_only: true
+    tmpfs: ['/tmp:rw,nosuid,noexec,size=64m']
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, --header, 'Host: jakh.net', 'http://127.0.0.1:8080/en/']
+      interval: 20s
+      timeout: 5s
+      retries: 3
+
+networks:
+  marketing:
+    name: jakh_marketing
+    driver: bridge
+    internal: false # Website needs outbound SMTP/TLS; it has no host-published port.
+    ipam:
+      config:
+        - subnet: 172.30.42.0/24
+          gateway: 172.30.42.1
+  erp:
+    external: true
+    name: deploy_private

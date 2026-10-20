@@ -1,0 +1,235 @@
+import { isIP } from 'node:net';
+
+const MAX_BODY_BYTES = 8192;
+const WINDOW_MS = 15 * 60 * 1000;
+const MAX_ATTEMPTS = 5;
+const MAX_BUCKETS = 10_000;
+const SINGLE_LINE_CONTROL = /[\u0000-\u001f\u007f]/;
+const EMAIL = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,63}$/;
+const PHONE = /^[0-9٠-٩۰-۹+(). xX#-]*$/;
+const PHONE_DIGIT = /[0-9٠-٩۰-۹]/;
+const ROLES = { owner: 'Owner', director: 'Director', commercial: 'Commercial', finance: 'Finance', operations: 'Operations', it: 'IT', other: 'Other' };
+const COMPANY_SIZES = new Set(['1-10', '11-50', '51-200', '201-500', '500+']);
+const CONTACT_TOPICS = { sales: 'Sales', implementation: 'Implementation', support: 'Support', privacy: 'Privacy', other: 'Other' };
+const SUBJECTS = { demo: 'JAKH demo enquiry', contact: 'JAKH contact enquiry', resource: 'JAKH checklist request' };
+const SMTP_ERROR_CODES = new Set(['EAUTH', 'EENVELOPE', 'EMESSAGE', 'ESOCKET', 'ECONNECTION', 'ETIMEDOUT', 'EDNS', 'ETLS', 'ESTREAM']);
+const SMTP_COMMANDS = new Set(['CONN', 'EHLO', 'HELO', 'STARTTLS', 'AUTH', 'AUTH PLAIN', 'AUTH LOGIN', 'AUTH XOAUTH2', 'MAIL FROM', 'RCPT TO', 'DATA', 'RSET', 'QUIT']);
+
+function logSmtpFailure(error) {
+  // Never serialize the exception: message/response/envelope can contain mail
+  // addresses, credentials or visitor input. Only fixed operational identifiers
+  // and a bounded numeric SMTP status may reach the private service log.
+  const details = { event: 'enquiry_smtp_failure' };
+  if (error && typeof error === 'object') {
+    if (SMTP_ERROR_CODES.has(error.code)) details.code = error.code;
+    if (Number.isInteger(error.responseCode) && error.responseCode >= 100 && error.responseCode <= 599) details.responseCode = error.responseCode;
+    if (SMTP_COMMANDS.has(error.command)) details.command = error.command;
+  }
+  console.warn(JSON.stringify(details));
+}
+
+function emailAddress(value) {
+  return typeof value === 'string' && value.length <= 254 && EMAIL.test(value);
+}
+
+function singleLine(value, min, max) {
+  return typeof value === 'string' && !SINGLE_LINE_CONTROL.test(value)
+    && value.trim().length >= min && value.trim().length <= max;
+}
+
+export function validateEnquiry(value) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const { name, email, company = '', message, type, website = '', phone = '', role = '', companySize = '', contactTopic = '' } = value;
+  if (typeof type !== 'string' || !Object.hasOwn(SUBJECTS, type)
+      || !singleLine(name, 2, 100) || !singleLine(company, type === 'resource' ? 0 : 1, 120)
+      || !singleLine(email, 3, 254) || !emailAddress(email.trim())
+      || typeof website !== 'string' || website.trim() !== ''
+      || typeof message !== 'string'
+      || typeof phone !== 'string' || phone.length > 40 || !PHONE.test(phone)
+      || phone.trim() !== '' && !PHONE_DIGIT.test(phone)
+      || typeof role !== 'string' || role !== '' && !Object.hasOwn(ROLES, role)
+      || typeof companySize !== 'string' || companySize !== '' && !COMPANY_SIZES.has(companySize)
+      || typeof contactTopic !== 'string' || contactTopic !== '' && !Object.hasOwn(CONTACT_TOPICS, contactTopic)) return null;
+  const cleanMessage = message.replace(/\r\n/g, '\n').trim();
+  if (cleanMessage.length < 10 || cleanMessage.length > 3000
+      || /[\u0000-\u0008\u000b-\u001f\u007f]/.test(cleanMessage)) return null;
+  return {
+    name: name.trim(), email: email.trim(), company: company.trim(), message: cleanMessage, type,
+    phone: phone.trim(), role, companySize, contactTopic,
+  };
+}
+
+function enquiryMailText(enquiry) {
+  const lines = [
+    `Enquiry: ${enquiry.type}`, `Name: ${enquiry.name}`,
+    `Company: ${enquiry.company || 'Not provided'}`, `Reply email: ${enquiry.email}`,
+  ];
+  if (enquiry.phone) lines.push(`Phone: ${enquiry.phone}`);
+  if (enquiry.role) lines.push(`Role: ${ROLES[enquiry.role]}`);
+  if (enquiry.companySize) lines.push(`Company size: ${enquiry.companySize}`);
+  if (enquiry.contactTopic) lines.push(`Contact topic: ${CONTACT_TOPICS[enquiry.contactTopic]}`);
+  return lines.join('\n') + `\n\n${enquiry.message}`;
+}
+
+function sendJson(res, status, message, extraHeaders = {}) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Robots-Tag': 'noindex, nofollow',
+    ...extraHeaders,
+  });
+  res.end(JSON.stringify({ ok: status === 200, message }));
+}
+
+function permittedOrigin(req, configuredOrigins) {
+  const origin = req.headers.origin;
+  if (!origin || origin === 'null' || req.headers['sec-fetch-site'] === 'cross-site') return false;
+  try {
+    const parsed = new URL(origin);
+    if (!['https:', 'http:'].includes(parsed.protocol) || parsed.origin !== origin) return false;
+    if (configuredOrigins.length) return configuredOrigins.includes(origin);
+    // Local development only. Production must set PUBLIC_ORIGIN explicitly.
+    const host = req.headers.host;
+    return Boolean(host && origin === `http://${host}`);
+  } catch {
+    return false;
+  }
+}
+
+function loopback(address) {
+  return address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1';
+}
+
+function clientAddress(req, trustLoopbackProxy, trustedProxyIP) {
+  const remote = req.socket.remoteAddress || 'unknown';
+  const forwarded = req.headers['x-forwarded-for'];
+  // A trusted local reverse proxy must overwrite X-Forwarded-For with ONE IP.
+  const exactProxy = trustedProxyIP && (remote === trustedProxyIP || remote === `::ffff:${trustedProxyIP}`);
+  if ((trustLoopbackProxy && loopback(remote) || exactProxy) && typeof forwarded === 'string' && isIP(forwarded)) return forwarded;
+  return remote;
+}
+
+async function readJson(req) {
+  return new Promise((resolve, reject) => {
+    let size = 0;
+    let rejected = false;
+    const chunks = [];
+    req.on('data', chunk => {
+      if (rejected) return; // Drain excess input without retaining it or resetting the response socket.
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        rejected = true;
+        chunks.length = 0;
+        const error = new Error('request-too-large');
+        error.status = 413;
+        reject(error);
+        return;
+      }
+      chunks.push(chunk);
+    });
+    req.once('end', () => {
+      if (rejected) return;
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        reject(new Error('invalid-json'));
+      }
+    });
+    req.once('error', () => reject(new Error('unreadable-request')));
+    req.once('aborted', () => reject(new Error('aborted-request')));
+  });
+}
+
+function mailSettings(env, injectedTransport) {
+  const from = env.SMTP_FROM;
+  const recipient = env.ENQUIRY_RECIPIENT;
+  if (!emailAddress(from) || !emailAddress(recipient)) return null;
+  if (injectedTransport) return { from, recipient };
+  const port = Number(env.SMTP_PORT || 587);
+  if (!env.SMTP_HOST || SINGLE_LINE_CONTROL.test(env.SMTP_HOST)
+      || !Number.isInteger(port) || port < 1 || port > 65535
+      || !env.SMTP_USER || !env.SMTP_PASS
+      || SINGLE_LINE_CONTROL.test(env.SMTP_USER)
+      || !['true', 'false', undefined].includes(env.SMTP_SECURE)) return null;
+  const secure = env.SMTP_SECURE === undefined ? port === 465 : env.SMTP_SECURE === 'true';
+  return { from, recipient, options: {
+    host: env.SMTP_HOST, port, secure, requireTLS: !secure,
+    auth: { user: env.SMTP_USER, pass: env.SMTP_PASS },
+    tls: { minVersion: 'TLSv1.2' },
+    connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 15_000,
+    disableFileAccess: true, disableUrlAccess: true,
+    logger: false, debug: false,
+  } };
+}
+
+/** Connect-compatible middleware; transport injection never contacts a real SMTP server. */
+export function createEnquiryMiddleware({ env = process.env, transport, now = Date.now, allowedOrigins } = {}) {
+  const origins = allowedOrigins ?? (env.PUBLIC_ORIGIN ? [env.PUBLIC_ORIGIN] : []);
+  const trustLoopbackProxy = env.TRUST_PROXY_LOOPBACK === 'true';
+  // Docker deployments may trust ONE fixed gateway address on a dedicated
+  // network. Never accept arbitrary X-Forwarded-For or a proxy subnet/range.
+  const trustedProxyIP = env.TRUST_PROXY_IP || '';
+  if (trustedProxyIP && !isIP(trustedProxyIP)) throw new Error('Invalid TRUST_PROXY_IP');
+  const buckets = new Map();
+  let mailTransport = transport;
+  let lastSweep = 0;
+
+  return async function enquiryMiddleware(req, res, next = () => sendJson(res, 404, 'Page not found.')) {
+    if ((req.url || '').split('?')[0] !== '/api/enquiries') return next();
+    if (req.method !== 'POST') return sendJson(res, 405, 'Use the enquiry form to send a message.', { Allow: 'POST' });
+    if (!permittedOrigin(req, origins)) return sendJson(res, 403, 'Please send your enquiry from this website.');
+    if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers['content-type'] || '')
+        || !['identity', undefined].includes(req.headers['content-encoding'])) {
+      return sendJson(res, 415, 'Please send the form as JSON.');
+    }
+    const length = Number(req.headers['content-length']);
+    if (Number.isFinite(length) && length > MAX_BODY_BYTES) return sendJson(res, 413, 'Your enquiry is too long. Please shorten it.');
+
+    const time = now();
+    if (time - lastSweep > 60_000) {
+      for (const [key, bucket] of buckets) if (bucket.until <= time) buckets.delete(key);
+      lastSweep = time;
+    }
+    const ip = clientAddress(req, trustLoopbackProxy, trustedProxyIP);
+    let bucket = buckets.get(ip);
+    if (!bucket || bucket.until <= time) {
+      if (buckets.size >= MAX_BUCKETS && !bucket) return sendJson(res, 429, 'Please try again in a few minutes.', { 'Retry-After': '900' });
+      bucket = { count: 0, until: time + WINDOW_MS };
+      buckets.set(ip, bucket);
+    }
+    if (++bucket.count > MAX_ATTEMPTS) {
+      return sendJson(res, 429, 'Too many enquiries. Please try again later.', { 'Retry-After': String(Math.ceil((bucket.until - time) / 1000)) });
+    }
+
+    let enquiry;
+    try {
+      enquiry = validateEnquiry(await readJson(req));
+    } catch (error) {
+      return sendJson(res, error.status === 413 ? 413 : 400, 'We could not read your enquiry. Please check the form and try again.');
+    }
+    if (!enquiry) return sendJson(res, 400, 'Please check the form fields and try again.');
+    const settings = mailSettings(env, transport);
+    if (!settings) return sendJson(res, 503, 'Enquiry delivery is not available yet. Your message has not been sent. Please try again later.');
+
+    try {
+      if (!mailTransport) {
+        const { default: nodemailer } = await import('nodemailer');
+        mailTransport = nodemailer.createTransport(settings.options);
+      }
+      const result = await mailTransport.sendMail({
+        from: settings.from, to: settings.recipient, replyTo: enquiry.email,
+        subject: SUBJECTS[enquiry.type],
+        text: enquiryMailText(enquiry),
+        disableFileAccess: true, disableUrlAccess: true,
+      });
+      if (!Array.isArray(result.accepted) || !result.accepted.some(address => typeof address === 'string' && address.toLowerCase() === settings.recipient.toLowerCase())) {
+        return sendJson(res, 503, 'Our mail service did not accept your enquiry. Please try again later.');
+      }
+      return sendJson(res, 200, 'Your enquiry has been sent. We will be in touch soon.');
+    } catch (error) {
+      logSmtpFailure(error);
+      return sendJson(res, 503, 'We could not send your enquiry. Please try again later.');
+    }
+  };
+}
