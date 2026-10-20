@@ -59,8 +59,9 @@ class TestNativeRtlLayout(unittest.TestCase):
         expected = json.loads((PACKAGE / 'deploy/rtlcss/package.json').read_text())['jakhRtlcssVersion']
         locked = json.loads((PACKAGE / 'deploy/rtlcss/package-lock.json').read_text())
         self.assertEqual(locked['packages']['node_modules/rtlcss']['version'], expected)
+        # CI runners set CI=true, which makes the compiler colour its output.
         result = subprocess.run([str(COMPILER), '--version'], capture_output=True,
-                                text=True, check=True, timeout=30)
+                                env={**os.environ, 'NO_COLOR': '1'}, text=True, check=True, timeout=30)
         self.assertEqual(result.stdout.strip(), f'rtlcss version: {expected}')
 
     def test_logical_edges_and_start_alignment_are_not_mirrored_twice(self):

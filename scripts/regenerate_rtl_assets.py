@@ -30,7 +30,8 @@ def compiler_health(cfg):
     if not native_config.is_file():
         raise ValueError('The pinned native RTL compiler configuration is missing')
     expected = json.loads((PACKAGE / 'deploy/rtlcss/package.json').read_text())['jakhRtlcssVersion']
-    version = subprocess.run([str(compiler), '--version'], env=env, check=True,
+    # NO_COLOR keeps the version line plain where CI=true would colour it.
+    version = subprocess.run([str(compiler), '--version'], env={**env, 'NO_COLOR': '1'}, check=True,
                              capture_output=True, text=True, timeout=20)
     if version.stdout.strip() not in (expected, f'rtlcss version: {expected}'):
         raise ValueError('The native RTL compiler version does not match the reviewed dependency')
