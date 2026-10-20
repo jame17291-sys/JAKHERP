@@ -27,6 +27,13 @@ frontend suites, and 285 native tagged tests/0 failures on a new synthetic
 database all passed. Not committed, pushed or deployed; the five changed modules
 need an authorised backup-then-upgrade on production.
 
+**PDF reports on Linux (found 20 October via CI):** the offline JAKH report
+browser inherited Odoo's `limit_memory_hard` address-space cap (2.5 GB default)
+and could not start on Linux, so construction-control, cash-forecast and
+financial-control PDFs very likely fail in production too. Fixed in source
+(`addons/jakh_operations/browser_launch.py`, sandbox kept on); it needs a
+production ERP release, then one real PDF print to confirm.
+
 ## Website
 
 R6 was published on 18 October: 56 canonical English/Arabic pages, 114 redirects,

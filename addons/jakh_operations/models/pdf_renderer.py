@@ -23,6 +23,8 @@ from odoo import api, models, _
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.pdf import PdfReader, PdfWriter, PdfReadError
 
+from ..browser_launch import BROWSER_PREEXEC, browser_arguments
+
 
 JAKH_REPORTS = frozenset({
     'jakh_operations.construction_control_document',
@@ -220,16 +222,11 @@ def _render_chromium_documents(documents, binary):
     deadline = time.monotonic() + TIMEOUT_SECONDS
     with tempfile.TemporaryDirectory(prefix='jakh-report-pdf-') as temporary:
         directory = Path(temporary)
-        args = [binary, '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-                    '--disable-background-networking', '--disable-component-update', '--disable-default-apps',
-                    '--disable-sync', '--disable-domain-reliability', '--disable-client-side-phishing-detection',
-                    '--metrics-recording-only', '--password-store=basic',
-                    '--disable-features=Translate,MediaRouter,OptimizationHints,AutofillServerCommunication',
-                    '--host-resolver-rules=MAP * ~NOTFOUND', '--proxy-server=http://127.0.0.1:9',
-                    '--proxy-bypass-list=<-loopback>', '--remote-debugging-address=127.0.0.1',
-                    '--remote-debugging-port=0', '--user-data-dir=%s' % (directory / 'profile'), 'about:blank']
+        args = browser_arguments(binary, directory / 'profile')
         # No --no-sandbox, credentials, browser session or user profile is reused.
-        process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+        # BROWSER_PREEXEC lifts Odoo's inherited address-space cap for the browser only.
+        process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                   start_new_session=True, preexec_fn=BROWSER_PREEXEC)
         connection = None
         try:
             port_file = directory / 'profile' / 'DevToolsActivePort'

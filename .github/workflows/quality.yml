@@ -127,16 +127,10 @@ jobs:
           python -m pip install --no-deps --require-hashes -r deploy/requirements-jakh.lock.txt
           python -B scripts/install_rtlcss.py --destination work/ci-rtlcss
           echo "$(dirname "$JAKH_RTLCSS")" >> "$GITHUB_PATH"
-      - name: Check the sandboxed PDF browser starts (never --no-sandbox)
+      - name: Start the sandboxed PDF browser as the renderer does, under Odoo's memory cap
         run: |
-          test -x "$JAKH_PDF_CHROMIUM_BINARY"
           "$JAKH_PDF_CHROMIUM_BINARY" --version
-          if ! timeout 60 "$JAKH_PDF_CHROMIUM_BINARY" --headless=new --disable-gpu --no-first-run \
-              --user-data-dir="$RUNNER_TEMP/pdf-browser-preflight" --dump-dom about:blank \
-              > /dev/null 2> "$RUNNER_TEMP/pdf-browser-preflight.err"; then
-            tail -n 20 "$RUNNER_TEMP/pdf-browser-preflight.err"
-            exit 1
-          fi
+          python -B scripts/check_pdf_browser.py --binary "$JAKH_PDF_CHROMIUM_BINARY"
       - name: Check actual native source and RTL behavior
         run: python -B -m unittest discover -s tests -p 'test_*.py'
       - name: Prepare a new synthetic target and run all eight addons
