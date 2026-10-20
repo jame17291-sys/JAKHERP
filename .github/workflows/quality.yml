@@ -78,6 +78,10 @@ jobs:
     env:
       JAKH_NATIVE_SOURCE: ${{ github.workspace }}/work/ci-source/odoo-20.0.post20261012
       JAKH_RTLCSS: ${{ github.workspace }}/work/ci-rtlcss/node_modules/.bin/rtlcss
+      # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor and
+      # ships a profile only for Google Chrome, so that browser can keep its
+      # sandbox. Production uses Debian chromium with chromium-sandbox instead.
+      JAKH_PDF_CHROMIUM_BINARY: /opt/google/chrome/chrome
     steps:
       - name: Check out exact source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -123,6 +127,16 @@ jobs:
           python -m pip install --no-deps --require-hashes -r deploy/requirements-jakh.lock.txt
           python -B scripts/install_rtlcss.py --destination work/ci-rtlcss
           echo "$(dirname "$JAKH_RTLCSS")" >> "$GITHUB_PATH"
+      - name: Check the sandboxed PDF browser starts (never --no-sandbox)
+        run: |
+          test -x "$JAKH_PDF_CHROMIUM_BINARY"
+          "$JAKH_PDF_CHROMIUM_BINARY" --version
+          if ! timeout 60 "$JAKH_PDF_CHROMIUM_BINARY" --headless=new --disable-gpu --no-first-run \
+              --user-data-dir="$RUNNER_TEMP/pdf-browser-preflight" --dump-dom about:blank \
+              > /dev/null 2> "$RUNNER_TEMP/pdf-browser-preflight.err"; then
+            tail -n 20 "$RUNNER_TEMP/pdf-browser-preflight.err"
+            exit 1
+          fi
       - name: Check actual native source and RTL behavior
         run: python -B -m unittest discover -s tests -p 'test_*.py'
       - name: Prepare a new synthetic target and run all eight addons
