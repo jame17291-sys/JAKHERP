@@ -1,8 +1,90 @@
-.o_database_list {
-    .jakh-auth-brand { width: 220px; max-width: 100%; height: auto; }
-    .jakh-auth-caption { color: #748891; font-size: 12px; }
-    .btn-primary { background: #146e65; border-color: #146e65; }
-    .btn-primary:hover { background: #10584f; border-color: #10584f; }
+// Authentication is deliberately a product-facing experience, while the form
+// remains the native Odoo login form. Keeping its markup and actions intact
+// preserves CSRF, passkey, reset-password and accessibility behavior.
+body.bg-100:has(.jakh-login-shell) {
+    min-height: 100vh;
+    background: #0b1b29;
+}
+
+.jakh-login-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(430px, .85fr);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    background: #f8fafb;
+}
+
+.jakh-login-visual {
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(8, 25, 40, .97) 0%, rgba(8, 25, 40, .82) 46%, rgba(8, 25, 40, .22) 100%),
+        url('/jakh_branding/static/img/login-project-command-centre.webp') center / cover no-repeat;
+}
+
+.jakh-login-visual::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    opacity: .48;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px),
+        linear-gradient(126deg, transparent 44%, rgba(239, 174, 49, .65) 44.2%, rgba(239, 174, 49, .65) 44.45%, transparent 44.65%);
+    background-size: 72px 72px, 72px 72px, 100% 100%;
+    transform: scale(1.1);
+}
+
+.jakh-login-visual__scrim { position: absolute; inset: 0; background: radial-gradient(circle at 72% 29%, rgba(62, 113, 132, .55), transparent 37%); }
+.jakh-login-visual__content { position: relative; z-index: 1; max-width: 610px; margin: auto 12%; padding: clamp(72px, 14vh, 170px) 0 68px; }
+.jakh-login-visual__eyebrow { margin: 0 0 22px; color: #f1b23d; font-size: 12px; font-weight: 700; letter-spacing: .22em; }
+.jakh-login-visual h1 { max-width: 570px; margin: 0; color: #fff; font-size: clamp(48px, 5vw, 76px); font-weight: 700; line-height: .98; letter-spacing: -.05em; }
+.jakh-login-visual h1 span { color: #f1b23d; }
+.jakh-login-visual__summary { max-width: 520px; margin: 30px 0 56px; color: rgba(255, 255, 255, .82); font-size: 18px; line-height: 1.55; }
+.jakh-login-visual__pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.jakh-login-visual__pillars > div { min-height: 76px; padding-inline-start: 14px; border-inline-start: 1px solid rgba(255, 255, 255, .35); }
+.jakh-login-visual__pillars strong, .jakh-login-visual__pillars span { display: block; }
+.jakh-login-visual__pillars strong { margin-bottom: 7px; color: #fff; font-size: 14px; }
+.jakh-login-visual__pillars span { color: rgba(255, 255, 255, .68); font-size: 12px; line-height: 1.4; }
+
+.jakh-login-card {
+    align-self: center;
+    width: 100% !important; max-width: 500px;
+    margin: 0 auto !important;
+    padding: 40px 36px 28px;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.jakh-login-card .card-body { padding: 0; }
+.jakh-login-brand { margin: 0 0 42px; text-align: start; }
+.jakh-auth-brand { display: block; width: 196px; max-width: 100%; height: auto; }
+.jakh-login-brand p { margin: 16px 0 0; color: #6d7e88; font-size: 13px; letter-spacing: .04em; }
+.jakh-login-company-logo { display: block; max-width: 100%; max-height: 44px; width: auto; margin-top: 20px; }
+.jakh-login-card .form-label { color: #182d3b; font-size: 14px; font-weight: 650; }
+.jakh-login-card .form-control, .jakh-login-card .input-group .btn { min-height: 48px; border-color: #cbd5db; box-shadow: none; }
+.jakh-login-card .form-control { border-radius: 4px; color: #182d3b; }
+.jakh-login-card .form-control:focus { border-color: #13706a; box-shadow: 0 0 0 .2rem rgba(19, 112, 106, .13); }
+.jakh-login-card .btn-primary { min-height: 50px; border-color: #0e344f; border-radius: 4px; background: #0e344f; font-weight: 650; }
+.jakh-login-card .btn-primary:hover, .jakh-login-card .btn-primary:focus { border-color: #09263a; background: #09263a; }
+.jakh-login-card a { color: #0f706a; font-weight: 600; }
+.jakh-login-card .text-center.small.mt-4 { margin-top: 36px !important; padding-top: 20px !important; color: #72818a; }
+.jakh-login-footer { color: #72818a; font-size: 12px; }
+
+:dir(rtl) .jakh-login-visual h1 { line-height: 1.3; letter-spacing: 0; }
+:dir(rtl) .jakh-login-visual__eyebrow, :dir(rtl) .jakh-login-brand p { letter-spacing: 0; }
+
+@media (max-width: 899.98px) {
+    .jakh-login-shell { display: block; min-height: 100dvh; padding: 32px 20px; }
+    .jakh-login-visual { display: none; }
+    .jakh-login-card { width: 100% !important; max-width: 500px; min-height: auto; padding: 32px 28px 24px; }
+}
+
+@media (max-width: 420px) {
+    .jakh-login-shell { padding: 0; background: #fff; }
+    .jakh-login-card { width: 100% !important; padding: 32px 22px 22px; }
 }
 .jakh-help { max-width: 880px; margin: auto; padding: 40px 24px; color: #20333b; }
 .jakh-help h1, .jakh-help h2 { color: #172e39; }

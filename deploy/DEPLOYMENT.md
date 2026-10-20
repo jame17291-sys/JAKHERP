@@ -1,7 +1,11 @@
 # JAKH Odoo deployment foundation
 
-This is a staged, installable foundation, not a certified production ERP. No public website,
-cloud account, DNS record, paid service, or existing JAKH customer database was changed.
+This is the original installation/deployment foundation, not a certified production
+ERP. Historical original-host sections describe their stated targets. Later
+hosted build, restored-data cutover and recovery evidence is summarized in
+[CURRENT-RELEASE.md](CURRENT-RELEASE.md); read it before operating the active
+promoted dataset. That release does not accept a new customer, future image,
+fresh install or the current unshipped source changes.
 The supplied Odoo archive was verified against the exact official HTTPS artifact before
 execution: 421,913,080 bytes, SHA256
 `53b2b33a58b9e0f743d2076b01b5a955a867c044de232aed109d838e45018961`.
@@ -162,8 +166,8 @@ Full upstream source and native build tools stay in a disposable build stage, no
 application image. The final image uses `/opt/jakh-runtime/vendor` and
 `/opt/jakh-runtime/addons`. Refresh and review `runtime-modules.json` before enabling a
 new module or another country localization, then rebuild and test the image. The profile
-is evidence of currently installed capabilities, not a claim that every ERP requirement
-or future localization is complete.
+is packaging input: refresh the actual installed inventory before deployment.
+It does not establish statutory acceptance or completion of every ERP requirement.
 
 The container build installs this same reviewed local-archive compiler lock with
 `npm ci --offline`, lifecycle scripts disabled, and all seven archives copied into the

@@ -1,6 +1,7 @@
 """Keep closed project evidence readable while guarding new operational work."""
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .procurement import lock_records, require_role
 
@@ -9,6 +10,13 @@ class ProjectCloseGuard(models.Model):
     _inherit = 'project.project'
 
     jakh_workflow_closed = fields.Boolean(readonly=True, copy=False, string='Commercially closed')
+
+    @api.model_create_multi
+    def create(self, values_list):
+        if (has_server_defaults(self.env, {'jakh_workflow_closed'})
+                or any('jakh_workflow_closed' in values for values in values_list)):
+            raise AccessError(_('Project closure and reopening require the approved final-account workflow.'))
+        return super().create(values_list)
 
     def _jakh_assert_open(self):
         self.check_access('read')

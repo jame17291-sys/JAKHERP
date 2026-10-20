@@ -29,6 +29,33 @@ class TestEstimateWorkflow(TransactionCase):
         estimate.with_user(self.manager).action_approve()
         return estimate.with_user(self.manager)
 
+    def test_dashboard_counts_and_opens_estimates_in_review(self):
+        dashboard = self.env['jakh.dashboard'].with_user(self.manager)
+        action = 'jakh_estimate.action_estimate'
+        before = next(card['count'] for card in dashboard.get_data()['cards'] if card['action'] == action)
+        estimate = self._estimate()
+        estimate.action_submit()
+        card = next(card for card in dashboard.get_data()['cards'] if card['action'] == action)
+        self.assertEqual(estimate.state, 'review')
+        self.assertEqual(card['count'], before + 1)
+        contributors = self.env['jakh.estimate'].with_user(self.manager).search(card['domain'])
+        self.assertIn(estimate, contributors)
+        self.assertEqual(len(contributors), card['count'])
+        estimate.with_user(self.manager).action_approve()
+        after = next(card['count'] for card in dashboard.get_data()['cards'] if card['action'] == action)
+        self.assertEqual(after, before)
+
+    def test_estimate_and_source_links_reject_context_owned_workflow_values(self):
+        for model, names in {
+            'jakh.estimate': ('state', 'approved_version_id', 'approved_by_id', 'approved_at', 'sale_order_id', 'project_id'),
+            'jakh.estimate.line': ('import_row_id', 'cost_amount', 'total_quantity'),
+            'jakh.boq.import.batch': ('state', 'reviewed_by', 'row_ids', 'fingerprint'),
+            'sale.order': ('jakh_estimate_id',), 'project.project': ('jakh_estimate_id',),
+        }.items():
+            for name in names:
+                with self.subTest(model=model, field=name), self.assertRaises(AccessError), self.cr.savepoint():
+                    self.env[model].with_user(self.manager).with_context(**{'default_' + name: False}).create({})
+
     def test_costing_versions_and_approval_lock(self):
         estimate = self._estimate()
         self.assertAlmostEqual(estimate.cost_amount, 11000)

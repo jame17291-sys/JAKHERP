@@ -88,7 +88,13 @@ def _private_manifest(cfg, customer_id, manifest):
 
 class Demo:
     """Small normal-ORM scenario builder; no elevated business environment."""
-    def __init__(self, env, customer_id, database):
+    def __init__(self, env, customer_id, database, *, scenario=SCENARIO, prefix=PREFIX,
+                 allow_fill_stock_defaults=True, label_prefix='DEMO ONLY — ',
+                 create_account_journals=True):
+        self.label_prefix = label_prefix
+        self.create_account_journals = create_account_journals
+        self.scenario, self.code_prefix = scenario, prefix
+        self.allow_fill_stock_defaults = allow_fill_stock_defaults
         self.env = env
         self.company = env.company
         self.customer_id, self.database = customer_id, database
@@ -161,10 +167,10 @@ class Demo:
             'technical': 'group_technical', 'project_manager': 'group_project_manager',
             'procurement': 'group_procurement', 'finance': 'group_finance', 'quality': 'group_quality'}
         for role, group in roles.items():
-            login = '%s.%s.%s@invalid.test' % (SCENARIO, self.customer_id, role)
+            login = '%s.%s.%s@invalid.test' % (self.scenario, self.customer_id, role)
             if env['res.users'].with_context(active_test=False).search_count([('login', '=', login)]):
                 raise RecoveryRejected('An unmarked demo actor identity exists; no record was overwritten.')
-            user = env['res.users'].create({'name': 'DEMO ONLY — ' + role.replace('_', ' ').title(),
+            user = env['res.users'].create({'name': self.label_prefix + role.replace('_', ' ').title(),
                 'login': login, 'email': login, 'notification_type': 'inbox',
                 'company_id': company.id, 'company_ids': [Command.set(company.ids)],
                 'group_ids': [Command.set([env.ref('jakh_core.' + group).id, env.ref('project.group_project_user').id])]})
@@ -172,10 +178,10 @@ class Demo:
         self._check_actor_credentials()
 
         def account(suffix, name, kind, reconcile=False):
-            code = PREFIX + suffix
+            code = self.code_prefix + suffix
             if env['account.account'].with_context(active_test=False).search_count([('code', '=', code), ('company_ids', 'in', company.ids)]):
                 raise RecoveryRejected('An unmarked demo account code exists; no account was overwritten.')
-            return env['account.account'].create({'name': 'DEMO ONLY — ' + name, 'code': code,
+            return env['account.account'].with_context(skip_auto_account_journal_creation=not self.create_account_journals).create({'name': self.label_prefix + name, 'code': code,
                 'account_type': kind, 'reconcile': reconcile, 'company_ids': [Command.set(company.ids)]})
 
         self.ar = account('901', 'Receivables', 'asset_receivable', True)
@@ -193,14 +199,14 @@ class Demo:
         def journal(code, name, kind, default=False):
             if env['account.journal'].search_count([('code', '=', code), ('company_id', '=', company.id)]):
                 raise RecoveryRejected('An unmarked demo journal code exists; no journal was overwritten.')
-            return env['account.journal'].create({'name': 'DEMO ONLY — ' + name, 'code': code,
+            return env['account.journal'].create({'name': self.label_prefix + name, 'code': code,
                 'type': kind, 'company_id': company.id, 'default_account_id': default.id if default else False})
 
-        self.sales = journal('JDMS', 'Measured sales', 'sale', self.income)
-        self.purchase = journal('JDMP', 'Purchases', 'purchase', self.expense)
-        self.costs = journal('JDMC', 'Labour and plant costs', 'general')
-        self.bank = journal('JDMB', 'Manual payment simulation', 'bank', self.bank_account)
-        own_stock = journal('JDMV', 'Native site material valuation', 'general')
+        self.sales = journal(self.code_prefix + 'S', 'Measured sales', 'sale', self.income)
+        self.purchase = journal(self.code_prefix + 'P', 'Purchases', 'purchase', self.expense)
+        self.costs = journal(self.code_prefix + 'C', 'Labour and plant costs', 'general')
+        self.bank = journal(self.code_prefix + 'B', 'Manual payment simulation', 'bank', self.bank_account)
+        own_stock = journal(self.code_prefix + 'V', 'Native site material valuation', 'general')
         (self.bank.inbound_payment_method_line_ids | self.bank.outbound_payment_method_line_ids).write({'payment_account_id': self.bank_account.id})
         # Explicitly authorized, narrowly bounded synthetic company setup: only
         # fill EMPTY values. Existing valid accounting choices are preserved.
@@ -213,45 +219,54 @@ class Demo:
                     raise RecoveryRejected('The existing synthetic inventory account is incompatible; it was not replaced.')
                 self.setup_changes[field] = {'before': current.id, 'after': current.id, 'filled_empty': False}
             else:
+                if not self.allow_fill_stock_defaults:
+                    raise RecoveryRejected('The demo requires empty stock defaults to be explicitly authorized; nothing was committed.')
                 company.write({field: proposed.id})
                 self.setup_changes[field] = {'before': False, 'after': proposed.id, 'filled_empty': True}
         self.inventory = company.account_stock_valuation_id
-        self.customer = env['res.partner'].create({'name': 'DEMO ONLY — 11 Villas Client',
+        self.customer = env['res.partner'].create({'name': self.label_prefix + '11 Villas Client',
             'email': 'demo.client@invalid.test', 'company_id': company.id,
             'property_account_receivable_id': self.ar.id})
-        self.vendor = env['res.partner'].create({'name': 'DEMO ONLY — Materials and Subcontract Supplier',
+        self.vendor = env['res.partner'].create({'name': self.label_prefix + 'Materials and Subcontract Supplier',
             'email': 'demo.supplier@invalid.test', 'company_id': company.id,
             'property_account_payable_id': self.ap.id})
-        env['product.pricelist'].create({'name': 'DEMO ONLY — Company currency study',
-            'currency_id': company.currency_id.id, 'company_id': company.id})
-        self.scope = env['product.product'].create({'name': 'DEMO ONLY — Measured construction work',
-            'default_code': 'JDM-SCOPE', 'type': 'service', 'company_id': company.id,
+        env['product.pricelist'].create({'name': self.label_prefix + 'Company currency study',
+            'currency_id': company.currency_id.id, 'company_id': company.id, 'active': True})
+        self.scope = env['product.product'].create({'name': self.label_prefix + 'Measured construction work',
+            'default_code': self.code_prefix + '-SCOPE', 'type': 'service', 'company_id': company.id,
             'taxes_id': [Command.clear()], 'supplier_taxes_id': [Command.clear()]})
-        self.sub_product = env['product.product'].create({'name': 'DEMO ONLY — Installation subcontract',
-            'default_code': 'JDM-SUB', 'type': 'service', 'purchase_method': 'receive', 'company_id': company.id,
+        self.sub_product = env['product.product'].create({'name': self.label_prefix + 'Installation subcontract',
+            'default_code': self.code_prefix + '-SUB', 'type': 'service', 'purchase_method': 'receive', 'company_id': company.id,
             'property_account_expense_id': self.expense.id,
             'taxes_id': [Command.clear()], 'supplier_taxes_id': [Command.clear()]})
-        category = env['product.category'].create({'name': 'DEMO ONLY — Perpetual site materials',
+        category = env['product.category'].create({'name': self.label_prefix + 'Perpetual site materials',
             'property_valuation': 'real_time', 'property_cost_method': 'standard',
             'property_stock_valuation_account_id': self.inventory.id,
             'property_account_expense_categ_id': self.expense.id})
-        self.material = env['product.product'].create({'name': 'DEMO ONLY — Structural material unit',
-            'default_code': 'JDM-MAT', 'type': 'consu', 'is_storable': True, 'company_id': company.id,
+        self.material = env['product.product'].create({'name': self.label_prefix + 'Structural material unit',
+            'default_code': self.code_prefix + '-MAT', 'type': 'consu', 'is_storable': True, 'company_id': company.id,
             'categ_id': category.id, 'standard_price': 40, 'purchase_method': 'receive',
             'taxes_id': [Command.clear()], 'supplier_taxes_id': [Command.clear()]})
-        if env['stock.warehouse'].search_count([('code', '=', 'JDM'), ('company_id', '=', company.id)]):
-            raise RecoveryRejected('An unmarked demo warehouse exists; no warehouse was overwritten.')
-        self.warehouse = env['stock.warehouse'].create({'name': 'DEMO ONLY — Isolated site store',
-            'code': 'JDM', 'company_id': company.id})
-        self.warehouse.int_type_id.write({'active': True})
-        self.consumption = env['stock.location'].create({'name': 'DEMO ONLY — Project consumption',
+        self.setup_store()
+        self.consumption = env['stock.location'].create({'name': self.label_prefix + 'Project consumption',
             'usage': 'inventory', 'company_id': company.id, 'valuation_account_id': self.expense.id})
-        self.discipline = self.actor_env('director')['jakh.discipline'].create({'name': 'DEMO ONLY — Civil and structure',
-            'code': 'JDM-CIV', 'company_id': company.id})
+        self.discipline = self.actor_env('director')['jakh.discipline'].create({'name': self.label_prefix + 'Civil and structure',
+            'code': self.code_prefix + '-CIV', 'company_id': company.id})
         self.codes = {}
         for key, label in [('structure', 'Structure'), ('finishes', 'Finishes'), ('mep', 'MEP')]:
             self.codes[key] = self.actor_env('director')['jakh.cost.code'].create({
-                'name': 'DEMO ONLY — ' + label, 'code': 'JDM-' + key.upper(), 'company_id': company.id})
+                'name': self.label_prefix + label, 'code': self.code_prefix + '-' + key.upper(), 'company_id': company.id})
+
+    def setup_store(self):
+        env, company = self.env, self.company
+        if env['stock.warehouse'].search_count([('code', '=', self.code_prefix), ('company_id', '=', company.id)]):
+            raise RecoveryRejected('An unmarked demo warehouse exists; no warehouse was overwritten.')
+        self.warehouse = env['stock.warehouse'].create({'name': self.label_prefix + 'Isolated site store',
+            'code': self.code_prefix, 'company_id': company.id})
+        self.warehouse.int_type_id.write({'active': True})
+        self.store_location = self.warehouse.lot_stock_id
+        self.receipt_operation = self.warehouse.in_type_id
+        self.issue_operation = False
 
     def _check_actor_credentials(self):
         # Read-only SQL resolves authentication facts that normal user fields
@@ -267,11 +282,14 @@ class Demo:
             if self.env['res.users.apikeys'].search_count([('user_id', 'in', [u.id for u in self.actors.values()])]):
                 raise RecoveryRejected('Demo actors must have no API credentials.')
 
+    def _prepare_award_sources(self, estimate, closed=False):
+        """Optional fixture inputs before the estimate is versioned and frozen."""
+
     def award(self, closed=False):
         from odoo import Command
         prefix = 'closed_' if closed else ''
         director, estimator = self.actor_env('director'), self.actor_env('estimator')
-        title = 'DEMO ONLY — Completed reference project' if closed else 'DEMO ONLY — 11 Villas, one variant, active site'
+        title = self.label_prefix + 'Completed reference project' if closed else self.label_prefix + '11 Villas, one variant, active site'
         lead = director['crm.lead'].create({'name': title + ' tender', 'type': 'opportunity',
             'partner_id': self.customer.id, 'company_id': self.company.id,
             'user_id': self.actors['estimator'].id})
@@ -284,15 +302,16 @@ class Demo:
             'header_markup_percent': 25 if closed else 0,
             'indirect_amount': 0 if closed else 2352, 'overhead_percent': 0 if closed else 10,
             'profit_percent': 0 if closed else 20, 'project_manager_id': self.actors['project_manager'].id,
-            'line_ids': [Command.create({'code': 'JDM-' + key.upper(), 'name': 'DEMO ONLY — ' + key.title(),
+            'line_ids': [Command.create({'code': self.code_prefix + '-' + key.upper(), 'name': self.label_prefix + key.title(),
                 'cost_code_id': self.codes[key].id, 'product_id': self.scope.id, 'uom_id': self.scope.uom_id.id,
-                'quantity': qty, 'resource_ids': [Command.create({'name': 'DEMO ONLY — ' + kind,
+                'quantity': qty, 'resource_ids': [Command.create({'name': self.label_prefix + kind,
                     'resource_type': kind, 'quantity': amount, 'unit_cost': rate}) for kind, amount, rate in resources]})
                 for key, qty, resources in rows]})
         if not closed:
             estimator['jakh.estimate.building'].create({'estimate_id': estimate.id, 'number': 11,
-                'name': 'DEMO ONLY — Villa 11 variant (+20% quantities)',
+                'name': self.label_prefix + 'Villa 11 variant (+20% quantities)',
                 'override_ids': [Command.create({'line_id': line.id, 'quantity': line.quantity * 1.2}) for line in estimate.line_ids]})
+        self._prepare_award_sources(estimate, closed=closed)
         estimate.action_save_version()
         estimate.action_submit()
         estimate = estimate.with_env(director)
@@ -311,7 +330,7 @@ class Demo:
             'certificate_review_policy': 'technical_commercial_finance'})
         contract.line_ids.write({'discipline_id': self.discipline.id})
         contract.action_activate()
-        buildings = director['jakh.project.location'].create([{'name': 'DEMO ONLY — ' + ('Reference building' if closed else 'Villa %02d' % number),
+        buildings = director['jakh.project.location'].create([{'name': self.label_prefix + ('Reference building' if closed else 'Villa %02d' % number),
             'code': 'REF' if closed else 'V%02d' % number, 'project_id': project.id, 'kind': 'building'}
             for number in range(1, 2 if closed else 12)])
         for line in contract.line_ids:
@@ -324,7 +343,7 @@ class Demo:
             budgets = [self.company.currency_id.round(line.original_budget_total * qty / line.quantity) for qty in quantities]
             budgets[-1] += line.original_budget_total - sum(budgets)
             allocation = director['jakh.boq.location.budget'].create({'contract_line_id': line.id,
-                'reason': 'DEMO ONLY — Reviewed original building allocation from approved study, not an opening balance.',
+                'reason': self.label_prefix + 'Reviewed original building allocation from approved study, not an opening balance.',
                 'line_ids': [Command.create({'location_id': building.id, 'discipline_id': self.discipline.id,
                     'quantity': qty, 'budget_amount': budget}) for building, qty, budget in zip(buildings, quantities, budgets)]})
             allocation.action_submit(); allocation.action_approve()
@@ -336,21 +355,21 @@ class Demo:
         self.save(prefix + 'contract', contract)
         for wbs in project.jakh_wbs_ids:
             source = estimate.line_ids.filtered(lambda row: row == wbs.jakh_estimate_line_id)
-            key = source.code.removeprefix('JDM-').lower()
+            key = source.code.removeprefix(self.code_prefix + '-').lower()
             self.save(prefix + 'wbs_' + key, wbs)
         for number, building in enumerate(buildings, 1):
             self.save(prefix + ('building' if closed else 'villa_%02d' % number), building)
         return {'prefix': prefix, 'project': project, 'contract': contract,
-                'wbs': project.jakh_wbs_ids.filtered(lambda row: row.code == 'JDM-STRUCTURE'),
-                'boq': contract.line_ids.filtered(lambda row: row.code == 'JDM-STRUCTURE'),
+                'wbs': project.jakh_wbs_ids.filtered(lambda row: row.code == self.code_prefix + '-STRUCTURE'),
+                'boq': contract.line_ids.filtered(lambda row: row.code == self.code_prefix + '-STRUCTURE'),
                 'building': buildings[0], 'estimate': estimate}
 
     def owner_advance(self, job):
         prefix, contract = job['prefix'], job['contract']
         env = self.actor_env('finance')
-        document = env['jakh.contract.cash.document'].create({'name': 'DEMO ONLY — Owner mobilization advance',
+        document = env['jakh.contract.cash.document'].create({'name': self.label_prefix + 'Owner mobilization advance',
             'contract_id': contract.id, 'kind': 'advance', 'amount': 100 if prefix else 1000,
-            'reason': 'DEMO ONLY — Simulated approved mobilization funding; no bank transport.'})
+            'reason': self.label_prefix + 'Simulated approved mobilization funding; no bank transport.'})
         document.action_submit(); document.action_approve(); document.action_create_invoice()
         self.post_and_settle(document.invoice_id, prefix + 'owner_advance_invoice')
         self.save(prefix + 'owner_advance', document)
@@ -358,10 +377,10 @@ class Demo:
     def request(self, job, name, quantity, price, key, pending=False):
         from odoo import Command
         technical, procurement = self.actor_env('technical'), self.actor_env('procurement')
-        request = technical['jakh.purchase.request'].create({'name': 'DEMO ONLY — ' + name,
+        request = technical['jakh.purchase.request'].create({'name': self.label_prefix + name,
             'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
-            'material_plan_reference': 'DEMO ONLY — Released WBS plan and approved BOQ',
-            'line_ids': [Command.create({'name': 'DEMO ONLY — Installation', 'product_id': self.sub_product.id,
+            'material_plan_reference': self.label_prefix + 'Released WBS plan and approved BOQ',
+            'line_ids': [Command.create({'name': self.label_prefix + 'Installation', 'product_id': self.sub_product.id,
                 'uom_id': self.sub_product.uom_id.id, 'quantity': quantity,
                 'contract_line_id': job['boq'].id, 'location_id': job['building'].id,
                 'discipline_id': self.discipline.id})]})
@@ -381,20 +400,21 @@ class Demo:
     def materials(self, job):
         from odoo import Command
         env, director = self.actor_env('procurement'), self.actor_env('director')
-        demand = director['jakh.material.request'].create({'name': 'DEMO ONLY — Structure materials demand',
+        demand = director['jakh.material.request'].create({'name': self.label_prefix + 'Structure materials demand',
             'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
             'contract_line_id': job['boq'].id, 'location_id': job['building'].id,
             'discipline_id': self.discipline.id, 'product_id': self.material.id, 'quantity': 60,
-            'source_location_id': self.warehouse.lot_stock_id.id,
+            'source_location_id': self.store_location.id,
+            **({'picking_type_id': self.issue_operation.id} if self.issue_operation else {}),
             'consumption_location_id': self.consumption.id,
-            'reason': 'DEMO ONLY — Released structural work plan; no stock opening balances.'})
+            'reason': self.label_prefix + 'Released structural work plan; no stock opening balances.'})
         demand.action_submit(); demand.action_approve(); demand.action_prepare_shortage()
         request = demand.request_id.with_env(env)
-        request.write({'name': 'DEMO ONLY — Material shortage procurement', 'supplier_id': self.vendor.id})
+        request.write({'name': self.label_prefix + 'Material shortage procurement', 'supplier_id': self.vendor.id})
         env['jakh.purchase.request.cost'].create({'line_id': request.line_ids.id, 'unit_price': 40})
         request.action_submit(); request.with_env(director).action_approve(); request.action_release()
         order = request.purchase_order_id
-        order.write({'picking_type_id': self.warehouse.in_type_id.id})
+        order.write({'picking_type_id': self.receipt_operation.id})
         order.button_confirm()
         incoming = order.picking_ids
         incoming.move_ids.write({'quantity': 60, 'picked': True}); incoming.move_ids._action_done()
@@ -405,9 +425,9 @@ class Demo:
         issue = env['stock.picking'].browse(demand.with_env(env).action_prepare_issue()['res_id'])
         issue.move_ids.write({'quantity': 60, 'picked': True}); issue.move_ids._action_done()
         self.posted(issue.move_ids.account_move_id)
-        document = env['jakh.material.return'].create({'name': 'DEMO ONLY — Ten unused material units returned',
+        document = env['jakh.material.return'].create({'name': self.label_prefix + 'Ten unused material units returned',
             'issue_move_id': issue.move_ids.id, 'quantity': 10,
-            'reason': 'DEMO ONLY — Verified unused material returned to the same demo store.'})
+            'reason': self.label_prefix + 'Verified unused material returned to the same demo store.'})
         evidence = self.evidence(document, 'DEMO-material-return.txt', b'DEMO ONLY: 10 unused units verified and returned.')
         document.write({'evidence_attachment_ids': [Command.set(evidence.ids)]})
         document.action_submit(); document.with_env(director).action_approve()
@@ -432,26 +452,26 @@ class Demo:
         request = self.request(job, 'Subcontract installation work package', 10, 20, prefix + 'subcontract_pr')
         order = request.purchase_order_id
         agreement = finance['jakh.subcontract.finance.agreement'].create({
-            'name': 'DEMO ONLY — Subcontract advance and retention terms', 'purchase_order_id': order.id,
+            'name': self.label_prefix + 'Subcontract advance and retention terms', 'purchase_order_id': order.id,
             'journal_id': self.purchase.id, 'retention_percent': 10, 'retention_cap': 20,
             'advance_percent': 20, 'advance_cap': 40, 'recovery_percent': 20,
             'retention_account_id': self.ap_retention.id, 'advance_account_id': self.ap_advance.id})
         agreement.action_activate()
-        advance = finance['jakh.subcontract.cash.document'].create({'name': 'DEMO ONLY — Subcontract mobilization advance',
+        advance = finance['jakh.subcontract.cash.document'].create({'name': self.label_prefix + 'Subcontract mobilization advance',
             'agreement_id': agreement.id, 'document_type': 'advance', 'amount': 40,
-            'reason': 'DEMO ONLY — Approved simulated supplier advance.'})
+            'reason': self.label_prefix + 'Approved simulated supplier advance.'})
         advance.action_submit(); advance.action_approve(); advance.action_create_bill()
         self.post_and_settle(advance.invoice_id, prefix + 'subcontract_advance_invoice')
         ses = self.actor_env('procurement')['jakh.subcontract.service.entry'].create({
-            'name': 'DEMO ONLY — Accepted installation measurement', 'purchase_line_id': order.order_line.id,
-            'quantity': 10, 'notes': 'DEMO ONLY — Installation measured and inspected against confirmed order.'})
+            'name': self.label_prefix + 'Accepted installation measurement', 'purchase_line_id': order.order_line.id,
+            'quantity': 10, 'notes': self.label_prefix + 'Installation measured and inspected against confirmed order.'})
         ses.action_submit(); ses.with_env(director).action_approve()
         certificate = finance['jakh.subcontract.payment.certificate'].browse(ses.with_env(finance).action_create_bill()['res_id'])
         certificate.action_submit(); certificate.action_approve(); certificate.action_create_bill()
         self.post_and_settle(ses.invoice_id, prefix + 'subcontract_bill')
-        release = finance['jakh.subcontract.cash.document'].create({'name': 'DEMO ONLY — Subcontract retention release',
+        release = finance['jakh.subcontract.cash.document'].create({'name': self.label_prefix + 'Subcontract retention release',
             'agreement_id': agreement.id, 'document_type': 'release', 'amount': 20,
-            'reason': 'DEMO ONLY — Accepted completion and retention release evidence.'})
+            'reason': self.label_prefix + 'Accepted completion and retention release evidence.'})
         release.action_submit(); release.action_approve(); release.action_create_bill()
         self.post_and_settle(release.invoice_id, prefix + 'subcontract_retention_invoice')
         agreement.action_close()
@@ -462,9 +482,9 @@ class Demo:
         if not prefix:
             pending = self.request(job, 'Next villa installation package', 5, 20, 'pending_subcontract_pr')
             service = self.actor_env('procurement')['jakh.subcontract.service.entry'].create({
-                'name': 'DEMO ONLY — Pending next villa service entry',
+                'name': self.label_prefix + 'Pending next villa service entry',
                 'purchase_line_id': pending.purchase_order_id.order_line.id, 'quantity': 2,
-                'notes': 'DEMO ONLY — Supervisor measurement waiting for commercial acceptance.'})
+                'notes': self.label_prefix + 'Supervisor measurement waiting for commercial acceptance.'})
             service.action_submit()
             self.save('pending_service_entry', service)
             self.request(job, 'Next villa requisition awaiting approval', 2, 20, 'pending_purchase_request', pending=True)
@@ -479,19 +499,19 @@ class Demo:
     def execution(self, job):
         prefix, director, finance = job['prefix'], self.actor_env('director'), self.actor_env('finance')
         for kind in ('jisr', 'p6'):
-            mapping = director['jakh.integration.binding'].create({'name': 'DEMO ONLY — Reviewed ' + kind + ' mapping',
+            mapping = director['jakh.integration.binding'].create({'name': self.label_prefix + 'Reviewed ' + kind + ' mapping',
                 'kind': kind, 'company_id': self.company.id,
-                'source_project_ref': SCENARIO + '-' + (prefix or 'active'), 'source_wbs_ref': 'STRUCTURE',
+                'source_project_ref': self.scenario + '-' + (prefix or 'active'), 'source_wbs_ref': 'STRUCTURE',
                 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
                 'contract_line_id': job['boq'].id, 'location_id': job['building'].id,
                 'discipline_id': self.discipline.id})
             mapping.action_approve()
             self.save(prefix + kind + '_mapping', mapping)
         inbox = director['jakh.integration.event']
-        source = {'version': 1, 'kind': 'jisr', 'external_id': SCENARIO + '-' + (prefix or 'active') + '-labour',
-            'company_id': self.company.id, 'source_project_ref': SCENARIO + '-' + (prefix or 'active'),
-            'source_wbs_ref': 'STRUCTURE', 'data': {'source_reference': 'DEMO ONLY — Offline approved Jisr-shaped allocation',
-                'work_date': str(self.today), 'resource_reference': 'DEMO ONLY — Crew A', 'quantity': 8 if prefix else 80,
+        source = {'version': 1, 'kind': 'jisr', 'external_id': self.scenario + '-' + (prefix or 'active') + '-labour',
+            'company_id': self.company.id, 'source_project_ref': self.scenario + '-' + (prefix or 'active'),
+            'source_wbs_ref': 'STRUCTURE', 'data': {'source_reference': self.label_prefix + 'Offline approved Jisr-shaped allocation',
+                'work_date': str(self.today), 'resource_reference': self.label_prefix + 'Crew A', 'quantity': 8 if prefix else 80,
                 'amount': 120 if prefix else 1200, 'journal_id': self.costs.id,
                 'expense_account_id': self.expense.id, 'offset_account_id': self.clearing.id}}
         event = inbox.ingest_source(source)
@@ -499,31 +519,36 @@ class Demo:
             raise RecoveryRejected('The native demo inbox did not deduplicate the same source message.')
         labour = finance[event['business_model']].browse(event['business_id'])
         labour.action_accept(); self.posted(labour.account_move_id)
-        plant = director['jakh.site.resource'].create({'name': 'DEMO ONLY — Excavator ' + (prefix or 'active'),
-            'kind': 'plant', 'company_id': self.company.id, 'source_reference': SCENARIO + '-' + (prefix or 'active') + '-plant',
+        plant = director['jakh.site.resource'].create({'name': self.label_prefix + 'Excavator ' + (prefix or 'active'),
+            'kind': 'plant', 'company_id': self.company.id, 'source_reference': self.scenario + '-' + (prefix or 'active') + '-plant',
             'cost_journal_id': self.costs.id, 'expense_account_id': self.expense.id, 'clearing_account_id': self.clearing.id})
         start = datetime.combine(self.today, datetime.min.time())
-        assignment = director['jakh.resource.assignment'].create({'name': 'DEMO ONLY — Verified plant shift',
+        assignment = director['jakh.resource.assignment'].create({'name': self.label_prefix + 'Verified plant shift',
             'resource_id': plant.id, 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
-            'site_reference': 'DEMO ONLY — Reference site' if prefix else 'DEMO ONLY — Villa 01',
+            'site_reference': self.label_prefix + 'Reference site' if prefix else self.label_prefix + 'Villa 01',
             'contract_line_id': job['boq'].id, 'location_id': job['building'].id, 'discipline_id': self.discipline.id,
             'start_at': start, 'end_at': start + timedelta(hours=8)})
         assignment.action_approve()
         assignment.write({'actual_hours': 8, 'actual_cost': 80 if prefix else 800,
-            'completion_reference': 'DEMO ONLY — Verified plant shift return'})
+            'completion_reference': self.label_prefix + 'Verified plant shift return'})
         assignment.action_prepare_actual(); assignment.actual_feed_id.with_env(finance).action_accept()
         self.posted(assignment.actual_feed_id.account_move_id)
         progress_event = inbox.ingest_source({'version': 1, 'kind': 'p6',
-            'external_id': SCENARIO + '-' + (prefix or 'active') + '-p6', 'company_id': self.company.id,
-            'source_project_ref': SCENARIO + '-' + (prefix or 'active'), 'source_wbs_ref': 'STRUCTURE',
-            'data': {'source_reference': 'DEMO ONLY — Offline scheduling-master data date', 'as_of_date': str(self.today),
+            'external_id': self.scenario + '-' + (prefix or 'active') + '-p6', 'company_id': self.company.id,
+            'source_project_ref': self.scenario + '-' + (prefix or 'active'), 'source_wbs_ref': 'STRUCTURE',
+            'data': {'source_reference': self.label_prefix + 'Offline scheduling-master data date', 'as_of_date': str(self.today),
                 'planned_value': 800 if prefix else 6000, 'earned_value': 800 if prefix else 4500,
                 'progress_percent': 100 if prefix else 40}})
         progress = director[progress_event['business_model']].browse(progress_event['business_id'])
         progress.action_accept()
-        forecast = director['jakh.project.forecast'].create({'name': 'DEMO ONLY — Reviewed completion forecast',
-            'wbs_id': job['wbs'].id, 'forecast_final_cost': 400 if prefix else 11000,
-            'basis': 'DEMO ONLY — Reviewed actual costs, commitments and remaining work; no live vendor data.'})
+        forecast_cost = 400 if prefix else 11000
+        forecast_actual = float(director['jakh.project.control.entry']._sum(job['wbs'], ['actual_cost'], self.today))
+        forecast_committed = max(0, float(director['jakh.project.control.entry']._sum(job['wbs'], ['commitment'], self.today)) - max(0, forecast_actual))
+        forecast = director['jakh.project.forecast'].create({'name': self.label_prefix + 'Reviewed completion forecast',
+            'wbs_id': job['wbs'].id, 'forecast_final_cost': forecast_cost,
+            'remaining_committed_cost': forecast_committed,
+            'remaining_uncommitted_cost': forecast_cost - forecast_actual - forecast_committed,
+            'basis': self.label_prefix + 'Reviewed actual costs, commitments and remaining work; no live vendor data.'})
         forecast.action_submit(); forecast.action_approve()
         for key, record in [('labour_actual', labour), ('plant_assignment', assignment),
                             ('p6_progress', progress), ('forecast', forecast)]:
@@ -537,15 +562,15 @@ class Demo:
 
     def assurance(self, job):
         prefix, technical, quality = job['prefix'], self.actor_env('technical'), self.actor_env('quality')
-        document = technical['jakh.document'].create({'name': 'DEMO ONLY — Structural drawing',
-            'code': 'JDM-STRUCT-001', 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
+        document = technical['jakh.document'].create({'name': self.label_prefix + 'Structural drawing',
+            'code': self.code_prefix + '-STRUCT-001', 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
             'location_id': job['building'].id, 'discipline_id': self.discipline.id})
         revision = technical['jakh.document.revision'].create({'document_id': document.id, 'name': 'A',
-            'summary': 'DEMO ONLY — Approved construction reference issue',
+            'summary': self.label_prefix + 'Approved construction reference issue',
             'reviewer_id': self.actors['quality'].id, 'due_date': self.today})
         self.evidence(revision, 'DEMO-drawing-A.txt', b'DEMO ONLY: illustrative drawing evidence, not a construction drawing.')
         revision.action_submit(); revision.with_env(quality).action_approve()
-        inspection = quality['jakh.assurance.case'].create({'name': 'DEMO ONLY — Accepted structural inspection',
+        inspection = quality['jakh.assurance.case'].create({'name': self.label_prefix + 'Accepted structural inspection',
             'kind': 'inspection', 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
             'due_date': self.today, 'description': '<p>DEMO ONLY — Inspect measured site work.</p>'})
         inspection.action_submit(); inspection.action_start()
@@ -557,11 +582,11 @@ class Demo:
         self.save(prefix + 'assurance', inspection)
         if not prefix:
             pending = technical['jakh.document.revision'].create({'document_id': document.id, 'name': 'B',
-                'summary': 'DEMO ONLY — Variant villa coordination, waiting for independent review',
+                'summary': self.label_prefix + 'Variant villa coordination, waiting for independent review',
                 'reviewer_id': self.actors['quality'].id, 'due_date': self.today + timedelta(days=3)})
             self.evidence(pending, 'DEMO-drawing-B.txt', b'DEMO ONLY: pending variant coordination reference.')
             pending.action_submit()
-            case = technical['jakh.assurance.case'].create({'name': 'DEMO ONLY — Open variant coordination NCR',
+            case = technical['jakh.assurance.case'].create({'name': self.label_prefix + 'Open variant coordination NCR',
                 'kind': 'ncr', 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
                 'responsible_id': self.actors['quality'].id, 'due_date': self.today + timedelta(days=2),
                 'description': '<p>DEMO ONLY — Review the Villa 11 interface and attach corrective evidence.</p>'})
@@ -574,7 +599,7 @@ class Demo:
 
     def certificate(self, job, fraction, key, pending=False):
         technical = self.actor_env('technical')
-        certificate = technical['jakh.payment.certificate'].create({'name': 'DEMO ONLY — ' +
+        certificate = technical['jakh.payment.certificate'].create({'name': self.label_prefix + '' +
             ('Next owner measurement awaiting review' if pending else 'Measured owner certificate'),
             'contract_id': job['contract'].id, 'date': self.today})
         certificate.action_prepare_lines()
@@ -596,17 +621,17 @@ class Demo:
         cvr.action_generate()
         construction = env['jakh.construction.report'].create({'project_id': job['project'].id, 'report_type': 'cost'})
         construction.action_generate()
-        cash = env['jakh.project.cash.forecast'].create({'name': 'DEMO ONLY — Remaining owner collection plan',
+        cash = env['jakh.project.cash.forecast'].create({'name': self.label_prefix + 'Remaining owner collection plan',
             'project_id': job['project'].id, 'wbs_id': job['wbs'].id, 'cash_direction': 'in',
             'expected_date': self.today + timedelta(days=30), 'amount': 6000,
-            'source_reference': SCENARIO + '-active-owner-collection',
-            'basis': 'DEMO ONLY — Reviewed planning assumption; forecast, not posted cash.'}) if not closed else None
+            'source_reference': self.scenario + '-active-owner-collection',
+            'basis': self.label_prefix + 'Reviewed planning assumption; forecast, not posted cash.'}) if not closed else None
         if cash:
             cash.action_submit(); cash.action_approve(); self.save('cash_forecast', cash)
         cash_report = env['jakh.project.cashflow.report'].create({'project_id': job['project'].id,
             'date_from': self.today, 'date_to': self.today + timedelta(days=90), 'opening_cash': 0})
         cash_report.action_generate()
-        schedule = env['jakh.report.schedule'].create({'name': 'DEMO ONLY — Weekly construction control',
+        schedule = env['jakh.report.schedule'].create({'name': self.label_prefix + 'Weekly construction control',
             'project_id': job['project'].id, 'owner_id': env.uid, 'report_type': 'construction_cost',
             'frequency': 'weekly', 'next_run_on': self.today + timedelta(days=7)})
         schedule.action_run_now()
@@ -617,7 +642,7 @@ class Demo:
             self.save(prefix + key, record)
         self.save(prefix + 'report_delivery', schedule.delivery_ids)
         if not closed:
-            policy = env['jakh.project.threshold.policy'].create({'name': 'DEMO ONLY — Schedule index below 0.90',
+            policy = env['jakh.project.threshold.policy'].create({'name': self.label_prefix + 'Schedule index below 0.90',
                 'project_id': job['project'].id, 'owner_id': env.uid, 'metric': 'spi',
                 'comparison': 'lt', 'threshold': 0.9, 'escalation_days': 3})
             policy.action_approve(); policy.action_evaluate()
@@ -635,16 +660,16 @@ class Demo:
         from openpyxl import Workbook
         from odoo.tools.binary import BinaryBytes
         env = self.actor_env('estimator')
-        estimate = env['jakh.estimate'].create({'title': 'DEMO ONLY — Editable BOQ intake practice',
+        estimate = env['jakh.estimate'].create({'title': self.label_prefix + 'Editable BOQ intake practice',
             'partner_id': self.customer.id, 'company_id': self.company.id, 'unit_count': 11,
             'indirect_amount': 2310, 'overhead_percent': 10, 'profit_percent': 20})
-        batch = env['jakh.boq.import.batch'].create({'name': 'DEMO ONLY — Review three practice BOQ rows',
+        batch = env['jakh.boq.import.batch'].create({'name': self.label_prefix + 'Review three practice BOQ rows',
             'estimate_id': estimate.id})
         book = Workbook(); sheet = book.active; sheet.title = 'BOQ'
         sheet.append(['Code', 'Description', 'Quantity', 'Unit cost', 'Unit'])
         unit = self.scope.uom_id.with_context(lang='en_US').name
         for key, qty, cost in [('STRUCTURE', 10, 80), ('FINISHES', 20, 40), ('MEP', 1, 500)]:
-            sheet.append(['PRACTICE-' + key, 'DEMO ONLY — ' + key.title(), qty, cost, unit])
+            sheet.append(['PRACTICE-' + key, self.label_prefix + key.title(), qty, cost, unit])
         output = io.BytesIO(); book.save(output); book.close()
         env['jakh.boq.import.file'].create({'batch_id': batch.id, 'filename': 'DEMO-ONLY-practice-BOQ.xlsx',
             'upload': BinaryBytes(output.getvalue()), 'default_product_id': self.scope.id,
@@ -682,15 +707,15 @@ class Demo:
         self.owner_advance(closed); self.subcontract(closed); self.execution(closed); self.assurance(closed)
         final_certificate = self.certificate(closed, 1, 'closed_owner_certificate')
         finance = self.actor_env('finance')
-        release = finance['jakh.contract.cash.document'].create({'name': 'DEMO ONLY — Completed owner retention release',
+        release = finance['jakh.contract.cash.document'].create({'name': self.label_prefix + 'Completed owner retention release',
             'contract_id': closed['contract'].id, 'kind': 'retention', 'amount': final_certificate.retention_amount,
-            'reason': 'DEMO ONLY — Verified reference project completion and release conditions.'})
+            'reason': self.label_prefix + 'Verified reference project completion and release conditions.'})
         release.action_submit(); release.action_approve(); release.action_create_invoice()
         self.post_and_settle(release.invoice_id, 'closed_owner_retention_invoice')
         self.save('closed_owner_retention', release)
         self.reporting(closed, closed=True)
-        final = self.actor_env('director')['jakh.project.final.account'].create({'name': 'DEMO ONLY — Completed reference final account',
-            'contract_id': closed['contract'].id, 'reason': 'DEMO ONLY — Source documents, posted costs, settlement and field evidence reviewed.'})
+        final = self.actor_env('director')['jakh.project.final.account'].create({'name': self.label_prefix + 'Completed reference final account',
+            'contract_id': closed['contract'].id, 'reason': self.label_prefix + 'Source documents, posted costs, settlement and field evidence reviewed.'})
         final.action_submit(); final.action_approve(); final.action_close()
         if closed['contract'].state != 'closed' or closed['project'].active or not closed['project'].jakh_workflow_closed:
             raise RecoveryRejected('The completed reference did not pass native closeout controls.')
@@ -719,7 +744,7 @@ class Demo:
             raise RecoveryRejected('A demonstration actual cost differs from its posted source ledger line.')
         # All stages saved their records after the stage's final state. Actor
         # credentials and company/currency identity are separately rechecked.
-        return {'schema': 1, 'scenario': SCENARIO, 'synthetic': True, 'status': 'complete',
+        return {'schema': 1, 'scenario': self.scenario, 'synthetic': True, 'status': 'complete',
             'customer': self.customer_id, 'database': self.database, 'company_id': self.company.id,
             'company_name': self.company.name, 'currency': self.company.currency_id.name,
             'created_at': datetime.now(timezone.utc).isoformat(), 'records': self.records, 'stages': self.stages,

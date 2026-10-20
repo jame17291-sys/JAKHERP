@@ -2,6 +2,7 @@
 import math
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 from .procurement import form_action, lock_records, require_role
 from .construction_dimensions import check_dimensions
 
@@ -10,6 +11,7 @@ from .construction_dimensions import check_dimensions
 # An RPC context, even using the same key, cannot forge the capability.
 _MATERIAL_FLOW = object()
 _MATERIAL_POST = object()
+_MATERIAL_FINISH = object()
 _SOURCE_FIELDS = {'jakh_material_request_id', 'jakh_material_return_id'}
 _QUANTITY_FIELDS = ('available_quantity', 'issued_quantity', 'remaining_quantity', 'shortage_quantity')
 
@@ -24,8 +26,19 @@ def _factory_model(model):
 def _source_create_guard(env, values_list):
     if env.context.get('_jakh_material_flow') is not _MATERIAL_FLOW and (
             any(any(values.get(name) for name in _SOURCE_FIELDS) for values in values_list)
-            or any(env.context.get('default_' + name) for name in _SOURCE_FIELDS)):
+            or has_server_defaults(env, _SOURCE_FIELDS)):
         raise AccessError(_('Material stock links are created by approved issue or return actions only.'))
+
+
+def _native_material_finish_date(moves, values):
+    """Allow only the native first completion stamp, never later date edits."""
+    payload = moves.env.context.get('_jakh_material_finish_date')
+    if not (set(values) == {'date'} and isinstance(payload, tuple) and len(payload) == 3
+            and payload[0] is _MATERIAL_FINISH):
+        return False
+    stamp = fields.Datetime.to_datetime(values['date'])
+    return stamp == payload[2] and all(
+        move.picking_id.id in payload[1] and move.picking_id.date_done == stamp for move in moves)
 
 
 def _material_journal(move):
@@ -50,6 +63,8 @@ class MaterialRequest(models.Model):
     quantity = fields.Float(required=True, digits=(16, 6), default=1)
     required_date = fields.Date(required=True, default=fields.Date.context_today)
     source_location_id = fields.Many2one('stock.location', required=True, check_company=True, ondelete='restrict')
+    picking_type_id = fields.Many2one('stock.picking.type', string='Issue operation', check_company=True, ondelete='restrict',
+        help='Optional dedicated active internal operation for this store. Otherwise the source warehouse internal operation is used.')
     consumption_location_id = fields.Many2one('stock.location', required=True, check_company=True, ondelete='restrict',
         help='Finance-configured project consumption location with a cost valuation account.')
     issue_quantity = fields.Float(digits=(16, 6), help='Quantity for the next partial issue. Zero uses remaining demand.')
@@ -85,7 +100,7 @@ class MaterialRequest(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         if (any(set(values) & self._server_fields for values in values_list)
-                or any(self.env.context.get('default_' + name) for name in self._server_fields)):
+                or has_server_defaults(self.env, self._server_fields)):
             raise AccessError(_('Create draft site demands; workflow fields are server assigned.'))
         for values in values_list:
             for name in ('quantity', 'issue_quantity'):
@@ -114,7 +129,7 @@ class MaterialRequest(models.Model):
         return super().unlink()
 
     @api.constrains('project_id', 'wbs_id', 'contract_line_id', 'location_id', 'discipline_id',
-        'product_id', 'quantity', 'issue_quantity', 'source_location_id', 'consumption_location_id')
+        'product_id', 'quantity', 'issue_quantity', 'source_location_id', 'consumption_location_id', 'picking_type_id')
     def _check_scope(self):
         for row in self:
             check_dimensions(row, row.project_id, row.wbs_id, row.contract_line_id, row.location_id, row.discipline_id)
@@ -125,6 +140,11 @@ class MaterialRequest(models.Model):
             for place in row.source_location_id | row.consumption_location_id:
                 if place.company_id != row.company_id:
                     raise ValidationError(_('Site stock locations must belong to the demand legal entity.'))
+            operation = row.picking_type_id
+            if operation and (not operation.active or operation.code != 'internal' or operation.company_id != row.company_id):
+                raise ValidationError(_('Select an active internal issue operation for this legal entity.'))
+            if operation.warehouse_id and operation.warehouse_id != row.source_location_id.warehouse_id:
+                raise ValidationError(_('The issue operation must belong to the source store warehouse.'))
 
     def _transition(self, **values):
         self.check_access('write')
@@ -174,7 +194,7 @@ class MaterialRequest(models.Model):
         return form_action(request)
 
     def action_prepare_issue(self):
-        require_role(self.env, ['group_manager', 'group_procurement'])
+        require_role(self.env, ['group_manager', 'group_procurement', 'group_storekeeper'])
         self.ensure_one(); lock_records(self, touch=True); self.project_id._jakh_assert_open()
         if self.state != 'approved':
             raise UserError(_('Approve the site demand before reserving a material issue.'))
@@ -197,9 +217,10 @@ class MaterialRequest(models.Model):
         # warehouse. Native warehouses archive internal operations when storage
         # locations are not enabled; this action must not silently activate one.
         warehouse = self.source_location_id.warehouse_id
-        picking_type = warehouse.int_type_id if warehouse else self.env['stock.picking.type']
+        picking_type = self.picking_type_id or (warehouse.int_type_id if warehouse else self.env['stock.picking.type'])
         if (not picking_type or not picking_type.active or picking_type.code != 'internal'
-                or picking_type.company_id != self.company_id):
+                or picking_type.company_id != self.company_id
+                or picking_type.warehouse_id and picking_type.warehouse_id != warehouse):
             raise UserError(_('Configure an internal stock operation for this legal entity.'))
         picking = _factory_model(self.env['stock.picking']).with_context(_jakh_material_flow=_MATERIAL_FLOW).create({'picking_type_id': picking_type.id,
             'company_id': self.company_id.id, 'location_id': self.source_location_id.id,
@@ -216,7 +237,7 @@ class MaterialRequest(models.Model):
 
     def action_prepare_return(self):
         self.ensure_one(); self.check_access('read')
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement', 'group_storekeeper'])
         issues = self.picking_ids.move_ids.filtered(lambda move: move.state == 'done' and not move.jakh_material_return_id)
         if not issues:
             raise UserError(_('Complete an original site issue before requesting its material return.'))
@@ -247,7 +268,23 @@ class Picking(models.Model):
     def write(self, values):
         if set(values) & _SOURCE_FIELDS:
             raise AccessError(_('Material picking provenance cannot be reassigned or removed.'))
+        finish = self.env.context.get('_jakh_material_finish')
+        if (isinstance(finish, tuple) and len(finish) == 2 and finish[0] is _MATERIAL_FINISH
+                and values.get('date_done') and set(values) <= {'date_done', 'priority'}):
+            eligible = self.filtered(lambda picking: picking.id in finish[1] and not picking.date_done)
+            stamp = fields.Datetime.to_datetime(values['date_done'])
+            return super(Picking, self.with_context(
+                _jakh_material_finish_date=(_MATERIAL_FINISH, tuple(eligible.ids), stamp))).write(values)
         return super().write(values)
+
+    def _action_done(self):
+        self.check_access('write')
+        # The native method first posts move valuation, then propagates its
+        # completion stamp to those now-posted moves. Scope that one native
+        # propagation to pending picking IDs captured before completion.
+        pending = self.filtered(lambda picking: not picking.date_done and picking.state not in ('done', 'cancel'))
+        return super(Picking, self.with_context(
+            _jakh_material_finish=(_MATERIAL_FINISH, tuple(pending.ids))))._action_done()
 
     def _create_backorder_picking(self):
         return super(Picking, self.with_context(_jakh_material_flow=_MATERIAL_FLOW))._create_backorder_picking()
@@ -296,6 +333,8 @@ class StockMove(models.Model):
                      'company_id', 'price_unit', 'value', 'remaining_value', 'remaining_qty', 'account_move_id',
                      'state', 'date', 'picking_id', 'origin_returned_move_id'}
         if protected and set(values) & sensitive and self.env.context.get('_jakh_material_posting') is not _MATERIAL_POST:
+            if _native_material_finish_date(protected, values):
+                return super().write(values)
             # A late, correctly matched AP bill can replay native valuation and
             # assign the same company-currency amount. Skip that write entirely:
             # no stock value, source, timestamp, journal or actual fact changes.
@@ -454,8 +493,8 @@ class MaterialReturn(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement'])
-        if any(self.env.context.get('default_' + name) for name in self._server_fields):
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_procurement', 'group_storekeeper'])
+        if has_server_defaults(self.env, self._server_fields):
             raise AccessError(_('Return provenance and approval are assigned by the material workflow only.'))
         for values in values_list:
             if set(values) & self._server_fields:
@@ -538,7 +577,7 @@ class MaterialReturn(models.Model):
         return True
 
     def action_prepare_picking(self):
-        require_role(self.env, ['group_manager', 'group_procurement'])
+        require_role(self.env, ['group_manager', 'group_procurement', 'group_storekeeper'])
         self.ensure_one(); lock_records(self, touch=True); self.project_id._jakh_assert_open()
         pending = self.picking_ids.filtered(lambda pick: pick.state not in ('done', 'cancel'))
         if pending:
@@ -655,36 +694,7 @@ class MaterialValuationJournalLine(models.Model):
 class MaterialReturnAttachment(models.Model):
     _inherit = 'ir.attachment'
 
-    @api.model_create_multi
-    def create(self, values_list):
-        for values in values_list:
-            if values.get('res_model') == 'jakh.material.return' and values.get('res_id'):
-                document = self.env['jakh.material.return'].browse(values['res_id']).exists()
-                document.check_access('read')
-                if values.get('public'):
-                    raise AccessError(_('Material-return evidence must remain private.'))
-                if document and document.state != 'draft':
-                    raise UserError(_('Return evidence is locked after submission.'))
-        return super().create(values_list)
-
-    def write(self, values):
-        for attachment in self:
-            targets = [(attachment.res_model, attachment.res_id),
-                       (values.get('res_model', attachment.res_model), values.get('res_id', attachment.res_id))]
-            for model, identifier in targets:
-                if model == 'jakh.material.return' and identifier:
-                    document = self.env[model].browse(identifier).exists()
-                    document.check_access('read')
-                    if document and document.state != 'draft':
-                        raise UserError(_('Return evidence is locked after submission.'))
-                    if values.get('public'):
-                        raise AccessError(_('Material-return evidence must remain private.'))
-        return super().write(values)
-
-    def unlink(self):
-        for attachment in self.filtered(lambda row: row.res_model == 'jakh.material.return' and row.res_id):
-            document = self.env[attachment.res_model].browse(attachment.res_id).exists()
-            document.check_access('read')
-            if document and document.state != 'draft':
-                raise UserError(_('Return evidence is locked after submission.'))
-        return super().unlink()
+    def _jakh_controlled_attachment_states(self):
+        # Reuse the same source/destination locks, context-default resolution
+        # and privacy checks as controlled Quality/HSE documents.
+        return {**super()._jakh_controlled_attachment_states(), 'jakh.material.return': ('draft',)}

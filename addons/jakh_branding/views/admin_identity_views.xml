@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Named technical-screen prose only. Retain native architecture editing,
+         actions, groups, scopes and API-key expiry controls. -->
+    <record id="admin_view_editor_guidance" model="ir.ui.view">
+        <field name="name">JAKH technical view editor guidance</field>
+        <field name="model">ir.ui.view</field>
+        <field name="inherit_id" ref="base.view_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@role='alert'][hasclass('oe_edit_only')]" position="replace">
+                <div class="oe_edit_only alert alert-info" role="alert">
+                    <p class="mb-1">Editing the architecture of a standard view is not advised because module updates can overwrite the changes.</p>
+                    <p class="mb-0">Apply changes through inherited views in a maintained customization module.</p>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="base.action_ui_view" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p>Views let you customize JAKH ERP screens. Use inherited views in a maintained customization module to add, move or rename fields.</p>
+        </field>
+    </record>
+    <record id="base.grant_menu_access" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p>Manage the items displayed in the JAKH ERP menu. Assign items to authorized groups and review the linked model's access rights before changing visibility.</p>
+        </field>
+    </record>
+    <record id="base.act_ir_actions_todo_form" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p>Configuration wizards help set up JAKH ERP when modules are installed. Authorized administrators can restart a wizard from this menu when configuration needs to be reviewed.</p>
+        </field>
+    </record>
+</odoo>

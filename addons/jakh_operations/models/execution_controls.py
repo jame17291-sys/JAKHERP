@@ -16,8 +16,9 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults as _has_server_defaults
 
-from .procurement import FINANCIAL, form_action, lock_records, require_role
+from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
 
 
 def _finite_input(values, names):
@@ -26,11 +27,6 @@ def _finite_input(values, names):
         return all(math.isfinite(float(values[name] or 0)) for name in names if name in values)
     except (TypeError, ValueError, OverflowError):
         return False
-
-
-def _has_server_defaults(env, names):
-    """RPC defaults are input too; readonly is not a server-side safeguard."""
-    return any('default_' + name in env.context for name in names)
 
 
 def _require_project_scope(record):
@@ -357,7 +353,7 @@ class ProjectScheduleProgress(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_planner'])
         if (_has_server_defaults(self.env, self._server_fields)
                 or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Schedule-progress workflow values are assigned by server actions.'))
@@ -366,7 +362,7 @@ class ProjectScheduleProgress(models.Model):
         return super().create(values_list)
 
     def write(self, values):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_planner'])
         if set(values) & self._server_fields:
             raise AccessError(_('Use the controlled schedule-progress actions.'))
         if self.filtered(lambda row: row.state != 'draft'):
@@ -563,7 +559,7 @@ class ProjectCashflowReport(models.TransientModel):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         if (_has_server_defaults(self.env, {'line_ids', 'scope_note'})
                 or any(set(values) & {'line_ids', 'scope_note'} for values in values_list)):
             raise AccessError(_('Generate cash-flow output from approved cash forecasts.'))
@@ -578,7 +574,7 @@ class ProjectCashflowReport(models.TransientModel):
         return super().write(values)
 
     def action_generate(self):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         self.ensure_one()
         if self.company_id not in self.env.companies:
             raise AccessError(_('Select this project company in the company switcher.'))
@@ -627,7 +623,7 @@ class ProjectCashflowReportLine(models.TransientModel):
         raise AccessError(_('Generate cash-forecast report rows through the report wizard.'))
 
     def _create_report(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         return super().create(values_list) if values_list else self.browse()
 
     def write(self, values):
@@ -639,7 +635,7 @@ class ProjectCashflowReportLine(models.TransientModel):
         raise AccessError(_('Clear cash-forecast output by regenerating its report.'))
 
     def _clear_report(self):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         return super().unlink()
 
 

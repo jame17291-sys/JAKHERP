@@ -44,3 +44,39 @@ intake_file_manager,BOQ workbook manager,jakh.boq.import.file,jakh_core.group_ma
 intake_file_estimator,BOQ workbook estimator,jakh.boq.import.file,jakh_core.group_estimator,crud,
 intake_row_manager,BOQ provenance manager,jakh.boq.import.row,jakh_core.group_manager,crd,
 intake_row_estimator,BOQ provenance estimator,jakh.boq.import.row,jakh_core.group_estimator,crd,
+managed_readonly_jakh_boq_import_batch,managed readonly jakh boq import batch,jakh.boq.import.batch,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_boq_import_batch,auditor read jakh boq import batch,jakh.boq.import.batch,jakh_core.group_auditor,r,
+managed_readonly_jakh_boq_import_file,managed readonly jakh boq import file,jakh.boq.import.file,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_boq_import_file,auditor read jakh boq import file,jakh.boq.import.file,jakh_core.group_auditor,r,
+managed_readonly_jakh_boq_import_row,managed readonly jakh boq import row,jakh.boq.import.row,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_boq_import_row,auditor read jakh boq import row,jakh.boq.import.row,jakh_core.group_auditor,r,
+managed_readonly_jakh_estimate,managed readonly jakh estimate,jakh.estimate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate,auditor read jakh estimate,jakh.estimate,jakh_core.group_auditor,r,
+managed_readonly_jakh_estimate_building,managed readonly jakh estimate building,jakh.estimate.building,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate_building,auditor read jakh estimate building,jakh.estimate.building,jakh_core.group_auditor,r,
+managed_readonly_jakh_estimate_line,managed readonly jakh estimate line,jakh.estimate.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate_line,auditor read jakh estimate line,jakh.estimate.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_estimate_quantity_override,managed readonly jakh estimate quantity override,jakh.estimate.quantity.override,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate_quantity_override,auditor read jakh estimate quantity override,jakh.estimate.quantity.override,jakh_core.group_auditor,r,
+managed_readonly_jakh_estimate_resource,managed readonly jakh estimate resource,jakh.estimate.resource,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate_resource,auditor read jakh estimate resource,jakh.estimate.resource,jakh_core.group_auditor,r,
+managed_readonly_jakh_estimate_version,managed readonly jakh estimate version,jakh.estimate.version,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate_version,auditor read jakh estimate version,jakh.estimate.version,jakh_core.group_auditor,r,
+commercial_jakh_boq_import_batch,commercial jakh boq import batch,jakh.boq.import.batch,jakh_core.group_commercial,crud,
+commercial_jakh_boq_import_file,commercial jakh boq import file,jakh.boq.import.file,jakh_core.group_commercial,crud,
+commercial_jakh_boq_import_row,commercial jakh boq import row,jakh.boq.import.row,jakh_core.group_commercial,crd,
+commercial_jakh_estimate,commercial jakh estimate,jakh.estimate,jakh_core.group_commercial,crud,
+commercial_jakh_estimate_building,commercial jakh estimate building,jakh.estimate.building,jakh_core.group_commercial,crud,
+commercial_jakh_estimate_line,commercial jakh estimate line,jakh.estimate.line,jakh_core.group_commercial,crud,
+commercial_jakh_estimate_quantity_override,commercial jakh estimate quantity override,jakh.estimate.quantity.override,jakh_core.group_commercial,crud,
+commercial_jakh_estimate_resource,commercial jakh estimate resource,jakh.estimate.resource,jakh_core.group_commercial,crud,
+commercial_jakh_estimate_version,commercial jakh estimate version,jakh.estimate.version,jakh_core.group_commercial,cr,
+managed_estimate_project,managed estimate project,jakh.estimate,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_parent_jakh_estimate_line,managed parent jakh estimate line,jakh.estimate.line,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_estimate_resource,managed parent jakh estimate resource,jakh.estimate.resource,,crud,"[('line_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_estimate_building,managed parent jakh estimate building,jakh.estimate.building,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_estimate_quantity_override,managed parent jakh estimate quantity override,jakh.estimate.quantity.override,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_estimate_version,managed parent jakh estimate version,jakh.estimate.version,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_boq_import_batch,managed parent jakh boq import batch,jakh.boq.import.batch,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_boq_import_file,managed parent jakh boq import file,jakh.boq.import.file,,crud,"[('batch_id', 'access', 'read')] if user.jakh_access_managed else []"
+managed_parent_jakh_boq_import_row,managed parent jakh boq import row,jakh.boq.import.row,,crud,"[('batch_id', 'access', 'read')] if user.jakh_access_managed else []"

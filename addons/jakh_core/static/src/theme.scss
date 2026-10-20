@@ -21,6 +21,7 @@ body.o_web_client > .o_action_manager > .jakh-dashboard.o_action {
 .jakh-dashboard-heading .jakh-dashboard-eyebrow { color: $jakh-teal; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 8px; }
 .jakh-section-heading { margin-bottom: 16px; h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; } p { color: #647780; margin: 0; } }
 .jakh-module-directory { margin-bottom: 32px; }
+.jakh-module-directory-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 .jakh-module-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .jakh-module { position: relative; display: flex; flex-direction: column; gap: 6px; text-align: start; min-width: 0; min-height: 76px; padding-block: 18px; padding-inline: 18px 40px; background: #fff; color: $jakh-ink; border: 1px solid #e0e7e6; border-radius: 10px; > span { font-size: 14px; font-weight: 600; } small { color: #647780; font-size: 11px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } > i { position: absolute; right: 16px; top: 20px; color: $jakh-teal; } &:hover { border-color: $jakh-teal; background: #f0f7f5; } &:focus-visible { outline: 3px solid $jakh-teal; outline-offset: 3px; } }
 // Native icon glyphs intentionally keep direction:ltr. Their physical anchor

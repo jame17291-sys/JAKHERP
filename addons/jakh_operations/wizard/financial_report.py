@@ -2,6 +2,7 @@ from collections import defaultdict
 from decimal import Decimal
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 from ..models.procurement import require_role, form_action
 from ..services import aging_bucket
 
@@ -26,7 +27,7 @@ class FinancialReport(models.TransientModel):
 
     @api.model_create_multi
     def create(self, values):
-        if any(set(value) & {'scope_note', 'line_ids'} for value in values):
+        if has_server_defaults(self.env, {'scope_note', 'line_ids'}) or any(set(value) & {'scope_note', 'line_ids'} for value in values):
             raise AccessError(_('Generate report output from posted journal items.'))
         return super().create(values)
 
@@ -39,7 +40,7 @@ class FinancialReport(models.TransientModel):
         return super().write(values)
 
     def action_generate(self):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_auditor'])
         self.ensure_one(); self.check_access('write')
         if self.company_id not in self.env.companies:
             raise AccessError(_('Select this report company in the company switcher.'))
@@ -133,7 +134,7 @@ class FinancialReportLine(models.TransientModel):
         raise AccessError(_('Generate ledger report rows through the report wizard.'))
 
     def _create_report(self, values):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_auditor'])
         return super().create(values) if values else self.browse()
 
     def write(self, values):
@@ -147,7 +148,7 @@ class FinancialReportLine(models.TransientModel):
         raise AccessError(_('Clear ledger output by regenerating its report.'))
 
     def _clear_report(self):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_auditor'])
         return super().unlink()
 
     def action_drill(self):

@@ -169,6 +169,54 @@ class TestMaterialCompletion(TransactionCase):
         self.assertFalse(demand.picking_ids)
         self.assertFalse(self.warehouse.int_type_id.active)
 
+    def test_explicit_internal_operation_preserves_warehouse_configuration_and_permissions(self):
+        self.env['stock.quant']._update_available_quantity(self.product, self.store, 5)
+        operation = self.env['stock.picking.type'].create({
+            'name': 'Synthetic dedicated site operation', 'code': 'internal',
+            'sequence_code': 'MAT-SITE/', 'company_id': self.company.id,
+            'warehouse_id': self.warehouse.id, 'active': True,
+        })
+        demand = self.env['jakh.material.request'].with_user(self.manager).create({
+            'name': 'Synthetic dedicated operation demand', 'project_id': self.project.id,
+            'wbs_id': self.wbs.id, 'contract_line_id': self.contract.line_ids.id,
+            'location_id': self.location.id, 'product_id': self.product.id, 'quantity': 5,
+            'source_location_id': self.store.id, 'consumption_location_id': self.consumption.id,
+            'picking_type_id': operation.id, 'reason': 'Dedicated approved site issue.',
+        })
+        demand.action_submit(); demand.action_approve()
+        self.warehouse.int_type_id.write({'active': False})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            demand.with_user(self.technical).action_prepare_issue()
+        issue = self.env['stock.picking'].browse(demand.action_prepare_issue()['res_id'])
+        self.assertEqual(issue.picking_type_id, operation)
+        self.assertFalse(self.warehouse.int_type_id.active)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            demand.write({'picking_type_id': self.warehouse.int_type_id.id})
+        # Configuration may change after approval; action must recheck it.
+        issue.action_cancel()
+        operation.active = False
+        with self.assertRaisesRegex(UserError, 'Configure an internal stock operation'), self.cr.savepoint():
+            demand.action_prepare_issue()
+
+    def test_explicit_operation_rejects_wrong_code_inactive_and_foreign_company(self):
+        values = {'name': 'Synthetic invalid operation demand', 'project_id': self.project.id,
+                  'wbs_id': self.wbs.id, 'contract_line_id': self.contract.line_ids.id,
+                  'location_id': self.location.id, 'product_id': self.product.id, 'quantity': 1,
+                  'source_location_id': self.store.id, 'consumption_location_id': self.consumption.id,
+                  'reason': 'Invalid operation fixture.'}
+        inactive = self.env['stock.picking.type'].create({
+            'name': 'Synthetic inactive operation', 'code': 'internal', 'sequence_code': 'MAT-OFF/',
+            'company_id': self.company.id, 'warehouse_id': self.warehouse.id, 'active': False,
+        })
+        foreign = self.env['res.company'].create({'name': 'Synthetic foreign material company'})
+        foreign_operation = self.env['stock.picking.type'].create({
+            'name': 'Synthetic foreign operation', 'code': 'internal', 'sequence_code': 'MAT-OTHER/',
+            'company_id': foreign.id, 'active': True,
+        })
+        for operation in (self.warehouse.in_type_id, inactive, foreign_operation):
+            with self.subTest(operation=operation.name), self.assertRaises((AccessError, ValidationError)), self.cr.savepoint():
+                self.env['jakh.material.request'].with_user(self.manager).create({**values, 'picking_type_id': operation.id})
+
     def test_permission_scope_and_approved_identity_guards(self):
         demand = self._demand()
         with self.assertRaises(AccessError), self.cr.savepoint():
@@ -335,6 +383,28 @@ class TestMaterialCompletion(TransactionCase):
         excess = self._return_document(issue, 4)
         with self.assertRaises(UserError), self.cr.savepoint():
             excess.action_approve()
+
+    def test_return_evidence_relink_checks_both_records_and_stays_private(self):
+        demand, issue = self._issued_demand()
+        submitted = self._return_document(issue, 1)
+        draft = self.env['jakh.material.return'].with_user(self.manager).create({
+            'name': 'Draft return for evidence relink', 'issue_move_id': issue.id,
+            'quantity': 1, 'reason': 'Synthetic draft return.'})
+        Attachment = self.env['ir.attachment'].with_user(self.manager)
+        loose = Attachment.create({'name': 'Draft evidence.txt', 'raw': b'draft', 'res_model': draft._name, 'res_id': draft.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            loose.write({'res_id': submitted.id})
+        self.assertEqual(loose.res_id, draft.id)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            submitted.evidence_attachment_ids.write({'res_id': draft.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            Attachment.with_context(default_res_model=submitted._name, default_res_id=submitted.id).create(
+                {'name': 'Context upload', 'raw': b'context'})
+        upload = Attachment.create({'name': 'Unlinked upload', 'raw': b'upload', 'public': True})
+        upload.write({'res_model': draft._name, 'res_id': draft.id})
+        self.assertFalse(upload.public)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            upload.write({'public': True})
 
     def test_material_factories_do_not_inherit_form_state_or_source_defaults(self):
         demand, issue = self._issued_demand()

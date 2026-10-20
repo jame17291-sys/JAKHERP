@@ -1,4 +1,4 @@
-import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import { Component, onMounted, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { rpc } from "@web/core/network/rpc";
@@ -11,14 +11,15 @@ import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
 export class JakhDashboard extends Component {
     static template = "jakh_core.Dashboard";
     props = useProps(standardActionServiceProps);
-    state = proxy({ loading: true, error: "", data: { cards: [], companies: [], portfolio: [] } });
+    state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, data: { cards: [], companies: [], portfolio: [] } });
     refreshRevision = 0;
 
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.menu = useService("menu");
-        onWillStart(() => this.refresh());
+        // Show module navigation immediately while permission-scoped summaries load.
+        onMounted(() => { this.refresh(); });
     }
 
     get modules() {
@@ -37,7 +38,9 @@ export class JakhDashboard extends Component {
         this.state.loading = true;
         this.state.error = "";
         try {
-            const data = await this.orm.call("jakh.dashboard", "get_data", []);
+            const data = await this.orm.call("jakh.dashboard", "get_data", [], {
+                project_offsets: { ...this.state.projectOffsets }, project_limit: 20,
+            });
             if (revision === this.refreshRevision) {
                 this.state.data = data;
             }
@@ -73,6 +76,16 @@ export class JakhDashboard extends Component {
 
     openModule(module) { return this.menu.selectMenu(module.destination); }
 
+    toggleModules() { this.state.showModules = !this.state.showModules; }
+
+    async pageProjects(company, direction) {
+        if (this.state.loading || ![-1, 1].includes(direction)
+                || (direction === -1 && !company.has_previous)
+                || (direction === 1 && !company.has_next)) return;
+        this.state.projectOffsets[String(company.company_id)] = Math.max(0, company.offset + direction * company.limit);
+        await this.refresh();
+    }
+
     formatAmount(amount, currency) {
         return new Intl.NumberFormat(user.context.lang?.replace("_", "-") || "en", {
             style: "currency", currency, maximumFractionDigits: 2,
@@ -86,12 +99,11 @@ export class JakhDashboard extends Component {
         }).format(value) + (percent ? "%" : "");
     }
 
-    openConstruction(project, company) {
-        return this.action.doAction({
-            type: "ir.actions.act_window", name: _t("Construction control"),
-            res_model: "jakh.construction.report", view_mode: "form", views: [[false, "form"]],
-            context: { ...user.context, allowed_company_ids: [company.company_id], default_project_id: project.id },
+    async openConstruction(project, company) {
+        const action = await this.orm.call("jakh.construction.report", "action_open_for_project", [project.id], {
+            context: { ...user.context, allowed_company_ids: [company.company_id] },
         });
+        return this.action.doAction(action);
     }
 
     openProjectAlerts(company) {

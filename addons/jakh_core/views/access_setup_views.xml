@@ -1,0 +1,196 @@
+<odoo>
+  <record id="view_access_setup_form" model="ir.ui.view">
+    <field name="name">jakh.access.setup.form</field>
+    <field name="model">jakh.access.setup</field>
+    <field name="arch" type="xml">
+      <form string="Set Up User Access" create="0" delete="0">
+        <field name="review_token" invisible="1"/>
+        <field name="state" invisible="1"/>
+        <div class="alert alert-info" role="note" invisible="state == 'done'">
+          Review the effective permissions before applying. Creating or updating access here does not send an invitation or email.
+        </div>
+        <group invisible="state == 'done'">
+          <group string="User identity">
+            <field name="target_user_id" string="Existing user" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="name" string="Full name" required="1" readonly="state != 'draft'"/>
+            <field name="login" string="Login" required="1" readonly="state != 'draft'"/>
+            <field name="email" string="Contact email" readonly="state != 'draft'"/>
+            <field name="designation" string="Designation / job title" readonly="state != 'draft'" placeholder="For example: Site Engineer"/>
+            <field name="lang" string="Interface language" required="1" readonly="state != 'draft'"/>
+          </group>
+          <group string="Access preset">
+            <field name="preset_id" string="Preset" domain="[('active', '=', True), ('available', '=', True)]" required="1" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="company_ids" string="Allowed companies" widget="many2many_tags" required="1" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="company_id" string="Default company" domain="[('id', 'in', company_ids)]" required="1" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="project_scope" string="Project access" required="1" readonly="state != 'draft'"/>
+            <field name="project_ids" string="Assigned projects" domain="[('company_id', 'in', company_ids)]" widget="many2many_tags" invisible="project_scope != 'assigned'" required="project_scope == 'assigned'" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
+          </group>
+        </group>
+        <div class="alert alert-warning" role="note" invisible="state == 'done'">
+          Assigned-project scope restricts project and linked JAKH records. Native accounting, purchasing and stock permissions can still expose company-wide records. The review shows inherited rights; a designation does not replace workflow approvals.
+        </div>
+        <group string="Advanced additions" invisible="state == 'done'">
+          <field name="extra_group_ids" string="Additional approved roles" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
+          <field name="reason" string="Reason for access change" required="1" readonly="state != 'draft'" placeholder="Explain the user's responsibilities and why this access is needed."/>
+        </group>
+        <group string="Effective access review" invisible="state == 'draft'" col="1">
+          <field name="preview" nolabel="1" readonly="1"/>
+        </group>
+        <div class="alert alert-success" role="status" invisible="state != 'done'">
+          Access changes applied. No invitation or email was sent.
+        </div>
+        <footer>
+          <button name="action_preview" string="Review Effective Access" type="object" class="btn-primary" invisible="state != 'draft'"/>
+          <button name="action_apply" string="Apply Access Changes" type="object" class="btn-primary" invisible="state != 'review'"/>
+          <button name="action_edit" string="Back to Edit" type="object" class="btn-secondary" invisible="state != 'review'"/>
+          <button string="Cancel" special="cancel" class="btn-secondary" invisible="state == 'done'"/>
+          <button string="Close" special="cancel" class="btn-primary" invisible="state != 'done'"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_access_setup" model="ir.actions.act_window">
+    <field name="name">Add User</field>
+    <field name="res_model">jakh.access.setup</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="view_access_setup_form"/>
+    <field name="target">new</field>
+    <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+  </record>
+
+  <record id="view_access_users_list" model="ir.ui.view">
+    <field name="name">res.users.jakh.access.list</field>
+    <field name="model">res.users</field>
+    <field name="arch" type="xml">
+      <list string="Users &amp; Access" create="0" edit="0" delete="0" import="0" export_xlsx="0">
+        <field name="name"/>
+        <field name="login"/>
+        <field name="jakh_designation" string="Designation"/>
+        <field name="jakh_access_preset_id" string="Access preset"/>
+        <field name="jakh_access_preset_version" string="Applied preset version" optional="hide"/>
+        <field name="company_id" string="Default company"/>
+        <field name="company_ids" string="Allowed companies" widget="many2many_tags" optional="hide"/>
+        <field name="jakh_project_scope" string="Project access"/>
+        <field name="jakh_finance_scope" string="Finance document scope" optional="hide"/>
+        <field name="jakh_access_managed" string="Managed access" optional="hide"/>
+        <field name="active"/>
+        <button name="action_jakh_access_setup" string="Manage Access" type="object" icon="fa-lock" groups="base.group_system"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="action_access_users" model="ir.actions.act_window">
+    <field name="name">Users &amp; Access</field>
+    <field name="res_model">res.users</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_access_users_list"/>
+    <field name="domain">[('share', '=', False), ('id', '!=', 1)]</field>
+    <field name="context">{'active_test': False}</field>
+    <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+  </record>
+
+  <record id="view_users_form_jakh_access" model="ir.ui.view">
+    <field name="name">res.users.form.jakh.access</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form/header" position="inside">
+        <button name="action_jakh_access_setup" string="Manage JAKH Access" type="object" groups="base.group_system" invisible="not id"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page name="jakh_access_summary" string="JAKH Access" groups="base.group_system">
+          <div class="alert alert-info" role="note">
+            Review and apply changes through Manage JAKH Access. Existing permissions are not changed by choosing or editing a designation alone.
+          </div>
+          <div class="alert alert-info" role="note">
+            This setup does not set a password or send an invitation. Manage passwords through the native user security controls separately.
+          </div>
+          <group>
+            <group>
+              <field name="jakh_designation" string="Designation / job title" readonly="1"/>
+              <field name="jakh_access_preset_id" string="Access preset" readonly="1"/>
+              <field name="jakh_access_preset_version" string="Applied preset version" readonly="1"/>
+              <field name="jakh_access_managed" string="Managed access" readonly="1"/>
+              <field name="jakh_extra_group_ids" string="Applied individual additions" widget="many2many_tags" readonly="1"/>
+            </group>
+            <group>
+              <field name="jakh_project_scope" string="Project access" readonly="1"/>
+              <field name="jakh_finance_scope" string="Finance document scope" readonly="1"/>
+              <field name="jakh_allowed_project_ids" string="Assigned projects" widget="many2many_tags" readonly="1" invisible="jakh_project_scope != 'assigned'"/>
+            </group>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="view_access_preset_list" model="ir.ui.view">
+    <field name="name">jakh.access.preset.list</field>
+    <field name="model">jakh.access.preset</field>
+    <field name="arch" type="xml">
+      <list string="Access Presets" delete="0">
+        <field name="name"/>
+        <field name="code"/>
+        <field name="scope_default" string="Default project scope"/>
+        <field name="readonly_business" string="Business read-only"/>
+        <field name="finance_scope" string="Finance document scope"/>
+        <field name="available" string="Available"/>
+        <field name="version" readonly="1"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_access_preset_form" model="ir.ui.view">
+    <field name="name">jakh.access.preset.form</field>
+    <field name="model">jakh.access.preset</field>
+    <field name="arch" type="xml">
+      <form string="Access Preset" delete="0">
+        <sheet>
+          <div class="alert alert-info" role="note">
+            A preset is a starting point for a reviewed access change. Editing a preset does not automatically change existing users. System and Platform Owner permissions are excluded from this catalog.
+          </div>
+          <group>
+            <group>
+              <field name="name"/>
+              <field name="code" readonly="id"/>
+              <field name="is_builtin" string="Built-in preset" readonly="1"/>
+              <field name="active"/>
+              <field name="version" readonly="1"/>
+            </group>
+            <group>
+              <field name="scope_default" string="Default project scope"/>
+              <field name="readonly_business" string="Business read-only"/>
+              <field name="finance_scope" string="Finance document scope"/>
+              <field name="required_module" string="Required capability module"/>
+              <field name="available" string="Available" readonly="1"/>
+            </group>
+          </group>
+          <group string="Responsibilities and limits" col="1">
+            <field name="description" nolabel="1"/>
+            <field name="availability_note" string="Capability availability" readonly="1"/>
+          </group>
+          <group string="Approved role groups" col="1">
+            <field name="group_ids" widget="many2many_tags" nolabel="1" options="{'no_create': True, 'no_create_edit': True}"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_access_presets" model="ir.actions.act_window">
+    <field name="name">Access Presets</field>
+    <field name="res_model">jakh.access.preset</field>
+    <field name="view_mode">list,form</field>
+    <field name="view_id" ref="view_access_preset_list"/>
+    <field name="context">{'active_test': False}</field>
+    <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+  </record>
+
+  <menuitem id="menu_users_access" name="Users &amp; Access" parent="menu_construction" action="action_access_users" sequence="89" groups="base.group_system"/>
+  <menuitem id="menu_access_add_user" name="Add User" parent="menu_users_access" action="action_access_setup" sequence="10" groups="base.group_system"/>
+  <menuitem id="menu_access_manage_users" name="Manage Users" parent="menu_users_access" action="action_access_users" sequence="20" groups="base.group_system"/>
+  <menuitem id="menu_access_presets" name="Access Presets" parent="menu_users_access" action="action_access_presets" sequence="30" groups="base.group_system"/>
+  <menuitem id="menu_access_native_users" name="Advanced Native User Settings" parent="menu_users_access" action="base.action_res_users" sequence="40" groups="base.group_system"/>
+</odoo>

@@ -166,6 +166,7 @@ msgstr "المستخلصات بانتظار الاعتماد"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__code
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__code
 msgid "Code"
 msgstr "الرمز"
 
@@ -186,6 +187,7 @@ msgstr "رمز تكلفة الإنشاءات"
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_manager
+#: model:jakh.access.preset,name:jakh_core.access_preset_director
 msgid "Construction Director"
 msgstr "مدير الإنشاءات"
 
@@ -316,6 +318,7 @@ msgstr "المستندات بانتظار الاعتماد"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__draft
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -332,6 +335,7 @@ msgstr "دراسات التكاليف بانتظار الاعتماد"
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_estimator
+#: model:jakh.access.preset,name:jakh_core.access_preset_estimator
 msgid "Estimator"
 msgstr "مهندس التكاليف والتقدير"
 
@@ -564,6 +568,7 @@ msgstr "مهامي"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -588,7 +593,9 @@ msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
 #. module: jakh_core
+#. odoo-python
 #: model:res.groups.privilege,placeholder:jakh_core.privilege_construction
+#: code:addons/jakh_core/models/access_setup.py:0
 msgid "No"
 msgstr "لا"
 
@@ -739,6 +746,7 @@ msgstr "المشروع"
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_project_manager
+#: model:jakh.access.preset,name:jakh_core.access_preset_project_manager
 msgid "Project Manager"
 msgstr "مدير المشروع"
 
@@ -886,6 +894,7 @@ msgstr "تسلسل"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
 msgid "State"
 msgstr "الحالة"
 
@@ -986,6 +995,18 @@ msgstr "لا يمكن أن يتضمن هيكل تقسيم العمل حلقة د
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Your business, projects and site controls in one place."
 msgstr "أعمالك ومشاريعك وضوابط الموقع في مكان واحد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Show module shortcuts"
+msgstr "إظهار اختصارات الوحدات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Hide module shortcuts"
+msgstr "إخفاء اختصارات الوحدات"
 
 #. module: jakh_core
 #. odoo-python
@@ -1162,6 +1183,7 @@ msgstr "النوع"
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_res_lang
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__lang
 msgid "Language"
 msgstr "اللغة"
 
@@ -1304,3 +1326,1425 @@ msgid ""
 msgstr ""
 "لا يمكن تغيير عملة الكيان القانوني بعد إصدار موازنة إنشائية أو تسجيل وقائع "
 "رقابة المشروع."
+
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Set Up User Access"
+msgstr "إعداد صلاحيات المستخدم"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid ""
+"Review the effective permissions before applying. Creating or updating "
+"access here does not send an invitation or email."
+msgstr ""
+"راجع الصلاحيات الفعلية قبل تطبيقها. لا يؤدي إنشاء الصلاحيات أو تحديثها هنا "
+"إلى إرسال دعوة أو بريد إلكتروني."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "User identity"
+msgstr "هوية المستخدم"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__target_user_id
+msgid "Existing user"
+msgstr "مستخدم حالي"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Full name"
+msgstr "الاسم الكامل"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Login"
+msgstr "اسم الدخول"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Contact email"
+msgstr "البريد الإلكتروني للتواصل"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Designation / job title"
+msgstr "المسمى الوظيفي"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "For example: Site Engineer"
+msgstr "مثال: مهندس موقع"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Interface language"
+msgstr "لغة الواجهة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__preset_id
+msgid "Access preset"
+msgstr "قالب الصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Preset"
+msgstr "القالب"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__company_ids
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_preset__scope_default__company
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__project_scope__company
+#: model:ir.model.fields.selection,name:jakh_core.selection__res_users__jakh_project_scope__company
+msgid "Allowed companies"
+msgstr "الشركات المسموح بها"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__company_id
+msgid "Default company"
+msgstr "الشركة الافتراضية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Project access"
+msgstr "الوصول إلى المشاريع"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Assigned projects"
+msgstr "المشاريع المسندة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid ""
+"Assigned-project scope restricts project and linked JAKH records. Native "
+"accounting, purchasing and stock permissions can still expose company-wide "
+"records. The review shows inherited rights; a designation does not replace "
+"workflow approvals."
+msgstr ""
+"يقيّد نطاق المشاريع المسندة الوصول إلى المشاريع وسجلات جاخ المرتبطة بها. قد "
+"تتيح صلاحيات المحاسبة والمشتريات والمخزون في النظام الاطلاع على سجلات الشركة"
+" بأكملها. تعرض المراجعة الصلاحيات الموروثة؛ ولا يحل المسمى الوظيفي محل "
+"اعتمادات سير العمل."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Advanced additions"
+msgstr "الصلاحيات الإضافية المتقدمة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Additional approved roles"
+msgstr "أدوار إضافية معتمدة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__reason
+msgid "Reason for access change"
+msgstr "سبب تغيير الصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Explain the user's responsibilities and why this access is needed."
+msgstr "وضّح مسؤوليات المستخدم وسبب حاجته إلى هذه الصلاحيات."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__preview
+msgid "Effective access review"
+msgstr "مراجعة الصلاحيات الفعلية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Access changes applied. No invitation or email was sent."
+msgstr "تم تطبيق تغييرات الصلاحيات. لم تُرسل دعوة أو رسالة بريد إلكتروني."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Review Effective Access"
+msgstr "مراجعة الصلاحيات الفعلية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Apply Access Changes"
+msgstr "تطبيق تغييرات الصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Back to Edit"
+msgstr "العودة للتعديل"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_access_setup
+#: model:ir.ui.menu,name:jakh_core.menu_access_add_user
+msgid "Add User"
+msgstr "إضافة مستخدم"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_access_users
+#: model:ir.ui.menu,name:jakh_core.menu_users_access
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+msgid "Users & Access"
+msgstr "المستخدمون والصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+msgid "Designation"
+msgstr "المسمى الوظيفي"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Managed access"
+msgstr "صلاحيات مُدارة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+msgid "Manage Access"
+msgstr "إدارة الصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Manage JAKH Access"
+msgstr "إدارة صلاحيات جاخ"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "JAKH Access"
+msgstr "صلاحيات جاخ"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid ""
+"Review and apply changes through Manage JAKH Access. Existing permissions "
+"are not changed by choosing or editing a designation alone."
+msgstr ""
+"راجع التغييرات وطبّقها من خلال إدارة صلاحيات جاخ. لا يؤدي اختيار المسمى "
+"الوظيفي أو تعديله وحده إلى تغيير الصلاحيات الحالية."
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_access_presets
+#: model:ir.ui.menu,name:jakh_core.menu_access_presets
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
+msgid "Access Presets"
+msgstr "قوالب الصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
+msgid "Default project scope"
+msgstr "نطاق المشاريع الافتراضي"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
+msgid "Business read-only"
+msgstr "سجلات العمل للقراءة فقط"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Finance document scope"
+msgstr "نطاق المستندات المالية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__available
+msgid "Available"
+msgstr "متاح"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Access Preset"
+msgstr "قالب الصلاحيات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid ""
+"A preset is a starting point for a reviewed access change. Editing a preset "
+"does not automatically change existing users. System and Platform Owner "
+"permissions are excluded from this catalog."
+msgstr ""
+"القالب نقطة بداية لتغيير صلاحيات يخضع للمراجعة. لا يؤدي تعديل القالب إلى "
+"تغيير صلاحيات المستخدمين الحاليين تلقائياً. لا يتضمن هذا الدليل صلاحيات "
+"الإعدادات أو مسؤول النظام."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Built-in preset"
+msgstr "قالب مضمّن"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Required capability module"
+msgstr "وحدة الإمكانية المطلوبة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Responsibilities and limits"
+msgstr "المسؤوليات والحدود"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Capability availability"
+msgstr "توافر الإمكانية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Approved role groups"
+msgstr "مجموعات الأدوار المعتمدة"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_access_manage_users
+msgid "Manage Users"
+msgstr "إدارة المستخدمين"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_access_native_users
+msgid "Advanced Native User Settings"
+msgstr "إعدادات المستخدم المتقدمة في النظام"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_director
+msgid ""
+"Broad construction oversight, estimate approval and handover, WBS release, "
+"operational approvals and native finance management. No Settings or Platform"
+" Owner rights."
+msgstr ""
+"إشراف إنشائي شامل، واعتماد التقديرات وتسليمها، وإصدار هيكل تقسيم العمل، "
+"والاعتمادات التشغيلية، وإدارة المالية في النظام. لا يشمل صلاحيات الإعدادات "
+"أو مسؤول النظام."
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_project_manager
+msgid ""
+"Prepares project requisitions, measurements, forecasts, budget revisions and"
+" variations. Reviews requisitions, site demands and commercial certificate "
+"stages. Final finance approval remains separate; native Project "
+"Administrator rights are included."
+msgstr ""
+"يُعد طلبات المشروع والقياسات والتوقعات ومراجعات الموازنة والأوامر التغييرية."
+" يراجع طلبات الشراء واحتياجات الموقع ومراحل المستخلصات التجارية. يظل "
+"الاعتماد المالي النهائي منفصلاً؛ ويشمل صلاحيات إدارة المشاريع في النظام."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_commercial_manager
+msgid "Commercial Manager"
+msgstr "المدير التجاري"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_commercial_manager
+msgid ""
+"Prepares commercial measurements, variations and subcontract information, "
+"and reviews commercial certificate stages. Does not grant native accounting "
+"posting or final finance approval."
+msgstr ""
+"يُعد القياسات التجارية والأوامر التغييرية ومعلومات المقاولين من الباطن، "
+"ويراجع مراحل المستخلصات التجارية. لا يمنح الترحيل المحاسبي في النظام أو "
+"الاعتماد المالي النهائي."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_quantity_surveyor
+msgid "Quantity Surveyor"
+msgstr "مهندس حصر كميات"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_quantity_surveyor
+msgid ""
+"Prepares BOQ measurements, certificates and commercial change information "
+"with prices visible. Commercial and finance approval remain with authorized "
+"reviewers."
+msgstr ""
+"يُعد قياسات جدول الكميات والمستخلصات ومعلومات التغييرات التجارية مع إظهار "
+"الأسعار. يظل الاعتماد التجاري والمالي من صلاحيات المراجعين المخوّلين."
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_estimator
+msgid ""
+"Imports and prices BOQs, prepares estimate versions and submits studies for "
+"review. Estimate approval and award handover remain with the Construction "
+"Director."
+msgstr ""
+"يستورد جداول الكميات ويسعّرها ويُعد إصدارات التقدير ويقدّم الدراسات "
+"للمراجعة. يظل اعتماد التقديرات وتسليم الترسية من صلاحيات مدير الإنشاءات."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_technical_engineer
+msgid "Technical Engineer — No Prices"
+msgstr "مهندس مكتب فني — دون أسعار"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_technical_engineer
+msgid ""
+"Prepares requisition quantities, measurements and technical documents "
+"without financial prices. May review the technical certificate stage when "
+"the contract route requires it; no finance approval."
+msgstr ""
+"يُعد كميات طلبات الشراء والقياسات والمستندات الفنية دون الأسعار المالية. "
+"يمكنه مراجعة المرحلة الفنية للمستخلص عندما يتطلب مسار العقد ذلك؛ ولا يمنح "
+"اعتماداً مالياً."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_site_engineer
+msgid "Site Engineer — No Prices"
+msgstr "مهندس موقع — دون أسعار"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_site_engineer
+msgid ""
+"Records site quantities, supporting documents and measurements without "
+"prices. Project, commercial and finance approvals remain with the designated"
+" reviewers."
+msgstr ""
+"يسجّل كميات الموقع والمستندات الداعمة والقياسات دون الأسعار. تظل اعتمادات "
+"المشروع والأعمال التجارية والمالية من صلاحيات المراجعين المحددين."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_planner
+msgid "Planning Engineer"
+msgstr "مهندس تخطيط"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_planner
+msgid ""
+"Prepares project progress and forecast information and reads project-control"
+" reports with financial values. Does not approve budgets, forecasts, "
+"variations or financial posting."
+msgstr ""
+"يُعد معلومات تقدم المشروع والتوقعات ويقرأ تقارير رقابة المشروع بالقيم "
+"المالية. لا يعتمد الموازنات أو التوقعات أو الأوامر التغييرية ولا ينفّذ "
+"الترحيل المالي."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_procurement
+msgid "Procurement Officer"
+msgstr "مسؤول مشتريات"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_procurement
+msgid ""
+"Prepares supplier pricing and purchasing, releases approved requisitions to "
+"purchase orders and prepares stores execution. Includes native purchase and "
+"stock user rights; requisition and finance approvals remain separate."
+msgstr ""
+"يُعد تسعير الموردين والمشتريات ويحوّل الطلبات المعتمدة إلى أوامر شراء ويُعد "
+"تنفيذ أعمال المخازن. يشمل صلاحيات مستخدم المشتريات والمخزون في النظام؛ وتظل "
+"اعتمادات الطلبات والمالية منفصلة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_storekeeper
+#: model:res.groups,name:jakh_core.group_storekeeper
+msgid "Storekeeper"
+msgstr "أمين مخزن"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_storekeeper
+msgid ""
+"Handles native stock receipts and transfers and prepares approved project "
+"material issues and returns. Does not grant purchasing, financial prices or "
+"demand approval."
+msgstr ""
+"يتعامل مع استلامات المخزون وتحويلاته في النظام ويُعد صرف مواد المشاريع "
+"ومرتجعاتها بعد اعتمادها. لا يمنح صلاحيات المشتريات أو الأسعار المالية أو "
+"اعتماد طلبات الاحتياج."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_accountant
+msgid "Accountant"
+msgstr "محاسب"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_accountant
+msgid ""
+"Works with company finance, contracts, certificates and financial reports. "
+"Includes native invoice posting and payment reconciliation plus existing "
+"JAKH finance approvals; this is not a draft-only role."
+msgstr ""
+"يعمل على مالية الشركة والعقود والمستخلصات والتقارير المالية. يشمل ترحيل "
+"الفواتير وتسوية المدفوعات في النظام واعتمادات جاخ المالية الحالية؛ وهذا "
+"الدور لا يقتصر على المسودات."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_financial_controller
+msgid "Financial Controller"
+msgstr "المراقب المالي"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_financial_controller
+msgid ""
+"Reviews project budgets, forecasts, variations and certificates, with native"
+" accounting posting and reconciliation. Does not grant Settings "
+"administration or purchasing management."
+msgstr ""
+"يراجع موازنات المشاريع وتوقعاتها وأوامرها التغييرية ومستخلصاتها، مع الترحيل "
+"المحاسبي والتسوية في النظام. لا يمنح إدارة الإعدادات أو إدارة المشتريات."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_quality_hse
+msgid "Quality & HSE Officer"
+msgstr "مسؤول الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_quality_hse
+msgid ""
+"Prepares and reviews inspections, NCRs, incidents, permits, corrective "
+"actions and controlled documents. Evidence and independent-review "
+"requirements remain in force; financial prices are excluded."
+msgstr ""
+"يُعد ويفحص التفتيشات وحالات عدم المطابقة والحوادث والتصاريح والإجراءات "
+"التصحيحية والمستندات الخاضعة للرقابة. تظل متطلبات الأدلة والمراجعة المستقلة "
+"سارية؛ ولا تظهر الأسعار المالية."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_document_controller
+msgid "Document Controller"
+msgstr "مراقب المستندات"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_document_controller
+msgid ""
+"Creates controlled documents and revisions and supports assigned document "
+"reviews. Does not grant quality-case approval, prices or financial posting."
+msgstr ""
+"ينشئ المستندات الخاضعة للرقابة ومراجعاتها ويدعم مراجعات المستندات المسندة "
+"إليه. لا يمنح اعتماد حالات الجودة أو الاطلاع على الأسعار أو الترحيل المالي."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_auditor
+msgid "Read-only Auditor"
+msgstr "مدقق — قراءة فقط"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_auditor
+msgid ""
+"Reads permitted project, commercial and accounting evidence. Managed read-"
+"only controls block business creation, edits, approvals, posting and "
+"reconciliation; personal report generation remains available."
+msgstr ""
+"يقرأ الأدلة المسموح بها للمشاريع والأعمال التجارية والمحاسبة. تمنع ضوابط "
+"القراءة فقط المُدارة إنشاء سجلات العمل وتعديلها واعتمادها وترحيلها وتسويتها؛"
+" ويظل إعداد التقارير الشخصية متاحاً."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_cfo
+msgid "Chief Financial Officer (CFO)"
+msgstr "المدير المالي"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_cfo
+msgid ""
+"Oversees company finance and JAKH finance approvals, with native accounting "
+"management, posting and reconciliation. Does not grant Platform Owner, "
+"Settings or procurement-manager rights."
+msgstr ""
+"يشرف على مالية الشركة واعتمادات جاخ المالية، مع إدارة المحاسبة والترحيل "
+"والتسوية في النظام. لا يمنح صلاحيات مسؤول النظام أو الإعدادات أو مدير "
+"المشتريات."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_project_accountant
+msgid "Project Accountant"
+msgstr "محاسب مشروع"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_project_accountant
+msgid ""
+"Works on assigned project finance and commercial records, with existing JAKH"
+" finance approvals and native posting and reconciliation. Native accounting "
+"records may remain company-wide; this is not a draft-only role."
+msgstr ""
+"يعمل على السجلات المالية والتجارية للمشاريع المسندة، مع اعتمادات جاخ المالية"
+" الحالية والترحيل والتسوية في النظام. قد تظل السجلات المحاسبية في النظام على"
+" مستوى الشركة بأكملها؛ وهذا الدور لا يقتصر على المسودات."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_ap_clerk
+msgid "Accounts Payable Clerk"
+msgstr "موظف حسابات الموردين"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_ap_clerk
+msgid ""
+"Prepares draft supplier bills and vendor credit notes under the payable "
+"scope. Does not grant posting, payments, reconciliation, customer "
+"receivables or general finance-controller rights."
+msgstr ""
+"يُعد مسودات فواتير الموردين وإشعاراتهم الدائنة ضمن نطاق حسابات الموردين. لا "
+"يمنح الترحيل أو المدفوعات أو التسوية أو حسابات العملاء أو صلاحيات المراقب "
+"المالي العامة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_ar_clerk
+msgid "Accounts Receivable Clerk"
+msgstr "موظف حسابات العملاء"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_ar_clerk
+msgid ""
+"Prepares draft customer invoices and customer credit notes under the "
+"receivable scope. Does not grant posting, receipts, reconciliation, supplier"
+" payables or general finance-controller rights."
+msgstr ""
+"يُعد مسودات فواتير العملاء وإشعاراتهم الدائنة ضمن نطاق حسابات العملاء. لا "
+"يمنح الترحيل أو المقبوضات أو التسوية أو حسابات الموردين أو صلاحيات المراقب "
+"المالي العامة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_purchase_manager
+msgid "Purchasing Manager"
+msgstr "مدير المشتريات"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_purchase_manager
+msgid ""
+"Manages purchasing and native purchase-order approvals, supplier pricing and"
+" approved requisition release. Includes stock user access; does not grant "
+"Construction Director or final finance approval."
+msgstr ""
+"يدير المشتريات واعتمادات أوامر الشراء في النظام وتسعير الموردين وإصدار "
+"الطلبات المعتمدة. يشمل صلاحيات مستخدم المخزون؛ ولا يمنح صلاحيات مدير "
+"الإنشاءات أو الاعتماد المالي النهائي."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_subcontractor_manager
+msgid "Subcontract Manager"
+msgstr "مدير مقاولي الباطن"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_subcontractor_manager
+msgid ""
+"Prepares and reviews subcontract commercial information and applicable "
+"commercial certificate stages. Final supplier certification, invoices and "
+"payment approval remain with authorized Finance roles."
+msgstr ""
+"يُعد ويراجع المعلومات التجارية للمقاولين من الباطن ومراحل المراجعة التجارية "
+"ذات الصلة بالمستخلصات. يظل الاعتماد النهائي لمستخلصات الموردين والفواتير "
+"والمدفوعات من صلاحيات أدوار المالية المخوّلة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_tendering_manager
+msgid "Tendering Manager"
+msgstr "مدير المناقصات"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_tendering_manager
+msgid ""
+"Coordinates BOQ intake, pricing, estimate versions and commercial award "
+"preparation. Estimate approval and controlled project handover remain with "
+"the Construction Director."
+msgstr ""
+"ينسّق استيراد جداول الكميات وتسعيرها وإصدارات التقديرات وإعداد الترسية "
+"التجارية. يظل اعتماد التقديرات وتسليم المشروع وفق الضوابط من صلاحيات مدير "
+"الإنشاءات."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_hr_manager
+msgid "HR Manager"
+msgstr "مدير الموارد البشرية"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
+msgid ""
+"Unavailable until an approved HR capability is implemented and enabled. This"
+" preset grants no HR, employee administration or payroll permissions by "
+"itself."
+msgstr ""
+"غير متاح حتى تنفيذ إمكانية موارد بشرية معتمدة وتفعيلها. لا يمنح هذا القالب "
+"بمفرده صلاحيات الموارد البشرية أو إدارة الموظفين أو الرواتب."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_payroll_officer
+msgid "Payroll Officer"
+msgstr "مسؤول الرواتب"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_payroll_officer
+msgid ""
+"Unavailable until an approved payroll capability is implemented and enabled."
+" Jisr remains the specialist payroll master; this preset grants no payroll "
+"calculation, posting or payment permissions."
+msgstr ""
+"غير متاح حتى تنفيذ إمكانية رواتب معتمدة وتفعيلها. يظل جسر النظام المتخصص "
+"الرئيسي للرواتب؛ ولا يمنح هذا القالب صلاحيات احتساب الرواتب أو ترحيلها أو "
+"دفعها."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_timekeeper
+msgid "Timekeeper"
+msgstr "مسجل الدوام"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_timekeeper
+msgid ""
+"Unavailable until an approved timekeeping capability is implemented and "
+"enabled. Labour-cost intake is not employee attendance or payroll; this "
+"preset grants no timekeeping permissions by itself."
+msgstr ""
+"غير متاح حتى تنفيذ إمكانية تسجيل دوام معتمدة وتفعيلها. استيراد تكاليف "
+"العمالة ليس نظاماً لحضور الموظفين أو رواتبهم؛ ولا يمنح هذا القالب بمفرده "
+"صلاحيات تسجيل الدوام."
+
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid ""
+"This setup does not set a password or send an invitation. Manage passwords "
+"through the native user security controls separately."
+msgstr ""
+"لا يضبط هذا الإعداد كلمة مرور ولا يرسل دعوة. أدِر كلمات المرور بشكل منفصل من"
+" خلال ضوابط أمان المستخدم في النظام."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_technical_engineer
+msgid "Technical Engineer"
+msgstr "مهندس مكتب فني"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_technical_engineer
+msgid ""
+"Prepares requisition quantities, measurements and technical documents. May "
+"review the technical certificate stage when the contract route requires it; "
+"no finance approval. JAKH construction cost fields are hidden; native app "
+"visibility follows its own rules."
+msgstr ""
+"يُعد كميات طلبات الشراء والقياسات والمستندات الفنية. يمكنه مراجعة المرحلة "
+"الفنية للمستخلص عندما يتطلب مسار العقد ذلك؛ ولا يمنح اعتماداً مالياً. تُحجب "
+"حقول تكاليف الإنشاء في جاخ؛ ويخضع ظهور البيانات في تطبيقات النظام لقواعدها "
+"الخاصة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_site_engineer
+msgid "Site Engineer"
+msgstr "مهندس موقع"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_site_engineer
+msgid ""
+"Records site quantities, supporting documents and measurements. Project, "
+"commercial and finance approvals remain with the designated reviewers. JAKH "
+"construction cost fields are hidden; native app visibility follows its own "
+"rules."
+msgstr ""
+"يسجّل كميات الموقع والمستندات الداعمة والقياسات. تظل اعتمادات المشروع "
+"والأعمال التجارية والمالية من صلاحيات المراجعين المحددين. تُحجب حقول تكاليف "
+"الإنشاء في جاخ؛ ويخضع ظهور البيانات في تطبيقات النظام لقواعدها الخاصة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_storekeeper
+msgid ""
+"Handles native stock receipts and transfers and prepares approved project "
+"material issues and returns. Does not grant purchasing or demand approval. "
+"JAKH construction cost fields are hidden; native stock and product "
+"visibility follows its own rules."
+msgstr ""
+"يتعامل مع استلامات المخزون وتحويلاته في النظام ويُعد صرف مواد المشاريع "
+"ومرتجعاتها بعد اعتمادها. لا يمنح صلاحيات المشتريات أو اعتماد طلبات الاحتياج."
+" تُحجب حقول تكاليف الإنشاء في جاخ؛ ويخضع ظهور بيانات المخزون والمنتجات في "
+"النظام لقواعده الخاصة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_quality_hse
+msgid ""
+"Prepares and reviews inspections, NCRs, incidents, permits, corrective "
+"actions and controlled documents. Evidence and independent-review "
+"requirements remain in force. JAKH construction cost fields are hidden; "
+"native app visibility follows its own rules."
+msgstr ""
+"يُعد ويراجع التفتيشات وحالات عدم المطابقة والحوادث والتصاريح والإجراءات "
+"التصحيحية والمستندات الخاضعة للرقابة. تظل متطلبات الأدلة والمراجعة المستقلة "
+"سارية. تُحجب حقول تكاليف الإنشاء في جاخ؛ ويخضع ظهور البيانات في تطبيقات "
+"النظام لقواعدها الخاصة."
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_payroll_officer
+msgid ""
+"Unavailable until an approved payroll capability is implemented and enabled."
+" This preset grants no payroll calculation, posting or payment permissions."
+msgstr ""
+"غير متاح حتى تنفيذ إمكانية رواتب معتمدة وتفعيلها. لا يمنح هذا القالب صلاحيات"
+" احتساب الرواتب أو ترحيلها أو دفعها."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Only a system administrator can manage access presets."
+msgstr "يمكن لمسؤول الإعدادات فقط إدارة قوالب الصلاحيات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Choose only the supported business capabilities. System administration is "
+"managed separately."
+msgstr ""
+"اختر إمكانيات العمل المدعومة فقط. تُدار صلاحيات إدارة النظام بشكل منفصل."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"A business preset cannot grant system administration, ownership or external-"
+"user privileges."
+msgstr ""
+"لا يمكن لقالب أعمال أن يمنح صلاحيات إدارة النظام أو الملكية أو المستخدمين "
+"الخارجيين."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Manage Employee Access"
+msgstr "إدارة صلاحيات المستخدم"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Employee: %(name)s (%(login)s)"
+msgstr "المستخدم: %(name)s (%(login)s)"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Preset: %(name)s — version %(version)s"
+msgstr "القالب: %(name)s — الإصدار %(version)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Add direct groups: %(groups)s"
+msgstr "إضافة المجموعات المباشرة: %(groups)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Remove previously assigned preset groups: %(groups)s"
+msgstr "إزالة مجموعات القالب المعينة سابقاً: %(groups)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Retain other direct groups: %(groups)s"
+msgstr "الاحتفاظ بالمجموعات المباشرة الأخرى: %(groups)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Effective groups, including inherited permissions: %(groups)s"
+msgstr "المجموعات الفعلية، بما فيها الصلاحيات الموروثة: %(groups)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Allowed companies: %(companies)s; default: %(company)s"
+msgstr "الشركات المسموح بها: %(companies)s؛ الافتراضية: %(company)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Project scope: %(scope)s"
+msgstr "نطاق المشاريع: %(scope)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Selected-project restrictions cover projects and linked construction "
+"records. Unlinked purchasing, stock and finance records remain subject to "
+"native company permissions."
+msgstr ""
+"تشمل قيود المشاريع المحددة المشاريع وسجلات الإنشاء المرتبطة بها. تظل سجلات "
+"المشتريات والمخزون والمالية غير المرتبطة خاضعة لصلاحيات الشركات في النظام."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Read-only business records: %(value)s"
+msgstr "سجلات العمل للقراءة فقط: %(value)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Finance document scope: %(scope)s"
+msgstr "نطاق المستندات المالية: %(scope)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Group permissions are additive. Retained or additional groups can provide "
+"more access than the preset alone."
+msgstr ""
+"تُجمع صلاحيات المجموعات. قد تمنح المجموعات المحتفَظ بها أو الإضافية صلاحيات "
+"أكثر من القالب وحده."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"No invitation or email is sent. Use the native password or invitation "
+"controls separately."
+msgstr ""
+"لا تُرسل دعوة أو رسالة بريد إلكتروني. استخدم ضوابط كلمة المرور أو الدعوة في "
+"النظام بشكل منفصل."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Employee Access"
+msgstr "صلاحيات المستخدم"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Ready to assign. Review effective permissions before applying."
+msgstr "جاهز للتعيين. راجع الصلاحيات الفعلية قبل التطبيق."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Unavailable: the required employee or payroll integration has not been "
+"enabled and validated. No access will be granted."
+msgstr ""
+"غير متاح: لم يُفعّل تكامل شؤون الموظفين أو الرواتب المطلوب ولم يتم التحقق "
+"منه. لن تُمنح أي صلاحيات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Preset versions are maintained by the system."
+msgstr "يدير النظام إصدارات القوالب."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Preset codes and versions cannot be edited. Create a new preset instead."
+msgstr ""
+"لا يمكن تعديل رموز القوالب وإصداراتها. أنشئ قالباً جديداً بدلاً من ذلك."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Use Users & Access to apply an access policy."
+msgstr "استخدم المستخدمين والصلاحيات لتطبيق سياسة وصول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Select an available, validated access preset."
+msgstr "حدد قالب صلاحيات متاحاً تم التحقق منه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Employee name and login are required."
+msgstr "اسم المستخدم واسم الدخول مطلوبان."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Select an active language."
+msgstr "حدد لغة نشطة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "The default company must be one of the allowed companies."
+msgstr "يجب أن تكون الشركة الافتراضية إحدى الشركات المسموح بها."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "You can assign only companies you are allowed to administer."
+msgstr "يمكنك تعيين الشركات المسموح لك بإدارتها فقط."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Every selected project must belong to an allowed company."
+msgstr "يجب أن يتبع كل مشروع محدد إحدى الشركات المسموح بها."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Select at least one project for a project-restricted user."
+msgstr "حدد مشروعاً واحداً على الأقل للمستخدم المقيّد بمشاريع."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "That login already belongs to another user. Choose a different login."
+msgstr "اسم الدخول هذا مستخدم بالفعل لمستخدم آخر. اختر اسم دخول مختلفاً."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Existing permissions include administration or an external-user role. Review"
+" them in Advanced Native User Settings first."
+msgstr ""
+"تتضمن الصلاحيات الحالية إدارة النظام أو دور مستخدم خارجي. راجعها أولاً في "
+"إعدادات المستخدم المتقدمة في النظام."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Do not combine AP and AR capabilities."
+msgstr "لا تجمع بين إمكانيات حسابات الموردين وحسابات العملاء."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"AP or AR clerk access cannot be combined with unrestricted accounting "
+"access."
+msgstr ""
+"لا يمكن الجمع بين صلاحيات موظف حسابات الموردين أو العملاء وصلاحيات محاسبية "
+"غير مقيّدة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "This access review has already been applied. Open a new review."
+msgstr "تم تطبيق مراجعة الصلاحيات هذه بالفعل. افتح مراجعة جديدة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "None"
+msgstr "لا يوجد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Review the effective access before applying changes."
+msgstr "راجع الصلاحيات الفعلية قبل تطبيق التغييرات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "This access review is no longer pending."
+msgstr "لم تعد مراجعة الصلاحيات هذه معلّقة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Permissions or preset settings changed after review. Review the effective "
+"access again."
+msgstr ""
+"تغيّرت الصلاحيات أو إعدادات القالب بعد المراجعة. راجع الصلاحيات الفعلية "
+"مجدداً."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Use a short lowercase code containing letters, numbers and underscores."
+msgstr "استخدم رمزاً قصيراً بأحرف لاتينية صغيرة وأرقام وشرطات سفلية."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Accounts payable and receivable must be separate presets. Use Finance for "
+"combined responsibility."
+msgstr ""
+"يجب فصل حسابات الموردين وحسابات العملاء في قالبين. استخدم المالية للمسؤولية "
+"المشتركة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"The finance document scope must match the selected AP or AR capability."
+msgstr ""
+"يجب أن يطابق نطاق المستندات المالية إمكانية حسابات الموردين أو العملاء "
+"المحددة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Assign the auditor through Users & Access so its read-only policy is "
+"enforced."
+msgstr ""
+"عيّن المدقق من خلال المستخدمين والصلاحيات لضمان تطبيق سياسة القراءة فقط."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Review must be generated by the server."
+msgstr "يجب إنشاء المراجعة من خلال الخادم."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Create a draft access review."
+msgstr "أنشئ مسودة مراجعة للصلاحيات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"This user also belongs to companies outside your administration scope. Ask "
+"an administrator with access to all of those companies."
+msgstr ""
+"ينتمي هذا المستخدم أيضاً إلى شركات خارج نطاق إدارتك. اطلب المساعدة من مسؤول "
+"يملك صلاحية الوصول إلى جميع تلك الشركات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Use Advanced Native User Settings for your own account or a system "
+"administrator."
+msgstr ""
+"استخدم إعدادات المستخدم المتقدمة في النظام لحسابك الخاص أو لحساب مسؤول "
+"الإعدادات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Select an active internal user."
+msgstr "حدد مستخدماً داخلياً نشطاً."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Give a reason when changing an existing user’s access."
+msgstr "أدخل سبباً عند تغيير صلاحيات مستخدم حالي."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Read-only presets require a clean business-role assignment. Remove unrelated"
+" legacy groups in Advanced Native User Settings, then review again."
+msgstr ""
+"تتطلب قوالب القراءة فقط تعيين أدوار عمل خالياً من التعارضات. أزل المجموعات "
+"القديمة غير المرتبطة من إعدادات المستخدم المتقدمة في النظام ثم أعد المراجعة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Do not combine a read-only preset with business preparation or approval "
+"capabilities."
+msgstr "لا تجمع بين قالب للقراءة فقط وإمكانيات إعداد سجلات العمل أو اعتمادها."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "New employee setup"
+msgstr "إعداد مستخدم جديد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Apply the matching finance scope through Users & Access."
+msgstr "طبّق النطاق المالي المطابق من خلال المستخدمين والصلاحيات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "All accessible projects in allowed companies"
+msgstr "جميع المشاريع المتاحة في الشركات المسموح بها"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_access_preset
+msgid "Employee Access Preset"
+msgstr "قالب صلاحيات المستخدم"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__group_ids
+msgid "Business capabilities"
+msgstr "إمكانيات العمل"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__project_ids
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_preset__scope_default__assigned
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__project_scope__assigned
+#: model:ir.model.fields.selection,name:jakh_core.selection__res_users__jakh_project_scope__assigned
+msgid "Selected projects"
+msgstr "المشاريع المحددة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__scope_default
+msgid "Scope Default"
+msgstr "النطاق الافتراضي"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__readonly_business
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_readonly
+msgid "Read-only business records"
+msgstr "سجلات العمل للقراءة فقط"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_preset__finance_scope__all
+#: model:ir.model.fields.selection,name:jakh_core.selection__res_users__jakh_finance_scope__all
+msgid "Both customer and supplier documents"
+msgstr "مستندات العملاء والموردين معاً"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_preset__finance_scope__payable
+#: model:ir.model.fields.selection,name:jakh_core.selection__res_users__jakh_finance_scope__payable
+msgid "Supplier bills only"
+msgstr "فواتير الموردين فقط"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_preset__finance_scope__receivable
+#: model:ir.model.fields.selection,name:jakh_core.selection__res_users__jakh_finance_scope__receivable
+msgid "Customer invoices only"
+msgstr "فواتير العملاء فقط"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__finance_scope
+msgid "Finance Scope"
+msgstr "النطاق المالي"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__version
+msgid "Version"
+msgstr "الإصدار"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__required_module
+msgid "Required module"
+msgstr "الوحدة المطلوبة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_access_preset__required_module
+msgid "Unavailable roles are listed for planning; no permissions are granted."
+msgstr "تُدرج الأدوار غير المتاحة لأغراض التخطيط؛ ولا تُمنح أي صلاحيات."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__availability_note
+msgid "Availability Note"
+msgstr "ملاحظة التوافر"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__is_builtin
+msgid "Is Builtin"
+msgstr "قالب مضمّن"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__designation
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_designation
+msgid "Employee designation"
+msgstr "المسمى الوظيفي"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_users__jakh_designation
+msgid "A job title does not grant access. Apply an access preset separately."
+msgstr "لا يمنح المسمى الوظيفي صلاحيات وصول. طبّق قالب الصلاحيات بشكل منفصل."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_managed
+msgid "Jakh Access Managed"
+msgstr "صلاحيات جاخ مُدارة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_preset_id
+msgid "Applied access preset"
+msgstr "قالب الصلاحيات المطبّق"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_project_scope
+msgid "Jakh Project Scope"
+msgstr "نطاق مشاريع جاخ"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_allowed_project_ids
+msgid "Allowed projects"
+msgstr "المشاريع المسموح بها"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_finance_scope
+msgid "Jakh Finance Scope"
+msgstr "النطاق المالي في جاخ"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_access_setup
+msgid "Review Employee Access"
+msgstr "مراجعة صلاحيات المستخدم"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__name
+msgid "Employee name"
+msgstr "اسم المستخدم"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__extra_group_ids
+msgid "Additional capabilities"
+msgstr "إمكانيات إضافية"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__review_token
+msgid "Review Token"
+msgstr "رمز المراجعة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__review
+msgid "Review"
+msgstr "مراجعة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__done
+msgid "Applied"
+msgstr "مطبّق"
+
+#. module: jakh_core
+#: model:ir.model.constraint,message:jakh_core.constraint_jakh_access_preset_code_unique
+msgid "An access preset code must be unique."
+msgstr "يجب أن يكون رمز قالب الصلاحيات فريداً."
+
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_preset_version
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Applied preset version"
+msgstr "إصدار القالب المطبّق"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_extra_group_ids
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+msgid "Applied individual additions"
+msgstr "الإضافات الفردية المطبّقة"
+
+
+#. module: jakh_core
+#: model:jakh.access.preset,name:jakh_core.access_preset_inventory_manager
+msgid "Inventory Manager"
+msgstr "مدير المخزون"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_inventory_manager
+msgid ""
+"Broader native inventory configuration and valuation visibility than "
+"Storekeeper. Manages stock operations and approved material issue and return"
+" preparation. Does not grant purchasing, direct accounting posting or "
+"Settings administration."
+msgstr ""
+"يتيح إعدادات المخزون وبيانات تقييمه في النظام بنطاق أوسع من أمين المخزن. "
+"يدير عمليات المخزون وإعداد صرف المواد ومرتجعاتها بعد اعتمادها. لا يمنح "
+"صلاحيات المشتريات أو الترحيل المحاسبي المباشر أو إدارة الإعدادات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/access_setup.py:0
+msgid ""
+"Assign AP and AR clerks through Users & Access with the construction "
+"operations module enabled."
+msgstr ""
+"عيّن موظفي حسابات الموردين والعملاء من خلال المستخدمين والصلاحيات مع تفعيل "
+"وحدة عمليات الإنشاء."
+
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_commercial
+msgid "Commercial preparation"
+msgstr "إعداد الأعمال التجارية"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_commercial_reviewer
+msgid "Commercial review"
+msgstr "المراجعة التجارية"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_planner
+msgid "Project planning and forecast preparation"
+msgstr "تخطيط المشاريع وإعداد التوقعات"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_document_controller
+msgid "Document controller"
+msgstr "مراقب المستندات"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_auditor
+msgid "Read-only business auditor"
+msgstr "مدقق أعمال — قراءة فقط"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_ap_clerk
+msgid "Accounts payable draft clerk"
+msgstr "موظف مسودات حسابات الموردين"
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_ar_clerk
+msgid "Accounts receivable draft clerk"
+msgstr "موظف مسودات حسابات العملاء"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Project pages"
+msgstr "صفحات المشاريع"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Previous projects"
+msgstr "المشاريع السابقة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Next projects"
+msgstr "المشاريع التالية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Totals include all permitted active projects."
+msgstr "تشمل الإجماليات جميع المشاريع النشطة المسموح بالوصول إليها."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No active projects match your current access."
+msgstr "لا توجد مشاريع نشطة تطابق صلاحيات الوصول الحالية."

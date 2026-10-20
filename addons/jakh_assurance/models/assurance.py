@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 
 class AssuranceCase(models.Model):
@@ -62,7 +63,8 @@ class AssuranceCase(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         protected = {'submitted_at', 'resolved_at', 'closed_at', 'verified_by_id'}
-        if any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list):
+        if (has_server_defaults(self.env, protected | {'state'})
+                or any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list)):
             raise AccessError(self.env._('Create draft actions; workflow timestamps are server-controlled.'))
         return super().create(vals_list)
 
@@ -92,6 +94,16 @@ class AssuranceCase(models.Model):
         self.invalidate_recordset(['state'])
         if self.state not in expected:
             raise ValidationError(self.env._('This action is not valid in the current workflow state.'))
+        if self.kind == 'permit' and state == 'in_progress':
+            # Recheck after the row lock: waiting must not activate an expired
+            # permit, and stored UTC timestamps must not be shifted twice.
+            now = fields.Datetime.now()
+            if not self.permit_start or not self.permit_end:
+                raise ValidationError(self.env._('A permit requires a start and end time.'))
+            if now < self.permit_start:
+                raise ValidationError(self.env._('A permit cannot be started before its approved start time.'))
+            if now >= self.permit_end:
+                raise ValidationError(self.env._('An expired permit cannot be started.'))
         super(AssuranceCase, self).write({'state': state, **(values or {})})
         self.env['jakh.audit.event']._append(self.company_id, 'assurance.' + state, self, {'kind': self.kind})
         return True
@@ -105,8 +117,6 @@ class AssuranceCase(models.Model):
     def action_start(self):
         self._require_reviewer()
         self.ensure_one()
-        if self.kind == 'permit' and self.permit_end <= fields.Datetime.now():
-            raise ValidationError(self.env._('An expired permit cannot be started.'))
         return self._transition(('submitted',), 'in_progress')
 
     def action_resolve(self):

@@ -36,10 +36,12 @@ def formatted_messages(module):
 class TestArabicCatalogs(unittest.TestCase):
     def test_every_custom_module_has_complete_non_fuzzy_arabic_catalog(self):
         modules = sorted(path.parent for path in ADDONS.glob('*/__manifest__.py'))
-        self.assertEqual(len(modules), 7)
+        self.assertEqual({module.name for module in modules}, {
+            'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance',
+            'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer'})
         for module in modules:
             with self.subTest(module=module.name):
-                catalog = polib.pofile(module / 'i18n/ar.po')
+                catalog = polib.pofile(str(module / 'i18n/ar.po'))
                 self.assertTrue(catalog)
                 self.assertEqual(catalog.metadata['Language'], 'ar')
                 self.assertFalse(catalog.untranslated_entries())
@@ -47,13 +49,15 @@ class TestArabicCatalogs(unittest.TestCase):
                 self.assertEqual(len({entry.msgid for entry in catalog}), len(catalog))
                 interpolated = formatted_messages(module)
                 for entry in catalog:
+                    self.assertRegex(entry.comment, r'^modules?: \w+',
+                                     'Native translation import requires the module marker: ' + entry.msgid)
                     pattern = PLACEHOLDER if entry.msgid in interpolated or 'python-format' in entry.flags else UNAMBIGUOUS_PLACEHOLDER
                     self.assertEqual(sorted(pattern.findall(entry.msgid)),
                                      sorted(pattern.findall(entry.msgstr)), entry.msgid)
 
     def test_python_literal_markers_have_native_catalog_entries(self):
         for module in sorted(path.parent for path in ADDONS.glob('*/__manifest__.py')):
-            messages = {entry.msgid for entry in polib.pofile(module / 'i18n/ar.po')}
+            messages = {entry.msgid for entry in polib.pofile(str(module / 'i18n/ar.po'))}
             for source in module.rglob('*.py'):
                 if 'tests' in source.relative_to(module).parts:
                     continue
@@ -71,7 +75,7 @@ class TestArabicCatalogs(unittest.TestCase):
 
     def test_frontend_messages_use_native_javascript_catalog_markers(self):
         for module in ('jakh_core', 'jakh_branding'):
-            catalog = {entry.msgid: entry for entry in polib.pofile(ADDONS / module / 'i18n/ar.po')}
+            catalog = {entry.msgid: entry for entry in polib.pofile(str(ADDONS / module / 'i18n/ar.po'))}
             for source in (ADDONS / module / 'static/src').glob('*.js'):
                 for literal in re.findall(r'_t\(("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')', source.read_text()):
                     message = ast.literal_eval(literal)
@@ -79,7 +83,7 @@ class TestArabicCatalogs(unittest.TestCase):
                     self.assertIn('odoo-javascript', catalog[message].comment, message)
 
     def test_native_menu_override_references_are_retained(self):
-        catalog = polib.pofile(ADDONS / 'jakh_core/i18n/ar.po')
+        catalog = polib.pofile(str(ADDONS / 'jakh_core/i18n/ar.po'))
         references = {reference for entry in catalog for reference, line in entry.occurrences}
         for xmlid in ('crm.crm_menu_root', 'sale.sale_menu_root', 'project.menu_main_pm',
                       'purchase.menu_purchase_root', 'stock.menu_stock_root', 'account.menu_finance',

@@ -1,8 +1,10 @@
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 from ..services import commitment, availability
 
 FINANCIAL = 'jakh_core.group_financial'
+REPORT_READ_ROLES = ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial', 'group_planner', 'group_auditor']
 
 
 def require_role(env, names):
@@ -71,6 +73,9 @@ class PurchaseRequest(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
+        protected = {'state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'}
+        if has_server_defaults(self.env, protected):
+            raise AccessError(_('Workflow values are assigned by server actions.'))
         for vals in values_list:
             if any(key in vals for key in ('approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id')) or vals.get('state', 'draft') != 'draft':
                 raise AccessError(_('Workflow values are assigned by server actions.'))
@@ -272,7 +277,7 @@ class PurchaseOrder(models.Model):
 
     @api.model_create_multi
     def create(self, values):
-        if any(vals.get('jakh_request_id') for vals in values) or self.env.context.get('default_jakh_request_id'):
+        if any(vals.get('jakh_request_id') for vals in values) or has_server_defaults(self.env, {'jakh_request_id'}):
             raise AccessError(_('Create linked POs through the approved requisition.'))
         return super().create(values)
 
@@ -312,7 +317,7 @@ class PurchaseOrderLine(models.Model):
 
     @api.model_create_multi
     def create(self, values):
-        if any(vals.get('jakh_request_line_id') for vals in values) or self.env.context.get('default_jakh_request_line_id'):
+        if any(vals.get('jakh_request_line_id') for vals in values) or has_server_defaults(self.env, {'jakh_request_line_id'}):
             raise AccessError(_('Create linked PO lines through the approved requisition.'))
         orders = creation_parents(self, values, 'order_id', 'purchase.order')
         orders.check_access('read')

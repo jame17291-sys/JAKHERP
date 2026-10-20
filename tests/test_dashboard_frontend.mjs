@@ -4,9 +4,15 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const source = fs.readFileSync(new URL('../addons/jakh_core/static/src/dashboard.js', import.meta.url), 'utf8');
 let opened;
+let mountedCallback;
+let serviceMap = {};
 const context = vm.createContext({
     Component: class {}, proxy: (value) => value, useProps: () => ({}), standardActionServiceProps: {},
-    onWillStart() {}, registry: { category: () => ({ add() {} }) },
+    onMounted(callback) { mountedCallback = callback; },
+    useService(name) { return serviceMap[name]; },
+    getModuleEntries: (menu) => menu.entries,
+    getFirstActionMenu: (entry) => entry.childrenTree?.[0],
+    registry: { category: () => ({ add() {} }) },
     user: { context: { uid: 17, lang: 'en_US' } }, _t: (value) => value,
     makeContext: (values) => Object.assign({}, ...values),
     rpc: async () => ({ name: 'Invoices', help: '<p>Sample guidance</p>', domain: [], useSampleModel: true,
@@ -28,12 +34,101 @@ assert.match(dashboard.formatAmount(250, 'AED'), /250/);
 assert.equal(dashboard.formatIndex(null, true), 'Undefined');
 assert.equal(dashboard.formatIndex(60, true), '60%');
 assert.equal(dashboard.formatIndex(0.375), '0.375');
+let reportRequest;
+const generatedReport = { type: 'ir.actions.act_window', res_model: 'jakh.construction.report',
+    res_id: 912, name: 'Construction control · Project 81', views: [[false, 'form']] };
+dashboard.orm = { call: async (model, method, args, kwargs) => {
+    reportRequest = { model, method, args, kwargs };
+    return generatedReport;
+} };
 await dashboard.openConstruction({ id: 81 }, { company_id: 4 });
-assert.equal(opened.res_model, 'jakh.construction.report');
-assert.equal(opened.context.default_project_id, 81);
-assert.deepEqual(Array.from(opened.context.allowed_company_ids), [4]);
-assert.equal(opened.context.lang, 'en_US');
+assert.equal(reportRequest.model, 'jakh.construction.report');
+assert.equal(reportRequest.method, 'action_open_for_project');
+assert.deepEqual(Array.from(reportRequest.args), [81]);
+assert.deepEqual(Array.from(reportRequest.kwargs.context.allowed_company_ids), [4]);
+assert.equal(reportRequest.kwargs.context.lang, 'en_US');
+assert.equal(opened, generatedReport, 'open the populated native report returned by the permission-checked server action');
+dashboard.orm.call = async () => { throw new Error('Report access denied'); };
+await assert.rejects(dashboard.openConstruction({ id: 82 }, { company_id: 5 }), /Report access denied/);
+assert.equal(opened, generatedReport, 'a failed generation must not navigate to an empty or fabricated report');
 context.user.context.lang = 'ar_001';
 assert.match(dashboard.formatAmount(250, 'AED'), /د\.إ\./);
 assert.equal(dashboard.formatIndex(null), 'Undefined');
-console.log('Dashboard drill-down and project control: 17 assertions passed (exact scope, native actions, English/Arabic amounts, undefined indices).');
+// First render must not wait for the potentially slow dashboard RPC.
+let resolveOverview;
+let overviewCalls = 0;
+let selectedModule;
+const overview = { cards: [], companies: ['Synthetic company'], portfolio: [] };
+const child = { id: 22, name: 'Opportunities' };
+serviceMap = {
+    orm: { call(model, method, args) {
+        overviewCalls += 1;
+        assert.equal(model, 'jakh.dashboard');
+        assert.equal(method, 'get_data');
+        assert.equal(args.length, 0);
+        return new Promise((resolve) => { resolveOverview = resolve; });
+    } },
+    action: {},
+    menu: { entries: [
+        { id: 1, xmlid: 'jakh_core.menu_dashboard', name: 'Dashboard', childrenTree: [{ id: 11 }] },
+        { id: 2, xmlid: 'jakh_core.menu_crm', name: 'CRM', childrenTree: [child] },
+    ], selectMenu(destination) { selectedModule = destination; } },
+};
+const loadingDashboard = new context.Dashboard();
+loadingDashboard.setup();
+assert.equal(overviewCalls, 0, 'setup must allow the first render without starting a blocking hook');
+assert.equal(typeof mountedCallback, 'function');
+assert.equal(loadingDashboard.modules.length, 1, 'permission-derived modules are available before the overview');
+assert.equal(mountedCallback(), undefined, 'mount hook must not return the overview promise');
+assert.equal(overviewCalls, 1);
+assert.equal(loadingDashboard.state.loading, true);
+assert.equal(loadingDashboard.state.showModules, false, 'project controls are visible before the duplicate shortcut directory');
+loadingDashboard.toggleModules();
+assert.equal(loadingDashboard.state.showModules, true, 'shortcuts can expand while the overview request is unresolved');
+loadingDashboard.openModule(loadingDashboard.modules[0]);
+assert.equal(selectedModule, child, 'navigation works while the overview request is unresolved');
+loadingDashboard.toggleModules();
+assert.equal(loadingDashboard.state.showModules, false, 'shortcuts can collapse without changing navigation or summaries');
+resolveOverview(overview);
+await new Promise(setImmediate);
+assert.equal(loadingDashboard.state.loading, false);
+assert.equal(loadingDashboard.state.data, overview);
+
+serviceMap.orm = { call: async () => { throw new Error('Synthetic request failed'); } };
+const failedDashboard = new context.Dashboard();
+failedDashboard.setup();
+mountedCallback();
+await new Promise(setImmediate);
+assert.equal(failedDashboard.state.loading, false);
+assert.equal(failedDashboard.state.error, 'Synthetic request failed');
+assert.equal(failedDashboard.modules.length, 1, 'an overview error must not prevent module navigation');
+// Per-company project paging keeps totals server-side and rejects stale or invalid pages.
+const calls = [];
+const pager = new context.Dashboard();
+pager.orm = { call: async (...args) => { calls.push(args); return { cards: [], companies: [], portfolio: [] }; } };
+pager.state.loading = false;
+const company = { company_id: 4, offset: 0, limit: 20, has_previous: false, has_next: true };
+await pager.pageProjects(company, 1);
+assert.equal(pager.state.projectOffsets['4'], 20);
+assert.equal(calls.at(-1)[3].project_offsets['4'], 20);
+assert.equal(calls.at(-1)[3].project_limit, 20);
+await pager.pageProjects({ company_id: 5, offset: 20, limit: 20, has_previous: true, has_next: false }, -1);
+assert.equal(pager.state.projectOffsets['5'], 0);
+assert.equal(pager.state.projectOffsets['4'], 20);
+const previousCount = calls.length;
+await pager.pageProjects(company, -1);
+await pager.pageProjects(company, 2);
+pager.state.loading = true;
+await pager.pageProjects(company, 1);
+assert.equal(calls.length, previousCount, 'Reject unavailable pages, invalid directions and repeated clicks while loading');
+pager.state.loading = false;
+const pending = [];
+pager.orm.call = () => new Promise((resolve) => pending.push(resolve));
+const older = pager.refresh();
+const newer = pager.refresh();
+pending[1]({ cards: [{ label: 'Current page' }], companies: [], portfolio: [] });
+await newer;
+pending[0]({ cards: [{ label: 'Stale page' }], companies: [], portfolio: [] });
+await older;
+assert.equal(pager.state.data.cards[0].label, 'Current page');
+console.log('Dashboard scope, navigation during pending RPC, mounted loading, error handling, project paging and stale-response checks passed.');

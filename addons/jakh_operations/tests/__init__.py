@@ -19,3 +19,6 @@ from . import test_material_completion
 from . import test_integration_mapping
 from . import test_pdf_renderer
 from . import test_material_matching
+from . import test_process_navigation
+from . import test_measured_billing
+from . import test_access_roles

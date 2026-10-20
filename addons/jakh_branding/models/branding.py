@@ -27,6 +27,8 @@ class Http(models.AbstractModel):
     def session_info(self):
         result = super().session_info()
         result['support_url'] = '/jakh/help'
+        result['product_name'] = 'JAKH ERP'
+        result['product_version'] = '2.0'
         return result
 
     def webclient_rendering_context(self):

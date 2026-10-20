@@ -134,3 +134,52 @@ msgstr "عقد إنشاءات قائم على القياس"
 #: model:ir.model,name:jakh_workflow.model_jakh_project_contract_line
 msgid "Contract BOQ measurement item"
 msgstr "بند قياس جدول كميات العقد"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/process_navigation:0
+msgid "Project"
+msgstr "المشروع"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.estimate_process_navigation
+msgid "Contract"
+msgstr "العقد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.estimate_process_navigation
+msgid "Opportunity"
+msgstr "الفرصة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.estimate_process_navigation
+msgid "BOQ workbooks"
+msgstr "ملفات جدول الكميات"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.intake_process_navigation
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.sale_estimate_process_navigation
+msgid "Estimate"
+msgstr "التقدير"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.sale_estimate_process_navigation
+msgid "Awarded project"
+msgstr "المشروع المُرسى"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.contract_estimate_process_navigation
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.project_estimate_process_navigation
+msgid "Award estimate"
+msgstr "تقدير الترسية"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/process_navigation.py:0
+msgid "Reviewed BOQ workbook intake"
+msgstr "استيراد ملفات جدول الكميات المُراجَعة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/process_navigation.py:0
+msgid "The opportunity must belong to the estimate company."
+msgstr "يجب أن تتبع الفرصة شركة التقدير نفسها."

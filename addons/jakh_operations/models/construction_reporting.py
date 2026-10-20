@@ -9,15 +9,17 @@ import io
 import logging
 import math
 from collections import defaultdict
-from datetime import timedelta
+from datetime import date, timedelta
 from decimal import Decimal
 
 import xlsxwriter
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.tools.misc import format_date, formatLang
 
-from .procurement import form_action, lock_records, require_role
+from .procurement import REPORT_READ_ROLES, form_action, lock_records, require_role
 from .reporting_workflow import REPORT_ROLES, OriginalDelivery, _totals
 
 
@@ -65,7 +67,7 @@ class ConstructionControl(models.AbstractModel):
 
     @api.model
     def _scope(self, project):
-        require_role(self.env, REPORT_ROLES)
+        require_role(self.env, REPORT_READ_ROLES)
         project = self.env['project.project'].with_context(active_test=False).browse(project.id).exists()
         if not project:
             raise ValidationError(_('Choose an existing construction project.'))
@@ -120,6 +122,8 @@ class ConstructionControl(models.AbstractModel):
             'unbilled_amount': float(sum(_number(row['unbilled_gross']) for row in unbilled)) if accounting_access else None,
             'unbilled_days': max((row['age_days'] for row in unbilled if row['unbilled_gross'] > 0), default=0) if accounting_access else None,
             'matched_receipts': receipts['amount'],
+            'forecast_approved_wbs': sum(row['forecast_basis'] == 'approved' for row in rows),
+            'forecast_fallback_wbs': sum(row['forecast_basis'] == 'budget_fallback' for row in rows),
         })
         return totals
 
@@ -298,35 +302,60 @@ class ConstructionControl(models.AbstractModel):
 
     @api.model
     def _basis(self):
-        return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted native payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.')
+        return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted native payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.') + '\n\n' + self._forecast_basis_note()
 
     @api.model
-    def get_portfolio(self):
-        require_role(self.env, REPORT_ROLES)
+    def _forecast_basis_note(self):
+        return self.env._('Latest approved WBS forecasts; WBS without an approved forecast use revised budget as a provisional estimate.')
+
+    @api.model
+    def get_portfolio(self, project_offsets=None, project_limit=20):
+        require_role(self.env, REPORT_READ_ROLES)
+        if type(project_limit) is not int or not 1 <= project_limit <= 50:
+            raise ValidationError(_('Choose between 1 and 50 projects per dashboard page.'))
+        if project_offsets is None:
+            project_offsets = {}
+        if not isinstance(project_offsets, dict) or any(
+                not isinstance(key, str) or not key.isdecimal()
+                or type(value) is not int or value < 0 for key, value in project_offsets.items()):
+            raise ValidationError(_('Dashboard project offsets must be non-negative integers by company.'))
         as_of = fields.Date.context_today(self)
         sections = []
         for company in self.env.companies:
-            projects = self.env['project.project'].search([('company_id', '=', company.id), ('active', '=', True)])
+            Project = self.env['project.project']
+            project_domain = [('company_id', '=', company.id), ('active', '=', True)]
+            count = Project.search_count(project_domain)
+            offset = min(project_offsets.get(str(company.id), 0), max(0, ((count - 1) // project_limit) * project_limit))
+            projects = Project.search(project_domain, order='name,id', offset=offset, limit=project_limit)
             overview = []
             for project in projects:
                 summary = self._summary(project, as_of)
                 overview.append({'id': project.id, 'name': project.display_name,
                                  **{key: summary[key] for key in ('revised_budget', 'forecast_final_cost', 'forecast_margin',
                                                                  'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index')}})
-            domain = [('company_id', '=', company.id), ('project_id', 'in', projects.ids), ('date', '<=', as_of)]
-            facts = self.env['jakh.project.control.entry'].search(domain)
+            # Totals cover the entire permitted active portfolio, not just the
+            # visible page. Native grouped queries retain record/field rules
+            # and avoid materializing every historical fact in Python.
+            domain = [('company_id', '=', company.id), ('project_id.active', '=', True), ('date', '<=', as_of)]
+            kinds = ['commitment', 'actual_cost', 'certified_revenue', 'billed_revenue']
+            totals = dict(self.env['jakh.project.control.entry']._read_group(
+                domain + [('entry_type', 'in', kinds)], ['entry_type'], ['amount:sum']))
             cards = []
             for kind, label in [('commitment', _('Approved commitments')), ('actual_cost', _('Posted project costs')),
                                 ('certified_revenue', _('Certified gross')), ('billed_revenue', _('Posted billing gross'))]:
-                amount = float(sum((_number(fact.amount) for fact in facts if fact.entry_type == kind), Decimal(0)))
+                amount = float(totals.get(kind, 0))
                 cards.append({'label': label, 'amount': amount, 'action': 'jakh_operations.action_control_entries',
                               'domain': domain + [('entry_type', '=', kind)]})
-            alerts = self.env['jakh.project.threshold.alert'].search([
-                ('company_id', '=', company.id), ('project_id', 'in', projects.ids), ('state', 'in', ['open', 'escalated']),
-            ])
+            alert_domain = [('company_id', '=', company.id), ('project_id.active', '=', True),
+                            ('state', 'in', ['open', 'escalated'])]
+            alert_count = self.env['jakh.project.threshold.alert'].search_count(alert_domain)
             sections.append({'company': company.display_name, 'company_id': company.id, 'currency': company.currency_id.name,
-                             'cards': cards, 'projects': overview, 'alerts': len(alerts),
-                             'alert_domain': [('id', 'in', alerts.ids)], 'as_of': str(as_of)})
+                             'cards': cards, 'projects': overview, 'alerts': alert_count,
+                             'alert_domain': alert_domain, 'as_of': str(as_of),
+                             'project_count': count, 'offset': offset, 'limit': project_limit,
+                             'has_previous': offset > 0, 'has_next': offset + project_limit < count,
+                             'range_start': offset + 1 if count else 0,
+                             'range_end': min(offset + project_limit, count)})
         return sections
 
 
@@ -335,6 +364,7 @@ class ConstructionReport(models.TransientModel):
     _description = 'BOQ and building construction control report'
     _check_company_auto = True
 
+    name = fields.Char(compute='_compute_name', string='Report', readonly=True)
     report_type = fields.Selection([('cost', 'BOQ and building cost'), ('unbilled', 'Approved unbilled certificates')], required=True, default='cost')
     project_id = fields.Many2one('project.project', required=True, check_company=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
@@ -355,27 +385,75 @@ class ConstructionReport(models.TransientModel):
     actual_cost = fields.Monetary(readonly=True)
     forecast_final_cost = fields.Monetary(readonly=True)
     forecast_margin = fields.Monetary(readonly=True)
+    forecast_variance = fields.Monetary(readonly=True, string='Forecast variance to budget',
+        help='Positive is over the revised budget; negative is below it. This compares the whole-project forecast, not the filtered detail.')
+    forecast_position = fields.Selection([('over', 'Over budget'), ('within', 'On budget'),
+        ('under', 'Below budget'), ('no_budget', 'No positive budget')], readonly=True, string='Forecast comparison')
+    forecast_summary = fields.Text(readonly=True, string='Forecast explanation')
+    forecast_basis = fields.Text(readonly=True, string='Forecast basis')
+    forecast_coverage = fields.Char(readonly=True, string='Approved WBS forecast coverage')
+    forecast_is_provisional = fields.Boolean(readonly=True)
+    unallocated_row_count = fields.Integer(readonly=True, string='Unallocated detail rows')
+    unallocated_actual_cost = fields.Monetary(readonly=True, string='Unallocated posted actual cost')
     matched_receipts = fields.Monetary(readonly=True, string='Matched posted receipts (tax-inclusive)')
     receipts_available = fields.Boolean(readonly=True)
     cost_line_ids = fields.One2many('jakh.construction.report.line', 'report_id')
     unbilled_line_ids = fields.One2many('jakh.unbilled.report.line', 'report_id')
     xlsx_attachment_id = fields.Many2one('ir.attachment', readonly=True, copy=False)
 
-    _output_fields = {'generated_at', 'basis', 'dimension_complete', 'physical_progress', 'financial_progress',
+    _output_fields = {'name', 'generated_at', 'basis', 'dimension_complete', 'physical_progress', 'financial_progress',
                       'billing_progress', 'revised_budget', 'commitments', 'actual_cost', 'forecast_final_cost',
                       'forecast_margin', 'matched_receipts', 'receipts_available', 'xlsx_attachment_id',
+                      'forecast_variance', 'forecast_position', 'forecast_summary', 'forecast_basis',
+                      'forecast_coverage', 'forecast_is_provisional', 'unallocated_row_count', 'unallocated_actual_cost',
                       'company_id', 'currency_id', 'cost_line_ids', 'unbilled_line_ids'}
+
+    @api.depends('project_id.name', 'report_type', 'as_of_date')
+    @api.depends_context('lang')
+    def _compute_name(self):
+        for report in self:
+            title = (dict(self._fields['report_type']._description_selection(self.env))['unbilled'] if report.report_type == 'unbilled'
+                     else self.env._('Construction control'))
+            report.name = (self.env._('%(report)s · %(project)s · %(date)s') % {
+                'report': title, 'project': report.project_id.display_name,
+                'date': format_date(self.env, report.as_of_date) if report.as_of_date else '',
+            }) if report.project_id else title
+
+    @api.onchange('project_id', 'report_type', 'as_of_date', 'wbs_id', 'contract_line_id', 'location_id', 'discipline_id')
+    def _onchange_report_criteria(self):
+        # Hide the old snapshot immediately in the browser. write() clears its
+        # persisted rows when the criteria are saved; no data is changed here.
+        self.generated_at = False
+        self.receipts_available = False
+
+    @api.model
+    def action_open_for_project(self, project_id, report_type='cost', as_of_date=False):
+        """Open populated, permission-scoped results from a project drill-down."""
+        require_role(self.env, REPORT_READ_ROLES)
+        if type(project_id) is not int or project_id < 1 or report_type not in ('cost', 'unbilled'):
+            raise ValidationError(_('Choose a valid project and construction report type.'))
+        project = self.env['jakh.construction.control']._scope(self.env['project.project'].browse(project_id))
+        if as_of_date is not False and as_of_date is not None and not isinstance(as_of_date, (str, date)):
+            raise ValidationError(_('Choose a valid report date.'))
+        try:
+            report_date = (fields.Date.context_today(self) if as_of_date is False or as_of_date is None
+                           else fields.Date.to_date(as_of_date))
+        except (TypeError, ValueError) as error:
+            raise ValidationError(_('Choose a valid report date.')) from error
+        if not report_date:
+            raise ValidationError(_('Choose a valid report date.'))
+        report = self.create({'project_id': project.id, 'report_type': report_type, 'as_of_date': report_date})
+        return report.action_generate()
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, REPORT_ROLES)
-        if any(set(values) & self._output_fields for values in values_list) or any(
-                self.env.context.get('default_' + name) not in (None, False) for name in self._output_fields):
+        require_role(self.env, REPORT_READ_ROLES)
+        if any(set(values) & self._output_fields for values in values_list) or has_server_defaults(self.env, self._output_fields):
             raise AccessError(_('Generate construction report outputs through the report actions.'))
         return super().create(values_list)
 
     def write(self, values):
-        require_role(self.env, REPORT_ROLES)
+        require_role(self.env, REPORT_READ_ROLES)
         if set(values) & self._output_fields:
             raise AccessError(_('Generate construction report outputs through the report actions.'))
         criteria = {'project_id', 'report_type', 'as_of_date', 'wbs_id', 'contract_line_id', 'location_id', 'discipline_id'}
@@ -388,7 +466,10 @@ class ConstructionReport(models.TransientModel):
             values = {**values, 'generated_at': False, 'basis': False, 'dimension_complete': False,
                       'physical_progress': False, 'financial_progress': False, 'billing_progress': False,
                       'revised_budget': 0, 'commitments': 0, 'actual_cost': 0, 'forecast_final_cost': 0,
-                      'forecast_margin': 0, 'matched_receipts': 0, 'receipts_available': False}
+                      'forecast_margin': 0, 'matched_receipts': 0, 'receipts_available': False,
+                      'forecast_variance': 0, 'forecast_position': False, 'forecast_summary': False,
+                      'forecast_basis': False, 'forecast_coverage': False, 'forecast_is_provisional': False,
+                      'unallocated_row_count': 0, 'unallocated_actual_cost': 0}
         return super().write(values)
 
     @api.constrains('project_id', 'wbs_id', 'contract_line_id', 'location_id', 'discipline_id')
@@ -428,6 +509,34 @@ class ConstructionReport(models.TransientModel):
     def _display_percent(self, value):
         return self.env._('Undefined') if value is None else ('%.2f%%' % value)
 
+    def _forecast_presentation(self, summary):
+        """Explain existing totals without substituting a new forecast method."""
+        self.ensure_one()
+        approved, fallback = summary['forecast_approved_wbs'], summary['forecast_fallback_wbs']
+        variance = _number(summary['forecast_final_cost']) - _number(summary['revised_budget'])
+        comparison = self.currency_id.compare_amounts(summary['forecast_final_cost'], summary['revised_budget'])
+        if summary['revised_budget'] <= 0:
+            position = 'no_budget'
+            explanation = self.env._('No positive revised budget is available for comparison. Review the project WBS and approved budget.')
+        elif comparison > 0:
+            position = 'over'
+            explanation = self.env._('Forecast final cost is %(amount)s above the revised budget. Review the contributing WBS forecasts and posted costs.') % {
+                'amount': formatLang(self.env, float(abs(variance)), currency_obj=self.currency_id)}
+        elif comparison < 0:
+            position = 'under'
+            explanation = self.env._('Forecast final cost is %(amount)s below the revised budget. This is forecast headroom, not realized profit.') % {
+                'amount': formatLang(self.env, float(abs(variance)), currency_obj=self.currency_id)}
+        else:
+            position = 'within'
+            explanation = self.env._('Forecast final cost matches the revised budget at currency precision. Check forecast coverage before treating this as an approved cost outlook.')
+        return {
+            'forecast_variance': float(variance), 'forecast_position': position,
+            'forecast_summary': explanation, 'forecast_is_provisional': bool(fallback),
+            'forecast_basis': self.env['jakh.construction.control']._forecast_basis_note(),
+            'forecast_coverage': self.env._('%(approved)s of %(total)s WBS have an approved forecast; %(fallback)s use the revised budget provisionally.') % {
+                'approved': approved, 'total': approved + fallback, 'fallback': fallback},
+        }
+
     def action_generate(self):
         self.ensure_one(); self.check_access('write')
         lock_records(self, touch=True)
@@ -437,6 +546,7 @@ class ConstructionReport(models.TransientModel):
         self.env['jakh.construction.report.line']._generate(self, payload['rows'])
         self.env['jakh.unbilled.report.line']._generate(self, payload['unbilled'])
         summary = payload['summary']
+        unallocated = [row for row in payload['rows'] if not row['dimension_complete']]
         super().write({
             'generated_at': fields.Datetime.now(), 'basis': payload['basis'],
             'dimension_complete': payload['dimension_complete'],
@@ -444,12 +554,16 @@ class ConstructionReport(models.TransientModel):
             'financial_progress': self._display_percent(summary['financial_percent']),
             'billing_progress': self._display_percent(summary['billing_percent']),
             'receipts_available': summary['matched_receipts'] is not None,
+            'unallocated_row_count': len(unallocated),
+            'unallocated_actual_cost': float(sum((_number(row['actual_cost']) for row in unallocated), Decimal(0))),
+            **self._forecast_presentation(summary),
             **{key: summary[key] for key in ('revised_budget', 'commitments', 'actual_cost', 'forecast_final_cost', 'forecast_margin', 'matched_receipts')},
         })
         self.env['jakh.audit.event']._append(self.company_id, 'construction_report.generated', self, {
             'project': self.project_id.id, 'as_of': str(self.as_of_date), 'type': self.report_type,
         })
-        return form_action(self)
+        return {**form_action(self), 'name': self.name,
+                'context': {**self.env.context, 'allowed_company_ids': self.company_id.ids}}
 
     def action_open_detail(self):
         self.ensure_one(); self.action_generate()
@@ -865,8 +979,7 @@ class ProjectThresholdPolicy(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, REPORT_ROLES)
-        if any(set(values) & self._server_fields for values in values_list) or any(
-                self.env.context.get('default_' + name) not in (None, False) for name in self._server_fields):
+        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
             raise AccessError(_('Use the controlled project threshold actions.'))
         return super().create(values_list)
 
@@ -1054,6 +1167,5 @@ class ProjectThresholdAlert(models.Model):
     def action_open_report(self):
         self.ensure_one(); self.check_access('read')
         self.env['jakh.construction.control']._scope(self.project_id)
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.construction.report', 'view_mode': 'form',
-                'context': {'default_project_id': self.project_id.id,
-                            'default_report_type': 'unbilled' if self.metric in ('unbilled_amount', 'unbilled_days') else 'cost'}}
+        return self.env['jakh.construction.report'].action_open_for_project(
+            self.project_id.id, 'unbilled' if self.metric in ('unbilled_amount', 'unbilled_days') else 'cost')

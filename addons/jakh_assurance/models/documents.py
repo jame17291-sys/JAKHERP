@@ -1,5 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.tools import SQL
 
 
 class Document(models.Model):
@@ -63,6 +65,7 @@ class DocumentRevision(models.Model):
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False)
     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.document.revision')], string='Files')
     cycle_days = fields.Float(compute='_compute_cycle', store=True, aggregator='avg')
+    pending_days = fields.Float(compute='_compute_pending_days', string='Pending review age (days)')
 
     _revision_unique = models.Constraint('UNIQUE(document_id, name)', 'Revision must be unique within a document.')
 
@@ -71,9 +74,27 @@ class DocumentRevision(models.Model):
         for row in self:
             row.cycle_days = (row.completed_at - row.submitted_at).total_seconds() / 86400 if row.completed_at and row.submitted_at else 0
 
+    @api.depends('submitted_at', 'completed_at')
+    def _compute_pending_days(self):
+        now = fields.Datetime.now()
+        for row in self:
+            row.pending_days = max(0, (now - row.submitted_at).total_seconds() / 86400) if row.submitted_at and not row.completed_at else 0
+
+    def _read_group_select(self, table, aggregate_spec):
+        # Both ordinary groups and native pivot grouping sets use this hook.
+        # Filter only the average: backlog counts and other measures still
+        # include pending records. Native field-access checks run first.
+        expression = super()._read_group_select(table, aggregate_spec)
+        if aggregate_spec == 'cycle_days:avg':
+            return SQL('%s FILTER (WHERE %s IS NOT NULL AND %s IS NOT NULL)',
+                       expression, table['submitted_at'], table['completed_at'])
+        return expression
+
     @api.model_create_multi
     def create(self, vals_list):
-        if any(vals.get('state', 'draft') != 'draft' or set(vals) & {'submitted_at', 'completed_at', 'approved_by_id'} for vals in vals_list):
+        protected = {'submitted_at', 'completed_at', 'approved_by_id'}
+        if (has_server_defaults(self.env, protected | {'state'})
+                or any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list)):
             raise AccessError(self.env._('Create a draft revision; lifecycle values are server-controlled.'))
         return super().create(vals_list)
 
@@ -127,47 +148,66 @@ class DocumentRevision(models.Model):
 class Attachment(models.Model):
     _inherit = 'ir.attachment'
 
+    def _jakh_controlled_attachment_states(self):
+        return {
+            'jakh.document.revision': ('draft',),
+            'jakh.assurance.case': ('draft', 'submitted', 'in_progress', 'resolved'),
+        }
+
     def _jakh_lock_resource(self, resource):
         resource.check_access('write')
         resource.flush_recordset()
-        # The table comes only from the two fixed controlled model types below.
-        self.env.cr.execute('SELECT id FROM "%s" WHERE id = ANY(%%s) FOR UPDATE' % resource._table, [resource.ids])
+        # Model names come only from the trusted controlled-model registry.
+        self.env.cr.execute('SELECT id FROM "%s" WHERE id = ANY(%%s) ORDER BY id FOR UPDATE' % resource._table, [resource.ids])
         self.env.cr.execute('UPDATE "%s" SET id=id WHERE id = ANY(%%s)' % resource._table, [resource.ids])
         resource.invalidate_recordset(['state'])
 
+    def _jakh_check_attachment_targets(self, targets):
+        states = self._jakh_controlled_attachment_states()
+        grouped = {}
+        for model, identifier in targets:
+            if model in states and identifier:
+                if type(identifier) is not int or identifier < 1:
+                    raise ValidationError(self.env._('The controlled attachment requires an existing record.'))
+                grouped.setdefault(model, set()).add(identifier)
+        # A fixed lock order protects both ends of cross-record relinking.
+        for model in sorted(grouped):
+            identifiers = sorted(grouped[model])
+            resources = self.env[model].browse(identifiers).exists()
+            if set(resources.ids) != set(identifiers):
+                raise ValidationError(self.env._('The controlled attachment requires an existing record.'))
+            self._jakh_lock_resource(resources)
+            if any(resource.state not in states[model] for resource in resources):
+                raise ValidationError(self.env._('Files on locked controlled records are immutable.'))
+
     def _jakh_check_attachment_lock(self):
-        for attachment in self:
-            if attachment.res_model == 'jakh.document.revision' and attachment.res_id:
-                revision = self.env['jakh.document.revision'].browse(attachment.res_id).exists()
-                self._jakh_lock_resource(revision)
-                if revision.state != 'draft':
-                    raise ValidationError(self.env._('Files in submitted or approved revisions are immutable.'))
-            if attachment.res_model == 'jakh.assurance.case' and attachment.res_id:
-                case = self.env['jakh.assurance.case'].browse(attachment.res_id).exists()
-                self._jakh_lock_resource(case)
-                if case.state in ('closed', 'cancelled'):
-                    raise ValidationError(self.env._('Closed verification evidence is immutable.'))
+        self._jakh_check_attachment_targets([(row.res_model, row.res_id) for row in self])
 
     @api.model_create_multi
     def create(self, vals_list):
+        defaults = self.default_get(['res_model', 'res_id', 'public'])
+        states = self._jakh_controlled_attachment_states()
+        targets = [(vals.get('res_model', defaults.get('res_model')),
+                    vals.get('res_id', defaults.get('res_id'))) for vals in vals_list]
+        if any(vals.get('res_model', defaults.get('res_model')) in states
+               and vals.get('public', defaults.get('public')) for vals in vals_list):
+            raise AccessError(self.env._('Controlled files cannot be made public.'))
+        self._jakh_check_attachment_targets(targets)
         for vals in vals_list:
-            model = vals.get('res_model')
-            if model in ('jakh.document.revision', 'jakh.assurance.case') and vals.get('res_id'):
-                resource = self.env[model].browse(vals['res_id']).exists()
-                if not resource:
-                    raise ValidationError(self.env._('The controlled attachment requires an existing record.'))
-                self._jakh_lock_resource(resource)
-                if (model == 'jakh.document.revision' and resource.state != 'draft') or (model == 'jakh.assurance.case' and resource.state in ('closed', 'cancelled')):
-                    raise ValidationError(self.env._('Cannot add files to a locked record.'))
+            if vals.get('res_model', defaults.get('res_model')) in states:
                 vals['public'] = False
         return super().create(vals_list)
 
     def write(self, vals):
-        self._jakh_check_attachment_lock()
-        if vals.get('public') and any(row.res_model in ('jakh.document.revision', 'jakh.assurance.case') for row in self):
+        states = self._jakh_controlled_attachment_states()
+        current = [(row.res_model, row.res_id) for row in self]
+        proposed = [(vals.get('res_model', row.res_model), vals.get('res_id', row.res_id)) for row in self]
+        if vals.get('public') and any(model in states for model, identifier in current + proposed):
             raise AccessError(self.env._('Controlled files cannot be made public.'))
-        if vals.get('res_model') in ('jakh.document.revision', 'jakh.assurance.case'):
-            raise AccessError(self.env._('Attach new files from the controlled record instead of relinking files.'))
+        self._jakh_check_attachment_targets(current + proposed)
+        if any(model in states for model, identifier in proposed):
+            # Also privatize an existing public upload linked to a draft record.
+            vals = {**vals, 'public': False}
         return super().write(vals)
 
     def unlink(self):

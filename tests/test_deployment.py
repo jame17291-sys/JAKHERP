@@ -192,7 +192,8 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn('scripts/build_lean_runtime.py', docker)
         self.assertIn('--profile /opt/jakh/deploy/runtime-modules.json', docker)
         final = docker.split('FROM runtime-base AS application', 1)[1]
-        self.assertIn('COPY --from=source-builder /opt/jakh-runtime /opt/jakh-runtime', final)
+        self.assertIn('scripts/build_framework_fork.py', docker)
+        self.assertIn('COPY --from=source-builder /opt/jakh-framework-runtime /opt/jakh-runtime', final)
         self.assertNotIn('COPY addons', final)
         self.assertNotIn('/opt/odoo-source', final)
         self.assertIn('COPY --from=source-builder /opt/jakh-rtlcss /opt/jakh-rtlcss', final)

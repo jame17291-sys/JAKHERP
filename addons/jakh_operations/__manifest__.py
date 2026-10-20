@@ -1,7 +1,7 @@
 {
     'name': 'JAKH Contracting Operations',
     'description': 'Connected contracting operations: approved project budgets, subcontract service acceptance, posted resource costs, controlled advances and retention, reporting and final accounts.',
-    'version': '20.0.5.0.0',
+    'version': '20.0.5.0.3',
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account'],
@@ -19,6 +19,8 @@
         'views/boq_location_budget_views.xml',
         'views/construction_reporting_views.xml', 'report/construction_control_templates.xml',
         'data/construction_reporting_cron.xml',
+        'views/process_navigation_views.xml',
+        'views/forecast_reconciliation_views.xml',
     ],
     'application': False,
     'installable': True,

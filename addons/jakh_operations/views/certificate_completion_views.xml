@@ -2,7 +2,7 @@
   <record id="contract_certificate_review_form" model="ir.ui.view">
     <field name="name">jakh.project.contract.certificate.review.form</field><field name="model">jakh.project.contract</field>
     <field name="inherit_id" ref="jakh_operations.contract_form"/>
-    <field name="arch" type="xml"><xpath expr="//field[@name='finance_approved_by']" position="after"><field name="certificate_review_policy" readonly="state != 'draft'"/></xpath></field>
+    <field name="arch" type="xml"><xpath expr="//field[@name='finance_approved_by']" position="after"><field name="certificate_review_policy" readonly="state != 'draft'"/><field name="certificate_independent_review" readonly="state != 'draft'"/><div class="alert alert-warning" role="status" invisible="certificate_independent_review">This contract uses role-based approval. A user with several roles may complete several stages. Enable independent review before activation when separate people must approve.</div></xpath></field>
   </record>
   <record id="certificate_completion_form" model="ir.ui.view">
     <field name="name">jakh.payment.certificate.completion.form</field><field name="model">jakh.payment.certificate</field>
@@ -10,10 +10,10 @@
     <field name="arch" type="xml">
       <xpath expr="//button[@name='action_approve']" position="attributes"><attribute name="invisible">state != 'submitted' or review_stage not in ('finance', False)</attribute></xpath>
       <xpath expr="//header/field[@name='state']" position="before">
-        <button name="action_review_approve" type="object" string="Accept review" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager" invisible="state != 'submitted' or review_stage not in ('technical','commercial')"/>
-        <button name="action_return" type="object" string="Return for correction" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
+        <button name="action_review_approve" type="object" string="Accept review" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_commercial_reviewer" invisible="state != 'submitted' or review_stage not in ('technical','commercial')"/>
+        <button name="action_return" type="object" string="Return for correction" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial_reviewer" invisible="state != 'submitted'"/>
       </xpath>
-      <xpath expr="//field[@name='approval_sequence']" position="after"><field name="review_stage"/><field name="review_cycle"/><field name="submitted_at"/><field name="approved_at"/></xpath>
+      <xpath expr="//field[@name='approval_sequence']" position="after"><field name="review_stage"/><field name="review_cycle"/><field name="independent_review_snapshot" string="Independent approval required"/><field name="submitted_at"/><field name="approved_at"/></xpath>
       <xpath expr="//sheet/group[1]" position="after">
         <group string="Review and correction">
           <field name="review_note" readonly="state != 'submitted'" invisible="state != 'submitted'"/>

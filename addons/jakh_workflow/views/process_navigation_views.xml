@@ -1,0 +1,34 @@
+<odoo>
+  <record id="estimate_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.estimate.process.navigation</field><field name="model">jakh.estimate</field><field name="inherit_id" ref="view_estimate_commercial"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/button[@name='action_open_commercial_contract']" position="replace"/>
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <field name="commercial_contract_id" invisible="1" groups="jakh_core.group_financial"/>
+        <button name="action_jakh_process_opportunity" type="object" class="oe_stat_button" icon="handshake" string="Opportunity" groups="jakh_core.group_estimator,jakh_core.group_manager" invisible="not opportunity_id"/>
+        <button name="action_jakh_process_intakes" type="object" class="oe_stat_button" icon="table_chart" groups="jakh_core.group_financial" invisible="not jakh_process_intake_count"><field name="jakh_process_intake_count" widget="statinfo" string="BOQ workbooks"/></button>
+        <button name="action_open_commercial_contract" type="object" class="oe_stat_button" icon="description" string="Contract" groups="jakh_core.group_financial" invisible="not commercial_contract_id"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="intake_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.boq.import.batch.process.navigation</field><field name="model">jakh.boq.import.batch</field><field name="inherit_id" ref="jakh_estimate.boq_intake_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box"><button name="action_jakh_process_estimate" type="object" class="oe_stat_button" icon="calculate" string="Estimate"/></div></xpath></field>
+  </record>
+  <record id="sale_estimate_process_navigation" model="ir.ui.view">
+    <field name="name">sale.order.jakh.estimate.process.navigation</field><field name="model">sale.order</field><field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <field name="jakh_estimate_id" invisible="1"/>
+      <button name="action_jakh_process_estimate" type="object" class="oe_stat_button" icon="calculate" string="Estimate" groups="jakh_core.group_financial" invisible="not jakh_estimate_id"/>
+      <button name="action_jakh_process_project" type="object" class="oe_stat_button" icon="folder_open" string="Awarded project" groups="jakh_core.group_financial" invisible="not jakh_estimate_id"/>
+    </xpath></field>
+  </record>
+  <record id="project_estimate_process_navigation" model="ir.ui.view">
+    <field name="name">project.project.jakh.estimate.process.navigation</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><field name="jakh_estimate_id" invisible="1"/><button name="action_jakh_process_estimate" type="object" class="oe_stat_button" icon="calculate" string="Award estimate" groups="jakh_core.group_financial" invisible="not jakh_estimate_id"/></xpath></field>
+  </record>
+  <record id="contract_estimate_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.project.contract.estimate.process.navigation</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="jakh_operations.contract_process_navigation"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><field name="jakh_estimate_id" invisible="1"/><button name="action_jakh_process_estimate" type="object" class="oe_stat_button" icon="calculate" string="Award estimate" groups="jakh_core.group_financial" invisible="not jakh_estimate_id"/></xpath></field>
+  </record>
+</odoo>

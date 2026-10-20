@@ -1,0 +1,1425 @@
+# Arabic translations of independent JAKH Designer. LGPL-3; original framework notices retained.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH Designer 20.0.1.0.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "A custom field name conflicts with another customization."
+msgstr "يتعارض اسم الحقل المخصص مع تخصيص آخر."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "A filter has an invalid value."
+msgstr "تحتوي إحدى عوامل التصفية على قيمة غير صالحة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "A published custom field was changed outside Form Designer."
+msgstr "تم تغيير حقل مخصص منشور خارج مصمم النماذج."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "A report filter is unavailable to your role."
+msgstr "عامل تصفية في التقرير غير متاح لصلاحياتك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "A selected report field is unavailable to your role."
+msgstr "حقل محدد في التقرير غير متاح لصلاحياتك."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Access"
+msgstr "الوصول"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Accounting records are read-only to this automation builder."
+msgstr "السجلات المحاسبية للقراءة فقط في منشئ الأتمتة هذا."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Add at least one custom field before publishing."
+msgstr "أضف حقلاً مخصصاً واحداً على الأقل قبل النشر."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Add controlled custom information to your contracting forms."
+msgstr "أضف معلومات مخصصة بضوابط واضحة إلى نماذج المقاولات."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Add fields"
+msgstr "إضافة حقول"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Add filter"
+msgstr "إضافة عامل تصفية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Add section"
+msgstr "إضافة قسم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Add tab"
+msgstr "إضافة علامة تبويب"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Additional details"
+msgstr "تفاصيل إضافية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "All filters must match."
+msgstr "يجب استيفاء جميع عوامل التصفية."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "An automation cannot update its watched field."
+msgstr "لا يمكن للأتمتة تعديل الحقل الذي تراقبه."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Another administrator changed this design. Reload before saving."
+msgstr "عدّل مسؤول آخر هذا التصميم. أعد التحميل قبل الحفظ."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "At least"
+msgstr "على الأقل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "At most"
+msgstr "على الأكثر"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: model:ir.actions.client,name:jakh_designer.action_automation_builder
+#: model:ir.ui.menu,name:jakh_designer.menu_automation_builder
+msgid "Automation Builder"
+msgstr "منشئ الأتمتة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Automation history is controlled."
+msgstr "تُدار محفوظات الأتمتة من خلال إجراءاتها المعتمدة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Automation history is immutable."
+msgstr "لا يمكن تعديل محفوظات الأتمتة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Automation rules and history cannot be deleted here."
+msgstr "لا يمكن حذف قواعد الأتمتة ومحفوظاتها هنا."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Available columns"
+msgstr "الأعمدة المتاحة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Checkbox"
+msgstr "مربع اختيار"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose a date or date-time field."
+msgstr "اختر حقل تاريخ أو حقل تاريخ ووقت."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Choose a field"
+msgstr "اختر حقلاً"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Choose a published custom field"
+msgstr "اختر حقلاً مخصصاً منشوراً"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Choose a published revision of this form."
+msgstr "اختر نسخة منشورة من هذا النموذج."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Choose a report"
+msgstr "اختر تقريراً"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose a rule you own in a selected company."
+msgstr "اختر قاعدة تملكها ضمن إحدى الشركات المحددة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Choose a supported grouping column."
+msgstr "اختر عمود تجميع مدعوماً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid ""
+"Choose columns and filters, review live permitted records, then export or "
+"print."
+msgstr ""
+"اختر الأعمدة وعوامل التصفية، وراجع السجلات الفعلية المسموح بها، ثم صدّر "
+"التقرير أو اطبعه."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Choose one of your selected companies."
+msgstr "اختر إحدى الشركات المحددة لديك."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Company unavailable"
+msgstr "الشركة غير متاحة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Confirm that publishing changes forms across this customer database."
+msgstr "أكّد أن النشر يغيّر النماذج في قاعدة بيانات هذا العميل بكاملها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Confirm the customer database scope before reverting."
+msgstr "أكّد نطاق قاعدة بيانات العميل قبل الاستعادة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Contains applies only to text columns."
+msgstr "يمكن استخدام «يحتوي على» مع الأعمدة النصية فقط."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Contains text"
+msgstr "يحتوي على نص"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Currency"
+msgstr "العملة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Currency unavailable"
+msgstr "العملة غير متاحة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Custom field"
+msgstr "حقل مخصص"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Custom field access groups changed outside Form Designer."
+msgstr "تم تغيير مجموعات الوصول للحقل المخصص خارج مصمم النماذج."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Custom form tabs"
+msgstr "علامات تبويب النموذج المخصصة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Custom information"
+msgstr "معلومات مخصصة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Date and time"
+msgstr "التاريخ والوقت"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Decimal number"
+msgstr "عدد عشري"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Design history and custom field data cannot be deleted here."
+msgstr "لا يمكن حذف محفوظات التصميم وبيانات الحقول المخصصة هنا."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Disable"
+msgstr "تعطيل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Disabled"
+msgstr "معطل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Does not equal"
+msgstr "لا يساوي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Draft saved"
+msgstr "تم حفظ المسودة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Draft saved. Live forms have not changed."
+msgstr "تم حفظ المسودة. لم تتغير النماذج الفعلية."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Drag into a section or select a field type."
+msgstr "اسحب إلى قسم أو اختر نوع الحقل."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Drawings and specifications"
+msgstr "الرسومات والمواصفات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid ""
+"Drop a field here. Keyboard users can select a field type, then use its "
+"section selector."
+msgstr ""
+"أفلت حقلاً هنا. يمكن لمستخدمي لوحة المفاتيح اختيار نوع الحقل ثم تحديد قسمه."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid ""
+"Each report uses one selected company and your current record and field "
+"permissions. Preview shows up to 200 records; CSV and print show up to "
+"1,000. This builder does not aggregate financial statements or approve "
+"transactions."
+msgstr ""
+"يستخدم كل تقرير شركة محددة واحدة وصلاحياتك الحالية للسجلات والحقول. تعرض "
+"المعاينة ما يصل إلى 200 سجل، ويعرض التصدير والطباعة ما يصل إلى 1,000 سجل. لا"
+" يجمع هذا المنشئ القوائم المالية ولا يعتمد المعاملات."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Edit layout"
+msgstr "تعديل التخطيط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Empty value"
+msgstr "قيمة فارغة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Enable this rule"
+msgstr "تفعيل هذه القاعدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Enabled"
+msgstr "مفعل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid ""
+"Enabling a rule authorizes its specified actions. Disabling stops future "
+"runs and retains its history."
+msgstr ""
+"يُجيز تفعيل القاعدة تنفيذ إجراءاتها المحددة. يوقف التعطيل التشغيل اللاحق "
+"ويحتفظ بالمحفوظات."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Enter a report name of 1 to 100 characters."
+msgstr "أدخل اسماً للتقرير من حرف واحد إلى 100 حرف."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter an activity summary of 1 to 100 characters."
+msgstr "أدخل ملخصاً للنشاط من حرف واحد إلى 100 حرف."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter an automation name of 1 to 100 characters."
+msgstr "أدخل اسماً للأتمتة من حرف واحد إلى 100 حرف."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Enter true or false for a checkbox field."
+msgstr "أدخل true أو false لحقل الاختيار."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Equals"
+msgstr "يساوي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Export CSV"
+msgstr "تصدير CSV"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Export PDF"
+msgstr "تصدير PDF"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Export XML"
+msgstr "تصدير XML"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid ""
+"Export includes the first 1,000 records. Narrow the filters for a complete "
+"export."
+msgstr "يتضمن التصدير أول 1,000 سجل. ضيّق عوامل التصفية لتصدير النتيجة كاملة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Field label"
+msgstr "تسمية الحقل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Filter field"
+msgstr "حقل التصفية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Filter operator"
+msgstr "معامل التصفية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Filter value"
+msgstr "قيمة التصفية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Filters"
+msgstr "عوامل التصفية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Financial data role only"
+msgstr "صلاحية البيانات المالية فقط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "For checkboxes enter true or false. Dates use YYYY-MM-DD."
+msgstr "لحقول الاختيار أدخل true أو false. استخدم الصيغة YYYY-MM-DD للتواريخ."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Form"
+msgstr "النموذج"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+#: model:ir.actions.client,name:jakh_designer.action_designer
+#: model:ir.ui.menu,name:jakh_designer.menu_designer
+msgid "Form Designer"
+msgstr "مصمم النماذج"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Form layout reverted. Stored custom field values were retained."
+msgstr "تمت استعادة تخطيط النموذج مع الاحتفاظ بقيم الحقول المخصصة المخزنة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Greater than"
+msgstr "أكبر من"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Group by a selected text, status, number or date column."
+msgstr "جمّع حسب عمود محدد للنص أو الحالة أو العدد أو التاريخ."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Group rows by"
+msgstr "تجميع الصفوف حسب"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "I understand that this changes forms across this customer database."
+msgstr "أفهم أن هذا يغيّر النماذج في قاعدة بيانات هذا العميل بكاملها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Invalid automation rule."
+msgstr "قاعدة الأتمتة غير صالحة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Invalid design."
+msgstr "التصميم غير صالح."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Invalid report definition."
+msgstr "تعريف التقرير غير صالح."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Invalid revision."
+msgstr "النسخة غير صالحة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Invalid rule state."
+msgstr "حالة القاعدة غير صالحة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Invoices and journal entries"
+msgstr "الفواتير والقيود اليومية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "JAKH · Administration"
+msgstr "JAKH · الإدارة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Last checked:"
+msgstr "آخر فحص:"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid ""
+"Layout preview uses blank inputs. It does not load or modify business "
+"records. Published fields use native form widgets."
+msgstr ""
+"تستخدم معاينة التخطيط حقولاً فارغة. لا تُحمّل سجلات الأعمال ولا تعدّلها. "
+"تستخدم الحقول المنشورة عناصر النموذج الأصلية."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid ""
+"Layouts apply across this customer database, including all its companies. "
+"Record permissions, company rules, required fields, approvals and accounting"
+" controls stay in force. This designer adds tabs; it does not replace the "
+"original form."
+msgstr ""
+"تنطبق التخطيطات على قاعدة بيانات العميل بكاملها، بما فيها جميع شركاته. تظل "
+"صلاحيات السجلات وقواعد الشركات والحقول المطلوبة والاعتمادات والضوابط "
+"المحاسبية سارية. يضيف هذا المصمم علامات تبويب ويحافظ على النموذج الأصلي."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Less than"
+msgstr "أقل من"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Long text"
+msgstr "نص طويل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Move column earlier"
+msgstr "نقل العمود إلى موضع سابق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Move column later"
+msgstr "نقل العمود إلى موضع لاحق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move field earlier"
+msgstr "نقل الحقل إلى موضع سابق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move field later"
+msgstr "نقل الحقل إلى موضع لاحق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move section earlier"
+msgstr "نقل القسم إلى موضع سابق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move section later"
+msgstr "نقل القسم إلى موضع لاحق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move tab earlier"
+msgstr "نقل علامة التبويب إلى موضع سابق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move tab later"
+msgstr "نقل علامة التبويب إلى موضع لاحق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Move to section"
+msgstr "نقل إلى قسم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "New field"
+msgstr "حقل جديد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "New report"
+msgstr "تقرير جديد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "New rule"
+msgstr "قاعدة جديدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "New section"
+msgstr "قسم جديد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "New tab"
+msgstr "علامة تبويب جديدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "New value"
+msgstr "القيمة الجديدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Newest creation date first"
+msgstr "الأحدث حسب تاريخ الإنشاء أولاً"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Newest records first"
+msgstr "أحدث السجلات أولاً"
+
+#. module: jakh_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "No"
+msgstr "لا"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "No grouping"
+msgstr "دون تجميع"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "No publication yet."
+msgstr "لم يُنشر أي إصدار بعد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Oldest creation date first"
+msgstr "الأقدم حسب تاريخ الإنشاء أولاً"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Oldest records first"
+msgstr "أقدم السجلات أولاً"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Only Settings administrators can use Form Designer."
+msgstr "يمكن لمسؤولي الإعدادات فقط استخدام مصمم النماذج."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Only accessible, designer-created fields can be updated."
+msgstr "يمكن تعديل الحقول المتاحة التي أنشأها المصمم فقط."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid ""
+"Only optional fields are created. Published field types and access groups "
+"cannot be changed. Removing a field from a layout retains its stored values."
+msgstr ""
+"تُنشأ الحقول الاختيارية فقط. لا يمكن تغيير أنواع الحقول المنشورة ومجموعات "
+"الوصول إليها. تُحفظ القيم المخزنة عند إزالة حقل من التخطيط."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Open design"
+msgstr "فتح التصميم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Open records"
+msgstr "فتح السجلات"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Opportunities"
+msgstr "الفرص"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Order"
+msgstr "الترتيب"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Original fields, buttons and workflow remain above this area."
+msgstr "تظل الحقول والأزرار ومسارات العمل الأصلية أعلى هذه المنطقة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Outcome"
+msgstr "النتيجة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Owner certificates"
+msgstr "مستخلصات المالك"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid ""
+"PDF export requires acceptance of this runtime. HTML print and CSV are "
+"available."
+msgstr "يتطلب تصدير PDF اعتماد بيئة التشغيل هذه. تتوفر طباعة HTML وتصدير CSV."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Preview layout"
+msgstr "معاينة التخطيط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Preview live records"
+msgstr "معاينة السجلات الفعلية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Print HTML"
+msgstr "طباعة HTML"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Print one report at a time."
+msgstr "اطبع تقريراً واحداً في كل مرة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Project contracts"
+msgstr "عقود المشاريع"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Publication history"
+msgstr "محفوظات النشر"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Publication history is immutable."
+msgstr "لا يمكن تعديل محفوظات النشر."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Publication history is managed by Form Designer."
+msgstr "يتولى مصمم النماذج إدارة محفوظات النشر."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Publish a design before exporting it."
+msgstr "انشر التصميم قبل تصديره."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Publish or revert"
+msgstr "النشر أو الاستعادة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Publish saved draft"
+msgstr "نشر المسودة المحفوظة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid ""
+"Published field types and access groups are immutable. Add a new field "
+"instead."
+msgstr ""
+"لا يمكن تغيير أنواع الحقول المنشورة ومجموعات الوصول إليها. أضف حقلاً جديداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Published. Reopen the target form to load its additional tabs."
+msgstr "تم النشر. أعد فتح النموذج المعني لتحميل علامات تبويبه الإضافية."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Purchase orders"
+msgstr "أوامر الشراء"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Purchase requests"
+msgstr "طلبات الشراء"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Quality and HSE"
+msgstr "الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Record ID"
+msgstr "معرّف السجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Record created after enabling"
+msgstr "إنشاء سجل بعد التفعيل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Remove"
+msgstr "إزالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Remove section"
+msgstr "إزالة القسم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Remove tab"
+msgstr "إزالة علامة التبويب"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: model:ir.actions.client,name:jakh_designer.action_report_builder
+#: model:ir.ui.menu,name:jakh_designer.menu_report_builder
+msgid "Report Builder"
+msgstr "منشئ التقارير"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Report definition saved."
+msgstr "تم حفظ تعريف التقرير."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Report definitions cannot be deleted here."
+msgstr "لا يمكن حذف تعريفات التقارير هنا."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Report name"
+msgstr "اسم التقرير"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Report previews allow up to 1,000 records."
+msgstr "تسمح معاينة التقرير بعرض ما يصل إلى 1,000 سجل."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Restore original form"
+msgstr "استعادة النموذج الأصلي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Restore this version"
+msgstr "استعادة هذا الإصدار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Rule checked. Open history to review deliveries."
+msgstr "تم فحص القاعدة. افتح المحفوظات لمراجعة التنفيذ."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Rule name"
+msgstr "اسم القاعدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Rule saved disabled. Review it, then enable it explicitly."
+msgstr "تم حفظ القاعدة معطلة. راجعها ثم فعّلها صراحة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid ""
+"Rules run as their owner in one company, approximately every five minutes. "
+"New rules start disabled. Changed-field rules establish a baseline when "
+"enabled. Date rules can process existing due records. Limits: 25 enabled "
+"rules per administrator and 1,000 accessible records per model and company. "
+"Financial posting, approval, payments, security changes and email actions "
+"are outside this builder."
+msgstr ""
+"تعمل القواعد بصلاحيات مالكها في شركة واحدة، كل خمس دقائق تقريباً. تبدأ "
+"القواعد الجديدة معطلة. تثبّت قواعد تغيّر الحقول القيم المرجعية عند التفعيل. "
+"يمكن لقواعد التاريخ معالجة السجلات المستحقة الموجودة. الحدود: 25 قاعدة مفعلة"
+" لكل مسؤول و1,000 سجل متاح لكل نموذج وشركة. لا يشمل هذا المنشئ الترحيل "
+"المالي أو الاعتماد أو المدفوعات أو تغييرات الأمان أو إجراءات البريد "
+"الإلكتروني."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Run now"
+msgstr "تشغيل الآن"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Sales orders"
+msgstr "أوامر البيع"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Save definition"
+msgstr "حفظ التعريف"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Save disabled rule"
+msgstr "حفظ القاعدة معطلة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Save draft"
+msgstr "حفظ المسودة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Save the draft before publishing."
+msgstr "احفظ المسودة قبل النشر."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Saved report"
+msgstr "تقرير محفوظ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Schedule a to-do for me"
+msgstr "جدولة مهمة لي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid ""
+"Schedule your own activities or update optional custom information through "
+"native controls."
+msgstr ""
+"جدول أنشطتك أو عدّل المعلومات المخصصة الاختيارية من خلال الضوابط الأصلية."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Section label"
+msgstr "تسمية القسم"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Select between 1 and 12 distinct columns."
+msgstr "اختر ما بين عمود واحد و12 عموداً مختلفاً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Select up to 12 columns. Use the arrows to set their order."
+msgstr "اختر ما يصل إلى 12 عموداً. استخدم الأسهم لتحديد ترتيبها."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Selected columns"
+msgstr "الأعمدة المحددة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Selected date is due"
+msgstr "حلول التاريخ المحدد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Selected field changes"
+msgstr "تغيّر الحقل المحدد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Settings administrators"
+msgstr "مسؤولو الإعدادات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Source"
+msgstr "المصدر"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Tab label"
+msgstr "تسمية علامة التبويب"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Tender studies"
+msgstr "دراسات المناقصات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Text"
+msgstr "نص"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "The custom field update has an invalid value."
+msgstr "تحتوي عملية تعديل الحقل المخصص على قيمة غير صالحة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "The form design no longer exists."
+msgstr "لم يعد تصميم النموذج موجوداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "The operation could not be completed."
+msgstr "تعذّر إكمال العملية."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "The report is outside your selected companies."
+msgstr "يقع التقرير خارج نطاق الشركات المحددة لديك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "The report was changed. Reload before saving."
+msgstr "تم تغيير التقرير. أعد التحميل قبل الحفظ."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "The supported base form is not available."
+msgstr "النموذج الأساسي المدعوم غير متاح."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "The supported form needs a sheet."
+msgstr "يحتاج النموذج المدعوم إلى منطقة بيانات أساسية."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "The watched field is unavailable to your role."
+msgstr "الحقل المراقب غير متاح لصلاحياتك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid ""
+"This initial automation version supports up to 1,000 accessible records per "
+"model and company."
+msgstr ""
+"يدعم إصدار الأتمتة الأولي هذا ما يصل إلى 1,000 سجل متاح لكل نموذج وشركة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "This initial version supports 25 enabled rules per administrator."
+msgstr "يدعم هذا الإصدار الأولي 25 قاعدة مفعلة لكل مسؤول."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "This model does not support native activities."
+msgstr "لا يدعم هذا النموذج الأنشطة الأصلية."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "This model is outside the supported designer scope."
+msgstr "يقع هذا النموذج خارج نطاق المصمم المدعوم."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Time UTC"
+msgstr "الوقت بالتوقيت العالمي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "To-do summary"
+msgstr "ملخص المهمة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Trigger"
+msgstr "المحفز"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "UTC"
+msgstr "UTC"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Unsaved changes"
+msgstr "تغييرات غير محفوظة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Unsupported automation definition."
+msgstr "تعريف الأتمتة غير مدعوم."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Unsupported report definition."
+msgstr "تعريف التقرير غير مدعوم."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Unsupported report filter."
+msgstr "عامل تصفية التقرير غير مدعوم."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Unsupported report ordering."
+msgstr "ترتيب التقرير غير مدعوم."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Unsupported trigger or action."
+msgstr "المحفز أو الإجراء غير مدعوم."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Update a custom field"
+msgstr "تعديل حقل مخصص"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Use at most eight AND filters."
+msgstr "استخدم ثمانية عوامل تصفية مترابطة بحد أقصى."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Use the automation builder."
+msgstr "استخدم منشئ الأتمتة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Use the controlled Form Designer actions."
+msgstr "استخدم إجراءات مصمم النماذج المعتمدة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Use the report builder to save a definition."
+msgstr "استخدم منشئ التقارير لحفظ التعريف."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Users who can access the record"
+msgstr "المستخدمون المسموح لهم بالوصول إلى السجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Version"
+msgstr "الإصدار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "View delivery history"
+msgstr "عرض محفوظات التنفيذ"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "WBS and budgets"
+msgstr "هيكل العمل والموازنات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Watch field"
+msgstr "الحقل المراقب"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Whole number"
+msgstr "عدد صحيح"
+
+#. module: jakh_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Your rules"
+msgstr "قواعدك"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "of"
+msgstr "من"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "permitted records ·"
+msgstr "سجلات مسموح بها ·"

@@ -69,7 +69,9 @@ class Environment:
         self.user = SimpleNamespace(has_group=lambda group: group in self.groups,
                                     company_ids=SimpleNamespace(ids=membership or [7]))
         self.companies = SimpleNamespace(ids=companies or [7])
-        self.company = SimpleNamespace(name='JAKH SYNTHETIC Customer A — SA')
+        self.company = SimpleNamespace(id=7, name='JAKH SYNTHETIC Customer A — SA',
+                                       currency_id=SimpleNamespace(name='SAR'))
+        self.connected = None
         self.context = {'lang': 'en_US'}
         self.cr = SimpleNamespace(dbname='synthetic_demo')
         self.records = {('project.project', 11): Record(), ('account.move', 22): Record()}
@@ -90,12 +92,19 @@ class Environment:
         if model == 'ir.config_parameter':
             return SimpleNamespace(sudo=lambda: SimpleNamespace(
                 get_bool=lambda key, default: self.enabled,
-                get_str=lambda key, default: json.dumps(self.manifest) if not isinstance(self.manifest, str) else self.manifest))
+                get_str=lambda key, default: self.parameter(key, default)))
         return SimpleNamespace(browse=lambda record_id: self.browse(model, record_id),
                                has_access=lambda operation: self.native_access.get(model, {}).get(operation, False))
 
     def ref(self, xmlid, raise_if_not_found=False):
         return self.native_actions.get(xmlid)
+
+    def parameter(self, key, default):
+        if key.startswith('jakh.connected_demo.'):
+            value = self.connected if key == 'jakh.connected_demo.7.jd2.manifest' else None
+        else:
+            value = self.manifest
+        return default if value is None else value if isinstance(value, str) else json.dumps(value)
 
     def browse(self, model, record_id):
         self.lookups.append((model, record_id))
@@ -115,6 +124,58 @@ def valid_manifest():
 
 
 class DemoScopeTests(unittest.TestCase):
+    def connected_environment(self):
+        env = Environment(enabled=False)
+        env.company.name = 'My Company'
+        env.company.currency_id.name = 'USD'
+        env.connected = {
+            'schema': 2, 'seed_version': DEMO.CONNECTED_VERSION,
+            'scenario': DEMO.CONNECTED_VERSION + '.c7.jd2', 'prefix': 'JD2',
+            'synthetic': True, 'status': 'complete',
+            'database': env.cr.dbname, 'company_id': 7, 'company_name': 'My Company', 'currency': 'USD',
+            'identity': {'database': env.cr.dbname, 'company_id': 7, 'company_name': 'My Company', 'currency': 'USD'},
+            'records': valid_manifest()['records'],
+        }
+        return env
+
+    def test_explicit_v2_enrollment_works_without_v1_global_enable(self):
+        env = self.connected_environment()
+        self.assertIsNotNone(DEMO.demo_context(env, '7'))
+        self.assertEqual(env.selected_context['allowed_company_ids'], [7])
+        self.assertFalse(env.enabled)
+        self.assertNotIn('PRIVATE', json.dumps(DEMO.demo_context(env)))
+
+    def test_v2_exact_identity_and_fixed_release_are_required(self):
+        for field, value in [('schema', True), ('schema', 1), ('seed_version', 'other'),
+                             ('scenario', 'other'), ('prefix', 'OTHER'), ('synthetic', False),
+                             ('status', 'preparing'), ('database', 'other'), ('company_id', 8),
+                             ('company_name', 'Other company'), ('currency', 'SAR'),
+                             ('records', []), ('identity', {})]:
+            with self.subTest(field=field):
+                env = self.connected_environment()
+                env.connected[field] = value
+                self.assertIsNone(DEMO.demo_context(env, '7'))
+        for field in ['database', 'company_id', 'company_name', 'currency']:
+            env = self.connected_environment()
+            env.connected['identity'][field] = 'wrong'
+            self.assertIsNone(DEMO.demo_context(env))
+        env = self.connected_environment()
+        env.company.name = 'Renamed company'
+        self.assertIsNone(DEMO.demo_context(env))
+
+    def test_v2_never_selects_another_company_or_grants_roles(self):
+        for cookie in ['8', '7-8', '7-invalid', '7--8']:
+            self.assertIsNone(DEMO.demo_context(self.connected_environment(), cookie))
+        env = self.connected_environment()
+        env.groups.clear()
+        self.assertIsNone(DEMO.demo_context(env))
+        env = self.connected_environment()
+        env.user.company_ids.ids = [8]
+        self.assertIsNone(DEMO.demo_context(env, '7'))
+        env = self.connected_environment()
+        env.records[('project.project', 11)].allowed = False
+        self.assertIsNone(DEMO._record_link(env, env.connected, 'project', 'Project'))
+
     def test_production_and_unprepared_tenants_have_no_guide(self):
         self.assertIsNone(DEMO.demo_context(Environment(enabled=False)))
         for field, value in [('synthetic', False), ('status', 'preparing'), ('database', 'other_db'),

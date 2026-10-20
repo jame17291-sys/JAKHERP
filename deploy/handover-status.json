@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "preparedOn": "2026-10-15",
+  "reconciledOn": "2026-10-18",
   "repository": "https://github.com/jame17291-sys/JAKHERP",
   "requestedVisibility": "private",
-  "sourceScope": "Standalone current ERP source: seven operational JAKH addons, required dependency profile, security/audit/migration helpers, tests, deployment definitions and bilingual demo guide.",
+  "sourceScope": "Standalone maintained ERP source: eight JAKH addons including Designer, required dependency profile, security/audit/migration helpers, tests, deployment definitions and bilingual demo guide. Local changes are not automatically committed, pushed or deployed.",
   "notPublished": ["Runtime databases", "Filestores and customer attachments", "Private configurations and passwords", "API keys, tokens and invitation links", "Local environments and compiled binaries", "Generated caches/node_modules", "Retired legacy applications", "Superseded unreferenced translation fragment"],
   "githubHistoryPolicy": "Preserve the existing initial README commit; append reviewed source without force-push or history deletion. Review the staged publication tree separately from history.",
   "dataTransferRequested": true,
+  "originalTransferScope": "The following original-laptop transfer flags describe complete private retained-state relocation, not the separately recorded existing-VM restored-data cutover. No full original-laptop state transfer is asserted.",
   "privateHostingDestinationConfirmed": false,
   "dataTransferCompleted": false,
   "destinationRestoreAccepted": false,
@@ -16,7 +18,20 @@
   "nativeEngineeringBaseline": "193 native tests per synthetic market: exact r5 Saudi runtime and maintained-source UAE fixture, with retained-demo recovery proof. Historical evidence paths are not included local files or new-host acceptance.",
   "handoverSourceChecks": {"structuralDeploymentLayoutAndSafety": 146, "passed": 146, "skipped": 0, "failed": 0, "actualNativeRtlCompilerUsed": true, "frontendAssertions": 97, "crmGuidance": "passed", "publicationSafety": "270 candidate source files; no errors, one preserved upstream README historical-path warning; no credential content printed", "existingHistoryReview": "One initial commit containing only the repository-title README; inspected before appending source"},
   "containerBuildAccepted": false,
+  "containerBuildScope": "Fresh container build/enrollment from the current checkout remains unaccepted. The exact separately built hosted child image and restored-data release below have recorded acceptance for their stated scope.",
+  "recordedHostedCheckpoint": {
+    "date": "2026-10-17",
+    "guide": "CURRENT-RELEASE.md",
+    "image": "sha256:882ecb27f5e32c79c6b4b3cefd2f92a40857c8f5d512035aeb865cb9fc0a273e",
+    "scope": "Existing VM dataset preserved through matched backup, independent restores, reviewed upgrade, fictional connected scenario and guarded working-pair promotion. Operator retains private receipts; this is not a new host observation.",
+    "connectedReferences": 132,
+    "postedMoves": 30,
+    "actualCostFacts": 8,
+    "recordedRecoveryAndHttpChecks": "Matched restore, native login/CSRF and authenticated same-gateway old-to-candidate-to-old rehearsal; original recovery data retained.",
+    "currentSourceFixesDeclaredDeployed": false,
+    "customerAcceptance": false
+  },
   "productionAccepted": false,
   "customerUatSigned": false,
-  "remainingGates": ["Select authorized encrypted hosting/storage and residency per customer", "Snapshot and transfer matched databases plus filestores through a private channel", "Build/run the exact container and validate restored-state enrollment without bypass", "Reconcile roles, attachments, posted balances and retained demo workflows", "Verify independent backup/recovery and owner access on the destination", "Approve production identity, TLS, localization, security and customer acceptance", "Authorize traffic cutover and only then decide original-machine retirement"]
+  "remainingGates": ["Agree hosting/storage/residency and operational commitments per customer", "Complete any required original-laptop/customer state transfer with reconciliation", "Accept a fresh install or each future image on its actual target; prior hosted receipts do not pre-accept them", "Reconcile customer roles, attachments, posted balances and migration results", "Demonstrate recurring backups, recovery objectives, monitoring and representative load", "Approve customer identity/MFA, localization, independent security and finance acceptance", "Authorize each customer cutover/recovery plan; retain original state until its scope is accepted"]
 }

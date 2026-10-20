@@ -311,6 +311,8 @@ msgstr "منصة JAKH للمقاولات ·"
 #: model_terms:ir.ui.view,arch_db:jakh_branding.offline_brand
 #: model_terms:ir.ui.view,arch_db:jakh_branding.portal_brand
 #: model_terms:ir.ui.view,arch_db:jakh_branding.settings_brand
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_setup_res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:jakh_branding.facturx_product_identity
 msgid "JAKH ERP"
 msgstr "JAKH ERP"
 
@@ -352,6 +354,7 @@ msgstr "خطأ في خادم نظام JAKH"
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/backend_branding.xml:0
+#: code:addons/jakh_branding/static/src/public_identity.js:0
 msgid "JAKH ERP Session Expired"
 msgstr "انتهت جلسة نظام JAKH"
 
@@ -611,6 +614,7 @@ msgstr "مرحباً بك في نظام JAKH"
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/backend_branding.xml:0
+#: code:addons/jakh_branding/static/src/public_identity.js:0
 msgid ""
 "Your JAKH ERP session expired. The current page is about to be refreshed."
 msgstr "انتهت جلستك في نظام JAKH. ستُحدّث الصفحة الحالية الآن."
@@ -656,6 +660,10 @@ msgstr "عميل محتمل"
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.crm_neutral_website_placeholder
+#: model_terms:ir.ui.view,arch_db:jakh_branding.company_website_example
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_view_company_form
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_view_partner_address_form
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_view_partner_form
 msgid "https://example.com"
 msgstr "https://example.com"
 
@@ -1425,3 +1433,1123 @@ msgstr "فيلا ٠١"
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
 msgid "What to click"
 msgstr "ما الذي تنقر عليه؟"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/controllers/demo.py:232
+msgid "Owner variations"
+msgstr "تغييرات المالك"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/controllers/demo.py:233
+msgid ""
+"Open the approved owner variation, then the client certificate. Review its "
+"priced scope and the variation measurement in the certificate lines."
+msgstr ""
+"افتح تغيير المالك المعتمد، ثم مستخلص العميل. راجع نطاقه المسعّر وقياس "
+"التغيير في بنود المستخلص."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/controllers/demo.py:234
+msgid ""
+"The approved change is measured separately from the frozen awarded "
+"quantities. The completed reference retains its own variation history."
+msgstr ""
+"يُقاس التغيير المعتمد بصورة منفصلة عن الكميات المُرسّاة المجمّدة. ويحتفظ "
+"المشروع المرجعي المكتمل بسجل تغييراته الخاص."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/controllers/demo.py:235
+msgid "Approved owner variation"
+msgstr "تغيير المالك المعتمد"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/controllers/demo.py:235
+msgid "Completed reference variation"
+msgstr "تغيير المشروع المرجعي المكتمل"
+
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid "Email integration"
+msgstr "تكامل البريد الإلكتروني"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid ""
+"Ask your platform administrator which email integrations are configured for "
+"this JAKH ERP installation."
+msgstr ""
+"اسأل مسؤول المنصة عن تكاملات البريد الإلكتروني المهيأة في هذا التثبيت من "
+"نظام JAKH."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid ""
+"Review access, supported workflows and data handling before connecting an "
+"email account."
+msgstr ""
+"راجع صلاحيات الوصول ومسارات العمل المدعومة وآلية التعامل مع البيانات قبل ربط"
+" حساب بريد إلكتروني."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid "Open JAKH Help"
+msgstr "فتح مساعدة JAKH"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid ""
+"Customer feedback received through a configured team email can create tasks "
+"automatically. Discuss the feedback on the task."
+msgstr ""
+"يمكن إنشاء مهام تلقائياً من ملاحظات العملاء الواردة عبر البريد الإلكتروني "
+"المهيأ للفريق. ناقش الملاحظات في المهمة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid "Managers can use the"
+msgstr "يمكن للمديرين استخدام الحالة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid ""
+"state for accepted feedback and move declined feedback to the appropriate "
+"stage."
+msgstr "للملاحظات المقبولة ونقل الملاحظات المرفوضة إلى المرحلة المناسبة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid "Use the"
+msgstr "استخدم الأيقونة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.xml:0
+msgid "icon to organize your daily activities."
+msgstr "لتنظيم أنشطتك اليومية."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/public_identity.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_form_res_users_key_description
+msgid "e.g. \"Project integration\""
+msgstr "مثال: \"تكامل المشروع\""
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.js:0
+msgid "JAKH ERP will not send notifications on this device."
+msgstr "لن يرسل نظام JAKH إشعارات على هذا الجهاز."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.js:0
+msgid "JAKH ERP will send notifications on this device."
+msgstr "سيرسل نظام JAKH إشعارات على هذا الجهاز."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.js:0
+msgid ""
+"Import a PDF containing an attached UBL Request for Quotation file. Review "
+"the customer details and order lines created from the document before "
+"confirming."
+msgstr ""
+"استورد ملف PDF يحتوي على ملف طلب عرض أسعار مرفق بصيغة UBL. راجع بيانات "
+"العميل وبنود الطلب المنشأة من المستند قبل التأكيد."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:crm.crm_case_form_view_salesteams_opportunity
+msgid "Create a new lead"
+msgstr "إنشاء عميل مهتم جديد"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:crm.crm_case_form_view_salesteams_opportunity
+msgid ""
+"JAKH ERP helps you keep track of your sales pipeline to follow\n"
+"                    up potential sales and better forecast your future revenues."
+msgstr ""
+"يساعدك نظام JAKH على مراقبة مخطط سير عملك لتتمكن من تتبع\n"
+"                    مبيعاتك المحتملة والتنبؤ بإيراداتك المستقبلية بدقة أكثر."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:crm.crm_case_form_view_salesteams_opportunity
+msgid ""
+"You will be able to plan meetings and phone calls from\n"
+"                    opportunities, convert them into quotations, attach related\n"
+"                    documents, track all discussions, and much more."
+msgstr ""
+"سوف تكون قادراً على التخطيط للاجتماعات والمكالمات الهاتفية من\n"
+"                الفرص، وتحويلها إلى عروض أسعار، وإرفاق المستندات\n"
+"                ذات الصلة، وتتبع كافة المناقشات، وأكثر من ذلك بكثير."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:stock.ir_module_module_action_delivery_provider_modules
+msgid "Ask your platform owner to review additional delivery connectors."
+msgstr "اطلب من مالك المنصة مراجعة موصلات التسليم الإضافية."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:stock.action_location_form
+msgid "Add a new location"
+msgstr "إضافة موقع جديد"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:stock.action_location_form
+msgid ""
+"Define your locations to reflect your warehouse structure and\n"
+"            organization. JAKH ERP is able to manage physical locations\n"
+"            (warehouses, shelves, bin, etc), partner locations (customers,\n"
+"            vendors) and virtual locations which are the counterpart of\n"
+"            the stock operations like the manufacturing orders\n"
+"            consumptions, inventories, etc."
+msgstr ""
+"قم بتحديد مواقعك لعكس هيكل وتنظيم \n"
+"            مستودعك. نظام JAKH قادر على إدارة المواقع الفعلية\n"
+"            (المستودعات، الأرفف، الصناديق، إلخ)، مواقع الشركاء (العملاء،\n"
+"            الموردين) والمواقع الافتراضية التي تعد نظيرة\n"
+"            لعمليات المخزون كاستهلاكات أوامر\n"
+"            التصنيع، المخزون، إلخ."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:stock.action_location_form
+msgid ""
+"Every stock operation in JAKH ERP moves the products from one\n"
+"            location to another one.  For instance, if you receive products\n"
+"            from a vendor, JAKH ERP will move products from the Vendor\n"
+"            location to the Stock location. Each report can be performed on\n"
+"            physical, partner or virtual locations."
+msgstr ""
+"كل عملية مخزون في نظام JAKH تنقل المنتجات من موقع\n"
+"            إلى آخر. فمثلاً: إذا تلقيت منتجات من مورّد،\n"
+"            سيقوم نظام JAKH بنقل المنتجات من موقع المورّد إلى موقع\n"
+"            المخزون. يمكن إجراء كل تقرير في موقع حقيقي أو افتراضي\n"
+"            أو موقع خاص بالشريك."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:stock.action_orderpoint
+msgid "No reordering rule found"
+msgstr "لم يتم العثور على قاعدة إعادة الطلب"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:stock.action_orderpoint
+msgid ""
+"Define a minimum stock rule so that JAKH ERP automatically creates requests "
+"for quotations or confirmed manufacturing orders to resupply your stock."
+msgstr ""
+"قم بتحديد قاعدة الحد الأدنى للمخزون حتى يقوم نظام JAKH بإنشاء طلبات عروض "
+"أسعار تلقائياً أو أوامر تصنيع مؤكدة لإعادة تزويد مخزونك."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
+#: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
+msgid "Register a bank statement"
+msgstr "تسجيل كشف حساب بنكي"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
+msgid ""
+"A bank statement is a summary of all financial transactions\n"
+"                occurring over a given period of time on a bank account. You\n"
+"                should receive this periodically from your bank."
+msgstr ""
+"المطابقة البنكية هي ملخص لكل المعاملات المالية التي تحدث خلال فترة زمنية "
+"محددة في حساب بنكي. يجب أن تحصل عليها من البنك بشكل دوري."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.action_bank_statement_tree
+#: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
+msgid ""
+"JAKH ERP allows you to reconcile a statement line directly with\n"
+"                the related sale or purchase invoices."
+msgstr ""
+"يتيح لك نظام JAKH تسوية بند كشف الحساب مباشرة مع فواتير\n"
+"البيع أو الشراء ذات الصلة."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.action_credit_statement_tree
+msgid ""
+"A credit statement is a summary of all financial transactions\n"
+"                occurring over a given period of time on a credit account. You\n"
+"                should receive this periodically from your bank."
+msgstr ""
+"الكشف الائتماني هو موجز لكافة المعاملات المالية\n"
+"                التي تحدث في الحساب الائتماني خلال فترة زمنية معينة. ينبغي أن\n"
+"                تحصل على الكشف الائتماني بشكل دوري من بنكك."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier_bills
+#: model_terms:ir.actions.act_window,help:purchase.act_res_partner_2_supplier_invoices
+msgid "Record a new vendor bill"
+msgstr "تسجيل فاتورة مورد جديدة"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier_bills
+msgid ""
+"Vendors bills can be pre-generated based on purchase\n"
+"                orders or receipts. This allows you to control bills\n"
+"                you receive from your vendor according to the draft\n"
+"                document in JAKH ERP."
+msgstr ""
+"يمكن إنشاء فواتير الموردين مسبقاً حسب أوامر\n"
+"                    الشراء أو الإيصالات. يتيح لك ذلك التحكم في الفواتير\n"
+"                    التي تتلقاها من موردك وفقاً للمستند المسودة\n"
+"                    في نظام JAKH."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
+#: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
+msgid "Create a new customer in your address book"
+msgstr "إنشاء عميل جديد في دفتر عناوينك"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.res_partner_action_customer
+#: model_terms:ir.actions.act_window,help:base.action_partner_customer_form
+msgid "JAKH ERP helps you easily track all activities related to a customer."
+msgstr "يساعدك نظام JAKH على تتبع كافة الأنشطة المتعلقة بعميل ما بكل سهولة."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
+msgid "Create a new supplier in your address book"
+msgstr "إنشاء مورّد جديد في دفتر عناوينك"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:account.res_partner_action_supplier
+msgid "JAKH ERP helps you easily track all activities related to a supplier."
+msgstr ""
+"يساعدك نظام JAKH على تتبع كافة الأنشطة المتعلقة بأحد الموردين بكل سهولة."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:purchase.act_res_partner_2_supplier_invoices
+msgid ""
+"Vendors bills can be pre-generated based on purchase\n"
+"                    orders or receipts. This allows you to control bills\n"
+"                    you receive from your vendor according to the draft\n"
+"                    document in JAKH ERP."
+msgstr ""
+"يمكن إنشاء فواتير الموردين مسبقاً حسب أوامر\n"
+"                    الشراء أو الإيصالات. يتيح لك ذلك التحكم في الفواتير\n"
+"                    التي تتلقاها من موردك وفقاً للمستند المسودة\n"
+"                    في نظام JAKH."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.printing_guidance
+msgid ""
+"JAKH ERP opens a PDF preview by default. Direct printing requires a "
+"separately configured and supported printer integration. Ask your platform "
+"owner to review the available options."
+msgstr ""
+"يفتح نظام JAKH معاينة PDF بشكل افتراضي. تتطلب الطباعة المباشرة تكاملاً "
+"مدعوماً مع الطابعة تتم تهيئته بشكل منفصل. اطلب من مالك المنصة مراجعة "
+"الخيارات المتاحة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.currency_activation_guidance_0
+msgid "In order to validate this bill, you must"
+msgstr "حتى تتمكن من تصديق فاتورة الشراء هذه، عليك"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.currency_activation_guidance_0
+msgid "activate the currency of the bill"
+msgstr "قم بتفعيل عملة الفاتورة"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.currency_activation_guidance_0
+#: model_terms:ir.ui.view,arch_db:jakh_branding.currency_activation_guidance_1
+msgid ""
+". The journal entries need to be computed by JAKH ERP before being posted in"
+" your company's currency."
+msgstr ""
+". يجب أن تُحسب قيود اليومية من قِبَل نظام JAKH قبل ترحيلها بعُملة شركتك."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.currency_activation_guidance_1
+msgid "In order to validate this invoice, you must"
+msgstr "حتى تتمكن من تصديق فاتورة البيع هذه، عليك"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.currency_activation_guidance_1
+msgid "activate the currency of the invoice"
+msgstr "قم بتفعيل عملة فاتورة العميل"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_res_company_form
+msgid "Create a new company"
+msgstr "إنشاء شركة جديدة"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_res_company_form
+msgid ""
+"Create and manage the companies that will be managed by JAKH ERP from here. "
+"Shops or subsidiaries can be created and maintained from here."
+msgstr ""
+"قم بإنشاء وإدارة الشركات التي ستتم إدارتها بواسطة نظام JAKH من هنا. يمكن "
+"إنشاء المتاجر أو الشركات التابعة والاعتناء بها من هنا."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_partner_form
+#: model_terms:ir.actions.act_window,help:contacts.action_contacts
+msgid "Create a Contact in your address book"
+msgstr "أنشئ جهة اتصال في دفتر عناوينك"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_partner_form
+#: model_terms:ir.actions.act_window,help:contacts.action_contacts
+msgid "JAKH ERP helps you track all activities related to your contacts."
+msgstr "يعينك نظام JAKH على تتبع كافة النشاطات المتعلقة بجهات اتصالك."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
+msgid "Create a new vendor in your address book"
+msgstr "إنشاء مورد جديد في دفتر عناوينك"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_partner_supplier_form
+msgid "JAKH ERP helps you easily track all activities related to a vendor."
+msgstr ""
+"يساعدك نظام JAKH على تتبع كافة الأنشطة المتعلقة بأحد المورّدين بكل سهولة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_setup_res_config_settings_view_form
+msgid ""
+"When populating your address book, JAKH ERP provides a list of matching "
+"companies. When selecting one item, the company data and logo are auto-"
+"filled."
+msgstr ""
+"عند ملء كتيب عنوانينك، يوفر لك نظام JAKH قائمة بالشركات المتطابقة. عند "
+"اختيار عنصر واحد، يتم ملء بيانات وشعار الشركة تلقائياً."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_setup_res_config_settings_view_form
+msgid ""
+"API Keys allow your users to access JAKH ERP with external tools when multi-"
+"factor authentication is enabled."
+msgstr ""
+"مفاتيح الواجهة البرمجية تتيح لمستخدميك الوصول إلى نظام JAKH باستخدام الأدوات"
+" الخارجية عندما تكون خاصية المصادقة متعددة العوامل مفعلة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.identity_base_setup_res_config_settings_view_form
+msgid ""
+"This name will be used for the application when JAKH ERP is installed "
+"through the browser."
+msgstr ""
+"سيتم استخدام هذا الاسم للتطبيق عندما يتم تثبيت نظام JAKH من خلال المتصفح."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/assistant_identity.py:0
+msgid ""
+"Use @username to mention someone and grab their attention.%(new_line)sTry "
+"mentioning me by typing %(command_start)s@JAKH Assistant%(command_end)s and "
+"selecting me."
+msgstr ""
+"استخدم @username للإشارة إلى شخص وجذب انتباهه.%(new_line)sجرّب الإشارة إليّ "
+"بكتابة %(command_start)s@JAKH Assistant%(command_end)s واختياري من القائمة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/assistant_identity.py:0
+msgid ""
+"To get my attention, mention me by typing %(command_start)s@JAKH "
+"Assistant%(command_end)s and selecting me."
+msgstr ""
+"لجذب انتباهي، أشر إليّ بكتابة %(command_start)s@JAKH "
+"Assistant%(command_end)s واختياري من القائمة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/assistant_identity.py:0
+msgid ""
+"That's the end of this overview. You can %(bold_start)sclose this "
+"conversation%(bold_end)s or type %(command_start)sstart the "
+"tour%(command_end)s to see it again. Enjoy exploring JAKH ERP!"
+msgstr ""
+"انتهت هذه الجولة التعريفية. يمكنك %(bold_start)sإغلاق هذه "
+"المحادثة%(bold_end)s أو كتابة %(command_start)sبدء الجولة%(command_end)s "
+"لمشاهدتها مجدداً. نتمنى لك تجربة مفيدة في نظام JAKH!"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/assistant_identity.py:0
+msgid ""
+"I can guide you through the basic messaging features.%(new_line)sOpen "
+"%(document_link_start)sJAKH Help%(document_link_end)s for platform guidance,"
+" or contact your platform owner for assistance."
+msgstr ""
+"يمكنني إرشادك إلى ميزات المراسلة الأساسية.%(new_line)sافتح "
+"%(document_link_start)sمساعدة JAKH%(document_link_end)s للاطلاع على إرشادات "
+"المنصة، أو تواصل مع مالك المنصة للحصول على المساعدة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.email_application_authorization_identity
+msgid "Allow"
+msgstr "السماح لـ"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.email_application_authorization_identity
+msgid "to access your JAKH ERP database?"
+msgstr "بالوصول إلى قاعدة بيانات نظام JAKH؟"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/spreadsheet_hooks.js:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/spreadsheet_hooks.js:0
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/spreadsheet_hooks.js:0
+msgid "No"
+msgstr "لا"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/spreadsheet_hooks.js:0
+msgid "JAKH ERP Spreadsheet"
+msgstr "جدول بيانات نظام JAKH"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/editor_identity.js:0
+msgid ""
+"This type of image is not supported for cropping.<br/>If you want to crop "
+"it, please first download it from the original source and upload it in JAKH "
+"ERP."
+msgstr ""
+"هذا النوع من الصور غير مدعوم للاقتصاص.<br/>لاقتصاصه، نزّله أولاً من المصدر "
+"الأصلي ثم ارفعه إلى نظام JAKH."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.js:0
+msgid "Allow camera access in your browser to scan barcodes."
+msgstr "اسمح بالوصول إلى الكاميرا في متصفحك لمسح الرموز الشريطية."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/ui_identity.js:0
+msgid ""
+"You have unsaved changes. Save the task to keep your changes, or discard "
+"them before leaving."
+msgstr ""
+"لديك تغييرات غير محفوظة. احفظ المهمة للاحتفاظ بتغييراتك، أو تجاهلها قبل "
+"المغادرة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.admin_view_editor_guidance
+msgid ""
+"Editing the architecture of a standard view is not advised because module "
+"updates can overwrite the changes."
+msgstr ""
+"لا يُنصح بتعديل بنية نافذة عرض قياسية لأن تحديثات الوحدات قد تستبدل تلك "
+"التغييرات."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.admin_view_editor_guidance
+msgid ""
+"Apply changes through inherited views in a maintained customization module."
+msgstr "طبّق التغييرات من خلال نوافذ عرض موروثة ضمن وحدة تخصيص تخضع للصيانة."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.action_ui_view
+msgid ""
+"Views let you customize JAKH ERP screens. Use inherited views in a "
+"maintained customization module to add, move or rename fields."
+msgstr ""
+"تتيح لك نوافذ العرض تخصيص شاشات JAKH ERP. استخدم نوافذ عرض موروثة ضمن وحدة "
+"تخصيص تخضع للصيانة لإضافة الحقول أو نقلها أو إعادة تسميتها."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.grant_menu_access
+msgid ""
+"Manage the items displayed in the JAKH ERP menu. Assign items to authorized "
+"groups and review the linked model's access rights before changing "
+"visibility."
+msgstr ""
+"أدِر العناصر المعروضة في قائمة JAKH ERP. عيّن العناصر للمجموعات المصرح لها "
+"وراجع صلاحيات الوصول إلى النموذج المرتبط قبل تغيير إمكانية الظهور."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:base.act_ir_actions_todo_form
+msgid ""
+"Configuration wizards help set up JAKH ERP when modules are installed. "
+"Authorized administrators can restart a wizard from this menu when "
+"configuration needs to be reviewed."
+msgstr ""
+"تساعد معالجات التهيئة في إعداد JAKH ERP عند تثبيت الوحدات. يمكن للمسؤولين "
+"المصرح لهم إعادة تشغيل المعالج من هذه القائمة عند الحاجة إلى مراجعة التهيئة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.facturx_product_identity
+msgid "Invoice generated by JAKH ERP"
+msgstr "فاتورة تم إنشاؤها بواسطة JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/admin_identity.js:0
+msgid ""
+"Use YYYY for the year, MM for the month and DD for the day. Include "
+"separators such as a dot, slash or dash. You can use a custom format or "
+"leave this empty so JAKH ERP detects the format."
+msgstr ""
+"استخدم YYYY للسنة وMM للشهر وDD لليوم. أضف فواصل مثل النقطة أو الشرطة "
+"المائلة أو الشرطة. يمكنك استخدام تنسيق مخصص أو ترك هذا الحقل فارغًا ليكتشف "
+"JAKH ERP التنسيق."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/admin_identity.js:0
+msgid ""
+"Use HH for hours in a 24-hour system, or II with 'p' for a 12-hour system. "
+"You can use a custom format or leave this empty so JAKH ERP detects the "
+"format."
+msgstr ""
+"استخدم HH للساعات بنظام 24 ساعة، أو II مع 'p' بنظام 12 ساعة. يمكنك استخدام "
+"تنسيق مخصص أو ترك هذا الحقل فارغًا ليكتشف JAKH ERP التنسيق."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/admin_editor_identity.xml:0
+msgid "e.g. https://example.com"
+msgstr "مثال: https://example.com"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/admin_identity.xml:0
+msgid "JAKH ERP Field"
+msgstr "حقل JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/admin_identity.xml:0
+msgid ""
+"If the file contains column names, JAKH ERP can try to detect the matching "
+"fields automatically. This makes imports easier when the file has many "
+"columns."
+msgstr ""
+"إذا كان الملف يحتوي على أسماء الأعمدة، يمكن لـ JAKH ERP محاولة اكتشاف الحقول"
+" المطابقة تلقائيًا. يسهّل ذلك الاستيراد عندما يحتوي الملف على أعمدة كثيرة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid ""
+"Invitation to activate two-factor authentication on your JAKH ERP account"
+msgstr "دعوة لتفعيل المصادقة الثنائية على حسابك في JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid "JAKH ERP meeting"
+msgstr "اجتماع JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid ""
+"JAKH ERP messaging helps employees collaborate efficiently. I'm here to help"
+" you explore its features."
+msgstr ""
+"تساعد مراسلات JAKH ERP الموظفين على التعاون بكفاءة. أنا هنا لمساعدتك في "
+"استكشاف مزاياها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+#, python-format
+msgid "%(invoice_name)s - Generated by JAKH ERP"
+msgstr "%(invoice_name)s - تم إنشاؤه بواسطة JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-python
+#: model:ir.model.fields,help:jakh_branding.field_ir_sequence__padding
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"JAKH ERP adds zeros to the left of the next number until it reaches the "
+"configured sequence size."
+msgstr ""
+"يضيف JAKH ERP أصفارًا إلى يسار الرقم التالي حتى يبلغ طول التسلسل المهيأ."
+
+#. module: jakh_branding
+#. odoo-python
+#: model:ir.model.fields,help:jakh_branding.field_ir_ui_menu__group_ids
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Menu visibility follows the selected groups. If no groups are selected, JAKH"
+" ERP uses read access to the linked model."
+msgstr ""
+"تتبع إمكانية ظهور القائمة المجموعات المحددة. إذا لم تُحدد مجموعات، يستخدم "
+"JAKH ERP صلاحية القراءة للنموذج المرتبط."
+
+#. module: jakh_branding
+#. odoo-python
+#: model:ir.model.fields,help:jakh_branding.field_ir_mail_server__from_filter
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Comma-separated list of addresses or domains for which this server can be "
+"used, for example notification@example.com or example.com."
+msgstr ""
+"قائمة عناوين أو نطاقات مفصولة بفواصل يمكن استخدام هذا الخادم لها، مثل "
+"notification@example.com أو example.com."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Manual: Pay or Get paid by any method outside of JAKH ERP.\n"
+"Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online.\n"
+"Check: Pay bills by check and print it from JAKH ERP.\n"
+"Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary.\n"
+"SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary.\n"
+"SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n"
+msgstr ""
+"يدوي: ادفع أو تقاضى المال بأي وسيلة دفع خارج JAKH ERP.\n"
+"مزودو الدفع: لكل مزود دفع طريقته الخاصة. تمكّن من طلب معاملة على/إلى بطاقة، بفضل رمز الدفع الذي يتم حفظه من قِبَل الشريك عند الشراء أو الاشتراك عبر الإنترنت.\n"
+"شيك: تمكن من دفع الفواتير عن طريق الشيكات وقم بطباعتها من JAKH ERP.\n"
+"إيداع مجمّع: قم بتحصيل شيكات متعددة للعملاء دفعة واحدة وقم بتسليم إيداع مجمّع إلى مصرفك. يُعد تطبيق account_batch_payment ضرورياً.\n"
+"تحويل الرصيد في SEPA: تمكن من الدفع في منطقة SEPA عن طريق تسليم ملف تحويل الرصيد في SEPA لمصرفك. يُعد تطبيق account_sepa ضرورياً.\n"
+"الخصم المباشر في SEPA: تقاضى المال في منطقة SEPA بفضل التوكيل الذي سوف يمنحك إياه شريكك. يُعد تطبيق account_sepa ضرورياً.\n"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Date from which the accounting is managed in JAKH ERP. It is the date of the"
+" opening entry."
+msgstr "تاريخ إدارة المحاسبة في JAKH ERP، وهو تاريخ القيد الافتتاحي."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"You can choose different models for each type of reference. The default is "
+"the full invoice reference."
+msgstr ""
+"يمكنك اختيار نماذج مختلفة لكل نوع من المراجع. المرجع الافتراضي هو المرجع "
+"الكامل للفاتورة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Manual: Get paid by any method outside of JAKH ERP.\n"
+"Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online.\n"
+"Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary.\n"
+"SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_sepa is necessary.\n"
+msgstr ""
+"يدوي: تقاضى المال بأي وسيلة دفع خارج JAKH ERP.\n"
+"مزودو الدفع: لكل مزوددفع طريقته الخاصة. تمكّن من طلب معاملة على/إلى بطاقة، بفضل رمز الدفع الذي يتم حفظه من قِبَل الشريك عند الشراء أو الاشتراك عبر الإنترنت. \n"
+"إيداع مجمّع: قم بتحصيل شيكات متعددة للعملاء دفعة واحدة وقم بتسليم إيداع مجمّع إلى مصرفك. يُعد تطبيق  account_batch_payment ضرورياً.\n"
+"الدفع المباشر في SEPA: تقاضى المال في منطقة SEPA بفضل التوكيل الذي سوف يمنحك إياه شريكك. يُعد تطبيق  account_sepa ضرورياً.\n"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Manual: Pay by any method outside of JAKH ERP.\n"
+"Check: Pay bills by check and print it from JAKH ERP.\n"
+"SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_sepa is necessary.\n"
+msgstr ""
+"يدوي: ادفع بأي وسيلة خارج JAKH ERP.\n"
+"شيك: ادفع الفواتير بشيك واطبعه من JAKH ERP.\n"
+"تحويل ائتماني عبر SEPA: ادفع ضمن منطقة SEPA بتقديم ملف تحويل ائتماني إلى مصرفك. يلزم تطبيق account_sepa.\n"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Send one separate email for each invoice.\n"
+"Any file extension will be accepted.\n"
+"Only PDF and XML files will be interpreted by JAKH ERP"
+msgstr ""
+"قم بإرسال بريد إلكتروني منفصل لكل فاتورة.\n"
+"سوف يتم قبول أي ملحق ملف.\n"
+"فقط الملفات بصيغة PDF وXML التي سيتم تفسيرها من قِبَل JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Manual: Pay or Get paid by any method outside of JAKH ERP.\n"
+"Payment Providers: Each payment provider has its own Payment Method. Request a transaction on/to a card thanks to a payment token saved by the partner when buying or subscribing online.\n"
+"Check: Pay bills by check and print it from JAKH ERP.\n"
+"Batch Deposit: Collect several customer checks at once generating and submitting a batch deposit to your bank. Module account_batch_payment is necessary.\n"
+"SEPA Credit Transfer: Pay in the SEPA zone by submitting a SEPA Credit Transfer file to your bank. Module account_iso20022 is necessary.\n"
+"SEPA Direct Debit: Get paid in the SEPA zone thanks to a mandate your partner will have granted to you. Module account_iso20022 is necessary.\n"
+"U.S. ISO20022: Pay in the US by submitting an ISO20022 file to your bank. Module account_iso20022 is necessary.\n"
+msgstr ""
+"يدوي: ادفع أو تقاضَ المال بأي وسيلة خارج JAKH ERP.\n"
+"مزودو الدفع: لكل مزود دفع طريقته الخاصة. اطلب معاملة على بطاقة أو إليها باستخدام رمز دفع حفظه الشريك عند الشراء أو الاشتراك عبر الإنترنت.\n"
+"شيك: ادفع الفواتير بشيك واطبعه من JAKH ERP.\n"
+"إيداع مجمّع: حصّل عدة شيكات للعملاء دفعة واحدة وأنشئ إيداعًا مجمّعًا وقدّمه إلى مصرفك. يلزم تطبيق account_batch_payment.\n"
+"تحويل ائتماني عبر SEPA: ادفع ضمن منطقة SEPA بتقديم ملف تحويل ائتماني إلى مصرفك. يلزم تطبيق account_iso20022.\n"
+"خصم مباشر عبر SEPA: تقاضَ المال ضمن منطقة SEPA بموجب تفويض من الشريك. يلزم تطبيق account_iso20022.\n"
+"ISO20022 في الولايات المتحدة: ادفع في الولايات المتحدة بتقديم ملف ISO20022 إلى مصرفك. يلزم تطبيق account_iso20022.\n"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"The GS1 content type defines how the rule interprets barcode data: Date "
+"converts the value to a date/time; Measure relates the value to a specific "
+"unit; Numeric Identifier uses a fixed-length encoding; Alpha-Numeric Name "
+"uses a variable-length value."
+msgstr ""
+"يحدد نوع محتوى GS1 كيفية تفسير القاعدة لبيانات الباركود: يحوّل التاريخ "
+"القيمة إلى تاريخ ووقت؛ ويربط القياس القيمة بوحدة محددة؛ ويستخدم المعرّف "
+"الرقمي ترميزًا ثابت الطول؛ ويستخدم الاسم الأبجدي الرقمي قيمة متغيرة الطول."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"This option permanently removes any track of email after it's been sent, "
+"including from the Technical menu in the Settings, in order to preserve "
+"storage space of your JAKH ERP database."
+msgstr ""
+"يزيل هذا الخيار نهائيًا كل أثر للبريد الإلكتروني بعد إرساله، بما في ذلك سجله"
+" في القائمة التقنية ضمن الإعدادات، لتوفير مساحة في قاعدة بيانات JAKH ERP."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"It's refer to browser keys used by the notification: \n"
+"- p256dh: It's the subscription public key generated by the browser. The browser will \n"
+"          keep the private key secret and use it for decrypting the payload\n"
+"- auth: The auth value should be treated as a secret and not shared outside of JAKH ERP"
+msgstr ""
+"يشير هذا الحقل إلى مفاتيح المتصفح المستخدمة للإشعارات:\n"
+"- p256dh: مفتاح الاشتراك العام الذي ينشئه المتصفح. يحتفظ المتصفح بالمفتاح الخاص سريًا ويستخدمه لفك تشفير المحتوى.\n"
+"- auth: يجب التعامل مع قيمة المصادقة كسِر وعدم مشاركتها خارج JAKH ERP."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"The name of the email alias, for example 'jobs' to receive emails sent to "
+"jobs@example.com."
+msgstr ""
+"اسم البريد المستعار، مثل 'jobs' لاستقبال الرسائل المرسلة إلى "
+"jobs@example.com."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"The document model linked to this alias. An incoming email that does not "
+"reply to an existing record creates a new record of this model, for example "
+"a project task."
+msgstr ""
+"نموذج المستند المرتبط بهذا الاسم المستعار. تُنشئ الرسالة الواردة التي لا ترد"
+" على سجل موجود سجلًا جديدًا من هذا النموذج، مثل مهمة مشروع."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If you have setup a catch-all email domain redirected to the JAKH ERP "
+"server, enter the domain name here."
+msgstr ""
+"إذا قمت بإعداد نطاق البريد الإلكتروني catch-all المعاد توجيهه إلى خادم JAKH "
+"ERP، فأدخل اسم النطاق هنا."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid "JAKH Assistant Status"
+msgstr "حالة مساعد JAKH"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Refund is a feature allowing to refund customers directly from the payment "
+"in JAKH ERP."
+msgstr ""
+"استرداد الأموال هي ميزة تتيح استرداد الأموال للعملاء مباشرةً من خلال الدفع "
+"في JAKH ERP."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"Capture the amount from JAKH ERP, when the delivery is completed. Use this "
+"if you want to charge your customers cards only when you are sure you can "
+"ship the goods to them."
+msgstr ""
+"حصّل المبلغ من JAKH ERP عند اكتمال التسليم. استخدم هذا الخيار إذا كنت تريد "
+"خصم المبلغ من بطاقات عملائك فقط عندما تتأكد من قدرتك على شحن البضائع إليهم."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically show the allocation "
+"report (if there are moves to allocate to) when validating."
+msgstr ""
+"عند تحديد هذا المربع، يعرض JAKH ERP تقرير التخصيص تلقائيًا عند الاعتماد إذا "
+"كانت هناك حركات قابلة للتخصيص."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the delivery "
+"slip of a picking when it is validated."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة إيصال التوصيل للشحنة"
+" عندما يتم تصديقها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the return "
+"slip of a picking when it is validated."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة إيصال الإرجاع للشحنة"
+" عندما يتم تصديقها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the product "
+"labels of a picking when it is validated."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة بطاقات عناوين منتجات"
+" الشحنة عندما يتم تصديقها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the lot/SN "
+"labels of a picking when it is validated."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة بطاقات عناوين رقم "
+"المجموعة/الرقم التسلسلي للشحنة عندما يتم تصديقها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the reception "
+"report of a picking when it is validated and has assigned moves."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة تقرير استلام الشحنة "
+"عندما يتم تصديقها ويكون بها حركات معينة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the reception "
+"report labels of a picking when it is validated."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة بطاقات عناوين تقرير "
+"استلام الشحنة عندما يتم تصديقها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the packages "
+"and their contents of a picking when it is validated."
+msgstr ""
+"إذا تم تحديد هذا المربع، سيقوم JAKH ERP تلقائياً بطباعة طرود الشحنة "
+"ومحتوياتها عندما يتم تصديقها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid ""
+"If this checkbox is ticked, JAKH ERP will automatically print the package "
+"label when \"Put in Pack\" button is used."
+msgstr ""
+"إذا تم تحديد هذا المربع، ستقوم JAKH ERP تلقائيًا بطباعة بطاقة عنوان الطرد "
+"عند استخدام زر \"وضع في الحزمة\"."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/metadata_identity.py:0
+msgid "JAKH ERP Domain"
+msgstr "نطاق JAKH ERP"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid ""
+"You cannot remove the admin user because it is used internally for resources"
+" created by JAKH ERP (updates, module installation, ...)."
+msgstr ""
+"لا يمكنك إزالة المستخدم المسؤول لأن JAKH ERP يستخدمه داخليًا للموارد التي "
+"ينشئها، مثل التحديثات وتثبيت الوحدات."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+#, python-format
+msgid ""
+"<p class=\"o_view_nocontent_smiling_face\">Add addresses to the Allowed "
+"List</p><p>To protect you from spam and reply loops, JAKH ERP automatically "
+"blocks emails past a threshold of <b>%(threshold)i</b> emails every "
+"<b>%(minutes)i</b> minutes. Add approved senders below if you need to "
+"receive more frequent updates from them.</p>"
+msgstr ""
+"<p class=\"o_view_nocontent_smiling_face\">أضف عناوين إلى قائمة "
+"السماح</p><p>لحمايتك من الرسائل المزعجة وحلقات الرد، يحظر JAKH ERP الرسائل "
+"تلقائيًا بعد تجاوز <b>%(threshold)i</b> رسالة كل <b>%(minutes)i</b> دقيقة. "
+"أضف المرسلين المعتمدين أدناه إذا كنت تحتاج إلى تلقي تحديثات منهم بوتيرة "
+"أعلى.</p>"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid "Your meeting recording is available in JAKH ERP."
+msgstr "تسجيل اجتماعك متاح في JAKH ERP."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+#, python-format
+msgid ""
+"Please enter a valid URL.\n"
+"Example: https://example.com\n"
+"\n"
+"Invalid URL: %(url)s"
+msgstr ""
+"يرجى إدخال رابط صالح.\n"
+"مثال: https://example.com\n"
+"\n"
+"الرابط غير الصالح: %(url)s"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid ""
+"You cannot archive the language in which JAKH ERP was set up because "
+"automated processes use it."
+msgstr ""
+"لا يمكنك أرشفة اللغة التي أُعد بها JAKH ERP لأن العمليات الآلية تستخدمها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+msgid "JAKH ERP is unable to merge the generated PDFs."
+msgstr "يتعذر على JAKH ERP دمج ملفات PDF التي تم إنشاؤها."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/server_identity.py:0
+#, python-format
+msgid ""
+"JAKH ERP is unable to merge the generated PDFs because of %(num_errors)s "
+"corrupted file(s)"
+msgstr ""
+"يتعذر على JAKH ERP دمج ملفات PDF التي تم إنشاؤها بسبب وجود %(num_errors)s من"
+" الملفات التالفة"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action
+msgid "No activity yet on this account"
+msgstr "لا يوجد نشاط على هذا الحساب بعد"
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid ""
+"In JAKH ERP, sales orders and projects are implemented using\n"
+"                analytic accounts. You can track costs and revenues to analyse\n"
+"                your margins easily."
+msgstr ""
+"في JAKH ERP، تُنفذ أوامر البيع والمشروعات باستخدام الحسابات التحليلية. يمكنك"
+" تتبع التكاليف والإيرادات لتحليل هوامش الربح بسهولة."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid ""
+"Costs will be created automatically when you register supplier\n"
+"                invoices, expenses or timesheets."
+msgstr ""
+"تُنشأ التكاليف تلقائيًا عند تسجيل فواتير الموردين أو المصروفات أو الجداول "
+"الزمنية."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid ""
+"Revenues will be created automatically when you create customer\n"
+"                invoices. Customer invoices can be created based on sales orders\n"
+"                (fixed price invoices), on timesheets (based on the work done) or\n"
+"                on expenses (e.g. reinvoicing of travel costs)."
+msgstr ""
+"تُنشأ الإيرادات تلقائيًا عند إنشاء فواتير العملاء. يمكن إنشاء فواتير العملاء"
+" بناءً على أوامر البيع بفواتير ثابتة السعر، أو الجداول الزمنية حسب العمل "
+"المنجز، أو المصروفات مثل إعادة فوترة تكاليف السفر."
+
+#. module: jakh_branding
+#: model_terms:ir.actions.act_window,help:analytic.account_analytic_line_action_entries
+msgid "No activity yet"
+msgstr "لا يوجد نشاط بعد"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "JAKH ERP platform overview"
+msgstr "نظرة عامة على منصة JAKH ERP"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "PROJECT COMMAND CENTRE"
+msgstr "مركز إدارة المشاريع"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "Build with<br/><span>greater</span> control."
+msgstr "نفّذ أعمالك<br/>بتحكّم <span>أكبر</span>."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "Plan, deliver and manage construction work with one connected platform for commercial, quality and site teams."
+msgstr "خطّط لأعمال الإنشاءات ونفّذها وأدرها عبر منصة موحّدة للفرق التجارية وفرق الجودة والموقع."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "<strong>Projects</strong><span>Plan and track progress</span>"
+msgstr "<strong>المشاريع</strong><span>التخطيط ومتابعة التقدم</span>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "<strong>Costs</strong><span>Control budgets and forecast</span>"
+msgstr "<strong>التكاليف</strong><span>ضبط الميزانيات والتكاليف المتوقعة</span>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "<strong>Quality &amp; HSE</strong><span>Deliver work with confidence</span>"
+msgstr "<strong>الجودة والصحة والسلامة والبيئة</strong><span>تنفيذ الأعمال بثقة</span>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "<span class=\"jakh-login-footer\">JAKH Contracting Platform</span>"
+msgstr "<span class=\"jakh-login-footer\">منصة JAKH للمقاولات</span>"

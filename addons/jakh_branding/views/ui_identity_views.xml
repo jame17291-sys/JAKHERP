@@ -1,0 +1,287 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+    <!-- Presentation only: explicit native help records and view prose. Business fields, actions and conditions retain their native values. -->
+    <record id="crm.crm_case_form_view_salesteams_opportunity" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                    Create a new lead
+                </p>
+            <p>
+                    JAKH ERP helps you keep track of your sales pipeline to follow
+                    up potential sales and better forecast your future revenues.
+                </p>
+            <p>
+                    You will be able to plan meetings and phone calls from
+                    opportunities, convert them into quotations, attach related
+                    documents, track all discussions, and much more.
+                </p>
+        </field>
+    </record>
+    <record id="stock.ir_module_module_action_delivery_provider_modules" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Ask your platform owner to review additional delivery connectors.</p>
+        </field>
+    </record>
+    <record id="stock.action_location_form" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            Add a new location
+          </p>
+            <p>
+            Define your locations to reflect your warehouse structure and
+            organization. JAKH ERP is able to manage physical locations
+            (warehouses, shelves, bin, etc), partner locations (customers,
+            vendors) and virtual locations which are the counterpart of
+            the stock operations like the manufacturing orders
+            consumptions, inventories, etc.
+          </p>
+            <p>
+            Every stock operation in JAKH ERP moves the products from one
+            location to another one.  For instance, if you receive products
+            from a vendor, JAKH ERP will move products from the Vendor
+            location to the Stock location. Each report can be performed on
+            physical, partner or virtual locations.
+          </p>
+        </field>
+    </record>
+    <record id="stock.action_orderpoint" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            No reordering rule found
+          </p>
+            <p>
+            Define a minimum stock rule so that JAKH ERP automatically creates requests for quotations or confirmed manufacturing orders to resupply your stock.
+          </p>
+        </field>
+    </record>
+    <record id="account.action_bank_statement_tree" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a bank statement
+              </p>
+            <p>
+                A bank statement is a summary of all financial transactions
+                occurring over a given period of time on a bank account. You
+                should receive this periodically from your bank.
+              </p>
+            <p>
+                JAKH ERP allows you to reconcile a statement line directly with
+                the related sale or purchase invoices.
+              </p>
+        </field>
+    </record>
+    <record id="account.action_credit_statement_tree" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Register a bank statement
+              </p>
+            <p>
+                A credit statement is a summary of all financial transactions
+                occurring over a given period of time on a credit account. You
+                should receive this periodically from your bank.
+              </p>
+            <p>
+                JAKH ERP allows you to reconcile a statement line directly with
+                the related sale or purchase invoices.
+              </p>
+        </field>
+    </record>
+    <record id="account.res_partner_action_supplier_bills" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                    Record a new vendor bill
+                </p>
+            <p>
+                Vendors bills can be pre-generated based on purchase
+                orders or receipts. This allows you to control bills
+                you receive from your vendor according to the draft
+                document in JAKH ERP.
+            </p>
+        </field>
+    </record>
+    <record id="account.res_partner_action_customer" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new customer in your address book
+              </p>
+            <p>
+                JAKH ERP helps you easily track all activities related to a customer.
+              </p>
+        </field>
+    </record>
+    <record id="account.res_partner_action_supplier" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new supplier in your address book
+              </p>
+            <p>
+                JAKH ERP helps you easily track all activities related to a supplier.
+              </p>
+        </field>
+    </record>
+    <record id="purchase.act_res_partner_2_supplier_invoices" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                    Record a new vendor bill
+                </p>
+            <p>
+                    Vendors bills can be pre-generated based on purchase
+                    orders or receipts. This allows you to control bills
+                    you receive from your vendor according to the draft
+                    document in JAKH ERP.
+                </p>
+        </field>
+    </record>
+    <record id="company_website_example" model="ir.ui.view">
+        <field name="name">JAKH company website example</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="account.res_company_form_view_onboarding"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="placeholder">https://example.com</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="printing_guidance" model="ir.ui.view">
+        <field name="name">JAKH printing guidance</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='hardware']//div[@role='alert']" position="replace">
+                <div colspan="2" class="alert alert-info" role="alert">JAKH ERP opens a PDF preview by default. Direct printing requires a separately configured and supported printer integration. Ask your platform owner to review the available options.</div>
+            </xpath>
+        </field>
+    </record>
+    <record id="currency_activation_guidance_0" model="ir.ui.view">
+        <field name="name">JAKH currency activation guidance 0</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@role='alert'][@invisible=&quot;not display_inactive_currency_warning or move_type not in ('in_invoice', 'in_refund', 'in_receipt')&quot;]" position="replace">
+                <div class="alert alert-warning" role="alert" invisible="not display_inactive_currency_warning or move_type not in ('in_invoice', 'in_refund', 'in_receipt')">
+                        In order to validate this bill, you must <button class="oe_link" type="object" name="action_activate_currency" style="padding: 0; vertical-align: baseline;">activate the currency of the bill</button>. The journal entries need to be computed by JAKH ERP before being posted in your company's currency.
+                    </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="currency_activation_guidance_1" model="ir.ui.view">
+        <field name="name">JAKH currency activation guidance 1</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@role='alert'][@invisible=&quot;not display_inactive_currency_warning or move_type not in ('out_invoice', 'out_refund', 'out_receipt')&quot;]" position="replace">
+                <div class="alert alert-warning" role="alert" invisible="not display_inactive_currency_warning or move_type not in ('out_invoice', 'out_refund', 'out_receipt')">
+                        In order to validate this invoice, you must <button class="oe_link" type="object" name="action_activate_currency" style="padding: 0; vertical-align: baseline;">activate the currency of the invoice</button>. The journal entries need to be computed by JAKH ERP before being posted in your company's currency.
+                    </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="base.action_res_company_form" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new company
+              </p>
+            <p>
+                Create and manage the companies that will be managed by JAKH ERP from here. Shops or subsidiaries can be created and maintained from here.
+              </p>
+        </field>
+    </record>
+    <record id="base.action_partner_form" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a Contact in your address book
+              </p>
+            <p>
+                JAKH ERP helps you track all activities related to your contacts.
+              </p>
+        </field>
+    </record>
+    <record id="base.action_partner_customer_form" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new customer in your address book
+              </p>
+            <p>
+                JAKH ERP helps you easily track all activities related to a customer.
+              </p>
+        </field>
+    </record>
+    <record id="base.action_partner_supplier_form" model="ir.actions.act_window">
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new vendor in your address book
+              </p>
+            <p>
+                JAKH ERP helps you easily track all activities related to a vendor.
+              </p>
+        </field>
+    </record>
+    <record id="identity_base_view_company_form" model="ir.ui.view">
+        <field name="name">JAKH identity view_company_form</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="placeholder">https://example.com</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="identity_base_view_partner_address_form" model="ir.ui.view">
+        <field name="name">JAKH identity view_partner_address_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_address_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="placeholder">https://example.com</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="identity_base_view_partner_form" model="ir.ui.view">
+        <field name="name">JAKH identity view_partner_form</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='website']" position="attributes">
+                <attribute name="placeholder">https://example.com</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="identity_base_form_res_users_key_description" model="ir.ui.view">
+        <field name="name">JAKH identity form_res_users_key_description</field>
+        <field name="model">res.users.apikeys.description</field>
+        <field name="inherit_id" ref="base.form_res_users_key_description"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="placeholder">e.g. "Project integration"</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="identity_base_setup_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">JAKH identity res_config_settings_view_form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='partner_autocomplete']" position="attributes">
+                <attribute name="title">When populating your address book, JAKH ERP provides a list of matching companies. When selecting one item, the company data and logo are auto-filled.</attribute>
+            </xpath>
+            <xpath expr="//block[@id='user_default_rights']/setting[button[@type='action']]" position="attributes">
+                <attribute name="help">API Keys allow your users to access JAKH ERP with external tools when multi-factor authentication is enabled.</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='web_app_name']]" position="attributes">
+                <attribute name="help">This name will be used for the application when JAKH ERP is installed through the browser.</attribute>
+            </xpath>
+            <xpath expr="//field[@name='web_app_name']" position="attributes">
+                <attribute name="placeholder">JAKH ERP</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

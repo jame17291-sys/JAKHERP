@@ -1,0 +1,22 @@
+.jakh-designer { padding: 24px clamp(16px, 3vw, 48px); overflow: auto; background: #f6f9f8; color: #243c38;
+ .jd-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; h1 {font-size:30px;} }
+ .jd-toolbar {display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin:16px 0; .form-select {width:auto; min-width:220px;} }
+ .jd-actions {padding:16px; background:white; border:1px solid #dae5e2; border-radius:8px;}
+ .jd-workspace {display:grid; grid-template-columns:210px minmax(0,1fr); gap:20px; align-items:start; &:has(> .jd-canvas:only-child) {grid-template-columns:minmax(0,1fr);} }
+ .jd-palette {background:white; border:1px solid #dae5e2; padding:18px; border-radius:8px; display:grid; gap:10px; h2 {font-size:19px;} p {font-size:13px;} button {text-align:start;} }
+ .jd-canvas {min-width:0; background:white; border:1px solid #d6e2df; border-radius:8px; padding:22px;}
+ .jd-original {padding:16px; background:#f0f6f4; color:#53736b; border-radius:6px; margin-bottom:18px;}
+ .jd-tabs {display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid #d6e2df; margin-bottom:20px;}
+ .jd-tab {display:flex; align-items:center; border:1px solid transparent; border-bottom:0; border-radius:6px 6px 0 0; button {background:none; border:0; padding:10px; color:inherit;} &.active {border-color:#c4d9d2; background:#eaf6f1; color:#126b56;} }
+ .jd-icon {border:1px solid #ceded8; background:white; min-width:30px; min-height:30px; border-radius:4px; color:#315f52; &:disabled {opacity:.35;} }
+ .jd-edit-label,.jd-section-heading,.jd-field-top {display:flex; align-items:center; flex-wrap:wrap; gap:10px; .form-control {flex:1; min-width:130px; width:auto;} }
+ .jd-edit-label {margin-bottom:20px;}
+ .jd-section {border:1px dashed #b8cec5; border-radius:7px; padding:18px; margin:16px 0; min-height:120px; h3 {font-size:19px;} }
+ .jd-section-heading {margin-bottom:16px;}
+ .jd-drop-hint {color:#70887e; padding:25px 0;}
+ .jd-field {padding:14px; margin:12px 0; background:#f8fbfa; border:1px solid #e0e9e5; border-radius:5px; label {font-weight:500;} }
+ .jd-field-options {display:flex; gap:18px; flex-wrap:wrap; margin-top:12px; label {flex:1; min-width:200px; font-size:12px;} }
+ .jd-publish {margin-top:24px; background:white; border:1px solid #d6e2df; border-radius:8px; padding:22px; h2 {font-size:21px;} h3 {font-size:17px;} input[type=checkbox] {margin-inline-end:8px;} }
+ .jd-history {display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #edf2ef; font-size:13px;}
+ @media(max-width:850px) {.jd-workspace {grid-template-columns:1fr;} .jd-palette {grid-template-columns:repeat(2,minmax(0,1fr)); h2,p,hr {grid-column:1/-1;}} .jd-canvas {padding:14px;}}
+}

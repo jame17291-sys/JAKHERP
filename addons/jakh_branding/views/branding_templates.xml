@@ -4,14 +4,36 @@
     <xpath expr="//link[@rel='shortcut icon']" position="attributes"><attribute name="t-att-href">'/jakh/brand/icon/32.png?v=2'</attribute></xpath>
   </template>
   <template id="login_brand" inherit_id="web.login_layout" name="JAKH sign-in identity">
+    <xpath expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' container ')]" position="attributes">
+      <attribute name="class">jakh-login-shell</attribute>
+    </xpath>
+    <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="before">
+      <aside class="jakh-login-visual" aria-label="JAKH ERP platform overview">
+        <div class="jakh-login-visual__scrim"/>
+        <div class="jakh-login-visual__content">
+          <p class="jakh-login-visual__eyebrow">PROJECT COMMAND CENTRE</p>
+          <h1>Build with<br/><span>greater</span> control.</h1>
+          <p class="jakh-login-visual__summary">Plan, deliver and manage construction work with one connected platform for commercial, quality and site teams.</p>
+          <div class="jakh-login-visual__pillars">
+            <div><strong>Projects</strong><span>Plan and track progress</span></div>
+            <div><strong>Costs</strong><span>Control budgets and forecast</span></div>
+            <div><strong>Quality &amp; HSE</strong><span>Deliver work with confidence</span></div>
+          </div>
+        </div>
+      </aside>
+    </xpath>
+    <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="attributes">
+      <attribute name="t-attf-class">jakh-login-card card border-0 bg-100 {{login_card_classes}} o_database_list</attribute>
+      <attribute name="style"/>
+    </xpath>
     <xpath expr="//div[@t-if='not res_company.uses_default_logo']" position="replace">
-      <div class="text-center pb-3 border-bottom mb-4">
+      <div class="jakh-login-brand">
         <img class="jakh-auth-brand" src="/jakh_branding/static/img/wordmark.svg" alt="JAKH ERP"/>
-        <div class="jakh-auth-caption">Construction · Quality · HSE</div>
-        <img t-if="not res_company.uses_default_logo" t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" t-att-alt="res_company.name" class="mt-3" style="max-height:64px;max-width:100%;width:auto"/>
+        <p>Construction · Quality · HSE</p>
+        <img t-if="not res_company.uses_default_logo" t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" t-att-alt="res_company.name" class="jakh-login-company-logo"/>
       </div>
     </xpath>
-    <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace"><span class="text-muted">JAKH Contracting Platform</span></xpath>
+    <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace"><span class="jakh-login-footer">JAKH Contracting Platform</span></xpath>
   </template>
   <template id="login_metadata" inherit_id="web.login" name="JAKH sign-in metadata">
     <xpath expr="//meta[@property='og:site_name']" position="attributes"><attribute name="content">JAKH ERP</attribute></xpath>

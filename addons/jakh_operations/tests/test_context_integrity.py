@@ -102,6 +102,31 @@ class TestConstructionContextIntegrity(TransactionCase):
             with self.subTest(field=name), self.assertRaises(AccessError), self.cr.savepoint():
                 self.env['account.move.line'].with_user(self.manager).with_context(**{'default_' + name: value}).create({})
 
+    def test_older_workflows_and_report_outputs_reject_context_defaults_including_false(self):
+        protected = {
+            'jakh.purchase.request': ('state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'),
+            'jakh.project.budget.revision': ('state', 'approved_by', 'approved_at', 'approved_delta'),
+            'jakh.project.forecast': ('state', 'approved_by', 'approved_at'),
+            'jakh.project.variation': ('state', 'approved_by', 'approved_at'),
+            'jakh.subcontract.service.reversal': ('state',),
+            'jakh.subcontract.amendment': ('state',),
+            'jakh.cashflow.policy': ('state', 'approved_by', 'approved_at'),
+            'jakh.project.control.report': ('line_ids', 'scope_note'),
+            'jakh.financial.report': ('line_ids', 'scope_note'),
+            'jakh.construction.report': ('cost_line_ids', 'xlsx_attachment_id'),
+            'purchase.order.line': ('jakh_requires_ses', 'jakh_amendment_id'),
+            'account.move': ('jakh_service_entry_id',),
+            'jakh.project.contract': ('jakh_estimate_id',),
+            'project.project': ('jakh_workflow_closed',),
+            'jakh.contract.boq.revision': ('state',),
+            'jakh.contract.boq.revision.line': ('variation_id',),
+            'jakh.contract.boq.report': ('original_value', 'line_ids'),
+        }
+        for model, names in protected.items():
+            for name in names:
+                with self.subTest(model=model, name=name), self.assertRaises(AccessError), self.cr.savepoint():
+                    self.env[model].with_user(self.manager).with_context(**{'default_' + name: False}).create({})
+
     def test_legitimate_draft_source_data_remains_usable_and_audited_acceptance_is_not_skipped(self):
         progress = self.env['jakh.project.schedule.progress'].with_user(self.pm).create(self._data('jakh.project.schedule.progress'))
         self.assertEqual(progress.state, 'draft')

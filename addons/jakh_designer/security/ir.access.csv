@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+designer_admin_read,Form Designer administrators,jakh.designer.design,base.group_system,r,
+designer_revision_admin_read,Form Designer publication history,jakh.designer.revision,base.group_system,r,
+designer_report_admin_read,Report builder administrators,jakh.designer.report,base.group_system,r,
+designer_automation_admin_read,Automation builder administrators,jakh.designer.automation,base.group_system,r,
+designer_automation_receipt_admin_read,Automation audit administrators,jakh.designer.automation.receipt,base.group_system,r,
+designer_report_company,Report company scope,jakh.designer.report,,r,"[('company_id', 'in', company_ids)]"
+designer_rule_company,Automation company scope,jakh.designer.automation,,r,"[('company_id', 'in', company_ids)]"
+designer_receipt_company,Automation audit company scope,jakh.designer.automation.receipt,,r,"[('company_id', 'in', company_ids)]"
+designer_report_owner,Report owner scope,jakh.designer.report,,r,"[('owner_id', '=', user.id)]"
+designer_rule_owner,Automation owner scope,jakh.designer.automation,,r,"[('owner_id', '=', user.id)]"
+designer_receipt_owner,Automation audit owner scope,jakh.designer.automation.receipt,,r,"[('rule_id.owner_id', '=', user.id)]"

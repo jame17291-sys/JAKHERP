@@ -89,7 +89,7 @@ def initialization_source(args):
     if any(customer['initialized'] for customer in cfg['customers'].values()):
         raise ValueError('Initialization source selection is restricted to an unenrolled synthetic cluster')
     source = args.source.resolve(strict=True)
-    if not source.is_relative_to(WORK_ROOT.resolve()) or not (source / 'odoo/__main__.py').is_file():
+    if not source.is_relative_to(WORK_ROOT.resolve()) or not any((source / name / '__main__.py').is_file() for name in ('jakh_erp', 'odoo')):
         raise ValueError('Use the verified source under this workspace work/')
     addon_paths = snapshot_addons(source) or [source / 'odoo/addons', PACKAGE / 'addons']
     for key, customer in cfg['customers'].items():
@@ -118,7 +118,7 @@ def prepare(args):
     if root.exists() or root.is_symlink() or not root.parent.resolve(strict=True).is_relative_to(WORK_ROOT.resolve()):
         raise ValueError('Choose a new, non-existing child directory under workspace work/')
     source, postgres = args.source.resolve(strict=True), args.postgres.resolve(strict=True)
-    if not (source / 'odoo/__main__.py').is_file() or not (postgres / 'bin/initdb').is_file():
+    if not any((source / name / '__main__.py').is_file() for name in ('jakh_erp', 'odoo')) or not (postgres / 'bin/initdb').is_file():
         raise ValueError('Verified Odoo source and portable PostgreSQL prefix are required')
     addon_paths = snapshot_addons(source) or [source / 'odoo/addons', PACKAGE / 'addons']
     root.mkdir(mode=0o700)
@@ -312,10 +312,13 @@ def validate_runtime(directory, installed):
             actual_files.add(file.relative_to(directory))
     if actual_files != seen:
         raise ValueError('Runtime file set differs from its reviewed manifest; rebuild the runtime')
-    if not (directory / 'vendor/odoo/__main__.py').is_file():
+    framework = directory / 'vendor/jakh_erp'
+    if not framework.is_dir():
+        framework = directory / 'vendor/odoo'
+    if not (framework / '__main__.py').is_file():
         raise ValueError('Runtime framework entry point is missing')
     from build_lean_runtime import discover_addons, dependency_closure
-    addons = discover_addons([directory / 'vendor/odoo/addons', directory / 'addons'])
+    addons = discover_addons([framework / 'addons', directory / 'addons'])
     if set(addons) != set(manifest['includedModules']):
         raise ValueError('Runtime addon manifests differ from the included-module inventory')
     dependency_closure(installed, addons)  # Verify real manifests, not inventory labels.
@@ -335,7 +338,10 @@ def snapshot_addons(source, *, initialization=False):
         raise ValueError('A generated runtime must use its own vendor entry point')
     report = json.loads(marker.read_text())
     runtime = validate_runtime(runtime, report.get('includedModules', []))
-    paths = [runtime / 'vendor/odoo/addons', runtime / 'addons']
+    framework = runtime / 'vendor/jakh_erp'
+    if not framework.is_dir():
+        framework = runtime / 'vendor/odoo'
+    paths = [framework / 'addons', runtime / 'addons']
     if initialization:
         from runtime_bootstrap import validate_bootstrap_metadata
         paths.append(validate_bootstrap_metadata(runtime, report, required=True))
@@ -355,7 +361,7 @@ def change_runtime(args):
             previous = cfg.get('runtimeRollback')
             if not previous:
                 raise ValueError('No previous runtime paths have been saved')
-            if not (Path(previous['source']) / 'odoo/__main__.py').is_file():
+            if not any((Path(previous['source']) / name / '__main__.py').is_file() for name in ('jakh_erp', 'odoo')):
                 raise ValueError('Previous source is unavailable; restoration aborted')
             if any(not Path(path).is_file() for path in previous['configs'].values()):
                 raise ValueError('Previous private configuration is unavailable; restoration aborted')
@@ -387,7 +393,10 @@ def change_runtime(args):
             for key, customer in cfg['customers'].items():
                 parser = configparser.ConfigParser(interpolation=None)
                 parser.read(customer['config'])
-                parser['options']['addons_path'] = ','.join(str(runtime / path) for path in ('vendor/odoo/addons', 'addons'))
+                framework = runtime / 'vendor/jakh_erp'
+                if not framework.is_dir():
+                    framework = runtime / 'vendor/odoo'
+                parser['options']['addons_path'] = ','.join(map(str, (framework / 'addons', runtime / 'addons')))
                 output = io.StringIO()
                 parser.write(output)
                 path = directory / f'customer-{key}-runtime-{token}.conf'
@@ -425,7 +434,7 @@ def main():
     parser.add_argument('--customer', choices=['a', 'b'], default='a')
     parser.add_argument('--cron-threads', type=int, choices=[0, 1], default=1,
                         help='Enable one native scheduler in served staging; offline updates/tests never run jobs')
-    parser.add_argument('--modules', default='base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding')
+    parser.add_argument('--modules', default='base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer')
     args = parser.parse_args()
     if args.action == 'prepare':
         if not args.source or not args.postgres:

@@ -1,11 +1,11 @@
 """One BOQ/location identity from requisition through posted project cost."""
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 
 def reject_derived_dimensions(env, values_list, names):
-    if any(set(values) & set(names) for values in values_list) or any(
-            env.context.get('default_' + name) for name in names):
+    if any(set(values) & set(names) for values in values_list) or has_server_defaults(env, names):
         raise AccessError(_('Derived construction dimensions are assigned by their approved source documents only.'))
 
 

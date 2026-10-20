@@ -156,6 +156,9 @@ class LeanRuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Rebuild the lean runtime'):
                 entry.application_addons('init', target)
             self.assertEqual(len(entry.application_addons('serve', target)), 2)
+            (target / 'vendor/jakh_erp/addons').mkdir(parents=True)
+            self.assertEqual(entry.application_addons('serve', target),
+                             [target / 'vendor/jakh_erp/addons', target / 'addons'])
 
     def test_native_fresh_install_uses_one_snapshot_without_overwriting_old_configuration(self):
         with tempfile.TemporaryDirectory() as temporary:

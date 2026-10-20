@@ -11,8 +11,9 @@ from decimal import Decimal
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
-from .procurement import FINANCIAL, form_action, lock_records, require_role
+from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
 
 
 CONTROL_TYPES = [
@@ -244,7 +245,8 @@ class ProjectBudgetRevision(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
-        if any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list):
+        if (has_server_defaults(self.env, self._server_fields)
+                or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Budget-revision workflow values are assigned by server actions.'))
         return super().create(values_list)
 
@@ -338,13 +340,14 @@ class ProjectForecast(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
-        if any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list):
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_planner'])
+        if (has_server_defaults(self.env, self._server_fields)
+                or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Forecast workflow values are assigned by server actions.'))
         return super().create(values_list)
 
     def write(self, values):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_planner'])
         if set(values) & self._server_fields:
             raise AccessError(_('Use the controlled forecast actions.'))
         if self.filtered(lambda row: row.state != 'draft'):
@@ -443,13 +446,14 @@ class ProjectVariation(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
-        if any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list):
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial'])
+        if (has_server_defaults(self.env, self._server_fields)
+                or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Variation workflow values are assigned by server actions.'))
         return super().create(values_list)
 
     def write(self, values):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial'])
         if set(values) & self._server_fields:
             raise AccessError(_('Use the controlled variation actions.'))
         if self.filtered(lambda row: row.state != 'draft'):
@@ -493,7 +497,7 @@ class ProjectVariation(models.Model):
         return True
 
     def action_price(self):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_commercial'])
         for row in self:
             lock_records(row)
             if row.state != 'submitted':
@@ -607,8 +611,9 @@ class ProjectControlReport(models.TransientModel):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
-        if any(set(values) & {'line_ids', 'scope_note'} for values in values_list):
+        require_role(self.env, REPORT_READ_ROLES)
+        if (has_server_defaults(self.env, {'line_ids', 'scope_note'})
+                or any(set(values) & {'line_ids', 'scope_note'} for values in values_list)):
             raise AccessError(_('Generate project-control output from approved and posted sources.'))
         return super().create(values_list)
 
@@ -621,7 +626,7 @@ class ProjectControlReport(models.TransientModel):
         return super().write(values)
 
     def action_generate(self):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         self.ensure_one(); self.check_access('write')
         if self.company_id not in self.env.companies:
             raise AccessError(_('Select this project company in the company switcher.'))
@@ -716,7 +721,7 @@ class ProjectControlReportLine(models.TransientModel):
         raise AccessError(_('Generate project-control report rows through the report wizard.'))
 
     def _create_report(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         return super().create(values_list) if values_list else self.browse()
 
     def write(self, values):
@@ -728,7 +733,7 @@ class ProjectControlReportLine(models.TransientModel):
         raise AccessError(_('Clear project-control output by regenerating its report.'))
 
     def _clear_report(self):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         return super().unlink()
 
 

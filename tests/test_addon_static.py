@@ -131,6 +131,19 @@ class AddonStructure(unittest.TestCase):
         self.assertIsNone(matrix['signOff']['customerApprover'])
         self.assertIsNone(matrix['signOff']['approvedOn'])
 
+    def test_engineering_coverage_reconciles_with_steps_without_accepting_sow(self):
+        matrix = json.loads((ROOT / 'requirements/acceptance-matrix.json').read_text())
+        completion = json.loads((ROOT / 'requirements/construction-completion-15.json').read_text())
+        coverage = matrix['engineeringReconciliation']['coverage']
+        self.assertEqual(set(coverage), {row['id'] for row in matrix['gapScenarios']})
+        for identifier, row in coverage.items():
+            linked = [step for step in completion['steps'] if identifier in step.get('relatedSowGaps', [])]
+            self.assertEqual(row['implementationSteps'], [step['step'] for step in linked])
+            for evidence in row['tests']:
+                self.assertTrue((ROOT / evidence.split('::')[0]).is_file(), evidence)
+        self.assertFalse(completion['customerUatSigned'])
+        self.assertFalse(completion['productionAccepted'])
+
 
 if __name__ == '__main__':
     unittest.main()

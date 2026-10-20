@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- The native promotion advertises vendor add-ins and embeds an external
+         video. Keep its entry point and native dialog close control, with
+         factual guidance that does not claim an integration is configured. -->
+    <t t-name="jakh_branding.EmailIntegrationGuidance" t-inherit="crm.PromoteMailPluginsDialog" t-inherit-mode="extension">
+        <xpath expr="//Dialog" position="replace">
+            <Dialog title.translate="Email integration">
+                <p>Ask your platform administrator which email integrations are configured for this JAKH ERP installation.</p>
+                <p>Review access, supported workflows and data handling before connecting an email account.</p>
+                <t t-set-slot="footer">
+                    <a href="/jakh/help" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open JAKH Help</a>
+                </t>
+            </Dialog>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.ProjectFeedbackGuidance" t-inherit="project.example.customerfeedback" t-inherit-mode="extension">
+        <xpath expr="." position="replace" mode="inner">
+            Customer feedback received through a configured team email can create tasks automatically. Discuss the feedback on the task.
+            <br/>
+            Managers can use the <span class="o_status d-inline-block o_status_green"/> state for accepted feedback and move declined feedback to the appropriate stage.
+            <br/>
+            Use the <a class="oi" data-icon="schedule"/> icon to organize your daily activities.
+        </xpath>
+    </t>
+</templates>

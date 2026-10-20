@@ -1,5 +1,10 @@
 # Move JAKH ERP to another laptop or account
 
+For the recorded hosted deployment and its active-data authority, first read
+[CURRENT-RELEASE.md](CURRENT-RELEASE.md). The fresh-install examples below do not
+operate or recover that promoted dataset. Original-host untested-container notes
+are historical; another target/fresh install still needs its own acceptance.
+
 The GitHub repository carries the maintained application source and handover documentation. It does not carry this laptop's running databases, retained demo changes, attachments, credentials or chat history. Choose a fresh installation or a controlled transfer of existing state before preparing the destination.
 
 The repository is published with `addons/`, `scripts/`, `deploy/`, `requirements/` and `tests/` at its root. All commands below run from that repository root in a POSIX shell, such as Linux, macOS or WSL. Do not add the original workspace's `outputs/jakh-erp-odoo` prefix.

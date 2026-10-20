@@ -1057,3 +1057,25 @@ msgstr "يجب أن يتبع تخصص المخطط كيانه القانوني."
 #: code:addons/jakh_assurance/models/construction_context.py:0
 msgid "The drawing location must belong to its project."
 msgstr "يجب أن يتبع موقع المخطط مشروعه."
+
+#. module: jakh_assurance
+#. odoo-python
+#: code:addons/jakh_assurance/models/assurance.py:0
+msgid "A permit cannot be started before its approved start time."
+msgstr "لا يمكن بدء التصريح قبل وقت البدء المعتمد."
+
+#. module: jakh_assurance
+#. odoo-python
+#: code:addons/jakh_assurance/models/documents.py:0
+msgid "Files on locked controlled records are immutable."
+msgstr "لا يمكن تعديل الملفات المرتبطة بالسجلات الخاضعة للرقابة والمقفلة."
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__pending_days
+msgid "Pending review age (days)"
+msgstr "مدة انتظار المراجعة (بالأيام)"
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
+msgid "Completed Document Turnaround"
+msgstr "مدة إنجاز مراجعات المستندات المكتملة"

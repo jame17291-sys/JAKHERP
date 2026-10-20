@@ -142,6 +142,13 @@ class BrandingHttpTests(HttpCase):
                 self.assertNotIn('odoo.com', visible)
                 self.assertIn('JAKH', response.text)
                 self.assertTrue(document.xpath("//link[@rel='shortcut icon' and @href='/jakh/brand/icon/32.png?v=2']"))
+                if path != '/odoo/offline':
+                    self.assertTrue(document.xpath("//*[contains(concat(' ', normalize-space(@class), ' '), ' jakh-login-shell ')]"))
+                    self.assertTrue(document.xpath("//*[contains(concat(' ', normalize-space(@class), ' '), ' jakh-login-visual ')]"))
+                    self.assertTrue(document.xpath("//*[contains(concat(' ', normalize-space(@class), ' '), ' jakh-login-card ')]"))
+                    self.assertIn('PROJECT COMMAND CENTRE', visible)
+                    self.assertIn('Build with', visible)
+                    self.assertIn('greater', visible)
         manifest = self.url_open('/web/manifest.webmanifest')
         self.assertEqual(manifest.status_code, 200)
         payload = json.loads(manifest.content)

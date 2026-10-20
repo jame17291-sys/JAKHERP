@@ -86,6 +86,32 @@ class TestConstructionReporting(TransactionCase):
         policy.action_approve()
         return policy
 
+    def test_portfolio_pages_bound_detail_and_preserve_full_permission_scoped_totals(self):
+        Project = self.env['project.project'].with_user(self.manager)
+        Project.create([{'name': 'AAAA dashboard page %s' % number, 'company_id': self.company.id,
+                         'privacy_visibility': 'employees'} for number in range(3)])
+        before = next(section for section in self.control.get_portfolio(project_limit=2)
+                      if section['company_id'] == self.company.id)
+        baseline = next(card['amount'] for card in before['cards'] if ('entry_type', '=', 'actual_cost') in card['domain'])
+        self._fact('actual_cost', 123, 'off-page-dashboard-cost')
+        first = next(section for section in self.control.get_portfolio(project_limit=2)
+                     if section['company_id'] == self.company.id)
+        second = next(section for section in self.control.get_portfolio(
+            project_limit=2, project_offsets={str(self.company.id): 2}) if section['company_id'] == self.company.id)
+        self.assertEqual(len(first['projects']), 2)
+        self.assertNotIn(self.project.id, [project['id'] for project in first['projects']])
+        self.assertTrue(first['has_next']); self.assertFalse(first['has_previous'])
+        self.assertTrue(second['has_previous'])
+        self.assertFalse({project['id'] for project in first['projects']} & {project['id'] for project in second['projects']})
+        self.assertEqual(first['cards'], second['cards'])
+        card = next(card for card in first['cards'] if ('entry_type', '=', 'actual_cost') in card['domain'])
+        self.assertEqual(card['amount'], baseline + 123)
+        facts = self.env['jakh.project.control.entry'].with_user(self.manager).search(card['domain'])
+        self.assertEqual(sum(facts.mapped('amount')), card['amount'])
+        for limit, offsets in [(0, None), (51, None), (True, None), (2, {'1': -1}), (2, {'1': True}), (2, {1: 0})]:
+            with self.subTest(limit=limit, offsets=offsets), self.assertRaises(ValidationError):
+                self.control.get_portfolio(project_limit=limit, project_offsets=offsets)
+
     def test_dimensions_reconcile_once_and_do_not_fabricate_historical_allocations(self):
         self._fact('commitment', 500, 'building-a-commitment')
         self._fact('actual_cost', 200, 'building-a-actual')
@@ -107,6 +133,82 @@ class TestConstructionReporting(TransactionCase):
         report.action_generate()
         self.assertEqual(sum(report.cost_line_ids.mapped('actual_cost')), 200)
         self.assertEqual(report.actual_cost, 300)
+
+    def test_project_drilldown_opens_generated_named_report_with_unallocated_cost(self):
+        self._fact('actual_cost', 250, 'opening-allocated')
+        self._fact('actual_cost', 25, 'opening-unallocated', allocated=False)
+        api = self.env['jakh.construction.report'].with_user(self.manager)
+        action = api.action_open_for_project(self.project.id)
+        report = api.browse(action['res_id'])
+        self.assertTrue(report.generated_at)
+        self.assertIn(self.project.name, report.display_name)
+        self.assertEqual(action['name'], report.display_name)
+        self.assertEqual(action['context']['allowed_company_ids'], self.company.ids)
+        self.assertEqual(report.actual_cost, 275)
+        self.assertEqual(sum(report.cost_line_ids.mapped('actual_cost')), 275)
+        self.assertEqual(report.unallocated_actual_cost, 25)
+        self.assertGreater(report.unallocated_row_count, 0)
+        self.assertFalse(report.dimension_complete)
+        self.assertTrue(report.forecast_is_provisional)
+        self.assertEqual(report.forecast_position, 'within')
+        self.assertIn('0 of 1 WBS', report.forecast_coverage)
+        self.assertIn('provisional', report.forecast_basis)
+
+    def test_report_entry_rejects_invalid_and_unauthorized_scope_before_creation(self):
+        api = self.env['jakh.construction.report'].with_user(self.manager)
+        before = api.search_count([])
+        for project in (True, '1', 0, -1):
+            with self.assertRaises(ValidationError):
+                api.action_open_for_project(project)
+        with self.assertRaises(ValidationError):
+            api.action_open_for_project(self.project.id, report_type='other')
+        for date in ('not-a-date', '', [], {}, ['2026-10-18'], {'invalid': 'date'}, True):
+            with self.assertRaises(ValidationError):
+                api.action_open_for_project(self.project.id, as_of_date=date)
+        with self.assertRaises(AccessError):
+            api.with_user(self.technical).action_open_for_project(self.project.id)
+        other_company = self.env['res.company'].create({'name': 'Report entry foreign company'})
+        other_project = self.env['project.project'].create({'name': 'Report entry foreign project', 'company_id': other_company.id})
+        with self.assertRaises(AccessError):
+            api.action_open_for_project(other_project.id)
+        self.assertEqual(api.search_count([]), before)
+
+    def test_forecast_comparison_uses_existing_whole_project_totals_and_exposes_coverage(self):
+        self._fact('forecast_final_cost', 1250, 'approved-forecast-presentation')
+        report = self._report()
+        report.action_generate()
+        self.assertEqual(report.forecast_final_cost, 1250)
+        self.assertEqual(report.forecast_variance, 250)
+        self.assertEqual(report.forecast_position, 'over')
+        self.assertFalse(report.forecast_is_provisional)
+        self.assertIn('1 of 1 WBS', report.forecast_coverage)
+        summary = self.control._summary(self.project, fields.Date.today())
+        under = report._forecast_presentation({**summary, 'forecast_final_cost': 900})
+        self.assertEqual(under['forecast_position'], 'under')
+        self.assertEqual(under['forecast_variance'], -100)
+        self.assertIn('not realized profit', under['forecast_summary'])
+        undefined = report._forecast_presentation({**summary, 'revised_budget': 0})
+        self.assertEqual(undefined['forecast_position'], 'no_budget')
+        self.assertIn('No positive revised budget', undefined['forecast_summary'])
+        report.write({'location_id': self.building.id})
+        self.assertFalse(report.generated_at)
+        self.assertFalse(report.forecast_position)
+        self.assertFalse(report.forecast_summary)
+        self.assertFalse(report.forecast_coverage)
+        self.assertEqual(report.unallocated_actual_cost, 0)
+        self.assertFalse(report.cost_line_ids)
+        with self.assertRaises(AccessError):
+            report.write({'forecast_variance': 0})
+
+    def test_new_report_is_explicitly_pending_and_criteria_onchange_hides_old_snapshot(self):
+        report = self._report()
+        self.assertIn(self.project.name, report.display_name)
+        self.assertFalse(report.generated_at)
+        self.assertFalse(report.cost_line_ids)
+        draft = report.new({'project_id': self.project.id, 'generated_at': fields.Datetime.now(), 'receipts_available': True})
+        draft._onchange_report_criteria()
+        self.assertFalse(draft.generated_at)
+        self.assertFalse(draft.receipts_available)
 
     def test_unsigned_wbs_budget_stays_unallocated_even_if_building_cost_exists(self):
         other = self.env['jakh.wbs'].with_user(self.manager).create({'name': 'Historical package', 'code': 'JCR-HIST',

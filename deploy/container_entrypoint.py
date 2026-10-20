@@ -1,4 +1,4 @@
-"""Root-only setup, then run the Odoo application as an unprivileged user."""
+"""Root-only setup, then run JAKH ERP as an unprivileged user."""
 import os
 from pathlib import Path
 import sys
@@ -10,7 +10,7 @@ from runtime_bootstrap import validate_bootstrap_metadata
 UID, GID = 101, 101
 DATA = Path('/var/lib/jakh-odoo')
 RUNTIME = Path('/run/jakh')
-CONFIG = RUNTIME / 'odoo.conf'
+CONFIG = RUNTIME / 'jakh.conf'
 SOURCE = Path('/opt/jakh-runtime/vendor')
 
 
@@ -18,7 +18,11 @@ def application_addons(action, runtime=Path('/opt/jakh-runtime')):
     """Expose inert descriptors to native fresh init, never ordinary serving."""
     if action not in ('serve', 'init'):
         raise ValueError('Only serve or fresh-database init is supported')
-    paths = [runtime / 'vendor/odoo/addons', runtime / 'addons']
+    engine = runtime / 'vendor/jakh_erp'
+    if not engine.is_dir():
+        # Native source tooling remains compatible with a pre-fork snapshot.
+        engine = runtime / 'vendor/odoo'
+    paths = [engine / 'addons', runtime / 'addons']
     if action == 'init':
         paths.append(validate_bootstrap_metadata(runtime, required=True))
     return paths
@@ -74,9 +78,9 @@ def main():
                 cursor.execute("SELECT EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema='public')")
                 if cursor.fetchone()[0]:
                     raise SystemExit('Refusing initialization of an already-enrolled database')
-        subprocess.run([sys.executable, '-m', 'odoo', '-c', str(CONFIG), '--addons-path',
+        subprocess.run([sys.executable, '-m', 'jakh_erp', '-c', str(CONFIG), '--addons-path',
             ','.join(str(path) for path in startup_addons), '-i',
-            'base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding',
+            'base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer',
             '--without-demo', '--no-http', '--stop-after-init'], check=True)
         subprocess.run([sys.executable, '/opt/jakh/scripts/bootstrap_owner.py', '--config', str(CONFIG),
             '--database', database, '--login', login, '--password-file', str(owner_file)], check=True)
@@ -85,7 +89,7 @@ def main():
     marker = DATA / '.owner-enrolled'
     if not marker.is_file() or marker.is_symlink() or marker.read_text().strip() != database:
         raise SystemExit('Refusing HTTP: run explicit offline init/enrollment first')
-    os.execv(sys.executable, [sys.executable, '-m', 'odoo', '-c', str(CONFIG)])
+    os.execv(sys.executable, [sys.executable, '-m', 'jakh_erp', '-c', str(CONFIG)])
 
 
 if __name__ == '__main__':

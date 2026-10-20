@@ -82,7 +82,7 @@ request_manager,Manager requisitions,jakh.purchase.request,jakh_core.group_manag
 request_pm,Project manager requisitions,jakh.purchase.request,jakh_core.group_project_manager,cru,
 request_procurement,Procurement requisitions,jakh.purchase.request,jakh_core.group_procurement,cru,
 request_finance,Finance requisitions,jakh.purchase.request,jakh_core.group_finance,cru,
-request_technical,Assigned technical requisitions,jakh.purchase.request,jakh_core.group_technical,cru,"['|', ('project_id.user_id', '=', user.id), ('project_id.message_partner_ids', 'in', [user.partner_id.id])]"
+request_technical,Assigned technical requisitions,jakh.purchase.request,jakh_core.group_technical,cru,"['|', '|', ('project_id.user_id', '=', user.id), ('project_id.message_partner_ids', 'in', [user.partner_id.id]), ('project_id', 'in', user.jakh_allowed_project_ids.ids if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else [])]"
 request_company,Requisition company restriction,jakh.purchase.request,,crud,"[('company_id', 'in', company_ids)]"
 request_project,Requisition project restriction,jakh.purchase.request,,crud,"[('project_id', 'access', 'read')]"
 quantity_financial_read,Financial quantity read,jakh.purchase.request.line,jakh_core.group_financial,r,
@@ -113,7 +113,7 @@ boq_company,Contract quantity company restriction,jakh.project.contract.line,,cr
 boq_parent,Contract quantity parent restriction,jakh.project.contract.line,,crud,"[('contract_id', 'access', 'read')]"
 certificate_financial_read,Financial measurement read,jakh.payment.certificate,jakh_core.group_financial,r,
 certificate_pm,PM measurement,jakh.payment.certificate,jakh_core.group_project_manager,cru,
-certificate_technical,Technical measurement,jakh.payment.certificate,jakh_core.group_technical,cru,"['|', ('contract_id.project_id.user_id', '=', user.id), ('contract_id.project_id.message_partner_ids', 'in', [user.partner_id.id])]"
+certificate_technical,Technical measurement,jakh.payment.certificate,jakh_core.group_technical,cru,"['|', '|', ('contract_id.project_id.user_id', '=', user.id), ('contract_id.project_id.message_partner_ids', 'in', [user.partner_id.id]), ('contract_id.project_id', 'in', user.jakh_allowed_project_ids.ids if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else [])]"
 certificate_manager,Manager certificates,jakh.payment.certificate,jakh_core.group_manager,crud,
 certificate_finance,Finance certificates,jakh.payment.certificate,jakh_core.group_finance,crud,
 certificate_company,Certificate company restriction,jakh.payment.certificate,,crud,"[('company_id', 'in', company_ids)]"
@@ -259,3 +259,169 @@ cashflow_policy_line_manager,Manager cash policy mappings,jakh.cashflow.policy.l
 cashflow_policy_line_finance,Finance cash policy mappings,jakh.cashflow.policy.line,jakh_core.group_finance,crud,
 cashflow_policy_line_company,Cash policy mapping company scope,jakh.cashflow.policy.line,,crud,"[('company_id', 'in', company_ids)]"
 cashflow_policy_line_parent,Cash policy mapping parent access,jakh.cashflow.policy.line,,crud,"[('policy_id', 'access', 'read')]"
+managed_readonly_jakh_boq_location_budget,managed readonly jakh boq location budget,jakh.boq.location.budget,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_boq_location_budget,auditor read jakh boq location budget,jakh.boq.location.budget,jakh_core.group_auditor,r,
+managed_readonly_jakh_boq_location_budget_line,managed readonly jakh boq location budget line,jakh.boq.location.budget.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_boq_location_budget_line,auditor read jakh boq location budget line,jakh.boq.location.budget.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_cashflow_policy,managed readonly jakh cashflow policy,jakh.cashflow.policy,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_cashflow_policy,auditor read jakh cashflow policy,jakh.cashflow.policy,jakh_core.group_auditor,r,
+managed_readonly_jakh_cashflow_policy_line,managed readonly jakh cashflow policy line,jakh.cashflow.policy.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_cashflow_policy_line,auditor read jakh cashflow policy line,jakh.cashflow.policy.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_certificate_review,managed readonly jakh certificate review,jakh.certificate.review,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_certificate_review,auditor read jakh certificate review,jakh.certificate.review,jakh_core.group_auditor,r,
+managed_readonly_jakh_contract_boq_revision,managed readonly jakh contract boq revision,jakh.contract.boq.revision,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_contract_boq_revision,auditor read jakh contract boq revision,jakh.contract.boq.revision,jakh_core.group_auditor,r,
+managed_readonly_jakh_contract_boq_revision_line,managed readonly jakh contract boq revision line,jakh.contract.boq.revision.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_contract_boq_revision_line,auditor read jakh contract boq revision line,jakh.contract.boq.revision.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_contract_cash_document,managed readonly jakh contract cash document,jakh.contract.cash.document,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_contract_cash_document,auditor read jakh contract cash document,jakh.contract.cash.document,jakh_core.group_auditor,r,
+managed_readonly_jakh_integration_binding,managed readonly jakh integration binding,jakh.integration.binding,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_integration_binding,auditor read jakh integration binding,jakh.integration.binding,jakh_core.group_auditor,r,
+managed_readonly_jakh_integration_event,managed readonly jakh integration event,jakh.integration.event,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_integration_event,auditor read jakh integration event,jakh.integration.event,jakh_core.group_auditor,r,
+managed_readonly_jakh_material_request,managed readonly jakh material request,jakh.material.request,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_material_request,auditor read jakh material request,jakh.material.request,jakh_core.group_auditor,r,
+managed_readonly_jakh_material_return,managed readonly jakh material return,jakh.material.return,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_material_return,auditor read jakh material return,jakh.material.return,jakh_core.group_auditor,r,
+managed_readonly_jakh_payment_certificate,managed readonly jakh payment certificate,jakh.payment.certificate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_payment_certificate,auditor read jakh payment certificate,jakh.payment.certificate,jakh_core.group_auditor,r,
+managed_readonly_jakh_payment_certificate_line,managed readonly jakh payment certificate line,jakh.payment.certificate.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_payment_certificate_line,auditor read jakh payment certificate line,jakh.payment.certificate.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_payment_certificate_variation_line,managed readonly jakh payment certificate variation line,jakh.payment.certificate.variation.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_payment_certificate_variation_line,auditor read jakh payment certificate variation line,jakh.payment.certificate.variation.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_production_readiness,managed readonly jakh production readiness,jakh.production.readiness,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_production_readiness,auditor read jakh production readiness,jakh.production.readiness,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_actual_feed,managed readonly jakh project actual feed,jakh.project.actual.feed,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_actual_feed,auditor read jakh project actual feed,jakh.project.actual.feed,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_budget_revision,managed readonly jakh project budget revision,jakh.project.budget.revision,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_budget_revision,auditor read jakh project budget revision,jakh.project.budget.revision,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_cash_forecast,managed readonly jakh project cash forecast,jakh.project.cash.forecast,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_cash_forecast,auditor read jakh project cash forecast,jakh.project.cash.forecast,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_contract,managed readonly jakh project contract,jakh.project.contract,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_contract,auditor read jakh project contract,jakh.project.contract,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_contract_line,managed readonly jakh project contract line,jakh.project.contract.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_contract_line,auditor read jakh project contract line,jakh.project.contract.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_control_entry,managed readonly jakh project control entry,jakh.project.control.entry,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_control_entry,auditor read jakh project control entry,jakh.project.control.entry,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_final_account,managed readonly jakh project final account,jakh.project.final.account,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_final_account,auditor read jakh project final account,jakh.project.final.account,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_forecast,managed readonly jakh project forecast,jakh.project.forecast,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_forecast,auditor read jakh project forecast,jakh.project.forecast,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_schedule_progress,managed readonly jakh project schedule progress,jakh.project.schedule.progress,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_schedule_progress,auditor read jakh project schedule progress,jakh.project.schedule.progress,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_threshold_alert,managed readonly jakh project threshold alert,jakh.project.threshold.alert,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_threshold_alert,auditor read jakh project threshold alert,jakh.project.threshold.alert,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_threshold_policy,managed readonly jakh project threshold policy,jakh.project.threshold.policy,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_threshold_policy,auditor read jakh project threshold policy,jakh.project.threshold.policy,jakh_core.group_auditor,r,
+managed_readonly_jakh_project_variation,managed readonly jakh project variation,jakh.project.variation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_variation,auditor read jakh project variation,jakh.project.variation,jakh_core.group_auditor,r,
+managed_readonly_jakh_purchase_request,managed readonly jakh purchase request,jakh.purchase.request,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_purchase_request,auditor read jakh purchase request,jakh.purchase.request,jakh_core.group_auditor,r,
+managed_readonly_jakh_purchase_request_cost,managed readonly jakh purchase request cost,jakh.purchase.request.cost,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_purchase_request_cost,auditor read jakh purchase request cost,jakh.purchase.request.cost,jakh_core.group_auditor,r,
+managed_readonly_jakh_purchase_request_line,managed readonly jakh purchase request line,jakh.purchase.request.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_purchase_request_line,auditor read jakh purchase request line,jakh.purchase.request.line,jakh_core.group_auditor,r,
+managed_readonly_jakh_report_delivery,managed readonly jakh report delivery,jakh.report.delivery,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_report_delivery,auditor read jakh report delivery,jakh.report.delivery,jakh_core.group_auditor,r,
+managed_readonly_jakh_report_schedule,managed readonly jakh report schedule,jakh.report.schedule,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_report_schedule,auditor read jakh report schedule,jakh.report.schedule,jakh_core.group_auditor,r,
+managed_readonly_jakh_resource_assignment,managed readonly jakh resource assignment,jakh.resource.assignment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_resource_assignment,auditor read jakh resource assignment,jakh.resource.assignment,jakh_core.group_auditor,r,
+managed_readonly_jakh_site_resource,managed readonly jakh site resource,jakh.site.resource,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_site_resource,auditor read jakh site resource,jakh.site.resource,jakh_core.group_auditor,r,
+managed_readonly_jakh_subcontract_amendment,managed readonly jakh subcontract amendment,jakh.subcontract.amendment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_subcontract_amendment,auditor read jakh subcontract amendment,jakh.subcontract.amendment,jakh_core.group_auditor,r,
+managed_readonly_jakh_subcontract_cash_document,managed readonly jakh subcontract cash document,jakh.subcontract.cash.document,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_subcontract_cash_document,auditor read jakh subcontract cash document,jakh.subcontract.cash.document,jakh_core.group_auditor,r,
+managed_readonly_jakh_subcontract_finance_agreement,managed readonly jakh subcontract finance agreement,jakh.subcontract.finance.agreement,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_subcontract_finance_agreement,auditor read jakh subcontract finance agreement,jakh.subcontract.finance.agreement,jakh_core.group_auditor,r,
+managed_readonly_jakh_subcontract_payment_certificate,managed readonly jakh subcontract payment certificate,jakh.subcontract.payment.certificate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_subcontract_payment_certificate,auditor read jakh subcontract payment certificate,jakh.subcontract.payment.certificate,jakh_core.group_auditor,r,
+managed_readonly_jakh_subcontract_service_entry,managed readonly jakh subcontract service entry,jakh.subcontract.service.entry,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_subcontract_service_entry,auditor read jakh subcontract service entry,jakh.subcontract.service.entry,jakh_core.group_auditor,r,
+managed_readonly_jakh_subcontract_service_reversal,managed readonly jakh subcontract service reversal,jakh.subcontract.service.reversal,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_subcontract_service_reversal,auditor read jakh subcontract service reversal,jakh.subcontract.service.reversal,jakh_core.group_auditor,r,
+managed_finance_document_type,managed finance document type,account.move,,crud,"[('id', '=', 0)] if (user.has_group('jakh_core.group_ap_clerk')) and (user.has_group('jakh_core.group_ar_clerk')) else [('move_type', 'in', ['in_invoice', 'in_refund', 'in_receipt'])] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'payable')) else [('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])] if ((user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'receivable')) else []"
+clerk_invoice_analysis_type,clerk invoice analysis type,account.invoice.report,,r,"[('id', '=', 0)] if (user.has_group('jakh_core.group_ap_clerk')) and (user.has_group('jakh_core.group_ar_clerk')) else [('move_type', 'in', ['in_invoice', 'in_refund', 'in_receipt'])] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'payable')) else [('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])] if ((user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'receivable')) else []"
+clerk_payment_read_scope,clerk payment read scope,account.payment,,r,"[('id', '=', 0)] if (user.has_group('jakh_core.group_ap_clerk')) and (user.has_group('jakh_core.group_ar_clerk')) else [('partner_type', '=', 'supplier')] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'payable')) else [('partner_type', '=', 'customer')] if ((user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'receivable')) else []"
+clerk_no_mixed_read_account_partial_reconcile,clerk no mixed read account partial reconcile,account.partial.reconcile,,r,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_mixed_read_account_full_reconcile,clerk no mixed read account full reconcile,account.full.reconcile,,r,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_mixed_read_account_bank_statement,clerk no mixed read account bank statement,account.bank.statement,,r,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_mixed_read_account_bank_statement_line,clerk no mixed read account bank statement line,account.bank.statement.line,,r,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_finance_draft_mutation,managed finance draft mutation,account.move,,cud,"[('state', '=', 'draft')] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_finance_line_parent,managed finance line parent,account.move.line,,crud,"[('move_id', 'access', 'read')] if user.jakh_access_managed or ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_finance_line_draft,managed finance line draft,account.move.line,,cud,"[('move_id.state', '=', 'draft')] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_finance_no_settlement_account_payment,managed finance no settlement account payment,account.payment,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_finance_no_settlement_account_partial_reconcile,managed finance no settlement account partial reconcile,account.partial.reconcile,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_finance_no_settlement_account_full_reconcile,managed finance no settlement account full reconcile,account.full.reconcile,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_cash_rounding,clerk no config account cash rounding,account.cash.rounding,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_analytic_line,clerk no config account analytic line,account.analytic.line,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_analytic_distribution_model,clerk no config account analytic distribution model,account.analytic.distribution.model,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_reconcile_model,clerk no config account reconcile model,account.reconcile.model,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_reconcile_model_line,clerk no config account reconcile model line,account.reconcile.model.line,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_payment_method,clerk no config account payment method,account.payment.method,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+clerk_no_config_account_payment_method_line,clerk no config account payment method line,account.payment.method.line,,cud,"[('id', '=', 0)] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope in ('payable', 'receivable'))) else []"
+managed_link_purchase_order_jakh_request_id,managed link purchase order jakh request id,purchase.order,,crud,"['|', ('jakh_request_id', '=', False), ('jakh_request_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_purchase_order_jakh_subcontract_agreement_id,Managed subcontract order scope through requisition,purchase.order,,crud,"['|', ('jakh_request_id', '=', False), ('jakh_request_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_stock_picking_jakh_material_request_id,managed link stock picking jakh material request id,stock.picking,,crud,"['|', ('jakh_material_request_id', '=', False), ('jakh_material_request_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_stock_picking_jakh_material_return_id,managed link stock picking jakh material return id,stock.picking,,crud,"['|', ('jakh_material_return_id', '=', False), ('jakh_material_return_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_stock_picking_purchase_id_jakh_request_id,Managed complete stock picking project sources,stock.picking,,crud,user._jakh_stock_picking_project_scope()
+managed_link_account_move_jakh_certificate_id,managed link account move jakh certificate id,account.move,,crud,"['|', ('jakh_certificate_id', '=', False), ('jakh_certificate_id.contract_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_account_move_jakh_cash_document_id,managed link account move jakh cash document id,account.move,,crud,"['|', ('jakh_cash_document_id', '=', False), ('jakh_cash_document_id.contract_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_account_move_jakh_service_entry_id,managed link account move jakh service entry id,account.move,,crud,"['|', ('jakh_service_entry_id', '=', False), ('jakh_service_entry_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_account_move_jakh_subcontract_certificate_id,managed link account move jakh subcontract certificate id,account.move,,crud,"['|', ('jakh_subcontract_certificate_id', '=', False), ('jakh_subcontract_certificate_id.agreement_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_account_move_jakh_subcontract_cash_document_id,managed link account move jakh subcontract cash document id,account.move,,crud,"['|', ('jakh_subcontract_cash_document_id', '=', False), ('jakh_subcontract_cash_document_id.agreement_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_link_account_move_jakh_actual_feed_id,managed link account move jakh actual feed id,account.move,,crud,"['|', ('jakh_actual_feed_id', '=', False), ('jakh_actual_feed_id.project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_parent_purchase_order_line,managed parent purchase order line,purchase.order.line,,crud,"['|', ('order_id', '=', False), ('order_id', 'access', 'read')] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+managed_parent_stock_move,Managed complete stock move project sources,stock.move,,crud,user._jakh_stock_move_project_scope()
+managed_parent_stock_move_line,Managed stock line picking and move scope,stock.move.line,,crud,"['&', '|', ('picking_id', '=', False), ('picking_id', 'access', 'read'), '|', ('move_id', '=', False), ('move_id', 'access', 'read')] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+commercial_jakh_project_contract,commercial jakh project contract,jakh.project.contract,jakh_core.group_commercial,cru,
+commercial_jakh_project_contract_line,commercial jakh project contract line,jakh.project.contract.line,jakh_core.group_commercial,cru,
+commercial_jakh_payment_certificate,commercial jakh payment certificate,jakh.payment.certificate,jakh_core.group_commercial,cru,
+commercial_jakh_payment_certificate_line,commercial jakh payment certificate line,jakh.payment.certificate.line,jakh_core.group_commercial,cru,
+commercial_jakh_payment_certificate_variation_line,commercial jakh payment certificate variation line,jakh.payment.certificate.variation.line,jakh_core.group_commercial,cru,
+commercial_jakh_project_variation,commercial jakh project variation,jakh.project.variation,jakh_core.group_commercial,cru,
+commercial_jakh_contract_boq_revision,commercial jakh contract boq revision,jakh.contract.boq.revision,jakh_core.group_commercial,cru,
+commercial_jakh_contract_boq_revision_line,commercial jakh contract boq revision line,jakh.contract.boq.revision.line,jakh_core.group_commercial,cru,
+commercial_review_evidence,commercial review evidence,jakh.certificate.review,jakh_core.group_commercial_reviewer,cr,
+planner_jakh_project_forecast,planner jakh project forecast,jakh.project.forecast,jakh_core.group_planner,cru,
+planner_jakh_project_schedule_progress,planner jakh project schedule progress,jakh.project.schedule.progress,jakh_core.group_planner,cru,
+store_demand,store demand,jakh.material.request,jakh_core.group_storekeeper,ru,
+store_return,store return,jakh.material.return,jakh_core.group_storekeeper,cru,
+auditor_private_jakh_construction_report,auditor private jakh construction report,jakh.construction.report,jakh_core.group_auditor,crud,
+commercial_private_jakh_construction_report,commercial private jakh construction report,jakh.construction.report,jakh_core.group_commercial,crud,
+planner_private_jakh_construction_report,planner private jakh construction report,jakh.construction.report,jakh_core.group_planner,crud,
+auditor_private_jakh_construction_report_line,auditor private jakh construction report line,jakh.construction.report.line,jakh_core.group_auditor,crud,
+commercial_private_jakh_construction_report_line,commercial private jakh construction report line,jakh.construction.report.line,jakh_core.group_commercial,crud,
+planner_private_jakh_construction_report_line,planner private jakh construction report line,jakh.construction.report.line,jakh_core.group_planner,crud,
+auditor_private_jakh_contract_boq_report,auditor private jakh contract boq report,jakh.contract.boq.report,jakh_core.group_auditor,crud,
+commercial_private_jakh_contract_boq_report,commercial private jakh contract boq report,jakh.contract.boq.report,jakh_core.group_commercial,crud,
+planner_private_jakh_contract_boq_report,planner private jakh contract boq report,jakh.contract.boq.report,jakh_core.group_planner,crud,
+auditor_private_jakh_contract_boq_report_line,auditor private jakh contract boq report line,jakh.contract.boq.report.line,jakh_core.group_auditor,crud,
+commercial_private_jakh_contract_boq_report_line,commercial private jakh contract boq report line,jakh.contract.boq.report.line,jakh_core.group_commercial,crud,
+planner_private_jakh_contract_boq_report_line,planner private jakh contract boq report line,jakh.contract.boq.report.line,jakh_core.group_planner,crud,
+auditor_private_jakh_financial_report,auditor private jakh financial report,jakh.financial.report,jakh_core.group_auditor,crud,
+auditor_private_jakh_financial_report_line,auditor private jakh financial report line,jakh.financial.report.line,jakh_core.group_auditor,crud,
+auditor_private_jakh_project_cashflow_report,auditor private jakh project cashflow report,jakh.project.cashflow.report,jakh_core.group_auditor,crud,
+commercial_private_jakh_project_cashflow_report,commercial private jakh project cashflow report,jakh.project.cashflow.report,jakh_core.group_commercial,crud,
+planner_private_jakh_project_cashflow_report,planner private jakh project cashflow report,jakh.project.cashflow.report,jakh_core.group_planner,crud,
+auditor_private_jakh_project_cashflow_report_line,auditor private jakh project cashflow report line,jakh.project.cashflow.report.line,jakh_core.group_auditor,crud,
+commercial_private_jakh_project_cashflow_report_line,commercial private jakh project cashflow report line,jakh.project.cashflow.report.line,jakh_core.group_commercial,crud,
+planner_private_jakh_project_cashflow_report_line,planner private jakh project cashflow report line,jakh.project.cashflow.report.line,jakh_core.group_planner,crud,
+auditor_private_jakh_project_control_report,auditor private jakh project control report,jakh.project.control.report,jakh_core.group_auditor,crud,
+commercial_private_jakh_project_control_report,commercial private jakh project control report,jakh.project.control.report,jakh_core.group_commercial,crud,
+planner_private_jakh_project_control_report,planner private jakh project control report,jakh.project.control.report,jakh_core.group_planner,crud,
+auditor_private_jakh_project_control_report_line,auditor private jakh project control report line,jakh.project.control.report.line,jakh_core.group_auditor,crud,
+commercial_private_jakh_project_control_report_line,commercial private jakh project control report line,jakh.project.control.report.line,jakh_core.group_commercial,crud,
+planner_private_jakh_project_control_report_line,planner private jakh project control report line,jakh.project.control.report.line,jakh_core.group_planner,crud,
+auditor_private_jakh_unbilled_report_line,auditor private jakh unbilled report line,jakh.unbilled.report.line,jakh_core.group_auditor,crud,
+commercial_private_jakh_unbilled_report_line,commercial private jakh unbilled report line,jakh.unbilled.report.line,jakh_core.group_commercial,crud,
+planner_private_jakh_unbilled_report_line,planner private jakh unbilled report line,jakh.unbilled.report.line,jakh_core.group_planner,crud,
+managed_editor_jakh_boq_location_budget,managed editor jakh boq location budget,jakh.boq.location.budget,,cud,"[('id', '=', 0)] if user.jakh_access_managed and not (user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_project_manager') or user.has_group('jakh_core.group_finance')) else []"
+managed_editor_jakh_boq_location_budget_line,managed editor jakh boq location budget line,jakh.boq.location.budget.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and not (user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_project_manager') or user.has_group('jakh_core.group_finance')) else []"
+managed_editor_jakh_project_threshold_policy,managed editor jakh project threshold policy,jakh.project.threshold.policy,,cud,"[('id', '=', 0)] if user.jakh_access_managed and not (user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_project_manager') or user.has_group('jakh_core.group_finance')) else []"
+managed_editor_jakh_project_threshold_alert,managed editor jakh project threshold alert,jakh.project.threshold.alert,,cud,"[('id', '=', 0)] if user.jakh_access_managed and not (user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_project_manager') or user.has_group('jakh_core.group_finance')) else []"
+managed_editor_jakh_project_control_entry,managed editor jakh project control entry,jakh.project.control.entry,,cud,"[('id', '=', 0)] if user.jakh_access_managed and not (user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_project_manager') or user.has_group('jakh_core.group_finance') or user.has_group('stock.group_stock_user') or user.has_group('account.group_account_user')) else []"
+commercial_submission_evidence,Commercial immutable submission evidence,jakh.certificate.review,jakh_core.group_commercial,cr,
+planner_report_cash_forecast,Planner approved cash forecast report source,jakh.project.cash.forecast,jakh_core.group_planner,r,
+commercial_report_cash_forecast,Commercial approved cash forecast report source,jakh.project.cash.forecast,jakh_core.group_commercial,r,

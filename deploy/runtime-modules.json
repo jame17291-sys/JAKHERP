@@ -10,7 +10,7 @@
     "base_report_wkhtmltox", "base_setup", "bus", "calendar", "calendar_sms", "contacts",
     "crm", "crm_iap_enrich", "crm_iap_mine", "crm_mail_plugin", "crm_sale_project", "crm_sms",
     "digest", "google_gmail", "html_editor", "http_routing", "iap", "iap_crm", "iap_mail",
-    "jakh_assurance", "jakh_branding", "jakh_core", "jakh_estimate", "jakh_migration",
+    "jakh_assurance", "jakh_branding", "jakh_core", "jakh_designer", "jakh_estimate", "jakh_migration",
     "jakh_operations", "jakh_workflow", "l10n_account_withholding_tax", "l10n_ae", "l10n_gcc_invoice", "l10n_sa",
     "l10n_gcc_invoice_stock_account", "mail", "mail_bot", "mail_plugin", "microsoft_outlook",
     "mysubscription", "onboarding", "partner_autocomplete", "payment", "phone_validation",

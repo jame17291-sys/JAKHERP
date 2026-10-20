@@ -1,0 +1,123 @@
+<odoo>
+  <record id="project_process_navigation" model="ir.ui.view">
+    <field name="name">project.project.jakh.process.navigation</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_jakh_process_wbs" type="object" class="oe_stat_button" icon="account_tree"><field name="jakh_process_wbs_count" widget="statinfo" string="WBS / Budgets"/></button>
+      <button name="action_jakh_process_contracts" type="object" class="oe_stat_button" icon="description" groups="jakh_core.group_financial,jakh_core.group_technical,stock.group_stock_user"><field name="jakh_process_contract_count" widget="statinfo" string="Contracts"/></button>
+      <button name="action_jakh_process_requests" type="object" class="oe_stat_button" icon="shopping_cart" groups="jakh_core.group_financial,jakh_core.group_technical,stock.group_stock_user"><field name="jakh_process_request_count" widget="statinfo" string="Requisitions"/></button>
+      <button name="action_jakh_process_materials" type="object" class="oe_stat_button" icon="inventory_2" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement"><field name="jakh_process_material_count" widget="statinfo" string="Site materials"/></button>
+      <button name="action_jakh_process_services" type="object" class="oe_stat_button" icon="checklist" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_finance"><field name="jakh_process_service_count" widget="statinfo" string="Service entries"/></button>
+      <button name="action_jakh_process_certificates" type="object" class="oe_stat_button" icon="description" groups="jakh_core.group_financial,jakh_core.group_technical"><field name="jakh_process_certificate_count" widget="statinfo" string="Client certificates"/></button>
+      <button name="action_jakh_process_variations" type="object" class="oe_stat_button" icon="swap_horiz" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"><field name="jakh_process_variation_count" widget="statinfo" string="Variations"/></button>
+      <button name="action_jakh_process_final_accounts" type="object" class="oe_stat_button" icon="flag" groups="jakh_core.group_manager,jakh_core.group_finance"><field name="jakh_process_final_count" widget="statinfo" string="Final accounts"/></button>
+    </xpath></field>
+  </record>
+  <record id="contract_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.project.contract.process.navigation</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="contract_cash_navigation"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="attributes"><attribute name="groups"/></xpath>
+      <xpath expr="//button[@name='action_open_certificates']" position="replace"><button name="action_open_certificates" type="object" groups="jakh_core.group_financial,jakh_core.group_technical" class="oe_stat_button" icon="description"><field name="jakh_process_certificate_count" widget="statinfo" string="Client certificates"/></button></xpath>
+      <xpath expr="//button[@name='action_open_cash_documents']" position="replace"><button name="action_open_cash_documents" type="object" groups="jakh_core.group_manager,jakh_core.group_finance" class="oe_stat_button" icon="payments"><field name="jakh_process_cash_count" widget="statinfo" string="Advances / Retention"/></button></xpath>
+      <xpath expr="//button[@name='action_open_final_accounts']" position="replace"><button name="action_open_final_accounts" type="object" groups="jakh_core.group_manager,jakh_core.group_finance" class="oe_stat_button" icon="flag"><field name="jakh_process_final_count" widget="statinfo" string="Final accounts"/></button></xpath>
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_jakh_process_project" type="object" class="oe_stat_button" icon="folder_open" string="Project"/>
+        <button name="action_jakh_process_sale" type="object" class="oe_stat_button" icon="edit_square" string="Sales order" groups="jakh_core.group_estimator,jakh_core.group_manager" invisible="not sale_order_id"/>
+        <button name="action_jakh_process_variations" type="object" class="oe_stat_button" icon="swap_horiz"><field name="jakh_process_variation_count" widget="statinfo" string="Variations"/></button>
+      </xpath>
+    </field>
+  </record>
+  <record id="request_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.purchase.request.process.navigation</field><field name="model">jakh.purchase.request</field><field name="inherit_id" ref="request_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_project" type="object" class="oe_stat_button" icon="folder_open" string="Project"/>
+      <button name="action_jakh_process_orders" type="object" class="oe_stat_button" icon="shopping_cart" groups="jakh_core.group_financial" invisible="not jakh_process_order_count"><field name="jakh_process_order_count" widget="statinfo" string="Purchase orders"/></button>
+      <button name="action_jakh_process_materials" type="object" class="oe_stat_button" icon="inventory_2" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement" invisible="not jakh_process_material_count"><field name="jakh_process_material_count" widget="statinfo" string="Site demand"/></button>
+    </div></xpath></field>
+  </record>
+  <record id="material_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.material.request.process.navigation</field><field name="model">jakh.material.request</field><field name="inherit_id" ref="material_request_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_project" type="object" class="oe_stat_button" icon="folder_open" string="Project"/>
+      <button name="action_jakh_process_request" type="object" class="oe_stat_button" icon="shopping_cart" string="Requisition" invisible="not request_id"/>
+      <button name="action_jakh_process_pickings" type="object" class="oe_stat_button" icon="local_shipping" invisible="not jakh_process_picking_count"><field name="jakh_process_picking_count" widget="statinfo" string="Issues / Returns"/></button>
+      <button name="action_jakh_process_returns" type="object" class="oe_stat_button" icon="undo" invisible="not jakh_process_return_count"><field name="jakh_process_return_count" widget="statinfo" string="Return requests"/></button>
+    </div></xpath></field>
+  </record>
+  <record id="purchase_process_navigation" model="ir.ui.view">
+    <field name="name">purchase.order.jakh.process.navigation</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <field name="jakh_request_id" invisible="1"/>
+      <button name="action_jakh_process_request" type="object" class="oe_stat_button" icon="shopping_cart" string="Requisition" invisible="not jakh_request_id"/>
+      <button name="action_jakh_process_services" type="object" class="oe_stat_button" icon="checklist" groups="jakh_core.group_financial" invisible="not jakh_process_service_count"><field name="jakh_process_service_count" widget="statinfo" string="Service entries"/></button>
+      <button name="action_jakh_process_agreements" type="object" class="oe_stat_button" icon="description" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not jakh_process_agreement_count"><field name="jakh_process_agreement_count" widget="statinfo" string="Finance agreements"/></button>
+    </xpath></field>
+  </record>
+  <record id="ses_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.subcontract.service.entry.process.navigation</field><field name="model">jakh.subcontract.service.entry</field><field name="inherit_id" ref="ses_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box" groups="jakh_core.group_financial">
+      <button name="action_jakh_process_order" type="object" class="oe_stat_button" icon="shopping_cart" string="Purchase order"/>
+      <button name="action_jakh_process_certificates" type="object" class="oe_stat_button" icon="description" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not jakh_process_certificate_count"><field name="jakh_process_certificate_count" widget="statinfo" string="Supplier certificates"/></button>
+      <button name="action_jakh_process_invoice" type="object" class="oe_stat_button" icon="edit_square" string="Supplier bill" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not invoice_id"/>
+    </div></xpath></field>
+  </record>
+  <record id="certificate_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.payment.certificate.process.navigation</field><field name="model">jakh.payment.certificate</field><field name="inherit_id" ref="certificate_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_contract" type="object" class="oe_stat_button" icon="description" string="Contract"/>
+      <button name="action_jakh_process_project" type="object" class="oe_stat_button" icon="folder_open" string="Project"/>
+      <button name="action_jakh_process_invoice" type="object" class="oe_stat_button" icon="edit_square" string="Client invoice" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not invoice_id"/>
+    </div></xpath></field>
+  </record>
+  <record id="cash_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.contract.cash.document.process.navigation</field><field name="model">jakh.contract.cash.document</field><field name="inherit_id" ref="cash_document_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_contract" type="object" class="oe_stat_button" icon="description" string="Contract"/>
+      <button name="action_jakh_process_invoice" type="object" class="oe_stat_button" icon="edit_square" string="Client invoice" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not invoice_id"/>
+    </div></xpath></field>
+  </record>
+  <record id="agreement_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.subcontract.finance.agreement.process.navigation</field><field name="model">jakh.subcontract.finance.agreement</field><field name="inherit_id" ref="subcontract_finance_agreement_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_order" type="object" class="oe_stat_button" icon="shopping_cart" string="Purchase order"/>
+      <button name="action_jakh_process_certificates" type="object" class="oe_stat_button" icon="description"><field name="jakh_process_certificate_count" widget="statinfo" string="Supplier certificates"/></button>
+      <button name="action_jakh_process_cash" type="object" class="oe_stat_button" icon="payments"><field name="jakh_process_cash_count" widget="statinfo" string="Advances / Retention"/></button>
+    </div></xpath></field>
+  </record>
+  <record id="supplier_certificate_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.subcontract.payment.certificate.process.navigation</field><field name="model">jakh.subcontract.payment.certificate</field><field name="inherit_id" ref="subcontract_payment_certificate_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_agreement" type="object" class="oe_stat_button" icon="description" string="Finance agreement"/>
+      <button name="action_jakh_process_service" type="object" class="oe_stat_button" icon="checklist" string="Service entry"/>
+      <button name="action_jakh_process_invoice" type="object" class="oe_stat_button" icon="edit_square" string="Supplier bill" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not invoice_id"/>
+    </div></xpath></field>
+  </record>
+  <record id="supplier_cash_process_navigation" model="ir.ui.view">
+    <field name="name">jakh.subcontract.cash.document.process.navigation</field><field name="model">jakh.subcontract.cash.document</field><field name="inherit_id" ref="subcontract_cash_document_form"/>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="before"><div class="oe_button_box" name="button_box">
+      <button name="action_jakh_process_agreement" type="object" class="oe_stat_button" icon="description" string="Finance agreement"/>
+      <button name="action_jakh_process_invoice" type="object" class="oe_stat_button" icon="edit_square" string="Supplier bill" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not invoice_id"/>
+    </div></xpath></field>
+  </record>
+  <record id="picking_process_navigation" model="ir.ui.view">
+    <field name="name">stock.picking.jakh.process.navigation</field><field name="model">stock.picking</field><field name="inherit_id" ref="stock.view_picking_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><field name="jakh_material_request_id" invisible="1"/><button name="action_jakh_process_material" type="object" class="oe_stat_button" icon="inventory_2" string="Site demand" invisible="not jakh_material_request_id"/></xpath></field>
+  </record>
+  <record id="invoice_process_navigation" model="ir.ui.view">
+    <field name="name">account.move.jakh.process.navigation</field><field name="model">account.move</field><field name="inherit_id" ref="account.view_move_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <field name="jakh_certificate_id" invisible="1"/><field name="jakh_cash_document_id" invisible="1"/><field name="jakh_service_entry_id" invisible="1"/><field name="jakh_subcontract_certificate_id" invisible="1"/><field name="jakh_subcontract_cash_document_id" invisible="1"/>
+      <button name="action_jakh_process_certificate" type="object" class="oe_stat_button" icon="description" string="Client certificate" groups="jakh_core.group_financial" invisible="not jakh_certificate_id"/>
+      <button name="action_jakh_process_cash" type="object" class="oe_stat_button" icon="payments" string="Advance / Retention" groups="jakh_core.group_financial" invisible="not jakh_cash_document_id"/>
+      <button name="action_jakh_process_service" type="object" class="oe_stat_button" icon="checklist" string="Service entry" groups="jakh_core.group_financial" invisible="not jakh_service_entry_id"/>
+      <button name="action_jakh_process_supplier_certificate" type="object" class="oe_stat_button" icon="description" string="Supplier certificate" groups="jakh_core.group_financial" invisible="not jakh_subcontract_certificate_id"/>
+      <button name="action_jakh_process_supplier_cash" type="object" class="oe_stat_button" icon="payments" string="Supplier advance / Retention" groups="jakh_core.group_financial" invisible="not jakh_subcontract_cash_document_id"/>
+    </xpath></field>
+  </record>
+  <record id="sale_process_navigation" model="ir.ui.view">
+    <field name="name">sale.order.jakh.process.navigation</field><field name="model">sale.order</field><field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_jakh_process_contracts" type="object" class="oe_stat_button" icon="description" groups="jakh_core.group_financial" invisible="not jakh_process_contract_count"><field name="jakh_process_contract_count" widget="statinfo" string="Contracts"/></button>
+      <button name="action_jakh_process_client_invoices" type="object" class="oe_stat_button" icon="edit_square" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not jakh_process_invoice_count"><field name="jakh_process_invoice_count" widget="statinfo" string="Client invoices"/></button>
+    </xpath></field>
+  </record>
+</odoo>

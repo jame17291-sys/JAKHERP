@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="forecast_reconciliation_form" model="ir.ui.view">
+    <field name="name">jakh.project.forecast.reconciliation.form</field>
+    <field name="model">jakh.project.forecast</field>
+    <field name="inherit_id" ref="jakh_operations.forecast_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='basis']/.." position="before">
+        <group string="Cost to complete" groups="jakh_core.group_financial">
+          <group string="Dated source costs">
+            <field name="current_actual_cost" invisible="state != 'draft'"/>
+            <field name="current_commitments" invisible="state != 'draft'"/>
+            <field name="actual_cost_snapshot" invisible="state == 'draft' or not breakdown_recorded"/>
+            <field name="commitments_snapshot" invisible="state == 'draft' or not breakdown_recorded"/>
+            <field name="breakdown_recorded" invisible="1"/>
+          </group>
+          <group string="Reviewed remaining costs">
+            <field name="remaining_committed_cost" readonly="state != 'draft'"/>
+            <field name="remaining_uncommitted_cost" readonly="state != 'draft'"/>
+            <field name="risk_allowance" readonly="state != 'draft'"/>
+          </group>
+          <div class="alert alert-info" role="status">Final cost must equal actual cost plus remaining committed work, other remaining work and risk. Include each cost once. Reconcile supplier balances separately; total commitments less actual cost is only a minimum exposure comparison.</div>
+          <group colspan="2"><field name="commitment_adjustment_reason" readonly="state != 'draft'"/></group>
+          <div class="alert alert-warning" role="status" invisible="state == 'draft' or breakdown_recorded">Historical forecast: no cost breakdown was recorded. Its approved value is preserved; submit a reconciled revision for the next review.</div>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="control_forecast_basis_form" model="ir.ui.view">
+    <field name="name">jakh.project.control.forecast.basis.form</field>
+    <field name="model">jakh.project.control.report</field>
+    <field name="inherit_id" ref="jakh_operations.control_report_form"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='line_ids']/list/field[@name='forecast_final_cost']" position="after"><field name="forecast_basis" optional="show"/><field name="forecast_date" optional="hide"/></xpath></field>
+  </record>
+  <record id="control_forecast_basis_list" model="ir.ui.view">
+    <field name="name">jakh.project.control.forecast.basis.list</field>
+    <field name="model">jakh.project.control.report.line</field>
+    <field name="inherit_id" ref="jakh_operations.control_report_line_list"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='forecast_final_cost']" position="after"><field name="forecast_basis" optional="show"/><field name="forecast_date" optional="hide"/></xpath></field>
+  </record>
+</odoo>

@@ -1,0 +1,241 @@
+<odoo>
+  <data noupdate="1">
+    <record id="access_preset_director" model="jakh.access.preset">
+      <field name="name">Construction Director</field>
+      <field name="code">director</field>
+      <field name="description">Broad construction oversight, estimate approval and handover, WBS release, operational approvals and native finance management. No Settings or Platform Owner rights.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_manager')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_project_manager" model="jakh.access.preset">
+      <field name="name">Project Manager</field>
+      <field name="code">project_manager</field>
+      <field name="description">Prepares project requisitions, measurements, forecasts, budget revisions and variations. Reviews requisitions, site demands and commercial certificate stages. Final finance approval remains separate; native Project Administrator rights are included.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_project_manager')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_commercial_manager" model="jakh.access.preset">
+      <field name="name">Commercial Manager</field>
+      <field name="code">commercial_manager</field>
+      <field name="description">Prepares commercial measurements, variations and subcontract information, and reviews commercial certificate stages. Does not grant native accounting posting or final finance approval.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_commercial_reviewer')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_quantity_surveyor" model="jakh.access.preset">
+      <field name="name">Quantity Surveyor</field>
+      <field name="code">quantity_surveyor</field>
+      <field name="description">Prepares BOQ measurements, certificates and commercial change information with prices visible. Commercial and finance approval remain with authorized reviewers.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_commercial')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_estimator" model="jakh.access.preset">
+      <field name="name">Estimator</field>
+      <field name="code">estimator</field>
+      <field name="description">Imports and prices BOQs, prepares estimate versions and submits studies for review. Estimate approval and award handover remain with the Construction Director.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_estimator')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_technical_engineer" model="jakh.access.preset">
+      <field name="name">Technical Engineer</field>
+      <field name="code">technical_engineer</field>
+      <field name="description">Prepares requisition quantities, measurements and technical documents. May review the technical certificate stage when the contract route requires it; no finance approval. JAKH construction cost fields are hidden; native app visibility follows its own rules.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_technical')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_site_engineer" model="jakh.access.preset">
+      <field name="name">Site Engineer</field>
+      <field name="code">site_engineer</field>
+      <field name="description">Records site quantities, supporting documents and measurements. Project, commercial and finance approvals remain with the designated reviewers. JAKH construction cost fields are hidden; native app visibility follows its own rules.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_technical')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_planner" model="jakh.access.preset">
+      <field name="name">Planning Engineer</field>
+      <field name="code">planner</field>
+      <field name="description">Prepares project progress and forecast information and reads project-control reports with financial values. Does not approve budgets, forecasts, variations or financial posting.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_planner')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_procurement" model="jakh.access.preset">
+      <field name="name">Procurement Officer</field>
+      <field name="code">procurement</field>
+      <field name="description">Prepares supplier pricing and purchasing, releases approved requisitions to purchase orders and prepares stores execution. Includes native purchase and stock user rights; requisition and finance approvals remain separate.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_procurement')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_storekeeper" model="jakh.access.preset">
+      <field name="name">Storekeeper</field>
+      <field name="code">storekeeper</field>
+      <field name="description">Handles native stock receipts and transfers and prepares approved project material issues and returns. Does not grant purchasing or demand approval. JAKH construction cost fields are hidden; native stock and product visibility follows its own rules.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_accountant" model="jakh.access.preset">
+      <field name="name">Accountant</field>
+      <field name="code">accountant</field>
+      <field name="description">Works with company finance, contracts, certificates and financial reports. Includes native invoice posting and payment reconciliation plus existing JAKH finance approvals; this is not a draft-only role.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_financial_controller" model="jakh.access.preset">
+      <field name="name">Financial Controller</field>
+      <field name="code">financial_controller</field>
+      <field name="description">Reviews project budgets, forecasts, variations and certificates, with native accounting posting and reconciliation. Does not grant Settings administration or purchasing management.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_quality_hse" model="jakh.access.preset">
+      <field name="name">Quality &amp; HSE Officer</field>
+      <field name="code">quality_hse</field>
+      <field name="description">Prepares and reviews inspections, NCRs, incidents, permits, corrective actions and controlled documents. Evidence and independent-review requirements remain in force. JAKH construction cost fields are hidden; native app visibility follows its own rules.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_quality')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_document_controller" model="jakh.access.preset">
+      <field name="name">Document Controller</field>
+      <field name="code">document_controller</field>
+      <field name="description">Creates controlled documents and revisions and supports assigned document reviews. Does not grant quality-case approval, prices or financial posting.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_document_controller')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_auditor" model="jakh.access.preset">
+      <field name="name">Read-only Auditor</field>
+      <field name="code">auditor</field>
+      <field name="description">Reads permitted project, commercial and accounting evidence. Managed read-only controls block business creation, edits, approvals, posting and reconciliation; personal report generation remains available.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_auditor')])]" />
+      <field name="readonly_business" eval="True" />
+    </record>
+    <record id="access_preset_cfo" model="jakh.access.preset">
+      <field name="name">Chief Financial Officer (CFO)</field>
+      <field name="code">cfo</field>
+      <field name="description">Oversees company finance and JAKH finance approvals, with native accounting management, posting and reconciliation. Does not grant Platform Owner, Settings or procurement-manager rights.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance'), ref('account.group_account_manager')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_project_accountant" model="jakh.access.preset">
+      <field name="name">Project Accountant</field>
+      <field name="code">project_accountant</field>
+      <field name="description">Works on assigned project finance and commercial records, with existing JAKH finance approvals and native posting and reconciliation. Native accounting records may remain company-wide; this is not a draft-only role.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_ap_clerk" model="jakh.access.preset">
+      <field name="name">Accounts Payable Clerk</field>
+      <field name="code">ap_clerk</field>
+      <field name="description">Prepares draft supplier bills and vendor credit notes under the payable scope. Does not grant posting, payments, reconciliation, customer receivables or general finance-controller rights.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">payable</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_ap_clerk')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_ar_clerk" model="jakh.access.preset">
+      <field name="name">Accounts Receivable Clerk</field>
+      <field name="code">ar_clerk</field>
+      <field name="description">Prepares draft customer invoices and customer credit notes under the receivable scope. Does not grant posting, receipts, reconciliation, supplier payables or general finance-controller rights.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">receivable</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_ar_clerk')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_purchase_manager" model="jakh.access.preset">
+      <field name="name">Purchasing Manager</field>
+      <field name="code">purchase_manager</field>
+      <field name="description">Manages purchasing and native purchase-order approvals, supplier pricing and approved requisition release. Includes stock user access; does not grant Construction Director or final finance approval.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_procurement'), ref('purchase.group_purchase_manager')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_subcontractor_manager" model="jakh.access.preset">
+      <field name="name">Subcontract Manager</field>
+      <field name="code">subcontractor_manager</field>
+      <field name="description">Prepares and reviews subcontract commercial information and applicable commercial certificate stages. Final supplier certification, invoices and payment approval remain with authorized Finance roles.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_commercial_reviewer')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_tendering_manager" model="jakh.access.preset">
+      <field name="name">Tendering Manager</field>
+      <field name="code">tendering_manager</field>
+      <field name="description">Coordinates BOQ intake, pricing, estimate versions and commercial award preparation. Estimate approval and controlled project handover remain with the Construction Director.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_estimator'), ref('jakh_core.group_commercial')])]" />
+      <field name="readonly_business" eval="False" />
+    </record>
+    <record id="access_preset_hr_manager" model="jakh.access.preset">
+      <field name="name">HR Manager</field>
+      <field name="code">hr_manager</field>
+      <field name="description">Unavailable until an approved HR capability is implemented and enabled. This preset grants no HR, employee administration or payroll permissions by itself.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [])]" />
+      <field name="readonly_business" eval="False" />
+      <field name="required_module">hr</field>
+    </record>
+    <record id="access_preset_payroll_officer" model="jakh.access.preset">
+      <field name="name">Payroll Officer</field>
+      <field name="code">payroll_officer</field>
+      <field name="description">Unavailable until an approved payroll capability is implemented and enabled. This preset grants no payroll calculation, posting or payment permissions.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [])]" />
+      <field name="readonly_business" eval="False" />
+      <field name="required_module">hr_payroll</field>
+    </record>
+    <record id="access_preset_timekeeper" model="jakh.access.preset">
+      <field name="name">Timekeeper</field>
+      <field name="code">timekeeper</field>
+      <field name="description">Unavailable until an approved timekeeping capability is implemented and enabled. Labour-cost intake is not employee attendance or payroll; this preset grants no timekeeping permissions by itself.</field>
+      <field name="scope_default">assigned</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [])]" />
+      <field name="readonly_business" eval="False" />
+      <field name="required_module">hr</field>
+    </record>
+    <record id="access_preset_inventory_manager" model="jakh.access.preset">
+      <field name="name">Inventory Manager</field>
+      <field name="code">inventory_manager</field>
+      <field name="description">Broader native inventory configuration and valuation visibility than Storekeeper. Manages stock operations and approved material issue and return preparation. Does not grant purchasing, direct accounting posting or Settings administration.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_storekeeper'), ref('stock.group_stock_manager')])]"/>
+      <field name="readonly_business" eval="False"/>
+    </record>
+  </data>
+</odoo>

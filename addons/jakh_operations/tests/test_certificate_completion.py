@@ -27,11 +27,12 @@ class CommercialCompletionCase(TransactionCase):
         cls.wbs.action_release()
         cls.unit = cls.env.ref('uom.product_uom_unit')
 
-    def _contract(self, policy='finance_only'):
+    def _contract(self, policy='finance_only', independent=False):
         contract = self.env['jakh.project.contract'].with_user(self.manager).create({
             'name': 'Controlled completion contract', 'project_id': self.project.id, 'partner_id': self.customer.id,
             'journal_id': self.journal.id, 'income_account_id': self.income.id,
             'certificate_review_policy': policy,
+            'certificate_independent_review': independent,
             'line_ids': [Command.create({'code': 'CC-BOQ', 'name': 'Original measured scope', 'wbs_id': self.wbs.id,
                 'uom_id': self.unit.id, 'quantity': 10, 'unit_price': 100, 'original_direct_unit_cost': 80,
                 'original_cost_total': 800, 'original_budget_total': 800, 'source_line_uuid': 'cc-source-line-1'})],
@@ -48,6 +49,37 @@ class CommercialCompletionCase(TransactionCase):
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestCertificateCompletion(CommercialCompletionCase):
+    def test_independent_finance_review_rejects_creator_and_submitter(self):
+        contract = self._contract(independent=True)
+        certificate = self._certificate(contract, 5)
+        certificate.action_submit()
+        self.assertTrue(certificate.independent_review_snapshot)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            certificate.action_approve()
+        certificate.with_user(self.finance).action_approve()
+        self.assertEqual(certificate.approved_by, self.finance)
+        self.assertEqual(certificate.state, 'approved')
+
+    def test_manager_cannot_take_two_independent_review_stages(self):
+        contract = self._contract('technical_commercial_finance', independent=True)
+        certificate = self._certificate(contract, 5)
+        certificate.action_submit()
+        reviewer = new_test_user(self.env, login='completion.independent.director', groups='jakh_core.group_manager')
+        certificate.with_user(reviewer).action_review_approve()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            certificate.with_user(reviewer).action_review_approve()
+        certificate.with_user(self.pm).action_review_approve()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            certificate.with_user(reviewer).action_approve()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            certificate.write({'independent_review_snapshot': False})
+        with self.assertRaises(UserError), self.cr.savepoint():
+            contract.write({'certificate_independent_review': False})
+        certificate.with_user(self.finance).action_approve()
+        self.assertEqual(certificate.review_ids.filtered(
+            lambda review: review.decision in ('accepted', 'approved')).reviewer_id,
+            reviewer | self.pm | self.finance)
+
     def test_full_route_return_resubmit_and_no_finance_bypass(self):
         contract = self._contract('technical_commercial_finance')
         certificate = self._certificate(contract, 5, self.technical)

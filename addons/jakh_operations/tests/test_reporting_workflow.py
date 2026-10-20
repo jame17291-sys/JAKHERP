@@ -1,5 +1,9 @@
+import csv
+import io
 import json
 from datetime import timedelta
+from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
@@ -81,8 +85,11 @@ class TestReportingWorkflow(TransactionCase):
         return progress
 
     def _forecast(self, wbs, date, amount):
+        actual = float(self.env['jakh.project.control.entry'].with_user(self.manager)._sum(wbs, ['actual_cost'], date))
+        committed = max(0, float(self.env['jakh.project.control.entry'].with_user(self.manager)._sum(wbs, ['commitment'], date)) - max(0, actual))
         forecast = self.env['jakh.project.forecast'].with_user(self.manager).create({
             'wbs_id': wbs.id, 'as_of_date': date, 'forecast_final_cost': amount,
+            'remaining_committed_cost': committed, 'remaining_uncommitted_cost': amount - actual - committed,
             'basis': 'Reviewed commitments, productivity and remaining work.',
         })
         forecast.action_submit()
@@ -125,6 +132,8 @@ class TestReportingWorkflow(TransactionCase):
             'project_id': self.project.id, 'as_of_date': '2026-01-20',
         })
         report.action_generate()
+        self.assertEqual(report.line_ids.filtered(lambda line: line.wbs_id == self.wbs).forecast_basis, 'approved')
+        self.assertEqual(report.line_ids.filtered(lambda line: line.wbs_id == wbs2).forecast_basis, 'budget_fallback')
         first = report.line_ids.filtered(lambda line: line.wbs_id == self.wbs)
         self.assertEqual(first.planned_value, 300)
         self.assertEqual(first.earned_value, 250)
@@ -186,6 +195,49 @@ class TestReportingWorkflow(TransactionCase):
         self.assertTrue(bytes(delivery.xlsx_attachment_id.raw).startswith(b'PK'))
         self.assertEqual(delivery.csv_attachment_id.res_model, 'jakh.report.delivery')
         self.assertEqual(delivery.csv_attachment_id.res_id, delivery.id)
+
+    def test_cvr_exports_distinguish_approved_forecast_from_provisional_budget(self):
+        fallback = self.env['jakh.wbs'].with_user(self.manager).create({
+            'name': 'Budget fallback package', 'code': 'RPT-FALLBACK',
+            'project_id': self.project.id, 'budget_amount': 4000,
+        })
+        fallback.action_release()
+        self._forecast(self.wbs, '2026-01-18', 1400)
+        schedule = self._schedule(next_run_on='2026-01-20')
+        delivery = schedule._run_once(scheduled=True, run_on='2026-01-20')
+        self.assertEqual(delivery.state, 'generated')
+        labels = delivery.env['jakh.project.control.report.line'].fields_get(['forecast_basis', 'forecast_date'])
+        choices = dict(labels['forecast_basis']['selection'])
+
+        csv_rows = list(csv.reader(io.StringIO(bytes(delivery.csv_attachment_id.raw).decode('utf-8-sig'))))
+        namespace = {'m': 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'}
+        with ZipFile(io.BytesIO(bytes(delivery.xlsx_attachment_id.raw))) as archive:
+            strings = ElementTree.fromstring(archive.read('xl/sharedStrings.xml'))
+            shared = [''.join(node.itertext()) for node in strings.findall('m:si', namespace)]
+            sheet = ElementTree.fromstring(archive.read('xl/worksheets/sheet1.xml'))
+            xlsx_rows = []
+            for row in sheet.findall('m:sheetData/m:row', namespace):
+                values = {}
+                for cell in row.findall('m:c', namespace):
+                    column = 0
+                    for letter in cell.attrib['r']:
+                        if not letter.isalpha():
+                            break
+                        column = column * 26 + ord(letter) - ord('A') + 1
+                    value = cell.find('m:v', namespace)
+                    values[column - 1] = shared[int(value.text)] if value is not None and cell.attrib.get('t') == 's' else value.text if value is not None else ''
+                xlsx_rows.append([values.get(index, '') for index in range(max(values, default=-1) + 1)])
+
+        for rows in (csv_rows, xlsx_rows):
+            header = next(row for row in rows if row and row[0] == delivery.env._('WBS'))
+            self.assertEqual(header[1:3], [labels['forecast_basis']['string'], labels['forecast_date']['string']])
+            approved = next(row for row in rows if row and row[0] == self.wbs.display_name)
+            provisional = next(row for row in rows if row and row[0] == fallback.display_name)
+            total = next(row for row in rows if row and row[0] == delivery.env._('Project total'))
+            self.assertEqual(approved[1:3], [choices['approved'], '2026-01-18'])
+            self.assertEqual(provisional[1:3], [choices['budget_fallback'], ''])
+            self.assertEqual(total[1:3], ['', ''])
+            self.assertAlmostEqual(float(total[header.index(delivery.env['jakh.project.control.report.line'].fields_get(['forecast_final_cost'])['forecast_final_cost']['string'])]), 5400)
 
     def test_manual_run_preserves_future_schedule_and_immutable_scope(self):
         due = fields.Date.today() + timedelta(days=15)

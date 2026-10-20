@@ -1,0 +1,16 @@
+<odoo>
+  <record id="action_designer_report" model="ir.actions.report">
+    <field name="name">JAKH Custom Report</field>
+    <field name="model">jakh.designer.report</field>
+    <field name="report_type">qweb-html</field>
+    <field name="report_name">jakh_designer.report_document</field>
+  </record>
+  <template id="report_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.basic_layout"><div class="page">
+      <h1 t-out="result['name']"/><p><span t-out="result['company']"/> · <span t-out="result['at']"/> UTC</p>
+      <p t-if="result['total'] &gt; result['limit']">Showing the first <span t-out="result['limit']"/> records of <span t-out="result['total']"/>. Narrow the filters to include the complete result.</p>
+      <table class="table table-sm"><thead><tr><th t-foreach="result['columns']" t-as="column"><span t-out="column['label']"/></th></tr></thead><tbody><t t-foreach="result['groups']" t-as="group"><tr t-if="result['group_by']"><th t-att-colspan="len(result['columns'])" t-out="group['name']"/></tr><tr t-foreach="group['rows']" t-as="row"><td t-foreach="result['columns']" t-as="column"><span t-out="row['_display'][column['key']]"/></td></tr></t></tbody></table>
+      <p>Record permissions and the selected company are applied. This report does not approve or post transactions.</p>
+    </div></t></t></t>
+  </template>
+</odoo>

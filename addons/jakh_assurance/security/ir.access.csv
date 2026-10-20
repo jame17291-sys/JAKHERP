@@ -17,3 +17,11 @@ revision_quality,Quality revision editors,jakh.document.revision,jakh_core.group
 revision_manager,Revision management,jakh.document.revision,jakh_core.group_manager,crud,
 revision_company,Revision company scope,jakh.document.revision,,crud,"[('company_id', 'in', company_ids)]"
 revision_document,Revision document visibility,jakh.document.revision,,crud,"[('document_id', 'access', 'read')]"
+managed_readonly_jakh_assurance_case,managed readonly jakh assurance case,jakh.assurance.case,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_assurance_case,auditor read jakh assurance case,jakh.assurance.case,jakh_core.group_auditor,r,
+managed_readonly_jakh_document,managed readonly jakh document,jakh.document,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_document,auditor read jakh document,jakh.document,jakh_core.group_auditor,r,
+managed_readonly_jakh_document_revision,managed readonly jakh document revision,jakh.document.revision,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_document_revision,auditor read jakh document revision,jakh.document.revision,jakh_core.group_auditor,r,
+document_control_jakh_document,document control jakh document,jakh.document,jakh_core.group_document_controller,cru,
+document_control_jakh_document_revision,document control jakh document revision,jakh.document.revision,jakh_core.group_document_controller,cru,

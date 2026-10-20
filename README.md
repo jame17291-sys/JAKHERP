@@ -19,10 +19,12 @@ the code. A new assistant must have access to this private repository and its
 checkout; GitHub access does not itself create an ERP owner account.
 
 The repository contains no database dumps, filestores, passwords, API keys,
-invitation links, virtual environments or machine binaries. Existing demo changes
-and uploaded files need a separate encrypted state transfer. **That private-hosting
-transfer and destination restore have not yet been completed. Do not retire the
-original installation until they pass.**
+invitation links, virtual environments or machine binaries. Existing records and
+uploaded files need a consistent private state transfer. The recorded 17 October
+hosted release restored/promoted the existing VM dataset and added a fictional
+connected demonstration; it does not establish transfer of every original-laptop
+record or customer production acceptance. Keep original state recoverable. Read
+[the current release handover](deploy/CURRENT-RELEASE.md) before host operations.
 
 ## Current connected workflow
 
@@ -39,6 +41,7 @@ certificates → posted invoices and reconciled payments → final account/close
 | `jakh_assurance` | Controlled drawings/specifications/revisions, reviews, inspections, NCRs, incidents, permits, risks and corrective actions |
 | `jakh_migration` | Reviewed CRM intake with source identity/currency/provenance; no legacy password or opening-balance import |
 | `jakh_branding` | JAKH navigation/theme/help/demo guide, native English/Arabic switch/RTL, presentation cleanup and disabled external lead-generation guards |
+| `jakh_designer` | Optional fields/sections/tabs on twelve supported forms, owner/company-scoped operational reports and bounded activity/custom-field polling rules; original approvals and accounting controls remain in force |
 
 Standard sales, purchasing, stock, CRM, project, accounting, search/list/form,
 permissions and native translation behavior remain framework responsibilities.
@@ -62,9 +65,12 @@ routing, identity/MFA, backups, monitoring and the acceptance gates below.
 Do not use GitHub Pages as an ERP backend or enable the optional Keycloak
 development profile as production SSO.
 
-The original host did not have Docker: the image and restore-to-container path
-remain unaccepted until actually built, run and tested on the chosen host. Do not
-weaken pinned dependencies, isolation or enrollment to work around a failed build.
+The original Mac did not have Docker. A later exact hosted child image and
+restored-data cutover were verified on the VM. A fresh install from this checkout,
+future image or another customer's deployment needs its own acceptance. Preserve
+pinned dependencies, isolation and enrollment. The original Compose app is not
+the active hosted deployment authority; follow the current release handover
+instead of running old Compose app configuration against retained data.
 Native tooling supports macOS/Linux or WSL, not plain Windows Python. The native
 staging work directory is now this checkout's `work/`; old staging metadata and
 compiled binaries must not be copied as a portable environment.
@@ -99,7 +105,15 @@ node tests/test_dashboard_frontend.mjs
 node tests/test_language_switch_frontend.mjs
 node tests/test_routes_frontend.mjs
 node tests/test_crm_guidance_frontend.mjs
+node tests/test_designer_frontend.mjs
 ```
+
+CI includes portable source/control checks and frontend regressions, plus a
+separate native job using the checksum-verified vendor source, reviewed offline
+RTL compiler and a new synthetic PostgreSQL cluster. The native job covers all
+eight addons and checks the actual test-log summary. This describes configured
+coverage, not a claim that newly edited source has passed CI. See
+[verification and release gates](deploy/CURRENT-RELEASE.md#verification-and-release-gates).
 
 Install upstream requirements and the hashed `deploy/requirements-jakh.lock.txt`
 in an isolated environment. Set `JAKH_NATIVE_SOURCE` to the verified source and
@@ -120,6 +134,9 @@ or cleanse Git history. Never add runtime state, secret files or a workspace ZIP
 
 ## Delivery and acceptance records
 
+- [JAKH Designer: forms, reports and automations](docs/JAKH-DESIGNER.md)
+- [Connected demonstration in an existing company](deploy/CONNECTED-DEMO.md)
+- [Reconciled source-review fixes (commit 4bb0fe6)](requirements/REVIEW-FIXES.md)
 - [15-step contracting completion register](requirements/construction-completion-15.json)
 - [42-gap SOW acceptance matrix](requirements/acceptance-matrix.json)
 - [Requirements traceability](requirements/traceability.json)

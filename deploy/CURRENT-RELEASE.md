@@ -1,0 +1,180 @@
+# Current source and hosted-release handover
+
+Updated 20 October 2026 for the consolidated Claude Code handover. The current
+deployment facts below were recorded during the completed 20 October release;
+they are not a fresh server observation made during local cleanup.
+
+## Current hosted ERP: 20 October 2026
+
+The public ERP login is <https://jakh.net/web/login>; the app entry point is
+<https://jakh.net/jakh>. The selected Project Command Centre login design is live.
+Use the existing administrator login and password; no credentials are stored in
+this source tree. The agent did not know or use the administrator password, so
+the final redesign checks did not include a new successful administrator sign-in.
+
+| Component | Recorded active identity |
+|---|---|
+| GCP project | `project-ac4b53c4-ae4e-44ca-a52` |
+| VM / zone | `instance-20261015-185136` / `us-central1-a` |
+| ERP container | `jakh-login-option1-r4-live` |
+| ERP image | `sha256:fbbbd25b2c0680ece15224af83a5c52d76db000da557c47c5d3e340ecda19b88` |
+| Active database container | `jakh-access-presets-r1-a4-working-db` |
+| Active database volume | `jakh-access-presets-r1-a4-working-pg` |
+| Active application-data volume | `jakh-access-presets-r1-a4-working-data` |
+| Public gateway | `jakh-public-gateway-1` |
+| Public marketing site | `jakh-public-website-1` |
+
+The access-presets release from 19 October is the parent of this login release.
+It adds designation presets and a guided access setup, with company/project
+scope, preview and explicit application of the selected rights. The maintained
+source includes `jakh_core/models/access_setup.py`,
+`jakh_core/data/access_presets.xml` and the operational access policy. A preset
+does not prove that every requested designation has an implemented specialist
+module: the catalog descriptions and acceptance tests define the actual rights.
+
+The login release reused the same active database and application-data volume;
+it did not promote a rehearsal dataset or replay module defaults. The migration
+changed the single `jakh_branding.login_brand` view, its English/Arabic content
+and native template signaling. Validation preserved the other 704 public tables,
+12 catalog sections and 486 sequences. Fresh matched database/application-data
+backups were taken before the change, and a bounded login-view rollback was
+tested on a disposable copy. A future rollback must account for subsequent live
+writes; do not restore an old full database to undo this presentation change.
+
+Completed checks covered desktop and 390 px mobile layout, canonical public
+HTTP 200 in Chrome, native password-reset/passkey controls, non-cacheable login
+responses, rejection of missing CSRF tokens, normal rejection of an invalid
+account with a valid CSRF token, native stylesheet compilation and Arabic RTL
+using a fresh session with `Accept-Language: ar-001,ar;q=0.9,en;q=0.5`.
+A Python HTTP probe from the VM received Cloudflare 403 after cutover; the
+subsequent normal Chrome check confirmed public HTTP 200. These outcomes should
+not be confused when reading retained operator logs.
+
+The source overlay is `jakh-login-option1-20261020-r4`. Its source-manifest SHA-256
+is `5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a`;
+runtime-manifest SHA-256 is
+`675feca53194a64326c826bc86cbb85a39d8bc36a36e0a136f7db85cdb1f6750`.
+The final serving guard is
+`b787d0463543dfed726276b3a5387a6b41b0fb5f94968165b537488fbc3cd056`.
+Private configuration, recovery receipts, database dumps and SMTP settings remain
+outside the source tree on the VM.
+
+The active release directory is
+`/home/jame17291/.jakh-releases/login-option1-20261020-r4-final-runtime`.
+The previous ERP container `jakh-access-presets-r1-erp-a4-live` is stopped and
+retained. Do not start it alongside the current ERP against the shared database
+and filestore. The current ERP runs one cron thread and retains the established
+`app` gateway alias on `deploy_private`. The marketing site was unchanged by the
+login release. Source-only local consolidation did not alter these cloud resources.
+
+## Local source authority
+
+This `erp/` folder preserves the latest maintained custom-addon working tree,
+including previously uncommitted Designer, connected-process, financial-control,
+access-presets and login changes. The old GitHub baseline alone does not contain
+these changes. Check `git status` before making a new commit; local cleanup did
+not publish or deploy the consolidated tree.
+
+The four current login assets match the recorded release hashes: template
+`b6ad6cbb5f89469bdc1d7c356a2db6001a234d783819f14d3d909044e6c4d6dc`,
+stylesheet `711f98f24269344b1c386e9204d52f8741cd33f8517d21a804e4c7caad81eeb7`,
+Arabic catalog `2ae1967cdb8e7f14eae64a45a83fc223573026699ab1b780d2402aac66d311f7`
+and WebP `17e2a7ae2d8ba9b46cdcea8b875f60868e34c92de134b5133638007dcefb4668`.
+The superseded PNG is omitted because no active source references it.
+
+Production uses the canonical `jakh_erp` framework package and retained `odoo`
+compatibility alias. The maintained addon inputs still use legacy imports;
+`scripts/build_framework_fork.py` mechanically rewrites the reviewed imports
+when building the canonical runtime. Keep this build contract and upstream
+licenses intact. The eight-addon tree is the maintained input, not an export of
+the entire immutable production image. Consult the root handover for retained
+framework provenance, release helpers and private recovery material.
+
+## Recorded hosted checkpoint
+
+The 17 October connected release used exact child image
+`sha256:882ecb27f5e32c79c6b4b3cefd2f92a40857c8f5d512035aeb865cb9fc0a273e`.
+It retained the original image/database/filestore, matched backup and recovery
+receipts, then promoted a separately restored working database/filestore. The
+existing My Company/USD and earlier records were preserved. Its fictional
+scenario had 132 linked references, 30 posted moves and eight actual-cost facts;
+the rehearsal covered rollback, one committed seed and an idempotent retry.
+
+The operator's connected live handover records native owner login/CSRF,
+authenticated old-to-candidate-to-old through the same isolated gateway,
+dashboard/sales-order navigation, Arabic RTL dashboard, Designer draft editing
+and a saved private report with HTML printing. Designer PDF was disabled at that
+checkpoint; other native PDF paths have separate acceptance. Private receipts
+and state do not accompany a Git clone. Earlier staging counts and original-host
+prose remain historical evidence for their stated targets, not new test results.
+
+## Source and deployment authority
+
+There are eight maintained addons: `jakh_core`, `jakh_estimate`, `jakh_operations`,
+`jakh_assurance`, `jakh_migration`, `jakh_workflow`, `jakh_branding`, `jakh_designer`.
+The runtime profile is packaging input, not proof of current live installation,
+country configuration or statutory acceptance. Refresh the installed inventory.
+
+Local edits, including current financial-policy/reporting fixes, are not deployed
+merely because they exist or pass a local test. Freeze the reviewed source commit
+and payload hashes; reconcile them with the observed immutable image and its
+preserved overlays. Preserve upstream notices and the canonical/legacy import
+contract. Future vendor updates require fork compatibility review/regression;
+a pinned nightly version is provenance, not current vulnerability acceptance.
+
+The original Compose app configuration is recovery/reference material. The
+recorded hosted ERP uses a promoted working database/filestore and a guarded
+launcher with private configuration. Blindly running old Compose could resume an
+older app/dataset. Never initialize, seed or run installation tests on active or
+retained demonstration/customer data. Future backups must target the active
+working pair, not an older database that happens to retain its original name.
+
+## Safe release sequence
+
+1. Collect fresh app/DB/gateway IDs, immutable images, selected database/company,
+   mount/network bindings, installed modules and private launcher/configuration
+   hashes. Confirm deployment authority and free disk/RAM. Do not print secrets,
+   configuration bodies, session files, dumps or attachment contents.
+2. Build a source-only child from the observed immutable live image, preserving
+   startup metadata, branding/framework overlays and enrollment. Verify source
+   hashes before touching the app/DB. Review exactly which modules need updating.
+3. Coordinate an exact-source HTTP/cron stop and matched database-plus-filestore
+   snapshot. Restore independent new baseline, migration and disposable HTTP
+   targets. On copies, rehearse approved updates and native regressions; reconcile
+   earlier records, attachments, finance and permissions. An ordinary control fix
+   must not seed demo data or upgrade branding merely to refresh a guide.
+4. Prove login, CSRF, selected-company behavior and recovery through the same
+   gateway/DNS path. Disposable HTTP users must never enter promotable data.
+5. Promote only the verified working pair through the current guarded launcher,
+   record intent/recovery evidence before routing, then verify the public ERP.
+   Preserve both datasets and receipts. After new live writes, reconcile new data
+   rather than blindly resuming an old dataset. Image rollback is not DB rollback.
+
+A one-time restore does not establish recurring backups, offsite retention,
+RPO/RTO or availability. These require their own operational evidence.
+
+## Verification and release gates
+
+CI separates source/frontend checks from native database regression. The native
+job obtains checksum-verified vendor source, installs the reviewed offline RTL
+compiler, creates a new runner-local synthetic PostgreSQL cluster and runs the
+`jakh` tag for all eight addons. The log checker requires zero failures/errors,
+all eight addons loaded and seven native test packages started. Workflow handover
+is covered by the connected journey and portable tests. Private logs/configurations/DBs are not
+uploaded as artifacts. CI changes themselves need an actual workflow run.
+
+Locally, use `scripts/native_staging.py prepare` with a new absent child under
+this checkout's `work/`, verified source/Python/PostgreSQL paths and unused
+PG/HTTP/test ports. Choose a short target name to fit the platform's Unix socket
+path limit; CI checks a socket path shorter than 100 bytes. `install` is
+fresh-target only. `test` requires the synthetic
+HTTP service stopped, disables cron and uses a separate test HTTP port. Inspect
+the summary with `scripts/check_native_test_log.py`; process exit alone is not
+acceptance. Existing retained preview roots must not be reused. No original-
+laptop path is a portable prerequisite; see `RELOCATION.md` for tooling.
+
+Keep customer/SOW sign-off unsigned until the required finance/access UAT,
+migration reconciliation, independent security assessment, representative load,
+recovery/monitoring, identity/MFA, residency and localization evidence exists.
+P6/Jisr intake is not live vendor transport, payroll/WPS or bank integration.
+Country modules or currency selection do not prove UAE/KSA statutory acceptance.

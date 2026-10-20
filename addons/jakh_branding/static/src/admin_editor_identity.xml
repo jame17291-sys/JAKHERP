@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_branding.EditorLinkExample" t-inherit="html_editor.linkPopover" t-inherit-mode="extension">
+        <xpath expr="//input[@id='o_linkpopover_url']" position="attributes">
+            <attribute name="placeholder">e.g. https://example.com</attribute>
+        </xpath>
+    </t>
+</templates>

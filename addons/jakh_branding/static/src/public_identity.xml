@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_branding.PortalKeyExample" t-inherit="portal.keydescription" t-inherit-mode="extension">
+        <xpath expr="//input[@name='description']" position="attributes">
+            <attribute name="placeholder">e.g. "Project integration"</attribute>
+        </xpath>
+    </t>
+</templates>

@@ -1,6 +1,7 @@
 """Shared execution locations and native accounting cost-centre setup."""
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 
 class ProjectLocation(models.Model):
@@ -112,7 +113,7 @@ class Wbs(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         names = {'analytic_account_id', 'company_id', 'currency_id'}
-        if any(set(values) & names for values in values_list) or any(self.env.context.get('default_' + name) for name in names):
+        if any(set(values) & names for values in values_list) or has_server_defaults(self.env, names):
             raise AccessError(_('WBS accounting and legal-entity links are derived from the project.'))
         return super().create(values_list)
 

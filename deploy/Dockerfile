@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq5 libldap-2.5-0 libsasl2-2 libssl3 libmagic1 \
     fonts-dejavu-core fonts-noto-core ca-certificates nodejs chromium chromium-sandbox \
     && rm -rf /var/lib/apt/lists/* \
-    && groupadd --gid 101 odoo && useradd --uid 101 --gid 101 --home-dir /var/lib/jakh-odoo --no-create-home odoo
+    && groupadd --gid 101 jakh && useradd --uid 101 --gid 101 --home-dir /var/lib/jakh-odoo --no-create-home jakh
 WORKDIR /opt/jakh
 
 # Full vendor source and compilers exist only in this throw-away build stage.
@@ -38,12 +38,14 @@ RUN python scripts/prepare_source.py --archive /tmp/odoo.tar.gz --destination /o
     && python scripts/build_lean_runtime.py \
         --source /opt/odoo-source/odoo-20.0.post20261012 --addons /opt/jakh/addons \
         --profile /opt/jakh/deploy/runtime-modules.json --destination /opt/jakh-runtime \
+    && python scripts/build_framework_fork.py \
+        --runtime /opt/jakh-runtime --destination /opt/jakh-framework-runtime \
     && rm /tmp/odoo.tar.gz
 
 FROM runtime-base AS application
 COPY --from=source-builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=source-builder /usr/local/bin /usr/local/bin
-COPY --from=source-builder /opt/jakh-runtime /opt/jakh-runtime
+COPY --from=source-builder /opt/jakh-framework-runtime /opt/jakh-runtime
 COPY --from=source-builder /opt/jakh-rtlcss /opt/jakh-rtlcss
 COPY LICENSE COPYRIGHT vendor.lock.json ./
 COPY scripts ./scripts

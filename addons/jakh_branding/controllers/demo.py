@@ -7,6 +7,8 @@ from odoo.http import request
 
 
 DEMO_SCENARIO = 'jakh-construction-demo-v1'
+CONNECTED_VERSION = 'jakh-connected-demo-v2'
+CONNECTED_PREFIX = 'JD2'
 SYNTHETIC_COMPANIES = {'a': 'JAKH SYNTHETIC Customer A — SA', 'b': 'JAKH SYNTHETIC Customer B — AE'}
 DEMO_ROLES = ('group_technical', 'group_quality', 'group_estimator',
               'group_project_manager', 'group_procurement', 'group_finance', 'group_manager')
@@ -40,6 +42,8 @@ RECORD_MODELS = {
     'pending_service_entry': 'jakh.subcontract.service.entry',
     'closed_project': 'project.project', 'closed_contract': 'jakh.project.contract',
     'closed_final_account': 'jakh.project.final.account',
+    'owner_variation': 'jakh.project.variation',
+    'closed_owner_variation': 'jakh.project.variation',
     **{f'villa_{number:02}': 'jakh.project.location' for number in range(1, 12)},
 }
 NON_FINANCIAL_KEYS = {'project', 'wbs_structure', 'document', 'document_revision', 'assurance',
@@ -53,6 +57,51 @@ REPORT_ACTIONS = {
 }
 
 
+def _connected_demo_scope(env, company_cookie=None):
+    """Read only the explicitly enrolled v2 scenario for one selected company.
+
+    Enrollment is additive and may use an existing company. Its exact identity
+    replaces the v1 synthetic-name guard, without trusting manifest URLs/models.
+    The fixed release prefix is intentional: arbitrary parameter keys cannot
+    select other retained datasets.
+    """
+    try:
+        selected = ([int(value) for value in company_cookie.split('-')]
+                    if company_cookie else env.companies.ids)
+    except (AttributeError, TypeError, ValueError):
+        return None
+    if (len(selected) != 1 or type(selected[0]) is not int or selected[0] <= 0
+            or selected[0] not in env.user.company_ids.ids):
+        return None
+    company_id = selected[0]
+    scoped = env(context=dict(env.context, allowed_company_ids=[company_id]))
+    company = scoped.company
+    key = f'jakh.connected_demo.{company_id}.{CONNECTED_PREFIX.lower()}.manifest'
+    raw = scoped['ir.config_parameter'].sudo().get_str(key, '')
+    if not raw or len(raw) > 524288:
+        return None
+    try:
+        manifest = json.loads(raw)
+    except (TypeError, ValueError):
+        return None
+    expected = {'database': env.cr.dbname, 'company_id': company_id,
+                'company_name': company.name, 'currency': company.currency_id.name}
+    if not isinstance(manifest, dict) or any((
+            type(manifest.get('schema')) is not int, manifest.get('schema') != 2,
+            manifest.get('seed_version') != CONNECTED_VERSION,
+            manifest.get('scenario') != f'{CONNECTED_VERSION}.c{company_id}.{CONNECTED_PREFIX.lower()}',
+            manifest.get('prefix') != CONNECTED_PREFIX,
+            manifest.get('synthetic') is not True, manifest.get('status') != 'complete',
+            type(manifest.get('company_id')) is not int,
+            not isinstance(manifest.get('records'), dict),
+            manifest.get('identity') != expected,
+            not isinstance(manifest.get('identity'), dict)
+                or type(manifest['identity'].get('company_id')) is not int,
+            any(manifest.get(field) != value for field, value in expected.items()))):
+        return None
+    return manifest, scoped
+
+
 def _demo_scope(env, company_cookie=None):
     """Return a validated manifest and a caller-owned, single-company environment.
 
@@ -62,6 +111,9 @@ def _demo_scope(env, company_cookie=None):
     if not env.user.has_group('base.group_user') or not any(
             env.user.has_group('jakh_core.' + role) for role in DEMO_ROLES):
         return None
+    connected = _connected_demo_scope(env, company_cookie)
+    if connected:
+        return connected
     parameters = env['ir.config_parameter'].sudo()
     if not parameters.get_bool('jakh.demo.enabled', False):
         return None
@@ -177,6 +229,10 @@ def _stage_catalog(env):
          _('Open the project, WBS and Villa 01. Review the eleven building locations. Financial users can open the contract and approved building allocation.'),
          _('The active project links to its contract, released WBS and building allocation. Each cost can be traced to the same project, WBS and BOQ.'),
          [link('project', _('Active project')), link('wbs_structure', _('Released WBS')), link('villa_01', _('Villa 01')), link('contract', _('Contract')), link('building_budget', _('Building allocation'))]),
+        stage('variation', _('Owner variations'),
+         _('Open the approved owner variation, then the client certificate. Review its priced scope and the variation measurement in the certificate lines.'),
+         _('The approved change is measured separately from the frozen awarded quantities. The completed reference retains its own variation history.'),
+         [link('owner_variation', _('Approved owner variation')), link('closed_owner_variation', _('Completed reference variation'))]),
         stage('materials', _('3. Material demand, purchasing and stock'),
          _('Open site demand, then the requisition, purchase order and receipt. Follow the issue and return records to review quantities and their source links.'),
          _('The retained chain connects site demand to purchasing, received stock, project consumption and a material return. The vendor bill is a separate accounting record.'),

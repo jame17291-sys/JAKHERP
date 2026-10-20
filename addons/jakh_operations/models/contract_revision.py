@@ -11,9 +11,10 @@ from decimal import Decimal
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .project_control import ProjectVariation as OriginalVariation
-from .procurement import FINANCIAL, creation_parents, form_action, lock_editable, lock_records, require_role
+from .procurement import REPORT_READ_ROLES, FINANCIAL, creation_parents, form_action, lock_editable, lock_records, require_role
 
 
 def _finite(values, names):
@@ -82,7 +83,7 @@ class ContractCurrentBOQ(models.Model):
 
     def action_new_boq_revision(self):
         self.ensure_one()
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial'])
         if self.state != 'active':
             raise UserError(_('Create post-award BOQ revisions against an active contract.'))
         return {'type': 'ir.actions.act_window', 'name': _('BOQ revision'),
@@ -91,7 +92,7 @@ class ContractCurrentBOQ(models.Model):
 
     def action_current_boq(self):
         self.ensure_one()
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial', 'group_auditor', 'group_planner'])
         report = self.env['jakh.contract.boq.report'].create({'contract_id': self.id})
         return report.action_generate()
 
@@ -145,8 +146,8 @@ class ContractBOQRevision(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
-        if any(set(values) & self._server_fields for values in values_list):
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial'])
+        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
             raise AccessError(_('BOQ revision workflow evidence is assigned by server actions.'))
         records = super().create(values_list)
         for record in records:
@@ -156,7 +157,7 @@ class ContractBOQRevision(models.Model):
         return records
 
     def write(self, values):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance', 'group_commercial'])
         if set(values) & (self._server_fields | {'contract_id'}):
             raise AccessError(_('Use the controlled BOQ revision actions; the contract cannot be changed.'))
         lock_editable(self, ('draft',), _('Submitted BOQ revision evidence is immutable.'))
@@ -310,7 +311,8 @@ class ContractBOQRevisionLine(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any('variation_id' in values or not _finite(values, ('quantity', 'unit_price', 'direct_unit_cost')) for values in values_list):
+        if (has_server_defaults(self.env, {'variation_id'})
+                or any('variation_id' in values or not _finite(values, ('quantity', 'unit_price', 'direct_unit_cost')) for values in values_list)):
             raise AccessError(_('BOQ changes require finite amounts and workflow-controlled source links.'))
         parents = creation_parents(self, values_list, 'revision_id', 'jakh.contract.boq.revision')
         lock_editable(parents, ('draft',), _('Only draft BOQ revision items can be edited.'))
@@ -375,7 +377,8 @@ class ContractBOQReport(models.TransientModel):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(set(values) & {'original_value', 'revised_value', 'generated_at', 'line_ids'} for values in values_list):
+        if (has_server_defaults(self.env, {'original_value', 'revised_value', 'generated_at', 'line_ids'})
+                or any(set(values) & {'original_value', 'revised_value', 'generated_at', 'line_ids'} for values in values_list)):
             raise AccessError(_('Generate current BOQ evidence from the approved contract sources.'))
         return super().create(values_list)
 
@@ -391,7 +394,7 @@ class ContractBOQReport(models.TransientModel):
 
     def action_generate(self):
         self.ensure_one(); self.check_access('write')
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         if self.company_id not in self.env.companies:
             raise AccessError(_('Select the contract legal entity before generating its BOQ.'))
         variations = self.env['jakh.project.variation'].search([
@@ -448,7 +451,7 @@ class ContractBOQReportLine(models.TransientModel):
         raise AccessError(_('Current BOQ rows are generated from approved sources only.'))
 
     def _create_report(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         return super().create(values_list)
 
     def write(self, values):
@@ -460,5 +463,5 @@ class ContractBOQReportLine(models.TransientModel):
         raise AccessError(_('Regenerate the current BOQ rather than deleting its rows.'))
 
     def _clear_report(self):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        require_role(self.env, REPORT_READ_ROLES)
         return super().unlink()

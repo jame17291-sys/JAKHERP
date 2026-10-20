@@ -1,0 +1,45 @@
+// Decorative empty-state art belongs to JAKH. Keep the framework selectors so
+// native help text, creation actions, imports and translations remain intact.
+// These are replacement SVGs, not color filters over the vendor illustrations.
+@mixin jakh-empty-illustration($asset, $width: 160px, $height: 128px) {
+    content: "";
+    display: block;
+    width: $width;
+    max-width: 100%;
+    height: $height;
+    margin: 0 auto 20px;
+    background: transparent url("/jakh_branding/static/img/#{$asset}") no-repeat center / contain;
+}
+
+// Covers CRM, native list/kanban/catalog help, import and empty search results.
+body.o_web_client .o_view_nocontent .o_nocontent_help {
+    .o_view_nocontent_smiling_face::before,
+    .o_view_nocontent_neutral_face::before,
+    .o_view_nocontent_empty_folder::before {
+        @include jakh-empty-illustration("empty_records.svg");
+    }
+
+    // Stock has a more specific rule than the shared smiling-face helper.
+    .o_view_nocontent_smiling_face.o_view_nocontent_stock::before {
+        @include jakh-empty-illustration("empty_inventory.svg", 220px, 144px);
+    }
+}
+
+// Media dialogs use the same vendor empty folder outside a view wrapper.
+body.o_web_client .o_nocontent_help .o_empty_folder_image::before {
+    @include jakh-empty-illustration("empty_records.svg");
+}
+
+// Application-specific decorative empty states. Scope replacements to the
+// native help classes; record attachments and instructional media are untouched.
+body.o_web_client .o_view_nocontent {
+    .o_view_nocontent_barcode_scanner::before,
+    .o_view_nocontent_replenishment::before,
+    .o_view_nocontent_services_and_material::before {
+        @include jakh-empty-illustration("empty_inventory.svg", 220px, 144px);
+    }
+
+    .o_view_nocontent_multi_ledger {
+        @include jakh-empty-illustration("empty_ledger.svg", 180px, 144px);
+    }
+}

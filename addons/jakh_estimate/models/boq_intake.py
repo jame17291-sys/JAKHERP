@@ -9,6 +9,7 @@ from openpyxl import load_workbook
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .estimate import FINANCIAL, _window
 from ..services.costing import calculate_estimate, json_value
@@ -69,7 +70,7 @@ class BoqImportBatch(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         self.env['jakh.estimate']._check_editor()
-        if any(set(values) & self._server_fields for values in values_list):
+        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
             raise AccessError(_('Intake results and workflow are assigned by reviewed actions.'))
         records = super().create(values_list)
         records.mapped('estimate_id')._ensure_mutable()

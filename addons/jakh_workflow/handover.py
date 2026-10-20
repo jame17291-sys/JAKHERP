@@ -2,6 +2,7 @@ from decimal import Decimal, InvalidOperation
 
 from odoo import api, fields, models, Command
 from odoo.exceptions import AccessError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 
 class Estimate(models.Model):
@@ -55,7 +56,7 @@ class Contract(models.Model):
 
     @api.model_create_multi
     def create(self, values):
-        if any(row.get('jakh_estimate_id') for row in values):
+        if has_server_defaults(self.env, {'jakh_estimate_id'}) or any(row.get('jakh_estimate_id') for row in values):
             raise AccessError(self.env._('Create estimate-linked contracts through approved handover.'))
         return super().create(values)
 

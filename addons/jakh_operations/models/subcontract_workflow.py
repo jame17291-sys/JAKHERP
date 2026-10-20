@@ -10,6 +10,7 @@ from decimal import Decimal
 
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .procurement import FINANCIAL, form_action, lock_records, require_role
 from .procurement import PurchaseOrderLine as ApprovedPurchaseOrderLine
@@ -36,7 +37,8 @@ class PurchaseOrderLine(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(set(values) & {'jakh_requires_ses', 'jakh_amendment_id'} for values in values_list):
+        if (has_server_defaults(self.env, {'jakh_requires_ses', 'jakh_amendment_id'})
+                or any(set(values) & {'jakh_requires_ses', 'jakh_amendment_id'} for values in values_list)):
             raise AccessError(_('Subcontract matching and amendment references are assigned by server actions.'))
         return super().create(values_list)
 
@@ -246,7 +248,7 @@ class SubcontractServiceReversal(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, ['group_manager', 'group_finance'])
-        if any(set(values) & self._server_fields for values in values_list):
+        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
             raise AccessError(_('Service correction workflow values are assigned by server actions.'))
         return super().create(values_list)
 
@@ -323,7 +325,7 @@ class AccountMove(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(values.get('jakh_service_entry_id') for values in values_list):
+        if has_server_defaults(self.env, {'jakh_service_entry_id'}) or any(values.get('jakh_service_entry_id') for values in values_list):
             raise AccessError(_('Create service-entry bills through the approved service entry.'))
         return super().create(values_list)
 
@@ -431,7 +433,7 @@ class SubcontractAmendment(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, ['group_manager', 'group_procurement', 'group_finance'])
-        if any(set(values) & self._server_fields for values in values_list):
+        if has_server_defaults(self.env, self._server_fields) or any(set(values) & self._server_fields for values in values_list):
             raise AccessError(_('Subcontract amendment workflow values are assigned by server actions.'))
         return super().create(values_list)
 

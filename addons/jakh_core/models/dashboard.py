@@ -7,7 +7,7 @@ class Dashboard(models.AbstractModel):
     _description = 'Permission-aware JAKH Dashboard'
 
     @api.model
-    def get_data(self):
+    def get_data(self, project_offsets=None, project_limit=20):
         if not self.env.user.has_group('base.group_user'):
             raise AccessError(self.env._('An internal account is required.'))
         today = fields.Date.to_string(fields.Date.context_today(self))
@@ -19,7 +19,7 @@ class Dashboard(models.AbstractModel):
         candidates = [
             (self.env._('Active projects'), 'project.project', [('active', '=', True)], 'jakh_core.action_projects'),
             (self.env._('Open opportunities'), 'crm.lead', [('type', '=', 'opportunity'), ('active', '=', True), ('probability', '<', 100)], 'jakh_core.action_crm'),
-            (self.env._('Estimates awaiting approval'), 'jakh.estimate', [('state', '=', 'submitted')], 'jakh_estimate.action_estimate'),
+            (self.env._('Estimates awaiting approval'), 'jakh.estimate', [('state', '=', 'review')], 'jakh_estimate.action_estimate'),
             (self.env._('Requisitions awaiting approval'), 'jakh.purchase.request', [('state', '=', 'submitted')], 'jakh_operations.action_purchase_requests'),
             (self.env._('Certificates awaiting approval'), 'jakh.payment.certificate', [('state', '=', 'submitted')], 'jakh_operations.action_payment_certificates'),
             (self.env._('Priced variations awaiting approval'), 'jakh.project.variation', [('state', '=', 'priced')], 'jakh_operations.action_variations'),
@@ -53,7 +53,8 @@ class Dashboard(models.AbstractModel):
         portfolio = []
         if ('jakh.construction.control' in self.env and any(self.env.user.has_group('jakh_core.' + role)
                 for role in ('group_manager', 'group_project_manager', 'group_finance'))):
-            portfolio = self.env['jakh.construction.control'].get_portfolio()
+            portfolio = self.env['jakh.construction.control'].get_portfolio(
+                project_offsets=project_offsets, project_limit=project_limit)
         return {
             'companies': self.env.companies.mapped('name'),
             'generated_at': fields.Datetime.to_string(fields.Datetime.now()),

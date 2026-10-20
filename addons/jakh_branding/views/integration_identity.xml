@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="email_application_authorization_identity" inherit_id="mail_plugin.app_auth" name="JAKH email application authorization">
+        <!-- Keep the requesting application's real name, access decision,
+             scope, state, redirect and CSRF protection unchanged. -->
+        <xpath expr="//p[t[@t-out='friendlyname']]" position="replace">
+            <p class="text-center">Allow <t t-out="friendlyname"/> to access your JAKH ERP database?</p>
+        </xpath>
+    </template>
+</odoo>

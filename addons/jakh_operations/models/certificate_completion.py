@@ -8,6 +8,7 @@ import json
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .commercial import PaymentCertificate as OriginalCertificate
 from .commercial import MeasurementLine as OriginalMeasurement
@@ -37,6 +38,9 @@ class ContractCertificateReview(models.Model):
 
     certificate_review_policy = fields.Selection(REVIEW_POLICIES, required=True, default='finance_only',
         string='Certificate approval route', help='Choose the review stages before activating the contract. The approved route cannot be changed silently.')
+    certificate_independent_review = fields.Boolean(default=False, tracking=True,
+        string='Require different people for certificate approvals',
+        help='When enabled before contract activation, the creator and submitter cannot accept a review, and each approval stage requires a different user. Managers follow the same rule. Existing contracts retain their recorded policy.')
 
     def action_activate(self):
         if any(contract.certificate_review_policy not in REVIEW_ROUTES for contract in self):
@@ -98,6 +102,7 @@ class CertificateCompletion(models.Model):
     review_stage = fields.Selection(REVIEW_STAGES, readonly=True, copy=False, string='Next review stage')
     review_cycle = fields.Integer(readonly=True, copy=False, string='Submission cycle')
     review_route_snapshot = fields.Text(readonly=True, copy=False)
+    independent_review_snapshot = fields.Boolean(readonly=True, copy=False)
     submitted_at = fields.Datetime(readonly=True, copy=False)
     approved_at = fields.Datetime(readonly=True, copy=False)
     review_note = fields.Text(copy=False, string='Review / return reason',
@@ -107,7 +112,7 @@ class CertificateCompletion(models.Model):
 
     _server_fields = OriginalCertificate._server_fields | {
         'review_stage', 'review_cycle', 'review_route_snapshot', 'submitted_at', 'approved_at',
-        'return_reason', 'review_ids',
+        'return_reason', 'review_ids', 'independent_review_snapshot',
     }
 
     def write(self, values):
@@ -133,7 +138,7 @@ class CertificateCompletion(models.Model):
         self.contract_id.project_id._jakh_assert_open()
         roles = {
             'technical': ['group_manager', 'group_technical'],
-            'commercial': ['group_manager', 'group_project_manager'],
+            'commercial': ['group_manager', 'group_project_manager', 'group_commercial_reviewer'],
             'finance': ['group_manager', 'group_finance'],
         }
         if self.state != 'submitted' or self.review_stage not in roles:
@@ -143,6 +148,16 @@ class CertificateCompletion(models.Model):
     def _review_event(self, decision, note=''):
         self.ensure_one()
         self.env['jakh.certificate.review']._append_review(self, self.review_stage, decision, note)
+
+    def _require_independent_acceptance(self):
+        self.ensure_one()
+        if not self.independent_review_snapshot:
+            return
+        cycle = self.review_ids.filtered(lambda review: review.cycle == self.review_cycle)
+        excluded = self.create_uid | cycle.filtered(
+            lambda review: review.decision in ('submitted', 'accepted', 'approved')).reviewer_id
+        if self.env.user in excluded:
+            raise UserError(_('This certificate requires independent approval. Its creator, submitter and previous approvers cannot accept this stage. Ask another authorized reviewer.'))
 
     def action_submit(self):
         for certificate in self:
@@ -155,7 +170,8 @@ class CertificateCompletion(models.Model):
                 raise UserError(_('Unperformed scope omissions reduce the BOQ quantity; they are not a second invoice deduction.'))
             super(CertificateCompletion, certificate).action_submit()
             certificate._transition(review_stage=route[0], review_cycle=certificate.review_cycle + 1,
-                review_route_snapshot=json.dumps(route), submitted_at=fields.Datetime.now())
+                review_route_snapshot=json.dumps(route), submitted_at=fields.Datetime.now(),
+                independent_review_snapshot=certificate.contract_id.certificate_independent_review)
             certificate._review_event('submitted')
         return True
 
@@ -163,6 +179,7 @@ class CertificateCompletion(models.Model):
         for certificate in self:
             lock_records(certificate)
             certificate._require_review_role()
+            certificate._require_independent_acceptance()
             if certificate.review_stage == 'finance':
                 certificate.action_approve()
                 continue
@@ -207,6 +224,9 @@ class CertificateCompletion(models.Model):
             certificate._require_review_role()
             if certificate.review_stage != 'finance':
                 raise UserError(_('Complete technical and commercial reviews before finance approval.'))
+            if certificate.contract_id.certificate_independent_review and not certificate.independent_review_snapshot:
+                raise UserError(_('Submit this certificate through its independent review policy before approval.'))
+            certificate._require_independent_acceptance()
             previous = self.search([('contract_id', '=', certificate.contract_id.id),
                 ('state', 'in', ['approved', 'invoiced']), ('id', '!=', certificate.id)],
                 order='approval_sequence desc', limit=1)
@@ -246,7 +266,7 @@ class CertificateQuantitySnapshot(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
+        if has_server_defaults(self.env, QUANTITY_SNAPSHOTS) or any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
             raise AccessError(_('Quantity evidence is frozen by certificate approval only.'))
         return super().create(values_list)
 
@@ -267,7 +287,7 @@ class CertificateVariationQuantitySnapshot(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
+        if has_server_defaults(self.env, QUANTITY_SNAPSHOTS) or any(set(values) & QUANTITY_SNAPSHOTS for values in values_list):
             raise AccessError(_('Quantity evidence is frozen by certificate approval only.'))
         return super().create(values_list)
 

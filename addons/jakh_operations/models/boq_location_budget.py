@@ -8,6 +8,7 @@ from decimal import Decimal
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .procurement import FINANCIAL, lock_records, require_role
 from .construction_dimensions import check_dimensions
@@ -58,8 +59,7 @@ class BoqLocationBudget(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, _ALLOCATION_ROLES)
-        if any(set(values) & (self._server_fields | self._derived_fields) for values in values_list) or any(
-                self.env.context.get('default_' + name) not in (None, False) for name in self._server_fields | self._derived_fields):
+        if any(set(values) & (self._server_fields | self._derived_fields) for values in values_list) or has_server_defaults(self.env, self._server_fields | self._derived_fields):
             raise AccessError(_('Create draft allocation plans; approval and scope snapshots are server assigned.'))
         allocations = super().create(values_list)
         allocations.project_id._jakh_assert_open()
@@ -229,8 +229,7 @@ class BoqLocationBudgetLine(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, _ALLOCATION_ROLES)
-        if any(set(values) & {'company_id', 'currency_id'} for values in values_list) or any(
-                self.env.context.get('default_' + name) not in (None, False) for name in ('company_id', 'currency_id')):
+        if any(set(values) & {'company_id', 'currency_id'} for values in values_list) or has_server_defaults(self.env, {'company_id', 'currency_id'}):
             raise AccessError(_('Allocation row company and currency are derived from the approved source scope.'))
         plans = self.env['jakh.boq.location.budget'].browse([
             values.get('allocation_id', self.env.context.get('default_allocation_id')) for values in values_list

@@ -4,12 +4,13 @@ from uuid import uuid4
 
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.tools import SQL
 
 from ..services.costing import calculate_estimate, compare_versions, json_value, _decimal, MAX_AMOUNT, MAX_QUANTITY
 
 FINANCIAL = 'jakh_core.group_financial'
-EDITORS = ('jakh_core.group_manager', 'jakh_core.group_estimator', 'jakh_core.group_platform_owner')
+EDITORS = ('jakh_core.group_manager', 'jakh_core.group_estimator', 'jakh_core.group_platform_owner', 'jakh_core.group_commercial')
 MANAGERS = ('jakh_core.group_manager', 'jakh_core.group_platform_owner')
 INPUT_DEPENDS = (
     'unit_count', 'header_markup_percent', 'indirect_amount', 'overhead_percent', 'profit_percent', 'currency_id',
@@ -181,9 +182,11 @@ class JakhEstimate(models.Model):
     def create(self, values_list):
         self._check_editor()
         protected = {'approved_version_id', 'approved_by_id', 'approved_at', 'sale_order_id', 'project_id', 'origin_estimate_id', 'cost_amount', 'sell_amount', 'margin_amount', 'budget_amount', 'unallocated_indirect_amount', 'pricing_basis', 'version_ids'}
+        if has_server_defaults(self.env, protected | {'state'}):
+            raise AccessError(_('Create a draft estimate; controlled references are assigned by workflow actions.'))
         for values in values_list:
             _validate_numbers(self.env, values, {'indirect_amount': MAX_AMOUNT, 'overhead_percent': 1000, 'profit_percent': 1000, 'header_markup_percent': 1000})
-            if values.get('state', 'draft') != 'draft' or any(values.get(key) for key in protected):
+            if values.get('state', 'draft') != 'draft' or set(values) & protected:
                 raise AccessError(_('Create a draft estimate; controlled references are assigned by workflow actions.'))
             if not values.get('name') or values['name'] in ('New', self.env._('New')):
                 values['name'] = self.env['ir.sequence'].next_by_code('jakh.estimate') or f'EST-{uuid4().hex[:12]}'
@@ -421,9 +424,9 @@ class JakhEstimateLine(models.Model):
         protected = {'total_quantity', 'secondary_quantity', 'effective_unit_cost', 'cost_amount', 'sell_amount', 'selling_unit_rate', 'indirect_allocated', 'budget_total'}
         for values in values_list:
             _validate_numbers(self.env, values, {'quantity': MAX_QUANTITY, 'unit_cost': MAX_QUANTITY, 'allocation_percent': 100, 'item_markup_percent': 1000})
-        if any(protected.intersection(values) for values in values_list):
+        if has_server_defaults(self.env, protected) or any(protected.intersection(values) for values in values_list):
             raise AccessError(_('Calculated line amounts are assigned by the costing service.'))
-        if any(values.get('import_row_id') for values in values_list):
+        if has_server_defaults(self.env, {'import_row_id'}) or any('import_row_id' in values for values in values_list):
             raise AccessError(_('Imported source references are assigned by reviewed intake.'))
         self.env['jakh.estimate'].browse([values['estimate_id'] for values in values_list])._ensure_mutable()
         return super().create(values_list)
@@ -664,7 +667,7 @@ class SaleOrder(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(values.get('jakh_estimate_id') for values in values_list):
+        if has_server_defaults(self.env, {'jakh_estimate_id'}) or any(values.get('jakh_estimate_id') for values in values_list):
             raise AccessError(_('Create an estimate-linked quotation through the approved estimate handover.'))
         return super().create(values_list)
 
@@ -709,7 +712,7 @@ class ProjectProject(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(values.get('jakh_estimate_id') for values in values_list):
+        if has_server_defaults(self.env, {'jakh_estimate_id'}) or any(values.get('jakh_estimate_id') for values in values_list):
             raise AccessError(_('Create an estimate-linked project through the approved estimate handover.'))
         return super().create(values_list)
 

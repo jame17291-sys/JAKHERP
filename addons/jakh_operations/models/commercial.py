@@ -36,14 +36,14 @@ class ProjectContract(models.Model):
 
     @api.model_create_multi
     def create(self, values):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_commercial'])
         if (_has_server_defaults(self.env, {'state', 'revision', 'finance_approved_by'})
                 or any(vals.get('state', 'draft') != 'draft' or set(vals) & {'revision', 'finance_approved_by'} for vals in values)):
             raise AccessError(_('Contract workflow fields are server controlled.'))
         return super().create(values)
 
     def write(self, values):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_commercial'])
         if set(values) & {'state', 'revision', 'finance_approved_by'}:
             raise AccessError(_('Use the contract approval actions.'))
         if self.filtered(lambda contract: contract.state != 'draft'):
@@ -113,12 +113,12 @@ class ContractLine(models.Model):
     _nonnegative = models.Constraint('CHECK(quantity >= 0 AND unit_price >= 0)', 'Quantities and unit prices must be non-negative.')
 
     def _editable(self):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_commercial'])
         lock_editable(self.contract_id, ('draft',), _('An active contract BOQ cannot be rewritten.'))
 
     @api.model_create_multi
     def create(self, values):
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_commercial'])
         parents = creation_parents(self, values, 'contract_id', 'jakh.project.contract')
         lock_editable(parents, ('draft',), _('An active contract BOQ cannot be rewritten.'))
         records = super().create(values); records._editable(); return records

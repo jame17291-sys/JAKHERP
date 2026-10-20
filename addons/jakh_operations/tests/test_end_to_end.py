@@ -243,6 +243,57 @@ class TestEndToEndContracting(TransactionCase):
         self.assertEqual(contract.state, 'closed')
         self.assertTrue(project.jakh_workflow_closed)
         self.assertFalse(project.active)
+        # Every navigation hop remains usable after closeout and opens only
+        # linked evidence. None may create journals, approvals or audit events.
+        audit_before = self.env['jakh.audit.event'].search_count([])
+        moves_before = self.env['account.move'].search_count([])
+        hops = [
+            (project, 'action_jakh_process_contracts', contract),
+            (project, 'action_jakh_process_wbs', wbs),
+            (project, 'action_jakh_process_certificates', certificate),
+            (project, 'action_jakh_process_final_accounts', final),
+            (contract, 'action_open_certificates', certificate),
+            (contract, 'action_open_cash_documents', advance | release),
+            (contract, 'action_open_final_accounts', final),
+            (order, 'action_jakh_process_services', ses),
+            (order, 'action_jakh_process_agreements', agreement),
+            (ses, 'action_jakh_process_certificates', supplier_certificate),
+            (agreement, 'action_jakh_process_certificates', supplier_certificate),
+            (agreement, 'action_jakh_process_cash', supplier_advance | supplier_release),
+            (estimate.sale_order_id, 'action_jakh_process_contracts', contract),
+            (estimate.sale_order_id, 'action_jakh_process_client_invoices',
+             certificate.invoice_id | advance.invoice_id | release.invoice_id),
+        ]
+        for source, method, expected in hops:
+            with self.subTest(navigation=method, source=source._name):
+                action = getattr(source, method)()
+                self.assertIn(('company_id', '=', self.company.id), action['domain'])
+                visible = source.env[action['res_model']].search(action['domain'])
+                self.assertEqual(set(visible.ids), set(expected.ids))
+        direct = [
+            (certificate, 'action_jakh_process_contract', contract),
+            (certificate, 'action_jakh_process_project', project),
+            (certificate, 'action_jakh_process_invoice', certificate.invoice_id),
+            (certificate.invoice_id, 'action_jakh_process_certificate', certificate),
+            (supplier_certificate, 'action_jakh_process_service', ses),
+            (supplier_certificate.invoice_id, 'action_jakh_process_supplier_certificate', supplier_certificate),
+            (advance.invoice_id, 'action_jakh_process_cash', advance),
+            (supplier_advance.invoice_id, 'action_jakh_process_supplier_cash', supplier_advance),
+            (estimate.sale_order_id, 'action_jakh_process_estimate', estimate),
+            (project, 'action_jakh_process_estimate', estimate),
+            (contract, 'action_jakh_process_estimate', estimate),
+        ]
+        for source, method, expected in direct:
+            with self.subTest(navigation=method, source=source._name):
+                action = getattr(source, method)()
+                self.assertEqual(action['res_model'], expected._name)
+                self.assertEqual(action['res_id'], expected.id)
+        estimate.sale_order_id.invalidate_recordset()
+        self.assertEqual(estimate.sale_order_id.jakh_process_invoice_count, 3)
+        self.assertFalse(estimate.sale_order_id.invoice_ids,
+                         'Measured billing must not fabricate native sales invoice-line links.')
+        self.assertEqual(self.env['jakh.audit.event'].search_count([]), audit_before)
+        self.assertEqual(self.env['account.move'].search_count([]), moves_before)
         with self.assertRaises(UserError), self.cr.savepoint():
             self.env['jakh.purchase.request'].with_user(self.manager).create({'name': 'Forbidden late work',
                 'project_id': project.id, 'wbs_id': wbs.id, 'material_plan_reference': 'Post-close attempt'})

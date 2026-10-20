@@ -7,31 +7,41 @@
       <form>
         <header>
           <button name="action_generate" type="object" string="Generate report" class="btn-primary"/>
-          <button name="action_open_detail" type="object" string="Pivot / chart / detail" invisible="report_type != 'cost'"/>
-          <button name="action_export_xlsx" type="object" string="Download XLSX"/>
-          <button name="action_print_pdf" type="object" string="Company-branded PDF"/>
+          <button name="action_open_detail" type="object" string="Pivot / chart / detail" invisible="not generated_at or report_type != 'cost'"/>
+          <button name="action_export_xlsx" type="object" string="Download XLSX" invisible="not generated_at"/>
+          <button name="action_print_pdf" type="object" string="Company-branded PDF" invisible="not generated_at"/>
           <button name="action_open_receipts" type="object" string="Matched receipt sources" invisible="not receipts_available"/>
         </header>
         <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+          <div class="alert alert-info" role="status" invisible="generated_at">Choose the project and report date, then Generate report. No results have been calculated for the current criteria.</div>
           <group><group><field name="report_type"/><field name="project_id"/><field name="company_id"/><field name="currency_id"/></group>
             <group><field name="as_of_date"/><field name="generated_at"/></group></group>
-          <group string="Detail filters" invisible="report_type != 'cost'">
+          <group string="Whole-project performance" invisible="not generated_at">
+            <group><field name="revised_budget"/><field name="actual_cost"/><field name="forecast_final_cost"/><field name="commitments"/><field name="forecast_margin"/><field name="matched_receipts" invisible="not receipts_available"/></group>
+            <group><field name="physical_progress" string="Physical progress"/><field name="financial_progress" string="Certified financial progress"/><field name="billing_progress" string="Posted billing progress"/></group>
+          </group>
+          <group string="Forecast comparison" invisible="not generated_at">
+            <group><field name="forecast_position" widget="badge" decoration-danger="forecast_position == 'over'" decoration-warning="forecast_position == 'no_budget'"/>
+              <field name="forecast_variance" invisible="forecast_position == 'no_budget'"/><field name="forecast_summary" nolabel="1" colspan="2"/></group>
+            <group><field name="forecast_coverage"/><field name="forecast_basis"/></group>
+          </group>
+          <field name="forecast_is_provisional" invisible="1"/>
+          <div class="alert alert-warning" role="status" invisible="not generated_at or not forecast_is_provisional">Some WBS have no approved forecast. Their revised budgets are provisional estimates, so an on-budget comparison does not mean the project forecast has been reviewed.</div>
+          <div class="alert alert-info" role="status" invisible="not generated_at">Project performance is for the whole project. Detail filters affect only the BOQ/location table. An Undefined percentage means missing approved progress or a non-positive denominator, not zero progress.</div>
+          <group string="Detail filters" col="4" invisible="report_type != 'cost'">
             <field name="wbs_id" domain="[('project_id','=',project_id)]"/>
             <field name="contract_line_id" domain="[('contract_id.project_id','=',project_id)]"/>
             <field name="location_id" domain="[('project_id','=',project_id)]"/>
             <field name="discipline_id" domain="[('company_id','=',company_id)]"/>
           </group>
-          <group string="Whole-project performance" invisible="not generated_at">
-            <group><field name="physical_progress" string="Physical progress"/><field name="financial_progress" string="Certified financial progress"/><field name="billing_progress" string="Posted billing progress"/></group>
-            <group><field name="revised_budget"/><field name="commitments"/><field name="actual_cost"/><field name="forecast_final_cost"/><field name="forecast_margin"/><field name="matched_receipts" invisible="not receipts_available"/></group>
-          </group>
-          <div class="alert alert-info" role="status">Project performance is for the whole project. Detail filters affect only the BOQ/location table. An Undefined percentage means missing approved progress or a non-positive denominator, not zero progress.</div>
-          <field name="basis" invisible="not generated_at"/>
           <field name="dimension_complete" invisible="1"/>
           <field name="receipts_available" invisible="1"/>
           <div class="alert alert-info" invisible="not generated_at or receipts_available" role="status">Posted receipt details require current accounting-document permissions. No zero balance is implied.</div>
           <div class="alert alert-warning" role="status" invisible="not generated_at or dimension_complete or report_type != 'cost'">Some facts have no approved BOQ or building allocation. Unallocated rows remain in the totals; they are never divided between buildings without evidence.</div>
-          <field name="cost_line_ids" readonly="1" invisible="report_type != 'cost'">
+          <group string="Unallocated in selected detail" invisible="not generated_at or dimension_complete or report_type != 'cost'"><field name="unallocated_row_count"/><field name="unallocated_actual_cost"/></group>
+          <div class="alert alert-info" role="status" invisible="not generated_at or report_type != 'cost' or cost_line_ids">No BOQ or cost rows match these detail filters. Whole-project performance above is not filtered.</div>
+          <field name="cost_line_ids" readonly="1" invisible="not generated_at or report_type != 'cost'">
             <list create="false" edit="false" delete="false" decoration-warning="allocation_status == 'unallocated'">
               <field name="wbs_id"/><field name="contract_line_id"/><field name="building_id"/><field name="location_id"/><field name="discipline_id" optional="show"/><field name="allocation_status" widget="badge"/>
               <field name="original_budget" sum="Original budget"/><field name="revised_budget" sum="Revised budget"/><field name="commitments" sum="Commitments"/><field name="received_cost" sum="Received exposure" optional="hide"/><field name="actual_cost" sum="Posted actual cost"/>
@@ -39,7 +49,8 @@
               <field name="currency_id" column_invisible="True"/><button name="action_open_sources" type="object" string="Source facts" icon="fa-external-link"/>
             </list>
           </field>
-          <field name="unbilled_line_ids" readonly="1" invisible="report_type != 'unbilled'">
+          <div class="alert alert-info" role="status" invisible="not generated_at or report_type != 'unbilled' or unbilled_line_ids">No approved unbilled certificates match this project and report date.</div>
+          <field name="unbilled_line_ids" readonly="1" invisible="not generated_at or report_type != 'unbilled'">
             <list create="false" edit="false" delete="false" decoration-danger="age_days &gt; 30">
               <field name="certificate_id"/><field name="contract_id"/><field name="date"/><field name="approved_date"/><field name="age_days"/>
               <field name="approved_gross" sum="Approved gross"/><field name="posted_gross" sum="Posted gross"/><field name="unbilled_gross" sum="Unbilled gross"/>
@@ -47,6 +58,7 @@
               <button name="action_open_certificate" type="object" string="Open certificate" icon="fa-external-link"/>
             </list>
           </field>
+          <notebook invisible="not generated_at"><page string="Detailed calculation basis"><field name="basis" nolabel="1" readonly="1"/></page></notebook>
         </sheet>
       </form>
     </field>
@@ -77,8 +89,8 @@
   <record id="action_construction_cost_rows" model="ir.actions.act_window"><field name="name">BOQ and building cost detail</field><field name="res_model">jakh.construction.report.line</field><field name="view_mode">list,pivot,graph</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
   <record id="action_construction_reports" model="ir.actions.act_window"><field name="name">Construction control</field><field name="res_model">jakh.construction.report</field><field name="view_mode">form</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
   <record id="action_unbilled_reports" model="ir.actions.act_window"><field name="name">Approved unbilled certificates</field><field name="res_model">jakh.construction.report</field><field name="view_mode">form</field><field name="context">{'default_report_type':'unbilled'}</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
-  <menuitem id="menu_construction_reports" name="BOQ &amp; building cost control" parent="jakh_core.menu_reports" action="action_construction_reports" sequence="12" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
-  <menuitem id="menu_unbilled_reports" name="Approved unbilled certificates" parent="jakh_core.menu_reports" action="action_unbilled_reports" sequence="13" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+  <menuitem id="menu_construction_reports" name="BOQ &amp; building cost control" parent="jakh_core.menu_reports" action="action_construction_reports" sequence="12" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <menuitem id="menu_unbilled_reports" name="Approved unbilled certificates" parent="jakh_core.menu_reports" action="action_unbilled_reports" sequence="13" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <record id="threshold_policy_list" model="ir.ui.view"><field name="name">jakh.project.threshold.policy.list</field><field name="model">jakh.project.threshold.policy</field><field name="arch" type="xml"><list><field name="name"/><field name="project_id"/><field name="metric"/><field name="comparison"/><field name="threshold"/><field name="owner_id"/><field name="state" widget="badge"/><field name="last_checked_at"/></list></field></record>
   <record id="threshold_policy_form" model="ir.ui.view">
@@ -97,6 +109,6 @@
   <record id="threshold_alert_search" model="ir.ui.view"><field name="name">jakh.project.threshold.alert.search</field><field name="model">jakh.project.threshold.alert</field><field name="arch" type="xml"><search><field name="name"/><field name="project_id"/><field name="owner_id"/><filter name="open" string="Open exceptions" domain="[('state','in',['open','escalated'])]"/><filter name="escalated" string="Escalated" domain="[('state','=','escalated')]"/><filter name="by_project" string="Project" context="{'group_by':'project_id'}"/></search></field></record>
   <record id="action_project_threshold_policies" model="ir.actions.act_window"><field name="name">Project threshold rules</field><field name="res_model">jakh.project.threshold.policy</field><field name="view_mode">list,form</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
   <record id="action_project_threshold_alerts" model="ir.actions.act_window"><field name="name">Project exceptions</field><field name="res_model">jakh.project.threshold.alert</field><field name="view_mode">list,form</field><field name="context">{'search_default_open':1}</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
-  <menuitem id="menu_project_threshold_alerts" name="Project exceptions" parent="jakh_core.menu_reports" action="action_project_threshold_alerts" sequence="14" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+  <menuitem id="menu_project_threshold_alerts" name="Project exceptions" parent="jakh_core.menu_reports" action="action_project_threshold_alerts" sequence="14" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <menuitem id="menu_project_threshold_policies" name="Project threshold rules" parent="jakh_core.menu_administration" action="action_project_threshold_policies" sequence="25" groups="jakh_core.group_manager,jakh_core.group_finance"/>
 </odoo>

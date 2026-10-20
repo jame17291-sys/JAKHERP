@@ -1,15 +1,23 @@
 {
     'name': 'JAKH Platform Branding',
-    'version': '20.0.1.7.0',
+    'version': '20.0.1.9.0',
     'category': 'Construction',
     'summary': 'JAKH identity across sign-in, platform UI, portal and notifications',
     'author': 'JAKH',
     'license': 'LGPL-3',
-    'depends': ['jakh_core', 'auth_signup', 'portal', 'base_setup', 'mysubscription', 'digest', 'iap', 'partner_autocomplete', 'sms', 'stock_sms', 'crm_iap_enrich', 'crm_iap_mine'],
-    'data': ['views/branding_templates.xml', 'views/settings_views.xml', 'views/settings_cleanup.xml', 'views/sales_presentation.xml', 'views/crm_presentation.xml', 'views/lead_generation_disabled.xml', 'data/branding_defaults.xml', 'data/privacy_defaults.xml', 'data/lead_generation_policy.xml'],
+    'depends': ['jakh_core', 'auth_signup', 'portal', 'base_setup', 'mysubscription', 'digest', 'iap', 'partner_autocomplete', 'sms', 'stock_sms', 'crm_iap_enrich', 'crm_iap_mine', 'mail_bot', 'mail_plugin', 'spreadsheet', 'html_editor', 'base_import', 'auth_totp_mail', 'calendar', 'account_edi_ubl_cii'],
+    'data': ['views/branding_templates.xml', 'views/settings_views.xml', 'views/settings_cleanup.xml', 'views/sales_presentation.xml', 'views/crm_presentation.xml', 'views/lead_generation_disabled.xml', 'views/ui_identity_views.xml', 'views/integration_identity.xml', 'views/admin_identity_views.xml', 'views/server_identity_templates.xml', 'views/server_guidance_views.xml', 'data/branding_defaults.xml', 'data/privacy_defaults.xml', 'data/lead_generation_policy.xml'],
     'assets': {
         'web._assets_primary_variables': [
             ('prepend', 'jakh_branding/static/src/theme_variables.scss'),
+        ],
+        'spreadsheet.o_spreadsheet_core': [
+            ('replace', 'spreadsheet/static/src/hooks.js', 'jakh_branding/static/src/spreadsheet_hooks.js'),
+        ],
+        'html_editor.assets_editor': [
+            ('after', 'html_editor/static/src/main/media/image_crop.js', 'jakh_branding/static/src/editor_identity.js'),
+            'jakh_branding/static/src/admin_editor_identity.js',
+            'jakh_branding/static/src/admin_editor_identity.xml',
         ],
         'web.assets_backend': [
             'jakh_branding/static/src/backend_branding.js',
@@ -25,8 +33,17 @@
             'jakh_branding/static/src/language_switch.js',
             'jakh_branding/static/src/language_switch.xml',
             'jakh_branding/static/src/language_switch.scss',
+            'jakh_branding/static/src/ui_identity.js',
+            'jakh_branding/static/src/ui_identity.xml',
+            'jakh_branding/static/src/ui_identity.scss',
+            'jakh_branding/static/src/admin_identity.js',
+            'jakh_branding/static/src/admin_identity.xml',
         ],
-        'web.assets_frontend': ['jakh_branding/static/src/branding.scss'],
+        'web.assets_frontend': [
+            'jakh_branding/static/src/branding.scss',
+            'jakh_branding/static/src/public_identity.js',
+            'jakh_branding/static/src/public_identity.xml',
+        ],
     },
     'installable': True,
 }

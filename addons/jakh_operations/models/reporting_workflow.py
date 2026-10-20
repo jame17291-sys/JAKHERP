@@ -13,6 +13,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 from .execution_controls import (
     ProjectCashForecast as OriginalCashForecast,
@@ -22,7 +23,7 @@ from .execution_controls import (
     _require_project_scope,
 )
 from .project_control import ProjectControlReport as OriginalControlReport
-from .procurement import FINANCIAL, creation_parents, form_action, lock_editable, lock_records, require_role
+from .procurement import REPORT_READ_ROLES, FINANCIAL, creation_parents, form_action, lock_editable, lock_records, require_role
 from ..wizard.financial_report import FinancialReport as OriginalFinancialReport
 
 _logger = logging.getLogger(__name__)
@@ -64,7 +65,7 @@ class ProjectControlReport(models.TransientModel):
 
     @api.model
     def _calculation_rows(self, project, as_of):
-        require_role(self.env, REPORT_ROLES)
+        require_role(self.env, REPORT_READ_ROLES)
         project = self.env['project.project'].browse(project.id)
         project.check_access('read')
         if project.company_id not in self.env.companies:
@@ -116,6 +117,8 @@ class ProjectControlReport(models.TransientModel):
                 'wbs_id': wbs.id, 'original_budget': float(budget), 'revised_budget': float(revised_budget),
                 'commitments': float(facts['commitment']), 'received_cost': float(facts['receipt']),
                 'actual_cost': float(actual), 'forecast_final_cost': float(final_cost),
+                'forecast_basis': 'approved' if wbs.id in latest_forecast else 'budget_fallback',
+                'forecast_date': str(latest_forecast[wbs.id].date) if wbs.id in latest_forecast else False,
                 'forecast_to_complete': float(max(Decimal(0), final_cost - actual)),
                 'original_revenue': float(revenue[wbs.id]), 'variation_revenue': float(facts['variation_revenue']),
                 'variation_cost': float(facts['variation_cost']), 'revised_revenue': float(revised_revenue),
@@ -147,6 +150,10 @@ class ProjectControlReport(models.TransientModel):
 
 class ProjectControlReportLine(models.TransientModel):
     _inherit = 'jakh.project.control.report.line'
+
+    forecast_basis = fields.Selection([('approved', 'Approved forecast'),
+        ('budget_fallback', 'Provisional revised budget')], readonly=True, string='Forecast source')
+    forecast_date = fields.Date(readonly=True, string='Approved forecast date')
 
     # Native pivot sum/average would misstate project indices. WBS indices stay
     # available in list output; the report computes project ratios explicitly.
@@ -241,7 +248,7 @@ class ProjectCashflowReport(models.TransientModel):
 
     @api.model
     def _calculation_rows(self, project, date_from, date_to, opening_cash=0):
-        require_role(self.env, REPORT_ROLES)
+        require_role(self.env, REPORT_READ_ROLES)
         project = self.env['project.project'].browse(project.id)
         project.check_access('read')
         if project.company_id not in self.env.companies:
@@ -437,9 +444,10 @@ class ReportDelivery(models.Model):
         self.ensure_one()
         self.check_access('write')
         if snapshot['report_type'] == 'cvr':
-            columns = ['wbs'] + list(MONEY_COLUMNS) + ['cost_performance_index', 'schedule_performance_index']
-            labels = self.env['jakh.project.control.report.line'].fields_get(list(MONEY_COLUMNS) + ['cost_performance_index', 'schedule_performance_index'])
+            columns = ['wbs', 'forecast_basis', 'forecast_date'] + list(MONEY_COLUMNS) + ['cost_performance_index', 'schedule_performance_index']
+            labels = self.env['jakh.project.control.report.line'].fields_get(columns[1:])
             headers = [self.env._('WBS')] + [labels[key]['string'] for key in columns[1:]]
+            forecast_labels = dict(labels['forecast_basis']['selection'])
         else:
             columns = ['period', 'cash_in', 'cash_out', 'net_cash', 'closing_cash']
             labels = self.env['jakh.project.cashflow.report.line'].fields_get(columns)
@@ -452,7 +460,10 @@ class ReportDelivery(models.Model):
         ]
         table = [headers] + [[row.get(key, '') if row.get(key) is not None else self.env._('Undefined') for key in columns] for row in snapshot['rows']]
         if snapshot['report_type'] == 'cvr':
-            table.append([self.env._('Project total')] + [snapshot['totals'].get(key) if snapshot['totals'].get(key) is not None else self.env._('Undefined') for key in columns[1:]])
+            for row, source in zip(table[1:], snapshot['rows']):
+                row[1] = forecast_labels.get(source.get('forecast_basis'), '')
+                row[2] = source.get('forecast_date') or ''
+            table.append([self.env._('Project total'), '', ''] + [snapshot['totals'].get(key) if snapshot['totals'].get(key) is not None else self.env._('Undefined') for key in columns[3:]])
         else:
             table.append([self.env._('Period total'), snapshot['cash_in_forecast'], snapshot['cash_out_forecast'],
                           snapshot['cash_in_forecast'] - snapshot['cash_out_forecast'], snapshot['closing_cash']])
@@ -550,7 +561,8 @@ class CashflowPolicy(models.Model):
     @api.model_create_multi
     def create(self, values_list):
         require_role(self.env, ['group_manager', 'group_finance'])
-        if any(set(values) & {'approved_by', 'approved_at'} or values.get('state', 'draft') != 'draft' for values in values_list):
+        if (has_server_defaults(self.env, {'state', 'approved_by', 'approved_at'})
+                or any(set(values) & {'approved_by', 'approved_at'} or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Cash-flow policy approval is assigned by server actions.'))
         return super().create(values_list)
 
@@ -660,7 +672,7 @@ class FinancialReport(models.TransientModel):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(set(values) & self._output_fields for values in values_list):
+        if has_server_defaults(self.env, self._output_fields) or any(set(values) & self._output_fields for values in values_list):
             raise AccessError(_('Financial report totals are generated from posted journal items.'))
         return super().create(values_list)
 
@@ -732,7 +744,7 @@ class FinancialReport(models.TransientModel):
             result = super().action_generate()
             super(OriginalFinancialReport, self).write({'generated_at': fields.Datetime.now()})
             return result
-        require_role(self.env, ['group_manager', 'group_finance'])
+        require_role(self.env, ['group_manager', 'group_finance', 'group_auditor'])
         self.ensure_one()
         self.check_access('write')
         if self.company_id not in self.env.companies:

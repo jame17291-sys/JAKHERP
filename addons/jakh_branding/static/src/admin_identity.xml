@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_branding.ImportMappingIdentity" t-inherit="ImportDataContent" t-inherit-mode="extension">
+        <xpath expr="//th[normalize-space(.)='Odoo Field']" position="replace">
+            <th scope="col">JAKH ERP Field</th>
+        </xpath>
+        <xpath expr="//div[@t-if='!this.props.options.has_headers']/p" position="replace">
+            <p class="alert alert-info mb-0">If the file contains column names, JAKH ERP can try to detect the matching fields automatically. This makes imports easier when the file has many columns.</p>
+        </xpath>
+    </t>
+</templates>

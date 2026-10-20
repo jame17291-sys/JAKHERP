@@ -7,7 +7,7 @@ launcher: preserve linked documents, approvals, actual accounting and source tra
 
 ## Scope and structure
 
-- Seven maintained addons live in addons/. Operational module/dependency closure
+- Eight maintained addons live in addons/. Operational module/dependency closure
   is deploy/runtime-modules.json. Native framework source is acquired from the
   verified vendor.lock.json URL, not a path on the original laptop.
 - Keep one unified dashboard/Modules column, native Arabic/English translation

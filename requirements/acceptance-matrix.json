@@ -14,6 +14,393 @@
     "productionAcceptance": false,
     "limits": "Does not close unrelated estimating/import, supplier scorecard, escalation, material-planning, asset/WIP or statutory reporting gaps; real vendor/identity/tax/hosting acceptance is external evidence, not a synthetic fixture."
   },
+  "engineeringReconciliation": {
+    "reconciledOn": "2026-10-16",
+    "implementationRegister": "construction-completion-15.json",
+    "policy": "gapScenarios.state tracks customer/SOW acceptance. Linked engineering implementation and tests do not change that state or constitute customer, native regression, deployment or production sign-off. Read each linked step boundary and acceptance criterion together.",
+    "coverage": {
+      "TND-01": {
+        "implementationSteps": [
+          3
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_multifile_preview_review_atomic_commit_and_retry",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_named_mapping_and_total_reconciliation_errors"
+        ]
+      },
+      "TND-02": {
+        "implementationSteps": [
+          5
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
+          "addons/jakh_estimate/tests/test_estimate.py"
+        ]
+      },
+      "TND-03": {
+        "implementationSteps": [
+          5
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
+          "addons/jakh_estimate/tests/test_estimate.py"
+        ]
+      },
+      "TND-04": {
+        "implementationSteps": [
+          3
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_multifile_preview_review_atomic_commit_and_retry",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_named_mapping_and_total_reconciliation_errors"
+        ]
+      },
+      "TND-05": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "TND-06": {
+        "implementationSteps": [
+          5
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
+          "addons/jakh_estimate/tests/test_estimate.py"
+        ]
+      },
+      "TND-07": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "TND-08": {
+        "implementationSteps": [
+          5
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
+          "addons/jakh_estimate/tests/test_estimate.py"
+        ]
+      },
+      "TND-09": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "TND-10": {
+        "implementationSteps": [
+          5
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
+          "addons/jakh_estimate/tests/test_estimate.py"
+        ]
+      },
+      "TND-11": {
+        "implementationSteps": [
+          5
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover",
+          "addons/jakh_estimate/tests/test_estimate.py"
+        ]
+      },
+      "TND-12": {
+        "implementationSteps": [
+          4
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_costing_standalone.py",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_percentage_group_import_pricing_and_native_handover"
+        ]
+      },
+      "TND-13": {
+        "implementationSteps": [
+          3
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_multifile_preview_review_atomic_commit_and_retry",
+          "addons/jakh_estimate/tests/test_boq_intake.py::test_named_mapping_and_total_reconciliation_errors"
+        ]
+      },
+      "PLN-01": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "PLN-02": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "PLN-03": {
+        "implementationSteps": [
+          10
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_assurance/tests/test_assurance.py",
+          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
+        ]
+      },
+      "PLN-04": {
+        "implementationSteps": [
+          8
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_subcontract_workflow.py",
+          "addons/jakh_operations/tests/test_subcontract_cash_workflow.py",
+          "addons/jakh_operations/tests/test_end_to_end.py"
+        ]
+      },
+      "PLN-05": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "PLN-06": {
+        "implementationSteps": [
+          10,
+          14
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_assurance/tests/test_assurance.py",
+          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined",
+          "addons/jakh_operations/tests/test_integration_mapping.py",
+          "addons/jakh_operations/tests/test_actual_integration.py",
+          "addons/jakh_operations/tests/test_integration_http.py"
+        ]
+      },
+      "PLN-07": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "PLN-08": {
+        "implementationSteps": [
+          14
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_integration_mapping.py",
+          "addons/jakh_operations/tests/test_actual_integration.py",
+          "addons/jakh_operations/tests/test_integration_http.py"
+        ]
+      },
+      "EXE-01": {
+        "implementationSteps": [
+          7
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_material_completion.py",
+          "addons/jakh_operations/tests/test_material_matching.py"
+        ]
+      },
+      "EXE-02": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "EXE-03": {
+        "implementationSteps": [
+          7,
+          8
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_material_completion.py",
+          "addons/jakh_operations/tests/test_material_matching.py",
+          "addons/jakh_operations/tests/test_subcontract_workflow.py",
+          "addons/jakh_operations/tests/test_subcontract_cash_workflow.py",
+          "addons/jakh_operations/tests/test_end_to_end.py"
+        ]
+      },
+      "EXE-04": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "EXE-05": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "EXE-06": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "TOF-01": {
+        "implementationSteps": [
+          10
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_assurance/tests/test_assurance.py",
+          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
+        ]
+      },
+      "TOF-02": {
+        "implementationSteps": [
+          10
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_assurance/tests/test_assurance.py",
+          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
+        ]
+      },
+      "TOF-03": {
+        "implementationSteps": [
+          10
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_assurance/tests/test_assurance.py",
+          "addons/jakh_operations/tests/test_construction_reporting.py::test_progress_percentages_are_distinct_and_missing_physical_status_is_undefined"
+        ]
+      },
+      "TOF-04": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "TOF-05": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "PRC-01": {
+        "implementationSteps": [
+          1
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_core/tests/test_construction_setup.py",
+          "addons/jakh_operations/tests/test_boq_location_budget.py"
+        ]
+      },
+      "PRC-02": {
+        "implementationSteps": [
+          13
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_operations.py",
+          "addons/jakh_operations/tests/test_context_integrity.py",
+          "addons/jakh_operations/tests/test_ledger_retry_integrity.py",
+          "addons/jakh_operations/tests/test_integration_http.py"
+        ]
+      },
+      "PRC-03": {
+        "implementationSteps": [
+          13
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_operations.py",
+          "addons/jakh_operations/tests/test_context_integrity.py",
+          "addons/jakh_operations/tests/test_ledger_retry_integrity.py",
+          "addons/jakh_operations/tests/test_integration_http.py"
+        ]
+      },
+      "PRC-04": {
+        "implementationSteps": [
+          13
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_operations.py",
+          "addons/jakh_operations/tests/test_context_integrity.py",
+          "addons/jakh_operations/tests/test_ledger_retry_integrity.py",
+          "addons/jakh_operations/tests/test_integration_http.py"
+        ]
+      },
+      "PRC-05": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "PRC-06": {
+        "implementationSteps": [
+          7
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_material_completion.py",
+          "addons/jakh_operations/tests/test_material_matching.py"
+        ]
+      },
+      "COM-01": {
+        "implementationSteps": [
+          11,
+          12
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_construction_reporting.py",
+          "addons/jakh_operations/tests/test_boq_location_budget.py",
+          "addons/jakh_operations/tests/test_pdf_renderer.py",
+          "addons/jakh_operations/tests/test_reporting_workflow.py",
+          "tests/test_dashboard_frontend.mjs"
+        ]
+      },
+      "COM-02": {
+        "implementationSteps": [
+          6
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_contract_revision.py::test_addition_preserves_baseline_and_publishes_once",
+          "addons/jakh_operations/tests/test_contract_revision.py::test_unperformed_omission_reduces_scope_without_double_invoice_deduction"
+        ]
+      },
+      "COM-03": {
+        "implementationSteps": [],
+        "engineeringStatus": "separate-sow-scope",
+        "tests": []
+      },
+      "COM-04": {
+        "implementationSteps": [
+          2,
+          6,
+          8,
+          9
+        ],
+        "engineeringStatus": "see-linked-engineering-steps",
+        "tests": [
+          "addons/jakh_operations/tests/test_certificate_completion.py::test_full_route_return_resubmit_and_no_finance_bypass",
+          "addons/jakh_operations/tests/test_contract_revision.py::test_addition_preserves_baseline_and_publishes_once",
+          "addons/jakh_operations/tests/test_contract_revision.py::test_unperformed_omission_reduces_scope_without_double_invoice_deduction",
+          "addons/jakh_operations/tests/test_subcontract_workflow.py",
+          "addons/jakh_operations/tests/test_subcontract_cash_workflow.py",
+          "addons/jakh_operations/tests/test_end_to_end.py",
+          "addons/jakh_operations/tests/test_certificate_completion.py::test_quantity_snapshots_include_variations_and_preserve_prior_certificate",
+          "addons/jakh_operations/tests/test_closeout_workflow.py"
+        ]
+      }
+    }
+  },
   "gapScenarios": [
     {"id":"TND-01","owner":"Estimating","state":"planned","acceptance":"Map customer-specific workbook columns to typed BOQ fields; preview unmapped/invalid rows; reject errors before committing; reconcile row counts, quantities and totals."},
     {"id":"TND-02","owner":"Estimating","state":"partial","acceptance":"Compare two approved study versions; identify added/removed/changed lines using stable identities; reconcile quantities, rates and selling-value deltas; drill to both versions.","technicalEvidence":["addons/jakh_estimate/tests/test_estimate.py::test_costing_versions_and_approval_lock"]},
