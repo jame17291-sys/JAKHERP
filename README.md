@@ -137,6 +137,7 @@ or cleanse Git history. Never add runtime state, secret files or a workspace ZIP
 - [JAKH Designer: forms, reports and automations](docs/JAKH-DESIGNER.md)
 - [Connected demonstration in an existing company](deploy/CONNECTED-DEMO.md)
 - [Website enquiries at jakh.net/enquiries](deploy/ENQUIRIES.md)
+- [Next production release plan](deploy/RELEASE-PLAN-NEXT.md)
 - [Reconciled source-review fixes (commit 4bb0fe6)](requirements/REVIEW-FIXES.md)
 - [15-step contracting completion register](requirements/construction-completion-15.json)
 - [42-gap SOW acceptance matrix](requirements/acceptance-matrix.json)
