@@ -46,6 +46,28 @@ class NativeLogTests(unittest.TestCase):
         result = checker.check_log(fixture().replace('odoo.', 'jakh_erp.') + '\nSKIP: optional output test\n')
         self.assertEqual(result['skip_notices'], 1)
 
+    def test_failure_excerpt_keeps_only_bounded_redacted_error_records(self):
+        hidden = 'synthetic-owner-' + 'value-to-redact'
+        log = '\n'.join([
+            '2026-10-20 11:27:01,000 1 INFO jakh_staging_a odoo.addons.jakh_core.tests.t: Starting Core.test_ok ...',
+            'ordinary continuation that must not appear',
+            '2026-10-20 11:27:02,000 1 ERROR jakh_staging_a odoo.addons.jakh_core.tests.t: FAIL: Core.test_bad',
+            'Traceback (most recent call last):',
+            f'AssertionError: login {hidden} rejected',
+            '2026-10-20 11:27:03,000 1 WARNING jakh_staging_a odoo.modules: harmless warning',
+            "2026-10-20 11:27:04,000 1 ERROR jakh_staging_a odoo.tests.result: 1 failed, 0 error(s) of 285 tests when loading database 'jakh_staging_a'",
+        ])
+        excerpt = checker.failure_excerpt(log, [hidden, 'short'])
+        self.assertIn('FAIL: Core.test_bad', excerpt)
+        self.assertIn('AssertionError: login [redacted] rejected', excerpt)
+        self.assertIn('1 failed, 0 error(s) of 285 tests', excerpt)
+        for absent in (hidden, 'Starting Core.test_ok', 'ordinary continuation', 'harmless warning'):
+            self.assertNotIn(absent, excerpt)
+        many = '\n'.join(f'2026-10-20 11:27:02,000 1 ERROR db x: FAIL {n}\n' + 'line\n' * 100 for n in range(60))
+        bounded = checker.failure_excerpt(many)
+        self.assertLessEqual(len(bounded.splitlines()), 501)
+        self.assertEqual(checker.failure_excerpt('INFO only\n'), 'No ERROR or CRITICAL records were found in this log.')
+
 
 if __name__ == '__main__':
     unittest.main()

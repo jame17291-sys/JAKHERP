@@ -138,6 +138,15 @@ jobs:
           python -B scripts/native_staging.py prepare --root work/ci --source "$JAKH_NATIVE_SOURCE" --postgres /usr/lib/postgresql/16 --python "$(command -v python)" --pg-port 17918 --http-base-port 8934
           python -B scripts/native_staging.py install --root work/ci --customer a --modules base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer
           python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer
+      - name: Show failing native tests (error records only, synthetic secrets redacted)
+        if: failure()
+        run: |
+          for log in work/ci/install-a-*.log work/ci/tests-a-*.log; do
+            if [ -f "$log" ]; then
+              echo "== $(basename "$log")"
+              python -B scripts/check_native_test_log.py --log "$log" --failures --redact-dir work/ci/secrets
+            fi
+          done
       - name: Require completed native coverage, not only a successful process exit
         run: |
           python -B - <<'PY'

@@ -30,15 +30,62 @@ def check_log(text, *, database='jakh_staging_a', minimum_tests=208):
             'workflow_coverage': 'operations end-to-end, estimate and portable handover tests'}
 
 
+RECORD = re.compile(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d+ \d+ (DEBUG|INFO|WARNING|ERROR|CRITICAL) ')
+
+
+def failure_excerpt(text, secrets=(), *, max_records=25, max_record_lines=40, max_lines=500):
+    """Return only ERROR/CRITICAL records (failing test names and tracebacks), bounded and redacted.
+
+    Used when a synthetic CI run fails so the cause is visible without
+    publishing the whole private log. Known synthetic secret values are removed.
+    """
+    records, current = [], None
+    for line in text.splitlines():
+        match = RECORD.match(line)
+        if match:
+            current = [line] if match.group(1) in ('ERROR', 'CRITICAL') else None
+            if current is not None:
+                records.append(current)
+        elif current is not None and len(current) < max_record_lines:
+            current.append(line)
+    output = []
+    for record in records[:max_records]:
+        output.extend(record)
+        output.append('')
+        if len(output) >= max_lines:
+            break
+    if len(records) > max_records:
+        output.append(f'... {len(records) - max_records} further error records omitted')
+    excerpt = '\n'.join(output[:max_lines]) or 'No ERROR or CRITICAL records were found in this log.'
+    for secret in sorted({value for value in secrets if len(value) >= 8}, key=len, reverse=True):
+        excerpt = excerpt.replace(secret, '[redacted]')
+    return excerpt
+
+
+def _secret_values(directory):
+    values = []
+    if directory and directory.is_dir() and not directory.is_symlink():
+        for path in sorted(directory.iterdir()):
+            if path.is_file() and not path.is_symlink() and path.stat().st_size <= 4096:
+                values.append(path.read_text(errors='ignore').strip())
+    return values
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--log', required=True, type=Path)
     parser.add_argument('--database', default='jakh_staging_a')
     parser.add_argument('--minimum-tests', type=int, default=208)
+    parser.add_argument('--failures', action='store_true',
+                        help='Print only bounded ERROR/CRITICAL records after a failed run')
+    parser.add_argument('--redact-dir', type=Path, help='Directory of synthetic secret files to redact')
     args = parser.parse_args()
     if (args.minimum_tests < 1 or args.log.is_symlink() or not args.log.is_file()
             or args.log.stat().st_size > 64 * 1024 * 1024):
         raise ValueError('A bounded ordinary native log and positive minimum count are required')
+    if args.failures:
+        print(failure_excerpt(args.log.read_text(errors='replace'), _secret_values(args.redact_dir)))
+        return
     print(json.dumps(check_log(args.log.read_text(), database=args.database,
                                minimum_tests=args.minimum_tests), sort_keys=True))
 
