@@ -2553,3 +2553,69 @@ msgstr "<strong>الجودة والصحة والسلامة والبيئة</stron
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
 msgid "<span class=\"jakh-login-footer\">JAKH Contracting Platform</span>"
 msgstr "<span class=\"jakh-login-footer\">منصة JAKH للمقاولات</span>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
+msgid "Language"
+msgstr "اللغة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_access_setup__send_invitation
+msgid "Email an invitation"
+msgstr "إرسال دعوة بالبريد الإلكتروني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,help:jakh_branding.field_jakh_access_setup__send_invitation
+msgid ""
+"After the access is applied, email the employee a link to choose their own "
+"password. They sign in with the login above. Only for users who have never "
+"signed in."
+msgstr ""
+"بعد تطبيق الصلاحيات، يُرسل إلى الموظف رابط لاختيار كلمة المرور الخاصة به. "
+"ويسجّل الدخول باسم الدخول أعلاه. يقتصر ذلك على المستخدمين الذين لم يسجّلوا "
+"الدخول من قبل."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.view_access_setup_invitation_form
+msgid ""
+"Review the effective permissions before applying. An email is sent only if "
+"you tick Email an invitation."
+msgstr ""
+"راجع الصلاحيات الفعلية قبل التطبيق. لا يُرسل أي بريد إلكتروني إلا إذا اخترت "
+"إرسال دعوة بالبريد الإلكتروني."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/access_invitation.py:0
+msgid "Add the employee’s email address to send an invitation."
+msgstr "أضف البريد الإلكتروني للموظف لإرسال الدعوة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/access_invitation.py:0
+msgid ""
+"Access applied. %(name)s has signed in before, so no invitation was sent; "
+"use Send Password Reset on the user if needed."
+msgstr ""
+"طُبّقت الصلاحيات. سبق أن سجّل %(name)s الدخول، لذلك لم تُرسل دعوة؛ استخدم "
+"إرسال إعادة تعيين كلمة المرور من صفحة المستخدم عند الحاجة."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/access_invitation.py:0
+msgid ""
+"Access applied and an invitation was emailed to %(email)s. They choose their "
+"own password and sign in as %(login)s."
+msgstr ""
+"طُبّقت الصلاحيات وأُرسلت دعوة إلى %(email)s. سيختار كلمة المرور الخاصة به "
+"ويسجّل الدخول باسم %(login)s."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/access_invitation.py:0
+msgid ""
+"Access applied, but the invitation email could not be sent: %(reason)s Check "
+"the outgoing mail server, then use Send an Invitation Email on the user."
+msgstr ""
+"طُبّقت الصلاحيات، لكن تعذّر إرسال بريد الدعوة: %(reason)s تحقّق من خادم "
+"البريد الصادر، ثم استخدم إرسال دعوة بالبريد الإلكتروني من صفحة المستخدم."

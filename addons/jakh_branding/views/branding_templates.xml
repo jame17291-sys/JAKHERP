@@ -4,6 +4,9 @@
     <xpath expr="//link[@rel='shortcut icon']" position="attributes"><attribute name="t-att-href">'/jakh/brand/icon/32.png?v=2'</attribute></xpath>
   </template>
   <template id="login_brand" inherit_id="web.login_layout" name="JAKH sign-in identity">
+    <xpath expr="//t[@t-set='head']/t[@t-out='head']" position="after">
+      <link rel="preload" as="image" href="/jakh_branding/static/img/login-project-command-centre.webp" fetchpriority="high"/>
+    </xpath>
     <xpath expr="//div[contains(concat(' ', normalize-space(@class), ' '), ' container ')]" position="attributes">
       <attribute name="class">jakh-login-shell</attribute>
     </xpath>
@@ -23,7 +26,7 @@
       </aside>
     </xpath>
     <xpath expr="//div[contains(@t-attf-class, 'o_database_list')]" position="attributes">
-      <attribute name="t-attf-class">jakh-login-card card border-0 bg-100 {{login_card_classes}} o_database_list</attribute>
+      <attribute name="t-attf-class">jakh-login-card card border-0 {{login_card_classes}} o_database_list</attribute>
       <attribute name="style"/>
     </xpath>
     <xpath expr="//div[@t-if='not res_company.uses_default_logo']" position="replace">
@@ -33,9 +36,29 @@
         <img t-if="not res_company.uses_default_logo" t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" t-att-alt="res_company.name" class="jakh-login-company-logo"/>
       </div>
     </xpath>
-    <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace"><span class="jakh-login-footer">JAKH Contracting Platform</span></xpath>
+    <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
+      <span class="jakh-login-footer">JAKH Contracting Platform</span>
+      <nav t-if="jakh_login_languages" class="jakh-login-languages" aria-label="Language">
+        <t t-foreach="jakh_login_languages" t-as="language">
+          <a t-att-href="language['href']" t-att-hreflang="language['code'].replace('_', '-')" t-att-lang="language['code'].replace('_', '-')" t-att-aria-current="'true' if language['current'] else None" t-out="language['label']"/>
+        </t>
+      </nav>
+    </xpath>
   </template>
   <template id="login_metadata" inherit_id="web.login" name="JAKH sign-in metadata">
+    <!-- The native user switch reveals this form only after the JavaScript
+         bundle loads. Apply its same rule (show unless two or more remembered
+         users) at once so the card is never blank; the component still runs. -->
+    <xpath expr="//form[contains(@t-attf-class, 'oe_login_form')]" position="after">
+      <script>(function () {
+  var script = document.currentScript;
+  var form = script ? script.previousElementSibling : null;
+  if (!form) { return; }
+  var users = [];
+  try { users = JSON.parse(window.localStorage.getItem('web.lastConnectedUser') || '[]'); } catch (error) { users = []; }
+  if (!Array.isArray(users) || [0, 1].indexOf(users.length) !== -1) { form.classList.remove('d-none'); }
+})();</script>
+    </xpath>
     <xpath expr="//meta[@property='og:site_name']" position="attributes"><attribute name="content">JAKH ERP</attribute></xpath>
     <xpath expr="//meta[@name='twitter:site']" position="replace"/>
   </template>

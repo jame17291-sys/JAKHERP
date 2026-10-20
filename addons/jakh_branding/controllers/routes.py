@@ -1,6 +1,6 @@
 """Product-facing web-client aliases; native authentication and APIs stay intact."""
 
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urlencode, urlsplit, urlunsplit
 
 from odoo import http
 from odoo.http import request
@@ -45,12 +45,68 @@ def _sync_bootstrap_language(response):
     return response
 
 
+LOGIN_LANGUAGE_COOKIE = 'frontend_lang'
+LOGIN_LANGUAGE_LABELS = {'en': 'English', 'ar': 'العربية'}
+
+
+def login_language(installed, *, requested=None, cookie=None, accepted=()):
+    """Choose the sign-in page language from installed languages only.
+
+    An explicit choice wins, then the remembered cookie, then the browser's
+    Accept-Language list. A bare or regional tag (ar, ar-AE) maps to the
+    installed variant of that language (ar_001); native Odoo maps "ar" to the
+    uninstalled ar_SY, so Arabic browsers previously always got English.
+    Unknown values are ignored, never echoed or stored.
+    """
+    codes = list(installed)
+    for value in (requested, cookie):
+        if value in codes:
+            return value
+    for tag in accepted:
+        code = str(tag).replace('-', '_')
+        if code in codes:
+            return code
+        base = code.split('_')[0].lower()
+        match = next((item for item in codes if item.split('_')[0].lower() == base), None)
+        if match:
+            return match
+    return None
+
+
 class JakhHome(Home):
     @http.route()
     def index(self, *args, **kwargs):
         response = super().index(*args, **kwargs)
         if response.headers.get('Location'):
             response.headers['Location'] = canonical_backend_url(response.headers['Location'])
+        return response
+
+    @http.route()
+    def web_login(self, redirect=None, **kw):
+        installed = [code for code, _name in request.env['res.lang'].sudo().get_installed()]
+        requested = request.params.get('lang') if request.httprequest.method == 'GET' else None
+        lang = login_language(installed, requested=requested,
+                              cookie=request.httprequest.cookies.get(LOGIN_LANGUAGE_COOKIE),
+                              accepted=request.httprequest.accept_languages.values())
+        if lang and lang != request.env.context.get('lang'):
+            request.update_context(lang=lang)
+        response = super().web_login(redirect=redirect, **kw)
+        qcontext = getattr(response, 'qcontext', None)
+        if qcontext is not None and len(installed) > 1:
+            current = request.env.context.get('lang')
+            links = []
+            for code in installed:
+                query = {'lang': code}
+                if redirect and redirect.startswith('/') and not redirect.startswith('//'):
+                    query['redirect'] = redirect
+                label = LOGIN_LANGUAGE_LABELS.get(code.split('_')[0]) or dict(
+                    request.env['res.lang'].sudo().get_installed()).get(code, code)
+                links.append({'code': code, 'label': label, 'current': code == current,
+                              'href': '/web/login?' + urlencode(query)})
+            qcontext['jakh_login_languages'] = links
+        if requested and requested == lang:
+            response.set_cookie(LOGIN_LANGUAGE_COOKIE, lang, max_age=365 * 24 * 3600, samesite='Lax',
+                                secure=request.httprequest.scheme == 'https')
         return response
 
     def _login_redirect(self, uid, redirect=None):

@@ -2,4 +2,7 @@
   <!-- Fresh installations only. Module upgrades never reset an owner's later
        approved provider policy. Existing tenants require explicit action. -->
   <function model="res.users" name="_jakh_disable_automatic_enrichment"/>
+  <!-- Accounts are created by administrators and invited by email, not by
+       public self sign-up. Existing databases switch once via migrations/. -->
+  <function model="ir.config_parameter" name="set_str" eval="('auth_signup.invitation_scope', 'b2b')"/>
 </odoo>

@@ -1,0 +1,17 @@
+<odoo>
+  <record id="view_access_setup_invitation_form" model="ir.ui.view">
+    <field name="name">jakh.access.setup.form.invitation</field>
+    <field name="model">jakh.access.setup</field>
+    <field name="inherit_id" ref="jakh_core.view_access_setup_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[hasclass('alert-info')]" position="replace">
+        <div class="alert alert-info" role="note" invisible="state == 'done'">
+          Review the effective permissions before applying. An email is sent only if you tick Email an invitation.
+        </div>
+      </xpath>
+      <xpath expr="//field[@name='email']" position="after">
+        <field name="send_invitation" readonly="state != 'draft'"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
