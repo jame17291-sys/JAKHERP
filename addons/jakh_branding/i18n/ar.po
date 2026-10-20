@@ -1472,7 +1472,6 @@ msgstr "تغيير المالك المعتمد"
 msgid "Completed reference variation"
 msgstr "تغيير المشروع المرجعي المكتمل"
 
-
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/ui_identity.xml:0
@@ -2531,8 +2530,12 @@ msgstr "نفّذ أعمالك<br/>بتحكّم <span>أكبر</span>."
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
-msgid "Plan, deliver and manage construction work with one connected platform for commercial, quality and site teams."
-msgstr "خطّط لأعمال الإنشاءات ونفّذها وأدرها عبر منصة موحّدة للفرق التجارية وفرق الجودة والموقع."
+msgid ""
+"Plan, deliver and manage construction work with one connected platform for "
+"commercial, quality and site teams."
+msgstr ""
+"خطّط لأعمال الإنشاءات ونفّذها وأدرها عبر منصة موحّدة للفرق التجارية وفرق "
+"الجودة والموقع."
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
@@ -2542,12 +2545,16 @@ msgstr "<strong>المشاريع</strong><span>التخطيط ومتابعة ا�
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
 msgid "<strong>Costs</strong><span>Control budgets and forecast</span>"
-msgstr "<strong>التكاليف</strong><span>ضبط الميزانيات والتكاليف المتوقعة</span>"
+msgstr ""
+"<strong>التكاليف</strong><span>ضبط الميزانيات والتكاليف المتوقعة</span>"
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
-msgid "<strong>Quality &amp; HSE</strong><span>Deliver work with confidence</span>"
-msgstr "<strong>الجودة والصحة والسلامة والبيئة</strong><span>تنفيذ الأعمال بثقة</span>"
+msgid ""
+"<strong>Quality &amp; HSE</strong><span>Deliver work with confidence</span>"
+msgstr ""
+"<strong>الجودة والصحة والسلامة والبيئة</strong><span>تنفيذ الأعمال "
+"بثقة</span>"
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.login_brand
@@ -2604,8 +2611,8 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_branding/models/access_invitation.py:0
 msgid ""
-"Access applied and an invitation was emailed to %(email)s. They choose their "
-"own password and sign in as %(login)s."
+"Access applied and an invitation was emailed to %(email)s. They choose their"
+" own password and sign in as %(login)s."
 msgstr ""
 "طُبّقت الصلاحيات وأُرسلت دعوة إلى %(email)s. سيختار كلمة المرور الخاصة به "
 "ويسجّل الدخول باسم %(login)s."
@@ -2614,8 +2621,365 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_branding/models/access_invitation.py:0
 msgid ""
-"Access applied, but the invitation email could not be sent: %(reason)s Check "
-"the outgoing mail server, then use Send an Invitation Email on the user."
+"Access applied, but the invitation email could not be sent: %(reason)s Check"
+" the outgoing mail server, then use Send an Invitation Email on the user."
 msgstr ""
 "طُبّقت الصلاحيات، لكن تعذّر إرسال بريد الدعوة: %(reason)s تحقّق من خادم "
 "البريد الصادر، ثم استخدم إرسال دعوة بالبريد الإلكتروني من صفحة المستخدم."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_layout
+msgid "<span class=\"jakh-enquiries__title\">Website enquiries</span>"
+msgstr "<span class=\"jakh-enquiries__title\">استفسارات الموقع</span>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_forbidden
+msgid "Administrators only"
+msgstr "للمسؤولين فقط"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "All"
+msgstr "الكل"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "All enquiries"
+msgstr "جميع الاستفسارات"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "All forms"
+msgstr "جميع النماذج"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__language__ar
+msgid "Arabic"
+msgstr "العربية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__kind__resource
+msgid "Checklist request"
+msgstr "طلب قائمة تحقق"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__commercial
+msgid "Commercial"
+msgstr "تجاري"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__company_size
+msgid "Company Size"
+msgstr "حجم الشركة"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Company size"
+msgstr "حجم الشركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__kind__contact
+msgid "Contact"
+msgstr "تواصل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__contact_topic
+msgid "Contact Topic"
+msgstr "موضوع التواصل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__state__contacted
+msgid "Contacted"
+msgstr "تم التواصل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__state__demo_booked
+msgid "Demo booked"
+msgstr "تم حجز العرض"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__kind__demo
+msgid "Demo request"
+msgstr "طلب عرض توضيحي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__director
+msgid "Director"
+msgstr "مدير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__previous_count
+msgid "Earlier enquiries from this email"
+msgstr "استفسارات سابقة من هذا البريد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__email
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__language__en
+msgid "English"
+msgstr "الإنجليزية"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_layout
+msgid "Enquiries · JAKH ERP"
+msgstr "الاستفسارات · JAKH ERP"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Enquiry status"
+msgstr "حالة الاستفسار"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Filter"
+msgstr "تصفية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__finance
+msgid "Finance"
+msgstr "المالية"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Follow up"
+msgstr "المتابعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__follow_up_date
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Follow up on"
+msgstr "المتابعة في"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__kind
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Form"
+msgstr "النموذج"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Handle this enquiry"
+msgstr "معالجة هذا الاستفسار"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__it
+msgid "IT"
+msgstr "تقنية المعلومات"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__contact_topic__implementation
+msgid "Implementation"
+msgstr "التنفيذ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__notes
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Internal notes"
+msgstr "ملاحظات داخلية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__message
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__state__new
+msgid "New"
+msgstr "جديد"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/website_enquiry.py:0
+msgid ""
+"New %(kind)s from %(name)s (%(company)s). <a href=\"%(url)s\">Open the "
+"enquiry</a>"
+msgstr ""
+"%(kind)s جديد من %(name)s (%(company)s). <a href=\"%(url)s\">فتح "
+"الاستفسار</a>"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Next"
+msgstr "التالي"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "No enquiries match these filters."
+msgstr "لا توجد استفسارات تطابق عوامل التصفية هذه."
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__state__not_fit
+msgid "Not a fit"
+msgstr "غير مناسب"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/website_enquiry.py:0
+msgid "Only administrators can open website enquiries."
+msgstr "يقتصر فتح استفسارات الموقع على المسؤولين."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_forbidden
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_layout
+msgid "Open JAKH ERP"
+msgstr "فتح JAKH ERP"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__operations
+msgid "Operations"
+msgstr "العمليات"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__contact_topic__other
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__other
+msgid "Other"
+msgstr "أخرى"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__owner
+msgid "Owner"
+msgstr "مالك"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Pages"
+msgstr "الصفحات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__phone
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Phone"
+msgstr "الهاتف"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Previous"
+msgstr "السابق"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__contact_topic__privacy
+msgid "Privacy"
+msgstr "الخصوصية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__received_at
+msgid "Received At"
+msgstr "تاريخ الاستلام"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Reply by email"
+msgstr "الرد بالبريد الإلكتروني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__role
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Role"
+msgstr "الدور"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__contact_topic__sales
+msgid "Sales"
+msgstr "المبيعات"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Save"
+msgstr "حفظ"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Saved."
+msgstr "تم الحفظ."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_list
+msgid "Search name, email or company"
+msgstr "ابحث بالاسم أو البريد أو الشركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__state__spam
+msgid "Spam"
+msgstr "رسائل مزعجة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__state
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__submission_id
+msgid "Submission"
+msgstr "رقم الإرسال"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__contact_topic__support
+msgid "Support"
+msgstr "الدعم"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/website_enquiry.py:0
+msgid "The website enquiry is not valid."
+msgstr "استفسار الموقع غير صالح."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "This email has sent"
+msgstr "أرسل هذا البريد"
+
+#. module: jakh_branding
+#: model:ir.model.constraint,message:jakh_branding.constraint_jakh_website_enquiry_submission_unique
+msgid "This website submission was already saved."
+msgstr "تم حفظ هذا الإرسال من الموقع مسبقاً."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "Topic"
+msgstr "الموضوع"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiries_forbidden
+msgid ""
+"Website enquiries contain personal details and are limited to JAKH ERP "
+"administrators."
+msgstr ""
+"تحتوي استفسارات الموقع على بيانات شخصية ويقتصر الاطلاع عليها على مسؤولي JAKH"
+" ERP."
+
+#. module: jakh_branding
+#: model:ir.model,name:jakh_branding.model_jakh_website_enquiry
+msgid "Website enquiry"
+msgstr "استفسار من الموقع"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__state__won
+msgid "Won"
+msgstr "تم الكسب"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/controllers/enquiries.py:0
+msgid "Your JAKH enquiry"
+msgstr "استفسارك لدى JAKH"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "earlier enquiries."
+msgstr "استفسارات سابقة."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+msgid "This email has sent one earlier enquiry."
+msgstr "أرسل هذا البريد استفساراً سابقاً واحداً."

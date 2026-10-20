@@ -8,8 +8,9 @@ paths. Every other path remains with the native ERP, including `/web/login`,
 
 ## Preserved production references
 
-- `nginx.conf`: unchanged published gateway configuration. SHA256
-  `1ef425cb0e268388431c907199655622d869a5510a5beddb923666d89399144b`.
+- `nginx.conf`: published gateway configuration plus the internal-only enquiry
+  intake listener (port 8081, website container only; public path returns 404).
+  SHA256 `3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb`. Not yet deployed until the enquiries release.
 - `marketing-routes.conf`: exact published R6 map. SHA256
   `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`.
 - `compose.reference.yaml`: nonsecret reference to the existing two-service

@@ -1,3 +1,6 @@
+import { randomUUID } from 'node:crypto';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { isIP } from 'node:net';
 
 const MAX_BODY_BYTES = 8192;
@@ -39,7 +42,7 @@ function singleLine(value, min, max) {
 
 export function validateEnquiry(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
-  const { name, email, company = '', message, type, website = '', phone = '', role = '', companySize = '', contactTopic = '' } = value;
+  const { name, email, company = '', message, type, website = '', phone = '', role = '', companySize = '', contactTopic = '', language = 'en' } = value;
   if (typeof type !== 'string' || !Object.hasOwn(SUBJECTS, type)
       || !singleLine(name, 2, 100) || !singleLine(company, type === 'resource' ? 0 : 1, 120)
       || !singleLine(email, 3, 254) || !emailAddress(email.trim())
@@ -49,13 +52,14 @@ export function validateEnquiry(value) {
       || phone.trim() !== '' && !PHONE_DIGIT.test(phone)
       || typeof role !== 'string' || role !== '' && !Object.hasOwn(ROLES, role)
       || typeof companySize !== 'string' || companySize !== '' && !COMPANY_SIZES.has(companySize)
-      || typeof contactTopic !== 'string' || contactTopic !== '' && !Object.hasOwn(CONTACT_TOPICS, contactTopic)) return null;
+      || typeof contactTopic !== 'string' || contactTopic !== '' && !Object.hasOwn(CONTACT_TOPICS, contactTopic)
+      || !['en', 'ar'].includes(language)) return null;
   const cleanMessage = message.replace(/\r\n/g, '\n').trim();
   if (cleanMessage.length < 10 || cleanMessage.length > 3000
       || /[\u0000-\u0008\u000b-\u001f\u007f]/.test(cleanMessage)) return null;
   return {
     name: name.trim(), email: email.trim(), company: company.trim(), message: cleanMessage, type,
-    phone: phone.trim(), role, companySize, contactTopic,
+    phone: phone.trim(), role, companySize, contactTopic, language,
   };
 }
 
@@ -141,6 +145,46 @@ async function readJson(req) {
   });
 }
 
+function intakeSettings(env) {
+  const url = env.ENQUIRY_INTAKE_URL;
+  const key = env.ENQUIRY_INTAKE_KEY;
+  if (!url || !key || key.length < 32 || SINGLE_LINE_CONTROL.test(key)) return null;
+  try {
+    const parsed = new URL(url);
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+    return { url: parsed, key, host: env.ENQUIRY_INTAKE_HOST || 'jakh.net' };
+  } catch {
+    return null;
+  }
+}
+
+/** Save one enquiry in JAKH ERP over the gateway's internal listener. */
+function erpIntake({ url, key, host }) {
+  return payload => new Promise(resolve => {
+    const body = JSON.stringify(payload);
+    const send = url.protocol === 'https:' ? httpsRequest : httpRequest;
+    const req = send(url, { method: 'POST', timeout: 8000, headers: {
+      Host: host, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json',
+      'Content-Length': Buffer.byteLength(body),
+    } }, res => {
+      const chunks = [];
+      let size = 0;
+      res.on('data', chunk => { size += chunk.length; if (size <= 4096) chunks.push(chunk); });
+      res.on('end', () => {
+        try {
+          resolve(res.statusCode === 200 && JSON.parse(Buffer.concat(chunks).toString('utf8')).ok === true);
+        } catch {
+          resolve(false);
+        }
+      });
+      res.on('error', () => resolve(false));
+    });
+    req.on('timeout', () => req.destroy(new Error('intake-timeout')));
+    req.on('error', () => resolve(false));
+    req.end(body);
+  });
+}
+
 function mailSettings(env, injectedTransport) {
   const from = env.SMTP_FROM;
   const recipient = env.ENQUIRY_RECIPIENT;
@@ -164,7 +208,7 @@ function mailSettings(env, injectedTransport) {
 }
 
 /** Connect-compatible middleware; transport injection never contacts a real SMTP server. */
-export function createEnquiryMiddleware({ env = process.env, transport, now = Date.now, allowedOrigins } = {}) {
+export function createEnquiryMiddleware({ env = process.env, transport, intake, now = Date.now, allowedOrigins } = {}) {
   const origins = allowedOrigins ?? (env.PUBLIC_ORIGIN ? [env.PUBLIC_ORIGIN] : []);
   const trustLoopbackProxy = env.TRUST_PROXY_LOOPBACK === 'true';
   // Docker deployments may trust ONE fixed gateway address on a dedicated
@@ -173,6 +217,8 @@ export function createEnquiryMiddleware({ env = process.env, transport, now = Da
   if (trustedProxyIP && !isIP(trustedProxyIP)) throw new Error('Invalid TRUST_PROXY_IP');
   const buckets = new Map();
   let mailTransport = transport;
+  const intakeConfig = intake ? null : intakeSettings(env);
+  const saveToErp = intake || (intakeConfig ? erpIntake(intakeConfig) : null);
   let lastSweep = 0;
 
   return async function enquiryMiddleware(req, res, next = () => sendJson(res, 404, 'Page not found.')) {
@@ -209,6 +255,21 @@ export function createEnquiryMiddleware({ env = process.env, transport, now = Da
       return sendJson(res, error.status === 413 ? 413 : 400, 'We could not read your enquiry. Please check the form and try again.');
     }
     if (!enquiry) return sendJson(res, 400, 'Please check the form fields and try again.');
+    if (saveToErp) {
+      // JAKH ERP is the system of record and notifies administrators. The
+      // same submission ID makes the retry idempotent. Email is the fallback.
+      const submission = { ...enquiry, submissionId: randomUUID() };
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        let stored = false;
+        try {
+          stored = await saveToErp(submission);
+        } catch {
+          stored = false;
+        }
+        if (stored === true) return sendJson(res, 200, 'Your enquiry has been sent. We will be in touch soon.');
+      }
+      console.warn(JSON.stringify({ event: 'enquiry_erp_intake_failure' }));
+    }
     const settings = mailSettings(env, transport);
     if (!settings) return sendJson(res, 503, 'Enquiry delivery is not available yet. Your message has not been sent. Please try again later.');
 

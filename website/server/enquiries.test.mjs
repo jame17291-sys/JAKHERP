@@ -319,3 +319,66 @@ test('standalone server serves built assets and cannot expose server code or sec
   assert.equal((await fetch(base + '/linked-server-code.mjs')).status, 404);
   assert.equal((await fetch(base + '/missing-page')).status, 404);
 });
+
+test('JAKH ERP intake is the system of record; email is only the fallback', async t => {
+  const saved = [];
+  const messages = [];
+  const transport = { async sendMail(message) { messages.push(message); return { accepted: [env.ENQUIRY_RECIPIENT] }; } };
+  const base = await running(t, { env, transport, intake: async payload => { saved.push(payload); return true; } });
+  const response = await post(base, { ...valid, language: 'ar', phone: '+971 50 000 0000', role: 'director' });
+  assert.equal(response.status, 200);
+  assert.equal(messages.length, 0, 'A saved enquiry is notified by JAKH ERP, not emailed twice');
+  assert.equal(saved.length, 1);
+  assert.match(saved[0].submissionId, /^[0-9a-f-]{36}$/);
+  assert.equal(saved[0].type, 'demo');
+  assert.equal(saved[0].language, 'ar');
+  assert.equal(saved[0].role, 'director');
+  assert.equal('website' in saved[0], false, 'The honeypot never reaches the ERP');
+  assert.equal((await post(base, { ...valid, language: 'fr' })).status, 400);
+});
+
+test('ERP intake retries once with the same submission, then falls back to email', async t => {
+  const attempts = [];
+  const messages = [];
+  const transport = { async sendMail(message) { messages.push(message); return { accepted: [env.ENQUIRY_RECIPIENT] }; } };
+  const warn = t.mock.method(console, 'warn', () => {});
+  const base = await running(t, { env, transport, intake: async payload => { attempts.push(payload.submissionId); throw new Error('ERP offline'); } });
+  assert.equal((await post(base)).status, 200);
+  assert.equal(attempts.length, 2);
+  assert.equal(attempts[0], attempts[1], 'A retry must not create a second ERP record');
+  assert.equal(messages.length, 1);
+  assert.ok(warn.mock.calls.some(call => String(call.arguments[0]).includes('enquiry_erp_intake_failure')));
+  assert.ok(warn.mock.calls.every(call => !String(call.arguments[0]).includes(valid.email)));
+});
+
+test('ERP and email both unavailable never report success', async t => {
+  t.mock.method(console, 'warn', () => {});
+  const base = await running(t, { env: { PUBLIC_ORIGIN: env.PUBLIC_ORIGIN }, intake: async () => false });
+  assert.equal((await post(base)).status, 503);
+});
+
+test('the real ERP intake sends the bearer key to the configured internal listener only', async t => {
+  const received = [];
+  const erp = createServer((req, res) => {
+    let body = '';
+    req.on('data', chunk => { body += chunk; });
+    req.on('end', () => {
+      received.push({ url: req.url, host: req.headers.host, auth: req.headers.authorization, body: JSON.parse(body) });
+      res.writeHead(200, { 'Content-Type': 'application/json' }).end('{"ok": true, "id": 7}');
+    });
+  });
+  await new Promise(resolve => erp.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => erp.close(resolve)));
+  const key = 'k'.repeat(48);
+  const intakeEnv = { PUBLIC_ORIGIN: env.PUBLIC_ORIGIN, ENQUIRY_INTAKE_KEY: key,
+    ENQUIRY_INTAKE_URL: `http://127.0.0.1:${erp.address().port}/jakh-intake/enquiry` };
+  const base = await running(t, { env: intakeEnv });
+  const response = await post(base);
+  assert.equal(response.status, 200);
+  assert.equal(received.length, 1);
+  assert.equal(received[0].url, '/jakh-intake/enquiry');
+  assert.equal(received[0].host, 'jakh.net');
+  assert.equal(received[0].auth, `Bearer ${key}`);
+  assert.equal(received[0].body.email, valid.email);
+  assert.ok(!(await response.text()).includes(key));
+});

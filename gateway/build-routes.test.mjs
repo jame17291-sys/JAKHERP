@@ -163,11 +163,13 @@ test('validated map output is deterministic and leaves no temporary output', asy
 
 test('the reviewed main nginx config and its native security/cache/proxy boundaries are unchanged', async () => {
   const config = await readFile(join(here, 'nginx.conf'));
-  assert.equal(createHash('sha256').update(config).digest('hex'), '1ef425cb0e268388431c907199655622d869a5510a5beddb923666d89399144b');
+  assert.equal(createHash('sha256').update(config).digest('hex'), '3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb');
   const text = config.toString();
   for (const directive of ['default jakh_erp;', 'include /etc/nginx/marketing-routes.conf;', 'proxy_cache off;',
     "~^jakh_erp: 'no-store';", "location = /api/enquiries {", 'client_max_body_size 8k;',
     "add_header Cache-Control 'no-store' always;", 'location = /websocket {', 'proxy_read_timeout 3600s;',
+    'listen 8081;', 'allow 172.30.42.20;', 'deny all;', 'location = /jakh-intake/enquiry {',
+    'location ^~ /jakh-intake/ {', 'proxy_set_header Host jakh.net;',
     'proxy_set_header X-Forwarded-For $remote_addr;', "proxy_set_header CF-Connecting-IP '';", 'return 444;']) {
     assert.ok(text.includes(directive), directive);
   }

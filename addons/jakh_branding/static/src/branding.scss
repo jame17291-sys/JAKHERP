@@ -186,3 +186,60 @@ body.bg-100:has(.jakh-login-shell) {
     .jakh-demo-intro { padding: 16px; }
     .jakh-demo-links .btn { width: 100%; text-align: start; }
 }
+
+// Administrator enquiries page at jakh.net/enquiries (outside the ERP app).
+body.jakh-enquiries-body { background: $jakh-login-canvas; }
+.jakh-enquiries { min-height: 100vh; color: $jakh-login-ink; }
+.jakh-enquiries__bar { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: $jakh-login-navy; color: #fff; }
+.jakh-enquiries__brand img { display: block; width: 110px; height: auto; filter: brightness(0) invert(1); }
+.jakh-enquiries__title { font-weight: 650; }
+.jakh-enquiries__app { margin-inline-start: auto; color: #fff !important; font-size: 14px; font-weight: 600; }
+.jakh-enquiries__main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
+.jakh-enquiries__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.jakh-enquiries__tabs a { padding: 6px 12px; border-radius: 999px; background: #fff; color: $jakh-login-ink !important; font-size: 14px; font-weight: 600; text-decoration: none; }
+.jakh-enquiries__tabs a span { margin-inline-start: 4px; color: $jakh-login-muted; }
+.jakh-enquiries__tabs a[aria-current='page'] { background: $jakh-login-teal; color: #fff !important; }
+.jakh-enquiries__tabs a[aria-current='page'] span { color: rgba(255, 255, 255, .8); }
+.jakh-enquiries__filters { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: 8px; margin-bottom: 16px; }
+.jakh-enquiries__empty { padding: 40px; border-radius: 12px; background: #fff; color: $jakh-login-muted; text-align: center; }
+.jakh-enquiries__list { margin: 0; padding: 0; list-style: none; border-radius: 12px; background: #fff; overflow: hidden; }
+.jakh-enquiries__list li + li { border-top: 1px solid #e3e9ec; }
+.jakh-enquiry-row { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr 1.2fr; gap: 12px; align-items: center; padding: 14px 18px; color: $jakh-login-ink !important; text-decoration: none; }
+.jakh-enquiry-row:hover, .jakh-enquiry-row:focus-visible { background: #f6f9fa; }
+.jakh-enquiry-row__who strong, .jakh-enquiry-row__who small, .jakh-enquiry-row__date small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jakh-enquiry-row__who small, .jakh-enquiry-row__date small, .jakh-enquiry-row__kind { color: $jakh-login-muted; font-size: 13px; }
+.jakh-enquiry-row__state { justify-self: start; padding: 2px 10px; border-radius: 999px; background: #eef3f5; font-size: 13px; font-weight: 600; }
+.jakh-enquiry-row--new { box-shadow: inset 3px 0 0 $jakh-login-gold; }
+.jakh-enquiry-row--new .jakh-enquiry-row__state { background: rgba(241, 178, 61, .2); color: #7a5300; }
+.jakh-enquiry-row--won .jakh-enquiry-row__state { background: rgba(20, 110, 101, .12); color: $jakh-login-teal; }
+.jakh-enquiry-row__date { font-size: 13px; }
+.jakh-overdue { color: #b42318 !important; font-weight: 600; }
+.jakh-enquiries__pages { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+.jakh-enquiries__back { display: inline-block; margin-bottom: 12px; color: $jakh-login-teal; font-weight: 600; }
+.jakh-enquiry { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+.jakh-enquiry__card { padding: 24px; border-radius: 12px; background: #fff; }
+.jakh-enquiry__card h1 { margin: 4px 0 16px; font-size: 26px; }
+.jakh-enquiry__card h2 { margin: 20px 0 8px; font-size: 16px; }
+.jakh-enquiry__kind { margin: 0; color: $jakh-login-muted; font-size: 13px; }
+.jakh-enquiry__card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.jakh-enquiry__card dt { color: $jakh-login-muted; font-weight: 500; }
+.jakh-enquiry__card dd { margin: 0; overflow-wrap: anywhere; }
+.jakh-enquiry__message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.jakh-enquiry__repeat { margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: rgba(241, 178, 61, .15); font-size: 14px; }
+.jakh-enquiry__manage { display: grid; gap: 8px; }
+.jakh-enquiry__manage h2 { margin-top: 0; }
+.jakh-enquiry__manage .btn { margin-top: 8px; }
+.jakh-enquiries .btn-primary { --btn-bg: #{$jakh-login-teal}; --btn-border-color: #{$jakh-login-teal}; --btn-hover-bg: #{$jakh-login-teal-dark}; --btn-hover-border-color: #{$jakh-login-teal-dark}; }
+:dir(rtl) .jakh-enquiry-row--new { box-shadow: inset -3px 0 0 $jakh-login-gold; }
+
+@media (max-width: 767.98px) {
+    .jakh-enquiries__bar { padding: 12px 16px; }
+    .jakh-enquiries__title { display: none; }
+    .jakh-enquiries__main { padding: 16px 12px 32px; }
+    .jakh-enquiries__filters { grid-template-columns: minmax(0, 1fr) auto; }
+    .jakh-enquiries__filters select { grid-column: 1 / -1; grid-row: 2; }
+    .jakh-enquiry-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+    .jakh-enquiry-row__kind, .jakh-enquiry-row__date { grid-column: 1; }
+    .jakh-enquiry-row__state { grid-column: 2; grid-row: 1; }
+    .jakh-enquiry { grid-template-columns: minmax(0, 1fr); }
+}

@@ -16,6 +16,9 @@ services:
       PUBLIC_ORIGIN: https://jakh.net
       TRUST_PROXY_LOOPBACK: 'false'
       TRUST_PROXY_IP: 172.30.42.10
+      # Enquiries are saved in JAKH ERP through the gateway's internal listener.
+      # ENQUIRY_INTAKE_KEY stays in the private environment file above.
+      ENQUIRY_INTAKE_URL: http://172.30.42.10:8081/jakh-intake/enquiry
     networks:
       marketing:
         ipv4_address: 172.30.42.20

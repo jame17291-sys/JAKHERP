@@ -1,0 +1,106 @@
+<odoo>
+  <template id="enquiries_layout" name="JAKH enquiries layout">
+    <t t-call="web.frontend_layout" no_header="True" no_footer="True" body_classname.f="jakh-enquiries-body">
+      <t t-set="title">Enquiries · JAKH ERP</t>
+      <div class="jakh-enquiries">
+        <header class="jakh-enquiries__bar">
+          <a href="/enquiries" class="jakh-enquiries__brand"><img src="/jakh_branding/static/img/wordmark.svg" alt="JAKH ERP"/></a>
+          <span class="jakh-enquiries__title">Website enquiries</span>
+          <a href="/jakh" class="jakh-enquiries__app">Open JAKH ERP</a>
+        </header>
+        <main class="jakh-enquiries__main"><t t-out="0"/></main>
+      </div>
+    </t>
+  </template>
+
+  <template id="enquiries_list" name="JAKH enquiries list">
+    <t t-call="jakh_branding.enquiries_layout">
+      <nav class="jakh-enquiries__tabs" aria-label="Enquiry status">
+        <a t-att-href="link(status='open', page=1)" t-att-aria-current="'page' if status == 'open' else None">Open <span t-out="open_count"/></a>
+        <t t-foreach="states" t-as="state">
+          <a t-att-href="link(status=state[0], page=1)" t-att-aria-current="'page' if status == state[0] else None"><t t-out="state[1]"/> <span t-out="counts.get(state[0], 0)"/></a>
+        </t>
+        <a t-att-href="link(status='all', page=1)" t-att-aria-current="'page' if status == 'all' else None">All</a>
+      </nav>
+      <form class="jakh-enquiries__filters" method="get" action="/enquiries" role="search">
+        <input type="hidden" name="status" t-att-value="status"/>
+        <label class="visually-hidden" for="enquiry-search">Search name, email or company</label>
+        <input id="enquiry-search" class="form-control" type="search" name="q" t-att-value="q" placeholder="Search name, email or company"/>
+        <label class="visually-hidden" for="enquiry-form">Form</label>
+        <select id="enquiry-form" class="form-select" name="form">
+          <option value="">All forms</option>
+          <t t-foreach="kinds" t-as="kind"><option t-att-value="kind[0]" t-att-selected="form == kind[0]" t-out="kind[1]"/></t>
+        </select>
+        <button class="btn btn-primary" type="submit">Filter</button>
+      </form>
+      <p t-if="not enquiries" class="jakh-enquiries__empty">No enquiries match these filters.</p>
+      <ul t-else="" class="jakh-enquiries__list">
+        <li t-foreach="enquiries" t-as="enquiry">
+          <a t-att-href="'/enquiries/%s' % enquiry.id" t-attf-class="jakh-enquiry-row jakh-enquiry-row--{{enquiry.state}}">
+            <span class="jakh-enquiry-row__who"><strong t-out="enquiry.name"/><small t-out="enquiry.company or enquiry.email"/></span>
+            <span class="jakh-enquiry-row__kind" t-field="enquiry.kind"/>
+            <span class="jakh-enquiry-row__state" t-field="enquiry.state"/>
+            <span class="jakh-enquiry-row__date"><t t-out="enquiry.received_at" t-options="{'widget': 'datetime'}"/>
+              <small t-if="enquiry.follow_up_date and enquiry.state in ('new', 'contacted', 'demo_booked')" t-attf-class="{{'jakh-overdue' if enquiry.follow_up_date &lt;= today else ''}}">Follow up <t t-out="enquiry.follow_up_date" t-options="{'widget': 'date'}"/></small>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <nav t-if="pages &gt; 1" class="jakh-enquiries__pages" aria-label="Pages">
+        <a t-if="page &gt; 1" t-att-href="link(page=page - 1)">Previous</a>
+        <span><t t-out="page"/> / <t t-out="pages"/></span>
+        <a t-if="page &lt; pages" t-att-href="link(page=page + 1)">Next</a>
+      </nav>
+    </t>
+  </template>
+
+  <template id="enquiry_detail" name="JAKH enquiry detail">
+    <t t-call="jakh_branding.enquiries_layout">
+      <a href="/enquiries" class="jakh-enquiries__back">All enquiries</a>
+      <div t-if="saved" class="alert alert-success" role="status">Saved.</div>
+      <div class="jakh-enquiry">
+        <section class="jakh-enquiry__card">
+          <p class="jakh-enquiry__kind"><span t-field="enquiry.kind"/> · <t t-out="enquiry.received_at" t-options="{'widget': 'datetime'}"/></p>
+          <h1 t-out="enquiry.name"/>
+          <dl>
+            <dt>Email</dt><dd><a t-att-href="'mailto:%s' % enquiry.email" t-out="enquiry.email" dir="ltr"/></dd>
+            <t t-if="enquiry.company"><dt>Company</dt><dd t-out="enquiry.company"/></t>
+            <t t-if="enquiry.phone"><dt>Phone</dt><dd><a t-att-href="'tel:%s' % enquiry.phone" t-out="enquiry.phone" dir="ltr"/></dd></t>
+            <t t-if="enquiry.role"><dt>Role</dt><dd><span t-field="enquiry.role"/></dd></t>
+            <t t-if="enquiry.company_size"><dt>Company size</dt><dd><span t-field="enquiry.company_size"/></dd></t>
+            <t t-if="enquiry.contact_topic"><dt>Topic</dt><dd><span t-field="enquiry.contact_topic"/></dd></t>
+            <dt>Language</dt><dd><span t-field="enquiry.language"/></dd>
+          </dl>
+          <p t-if="enquiry.previous_count == 1" class="jakh-enquiry__repeat">This email has sent one earlier enquiry.</p>
+          <p t-elif="enquiry.previous_count" class="jakh-enquiry__repeat">This email has sent <t t-out="enquiry.previous_count"/> earlier enquiries.</p>
+          <h2>Message</h2>
+          <p class="jakh-enquiry__message" t-out="enquiry.message"/>
+          <a class="btn btn-primary" t-att-href="reply">Reply by email</a>
+        </section>
+        <form class="jakh-enquiry__card jakh-enquiry__manage" method="post" t-att-action="'/enquiries/%s' % enquiry.id">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <h2>Handle this enquiry</h2>
+          <label for="enquiry-state" class="form-label">Status</label>
+          <select id="enquiry-state" name="state" class="form-select">
+            <t t-foreach="states" t-as="state"><option t-att-value="state[0]" t-att-selected="enquiry.state == state[0]" t-out="state[1]"/></t>
+          </select>
+          <label for="enquiry-follow-up" class="form-label">Follow up on</label>
+          <input id="enquiry-follow-up" type="date" name="follow_up_date" class="form-control" t-att-value="enquiry.follow_up_date or ''"/>
+          <label for="enquiry-notes" class="form-label">Internal notes</label>
+          <textarea id="enquiry-notes" name="notes" rows="6" class="form-control" maxlength="5000" t-out="enquiry.notes or ''"/>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+      </div>
+    </t>
+  </template>
+
+  <template id="enquiries_forbidden" name="JAKH enquiries forbidden">
+    <t t-call="jakh_branding.enquiries_layout">
+      <div class="jakh-enquiry__card">
+        <h1>Administrators only</h1>
+        <p>Website enquiries contain personal details and are limited to JAKH ERP administrators.</p>
+        <a href="/jakh" class="btn btn-primary">Open JAKH ERP</a>
+      </div>
+    </t>
+  </template>
+</odoo>

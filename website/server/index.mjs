@@ -87,10 +87,10 @@ async function representation(target, realRoot, header) {
 }
 
 /** Keep the standalone listener private; put a reviewed TLS reverse proxy in front. */
-export function createLandingServer({ env = process.env, transport, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
+export function createLandingServer({ env = process.env, transport, intake, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
   const root = resolve(distDir);
   const routes = routeRegistry(root);
-  const enquiries = createEnquiryMiddleware({ env, transport });
+  const enquiries = createEnquiryMiddleware({ env, transport, intake });
   const server = createServer((req, res) => {
     const staticHandler = async () => {
       if (!['GET', 'HEAD'].includes(req.method)) {

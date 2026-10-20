@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+website_enquiry_system,Website enquiries for system administrators,jakh.website.enquiry,base.group_system,crud,
