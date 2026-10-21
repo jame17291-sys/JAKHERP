@@ -60,6 +60,8 @@ GATEWAY = 'jakh-public-gateway-1'
 WEBSITE_TAG = 'jakh-website:enquiries-20261021-r1'
 REHEARSAL = 'jakh-maint-r1-rehearsal'
 REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
+# Docker's automatic address pools are exhausted on this host; use fixed ranges.
+REHEARSAL_PORT_SUBNET = '10.66.0.0/24'
 CONTROL = '/run/control'
 # Same hardening as the live ERP container (observed by the facts stage).
 APP_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=128m',
@@ -556,7 +558,7 @@ def stage_rehearse(_args):
     # The rehearsal network is internal, so publish the app through a second, local bridge.
     port_net = REHEARSAL + '-port'
     if not exists(port_net):
-        run('docker', 'network', 'create', port_net)
+        run('docker', 'network', 'create', '--subnet', REHEARSAL_PORT_SUBNET, port_net)
     run_app(app_name, image, port_net, data_volume, rehearsal_facts, RELEASE_ROOT / 'promoted_launcher.py', port=28069,
             extra_networks=[network], aliases=[None], cron=0)
     require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
