@@ -1,0 +1,56 @@
+<odoo>
+  <!-- Compact ERP screen for an enquiry opened from a notification; the full
+       working page stays at jakh.net/enquiries. -->
+  <record id="view_website_enquiry_form" model="ir.ui.view">
+    <field name="name">jakh.website.enquiry.form</field>
+    <field name="model">jakh.website.enquiry</field>
+    <field name="arch" type="xml">
+      <form string="Website enquiry">
+        <header>
+          <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <h1><field name="name"/></h1>
+            <div><field name="kind" class="me-2"/> · <field name="received_at" class="ms-2"/></div>
+          </div>
+          <group>
+            <group>
+              <field name="company"/>
+              <field name="email" widget="email"/>
+              <field name="phone" widget="phone" invisible="not phone"/>
+            </group>
+            <group>
+              <field name="role" invisible="not role"/>
+              <field name="company_size" invisible="not company_size"/>
+              <field name="contact_topic" invisible="not contact_topic"/>
+              <field name="previous_count" invisible="not previous_count"/>
+            </group>
+          </group>
+          <field name="message" readonly="1" invisible="not message" nolabel="1"/>
+          <group>
+            <field name="follow_up_date"/>
+            <field name="notes" placeholder="Internal notes (not sent to the customer)"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_website_enquiry_list" model="ir.ui.view">
+    <field name="name">jakh.website.enquiry.list</field>
+    <field name="model">jakh.website.enquiry</field>
+    <field name="arch" type="xml">
+      <list string="Website enquiries" default_order="received_at desc">
+        <field name="received_at"/>
+        <field name="kind"/>
+        <field name="name"/>
+        <field name="company"/>
+        <field name="email"/>
+        <field name="state" widget="badge"/>
+        <field name="follow_up_date" optional="show"/>
+      </list>
+    </field>
+  </record>
+</odoo>

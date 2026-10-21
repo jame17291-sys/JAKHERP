@@ -89,6 +89,16 @@ class TestWebsiteEnquiries(HttpCase):
         self.assertEqual(self.url_open('/enquiries?status=contacted&q=Prospect').status_code, 200)
         self.assertEqual(self.url_open('/enquiries/999999999').status_code, 404)
 
+    def test_notification_opens_a_compact_enquiry_screen(self):
+        Enquiry = self.env['jakh.website.enquiry'].with_user(self.admin_user)
+        form = Enquiry.get_view(view_type='form')
+        self.assertEqual(form['id'], self.env.ref('jakh_branding.view_website_enquiry_form').id)
+        arch = html.fromstring(form['arch'])
+        self.assertFalse(arch.xpath("//field[@name='submission_id']"), 'Technical keys stay off the screen')
+        self.assertTrue(arch.xpath("//field[@name='state'][@widget='statusbar']"))
+        self.assertEqual(Enquiry.get_view(view_type='list')['id'],
+                         self.env.ref('jakh_branding.view_website_enquiry_list').id)
+
     def test_staff_cannot_read_enquiries_through_the_orm(self):
         enquiry = self.env['jakh.website.enquiry'].sudo()._intake(payload())
         self.assertFalse(self.env['jakh.website.enquiry'].with_user(self.staff).has_access('read'))
