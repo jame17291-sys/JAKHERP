@@ -276,12 +276,21 @@ def stage_build(_args):
         shutil.rmtree(build)  # an earlier attempt of this stage that did not finish
     require(not build.exists(), 'Build output already exists; inspect it rather than rebuilding over it')
     build.mkdir(mode=0o700, parents=True)
-    result = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '-v', '%s:/out' % build,
+    result = run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '-v', '%s:/out' % build,
                  '--entrypoint', '/usr/local/bin/python', PARENT_IMAGE, '-B', '/repo/deploy/release/build_overlay.py', '--repo', '/repo',
                  '--expected', '/repo/deploy/release/expected-delta.json', '--output', '/out/erp',
-                 '--release', RELEASE, '--parent-image', PARENT_IMAGE)
-    overlay = json.loads(result.splitlines()[-1])
-    require(overlay.get('ok'), 'Overlay delta differs: ' + result[-2000:])
+                 '--release', RELEASE, '--parent-image', PARENT_IMAGE, check=False)
+    text = (result.stdout or b'').decode(errors='replace').strip()
+    if result.returncode != 0:
+        (RELEASE_ROOT / 'build-delta-report.json').write_text(text + '\n')
+        try:
+            details = json.loads(text)['report']
+            print(json.dumps({kind: {side: names for side, names in values.items() if names}
+                              for kind, values in details.items()}, indent=1))
+        except (ValueError, KeyError):
+            print(text[-3000:] or (result.stderr or b'').decode(errors='replace')[-3000:])
+        raise Stop('The live runtime differs from the expected change list; nothing was built')
+    overlay = json.loads(text.splitlines()[-1])
     (build / 'erp/Dockerfile').write_text(
         'FROM %s\nCOPY --chown=101:101 overlay/ /opt/jakh-runtime/\n'
         'COPY source-review-manifest.json parent-runtime-manifest.json /opt/jakh-maintenance-release/\n' % PARENT_IMAGE)
