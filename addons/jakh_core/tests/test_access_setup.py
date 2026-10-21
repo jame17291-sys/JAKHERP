@@ -188,7 +188,10 @@ class TestJakhAccessSetup(TransactionCase):
                 self.assertFalse(preset.group_ids.all_implied_ids & forbidden)
 
     def test_unavailable_hr_payroll_presets_cannot_be_applied(self):
-        for code in ('hr_manager', 'payroll_officer', 'timekeeper'):
+        # Payroll is never available in Community; HR roles become available
+        # only when the reviewed jakh_resources integration is installed.
+        resources = self.env['ir.module.module'].search_count([('name', '=', 'jakh_resources'), ('state', '=', 'installed')])
+        for code in ('payroll_officer',) if resources else ('hr_manager', 'payroll_officer', 'timekeeper'):
             preset = self.preset(code)
             self.assertFalse(preset.available)
             before = self.snapshot(self.legacy)

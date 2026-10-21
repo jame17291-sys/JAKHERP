@@ -1,0 +1,45 @@
+<odoo>
+  <record id="view_timesheet_list_wbs" model="ir.ui.view">
+    <field name="name">account.analytic.line.list.jakh.wbs</field>
+    <field name="model">account.analytic.line</field>
+    <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='task_id']" position="after">
+        <field name="jakh_wbs_id" optional="show" options="{'no_create': True}" readonly="readonly_timesheet"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_timesheet_form_wbs" model="ir.ui.view">
+    <field name="name">account.analytic.line.form.jakh.wbs</field>
+    <field name="model">account.analytic.line</field>
+    <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='task_id']" position="after">
+        <field name="jakh_wbs_id" options="{'no_create': True}" readonly="readonly_timesheet"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_timesheet_search_wbs" model="ir.ui.view">
+    <field name="name">account.analytic.line.search.jakh.wbs</field>
+    <field name="model">account.analytic.line</field>
+    <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='task_id']" position="after">
+        <field name="jakh_wbs_id"/>
+      </xpath>
+      <xpath expr="//filter[@name='groupby_task']" position="after">
+        <filter string="WBS" name="groupby_jakh_wbs" domain="[]" context="{'group_by': 'jakh_wbs_id'}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_task_timesheets_wbs" model="ir.ui.view">
+    <field name="name">project.task.form.timesheets.jakh.wbs</field>
+    <field name="model">project.task</field>
+    <field name="inherit_id" ref="hr_timesheet.view_task_form2_inherited"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='timesheet_ids']/list/field[@name='name']" position="after">
+        <field name="jakh_wbs_id" optional="show" options="{'no_create': True}" readonly="readonly_timesheet"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

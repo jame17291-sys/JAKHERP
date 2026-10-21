@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "release": "r4",
+  "basis": "Modules r4 adds to deploy/runtime-modules.json: the requested resource apps (hr, hr_holidays, hr_attendance, hr_timesheet, maintenance, fleet, purchase_requisition), their upstream dependency closure and the upstream auto_install glue a full-source install adds with them, plus the JAKH integration addon. Computed from the pinned upstream manifests on 2026-10-22.",
+  "vendor_new": [
+    "account_fleet",
+    "base_geolocalize",
+    "fleet",
+    "fleet_maintenance",
+    "hr",
+    "hr_attendance",
+    "hr_calendar",
+    "hr_fleet",
+    "hr_holidays",
+    "hr_holidays_attendance",
+    "hr_maintenance",
+    "hr_skills",
+    "hr_timesheet",
+    "hr_timesheet_attendance",
+    "hr_work_entry",
+    "mail_bot_hr",
+    "maintenance",
+    "project_hr_skills",
+    "project_timesheet_holidays",
+    "purchase_requisition",
+    "purchase_requisition_stock",
+    "sale_timesheet",
+    "sale_timesheet_margin",
+    "spreadsheet_dashboard_hr_timesheet",
+    "spreadsheet_dashboard_sale_timesheet",
+    "stock_maintenance"
+  ],
+  "jakh_new": [
+    "jakh_resources"
+  ]
+}

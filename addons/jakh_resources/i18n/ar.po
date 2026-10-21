@@ -1,0 +1,360 @@
+# Arabic translation of JAKH People, Plant and Time.
+# Common framework terminology follows the bundled upstream Arabic catalogs.
+# Original component license and copyright notices remain in the source distribution.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "All timesheets"
+msgstr "جميع الجداول الزمنية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Allocations to approve"
+msgstr "تخصيصات إجازات بانتظار الاعتماد"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:hr_attendance.menu_hr_attendance_root
+msgid "Attendance"
+msgstr "الحضور"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Attendance with check-out (30 days)"
+msgstr "سجلات الحضور المكتملة بتسجيل الانصراف (30 يومًا)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Attendances"
+msgstr "سجلات الحضور"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Attended hours"
+msgstr "ساعات الحضور"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Breakdowns"
+msgstr "الأعطال"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Breakdowns reported"
+msgstr "الأعطال المبلغ عنها"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/timesheet.py:0
+msgid "Charge time only to a released WBS."
+msgstr "سجّل الوقت على هيكل تقسيم عمل معتمد فقط."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Charged to a WBS"
+msgstr "محمّلة على هيكل تقسيم العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Employees added"
+msgstr "الموظفون المضافون"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Equipment register"
+msgstr "سجل المعدات"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:fleet.menu_root
+msgid "Fleet"
+msgstr "الأسطول"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Fleet costs"
+msgstr "تكاليف الأسطول"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Fleet service costs"
+msgstr "تكاليف خدمات الأسطول"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Headcount"
+msgstr "عدد الموظفين"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Maintenance analysis"
+msgstr "تحليل الصيانة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Maintenance completed"
+msgstr "أعمال الصيانة المنجزة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Maintenance requests"
+msgstr "طلبات الصيانة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Maintenance requests by month"
+msgstr "طلبات الصيانة حسب الشهر"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
+msgid ""
+"Manages employee records, time off, attendance and all timesheets with "
+"native Employees, Time Off and Attendance administrator rights. Payroll, WPS"
+" and Settings administration are not included."
+msgstr ""
+"يدير سجلات الموظفين والإجازات والحضور وجميع الجداول الزمنية بصلاحيات المسؤول"
+" الأصلية في تطبيقات الموظفين والإجازات والحضور. لا يشمل الرواتب أو نظام "
+"حماية الأجور أو إدارة الإعدادات."
+
+#. module: jakh_resources
+#: model:jakh.access.preset,description:jakh_resources.access_preset_plant_manager
+msgid ""
+"Manages plant and equipment, maintenance requests, and the vehicle fleet "
+"with its contracts, services and costs. Includes native Maintenance "
+"equipment manager and Fleet administrator rights; purchasing, stores and "
+"finance approvals remain separate."
+msgstr ""
+"يدير الآليات والمعدات وطلبات الصيانة وأسطول المركبات بعقودها وخدماتها "
+"وتكاليفها. يشمل صلاحيات مدير المعدات الأصلية في تطبيق الصيانة وصلاحيات مسؤول"
+" الأسطول؛ وتبقى اعتمادات المشتريات والمخازن والمالية منفصلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Missing check-outs"
+msgstr "تسجيلات انصراف مفقودة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Open breakdowns"
+msgstr "أعطال مفتوحة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Open maintenance requests"
+msgstr "طلبات صيانة مفتوحة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Overdue maintenance"
+msgstr "صيانة متأخرة"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:hr.menu_hr_root
+msgid "People & HR"
+msgstr "الأفراد والموارد البشرية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid ""
+"People, attendance and project time of the active company, within your "
+"access. Payroll and WPS stay with the specialist payroll system."
+msgstr ""
+"بيانات الأفراد والحضور ووقت المشاريع للشركة النشطة ضمن صلاحياتك. تبقى "
+"الرواتب ونظام حماية الأجور في نظام الرواتب المتخصص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Planned maintenance share (90 days)"
+msgstr "نسبة الصيانة المخططة (90 يومًا)"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:maintenance.menu_maintenance_title
+msgid "Plant & Equipment"
+msgstr "الآليات والمعدات"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,name:jakh_resources.access_preset_plant_manager
+msgid "Plant & Equipment Manager"
+msgstr "مدير الآليات والمعدات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Plant and equipment"
+msgstr "الآليات والمعدات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Plant available (no open breakdown)"
+msgstr "الآليات المتاحة (دون عطل مفتوح)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid ""
+"Plant, equipment and vehicles of the active company. Plant availability "
+"counts equipment without an open breakdown request; fleet costs are recorded"
+" service costs."
+msgstr ""
+"الآليات والمعدات والمركبات للشركة النشطة. تحتسب جاهزية الآليات المعدات التي "
+"ليس عليها طلب عطل مفتوح؛ وتكاليف الأسطول هي تكاليف الخدمات المسجلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Preventive"
+msgstr "وقائية"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,description:jakh_core.access_preset_timekeeper
+msgid ""
+"Records and corrects attendance and project timesheets, charged to the "
+"project WBS, for the selected projects. Does not grant employee "
+"administration, time-off approval or payroll."
+msgstr ""
+"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تقسيم "
+"العمل للمشروع، وذلك للمشاريع المحددة. لا يمنح إدارة الموظفين أو اعتماد "
+"الإجازات أو الرواتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_account_analytic_line__jakh_wbs_id
+msgid ""
+"Released work package of the timesheet project that this time is charged to."
+msgstr ""
+"حزمة العمل المعتمدة في مشروع الجدول الزمني التي يُحمَّل عليها هذا الوقت."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/timesheet.py:0
+msgid "The WBS must belong to the timesheet project."
+msgstr "يجب أن يتبع هيكل تقسيم العمل مشروع الجدول الزمني."
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:hr_holidays.menu_hr_holidays_root
+msgid "Time Off"
+msgstr "الإجازات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Time off"
+msgstr "الإجازات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Time off taken"
+msgstr "الإجازات المأخوذة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Time off to approve"
+msgstr "إجازات بانتظار الاعتماد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Timesheet hours"
+msgstr "ساعات الجداول الزمنية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Timesheet hours by month"
+msgstr "ساعات الجداول الزمنية حسب الشهر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Timesheet hours charged to a WBS"
+msgstr "ساعات الجداول الزمنية المحمّلة على هيكل تقسيم العمل"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:hr_timesheet.timesheet_menu_root
+msgid "Timesheets"
+msgstr "الجداول الزمنية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Timesheets by project"
+msgstr "الجداول الزمنية حسب المشروع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Timesheets without a WBS"
+msgstr "جداول زمنية دون هيكل تقسيم العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Vehicle contracts"
+msgstr "عقود المركبات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Vehicle contracts expired or due within 30 days"
+msgstr "عقود مركبات منتهية أو تنتهي خلال 30 يومًا"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Vehicle services to complete"
+msgstr "خدمات مركبات بانتظار الإنجاز"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Vehicles"
+msgstr "المركبات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__jakh_wbs_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_timesheet_search_wbs
+msgid "WBS"
+msgstr "هيكل تقسيم العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Without a WBS"
+msgstr "دون هيكل تقسيم العمل"

@@ -1,0 +1,3 @@
+<odoo>
+  <function model="ir.ui.menu" name="_jakh_configure_module_menus"/>
+</odoo>

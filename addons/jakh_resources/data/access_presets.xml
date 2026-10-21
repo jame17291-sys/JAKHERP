@@ -1,0 +1,27 @@
+<odoo>
+  <!-- Written once at installation, like the jakh_core presets; later updates
+       keep an administrator's reviewed changes. -->
+  <data noupdate="1">
+    <record id="jakh_core.access_preset_hr_manager" model="jakh.access.preset">
+      <field name="description">Manages employee records, time off, attendance and all timesheets with native Employees, Time Off and Attendance administrator rights. Payroll, WPS and Settings administration are not included.</field>
+      <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_manager'), ref('hr_holidays.group_hr_holidays_manager'), ref('hr_attendance.group_hr_attendance_manager'), ref('hr_timesheet.group_hr_timesheet_approver')])]"/>
+      <field name="required_module" eval="False"/>
+    </record>
+    <record id="jakh_core.access_preset_timekeeper" model="jakh.access.preset">
+      <field name="description">Records and corrects attendance and project timesheets, charged to the project WBS, for the selected projects. Does not grant employee administration, time-off approval or payroll.</field>
+      <field name="group_ids" eval="[(6, 0, [ref('hr_attendance.group_hr_attendance_user'), ref('hr_timesheet.group_hr_timesheet_approver')])]"/>
+      <field name="required_module" eval="False"/>
+    </record>
+    <function model="jakh.access.preset" name="_jakh_reset_translations"
+              eval="[[ref('jakh_core.access_preset_hr_manager'), ref('jakh_core.access_preset_timekeeper')], 'description']"/>
+    <record id="access_preset_plant_manager" model="jakh.access.preset">
+      <field name="name">Plant &amp; Equipment Manager</field>
+      <field name="code">plant_manager</field>
+      <field name="description">Manages plant and equipment, maintenance requests, and the vehicle fleet with its contracts, services and costs. Includes native Maintenance equipment manager and Fleet administrator rights; purchasing, stores and finance approvals remain separate.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('maintenance.group_equipment_manager'), ref('fleet.fleet_group_manager')])]"/>
+      <field name="readonly_business" eval="False"/>
+    </record>
+  </data>
+</odoo>

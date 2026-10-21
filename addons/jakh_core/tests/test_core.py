@@ -98,7 +98,10 @@ class TestJakhCore(TransactionCase):
         self.assertEqual(project_card['count'], len(records))
         combined = dashboard.with_context(allowed_company_ids=[self.env.company.id, other.id]).get_data()
         combined_card = next(card for card in combined['cards'] if card['action'] == 'jakh_core.action_projects')
-        self.assertEqual(combined_card['count'], project_card['count'] + 1)
+        # Timesheets add a native "Internal" project to every new company.
+        others = dashboard.with_context(allowed_company_ids=[other.id]).env['project.project'].search([('company_id', '=', other.id)])
+        self.assertIn(hidden_project, others)
+        self.assertEqual(combined_card['count'], project_card['count'] + len(others))
 
     def test_dashboard_overdue_finance_counts_only_posted_past_due_documents(self):
         company = self.env.company

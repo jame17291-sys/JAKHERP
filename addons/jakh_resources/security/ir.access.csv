@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+managed_scope_timesheet,Managed project scope for timesheets,account.analytic.line,,crud,"['|', ('project_id', '=', False), ('project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"

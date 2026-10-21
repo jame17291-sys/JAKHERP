@@ -1,0 +1,328 @@
+"""Resource apps inside JAKH: designation presets, navigation and WBS timesheets.
+
+Fresh synthetic database only. Fixtures may use native new_test_user; every
+access-setup action runs as the declared ordinary administrator.
+"""
+from dateutil.relativedelta import relativedelta
+
+from odoo import Command, fields
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import new_test_user
+from odoo.tools.convert import convert_file
+
+from odoo.addons.jakh_core.models import access_setup
+
+
+DENIED = (AccessError, UserError, ValidationError)
+FORBIDDEN = ('base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner',
+             'base.group_portal', 'base.group_public')
+PRESET_GROUPS = {
+    'hr_manager': ('hr.group_hr_manager', 'hr_holidays.group_hr_holidays_manager',
+                   'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver'),
+    'timekeeper': ('hr_attendance.group_hr_attendance_user', 'hr_timesheet.group_hr_timesheet_approver'),
+    'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager'),
+}
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestJakhResources(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
+        cls.administrator = new_test_user(cls.env, login='qa.resources.administrator', groups='base.group_system',
+            context=context, company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
+        cls.manager = new_test_user(cls.env, login='qa.resources.director', groups='jakh_core.group_manager',
+            context=context, company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
+        cls.projects = cls.env['project.project'].create([
+            {'name': 'QA Resources Villa Compound', 'company_id': cls.company.id,
+             'privacy_visibility': 'employees', 'allow_timesheets': True},
+            {'name': 'QA Resources Warehouse', 'company_id': cls.company.id,
+             'privacy_visibility': 'employees', 'allow_timesheets': True},
+        ])
+        cls.wbs = cls.env['jakh.wbs'].create([
+            {'name': 'QA Villa structure', 'code': 'QA-RES-VILLA', 'project_id': cls.projects[0].id},
+            {'name': 'QA Warehouse structure', 'code': 'QA-RES-WH', 'project_id': cls.projects[1].id},
+            {'name': 'QA Villa finishes', 'code': 'QA-RES-DRAFT', 'project_id': cls.projects[0].id},
+        ])
+        cls.wbs[:2].with_user(cls.manager).action_release()
+        cls.employee = cls.env['hr.employee'].create({'name': 'QA Site Labourer', 'company_id': cls.company.id})
+
+    def preset(self, code):
+        record = self.env['jakh.access.preset'].search([('code', '=', code)], limit=1)
+        self.assertTrue(record, 'The reviewed built-in preset %s must exist' % code)
+        return record
+
+    def wizard(self, code, login, **values):
+        vals = {
+            'preset_id': self.preset(code).id, 'company_ids': [Command.set(self.company.ids)],
+            'company_id': self.company.id, 'project_scope': 'company', 'name': 'QA ' + login,
+            'login': login, 'email': False, 'designation': 'QA ' + code, 'lang': 'en_US',
+            'reason': 'Synthetic resource access acceptance',
+        }
+        vals.update(values)
+        return self.env['jakh.access.setup'].with_user(self.administrator).create(vals)
+
+    def apply(self, wizard):
+        wizard.action_preview()
+        self.assertTrue(wizard.review_token)
+        wizard.action_apply()
+        user = wizard.target_user_id
+        self.assertTrue(user)
+        return user
+
+    def timesheet(self, project, **values):
+        return self.env['account.analytic.line'].create({
+            'name': 'QA site work', 'project_id': project.id, 'employee_id': self.employee.id,
+            'unit_amount': 8, **values})
+
+    def groups(self, xmlids):
+        return self.env['res.groups'].union(self.env.ref(xmlid) for xmlid in xmlids)
+
+    def test_resource_presets_are_available_with_reviewed_native_groups(self):
+        forbidden = self.groups(FORBIDDEN)
+        for code, xmlids in PRESET_GROUPS.items():
+            with self.subTest(code=code):
+                preset = self.preset(code)
+                self.assertTrue(preset.available)
+                self.assertFalse(preset.required_module)
+                self.assertTrue(preset.is_builtin)
+                self.assertEqual(preset.group_ids, self.groups(xmlids))
+                self.assertFalse(preset.group_ids.all_implied_ids & forbidden)
+                preset._check_capabilities()
+        self.assertEqual(self.preset('hr_manager').scope_default, 'company')
+        self.assertEqual(self.preset('timekeeper').scope_default, 'assigned')
+        self.assertEqual(self.preset('plant_manager').scope_default, 'company')
+        payroll = self.preset('payroll_officer')
+        self.assertFalse(payroll.available)
+        self.assertEqual(payroll.required_module, 'hr_payroll')
+
+    def test_validation_accepts_only_reviewed_resource_groups(self):
+        allowed = access_setup._allowed_groups(self.env)
+        core = access_setup._allowed_groups.jakh_core_original(self.env)
+        resource = self.env['jakh.access.preset']._jakh_resource_groups()
+        self.assertEqual(allowed, core | resource)
+        self.assertFalse(core & self.groups(PRESET_GROUPS['plant_manager']))
+        self.assertTrue(self.groups(xmlid for xmlids in PRESET_GROUPS.values() for xmlid in xmlids) <= allowed)
+        Presets = self.env['jakh.access.preset'].with_user(self.administrator)
+        unreviewed = self.env.ref('hr_holidays.group_hr_holidays_responsible')
+        for groups in (unreviewed, self.env.ref('hr.group_hr_manager') | self.env.ref('base.group_system')):
+            with self.subTest(groups=groups.mapped('name')):
+                # jakh_core's review rejects them; the native field domain refuses the link first.
+                with self.assertRaises(ValidationError):
+                    access_setup._validate_groups(self.env, groups)
+                with self.assertRaises((ValidationError, ValueError)), self.cr.savepoint():
+                    Presets.create({'name': 'QA unreviewed HR', 'description': 'Synthetic', 'scope_default': 'company',
+                                    'group_ids': [Command.set(groups.ids)]})
+        plant = self.preset('plant_manager')
+        with self.assertRaises((ValidationError, ValueError)), self.cr.savepoint():
+            plant.with_user(self.administrator).write({'group_ids': [Command.link(self.env.ref('base.group_erp_manager').id)]})
+        self.assertEqual(plant.group_ids, self.groups(PRESET_GROUPS['plant_manager']))
+
+    def test_plant_manager_preset_applies_through_access_setup(self):
+        user = self.apply(self.wizard('plant_manager', 'qa.resources.plant'))
+        self.assertTrue(user.jakh_access_managed)
+        self.assertEqual(user.jakh_access_preset_id, self.preset('plant_manager'))
+        self.assertEqual(user.jakh_project_scope, 'company')
+        self.assertEqual(user.jakh_preset_group_ids, self.groups(PRESET_GROUPS['plant_manager']))
+        for xmlid in ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager', 'fleet.fleet_group_user'):
+            self.assertIn(self.env.ref(xmlid), user.all_group_ids)
+        self.assertFalse(user.all_group_ids & self.groups(FORBIDDEN))
+        for model in ('maintenance.equipment', 'maintenance.request', 'fleet.vehicle', 'fleet.vehicle.log.services'):
+            self.env[model].with_user(user).check_access('create')
+        equipment = self.env['maintenance.equipment'].with_user(user).create({'name': 'QA Excavator 20 t'})
+        self.assertEqual(equipment.company_id, self.company)
+
+    def test_hr_manager_preset_applies_through_access_setup(self):
+        user = self.apply(self.wizard('hr_manager', 'qa.resources.hr'))
+        self.assertEqual(user.jakh_access_preset_id, self.preset('hr_manager'))
+        for xmlid in PRESET_GROUPS['hr_manager'] + ('hr.group_hr_user', 'hr_holidays.group_hr_holidays_user'):
+            self.assertIn(self.env.ref(xmlid), user.all_group_ids)
+        self.assertFalse(user.all_group_ids & self.groups(FORBIDDEN))
+        self.env['hr.employee'].with_user(user).check_access('create')
+        self.env['hr.leave.allocation'].with_user(user).check_access('create')
+
+    def test_timekeeper_records_time_only_on_selected_projects(self):
+        user = self.apply(self.wizard('timekeeper', 'qa.resources.timekeeper',
+                                      project_scope='assigned', project_ids=[Command.set(self.projects[0].ids)]))
+        self.assertEqual(user.jakh_allowed_project_ids, self.projects[0])
+        self.assertIn(self.env.ref('hr_attendance.group_hr_attendance_user'), user.all_group_ids)
+        self.assertNotIn(self.env.ref('hr.group_hr_user'), user.all_group_ids)
+        selected = self.timesheet(self.projects[0], jakh_wbs_id=self.wbs[0].id)
+        excluded = self.timesheet(self.projects[1], jakh_wbs_id=self.wbs[1].id)
+        Lines = self.env['account.analytic.line'].with_user(user)
+        self.assertEqual(Lines.search([('id', 'in', (selected | excluded).ids)]), selected)
+        recorded = Lines.create({'name': 'QA timekeeper entry', 'project_id': self.projects[0].id,
+                                 'employee_id': self.employee.id, 'unit_amount': 4, 'jakh_wbs_id': self.wbs[0].id})
+        self.assertEqual(recorded.jakh_wbs_id, self.wbs[0])
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Lines.create({'name': 'QA outside scope', 'project_id': self.projects[1].id,
+                          'employee_id': self.employee.id, 'unit_amount': 4})
+
+    def test_timesheet_wbs_must_be_released_and_belong_to_the_project(self):
+        line = self.timesheet(self.projects[0], jakh_wbs_id=self.wbs[0].id)
+        self.assertEqual(line.jakh_wbs_id, self.wbs[0])
+        for project, wbs in ((self.projects[1], self.wbs[0]), (self.projects[0], self.wbs[2])):
+            with self.subTest(project=project.name, wbs=wbs.code), self.assertRaises(ValidationError), self.cr.savepoint():
+                self.timesheet(project, jakh_wbs_id=wbs.id)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            line.write({'jakh_wbs_id': self.wbs[1].id})
+        # Moving time to another project clears the work package instead of
+        # charging the new project through the old project's WBS.
+        line.write({'project_id': self.projects[1].id})
+        self.assertFalse(line.jakh_wbs_id)
+        line.write({'jakh_wbs_id': self.wbs[1].id})
+        self.assertEqual(line.jakh_wbs_id, self.wbs[1])
+        self.assertEqual(self.timesheet(self.projects[0]).jakh_wbs_id, self.env['jakh.wbs'])
+        for view in ('hr_timesheet.hr_timesheet_line_tree', 'hr_timesheet.hr_timesheet_line_form',
+                     'hr_timesheet.hr_timesheet_line_search'):
+            with self.subTest(view=view):
+                arch = self.env['account.analytic.line'].get_view(self.env.ref(view).id)['arch']
+                self.assertIn('jakh_wbs_id', arch)
+
+    def test_resource_apps_are_placed_in_jakh_navigation_with_native_groups(self):
+        construction = self.env.ref('jakh_core.menu_construction')
+        expected = {
+            'hr.menu_hr_root': ('People & HR', ('hr.group_hr_manager', 'hr.group_hr_user', 'base.group_user')),
+            'hr_holidays.menu_hr_holidays_root': ('Time Off', ('base.group_user',)),
+            'hr_attendance.menu_hr_attendance_root': ('Attendance', (
+                'hr_attendance.group_hr_attendance_own', 'hr_attendance.group_hr_attendance_officer')),
+            'hr_timesheet.timesheet_menu_root': ('Timesheets', ('hr_timesheet.group_hr_timesheet_user',)),
+            'maintenance.menu_maintenance_title': ('Plant & Equipment', ('base.group_user_regular',)),
+            'fleet.menu_root': ('Fleet', ('fleet.fleet_group_user',)),
+        }
+        for xmlid, (name, groups) in expected.items():
+            with self.subTest(menu=xmlid):
+                menu = self.env.ref(xmlid).with_context(lang='en_US')
+                self.assertEqual(menu.parent_id, construction)
+                self.assertEqual(menu.name, name)
+                self.assertTrue(self.groups(groups) <= menu.group_ids, 'Upstream menu groups are never removed')
+        agreements = self.env.ref('purchase_requisition.menu_purchase_requisition_pro_mgt')
+        self.assertTrue(agreements.parent_path.startswith('%d/' % construction.id))
+        self.assertEqual(agreements.action, self.env.ref('purchase_requisition.action_purchase_requisition'))
+
+    def test_arabic_contracting_names_replace_upstream_translations(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        menu = self.env.ref('hr.menu_hr_root')
+        # Simulate an upstream app update that restored its own root menu.
+        menu.with_context(lang='en_US').write({'name': 'Employees', 'parent_id': False})
+        menu.update_field_translations('name', {'ar_001': 'الموظفون'})
+        hr_manager = self.preset('hr_manager')
+        hr_manager.update_field_translations('description', {'ar_001': 'غير متاح'})
+        self.env['ir.ui.menu']._jakh_configure_module_menus()
+        self.env['jakh.access.preset']._jakh_reset_translations(hr_manager.ids, 'description')
+        # Native loading without overwrite, as during installation.
+        self.env.ref('base.module_jakh_resources')._update_translations(['ar_001'])
+        self.assertEqual(menu.parent_id, self.env.ref('jakh_core.menu_construction'))
+        self.assertEqual(menu.with_context(lang='ar_001').name, 'الأفراد والموارد البشرية')
+        self.assertIn('الموظفين', hr_manager.with_context(lang='ar_001').description)
+        self.assertNotIn('غير متاح', hr_manager.with_context(lang='ar_001').description)
+        expected = {
+            'maintenance.menu_maintenance_title': 'الآليات والمعدات',
+            'fleet.menu_root': 'الأسطول',
+            'hr_timesheet.timesheet_menu_root': 'الجداول الزمنية',
+        }
+        self.env['ir.module.module'].search([('name', 'in', ('maintenance', 'fleet', 'hr_timesheet', 'jakh_resources'))]
+                                           )._update_translations(['ar_001'], overwrite=True)
+        for xmlid, name in expected.items():
+            with self.subTest(menu=xmlid):
+                self.assertEqual(self.env.ref(xmlid).with_context(lang='ar_001').name, name)
+        plant = self.preset('plant_manager').with_context(lang='ar_001')
+        self.assertEqual(plant.name, 'مدير الآليات والمعدات')
+        field = self.env['ir.model.fields']._get('account.analytic.line', 'jakh_wbs_id')
+        self.assertEqual(field.with_context(lang='ar_001').field_description, 'هيكل تقسيم العمل')
+
+    def centre(self, user, period='month'):
+        return self.env['jakh.dashboard'].with_user(user).get_data(period=period)['role_centre']
+
+    def test_hr_role_centres_follow_designation_and_project_scope(self):
+        hr = self.apply(self.wizard('hr_manager', 'qa.resources.hr.centre'))
+        timekeeper = self.apply(self.wizard('timekeeper', 'qa.resources.timekeeper.centre',
+                                            project_scope='assigned', project_ids=[Command.set(self.projects[0].ids)]))
+        self.timesheet(self.projects[0], jakh_wbs_id=self.wbs[0].id)
+        self.timesheet(self.projects[1])
+        now = fields.Datetime.now().replace(hour=12, minute=0, second=0, microsecond=0)
+        self.env['hr.attendance'].create([
+            {'employee_id': self.employee.id, 'check_in': now - relativedelta(days=3, hours=4), 'check_out': now - relativedelta(days=3)},
+            {'employee_id': self.employee.id, 'check_in': now - relativedelta(days=1, hours=4)},
+        ])
+        centre = self.centre(hr)
+        self.assertEqual((centre['family'], centre['title']), ('hr', 'HR Manager'))
+        kpis = {kpi['key']: kpi for kpi in centre['kpis']}
+        self.assertTrue({'headcount', 'joiners', 'leave_days', 'leave_to_approve', 'attendance_hours', 'timesheet_hours'} <= set(kpis))
+        self.assertGreaterEqual(kpis['headcount']['value'], 1)
+        self.assertEqual(kpis['timesheet_hours']['value'], 16)
+        self.assertEqual(kpis['leave_days']['unit'], 'days')
+        gauges = {gauge['key']: gauge for gauge in centre['gauges']}
+        self.assertEqual(gauges['wbs_coverage']['value'], 50)
+        self.assertEqual(gauges['checkouts']['value'], 50)
+        reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
+        self.assertEqual(reminders['Missing check-outs'], 1)
+        self.assertEqual(reminders['Timesheets without a WBS'], 1)
+        self.assertEqual([series['label'] for series in centre['chart']['series']], ['Charged to a WBS', 'Without a WBS'])
+        self.assertIn('Payroll and WPS', centre['notice'])
+        # The project-scoped timekeeper sees attendance and only its projects' time.
+        centre = self.centre(timekeeper)
+        self.assertEqual((centre['family'], centre['title']), ('hr', 'Timekeeper'))
+        kpis = {kpi['key']: kpi for kpi in centre['kpis']}
+        self.assertFalse({'headcount', 'leave_days', 'leave_to_approve'} & set(kpis))
+        self.assertEqual(kpis['timesheet_hours']['value'], 8)
+        self.assertEqual({gauge['key']: gauge['value'] for gauge in centre['gauges']}['wbs_coverage'], 100)
+        self.assertNotIn('Time off to approve', {reminder['label'] for reminder in centre['reminders']})
+
+    def test_plant_role_centre_measures_breakdowns_availability_and_fleet_costs(self):
+        plant = self.apply(self.wizard('plant_manager', 'qa.resources.plant.centre'))
+        Equipment = self.env['maintenance.equipment'].with_user(plant)
+        excavator, crane = Equipment.create([{'name': 'QA Excavator 20 t'}, {'name': 'QA Mobile crane 50 t'}])
+        Requests = self.env['maintenance.request'].with_user(plant)
+        Requests.create([
+            {'name': 'QA hydraulic leak', 'equipment_id': excavator.id, 'maintenance_type': 'corrective'},
+            {'name': 'QA 250 h service', 'equipment_id': crane.id, 'maintenance_type': 'preventive'},
+        ])
+        brand = self.env['fleet.vehicle.model.brand'].create({'name': 'QA Trucks'})
+        model = self.env['fleet.vehicle.model'].create({'name': 'QA Tipper', 'brand_id': brand.id})
+        vehicle = self.env['fleet.vehicle'].with_user(plant).create({'model_id': model.id, 'license_plate': 'QA-1234'})
+        service = self.env['fleet.service.type'].create({'name': 'QA tyre change', 'category': 'service'})
+        self.env['fleet.vehicle.log.services'].with_user(plant).create({
+            'vehicle_id': vehicle.id, 'service_type_id': service.id, 'amount': 500})
+        centre = self.centre(plant)
+        self.assertEqual((centre['family'], centre['title']), ('plant', 'Plant & Equipment Manager'))
+        kpis = {kpi['key']: kpi for kpi in centre['kpis']}
+        self.assertEqual(kpis['equipment']['value'], 2)
+        self.assertEqual(kpis['open_requests']['value'], 2)
+        self.assertEqual(kpis['breakdowns']['value'], 1)
+        self.assertEqual(kpis['vehicles']['value'], 1)
+        self.assertEqual(kpis['fleet_costs']['value'], 500)
+        gauges = {gauge['key']: gauge['value'] for gauge in centre['gauges']}
+        self.assertEqual(gauges, {'availability': 50, 'planned_share': 50})
+        reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
+        self.assertEqual(reminders['Open breakdowns'], 1)
+        self.assertEqual(reminders['Vehicle services to complete'], 1)
+        self.assertEqual([series['label'] for series in centre['chart']['series']], ['Preventive', 'Breakdowns'])
+        self.assertTrue(centre['reports'])
+
+    def test_preset_arabic_survives_core_catalog_loads_and_upgrades(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        plant, hr_manager = self.preset('plant_manager'), self.preset('hr_manager')
+        # Arabic switched on after installation, then only jakh_core's catalog
+        # loaded, as jakh_core's own catalog test does.
+        for preset, field in ((plant, 'name'), (plant, 'description'), (hr_manager, 'description')):
+            preset.update_field_translations(field, {'ar_001': False})
+        self.env['ir.module.module'].search([('name', '=', 'jakh_core')])._update_translations(['ar_001'], overwrite=True)
+        expected = {'name': 'مدير الآليات والمعدات', 'hr': hr_manager.with_context(lang='ar_001').description}
+        self.assertEqual(plant.with_context(lang='ar_001').name, expected['name'])
+        self.assertIn('الأسطول', plant.with_context(lang='ar_001').description)
+        self.assertIn('الموظفين', expected['hr'])
+        self.assertNotIn('غير متاح', expected['hr'])
+        # An upgrade reloads this addon's data in update mode: the presets, their
+        # versions and their Arabic stay as they are.
+        before = [(preset.version, preset.group_ids, preset.required_module) for preset in (plant, hr_manager)]
+        for filename in ('data/access_presets.xml', 'data/menus.xml'):
+            convert_file(self.env, 'jakh_resources', filename, {}, mode='update')
+        self.env['ir.module.module'].search([('name', '=', 'jakh_resources')])._update_translations(['ar_001'])
+        self.env.invalidate_all()
+        self.assertEqual([(preset.version, preset.group_ids, preset.required_module) for preset in (plant, hr_manager)], before)
+        self.assertEqual(plant.with_context(lang='ar_001').name, expected['name'])
+        self.assertEqual(hr_manager.with_context(lang='ar_001').description, expected['hr'])
