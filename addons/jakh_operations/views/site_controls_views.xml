@@ -1,0 +1,149 @@
+<odoo>
+  <!-- Bank guarantees and bonds -->
+  <record id="bank_guarantee_list" model="ir.ui.view">
+    <field name="name">jakh.bank.guarantee.list</field><field name="model">jakh.bank.guarantee</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="state == 'active' and days_to_expiry &lt; 0" decoration-warning="state == 'active' and days_to_expiry &lt;= 30">
+        <field name="name"/><field name="kind"/><field name="direction" optional="show"/><field name="partner_id"/><field name="bank_id"/>
+        <field name="project_id" optional="show"/><field name="amount" sum="Total"/><field name="currency_id" column_invisible="True"/>
+        <field name="issue_date" optional="hide"/><field name="expiry_date"/><field name="days_to_expiry" string="Days left"/>
+        <field name="state" widget="badge" decoration-success="state == 'active'" decoration-info="state == 'released'" decoration-danger="state in ('claimed', 'expired')"/>
+      </list>
+    </field>
+  </record>
+  <record id="bank_guarantee_form" model="ir.ui.view">
+    <field name="name">jakh.bank.guarantee.form</field><field name="model">jakh.bank.guarantee</field>
+    <field name="arch" type="xml">
+      <form string="Bank guarantee">
+        <header>
+          <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+          <button name="action_release" type="object" string="Release" invisible="state not in ('active', 'expired')" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+          <button name="action_claimed" type="object" string="Record a call by the beneficiary" invisible="state != 'active'" groups="jakh_core.group_manager"
+                  confirm="Record that the beneficiary has called this guarantee? This cannot be undone."/>
+          <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,active,released"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="Bank reference"/></h1></div>
+          <group>
+            <group>
+              <field name="kind"/><field name="direction"/><field name="partner_id"/><field name="bank_id"/>
+              <field name="amount"/><field name="currency_id" invisible="1"/>
+            </group>
+            <group>
+              <field name="contract_id" invisible="kind == 'bid'"/>
+              <field name="agreement_id" invisible="kind == 'bid'"/>
+              <field name="lead_id" invisible="kind != 'bid'" required="kind == 'bid'"/>
+              <field name="project_id"/>
+              <field name="issue_date"/><field name="expiry_date"/><field name="days_to_expiry" string="Days to expiry" invisible="state != 'active'"/>
+              <field name="released_date" invisible="not released_date"/>
+              <field name="responsible_id"/><field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+          <field name="notes" placeholder="Wording, extension history, claim conditions…"/>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="bank_guarantee_search" model="ir.ui.view">
+    <field name="name">jakh.bank.guarantee.search</field><field name="model">jakh.bank.guarantee</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/><field name="partner_id"/><field name="bank_id"/><field name="project_id"/>
+        <filter name="active_guarantees" string="Active" domain="[('state', '=', 'active')]"/>
+        <filter name="expiring" string="Expiring within 30 days" domain="[('state', '=', 'active'), ('expiry_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+        <separator/>
+        <filter name="issued" string="Issued for us" domain="[('direction', '=', 'issued')]"/>
+        <filter name="received" string="Received from subcontractors" domain="[('direction', '=', 'received')]"/>
+        <group><filter name="by_kind" string="Type" context="{'group_by': 'kind'}"/><filter name="by_bank" string="Bank" context="{'group_by': 'bank_id'}"/>
+          <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_bank_guarantees" model="ir.actions.act_window">
+    <field name="name">Guarantees and bonds</field><field name="res_model">jakh.bank.guarantee</field><field name="view_mode">list,form</field>
+    <field name="context">{'search_default_active_guarantees': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Register a bank guarantee or bond</p>
+      <p>Track bid bonds, performance bonds, advance payment and retention guarantees issued for you or received from subcontractors, with expiry reminders.</p></field>
+  </record>
+  <menuitem id="menu_bank_guarantees" name="Guarantees &amp; bonds" parent="jakh_core.menu_construction" action="action_bank_guarantees" sequence="52"
+            groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+
+  <!-- Daily site diary -->
+  <record id="site_diary_list" model="ir.ui.view">
+    <field name="name">jakh.site.diary.list</field><field name="model">jakh.site.diary</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="date"/><field name="project_id"/><field name="weather"/><field name="manpower_total"/><field name="equipment_total"/>
+        <field name="lost_hours" optional="show"/><field name="create_uid" string="Prepared by" optional="show"/>
+        <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'approved'"/>
+      </list>
+    </field>
+  </record>
+  <record id="site_diary_form" model="ir.ui.view">
+    <field name="name">jakh.site.diary.form</field><field name="model">jakh.site.diary</field>
+    <field name="arch" type="xml">
+      <form string="Site diary">
+        <header>
+          <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+          <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'" groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+          <button name="action_return" type="object" string="Return for correction" invisible="state != 'submitted'" groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <group><field name="project_id" readonly="state != 'draft'"/><field name="date" readonly="state != 'draft'"/></group>
+            <group><field name="weather" readonly="state != 'draft'"/><field name="temperature" readonly="state != 'draft'"/>
+              <field name="approved_by" invisible="not approved_by"/><field name="approved_at" invisible="not approved_at"/></group>
+          </group>
+          <notebook>
+            <page string="Manpower" name="manpower">
+              <field name="manpower_line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="trade"/><field name="party"/><field name="count" sum="Workers"/><field name="hours"/></list></field>
+            </page>
+            <page string="Equipment" name="equipment">
+              <field name="equipment_line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="name"/><field name="count" sum="Units"/><field name="hours"/><field name="idle_hours"/></list></field>
+            </page>
+            <page string="Work and events" name="work">
+              <group>
+                <field name="work_done" readonly="state != 'draft'"/>
+                <field name="delays" readonly="state != 'draft'"/><field name="lost_hours" readonly="state != 'draft'"/>
+                <field name="instructions" readonly="state != 'draft'"/><field name="hse_notes" readonly="state != 'draft'"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="site_diary_search" model="ir.ui.view">
+    <field name="name">jakh.site.diary.search</field><field name="model">jakh.site.diary</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="project_id"/><field name="date"/>
+        <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'submitted')]"/>
+        <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+        <filter name="delays" string="With delays" domain="[('lost_hours', '&gt;', 0)]"/>
+        <group><filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="by_month" string="Month" context="{'group_by': 'date:month'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_site_diaries" model="ir.actions.act_window">
+    <field name="name">Site diaries</field><field name="res_model">jakh.site.diary</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record today's site diary</p>
+      <p>Manpower, equipment, weather, work carried out, delays and photos for each project day, approved by the project manager.</p></field>
+  </record>
+  <menuitem id="menu_site_diaries" name="Site diaries" parent="jakh_core.menu_construction" action="action_site_diaries" sequence="38"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_planner,jakh_core.group_quality,jakh_core.group_auditor"/>
+
+  <record id="ir_cron_guarantee_expiry" model="ir.cron">
+    <field name="name">Construction: guarantee expiry reminders</field>
+    <field name="model_id" ref="model_jakh_bank_guarantee"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_expiry()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active" eval="True"/>
+  </record>
+</odoo>

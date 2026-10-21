@@ -14581,3 +14581,516 @@ msgstr "سجل التدقيق"
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Read-only overview of the active company."
 msgstr "نظرة عامة للقراءة فقط على الشركة النشطة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "A guarantee needs a positive amount."
+msgstr "يجب أن يكون مبلغ الضمان موجبًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "The expiry date cannot be before the issue date."
+msgstr "لا يمكن أن يسبق تاريخ الانتهاء تاريخ الإصدار."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Link a bid bond to its tender."
+msgstr "اربط ضمان العطاء بالمناقصة الخاصة به."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Link a performance, advance or retention guarantee to its contract or subcontract agreement."
+msgstr "اربط ضمان حسن التنفيذ أو الدفعة المقدمة أو المحتجزات بالعقد أو اتفاقية مقاول الباطن الخاصة به."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "A guarantee received from a subcontractor belongs to its subcontract agreement."
+msgstr "الضمان المستلم من مقاول الباطن يتبع اتفاقية مقاول الباطن الخاصة به."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Guarantee status is assigned by its actions."
+msgstr "تُحدَّد حالة الضمان من خلال إجراءاته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Use the guarantee actions to change its status."
+msgstr "استخدم إجراءات الضمان لتغيير حالته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "An active or closed guarantee keeps its terms. Change only the expiry (a bank extension), the responsible person or notes."
+msgstr "يحتفظ الضمان الساري أو المغلق بشروطه. يمكن تغيير تاريخ الانتهاء (تمديد من البنك) أو المسؤول أو الملاحظات فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Only an active guarantee can be extended."
+msgstr "يمكن تمديد الضمان الساري فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Only draft guarantees can be deleted. Cancel or release a live guarantee instead."
+msgstr "يمكن حذف الضمانات المسودة فقط. ألغِ الضمان أو أفرج عنه بدلًا من ذلك."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Activate a draft guarantee."
+msgstr "فعّل ضمانًا في حالة المسودة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Release an active or expired guarantee."
+msgstr "أفرج عن ضمان ساري أو منتهٍ."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Only an active guarantee can be called."
+msgstr "يمكن تسييل الضمان الساري فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Cancel a draft guarantee. Release a live one instead."
+msgstr "ألغِ الضمان المسودة، وأفرج عن الضمان الساري بدلًا من إلغائه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Guarantee %(name)s expires on %(date)s: extend or release it."
+msgstr "ينتهي الضمان %(name)s في %(date)s: مدّده أو أفرج عنه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "A site diary records a day that has happened."
+msgstr "تسجّل يومية الموقع يومًا قد انقضى."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Hours lost cannot be negative."
+msgstr "لا يمكن أن تكون الساعات الضائعة سالبة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Site diary status is assigned by its actions."
+msgstr "تُحدَّد حالة يومية الموقع من خلال إجراءاتها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Use the site diary actions to change its status."
+msgstr "استخدم إجراءات يومية الموقع لتغيير حالتها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "A submitted site diary is a record of the day. Return it to draft to correct it."
+msgstr "يومية الموقع المقدّمة سجلّ لليوم. أعدها إلى المسودة لتصحيحها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Only draft site diaries can be deleted."
+msgstr "يمكن حذف يوميات الموقع المسودة فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Submit a draft site diary."
+msgstr "قدّم يومية موقع في حالة المسودة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Record the manpower on site before submitting the diary."
+msgstr "سجّل العمالة في الموقع قبل تقديم اليومية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Approve a submitted site diary."
+msgstr "اعتمد يومية موقع مقدّمة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Another person must approve the site diary you prepared."
+msgstr "يجب أن يعتمد شخص آخر يومية الموقع التي أعددتها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Return a submitted site diary."
+msgstr "أعد يومية موقع مقدّمة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Workers and hours cannot be negative."
+msgstr "لا يمكن أن يكون عدد العمال أو الساعات سالبًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_controls.py:0
+msgid "Units and hours cannot be negative."
+msgstr "لا يمكن أن يكون عدد الوحدات أو الساعات سالبًا."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_list
+msgid "Prepared by"
+msgstr "أعدّها"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__count
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_list
+msgid "Days left"
+msgstr "الأيام المتبقية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__delays
+msgid "Delays and disruptions"
+msgstr "التأخيرات والتعطلات"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__state__released
+msgid "Released"
+msgstr "مُفرج عنه"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_diary__weather__windy
+msgid "Windy"
+msgstr "عاصف"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__state__expired
+msgid "Expired"
+msgstr "منتهٍ"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_diary__weather__clear
+msgid "Clear"
+msgstr "صافٍ"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_diary__weather__fog
+msgid "Fog"
+msgstr "ضباب"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_search
+msgid "With delays"
+msgstr "مع تأخيرات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__manpower_line_ids
+msgid "Manpower"
+msgstr "العمالة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__temperature
+msgid "Peak temperature (°C)"
+msgstr "أعلى درجة حرارة (°م)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Received from subcontractors"
+msgstr "مستلمة من مقاولي الباطن"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Record a call by the beneficiary"
+msgstr "تسجيل تسييل من المستفيد"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__direction__received
+msgid "Received from a subcontractor or supplier"
+msgstr "مستلم من مقاول باطن أو مورد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__weather
+msgid "Weather"
+msgstr "الطقس"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_site_diaries
+msgid "Manpower, equipment, weather, work carried out, delays and photos for each project day, approved by the project manager."
+msgstr "العمالة والمعدات والطقس والأعمال المنفذة والتأخيرات والصور لكل يوم عمل في المشروع، يعتمدها مدير المشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_diary__weather__sandstorm
+msgid "Sandstorm / dust"
+msgstr "عاصفة رملية / غبار"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__kind__retention
+msgid "Retention bond"
+msgstr "ضمان المحتجزات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__bank_id
+msgid "Issuing bank"
+msgstr "البنك المُصدِر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__lost_hours
+msgid "Hours lost"
+msgstr "الساعات الضائعة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__partner_id
+msgid "Beneficiary / provider"
+msgstr "المستفيد / مقدّم الضمان"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__name
+msgid "Guarantee number"
+msgstr "رقم الضمان"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_manpower__hours
+msgid "Hours each"
+msgstr "الساعات لكل فرد"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_site_diary
+msgid "Daily site diary"
+msgstr "يومية الموقع"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_bank_guarantees
+msgid "Guarantees and bonds"
+msgstr "الضمانات والكفالات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__contract_id
+msgid "Client contract"
+msgstr "عقد العميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__hse_notes
+msgid "Safety observations"
+msgstr "ملاحظات السلامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__state__claimed
+msgid "Called by beneficiary"
+msgstr "تم تسييله من المستفيد"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_bank_guarantees
+msgid "Guarantees & bonds"
+msgstr "الضمانات والكفالات"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_diary__weather__hot
+msgid "Very hot (heat-stress controls)"
+msgstr "حار جدًا (ضوابط الإجهاد الحراري)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Activate"
+msgstr "تفعيل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__kind__performance
+msgid "Performance bond"
+msgstr "ضمان حسن التنفيذ"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__days_to_expiry
+msgid "Days To Expiry"
+msgstr "الأيام المتبقية للانتهاء"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_form
+msgid "Work and events"
+msgstr "الأعمال والأحداث"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Release"
+msgstr "إفراج"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_diary__weather__rain
+msgid "Rain"
+msgstr "أمطار"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Wording, extension history, claim conditions…"
+msgstr "الصيغة وسجل التمديد وشروط التسييل…"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__kind__bid
+msgid "Bid bond"
+msgstr "ضمان عطاء"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_bank_guarantees
+msgid "Register a bank guarantee or bond"
+msgstr "سجّل ضمانًا أو كفالة بنكية"
+
+#. module: jakh_operations
+#: model:ir.actions.server,name:jakh_operations.ir_cron_guarantee_expiry_ir_actions_server
+msgid "Construction: guarantee expiry reminders"
+msgstr "الإنشاءات: تذكيرات انتهاء الضمانات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_manpower__trade
+msgid "Trade"
+msgstr "الحرفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__equipment_line_ids
+msgid "Equipment"
+msgstr "المعدات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__hours
+msgid "Working hours each"
+msgstr "ساعات العمل لكل وحدة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Bank reference"
+msgstr "مرجع البنك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__manpower_total
+msgid "Workers on site"
+msgstr "العمال في الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__lead_id
+msgid "Tender"
+msgstr "المناقصة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_manpower__count
+msgid "Workers"
+msgstr "العمال"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_site_diaries
+msgid "Record today's site diary"
+msgstr "سجّل يومية الموقع لليوم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__instructions
+msgid "Instructions, visitors and inspections"
+msgstr "التعليمات والزوار والفحوصات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_manpower__party
+msgid "Own staff or subcontractor"
+msgstr "موظفون أو مقاول باطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__kind__other
+msgid "Other guarantee"
+msgstr "ضمان آخر"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_bank_guarantee
+msgid "Bank guarantee or bond"
+msgstr "ضمان أو كفالة بنكية"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_site_diary_manpower
+msgid "Site diary manpower"
+msgstr "عمالة يومية الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__released_date
+msgid "Released Date"
+msgstr "تاريخ الإفراج"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__expiry_date
+msgid "Expiry Date"
+msgstr "تاريخ الانتهاء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__work_done
+msgid "Work carried out"
+msgstr "الأعمال المنفذة"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_bank_guarantees
+msgid "Track bid bonds, performance bonds, advance payment and retention guarantees issued for you or received from subcontractors, with expiry reminders."
+msgstr "تابع ضمانات العطاء وحسن التنفيذ والدفعات المقدمة والمحتجزات الصادرة لصالحك أو المستلمة من مقاولي الباطن، مع تذكيرات الانتهاء."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__idle_hours
+msgid "Idle hours each"
+msgstr "ساعات التوقف لكل وحدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__responsible_id
+msgid "Responsible"
+msgstr "المسؤول"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Record that the beneficiary has called this guarantee? This cannot be undone."
+msgstr "هل تريد تسجيل أن المستفيد قد سيّل هذا الضمان؟ لا يمكن التراجع عن ذلك."
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_site_diary_equipment
+msgid "Site diary equipment"
+msgstr "معدات يومية الموقع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Expiring within 30 days"
+msgstr "تنتهي خلال 30 يومًا"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Issued for us"
+msgstr "صادرة لصالحنا"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__equipment_total
+msgid "Equipment units"
+msgstr "وحدات المعدات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__agreement_id
+msgid "Subcontract agreement"
+msgstr "اتفاقية مقاول الباطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__issue_date
+msgid "Issue Date"
+msgstr "تاريخ الإصدار"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__kind__advance
+msgid "Advance payment guarantee"
+msgstr "ضمان الدفعة المقدمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__direction__issued
+msgid "Issued for us (we are the applicant)"
+msgstr "صادر لصالحنا (نحن طالب الضمان)"

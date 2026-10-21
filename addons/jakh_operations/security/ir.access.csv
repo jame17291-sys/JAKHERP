@@ -425,3 +425,35 @@ managed_editor_jakh_project_control_entry,managed editor jakh project control en
 commercial_submission_evidence,Commercial immutable submission evidence,jakh.certificate.review,jakh_core.group_commercial,cr,
 planner_report_cash_forecast,Planner approved cash forecast report source,jakh.project.cash.forecast,jakh_core.group_planner,r,
 commercial_report_cash_forecast,Commercial approved cash forecast report source,jakh.project.cash.forecast,jakh_core.group_commercial,r,
+bank_guarantee_manager,Manager guarantees,jakh.bank.guarantee,jakh_core.group_manager,crud,
+bank_guarantee_finance,Finance guarantees,jakh.bank.guarantee,jakh_core.group_finance,crud,
+bank_guarantee_commercial,Commercial guarantees,jakh.bank.guarantee,jakh_core.group_commercial,cru,
+bank_guarantee_company,Guarantee company scope,jakh.bank.guarantee,,crud,"[('company_id', 'in', company_ids)]"
+bank_guarantee_project,Guarantee project scope,jakh.bank.guarantee,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+managed_readonly_jakh_bank_guarantee,managed readonly jakh bank guarantee,jakh.bank.guarantee,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_bank_guarantee,auditor read jakh bank guarantee,jakh.bank.guarantee,jakh_core.group_auditor,r,
+site_diary_manager,Manager site diaries,jakh.site.diary,jakh_core.group_manager,crud,
+site_diary_pm,PM site diaries,jakh.site.diary,jakh_core.group_project_manager,crud,
+site_diary_technical,Site engineer diaries,jakh.site.diary,jakh_core.group_technical,cru,
+site_diary_planner,Planner site diaries,jakh.site.diary,jakh_core.group_planner,cru,
+site_diary_quality,Quality site diaries,jakh.site.diary,jakh_core.group_quality,r,
+site_diary_company,Site diary company scope,jakh.site.diary,,crud,"[('company_id', 'in', company_ids)]"
+site_diary_project,Site diary project scope,jakh.site.diary,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_site_diary,managed readonly jakh site diary,jakh.site.diary,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_site_diary,auditor read jakh site diary,jakh.site.diary,jakh_core.group_auditor,r,
+site_diary_manpower_manager,Manager diary manpower,jakh.site.diary.manpower,jakh_core.group_manager,crud,
+site_diary_manpower_pm,PM diary manpower,jakh.site.diary.manpower,jakh_core.group_project_manager,crud,
+site_diary_manpower_technical,Site engineer diary manpower,jakh.site.diary.manpower,jakh_core.group_technical,crud,
+site_diary_manpower_planner,Planner diary manpower,jakh.site.diary.manpower,jakh_core.group_planner,crud,
+site_diary_manpower_quality,Quality diary manpower,jakh.site.diary.manpower,jakh_core.group_quality,r,
+site_diary_manpower_scope,Diary manpower scope,jakh.site.diary.manpower,,crud,"[('diary_id', 'access', 'read')]"
+managed_readonly_jakh_site_diary_manpower,managed readonly jakh site diary manpower,jakh.site.diary.manpower,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_site_diary_manpower,auditor read jakh site diary manpower,jakh.site.diary.manpower,jakh_core.group_auditor,r,
+site_diary_equipment_manager,Manager diary equipment,jakh.site.diary.equipment,jakh_core.group_manager,crud,
+site_diary_equipment_pm,PM diary equipment,jakh.site.diary.equipment,jakh_core.group_project_manager,crud,
+site_diary_equipment_technical,Site engineer diary equipment,jakh.site.diary.equipment,jakh_core.group_technical,crud,
+site_diary_equipment_planner,Planner diary equipment,jakh.site.diary.equipment,jakh_core.group_planner,crud,
+site_diary_equipment_quality,Quality diary equipment,jakh.site.diary.equipment,jakh_core.group_quality,r,
+site_diary_equipment_scope,Diary equipment scope,jakh.site.diary.equipment,,crud,"[('diary_id', 'access', 'read')]"
+managed_readonly_jakh_site_diary_equipment,managed readonly jakh site diary equipment,jakh.site.diary.equipment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_site_diary_equipment,auditor read jakh site diary equipment,jakh.site.diary.equipment,jakh_core.group_auditor,r,
