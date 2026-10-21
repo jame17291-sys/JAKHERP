@@ -11,7 +11,14 @@ import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
 export class JakhDashboard extends Component {
     static template = "jakh_core.Dashboard";
     props = useProps(standardActionServiceProps);
-    state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, data: { cards: [], companies: [], portfolio: [] } });
+    state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, period: "month", editing: false, draft: null,
+        data: { cards: [], companies: [], portfolio: [] } });
+    periods = [
+        { key: "month", label: _t("Month") },
+        { key: "quarter", label: _t("Quarter") },
+        { key: "year", label: _t("Year") },
+    ];
+    notMeasured = _t("Not enough data");
     refreshRevision = 0;
 
     setup() {
@@ -39,7 +46,7 @@ export class JakhDashboard extends Component {
         this.state.error = "";
         try {
             const data = await this.orm.call("jakh.dashboard", "get_data", [], {
-                project_offsets: { ...this.state.projectOffsets }, project_limit: 20,
+                project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period,
             });
             if (revision === this.refreshRevision) {
                 this.state.data = data;
@@ -76,6 +83,134 @@ export class JakhDashboard extends Component {
 
     openReport(report) { return this.action.doAction(report.action); }
 
+    // ---------------------------------------------------------------- role centre
+
+    async setPeriod(period) {
+        if (this.state.loading || period === this.state.period) { return; }
+        this.state.period = period;
+        await this.refresh();
+    }
+
+    defaultSections() { return ["kpis", "gauges", "chart", "reminders", "reports"]; }
+
+    currentLayout(rc) { return this.state.editing ? this.state.draft : (rc.layout || {}); }
+
+    sectionOrder(rc) {
+        const defaults = this.defaultSections();
+        const saved = (this.currentLayout(rc).order || []).filter((key) => defaults.includes(key));
+        return [...saved, ...defaults.filter((key) => !saved.includes(key))];
+    }
+
+    isHidden(rc, section) { return (this.currentLayout(rc).hidden || []).includes(section); }
+
+    sectionLabel(section) {
+        return { kpis: _t("Key figures"), gauges: _t("Gauges"), chart: _t("Chart"), reminders: _t("Reminders"), reports: _t("Reports") }[section];
+    }
+
+    startPersonalise(rc) {
+        this.state.draft = { order: this.sectionOrder(rc), hidden: [...(rc.layout?.hidden || [])] };
+        this.state.editing = true;
+    }
+
+    toggleSection(section) {
+        const hidden = this.state.draft.hidden;
+        this.state.draft.hidden = hidden.includes(section) ? hidden.filter((key) => key !== section) : [...hidden, section];
+    }
+
+    moveSection(rc, section, direction) {
+        const order = this.sectionOrder(rc);
+        const index = order.indexOf(section);
+        const target = index + direction;
+        if (index < 0 || target < 0 || target >= order.length) { return; }
+        [order[index], order[target]] = [order[target], order[index]];
+        this.state.draft.order = order;
+    }
+
+    resetPersonalise() { this.state.draft = { order: this.defaultSections(), hidden: [] }; }
+
+    cancelPersonalise() { this.state.editing = false; this.state.draft = null; }
+
+    async savePersonalise(rc) {
+        const layout = { order: [...this.state.draft.order], hidden: [...this.state.draft.hidden] };
+        await this.orm.call("jakh.dashboard", "set_role_centre_layout", [rc.family, layout]);
+        rc.layout = layout;
+        this.cancelPersonalise();
+    }
+
+    formatValue(value, unit, currency) {
+        if (value === null || value === undefined) { return this.notMeasured; }
+        const locale = user.context.lang?.replace("_", "-") || "en";
+        if (unit === "currency") { return this.formatAmount(value, currency); }
+        if (unit === "percent") { return `${new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(value)}%`; }
+        if (unit === "index") { return new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value); }
+        if (unit === "days") { return _t("%s days", new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value)); }
+        return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
+    }
+
+    /** A point on the gauge's half circle (centre 50,50) at value/max, radius r. */
+    gaugePoint(value, maximum, radius = 40) {
+        const fraction = Math.min(Math.max((value || 0) / (maximum || 1), 0), 1);
+        const angle = Math.PI * fraction;
+        return [Number((50 - radius * Math.cos(angle)).toFixed(2)), Number((50 - radius * Math.sin(angle)).toFixed(2))];
+    }
+
+    gaugeArc(value, maximum) {
+        const [x, y] = this.gaugePoint(value, maximum);
+        return `M10,50 A40,40 0 0 1 ${x},${y}`;
+    }
+
+    gaugeState(gauge) {
+        if (gauge.value === null || gauge.value === undefined) { return "unknown"; }
+        const met = gauge.good === "low" ? gauge.value <= gauge.target : gauge.value >= gauge.target;
+        return met ? "good" : "bad";
+    }
+
+    gaugeLabel(gauge, currency) {
+        return _t("%(label)s: %(value)s, target %(target)s", {
+            label: gauge.label, value: gauge.value === null ? this.notMeasured : this.formatValue(gauge.value, gauge.unit, currency),
+            target: this.formatValue(gauge.target, gauge.unit, currency),
+        });
+    }
+
+    /** Bars or lines in a 320×150 box; negative values sit below the zero axis. */
+    chartGeometry(chart) {
+        if (chart._geometry) { return chart._geometry; }
+        const series = chart.series || [];
+        const count = Math.max(0, ...series.map((item) => item.points.length));
+        const values = series.flatMap((item) => item.points.map((point) => point.value || 0));
+        const low = Math.min(0, ...values);
+        const high = Math.max(0, ...values);
+        const span = (high - low) || 1;
+        const y = (value) => Number((140 - ((value - low) / span) * 130).toFixed(2));
+        const geometry = { zero: y(0), bars: [], lines: [], labels: [] };
+        const slot = count ? 320 / count : 320;
+        if (chart.kind === "bars") {
+            const width = (slot * 0.8) / Math.max(series.length, 1);
+            series.forEach((item, seriesIndex) => item.points.forEach((point, index) => {
+                const top = y(Math.max(point.value || 0, 0));
+                const bottom = y(Math.min(point.value || 0, 0));
+                geometry.bars.push({ series: seriesIndex, x: Number((index * slot + slot * 0.1 + seriesIndex * width).toFixed(2)),
+                    y: top, width: Number(width.toFixed(2)), height: Number(Math.max(bottom - top, 0.5).toFixed(2)),
+                    title: `${item.label} · ${point.label}: ${point.value}` });
+            }));
+        } else {
+            const step = count > 1 ? 320 / (count - 1) : 0;
+            geometry.lines = series.map((item) => item.points.map((point, index) => `${(index * step).toFixed(1)},${y(point.value || 0)}`).join(" "));
+        }
+        const labels = series[0]?.points.map((point) => point.label) || [];
+        geometry.labels = labels.length > 6 ? [labels[0], labels[Math.floor(labels.length / 2)], labels[labels.length - 1]] : labels;
+        Object.defineProperty(chart, "_geometry", { value: geometry, enumerable: false });
+        return geometry;
+    }
+
+    chartRows(chart) {
+        const series = chart.series || [];
+        return (series[0]?.points || []).map((point, index) => ({
+            label: point.label, values: series.map((item) => item.points[index]?.value ?? null),
+        }));
+    }
+
+
     formatChange(percent) {
         const value = new Intl.NumberFormat(user.context.lang?.replace("_", "-") || "en", {
             maximumFractionDigits: 1, signDisplay: "exceptZero",
@@ -94,7 +229,7 @@ export class JakhDashboard extends Component {
     }
 
     trendLabel(kpi, currency) {
-        return _t("Last six months: %s", (kpi.trend || []).map((point) => `${point.month} ${this.formatAmount(point.value, currency)}`).join(", "));
+        return _t("Last six months: %s", (kpi.trend || []).map((point) => `${point.month} ${this.formatValue(point.value, kpi.unit || "currency", currency)}`).join(", "));
     }
 
     openModule(module) { return this.menu.selectMenu(module.destination); }

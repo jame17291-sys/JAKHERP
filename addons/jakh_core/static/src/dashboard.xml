@@ -2,6 +2,85 @@
   <t t-name="jakh_core.Dashboard">
     <main class="jakh-dashboard o_action" tabindex="-1">
       <header class="jakh-dashboard-heading"><div><p class="jakh-dashboard-eyebrow">JAKH · Contracting &amp; Construction</p><h1>Dashboard</h1><p t-if="this.state.data.companies.length" t-out="this.state.data.companies.join(' · ')"/></div><button class="btn btn-outline-primary" t-on-click="() => this.refresh()" t-att-disabled="this.state.loading"><i class="oi me-2" data-icon="refresh" aria-hidden="true"/>Refresh</button></header>
+      <t t-if="this.state.data.role_centre"><t t-set="rc" t-value="this.state.data.role_centre"/>
+      <section class="jakh-role-centre" aria-labelledby="jakh-role-heading">
+        <div class="jakh-role-header">
+          <div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · <bdi><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi> · compared with <bdi><span t-out="rc.period.previous_start"/> – <span t-out="rc.period.previous_end"/></bdi></p></div>
+          <div class="jakh-role-tools">
+            <div class="btn-group" role="group" aria-label="Period">
+              <button t-foreach="this.periods" t-as="period" t-key="period.key" type="button" class="btn btn-outline-primary" t-att-class="{'active': this.state.period === period.key}" t-att-aria-pressed="this.state.period === period.key ? 'true' : 'false'" t-att-disabled="this.state.loading" t-on-click="() => this.setPeriod(period.key)" t-out="period.label"/>
+            </div>
+            <button t-if="!this.state.editing" type="button" class="btn btn-outline-primary" t-on-click="() => this.startPersonalise(rc)"><i class="oi me-1" data-icon="tune" aria-hidden="true"/>Personalise</button>
+            <t t-else=""><button type="button" class="btn btn-primary" t-on-click="() => this.savePersonalise(rc)">Save layout</button><button type="button" class="btn btn-outline-primary" t-on-click="() => this.resetPersonalise()">Reset</button><button type="button" class="btn btn-link" t-on-click="() => this.cancelPersonalise()">Cancel</button></t>
+          </div>
+        </div>
+        <div class="jakh-role-grid">
+          <t t-foreach="this.sectionOrder(rc)" t-as="section" t-key="section">
+            <div t-if="this.state.editing or !this.isHidden(rc, section)" t-att-class="'jakh-role-section jakh-role-section-' + section + (this.state.editing and this.isHidden(rc, section) ? ' jakh-role-section-hidden' : '')">
+              <div t-if="this.state.editing" class="jakh-role-section-tools">
+                <label class="form-check m-0"><input type="checkbox" class="form-check-input" t-att-checked="!this.isHidden(rc, section)" t-on-change="() => this.toggleSection(section)"/> <span t-out="this.sectionLabel(section)"/></label>
+                <button type="button" class="btn btn-sm btn-outline-secondary" t-att-aria-label="'Move up: ' + this.sectionLabel(section)" t-on-click="() => this.moveSection(rc, section, -1)"><i class="oi" data-icon="arrow_upward" aria-hidden="true"/></button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" t-att-aria-label="'Move down: ' + this.sectionLabel(section)" t-on-click="() => this.moveSection(rc, section, 1)"><i class="oi" data-icon="arrow_downward" aria-hidden="true"/></button>
+              </div>
+              <div t-if="section === 'kpis'" class="jakh-kpi-grid">
+                <button t-foreach="rc.kpis" t-as="kpi" t-key="kpi.key" class="jakh-kpi jakh-role-kpi" t-on-click="() => this.openCard(kpi)">
+                  <span t-out="kpi.label"/>
+                  <strong><bdi t-out="this.formatValue(kpi.value, kpi.unit, rc.currency)"/></strong>
+                  <t t-if="kpi.kind === 'flow'">
+                    <small t-if="kpi.change_percent !== null and kpi.change_percent !== undefined" t-att-class="kpi.change_percent >= 0 ? 'jakh-change-up' : 'jakh-change-down'"><bdi t-out="this.formatChange(kpi.change_percent)"/> vs the previous period</small>
+                    <small t-else="">Previous period: <bdi t-out="this.formatValue(kpi.previous, kpi.unit, rc.currency)"/></small>
+                    <svg class="jakh-sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" t-att-aria-label="this.trendLabel(kpi, rc.currency)"><polyline t-att-points="this.sparkPoints(kpi.trend)"/></svg>
+                  </t>
+                  <small t-elif="kpi.overdue !== undefined">Overdue: <bdi t-out="this.formatValue(kpi.overdue, kpi.unit, rc.currency)"/></small>
+                  <small t-else="">As of today</small>
+                </button>
+                <p t-if="!rc.kpis.length" class="text-muted">No figures are available for your current access.</p>
+              </div>
+              <div t-elif="section === 'gauges'" class="jakh-gauge-grid">
+                <button t-foreach="rc.gauges" t-as="gauge" t-key="gauge.key" type="button" class="jakh-gauge" t-att-class="'jakh-gauge-' + this.gaugeState(gauge)" t-att-disabled="!gauge.action" t-on-click="() => this.openCard(gauge)">
+                  <svg viewBox="0 0 100 58" role="img" t-att-aria-label="this.gaugeLabel(gauge, rc.currency)">
+                    <path class="jakh-gauge-track" d="M10,50 A40,40 0 0 1 90,50"/>
+                    <path t-if="gauge.value !== null" class="jakh-gauge-value" t-att-d="this.gaugeArc(gauge.value, gauge.max)"/>
+                    <line class="jakh-gauge-target" t-att-x1="this.gaugePoint(gauge.target, gauge.max, 33)[0]" t-att-y1="this.gaugePoint(gauge.target, gauge.max, 33)[1]" t-att-x2="this.gaugePoint(gauge.target, gauge.max, 47)[0]" t-att-y2="this.gaugePoint(gauge.target, gauge.max, 47)[1]"/>
+                  </svg>
+                  <strong><bdi t-out="gauge.value === null ? this.notMeasured : this.formatValue(gauge.value, gauge.unit, rc.currency)"/></strong>
+                  <span t-out="gauge.label"/>
+                  <small>Target <bdi t-out="this.formatValue(gauge.target, gauge.unit, rc.currency)"/> · <t t-if="gauge.good === 'high'">higher is better</t><t t-else="">lower is better</t></small>
+                </button>
+                <p t-if="!rc.gauges.length" class="text-muted">No gauges for this role yet.</p>
+              </div>
+              <div t-elif="section === 'chart'" class="jakh-role-panel jakh-chart">
+                <t t-if="rc.chart">
+                  <h3 t-out="rc.chart.label"/>
+                  <div class="jakh-chart-legend"><span t-foreach="rc.chart.series" t-as="series" t-key="series_index" t-att-class="'jakh-series-' + series_index"><i aria-hidden="true"/><t t-out="series.label"/></span></div>
+                  <svg class="jakh-chart-svg" viewBox="0 0 320 150" preserveAspectRatio="none" role="img" t-att-aria-label="rc.chart.label">
+                    <line class="jakh-chart-axis" x1="0" x2="320" t-att-y1="this.chartGeometry(rc.chart).zero" t-att-y2="this.chartGeometry(rc.chart).zero"/>
+                    <t t-if="rc.chart.kind === 'bars'"><rect t-foreach="this.chartGeometry(rc.chart).bars" t-as="bar" t-key="bar_index" t-att-class="'jakh-series-' + bar.series" t-att-x="bar.x" t-att-y="bar.y" t-att-width="bar.width" t-att-height="bar.height"><title t-out="bar.title"/></rect></t>
+                    <t t-else=""><polyline t-foreach="this.chartGeometry(rc.chart).lines" t-as="line" t-key="line_index" t-att-class="'jakh-series-' + line_index" t-att-points="line"/></t>
+                  </svg>
+                  <div class="jakh-chart-labels"><span t-foreach="this.chartGeometry(rc.chart).labels" t-as="label" t-key="label_index" t-out="label"/></div>
+                  <p t-if="rc.chart.note" class="text-muted small m-0" t-out="rc.chart.note"/>
+                  <table class="visually-hidden"><caption t-out="rc.chart.label"/><thead><tr><th>Period</th><th t-foreach="rc.chart.series" t-as="series" t-key="series_index" t-out="series.label"/></tr></thead>
+                    <tbody><tr t-foreach="this.chartRows(rc.chart)" t-as="row" t-key="row_index"><th t-out="row.label"/><td t-foreach="row.values" t-as="value" t-key="value_index" t-out="this.formatValue(value, rc.chart.unit, rc.currency)"/></tr></tbody></table>
+                </t>
+                <p t-else="" class="text-muted m-0">No chart for this role yet.</p>
+              </div>
+              <section t-elif="section === 'reminders'" aria-labelledby="jakh-reminders-heading" class="jakh-role-panel">
+                <h3 id="jakh-reminders-heading">Reminders</h3>
+                <ul class="list-unstyled m-0">
+                  <li t-foreach="rc.reminders" t-as="reminder" t-key="reminder.label"><button class="jakh-reminder" t-att-class="{'jakh-reminder-empty': !reminder.count}" t-on-click="() => this.openCard(reminder)"><strong t-out="reminder.count"/><span t-out="reminder.label"/></button></li>
+                </ul>
+              </section>
+              <section t-elif="section === 'reports'" aria-labelledby="jakh-reports-heading" class="jakh-role-panel">
+                <h3 id="jakh-reports-heading">Reports</h3>
+                <div class="jakh-report-tiles"><button t-foreach="rc.reports" t-as="report" t-key="report.action" class="jakh-report-tile" t-on-click="() => this.openReport(report)"><span t-out="report.label"/><i class="oi" data-icon="arrow_forward" aria-hidden="true"/></button></div>
+              </section>
+            </div>
+          </t>
+        </div>
+        <p class="text-muted" t-out="rc.notice"/>
+      </section>
+      </t>
       <section class="jakh-module-directory" aria-labelledby="jakh-modules-heading">
         <div class="jakh-section-heading jakh-module-directory-heading"><div><h2 id="jakh-modules-heading">Modules</h2><p>Your business, projects and site controls in one place.</p></div><button class="btn btn-outline-primary" aria-controls="jakh-module-shortcuts" t-att-aria-expanded="this.state.showModules ? 'true' : 'false'" t-on-click="() => this.toggleModules()"><t t-if="this.state.showModules">Hide module shortcuts</t><t t-else="">Show module shortcuts</t></button></div>
         <div t-if="this.state.showModules" id="jakh-module-shortcuts" class="jakh-module-grid">
@@ -11,37 +90,6 @@
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
       <p t-if="this.state.loading" role="status">Updating your overview…</p>
       <t t-elif="!this.state.error">
-        <t t-if="this.state.data.role_centre"><t t-set="rc" t-value="this.state.data.role_centre"/>
-        <section class="jakh-role-centre" aria-labelledby="jakh-role-heading">
-          <div class="jakh-section-heading"><div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · Month to date <bdi><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi></p></div></div>
-          <div class="jakh-kpi-grid">
-            <button t-foreach="rc.kpis" t-as="kpi" t-key="kpi.key" class="jakh-kpi jakh-role-kpi" t-on-click="() => this.openCard(kpi)">
-              <span t-out="kpi.label"/>
-              <strong><bdi t-out="this.formatAmount(kpi.value, rc.currency)"/></strong>
-              <t t-if="kpi.kind === 'flow'">
-                <small t-if="kpi.change_percent !== null" t-att-class="kpi.change_percent >= 0 ? 'jakh-change-up' : 'jakh-change-down'"><bdi t-out="this.formatChange(kpi.change_percent)"/> vs the same days last month</small>
-                <small t-else="">Same days last month: <bdi t-out="this.formatAmount(kpi.previous, rc.currency)"/></small>
-                <svg class="jakh-sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" t-att-aria-label="this.trendLabel(kpi, rc.currency)"><polyline t-att-points="this.sparkPoints(kpi.trend)"/></svg>
-              </t>
-              <small t-elif="kpi.overdue !== undefined">Overdue: <bdi t-out="this.formatAmount(kpi.overdue, rc.currency)"/></small>
-              <small t-else="">As of today</small>
-            </button>
-          </div>
-          <div class="jakh-role-columns">
-            <section aria-labelledby="jakh-reminders-heading" class="jakh-role-panel">
-              <h3 id="jakh-reminders-heading">Reminders</h3>
-              <ul class="list-unstyled m-0">
-                <li t-foreach="rc.reminders" t-as="reminder" t-key="reminder.label"><button class="jakh-reminder" t-att-class="{'jakh-reminder-empty': !reminder.count}" t-on-click="() => this.openCard(reminder)"><strong t-out="reminder.count"/><span t-out="reminder.label"/></button></li>
-              </ul>
-            </section>
-            <section aria-labelledby="jakh-reports-heading" class="jakh-role-panel">
-              <h3 id="jakh-reports-heading">Reports</h3>
-              <div class="jakh-report-tiles"><button t-foreach="rc.reports" t-as="report" t-key="report.action" class="jakh-report-tile" t-on-click="() => this.openReport(report)"><span t-out="report.label"/><i class="oi" data-icon="arrow_forward" aria-hidden="true"/></button></div>
-            </section>
-          </div>
-          <p class="text-muted" t-out="rc.notice"/>
-        </section>
-        </t>
         <section t-foreach="this.state.data.portfolio || []" t-as="company" t-key="company.company_id" class="jakh-portfolio" aria-label="Construction project control">
           <div class="jakh-section-heading jakh-portfolio-heading"><div><h2 t-out="company.company"/><p><span t-out="company.currency"/> · Company-currency posted and approved records · <span t-out="company.as_of"/></p></div><button class="btn btn-outline-primary" t-on-click="() => this.openProjectAlerts(company)"><span t-out="company.alerts"/> Project exceptions</button></div>
           <div class="jakh-kpi-grid"><button t-foreach="company.cards" t-as="card" t-key="card.label" class="jakh-kpi" t-on-click="() => this.openCard(card)"><strong><bdi t-out="this.formatAmount(card.amount, company.currency)"/></strong><span t-out="card.label"/><small>Open contributing records</small></button></div>

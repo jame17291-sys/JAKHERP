@@ -13573,3 +13573,1011 @@ msgstr "قيود اليومية"
 #: code:addons/jakh_operations/models/role_centre.py:0
 msgid "Active company only, in its currency. Month-to-date figures are compared with the same days of the previous month. Balances are as of today and include only posted documents."
 msgstr "الشركة النشطة فقط وبعملتها. تُقارن أرقام الشهر حتى تاريخه بالأيام نفسها من الشهر السابق. الأرصدة حتى اليوم وتشمل المستندات المرحّلة فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Cost performance (CPI)"
+msgstr "أداء التكلفة (CPI)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Schedule performance (SPI)"
+msgstr "أداء الجدول الزمني (SPI)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "1–30 days"
+msgstr "1–30 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "31–60 days"
+msgstr "31–60 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "61–90 days"
+msgstr "61–90 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Over 90 days"
+msgstr "أكثر من 90 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "13-week cash projection"
+msgstr "توقعات النقد لـ 13 أسبوعًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Projected cash balance"
+msgstr "الرصيد النقدي المتوقع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Cash and bank today plus open customer invoices less open supplier bills by due date. Overdue items fall in the first week."
+msgstr "النقد والبنوك اليوم مضافًا إليه فواتير العملاء المفتوحة ومطروحًا منه فواتير الموردين المفتوحة حسب تاريخ الاستحقاق. تُحتسب البنود المتأخرة في الأسبوع الأول."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Live guarantees and bonds"
+msgstr "الضمانات والكفالات السارية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Supplier bills due within 7 days"
+msgstr "فواتير موردين مستحقة خلال 7 أيام"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Bank lines to reconcile"
+msgstr "بنود بنكية بانتظار التسوية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Approved subcontract certificates to bill"
+msgstr "شهادات مقاولي الباطن المعتمدة بانتظار الفوترة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Budget revisions waiting for approval"
+msgstr "تعديلات ميزانية بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Cost forecasts waiting for approval"
+msgstr "توقعات تكلفة بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Final accounts waiting for approval"
+msgstr "حسابات ختامية بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Labour and plant actuals to accept"
+msgstr "تكاليف العمالة والمعدات الفعلية بانتظار القبول"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Guarantees expiring within 30 days"
+msgstr "ضمانات تنتهي خلال 30 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Certified to clients"
+msgstr "المُصادق عليه للعملاء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Overdue share of receivables"
+msgstr "نسبة المتأخر من الذمم المدينة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Certified work invoiced"
+msgstr "نسبة الأعمال المُصادق عليها المفوترة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Active company only, in its currency. Period-to-date figures are compared with the same span of the previous period. Balances are as of today and include only posted documents."
+msgstr "الشركة النشطة فقط وبعملتها. تُقارن أرقام الفترة حتى تاريخه بالمدة نفسها من الفترة السابقة. الأرصدة حتى اليوم وتشمل المستندات المرحّلة فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Net cash movement"
+msgstr "صافي حركة النقد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Days sales outstanding"
+msgstr "متوسط أيام التحصيل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Days payables outstanding"
+msgstr "متوسط أيام السداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Financial statements"
+msgstr "القوائم المالية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Active company only, in its currency. DSO and DPO use open balances against the last 90 days of posted invoices and bills."
+msgstr "الشركة النشطة فقط وبعملتها. يُحتسب متوسط أيام التحصيل والسداد من الأرصدة المفتوحة مقابل فواتير آخر 90 يومًا المرحّلة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Project costs posted"
+msgstr "تكاليف المشاريع المرحّلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "New commitments"
+msgstr "التزامات جديدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Monthly cost and billing"
+msgstr "التكلفة والفوترة الشهرية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Posted cost"
+msgstr "التكلفة المرحّلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Collected from customers"
+msgstr "المحصّل من العملاء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Paid to suppliers"
+msgstr "المدفوع للموردين"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Overdue share of payables"
+msgstr "نسبة المتأخر من الذمم الدائنة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Receivables by age"
+msgstr "الذمم المدينة حسب العمر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Payables by age"
+msgstr "الذمم الدائنة حسب العمر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Customer payments"
+msgstr "مدفوعات العملاء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Supplier payments"
+msgstr "مدفوعات الموردين"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Bank statements"
+msgstr "كشوف الحساب البنكية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Active company only, in its currency. Customer and supplier figures follow your finance document scope."
+msgstr "الشركة النشطة فقط وبعملتها. تتبع أرقام العملاء والموردين نطاق المستندات المالية الخاص بك."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimates waiting for approval"
+msgstr "تقديرات بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimates in preparation"
+msgstr "تقديرات قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "BOQ imports not yet committed"
+msgstr "استيرادات جداول كميات لم تُعتمد بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Tenders closing within 14 days"
+msgstr "مناقصات تُغلق خلال 14 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Open tenders past their closing date"
+msgstr "مناقصات مفتوحة تجاوزت تاريخ الإغلاق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Variations in preparation"
+msgstr "أوامر تغيير قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Variations to price"
+msgstr "أوامر تغيير بانتظار التسعير"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Priced variations waiting for approval"
+msgstr "أوامر تغيير مسعّرة بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Client certificates in preparation"
+msgstr "شهادات العملاء قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Subcontract certificates to verify"
+msgstr "شهادات مقاولي الباطن بانتظار التحقق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Final accounts in preparation"
+msgstr "حسابات ختامية قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Requisitions waiting for approval"
+msgstr "طلبات شراء بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Requisitions in preparation"
+msgstr "طلبات شراء قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Progress updates to accept"
+msgstr "تحديثات إنجاز بانتظار القبول"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Progress updates in preparation"
+msgstr "تحديثات إنجاز قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Cost forecasts in preparation"
+msgstr "توقعات تكلفة قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Escalated project cost alerts"
+msgstr "تنبيهات تكلفة مشاريع مُصعّدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Overdue quality and HSE actions"
+msgstr "إجراءات جودة وسلامة متأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Documents waiting for review"
+msgstr "مستندات بانتظار المراجعة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Site diaries waiting for approval"
+msgstr "يوميات موقع بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Tender win rate (12 months)"
+msgstr "نسبة الفوز بالمناقصات (12 شهرًا)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Contracts won"
+msgstr "العقود المُرساة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Certified revenue and posted cost by month"
+msgstr "الإيرادات المُصادق عليها والتكلفة المرحّلة شهريًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Planned value, earned value and actual cost (cumulative)"
+msgstr "القيمة المخططة والقيمة المكتسبة والتكلفة الفعلية (تراكميًا)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Budget committed"
+msgstr "نسبة الالتزام من الميزانية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Live contract value"
+msgstr "قيمة العقود السارية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Project cost and forecast"
+msgstr "تكلفة المشروع والتوقعات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimate analysis"
+msgstr "تحليل التقديرات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Tender pipeline"
+msgstr "خط المناقصات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Active company only, in its currency. CPI and SPI use accepted earned value, planned value and posted actual cost to date."
+msgstr "الشركة النشطة فقط وبعملتها. يعتمد مؤشرا CPI وSPI على القيمة المكتسبة والقيمة المخططة المقبولتين والتكلفة الفعلية المرحّلة حتى تاريخه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Open cost alerts"
+msgstr "تنبيهات التكلفة المفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Variations not yet approved"
+msgstr "أوامر تغيير لم تُعتمد بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Site diaries"
+msgstr "يوميات الموقع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Work breakdown structure"
+msgstr "هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Projects you can access in the active company. Earned value and progress come from accepted progress updates only."
+msgstr "المشاريع المتاحة لك في الشركة النشطة. تأتي القيمة المكتسبة ونسب الإنجاز من تحديثات الإنجاز المقبولة فقط."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Approved, not yet invoiced"
+msgstr "معتمد ولم يُفوتر بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Variations pending approval"
+msgstr "أوامر تغيير بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Contract value certified"
+msgstr "نسبة المُصادق عليه من قيمة العقود"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Certified work billed"
+msgstr "نسبة الأعمال المُصادق عليها المفوترة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Contract BOQ revisions"
+msgstr "تعديلات جداول كميات العقود"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Active contracts in the active company. Contract value is the approved BOQ value plus approved owner variations."
+msgstr "العقود السارية في الشركة النشطة. قيمة العقد هي قيمة جدول الكميات المعتمد مضافًا إليها أوامر التغيير المعتمدة من المالك."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Open tender pipeline"
+msgstr "خط المناقصات المفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "New tender opportunities"
+msgstr "فرص مناقصات جديدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimates in review (sell value)"
+msgstr "تقديرات قيد المراجعة (قيمة البيع)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Approved estimate margin (12 months)"
+msgstr "هامش التقديرات المعتمدة (12 شهرًا)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Open pipeline by stage"
+msgstr "الخط المفتوح حسب المرحلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Expected value"
+msgstr "القيمة المتوقعة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "No stage"
+msgstr "بدون مرحلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimates"
+msgstr "التقديرات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimate versions"
+msgstr "إصدارات التقديرات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "BOQ intake"
+msgstr "استلام جداول الكميات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Opportunities and estimates in the active company. Win rate counts tenders won or lost in the last 12 months."
+msgstr "الفرص والتقديرات في الشركة النشطة. تُحتسب نسبة الفوز من المناقصات المُرساة أو الخاسرة خلال آخر 12 شهرًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Approved requisitions to release as orders"
+msgstr "طلبات شراء معتمدة بانتظار إصدار أوامر الشراء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Requests for quotation open"
+msgstr "طلبات عروض أسعار مفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Late purchase order deliveries"
+msgstr "توريدات أوامر شراء متأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Subcontract service entries to approve"
+msgstr "إدخالات خدمات مقاولي الباطن بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Receipts expected by end of today"
+msgstr "استلامات متوقعة حتى نهاية اليوم"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Late transfers"
+msgstr "تحويلات متأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material requests waiting for approval"
+msgstr "طلبات مواد بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Approved material requests to issue"
+msgstr "طلبات مواد معتمدة بانتظار الصرف"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material requests in preparation"
+msgstr "طلبات مواد قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material returns to process"
+msgstr "مرتجعات مواد بانتظار المعالجة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Open quality and HSE cases"
+msgstr "حالات جودة وسلامة مفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Resolved cases to verify and close"
+msgstr "حالات معالجة بانتظار التحقق والإغلاق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Open high and critical cases"
+msgstr "حالات مفتوحة عالية وحرجة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Document reviews past their due date"
+msgstr "مراجعات مستندات تجاوزت تاريخ الاستحقاق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Document revisions in preparation"
+msgstr "إصدارات مستندات قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Site diaries in preparation"
+msgstr "يوميات موقع قيد الإعداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Purchase orders placed (before tax)"
+msgstr "أوامر الشراء الصادرة (قبل الضريبة)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "New project commitments"
+msgstr "التزامات مشاريع جديدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Requisitions raised"
+msgstr "طلبات الشراء المُنشأة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Orders not fully received"
+msgstr "أوامر لم تُستلم بالكامل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Subcontract work certified"
+msgstr "أعمال مقاولي الباطن المُصادق عليها"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Retention held from subcontractors"
+msgstr "المحتجزات من مقاولي الباطن"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Orders received on time (90 days)"
+msgstr "أوامر مستلمة في موعدها (90 يومًا)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Purchase spend by month"
+msgstr "الإنفاق على المشتريات شهريًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Orders placed"
+msgstr "الأوامر الصادرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Subcontract certificates"
+msgstr "شهادات مقاولي الباطن"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Purchase agreements"
+msgstr "اتفاقيات الشراء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Active company only, in its currency. Order values are before tax in the order currency."
+msgstr "الشركة النشطة فقط وبعملتها. قيم الأوامر قبل الضريبة وبعملة الأمر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Receipts completed"
+msgstr "الاستلامات المكتملة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Issues and transfers completed"
+msgstr "عمليات الصرف والتحويل المكتملة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material requests to issue"
+msgstr "طلبات مواد بانتظار الصرف"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Stock value"
+msgstr "قيمة المخزون"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Receipts on schedule (90 days)"
+msgstr "استلامات في موعدها (90 يومًا)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Receipts and issues by month"
+msgstr "الاستلام والصرف شهريًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Receipts"
+msgstr "الاستلامات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Issues and transfers"
+msgstr "الصرف والتحويلات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "All transfers"
+msgstr "جميع التحويلات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Stock moves"
+msgstr "حركات المخزون"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material requests"
+msgstr "طلبات المواد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Stores"
+msgstr "المخازن"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Warehouses and site stores of the active company. Stock value follows native inventory valuation."
+msgstr "مستودعات ومخازن مواقع الشركة النشطة. تتبع قيمة المخزون تقييم المخزون الأصلي."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material requests raised"
+msgstr "طلبات المواد المُنشأة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Deliveries received"
+msgstr "التوريدات المستلمة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Quality and HSE cases raised"
+msgstr "حالات الجودة والسلامة المُنشأة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Site diaries recorded"
+msgstr "يوميات الموقع المسجلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Open actions overdue"
+msgstr "نسبة الإجراءات المفتوحة المتأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Material requests fully issued"
+msgstr "طلبات المواد المصروفة بالكامل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Site activity by month"
+msgstr "نشاط الموقع شهريًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Deliveries"
+msgstr "التوريدات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Quality and HSE cases"
+msgstr "حالات الجودة والسلامة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Quality and HSE"
+msgstr "الجودة والسلامة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Drawings and documents"
+msgstr "المخططات والمستندات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Projects you can access in the active company."
+msgstr "المشاريع المتاحة لك في الشركة النشطة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Revisions submitted"
+msgstr "الإصدارات المقدّمة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Revisions approved"
+msgstr "الإصدارات المعتمدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Waiting for review"
+msgstr "بانتظار المراجعة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Reviews past due"
+msgstr "مراجعات متأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Reviews completed on time (90 days)"
+msgstr "مراجعات أُنجزت في موعدها (90 يومًا)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Document revisions by month"
+msgstr "إصدارات المستندات شهريًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Cases raised"
+msgstr "الحالات المُنشأة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Non-conformances raised"
+msgstr "حالات عدم المطابقة المُنشأة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Incidents reported"
+msgstr "الحوادث المُبلّغ عنها"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Open cases"
+msgstr "الحالات المفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Overdue actions"
+msgstr "الإجراءات المتأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Cases raised this period now closed"
+msgstr "نسبة حالات الفترة التي أُغلقت"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Open cases by severity"
+msgstr "الحالات المفتوحة حسب الخطورة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Document revisions"
+msgstr "إصدارات المستندات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Review turnaround"
+msgstr "زمن المراجعة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Audit events"
+msgstr "أحداث التدقيق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Access changes"
+msgstr "تغييرات الصلاحيات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "View as switches"
+msgstr "مرات التبديل عبر «العرض بصفة»"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Journal entries posted"
+msgstr "قيود اليومية المرحّلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Audit events by month"
+msgstr "أحداث التدقيق شهريًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Draft journal entries older than 30 days"
+msgstr "مسودات قيود يومية أقدم من 30 يومًا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Audit log"
+msgstr "سجل التدقيق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Read-only overview of the active company."
+msgstr "نظرة عامة للقراءة فقط على الشركة النشطة."

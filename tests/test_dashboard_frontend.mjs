@@ -143,3 +143,47 @@ assert.equal(plain(dashboard.formatChange(-12.34)), '-12.3%');
 assert.equal(plain(dashboard.formatChange(0)), '0%');
 await dashboard.openReport({ action: 'jakh_operations.action_cashflow_report' });
 assert.equal(opened, 'jakh_operations.action_cashflow_report');
+const data = (value) => JSON.parse(JSON.stringify(value));
+// Gauges: half-circle geometry, target state and missing data.
+assert.deepEqual(data(dashboard.gaugePoint(0, 100)), [10, 50]);
+assert.deepEqual(data(dashboard.gaugePoint(100, 100)), [90, 50]);
+assert.deepEqual(data(dashboard.gaugePoint(50, 100)), [50, 10]);
+assert.deepEqual(data(dashboard.gaugePoint(500, 100)), [90, 50], 'Values above the maximum stay on the dial');
+assert.equal(dashboard.gaugeArc(50, 100), 'M10,50 A40,40 0 0 1 50,10');
+assert.equal(dashboard.gaugeState({ value: 1.1, target: 1, good: 'high' }), 'good');
+assert.equal(dashboard.gaugeState({ value: 40, target: 20, good: 'low' }), 'bad');
+assert.equal(dashboard.gaugeState({ value: null, target: 20, good: 'low' }), 'unknown');
+assert.equal(dashboard.formatValue(null, 'percent', 'AED'), 'Not enough data');
+assert.equal(plain(dashboard.formatValue(12.345, 'percent', 'AED')), '12.3%');
+assert.equal(dashboard.formatValue(0.9876, 'index', 'AED'), '0.99');
+assert.equal(dashboard.formatValue(7, 'count', 'AED'), '7');
+assert.match(dashboard.formatValue(1500, 'currency', 'AED'), /1,500/);
+// Charts: bars sit on the zero axis, negative values below it; lines span the width.
+const bars = dashboard.chartGeometry({ kind: 'bars', series: [{ label: 'A', points: [{ label: 'm1', value: 10 }, { label: 'm2', value: -10 }] }] });
+assert.equal(bars.bars.length, 2);
+assert.ok(bars.bars[0].y < bars.zero && Math.abs(bars.bars[0].y + bars.bars[0].height - bars.zero) < 0.02);
+assert.ok(Math.abs(bars.bars[1].y - bars.zero) < 0.02 && bars.bars[1].height > 0);
+const line = dashboard.chartGeometry({ kind: 'line', series: [{ label: 'Cash', points: [{ label: 'w1', value: 5 }, { label: 'w2', value: 15 }, { label: 'w3', value: 10 }] }] });
+assert.equal(line.lines[0].split(' ').length, 3);
+assert.equal(line.lines[0].split(' ')[2].split(',')[0], '320.0');
+assert.deepEqual(data(dashboard.chartRows({ series: [{ label: 'A', points: [{ label: 'x', value: 1 }] }, { label: 'B', points: [{ label: 'x', value: 2 }] }] })),
+    [{ label: 'x', values: [1, 2] }]);
+// Personalise: order, hide, move, reset and save through the server method only.
+const rc = { family: 'finance_ops', layout: { order: ['reminders'], hidden: ['chart'] } };
+assert.deepEqual(data(dashboard.sectionOrder(rc)), ['reminders', 'kpis', 'gauges', 'chart', 'reports']);
+assert.equal(dashboard.isHidden(rc, 'chart'), true);
+dashboard.startPersonalise(rc);
+dashboard.toggleSection('chart');
+dashboard.toggleSection('reports');
+dashboard.moveSection(rc, 'kpis', -1);
+assert.deepEqual(data(dashboard.state.draft), { order: ['kpis', 'reminders', 'gauges', 'chart', 'reports'], hidden: ['reports'] });
+let saved;
+dashboard.orm = { call: async (model, method, args) => { saved = [model, method, args]; return true; } };
+await dashboard.savePersonalise(rc);
+assert.deepEqual(data(saved), ['jakh.dashboard', 'set_role_centre_layout', ['finance_ops', { order: ['kpis', 'reminders', 'gauges', 'chart', 'reports'], hidden: ['reports'] }]]);
+assert.equal(dashboard.state.editing, false);
+dashboard.startPersonalise(rc);
+dashboard.resetPersonalise();
+assert.deepEqual(data(dashboard.state.draft), { order: ['kpis', 'gauges', 'chart', 'reminders', 'reports'], hidden: [] });
+dashboard.cancelPersonalise();
+console.log('Role centre gauges, charts, formatting and personalisation checks passed.');

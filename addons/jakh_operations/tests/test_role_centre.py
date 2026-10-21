@@ -1,7 +1,8 @@
-"""Financial Controller role centre: figures follow posted documents and the user's own access."""
+"""Role centres: figures follow posted documents and the user's own access, for every designation."""
 from dateutil.relativedelta import relativedelta
 
 from odoo import Command, fields
+from odoo.exceptions import ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -32,8 +33,16 @@ class TestRoleCentre(TransactionCase):
         cls.customer = cls.env['res.partner'].create({'name': 'Role centre customer',
                                                       'property_account_receivable_id': cls.receivable.id})
 
-    def centre(self, user):
-        return self.env['jakh.dashboard'].with_user(user).get_data()['role_centre']
+    def centre(self, user, period='month'):
+        return self.env['jakh.dashboard'].with_user(user).get_data(period=period)['role_centre']
+
+    def designated(self, preset):
+        setup = self.env['jakh.access.setup'].create({
+            'name': 'Role centre ' + preset.name, 'login': 'role.centre.' + preset.code, 'preset_id': preset.id,
+            'project_scope': 'company', 'company_ids': [Command.set(self.env.company.ids)], 'company_id': self.env.company.id})
+        setup.action_preview()
+        setup.action_apply()
+        return setup.target_user_id
 
     def kpi(self, centre, key):
         return next(item for item in centre['kpis'] if item['key'] == key)
@@ -49,7 +58,7 @@ class TestRoleCentre(TransactionCase):
 
     def test_controller_sees_month_to_date_comparison_balances_and_reminders(self):
         before = self.centre(self.controller)
-        self.assertEqual((before['family'], before['title']), ('finance', 'Financial Controller'))
+        self.assertEqual((before['family'], before['title']), ('finance_ops', 'Financial Controller'))
         self.assertFalse([kpi['key'] for kpi in before['kpis'] if str(kpi['value']) == '-0.0'], 'No negative zero amounts')
         today = fields.Date.context_today(self.env['jakh.dashboard'])
         previous_start = today.replace(day=1) - relativedelta(months=1)
@@ -72,3 +81,54 @@ class TestRoleCentre(TransactionCase):
     def test_users_without_a_finance_designation_get_the_shared_overview_only(self):
         self.assertFalse(self.centre(self.staff))
         self.assertFalse(self.centre(self.env.ref('base.user_admin')))
+
+    def test_every_available_designation_gets_a_well_formed_role_centre(self):
+        from odoo.addons.jakh_core.models.dashboard import ROLE_FAMILIES
+        units = {'currency', 'count', 'percent', 'index', 'days'}
+        presets = self.env['jakh.access.preset'].search([('available', '=', True), ('code', 'in', list(ROLE_FAMILIES))])
+        self.assertGreaterEqual(len(presets), 20)
+        for preset in presets:
+            user = self.controller if preset.code == 'financial_controller' else self.designated(preset)
+            for period in ('month', 'quarter', 'year'):
+                with self.subTest(designation=preset.code, period=period):
+                    centre = self.centre(user, period)
+                    self.assertTrue(centre, 'Every designation has its own dashboard')
+                    self.assertEqual(centre['family'], ROLE_FAMILIES[preset.code])
+                    self.assertEqual(centre['period']['key'], period)
+                    self.assertTrue(centre['kpis'] or centre['reminders'])
+                    for kpi in centre['kpis']:
+                        self.assertTrue({'key', 'label', 'kind', 'value', 'action', 'domain'} <= set(kpi), kpi)
+                        self.assertIn(kpi.get('unit', 'currency'), units)
+                        self.assertNotEqual(str(kpi['value']), '-0.0')
+                        if kpi['kind'] == 'flow':
+                            self.assertEqual(len(kpi['trend']), 6 if period == 'month' else 12)
+                    for gauge in centre['gauges']:
+                        self.assertIn(gauge['unit'], units)
+                        self.assertTrue(gauge['value'] is None or isinstance(gauge['value'], (int, float)))
+                    for reminder in centre['reminders']:
+                        self.assertIsInstance(reminder['count'], int)
+                    if centre['chart']:
+                        self.assertIn(centre['chart']['kind'], ('bars', 'line'))
+                        self.assertTrue(all(point.keys() == {'label', 'value'} for series in centre['chart']['series'] for point in series['points']))
+
+    def test_quarter_and_year_compare_with_the_same_span_last_time(self):
+        Dashboard = self.env['jakh.dashboard']
+        today = fields.Date.context_today(Dashboard)
+        _today, (start, end), (previous_start, previous_end) = Dashboard._jakh_periods('year')
+        self.assertEqual((start, end), (today.replace(month=1, day=1), today))
+        self.assertEqual(previous_start, start - relativedelta(years=1))
+        self.assertLess(previous_end, start)
+        _today, (start, _end), (previous_start, _previous_end) = Dashboard._jakh_periods('quarter')
+        self.assertEqual(start.month % 3, 1)
+        self.assertEqual(previous_start, start - relativedelta(months=3))
+
+    def test_users_save_only_known_layouts_for_themselves(self):
+        Dashboard = self.env['jakh.dashboard'].with_user(self.controller)
+        Dashboard.set_role_centre_layout('finance_ops', {'order': ['reminders', 'kpis'], 'hidden': ['chart']})
+        layout = self.centre(self.controller)['layout']
+        self.assertEqual(layout, {'order': ['reminders', 'kpis'], 'hidden': ['chart']})
+        self.assertFalse(self.staff.jakh_role_centre_layout)
+        for family, value in (('unknown', {}), ('finance_ops', {'order': ['<script>']}), ('finance_ops', {'hidden': 'chart'}),
+                              ('finance_ops', {'order': ['kpis'] * 100})):
+            with self.subTest(family=family, value=value), self.assertRaises(ValidationError):
+                Dashboard.set_role_centre_layout(family, value)

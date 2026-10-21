@@ -835,7 +835,9 @@ msgid "Released WBS records cannot be deleted."
 msgstr "لا يمكن حذف سجلات هيكل تقسيم العمل المعتمدة للتنفيذ."
 
 #. module: jakh_core
+#. odoo-javascript
 #: model:ir.ui.menu,name:jakh_core.menu_reports
+#: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Reports"
 msgstr "التقارير"
 
@@ -2796,3 +2798,141 @@ msgstr "حتى اليوم"
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Reminders"
 msgstr "التذكيرات"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Unknown role centre layout."
+msgstr "تخطيط مركز الدور غير معروف."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Month"
+msgstr "الشهر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Quarter"
+msgstr "الربع"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Year"
+msgstr "السنة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Not enough data"
+msgstr "البيانات غير كافية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Key figures"
+msgstr "الأرقام الرئيسية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Gauges"
+msgstr "المؤشرات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Chart"
+msgstr "الرسم البياني"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "%s days"
+msgstr "%s يومًا"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "%(label)s: %(value)s, target %(target)s"
+msgstr "%(label)s: %(value)s، المستهدف %(target)s"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "compared with"
+msgstr "مقارنةً بـ"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Period"
+msgstr "الفترة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Personalise"
+msgstr "تخصيص"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Save layout"
+msgstr "حفظ التخطيط"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Reset"
+msgstr "إعادة الضبط"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "vs the previous period"
+msgstr "مقارنةً بالفترة السابقة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Previous period:"
+msgstr "الفترة السابقة:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "No figures are available for your current access."
+msgstr "لا تتوفر أرقام ضمن صلاحياتك الحالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Target"
+msgstr "المستهدف"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "higher is better"
+msgstr "الأعلى أفضل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "lower is better"
+msgstr "الأقل أفضل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "No gauges for this role yet."
+msgstr "لا توجد مؤشرات لهذا الدور بعد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "No chart for this role yet."
+msgstr "لا يوجد رسم بياني لهذا الدور بعد."

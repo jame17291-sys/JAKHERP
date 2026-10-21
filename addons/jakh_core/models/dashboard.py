@@ -1,9 +1,32 @@
-from odoo import api, fields, models
-from odoo.exceptions import AccessError
+from dateutil.relativedelta import relativedelta
 
-# Designation preset -> role centre family. Families without a provider fall
-# back to the shared overview; more families follow the Financial Controller.
-ROLE_FAMILIES = {'financial_controller': 'finance', 'cfo': 'finance'}
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, ValidationError
+
+# Designation preset -> role centre family. A family without an installed
+# provider falls back to the shared overview.
+ROLE_FAMILIES = {
+    'financial_controller': 'finance_ops', 'cfo': 'finance_exec', 'director': 'leadership',
+    'project_manager': 'projects', 'planner': 'projects',
+    'commercial_manager': 'commercial', 'quantity_surveyor': 'commercial',
+    'tendering_manager': 'tendering', 'estimator': 'tendering',
+    'procurement': 'procurement', 'purchase_manager': 'procurement', 'subcontractor_manager': 'procurement',
+    'storekeeper': 'stores', 'inventory_manager': 'stores',
+    'site_engineer': 'site', 'technical_engineer': 'site',
+    'quality_hse': 'quality_docs', 'document_controller': 'quality_docs',
+    'accountant': 'accounting', 'project_accountant': 'accounting', 'ap_clerk': 'accounting', 'ar_clerk': 'accounting',
+    'auditor': 'audit', 'hr_manager': 'hr', 'timekeeper': 'hr', 'plant_manager': 'plant',
+}
+PERIODS = ('month', 'quarter', 'year')
+SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports')
+LAYOUT_LIMIT = 80
+
+
+class Users(models.Model):
+    _inherit = 'res.users'
+
+    # Personal role-centre layout per family: {"<family>": {"order": [...], "hidden": [...]}}.
+    jakh_role_centre_layout = fields.Json(string='Role centre layout', copy=False)
 
 
 class Dashboard(models.AbstractModel):
@@ -11,7 +34,7 @@ class Dashboard(models.AbstractModel):
     _description = 'Permission-aware JAKH Dashboard'
 
     @api.model
-    def get_data(self, project_offsets=None, project_limit=20):
+    def get_data(self, project_offsets=None, project_limit=20, period='month'):
         if not self.env.user.has_group('base.group_user'):
             raise AccessError(self.env._('An internal account is required.'))
         today = fields.Date.to_string(fields.Date.context_today(self))
@@ -60,7 +83,7 @@ class Dashboard(models.AbstractModel):
             portfolio = self.env['jakh.construction.control'].get_portfolio(
                 project_offsets=project_offsets, project_limit=project_limit)
         return {
-            'role_centre': self._jakh_role_centre(),
+            'role_centre': self._jakh_role_centre(period),
             'companies': self.env.companies.mapped('name'),
             'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
             'cards': cards,
@@ -68,15 +91,141 @@ class Dashboard(models.AbstractModel):
             'notice': self.env._('Record counts for your selected companies and access rights. Overdue invoices and bills include only posted, unpaid or partially paid documents past their due date; payments in progress are excluded. Pending receipts exclude drafts and completed or cancelled transfers. No currency amounts are combined.'),
         }
 
+    # ------------------------------------------------------------ role centres
+
     @api.model
-    def _jakh_role_centre(self):
-        """Role-specific KPIs, reminders and reports for the user's designation preset."""
+    def _jakh_role_centre(self, period='month'):
+        """Role-specific KPIs, gauges, chart, reminders and reports for the user's designation."""
+        if period not in PERIODS:
+            period = 'month'
         preset = self.env.user.jakh_access_preset_id
         family = ROLE_FAMILIES.get(preset.code)
         provider = family and getattr(self, '_jakh_role_centre_%s' % family, None)
         if not provider:
             return False
-        data = provider()
+        data = provider(period)
         if not data:
             return False
-        return {'family': family, 'title': preset.name, **data}
+        company = self.env.company
+        layout = (self.env.user.jakh_role_centre_layout or {}).get(family) or {}
+        return {'family': family, 'title': preset.name, 'designation': preset.code,
+                'company': company.name, 'currency': company.currency_id.name,
+                'period': self._jakh_period_info(period), 'kpis': [], 'gauges': [], 'chart': False,
+                'reminders': [], 'reports': [], 'layout': layout, **data}
+
+    @api.model
+    def set_role_centre_layout(self, family, layout):
+        """Save the user's own order and hidden portlets for one role-centre family."""
+        if family not in set(ROLE_FAMILIES.values()) or not isinstance(layout, dict):
+            raise ValidationError(self.env._('Unknown role centre layout.'))
+        clean = {}
+        for key in ('order', 'hidden'):
+            values = layout.get(key) or []
+            if (not isinstance(values, list) or len(values) > LAYOUT_LIMIT
+                    or any(not isinstance(value, str) or not value or len(value) > 64 for value in values)):
+                raise ValidationError(self.env._('Unknown role centre layout.'))
+            clean[key] = list(dict.fromkeys(values))
+        if any(value not in SECTIONS for value in clean['order']):
+            raise ValidationError(self.env._('Unknown role centre layout.'))
+        user = self.env.user
+        layouts = dict(user.jakh_role_centre_layout or {})
+        layouts[family] = clean
+        # Only the caller's own preference field is written.
+        user.sudo().write({'jakh_role_centre_layout': layouts})
+        return True
+
+    @api.model
+    def _jakh_periods(self, period='month'):
+        """(today, (start, end), (previous_start, previous_end)) for period-to-date."""
+        today = fields.Date.context_today(self)
+        if period == 'year':
+            start, step = today.replace(month=1, day=1), relativedelta(years=1)
+        elif period == 'quarter':
+            start, step = today.replace(month=(today.month - 1) // 3 * 3 + 1, day=1), relativedelta(months=3)
+        else:
+            start, step = today.replace(day=1), relativedelta(months=1)
+        previous_start = start - step
+        previous_end = min(today - step, start - relativedelta(days=1))
+        return today, (start, today), (previous_start, previous_end)
+
+    @api.model
+    def _jakh_period_info(self, period):
+        day = fields.Date.to_string
+        _today, (start, end), (previous_start, previous_end) = self._jakh_periods(period)
+        return {'key': period, 'start': day(start), 'end': day(end),
+                'previous_start': day(previous_start), 'previous_end': day(previous_end)}
+
+    @api.model
+    def _jakh_readable(self, model, *field_names):
+        if model not in self.env:
+            return False
+        Model = self.env[model]
+        return (Model.has_access('read')
+                and all(name in Model._fields and Model._has_field_access(Model._fields[name], 'read') for name in field_names))
+
+    @api.model
+    def _jakh_total(self, model, domain, field=None, sign=1):
+        """Sum of a field (or a record count) under the user's own access."""
+        if not field:
+            return self.env[model].search_count(domain)
+        [(total,)] = self.env[model]._read_group(domain, aggregates=['%s:sum' % field])
+        return (sign * (total or 0.0)) or 0.0  # never a negative zero
+
+    @api.model
+    def _jakh_trend(self, model, domain, date_field, field=None, sign=1, months=6):
+        """Monthly totals ending with the current month, oldest first."""
+        today = fields.Date.context_today(self)
+        first = today.replace(day=1) - relativedelta(months=months - 1)
+        aggregate = '%s:sum' % field if field else '__count'
+        rows = dict(self.env[model]._read_group(
+            domain + [(date_field, '>=', fields.Date.to_string(first)), (date_field, '<=', fields.Date.to_string(today))],
+            groupby=['%s:month' % date_field], aggregates=[aggregate]))
+        points = []
+        for index in range(months):
+            month = first + relativedelta(months=index)
+            value = rows.get(month) or rows.get(fields.Datetime.to_datetime(month)) or 0
+            points.append({'month': month.strftime('%Y-%m'), 'value': (sign * value) or 0})
+        return points
+
+    @api.model
+    def _jakh_flow(self, key, label, model, domain, date_field, field, action, period='month', sign=1, unit='currency'):
+        """Period-to-date total compared with the same span of the previous period, with a trend."""
+        day = fields.Date.to_string
+        _today, (start, end), (previous_start, previous_end) = self._jakh_periods(period)
+        current_domain = domain + [(date_field, '>=', day(start)), (date_field, '<=', day(end))]
+        current = self._jakh_total(model, current_domain, field, sign)
+        previous = self._jakh_total(model, domain + [(date_field, '>=', day(previous_start)),
+                                                     (date_field, '<=', day(previous_end))], field, sign)
+        return {'key': key, 'label': label, 'kind': 'flow', 'unit': 'count' if not field else unit,
+                'value': current, 'previous': previous,
+                'change_percent': round((current - previous) / abs(previous) * 100, 1) if previous else None,
+                'trend': self._jakh_trend(model, domain, date_field, field, sign, 6 if period == 'month' else 12),
+                'action': action, 'domain': current_domain}
+
+    @api.model
+    def _jakh_balance(self, key, label, model, domain, field, action, sign=1, unit='currency', **extra):
+        return {'key': key, 'label': label, 'kind': 'balance', 'unit': 'count' if not field else unit,
+                'value': self._jakh_total(model, domain, field, sign), 'action': action, 'domain': domain, **extra}
+
+    @api.model
+    def _jakh_gauge(self, key, label, value, target, maximum, unit='percent', good='high', action=None, domain=None):
+        """A meter; value None means there is not enough data to measure."""
+        return {'key': key, 'label': label, 'value': None if value is None else round(value, 4),
+                'target': target, 'max': maximum, 'unit': unit, 'good': good, 'action': action, 'domain': domain}
+
+    @api.model
+    def _jakh_reminders(self, rows, scope=()):
+        """[(label, model, domain, action)] -> counted reminders the user may open."""
+        reminders = []
+        for label, model, domain, action in rows:
+            if not self._jakh_readable(model) or not self.env.ref(action, raise_if_not_found=False):
+                continue
+            Model = self.env[model]
+            full = list(domain) + (list(scope) if 'company_id' in Model._fields else [])
+            reminders.append({'label': label, 'count': Model.search_count(full), 'action': action, 'domain': full})
+        return reminders
+
+    @api.model
+    def _jakh_reports(self, rows):
+        return [{'label': label, 'action': action} for label, action in rows
+                if self.env.ref(action, raise_if_not_found=False)]
