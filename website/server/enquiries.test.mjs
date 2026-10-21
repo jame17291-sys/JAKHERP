@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createLandingServer } from './index.mjs';
 import { publicRouteManifest } from '../scripts/site-routes.mjs';
-import { createEnquiryMiddleware, validateEnquiry } from './enquiries.mjs';
+import { brevoTransport, createEnquiryMiddleware, validateEnquiry } from './enquiries.mjs';
 import { createServer, request } from 'node:http';
 
 const env = {
@@ -381,4 +381,20 @@ test('the real ERP intake sends the bearer key to the configured internal listen
   assert.equal(received[0].auth, `Bearer ${key}`);
   assert.equal(received[0].body.email, valid.email);
   assert.ok(!(await response.text()).includes(key));
+});
+
+test('Brevo API transport sends a plain-text enquiry and treats refusals as failures', async () => {
+  const calls = [];
+  const transport = brevoTransport('k'.repeat(40), { fetchImpl: async (url, init) => {
+    calls.push({ url, init });
+    return { ok: calls.length === 1, status: calls.length === 1 ? 201 : 401 };
+  } });
+  const message = { from: 'notifications@jakh.net', to: 'owner@example.test', replyTo: 'visitor@example.test',
+    subject: 'JAKH demo enquiry', text: 'Hello' };
+  assert.deepEqual(await transport.sendMail(message), { accepted: ['owner@example.test'] });
+  assert.equal(calls[0].url, 'https://api.brevo.com/v3/smtp/email');
+  assert.equal(calls[0].init.headers['api-key'], 'k'.repeat(40));
+  assert.deepEqual(JSON.parse(calls[0].init.body), { sender: { email: 'notifications@jakh.net' },
+    to: [{ email: 'owner@example.test' }], replyTo: { email: 'visitor@example.test' }, subject: 'JAKH demo enquiry', textContent: 'Hello' });
+  await assert.rejects(transport.sendMail(message), error => error.code === 'EMESSAGE' && error.responseCode === 401);
 });

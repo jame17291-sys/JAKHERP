@@ -7,3 +7,4 @@ from . import server_identity
 from . import metadata_identity
 from . import access_invitation
 from . import website_enquiry
+from . import brevo_mail

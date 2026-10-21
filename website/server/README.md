@@ -22,6 +22,7 @@ service environment outside the checkout. Do not paste credentials into chat.
 | `SMTP_USER` | Provider-issued SMTP username |
 | `SMTP_PASS` | Provider-issued SMTP password/app password |
 | `SMTP_FROM` | A single sender mailbox verified by that provider; no display-name syntax |
+| `BREVO_API_KEY` | Optional instead of `SMTP_HOST`/`USER`/`PASS`: a Brevo API key restricted to Transactional email; sends over HTTPS from `SMTP_FROM` (jakh.net is authenticated in Brevo) |
 | `HOST` / `PORT` | Standalone listener; defaults to `127.0.0.1:4173` |
 | `TRUST_PROXY_LOOPBACK` | Set `true` only for the local proxy configuration described below; default is false |
 | `TRUST_PROXY_IP` | Optional one exact fixed proxy IP on a dedicated Docker network; no ranges, lists or hostnames. Default empty. The gateway must overwrite X-Forwarded-For. |

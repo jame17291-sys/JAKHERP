@@ -2960,6 +2960,7 @@ msgstr ""
 
 #. module: jakh_branding
 #: model:ir.model,name:jakh_branding.model_jakh_website_enquiry
+#: model_terms:ir.ui.view,arch_db:jakh_branding.view_website_enquiry_form
 msgid "Website enquiry"
 msgstr "استفسار من الموقع"
 
@@ -2983,3 +2984,59 @@ msgstr "استفسارات سابقة."
 #: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
 msgid "This email has sent one earlier enquiry."
 msgstr "أرسل هذا البريد استفساراً سابقاً واحداً."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/brevo_mail.py:0
+msgid "Brevo refused the request (HTTP %(status)s): %(reason)s"
+msgstr "رفضت Brevo الطلب (HTTP %(status)s): %(reason)s"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/brevo_mail.py:0
+msgid "The Brevo API key is missing on the outgoing mail server \"%s\"."
+msgstr "مفتاح Brevo API غير موجود في خادم البريد الصادر \"%s\"."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/brevo_mail.py:0
+msgid "Paste the Brevo API key first."
+msgstr "الصق مفتاح Brevo API أولاً."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/brevo_mail.py:0
+msgid "Could not reach Brevo: %s"
+msgstr "تعذر الوصول إلى Brevo: %s"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/brevo_mail.py:0
+msgid "Brevo accepted the API key."
+msgstr "قبلت Brevo مفتاح API."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/brevo_mail.py:0
+msgid "Mail is delivered over HTTPS through Brevo. Paste a Brevo API key restricted to Transactional email in the Password field. The sending domain must be authenticated in Brevo."
+msgstr "يُرسل البريد عبر HTTPS من خلال Brevo. الصق في حقل كلمة المرور مفتاح Brevo API مقيداً بالبريد الإجرائي. يجب توثيق نطاق الإرسال في Brevo."
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:jakh_branding.selection__ir_mail_server__smtp_authentication__brevo_api
+msgid "Brevo API key"
+msgstr "مفتاح Brevo API"
+
+#. module: jakh_branding
+#: model:ir.actions.server,name:jakh_branding.ir_cron_brevo_keepalive_ir_actions_server
+msgid "Mail: keep the Brevo API key active"
+msgstr "البريد: إبقاء مفتاح Brevo API نشطاً"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.view_website_enquiry_form
+msgid "Internal notes (not sent to the customer)"
+msgstr "ملاحظات داخلية (لا تُرسل إلى العميل)"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.view_website_enquiry_list
+msgid "Website enquiries"
+msgstr "استفسارات الموقع"

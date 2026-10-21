@@ -185,11 +185,35 @@ function erpIntake({ url, key, host }) {
   });
 }
 
+/** Brevo transactional email API (HTTPS); same sendMail shape as nodemailer. */
+export function brevoTransport(apiKey, { fetchImpl = fetch, url = 'https://api.brevo.com/v3/smtp/email' } = {}) {
+  return {
+    async sendMail({ from, to, replyTo, subject, text }) {
+      const response = await fetchImpl(url, {
+        method: 'POST', signal: AbortSignal.timeout(15_000),
+        headers: { 'api-key': apiKey, 'content-type': 'application/json', accept: 'application/json' },
+        body: JSON.stringify({ sender: { email: from }, to: [{ email: to }], replyTo: { email: replyTo }, subject, textContent: text }),
+      });
+      if (!response.ok) {
+        const error = new Error('brevo-refused');
+        error.code = 'EMESSAGE';
+        error.responseCode = response.status;
+        throw error;
+      }
+      return { accepted: [to] };
+    },
+  };
+}
+
 function mailSettings(env, injectedTransport) {
   const from = env.SMTP_FROM;
   const recipient = env.ENQUIRY_RECIPIENT;
   if (!emailAddress(from) || !emailAddress(recipient)) return null;
   if (injectedTransport) return { from, recipient };
+  if (env.BREVO_API_KEY) {
+    return env.BREVO_API_KEY.length < 32 || SINGLE_LINE_CONTROL.test(env.BREVO_API_KEY)
+      ? null : { from, recipient, brevoKey: env.BREVO_API_KEY };
+  }
   const port = Number(env.SMTP_PORT || 587);
   if (!env.SMTP_HOST || SINGLE_LINE_CONTROL.test(env.SMTP_HOST)
       || !Number.isInteger(port) || port < 1 || port > 65535
@@ -274,7 +298,9 @@ export function createEnquiryMiddleware({ env = process.env, transport, intake, 
     if (!settings) return sendJson(res, 503, 'Enquiry delivery is not available yet. Your message has not been sent. Please try again later.');
 
     try {
-      if (!mailTransport) {
+      if (!mailTransport && settings.brevoKey) {
+        mailTransport = brevoTransport(settings.brevoKey);
+      } else if (!mailTransport) {
         const { default: nodemailer } = await import('nodemailer');
         mailTransport = nodemailer.createTransport(settings.options);
       }
