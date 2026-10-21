@@ -34,6 +34,30 @@ ERP job keeps the key from expiring. Replies to ERP emails go to
 `catchall@jakh.net`, which needs a mailbox/alias in Google Workspace if replies
 should be received. Mail rollback: `release.py mail-rollback`.
 
+## Backups and monitoring (Phase 0, 21 October 2026)
+
+- **Daily off-VM backups**: `deploy/offsite/jakh_backup.py`, installed on the VM
+  at `/opt/jakh-backup/` with systemd timers `jakh-backup.timer` (daily ~02:30
+  UTC) and `jakh-backup-verify.timer` (3rd of each month). Online `pg_dump`
+  then filestore archive, uploaded to a new dated folder in the private bucket
+  `gs://jakh-erp-backups-312916931539` (us-east1, uniform access, public access
+  prevented, objects deleted after 35 days by lifecycle). The VM's service
+  account has object create/view on the bucket; its scopes now include
+  `storage-rw`. Two newest copies are also kept in `/var/backups/jakh/`.
+  Failures and the monthly restore result are emailed to the ERP admin's
+  address through Brevo. First backup `2026-10-21T165748Z`; its restore test
+  passed (12 users, 1 company, 110 modules, 146 attachments, 365 filestore
+  entries). Restoring production from a backup is still a manual, reviewed
+  procedure; RPO is about one day.
+- **Uptime monitoring**: Cloud Monitoring check `jakh-erp-login` loads
+  `https://jakh.net/web/login` every 5 minutes and expects the JAKH login;
+  alert policy "jakh.net is down" emails the owner.
+- **VM**: external address `136.71.184.203` is now reserved (`jakh-erp-ip`,
+  it was ephemeral); the VM was restarted once to change its scopes. All live
+  containers restart automatically (`unless-stopped`).
+- **Disk**: build cache cleared (2.2 GB); 5.1 GB free (83%). Historical
+  checkpoint containers from 17-20 October still run; review before removing.
+
 ## Previous hosted release: 21 October 2026 (`jakh-maintenance-20261021-r1`)
 
 Released with `deploy/release/release.py` (build → backup → rehearsal →

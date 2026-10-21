@@ -17,8 +17,9 @@ PDF service (follow-up).
 
 - ~~Working outgoing email~~ **Done 21 Oct (r2):** Brevo API from
   `notifications@jakh.net` for the ERP and the website fallback.
-- Automatic daily database+filestore backups kept off the VM, with restore
-  tests, and uptime monitoring. None exist today.
+- ~~Backups and monitoring~~ **Done 21 Oct:** daily off-VM backups to Cloud
+  Storage with a monthly restore test and failure emails; uptime check with
+  email alerts. Details in `deploy/CURRENT-RELEASE.md`.
 
 ## Phase 1 — User experience (next release)
 
