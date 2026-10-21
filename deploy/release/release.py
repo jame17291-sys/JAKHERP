@@ -198,39 +198,50 @@ def module_versions(container, database, user=None):
 def stage_facts(_args):
     app, db = inspect(LIVE_APP), inspect(LIVE_DB)
     website, gateway = inspect(WEBSITE), inspect(GATEWAY)
-    labels = lambda c: {k: v for k, v in c['Config']['Labels'].items() if 'compose' in k}
+
+    def summary(container):
+        host, config = container.get('HostConfig') or {}, container.get('Config') or {}
+        labels = config.get('Labels') or {}
+        return {
+            'running': (container.get('State') or {}).get('Running'), 'image': container.get('Image'),
+            'user': config.get('User'), 'restart': (host.get('RestartPolicy') or {}).get('Name'),
+            'networks': {name: [value.get('IPAddress'), value.get('Aliases')]
+                         for name, value in ((container.get('NetworkSettings') or {}).get('Networks') or {}).items()},
+            'mounts': [[m.get('Type'), m.get('Name') or m.get('Source'), m.get('Destination'), m.get('RW')]
+                       for m in container.get('Mounts') or []],
+            'ports': host.get('PortBindings'), 'read_only': host.get('ReadonlyRootfs'), 'tmpfs': host.get('Tmpfs'),
+            'cap_drop': host.get('CapDrop'), 'security_opt': host.get('SecurityOpt'), 'init': host.get('Init'),
+            'extra_hosts': host.get('ExtraHosts'), 'log': (host.get('LogConfig') or {}).get('Type'),
+            'env_names': sorted(item.split('=')[0] for item in config.get('Env') or []),
+            'compose_dir': labels.get('com.docker.compose.project.working_dir'),
+            'compose_files': labels.get('com.docker.compose.project.config_files'),
+            'compose_service': labels.get('com.docker.compose.service'),
+        }
+
     usage = shutil.disk_usage('/')
-    data = {
-        'app': {'running': app['State']['Running'], 'image': app['Image'], 'user': app['Config']['User'],
-                'networks': {n: {'ip': v['IPAddress'], 'aliases': v['Aliases']} for n, v in app['NetworkSettings']['Networks'].items()},
-                'cmd': app['Config']['Cmd'], 'restart': app['HostConfig']['RestartPolicy']['Name'],
-                'binds': app['HostConfig']['Binds'], 'mounts': [(m['Type'], m.get('Name') or m['Source'], m['Destination']) for m in app['Mounts']],
-                'hostname': app['Config']['Hostname'], 'ports': app['HostConfig']['PortBindings'],
-                'extra_hosts': app['HostConfig']['ExtraHosts'], 'env_names': [e.split('=')[0] for e in app['Config']['Env']],
-                'security_opt': app['HostConfig']['SecurityOpt'], 'cap_drop': app['HostConfig']['CapDrop'],
-                'read_only': app['HostConfig']['ReadonlyRootfs'], 'tmpfs': app['HostConfig']['Tmpfs'],
-                'init': app['HostConfig']['Init'], 'log': app['HostConfig']['LogConfig']['Type']},
-        'db': {'running': db['State']['Running'], 'image': db['Image'], 'postgres_user': db_env(),
-               'networks': {n: v['IPAddress'] for n, v in db['NetworkSettings']['Networks'].items()}},
-        'website': {'image': website['Image'], 'compose': labels(website)},
-        'gateway': {'image': gateway['Image'], 'compose': labels(gateway), 'port': gateway_port()},
-        'serving_conf_keys': sorted(line.split('=')[0].strip() for line in (OLD_RUNTIME / 'serving.conf').read_text().splitlines() if '=' in line),
-        'facts_keys_ok': sorted(json.loads((OLD_RUNTIME / 'launcher-facts.private.json').read_text())) is not None,
-        'free_gb': round(usage.free / 1e9, 2),
-        'source_head': out('git', '-C', SOURCE, 'rev-parse', 'HEAD') if (SOURCE / '.git').exists() else None,
-    }
-    report(data)
+    data = {'app': summary(app), 'db': summary(db), 'website': summary(website), 'gateway': summary(gateway),
+            'app_cmd_tail': (app.get('Config') or {}).get('Cmd', [])[-6:], 'postgres_user_set': bool(db_env()),
+            'serving_conf_keys': sorted(line.split('=')[0].strip() for line in
+                                        (OLD_RUNTIME / 'serving.conf').read_text().splitlines() if '=' in line),
+            'free_gb': round(usage.free / 1e9, 2),
+            'source_head': out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'rev-parse', '--short', 'HEAD')}
+    path = RELEASE_ROOT / 'facts.json'
+    path.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n')
+    os.chmod(path, 0o600)
+    for name in ('app', 'db', 'website', 'gateway'):
+        print(name.upper(), json.dumps(data[name], separators=(',', ':')))
+    print('OTHER', json.dumps({k: v for k, v in data.items() if k not in ('app', 'db', 'website', 'gateway')}, separators=(',', ':')))
 
 
 def stage_build(_args):
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require((SOURCE / '.git').exists(), 'Reviewed checkout missing at ' + str(SOURCE))
     expected = json.loads((SOURCE / 'deploy/release/expected-delta.json').read_text())
-    head = out('git', '-C', SOURCE, 'rev-parse', 'HEAD')
-    require(not out('git', '-C', SOURCE, 'status', '--porcelain'), 'Checkout has local changes')
-    require(run('git', '-C', SOURCE, 'merge-base', '--is-ancestor', expected['source_commit'], head, check=False).returncode == 0,
+    head = out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'rev-parse', 'HEAD')
+    require(not out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'status', '--porcelain'), 'Checkout has local changes')
+    require(run('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'merge-base', '--is-ancestor', expected['source_commit'], head, check=False).returncode == 0,
             'Checkout does not contain the reviewed source commit')
-    require(not out('git', '-C', SOURCE, 'diff', '--name-only', expected['source_commit'], head, '--', 'addons'),
+    require(not out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'diff', '--name-only', expected['source_commit'], head, '--', 'addons'),
             'Addons changed after the reviewed source commit')
     build = RELEASE_ROOT / 'build'
     require(not build.exists(), 'Build output already exists; inspect it rather than rebuilding over it')
