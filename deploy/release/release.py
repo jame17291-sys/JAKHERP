@@ -18,6 +18,9 @@ first problem without guessing or retrying):
             the new ERP through the guard; the old container is kept stopped
   rollback  only if cut-over fails before new live writes: restore the final
             backup and start the old ERP again
+  web       after cut-over: intake key (only its hash in the ERP), new website
+            image and gateway config from a copied Compose folder
+  web-rollback  bring the website/gateway back from the original Compose folder
 
 It never prints passwords, configuration bodies or business data. Private
 files stay root/UID101-only under RELEASE_ROOT.
@@ -546,6 +549,78 @@ def stage_cutover(_args):
     report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip}))
 
 
+def compose(project, directory, *args, **kwargs):
+    return run('docker', 'compose', '-p', project, '--project-directory', directory, '-f', directory / 'compose.yaml', *args, **kwargs)
+
+
+def stage_web(_args):
+    """After cut-over: enquiry intake key, new website image and gateway config."""
+    import secrets
+    cut, build = read_receipt('cutover'), read_receipt('build')
+    require(running(NEW_APP), 'The new ERP is not running')
+    labels = (inspect(WEBSITE).get('Config') or {}).get('Labels') or {}
+    project = labels['com.docker.compose.project']
+    old_dir = Path(labels['com.docker.compose.project.working_dir'])
+    new_dir = RELEASE_ROOT / 'web'
+    require(not new_dir.exists(), 'Web release folder already exists')
+    shutil.copytree(old_dir, new_dir, ignore=shutil.ignore_patterns('*.log'))
+    os.chmod(new_dir, 0o700)
+    shutil.copyfile(RELEASE_ROOT / 'gateway/nginx.conf', new_dir / 'nginx.conf')
+    env_lines, seen = [], set()
+    for line in (new_dir / '.env').read_text().splitlines():
+        key, _, value = line.partition('=')
+        if key == 'JAKH_WEBSITE_IMAGE':
+            line = 'JAKH_WEBSITE_IMAGE=' + build['website_image_id']
+        elif key == 'JAKH_MAIL_ENV_FILE' and not value.startswith('/'):
+            line = 'JAKH_MAIL_ENV_FILE=' + str((old_dir / value).resolve())
+        seen.add(key)
+        env_lines.append(line)
+    require({'JAKH_WEBSITE_IMAGE', 'JAKH_MAIL_ENV_FILE'} <= seen, 'Unexpected Compose settings file')
+    (new_dir / '.env').write_text('\n'.join(env_lines) + '\n')
+    os.chmod(new_dir / '.env', 0o600)
+    key = secrets.token_urlsafe(48)
+    intake = new_dir / 'intake.env'
+    intake.write_text('ENQUIRY_INTAKE_URL=http://172.30.42.10:8081/jakh-intake/enquiry\nENQUIRY_INTAKE_KEY=%s\n' % key)
+    os.chmod(intake, 0o600)
+    text = (new_dir / 'compose.yaml').read_text()
+    marker = '${JAKH_MAIL_ENV_FILE'
+    lines = text.splitlines()
+    index = next(i for i, line in enumerate(lines) if marker in line)
+    indent = lines[index][:len(lines[index]) - len(lines[index].lstrip())]
+    lines.insert(index + 1, indent + '- ./intake.env')
+    (new_dir / 'compose.yaml').write_text('\n'.join(lines) + '\n')
+    config = compose(project, new_dir, 'config', '--format', 'json').stdout.decode()
+    website_env = json.loads(config)['services']['website'].get('environment') or {}
+    require({'ENQUIRY_INTAKE_URL', 'ENQUIRY_INTAKE_KEY', 'SMTP_HOST', 'ENQUIRY_RECIPIENT'} <= set(website_env),
+            'Website environment after the change is incomplete')
+    digest = sha(key.encode())
+    script = ("env['ir.config_parameter'].sudo().set_str('jakh_branding.enquiry_intake_key_sha256', '%s')\n"
+              "env.cr.commit()\nprint('KEY_HASH_SET')\n" % digest)
+    result = run('docker', 'exec', '-i', '--user', '101:101', NEW_APP, 'python', '-B', '-m', 'jakh_erp', 'shell',
+                 '-c', CONTROL + '/clone.conf', '-d', DATABASE, '--no-http', input=script.encode(), timeout=600)
+    require(b'KEY_HASH_SET' in result.stdout, 'Could not store the intake key fingerprint in JAKH ERP')
+    receipt('web-intent', {'project': project, 'old_dir': str(old_dir), 'new_dir': str(new_dir)})
+    compose(project, new_dir, 'up', '-d', '--no-deps', 'website', 'gateway')
+    port = gateway_port()
+    require(wait_http(port), 'Gateway is not serving /web/login; run: sudo python3 release.py web-rollback')
+    status, _ = http_status(port, '/jakh-intake/enquiry', method='POST', data=b'{}', headers={'Content-Type': 'application/json'})
+    results = {'public_intake_path_hidden': status == 404}
+    status, _ = http_status(port, '/en/')
+    results['website_home'] = status == 200
+    status, _ = http_status(port, '/enquiries')
+    results['enquiries_requires_login'] = status in (302, 303)
+    results['gateway_nginx'] = file_sha(new_dir / 'nginx.conf') == build['gateway_nginx_sha256']
+    report(receipt('web', {'results': results, 'website_image_id': build['website_image_id'], 'key_sha256_stored': True}))
+
+
+def stage_web_rollback(_args):
+    intent = read_receipt('web-intent')
+    old_dir = Path(intent['old_dir'])
+    compose(intent['project'], old_dir, 'up', '-d', '--no-deps', 'website', 'gateway')
+    require(wait_http(gateway_port()), 'Gateway did not come back after the web rollback')
+    report(receipt('web-rollback', {'restored_from': str(old_dir)}))
+
+
 def stage_rollback(_args):
     read_receipt('cutover-intent')
     final = RELEASE_ROOT / 'final-backup'
@@ -562,7 +637,8 @@ def stage_rollback(_args):
 
 
 STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
-          'cutover': stage_cutover, 'rollback': stage_rollback}
+          'cutover': stage_cutover, 'rollback': stage_rollback,
+          'web': stage_web, 'web-rollback': stage_web_rollback}
 
 
 def main():
