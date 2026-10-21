@@ -1,8 +1,13 @@
 """Release controller safety gates, with Docker simulated (no containers are touched)."""
+from contextlib import redirect_stdout
 import importlib.util
+import io
 import json
+import os
 from pathlib import Path
+import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -10,6 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('jakh_release_controller', ROOT / 'deploy/release/release.py')
 release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
+spec = importlib.util.spec_from_file_location('jakh_release_launcher_identity', ROOT / 'deploy/release/promoted_launcher.py')
+launcher = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(launcher)
 
 
 class ReleaseController(unittest.TestCase):
@@ -68,11 +76,169 @@ class ReleaseController(unittest.TestCase):
 
     def test_expected_delta_matches_the_launcher_file_count(self):
         delta = json.loads((ROOT / 'deploy/release/expected-delta.json').read_text())
-        spec = importlib.util.spec_from_file_location('jakh_release_launcher_count', ROOT / 'deploy/release/promoted_launcher.py')
-        launcher = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(launcher)
-        self.assertEqual(len(delta['changed']) + len(delta['new']), launcher.EXPECTED_FILE_COUNT)
+        vendor_files = sum(tree['files'] for tree in delta.get('vendor_tree', {}).values())
+        self.assertEqual(len(delta['changed']) + len(delta['new']) + vendor_files, launcher.EXPECTED_FILE_COUNT)
         self.assertEqual((delta['release'], launcher.EXPECTED_RELEASE), (release.RELEASE, release.RELEASE))
+        self.assertEqual(set(delta.get('vendor_tree', {})), set(delta.get('vendor_new', [])))
+        release.check_plan(delta)
+
+    def test_release_identity_agrees_with_the_launcher(self):
+        self.assertEqual(release.MODULE_VERSIONS, launcher.EXPECTED_MODULE_VERSIONS)
+        self.assertEqual((release.RELEASE_DIR, release.PARENT_IMAGE), (launcher.RELEASE_DIR, launcher.EXPECTED_PARENT_IMAGE))
+        self.assertLessEqual(set(release.NEW_MODULES), launcher.REQUIRED_MODULES)
+        self.assertNotEqual(release.LIVE_APP, release.NEW_APP)
+        self.assertEqual(release.RELEASE, 'jakh-' + release.RELEASE_FOLDER)
+
+    def test_launcher_requires_exactly_its_parent_chain_after_older_history(self):
+        chain = [{'release': name, 'manifest_sha256': digest} for name, _, digest in launcher.PARENTS]
+        self.assertTrue(launcher.parent_chain([{'release': 'older'}] + chain))
+        for bad in (chain[1:], chain[::-1], chain[:-1] + [{**chain[-1], 'manifest_sha256': '0' * 64}], {'a': 1}):
+            with self.subTest(bad=bad):
+                self.assertFalse(launcher.parent_chain(bad))
+
+    def test_launcher_required_modules_can_include_jakh_resources(self):
+        spec = importlib.util.spec_from_file_location('jakh_release_launcher_facts', ROOT / 'tests/test_release_launcher.py')
+        reviewed = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(reviewed)
+        facts = {**json.loads(json.dumps(reviewed.FACTS)),
+                 'required_modules': reviewed.FACTS['required_modules'] + ['jakh_resources']}
+        with self.assertRaises(launcher.Hold):
+            launcher.validate_facts(facts)
+        with mock.patch.object(launcher, 'REQUIRED_MODULES', launcher.REQUIRED_MODULES | {'jakh_resources'}):
+            self.assertEqual(launcher.validate_facts(facts)['required_modules'][-1], 'jakh_resources')
+
+    def test_new_modules_are_installed_with_i_in_the_same_run_as_the_upgrade(self):
+        self.assertEqual(release.module_args(), ['-u', ','.join(release.MODULES)])
+        with mock.patch.multiple(release, NEW_MODULES=('hr', 'jakh_resources'), MODULES=('jakh_core', 'jakh_branding')):
+            self.assertEqual(release.module_args(), ['-i', 'hr,jakh_resources', '--without-demo=True', '-u', 'jakh_core,jakh_branding'])
+            done = SimpleNamespace(returncode=0, stdout=b'INFO loaded', stderr=b'')
+            with mock.patch.object(release, 'run', return_value=done) as run:
+                release.upgrade('sha256:' + 'b' * 64, 'net', 'volume', Path(self.temporary.name) / 'upgrade.log', '10.65.0.66')
+            command = list(run.call_args.args)
+            self.assertEqual(command[command.index('-i'):command.index('--stop-after-init')],
+                             ['-i', 'hr,jakh_resources', '--without-demo=True', '-u', 'jakh_core,jakh_branding'])
+
+    def test_checks_confirm_the_new_modules_are_installed(self):
+        with mock.patch.object(release, 'psql', return_value='hr|installed\njakh_resources|to install') as psql:
+            self.assertEqual(release.module_states('db', 'jakh_prod', ('hr', 'jakh_resources')),
+                             {'hr': 'installed', 'jakh_resources': 'to install'})
+        self.assertIn("in ('hr', 'jakh_resources')", psql.call_args.args[2])
+        with self.assertRaises(release.Stop):
+            release.module_states('db', 'jakh_prod', ("hr'; drop table x; --",))
+        for states, expected in (({'hr': 'installed', 'jakh_resources': 'installed'}, True),
+                                 ({'hr': 'installed', 'jakh_resources': 'to install'}, False), ({'hr': 'installed'}, False)):
+            with self.subTest(states=states), mock.patch.multiple(
+                    release, NEW_MODULES=('hr', 'jakh_resources'), http_status=mock.Mock(return_value=(200, '')),
+                    psql=mock.Mock(return_value=''), module_versions=mock.Mock(return_value={}),
+                    table_counts=mock.Mock(return_value={}), module_states=mock.Mock(return_value=states)):
+                results, _ = release.checks(8069, 'db', 'user', {})
+                self.assertIs(results['new_modules_installed'], expected)
+        with mock.patch.multiple(release, http_status=mock.Mock(return_value=(200, '')), psql=mock.Mock(return_value=''),
+                                 module_versions=mock.Mock(return_value={}), table_counts=mock.Mock(return_value={})):
+            self.assertNotIn('new_modules_installed', release.checks(8069, 'db', 'user', {})[0])
+
+    def test_plan_requires_consistent_install_lists_and_guarded_versions(self):
+        delta = {'new': ['addons/jakh_resources/__manifest__.py', 'addons/jakh_resources/models/x.py'], 'vendor_new': ['hr', 'resource_x']}
+        versions = {**release.MODULE_VERSIONS, 'jakh_resources': '20.0.1.0.0'}
+        with mock.patch.multiple(release, NEW_MODULES=('hr', 'jakh_resources'), MODULE_VERSIONS=versions):
+            release.check_plan(delta)
+            self.assertEqual(release.module_paths(delta), ['/opt/jakh-runtime/addons/jakh_branding',
+                                                           '/opt/jakh-runtime/vendor/jakh_erp/addons/hr',
+                                                           '/opt/jakh-runtime/addons/jakh_resources'])
+        for change, reason in (({'NEW_MODULES': ('hr',), 'MODULE_VERSIONS': versions}, 'must be installed'),
+                               ({'NEW_MODULES': ('hr', 'fleet', 'jakh_resources'), 'MODULE_VERSIONS': versions}, 'fleet'),
+                               ({'NEW_MODULES': ('hr', 'jakh_resources')}, 'MODULE_VERSIONS'),
+                               ({'NEW_MODULES': ('hr', 'jakh_resources', 'jakh_branding'), 'MODULE_VERSIONS': versions}, 'both')):
+            with self.subTest(change=change), mock.patch.multiple(release, **change), self.assertRaises(release.Stop) as stopped:
+                release.check_plan(delta)
+            self.assertIn(reason, str(stopped.exception))
+
+    def test_rehearsal_review_lets_only_install_created_tables_and_reviewed_ones_change(self):
+        results = {'login': True, 'business_counts_changed': {'hr_employee': [None, 1], 'resource_resource': [3, 4]}}
+        self.assertEqual(release.review_rehearsal(results)[1], results['business_counts_changed'])
+        with mock.patch.object(release, 'NEW_MODULES', ('hr',)):
+            self.assertEqual(release.review_rehearsal(results), ([], {'resource_resource': [3, 4]}))
+            with mock.patch.object(release, 'INSTALL_MAY_CHANGE', ('resource_resource',)):
+                self.assertEqual(release.review_rehearsal(results), ([], {}))
+            self.assertEqual(release.review_rehearsal({**results, 'new_modules_installed': False})[0], ['new_modules_installed'])
+
+    def test_vendor_new_needs_the_shipped_reviewed_upstream_tree(self):
+        base = Path(self.temporary.name)
+        source, upstream = base / 'source', base / 'upstream'
+        source.mkdir()
+        (source / 'vendor.lock.json').write_text(json.dumps({'odoo': {'archiveRoot': 'odoo-20', 'sha256': 'a' * 64}}))
+        tree = {'hr': {'files': 3, 'sha256': 'c' * 64}}
+        delta = {'vendor_new': ['hr'], 'vendor_tree': tree}
+        with mock.patch.multiple(release, SOURCE=source, UPSTREAM=upstream):
+            self.assertEqual(release.upstream_args({'vendor_new': []}), ([], []))
+            with self.assertRaises(release.Stop):
+                release.upstream_args(delta)
+            (upstream / 'odoo-20/odoo/addons').mkdir(parents=True)
+            for archive, shipped_tree in (('b' * 64, tree), ('a' * 64, {'hr': {'files': 3, 'sha256': 'd' * 64}})):
+                (upstream / 'upstream-receipt.json').write_text(json.dumps({'archive': {'sha256': archive}, 'vendor_tree': shipped_tree}))
+                with self.subTest(archive=archive[0]), self.assertRaises(release.Stop):
+                    release.upstream_args(delta)
+            (upstream / 'upstream-receipt.json').write_text(json.dumps({'archive': {'sha256': 'a' * 64}, 'vendor_tree': tree}))
+            self.assertEqual(release.upstream_args(delta),
+                             (['-v', '%s:/upstream:ro' % upstream], ['--upstream', '/upstream/odoo-20']))
+
+    def test_demo_script_imports_a_read_only_copy_of_the_scripts_and_prints_one_result(self):
+        sources = {'fake_seed.py': "import os\n"
+                                   "def run(env, commit):\n"
+                                   "    if env == 'broken':\n"
+                                   "        raise ValueError('no l10n_ae')\n"
+                                   "    return {'commit': commit, 'writable': os.access(__file__, os.W_OK),\n"
+                                   "            'folder': os.path.dirname(__file__)}\n"}
+        self.addCleanup(sys.modules.pop, 'fake_seed', None)
+        for env, commit in (('demo', True), ('broken', False)):
+            sys.modules.pop('fake_seed', None)
+            stream = io.StringIO()
+            rolled_back = mock.Mock()
+            names = {'env': env if env == 'demo' else SimpleNamespace(cr=SimpleNamespace(rollback=rolled_back))}
+            if env == 'broken':
+                sources['fake_seed.py'] = sources['fake_seed.py'].replace("env == 'broken'", "not isinstance(env, str)")
+            with redirect_stdout(stream):
+                exec(release.DEMO_SCRIPT % (sources, 'fake_seed', commit, release.DEMO_MARKER), names)
+            lines = stream.getvalue().splitlines()
+            self.assertEqual(len(lines), 1)
+            self.assertTrue(lines[0].startswith(release.DEMO_MARKER))
+            result = json.loads(lines[0][len(release.DEMO_MARKER):])
+            if env == 'demo':
+                self.assertEqual((result['commit'], result['writable']), (True, os.geteuid() == 0))
+                self.assertFalse(os.path.exists(result['folder']))
+            else:
+                self.assertEqual(result, {'error': 'ValueError: no l10n_ae'})
+                rolled_back.assert_called_once()
+
+    def test_demo_stage_backs_up_first_and_prints_only_the_seed_result(self):
+        source = Path(self.temporary.name) / 'source'
+        (source / 'scripts').mkdir(parents=True)
+        (source / 'scripts/fake_seed.py').write_text('def run(env, commit):\n    return {}\n')
+        with mock.patch.object(release, 'SOURCE', source), self.assertRaises(release.Stop):
+            release.stage_demo(None)  # no cut-over yet
+        release.receipt('cutover', {'results': {}})
+        steps = mock.Mock()
+        steps.out.side_effect = ['', 'abc123']
+        steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'counts': {'account_move': 30}}
+        steps.seed_demo.return_value = {'scenario': 'jakh-sales-demo-v3', 'company': 'JAKH Demo Contracting LLC'}
+        patches = dict(SOURCE=source, running=mock.Mock(return_value=True), gateway_port=mock.Mock(return_value=8080),
+                       out=steps.out, stop_app=steps.stop_app, backup_into=steps.backup_into,
+                       start_and_check=steps.start_and_check, seed_demo=steps.seed_demo)
+        with mock.patch.multiple(release, **patches), self.assertRaises(release.Stop) as stopped:
+            release.stage_demo(None)
+        self.assertIn('DEMO_SEED', str(stopped.exception))
+        steps.stop_app.assert_not_called()
+        stream = io.StringIO()
+        with mock.patch.multiple(release, DEMO_SEED='fake_seed', **patches), redirect_stdout(stream):
+            release.stage_demo(None)
+        self.assertEqual(json.loads(stream.getvalue()), steps.seed_demo.return_value)
+        self.assertEqual([call[0] for call in steps.mock_calls if call[0] != 'out'],
+                         ['stop_app', 'backup_into', 'start_and_check', 'seed_demo'])
+        self.assertIs(steps.seed_demo.call_args.kwargs['commit'], True)
+        done = release.read_receipt('demo')
+        self.assertEqual((done['source_head'], set(done['scripts_sha256'])), ('abc123', {'fake_seed.py'}))
+        with mock.patch.multiple(release, DEMO_SEED='fake_seed', **patches), self.assertRaises(release.Stop):
+            release.stage_demo(None)  # once only
 
     def test_receipts_are_private_and_record_the_release(self):
         data = release.receipt('facts-check', {'value': 1})

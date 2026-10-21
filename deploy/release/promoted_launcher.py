@@ -10,7 +10,8 @@ the compact enquiry screen) binds the access-presets, login and r1 maintenance
 receipts as unchanged parents, then requires exactly one new reviewed source
 overlay and the installed module versions. Candidate
 image, overlay and runtime hashes come from the facts file, which the container
-command pins by SHA-256.
+command pins by SHA-256. The reviewed release identity is one block below
+(checklist for the next releases: deploy/release/README-r4.md).
 """
 import argparse
 import configparser
@@ -31,19 +32,24 @@ KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha
  'currency','addons_paths','launcher_sha256','required_modules',
  'source_manifest_sha256','runtime_manifest_sha256','module_versions'}
 SHA=re.compile(r'[0-9a-f]{64}')
+# ---- reviewed release identity (the only block that changes per release; keep in step with release.py)
 EXPECTED_RELEASE='jakh-maintenance-20261021-r2'
 RELEASE_DIR='/opt/jakh-maintenance-r2-release'
+# Payload files of this release's source overlay, upstream vendor_new files included.
 EXPECTED_FILE_COUNT=9
-EXPECTED_R1_RELEASE='jakh-maintenance-20261021-r1'
-R1_DIR='/opt/jakh-maintenance-release'
-EXPECTED_R1_MANIFEST='a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'
-EXPECTED_ACCESS_MANIFEST='8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'
-EXPECTED_LOGIN_RELEASE='jakh-login-option1-20261020-r4'
-EXPECTED_LOGIN_MANIFEST='5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'
 EXPECTED_PARENT_IMAGE='sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d'
 EXPECTED_PARENT_RUNTIME='14d8fa6426ee14cb02a480fa5a37ca90e3caea50e7c88b49a00aebe9e2c6797d'
+# Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
+PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'),
+ ('jakh-login-option1-20261020-r4','/opt/jakh-login-release','5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'),
+ ('jakh-maintenance-20261021-r1','/opt/jakh-maintenance-release','a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'))
 EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
  'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'}
+# Modules later releases installed (release.NEW_MODULES, cumulative), e.g. jakh_resources from r4.
+ADDED_REQUIRED_MODULES=()
+# ---- end of release identity
+REQUIRED_MODULES=frozenset({'jakh_core','jakh_estimate','jakh_operations','jakh_assurance','jakh_migration',
+ 'jakh_workflow','jakh_branding','jakh_designer',*ADDED_REQUIRED_MODULES})
 IDENT=re.compile(r'[a-z][a-z0-9_]{0,62}')
 
 
@@ -87,7 +93,7 @@ def validate_facts(facts):
             or any(not isinstance(pair,list) or len(pair)!=2 or pair[0]==pair[1]
               or any(not isinstance(name,str) or not re.fullmatch(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*',name) for name in pair) for pair in aliases)):
         raise Hold('Canonical same-object compatibility contract missing')
-    if set(facts['required_modules'])!={'jakh_core','jakh_estimate','jakh_operations','jakh_assurance','jakh_migration','jakh_workflow','jakh_branding','jakh_designer'}:
+    if set(facts['required_modules'])!=REQUIRED_MODULES:
         raise Hold('Complete expected connected/Designer module set required')
     if (facts['release']!=EXPECTED_RELEASE or facts['candidate_image_id']==EXPECTED_PARENT_IMAGE
             or facts['module_versions']!=EXPECTED_MODULE_VERSIONS):
@@ -132,9 +138,15 @@ def identity_query(cr,facts):
     cr.execute('SELECT name FROM ir_module_module WHERE name=ANY(%s) AND state=%s',(facts['required_modules'],'installed'))
     if {v[0] for v in cr.fetchall()}!=set(facts['required_modules']):raise Hold('Expected installed modules differ')
     cr.execute("SELECT name,latest_version FROM ir_module_module WHERE name=ANY(%s) AND state='installed'", (list(facts['module_versions']),))
-    if dict(cr.fetchall())!=facts['module_versions']:raise Hold('All six upgraded addon versions must be installed together')
+    if dict(cr.fetchall())!=facts['module_versions']:raise Hold('All reviewed addon versions must be installed together')
     cr.execute("SELECT count(*) FROM res_users WHERE login LIKE 'jakh.private.http.%%' OR login LIKE 'control.http.%%' OR login LIKE 'access.http.%%'")
     if cr.fetchone()!=(0,):raise Hold('An HTTP-only probe user is present in promotion data')
+
+
+def parent_chain(overlays):
+    """The parent runtime's newest source overlays are exactly PARENTS, in order."""
+    return (isinstance(overlays,list) and len(overlays)>=len(PARENTS)
+      and [(o.get('release'),o.get('manifest_sha256')) for o in overlays[-len(PARENTS):]]==[(r,m) for r,_,m in PARENTS])
 
 
 def guard(facts,config_path):
@@ -151,12 +163,8 @@ def guard(facts,config_path):
     if digest(overlay)!=facts['overlay_sha256']:raise Hold('Candidate overlay provenance differs')
     receipt=json.loads(overlay)
     if receipt['base_receipt_sha256']!=facts['base_receipt_sha256']:raise Hold('Candidate base receipt differs')
-    access_source=plain('/opt/jakh-access-release/source-review-manifest.json')
-    if digest(access_source)!=EXPECTED_ACCESS_MANIFEST:raise Hold('Inherited access source receipt differs')
-    login_source=plain('/opt/jakh-login-release/source-review-manifest.json')
-    if digest(login_source)!=EXPECTED_LOGIN_MANIFEST:raise Hold('Inherited login source receipt differs')
-    r1_source=plain(R1_DIR+'/source-review-manifest.json')
-    if digest(r1_source)!=EXPECTED_R1_MANIFEST:raise Hold('Inherited r1 maintenance source receipt differs')
+    for release,directory,manifest in PARENTS:
+        if digest(plain(directory+'/source-review-manifest.json'))!=manifest:raise Hold('Inherited %s source receipt differs'%release)
     source=plain(RELEASE_DIR+'/source-review-manifest.json')
     if digest(source)!=facts['source_manifest_sha256']:raise Hold('Maintenance source receipt differs')
     plan=json.loads(source)
@@ -165,16 +173,9 @@ def guard(facts,config_path):
             or not isinstance(plan.get('files'),dict) or len(plan['files'])!=EXPECTED_FILE_COUNT):
         raise Hold('Reviewed maintenance parent/source plan differs')
     parent_runtime=plain(RELEASE_DIR+'/parent-runtime-manifest.json',maximum=16*1024*1024)
-    if digest(parent_runtime)!=EXPECTED_PARENT_RUNTIME:raise Hold('Inherited r1 runtime manifest differs')
+    if digest(parent_runtime)!=EXPECTED_PARENT_RUNTIME:raise Hold('Inherited parent runtime manifest differs')
     parent_overlays=json.loads(parent_runtime).get('sourceOverlays',[])
-    if (not isinstance(parent_overlays,list) or len(parent_overlays)<3
-            or parent_overlays[-3].get('release')!='jakh-access-presets-20261019-r1'
-            or parent_overlays[-3].get('manifest_sha256')!=EXPECTED_ACCESS_MANIFEST
-            or parent_overlays[-2].get('release')!=EXPECTED_LOGIN_RELEASE
-            or parent_overlays[-2].get('manifest_sha256')!=EXPECTED_LOGIN_MANIFEST
-            or parent_overlays[-1].get('release')!=EXPECTED_R1_RELEASE
-            or parent_overlays[-1].get('manifest_sha256')!=EXPECTED_R1_MANIFEST):
-        raise Hold('Inherited access, login and r1 source provenance is missing')
+    if not parent_chain(parent_overlays):raise Hold('Inherited source provenance of every parent release is missing')
     runtime=plain(Path(facts['runtime_root'])/'runtime-manifest.json',maximum=16*1024*1024)
     if digest(runtime)!=facts['runtime_manifest_sha256']:raise Hold('Verified maintenance runtime manifest differs')
     expected_overlay={'release':facts['release'],'manifest_sha256':facts['source_manifest_sha256'],

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Staged, receipt-keeping controller for the jakh-maintenance-20261021-r2 release
 (Brevo mail delivery and the compact enquiry screen; parent: the live r1 ERP).
+The release identity is one block below; deploy/release/README-r4.md lists what
+changes for the next releases (new upstream apps, new modules, demo seed).
 
 Run on the VM as root from the reviewed checkout:
     sudo python3 deploy/release/release.py <stage>
@@ -8,17 +10,21 @@ Run on the VM as root from the reviewed checkout:
 Stages (each refuses to run unless its preconditions hold, and stops at the
 first problem without guessing or retrying):
   facts     read-only: live identities, run configuration and space
-  build     no downtime: verified overlay image, launcher facts, website image,
-            nginx -t of the new gateway configuration
+  build     no downtime: verified overlay image (with any reviewed upstream
+            addons shipped beside the checkout), launcher facts, website image
   backup    short ERP stop: matched database dump + filestore archive, ERP
             restarted unchanged
-  rehearse  copies only: restore the backup into a disposable stack, upgrade
-            the modules with the new image, start it through the new guard and
-            check login/Arabic/enquiries/PDF/record counts
-  cutover   short ERP stop: fresh final backup, upgrade the live database, start
-            the new ERP through the guard; the old container is kept stopped
+  rehearse  copies only: restore the backup into a disposable stack, install
+            NEW_MODULES (-i) and upgrade MODULES (-u) with the new image, start
+            it through the new guard and check login/Arabic/enquiries/PDF/
+            installed modules/record counts (and a rolled-back demo seed)
+  cutover   short ERP stop: fresh final backup, install/upgrade on the live
+            database, start the new ERP through the guard; the old container
+            is kept stopped
   rollback  only if cut-over fails before new live writes: restore the final
             backup and start the old ERP again
+  demo      optional, after cut-over: fresh backup, then the reviewed demo seed
+            inside the new ERP; prints only its JSON result
   mail      after cut-over: asks for the Brevo API key (hidden input), sets the
             ERP's Brevo mail server and jakh.net sender, sends one test email
             to the owner, and starts the website with the key from a copied
@@ -41,29 +47,47 @@ import sys
 import time
 import urllib.request
 
+# ---------------------------------------------------------------- release identity
+# The only block that changes per release (checklist: deploy/release/README-r4.md).
+# Keep it in step with promoted_launcher.py's identity block; the tests compare them.
 RELEASE = 'jakh-maintenance-20261021-r2'
+RELEASE_FOLDER = 'maintenance-20261021-r2'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r2-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d'
+PARENT_TAG = 'jakh-erp:live-parent-r1'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261021-r1'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r1-live'
+NEW_APP = 'jakh-maintenance-r2-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261021-r2'
+REHEARSAL = 'jakh-maint-r2-rehearsal'
+MODULES = ('jakh_branding',)   # upgraded with -u
+NEW_MODULES = ()               # installed with -i in the same run (upstream apps, new JAKH addons)
+# Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
+MODULE_VERSIONS = {'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
+                   'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'}
+# Existing business tables a reviewed install may add rows to (from the first rehearsal report).
+INSTALL_MAY_CHANGE = ()
+WEBSITE_FILES = ('server/enquiries.mjs',)   # website files rebuilt into its image; () = website unchanged
+WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
+DEMO_SEED = None   # scripts/<module> whose run(env, commit) the demo stage calls, e.g. 'seed_sales_demo'
+# ---------------------------------------------------------------- end of release identity
+
 # Release folders live in the operator's home (the account that runs sudo).
 RELEASES = Path(os.path.expanduser('~' + os.environ.get('SUDO_USER', ''))) / '.jakh-releases'
-RELEASE_ROOT = RELEASES / 'maintenance-20261021-r2'
+RELEASE_ROOT = RELEASES / RELEASE_FOLDER
 SOURCE = RELEASE_ROOT / 'source'
-PARENT_IMAGE = 'sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d'
-LIVE_APP = 'jakh-maintenance-r1-live'
+# Reviewed upstream addons (vendor_new), shipped beside the checkout by fetch_upstream.py.
+UPSTREAM = RELEASE_ROOT / 'upstream'
 LIVE_DB = 'jakh-access-presets-r1-a4-working-db'
 DB_NET = 'jakh-access-presets-r1-a4-working-net'
 PRIVATE_NET = 'deploy_private'
 DATA_VOLUME = 'jakh-access-presets-r1-a4-working-data'
 OLD_RUNTIME = RELEASES / 'login-option1-20261020-r4-final-runtime'
-# r1's facts are the base; only the reviewed release values change.
-PARENT_FACTS = RELEASES / 'maintenance-20261021-r1/launcher-facts.private.json'
-RELEASE_DIR = '/opt/jakh-maintenance-r2-release'
+# The parent's facts are the base; only the reviewed release values change.
+PARENT_FACTS = RELEASES / PARENT_FOLDER / 'launcher-facts.private.json'
 DATABASE = 'jakh_prod'
-MODULES = 'jakh_branding'
-NEW_APP = 'jakh-maintenance-r2-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261021-r2'
 WEBSITE = 'jakh-public-website-1'
 GATEWAY = 'jakh-public-gateway-1'
-WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
-REHEARSAL = 'jakh-maint-r2-rehearsal'
 REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
 # Docker's automatic address pools are exhausted on this host; use fixed ranges.
 REHEARSAL_PORT_SUBNET = '10.66.0.0/24'
@@ -206,6 +230,59 @@ def module_versions(container, database, user=None):
     return {name: (version, state) for name, version, state in (line.split('|') for line in rows.splitlines())}
 
 
+MODULE_NAME = re.compile(r'[a-z][a-z0-9_]*')
+
+
+def module_states(container, database, names, user=None):
+    require(names and all(MODULE_NAME.fullmatch(name) for name in names), 'Unexpected module names')
+    rows = psql(container, database, "select name, state from ir_module_module where name in (%s) order by 1"
+                % ', '.join("'%s'" % name for name in names), user)
+    return dict(line.split('|') for line in rows.splitlines())
+
+
+def module_args():
+    """One native run: -i for the modules this release adds (no upstream demo
+    records), -u for the upgraded ones."""
+    args = ['-i', ','.join(NEW_MODULES), '--without-demo=True'] if NEW_MODULES else []
+    return args + (['-u', ','.join(MODULES)] if MODULES else [])
+
+
+def check_plan(expected):
+    """The reviewed delta, the -i/-u lists and the guarded versions agree."""
+    vendor = set(expected.get('vendor_new', []))
+    jakh_new = {name.split('/')[1] for name in expected['new'] if name.count('/') == 2 and name.endswith('/__manifest__.py')}
+    names = set(MODULES) | set(NEW_MODULES)
+    require(all(MODULE_NAME.fullmatch(name) for name in names), 'Unexpected module names')
+    require(not set(MODULES) & set(NEW_MODULES), 'A module cannot be both installed and upgraded')
+    require(set(NEW_MODULES) <= vendor | jakh_new,
+            'NEW_MODULES must come with this release (vendor_new or a new JAKH addon): %s'
+            % ', '.join(sorted(set(NEW_MODULES) - vendor - jakh_new)))
+    require(jakh_new <= set(NEW_MODULES), 'New JAKH addons must be installed: %s' % ', '.join(sorted(jakh_new - set(NEW_MODULES))))
+    require({name for name in names if name.startswith('jakh_')} <= set(MODULE_VERSIONS),
+            'Every installed or upgraded JAKH addon needs its guarded version in MODULE_VERSIONS')
+
+
+def module_paths(expected):
+    """Runtime folders of the installed/upgraded modules, for the compile check."""
+    vendor = set(expected.get('vendor_new', []))
+    return ['/opt/jakh-runtime/' + ('vendor/jakh_erp/addons/' if name in vendor else 'addons/') + name
+            for name in (*MODULES, *NEW_MODULES)]
+
+
+def upstream_args(expected):
+    """Docker mount and builder argument for the shipped upstream addons (vendor_new only)."""
+    if not expected.get('vendor_new'):
+        return [], []
+    lock = json.loads((SOURCE / 'vendor.lock.json').read_text())['odoo']
+    shipped = UPSTREAM / 'upstream-receipt.json'
+    require(shipped.is_file() and (UPSTREAM / lock['archiveRoot'] / 'odoo/addons').is_dir(),
+            'Upstream addons missing at %s; ship them with deploy/release/fetch_upstream.py' % UPSTREAM)
+    receipt = json.loads(shipped.read_text())
+    require(receipt.get('archive', {}).get('sha256') == lock['sha256'] and receipt.get('vendor_tree') == expected.get('vendor_tree'),
+            'Shipped upstream addons are not the reviewed ones (archive or vendor_tree differs)')
+    return ['-v', '%s:/upstream:ro' % UPSTREAM], ['--upstream', '/upstream/' + lock['archiveRoot']]
+
+
 # ---------------------------------------------------------------- stages
 
 def stage_facts(_args):
@@ -285,15 +362,17 @@ def stage_build(_args):
             'Checkout does not contain the reviewed source commit')
     require(not out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'diff', '--name-only', expected['source_commit'], head, '--', 'addons'),
             'Addons changed after the reviewed source commit')
+    check_plan(expected)
+    upstream_mount, upstream_arg = upstream_args(expected)
     build = RELEASE_ROOT / 'build'
     if build.exists() and not (RELEASE_ROOT / 'build.receipt.json').exists():
         shutil.rmtree(build)  # an earlier attempt of this stage that did not finish
     require(not build.exists(), 'Build output already exists; inspect it rather than rebuilding over it')
     build.mkdir(mode=0o700, parents=True)
-    result = run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '-v', '%s:/out' % build,
+    result = run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '-v', '%s:/out' % build, *upstream_mount,
                  '--entrypoint', '/usr/local/bin/python', PARENT_IMAGE, '-B', '/repo/deploy/release/build_overlay.py', '--repo', '/repo',
                  '--expected', '/repo/deploy/release/expected-delta.json', '--output', '/out/erp',
-                 '--release', RELEASE, '--parent-image', PARENT_IMAGE, check=False)
+                 '--release', RELEASE, '--parent-image', PARENT_IMAGE, *upstream_arg, check=False)
     text = (result.stdout or b'').decode(errors='replace').strip()
     if result.returncode != 0:
         (RELEASE_ROOT / 'build-delta-report.json').write_text(text + '\n')
@@ -308,7 +387,7 @@ def stage_build(_args):
     (build / 'erp/Dockerfile').write_text(
         'FROM %s\nCOPY --chown=101:101 overlay/ /opt/jakh-runtime/\n'
         'COPY source-review-manifest.json parent-runtime-manifest.json %s/\n'
-        % (local_base(PARENT_IMAGE, 'jakh-erp:live-parent-r1'), RELEASE_DIR))
+        % (local_base(PARENT_IMAGE, PARENT_TAG), RELEASE_DIR))
     run('docker', 'build', '--network', 'none', '--iidfile', build / 'candidate-image.id', '-t', CANDIDATE_TAG, build / 'erp')
     image = (build / 'candidate-image.id').read_text().strip()
     verified = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
@@ -316,26 +395,32 @@ def stage_build(_args):
                    "from pathlib import Path;d,raw=f.verify_runtime(Path('/opt/jakh-runtime'));print(hashlib.sha256(raw).hexdigest())")
     require(verified.splitlines()[-1] == overlay['runtime_manifest_sha256'], 'New runtime manifest does not verify')
     run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', '/usr/local/bin/python', image, '-m', 'compileall', '-q',
-        *['/opt/jakh-runtime/addons/' + name for name in MODULES.split(',')])
-    # Launcher and facts: the old facts with only the reviewed release values changed.
+        *module_paths(expected))
+    # Launcher and facts: the old facts with only the reviewed release values
+    # changed. Every installed module becomes one the guard requires.
     launcher = RELEASE_ROOT / 'promoted_launcher.py'
     shutil.copyfile(SOURCE / 'deploy/release/promoted_launcher.py', launcher)
     os.chmod(launcher, 0o444)
     facts = json.loads(PARENT_FACTS.read_text())
     facts.update(release=RELEASE, candidate_image_id=image, source_manifest_sha256=overlay['manifest_sha256'],
                  runtime_manifest_sha256=overlay['runtime_manifest_sha256'], launcher_sha256=file_sha(launcher),
-                 module_versions={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
-                                  'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'})
+                 module_versions=dict(MODULE_VERSIONS), required_modules=sorted(set(facts['required_modules']) | set(NEW_MODULES)))
     write_private_facts(RELEASE_ROOT / 'launcher-facts.private.json', facts)
-    # Website: the running image plus the one changed server file.
-    website_dir = build / 'website'
-    (website_dir / 'server').mkdir(parents=True)
-    shutil.copyfile(SOURCE / 'website/server/enquiries.mjs', website_dir / 'server/enquiries.mjs')
-    (website_dir / 'Dockerfile').write_text('FROM %s\nCOPY --chown=node:node server/enquiries.mjs /app/server/\n'
-                                            % local_base(inspect(WEBSITE)['Image'], 'jakh-website:live-parent'))
-    run('docker', 'build', '--network', 'none', '--iidfile', build / 'website-image.id', '-t', WEBSITE_TAG, website_dir)
-    website_image = (build / 'website-image.id').read_text().strip()
-    run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', website_image, '--check', '/app/server/enquiries.mjs')
+    # Website: the running image plus the changed server files, if any.
+    website_image = None
+    if WEBSITE_FILES:
+        website_dir = build / 'website'
+        lines = ['FROM %s' % local_base(inspect(WEBSITE)['Image'], 'jakh-website:live-parent')]
+        for name in WEBSITE_FILES:
+            (website_dir / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(SOURCE / 'website' / name, website_dir / name)
+            lines.append('COPY --chown=node:node %s /app/%s' % (name, name))
+        (website_dir / 'Dockerfile').write_text('\n'.join(lines) + '\n')
+        run('docker', 'build', '--network', 'none', '--iidfile', build / 'website-image.id', '-t', WEBSITE_TAG, website_dir)
+        website_image = (build / 'website-image.id').read_text().strip()
+        for name in WEBSITE_FILES:
+            if name.endswith(('.js', '.mjs')):
+                run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', website_image, '--check', '/app/' + name)
     report(receipt('build', {'source_head': head, 'candidate_image_id': image, 'overlay': overlay,
                              'facts_sha256': file_sha(RELEASE_ROOT / 'launcher-facts.private.json'),
                              'launcher_sha256': file_sha(launcher), 'website_image_id': website_image}))
@@ -461,8 +546,8 @@ def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
 def upgrade(image, network, data_volume, log_path, db_ip):
     result = run('docker', 'run', '--rm', '--network', network, *APP_HARDENING, '--add-host', 'db:' + db_ip,
                  '-v', '%s:%s/clone.conf:ro' % (OLD_RUNTIME / 'serving.conf', CONTROL), '-v', '%s:/var/lib/jakh-odoo' % data_volume,
-                 '--entrypoint', '/usr/local/bin/python', image, '-B', '-m', 'jakh_erp', '-c', CONTROL + '/clone.conf', '-d', DATABASE, '-u', MODULES,
-                 '--stop-after-init', '--no-http', '--max-cron-threads', '0', check=False, timeout=3600)
+                 '--entrypoint', '/usr/local/bin/python', image, '-B', '-m', 'jakh_erp', '-c', CONTROL + '/clone.conf', '-d', DATABASE,
+                 *module_args(), '--stop-after-init', '--no-http', '--max-cron-threads', '0', check=False, timeout=3600)
     log = (result.stdout or b'') + (result.stderr or b'')
     log_path.write_bytes(log)
     os.chmod(log_path, 0o600)
@@ -498,7 +583,10 @@ def checks(port, db_name, user, base_counts):
     status, _ = http_status(port, '/jakh-intake/enquiry', method='POST', data=b'{}', headers={'Content-Type': 'application/json'})
     results['intake_rejects_without_key'] = status == 401
     versions = module_versions(db_name, DATABASE, user)
-    results['module_versions'] = all(versions.get(m, ('', ''))[1] == 'installed' for m in MODULES.split(','))
+    results['module_versions'] = all(versions.get(m, ('', ''))[1] == 'installed' for m in MODULES)
+    if NEW_MODULES:
+        states = module_states(db_name, DATABASE, NEW_MODULES, user)
+        results['new_modules_installed'] = all(states.get(m) == 'installed' for m in NEW_MODULES)
     results['signup_invitation_only'] = psql(db_name, DATABASE, "select coalesce((select value from ir_config_parameter where key='auth_signup.invitation_scope'),'b2b')", user) == 'b2b'
     results['enquiry_table'] = psql(db_name, DATABASE, "select to_regclass('public.jakh_website_enquiry') is not null", user) == 't'
     results['brevo_mail_option'] = psql(db_name, DATABASE, "select count(*) from ir_model_fields_selection s join ir_model_fields f on f.id = s.field_id "
@@ -559,15 +647,17 @@ def stage_rehearse(_args):
     require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
     results, versions = checks(28069, db_name, user, backup['counts'])
     results['pdf_under_odoo_memory_cap'] = pdf_check(app_name)
-    # Same reviewed criteria as accept-rehearsal: known limitations and
-    # framework bookkeeping tables do not block.
-    blocking = sorted(key for key, value in results.items()
-                      if key not in KNOWN_LIMITATIONS and key != 'business_counts_changed' and value is not True)
-    real_changes = {table: values for table, values in results['business_counts_changed'].items()
-                    if not table.startswith(BUSINESS_PREFIXES)}
+    demo = None
+    if DEMO_SEED:
+        # After the counts: the seed runs end to end on the copy and is rolled back.
+        demo = seed_demo(app_name, commit=False, log_path=RELEASE_ROOT / 'rehearsal-demo.log')
+        results['demo_seed_rehearsed'] = 'error' not in demo and demo.get('rolled_back') is True
+    # Same reviewed criteria as accept-rehearsal.
+    blocking, real_changes = review_rehearsal(results)
     passed = not blocking and not real_changes
     report(receipt('rehearse', {'passed': passed, 'results': results, 'versions': versions, 'blocking': blocking,
-                                'business_counts_changed_after_review': real_changes}))
+                                'business_counts_changed_after_review': real_changes,
+                                **({'demo_seed': demo} if demo is not None else {})}))
     require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
 
 
@@ -578,14 +668,26 @@ KNOWN_LIMITATIONS = {
 }
 
 
+def review_rehearsal(results):
+    """Blocking checks and business-table count changes that need review.
+
+    Known limitations and framework bookkeeping tables do not block. When this
+    release installs modules, the tables that install creates (absent before)
+    do not block either, nor existing tables in the reviewed INSTALL_MAY_CHANGE.
+    """
+    blocking = sorted(key for key, value in results.items()
+                      if key not in KNOWN_LIMITATIONS and key != 'business_counts_changed' and value is not True)
+    real_changes = {table: values for table, values in (results.get('business_counts_changed') or {}).items()
+                    if not table.startswith(BUSINESS_PREFIXES) and table not in INSTALL_MAY_CHANGE
+                    and not (NEW_MODULES and values[0] is None)}
+    return blocking, real_changes
+
+
 def stage_accept_rehearsal(_args):
     """Re-evaluate the recorded rehearsal with the reviewed criteria; no new measurements."""
     rehearsal = read_receipt('rehearse')
     results = rehearsal['results']
-    counts = results.get('business_counts_changed') or {}
-    real_changes = {table: values for table, values in counts.items() if not table.startswith(BUSINESS_PREFIXES)}
-    blocking = sorted(key for key, value in results.items()
-                      if key not in KNOWN_LIMITATIONS and key != 'business_counts_changed' and value is not True)
+    blocking, real_changes = review_rehearsal(results)
     passed = not blocking and not real_changes
     clean_rehearsal()
     report(receipt('rehearse', {**rehearsal, 'passed': passed, 'blocking': blocking,
@@ -681,6 +783,79 @@ def erp_shell(script, timeout=600):
                '-c', CONTROL + '/clone.conf', '-d', DATABASE, '--no-http', input=script.encode(), timeout=timeout)
 
 
+DEMO_MARKER = 'JAKH_DEMO_RESULT '
+# Runs inside the ERP shell. The reviewed checkout's scripts/ arrive with this
+# script on stdin, are written read-only to a private folder in the container's
+# /tmp for the import and removed afterwards. Only one marker line is printed.
+DEMO_SCRIPT = r'''
+import importlib, json, os, shutil, sys, tempfile
+sources = %r
+folder = tempfile.mkdtemp(prefix='jakh-demo-scripts-')
+try:
+    for name, text in sources.items():
+        path = os.path.join(folder, name)
+        with open(path, 'w', encoding='utf-8') as stream:
+            stream.write(text)
+        os.chmod(path, 0o444)
+    os.chmod(folder, 0o500)
+    sys.path.insert(0, folder)
+    try:
+        result = importlib.import_module(%r).run(env, commit=%r)
+    except Exception as error:
+        env.cr.rollback()
+        result = {'error': f'{type(error).__name__}: {str(error)[:300]}'}
+    print(%r + json.dumps(result, sort_keys=True, default=str), flush=True)
+finally:
+    if folder in sys.path:
+        sys.path.remove(folder)
+    os.chmod(folder, 0o700)
+    shutil.rmtree(folder, ignore_errors=True)
+'''
+
+
+def demo_sources():
+    require(DEMO_SEED and MODULE_NAME.fullmatch(DEMO_SEED) and (SOURCE / 'scripts' / (DEMO_SEED + '.py')).is_file(),
+            'This release has no reviewed demo seed (DEMO_SEED)')
+    return {path.name: path.read_text() for path in sorted((SOURCE / 'scripts').glob('*.py'))}
+
+
+def seed_demo(container, commit, log_path):
+    """The reviewed demo seed inside an ERP container: its JSON result, or {'error': ...}."""
+    script = DEMO_SCRIPT % (demo_sources(), DEMO_SEED, commit, DEMO_MARKER)
+    result = run('docker', 'exec', '-i', '--user', '101:101', container, 'python', '-B', '-m', 'jakh_erp', 'shell',
+                 '-c', CONTROL + '/clone.conf', '-d', DATABASE, '--no-http', input=script.encode(), check=False, timeout=3600)
+    log_path.write_bytes((result.stdout or b'') + (result.stderr or b''))
+    os.chmod(log_path, 0o600)
+    line = next((row for row in (result.stdout or b'').decode(errors='replace').splitlines() if row.startswith(DEMO_MARKER)), None)
+    if line is None:
+        return {'error': 'the seed reported no result (exit %s); see %s' % (result.returncode, log_path)}
+    return json.loads(line[len(DEMO_MARKER):])
+
+
+def stage_demo(_args):
+    """Optional, after cut-over: fresh matched backup, then the reviewed demo seed in the new ERP."""
+    read_receipt('cutover')
+    require(not (RELEASE_ROOT / 'demo.receipt.json').exists(), 'The demo stage already completed; see demo.receipt.json')
+    sources = demo_sources()
+    require(running(NEW_APP), 'The new ERP is not running')
+    require(not out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'status', '--porcelain'), 'Checkout has local changes')
+    head = out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'rev-parse', 'HEAD')
+    port = gateway_port()
+    target = RELEASE_ROOT / ('demo-backup-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    stop_app(NEW_APP)
+    stopped = time.time()
+    try:
+        details = backup_into(target)
+    finally:
+        start_and_check(NEW_APP, port)
+    receipt('demo-backup', {'directory': str(target), 'erp_paused_seconds': round(time.time() - stopped), **details})
+    result = seed_demo(NEW_APP, commit=True, log_path=RELEASE_ROOT / 'demo.log')
+    require('error' not in result, 'Demo seed did not complete (%s); the pre-seed backup is %s' % (result.get('error'), target))
+    receipt('demo', {'backup': str(target), 'source_head': head, 'seed': DEMO_SEED, 'result': result,
+                     'scripts_sha256': {name: sha(text.encode()) for name, text in sources.items()}})
+    print(json.dumps(result, indent=1, sort_keys=True))
+
+
 def stage_mail(_args):
     """After cut-over: Brevo key for the ERP and the website (gateway untouched)."""
     import getpass
@@ -761,7 +936,7 @@ def stage_rollback(_args):
 
 STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
           'cutover': stage_cutover, 'rollback': stage_rollback, 'accept-rehearsal': stage_accept_rehearsal,
-          'mail': stage_mail, 'mail-rollback': stage_mail_rollback}
+          'demo': stage_demo, 'mail': stage_mail, 'mail-rollback': stage_mail_rollback}
 
 
 def main():

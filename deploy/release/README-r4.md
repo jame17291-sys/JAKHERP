@@ -1,0 +1,125 @@
+# Release tooling for new upstream apps (r4) and the r3/r4 checklist
+
+Prepared 22 October 2026. Nothing here has run on production. r2 is still the
+live release and every value in `release.py` and `promoted_launcher.py` is
+still r2's. The tests compare the two identity blocks.
+
+## What the tooling can do now
+
+| Piece | New ability |
+|---|---|
+| `build_overlay.py` | `vendor_new` in `expected-delta.json` lists upstream addons the lean runtime left out. Each must be absent from `/opt/jakh-runtime/vendor/jakh_erp/addons/`. Its files come from the shipped upstream tree (`--upstream`). They are selected with the lean-runtime rules (no caches, Arabic/English catalogs only), must match the reviewed `vendor_tree` digest, get the same `transform_python` rewrite and are written under `overlay/vendor/jakh_erp/addons/<name>/`. The runtime manifest gets their entries. Every live vendor file must match the parent runtime manifest, otherwise the build stops with a `changed`/`missing`/`unlisted` report. It also stops on missing dependencies and on upstream `auto_install` glue that the new apps would trigger but that is not added. A new JAKH addon (e.g. `jakh_resources`) ships when the delta lists its files. Once live, it is always compared. |
+| `fetch_upstream.py` | `digests`: run locally to print the `vendor_tree` entries and the checks. `fetch`: run in Cloud Shell to download the pinned archive, verify its size and SHA-256 against `vendor.lock.json`, extract only the needed addon folders (plus every addon manifest, for the glue check), compare them with `vendor_tree`, pack them with the checkout and print the `gcloud compute ssh … < ship.tar.gz` command. |
+| `release.py` | One identity block. `NEW_MODULES` are installed with `-i` (and `--without-demo=True`) in the same run as `-u MODULES`, in both rehearsal and cut-over. The `new_modules_installed` check confirms they are installed. The installed modules become guard-required modules. When modules are installed, tables the install creates do not block the count review, and nor does an existing table listed in the reviewed `INSTALL_MAY_CHANGE`. The website step runs only when `WEBSITE_FILES` is non-empty. The optional `demo` stage is described below. |
+| `promoted_launcher.py` | One identity block. Parents are a `PARENTS` list (release, receipt folder, manifest SHA-256), checked in order. `ADDED_REQUIRED_MODULES` extends the required module set (e.g. `jakh_resources`). |
+
+### The `demo` stage (optional, after cut-over)
+
+Set `DEMO_SEED = 'seed_sales_demo'` to enable it. The rehearsal then also runs
+the seed on the restored copy with `commit=False`, so it is rolled back. The
+result is recorded as `demo_seed_rehearsed`, which blocks if it fails.
+`sudo python3 deploy/release/release.py demo` then does the following:
+
+1. Requires the cut-over receipt and a clean checkout.
+2. Stops the new ERP, takes a matched backup to `demo-backup-<UTC time>/` and
+   starts the ERP again.
+3. Runs `run(env, commit=True)` inside the new ERP (`jakh_erp shell`). The
+   checkout's `scripts/*.py` arrive on stdin and are written read-only to a
+   private folder in the container's `/tmp`, which is removed afterwards.
+4. Prints only the seed's JSON result. The shell log goes to `demo.log` (0600).
+   The receipt records the commit and a SHA-256 for each script.
+
+The stage runs once only. To undo the seed, restore that backup by hand as a
+reviewed procedure. The seed needs `l10n_ae` installed and `freezegun` present
+in the image; the rehearsal run shows whether both hold.
+
+## r4 step by step
+
+1. **Locally**, prepare `expected-delta.json` for r4. The module list is in
+   `deploy/r4-new-modules.json` (26 upstream addons plus `jakh_resources`).
+   ```bash
+   .venv/bin/python -B deploy/release/fetch_upstream.py digests --source work/upstream-source/odoo-20.0.post20261012
+   ```
+   Paste its `vendor_tree` into the delta. At the time of writing it reports
+   1347 files (10.8 MB). It also reports two country-only glue modules,
+   `l10n_fr_hr_holidays` and `l10n_in_hr_holidays`. They install only for
+   French or Indian companies, so list them in `vendor_auto_install_skipped`.
+   Its checks treat `deploy/runtime-modules.json` as the live runtime. The build
+   stage repeats them against the real runtime.
+   ```json
+   {"release": "jakh-maintenance-2026MMDD-r4", "source_commit": "<reviewed>", "basis": "Live r3 runtime …",
+    "changed": [], "new": ["addons/jakh_resources/__manifest__.py", "…"], "removed": [],
+    "vendor_new": ["account_fleet", "…"], "vendor_tree": {"account_fleet": {"files": 22, "sha256": "…"}},
+    "vendor_auto_install_skipped": ["l10n_fr_hr_holidays", "l10n_in_hr_holidays"]}
+   ```
+2. **Commit and push** the bumped identity blocks and the delta (see the
+   checklist), with the tests green.
+3. **In Cloud Shell**, clone the reviewed commit without credentials in the
+   remote URL, then run:
+   ```bash
+   python3 JAKHERP/deploy/release/fetch_upstream.py fetch --checkout JAKHERP --work ~/jakh-r4-upstream
+   ```
+   Then paste the `gcloud compute ssh …` line it prints. The owner enters the
+   SSH passphrase. That line creates a new `~/.jakh-releases/<RELEASE_FOLDER>/`
+   holding `source/` (the checkout with `.git`) and `upstream/` (the addons and
+   `upstream-receipt.json`). Re-observe the VM identities first.
+4. **On the VM**, run `sudo python3 ~/.jakh-releases/<folder>/source/deploy/release/release.py`
+   with each stage in turn: `facts`, `build`, `backup`, `rehearse`
+   (`accept-rehearsal` only for reviewed known limitations), `cutover`, then
+   optionally `demo`. `build` refuses unless `upstream-receipt.json` names the
+   pinned archive and the reviewed `vendor_tree`. Inside the build container,
+   the builder recomputes every digest.
+
+## Checklist: what changes per release
+
+**r3 (parent: live r2; dashboards, guarantees, site diary, demo seed; no new upstream apps)**
+
+- `release.py` identity block:
+  - `RELEASE`, `RELEASE_FOLDER` and `RELEASE_DIR` (e.g. `/opt/jakh-maintenance-r3-release`).
+  - `PARENT_IMAGE` becomes r2's `sha256:4d43d9ba…0154` and `PARENT_TAG` becomes `jakh-erp:live-parent-r2`.
+  - `PARENT_FOLDER` becomes `maintenance-20261021-r2` and `LIVE_APP` becomes `jakh-maintenance-r2-live`.
+  - Set new values for `NEW_APP`, `CANDIDATE_TAG` and `REHEARSAL`.
+  - `MODULES` lists the changed addons; `MODULE_VERSIONS` takes the new manifest versions.
+  - Set `WEBSITE_FILES = ()` unless website server files change.
+  - Set `DEMO_SEED = 'seed_sales_demo'` if r3 seeds.
+  - `NEW_MODULES` stays `()`. The seed refuses to run without `l10n_ae` installed, and the rehearsal's demo dry run shows whether it is.
+- `promoted_launcher.py` identity block:
+  - `EXPECTED_RELEASE`, `RELEASE_DIR` and `EXPECTED_FILE_COUNT` (= changed + new).
+  - `EXPECTED_PARENT_IMAGE` (r2 image) and `EXPECTED_PARENT_RUNTIME` (r2 runtime manifest `8a15d666…3ca0`).
+  - Append `('jakh-maintenance-20261021-r2', '/opt/jakh-maintenance-r2-release', 'c0df58ae…2eac')` to `PARENTS`.
+  - `EXPECTED_MODULE_VERSIONS` equal to `release.MODULE_VERSIONS`.
+- `expected-delta.json`: the r3 delta against the live r2 runtime.
+- Update `tests/test_release_launcher.py` FACTS (`release`) to the new release.
+- Take the r2 values from `deploy/CURRENT-RELEASE.md`. They are recorded, not
+  re-observed, so confirm them in the `facts` stage.
+
+**r4 (parent: live r3; new apps)**: everything listed for r3, with r3's values, plus:
+
+- `release.py`:
+  - `NEW_MODULES` = the requested apps (`hr`, `hr_holidays`, `hr_attendance`, `hr_timesheet`, `maintenance`, `fleet`, `purchase_requisition`) plus `jakh_resources`. Dependencies and glue come along through `-i`. Listing all of `vendor_new` also works, and makes the guard require each one.
+  - Add `jakh_resources` to `MODULE_VERSIONS`.
+  - After the first rehearsal, review its count report. Add only reviewed existing tables (e.g. `resource_resource` for the employee records the install creates) to `INSTALL_MAY_CHANGE`, then rerun.
+- `promoted_launcher.py`:
+  - `ADDED_REQUIRED_MODULES` = `release.NEW_MODULES`. It is cumulative, so later releases keep it.
+  - `EXPECTED_FILE_COUNT` = changed + new + the sum of the `vendor_tree` file counts.
+  - Append r3 to `PARENTS`.
+- `expected-delta.json`: `vendor_new`, `vendor_tree` and `vendor_auto_install_skipped` as above.
+
+## Points to know
+
+- The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every
+  omitted upstream addon. They are used only for fresh-database init, never for
+  serving or `-i`/`-u`, and the overlay leaves them unchanged.
+- The runtime manifest's `includedModules`/`omittedModules` inventory is not
+  rewritten either. The new addons are recorded in the overlay's file list and
+  in `vendor_new`/`upstream` in `source-review-manifest.json`.
+- Installing into an existing database loads no upstream demo records: Odoo
+  20's default, and `--without-demo=True` says so explicitly. Demo data comes
+  only from the reviewed seed.
+- The guard reads `source-review-manifest.json` with a 1 MiB limit. With the r4
+  list it is about 190 KB.
+- Rollback after an r4 cut-over: the existing `rollback` stage restores the
+  pre-cut-over backup and starts the r3 ERP. The r3 image has no new addons, and
+  the restored database never had them installed, so the two match. New live
+  writes need reconciling.
+- `mail` and `mail-rollback` are r2's Brevo stages. Do not rerun them.
