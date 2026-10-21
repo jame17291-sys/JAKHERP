@@ -272,10 +272,12 @@ def stage_build(_args):
     require(not out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'diff', '--name-only', expected['source_commit'], head, '--', 'addons'),
             'Addons changed after the reviewed source commit')
     build = RELEASE_ROOT / 'build'
+    if build.exists() and not (RELEASE_ROOT / 'build.receipt.json').exists():
+        shutil.rmtree(build)  # an earlier attempt of this stage that did not finish
     require(not build.exists(), 'Build output already exists; inspect it rather than rebuilding over it')
     build.mkdir(mode=0o700, parents=True)
     result = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '-v', '%s:/out' % build,
-                 PARENT_IMAGE, 'python', '-B', '/repo/deploy/release/build_overlay.py', '--repo', '/repo',
+                 '--entrypoint', '/usr/local/bin/python', PARENT_IMAGE, '-B', '/repo/deploy/release/build_overlay.py', '--repo', '/repo',
                  '--expected', '/repo/deploy/release/expected-delta.json', '--output', '/out/erp',
                  '--release', RELEASE, '--parent-image', PARENT_IMAGE)
     overlay = json.loads(result.splitlines()[-1])
@@ -285,11 +287,11 @@ def stage_build(_args):
         'COPY source-review-manifest.json parent-runtime-manifest.json /opt/jakh-maintenance-release/\n' % PARENT_IMAGE)
     run('docker', 'build', '--network', 'none', '--iidfile', build / 'candidate-image.id', '-t', CANDIDATE_TAG, build / 'erp')
     image = (build / 'candidate-image.id').read_text().strip()
-    verified = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, image, 'python', '-B', '-c',
+    verified = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
                    "import sys,hashlib;sys.path.insert(0,'/repo/scripts');import build_framework_fork as f;"
                    "from pathlib import Path;d,raw=f.verify_runtime(Path('/opt/jakh-runtime'));print(hashlib.sha256(raw).hexdigest())")
     require(verified.splitlines()[-1] == overlay['runtime_manifest_sha256'], 'New runtime manifest does not verify')
-    run('docker', 'run', '--rm', '--network', 'none', image, 'python', '-m', 'compileall', '-q',
+    run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', '/usr/local/bin/python', image, '-m', 'compileall', '-q',
         *['/opt/jakh-runtime/addons/' + name for name in MODULES.split(',')])
     # Launcher and facts: the old facts with only the reviewed release values changed.
     launcher = RELEASE_ROOT / 'promoted_launcher.py'
@@ -347,9 +349,9 @@ def backup_into(directory):
                                 stderr=subprocess.PIPE, timeout=1800)
     require(result.returncode == 0, 'pg_dump failed')
     run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data:ro' % DATA_VOLUME, '-v', '%s:/backup' % directory,
-        PARENT_IMAGE, 'tar', '-C', '/data', '-cf', '/backup/data.tar', '.')
-    listed = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/backup:ro' % directory, PARENT_IMAGE,
-                 'pg_restore', '--list', '/backup/jakh_prod.dump', check=False)
+        '--entrypoint', 'tar', PARENT_IMAGE, '-C', '/data', '-cf', '/backup/data.tar', '.')
+    listed = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/backup:ro' % directory,
+                 '--entrypoint', 'pg_restore', PARENT_IMAGE, '--list', '/backup/jakh_prod.dump', check=False)
     return {'dump_sha256': file_sha(directory / 'jakh_prod.dump'), 'dump_bytes': (directory / 'jakh_prod.dump').stat().st_size,
             'data_sha256': file_sha(directory / 'data.tar'), 'data_bytes': (directory / 'data.tar').stat().st_size,
             'dump_entries': len([line for line in listed.splitlines() if line and not line.startswith(';')]),
@@ -416,14 +418,14 @@ def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
     run('docker', 'exec', db_name, 'pg_restore', '-U', user, '--no-owner', '--role', role, '-d', DATABASE, '--exit-on-error', '/tmp/jakh_prod.dump')
     run('docker', 'exec', db_name, 'rm', '-f', '/tmp/jakh_prod.dump')
     run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data' % data_volume, '-v', '%s:/backup:ro' % source_dir,
-        PARENT_IMAGE, 'sh', '-c', ('find /data -mindepth 1 -delete && ' if clear_files else '') +
+        '--entrypoint', 'sh', PARENT_IMAGE, '-c', ('find /data -mindepth 1 -delete && ' if clear_files else '') +
         'tar -C /data -xf /backup/data.tar && chown -R 101:101 /data')
 
 
 def upgrade(image, network, data_volume, log_path, db_ip):
     result = run('docker', 'run', '--rm', '--network', network, *APP_HARDENING, '--add-host', 'db:' + db_ip,
                  '-v', '%s:%s/clone.conf:ro' % (OLD_RUNTIME / 'serving.conf', CONTROL), '-v', '%s:/var/lib/jakh-odoo' % data_volume,
-                 image, 'python', '-B', '-m', 'jakh_erp', '-c', CONTROL + '/clone.conf', '-d', DATABASE, '-u', MODULES,
+                 '--entrypoint', '/usr/local/bin/python', image, '-B', '-m', 'jakh_erp', '-c', CONTROL + '/clone.conf', '-d', DATABASE, '-u', MODULES,
                  '--stop-after-init', '--no-http', '--max-cron-threads', '0', check=False, timeout=3600)
     log = (result.stdout or b'') + (result.stderr or b'')
     log_path.write_bytes(log)
@@ -442,7 +444,7 @@ def run_app(name, image, network, data_volume, facts_path, launcher, port=None, 
             '-v', '%s:/var/lib/jakh-odoo' % data_volume]
     if port:
         args += ['-p', '127.0.0.1:%s:8069' % port]
-    run(*args, image, 'python', '-B', CONTROL + '/promoted_launcher.py', 'serve', '--facts', CONTROL + '/facts.json',
+    run(*args, '--entrypoint', '/usr/local/bin/python', image, '-B', CONTROL + '/promoted_launcher.py', 'serve', '--facts', CONTROL + '/facts.json',
         '--facts-sha256', facts_sha, '--config', CONTROL + '/clone.conf', '--cron-threads', str(cron))
     for extra, alias in zip(extra_networks, aliases):
         run('docker', 'network', 'connect', *(['--alias', alias] if alias else []), extra, name)
