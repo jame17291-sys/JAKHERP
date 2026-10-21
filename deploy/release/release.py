@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261021-r1 release.
+
+Run on the VM as root from the reviewed checkout:
+    sudo python3 deploy/release/release.py <stage>
+
+Stages (each refuses to run unless its preconditions hold, and stops at the
+first problem without guessing or retrying):
+  facts     read-only: live identities, run configuration and space
+  build     no downtime: verified overlay image, launcher facts, website image,
+            nginx -t of the new gateway configuration
+  backup    short ERP stop: matched database dump + filestore archive, ERP
+            restarted unchanged
+  rehearse  copies only: restore the backup into a disposable stack, upgrade
+            the modules with the new image, start it through the new guard and
+            check login/Arabic/enquiries/PDF/record counts
+  cutover   short ERP stop: fresh final backup, upgrade the live database, start
+            the new ERP through the guard; the old container is kept stopped
+  rollback  only if cut-over fails before new live writes: restore the final
+            backup and start the old ERP again
+
+It never prints passwords, configuration bodies or business data. Private
+files stay root/UID101-only under RELEASE_ROOT.
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.request
+
+RELEASE = 'jakh-maintenance-20261021-r1'
+# Release folders live in the operator's home (the account that runs sudo).
+RELEASES = Path(os.path.expanduser('~' + os.environ.get('SUDO_USER', ''))) / '.jakh-releases'
+RELEASE_ROOT = RELEASES / 'maintenance-20261021-r1'
+SOURCE = RELEASE_ROOT / 'source'
+PARENT_IMAGE = 'sha256:fbbbd25b2c0680ece15224af83a5c52d76db000da557c47c5d3e340ecda19b88'
+LIVE_APP = 'jakh-login-option1-r4-live'
+LIVE_DB = 'jakh-access-presets-r1-a4-working-db'
+DB_NET = 'jakh-access-presets-r1-a4-working-net'
+PRIVATE_NET = 'deploy_private'
+DATA_VOLUME = 'jakh-access-presets-r1-a4-working-data'
+OLD_RUNTIME = RELEASES / 'login-option1-20261020-r4-final-runtime'
+OLD_LAUNCHER = RELEASES / 'login-option1-20261020-r4-operator-a3/promoted_launcher.py'
+DATABASE = 'jakh_prod'
+MODULES = 'jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_workflow,jakh_branding'
+NEW_APP = 'jakh-maintenance-r1-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261021-r1'
+WEBSITE = 'jakh-public-website-1'
+GATEWAY = 'jakh-public-gateway-1'
+WEBSITE_TAG = 'jakh-website:enquiries-20261021-r1'
+REHEARSAL = 'jakh-maint-r1-rehearsal'
+REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
+CONTROL = '/run/control'
+BUSINESS_PREFIXES = ('ir_', 'mail_', 'bus_', 'base_', 'web_', 'res_users_log', 'auth_', 'iap_', 'digest_',
+                     'res_groups', 'res_lang', 'jakh_website_enquiry', 'res_config', 'rule_', 'report_')
+
+
+class Stop(RuntimeError):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise Stop(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def file_sha(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for chunk in iter(lambda: stream.read(1 << 20), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def run(*args, check=True, capture=True, input=None, timeout=1800):
+    result = subprocess.run([str(arg) for arg in args], input=input, capture_output=capture, timeout=timeout)
+    if check and result.returncode != 0:
+        tail = (result.stderr or b'').decode(errors='replace').strip().splitlines()[-5:]
+        raise Stop('Command failed (%s): %s | %s' % (result.returncode, ' '.join(map(str, args[:4])), ' / '.join(tail)))
+    return result
+
+
+def out(*args, **kwargs):
+    return run(*args, **kwargs).stdout.decode().strip()
+
+
+def inspect(name):
+    return json.loads(out('docker', 'inspect', name))[0]
+
+
+def exists(name):
+    return run('docker', 'inspect', name, check=False).returncode == 0
+
+
+def running(name):
+    return exists(name) and inspect(name)['State']['Running']
+
+
+def receipt(name, data):
+    RELEASE_ROOT.mkdir(mode=0o700, exist_ok=True)
+    path = RELEASE_ROOT / ('%s.receipt.json' % name)
+    data = {'release': RELEASE, 'stage': name, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), **data}
+    path.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n')
+    os.chmod(path, 0o600)
+    return data
+
+
+def read_receipt(name):
+    path = RELEASE_ROOT / ('%s.receipt.json' % name)
+    require(path.is_file(), 'Stage "%s" has not completed yet' % name)
+    return json.loads(path.read_text())
+
+
+def report(data):
+    print(json.dumps(data, indent=1, sort_keys=True))
+
+
+def db_env():
+    env = dict(item.split('=', 1) for item in inspect(LIVE_DB)['Config']['Env'])
+    return env['POSTGRES_USER']
+
+
+def psql(container, database, query, user=None):
+    user = user or db_env()
+    return out('docker', 'exec', container, 'psql', '-U', user, '-d', database, '-Atc', query)
+
+
+def conf_value(key):
+    for line in (OLD_RUNTIME / 'serving.conf').read_text().splitlines():
+        name, _, value = line.partition('=')
+        if name.strip() == key:
+            return value.strip()
+    raise Stop('serving.conf lacks ' + key)
+
+
+def http_status(port, path, method='GET', headers=None, data=None):
+    request = urllib.request.Request('http://127.0.0.1:%s%s' % (port, path), method=method, data=data,
+                                     headers={'Host': 'jakh.net', **(headers or {})})
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+    try:
+        with opener.open(request, timeout=30) as response:
+            return response.status, response.read().decode(errors='replace')
+    except urllib.error.HTTPError as error:
+        return error.code, error.read().decode(errors='replace')
+
+
+def wait_http(port, attempts=60):
+    for _ in range(attempts):
+        try:
+            status, _ = http_status(port, '/web/login')
+            if status == 200:
+                return True
+        except OSError:
+            pass
+        time.sleep(3)
+    return False
+
+
+def gateway_port():
+    ports = inspect(GATEWAY)['NetworkSettings']['Ports'].get('8080/tcp') or []
+    require(ports, 'Gateway has no published port')
+    return int(ports[0]['HostPort'])
+
+
+def table_counts(container, database, user=None):
+    tables = psql(container, database, "select tablename from pg_tables where schemaname='public' order by 1", user).split()
+    query = ' union all '.join("select '%s', count(*) from \"%s\"" % (table, table) for table in tables)
+    rows = psql(container, database, query, user)
+    return {line.split('|')[0]: int(line.split('|')[1]) for line in rows.splitlines()}
+
+
+def business(counts):
+    return {table: value for table, value in counts.items() if not table.startswith(BUSINESS_PREFIXES)}
+
+
+def module_versions(container, database, user=None):
+    rows = psql(container, database, "select name, latest_version, state from ir_module_module where name like 'jakh_%' order by 1", user)
+    return {name: (version, state) for name, version, state in (line.split('|') for line in rows.splitlines())}
+
+
+# ---------------------------------------------------------------- stages
+
+def stage_facts(_args):
+    app, db = inspect(LIVE_APP), inspect(LIVE_DB)
+    website, gateway = inspect(WEBSITE), inspect(GATEWAY)
+    labels = lambda c: {k: v for k, v in c['Config']['Labels'].items() if 'compose' in k}
+    usage = shutil.disk_usage('/')
+    data = {
+        'app': {'running': app['State']['Running'], 'image': app['Image'], 'user': app['Config']['User'],
+                'networks': {n: {'ip': v['IPAddress'], 'aliases': v['Aliases']} for n, v in app['NetworkSettings']['Networks'].items()},
+                'cmd': app['Config']['Cmd'], 'restart': app['HostConfig']['RestartPolicy']['Name'],
+                'binds': app['HostConfig']['Binds'], 'mounts': [(m['Type'], m.get('Name') or m['Source'], m['Destination']) for m in app['Mounts']],
+                'hostname': app['Config']['Hostname'], 'ports': app['HostConfig']['PortBindings'],
+                'extra_hosts': app['HostConfig']['ExtraHosts'], 'env_names': [e.split('=')[0] for e in app['Config']['Env']],
+                'security_opt': app['HostConfig']['SecurityOpt'], 'cap_drop': app['HostConfig']['CapDrop'],
+                'read_only': app['HostConfig']['ReadonlyRootfs'], 'tmpfs': app['HostConfig']['Tmpfs'],
+                'init': app['HostConfig']['Init'], 'log': app['HostConfig']['LogConfig']['Type']},
+        'db': {'running': db['State']['Running'], 'image': db['Image'], 'postgres_user': db_env(),
+               'networks': {n: v['IPAddress'] for n, v in db['NetworkSettings']['Networks'].items()}},
+        'website': {'image': website['Image'], 'compose': labels(website)},
+        'gateway': {'image': gateway['Image'], 'compose': labels(gateway), 'port': gateway_port()},
+        'serving_conf_keys': sorted(line.split('=')[0].strip() for line in (OLD_RUNTIME / 'serving.conf').read_text().splitlines() if '=' in line),
+        'facts_keys_ok': sorted(json.loads((OLD_RUNTIME / 'launcher-facts.private.json').read_text())) is not None,
+        'free_gb': round(usage.free / 1e9, 2),
+        'source_head': out('git', '-C', SOURCE, 'rev-parse', 'HEAD') if (SOURCE / '.git').exists() else None,
+    }
+    report(data)
+
+
+def stage_build(_args):
+    require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
+    require((SOURCE / '.git').exists(), 'Reviewed checkout missing at ' + str(SOURCE))
+    expected = json.loads((SOURCE / 'deploy/release/expected-delta.json').read_text())
+    head = out('git', '-C', SOURCE, 'rev-parse', 'HEAD')
+    require(not out('git', '-C', SOURCE, 'status', '--porcelain'), 'Checkout has local changes')
+    require(run('git', '-C', SOURCE, 'merge-base', '--is-ancestor', expected['source_commit'], head, check=False).returncode == 0,
+            'Checkout does not contain the reviewed source commit')
+    require(not out('git', '-C', SOURCE, 'diff', '--name-only', expected['source_commit'], head, '--', 'addons'),
+            'Addons changed after the reviewed source commit')
+    build = RELEASE_ROOT / 'build'
+    require(not build.exists(), 'Build output already exists; inspect it rather than rebuilding over it')
+    build.mkdir(mode=0o700, parents=True)
+    result = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '-v', '%s:/out' % build,
+                 PARENT_IMAGE, 'python', '-B', '/repo/deploy/release/build_overlay.py', '--repo', '/repo',
+                 '--expected', '/repo/deploy/release/expected-delta.json', '--output', '/out/erp',
+                 '--release', RELEASE, '--parent-image', PARENT_IMAGE)
+    overlay = json.loads(result.splitlines()[-1])
+    require(overlay.get('ok'), 'Overlay delta differs: ' + result[-2000:])
+    (build / 'erp/Dockerfile').write_text(
+        'FROM %s\nCOPY --chown=101:101 overlay/ /opt/jakh-runtime/\n'
+        'COPY source-review-manifest.json parent-runtime-manifest.json /opt/jakh-maintenance-release/\n' % PARENT_IMAGE)
+    run('docker', 'build', '--network', 'none', '--iidfile', build / 'candidate-image.id', '-t', CANDIDATE_TAG, build / 'erp')
+    image = (build / 'candidate-image.id').read_text().strip()
+    verified = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, image, 'python', '-B', '-c',
+                   "import sys,hashlib;sys.path.insert(0,'/repo/scripts');import build_framework_fork as f;"
+                   "from pathlib import Path;d,raw=f.verify_runtime(Path('/opt/jakh-runtime'));print(hashlib.sha256(raw).hexdigest())")
+    require(verified.splitlines()[-1] == overlay['runtime_manifest_sha256'], 'New runtime manifest does not verify')
+    run('docker', 'run', '--rm', '--network', 'none', image, 'python', '-m', 'compileall', '-q',
+        *['/opt/jakh-runtime/addons/' + name for name in MODULES.split(',')])
+    # Launcher and facts: the old facts with only the reviewed release values changed.
+    launcher = RELEASE_ROOT / 'promoted_launcher.py'
+    shutil.copyfile(SOURCE / 'deploy/release/promoted_launcher.py', launcher)
+    os.chmod(launcher, 0o444)
+    facts = json.loads((OLD_RUNTIME / 'launcher-facts.private.json').read_text())
+    facts.update(release=RELEASE, candidate_image_id=image, source_manifest_sha256=overlay['manifest_sha256'],
+                 runtime_manifest_sha256=overlay['runtime_manifest_sha256'], launcher_sha256=file_sha(launcher),
+                 module_versions={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
+                                  'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'})
+    write_private_facts(RELEASE_ROOT / 'launcher-facts.private.json', facts)
+    # Website: same image plus the two changed server files only.
+    website_dir = build / 'website'
+    (website_dir / 'server').mkdir(parents=True)
+    for name in ('enquiries.mjs', 'index.mjs'):
+        shutil.copyfile(SOURCE / 'website/server' / name, website_dir / 'server' / name)
+    (website_dir / 'Dockerfile').write_text('FROM %s\nCOPY --chown=node:node server/enquiries.mjs server/index.mjs /app/server/\n'
+                                            % inspect(WEBSITE)['Image'])
+    run('docker', 'build', '--network', 'none', '--iidfile', build / 'website-image.id', '-t', WEBSITE_TAG, website_dir)
+    website_image = (build / 'website-image.id').read_text().strip()
+    run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', website_image, '--check', '/app/server/enquiries.mjs')
+    # Gateway: validate the reviewed configuration in the running gateway image.
+    gateway_dir = RELEASE_ROOT / 'gateway'
+    gateway_dir.mkdir(mode=0o755)
+    shutil.copyfile(SOURCE / 'gateway/nginx.conf', gateway_dir / 'nginx.conf')
+    routes = [m['Source'] for m in inspect(GATEWAY)['Mounts'] if m['Destination'] == '/etc/nginx/marketing-routes.conf'][0]
+    shutil.copyfile(routes, gateway_dir / 'marketing-routes.conf')
+    os.chmod(gateway_dir / 'nginx.conf', 0o644)
+    os.chmod(gateway_dir / 'marketing-routes.conf', 0o644)
+    run('docker', 'run', '--rm', '--network', 'jakh_marketing', '--entrypoint', 'nginx',
+        '-v', '%s:/etc/nginx/nginx.conf:ro' % (gateway_dir / 'nginx.conf'),
+        '-v', '%s:/etc/nginx/marketing-routes.conf:ro' % (gateway_dir / 'marketing-routes.conf'),
+        inspect(GATEWAY)['Image'], '-t')
+    report(receipt('build', {'source_head': head, 'candidate_image_id': image, 'overlay': overlay,
+                             'facts_sha256': file_sha(RELEASE_ROOT / 'launcher-facts.private.json'),
+                             'launcher_sha256': file_sha(launcher), 'website_image_id': website_image,
+                             'gateway_nginx_sha256': file_sha(gateway_dir / 'nginx.conf'), 'nginx_test': 'ok'}))
+
+
+def write_private_facts(path, facts, uid=101):
+    data = (json.dumps(facts, indent=1, sort_keys=True) + '\n').encode()
+    if path.exists():
+        os.chmod(path, 0o600)
+    path.write_bytes(data)
+    os.chown(path, uid, uid)
+    os.chmod(path, 0o400)
+
+
+def backup_into(directory):
+    """ERP must already be stopped. Writes a dump and a filestore archive."""
+    directory.mkdir(mode=0o700, parents=True)
+    user = db_env()
+    with open(directory / 'jakh_prod.dump', 'wb') as stream:
+        result = subprocess.run(['docker', 'exec', LIVE_DB, 'pg_dump', '-U', user, '-Fc', DATABASE], stdout=stream,
+                                stderr=subprocess.PIPE, timeout=1800)
+    require(result.returncode == 0, 'pg_dump failed')
+    run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data:ro' % DATA_VOLUME, '-v', '%s:/backup' % directory,
+        PARENT_IMAGE, 'tar', '-C', '/data', '-cf', '/backup/data.tar', '.')
+    listed = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/backup:ro' % directory, PARENT_IMAGE,
+                 'pg_restore', '--list', '/backup/jakh_prod.dump', check=False)
+    return {'dump_sha256': file_sha(directory / 'jakh_prod.dump'), 'dump_bytes': (directory / 'jakh_prod.dump').stat().st_size,
+            'data_sha256': file_sha(directory / 'data.tar'), 'data_bytes': (directory / 'data.tar').stat().st_size,
+            'dump_entries': len([line for line in listed.splitlines() if line and not line.startswith(';')]),
+            'counts': table_counts(LIVE_DB, DATABASE), 'modules': module_versions(LIVE_DB, DATABASE)}
+
+
+def stop_app(name):
+    run('docker', 'stop', '--time', '45', name)
+    require(not running(name), name + ' did not stop')
+
+
+def start_and_check(name, port):
+    run('docker', 'start', name)
+    require(running(name), name + ' did not start')
+    require(wait_http(port), name + ' did not answer /web/login through the gateway')
+
+
+def stage_backup(_args):
+    read_receipt('build')
+    require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
+    target = RELEASE_ROOT / 'backup'
+    require(not target.exists(), 'A backup already exists; inspect it before taking another')
+    port = gateway_port()
+    stop_app(LIVE_APP)
+    stopped = time.time()
+    try:
+        details = backup_into(target)
+    finally:
+        start_and_check(LIVE_APP, port)
+    details['erp_paused_seconds'] = round(time.time() - stopped)
+    report({key: value for key, value in receipt('backup', details).items() if key != 'counts'})
+
+
+def make_db(name, network, ip, volume, user):
+    db = inspect(LIVE_DB)
+    binds = db['HostConfig']['Binds'] or []
+    env = [item for item in db['Config']['Env'] if item.split('=')[0] in ('POSTGRES_PASSWORD_FILE', 'POSTGRES_INITDB_ARGS', 'POSTGRES_USER', 'POSTGRES_DB', 'PGDATA')]
+    args = ['docker', 'run', '-d', '--name', name, '--network', network, '--ip', ip, '--network-alias', 'db',
+            '-v', '%s:/var/lib/postgresql/data' % volume]
+    for bind in binds:
+        if bind.split(':')[1] != '/var/lib/postgresql/data':
+            args += ['-v', bind]
+    for item in env:
+        args += ['-e', item]
+    run(*args, db['Image'], 'postgres', '-p', '5432')
+    for _ in range(60):
+        if run('docker', 'exec', name, 'pg_isready', '-U', user, check=False).returncode == 0:
+            return
+        time.sleep(2)
+    raise Stop(name + ' did not become ready')
+
+
+def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
+    role = conf_value('db_user')
+    password = conf_value('db_password')
+    require(re.fullmatch(r'[a-z][a-z0-9_]{0,62}', role), 'Unexpected role name')
+    exists_role = psql(db_name, 'postgres', "select count(*) from pg_roles where rolname='%s'" % role, user)
+    if exists_role == '0':
+        run('docker', 'exec', '-i', db_name, 'psql', '-U', user, '-d', 'postgres', '-v', 'ON_ERROR_STOP=1', '-v', 'pw=' + password,
+            input=("CREATE ROLE %s LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD :'pw';\n" % role).encode())
+    run('docker', 'exec', db_name, 'createdb', '-U', user, '-O', role, DATABASE)
+    run('docker', 'cp', source_dir / 'jakh_prod.dump', '%s:/tmp/jakh_prod.dump' % db_name)
+    run('docker', 'exec', db_name, 'pg_restore', '-U', user, '--no-owner', '--role', role, '-d', DATABASE, '--exit-on-error', '/tmp/jakh_prod.dump')
+    run('docker', 'exec', db_name, 'rm', '-f', '/tmp/jakh_prod.dump')
+    run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data' % data_volume, '-v', '%s:/backup:ro' % source_dir,
+        PARENT_IMAGE, 'sh', '-c', ('find /data -mindepth 1 -delete && ' if clear_files else '') +
+        'tar -C /data -xf /backup/data.tar && chown -R 101:101 /data')
+
+
+def upgrade(image, network, data_volume, log_path):
+    result = run('docker', 'run', '--rm', '--network', network, '--user', '101:101',
+                 '-v', '%s:%s/clone.conf:ro' % (OLD_RUNTIME / 'serving.conf', CONTROL), '-v', '%s:/var/lib/jakh-odoo' % data_volume,
+                 image, 'python', '-B', '-m', 'jakh_erp', '-c', CONTROL + '/clone.conf', '-d', DATABASE, '-u', MODULES,
+                 '--stop-after-init', '--no-http', '--max-cron-threads', '0', check=False, timeout=3600)
+    log = (result.stdout or b'') + (result.stderr or b'')
+    log_path.write_bytes(log)
+    os.chmod(log_path, 0o600)
+    errors = [line for line in log.decode(errors='replace').splitlines() if ' ERROR ' in line or ' CRITICAL ' in line]
+    require(result.returncode == 0 and not errors, 'Module upgrade failed; see %s (%d error lines)' % (log_path, len(errors)))
+
+
+def run_app(name, image, network, data_volume, facts_path, launcher, port=None, extra_networks=(), aliases=(), cron=1):
+    facts_sha = file_sha(facts_path)
+    args = ['docker', 'create', '--name', name, '--user', '101:101', '--restart', 'unless-stopped', '--network', network,
+            '-v', '%s:%s/clone.conf:ro' % (OLD_RUNTIME / 'serving.conf', CONTROL),
+            '-v', '%s:%s/facts.json:ro' % (facts_path, CONTROL), '-v', '%s:%s/promoted_launcher.py:ro' % (launcher, CONTROL),
+            '-v', '%s:/var/lib/jakh-odoo' % data_volume]
+    if port:
+        args += ['-p', '127.0.0.1:%s:8069' % port]
+    run(*args, image, 'python', '-B', CONTROL + '/promoted_launcher.py', 'serve', '--facts', CONTROL + '/facts.json',
+        '--facts-sha256', facts_sha, '--config', CONTROL + '/clone.conf', '--cron-threads', str(cron))
+    for extra, alias in zip(extra_networks, aliases):
+        run('docker', 'network', 'connect', *(['--alias', alias] if alias else []), extra, name)
+    run('docker', 'start', name)
+
+
+def checks(port, db_name, user, base_counts):
+    results = {}
+    status, body = http_status(port, '/web/login')
+    results['login'] = status == 200 and 'jakh-login-shell' in body and 'jakh-login-languages' in body and '/web/signup' not in body
+    status, body = http_status(port, '/web/login', headers={'Accept-Language': 'ar'})
+    results['arabic_login_rtl'] = status == 200 and 'dir="rtl"' in body
+    status, _ = http_status(port, '/enquiries')
+    results['enquiries_requires_login'] = status in (302, 303)
+    status, _ = http_status(port, '/jakh-intake/enquiry', method='POST', data=b'{}', headers={'Content-Type': 'application/json'})
+    results['intake_rejects_without_key'] = status == 401
+    versions = module_versions(db_name, DATABASE, user)
+    results['module_versions'] = all(versions.get(m, ('', ''))[1] == 'installed' for m in MODULES.split(','))
+    results['signup_invitation_only'] = psql(db_name, DATABASE, "select coalesce((select value from ir_config_parameter where key='auth_signup.invitation_scope'),'b2b')", user) == 'b2b'
+    results['enquiry_table'] = psql(db_name, DATABASE, "select to_regclass('public.jakh_website_enquiry') is not null", user) == 't'
+    after = business(table_counts(db_name, DATABASE, user))
+    before = business(base_counts)
+    results['business_counts_changed'] = {t: [before.get(t), after.get(t)] for t in sorted(set(before) | set(after)) if before.get(t) != after.get(t)}
+    return results, versions
+
+
+def pdf_check(container):
+    script = (
+        "import resource\n"
+        "resource.setrlimit(resource.RLIMIT_AS, (2560*1024*1024, resource.getrlimit(resource.RLIMIT_AS)[1]))\n"
+        "admin = env(user=env.ref('base.user_admin'))\n"
+        "project = admin['project.project'].search([], limit=1)\n"
+        "if not project:\n"
+        "    print('PDF_SKIP no project')\n"
+        "else:\n"
+        "    report = admin['jakh.construction.report'].create({'project_id': project.id})\n"
+        "    data, kind = admin['ir.actions.report'].with_context(force_report_rendering=True)._render_qweb_pdf('jakh_operations.report_construction_control', report.ids)\n"
+        "    print('PDF_OK' if kind == 'pdf' and data.startswith(b'%PDF-') else 'PDF_BAD')\n"
+        "env.cr.rollback()\n")
+    result = run('docker', 'exec', '-i', '--user', '101:101', container, 'python', '-B', '-m', 'jakh_erp', 'shell',
+                 '-c', CONTROL + '/clone.conf', '-d', DATABASE, '--no-http', input=script.encode(), check=False, timeout=600)
+    return 'PDF_OK' in (result.stdout or b'').decode(errors='replace')
+
+
+def stage_rehearse(_args):
+    build, backup = read_receipt('build'), read_receipt('backup')
+    image = build['candidate_image_id']
+    user = db_env()
+    network, db_name, app_name = REHEARSAL + '-net', REHEARSAL + '-db', REHEARSAL + '-app'
+    pg_volume, data_volume = REHEARSAL + '-pg', REHEARSAL + '-data'
+    for name in (network, db_name, app_name):
+        require(not exists(name), name + ' already exists; inspect or remove the previous rehearsal first')
+    run('docker', 'network', 'create', '--internal', '--subnet', REHEARSAL_SUBNET, network)
+    run('docker', 'volume', 'create', pg_volume)
+    run('docker', 'volume', 'create', data_volume)
+    make_db(db_name, network, REHEARSAL_DB_IP, pg_volume, user)
+    restore_into(db_name, data_volume, RELEASE_ROOT / 'backup', user)
+    restored = table_counts(db_name, DATABASE, user)
+    require(business(restored) == business(backup['counts']), 'Restored copy differs from the backup counts')
+    upgrade(image, network, data_volume, RELEASE_ROOT / 'rehearsal-upgrade.log')
+    facts = json.loads((RELEASE_ROOT / 'launcher-facts.private.json').read_text())
+    facts['db_ip'] = REHEARSAL_DB_IP
+    rehearsal_facts = RELEASE_ROOT / 'rehearsal-facts.private.json'
+    write_private_facts(rehearsal_facts, facts)
+    # The rehearsal network is internal, so publish the app through a second, local bridge.
+    port_net = REHEARSAL + '-port'
+    if not exists(port_net):
+        run('docker', 'network', 'create', port_net)
+    run_app(app_name, image, port_net, data_volume, rehearsal_facts, RELEASE_ROOT / 'promoted_launcher.py', port=28069,
+            extra_networks=[network], aliases=[None], cron=0)
+    require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
+    results, versions = checks(28069, db_name, user, backup['counts'])
+    results['pdf_under_odoo_memory_cap'] = pdf_check(app_name)
+    passed = all(value is True for key, value in results.items() if key != 'business_counts_changed') and not results['business_counts_changed']
+    report(receipt('rehearse', {'passed': passed, 'results': results, 'versions': versions}))
+    require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
+
+
+def stage_cutover(_args):
+    build = read_receipt('build')
+    rehearsal = read_receipt('rehearse')
+    require(rehearsal['passed'], 'Rehearsal did not pass')
+    require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
+    require(not exists(NEW_APP), NEW_APP + ' already exists')
+    image = build['candidate_image_id']
+    user = db_env()
+    port = gateway_port()
+    old = inspect(LIVE_APP)
+    db_ip = old['NetworkSettings']['Networks'][DB_NET]['IPAddress']
+    require(json.loads((RELEASE_ROOT / 'launcher-facts.private.json').read_text())['db_ip'] ==
+            inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'], 'Live DB address differs from facts')
+    receipt('cutover-intent', {'old_app': LIVE_APP, 'new_app': NEW_APP, 'image': image})
+    stop_app(LIVE_APP)
+    final = RELEASE_ROOT / 'final-backup'
+    details = backup_into(final)
+    receipt('final-backup', {k: v for k, v in details.items() if k != 'counts'} | {'counts': details['counts']})
+    upgrade(image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'cutover-upgrade.log')
+    run_app(NEW_APP, image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'launcher-facts.private.json',
+            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET], aliases=['app'])
+    require(wait_http(port), 'New ERP did not answer through the gateway; run the rollback stage')
+    results, versions = checks(port, LIVE_DB, user, details['counts'])
+    run('docker', 'update', '--restart', 'no', LIVE_APP)
+    report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip}))
+
+
+def stage_rollback(_args):
+    read_receipt('cutover-intent')
+    final = RELEASE_ROOT / 'final-backup'
+    require((final / 'jakh_prod.dump').is_file(), 'No final backup to restore')
+    user = db_env()
+    if exists(NEW_APP):
+        run('docker', 'stop', '--time', '30', NEW_APP, check=False)
+        run('docker', 'update', '--restart', 'no', NEW_APP, check=False)
+    run('docker', 'exec', LIVE_DB, 'dropdb', '-U', user, DATABASE)
+    restore_into(LIVE_DB, DATA_VOLUME, final, user, clear_files=True)
+    run('docker', 'update', '--restart', 'unless-stopped', LIVE_APP)
+    start_and_check(LIVE_APP, gateway_port())
+    report(receipt('rollback', {'restored_from': str(final), 'old_app_running': running(LIVE_APP)}))
+
+
+STAGES = {'facts': stage_facts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
+          'cutover': stage_cutover, 'rollback': stage_rollback}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('stage', choices=sorted(STAGES))
+    args = parser.parse_args()
+    if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
+        sys.exit('Run with sudo from the operator account')
+    try:
+        STAGES[args.stage](args)
+    except Stop as error:
+        print('STOPPED: ' + str(error), file=sys.stderr)
+        sys.exit(2)
+
+
+if __name__ == '__main__':
+    main()
