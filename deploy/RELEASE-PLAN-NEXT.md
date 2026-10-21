@@ -1,3 +1,5 @@
+> **Completed 21 October 2026** — see `CURRENT-RELEASE.md`. PDF sandbox remains a known limitation.
+
 # Next production release — plan (not started)
 
 Source: GitHub `main` at `f0206f8` (CI green: source, website/gateway, native

@@ -4,7 +4,40 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Current hosted ERP: 20 October 2026
+## Current hosted release: 21 October 2026 (`jakh-maintenance-20261021-r1`)
+
+Released with `deploy/release/release.py` (build → backup → rehearsal →
+cut-over → web). Source: GitHub `main` (addons from `f0206f8`, tooling up to
+`bac9dc0`). Receipts are private on the VM under
+`~/.jakh-releases/maintenance-20261021-r1/`.
+
+| Component | Identity |
+|---|---|
+| ERP container | `jakh-maintenance-r1-live` (guarded launcher `deploy/release/promoted_launcher.py`) |
+| ERP image | `sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d` |
+| Source/runtime manifests | `a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09` / `14d8fa6426ee14cb02a480fa5a37ca90e3caea50e7c88b49a00aebe9e2c6797d` |
+| Database / data volume | unchanged: `jakh-access-presets-r1-a4-working-db` (`jakh_prod`) / `jakh-access-presets-r1-a4-working-data` |
+| Website image | `sha256:dc574c8b35ce5161e846324852246c08530f82475bbde600cddaee5261528c24` |
+| Gateway `nginx.conf` | `3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb` (internal intake listener 8081) |
+| Website/gateway Compose | copied folder `maintenance-20261021-r1/web/`; the original folder is the web rollback |
+
+Upgraded modules: `jakh_core`, `jakh_assurance`, `jakh_estimate` 20.0.2.0.2,
+`jakh_operations` 20.0.5.0.3, `jakh_workflow` 20.0.2.0.1, `jakh_branding`
+20.0.1.10.0. Rehearsal on a restored copy passed login, Arabic RTL, enquiries,
+intake key, invite-only sign-up, module state and unchanged business counts.
+Verified live from outside: new login (EN/AR), `/enquiries` requires login, no
+public sign-up link, a labelled test enquiry accepted end to end.
+
+**Known limitation (pre-existing):** governed PDF reports cannot start Chrome's
+sandbox inside the hardened ERP container (no-new-privileges, no capabilities);
+they did not work before this release either. Planned fix: a separate,
+sandboxed PDF service without database credentials.
+
+Rollback: the previous ERP container `jakh-login-option1-r4-live` is stopped
+(restart policy off) and its image retained; the matched pre-upgrade backup is
+`final-backup/`. Restoring after new live writes requires reconciliation.
+
+## Previous hosted ERP: 20 October 2026
 
 The public ERP login is <https://jakh.net/web/login>; the app entry point is
 <https://jakh.net/jakh>. The selected Project Command Centre login design is live.

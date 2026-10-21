@@ -5,13 +5,13 @@ construction-management capabilities. Order: finish the current release, then
 Phase 0 → 1 → 2 and 3 → 4 → 5. Phase 1 starts with the Financial Controller
 role centre and "View as".
 
-## Current release (in progress)
+## Released 21 October 2026
 
-`jakh-maintenance-20261021-r1`: login at every width and in Arabic, invite-only
-accounts with email invitations, website enquiries at jakh.net/enquiries with
-ERP notifications, PDF reports under Odoo's memory cap, 4bb0fe6 review fixes.
-Built and verified on the server; next: backup → rehearsal → switch-over
-(`deploy/release/release.py`, plan in `deploy/RELEASE-PLAN-NEXT.md`).
+`jakh-maintenance-20261021-r1` is live (details in `deploy/CURRENT-RELEASE.md`):
+login at every width and in Arabic, invite-only accounts with email
+invitations, website enquiries at jakh.net/enquiries with ERP notifications,
+4bb0fe6 review fixes. Known limitation: PDF reports need a separate sandboxed
+PDF service (follow-up).
 
 ## Phase 0 — Foundations
 
