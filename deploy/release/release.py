@@ -403,23 +403,49 @@ def stage_backup(_args):
 
 
 def make_db(name, network, ip, volume, user):
+    """Disposable PostgreSQL with the live image/settings but its OWN bootstrap secret."""
+    import secrets
     db = inspect(LIVE_DB)
-    binds = db['HostConfig']['Binds'] or []
-    env = [item for item in db['Config']['Env'] if item.split('=')[0] in ('POSTGRES_PASSWORD_FILE', 'POSTGRES_INITDB_ARGS', 'POSTGRES_USER', 'POSTGRES_DB', 'PGDATA')]
+    env = dict(item.split('=', 1) for item in db['Config']['Env'])
+    secret_dir = RELEASE_ROOT / 'rehearsal-secret'
+    if secret_dir.exists():
+        shutil.rmtree(secret_dir)
+    secret_dir.mkdir(mode=0o700)
+    secret = secret_dir / 'bootstrap'
+    secret.write_text(secrets.token_urlsafe(32))
+    uid = out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'id', db['Image'], '-u', 'postgres')
+    gid = out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'id', db['Image'], '-g', 'postgres')
+    os.chown(secret_dir, int(uid), int(gid))
+    os.chown(secret, int(uid), int(gid))
+    os.chmod(secret, 0o400)
     args = ['docker', 'run', '-d', '--name', name, '--network', network, '--ip', ip, '--network-alias', 'db',
-            '--security-opt', 'no-new-privileges',
-            '-v', '%s:/var/lib/postgresql/data' % volume]
-    for bind in binds:
-        if bind.split(':')[1] != '/var/lib/postgresql/data':
-            args += ['-v', bind]
-    for item in env:
-        args += ['-e', item]
+            '--security-opt', 'no-new-privileges', '-v', '%s:/var/lib/postgresql/data' % volume,
+            '-v', '%s:/run/secrets/rehearsal-bootstrap:ro' % secret,
+            '-e', 'POSTGRES_PASSWORD_FILE=/run/secrets/rehearsal-bootstrap', '-e', 'POSTGRES_USER=' + user]
+    for key in ('POSTGRES_INITDB_ARGS', 'POSTGRES_DB', 'PGDATA'):
+        if key in env:
+            args += ['-e', '%s=%s' % (key, env[key])]
     run(*args, db['Image'], 'postgres', '-p', '5432')
-    for _ in range(60):
-        if run('docker', 'exec', name, 'pg_isready', '-U', user, check=False).returncode == 0:
+    for _ in range(90):
+        # TCP readiness: the image's first-boot init server listens on the socket only.
+        if run('docker', 'exec', name, 'pg_isready', '-h', '127.0.0.1', '-U', user, check=False).returncode == 0:
             return
+        if not running(name):
+            break
         time.sleep(2)
-    raise Stop(name + ' did not become ready')
+    logs = run('docker', 'logs', '--tail', '15', name, check=False)
+    print(((logs.stdout or b'') + (logs.stderr or b'')).decode(errors='replace'))
+    raise Stop(name + ' did not become ready (log tail above)')
+
+
+def clean_rehearsal():
+    """Remove only this release's disposable rehearsal objects (all named REHEARSAL-*)."""
+    for name in (REHEARSAL + '-app', REHEARSAL + '-db'):
+        run('docker', 'rm', '-f', name, check=False)
+    for name in (REHEARSAL + '-net', REHEARSAL + '-port'):
+        run('docker', 'network', 'rm', name, check=False)
+    for name in (REHEARSAL + '-pg', REHEARSAL + '-data'):
+        run('docker', 'volume', 'rm', name, check=False)
 
 
 def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
@@ -512,8 +538,9 @@ def stage_rehearse(_args):
     user = db_env()
     network, db_name, app_name = REHEARSAL + '-net', REHEARSAL + '-db', REHEARSAL + '-app'
     pg_volume, data_volume = REHEARSAL + '-pg', REHEARSAL + '-data'
+    clean_rehearsal()  # disposable copies from an earlier attempt of this stage only
     for name in (network, db_name, app_name):
-        require(not exists(name), name + ' already exists; inspect or remove the previous rehearsal first')
+        require(not exists(name), name + ' could not be removed')
     run('docker', 'network', 'create', '--internal', '--subnet', REHEARSAL_SUBNET, network)
     run('docker', 'volume', 'create', pg_volume)
     run('docker', 'volume', 'create', data_volume)
