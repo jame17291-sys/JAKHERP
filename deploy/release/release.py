@@ -261,6 +261,13 @@ def stage_webfacts(_args):
                 row.split('=')[0] for row in env_file.read_text().splitlines() if '=' in row and not row.startswith('#'))))
 
 
+def local_base(image_id, tag):
+    """Name an exact local image so a Dockerfile can build FROM it without any registry."""
+    run('docker', 'tag', image_id, tag)
+    require(inspect(tag)['Id'] == image_id, 'Local base tag does not point to the observed image')
+    return tag
+
+
 def stage_build(_args):
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require((SOURCE / '.git').exists(), 'Reviewed checkout missing at ' + str(SOURCE))
@@ -293,7 +300,8 @@ def stage_build(_args):
     overlay = json.loads(text.splitlines()[-1])
     (build / 'erp/Dockerfile').write_text(
         'FROM %s\nCOPY --chown=101:101 overlay/ /opt/jakh-runtime/\n'
-        'COPY source-review-manifest.json parent-runtime-manifest.json /opt/jakh-maintenance-release/\n' % PARENT_IMAGE)
+        'COPY source-review-manifest.json parent-runtime-manifest.json /opt/jakh-maintenance-release/\n'
+        % local_base(PARENT_IMAGE, 'jakh-erp:live-parent-login-r4'))
     run('docker', 'build', '--network', 'none', '--iidfile', build / 'candidate-image.id', '-t', CANDIDATE_TAG, build / 'erp')
     image = (build / 'candidate-image.id').read_text().strip()
     verified = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
@@ -318,7 +326,7 @@ def stage_build(_args):
     for name in ('enquiries.mjs', 'index.mjs'):
         shutil.copyfile(SOURCE / 'website/server' / name, website_dir / 'server' / name)
     (website_dir / 'Dockerfile').write_text('FROM %s\nCOPY --chown=node:node server/enquiries.mjs server/index.mjs /app/server/\n'
-                                            % inspect(WEBSITE)['Image'])
+                                            % local_base(inspect(WEBSITE)['Image'], 'jakh-website:live-parent'))
     run('docker', 'build', '--network', 'none', '--iidfile', build / 'website-image.id', '-t', WEBSITE_TAG, website_dir)
     website_image = (build / 'website-image.id').read_text().strip()
     run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', website_image, '--check', '/app/server/enquiries.mjs')
