@@ -15,9 +15,8 @@ PDF service (follow-up).
 
 ## Phase 0 — Foundations
 
-- Working outgoing email for the ERP and website through a transactional
-  provider on `jakh.net` (Cloudflare DNS: SPF/DKIM). Today the ERP has no mail
-  server and Yahoo rejects the website's messages.
+- ~~Working outgoing email~~ **Done 21 Oct (r2):** Brevo API from
+  `notifications@jakh.net` for the ERP and the website fallback.
 - Automatic daily database+filestore backups kept off the VM, with restore
   tests, and uptime monitoring. None exist today.
 

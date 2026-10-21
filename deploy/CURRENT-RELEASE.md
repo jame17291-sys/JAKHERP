@@ -4,7 +4,37 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Current hosted release: 21 October 2026 (`jakh-maintenance-20261021-r1`)
+## Current hosted release: 21 October 2026 (`jakh-maintenance-20261021-r2`)
+
+Brevo mail delivery and the compact enquiry screen, on top of r1. Released with
+`deploy/release/release.py` (build → backup → rehearse → cutover → mail) from
+GitHub `dcd3250`. Receipts: `~/.jakh-releases/maintenance-20261021-r2/` on the VM.
+
+| Component | Identity |
+|---|---|
+| ERP container | `jakh-maintenance-r2-live` (r1 container `jakh-maintenance-r1-live` kept stopped for rollback) |
+| ERP image | `sha256:4d43d9ba0f572a16a5ee5568f364743335c067a30fc99e7009a7f0574aa40154` |
+| Source/runtime manifests | `c0df58ae64ea52b72571c6dbf1a3eb4394bc213d082c4fe41b9262ae2c3a2eac` / `8a15d666ff25e84803be79e8219ea796b7b3276e9fac2db2cca8c2f9f6c13ca0` |
+| Website image | `sha256:b99bccee81f3529fd8f535eb846a8a8682f6cccbc2c0747f0d87a72e63c95aa2` (Compose folder `maintenance-20261021-r2/web/`, with `brevo.env`) |
+| Database, data volume, gateway | unchanged |
+
+Changed: `jakh_branding` only (9 files; version unchanged 20.0.1.10.0, data
+reloaded by the upgrade). Rehearsal and cut-over: login EN/AR, enquiries behind
+login, invite-only sign-up, Brevo option and enquiry views present, business
+counts unchanged. (`intake_rejects_without_key` reads false through the gateway
+because the public path returns 404 since r1; verified from outside.)
+
+**Email (Phase 0, done):** jakh.net is authenticated in Brevo (DKIM CNAMEs and
+`brevo-code` in Cloudflare; existing SPF/DMARC untouched). ERP outgoing server
+"Brevo (jakh.net)" uses the Brevo HTTPS API with a key restricted to
+Transactional email; the `jakh.net` alias domain sends as
+`notifications@jakh.net`. A test email to the owner was delivered on 21 Oct.
+The website's email fallback uses the same key (`BREVO_API_KEY`). A monthly
+ERP job keeps the key from expiring. Replies to ERP emails go to
+`catchall@jakh.net`, which needs a mailbox/alias in Google Workspace if replies
+should be received. Mail rollback: `release.py mail-rollback`.
+
+## Previous hosted release: 21 October 2026 (`jakh-maintenance-20261021-r1`)
 
 Released with `deploy/release/release.py` (build → backup → rehearsal →
 cut-over → web). Source: GitHub `main` (addons from `f0206f8`, tooling up to
