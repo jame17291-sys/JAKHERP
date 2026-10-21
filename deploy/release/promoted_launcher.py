@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Guard an already enrolled restored ERP before every canonical serving start.
+
+Runs as UID101, reads only its existing private clone config, performs readonly
+DB identity/company/role checks, then execs jakh_erp. Never initializes, upgrades,
+seeds, grants roles, resets passwords or copies secrets into new files.
+
+Derived from the 20 October login launcher. This maintenance release binds the
+access-presets and login receipts as unchanged parents, then requires exactly
+one new reviewed source overlay and the upgraded module versions. Candidate
+image, overlay and runtime hashes come from the facts file, which the container
+command pins by SHA-256.
+"""
+import argparse
+import configparser
+import hashlib
+import importlib
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import socket
+import stat
+import sys
+
+KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha256',
+ 'runtime_root','python_executable','import_aliases','data_destination','marker_sha256',
+ 'config_sha256','database','db_role','db_ip','owner_uid','company_id','company_name',
+ 'currency','addons_paths','launcher_sha256','required_modules',
+ 'source_manifest_sha256','runtime_manifest_sha256','module_versions'}
+SHA=re.compile(r'[0-9a-f]{64}')
+EXPECTED_RELEASE='jakh-maintenance-20261021-r1'
+RELEASE_DIR='/opt/jakh-maintenance-release'
+EXPECTED_FILE_COUNT=57
+EXPECTED_ACCESS_MANIFEST='8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'
+EXPECTED_LOGIN_RELEASE='jakh-login-option1-20261020-r4'
+EXPECTED_LOGIN_MANIFEST='5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'
+EXPECTED_PARENT_IMAGE='sha256:fbbbd25b2c0680ece15224af83a5c52d76db000da557c47c5d3e340ecda19b88'
+EXPECTED_PARENT_RUNTIME='675feca53194a64326c826bc86cbb85a39d8bc36a36e0a136f7db85cdb1f6750'
+EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
+ 'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'}
+IDENT=re.compile(r'[a-z][a-z0-9_]{0,62}')
+
+
+class Hold(ValueError):pass
+
+
+def digest(value):return hashlib.sha256(value).hexdigest()
+
+
+def plain(path, *, private=False, maximum=1024*1024):
+    path=Path(path);info=path.lstat()
+    if (not stat.S_ISREG(info.st_mode) or info.st_size>maximum
+            or private and (info.st_uid!=101 or stat.S_IMODE(info.st_mode)!=0o400)):
+        raise Hold('Expected bounded ordinary UID101 private source/configuration file')
+    return path.read_bytes()
+
+
+def validate_facts(facts):
+    if not isinstance(facts,dict) or set(facts)!=KEYS or type(facts['schema']) is not int or facts['schema']!=2:
+        raise Hold('Complete source-only launcher facts required')
+    for name in ('overlay_sha256','base_receipt_sha256','marker_sha256','config_sha256','launcher_sha256',
+                 'source_manifest_sha256','runtime_manifest_sha256'):
+        if not SHA.fullmatch(facts.get(name) or ''):raise Hold('Exact source/marker/config hash required')
+    if not re.fullmatch(r'sha256:[0-9a-f]{64}',facts.get('candidate_image_id') or ''):
+        raise Hold('Exact immutable candidate image required')
+    for name in ('database','db_role'):
+        if not IDENT.fullmatch(facts.get(name) or ''):raise Hold('Exact safe database/role required')
+    if type(facts['owner_uid']) is not int or facts['owner_uid']<=1 or type(facts['company_id']) is not int or facts['company_id']<=0:
+        raise Hold('An ordinary existing owner and exact legal entity are required')
+    ip=ipaddress.ip_address(facts['db_ip'])
+    if ip.version!=4 or not ip.is_private or ip.is_loopback or ip.is_unspecified:
+        raise Hold('Exact private restored PostgreSQL IPv4 required')
+    if facts['runtime_root']!='/opt/jakh-runtime' or facts['python_executable']!='/usr/local/bin/python':
+        raise Hold('Reviewed R3 canonical runtime required')
+    if facts['addons_paths']!=['/opt/jakh-runtime/vendor/jakh_erp/addons','/opt/jakh-runtime/addons']:
+        raise Hold('Fork-aware serving addon paths differ')
+    if facts['data_destination']!='/var/lib/jakh-odoo' or not facts['company_name'] or not re.fullmatch('[A-Z]{3}',facts['currency']):
+        raise Hold('Exact retained data/company/currency required')
+    aliases=facts['import_aliases']
+    if (not isinstance(aliases,list) or ['jakh_erp','odoo'] not in aliases
+            or any(not isinstance(pair,list) or len(pair)!=2 or pair[0]==pair[1]
+              or any(not isinstance(name,str) or not re.fullmatch(r'[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*',name) for name in pair) for pair in aliases)):
+        raise Hold('Canonical same-object compatibility contract missing')
+    if set(facts['required_modules'])!={'jakh_core','jakh_estimate','jakh_operations','jakh_assurance','jakh_migration','jakh_workflow','jakh_branding','jakh_designer'}:
+        raise Hold('Complete expected connected/Designer module set required')
+    if (facts['release']!=EXPECTED_RELEASE or facts['candidate_image_id']==EXPECTED_PARENT_IMAGE
+            or facts['module_versions']!=EXPECTED_MODULE_VERSIONS):
+        raise Hold('Exact reviewed maintenance image/version facts required')
+    return facts
+
+
+def parse_config(data,facts):
+    config=configparser.ConfigParser(interpolation=None);config.read_string(data.decode())
+    if config.sections()!=['options']:raise Hold('One private native options section required')
+    options=config['options']
+    expected={'db_host':'db','db_port':'5432','db_user':facts['db_role'],'db_name':facts['database'],
+      'dbfilter':'^'+facts['database']+'$','data_dir':facts['data_destination']}
+    if any(options.get(key)!=value for key,value in expected.items()):
+        raise Hold('Private clone database/role/data configuration differs')
+    if ([v.strip() for v in options['addons_path'].split(',')]!=facts['addons_paths']
+            or options.getboolean('list_db') or options.getint('workers')!=0
+            or any(k.startswith('smtp') for k in options)
+            or len(options.get('db_password',''))<32 or len(options.get('admin_passwd',''))<32):
+        raise Hold('Reviewed single-company serving configuration differs')
+    return options
+
+
+def identity_query(cr,facts):
+    cr.execute('SELECT host(inet_server_addr()),inet_server_port(),current_database(),current_user,'
+      'r.rolsuper,r.rolcreatedb,r.rolcreaterole,r.rolinherit,pg_get_userbyid(d.datdba) '
+      'FROM pg_roles r JOIN pg_database d ON d.datname=current_database() WHERE r.rolname=current_user')
+    if cr.fetchone()!=(facts['db_ip'],5432,facts['database'],facts['db_role'],False,False,False,False,facts['db_role']):
+        raise Hold('Actual restored database endpoint/owner privileges differ')
+    cr.execute('SELECT c.id,c.name,r.name FROM res_company c JOIN res_currency r ON r.id=c.currency_id WHERE c.id=%s',(facts['company_id'],))
+    if cr.fetchone()!=(facts['company_id'],facts['company_name'],facts['currency']):
+        raise Hold('Retained legal entity or currency differs')
+    cr.execute('SELECT u.active,u.login,u.company_id,u.share,ARRAY(SELECT cid FROM res_company_users_rel WHERE user_id=u.id ORDER BY cid),'
+      "(SELECT res_id FROM ir_model_data WHERE module='base' AND name='user_admin' AND model='res.users') FROM res_users u WHERE u.id=%s",(facts['owner_uid'],))
+    if cr.fetchone()!=(True,'admin',facts['company_id'],False,[facts['company_id']],facts['owner_uid']):
+        raise Hold('Existing ordinary owner/company membership differs')
+    cr.execute("WITH RECURSIVE g(id) AS (SELECT gid FROM res_groups_users_rel WHERE uid=%s UNION SELECT r.hid FROM res_groups_implied_rel r JOIN g ON g.id=r.gid) "
+      "SELECT module||'.'||name FROM ir_model_data WHERE model='res.groups' AND res_id IN(SELECT id FROM g) AND "
+      "((module='jakh_core' AND name IN ('group_platform_owner','group_manager')) OR (module='base' AND name='group_system'))",(facts['owner_uid'],))
+    if {row[0] for row in cr.fetchall()}!={'jakh_core.group_platform_owner','jakh_core.group_manager','base.group_system'}:
+        raise Hold('Approved owner native roles are absent; no roles granted')
+    cr.execute('SELECT name FROM ir_module_module WHERE name=ANY(%s) AND state=%s',(facts['required_modules'],'installed'))
+    if {v[0] for v in cr.fetchall()}!=set(facts['required_modules']):raise Hold('Expected installed modules differ')
+    cr.execute("SELECT name,latest_version FROM ir_module_module WHERE name=ANY(%s) AND state='installed'", (list(facts['module_versions']),))
+    if dict(cr.fetchall())!=facts['module_versions']:raise Hold('All six upgraded addon versions must be installed together')
+    cr.execute("SELECT count(*) FROM res_users WHERE login LIKE 'jakh.private.http.%%' OR login LIKE 'control.http.%%' OR login LIKE 'access.http.%%'")
+    if cr.fetchone()!=(0,):raise Hold('An HTTP-only probe user is present in promotion data')
+
+
+def guard(facts,config_path):
+    if os.getuid()!=101 or os.getgid()!=101:raise Hold('Application UID/GID101 required')
+    if digest(plain(__file__))!=facts['launcher_sha256']:raise Hold('Guard source changed')
+    marker=Path(facts['data_destination'])/'.owner-enrolled'
+    marker_data=plain(marker)
+    if digest(marker_data)!=facts['marker_sha256'] or marker_data.strip()!=facts['database'].encode():
+        raise Hold('Authentic retained enrollment marker differs; nothing was initialized')
+    config=plain(config_path,private=True)
+    if digest(config)!=facts['config_sha256']:raise Hold('Durable private clone configuration changed')
+    options=parse_config(config,facts)
+    overlay=plain(Path(facts['runtime_root']).parent/'jakh-connected-release/release_overlay.json')
+    if digest(overlay)!=facts['overlay_sha256']:raise Hold('Candidate overlay provenance differs')
+    receipt=json.loads(overlay)
+    if receipt['base_receipt_sha256']!=facts['base_receipt_sha256']:raise Hold('Candidate base receipt differs')
+    access_source=plain('/opt/jakh-access-release/source-review-manifest.json')
+    if digest(access_source)!=EXPECTED_ACCESS_MANIFEST:raise Hold('Inherited access source receipt differs')
+    login_source=plain('/opt/jakh-login-release/source-review-manifest.json')
+    if digest(login_source)!=EXPECTED_LOGIN_MANIFEST:raise Hold('Inherited login source receipt differs')
+    source=plain(RELEASE_DIR+'/source-review-manifest.json')
+    if digest(source)!=facts['source_manifest_sha256']:raise Hold('Maintenance source receipt differs')
+    plan=json.loads(source)
+    if (plan.get('release')!=facts['release'] or plan.get('parent_image_id')!=EXPECTED_PARENT_IMAGE
+            or plan.get('parent_runtime_manifest_sha256')!=EXPECTED_PARENT_RUNTIME
+            or not isinstance(plan.get('files'),dict) or len(plan['files'])!=EXPECTED_FILE_COUNT):
+        raise Hold('Reviewed maintenance parent/source plan differs')
+    parent_runtime=plain(RELEASE_DIR+'/parent-runtime-manifest.json',maximum=16*1024*1024)
+    if digest(parent_runtime)!=EXPECTED_PARENT_RUNTIME:raise Hold('Inherited login runtime manifest differs')
+    parent_overlays=json.loads(parent_runtime).get('sourceOverlays',[])
+    if (not isinstance(parent_overlays,list) or len(parent_overlays)<2
+            or parent_overlays[-2].get('release')!='jakh-access-presets-20261019-r1'
+            or parent_overlays[-2].get('manifest_sha256')!=EXPECTED_ACCESS_MANIFEST
+            or parent_overlays[-1].get('release')!=EXPECTED_LOGIN_RELEASE
+            or parent_overlays[-1].get('manifest_sha256')!=EXPECTED_LOGIN_MANIFEST):
+        raise Hold('Inherited access and login source provenance is missing')
+    runtime=plain(Path(facts['runtime_root'])/'runtime-manifest.json',maximum=16*1024*1024)
+    if digest(runtime)!=facts['runtime_manifest_sha256']:raise Hold('Verified maintenance runtime manifest differs')
+    expected_overlay={'release':facts['release'],'manifest_sha256':facts['source_manifest_sha256'],
+      'parent_image_id':EXPECTED_PARENT_IMAGE,'parent_runtime_manifest_sha256':EXPECTED_PARENT_RUNTIME,
+      'files':plan['files']}
+    overlays=json.loads(runtime).get('sourceOverlays',[])
+    if overlays!=parent_overlays+[expected_overlay]:
+        raise Hold('Exact parent history and single maintenance source receipt required')
+    resolved={v[4][0] for v in socket.getaddrinfo('db',5432,socket.AF_INET,socket.SOCK_STREAM)}
+    if resolved!={facts['db_ip']}:raise Hold('Hosts pin does not exclusively select restored PostgreSQL')
+    import psycopg2
+    connection=psycopg2.connect(host='db',port=5432,dbname=options['db_name'],user=options['db_user'],
+      password=options['db_password'],connect_timeout=10,options='-c statement_timeout=5000')
+    try:
+        connection.set_session(readonly=True,autocommit=False)
+        with connection.cursor() as cr:identity_query(cr,facts)
+    finally:
+        connection.rollback();connection.close()
+    importlib.import_module('jakh_erp.init')
+    for first,second in facts['import_aliases']:
+        if importlib.import_module(first) is not importlib.import_module(second):raise Hold('Framework alias objects differ')
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode',choices=('check','serve'))
+    parser.add_argument('--facts',required=True);parser.add_argument('--facts-sha256',required=True)
+    parser.add_argument('--config',required=True);parser.add_argument('--cron-threads',type=int,choices=(0,1),default=0)
+    args=parser.parse_args()
+    try:
+        data=plain(args.facts,private=True)
+        if digest(data)!=args.facts_sha256:raise Hold('Pinned launcher facts differ')
+        facts=validate_facts(json.loads(data));guard(facts,args.config)
+        print('JAKH_PROMOTION_START_GUARD '+json.dumps({'verified':True,'company_id':facts['company_id'],
+          'cron_threads':args.cron_threads,'credential_values_printed':False}),flush=True)
+        if args.mode=='serve':
+            os.execv(facts['python_executable'],[facts['python_executable'],'-m','jakh_erp','-c',args.config,
+              '-d',facts['database'],'--http-interface','0.0.0.0','--http-port','8069','--proxy-mode',
+              '--workers','0','--max-cron-threads',str(args.cron_threads)])
+    except Exception as error:
+        print('PROMOTION_START_REFUSED '+(str(error) if isinstance(error,Hold) else type(error).__name__),file=sys.stderr)
+        raise SystemExit(2)
+
+
+if __name__=='__main__':main()
