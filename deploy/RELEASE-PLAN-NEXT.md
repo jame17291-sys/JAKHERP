@@ -1,3 +1,16 @@
+# Release r2 (21 October 2026, prepared): Brevo mail + compact enquiry screen
+
+Parent: the live r1 ERP (`jakh-maintenance-r1-live`). Only `jakh_branding`
+changes (9 files, `deploy/release/expected-delta.json`); the website gets the
+one changed server file; the gateway is untouched. Stages as in r1: build →
+backup → rehearse → cutover, then `mail` instead of `web`: it asks for the Brevo
+API key (hidden), adds the ERP's "Brevo (jakh.net)" mail server and the
+jakh.net sender, sends one test email to the owner, and restarts the website
+with the key. `mail-rollback` archives the ERP server and restores the r1
+website folder. The ERP container can reach api.brevo.com (checked read-only).
+
+---
+
 > **Completed 21 October 2026** — see `CURRENT-RELEASE.md`. PDF sandbox remains a known limitation.
 
 # Next production release — plan (not started)

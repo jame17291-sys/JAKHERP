@@ -54,6 +54,26 @@ class ReleaseController(unittest.TestCase):
             with self.subTest(bad=bad), mock.patch.object(release, 'clean_rehearsal'), self.assertRaises(release.Stop):
                 release.stage_accept_rehearsal(None)
 
+    def test_mail_stage_needs_the_cutover_and_a_plausible_key_before_changing_anything(self):
+        with self.live(), self.assertRaises(release.Stop):
+            release.stage_mail(None)
+        release.receipt('cutover', {'results': {}})
+        release.receipt('build', {'website_image_id': 'sha256:' + 'c' * 64})
+        with self.live(), mock.patch('getpass.getpass', return_value='too-short'), \
+                mock.patch.object(release, 'compose') as compose, self.assertRaises(release.Stop) as stopped:
+            release.stage_mail(None)
+        self.assertIn('nothing was changed', str(stopped.exception))
+        compose.assert_not_called()
+        self.assertFalse((release.RELEASE_ROOT / 'web').exists())
+
+    def test_expected_delta_matches_the_launcher_file_count(self):
+        delta = json.loads((ROOT / 'deploy/release/expected-delta.json').read_text())
+        spec = importlib.util.spec_from_file_location('jakh_release_launcher_count', ROOT / 'deploy/release/promoted_launcher.py')
+        launcher = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(launcher)
+        self.assertEqual(len(delta['changed']) + len(delta['new']), launcher.EXPECTED_FILE_COUNT)
+        self.assertEqual((delta['release'], launcher.EXPECTED_RELEASE), (release.RELEASE, release.RELEASE))
+
     def test_receipts_are_private_and_record_the_release(self):
         data = release.receipt('facts-check', {'value': 1})
         path = release.RELEASE_ROOT / 'facts-check.receipt.json'

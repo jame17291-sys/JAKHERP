@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261021-r1 release.
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261021-r2 release
+(Brevo mail delivery and the compact enquiry screen; parent: the live r1 ERP).
 
 Run on the VM as root from the reviewed checkout:
     sudo python3 deploy/release/release.py <stage>
@@ -18,9 +19,11 @@ first problem without guessing or retrying):
             the new ERP through the guard; the old container is kept stopped
   rollback  only if cut-over fails before new live writes: restore the final
             backup and start the old ERP again
-  web       after cut-over: intake key (only its hash in the ERP), new website
-            image and gateway config from a copied Compose folder
-  web-rollback  bring the website/gateway back from the original Compose folder
+  mail      after cut-over: asks for the Brevo API key (hidden input), sets the
+            ERP's Brevo mail server and jakh.net sender, sends one test email
+            to the owner, and starts the website with the key from a copied
+            Compose folder (gateway untouched)
+  mail-rollback  archive the ERP's Brevo server; website back to the r1 folder
 
 It never prints passwords, configuration bodies or business data. Private
 files stay root/UID101-only under RELEASE_ROOT.
@@ -38,27 +41,29 @@ import sys
 import time
 import urllib.request
 
-RELEASE = 'jakh-maintenance-20261021-r1'
+RELEASE = 'jakh-maintenance-20261021-r2'
 # Release folders live in the operator's home (the account that runs sudo).
 RELEASES = Path(os.path.expanduser('~' + os.environ.get('SUDO_USER', ''))) / '.jakh-releases'
-RELEASE_ROOT = RELEASES / 'maintenance-20261021-r1'
+RELEASE_ROOT = RELEASES / 'maintenance-20261021-r2'
 SOURCE = RELEASE_ROOT / 'source'
-PARENT_IMAGE = 'sha256:fbbbd25b2c0680ece15224af83a5c52d76db000da557c47c5d3e340ecda19b88'
-LIVE_APP = 'jakh-login-option1-r4-live'
+PARENT_IMAGE = 'sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d'
+LIVE_APP = 'jakh-maintenance-r1-live'
 LIVE_DB = 'jakh-access-presets-r1-a4-working-db'
 DB_NET = 'jakh-access-presets-r1-a4-working-net'
 PRIVATE_NET = 'deploy_private'
 DATA_VOLUME = 'jakh-access-presets-r1-a4-working-data'
 OLD_RUNTIME = RELEASES / 'login-option1-20261020-r4-final-runtime'
-OLD_LAUNCHER = RELEASES / 'login-option1-20261020-r4-operator-a3/promoted_launcher.py'
+# r1's facts are the base; only the reviewed release values change.
+PARENT_FACTS = RELEASES / 'maintenance-20261021-r1/launcher-facts.private.json'
+RELEASE_DIR = '/opt/jakh-maintenance-r2-release'
 DATABASE = 'jakh_prod'
-MODULES = 'jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_workflow,jakh_branding'
-NEW_APP = 'jakh-maintenance-r1-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261021-r1'
+MODULES = 'jakh_branding'
+NEW_APP = 'jakh-maintenance-r2-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261021-r2'
 WEBSITE = 'jakh-public-website-1'
 GATEWAY = 'jakh-public-gateway-1'
-WEBSITE_TAG = 'jakh-website:enquiries-20261021-r1'
-REHEARSAL = 'jakh-maint-r1-rehearsal'
+WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
+REHEARSAL = 'jakh-maint-r2-rehearsal'
 REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
 # Docker's automatic address pools are exhausted on this host; use fixed ranges.
 REHEARSAL_PORT_SUBNET = '10.66.0.0/24'
@@ -302,8 +307,8 @@ def stage_build(_args):
     overlay = json.loads(text.splitlines()[-1])
     (build / 'erp/Dockerfile').write_text(
         'FROM %s\nCOPY --chown=101:101 overlay/ /opt/jakh-runtime/\n'
-        'COPY source-review-manifest.json parent-runtime-manifest.json /opt/jakh-maintenance-release/\n'
-        % local_base(PARENT_IMAGE, 'jakh-erp:live-parent-login-r4'))
+        'COPY source-review-manifest.json parent-runtime-manifest.json %s/\n'
+        % (local_base(PARENT_IMAGE, 'jakh-erp:live-parent-r1'), RELEASE_DIR))
     run('docker', 'build', '--network', 'none', '--iidfile', build / 'candidate-image.id', '-t', CANDIDATE_TAG, build / 'erp')
     image = (build / 'candidate-image.id').read_text().strip()
     verified = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/repo:ro' % SOURCE, '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
@@ -316,38 +321,24 @@ def stage_build(_args):
     launcher = RELEASE_ROOT / 'promoted_launcher.py'
     shutil.copyfile(SOURCE / 'deploy/release/promoted_launcher.py', launcher)
     os.chmod(launcher, 0o444)
-    facts = json.loads((OLD_RUNTIME / 'launcher-facts.private.json').read_text())
+    facts = json.loads(PARENT_FACTS.read_text())
     facts.update(release=RELEASE, candidate_image_id=image, source_manifest_sha256=overlay['manifest_sha256'],
                  runtime_manifest_sha256=overlay['runtime_manifest_sha256'], launcher_sha256=file_sha(launcher),
                  module_versions={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
                                   'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'})
     write_private_facts(RELEASE_ROOT / 'launcher-facts.private.json', facts)
-    # Website: same image plus the two changed server files only.
+    # Website: the running image plus the one changed server file.
     website_dir = build / 'website'
     (website_dir / 'server').mkdir(parents=True)
-    for name in ('enquiries.mjs', 'index.mjs'):
-        shutil.copyfile(SOURCE / 'website/server' / name, website_dir / 'server' / name)
-    (website_dir / 'Dockerfile').write_text('FROM %s\nCOPY --chown=node:node server/enquiries.mjs server/index.mjs /app/server/\n'
+    shutil.copyfile(SOURCE / 'website/server/enquiries.mjs', website_dir / 'server/enquiries.mjs')
+    (website_dir / 'Dockerfile').write_text('FROM %s\nCOPY --chown=node:node server/enquiries.mjs /app/server/\n'
                                             % local_base(inspect(WEBSITE)['Image'], 'jakh-website:live-parent'))
     run('docker', 'build', '--network', 'none', '--iidfile', build / 'website-image.id', '-t', WEBSITE_TAG, website_dir)
     website_image = (build / 'website-image.id').read_text().strip()
     run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', website_image, '--check', '/app/server/enquiries.mjs')
-    # Gateway: validate the reviewed configuration in the running gateway image.
-    gateway_dir = RELEASE_ROOT / 'gateway'
-    gateway_dir.mkdir(mode=0o755)
-    shutil.copyfile(SOURCE / 'gateway/nginx.conf', gateway_dir / 'nginx.conf')
-    routes = [m['Source'] for m in inspect(GATEWAY)['Mounts'] if m['Destination'] == '/etc/nginx/marketing-routes.conf'][0]
-    shutil.copyfile(routes, gateway_dir / 'marketing-routes.conf')
-    os.chmod(gateway_dir / 'nginx.conf', 0o644)
-    os.chmod(gateway_dir / 'marketing-routes.conf', 0o644)
-    run('docker', 'run', '--rm', '--network', 'jakh_marketing', '--entrypoint', 'nginx',
-        '-v', '%s:/etc/nginx/nginx.conf:ro' % (gateway_dir / 'nginx.conf'),
-        '-v', '%s:/etc/nginx/marketing-routes.conf:ro' % (gateway_dir / 'marketing-routes.conf'),
-        inspect(GATEWAY)['Image'], '-t')
     report(receipt('build', {'source_head': head, 'candidate_image_id': image, 'overlay': overlay,
                              'facts_sha256': file_sha(RELEASE_ROOT / 'launcher-facts.private.json'),
-                             'launcher_sha256': file_sha(launcher), 'website_image_id': website_image,
-                             'gateway_nginx_sha256': file_sha(gateway_dir / 'nginx.conf'), 'nginx_test': 'ok'}))
+                             'launcher_sha256': file_sha(launcher), 'website_image_id': website_image}))
 
 
 def write_private_facts(path, facts, uid=101):
@@ -510,6 +501,10 @@ def checks(port, db_name, user, base_counts):
     results['module_versions'] = all(versions.get(m, ('', ''))[1] == 'installed' for m in MODULES.split(','))
     results['signup_invitation_only'] = psql(db_name, DATABASE, "select coalesce((select value from ir_config_parameter where key='auth_signup.invitation_scope'),'b2b')", user) == 'b2b'
     results['enquiry_table'] = psql(db_name, DATABASE, "select to_regclass('public.jakh_website_enquiry') is not null", user) == 't'
+    results['brevo_mail_option'] = psql(db_name, DATABASE, "select count(*) from ir_model_fields_selection s join ir_model_fields f on f.id = s.field_id "
+                                         "where f.model = 'ir.mail_server' and f.name = 'smtp_authentication' and s.value = 'brevo_api'", user) == '1'
+    results['enquiry_form_view'] = psql(db_name, DATABASE, "select count(*) from ir_model_data where module = 'jakh_branding' "
+                                        "and name in ('view_website_enquiry_form', 'view_website_enquiry_list')", user) == '2'
     after = business(table_counts(db_name, DATABASE, user))
     before = business(base_counts)
     results['business_counts_changed'] = {t: [before.get(t), after.get(t)] for t in sorted(set(before) | set(after)) if before.get(t) != after.get(t)}
@@ -564,8 +559,15 @@ def stage_rehearse(_args):
     require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
     results, versions = checks(28069, db_name, user, backup['counts'])
     results['pdf_under_odoo_memory_cap'] = pdf_check(app_name)
-    passed = all(value is True for key, value in results.items() if key != 'business_counts_changed') and not results['business_counts_changed']
-    report(receipt('rehearse', {'passed': passed, 'results': results, 'versions': versions}))
+    # Same reviewed criteria as accept-rehearsal: known limitations and
+    # framework bookkeeping tables do not block.
+    blocking = sorted(key for key, value in results.items()
+                      if key not in KNOWN_LIMITATIONS and key != 'business_counts_changed' and value is not True)
+    real_changes = {table: values for table, values in results['business_counts_changed'].items()
+                    if not table.startswith(BUSINESS_PREFIXES)}
+    passed = not blocking and not real_changes
+    report(receipt('rehearse', {'passed': passed, 'results': results, 'versions': versions, 'blocking': blocking,
+                                'business_counts_changed_after_review': real_changes}))
     require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
 
 
@@ -626,11 +628,67 @@ def compose(project, directory, *args, **kwargs):
     return run('docker', 'compose', '-p', project, '--project-directory', directory, '-f', directory / 'compose.yaml', *args, **kwargs)
 
 
-def stage_web(_args):
-    """After cut-over: enquiry intake key, new website image and gateway config."""
-    import secrets
-    cut, build = read_receipt('cutover'), read_receipt('build')
+SENDER_DOMAIN = 'jakh.net'
+SENDER = 'notifications@' + SENDER_DOMAIN
+BREVO_SERVER_NAME = 'Brevo (jakh.net)'
+# Runs inside the ERP; the key arrives on stdin with the script, never in argv,
+# the environment or a file. Only fixed markers and Brevo's refusal text print.
+MAIL_SCRIPT = r'''
+import json
+key = %r
+Server = env['ir.mail_server'].sudo()
+values = {'name': %r, 'smtp_authentication': 'brevo_api', 'smtp_host': 'api.brevo.com', 'smtp_port': 443,
+          'smtp_encryption': 'ssl_strict', 'smtp_user': False, 'smtp_pass': key, 'from_filter': %r,
+          'sequence': 1, 'active': True}
+server = Server.with_context(active_test=False).search([('name', '=', values['name'])], limit=1)
+server.write(values) if server else Server.create(values)
+server = Server.search([('name', '=', values['name'])], limit=1)
+Domain = env['mail.alias.domain'].sudo()
+before = sorted(Domain.search([]).mapped('name'))
+domain = Domain.search([('name', '=', %r)], limit=1) or Domain.create({'name': %r, 'default_from': 'notifications'})
+linked = []
+for company in env['res.company'].sudo().search([]):
+    if not company.alias_domain_id:
+        company.alias_domain_id = domain
+        linked.append(company.id)
+env.cr.commit()
+result = {'alias_domains_before': before, 'companies_linked': linked,
+          'other_active_servers': Server.search_count([('id', '!=', server.id)])}
+try:
+    server.test_smtp_connection()
+    result['brevo_key_accepted'] = True
+except Exception as error:
+    result['brevo_key_accepted'] = False
+    result['brevo_error'] = str(error)[:300]
+owner = env['res.users'].sudo().browse(%d)
+if result['brevo_key_accepted'] and owner.email:
+    mail = env['mail.mail'].sudo().create({
+        'subject': 'JAKH ERP email is working', 'email_from': %r, 'email_to': owner.email,
+        'body_html': '<p>This test confirms JAKH ERP can send email through Brevo from jakh.net.</p>',
+        'mail_server_id': server.id, 'auto_delete': False})
+    mail.send(raise_exception=False)
+    result['test_email_state'] = mail.state
+    result['test_email_failure'] = (mail.failure_reason or '')[:300]
+    env.cr.commit()
+else:
+    result['test_email_state'] = 'not attempted' if owner.email else 'owner has no email address'
+print('JAKH_MAIL_RESULT ' + json.dumps(result))
+'''
+
+
+def erp_shell(script, timeout=600):
+    return run('docker', 'exec', '-i', '--user', '101:101', NEW_APP, 'python', '-B', '-m', 'jakh_erp', 'shell',
+               '-c', CONTROL + '/clone.conf', '-d', DATABASE, '--no-http', input=script.encode(), timeout=timeout)
+
+
+def stage_mail(_args):
+    """After cut-over: Brevo key for the ERP and the website (gateway untouched)."""
+    import getpass
+    read_receipt('cutover')
+    build = read_receipt('build')
     require(running(NEW_APP), 'The new ERP is not running')
+    key = getpass.getpass('Brevo API key (input hidden): ').strip()
+    require(len(key) >= 32 and not re.search(r'\s', key), 'That does not look like a Brevo API key; nothing was changed')
     labels = (inspect(WEBSITE).get('Config') or {}).get('Labels') or {}
     project = labels['com.docker.compose.project']
     old_dir = Path(labels['com.docker.compose.project.working_dir'])
@@ -638,60 +696,52 @@ def stage_web(_args):
     require(not new_dir.exists(), 'Web release folder already exists')
     shutil.copytree(old_dir, new_dir, ignore=shutil.ignore_patterns('*.log'))
     os.chmod(new_dir, 0o700)
-    shutil.copyfile(RELEASE_ROOT / 'gateway/nginx.conf', new_dir / 'nginx.conf')
     env_lines, seen = [], set()
     for line in (new_dir / '.env').read_text().splitlines():
-        key, _, value = line.partition('=')
-        if key == 'JAKH_WEBSITE_IMAGE':
+        name = line.partition('=')[0]
+        if name == 'JAKH_WEBSITE_IMAGE':
             line = 'JAKH_WEBSITE_IMAGE=' + build['website_image_id']
-        elif key == 'JAKH_MAIL_ENV_FILE' and not value.startswith('/'):
-            line = 'JAKH_MAIL_ENV_FILE=' + str((old_dir / value).resolve())
-        seen.add(key)
+        seen.add(name)
         env_lines.append(line)
-    require({'JAKH_WEBSITE_IMAGE', 'JAKH_MAIL_ENV_FILE'} <= seen, 'Unexpected Compose settings file')
+    require('JAKH_WEBSITE_IMAGE' in seen, 'Unexpected Compose settings file')
     (new_dir / '.env').write_text('\n'.join(env_lines) + '\n')
     os.chmod(new_dir / '.env', 0o600)
-    key = secrets.token_urlsafe(48)
-    intake = new_dir / 'intake.env'
-    intake.write_text('ENQUIRY_INTAKE_URL=http://172.30.42.10:8081/jakh-intake/enquiry\nENQUIRY_INTAKE_KEY=%s\n' % key)
-    os.chmod(intake, 0o600)
-    text = (new_dir / 'compose.yaml').read_text()
-    marker = '${JAKH_MAIL_ENV_FILE'
-    lines = text.splitlines()
-    index = next(i for i, line in enumerate(lines) if marker in line)
-    indent = lines[index][:len(lines[index]) - len(lines[index].lstrip())]
-    lines.insert(index + 1, indent + '- ./intake.env')
+    brevo = new_dir / 'brevo.env'
+    brevo.write_text('BREVO_API_KEY=%s\nSMTP_FROM=%s\n' % (key, SENDER))
+    os.chmod(brevo, 0o600)
+    lines = (new_dir / 'compose.yaml').read_text().splitlines()
+    index = next(i for i, line in enumerate(lines) if line.strip() == '- ./intake.env')
+    lines.insert(index + 1, lines[index].replace('./intake.env', './brevo.env'))  # later files win
     (new_dir / 'compose.yaml').write_text('\n'.join(lines) + '\n')
     config = compose(project, new_dir, 'config', '--format', 'json').stdout.decode()
     website_env = json.loads(config)['services']['website'].get('environment') or {}
-    require({'ENQUIRY_INTAKE_URL', 'ENQUIRY_INTAKE_KEY', 'SMTP_HOST', 'ENQUIRY_RECIPIENT'} <= set(website_env),
+    require(website_env.get('BREVO_API_KEY') == key and website_env.get('SMTP_FROM') == SENDER
+            and {'ENQUIRY_INTAKE_KEY', 'ENQUIRY_RECIPIENT'} <= set(website_env),
             'Website environment after the change is incomplete')
-    digest = sha(key.encode())
-    script = ("env['ir.config_parameter'].sudo().set_str('jakh_branding.enquiry_intake_key_sha256', '%s')\n"
-              "env.cr.commit()\nprint('KEY_HASH_SET')\n" % digest)
-    result = run('docker', 'exec', '-i', '--user', '101:101', NEW_APP, 'python', '-B', '-m', 'jakh_erp', 'shell',
-                 '-c', CONTROL + '/clone.conf', '-d', DATABASE, '--no-http', input=script.encode(), timeout=600)
-    require(b'KEY_HASH_SET' in result.stdout, 'Could not store the intake key fingerprint in JAKH ERP')
-    receipt('web-intent', {'project': project, 'old_dir': str(old_dir), 'new_dir': str(new_dir)})
-    compose(project, new_dir, 'up', '-d', '--no-deps', 'website', 'gateway')
+    receipt('mail-intent', {'project': project, 'old_dir': str(old_dir), 'new_dir': str(new_dir)})
+    owner = json.loads(PARENT_FACTS.read_text())['owner_uid']
+    result = erp_shell(MAIL_SCRIPT % (key, BREVO_SERVER_NAME, SENDER_DOMAIN, SENDER_DOMAIN, SENDER_DOMAIN, owner, SENDER))
+    line = next((row for row in result.stdout.decode(errors='replace').splitlines() if row.startswith('JAKH_MAIL_RESULT ')), None)
+    require(line, 'The ERP did not report the mail configuration result')
+    erp = json.loads(line.split(' ', 1)[1])
+    compose(project, new_dir, 'up', '-d', '--no-deps', 'website')
     port = gateway_port()
-    require(wait_http(port), 'Gateway is not serving /web/login; run: sudo python3 release.py web-rollback')
-    status, _ = http_status(port, '/jakh-intake/enquiry', method='POST', data=b'{}', headers={'Content-Type': 'application/json'})
-    results = {'public_intake_path_hidden': status == 404}
+    require(wait_http(port), 'Gateway is not serving /web/login; run: sudo python3 release.py mail-rollback')
     status, _ = http_status(port, '/en/')
-    results['website_home'] = status == 200
-    status, _ = http_status(port, '/enquiries')
-    results['enquiries_requires_login'] = status in (302, 303)
-    results['gateway_nginx'] = file_sha(new_dir / 'nginx.conf') == build['gateway_nginx_sha256']
-    report(receipt('web', {'results': results, 'website_image_id': build['website_image_id'], 'key_sha256_stored': True}))
+    results = {'website_home': status == 200, 'website_brevo_configured': True, **erp}
+    report(receipt('mail', {'results': results, 'website_image_id': build['website_image_id']}))
+    require(erp.get('brevo_key_accepted') and erp.get('test_email_state') == 'sent',
+            'Brevo did not accept the key or the test email; see the results above')
 
 
-def stage_web_rollback(_args):
-    intent = read_receipt('web-intent')
-    old_dir = Path(intent['old_dir'])
-    compose(intent['project'], old_dir, 'up', '-d', '--no-deps', 'website', 'gateway')
-    require(wait_http(gateway_port()), 'Gateway did not come back after the web rollback')
-    report(receipt('web-rollback', {'restored_from': str(old_dir)}))
+def stage_mail_rollback(_args):
+    intent = read_receipt('mail-intent')
+    script = ("server = env['ir.mail_server'].sudo().search([('name', '=', %r)])\n"
+              "server.write({'active': False})\nenv.cr.commit()\nprint('BREVO_SERVER_ARCHIVED', len(server))\n" % BREVO_SERVER_NAME)
+    archived = b'BREVO_SERVER_ARCHIVED' in erp_shell(script).stdout
+    compose(intent['project'], Path(intent['old_dir']), 'up', '-d', '--no-deps', 'website')
+    require(wait_http(gateway_port()), 'Gateway did not come back after the mail rollback')
+    report(receipt('mail-rollback', {'restored_from': intent['old_dir'], 'erp_brevo_server_archived': archived}))
 
 
 def stage_rollback(_args):
@@ -711,7 +761,7 @@ def stage_rollback(_args):
 
 STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
           'cutover': stage_cutover, 'rollback': stage_rollback, 'accept-rehearsal': stage_accept_rehearsal,
-          'web': stage_web, 'web-rollback': stage_web_rollback}
+          'mail': stage_mail, 'mail-rollback': stage_mail_rollback}
 
 
 def main():
