@@ -58,6 +58,9 @@ WEBSITE_TAG = 'jakh-website:enquiries-20261021-r1'
 REHEARSAL = 'jakh-maint-r1-rehearsal'
 REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
 CONTROL = '/run/control'
+# Same hardening as the live ERP container (observed by the facts stage).
+APP_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=128m',
+                 '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--log-driver', 'json-file']
 BUSINESS_PREFIXES = ('ir_', 'mail_', 'bus_', 'base_', 'web_', 'res_users_log', 'auth_', 'iap_', 'digest_',
                      'res_groups', 'res_lang', 'jakh_website_enquiry', 'res_config', 'rule_', 'report_')
 
@@ -233,6 +236,28 @@ def stage_facts(_args):
     print('OTHER', json.dumps({k: v for k, v in data.items() if k not in ('app', 'db', 'website', 'gateway')}, separators=(',', ':')))
 
 
+SECRET_WORDS = re.compile(r'(?i)(pass|secret|token|key|smtp_user|recipient|smtp_from)')
+
+
+def stage_webfacts(_args):
+    """Read-only: the website/gateway Compose definition with secret values masked."""
+    labels = (inspect(WEBSITE).get('Config') or {}).get('Labels') or {}
+    print('PROJECT', labels.get('com.docker.compose.project'))
+    for name in (labels.get('com.docker.compose.project.config_files') or '').split(','):
+        path = Path(name)
+        print('== %s (%s)' % (path, 'exists' if path.is_file() else 'missing'))
+        if not path.is_file():
+            continue
+        for line in path.read_text().splitlines():
+            key, separator, value = line.partition(':') if ':' in line else line.partition('=')
+            if separator and value.strip() and SECRET_WORDS.search(key) and not value.strip().startswith(('${', '[', '-')):
+                line = key + separator + ' <masked>'
+            print(line)
+        for env_file in sorted(path.parent.glob('*.env')) + sorted(path.parent.glob('.env*')):
+            print('env file present:', env_file.name, 'variables:', ' '.join(sorted(
+                row.split('=')[0] for row in env_file.read_text().splitlines() if '=' in row and not row.startswith('#'))))
+
+
 def stage_build(_args):
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require((SOURCE / '.git').exists(), 'Reviewed checkout missing at ' + str(SOURCE))
@@ -360,6 +385,7 @@ def make_db(name, network, ip, volume, user):
     binds = db['HostConfig']['Binds'] or []
     env = [item for item in db['Config']['Env'] if item.split('=')[0] in ('POSTGRES_PASSWORD_FILE', 'POSTGRES_INITDB_ARGS', 'POSTGRES_USER', 'POSTGRES_DB', 'PGDATA')]
     args = ['docker', 'run', '-d', '--name', name, '--network', network, '--ip', ip, '--network-alias', 'db',
+            '--security-opt', 'no-new-privileges',
             '-v', '%s:/var/lib/postgresql/data' % volume]
     for bind in binds:
         if bind.split(':')[1] != '/var/lib/postgresql/data':
@@ -391,8 +417,8 @@ def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
         'tar -C /data -xf /backup/data.tar && chown -R 101:101 /data')
 
 
-def upgrade(image, network, data_volume, log_path):
-    result = run('docker', 'run', '--rm', '--network', network, '--user', '101:101',
+def upgrade(image, network, data_volume, log_path, db_ip):
+    result = run('docker', 'run', '--rm', '--network', network, *APP_HARDENING, '--add-host', 'db:' + db_ip,
                  '-v', '%s:%s/clone.conf:ro' % (OLD_RUNTIME / 'serving.conf', CONTROL), '-v', '%s:/var/lib/jakh-odoo' % data_volume,
                  image, 'python', '-B', '-m', 'jakh_erp', '-c', CONTROL + '/clone.conf', '-d', DATABASE, '-u', MODULES,
                  '--stop-after-init', '--no-http', '--max-cron-threads', '0', check=False, timeout=3600)
@@ -405,7 +431,9 @@ def upgrade(image, network, data_volume, log_path):
 
 def run_app(name, image, network, data_volume, facts_path, launcher, port=None, extra_networks=(), aliases=(), cron=1):
     facts_sha = file_sha(facts_path)
-    args = ['docker', 'create', '--name', name, '--user', '101:101', '--restart', 'unless-stopped', '--network', network,
+    db_ip = json.loads(facts_path.read_text())['db_ip']
+    args = ['docker', 'create', '--name', name, *APP_HARDENING, '--add-host', 'db:' + db_ip,
+            '--restart', 'unless-stopped', '--network', network,
             '-v', '%s:%s/clone.conf:ro' % (OLD_RUNTIME / 'serving.conf', CONTROL),
             '-v', '%s:%s/facts.json:ro' % (facts_path, CONTROL), '-v', '%s:%s/promoted_launcher.py:ro' % (launcher, CONTROL),
             '-v', '%s:/var/lib/jakh-odoo' % data_volume]
@@ -471,7 +499,7 @@ def stage_rehearse(_args):
     restore_into(db_name, data_volume, RELEASE_ROOT / 'backup', user)
     restored = table_counts(db_name, DATABASE, user)
     require(business(restored) == business(backup['counts']), 'Restored copy differs from the backup counts')
-    upgrade(image, network, data_volume, RELEASE_ROOT / 'rehearsal-upgrade.log')
+    upgrade(image, network, data_volume, RELEASE_ROOT / 'rehearsal-upgrade.log', REHEARSAL_DB_IP)
     facts = json.loads((RELEASE_ROOT / 'launcher-facts.private.json').read_text())
     facts['db_ip'] = REHEARSAL_DB_IP
     rehearsal_facts = RELEASE_ROOT / 'rehearsal-facts.private.json'
@@ -508,7 +536,8 @@ def stage_cutover(_args):
     final = RELEASE_ROOT / 'final-backup'
     details = backup_into(final)
     receipt('final-backup', {k: v for k, v in details.items() if k != 'counts'} | {'counts': details['counts']})
-    upgrade(image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'cutover-upgrade.log')
+    upgrade(image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'cutover-upgrade.log',
+            inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'])
     run_app(NEW_APP, image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'launcher-facts.private.json',
             RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET], aliases=['app'])
     require(wait_http(port), 'New ERP did not answer through the gateway; run the rollback stage')
@@ -532,7 +561,7 @@ def stage_rollback(_args):
     report(receipt('rollback', {'restored_from': str(final), 'old_app_running': running(LIVE_APP)}))
 
 
-STAGES = {'facts': stage_facts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
+STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
           'cutover': stage_cutover, 'rollback': stage_rollback}
 
 
