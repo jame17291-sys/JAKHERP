@@ -1,0 +1,42 @@
+.o_main_navbar .jakh_view_as {
+    flex: 0 0 auto;
+    margin-inline: 3px;
+    .jakh_view_as_button {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 36px;
+        padding: 5px 9px;
+        border: 1px solid var(--jakh-line, #e0e7e6);
+        border-radius: 7px;
+        background: #fff;
+        color: var(--jakh-teal, #146e65);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        .oi { font-size: 18px; }
+        &:hover { background: #edf6f3; }
+        &:focus-visible { outline: 2px solid #146e65; outline-offset: 2px; }
+    }
+}
+// Unmistakable while switched: the whole bar shows whose view this is.
+.o_main_navbar .jakh_view_as_active {
+    padding: 4px 6px 4px 12px;
+    border-radius: 7px;
+    background: #b45309;
+    color: #fff;
+    font-size: 13px;
+    white-space: nowrap;
+    .btn {
+        font-weight: 600;
+        background: #fff !important;
+        color: #92400e !important;
+        border: 0 !important;
+        box-shadow: none;
+        &:hover { background: #fef3c7 !important; }
+    }
+}
+@media (max-width: 767px) {
+    .o_main_navbar .jakh_view_as_label { display: none; }
+    .o_main_navbar .jakh_view_as_button span { display: none; }
+}

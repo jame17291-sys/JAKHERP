@@ -1,6 +1,10 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
+# Designation preset -> role centre family. Families without a provider fall
+# back to the shared overview; more families follow the Financial Controller.
+ROLE_FAMILIES = {'financial_controller': 'finance', 'cfo': 'finance'}
+
 
 class Dashboard(models.AbstractModel):
     _name = 'jakh.dashboard'
@@ -56,9 +60,23 @@ class Dashboard(models.AbstractModel):
             portfolio = self.env['jakh.construction.control'].get_portfolio(
                 project_offsets=project_offsets, project_limit=project_limit)
         return {
+            'role_centre': self._jakh_role_centre(),
             'companies': self.env.companies.mapped('name'),
             'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
             'cards': cards,
             'portfolio': portfolio,
             'notice': self.env._('Record counts for your selected companies and access rights. Overdue invoices and bills include only posted, unpaid or partially paid documents past their due date; payments in progress are excluded. Pending receipts exclude drafts and completed or cancelled transfers. No currency amounts are combined.'),
         }
+
+    @api.model
+    def _jakh_role_centre(self):
+        """Role-specific KPIs, reminders and reports for the user's designation preset."""
+        preset = self.env.user.jakh_access_preset_id
+        family = ROLE_FAMILIES.get(preset.code)
+        provider = family and getattr(self, '_jakh_role_centre_%s' % family, None)
+        if not provider:
+            return False
+        data = provider()
+        if not data:
+            return False
+        return {'family': family, 'title': preset.name, **data}

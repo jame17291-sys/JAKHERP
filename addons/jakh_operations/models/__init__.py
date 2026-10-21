@@ -24,3 +24,4 @@ from . import measured_billing
 
 from . import forecast_reconciliation
 from . import access_policy
+from . import role_centre

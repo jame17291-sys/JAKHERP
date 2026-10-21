@@ -1,0 +1,17 @@
+<odoo>
+  <record id="settings_view_as" model="ir.ui.view">
+    <field name="name">JAKH View as setting</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='general_settings']" position="inside">
+        <block title="Demonstration" name="jakh_demonstration">
+          <setting id="jakh_demonstration_database" string="Demonstration database"
+                   help="Lets administrators use View as (top right) to switch into a demonstration user for any designation and back. Every switch is recorded in the audit log. Keep this off for databases with real customer data.">
+            <field name="jakh_demonstration_database"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

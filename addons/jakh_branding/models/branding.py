@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
+from odoo.http import request
 from odoo.tools import BinaryBytes, file_open
 
 from ..brand_assets import company_logo_png, icon_png
@@ -29,6 +30,13 @@ class Http(models.AbstractModel):
         result['support_url'] = '/jakh/help'
         result['product_name'] = 'JAKH ERP'
         result['product_version'] = '2.0'
+        # View as: the banner while switched, and the menu for administrators
+        # on demonstration databases. Never exposes the origin account.
+        viewing = request.session.get('jakh_view_as') if request else None
+        result['jakh_view_as'] = {
+            'active': bool(viewing), 'preset': viewing and viewing.get('preset'),
+            'enabled': bool(not viewing and self.env.user._is_internal() and self.env['jakh.view.as']._allowed()),
+        }
         return result
 
     def webclient_rendering_context(self):

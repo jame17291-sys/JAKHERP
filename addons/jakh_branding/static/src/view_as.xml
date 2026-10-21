@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_branding.ViewAs">
+        <div t-if="this.info.active" class="jakh_view_as jakh_view_as_active d-flex align-items-center" role="status">
+            <span class="jakh_view_as_label">Viewing as <strong t-out="this.info.preset"/></span>
+            <button type="button" class="btn btn-sm btn-light ms-2" t-on-click="() => this.back()" t-att-disabled="this.state.busy">Return to admin</button>
+        </div>
+        <div t-elif="this.info.enabled" class="jakh_view_as d-flex align-items-center">
+            <Dropdown onOpened="() => this.loadPresets()">
+                <button type="button" class="jakh_view_as_button" title="See the ERP as a designation's demonstration user">
+                    <i class="oi" data-icon="visibility" aria-hidden="true"/>
+                    <span>View as</span>
+                </button>
+                <t t-set-slot="content">
+                    <div t-if="!this.state.presets" class="dropdown-item-text text-muted">Loading designations…</div>
+                    <t t-else="">
+                        <div class="dropdown-header">Switch to a demonstration user</div>
+                        <DropdownItem t-foreach="this.state.presets" t-as="preset" t-key="preset.code"
+                            onSelected="() => this.start(preset)">
+                            <t t-out="preset.name"/>
+                        </DropdownItem>
+                    </t>
+                </t>
+            </Dropdown>
+        </div>
+    </t>
+</templates>

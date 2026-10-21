@@ -13447,3 +13447,129 @@ msgstr "اختر من مشروع واحد إلى ٥٠ مشروعًا لكل صف
 #: code:addons/jakh_operations/models/construction_reporting.py:0
 msgid "Dashboard project offsets must be non-negative integers by company."
 msgstr "يجب أن تكون إزاحات صفحات المشاريع أعدادًا صحيحة غير سالبة لكل شركة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Certified this month"
+msgstr "المُصادق عليه هذا الشهر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Invoiced revenue (before tax)"
+msgstr "الإيرادات المفوترة (قبل الضريبة)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Supplier costs posted (before tax)"
+msgstr "تكاليف الموردين المرحّلة (قبل الضريبة)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Customers owe"
+msgstr "مستحقات على العملاء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Owed to suppliers"
+msgstr "مستحقات للموردين"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Retention held by clients"
+msgstr "المحتجزات لدى العملاء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Cash and bank"
+msgstr "النقد والبنوك"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Certificates waiting for approval"
+msgstr "شهادات بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Approved certificates not yet invoiced"
+msgstr "شهادات معتمدة لم تُفوتر بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Draft customer invoices to post"
+msgstr "مسودات فواتير عملاء بانتظار الترحيل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Supplier bills to review"
+msgstr "فواتير موردين بانتظار المراجعة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Unposted journal entries"
+msgstr "قيود يومية غير مرحّلة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Overdue customer invoices"
+msgstr "فواتير عملاء متأخرة السداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Overdue supplier bills"
+msgstr "فواتير موردين متأخرة السداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Retention releases waiting for approval"
+msgstr "إفراجات محتجزات بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Open project cost alerts"
+msgstr "تنبيهات تكلفة مشاريع مفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Cash flow forecast"
+msgstr "توقعات التدفق النقدي"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Construction control report"
+msgstr "تقرير ضبط الإنشاءات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Unbilled work"
+msgstr "أعمال غير مفوترة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Journal entries"
+msgstr "قيود اليومية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Active company only, in its currency. Month-to-date figures are compared with the same days of the previous month. Balances are as of today and include only posted documents."
+msgstr "الشركة النشطة فقط وبعملتها. تُقارن أرقام الشهر حتى تاريخه بالأيام نفسها من الشهر السابق. الأرصدة حتى اليوم وتشمل المستندات المرحّلة فقط."

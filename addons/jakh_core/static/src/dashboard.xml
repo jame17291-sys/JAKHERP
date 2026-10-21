@@ -11,6 +11,37 @@
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
       <p t-if="this.state.loading" role="status">Updating your overview…</p>
       <t t-elif="!this.state.error">
+        <t t-if="this.state.data.role_centre"><t t-set="rc" t-value="this.state.data.role_centre"/>
+        <section class="jakh-role-centre" aria-labelledby="jakh-role-heading">
+          <div class="jakh-section-heading"><div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · Month to date <bdi><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi></p></div></div>
+          <div class="jakh-kpi-grid">
+            <button t-foreach="rc.kpis" t-as="kpi" t-key="kpi.key" class="jakh-kpi jakh-role-kpi" t-on-click="() => this.openCard(kpi)">
+              <span t-out="kpi.label"/>
+              <strong><bdi t-out="this.formatAmount(kpi.value, rc.currency)"/></strong>
+              <t t-if="kpi.kind === 'flow'">
+                <small t-if="kpi.change_percent !== null" t-att-class="kpi.change_percent >= 0 ? 'jakh-change-up' : 'jakh-change-down'"><bdi t-out="this.formatChange(kpi.change_percent)"/> vs the same days last month</small>
+                <small t-else="">Same days last month: <bdi t-out="this.formatAmount(kpi.previous, rc.currency)"/></small>
+                <svg class="jakh-sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" t-att-aria-label="this.trendLabel(kpi, rc.currency)"><polyline t-att-points="this.sparkPoints(kpi.trend)"/></svg>
+              </t>
+              <small t-elif="kpi.overdue !== undefined">Overdue: <bdi t-out="this.formatAmount(kpi.overdue, rc.currency)"/></small>
+              <small t-else="">As of today</small>
+            </button>
+          </div>
+          <div class="jakh-role-columns">
+            <section aria-labelledby="jakh-reminders-heading" class="jakh-role-panel">
+              <h3 id="jakh-reminders-heading">Reminders</h3>
+              <ul class="list-unstyled m-0">
+                <li t-foreach="rc.reminders" t-as="reminder" t-key="reminder.label"><button class="jakh-reminder" t-att-class="{'jakh-reminder-empty': !reminder.count}" t-on-click="() => this.openCard(reminder)"><strong t-out="reminder.count"/><span t-out="reminder.label"/></button></li>
+              </ul>
+            </section>
+            <section aria-labelledby="jakh-reports-heading" class="jakh-role-panel">
+              <h3 id="jakh-reports-heading">Reports</h3>
+              <div class="jakh-report-tiles"><button t-foreach="rc.reports" t-as="report" t-key="report.action" class="jakh-report-tile" t-on-click="() => this.openReport(report)"><span t-out="report.label"/><i class="oi" data-icon="arrow_forward" aria-hidden="true"/></button></div>
+            </section>
+          </div>
+          <p class="text-muted" t-out="rc.notice"/>
+        </section>
+        </t>
         <section t-foreach="this.state.data.portfolio || []" t-as="company" t-key="company.company_id" class="jakh-portfolio" aria-label="Construction project control">
           <div class="jakh-section-heading jakh-portfolio-heading"><div><h2 t-out="company.company"/><p><span t-out="company.currency"/> · Company-currency posted and approved records · <span t-out="company.as_of"/></p></div><button class="btn btn-outline-primary" t-on-click="() => this.openProjectAlerts(company)"><span t-out="company.alerts"/> Project exceptions</button></div>
           <div class="jakh-kpi-grid"><button t-foreach="company.cards" t-as="card" t-key="card.label" class="jakh-kpi" t-on-click="() => this.openCard(card)"><strong><bdi t-out="this.formatAmount(card.amount, company.currency)"/></strong><span t-out="card.label"/><small>Open contributing records</small></button></div>

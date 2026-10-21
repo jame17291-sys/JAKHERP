@@ -74,6 +74,29 @@ export class JakhDashboard extends Component {
         return this.action.doAction(result);
     }
 
+    openReport(report) { return this.action.doAction(report.action); }
+
+    formatChange(percent) {
+        const value = new Intl.NumberFormat(user.context.lang?.replace("_", "-") || "en", {
+            maximumFractionDigits: 1, signDisplay: "exceptZero",
+        }).format(percent);
+        return `${value}%`;
+    }
+
+    /** Six monthly totals as an SVG polyline in a 100×28 box (oldest on the left). */
+    sparkPoints(trend) {
+        const values = (trend || []).map((point) => point.value);
+        if (!values.length) { return ""; }
+        const low = Math.min(...values, 0);
+        const span = (Math.max(...values, 0) - low) || 1;
+        const step = values.length > 1 ? 100 / (values.length - 1) : 0;
+        return values.map((value, index) => `${(index * step).toFixed(1)},${(26 - ((value - low) / span) * 24).toFixed(1)}`).join(" ");
+    }
+
+    trendLabel(kpi, currency) {
+        return _t("Last six months: %s", (kpi.trend || []).map((point) => `${point.month} ${this.formatAmount(point.value, currency)}`).join(", "));
+    }
+
     openModule(module) { return this.menu.selectMenu(module.destination); }
 
     toggleModules() { this.state.showModules = !this.state.showModules; }

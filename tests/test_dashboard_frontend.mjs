@@ -132,3 +132,14 @@ pending[0]({ cards: [{ label: 'Stale page' }], companies: [], portfolio: [] });
 await older;
 assert.equal(pager.state.data.cards[0].label, 'Current page');
 console.log('Dashboard scope, navigation during pending RPC, mounted loading, error handling, project paging and stale-response checks passed.');
+// Role centre: sparkline geometry, change formatting and report shortcuts.
+const points = dashboard.sparkPoints([{ value: 0 }, { value: 50 }, { value: 100 }]).split(' ');
+assert.deepEqual(points, ['0.0,26.0', '50.0,14.0', '100.0,2.0']);
+assert.equal(dashboard.sparkPoints([]), '');
+assert.equal(dashboard.sparkPoints([{ value: -20 }, { value: 20 }]).split(' ').length, 2);
+const plain = (text) => text.replace(/[\u200e\u200f]/g, '');
+assert.equal(plain(dashboard.formatChange(150)), '+150%');
+assert.equal(plain(dashboard.formatChange(-12.34)), '-12.3%');
+assert.equal(plain(dashboard.formatChange(0)), '0%');
+await dashboard.openReport({ action: 'jakh_operations.action_cashflow_report' });
+assert.equal(opened, 'jakh_operations.action_cashflow_report');

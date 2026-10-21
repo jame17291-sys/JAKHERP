@@ -2748,3 +2748,51 @@ msgstr "تشمل الإجماليات جميع المشاريع النشطة ا�
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No active projects match your current access."
 msgstr "لا توجد مشاريع نشطة تطابق صلاحيات الوصول الحالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Last six months: %s"
+msgstr "آخر ستة أشهر: %s"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Role centre"
+msgstr "مركز الدور"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Month to date"
+msgstr "الشهر حتى تاريخه"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "vs the same days last month"
+msgstr "مقارنةً بالأيام نفسها من الشهر الماضي"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Same days last month:"
+msgstr "الأيام نفسها من الشهر الماضي:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Overdue:"
+msgstr "متأخر السداد:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "As of today"
+msgstr "حتى اليوم"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Reminders"
+msgstr "التذكيرات"

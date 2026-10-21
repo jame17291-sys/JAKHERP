@@ -22,3 +22,4 @@ from . import test_material_matching
 from . import test_process_navigation
 from . import test_measured_billing
 from . import test_access_roles
+from . import test_role_centre
