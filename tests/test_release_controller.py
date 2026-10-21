@@ -42,6 +42,18 @@ class ReleaseController(unittest.TestCase):
             release.stage_cutover(None)
         self.assertIn('Rehearsal did not pass', str(stopped.exception))
 
+    def test_accepting_a_rehearsal_tolerates_only_known_limitations_and_framework_tables(self):
+        good = {'login': True, 'pdf_under_odoo_memory_cap': False,
+                'business_counts_changed': {'orm_signaling_registry': [10, 19]}}
+        release.receipt('rehearse', {'passed': False, 'results': good})
+        with mock.patch.object(release, 'clean_rehearsal'):
+            release.stage_accept_rehearsal(None)
+        self.assertTrue(release.read_receipt('rehearse')['passed'])
+        for bad in ({**good, 'login': False}, {**good, 'business_counts_changed': {'account_move': [30, 31]}}):
+            release.receipt('rehearse', {'passed': False, 'results': bad})
+            with self.subTest(bad=bad), mock.patch.object(release, 'clean_rehearsal'), self.assertRaises(release.Stop):
+                release.stage_accept_rehearsal(None)
+
     def test_receipts_are_private_and_record_the_release(self):
         data = release.receipt('facts-check', {'value': 1})
         path = release.RELEASE_ROOT / 'facts-check.receipt.json'
