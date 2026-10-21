@@ -60,13 +60,15 @@ def build(repo, runtime, expected, output, release, parent_image):
     seen = set()
     for name, path in source_files(repo):
         seen.add(name)
-        content = path.read_bytes()
-        if path.suffix == '.py':
-            content, _counts = fork.transform_python(content, name, roots)
+        raw = path.read_bytes()
+        content = fork.transform_python(raw, name, roots)[0] if path.suffix == '.py' else raw
         live = runtime / name
         if not live.is_file():
             new.append(name)
-        elif live.read_bytes() != content:
+        elif live.read_bytes() not in (content, raw):
+            # Later releases (17-19 Oct) copied some files without the jakh_erp
+            # import rename; both spellings resolve to the same objects through
+            # the compatibility alias, so either exact form counts as unchanged.
             changed.append(name)
         else:
             continue

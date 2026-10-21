@@ -81,6 +81,13 @@ class ReleaseOverlay(unittest.TestCase):
         self.assertEqual(document['sourceOverlays'][:-1], self.parent['sourceOverlays'])
         self.assertEqual(document['sourceOverlays'][-1]['manifest_sha256'], result['manifest_sha256'])
 
+    def test_a_live_file_without_the_import_rename_counts_as_unchanged(self):
+        # Later releases copied some files verbatim; the alias makes both forms equivalent.
+        self.put(self.runtime, 'addons/jakh_core/models/same.py', 'from odoo import models\nfrom odoo.tools import SQL\n')
+        code, result, _ = self.run_build({'changed': ['addons/jakh_core/models/changed.py'],
+                                          'new': ['addons/jakh_core/views/new.xml'], 'removed': []})
+        self.assertEqual(code, 0, result)
+
     def test_any_unexpected_difference_stops_before_writing(self):
         code, result, output = self.run_build({'changed': [], 'new': ['addons/jakh_core/views/new.xml'], 'removed': []})
         self.assertEqual(code, 1)

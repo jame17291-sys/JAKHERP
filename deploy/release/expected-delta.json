@@ -24,6 +24,7 @@
   "addons/jakh_core/models/dashboard.py",
   "addons/jakh_core/static/src/dashboard.js",
   "addons/jakh_core/static/src/dashboard.xml",
+  "addons/jakh_core/tests/__init__.py",
   "addons/jakh_estimate/__manifest__.py",
   "addons/jakh_estimate/models/boq_intake.py",
   "addons/jakh_estimate/models/estimate.py",
@@ -43,6 +44,7 @@
   "addons/jakh_operations/models/project_control.py",
   "addons/jakh_operations/models/reporting_workflow.py",
   "addons/jakh_operations/models/subcontract_workflow.py",
+  "addons/jakh_operations/tests/__init__.py",
   "addons/jakh_operations/tests/test_construction_reporting.py",
   "addons/jakh_operations/tests/test_context_integrity.py",
   "addons/jakh_operations/tests/test_material_completion.py",
@@ -60,8 +62,12 @@
   "addons/jakh_branding/tests/test_website_enquiries.py",
   "addons/jakh_branding/views/access_invitation_views.xml",
   "addons/jakh_branding/views/enquiry_templates.xml",
+  "addons/jakh_core/tests/test_access_setup.py",
+  "addons/jakh_core/tests/test_access_setup_views.py",
   "addons/jakh_core/workflow.py",
-  "addons/jakh_operations/browser_launch.py"
+  "addons/jakh_operations/browser_launch.py",
+  "addons/jakh_operations/tests/test_access_roles.py"
  ],
- "removed": []
+ "removed": [],
+ "test_only_notes": "Observed on the live image 21 Oct: the 19 Oct access release did not ship these test files, and the two tests/__init__.py differ. Test code only; never executed in production."
 }
