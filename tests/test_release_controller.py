@@ -365,6 +365,15 @@ class ReleaseController(unittest.TestCase):
         compile(scripts[0], 'evented-port-check', 'exec')
         self.assertIn('8072', scripts[0])
 
+    def test_websocket_checks_wait_for_the_evented_process_to_come_up(self):
+        answers = iter([None, 500, None, 101])
+        with mock.patch.object(release.time, 'sleep') as slept:
+            self.assertTrue(release.websocket_accepted(lambda: next(answers)))
+        self.assertEqual(slept.call_count, 3)
+        with mock.patch.object(release.time, 'sleep') as slept:
+            self.assertFalse(release.websocket_accepted(lambda: 500, attempts=4))
+        self.assertEqual(slept.call_count, 3)
+
     def test_earlier_rehearsal_networks_on_the_fixed_subnets_are_removed_only_when_empty(self):
         removed = []
         taken = {release.REHEARSAL_SUBNET: 'jakh-maint-r5-rehearsal-net', release.REHEARSAL_PORT_SUBNET: 'jakh-maint-r5-rehearsal-port'}

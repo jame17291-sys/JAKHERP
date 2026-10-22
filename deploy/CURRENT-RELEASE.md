@@ -50,7 +50,27 @@ fails; the demo stage re-checks after seeding; the rehearsal and cut-over record
 refuses, remove the row again (no outage). The incident's backup has no receipt
 (moved aside); r6 takes a fresh one.
 
-## Prepared website release: R7 (`jakh-website-20261023-r7`, not yet live)
+**First r6 rehearsal (23:25 UTC):** everything passed except `websocket_evented_port`.
+Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 as
+intended, but Odoo's evented process started 27 s after the HTTP workers, after the
+check had run. The evented-port and through-gateway checks now wait up to 90 s.
+
+## Current website release: R7 (`jakh-website-20261023-r7`), 23 October 2026
+
+Live since the early hours of 23 October (UAE). Verified from outside afterwards:
+`/en/`, `/ar/`, `/en/roles/`, `/ar/roles/`, `/en/about/` 200 with the new text
+(trust strip, roles heading, founder note, no owner-input placeholders), `/en/roles`
+308, the new and the previous main JS/CSS 200, `/web/login` 200, no console
+errors. Cloudflare reports the two roles pages as `DYNAMIC` (not in its HTML
+cache rule), so they are served from the origin on every request.
+
+| Component | Identity |
+|---|---|
+| Website container | `jakh-public-website-1`, started from the copied Compose folder `~/.jakh-releases/website-20261023-r7/web/` (the r2 folder is the rollback) |
+| Website image | `sha256:2c9d7c65c08f305a5bf254fb1491381af43a029eb35db9b34e8e98a4e9b0ae1f` (FROM the r2 image `sha256:b99bccee…95aa2`) |
+| Gateway route map | `~/.jakh-releases/maintenance-20261021-r1/web/marketing-routes.conf`, written in place: SHA-256 `e0534abf…0a88` (was `046e4d53…eec7`; saved as `previous-marketing-routes.conf` in the release folder) |
+| Source | shipped from `dbcafd9`; the cut-over used `website_release.py` from `7c7b583` (SHA-256 `4d6496f8…54eb`), copied over the shipped file after the first cut-over attempt stopped safely on the Compose `build` context check before any change |
+| ERP, database, gateway `nginx.conf` | untouched by this release |
 
 Trust strip, the EN/AR "For every role" page and the founder-led About page
 (58 pages, 118 redirects). Website-only: the ERP, database and the gateway's

@@ -275,6 +275,17 @@ def websocket_status(port, host='127.0.0.1'):
     return int(line[1]) if len(line) > 1 and line[1].isdigit() else None
 
 
+def websocket_accepted(check, attempts=30, delay=3):
+    """True once check() returns 101. Odoo starts its evented process after the HTTP workers
+    (27 s after them on the VM in r6's first rehearsal), so wait for it before deciding."""
+    for attempt in range(attempts):
+        if check() == 101:
+            return True
+        if attempt + 1 < attempts:
+            time.sleep(delay)
+    return False
+
+
 def evented_port_status(container):
     """Inside the ERP container: the websocket upgrade status on the evented port 8072."""
     script = ('import base64, os, socket\n'
@@ -956,7 +967,7 @@ def stage_rehearse(_args):
     require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
     results, versions = checks(28069, db_name, user, backup['counts'])
     if WORKERS:
-        results['websocket_evented_port'] = evented_port_status(app_name) == 101
+        results['websocket_evented_port'] = websocket_accepted(lambda: evented_port_status(app_name))
     # The backup may hold an owner in several companies (the demo): the new guard must still start.
     results['restarts_cleanly'] = restart_check(app_name, network=network)[0]
     results['pdf_service_healthy'] = pdf_healthy
@@ -1053,9 +1064,9 @@ def stage_cutover(_args):
     results, versions = checks(port, LIVE_DB, user, details['counts'])
     results['pdf_through_service'] = pdf_check(NEW_APP)
     if WORKERS:
-        results['websocket_evented_port'] = evented_port_status(NEW_APP) == 101
+        results['websocket_evented_port'] = websocket_accepted(lambda: evented_port_status(NEW_APP))
         # Through the gateway: only the evented port accepts it once the ERP runs workers.
-        results['websocket_through_gateway'] = websocket_status(port) == 101
+        results['websocket_through_gateway'] = websocket_accepted(lambda: websocket_status(port))
     results['restarts_cleanly'] = restart_check(NEW_APP)[0]
     run('docker', 'update', '--restart', 'no', LIVE_APP)
     report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip,
