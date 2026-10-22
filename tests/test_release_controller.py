@@ -100,15 +100,16 @@ class ReleaseController(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('jakh_release_launcher_facts', ROOT / 'tests/test_release_launcher.py')
         reviewed = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(reviewed)
-        facts = {**json.loads(json.dumps(reviewed.FACTS)),
-                 'required_modules': reviewed.FACTS['required_modules'] + ['jakh_resources']}
-        with self.assertRaises(launcher.Hold):
+        base = frozenset(reviewed.FACTS['required_modules'][:8])
+        facts = {**json.loads(json.dumps(reviewed.FACTS)), 'required_modules': sorted(base) + ['jakh_resources']}
+        with mock.patch.object(launcher, 'REQUIRED_MODULES', base), self.assertRaises(launcher.Hold):
             launcher.validate_facts(facts)
-        with mock.patch.object(launcher, 'REQUIRED_MODULES', launcher.REQUIRED_MODULES | {'jakh_resources'}):
+        with mock.patch.object(launcher, 'REQUIRED_MODULES', base | {'jakh_resources'}):
             self.assertEqual(launcher.validate_facts(facts)['required_modules'][-1], 'jakh_resources')
 
     def test_new_modules_are_installed_with_i_in_the_same_run_as_the_upgrade(self):
-        self.assertEqual(release.module_args(), ['-u', ','.join(release.MODULES)])
+        with mock.patch.object(release, 'NEW_MODULES', ()):
+            self.assertEqual(release.module_args(), ['-u', ','.join(release.MODULES)])
         with mock.patch.multiple(release, NEW_MODULES=('hr', 'jakh_resources'), MODULES=('jakh_core', 'jakh_branding')):
             self.assertEqual(release.module_args(), ['-i', 'hr,jakh_resources', '--without-demo=True', '-u', 'jakh_core,jakh_branding'])
             done = SimpleNamespace(returncode=0, stdout=b'INFO loaded', stderr=b'')
@@ -133,21 +134,22 @@ class ReleaseController(unittest.TestCase):
                     table_counts=mock.Mock(return_value={}), module_states=mock.Mock(return_value=states)):
                 results, _ = release.checks(8069, 'db', 'user', {})
                 self.assertIs(results['new_modules_installed'], expected)
-        with mock.patch.multiple(release, http_status=mock.Mock(return_value=(200, '')), psql=mock.Mock(return_value=''),
+        with mock.patch.multiple(release, NEW_MODULES=(), http_status=mock.Mock(return_value=(200, '')), psql=mock.Mock(return_value=''),
                                  module_versions=mock.Mock(return_value={}), table_counts=mock.Mock(return_value={})):
             self.assertNotIn('new_modules_installed', release.checks(8069, 'db', 'user', {})[0])
 
     def test_plan_requires_consistent_install_lists_and_guarded_versions(self):
         delta = {'new': ['addons/jakh_resources/__manifest__.py', 'addons/jakh_resources/models/x.py'], 'vendor_new': ['hr', 'resource_x']}
         versions = {**release.MODULE_VERSIONS, 'jakh_resources': '20.0.1.0.0'}
-        with mock.patch.multiple(release, NEW_MODULES=('hr', 'jakh_resources'), MODULE_VERSIONS=versions):
+        with mock.patch.multiple(release, NEW_MODULES=('hr', 'jakh_resources'), MODULE_VERSIONS=versions, MODULES=('jakh_branding',)):
             release.check_plan(delta)
             self.assertEqual(release.module_paths(delta), ['/opt/jakh-runtime/addons/jakh_branding',
                                                            '/opt/jakh-runtime/vendor/jakh_erp/addons/hr',
                                                            '/opt/jakh-runtime/addons/jakh_resources'])
         for change, reason in (({'NEW_MODULES': ('hr',), 'MODULE_VERSIONS': versions}, 'must be installed'),
                                ({'NEW_MODULES': ('hr', 'fleet', 'jakh_resources'), 'MODULE_VERSIONS': versions}, 'fleet'),
-                               ({'NEW_MODULES': ('hr', 'jakh_resources')}, 'MODULE_VERSIONS'),
+                               ({'NEW_MODULES': ('hr', 'jakh_resources'),
+                                 'MODULE_VERSIONS': {k: v for k, v in versions.items() if k != 'jakh_resources'}}, 'MODULE_VERSIONS'),
                                ({'NEW_MODULES': ('hr', 'jakh_resources', 'jakh_branding'), 'MODULE_VERSIONS': versions}, 'both')):
             with self.subTest(change=change), mock.patch.multiple(release, **change), self.assertRaises(release.Stop) as stopped:
                 release.check_plan(delta)
@@ -155,7 +157,8 @@ class ReleaseController(unittest.TestCase):
 
     def test_rehearsal_review_lets_only_install_created_tables_and_reviewed_ones_change(self):
         results = {'login': True, 'business_counts_changed': {'hr_employee': [None, 1], 'resource_resource': [3, 4]}}
-        self.assertEqual(release.review_rehearsal(results)[1], results['business_counts_changed'])
+        with mock.patch.object(release, 'NEW_MODULES', ()):
+            self.assertEqual(release.review_rehearsal(results)[1], results['business_counts_changed'])
         with mock.patch.object(release, 'NEW_MODULES', ('hr',)):
             self.assertEqual(release.review_rehearsal(results), ([], {'resource_resource': [3, 4]}))
             with mock.patch.object(release, 'INSTALL_MAY_CHANGE', ('resource_resource',)):

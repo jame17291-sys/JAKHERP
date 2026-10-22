@@ -63,8 +63,12 @@ then takes a fresh backup before the live run. A second run returns the saved
 manifest (`jakh.sales_demo.manifest`) and creates nothing. If a `view-as.*`
 login belongs to a real account, the run stops without changing anything.
 
-It needs `l10n_ae` and the JAKH addons installed, and `freezegun` (from Odoo's
-own requirements) in the runtime.
+It needs `l10n_ae` and the JAKH addons installed. It uses `freezegun` (from
+Odoo's own requirements) to date documents. If that is missing it falls back to
+setting Odoo's date helpers; that fallback has not been exercised in a full run.
+With the HR, plant and fleet apps (`jakh_resources`) installed, it also calls
+`scripts/seed_sales_demo_resources.py` for 60 employees, time off, attendance,
+timesheets, 20 machines with maintenance and 10 vehicles.
 
 ## Removing it
 

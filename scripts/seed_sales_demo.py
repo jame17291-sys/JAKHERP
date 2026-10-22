@@ -21,8 +21,15 @@ vendor transport is used, and nothing here is a statutory acceptance.
 from datetime import datetime, time, timedelta
 import json
 
+from contextlib import contextmanager
+from unittest import mock
+
 from dateutil.relativedelta import relativedelta
-from freezegun import freeze_time
+
+try:
+    from freezegun import freeze_time
+except ImportError:  # Odoo's requirements normally provide it; fall back to Odoo's own clocks.
+    freeze_time = None
 
 from seed_construction_demo import CONTEXT, Demo, RecoveryRejected
 
@@ -141,7 +148,18 @@ class SalesDemo(Demo):
         """Freeze the clock at 10:00 on a past business day (never after the real today)."""
         day = min(day, self.real_today)
         self.today = day
-        return freeze_time(datetime.combine(day, time(10, 0)))
+        moment = datetime.combine(day, time(10, 0))
+        return freeze_time(moment) if freeze_time else self._odoo_clock(moment)
+
+    @staticmethod
+    @contextmanager
+    def _odoo_clock(moment):
+        """Without freezegun: set the dates Odoo's own field helpers return."""
+        from odoo import fields
+        with mock.patch.object(fields.Date, 'today', staticmethod(lambda *args, **kwargs: moment.date())), \
+                mock.patch.object(fields.Date, 'context_today', staticmethod(lambda *args, **kwargs: moment.date())), \
+                mock.patch.object(fields.Datetime, 'now', staticmethod(lambda *args, **kwargs: moment)):
+            yield
 
     def month_day(self, months_ago, day=25):
         base = self.real_today.replace(day=1) - relativedelta(months=months_ago)

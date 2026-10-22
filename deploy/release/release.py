@@ -50,26 +50,29 @@ import urllib.request
 # ---------------------------------------------------------------- release identity
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
-RELEASE = 'jakh-maintenance-20261021-r2'
-RELEASE_FOLDER = 'maintenance-20261021-r2'        # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r2-release'  # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d'
-PARENT_TAG = 'jakh-erp:live-parent-r1'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261021-r1'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r1-live'
-NEW_APP = 'jakh-maintenance-r2-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261021-r2'
-REHEARSAL = 'jakh-maint-r2-rehearsal'
-MODULES = ('jakh_branding',)   # upgraded with -u
-NEW_MODULES = ()               # installed with -i in the same run (upstream apps, new JAKH addons)
+RELEASE = 'jakh-maintenance-20261022-r3'
+RELEASE_FOLDER = 'maintenance-20261022-r3'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r3-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:4d43d9ba0f572a16a5ee5568f364743335c067a30fc99e7009a7f0574aa40154'
+PARENT_TAG = 'jakh-erp:live-parent-r2'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261021-r2'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r2-live'
+NEW_APP = 'jakh-maintenance-r3-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261022-r3'
+REHEARSAL = 'jakh-maint-r3-rehearsal'
+# r3 combines the planned r3 (role centres, guarantees, site diary, demo data) and r4 (new apps).
+MODULES = ('jakh_core', 'jakh_operations', 'jakh_branding')   # upgraded with -u
+NEW_MODULES = ('hr', 'hr_holidays', 'hr_attendance', 'hr_timesheet', 'maintenance', 'fleet',
+               'purchase_requisition', 'jakh_resources')      # installed with -i in the same run
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
 MODULE_VERSIONS = {'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
-                   'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'}
+                   'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
+                   'jakh_resources': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to (from the first rehearsal report).
 INSTALL_MAY_CHANGE = ()
-WEBSITE_FILES = ('server/enquiries.mjs',)   # website files rebuilt into its image; () = website unchanged
+WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
-DEMO_SEED = None   # scripts/<module> whose run(env, commit) the demo stage calls, e.g. 'seed_sales_demo'
+DEMO_SEED = 'seed_sales_demo'   # scripts/<module> whose run(env, commit) the demo stage calls
 # ---------------------------------------------------------------- end of release identity
 
 # Release folders live in the operator's home (the account that runs sudo).

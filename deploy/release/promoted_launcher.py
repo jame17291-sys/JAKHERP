@@ -33,20 +33,23 @@ KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha
  'source_manifest_sha256','runtime_manifest_sha256','module_versions'}
 SHA=re.compile(r'[0-9a-f]{64}')
 # ---- reviewed release identity (the only block that changes per release; keep in step with release.py)
-EXPECTED_RELEASE='jakh-maintenance-20261021-r2'
-RELEASE_DIR='/opt/jakh-maintenance-r2-release'
+EXPECTED_RELEASE='jakh-maintenance-20261022-r3'
+RELEASE_DIR='/opt/jakh-maintenance-r3-release'
 # Payload files of this release's source overlay, upstream vendor_new files included.
-EXPECTED_FILE_COUNT=9
-EXPECTED_PARENT_IMAGE='sha256:01d2c8ce3170707d165f4d6f53a72571d6dc1252838932220a2eaf529f5e9a7d'
-EXPECTED_PARENT_RUNTIME='14d8fa6426ee14cb02a480fa5a37ca90e3caea50e7c88b49a00aebe9e2c6797d'
+EXPECTED_FILE_COUNT=1397
+EXPECTED_PARENT_IMAGE='sha256:4d43d9ba0f572a16a5ee5568f364743335c067a30fc99e7009a7f0574aa40154'
+EXPECTED_PARENT_RUNTIME='8a15d666ff25e84803be79e8219ea796b7b3276e9fac2db2cca8c2f9f6c13ca0'
 # Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
 PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'),
  ('jakh-login-option1-20261020-r4','/opt/jakh-login-release','5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'),
- ('jakh-maintenance-20261021-r1','/opt/jakh-maintenance-release','a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'))
+ ('jakh-maintenance-20261021-r1','/opt/jakh-maintenance-release','a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'),
+ ('jakh-maintenance-20261021-r2','/opt/jakh-maintenance-r2-release','c0df58ae64ea52b72571c6dbf1a3eb4394bc213d082c4fe41b9262ae2c3a2eac'))
 EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
- 'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0'}
+ 'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
+ 'jakh_resources': '20.0.1.0.0'}
 # Modules later releases installed (release.NEW_MODULES, cumulative), e.g. jakh_resources from r4.
-ADDED_REQUIRED_MODULES=()
+ADDED_REQUIRED_MODULES=('hr','hr_holidays','hr_attendance','hr_timesheet','maintenance','fleet',
+ 'purchase_requisition','jakh_resources')
 # ---- end of release identity
 REQUIRED_MODULES=frozenset({'jakh_core','jakh_estimate','jakh_operations','jakh_assurance','jakh_migration',
  'jakh_workflow','jakh_branding','jakh_designer',*ADDED_REQUIRED_MODULES})

@@ -1,19 +1,198 @@
 {
- "release": "jakh-maintenance-20261021-r2",
- "source_commit": "1647a67a044ec5784255c655e8fbe73ce103443c",
- "basis": "Live r1 runtime (addons from f0206f8) compared with the reviewed commit",
+ "release": "jakh-maintenance-20261022-r3",
+ "source_commit": "8e6205e155ec9c3f0957ded9a8960bf9845014b9",
+ "basis": "Live r2 runtime (addons from 1647a67) compared with the reviewed commit; upstream apps from the pinned archive",
  "changed": [
   "addons/jakh_branding/__manifest__.py",
+  "addons/jakh_branding/controllers/__init__.py",
   "addons/jakh_branding/i18n/ar.po",
   "addons/jakh_branding/models/__init__.py",
+  "addons/jakh_branding/models/branding.py",
   "addons/jakh_branding/tests/__init__.py",
-  "addons/jakh_branding/tests/test_website_enquiries.py"
+  "addons/jakh_core/i18n/ar.po",
+  "addons/jakh_core/models/dashboard.py",
+  "addons/jakh_core/static/src/dashboard.js",
+  "addons/jakh_core/static/src/dashboard.xml",
+  "addons/jakh_core/static/src/theme.scss",
+  "addons/jakh_core/tests/test_access_setup.py",
+  "addons/jakh_core/tests/test_access_setup_views.py",
+  "addons/jakh_core/tests/test_core.py",
+  "addons/jakh_operations/__manifest__.py",
+  "addons/jakh_operations/i18n/ar.po",
+  "addons/jakh_operations/models/__init__.py",
+  "addons/jakh_operations/models/material_matching.py",
+  "addons/jakh_operations/security/ir.access.csv",
+  "addons/jakh_operations/tests/__init__.py",
+  "addons/jakh_operations/tests/test_material_matching.py"
  ],
  "new": [
-  "addons/jakh_branding/models/brevo_mail.py",
-  "addons/jakh_branding/tests/test_brevo_mail.py",
-  "addons/jakh_branding/views/brevo_mail_views.xml",
-  "addons/jakh_branding/views/enquiry_views.xml"
+  "addons/jakh_branding/controllers/view_as.py",
+  "addons/jakh_branding/models/view_as.py",
+  "addons/jakh_branding/static/src/view_as.js",
+  "addons/jakh_branding/static/src/view_as.scss",
+  "addons/jakh_branding/static/src/view_as.xml",
+  "addons/jakh_branding/tests/test_view_as.py",
+  "addons/jakh_branding/views/view_as_views.xml",
+  "addons/jakh_operations/models/role_centre.py",
+  "addons/jakh_operations/models/role_centre_delivery.py",
+  "addons/jakh_operations/models/role_centre_supply.py",
+  "addons/jakh_operations/models/site_controls.py",
+  "addons/jakh_operations/tests/test_role_centre.py",
+  "addons/jakh_operations/tests/test_site_controls.py",
+  "addons/jakh_operations/views/site_controls_views.xml",
+  "addons/jakh_resources/__init__.py",
+  "addons/jakh_resources/__manifest__.py",
+  "addons/jakh_resources/data/access_presets.xml",
+  "addons/jakh_resources/data/menus.xml",
+  "addons/jakh_resources/i18n/ar.po",
+  "addons/jakh_resources/models/__init__.py",
+  "addons/jakh_resources/models/access.py",
+  "addons/jakh_resources/models/menus.py",
+  "addons/jakh_resources/models/module.py",
+  "addons/jakh_resources/models/role_centre.py",
+  "addons/jakh_resources/models/timesheet.py",
+  "addons/jakh_resources/security/ir.access.csv",
+  "addons/jakh_resources/tests/__init__.py",
+  "addons/jakh_resources/tests/test_resources.py",
+  "addons/jakh_resources/views/timesheet_views.xml"
  ],
- "removed": []
+ "removed": [],
+ "vendor_new": [
+  "account_fleet",
+  "base_geolocalize",
+  "fleet",
+  "fleet_maintenance",
+  "hr",
+  "hr_attendance",
+  "hr_calendar",
+  "hr_fleet",
+  "hr_holidays",
+  "hr_holidays_attendance",
+  "hr_maintenance",
+  "hr_skills",
+  "hr_timesheet",
+  "hr_timesheet_attendance",
+  "hr_work_entry",
+  "mail_bot_hr",
+  "maintenance",
+  "project_hr_skills",
+  "project_timesheet_holidays",
+  "purchase_requisition",
+  "purchase_requisition_stock",
+  "sale_timesheet",
+  "sale_timesheet_margin",
+  "spreadsheet_dashboard_hr_timesheet",
+  "spreadsheet_dashboard_sale_timesheet",
+  "stock_maintenance"
+ ],
+ "vendor_tree": {
+  "account_fleet": {
+   "files": 22,
+   "sha256": "6e7c81d763a2f490873068de97ea62b9dcfebe8f188b2894ecf6fb3a90dc96d7"
+  },
+  "base_geolocalize": {
+   "files": 17,
+   "sha256": "d5c7ca70ca55cf66af3517fdb10b784e893db6e5d6e0131c4e9fe88461cef79e"
+  },
+  "fleet": {
+   "files": 117,
+   "sha256": "8df69f1882471ea099650d9f7e9e1246a3fa4ff712d0755ec83f5629b6c87f1a"
+  },
+  "fleet_maintenance": {
+   "files": 10,
+   "sha256": "463a83678eb032e367a2efd89207d52ef1c398c11bbc2ff1c7278892ec54a534"
+  },
+  "hr": {
+   "files": 251,
+   "sha256": "bc930b809f05b120b27b7d7565580cbdb57e0cfccbfe19f01fa777dda97e43b1"
+  },
+  "hr_attendance": {
+   "files": 102,
+   "sha256": "e1de821f5b8c13898abb456c75793c3120de6fb49eec0c87c222e6a109aed52f"
+  },
+  "hr_calendar": {
+   "files": 30,
+   "sha256": "67f771eca153f4f5433fd15b07f86ddddebe9bed50be808dfe7c6eb1d7fcdbc9"
+  },
+  "hr_fleet": {
+   "files": 23,
+   "sha256": "68222716109cd42c7c2e337abc6a751626722c528714d7bc3ffc6431e8d61e92"
+  },
+  "hr_holidays": {
+   "files": 257,
+   "sha256": "ab3fd4ce871c9450eca27a8eb9e7ce42495f0ba3baedd356e3baf2a3b61e31e5"
+  },
+  "hr_holidays_attendance": {
+   "files": 36,
+   "sha256": "4bf3316a46f35402e04d837fdca81a9564e85426c78846eb3f7b76e365e2e207"
+  },
+  "hr_maintenance": {
+   "files": 14,
+   "sha256": "f6c4e1473c311882d5b2996b00d2fb6cc577f318440f75656c6c478ed65f46bc"
+  },
+  "hr_skills": {
+   "files": 92,
+   "sha256": "b2a990a01f9fe5f0645f1d92b62238941d8e85e0053da6aa72f4ebf0c4ae3fe6"
+  },
+  "hr_timesheet": {
+   "files": 98,
+   "sha256": "23dcc0802bcbc4cca60e0b6f2d26fa8205cd59fa5f88b1ae79e1f811655ebdd7"
+  },
+  "hr_timesheet_attendance": {
+   "files": 13,
+   "sha256": "16e2e18cde83c5dd5c35c927702455ba863bcbbb860821d61ab39f3595085ad8"
+  },
+  "hr_work_entry": {
+   "files": 50,
+   "sha256": "60a564af6f502b67c52ec41e4f2f1c7cddb530fb244777ad6dc6c57027685008"
+  },
+  "mail_bot_hr": {
+   "files": 5,
+   "sha256": "a8ae64309623d2ad399a7d8d8409722bb27c4868e447a6c2b412caa98281312a"
+  },
+  "maintenance": {
+   "files": 35,
+   "sha256": "25e55e229defe45ec43e406a404241eb66f7625e6890b38747bf5ff7abd798fa"
+  },
+  "project_hr_skills": {
+   "files": 11,
+   "sha256": "66ef6853068b4775e8d484438a4e88eb9d7842262a9ec384ff9c426cfb2590e6"
+  },
+  "project_timesheet_holidays": {
+   "files": 22,
+   "sha256": "ddfaedccaa3295998bbb007b86b25b9f825bb5061de3a7ea3bc1482f243bb2e6"
+  },
+  "purchase_requisition": {
+   "files": 19,
+   "sha256": "87fe8fc9bb58e64dd75f528a02c20fe93beff96d00c58baac812c2ceb3077483"
+  },
+  "purchase_requisition_stock": {
+   "files": 13,
+   "sha256": "8690e33cc6fd91dbd9e3ed7cafa6e82e5318924929868eb36a219eb9cf865271"
+  },
+  "sale_timesheet": {
+   "files": 79,
+   "sha256": "5bc9ac7fc9c68da5a21921771acbaa9c1423ec3d401b1a1a40060ec37ef5ee69"
+  },
+  "sale_timesheet_margin": {
+   "files": 8,
+   "sha256": "4e4391b68319f90a41e8511de4ac23c87beabbafcefd08c2de9663edd91aebd8"
+  },
+  "spreadsheet_dashboard_hr_timesheet": {
+   "files": 7,
+   "sha256": "39f7dc36134b66b16cba422725bcbf4fe157d5ed21eaf8ae75761c894c917c90"
+  },
+  "spreadsheet_dashboard_sale_timesheet": {
+   "files": 7,
+   "sha256": "23dacef938377d0d877cc7c69a750c9eb65dd8e8a5df2a75d9a17cf529a22c94"
+  },
+  "stock_maintenance": {
+   "files": 9,
+   "sha256": "ccad5bc0f37b708e771634f4bf37ffb17f1da759e7c56098f962ef1d42ed390a"
+  }
+ },
+ "vendor_auto_install_skipped": [
+  "l10n_fr_hr_holidays",
+  "l10n_in_hr_holidays"
+ ]
 }

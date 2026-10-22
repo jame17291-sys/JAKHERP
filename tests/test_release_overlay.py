@@ -302,7 +302,8 @@ class FetchUpstream(unittest.TestCase):
         self.assertNotIn('upstream/odoo-test/LICENSE', names)
         self.assertEqual(receipt['vendor_tree'], {'newapp': self.tree})
         self.assertEqual(receipt['archive']['sha256'], sha(self.archive.read_bytes()))
-        self.assertIn("mkdir ~/.jakh-releases/maintenance-20261021-r2 && tar -C ~/.jakh-releases/maintenance-20261021-r2 -xzf -", printed)
+        folder = fetch_upstream.load('jakh_release_controller_folder', ROOT / 'deploy/release/release.py').RELEASE_FOLDER
+        self.assertIn("mkdir ~/.jakh-releases/%s && tar -C ~/.jakh-releases/%s -xzf -" % (folder, folder), printed)
 
     def test_fetch_refuses_an_unverified_archive_dirty_checkout_or_other_addons(self):
         other = self.temporary / 'other.tar.gz'
