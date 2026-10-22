@@ -5,6 +5,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { ROUTES, NATIVE_SIGN_IN_HREF, resolvePage, pageFile } from '../scripts/site-routes.mjs';
 import { loadPage } from '../scripts/page-content.mjs';
+import { FOUNDER_READY } from '../src/about-founder.js';
+import { NEXT_RELEASE_LIVE } from '../src/release-status.js';
 
 const dist = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const decode = text => text.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -14,7 +16,7 @@ const downloads = new Set([
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
 
-test('all56 actual built page bodies are substantive with one H1 and matching hydration', async () => {
+test('all58 actual built page bodies are substantive with one H1 and matching hydration', async () => {
   const bodies = new Set();
   for (const route of ROUTES) {
     const html = await readFile(join(dist, pageFile(route)), 'utf8');
@@ -35,7 +37,7 @@ test('all56 actual built page bodies are substantive with one H1 and matching hy
     }
     assert.ok(html.includes(NATIVE_SIGN_IN_HREF));
   }
-  assert.equal(bodies.size, 56, 'No repeated homepage presented as a separate page');
+  assert.equal(bodies.size, 58, 'No repeated homepage presented as a separate page');
 });
 
 test('actual page anchors and images resolve to canonical pages, native login, section IDs or real assets', async () => {
@@ -72,5 +74,21 @@ test('home hydration excludes guide bodies, forms preserve backend contract and 
   for (const article of original) {
     if (article.datePublished) assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
     assert.ok(!article.author || typeof article.author === 'string');
+  }
+});
+
+// Founder details come only from the owner. Until then the About page shows visible
+// "owner to provide" boxes; this stays a TODO and the site must not be deployed.
+test('About page founder details are supplied by the owner before deployment', { todo: !FOUNDER_READY && 'owner has not supplied founder details' }, async () => {
+  for (const locale of ['en', 'ar']) {
+    const html = await readFile(join(dist, `${locale}/about/index.html`), 'utf8');
+    assert.ok(!html.includes('data-owner-input'), `${locale} About page still shows owner-input placeholders`);
+  }
+});
+
+test('next-release capabilities stay labelled until the ERP release is live', async () => {
+  for (const locale of ['en', 'ar']) {
+    const html = await readFile(join(dist, `${locale}/roles/index.html`), 'utf8');
+    assert.equal(html.includes('class="release-badge"'), !NEXT_RELEASE_LIVE, `${locale} roles page release labels`);
   }
 });

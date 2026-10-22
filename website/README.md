@@ -1,8 +1,8 @@
 # JAKH public website
 
 This is the maintained English/Arabic marketing website for JAKH ERP, based on
-published subscription release R6. It contains 56 canonical pages, 114 declared
-redirects, ten practical guides per language, Pricing, About, a product tour,
+published subscription release R6. It contains 58 canonical pages, 118 declared
+redirects, ten practical guides per language, Pricing, About, For every role, a product tour,
 sample cost reports, and separate demo/contact forms. The selected design is
 Connected Contractor; the earlier single-page Option 2 design is superseded.
 

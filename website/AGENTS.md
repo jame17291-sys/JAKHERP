@@ -62,3 +62,9 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Existing one-day replies, 30-minute demos and indicative ~three-month implementation were previously owner-confirmed in the source conversation; preserve with appropriate scope qualification unless owner updates them.
 - Ongoing support inclusion and implementation charges remain unconfirmed. Remove the legacy 30%-of-licence support statement from this subscription revision without implying included/free support or implementation.
 - Add equivalent Pricing and About pages, update navigation/metadata, simplify demo intake, make the educational checklist ungated, and fix the confirmed heading/image overlap and mobile text readability. Keep all ten existing substantive guides and their distinct covers.
+
+## Trust strip, roles page and founder About (2026-10-23, local review only)
+- Owner asked for three improvements, built locally and not deployed: a homepage trust strip of checkable product facts (replacing the old two-item proof strip), a new EN/AR "For every role" page (`/en/roles/`, `/ar/roles/`, 58 pages / 118 redirects), and a founder-led About page.
+- Role groups use the real designation presets in `jakh_core`/`jakh_resources` (27). Capabilities prepared in ERP r5 but not hosted (portals, phone site receipts, snags, drawing register, guided set-up, role workspaces) carry a "Next release" badge controlled by `NEXT_RELEASE_LIVE` in `src/release-status.js`; flip it only after r5 is live and checked.
+- Founder name, title, photo, story and background come only from the owner (`src/about-founder.js`). Never write or guess them. While any field is missing the About page shows amber "Owner to provide" boxes and a test stays TODO: do not deploy in that state.
+- The About page now states plainly that JAKH is new and working with its first contracting teams, plus a "what we will and will not do" list. Owner should confirm this wording before release.

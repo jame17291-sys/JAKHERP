@@ -8,8 +8,8 @@ export const ROUTES = Object.freeze(routeData.map(route => Object.freeze({ ...ro
 const byPath = new Map(ROUTES.map(route => [route.path, route]));
 const byId = new Map(ROUTES.map(route => [route.id, route]));
 
-if (ROUTES.length !== 56 || byPath.size !== ROUTES.length || byId.size !== ROUTES.length) {
-  throw new Error('Expected 56 unique canonical marketing pages.');
+if (ROUTES.length !== 58 || byPath.size !== ROUTES.length || byId.size !== ROUTES.length) {
+  throw new Error('Expected 58 unique canonical marketing pages.');
 }
 for (const route of ROUTES) {
   if (!LOCALES.includes(route.locale) || !new RegExp(`^/${route.locale}/(?:[a-z0-9-]+/)*$`).test(route.path)

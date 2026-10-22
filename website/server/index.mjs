@@ -26,7 +26,7 @@ const PUBLIC_DOWNLOADS = new Set([
 function routeRegistry(root) {
   // Built from scripts/site-routes.mjs; runtime ships no build tooling/content DB.
   const manifest = JSON.parse(readFileSync(resolve(root, 'site-routes.json'), 'utf8'));
-  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 56
+  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 58
       || manifest.nativeSignInHref !== 'https://jakh.net/web/login?login_version=20261016-csrf2'
       || manifest.unknownMarketingStatus !== 404 || !Array.isArray(manifest.redirects)) throw new Error('Build the reviewed public route registry before serving.');
   const pages = new Map(), redirects = new Map(), ids = new Set();

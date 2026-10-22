@@ -147,6 +147,22 @@ export const pageCallsToAction = {
       "action": "استكشف جولة المنتج",
       "target": "tour"
     }
+  },
+  "roles": {
+    "en": {
+      "label": "SEE IT FOR YOUR TEAM",
+      "title": "Walk through JAKH as the roles in your company.",
+      "body": "Tell us which roles will use JAKH first. The 30-minute demo follows their screens and the records they hand to each other.",
+      "action": "Request a role-based demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "شاهده لفريقك",
+      "title": "تجوّل في JAKH بأدوار فريقك.",
+      "body": "أخبرنا بالأدوار التي ستستخدم JAKH أولاً. يتابع العرض التوضيحي لمدة 30 دقيقة شاشاتهم والسجلات التي يتبادلونها.",
+      "action": "اطلب عرضاً حسب الأدوار",
+      "target": "demo"
+    }
   }
 };
 

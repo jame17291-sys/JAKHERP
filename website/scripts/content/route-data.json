@@ -552,5 +552,23 @@
     "key": "about",
     "title": "عن JAKH ERP لفرق المقاولات",
     "description": "تعرّف على ما يساعد JAKH ERP فرق المقاولات على إدارته، وراجع شاشات المنتج الفعلية وأسعار الاشتراك ومتطلبات التنفيذ."
+  },
+  {
+    "id": "en.roles",
+    "path": "/en/roles/",
+    "locale": "en",
+    "kind": "roles",
+    "key": "roles",
+    "title": "JAKH ERP for Every Contracting Role",
+    "description": "See what estimators, quantity surveyors, project managers, site engineers, storekeepers and accountants do in JAKH, with access set by job title."
+  },
+  {
+    "id": "ar.roles",
+    "path": "/ar/roles/",
+    "locale": "ar",
+    "kind": "roles",
+    "key": "roles",
+    "title": "JAKH ERP لكل أدوار فريق المقاولات",
+    "description": "اطّلع على ما يقوم به المقدّرون ومهندسو الكميات ومديرو المشاريع ومهندسو الموقع وأمناء المخازن والمحاسبون في JAKH، مع صلاحيات حسب المسمى الوظيفي."
   }
 ]

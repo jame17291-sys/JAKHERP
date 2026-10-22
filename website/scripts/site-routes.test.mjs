@@ -11,10 +11,10 @@ import { prerenderAll, renderDocument } from './prerender.mjs';
 
 const template = '<!doctype html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>Old</title><meta name="description" content="Old"/><link rel="canonical" href="https://jakh.net/"/><link rel="alternate" hreflang="ar" href="https://jakh.net/ar/"/><script type="module" src="/assets/app-Abcd1234.js"></script><link rel="stylesheet" href="/assets/app-Abcd1234.css"/></head><body><div id="root"></div></body></html>';
 
-test('56 real paired routes, only equivalent aliases and exact native login', () => {
-  assert.equal(ROUTES.length, 56);
+test('58 real paired routes, only equivalent aliases and exact native login', () => {
+  assert.equal(ROUTES.length, 58);
   for (const locale of ['en', 'ar']) {
-    assert.equal(ROUTES.filter(route => route.locale === locale).length, 28);
+    assert.equal(ROUTES.filter(route => route.locale === locale).length, 29);
     assert.equal(ROUTES.filter(route => route.locale === locale && route.kind === 'workflow').length, 5);
     assert.equal(ROUTES.filter(route => route.locale === locale && route.kind === 'article').length, 10);
   }
@@ -24,7 +24,7 @@ test('56 real paired routes, only equivalent aliases and exact native login', ()
     assert.equal(alternateFor(route).key, route.key);
     assert.ok(route.description && route.title && !route.path.includes('#'));
   }
-  assert.equal(REDIRECTS.length, 114);
+  assert.equal(REDIRECTS.length, 118);
   for (const alias of REDIRECTS) {
     assert.ok(resolvePage(alias.to));
     assert.equal(alias.status, 308);
@@ -37,8 +37,8 @@ test('56 real paired routes, only equivalent aliases and exact native login', ()
   }
   assert.equal(NATIVE_SIGN_IN_HREF, 'https://jakh.net/web/login?login_version=20261016-csrf2');
   const manifest = publicRouteManifest();
-  assert.equal(manifest.pages.length, 56);
-  assert.equal(manifest.redirects.length, 114);
+  assert.equal(manifest.pages.length, 58);
+  assert.equal(manifest.redirects.length, 118);
   assert.deepEqual(manifest.pages, ROUTES.map(route => ({ id: route.id, path: route.path, locale: route.locale, file: pageFile(route) })));
 });
 
@@ -67,8 +67,8 @@ test('pricing and about have genuine paired routes, aliases and route-specific m
       }
     }
   }
-  assert.equal(new Set(ROUTES.map(route => route.title)).size, 56);
-  assert.equal(new Set(ROUTES.map(route => route.description)).size, 56);
+  assert.equal(new Set(ROUTES.map(route => route.title)).size, 58);
+  assert.equal(new Set(ROUTES.map(route => route.description)).size, 58);
 });
 
 test('article pairs contain substantive source-linked content without invented editorial identity', async () => {
@@ -99,7 +99,7 @@ test('article pairs contain substantive source-linked content without invented e
 
 test('each head has one clean self-canonical, reciprocal language versions and truthful schema', () => {
   const sitemap = sitemapXml();
-  assert.equal((sitemap.match(/<url>/g) || []).length, 56);
+  assert.equal((sitemap.match(/<url>/g) || []).length, 58);
   assert.ok(!sitemap.includes('<lastmod>'));
   assert.ok(!sitemap.includes('/web/login'));
   assert.ok(!sitemap.includes('/downloads/'));
@@ -146,11 +146,11 @@ test('pricing schema describes only the confirmed software unit price and separa
   }
 });
 
-test('prerender emits all 56 distinct documents with route-specific hydration data and keeps Sites scaffold entry', async t => {
+test('prerender emits all 58 distinct documents with route-specific hydration data and keeps Sites scaffold entry', async t => {
   const outDir = await mkdtemp(join(tmpdir(), 'jakh-prerender-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const result = await prerenderAll({ template, outDir, renderPage: page => `<main><h1>${escapeHtml(page.title)}</h1>${page.article ? `<p>${escapeHtml(page.article.lead)}</p>` : ''}</main>` });
-  assert.equal(result.canonicalPages, 56);
+  assert.equal(result.canonicalPages, 58);
   for (const route of ROUTES) {
     const html = await readFile(join(outDir, pageFile(route)), 'utf8');
     assert.ok(html.includes(`<html lang="${route.locale}" dir="${route.locale === 'ar' ? 'rtl' : 'ltr'}">`));
@@ -163,8 +163,8 @@ test('prerender emits all 56 distinct documents with route-specific hydration da
     else assert.equal(page.article, null);
   }
   const manifest = JSON.parse(await readFile(join(outDir, 'site-routes.json'), 'utf8'));
-  assert.equal(manifest.pages.length, 56);
-  assert.equal(manifest.redirects.length, 114);
+  assert.equal(manifest.pages.length, 58);
+  assert.equal(manifest.redirects.length, 118);
   assert.ok((await readFile(join(outDir, 'index.html'), 'utf8')).includes('noindex, follow'));
   assert.ok((await readFile(join(outDir, 'robots.txt'), 'utf8')).includes('Disallow: /web'));
 });

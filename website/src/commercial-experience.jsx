@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowRightIcon, CheckCircleIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, CheckCircleIcon, XCircleIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 import { SOFTWARE_PRICE_USD, monthlySoftwareEstimate } from '../scripts/commercial-offer.mjs';
+import { FOUNDER } from './about-founder.js';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
@@ -36,15 +37,56 @@ export function PricingContent({ locale }) {
   return <><section className="container subscription-layout"><div className="subscription-plan"><p className="eyebrow">{word(locale, 'SOFTWARE SUBSCRIPTION', 'اشتراك البرنامج')}</p><p className="subscription-amount"><bdi>${SOFTWARE_PRICE_USD}</bdi><span>USD</span></p><p className="subscription-unit">{word(locale, 'per user per month', 'لكل مستخدم شهرياً')}</p><h2>{word(locale, 'All apps included.', 'جميع التطبيقات مشمولة.')}</h2><p>{word(locale, 'Use the connected estimating, project, procurement, certificate and cost-control workflows with one software subscription.', 'استخدم إجراءات التقدير والمشاريع والمشتريات والمستخلصات ورقابة التكلفة المترابطة ضمن اشتراك برنامج واحد.')}</p><a className="text-link" href={url(locale, 'platform')}>{word(locale, 'Explore the included apps', 'استكشف التطبيقات المشمولة')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div><div className="subscription-calculator"><h2>{word(locale, 'Estimate your software subscription.', 'قدّر قيمة اشتراك البرنامج.')}</h2><label htmlFor="pricing-users">{word(locale, 'Number of users', 'عدد المستخدمين')}<input id="pricing-users" name="users" type="number" min="1" step="1" inputMode="numeric" value={users} onChange={e => setUsers(e.target.value)} aria-invalid={total === null || undefined} aria-describedby={total === null ? "subscription-estimate-note pricing-users-error" : "subscription-estimate-note"}/></label><div className="subscription-total" role="status" aria-live="polite"><span>{word(locale, 'Monthly software subscription', 'اشتراك البرنامج الشهري')}</span><strong>{total === null ? '—' : <><bdi>${money(locale, total)}</bdi> <small>USD</small></>}</strong></div>{total === null && <p id="pricing-users-error" className="calculator-error" role="alert">{word(locale, 'Enter a positive whole number of users.', 'أدخل عدداً صحيحاً موجباً من المستخدمين.')}</p>}<p id="subscription-estimate-note">{word(locale, 'This calculates the software subscription only. Google Cloud hosting is separate and paid directly to Google.', 'هذا التقدير لاشتراك البرنامج فقط. استضافة Google Cloud منفصلة وتُدفع تكلفتها مباشرة إلى Google.')}</p><a className="button" href={url(locale, 'demo')}>{word(locale, 'Request a demo', 'اطلب عرضاً توضيحياً')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div></section><section className="container hosting-explanation"><p className="eyebrow">{word(locale, 'HOSTING', 'الاستضافة')}</p><h2>{word(locale, 'Google Cloud, sized to your project.', 'Google Cloud بحسب متطلبات مشروعك.')}</h2><p>{word(locale, 'We discuss your project requirements and hosting cost with you. Hosting is paid directly to Google, separately from the JAKH software subscription.', 'نناقش معك متطلبات مشروعك وتكلفة الاستضافة. تُدفع رسوم الاستضافة مباشرة إلى Google، بصورة منفصلة عن اشتراك برنامج JAKH.')}</p><a className="text-link" href={url(locale, 'implementation')}>{word(locale, 'Review the implementation process', 'راجع إجراءات تنفيذ النظام')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section><section className="container pricing-faq"><h2>{word(locale, 'Questions about the offer', 'أسئلة حول الاشتراك')}</h2>{faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section></>;
 }
 
+function OwnerInput({ locale, label }) {
+  return <p className="owner-input" data-owner-input="true">{word(locale, `Owner to provide: ${label}`, `يزوّده المالك: ${label}`)}</p>;
+}
+
+function FounderNote({ locale }) {
+  const text = field => FOUNDER[field]?.[locale];
+  return <section className="container founder-note" aria-labelledby="founder-heading">
+    <div className="founder-person">
+      {FOUNDER.photo ? <img src={FOUNDER.photo.src} width={FOUNDER.photo.width} height={FOUNDER.photo.height} loading="lazy" alt={text('name') || ''}/> : <div className="founder-photo-placeholder" aria-hidden="true">JAKH</div>}
+      {text('name') ? <p className="founder-name">{text('name')}</p> : <OwnerInput locale={locale} label={word(locale, 'name', 'الاسم')}/>}
+      {text('role') ? <p className="founder-role">{text('role')}</p> : <OwnerInput locale={locale} label={word(locale, 'title', 'المسمى')}/>}
+    </div>
+    <div className="founder-story">
+      <p className="eyebrow">{word(locale, 'FROM THE FOUNDER', 'من المؤسس')}</p>
+      <h2 id="founder-heading">{word(locale, 'Why we built JAKH.', 'لماذا بنينا JAKH.')}</h2>
+      {text('why') ? <p>{text('why')}</p> : <OwnerInput locale={locale} label={word(locale, 'why JAKH was built, in your own words', 'سبب بناء JAKH بكلماتك')}/>}
+      {text('background') ? <p>{text('background')}</p> : <OwnerInput locale={locale} label={word(locale, 'your construction or ERP background', 'خبرتك في المقاولات أو أنظمة ERP')}/>}
+    </div>
+  </section>;
+}
+
 export function AboutContent({ locale }) {
-  const points = locale === 'ar' ? [
-    ['سجلات تدعم قراراتك.', 'يركّز JAKH على الكميات والسجلات وافتراضات التكلفة التي تقف وراء المراجعة التجارية للمشروع.'],
-    ['منتج يمكنك استكشافه.', 'اطّلع على شاشات فعلية للمنتج بسجلات تجريبية موضّحة، وتابع إجراء العمل الذي يهم فريقك.'],
-    ['اشتراك واضح.', 'جميع التطبيقات مشمولة مقابل ٧ دولارات أمريكية لكل مستخدم شهرياً، مع استضافة Google Cloud منفصلة تُدفع مباشرة إلى Google.']
+  const today = locale === 'ar' ? [
+    ['المنتج متاح الآن.', 'يمكنك استكشاف شاشات فعلية وجولة المنتج وتقارير نموذجية ببيانات شركة تجريبية خيالية.'],
+    ['نعمل مع أوائل فرق المقاولات.', 'JAKH جديد. الفرق الأولى تعمل مباشرة مع من يبنون المنتج، وتؤثر ملاحظاتها في الإصدارات القادمة.'],
+    ['مصمم للإمارات والسعودية.', 'العربية والإنجليزية في كل شاشة. تُحدد متطلبات الضرائب والفوترة الإلكترونية والرواتب لكل دولة أثناء التنفيذ.']
   ] : [
-    ['Records behind the decision.', 'JAKH focuses on the quantities, source records and cost assumptions behind a project’s commercial review.'],
-    ['A product you can inspect.', 'Explore actual product screens with clearly labelled demonstration records and follow the workflow that matters to your team.'],
-    ['A clear software subscription.', 'All apps are included at $7 USD per user per month, with separate Google Cloud hosting paid directly to Google.']
+    ['The product is live.', 'Explore actual screens, the product tour and sample reports built on a fictional demo company.'],
+    ['We are working with our first contracting teams.', 'JAKH is new. Early teams work directly with the people building it, and their feedback shapes the next releases.'],
+    ['Built for the UAE and Saudi Arabia.', 'English and Arabic on every screen. Country tax, e-invoicing and payroll requirements are scoped during implementation.']
   ];
-  return <><section className="container about-story"><div><p className="eyebrow">{word(locale, 'WHY JAKH', 'لماذا JAKH')}</p><h2>{word(locale, 'Keep the project story connected.', 'حافظ على ترابط معلومات المشروع.')}</h2><p>{word(locale, 'A priced BOQ, a delivery budget and a certificate each explain a different part of a contracting project. JAKH brings those records into a connected process so your team can review the source and understand the next decision.', 'يشرح جدول الكميات المسعّر وميزانية التنفيذ والمستخلص جوانب مختلفة من مشروع المقاولات. يربط JAKH هذه السجلات ضمن إجراءات مترابطة لتتمكن فرقك من مراجعة المصدر وفهم القرار التالي.')}</p><a className="text-link" href={url(locale, 'tour')}>{word(locale, 'Inspect the product tour', 'استكشف جولة المنتج')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div><figure className="product-figure"><img src={locale === 'ar' ? '/assets/product-dashboard-ar.webp' : '/assets/product-dashboard.webp'} width="1600" height="856" loading="lazy" alt={word(locale, 'Actual JAKH dashboard with fictional project data', 'لوحة JAKH الفعلية ببيانات مشروع تجريبية')}/><figcaption>{word(locale, 'Illustrative demonstration data', 'بيانات تجريبية توضيحية')}</figcaption></figure></section><section className="container about-principles">{points.map(([title, body]) => <article key={title}><CheckCircleIcon size={27} aria-hidden="true"/><h2>{title}</h2><p>{body}</p></article>)}</section></>;
+  const promises = locale === 'ar' ? [
+    [true, 'نعرض شاشات فعلية', 'كل لقطة على هذا الموقع من JAKH نفسه، ببيانات تجريبية موضّحة.'],
+    [true, 'نفصل الخطوات المالية', 'اعتماد المستخلص والفوترة والترحيل والدفع خطوات منفصلة دائماً.'],
+    [true, 'سعر واضح', 'جميع التطبيقات بسعر واحد لكل مستخدم، والاستضافة تُدفع مباشرة إلى Google.'],
+    [false, 'لا عملاء أو شهادات مختلقة', 'لن نعرض شعارات أو آراء أو شهادات امتثال لا نملكها.'],
+    [false, 'لا وعود امتثال قبل التحقق', 'متطلبات كل دولة تُراجع وتُقبل أثناء التنفيذ، لا في صفحة تسويقية.'],
+  ] : [
+    [true, 'We show actual screens', 'Every screenshot on this site is JAKH itself, with clearly labelled demo data.'],
+    [true, 'We keep finance steps separate', 'Certificate approval, invoicing, posting and payment are always distinct steps.'],
+    [true, 'We keep pricing plain', 'All apps at one per-user price; hosting is paid directly to Google.'],
+    [false, 'No invented customers or badges', 'We will not show logos, testimonials or compliance certificates we do not have.'],
+    [false, 'No compliance promises before checking', 'Each country’s requirements are reviewed and accepted during implementation, not on a marketing page.'],
+  ];
+  return <>
+    <FounderNote locale={locale}/>
+    <section className="container about-today"><div className="section-heading"><div><p className="eyebrow">{word(locale, 'WHERE JAKH IS TODAY', 'أين يقف JAKH اليوم')}</p><h2>{word(locale, 'A new product you can inspect for yourself.', 'منتج جديد يمكنك تقييمه بنفسك.')}</h2></div></div>
+      <div className="about-principles">{today.map(([title, body]) => <article key={title}><CheckCircleIcon size={27} aria-hidden="true"/><h2>{title}</h2><p>{body}</p></article>)}</div></section>
+    <section className="container about-story"><div><p className="eyebrow">{word(locale, 'WHY JAKH', 'لماذا JAKH')}</p><h2>{word(locale, 'Keep the project story connected.', 'حافظ على ترابط معلومات المشروع.')}</h2><p>{word(locale, 'A priced BOQ, a delivery budget and a certificate each explain a different part of a contracting project. JAKH brings those records into a connected process so your team can review the source and understand the next decision.', 'يشرح جدول الكميات المسعّر وميزانية التنفيذ والمستخلص جوانب مختلفة من مشروع المقاولات. يربط JAKH هذه السجلات ضمن إجراءات مترابطة لتتمكن فرقك من مراجعة المصدر وفهم القرار التالي.')}</p><a className="text-link" href={url(locale, 'roles')}>{word(locale, 'See what each role does in JAKH', 'اطّلع على ما يقوم به كل دور في JAKH')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div><figure className="product-figure"><img src={locale === 'ar' ? '/assets/product-dashboard-ar.webp' : '/assets/product-dashboard.webp'} width="1600" height="856" loading="lazy" alt={word(locale, 'Actual JAKH dashboard with fictional project data', 'لوحة JAKH الفعلية ببيانات مشروع تجريبية')}/><figcaption>{word(locale, 'Illustrative demonstration data', 'بيانات تجريبية توضيحية')}</figcaption></figure></section>
+    <section className="container about-promises"><div className="section-heading"><div><p className="eyebrow">{word(locale, 'HOW WE WORK', 'كيف نعمل')}</p><h2>{word(locale, 'What we will and will not do.', 'ما سنفعله وما لن نفعله.')}</h2></div></div>
+      <ul>{promises.map(([yes, title, body]) => <li key={title} className={yes ? 'is-yes' : 'is-no'}>{yes ? <CheckCircleIcon size={24} aria-hidden="true"/> : <XCircleIcon size={24} aria-hidden="true"/>}<div><h3>{title}</h3><p>{body}</p></div></li>)}</ul></section>
+  </>;
 }
