@@ -33,7 +33,7 @@ PDF service (follow-up).
 - "View as" (top right, administrators, demonstration databases only): switch
   into a demo user for a designation to see its real menus and dashboard;
   "Return to admin" banner; every switch audited.
-- **Built 21 Oct (not yet released):** Financial Controller role centre (also
+- **Released 22 Oct (r3), every designation:** Financial Controller role centre (also
   CFO): seven KPIs with month-to-date comparison and six-month trend, nine
   reminders, six report shortcuts. "View as" with real switching into
   reviewed demonstration users, off unless Settings → Demonstration database

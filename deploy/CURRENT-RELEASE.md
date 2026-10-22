@@ -4,7 +4,50 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Current hosted release: 21 October 2026 (`jakh-maintenance-20261021-r2`)
+## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r3`)
+
+Role centres for every designation, guarantees register, daily site diary,
+new HR/leave/attendance/timesheets/maintenance/fleet/purchase-agreement apps,
+and the UAE sales demonstration data. One combined release on top of r2,
+released with `deploy/release/release.py` from GitHub `d9e9139` (addons from
+`8e6205e`): fetch (pinned upstream archive verified) → facts → build →
+backup → rehearse (twice; second added `l10n_ae` and the reviewed install
+rows) → accept-rehearsal → cutover → demo. Receipts are private on the VM
+under `~/.jakh-releases/maintenance-20261022-r3/`.
+
+| Component | Identity |
+|---|---|
+| ERP container | `jakh-maintenance-r3-live` (r2 container `jakh-maintenance-r2-live` kept stopped for rollback) |
+| ERP image | `sha256:9237ea37659c5a751ee1d4ceb770dc3401535ca9c474134848c41e987222d598` |
+| Source/runtime manifests | `991d05822b8f0cbf0b8163a3a2d3c63165857cca2bb87afcf842acf61da5de4e` / `ccddc957f40ba2455fd1199b5cf7e32b54eddedc03d66b2862169e7ba4596e2b` |
+| Overlay | 21 changed + 29 new JAKH files; 26 upstream apps (1,347 files) with reviewed digests |
+| Database, data volume, website, gateway | unchanged |
+
+Upgraded: `jakh_core`, `jakh_operations`, `jakh_branding`. Installed: `hr`,
+`hr_holidays`, `hr_attendance`, `hr_timesheet`, `maintenance`, `fleet`,
+`purchase_requisition`, `jakh_resources` (with their dependencies) and
+`l10n_ae` (already in the runtime). Rehearsal and cut-over checks passed:
+login EN/AR, enquiries, Brevo option, invite-only sign-up, module versions,
+new modules installed; record-count changes limited to the reviewed native
+setup rows (`INSTALL_MAY_CHANGE`). The demo seed was rehearsed on the copy
+and then committed live after its own backup (`demo-backup-*`).
+
+**Demonstration data (live):** company "JAKH Demo Contracting LLC" (Dubai,
+AED, UAE chart and VAT), 26 named demonstration people (`view-as.*`, no
+passwords), 5 projects with a year of history, 60 employees, plant and fleet;
+Settings → Demonstration database is on, so **View as** works for
+administrators. See `deploy/SALES-DEMO.md`. Removing it means restoring
+`demo-backup-*` (reviewed procedure).
+
+**Known limitations:** governed PDF reports still need the sandboxed PDF
+service. The intake check reads false through the gateway because the public
+path returns 404 (as in r2).
+
+Rollback before new live writes: `release.py rollback` restores the
+pre-cut-over backup and starts r2. After the demo stage, restore
+`demo-backup-*` first if only the demo should go.
+
+## Previous hosted release: 21 October 2026 (`jakh-maintenance-20261021-r2`)
 
 Brevo mail delivery and the compact enquiry screen, on top of r1. Released with
 `deploy/release/release.py` (build → backup → rehearse → cutover → mail) from
