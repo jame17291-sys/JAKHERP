@@ -15651,3 +15651,8 @@ msgstr "مخططات مُستبدلة فقط"
 #: code:addons/jakh_operations/models/drawings.py:0
 msgid "Tagged BOQ items must belong to the drawing's project."
 msgstr "يجب أن تتبع بنود جدول الكميات الموسومة مشروع المخطط."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_kanban
+msgid "h lost"
+msgstr "ساعة ضائعة"

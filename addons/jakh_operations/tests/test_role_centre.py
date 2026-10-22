@@ -123,6 +123,30 @@ class TestRoleCentre(TransactionCase):
         self.assertEqual(self.kpi(self.centre(tendering), 'new_tenders')['value'] - before, 1,
                          'A tender received two months ago and entered today belongs to its received month')
 
+    def test_earned_value_reads_the_latest_cumulative_progress_per_wbs(self):
+        """Progress updates are cumulative status observations (P6): a later one replaces the earlier one."""
+        planner = self.designated(self.env.ref('jakh_core.access_preset_planner'))
+        director = self.designated(self.env.ref('jakh_core.access_preset_director'))
+        before = self.centre(planner)
+        project = self.env['project.project'].with_user(director).create({'name': 'Role centre EV project', 'company_id': self.env.company.id})
+        wbs = self.env['jakh.wbs'].with_user(director).create({'name': 'Frame', 'code': 'RC-EV-01', 'project_id': project.id,
+                                                                'budget_amount': 1000})
+        wbs.action_release()
+        today = fields.Date.context_today(self.env['jakh.dashboard'])
+        for index, (planned, earned) in enumerate(((200, 150), (400, 300))):
+            progress = self.env['jakh.project.schedule.progress'].with_user(director).create({
+                'name': 'Status %d' % index, 'source_system': 'verified', 'external_id': 'RC-EV-%d' % index,
+                'source_reference': 'Planner review', 'project_id': project.id, 'wbs_id': wbs.id, 'as_of_date': today,
+                'planned_value': planned, 'earned_value': earned, 'progress_percent': earned / 10})
+            progress.action_submit()
+            progress.action_accept()
+        after = self.centre(planner)
+        self.assertEqual(self.kpi(after, 'earned')['value'] - self.kpi(before, 'earned')['value'], 300, 'not 150 + 300')
+        self.assertEqual(self.kpi(after, 'planned')['value'] - self.kpi(before, 'planned')['value'], 400)
+        earned_series = next(series for series in after['chart']['series'] if series['label'] == 'Earned value')
+        before_series = next(series for series in before['chart']['series'] if series['label'] == 'Earned value')
+        self.assertEqual(earned_series['points'][-1]['value'] - before_series['points'][-1]['value'], 300)
+
     def test_quarter_and_year_compare_with_the_same_span_last_time(self):
         Dashboard = self.env['jakh.dashboard']
         today = fields.Date.context_today(Dashboard)

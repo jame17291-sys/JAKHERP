@@ -78,8 +78,23 @@
       </search>
     </field>
   </record>
+  <!-- Phones open the cards first (the action's mobile view mode is kanban). -->
+  <record id="site_receipt_kanban" model="ir.ui.view">
+    <field name="name">jakh.site.receipt.kanban</field><field name="model">jakh.site.receipt</field>
+    <field name="arch" type="xml">
+      <kanban quick_create="false" records_draggable="false">
+        <templates><t t-name="card">
+          <div class="d-flex justify-content-between"><field name="name" class="fw-bold"/><field name="state" widget="badge"
+            decoration-warning="state == 'submitted'" decoration-success="state == 'validated'"/></div>
+          <field name="project_id"/>
+          <div class="text-muted"><field name="supplier_name"/> · <field name="received_on"/></div>
+          <div class="text-muted" invisible="not delivery_note_ref"><field name="delivery_note_ref"/></div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
   <record id="action_site_receipts" model="ir.actions.act_window">
-    <field name="name">Site receipts</field><field name="res_model">jakh.site.receipt</field><field name="view_mode">list,form</field>
+    <field name="name">Site receipts</field><field name="res_model">jakh.site.receipt</field><field name="view_mode">list,kanban,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Confirm a delivery on site</p>
       <p>Choose the requisition, check the quantities, photograph the delivery note and send it to stores to receive into stock.</p></field>
   </record>

@@ -4,6 +4,8 @@ from odoo.exceptions import AccessError, UserError
 from odoo.http import request
 from odoo.http.session import logout
 
+from ..models.view_as import PORTAL_PERSONAS
+
 SESSION_KEY = 'jakh_view_as'
 
 
@@ -27,6 +29,14 @@ class ViewAsController(http.Controller):
             raise AccessError(env._('View as is available to administrators on demonstration databases only.'))
         if request.session.get(SESSION_KEY):
             raise UserError(env._('Return to your own account before viewing as another designation.'))
+        if code in PORTAL_PERSONAS:
+            demo = env['jakh.view.as']._portal_demonstration_user(code)
+            env['jakh.audit.event']._append(env.company, 'view_as.start', demo, {'portal': code})
+            origin = env.user
+            _switch(demo)
+            request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id,
+                                            'preset': env['jakh.view.as']._portal_labels()[code], 'preset_id': False}
+            return {'ok': True, 'redirect': PORTAL_PERSONAS[code][1]}
         preset = env['jakh.access.preset'].search([('code', '=', code), ('available', '=', True)], limit=1)
         if not preset:
             raise UserError(env._('That designation is not available.'))
@@ -39,6 +49,15 @@ class ViewAsController(http.Controller):
 
     @http.route('/jakh/view_as/return', type='jsonrpc', auth='user', readonly=False)
     def back(self):
+        return self._return()
+
+    @http.route('/jakh/view_as/return/portal', type='http', auth='user', methods=['POST'], readonly=False)
+    def back_from_portal(self, **kw):
+        """The portal pages have no web client; their banner posts here."""
+        result = self._return()
+        return request.redirect('/odoo' if result.get('ok') else '/web/login')
+
+    def _return(self):
         data = request.session.get(SESSION_KEY) or {}
         if not data or request.session.uid != data.get('demo_uid'):
             raise AccessError(request.env._('You are not viewing as another designation.'))

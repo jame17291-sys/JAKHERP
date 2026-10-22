@@ -132,8 +132,21 @@
       </search>
     </field>
   </record>
+  <record id="site_diary_kanban" model="ir.ui.view">
+    <field name="name">jakh.site.diary.kanban</field><field name="model">jakh.site.diary</field>
+    <field name="arch" type="xml">
+      <kanban quick_create="false" records_draggable="false">
+        <templates><t t-name="card">
+          <div class="d-flex justify-content-between"><field name="date" class="fw-bold"/><field name="state" widget="badge"
+            decoration-warning="state == 'submitted'" decoration-success="state == 'approved'"/></div>
+          <field name="project_id"/>
+          <div class="text-muted"><field name="weather"/><span invisible="not lost_hours"> · <field name="lost_hours"/> h lost</span></div>
+        </t></templates>
+      </kanban>
+    </field>
+  </record>
   <record id="action_site_diaries" model="ir.actions.act_window">
-    <field name="name">Site diaries</field><field name="res_model">jakh.site.diary</field><field name="view_mode">list,form</field>
+    <field name="name">Site diaries</field><field name="res_model">jakh.site.diary</field><field name="view_mode">list,kanban,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record today's site diary</p>
       <p>Manpower, equipment, weather, work carried out, delays and photos for each project day, approved by the project manager.</p></field>
   </record>

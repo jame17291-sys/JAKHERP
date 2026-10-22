@@ -11,6 +11,10 @@ from odoo.exceptions import AccessError, UserError
 
 DEMONSTRATION_PARAMETER = 'jakh_branding.demonstration_database'
 LOGIN_PREFIX = 'view-as.'
+# Portal personas: a demonstration client or subcontractor contact with portal access only.
+# code -> (login, landing page)
+PORTAL_PERSONAS = {'portal.client': ('view-as.portal-client', '/my/jakh/projects'),
+                   'portal.subcontractor': ('view-as.portal-subcontractor', '/my/jakh/subcontracts')}
 
 
 class Users(models.Model):
@@ -42,7 +46,51 @@ class ViewAs(models.AbstractModel):
         if not self._allowed():
             return {'enabled': False, 'presets': []}
         presets = self.env['jakh.access.preset'].search([('available', '=', True)])
-        return {'enabled': True, 'presets': [{'code': preset.code, 'name': preset.name} for preset in presets]}
+        options = [{'code': preset.code, 'name': preset.name} for preset in presets]
+        labels = self._portal_labels()
+        for code, (login, _path) in PORTAL_PERSONAS.items():
+            if self._portal_user(login):
+                options.append({'code': code, 'name': labels[code], 'portal': True})
+        return {'enabled': True, 'presets': options}
+
+    @api.model
+    def _portal_labels(self):
+        return {'portal.client': self.env._('Client portal'), 'portal.subcontractor': self.env._('Subcontractor portal')}
+
+    @api.model
+    def _portal_user(self, login):
+        user = self.env['res.users'].sudo().search([('login', '=', login)], limit=1)
+        return user if user.jakh_view_as_demo and user.share else self.env['res.users']
+
+    @api.model
+    def _portal_demonstration_user(self, code):
+        """The demonstration portal user for a persona; the demonstration data creates it."""
+        if not self._allowed():
+            raise AccessError(self.env._('View as is available to administrators on demonstration databases only.'))
+        if code not in PORTAL_PERSONAS:
+            raise UserError(self.env._('That designation is not available.'))
+        user = self._portal_user(PORTAL_PERSONAS[code][0])
+        if not user:
+            raise UserError(self.env._('Load the demonstration data first: it creates the portal contacts.'))
+        return user
+
+    @api.model
+    def _prepare_portal_persona(self, code, partner):
+        """Give a demonstration contact portal access for View as: portal group only, no password."""
+        if not self._allowed():
+            raise AccessError(self.env._('View as is available to administrators on demonstration databases only.'))
+        login = PORTAL_PERSONAS[code][0]
+        user = self.env['res.users'].with_context(active_test=False).search([('login', '=', login)], limit=1)
+        if user and not (user.jakh_view_as_demo and user.share):
+            raise UserError(self.env._('The login %s belongs to a real account; View as will not use it.', login))
+        if not user:
+            user = self.env['res.users'].with_context(no_reset_password=True).create({
+                'name': partner.name, 'login': login, 'partner_id': partner.id,
+                'group_ids': [Command.set(self.env.ref('base.group_portal').ids)]})
+            user.jakh_view_as_demo = True
+            self.env['jakh.audit.event']._append(self.env.company, 'view_as.portal_persona', user, {'persona': code})
+        user.active = True
+        return user
 
     @api.model
     def _demonstration_user(self, preset):

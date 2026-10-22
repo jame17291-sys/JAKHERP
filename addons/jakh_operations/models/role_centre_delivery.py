@@ -88,12 +88,18 @@ class Dashboard(models.AbstractModel):
         if not self._jakh_readable(CONTROL, 'amount'):
             return False
         scope = self._jakh_scope() + [('project_id.active', '=', True)]
+        actual = self._jakh_monthly_series([(self.env._('Actual cost'), CONTROL, scope + [('entry_type', '=', 'actual_cost')],
+                                             'date', 'amount', 1)], period, cumulative=True)
+        series, at = [], self._jakh_progress_at()
+        if at:
+            # Planned and earned value at each month end (today for this month): latest observation per WBS.
+            today = fields.Date.context_today(self)
+            labels = [point['label'] for point in actual[0]['points']]
+            values = [at(min(fields.Date.to_date(label + '-01') + relativedelta(months=1, days=-1), today)) for label in labels]
+            series = [{'label': self.env._('Planned value'), 'points': [{'label': label, 'value': value[0]} for label, value in zip(labels, values)]},
+                      {'label': self.env._('Earned value'), 'points': [{'label': label, 'value': value[1]} for label, value in zip(labels, values)]}]
         return {'key': 'earned_value', 'label': self.env._('Planned value, earned value and actual cost (cumulative)'),
-                'kind': 'line', 'unit': 'currency', 'series': self._jakh_monthly_series([
-                    (self.env._('Planned value'), CONTROL, scope + [('entry_type', '=', 'planned_value')], 'date', 'amount', 1),
-                    (self.env._('Earned value'), CONTROL, scope + [('entry_type', '=', 'earned_value')], 'date', 'amount', 1),
-                    (self.env._('Actual cost'), CONTROL, scope + [('entry_type', '=', 'actual_cost')], 'date', 'amount', 1)],
-                    period, cumulative=True)}
+                'kind': 'line', 'unit': 'currency', 'series': series + actual}
 
     @api.model
     def _jakh_budget_gauge(self):
@@ -153,8 +159,8 @@ class Dashboard(models.AbstractModel):
     def _jakh_role_centre_projects(self, period):
         planner = self.env.user.jakh_access_preset_id.code == 'planner'
         if planner:
-            kpis = [self._jakh_control_flow('earned', self.env._('Earned value'), 'earned_value', period),
-                    self._jakh_control_flow('planned', self.env._('Planned value'), 'planned_value', period),
+            kpis = [self._jakh_progress_flow('earned', self.env._('Earned value'), 1, period),
+                    self._jakh_progress_flow('planned', self.env._('Planned value'), 0, period),
                     self._jakh_count_balance('progress_due', self.env._('Progress updates to accept'), 'jakh.project.schedule.progress',
                                              [('state', '=', 'submitted')], 'jakh_operations.action_schedule_progress')]
             reminder_keys = ['progress_draft', 'progress_submitted', 'forecasts_draft', 'escalated_alerts', 'diaries_submitted']

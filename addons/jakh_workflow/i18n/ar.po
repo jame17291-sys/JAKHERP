@@ -327,8 +327,8 @@ msgstr "منجز"
 
 #. module: jakh_workflow
 #: code:addons/jakh_workflow/onboarding.py:0
-msgid "Enter the project name and client, then create the project."
-msgstr "أدخل اسم المشروع والعميل، ثم أنشئ المشروع."
+msgid "The director enters the project name and client, then creates the project."
+msgstr "يُدخل المدير اسم المشروع والعميل، ثم ينشئ المشروع."
 
 #. module: jakh_workflow
 #: code:addons/jakh_workflow/onboarding.py:0
@@ -744,3 +744,9 @@ msgstr "قيد التنفيذ"
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "A construction director creates the project and its cost centre."
+msgstr "ينشئ مدير الإنشاءات المشروع ومركز تكلفته."

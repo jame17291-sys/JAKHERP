@@ -65,6 +65,11 @@ class TestProjectOnboarding(TransactionCase):
             setup.action_step_project()
         direct = self.env['jakh.project.onboarding'].with_user(self.manager).create({
             'path': 'direct', 'new_project_name': 'Synthetic team check'})
+        pm = new_test_user(self.env, login='setup.pm', groups='jakh_core.group_project_manager',
+                           context={'no_reset_password': True})
+        with self.assertRaises(AccessError):
+            direct.with_user(pm).action_step_project()  # a director creates the project and its cost centre
+        self.assertFalse(direct.project_id)
         direct.action_step_project()
         direct.write({'team_line_ids': [Command.create({'role': 'site_engineer', 'user_id': self.engineer.id})]})
         with self.assertRaises(ValidationError):

@@ -81,7 +81,7 @@ class ProjectOnboarding(models.Model):
             notes = {
                 'project': (_('Project %s is ready.', project.name) if project else
                             _('The director approves the estimate and hands it over; this creates the project.')
-                            if row.path == 'tender' else _('Enter the project name and client, then create the project.')),
+                            if row.path == 'tender' else _('The director enters the project name and client, then creates the project.')),
                 'boq': (_('The BOQ is in place.') if done['boq'] else
                         _('The estimator imports the BOQ workbook into the estimate.') if row.path == 'tender'
                         else _('Import the contract BOQ from Excel or enter it on the contract.')),
@@ -109,7 +109,10 @@ class ProjectOnboarding(models.Model):
             return self._jakh_form(self.project_id)
         if not self.new_project_name:
             raise ValidationError(_('Enter the project name.'))
-        # Created with the user's own rights; project creation is a project manager's job.
+        # Created with the director's own rights, as a tender handover would: a new project
+        # gets its accounting cost centre, which only a director prepares.
+        if not self.env.user.has_group('jakh_core.group_manager'):
+            raise AccessError(_('A construction director creates the project and its cost centre.'))
         project = self.env['project.project'].create({
             'name': self.new_project_name, 'partner_id': self.client_id.id, 'company_id': self.company_id.id,
             'user_id': self.env.uid, 'privacy_visibility': 'employees'})

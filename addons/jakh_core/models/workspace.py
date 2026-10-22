@@ -17,16 +17,19 @@ REPORTS = 'jakh_core.menu_reports'
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
                 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'contacts.menu_contacts')
-_STORES = ('stock.menu_stock_root', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns')
+_STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_requests',
+           'jakh_operations.menu_material_returns')
 
 # Reviewed default workspace per designation code (a menu brings its sub-menus). Designations not
 # listed (director, CFO, financial controller, accountant, auditor) keep every menu their rights
 # allow. Menus of modules that are not installed are skipped.
 DEFAULT_WORKSPACES = {
     'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
-                          'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_construction_reports'),
+                          'jakh_operations.menu_payment_certificates', 'jakh_portal.menu_applications',
+                          'jakh_operations.menu_construction_reports'),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
-                      'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases'),
+                      'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
+                      'jakh_assurance.menu_documents'),
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
                            'jakh_operations.menu_purchase_requests'),
     'storekeeper': _STORES,
@@ -36,7 +39,7 @@ DEFAULT_WORKSPACES = {
     'subcontractor_manager': ('purchase.menu_purchase_root', 'jakh_operations.menu_subcontract_finance',
                               'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses',
                               'jakh_operations.menu_service_reversals', 'jakh_operations.menu_project_contracts',
-                              'contacts.menu_contacts'),
+                              'jakh_portal.menu_applications', 'contacts.menu_contacts'),
     'commercial_manager': ('jakh_workflow.menu_project_onboarding', 'jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
                            'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
                            'jakh_operations.menu_project_final_accounts', REPORTS),

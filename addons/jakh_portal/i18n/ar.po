@@ -794,3 +794,19 @@ msgstr "· <strong>التاريخ: </strong>"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
 msgid "· <strong>Order: </strong>"
 msgstr "· <strong>الأمر: </strong>"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Invoiced"
+msgstr "صدرت الفاتورة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Paid"
+msgstr "مدفوعة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Billed, awaiting payment"
+msgstr "صدرت الفاتورة، بانتظار الدفع"

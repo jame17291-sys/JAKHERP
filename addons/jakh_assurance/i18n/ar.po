@@ -1229,3 +1229,8 @@ msgstr "لا يوجد ملف مرفق بهذه المراجعة."
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_form
 msgid "View drawing"
 msgstr "عرض المخطط"
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_kanban
+msgid "Due"
+msgstr "الاستحقاق"

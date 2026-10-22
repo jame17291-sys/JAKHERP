@@ -16,6 +16,7 @@ CUSTOMER = ('out_invoice', 'out_refund')
 SUPPLIER = ('in_invoice', 'in_refund')
 PAID = ['paid', 'reconciled']
 CONTROL = 'jakh.project.control.entry'
+PROGRESS = 'jakh.project.schedule.progress'
 
 
 class Dashboard(models.AbstractModel):
@@ -48,11 +49,61 @@ class Dashboard(models.AbstractModel):
             ('entry_type', '=', entry_type), ('project_id.active', '=', True), ('date', '<=', self._jakh_today())], 'amount')
 
     @api.model
+    def _jakh_progress_at(self):
+        """A function day -> (planned value, earned value) for active projects.
+
+        Accepted schedule progress values are cumulative status observations (as P6
+        reports them): on any day each WBS counts with its latest observation, as the
+        project control report reads them, never a sum of observations. None without
+        read access to the values.
+        """
+        if not self._jakh_readable(PROGRESS, 'planned_value', 'earned_value'):
+            return None
+        rows = self.env[PROGRESS].search_fetch(
+            self._jakh_scope() + [('state', '=', 'accepted'), ('project_id.active', '=', True),
+                                  ('as_of_date', '<=', self._jakh_today())],
+            ['wbs_id', 'as_of_date', 'planned_value', 'earned_value'], order='as_of_date, id')
+        facts = [(row.as_of_date, row.wbs_id.id, row.planned_value, row.earned_value) for row in rows]
+
+        def at(day):
+            latest = {}
+            for as_of, wbs, planned, earned in facts:
+                if as_of > day:
+                    break
+                latest[wbs] = (planned, earned)
+            return sum(value[0] for value in latest.values()), sum(value[1] for value in latest.values())
+        return at
+
+    @api.model
+    def _jakh_progress_flow(self, key, label, index, period):
+        """Planned (index 0) or earned (index 1) value gained in the period: the change in the cumulative value."""
+        at = self._jakh_progress_at()
+        if at is None:
+            return None
+        today, (start, end), (previous_start, previous_end) = self._jakh_periods(period)
+
+        def gain(first, last):
+            return at(last)[index] - at(first - relativedelta(days=1))[index]
+        current, previous = gain(start, end), gain(previous_start, previous_end)
+        months = 6 if period == 'month' else 12
+        first = today.replace(day=1) - relativedelta(months=months - 1)
+        trend = []
+        for offset in range(months):
+            month = first + relativedelta(months=offset)
+            trend.append({'month': month.strftime('%Y-%m'), 'value': gain(month, min(month + relativedelta(months=1, days=-1), today))})
+        return {'key': key, 'label': label, 'kind': 'flow', 'unit': 'currency', 'value': current, 'previous': previous,
+                'change_percent': round((current - previous) / abs(previous) * 100, 1) if previous else None, 'trend': trend,
+                'action': 'jakh_operations.action_schedule_progress',
+                'domain': self._jakh_scope() + [('state', '=', 'accepted'), ('as_of_date', '>=', fields.Date.to_string(start)),
+                                                ('as_of_date', '<=', fields.Date.to_string(end))]}
+
+    @api.model
     def _jakh_performance_gauges(self):
-        """Portfolio cost and schedule performance from accepted earned value."""
-        earned, actual, planned = (self._jakh_control_total(kind) for kind in ('earned_value', 'actual_cost', 'planned_value'))
-        if earned is None:
+        """Portfolio cost and schedule performance: cumulative earned value against posted cost and planned value."""
+        actual, at = self._jakh_control_total('actual_cost'), self._jakh_progress_at()
+        if actual is None or at is None:
             return []
+        planned, earned = at(fields.Date.context_today(self))
         action, domain = 'jakh_operations.action_control_entries', self._jakh_scope() + [('entry_type', 'in', ['earned_value', 'actual_cost', 'planned_value'])]
         return [self._jakh_gauge('cpi', self.env._('Cost performance (CPI)'), earned / actual if actual else None, 1.0, 2.0, 'index', 'high', action, domain),
                 self._jakh_gauge('spi', self.env._('Schedule performance (SPI)'), earned / planned if planned else None, 1.0, 2.0, 'index', 'high', action, domain)]

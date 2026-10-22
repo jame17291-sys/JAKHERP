@@ -14,4 +14,17 @@
       </xpath>
     </field>
   </record>
+  <!-- Portal personas: the portal has no web client, so the way back is a small form. -->
+  <template id="portal_view_as_banner" inherit_id="portal.portal_layout" name="JAKH View as banner">
+    <xpath expr="//div[@id='wrap']" position="before">
+      <t t-set="jakh_viewing" t-value="request and request.session.get('jakh_view_as')"/>
+      <div t-if="jakh_viewing" class="alert alert-warning rounded-0 mb-0 py-2" role="status">
+        <form method="post" action="/jakh/view_as/return/portal" class="container d-flex flex-wrap align-items-center gap-2">
+          <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+          <span>Viewing as <strong t-out="jakh_viewing.get('preset')"/></span>
+          <button type="submit" class="btn btn-sm btn-light">Return to admin</button>
+        </form>
+      </div>
+    </xpath>
+  </template>
 </odoo>

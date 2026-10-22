@@ -27,8 +27,9 @@
           <td t-out="certificate.date"/>
           <td class="text-end"><span t-field="certificate.period_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
           <td class="text-end"><span t-field="certificate.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
-          <td><span t-field="certificate.state"/></td>
-          <td><t t-if="certificate.client_response_ids"><span t-field="certificate.client_response_ids[0].decision"/></t><span t-else="" class="text-muted">Awaiting</span></td>
+          <td><t t-if="certificate.state == 'invoiced'">Invoiced</t><span t-else="" t-field="certificate.state"/></td>
+          <td><t t-if="certificate.client_response_ids"><span t-field="certificate.client_response_ids[0].decision"/></t>
+            <span t-elif="certificate.state in ('submitted', 'approved')" class="text-muted">Awaiting</span><span t-else="" class="text-muted">—</span></td>
         </tr></tbody>
       </table></div>
       <h5 class="mt-4">Variations</h5>
@@ -58,7 +59,7 @@
 
   <template id="portal_certificate" name="JAKH payment certificate">
     <t t-call="portal.portal_layout">
-      <h3 class="mt-3"><t t-out="certificate.name"/> · <span t-field="certificate.state"/></h3>
+      <h3 class="mt-3"><t t-out="certificate.name"/> · <t t-if="certificate.state == 'invoiced'">Invoiced</t><span t-else="" t-field="certificate.state"/></h3>
       <p><strong>Project: </strong><span t-out="certificate.contract_id.project_id.name"/> · <strong>Date: </strong><span t-out="certificate.date"/></p>
       <table class="table table-sm w-auto">
         <tr><th>Certified to date</th><td class="text-end"><span t-field="certificate.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
@@ -136,7 +137,8 @@
           <td t-out="certificate.name"/><td t-out="certificate.date"/>
           <td class="text-end"><span t-field="certificate.gross_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
           <td class="text-end"><span t-field="certificate.retention_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
-          <td><span t-field="certificate.state"/></td>
+          <td><t t-if="certificate.state == 'billed' and certificate.invoice_id.payment_state in ('paid', 'in_payment')">Paid</t>
+            <t t-elif="certificate.state == 'billed'">Billed, awaiting payment</t><span t-else="" t-field="certificate.state"/></td>
         </tr></tbody>
       </table></div>
       <h5 class="mt-4">Payment applications</h5>

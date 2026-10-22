@@ -1,5 +1,8 @@
 """View as: demonstration databases only, administrators only, audited both ways."""
+import re
+
 from odoo import Command
+from odoo.exceptions import UserError
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import JsonRpcException, new_test_user
 
@@ -73,3 +76,36 @@ class TestViewAs(HttpCase):
         with self.assertRaises(JsonRpcException):
             self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'director'})
         self.assertEqual(self.session_info()['uid'], self.admin_user.id)
+
+    def test_portal_personas_switch_to_the_portal_and_back(self):
+        self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
+        ViewAs = self.env['jakh.view.as'].with_user(self.admin_user)
+        self.assertNotIn('portal.client', [option['code'] for option in ViewAs.get_options()['presets']])
+        client = self.env['res.partner'].create({'name': 'QA portal client contact'})
+        persona = ViewAs._prepare_portal_persona('portal.client', client)
+        self.assertEqual((persona.share, persona.jakh_view_as_demo, persona.partner_id), (True, True, client))
+        self.assertFalse(persona.has_group('base.group_user'))
+        self.assertEqual(ViewAs._prepare_portal_persona('portal.client', client), persona, 'reused, never duplicated')
+        self.assertIn('portal.client', [option['code'] for option in ViewAs.get_options()['presets']])
+        self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass')
+        result = self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'portal.client'})
+        self.assertEqual(result['redirect'], '/my/jakh/projects')
+        self.assertEqual(self.session_info()['uid'], persona.id)
+        page = self.url_open('/my')  # every portal page carries the way back
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('/jakh/view_as/return/portal', page.text)
+        # The banner's own form token, as the browser posts it (the switch rotated the session).
+        token = re.search(r'action="/jakh/view_as/return/portal".*?name="csrf_token" value="([^"]+)"', page.text, re.S).group(1)
+        back = self.url_open('/jakh/view_as/return/portal', data={'csrf_token': token}, allow_redirects=False)
+        self.assertEqual(back.status_code, 303)
+        self.assertEqual(self.session_info()['uid'], self.admin_user.id)
+
+    def test_portal_persona_never_takes_over_a_real_account(self):
+        self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
+        new_test_user(self.env, login='view-as.portal-subcontractor', groups='base.group_portal')
+        partner = self.env['res.partner'].create({'name': 'QA subcontractor contact'})
+        with self.assertRaises(UserError):
+            self.env['jakh.view.as'].with_user(self.admin_user)._prepare_portal_persona('portal.subcontractor', partner)
+        self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass')
+        with self.assertRaises(JsonRpcException):
+            self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'portal.subcontractor'})

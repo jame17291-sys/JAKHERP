@@ -3086,12 +3086,14 @@ msgstr "أنت لا تعرض النظام بصفة وظيفة أخرى."
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/view_as.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_branding.portal_view_as_banner
 msgid "Viewing as"
 msgstr "العرض بصفة"
 
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/view_as.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_branding.portal_view_as_banner
 msgid "Return to admin"
 msgstr "العودة إلى المسؤول"
 
@@ -3148,3 +3150,27 @@ msgstr "العرض التجريبي"
 #: model_terms:ir.ui.view,arch_db:jakh_branding.settings_view_as
 msgid "Lets administrators use View as (top right) to switch into a demonstration user for any designation and back. Every switch is recorded in the audit log. Keep this off for databases with real customer data."
 msgstr "يتيح للمسؤولين استخدام «العرض بصفة» (أعلى اليمين) للتبديل إلى مستخدم تجريبي لأي وظيفة ثم العودة. يُسجَّل كل تبديل في سجل التدقيق. أبقه متوقفًا لقواعد البيانات التي تحتوي على بيانات عملاء حقيقية."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
+msgid "Client portal"
+msgstr "بوابة العميل"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
+msgid "Subcontractor portal"
+msgstr "بوابة مقاول الباطن"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
+msgid "Load the demonstration data first: it creates the portal contacts."
+msgstr "حمّل البيانات التجريبية أولًا: فهي تنشئ جهات اتصال البوابة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/view_as.xml:0
+msgid "Portals"
+msgstr "البوابات"

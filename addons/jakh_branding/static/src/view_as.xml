@@ -15,7 +15,13 @@
                     <div t-if="!this.state.presets" class="dropdown-item-text text-muted">Loading designations…</div>
                     <t t-else="">
                         <div class="dropdown-header">Switch to a demonstration user</div>
-                        <DropdownItem t-foreach="this.state.presets" t-as="preset" t-key="preset.code"
+                        <DropdownItem t-foreach="this.state.presets.filter((preset) => !preset.portal)" t-as="preset" t-key="preset.code"
+                            onSelected="() => this.start(preset)">
+                            <t t-out="preset.name"/>
+                        </DropdownItem>
+                        <t t-set="portals" t-value="this.state.presets.filter((preset) => preset.portal)"/>
+                        <div t-if="portals.length" class="dropdown-header">Portals</div>
+                        <DropdownItem t-foreach="portals" t-as="preset" t-key="preset.code"
                             onSelected="() => this.start(preset)">
                             <t t-out="preset.name"/>
                         </DropdownItem>

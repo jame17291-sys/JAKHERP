@@ -32,9 +32,10 @@ export class JakhViewAs extends Component {
         this.state.busy = true;
         try {
             if (!(await clearUncommittedChanges(this.env.bus))) return;
-            await rpc(route, params);
-            // A fresh page loads the other account's menus, rights and dashboard.
-            browser.location.assign("/odoo");
+            const result = await rpc(route, params);
+            // A fresh page loads the other account's menus, rights and dashboard
+            // (a portal persona lands on its portal page).
+            browser.location.assign(result?.redirect || "/odoo");
         } finally {
             this.state.busy = false;
         }
