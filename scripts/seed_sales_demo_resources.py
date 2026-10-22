@@ -13,16 +13,26 @@ company through the normal actions, as the named demonstration people:
   maintenance and breakdowns (three open, one overdue), and vehicles with
   services and insurance or lease contracts (one expiring soon).
 
-The standard UAE time-off types are used as they are. The only records shared
-with other companies are three fictional vehicle brands and their models.
-Department managers with an account become their team's time off approvers,
-which upstream turns into the Time Off Responsible group. Names are fictional
+People with an account request their own time off (employee self-service comes
+with their designation); department managers with an account approve their
+team's requests first, which upstream records as the Time Off Responsible group.
+The standard UAE time-off types are used as they are. The data follows the UAE
+calendar year (uae_calendar.py): HR enters the official UAE public holidays as
+the company's public holidays, annual leave is allocated from 1 January to
+31 December and each leave stays within one year, and time off, attendance and
+timesheets fall on UAE working days only (offices Monday to Friday, sites also
+on Saturday, never on a public holiday). No other country's calendar is used.
+The only records shared with other companies are three fictional vehicle brands
+and their models.
+Everyone works on Dubai time. Names are fictional
 and partners and brands carry "(Demo)". No email, payroll, WPS or vendor
 transport is used. Community timesheets have no validation step, so none wait.
 """
-from datetime import datetime, time, timedelta
+from datetime import date, datetime, time, timedelta
 
 from dateutil.relativedelta import relativedelta
+
+from uae_calendar import holidays_between, is_working_day, working_day, working_days
 
 # Dubai has no daylight saving: local site times are UTC + 4.
 DUBAI = timedelta(hours=4)
@@ -120,13 +130,8 @@ VEHICLES = [
 
 
 def _working_days(start, count, six_day):
-    """`count` working days from `start`: Monday to Friday, and Saturday too on site."""
-    days, day = [], start
-    while len(days) < count:
-        if day.weekday() < (6 if six_day else 5):
-            days.append(day)
-        day += timedelta(days=1)
-    return days
+    """`count` UAE working days from `start`: Monday to Friday, Saturday too on site, no public holidays."""
+    return working_days(start, count, six_day)
 
 
 def _monday(day):
@@ -146,10 +151,12 @@ class Resources:
         # Wall-clock now, read before any frozen clock: today's open shifts never start in the future.
         self.now = fields.Datetime.now()
 
-        def person(code):
-            return demo.env(user=demo.people[code], context=dict(demo.env.context, allowed_company_ids=[self.company.id]))
-        self.hr, self.timekeeper, self.plant = person('hr_manager'), person('timekeeper'), person('plant_manager')
+        self.hr, self.timekeeper, self.plant = (self._person(demo.people[code]) for code in ('hr_manager', 'timekeeper', 'plant_manager'))
         self.employees, self.departments, self.leaves, self.site_staff = {}, {}, {}, set()
+
+    def _person(self, user):
+        """A demonstration person acting in the demonstration company only."""
+        return self.demo.env(user=user, context=dict(self.demo.env.context, allowed_company_ids=[self.company.id]))
 
     # ------------------------------------------------------------ people
 
@@ -193,8 +200,28 @@ class Resources:
                               ('time_off_selectable', '=', True)])
         return types.filtered(lambda kind: kind.country_id == self.company.country_id)[:1] or types[:1]
 
+    def public_holidays(self):
+        """HR enters each official UAE public holiday for the company two weeks ahead, for
+        last year, this year and as far into next year as the data goes."""
+        kind = self.hr.ref('hr_work_entry.uae_public_holiday_entry_type', raise_if_not_found=False)
+        if self.company.country_id.code != 'AE' or not kind:
+            from seed_construction_demo import RecoveryRejected
+            raise RecoveryRejected('The demonstration company must be in the UAE, with the UAE public holiday time type.')
+        first = date(self.today.year - 1, 1, 1)
+        last = max(date(self.today.year, 12, 31), self.today + timedelta(days=60))
+        holidays, opening = self.hr['resource.calendar.leaves'], working_days(first, 1)[0]
+        for start, end, occasion in holidays_between(first, last):
+            with self.demo.at(max(start - timedelta(days=14), opening)):
+                # No working hours given: the holiday applies to every working schedule of the company.
+                holidays |= self.hr['resource.calendar.leaves'].create({
+                    'name': occasion, 'company_id': self.company.id, 'calendar_id': False, 'work_entry_type_id': kind.id,
+                    'date_from': _utc(start, 0), 'date_to': _utc(end, 23, 59) + timedelta(seconds=59)})
+        self.summary = {'public_holidays': len(holidays)}
+
     def time_off(self):
         demo, env = self.demo, self.hr
+        # Public holidays first, so leave durations leave them out.
+        self.public_holidays()
         annual, sick, compensatory = self._type('016.00'), self._type('013.00'), self._type('LEAVE105')
         if not (annual and sick and compensatory):
             from seed_construction_demo import RecoveryRejected
@@ -214,35 +241,38 @@ class Resources:
         for index, employee in enumerate(employees[::2]):
             start = _monday(self.today - timedelta(days=335 - index * 10))
             days = _working_days(start, (5, 10, 3, 14, 7)[index % 5], False)
+            # Each year's allocation covers that year: a holiday ends by 31 December.
+            days = [day for day in days if day.year == start.year]
             self._leave(employee, annual, days, 'Annual leave', requested=start - timedelta(days=21), approved=start - timedelta(days=14))
         for index, employee in enumerate(employees[1::7]):
             start = self.today - timedelta(days=300 - index * 35)
             days = _working_days(start, 1 + index % 2, False)
             self._leave(employee, sick, days, 'Sick leave (medical certificate on file)', requested=days[-1] + timedelta(days=1),
                         approved=days[-1] + timedelta(days=1))
-        # Waiting for approval now (HR's own entries are approved at once): department
-        # managers entered four holiday requests for their teams and approved two of them
-        # at the first level, so those wait for HR. Two allocation requests wait too.
+        # Waiting for approval now (HR's own entries are approved at once): three people
+        # asked for holidays themselves and a manager asked for a crane operator, who has
+        # no account. Managers approved two at the first level, so those wait for HR.
+        # Two allocation requests wait too.
         pending = env['hr.leave']
         for index, (key, first_level) in enumerate((('estimator', False), ('ap_clerk', True), ('Senthil Kumar', True), ('planner', False))):
             employee = self.employees[key]
-            manager = demo.env(user=employee.leave_manager_id, context=dict(demo.env.context, allowed_company_ids=[self.company.id]))
+            requester, manager = (self._person(user) for user in (employee.user_id or employee.leave_manager_id, employee.leave_manager_id))
             start = _monday(self.today + timedelta(days=10 + index * 7))
             days = _working_days(start, (10, 5, 3, 5)[index], False)
             requested = self.today - timedelta(days=4 - index)
-            leave = self._leave(employee, annual, days, 'Annual leave', requested=requested, env=manager)
+            leave = self._leave(employee, annual, days, 'Annual leave', requested=requested, env=requester)
             if first_level:
-                with demo.at(requested):
-                    leave.action_approve()
+                with demo.at(requested + timedelta(days=1)):
+                    leave.with_env(manager).action_approve()
             pending |= leave
         with demo.at(self.today - timedelta(days=2)):
             requests = env['hr.leave.allocation'].create([{
-                'name': 'Compensatory days: Friday concrete pours', 'employee_id': self.employees[key].id,
+                'name': 'Compensatory days: Sunday concrete pours', 'employee_id': self.employees[key].id,
                 'work_entry_type_id': compensatory.id, 'number_of_days': 2, 'date_from': self.today,
             } for key in ('Jomon Varghese', 'Arif Hossain')])
         demo.save('resources_leave_waiting', pending[:1])
         demo.save('resources_allocation_waiting', requests[:1])
-        self.summary = {'allocations': len(allocations), 'pending_leaves': len(pending), 'pending_allocations': len(requests)}
+        self.summary.update(allocations=len(allocations), pending_leaves=len(pending), pending_allocations=len(requests))
 
     def _leave(self, employee, kind, days, name, requested, approved=None, env=None):
         with self.demo.at(requested):
@@ -268,10 +298,7 @@ class Resources:
         values = []
         for index, (key, employee) in enumerate(self.employees.items()):
             site = key in self.site_staff
-            # Site crews start at 07:00, engineers and office people at 08:00. (Employees with
-            # an account keep their user's time zone; an 08:00 Dubai start stays out of the
-            # UAE early-morning overtime window in either zone.)
-            start = 7 if site and not employee.user_id else 8
+            start = 7 if site else 8  # Dubai time: sites start at 07:00, offices at 08:00
             days = [day for day in _working_days(first, 14, site) if day < self.today]
             if key in forgot:
                 days = days[:len(days) - forgot[key] + 1]
@@ -286,7 +313,7 @@ class Resources:
                               {'employee_id': employee.id, 'check_in': check_in, 'check_out': check_in + worked, 'break_duration': 1.0})
             # On site this morning (still checked in).
             check_in = _utc(self.today, start, index % 15)
-            if site and key not in forgot and self.today.weekday() < 6 and check_in < self.now:
+            if site and key not in forgot and is_working_day(self.today, six_day=True) and check_in < self.now:
                 values.append({'employee_id': employee.id, 'check_in': check_in})
         records = env['hr.attendance'].create(values)
         self.summary.update(attendance=len(records), missing_checkouts=len(forgot))
@@ -306,7 +333,12 @@ class Resources:
                 last = min(monday + timedelta(days=5 if site else 4), self.today - timedelta(days=1))
                 if last < monday or self._on_leave(employee, monday, last):
                     continue
-                hours = (9 if site else 8) * ((last - monday).days + 1)
+                # Public holidays are booked by the native time-off timesheets, not to projects.
+                worked = [day for day in (monday + timedelta(days=offset) for offset in range((last - monday).days + 1))
+                          if is_working_day(day, six_day=site)]
+                if not worked:
+                    continue
+                last, hours = worked[-1], (9 if site else 8) * len(worked)
                 # Office people split the week between two projects; site people stay on theirs.
                 shares = [(jobs[index % len(jobs)], 1.0)] if site else [(jobs[index % len(jobs)], 0.5), (jobs[(index + 1) % len(jobs)], 0.5)]
                 for number, (job, share) in enumerate(shares):
@@ -345,7 +377,7 @@ class Resources:
         overdue_service = 2  # the mobile crane's latest monthly service has slipped
         services = 0
         for index, (machine, (_name, _category, _cost, interval, _job)) in enumerate(zip(equipment, EQUIPMENT)):
-            first = self.today - relativedelta(months=11, day=5 + index)
+            first = working_day(self.today - relativedelta(months=11, day=5 + index), six_day=True)
             with demo.at(first - timedelta(days=7)):
                 request = env['maintenance.request'].create({
                     'name': '%s service' % ('250-hour' if interval == 1 else 'Quarterly'), 'equipment_id': machine.id,
@@ -362,7 +394,7 @@ class Resources:
                 request = env['maintenance.request'].search([('equipment_id', '=', machine.id), ('maintenance_type', '=', 'preventive'),
                                                              ('state', 'not in', ['done', 'cancelled'])], limit=1)
         for index, months, fault, hours in BREAKDOWNS:
-            day = self.today - relativedelta(months=months, day=3 + index)
+            day = working_day(self.today - relativedelta(months=months, day=3 + index), six_day=True)
             with demo.at(day):
                 request = env['maintenance.request'].create({
                     'name': fault, 'equipment_id': equipment[index].id, 'maintenance_type': 'corrective', 'priority': '2',
@@ -411,15 +443,15 @@ class Resources:
         for index, (vehicle, (model, *_rest)) in enumerate(zip(vehicles, VEHICLES)):
             for quarter in range(4):
                 # Staggered so the workshop sees a few vehicles every month.
-                day = min(self.today - relativedelta(months=11 - quarter * 3 - index % 3, day=6 + index * 2),
-                          self.today - timedelta(days=1))
+                day = working_day(min(self.today - relativedelta(months=11 - quarter * 3 - index % 3, day=6 + index * 2),
+                                      self.today - timedelta(days=1)), six_day=True)
                 with demo.at(day):
                     services |= env['fleet.vehicle.log.services'].create({
                         'vehicle_id': vehicle.id, 'service_type_id': kinds['service'].id, 'vendor_id': workshop.id,
                         'description': '%s km service' % ('10,000' if model == 'pickup' else '15,000'), 'date_from': day,
                         'amount': {'pickup': 650, 'bus': 1850, 'tanker': 2400}[model] + index * 35, 'state': 'done'})
             if model != 'pickup':
-                day = self.today - relativedelta(months=4 + index % 3, day=12)
+                day = working_day(self.today - relativedelta(months=4 + index % 3, day=12), six_day=True)
                 with demo.at(day):
                     services |= env['fleet.vehicle.log.services'].create({
                         'vehicle_id': vehicle.id, 'service_type_id': kinds['tyres'].id, 'vendor_id': workshop.id,

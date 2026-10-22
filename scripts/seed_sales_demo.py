@@ -13,7 +13,9 @@ are not changed; the owner is only given access to the new company. Every
 business record goes through the normal actions as named demonstration users
 (one per designation, login view-as.<code>, no password), so "View as" shows
 their real dashboards. Documents are dated across the last twelve months with
-a frozen clock; database creation timestamps stay real.
+a frozen clock; database creation timestamps stay real. Dates follow the UAE
+calendar (uae_calendar.py): business happens Monday to Friday, never on an
+official UAE public holiday.
 
 Fictional names only; partners carry "(Demo)". No email, bank, payroll or
 vendor transport is used, and nothing here is a statutory acceptance.
@@ -32,6 +34,7 @@ except ImportError:  # Odoo's requirements normally provide it; fall back to Odo
     freeze_time = None
 
 from seed_construction_demo import CONTEXT, Demo, RecoveryRejected
+from uae_calendar import require_covered, working_day
 
 SCENARIO = 'jakh-sales-demo-v3'
 PREFIX = 'JSD'
@@ -145,8 +148,9 @@ class SalesDemo(Demo):
         return '%s-%s-%04d' % (PREFIX, kind, self.counter)
 
     def at(self, day):
-        """Freeze the clock at 10:00 on a past business day (never after the real today)."""
-        day = min(day, self.real_today)
+        """Freeze the clock at 10:00 on a past business day: the latest UAE working day on or
+        before `day` (never after the real today)."""
+        day = working_day(min(day, self.real_today))
         self.today = day
         moment = datetime.combine(day, time(10, 0))
         return freeze_time(moment) if freeze_time else self._odoo_clock(moment)
@@ -163,7 +167,7 @@ class SalesDemo(Demo):
 
     def month_day(self, months_ago, day=25):
         base = self.real_today.replace(day=1) - relativedelta(months=months_ago)
-        return min(base + relativedelta(day=day), self.real_today)
+        return working_day(min(base + relativedelta(day=day), self.real_today))
 
     def pay(self, move, key, when):
         with self.at(when):
@@ -218,7 +222,8 @@ class SalesDemo(Demo):
             setup.action_preview()
             setup.action_apply()
             user = setup.target_user_id
-            user.write({'jakh_view_as_demo': True, 'notification_type': 'inbox'})
+            # Everyone works on Dubai time (attendance, time off and dates show in local time).
+            user.write({'jakh_view_as_demo': True, 'notification_type': 'inbox', 'tz': 'Asia/Dubai'})
             self.people[preset.code] = user
         missing = set(ACTORS.values()) - set(self.people)
         if missing:
@@ -319,9 +324,10 @@ class SalesDemo(Demo):
                     estimate.action_submit()
             self.save('tender_%d' % index, lead)
             if outcome == 'open':
-                with self.at(self.real_today - timedelta(days=40)):
+                issued = working_day(self.real_today - timedelta(days=40))
+                with self.at(issued):
                     self._guarantee('bid', self.clients[client], round(value * 0.02, -3), lead=lead,
-                                    issue=self.real_today - timedelta(days=40), expiry=self.real_today + timedelta(days=days + 90))
+                                    issue=issued, expiry=self.real_today + timedelta(days=days + 90))
 
     def _estimate_line(self, code, name, quantity, costs):
         from odoo import Command
@@ -405,7 +411,8 @@ class SalesDemo(Demo):
         technical, procurement = self.actor_env('technical'), self.actor_env('procurement')
         self.use_wbs(job, job['wbs_list'][0])
         subtotal = job['wbs'].budget_amount * 0.30
-        with self.at(job['start'] + timedelta(days=12)):
+        signed = working_day(job['start'] + timedelta(days=12))
+        with self.at(signed):
             request = self._requisition(job, self.sub_products[index % len(self.sub_products)], 100, round(subtotal / 100, 2),
                                         self.subcontractors[index % len(self.subcontractors)], 'Main subcontract package')
             order = request.purchase_order_id
@@ -415,7 +422,7 @@ class SalesDemo(Demo):
                 'recovery_percent': 0, 'retention_account_id': self.ap_retention.id, 'advance_account_id': self.ap_advance.id})
             agreement.action_activate()
             self._guarantee('performance', order.partner_id, round(subtotal * 0.10, -3), agreement=agreement, direction='received',
-                            issue=job['start'] + timedelta(days=12), expiry=job['start'] + relativedelta(months=job['spec']['months'] + 6))
+                            issue=signed, expiry=job['start'] + relativedelta(months=job['spec']['months'] + 6))
         job.update(subcontract_order=order, agreement=agreement, subcontract_done=0.0, subcontract_wbs=job['wbs'])
         # Each site has its own plant and crews.
         tag = job['spec']['key'][:3].upper()
@@ -456,7 +463,7 @@ class SalesDemo(Demo):
     def month(self, job, month):
         """One month of work on a job: progress, costs, measurement, billing and controls."""
         spec, months = job['spec'], job['spec']['months']
-        day = min(job['start'] + relativedelta(months=month, day=20), self.real_today - timedelta(days=1))
+        day = working_day(min(job['start'] + relativedelta(months=month, day=20), self.real_today - timedelta(days=1)))
         done, previous = _curve(month, months), _curve(month - 1, months)
         if job['spec']['risk']:
             done, previous = done * 0.82, previous * 0.82  # behind schedule
@@ -470,7 +477,7 @@ class SalesDemo(Demo):
             self._materials(job, increment * min(2, len(job['wbs_list'])))
         for index, wbs in enumerate(job['wbs_list']):
             self.use_wbs(job, wbs)
-            with self.at(day - timedelta(days=8 + index)):  # one shift per resource per day
+            with self.at(working_day(day - timedelta(days=8), back=index)):  # one shift per resource per working day
                 self._plant_and_labour(job, increment, month)
         self.use_wbs(job, job['subcontract_wbs'])
         with self.at(day - timedelta(days=8)):
@@ -694,7 +701,7 @@ class SalesDemo(Demo):
         from odoo import Command
         engineer, pm = self.actor_env('technical'), self.actor_env('project_manager')
         for weeks_ago in range(12, -1, -1):
-            day = self.real_today - timedelta(days=7 * weeks_ago + 1)
+            day = working_day(self.real_today - timedelta(days=7 * weeks_ago + 1))
             if day < job['start']:
                 continue
             with self.at(day):
@@ -788,6 +795,12 @@ class SalesDemo(Demo):
         print('SEED_PROGRESS %s %s' % (datetime.now().strftime('%H:%M:%S'), message), file=sys.stderr, flush=True)
 
     def run(self):
+        # Every day the scenario dates must be in the reviewed UAE public holiday list.
+        try:
+            require_covered(min(self.real_today.replace(month=1, day=1) - relativedelta(years=1),
+                                self.real_today - relativedelta(months=15)), self.real_today + timedelta(days=60))
+        except ValueError as error:
+            raise RecoveryRejected(str(error)) from None
         self.log('setup')
         self.setup()
         self.log('tenders')

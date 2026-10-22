@@ -46,6 +46,29 @@ to set them. Database creation timestamps and audit times stay real. Nothing is
 sent by email or to a bank, payroll or vendor system. None of this is statutory
 or tax acceptance.
 
+### UAE calendar
+
+All dates follow the UAE calendar only (`scripts/uae_calendar.py`):
+
+- Business documents are dated Monday to Friday (the UAE's Saturday–Sunday
+  weekend); site work also runs on Saturday. Nothing is dated on a public
+  holiday.
+- With the HR apps, HR enters the official UAE public holidays as the
+  company's public holidays (UAE "Public holiday" time type, all working
+  schedules), for last year, this year and as far into next year as the data
+  goes. Upstream then books the holiday hours on the time-off timesheets.
+- Annual leave is allocated per calendar year (1 January to 31 December, 30
+  days), and every leave ends within its year. Leave, attendance and project
+  timesheets skip public holidays and rest days.
+
+The holiday dates are the private-sector days MoHRE announced under Cabinet
+Resolution No. 27 of 2024, checked online on 22 October 2026. They cover
+1 January 2025 to 28 February 2027. MoHRE had not yet announced National Day
+2026, so the list uses the resolution's 2 and 3 December; check this when it is
+announced. Islamic holidays depend on the moon sighting and can be moved, so the
+list is never calculated. A run whose dates reach past the covered days stops
+before it creates anything. Add the announced dates to the list first.
+
 ## Running it
 
 It runs inside the ERP as the platform owner, in one transaction:

@@ -1,0 +1,67 @@
+"""The demonstration seeds follow the UAE calendar only; no Odoo or database needed."""
+from datetime import date, timedelta
+from pathlib import Path
+import re
+import sys
+import unittest
+
+PACKAGE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PACKAGE / 'scripts'))
+import uae_calendar as calendar
+
+# The occasions of Cabinet Resolution No. 27 of 2024.
+OCCASIONS = {"New Year's Day", 'Eid Al Fitr', 'Arafat Day', 'Eid Al Adha', 'Hijri New Year',
+             "Prophet Muhammad's Birthday", 'Eid Al Etihad (National Day)'}
+
+
+class UaeCalendar(unittest.TestCase):
+    def test_holidays_are_the_resolution_occasions_in_order_without_overlap(self):
+        self.assertEqual({occasion for _first, _last, occasion in calendar.PUBLIC_HOLIDAYS}, OCCASIONS)
+        previous = calendar.COVERED_FROM - timedelta(days=1)
+        for first, last, occasion in calendar.PUBLIC_HOLIDAYS:
+            with self.subTest(first=first, occasion=occasion):
+                self.assertLess(previous, first)
+                self.assertLessEqual(first, last)
+                self.assertLessEqual(last, calendar.COVERED_UNTIL)
+                previous = last
+        for year in (2025, 2026):
+            with self.subTest(year=year):
+                self.assertEqual({o for f, _l, o in calendar.PUBLIC_HOLIDAYS if f.year == year}, OCCASIONS)
+
+    def test_announced_private_sector_days(self):
+        days = calendar.HOLIDAY_DATES
+        expected = {date(2025, 3, 30), date(2025, 4, 1), date(2025, 12, 1), date(2025, 12, 2), date(2026, 3, 19),
+                    date(2026, 3, 22), date(2026, 5, 26), date(2026, 5, 29), date(2026, 6, 15), date(2026, 8, 28)}
+        self.assertLessEqual(expected, days)
+        # Moved days are not holidays on the date of the occasion itself.
+        self.assertTrue({date(2025, 12, 3), date(2026, 6, 16), date(2026, 8, 25)}.isdisjoint(days))
+        self.assertEqual(len([day for day in days if day.year == 2026]), 13)
+
+    def test_working_days_follow_the_uae_week(self):
+        monday = date(2026, 10, 19)
+        self.assertEqual([calendar.is_working_day(monday + timedelta(days=n)) for n in range(7)], [True] * 5 + [False] * 2)
+        self.assertEqual([calendar.is_working_day(monday + timedelta(days=n), six_day=True) for n in range(7)], [True] * 6 + [False])
+        # Eid Al Fitr 2026 ran from Thursday 19 to Sunday 22 March.
+        self.assertEqual(calendar.working_day(date(2026, 3, 22)), date(2026, 3, 18))
+        self.assertEqual(calendar.working_day(date(2026, 3, 22), back=2), date(2026, 3, 16))
+        self.assertEqual(calendar.working_days(date(2026, 3, 18), 3, six_day=True),
+                         [date(2026, 3, 18), date(2026, 3, 23), date(2026, 3, 24)])
+
+    def test_days_outside_the_reviewed_list_are_refused(self):
+        for day in (calendar.COVERED_FROM - timedelta(days=1), calendar.COVERED_UNTIL + timedelta(days=1)):
+            with self.subTest(day=day), self.assertRaisesRegex(ValueError, 'official MoHRE dates'):
+                calendar.is_working_day(day)
+
+    def test_seeds_use_only_the_uae_calendar(self):
+        for name in ('seed_sales_demo.py', 'seed_sales_demo_resources.py', 'uae_calendar.py'):
+            text = (PACKAGE / 'scripts' / name).read_text()
+            with self.subTest(name=name):
+                self.assertEqual(set(re.findall(r"ref\('base\.([a-z]{2})'\)", text)) - {'ae'}, set())
+                # Neither upstream's per-country holiday files nor the generic holidays package.
+                self.assertNotRegex(text, r"(?m)public_holidays_[a-z]{2}\.csv|^\s*(import|from) holidays\b")
+        resources = (PACKAGE / 'scripts/seed_sales_demo_resources.py').read_text()
+        self.assertIn("'hr_work_entry.uae_public_holiday_entry_type'", resources)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -6,10 +6,14 @@ list, only in databases where it is installed. jakh_core's closure check still
 rejects any preset that grants system administration, ownership or external
 users.
 """
-from odoo import api, models
+from odoo import Command, api, models
 from odoo.addons.jakh_core.models import access_setup
 
 
+# Employee self-service, as upstream gives every new internal user: request
+# one's own time off and keep one's own attendance. Every designation except
+# the read-only ones includes it.
+SELF_SERVICE_GROUPS = ('hr_holidays.group_hr_holidays_employee', 'hr_attendance.group_hr_attendance_own')
 RESOURCE_GROUPS = (
     'hr.group_hr_user', 'hr.group_hr_manager',
     'hr_holidays.group_hr_holidays_user', 'hr_holidays.group_hr_holidays_manager',
@@ -17,7 +21,7 @@ RESOURCE_GROUPS = (
     'hr_timesheet.group_hr_timesheet_user', 'hr_timesheet.group_hr_timesheet_approver',
     'maintenance.group_equipment_manager',
     'fleet.fleet_group_user', 'fleet.fleet_group_manager',
-)
+) + SELF_SERVICE_GROUPS
 
 
 def _extend_allowed_groups():
@@ -46,6 +50,25 @@ class AccessPreset(models.Model):
             group for xmlid in RESOURCE_GROUPS
             if (group := self.env.ref(xmlid, raise_if_not_found=False))
         ))
+
+    @api.model
+    def _jakh_self_service_groups(self):
+        return self.env['res.groups'].union(self.env.ref(xmlid) for xmlid in SELF_SERVICE_GROUPS)
+
+    @api.model
+    def _jakh_add_self_service(self):
+        """Add employee self-service to every designation that grants business
+        capabilities. Read-only designations (auditors) take no other group, so
+        they keep theirs. Runs once at installation; people receive it when their
+        designation is applied or re-applied through Manage Employee Access."""
+        groups = self._jakh_self_service_groups()
+        auditor = self.env.ref('jakh_core.group_auditor')
+        presets = self.with_context(active_test=False).search([('group_ids', '!=', False), ('readonly_business', '=', False)])
+        for preset in presets:
+            missing = groups - preset.group_ids
+            if missing and auditor not in preset.group_ids.all_implied_ids:
+                preset.write({'group_ids': [Command.link(group.id) for group in missing]})
+        return True
 
     @api.model
     def _jakh_reset_translations(self, preset_ids, field_name):

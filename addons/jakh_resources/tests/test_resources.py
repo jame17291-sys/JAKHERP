@@ -17,11 +17,12 @@ from odoo.addons.jakh_core.models import access_setup
 DENIED = (AccessError, UserError, ValidationError)
 FORBIDDEN = ('base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner',
              'base.group_portal', 'base.group_public')
+SELF_SERVICE = ('hr_holidays.group_hr_holidays_employee', 'hr_attendance.group_hr_attendance_own')
 PRESET_GROUPS = {
     'hr_manager': ('hr.group_hr_manager', 'hr_holidays.group_hr_holidays_manager',
-                   'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver'),
-    'timekeeper': ('hr_attendance.group_hr_attendance_user', 'hr_timesheet.group_hr_timesheet_approver'),
-    'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager'),
+                   'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
+    'timekeeper': ('hr_attendance.group_hr_attendance_user', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
+    'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager') + SELF_SERVICE,
 }
 
 
@@ -120,6 +121,39 @@ class TestJakhResources(TransactionCase):
         with self.assertRaises((ValidationError, ValueError)), self.cr.savepoint():
             plant.with_user(self.administrator).write({'group_ids': [Command.link(self.env.ref('base.group_erp_manager').id)]})
         self.assertEqual(plant.group_ids, self.groups(PRESET_GROUPS['plant_manager']))
+
+    def test_every_designation_offers_employee_self_service(self):
+        self_service = self.groups(SELF_SERVICE)
+        auditor = self.env.ref('jakh_core.group_auditor')
+        presets = self.env['jakh.access.preset'].search([('available', '=', True)])
+        for preset in presets:
+            with self.subTest(code=preset.code):
+                readonly = preset.readonly_business or auditor in preset.group_ids.all_implied_ids
+                self.assertEqual(self_service <= preset.group_ids, not readonly)
+        self.assertTrue(presets.filtered(lambda preset: preset.code == 'auditor'))
+        # An estimator requests their own time off, which waits for approval, and keeps their own attendance.
+        user = self.apply(self.wizard('estimator', 'qa.resources.self.service'))
+        self.assertTrue(self_service <= user.all_group_ids)
+        own = self.env['hr.employee'].create({'name': 'QA Self Service', 'company_id': self.company.id, 'user_id': user.id})
+        kind = self.env['hr.work.entry.type'].search([
+            ('requires_allocation', '=', False), ('time_off_selectable', '=', True), ('leave_validation_type', '!=', 'no_validation'),
+            ('country_id', 'in', [False, self.company.country_id.id])], limit=1)
+        day = fields.Date.today() + relativedelta(days=7)
+        while day.weekday() > 4:
+            day += relativedelta(days=1)
+        leave = self.env['hr.leave'].with_user(user).create({
+            'name': 'QA own request', 'employee_id': own.id, 'work_entry_type_id': kind.id,
+            'request_date_from': day, 'request_date_to': day})
+        self.assertEqual(leave.state, 'confirm')
+        self.env['hr.attendance'].with_user(user).create({'employee_id': own.id, 'check_in': fields.Datetime.now()})
+        # Self-service never reaches other people's records.
+        for model, values in (('hr.leave', {'name': 'QA not mine', 'employee_id': self.employee.id, 'work_entry_type_id': kind.id,
+                                            'request_date_from': day, 'request_date_to': day}),
+                              ('hr.attendance', {'employee_id': self.employee.id, 'check_in': fields.Datetime.now()})):
+            with self.subTest(model=model), self.assertRaises(AccessError), self.cr.savepoint():
+                self.env[model].with_user(user).create(values)
+        auditor_user = self.apply(self.wizard('auditor', 'qa.resources.auditor'))
+        self.assertFalse(self_service & auditor_user.all_group_ids)
 
     def test_plant_manager_preset_applies_through_access_setup(self):
         user = self.apply(self.wizard('plant_manager', 'qa.resources.plant'))

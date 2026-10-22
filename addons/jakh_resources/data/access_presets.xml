@@ -23,5 +23,8 @@
       <field name="group_ids" eval="[(6, 0, [ref('maintenance.group_equipment_manager'), ref('fleet.fleet_group_manager')])]"/>
       <field name="readonly_business" eval="False"/>
     </record>
+    <!-- Every designation with business capabilities also lets its people
+         request their own time off and keep their own attendance. -->
+    <function model="jakh.access.preset" name="_jakh_add_self_service"/>
   </data>
 </odoo>
