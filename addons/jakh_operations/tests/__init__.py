@@ -24,3 +24,4 @@ from . import test_measured_billing
 from . import test_access_roles
 from . import test_role_centre
 from . import test_site_controls
+from . import test_site_entry

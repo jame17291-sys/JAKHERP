@@ -53,6 +53,9 @@ def _material_bill(moves):
 
 def _approved_order(purchase):
     purchase.ensure_one(); purchase.check_access('read')
+    # A consistency check only: it reads the finance-only requisition/PO link server-side
+    # (disclosing nothing), so a storekeeper without finance rights can receive the goods.
+    purchase = purchase.sudo()
     order = purchase.order_id
     source = purchase.jakh_request_line_id
     request = source.request_id

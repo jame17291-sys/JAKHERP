@@ -2995,3 +2995,18 @@ msgstr ""
 "القوائم التي يراها أصحاب هذا المسمى الوظيفي. إخفاء القائمة لا يلغي الصلاحية "
 "أبدًا؛ إذ تبقى الصلاحيات هي التي تحدد ما يمكنهم فتحه. يرى مديرو النظام كل "
 "القوائم دائمًا."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_preset_group_ids
+msgid "Jakh Preset Group"
+msgstr "مجموعات المسمى الوظيفي المطبقة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__project_scope
+msgid "Project Scope"
+msgstr "نطاق المشاريع"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_role_centre_layout
+msgid "Role centre layout"
+msgstr "تخطيط مركز الدور"

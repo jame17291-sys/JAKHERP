@@ -145,6 +145,17 @@ class DocumentRevision(models.Model):
         return self._transition(('submitted',), 'rejected', {'completed_at': fields.Datetime.now()})
 
 
+def claim_photos(records, field):
+    """Link photos uploaded on a new, unsaved form to their record, so the attachment lock applies.
+
+    Only unlinked uploads are claimed; files that already belong to another record stay where they are.
+    """
+    for record in records:
+        loose = record[field].filtered(lambda attachment: not attachment.res_id and attachment.res_model in (False, record._name))
+        if loose:
+            loose.write({'res_model': record._name, 'res_id': record.id})
+
+
 class Attachment(models.Model):
     _inherit = 'ir.attachment'
 

@@ -2,6 +2,8 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 
+from .documents import claim_photos
+
 
 class AssuranceCase(models.Model):
     _name = 'jakh.assurance.case'
@@ -14,7 +16,7 @@ class AssuranceCase(models.Model):
     kind = fields.Selection([
         ('inspection', 'Inspection'), ('ncr', 'Non-conformance'),
         ('permit', 'Permit to Work'), ('incident', 'Incident'),
-        ('risk', 'Risk Assessment'), ('corrective', 'Corrective Action'),
+        ('risk', 'Risk Assessment'), ('corrective', 'Corrective Action'), ('snag', 'Snag / defect'),
     ], required=True, default='inspection', tracking=True)
     project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict', index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
@@ -28,6 +30,14 @@ class AssuranceCase(models.Model):
     resolution = fields.Html(sanitize=True)
     authority_reference = fields.Char(help='Project-approved authority/code reference; not a compliance certification.')
     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.assurance.case')], string='Evidence')
+    # Snags and defects: who fixes it, and photos before and after the fix.
+    responsible_partner_id = fields.Many2one('res.partner', string='Responsible party', tracking=True,
+                                             help='The subcontractor or supplier expected to fix the snag.')
+    location_id = fields.Many2one('jakh.project.location', string='Location', check_company=True, ondelete='restrict')
+    photo_before_ids = fields.Many2many('ir.attachment', 'jakh_assurance_case_before_photo_rel', 'case_id', 'attachment_id',
+                                        string='Photos before')
+    photo_after_ids = fields.Many2many('ir.attachment', 'jakh_assurance_case_after_photo_rel', 'case_id', 'attachment_id',
+                                       string='Photos after the fix')
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('in_progress', 'In Progress'),
         ('resolved', 'Resolved'), ('closed', 'Verified / Closed'), ('cancelled', 'Cancelled'),
@@ -50,13 +60,15 @@ class AssuranceCase(models.Model):
         domain = [('state', 'not in', ['closed', 'cancelled']), ('due_date', '<', fields.Date.context_today(self))]
         return domain if positive else ['!', '&', *domain]
 
-    @api.constrains('project_id', 'company_id', 'wbs_id', 'permit_start', 'permit_end', 'kind')
+    @api.constrains('project_id', 'company_id', 'wbs_id', 'location_id', 'permit_start', 'permit_end', 'kind')
     def _check_links(self):
         for row in self:
             if not row.company_id:
                 raise ValidationError(self.env._('The project must have a legal entity.'))
             if row.wbs_id and row.wbs_id.project_id != row.project_id:
                 raise ValidationError(self.env._('WBS must belong to the selected project.'))
+            if row.location_id and row.location_id.project_id != row.project_id:
+                raise ValidationError(self.env._('The location must belong to the selected project.'))
             if row.kind == 'permit' and row.permit_start and row.permit_end and row.permit_start >= row.permit_end:
                 raise ValidationError(self.env._('Permit end must be later than its start.'))
 
@@ -66,16 +78,23 @@ class AssuranceCase(models.Model):
         if (has_server_defaults(self.env, protected | {'state'})
                 or any(vals.get('state', 'draft') != 'draft' or set(vals) & protected for vals in vals_list)):
             raise AccessError(self.env._('Create draft actions; workflow timestamps are server-controlled.'))
-        return super().create(vals_list)
+        records = super().create(vals_list)
+        claim_photos(records, 'photo_before_ids')
+        claim_photos(records, 'photo_after_ids')
+        return records
 
     def write(self, vals):
         if set(vals) & {'state', 'submitted_at', 'resolved_at', 'closed_at', 'verified_by_id'}:
             raise AccessError(self.env._('Use the Quality/HSE workflow actions.'))
         if any(row.state in ('closed', 'cancelled') for row in self):
             raise ValidationError(self.env._('Closed or cancelled actions are immutable. Create a linked follow-up instead.'))
-        if set(vals) & {'project_id', 'wbs_id', 'kind', 'permit_start', 'permit_end'} and any(row.state != 'draft' for row in self):
+        if set(vals) & {'project_id', 'wbs_id', 'location_id', 'kind', 'permit_start', 'permit_end'} and any(row.state != 'draft' for row in self):
             raise ValidationError(self.env._('Submitted action scope is locked; create a new action for a changed work scope.'))
-        return super().write(vals)
+        result = super().write(vals)
+        for field in ('photo_before_ids', 'photo_after_ids'):
+            if field in vals:
+                claim_photos(self, field)
+        return result
 
     def unlink(self):
         if any(row.state != 'draft' for row in self):
@@ -130,6 +149,8 @@ class AssuranceCase(models.Model):
         self.ensure_one()
         if self.kind in ('ncr', 'incident', 'corrective') and self.create_uid == self.env.user:
             raise ValidationError(self.env._('An independent reviewer must verify this action.'))
+        if self.kind == 'snag' and not self.photo_after_ids:
+            raise ValidationError(self.env._('Add a photo of the fixed work before closing the snag.'))
         if not self.env['ir.attachment'].search_count([('res_model', '=', self._name), ('res_id', '=', self.id)]):
             raise ValidationError(self.env._('Attach verification evidence before closing.'))
         return self._transition(('resolved',), 'closed', {'closed_at': fields.Datetime.now(), 'verified_by_id': self.env.uid})

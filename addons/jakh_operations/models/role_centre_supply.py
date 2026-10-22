@@ -31,6 +31,9 @@ class Dashboard(models.AbstractModel):
             'revisions_overdue': (self.env._('Document reviews past their due date'), 'jakh.document.revision', [('state', '=', 'submitted'), ('due_date', '<', self._jakh_today())], 'jakh_assurance.action_revisions'),
             'revisions_draft': (self.env._('Document revisions in preparation'), 'jakh.document.revision', [('state', '=', 'draft')], 'jakh_assurance.action_revisions'),
             'diaries_draft': (self.env._('Site diaries in preparation'), 'jakh.site.diary', [('state', '=', 'draft')], 'jakh_operations.action_site_diaries'),
+            'site_receipts_waiting': (self.env._('Site receipts waiting for stores'), 'jakh.site.receipt', [('state', '=', 'submitted')], 'jakh_operations.action_site_receipts'),
+            'site_receipts_draft': (self.env._('Site receipts not yet sent to stores'), 'jakh.site.receipt', [('state', '=', 'draft')], 'jakh_operations.action_site_receipts'),
+            'snags_open': (self.env._('Open snags and defects'), 'jakh.assurance.case', [('kind', '=', 'snag'), ('state', 'not in', ['closed', 'cancelled'])], 'jakh_assurance.action_snags'),
         })
         return rows
 
@@ -136,7 +139,7 @@ class Dashboard(models.AbstractModel):
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick([
-                'receipts_today', 'transfers_late', 'material_requests_approved', 'material_returns', 'po_late']), scope),
+                'site_receipts_waiting', 'receipts_today', 'transfers_late', 'material_requests_approved', 'material_returns', 'po_late']), scope),
             'reports': self._jakh_reports([
                 (self.env._('Receipts'), 'stock.action_picking_tree_incoming'),
                 (self.env._('All transfers'), 'stock.action_picking_tree_all'),
@@ -192,8 +195,8 @@ class Dashboard(models.AbstractModel):
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': gauges, 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick([
-                'diaries_draft', 'material_requests_draft', 'material_requests_approved', 'receipts_today', 'cases_overdue',
-                'cases_resolved', 'revisions_review']), scope),
+                'diaries_draft', 'site_receipts_draft', 'material_requests_draft', 'material_requests_approved', 'receipts_today',
+                'snags_open', 'cases_overdue', 'cases_resolved', 'revisions_review']), scope),
             'reports': self._jakh_reports([
                 (self.env._('Site diaries'), 'jakh_operations.action_site_diaries'),
                 (self.env._('Material requests'), 'jakh_operations.action_material_requests'),

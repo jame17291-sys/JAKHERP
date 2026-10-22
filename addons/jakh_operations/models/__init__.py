@@ -28,3 +28,4 @@ from . import role_centre
 from . import role_centre_delivery
 from . import role_centre_supply
 from . import site_controls
+from . import site_receipt

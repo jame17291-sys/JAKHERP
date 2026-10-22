@@ -15161,3 +15161,435 @@ msgstr "الساعات الضائعة بسبب التأخير"
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Workers on site (latest diary day)"
 msgstr "العمال في الموقع (آخر يوم في اليومية)"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "A submitted site receipt is locked. Stores can return it to site."
+msgstr "إيصال الموقع المرسل مقفل. يمكن للمخازن إعادته إلى الموقع."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Another person must validate the receipt you confirmed on site."
+msgstr "يجب أن يعتمد شخص آخر الإيصال الذي أكدته في الموقع."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Bank"
+msgstr "البنك"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Bank guarantee"
+msgstr "الضمان البنكي"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_form
+msgid ""
+"Choose the requisition and save: the items waiting on its purchase order "
+"appear below."
+msgstr ""
+"اختر طلب الشراء واحفظ: ستظهر أدناه البنود المنتظرة في أمر الشراء الخاص به."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_site_receipts
+msgid ""
+"Choose the requisition, check the quantities, photograph the delivery note "
+"and send it to stores to receive into stock."
+msgstr ""
+"اختر طلب الشراء، وتحقق من الكميات، وصوّر إشعار التسليم، ثم أرسله إلى المخازن"
+" لإدخاله في المخزون."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_site_receipts
+msgid "Confirm a delivery on site"
+msgstr "أكّد استلام توريد في الموقع"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Create a new site receipt for another requisition."
+msgstr "أنشئ إيصال موقع جديدًا لطلب شراء آخر."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_form
+msgid "Damage, shortages or remarks"
+msgstr "تلف أو نقص أو ملاحظات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+msgid "Days to expiry"
+msgstr "الأيام حتى الانتهاء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__delivery_note_ref
+msgid "Delivery note number"
+msgstr "رقم إشعار التسليم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__photo_ids
+msgid "Delivery note photos"
+msgstr "صور إشعار التسليم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__diary_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_manpower__diary_id
+msgid "Diary"
+msgstr "اليومية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Enter the delivery note number."
+msgstr "أدخل رقم إشعار التسليم."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Enter the quantity received for at least one item."
+msgstr "أدخل الكمية المستلمة لبند واحد على الأقل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt_line__expected_qty
+msgid "Expected"
+msgstr "المتوقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__expiry_reminded
+msgid "Expiry Reminded"
+msgstr "تم التذكير بالانتهاء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_site_diary_manpower__trade
+msgid "For example: masons, steel fixers, electricians, foremen."
+msgstr "مثال: بنّاؤون، حدادو تسليح، كهربائيون، مراقبو عمال."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_site_diary_equipment__name
+msgid "For example: tower crane, excavator, concrete pump."
+msgstr "مثال: رافعة برجية، حفارة، مضخة خرسانة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report__forecast_is_provisional
+msgid "Forecast Is Provisional"
+msgstr "التوقع مبدئي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__independent_review_snapshot
+msgid "Independent Review Snapshot"
+msgstr "لقطة المراجعة المستقلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_bank_guarantee__partner_id
+msgid ""
+"Issued: the client or employer who can call the guarantee. Received: the "
+"subcontractor or supplier who provided it."
+msgstr ""
+"صادر: العميل أو صاحب العمل الذي يحق له تسييل الضمان. مستلم: مقاول الباطن أو "
+"المورد الذي قدّمه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt_line__product_id
+msgid "Item"
+msgstr "البند"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__line_ids
+msgid "Items received"
+msgstr "البنود المستلمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_process_agreement_count
+msgid "Jakh Process Agreement Count"
+msgstr "عدد الاتفاقيات المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_cash_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__jakh_process_cash_count
+msgid "Jakh Process Cash Count"
+msgstr "عدد المستندات النقدية المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_certificate_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__jakh_process_certificate_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__jakh_process_certificate_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_certificate_count
+msgid "Jakh Process Certificate Count"
+msgstr "عدد الشهادات المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_contract_count
+#: model:ir.model.fields,field_description:jakh_operations.field_sale_order__jakh_process_contract_count
+msgid "Jakh Process Contract Count"
+msgstr "عدد العقود المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_final_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_final_count
+msgid "Jakh Process Final Count"
+msgstr "عدد الحسابات الختامية المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_sale_order__jakh_process_invoice_count
+msgid "Jakh Process Invoice Count"
+msgstr "عدد الفواتير المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_process_material_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_material_count
+msgid "Jakh Process Material Count"
+msgstr "عدد طلبات المواد المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_process_order_count
+msgid "Jakh Process Order Count"
+msgstr "عدد أوامر الشراء المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_process_picking_count
+msgid "Jakh Process Picking Count"
+msgstr "عدد الحركات المخزنية المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_request_count
+msgid "Jakh Process Request Count"
+msgstr "عدد طلبات الشراء المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_process_return_count
+msgid "Jakh Process Return Count"
+msgstr "عدد المرتجعات المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_service_count
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_process_service_count
+msgid "Jakh Process Service Count"
+msgstr "عدد إدخالات الخدمة المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_variation_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_variation_count
+msgid "Jakh Process Variation Count"
+msgstr "عدد التغييرات المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_wbs_count
+msgid "Jakh Process Wbs Count"
+msgstr "عدد بنود هيكل تجزئة العمل المرتبطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_site_diary_manpower__party
+msgid "Leave empty for own staff; otherwise the subcontractor name."
+msgstr "اتركه فارغًا لموظفي الشركة؛ وإلا فاكتب اسم مقاول الباطن."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Nothing is waiting to be received for this requisition."
+msgstr "لا يوجد شيء بانتظار الاستلام لطلب الشراء هذا."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Only draft site receipts can be deleted."
+msgstr "لا يمكن حذف إلا إيصالات الموقع المسودة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Only stores can validate or return a site receipt."
+msgstr "لا يمكن إلا للمخازن اعتماد إيصال الموقع أو إعادته."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Open snags and defects"
+msgstr "الملاحظات والعيوب المفتوحة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Photograph the delivery note before submitting."
+msgstr "صوّر إشعار التسليم قبل الإرسال."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__photo_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_form
+msgid "Photos"
+msgstr "الصور"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__request_id
+msgid "Project requisition"
+msgstr "طلب شراء المشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt_line__receipt_id
+msgid "Receipt"
+msgstr "الإيصال"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_form
+msgid "Receive into stock"
+msgstr "الاستلام في المخزون"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_receipt__state__validated
+msgid "Received in stock"
+msgstr "تم الاستلام في المخزون"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__received_on
+msgid "Received on"
+msgstr "تاريخ الاستلام"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Received quantities must be between zero and the quantity expected."
+msgstr "يجب أن تكون الكميات المستلمة بين الصفر والكمية المتوقعة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__notes
+msgid "Remarks (damage, shortages)"
+msgstr "ملاحظات (تلف، نقص)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_form
+msgid "Return to site"
+msgstr "إعادة إلى الموقع"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Returned to site for correction."
+msgstr "أُعيد إلى الموقع للتصحيح."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_form
+msgid "Send to stores"
+msgstr "إرسال إلى المخازن"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_form
+msgid "Site diary"
+msgstr "يومية الموقع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_form
+msgid "Site receipt"
+msgstr "إيصال الموقع"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_site_receipt
+msgid "Site receipt (goods received)"
+msgstr "إيصال الموقع (استلام البضائع)"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_site_receipt_line
+msgid "Site receipt item"
+msgstr "بند إيصال الموقع"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Site receipt items come from the open stock receipt."
+msgstr "تأتي بنود إيصال الموقع من إيصال المخزون المفتوح."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Site receipt status and stock links are set by the workflow."
+msgstr "تُحدد حالة إيصال الموقع وروابط المخزون من خلال سير العمل."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_site_receipts
+#: model:ir.ui.menu,name:jakh_operations.menu_site_receipts
+msgid "Site receipts"
+msgstr "إيصالات الموقع"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Site receipts not yet sent to stores"
+msgstr "إيصالات موقع لم تُرسل إلى المخازن بعد"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Site receipts waiting for stores"
+msgstr "إيصالات موقع بانتظار المخازن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__picking_id
+msgid "Stock receipt"
+msgstr "إيصال المخزون"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__submitted_by
+msgid "Submitted By"
+msgstr "أرسله"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/construction_dimensions.py:0
+msgid ""
+"Submitted action scope is locked; create a new action for a changed work "
+"scope."
+msgstr "نطاق الإجراء المرسل مقفل؛ أنشئ إجراءً جديدًا لنطاق عمل متغير."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid ""
+"The stock receipt changed after the site confirmation. Return it to site."
+msgstr "تغيّر إيصال المخزون بعد تأكيد الموقع. أعده إلى الموقع."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "The stock receipt could not be validated."
+msgstr "تعذر اعتماد إيصال المخزون."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "The stock receipt is no longer open."
+msgstr "لم يعد إيصال المخزون مفتوحًا."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "This action is not valid in the current workflow state."
+msgstr "هذا الإجراء غير صالح في حالة سير العمل الحالية."
+
+#. module: jakh_operations
+#: model:ir.model.constraint,message:jakh_operations.constraint_jakh_bank_guarantee_name_unique
+msgid "This guarantee number is already registered for that bank."
+msgstr "رقم الضمان هذا مسجل بالفعل لدى ذلك البنك."
+
+#. module: jakh_operations
+#: model:ir.model.constraint,message:jakh_operations.constraint_jakh_site_diary_project_date_unique
+msgid "This project already has a site diary for that date."
+msgstr "يوجد بالفعل لهذا المشروع يومية موقع لذلك التاريخ."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__validated_at
+msgid "Validated At"
+msgstr "تاريخ الاعتماد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__validated_by
+msgid "Validated By"
+msgstr "اعتمده"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_search
+msgid "Waiting for approval"
+msgstr "بانتظار الموافقة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_receipt__state__submitted
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_search
+msgid "Waiting for stores"
+msgstr "بانتظار المخازن"

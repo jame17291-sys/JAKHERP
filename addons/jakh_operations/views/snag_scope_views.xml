@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- A snag can name the BOQ item it affects (checked against the project and WBS). -->
+  <record id="snag_form_boq_item" model="ir.ui.view">
+    <field name="name">jakh.assurance.case.snag.form.boq</field><field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="jakh_assurance.view_snag_form"/>
+    <field name="arch" type="xml">
+      <field name="wbs_id" position="after">
+        <field name="contract_line_id" readonly="state != 'draft'" options="{'no_create': True}"
+               domain="[('contract_id.project_id', '=', project_id)]"/>
+      </field>
+    </field>
+  </record>
+  <record id="case_form_boq_item" model="ir.ui.view">
+    <field name="name">jakh.assurance.case.form.boq</field><field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="jakh_assurance.view_case_form"/>
+    <field name="arch" type="xml">
+      <field name="location_id" position="after">
+        <field name="contract_line_id" invisible="kind != 'snag'" readonly="state != 'draft'" options="{'no_create': True}"
+               domain="[('contract_id.project_id', '=', project_id)]"/>
+      </field>
+    </field>
+  </record>
+</odoo>

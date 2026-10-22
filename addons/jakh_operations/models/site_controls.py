@@ -4,6 +4,8 @@ from dateutil.relativedelta import relativedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from odoo.addons.jakh_assurance.models.documents import claim_photos
+
 from .procurement import require_role
 
 FINANCIAL = 'jakh_core.group_financial'
@@ -185,6 +187,7 @@ class SiteDiary(models.Model):
     lost_hours = fields.Float(string='Hours lost')
     instructions = fields.Text(string='Instructions, visitors and inspections')
     hse_notes = fields.Text(string='Safety observations')
+    photo_ids = fields.Many2many('ir.attachment', 'jakh_site_diary_photo_rel', 'diary_id', 'attachment_id', string='Photos')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved')],
                              required=True, default='draft', readonly=True, tracking=True)
     approved_by = fields.Many2one('res.users', readonly=True, copy=False)
@@ -218,7 +221,9 @@ class SiteDiary(models.Model):
         require_role(self.env, DIARY_ROLES)
         if any(set(values) & self._server_fields for values in values_list):
             raise AccessError(_('Site diary status is assigned by its actions.'))
-        return super().create(values_list)
+        records = super().create(values_list)
+        claim_photos(records, 'photo_ids')
+        return records
 
     def write(self, values):
         if self.env.context.get('_jakh_diary_transition') is not True:
@@ -227,7 +232,10 @@ class SiteDiary(models.Model):
                 raise AccessError(_('Use the site diary actions to change its status.'))
             if self.filtered(lambda row: row.state != 'draft'):
                 raise UserError(_('A submitted site diary is a record of the day. Return it to draft to correct it.'))
-        return super().write(values)
+        result = super().write(values)
+        if 'photo_ids' in values:
+            claim_photos(self, 'photo_ids')
+        return result
 
     def unlink(self):
         if self.filtered(lambda row: row.state != 'draft'):

@@ -457,3 +457,20 @@ site_diary_equipment_quality,Quality diary equipment,jakh.site.diary.equipment,j
 site_diary_equipment_scope,Diary equipment scope,jakh.site.diary.equipment,,crud,"[('diary_id', 'access', 'read')]"
 managed_readonly_jakh_site_diary_equipment,managed readonly jakh site diary equipment,jakh.site.diary.equipment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_site_diary_equipment,auditor read jakh site diary equipment,jakh.site.diary.equipment,jakh_core.group_auditor,r,
+site_receipt_manager,Manager site receipts,jakh.site.receipt,jakh_core.group_manager,crud,
+site_receipt_pm,PM site receipts,jakh.site.receipt,jakh_core.group_project_manager,r,
+site_receipt_technical,Site engineer receipts,jakh.site.receipt,jakh_core.group_technical,cru,"['|', '|', ('project_id.user_id', '=', user.id), ('project_id.message_partner_ids', 'in', [user.partner_id.id]), ('project_id', 'in', user.jakh_allowed_project_ids.ids if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else [])]"
+site_receipt_stores,Stores validate site receipts,jakh.site.receipt,jakh_core.group_storekeeper,ru,
+site_receipt_procurement,Procurement site receipts,jakh.site.receipt,jakh_core.group_procurement,r,
+site_receipt_company,Site receipt company scope,jakh.site.receipt,,crud,"[('company_id', 'in', company_ids)]"
+site_receipt_project,Site receipt project scope,jakh.site.receipt,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_site_receipt,managed readonly jakh site receipt,jakh.site.receipt,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_site_receipt,auditor read jakh site receipt,jakh.site.receipt,jakh_core.group_auditor,r,
+site_receipt_line_manager,Manager site receipt items,jakh.site.receipt.line,jakh_core.group_manager,crud,
+site_receipt_line_pm,PM site receipt items,jakh.site.receipt.line,jakh_core.group_project_manager,r,
+site_receipt_line_technical,Site engineer receipt items,jakh.site.receipt.line,jakh_core.group_technical,ru,
+site_receipt_line_stores,Stores site receipt items,jakh.site.receipt.line,jakh_core.group_storekeeper,r,
+site_receipt_line_procurement,Procurement site receipt items,jakh.site.receipt.line,jakh_core.group_procurement,r,
+site_receipt_line_scope,Site receipt item scope,jakh.site.receipt.line,,crud,"[('receipt_id', 'access', 'read')]"
+managed_readonly_jakh_site_receipt_line,managed readonly jakh site receipt line,jakh.site.receipt.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_site_receipt_line,auditor read jakh site receipt line,jakh.site.receipt.line,jakh_core.group_auditor,r,

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="sequence_site_receipt" model="ir.sequence">
+      <field name="name">Site receipt</field>
+      <field name="code">jakh.site.receipt</field>
+      <field name="prefix">SR/%(year)s/</field>
+      <field name="padding">4</field>
+      <field name="company_id" eval="False"/>
+    </record>
+  </data>
+
+  <!-- Site receipt (goods received): confirmed on site, validated in stores -->
+  <record id="site_receipt_list" model="ir.ui.view">
+    <field name="name">jakh.site.receipt.list</field><field name="model">jakh.site.receipt</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/><field name="received_on"/><field name="project_id"/><field name="supplier_name"/>
+        <field name="order_reference" optional="show"/><field name="delivery_note_ref" optional="show"/>
+        <field name="submitted_by" optional="show"/>
+        <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'validated'"/>
+      </list>
+    </field>
+  </record>
+  <record id="site_receipt_form" model="ir.ui.view">
+    <field name="name">jakh.site.receipt.form</field><field name="model">jakh.site.receipt</field>
+    <field name="arch" type="xml">
+      <form string="Site receipt">
+        <header>
+          <button name="action_submit" type="object" string="Send to stores" class="btn-primary" invisible="state != 'draft' or not id"/>
+          <button name="action_validate" type="object" string="Receive into stock" class="btn-primary" invisible="state != 'submitted'"
+                  groups="jakh_core.group_storekeeper,jakh_core.group_manager,stock.group_stock_manager"/>
+          <button name="action_return_to_site" type="object" string="Return to site" invisible="state != 'submitted'"
+                  groups="jakh_core.group_storekeeper,jakh_core.group_manager,stock.group_stock_manager"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+          <group>
+            <group>
+              <field name="request_id" readonly="id" options="{'no_create': True}"/>
+              <field name="project_id" invisible="not id"/>
+              <field name="supplier_name" invisible="not id"/>
+              <field name="order_reference" invisible="not id"/>
+            </group>
+            <group>
+              <field name="received_on" readonly="state != 'draft'"/>
+              <field name="delivery_note_ref" readonly="state != 'draft'"/>
+              <field name="picking_id" invisible="not picking_id" groups="stock.group_stock_user"/>
+            </group>
+          </group>
+          <div class="alert alert-info" role="note" invisible="id">Choose the requisition and save: the items waiting on its purchase order appear below.</div>
+          <field name="photo_ids" widget="many2many_binary" readonly="state != 'draft'" invisible="not id"
+                 options="{'accepted_file_extensions': 'image/*,.pdf'}"/>
+          <field name="line_ids" readonly="state != 'draft'" invisible="not id">
+            <list editable="bottom" create="0" delete="0">
+              <field name="product_id"/><field name="uom_id"/><field name="expected_qty"/><field name="received_qty"/><field name="note" optional="show"/>
+            </list>
+          </field>
+          <field name="notes" readonly="state != 'draft'" placeholder="Damage, shortages or remarks"/>
+          <group invisible="not submitted_by">
+            <field name="submitted_by"/><field name="submitted_at"/>
+            <field name="validated_by" invisible="not validated_by"/><field name="validated_at" invisible="not validated_at"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="site_receipt_search" model="ir.ui.view">
+    <field name="name">jakh.site.receipt.search</field><field name="model">jakh.site.receipt</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/><field name="project_id"/><field name="supplier_name"/><field name="delivery_note_ref"/>
+        <filter name="waiting" string="Waiting for stores" domain="[('state', '=', 'submitted')]"/>
+        <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+        <group><filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_site_receipts" model="ir.actions.act_window">
+    <field name="name">Site receipts</field><field name="res_model">jakh.site.receipt</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Confirm a delivery on site</p>
+      <p>Choose the requisition, check the quantities, photograph the delivery note and send it to stores to receive into stock.</p></field>
+  </record>
+  <menuitem id="menu_site_receipts" name="Site receipts" parent="jakh_core.menu_construction" action="action_site_receipts" sequence="37"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_storekeeper,jakh_core.group_procurement,jakh_core.group_auditor"/>
+</odoo>

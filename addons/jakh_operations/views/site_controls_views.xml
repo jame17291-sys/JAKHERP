@@ -104,6 +104,9 @@
             <page string="Equipment" name="equipment">
               <field name="equipment_line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="name"/><field name="count" sum="Units"/><field name="hours"/><field name="idle_hours"/></list></field>
             </page>
+            <page string="Photos" name="photos">
+              <field name="photo_ids" widget="many2many_binary" readonly="state != 'draft'" options="{'accepted_file_extensions': 'image/*'}"/>
+            </page>
             <page string="Work and events" name="work">
               <group>
                 <field name="work_done" readonly="state != 'draft'"/>

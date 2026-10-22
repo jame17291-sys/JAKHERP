@@ -1079,3 +1079,89 @@ msgstr "مدة انتظار المراجعة (بالأيام)"
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
 msgid "Completed Document Turnaround"
 msgstr "مدة إنجاز مراجعات المستندات المكتملة"
+
+#. module: jakh_assurance
+#: code:addons/jakh_assurance/models/assurance.py:0
+msgid "Add a photo of the fixed work before closing the snag."
+msgstr "أضف صورة للعمل بعد إصلاحه قبل إغلاق الملاحظة."
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
+msgid "Fix"
+msgstr "الإصلاح"
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
+msgid "Mark fixed"
+msgstr "تحديد كمُصلح"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_snags
+msgid ""
+"Photograph the defect, say where it is and who should fix it. Quality "
+"verifies the fix with an after photo."
+msgstr ""
+"صوّر العيب وحدد موقعه والجهة المسؤولة عن إصلاحه. تتحقق الجودة من الإصلاح "
+"بصورة بعد الإصلاح."
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_form
+msgid "Photos"
+msgstr "الصور"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__photo_after_ids
+msgid "Photos after the fix"
+msgstr "الصور بعد الإصلاح"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__photo_before_ids
+msgid "Photos before"
+msgstr "الصور قبل الإصلاح"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_snags
+msgid "Record a snag on site"
+msgstr "سجّل ملاحظة عيب في الموقع"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__responsible_partner_id
+msgid "Responsible party"
+msgstr "الجهة المسؤولة"
+
+#. module: jakh_assurance
+#: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_assurance_case__kind__snag
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
+msgid "Snag / defect"
+msgstr "ملاحظة / عيب"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_snags
+#: model:ir.ui.menu,name:jakh_assurance.menu_snags
+msgid "Snags & defects"
+msgstr "الملاحظات والعيوب"
+
+#. module: jakh_assurance
+#: code:addons/jakh_assurance/models/assurance.py:0
+msgid "The location must belong to the selected project."
+msgstr "يجب أن يتبع الموقع المشروع المحدد."
+
+#. module: jakh_assurance
+#: model:ir.model.fields,help:jakh_assurance.field_jakh_assurance_case__responsible_partner_id
+msgid "The subcontractor or supplier expected to fix the snag."
+msgstr "مقاول الباطن أو المورد المتوقع منه إصلاح الملاحظة."
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
+msgid "What is wrong and where"
+msgstr "ما المشكلة وأين هي"
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
+msgid "What was done"
+msgstr "ما الذي تم تنفيذه"
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
+msgid "e.g. Cracked tile, lobby level 2"
+msgstr "مثال: بلاطة متشققة، بهو الطابق الثاني"

@@ -164,6 +164,21 @@ class Variation(models.Model):
             check_dimensions(row, row.project_id, row.wbs_id, row.contract_line_id, row.location_id, row.discipline_id)
 
 
+class SnagScope(models.Model):
+    _inherit = 'jakh.assurance.case'
+    contract_line_id = fields.Many2one('jakh.project.contract.line', string='BOQ item', check_company=True, ondelete='restrict')
+
+    @api.constrains('contract_line_id', 'location_id', 'project_id', 'wbs_id')
+    def _check_snag_scope(self):
+        for row in self.filtered('contract_line_id'):
+            check_dimensions(row, row.project_id, row.wbs_id, row.contract_line_id, row.location_id)
+
+    def write(self, vals):
+        if 'contract_line_id' in vals and any(row.state != 'draft' for row in self):
+            raise ValidationError(_('Submitted action scope is locked; create a new action for a changed work scope.'))
+        return super().write(vals)
+
+
 class LedgerDimensions(models.Model):
     _inherit = 'jakh.project.control.entry'
     location_id = fields.Many2one('jakh.project.location', readonly=True, check_company=True, ondelete='restrict', index=True)
