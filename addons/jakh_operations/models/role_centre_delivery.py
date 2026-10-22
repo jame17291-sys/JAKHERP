@@ -229,7 +229,16 @@ class Dashboard(models.AbstractModel):
         scope = self._jakh_scope()
         estimator = self.env.user.jakh_access_preset_id.code == 'estimator'
         kpis = []
-        if self._jakh_readable('crm.lead', 'expected_revenue'):
+        if estimator and self._jakh_readable('jakh.estimate', 'sell_amount'):
+            # Estimators work on estimates; tenders are assigned to the tendering team.
+            kpis += [self._jakh_count_balance('estimates_draft', self.env._('Estimates in preparation'), 'jakh.estimate',
+                                              [('state', '=', 'draft')], 'jakh_estimate.action_estimate'),
+                     self._jakh_flow('estimates_approved', self.env._('Estimates approved'), 'jakh.estimate',
+                                     scope + [('state', 'in', ['approved', 'handed_over'])], 'write_date', None,
+                                     'jakh_estimate.action_estimate', period),
+                     self._jakh_count_balance('boq_imports', self.env._('BOQ imports not yet committed'), 'jakh.boq.import.batch',
+                                              [('state', '!=', 'committed')], 'jakh_estimate.action_boq_intake')]
+        elif self._jakh_readable('crm.lead', 'expected_revenue'):
             pipeline = scope + [('type', '=', 'opportunity'), ('won_status', '=', 'pending')]
             kpis += [self._jakh_balance('pipeline', self.env._('Open tender pipeline'), 'crm.lead', pipeline, 'expected_revenue', 'jakh_core.action_crm'),
                      self._jakh_flow('new_tenders', self.env._('New tender opportunities'), 'crm.lead', scope + [('type', '=', 'opportunity')],
@@ -238,7 +247,7 @@ class Dashboard(models.AbstractModel):
         if self._jakh_readable('jakh.estimate', 'sell_amount'):
             kpis.append(self._jakh_balance('estimates_review', self.env._('Estimates in review (sell value)'), 'jakh.estimate',
                                            scope + [('state', '=', 'review')], 'sell_amount', 'jakh_estimate.action_estimate'))
-        gauges = [self._jakh_win_rate_gauge()]
+        gauges = [] if estimator else [self._jakh_win_rate_gauge()]
         if self._jakh_readable('jakh.estimate', 'margin_amount', 'sell_amount'):
             since = fields.Datetime.to_string(fields.Datetime.now() - relativedelta(months=12))
             decided = scope + [('state', 'in', ['approved', 'handed_over']), ('write_date', '>=', since)]
@@ -247,7 +256,13 @@ class Dashboard(models.AbstractModel):
                                                             self._jakh_total('jakh.estimate', decided, 'sell_amount')),
                                            15, 40, 'percent', 'high', 'jakh_estimate.action_estimate', decided))
         chart = False
-        if self._jakh_readable('crm.lead', 'expected_revenue'):
+        if estimator and self._jakh_readable('jakh.estimate', 'sell_amount'):
+            groups = self.env['jakh.estimate']._read_group(scope + [('state', '!=', 'cancel')], ['state'], ['sell_amount:sum'])
+            labels = dict(self.env['jakh.estimate']._fields['state']._description_selection(self.env))
+            chart = {'key': 'estimates_by_state', 'label': self.env._('Estimate sell value by status'), 'kind': 'bars', 'unit': 'currency',
+                     'series': [{'label': self.env._('Sell value'), 'points': [{'label': labels.get(state, state), 'value': total or 0.0}
+                                                                             for state, total in groups]}]}
+        elif self._jakh_readable('crm.lead', 'expected_revenue'):
             groups = self.env['crm.lead']._read_group(scope + [('type', '=', 'opportunity'), ('won_status', '=', 'pending')],
                                                       ['stage_id'], ['expected_revenue:sum'], order='stage_id')
             chart = {'key': 'pipeline_stages', 'label': self.env._('Open pipeline by stage'), 'kind': 'bars', 'unit': 'currency',

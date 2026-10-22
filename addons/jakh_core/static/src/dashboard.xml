@@ -5,7 +5,7 @@
       <t t-if="this.state.data.role_centre"><t t-set="rc" t-value="this.state.data.role_centre"/>
       <section class="jakh-role-centre" aria-labelledby="jakh-role-heading">
         <div class="jakh-role-header">
-          <div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · <bdi><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi> · compared with <bdi><span t-out="rc.period.previous_start"/> – <span t-out="rc.period.previous_end"/></bdi></p></div>
+          <div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · <bdi><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi> · <span>compared with</span> <bdi><span t-out="rc.period.previous_start"/> – <span t-out="rc.period.previous_end"/></bdi></p></div>
           <div class="jakh-role-tools">
             <div class="btn-group" role="group" aria-label="Period">
               <button t-foreach="this.periods" t-as="period" t-key="period.key" type="button" class="btn btn-outline-primary" t-att-class="{'active': this.state.period === period.key}" t-att-aria-pressed="this.state.period === period.key ? 'true' : 'false'" t-att-disabled="this.state.loading" t-on-click="() => this.setPeriod(period.key)" t-out="period.label"/>

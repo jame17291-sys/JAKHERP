@@ -34,7 +34,7 @@ class ViewAsController(http.Controller):
         env['jakh.audit.event']._append(env.company, 'view_as.start', demo, {'preset': preset.code})
         origin = env.user
         _switch(demo)
-        request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'preset': preset.name}
+        request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'preset': preset.name, 'preset_id': preset.id}
         return {'ok': True}
 
     @http.route('/jakh/view_as/return', type='jsonrpc', auth='user', readonly=False)

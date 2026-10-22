@@ -359,6 +359,7 @@ msgid "Approve the budget reservation before creating the PO."
 msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشراء."
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_boq_location_budget__state__approved
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cashflow_policy__state__approved
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_certificate_review__stage__completed
@@ -381,6 +382,7 @@ msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشرا
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_entry__state__approved
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_reversal__state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Approved"
 msgstr "معتمد"
 
@@ -2166,7 +2168,9 @@ msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_financial_report_line__bucket__current
+#: code:addons/jakh_operations/models/role_centre.py:0
 msgid "Not due"
 msgstr "غير مستحق"
 
@@ -2384,6 +2388,7 @@ msgstr "أعمار الذمم الدائنة"
 #. odoo-python
 #: code:addons/jakh_operations/models/closeout_workflow.py:0
 #: model:ir.ui.menu,name:jakh_operations.menu_payment_certificates
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Payment certificates"
 msgstr "مستخلصات الدفع"
 
@@ -2562,6 +2567,7 @@ msgstr "الكمية المطلوبة للمشروع"
 #: code:addons/jakh_operations/models/process_navigation.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_purchase_requests
 #: model:ir.ui.menu,name:jakh_operations.menu_purchase_requests
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Project requisitions"
 msgstr "طلبات شراء المشاريع"
 
@@ -2980,6 +2986,7 @@ msgid "Submit quantities"
 msgstr "تقديم الكميات"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_boq_location_budget__state__submitted
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_certificate_review__decision__submitted
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_contract_boq_revision__state__submitted
@@ -2998,6 +3005,7 @@ msgstr "تقديم الكميات"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_payment_certificate__state__submitted
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_entry__state__submitted
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_reversal__state__submitted
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Submitted"
 msgstr "مقدّم للاعتماد"
 
@@ -3711,11 +3719,13 @@ msgstr ""
 "بمفرده."
 
 #. module: jakh_operations
+#. odoo-python
 #. odoo-xml
 #: model:ir.actions.act_window,name:jakh_operations.action_variations
 #: model:ir.ui.menu,name:jakh_operations.menu_variations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Variations"
 msgstr "التغييرات"
 
@@ -3860,8 +3870,10 @@ msgid "Project-control audit"
 msgstr "تدقيق رقابة المشروع"
 
 #. module: jakh_operations
+#. odoo-python
 #. odoo-xml
 #: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_form_variations
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Approved owner variations"
 msgstr "تغييرات المالك المعتمدة"
 
@@ -4053,10 +4065,12 @@ msgid "Received cost exposure"
 msgstr "تعرّض تكلفة الاستلام"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__actual_cost
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -4103,15 +4117,19 @@ msgid "Revised revenue"
 msgstr "الإيراد المعدل"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__certified_revenue
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__entry_type__certified_revenue
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: code:addons/jakh_operations/models/role_centre.py:0
 msgid "Certified revenue"
 msgstr "الإيراد المستخلص"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__billed_revenue
+#: code:addons/jakh_operations/models/role_centre.py:0
 msgid "Billed revenue"
 msgstr "الإيراد المفوتر"
 
@@ -4749,6 +4767,7 @@ msgstr "التقارير المجدولة"
 #: code:addons/jakh_operations/models/process_navigation.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_ses
 #: model:ir.ui.menu,name:jakh_operations.menu_ses
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Subcontract service entries"
 msgstr "إدخالات خدمات المقاولين الفرعيين"
 
@@ -4760,9 +4779,11 @@ msgid "Labour & plant actual feeds"
 msgstr "تغذيات تكاليف العمالة والمعدات الفعلية"
 
 #. module: jakh_operations
+#. odoo-python
 #. odoo-xml
 #: model:ir.actions.act_window,name:jakh_operations.action_schedule_progress
 #: model:ir.ui.menu,name:jakh_operations.menu_schedule_progress
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "P6 schedule progress"
 msgstr "تقدم برنامج P6"
 
@@ -4774,20 +4795,24 @@ msgid "Production readiness"
 msgstr "جاهزية الإنتاج"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__planned_value
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__planned_value
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_progress_list
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Planned value"
 msgstr "القيمة المخططة"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__earned_value
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__earned_value
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_progress_list
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Earned value"
 msgstr "القيمة المكتسبة"
 
@@ -6108,7 +6133,9 @@ msgid "Commitment Delta"
 msgstr "التغير في الالتزام"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.ui.menu,name:jakh_operations.menu_company_cashflow
+#: code:addons/jakh_operations/models/role_centre.py:0
 msgid "Company cash flow"
 msgstr "التدفقات النقدية للشركة"
 
@@ -6740,6 +6767,7 @@ msgstr "سبب الفشل"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_cash_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
+#: code:addons/jakh_operations/models/role_centre.py:0
 msgid "Final accounts"
 msgstr "الحسابات الختامية"
 
@@ -10766,8 +10794,10 @@ msgid "Material return"
 msgstr "إرجاع المواد"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.actions.act_window,name:jakh_operations.action_material_returns
 #: model:ir.ui.menu,name:jakh_operations.menu_material_returns
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Material returns"
 msgstr "إرجاع المواد"
 
@@ -11240,8 +11270,10 @@ msgid "Project exception history cannot be deleted."
 msgstr "لا يمكن حذف سجل استثناءات المشروع."
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.actions.act_window,name:jakh_operations.action_project_threshold_alerts
 #: model:ir.ui.menu,name:jakh_operations.menu_project_threshold_alerts
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "Project exceptions"
 msgstr "استثناءات المشاريع"
 
@@ -12692,6 +12724,7 @@ msgstr "أمر البيع"
 #. odoo-python
 #: code:addons/jakh_operations/models/process_navigation.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.request_process_navigation
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Purchase orders"
 msgstr "أوامر الشراء"
 
@@ -12787,6 +12820,7 @@ msgstr "هيكل الأعمال والميزانيات"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/process_navigation.py:0
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Site materials and issues"
 msgstr "مواد الموقع وأذون الصرف"
 
@@ -12823,6 +12857,7 @@ msgstr "طلبات إرجاع المواد"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/process_navigation.py:0
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Subcontract finance agreements"
 msgstr "الاتفاقيات المالية للمقاولين الباطن"
 
@@ -14009,6 +14044,8 @@ msgstr "أوامر تغيير لم تُعتمد بعد"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.ui.menu,name:jakh_operations.menu_site_diaries
+#: model:ir.actions.act_window,name:jakh_operations.action_site_diaries
 msgid "Site diaries"
 msgstr "يوميات الموقع"
 
@@ -15094,3 +15131,33 @@ msgstr "ضمان الدفعة المقدمة"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_bank_guarantee__direction__issued
 msgid "Issued for us (we are the applicant)"
 msgstr "صادر لصالحنا (نحن طالب الضمان)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimates approved"
+msgstr "التقديرات المعتمدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Estimate sell value by status"
+msgstr "قيمة بيع التقديرات حسب الحالة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+msgid "Sell value"
+msgstr "قيمة البيع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Hours lost to delays"
+msgstr "الساعات الضائعة بسبب التأخير"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre_supply.py:0
+msgid "Workers on site (latest diary day)"
+msgstr "العمال في الموقع (آخر يوم في اليومية)"

@@ -323,7 +323,11 @@ class MaterialReceiptMove(models.Model):
         value_only = self.env.context.get('_jakh_material_receipt_value') is _VALUE_POST and set(values) <= {'value'}
         if (controlled.filtered(lambda move: move.state == 'done') and set(values) & protected
                 and self.env.context.get('_jakh_material_receipt_post') is not _STOCK_POST and not value_only):
-            raise AccessError(_('Completed material receipts are immutable. Use their native supplier-return workflow.'))
+            # Native Validate copies the picking's first completion stamp onto its
+            # moves; allow exactly that, never a later date edit.
+            from .material_workflow import _native_material_finish_date
+            if not _native_material_finish_date(controlled.filtered(lambda move: move.state == 'done'), values):
+                raise AccessError(_('Completed material receipts are immutable. Use their native supplier-return workflow.'))
         return super().write(values)
 
     def unlink(self):

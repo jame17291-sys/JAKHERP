@@ -33,8 +33,10 @@ class Http(models.AbstractModel):
         # View as: the banner while switched, and the menu for administrators
         # on demonstration databases. Never exposes the origin account.
         viewing = request.session.get('jakh_view_as') if request else None
+        preset = viewing and self.env['jakh.access.preset'].sudo().browse(viewing.get('preset_id') or 0).exists()
         result['jakh_view_as'] = {
-            'active': bool(viewing), 'preset': viewing and viewing.get('preset'),
+            # The designation name follows the language of the person being viewed.
+            'active': bool(viewing), 'preset': viewing and (preset.name if preset else viewing.get('preset')),
             'enabled': bool(not viewing and self.env.user._is_internal() and self.env['jakh.view.as']._allowed()),
         }
         return result

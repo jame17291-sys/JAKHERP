@@ -178,11 +178,18 @@ export class JakhDashboard extends Component {
         const series = chart.series || [];
         const count = Math.max(0, ...series.map((item) => item.points.length));
         const values = series.flatMap((item) => item.points.map((point) => point.value || 0));
-        const low = Math.min(0, ...values);
-        const high = Math.max(0, ...values);
+        // Bars stand on zero; lines use their own range (with headroom) so movement stays visible.
+        const bars = chart.kind === "bars";
+        let low = bars ? Math.min(0, ...values) : Math.min(...values);
+        let high = bars ? Math.max(0, ...values) : Math.max(...values);
+        if (!bars) {
+            const pad = ((high - low) || Math.abs(high) || 1) * 0.1;
+            low -= pad;
+            high += pad;
+        }
         const span = (high - low) || 1;
         const y = (value) => Number((140 - ((value - low) / span) * 130).toFixed(2));
-        const geometry = { zero: y(0), bars: [], lines: [], labels: [] };
+        const geometry = { zero: low <= 0 && high >= 0 ? y(0) : 140, bars: [], lines: [], labels: [] };
         const slot = count ? 320 / count : 320;
         if (chart.kind === "bars") {
             const width = (slot * 0.8) / Math.max(series.length, 1);

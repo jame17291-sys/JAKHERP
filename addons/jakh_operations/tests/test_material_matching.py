@@ -191,6 +191,20 @@ class TestMaterialMatching(TransactionCase):
             picking.move_ids._action_done()
         self.assertFalse(picking.move_ids.filtered(lambda move: move.state == 'done'))
 
+    def test_native_validate_button_completes_a_material_receipt_once(self):
+        from datetime import timedelta
+        order = self._order()
+        picking = order.picking_ids
+        picking.move_ids.write({'quantity': 5, 'picked': True})
+        picking.button_validate()
+        self.assertEqual(picking.state, 'done')
+        self.assertTrue(picking.date_done)
+        self.assertEqual(picking.move_ids.date, picking.date_done, 'The native completion stamp reaches the moves')
+        later = picking.date_done + timedelta(days=1)
+        for action in (lambda: picking.write({'date_done': later}), lambda: picking.move_ids.write({'date': later})):
+            with self.assertRaises(AccessError), self.cr.savepoint():
+                action()
+
     def test_receipt_matches_product_and_cumulative_batch_quantities(self):
         order = self._order()
         picking = order.picking_ids

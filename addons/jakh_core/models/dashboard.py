@@ -10,7 +10,7 @@ ROLE_FAMILIES = {
     'project_manager': 'projects', 'planner': 'projects',
     'commercial_manager': 'commercial', 'quantity_surveyor': 'commercial',
     'tendering_manager': 'tendering', 'estimator': 'tendering',
-    'procurement': 'procurement', 'purchase_manager': 'procurement', 'subcontractor_manager': 'procurement',
+    'procurement': 'procurement', 'purchase_manager': 'procurement', 'subcontractor_manager': 'commercial',
     'storekeeper': 'stores', 'inventory_manager': 'stores',
     'site_engineer': 'site', 'technical_engineer': 'site',
     'quality_hse': 'quality_docs', 'document_controller': 'quality_docs',

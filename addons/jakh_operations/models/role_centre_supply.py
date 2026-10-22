@@ -48,7 +48,8 @@ class Dashboard(models.AbstractModel):
         Model = self.env[model]
         done = list(domain) + [(done_field, '>=', since)] + (self._jakh_scope() if 'company_id' in Model._fields else [])
         records = Model.search(done)
-        on_time = len(records.filtered(lambda record: record[done_field] and record[due_field] and record[done_field] <= record[due_field]))
+        day = lambda value: value.date() if hasattr(value, 'date') and callable(value.date) else value  # datetime or date
+        on_time = len(records.filtered(lambda record: record[done_field] and record[due_field] and day(record[done_field]) <= day(record[due_field])))
         return self._jakh_gauge(key, label, self._jakh_ratio(on_time * 100, len(records)), 90, 100, 'percent', 'high', action, done)
 
     @api.model
@@ -62,7 +63,6 @@ class Dashboard(models.AbstractModel):
     @api.model
     def _jakh_role_centre_procurement(self, period):
         scope = self._jakh_scope()
-        code = self.env.user.jakh_access_preset_id.code
         kpis = []
         if self._jakh_readable('purchase.order', 'amount_untaxed'):
             kpis.append(self._jakh_flow('ordered', self.env._('Purchase orders placed (before tax)'), 'purchase.order',
@@ -80,8 +80,6 @@ class Dashboard(models.AbstractModel):
             kpis.append(self._jakh_balance('subcontract_retention', self.env._('Retention held from subcontractors'),
                                            'jakh.subcontract.payment.certificate', scope + [('state', 'in', ['approved', 'billed'])],
                                            'retention_amount', 'jakh_operations.action_subcontract_payment_certificates'))
-        if code == 'subcontractor_manager':
-            kpis = [kpi for kpi in kpis if kpi and kpi['key'] in ('subcontract_certified', 'subcontract_retention', 'commitments', 'open_orders')]
         gauges = [self._jakh_on_time_gauge('on_time_delivery', self.env._('Orders received on time (90 days)'), 'purchase.order',
                                            [('state', 'in', ['purchase', 'done']), ('receipt_status', '=', 'full')],
                                            'effective_date', 'date_planned', 'purchase.purchase_form_action'),
@@ -91,9 +89,8 @@ class Dashboard(models.AbstractModel):
             chart = {'key': 'spend', 'label': self.env._('Purchase spend by month'), 'kind': 'bars', 'unit': 'currency',
                      'series': self._jakh_monthly_series([(self.env._('Orders placed'), 'purchase.order',
                                                            scope + [('state', 'in', ['purchase', 'done'])], 'date_approve', 'amount_untaxed', 1)], period)}
-        reminder_keys = (['service_entries', 'subcontract_certificates', 'subcontract_unbilled', 'requisitions_approved'] if code == 'subcontractor_manager'
-                         else ['requisitions_submitted', 'requisitions_approved', 'rfqs', 'po_late', 'service_entries', 'subcontract_certificates',
-                               'material_requests_submitted'])
+        reminder_keys = ['requisitions_submitted', 'requisitions_approved', 'rfqs', 'po_late', 'service_entries', 'subcontract_certificates',
+                         'material_requests_submitted']
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick(reminder_keys), scope),
@@ -165,7 +162,16 @@ class Dashboard(models.AbstractModel):
                 if self._jakh_readable('jakh.assurance.case') else None,
                 self._jakh_flow('diaries', self.env._('Site diaries recorded'), 'jakh.site.diary', scope, 'date', None,
                                 'jakh_operations.action_site_diaries', period)
-                if self._jakh_readable('jakh.site.diary') else None]
+                if self._jakh_readable('jakh.site.diary') else None,
+                self._jakh_flow('lost_hours', self.env._('Hours lost to delays'), 'jakh.site.diary', scope, 'date', 'lost_hours',
+                                'jakh_operations.action_site_diaries', period, unit='count')
+                if self._jakh_readable('jakh.site.diary', 'lost_hours') else None]
+        if self._jakh_readable('jakh.site.diary', 'manpower_total'):
+            latest = self.env['jakh.site.diary'].search(scope, order='date desc', limit=1)
+            if latest:
+                domain = scope + [('date', '=', fields.Date.to_string(latest.date))]
+                kpis.insert(0, self._jakh_balance('workers', self.env._('Workers on site (latest diary day)'), 'jakh.site.diary', domain,
+                                                  'manpower_total', 'jakh_operations.action_site_diaries', unit='count'))
         gauges = []
         if self._jakh_readable('jakh.assurance.case'):
             open_cases = scope + [('state', 'not in', ['closed', 'cancelled'])]
@@ -179,6 +185,7 @@ class Dashboard(models.AbstractModel):
             gauges.append(self._jakh_gauge('requests_issued', self.env._('Material requests fully issued'), self._jakh_ratio(issued * 100, raised),
                                            80, 100, 'percent', 'high', 'jakh_operations.action_material_requests', scope))
         chart = self._jakh_monthly_count_chart('site_activity', self.env._('Site activity by month'), [
+            (self.env._('Site diaries'), 'jakh.site.diary', scope, 'date'),
             (self.env._('Material requests'), 'jakh.material.request', scope, 'create_date'),
             (self.env._('Deliveries'), 'stock.picking', scope + [('state', '=', 'done'), ('picking_type_code', '=', 'incoming')], 'date_done'),
             (self.env._('Quality and HSE cases'), 'jakh.assurance.case', scope, 'create_date')], period)
