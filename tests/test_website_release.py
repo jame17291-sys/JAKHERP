@@ -82,6 +82,10 @@ class WebsiteRelease(unittest.TestCase):
                      '/en/roles': (308, ''), '/ar/roles': (200, '')}
         results = release.site_checks(lambda path: responses[path], manifest, ['/assets/old.js'])
         self.assertEqual(results['failures'], ['/assets/old.js 404', '/ar/roles 200', '/en/roles/ lacks its new text'])
+        manifest['expect_absent'] = {'/en/': 'release-badge'}
+        responses['/en/'] = (200, '<span class="release-badge">Next release</span>')
+        results = release.site_checks(lambda path: responses[path], manifest, [])
+        self.assertIn('/en/ still shows release-badge', results['failures'])
 
     def test_reviewed_manifest_matches_the_route_registry(self):
         manifest = json.loads((ROOT / release.MANIFEST).read_text())

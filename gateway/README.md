@@ -1,6 +1,6 @@
 # Public website gateway
 
-The route map routes 58 canonical English/Arabic pages (R7),
+The route map routes 58 canonical English/Arabic pages (R8),
 118 declared redirects and explicit public assets/downloads to the separate Node
 website. The website serves genuine 404 responses for unknown locale/download
 paths. Every other path remains with the native ERP, including `/web/login`,
@@ -18,10 +18,12 @@ paths. Every other path remains with the native ERP, including `/web/login`,
   `66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53`. It goes live
   with `deploy/release/release.py gateway` (nginx -t, reload, checks, and the
   previous file put back on any failure).
-- `marketing-routes.conf`: the R7 map (adds the two "For every role" pages with
-  aliases and the new main JS/CSS to the published R6 map, SHA256
-  `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`). SHA256
-  `e0534abf3e320e77164332542c36d603397f0dbdf5dbd54415c82f9adfc60a88`. It goes live
+- `marketing-routes.conf`: the R8 map, SHA256
+  `5ebf2a3b4ae7450e43cb3daec053a2933ef13000c279abbfe6e4cc79bd0f270d`. It adds R8's
+  main JS to the live R7 map (SHA256
+  `e0534abf3e320e77164332542c36d603397f0dbdf5dbd54415c82f9adfc60a88`, which added
+  the two "For every role" pages with aliases and the R7 main JS/CSS to the R6 map
+  `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`). It goes live
   with `deploy/release/website_release.py cutover`; CI requires it to equal the
   generated candidate.
 - `compose.reference.yaml`: nonsecret reference to the existing two-service

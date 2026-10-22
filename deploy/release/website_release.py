@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Website-only release controller (R7: trust strip, For every role page, founder-led About).
+"""Website-only release controller (R8: the "Next release" badges removed now that ERP r5 is live;
+R7 added the trust strip, the For every role page and the founder-led About page).
 
 The ERP, its database and the gateway's nginx.conf are not touched. The new website
 image is built FROM the observed live website image, so every file the live site
@@ -11,7 +12,7 @@ Locally, after `npm run build` and `node build-routes.mjs`:
     .venv/bin/python -B deploy/release/website_release.py manifest
 In Cloud Shell, from a clean clone of the reviewed commit (Docker builds the site with
 the pinned Node image, then the result is compared with the reviewed manifest):
-    python3 JAKHERP/deploy/release/website_release.py ship --checkout JAKHERP --work ~/jakh-website-r7
+    python3 JAKHERP/deploy/release/website_release.py ship --checkout JAKHERP --work ~/jakh-website-r8
 On the VM, each stage in turn (each refuses unless its preconditions hold):
     sudo python3 ~/.jakh-releases/<RELEASE_FOLDER>/source/deploy/release/website_release.py <stage>
   facts     read-only: website/gateway identities, mounted route map, gateway port
@@ -41,11 +42,11 @@ import urllib.error
 import urllib.request
 
 # ---------------------------------------------------------------- release identity
-RELEASE = 'jakh-website-20261023-r7'
-RELEASE_FOLDER = 'website-20261023-r7'
-WEBSITE_TAG = 'jakh-website:20261023-r7'
-PARENT_TAG = 'jakh-website:live-parent-r7'
-MANIFEST = 'deploy/release/website-r7.json'
+RELEASE = 'jakh-website-20261023-r8'
+RELEASE_FOLDER = 'website-20261023-r8'
+WEBSITE_TAG = 'jakh-website:20261023-r8'
+PARENT_TAG = 'jakh-website:live-parent-r8'
+MANIFEST = 'deploy/release/website-r8.json'
 NODE_IMAGE = 'node:24.22.0-bookworm-slim'      # the website Dockerfile's pinned Node
 # ---------------------------------------------------------------- end of release identity
 
@@ -58,7 +59,7 @@ RELEASES = Path(os.path.expanduser('~' + os.environ.get('SUDO_USER', ''))) / '.j
 RELEASE_ROOT = RELEASES / RELEASE_FOLDER
 SOURCE = RELEASE_ROOT / 'source'
 SIDECARS = ('.br', '.gz')
-REHEARSAL = 'jakh-website-r7-rehearsal'
+REHEARSAL = RELEASE + '-rehearsal'
 
 
 class Stop(RuntimeError):
@@ -137,7 +138,9 @@ def make_manifest(checkout):
             'pages': [page['path'] for page in routes['pages']], 'redirects': len(routes['redirects']),
             'expect_text': {'/en/roles/': 'Everyone on your team works from the same records.',
                             '/ar/roles/': 'كل شخص في فريقك يعمل على السجلات نفسها.',
-                            '/en/about/': 'Why we built JAKH.'}}
+                            '/en/about/': 'Why we built JAKH.'},
+            # R8: ERP r5 is live, so its capabilities carry no "Next release" badge.
+            'expect_absent': {'/en/roles/': 'release-badge', '/ar/roles/': 'release-badge'}}
 
 
 def verify_build(checkout, manifest):
@@ -276,6 +279,10 @@ def site_checks(get, manifest, assets):
         status, body = get(path)
         if status != 200 or text not in body:
             failures.append('%s lacks its new text' % path)
+    for path, text in manifest.get('expect_absent', {}).items():
+        status, body = get(path)
+        if status != 200 or text in body:
+            failures.append('%s still shows %s' % (path, text))
     results['pages_ok'] = len(manifest['pages'])
     results['assets_ok'] = assets
     results['failures'] = failures

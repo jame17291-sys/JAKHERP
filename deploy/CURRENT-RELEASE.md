@@ -55,6 +55,15 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
+## Prepared website release: R8 (`jakh-website-20261023-r8`, not yet live)
+
+ERP r5 is live, so the roles page drops its "Next release" badges
+(`NEXT_RELEASE_LIVE = true` in `website/src/release-status.js`). The R7 main
+JS/CSS are now retained assets, and the route map adds only R8's main JS (one
+line; SHA-256 `5ebf2a3b…270d`). Same controller and steps as R7 with
+`deploy/release/website-r8.json`; `build` and `cutover` also check that neither
+roles page shows a badge. Deploy only on the owner's instruction.
+
 ## Current website release: R7 (`jakh-website-20261023-r7`), 23 October 2026
 
 Live since the early hours of 23 October (UAE). Verified from outside afterwards:
