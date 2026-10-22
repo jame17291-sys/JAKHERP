@@ -125,14 +125,14 @@ msgstr "أعمال الصيانة المنجزة"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
-msgid "Maintenance requests"
-msgstr "طلبات الصيانة"
+msgid "Maintenance completed by month"
+msgstr "الصيانة المنجزة حسب الشهر"
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
-msgid "Maintenance requests by month"
-msgstr "طلبات الصيانة حسب الشهر"
+msgid "Maintenance requests"
+msgstr "طلبات الصيانة"
 
 #. module: jakh_resources
 #: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
@@ -199,8 +199,8 @@ msgstr ""
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
-msgid "Planned maintenance share (90 days)"
-msgstr "نسبة الصيانة المخططة (90 يومًا)"
+msgid "Planned share of completed maintenance (90 days)"
+msgstr "نسبة الصيانة المخططة من الصيانة المنجزة (90 يومًا)"
 
 #. module: jakh_resources
 #: model:ir.ui.menu,name:maintenance.menu_maintenance_title

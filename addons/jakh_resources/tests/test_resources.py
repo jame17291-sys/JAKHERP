@@ -244,10 +244,36 @@ class TestJakhResources(TransactionCase):
         self.timesheet(self.projects[0], jakh_wbs_id=self.wbs[0].id)
         self.timesheet(self.projects[1])
         now = fields.Datetime.now().replace(hour=12, minute=0, second=0, microsecond=0)
+        midnight = fields.Datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
+        absent, operator = self.env['hr.employee'].create([
+            {'name': 'QA Absent Foreman', 'company_id': self.company.id, 'date_version': fields.Date.today() - relativedelta(months=3)},
+            {'name': 'QA Crane Operator', 'company_id': self.company.id}])
+        shift = self.env['hr.attendance'].create({'employee_id': operator.id, 'check_in': now - relativedelta(days=2, hours=12),
+                                                  'check_out': now - relativedelta(days=2, hours=4)})
         self.env['hr.attendance'].create([
             {'employee_id': self.employee.id, 'check_in': now - relativedelta(days=3, hours=4), 'check_out': now - relativedelta(days=3)},
             {'employee_id': self.employee.id, 'check_in': now - relativedelta(days=1, hours=4)},
+            # Overtime rules record the extra hours as a linked piece of the same shift: still one shift.
+            {'employee_id': operator.id, 'check_in': now - relativedelta(days=2, hours=4), 'check_out': now - relativedelta(days=2),
+             'source_attendance_id': shift.id},
+            # Still on today's shift: not a missing check-out.
+            {'employee_id': operator.id, 'check_in': midnight},
         ])
+        # Approved time off is booked as timesheet lines on the internal project; it is absence, not project time.
+        day = fields.Date.today() - relativedelta(days=1)
+        while day.weekday() > 4:
+            day -= relativedelta(days=1)
+        kind = self.env['hr.work.entry.type'].search([
+            ('requires_allocation', '=', False), ('count_as', '=', 'absence'), ('time_off_selectable', '=', True),
+            ('country_id', 'in', [False, self.company.country_id.id])], limit=1)
+        leave = self.env['hr.leave'].with_user(hr).create({
+            'name': 'QA day off', 'employee_id': absent.id, 'work_entry_type_id': kind.id,
+            'request_date_from': day, 'request_date_to': day})
+        self.assertEqual(leave.state, 'validate')
+        self.assertTrue(leave.sudo().timesheet_ids)
+        project_time = self.env['jakh.dashboard'].with_user(hr)._jakh_project_time()
+        self.assertFalse(self.env['account.analytic.line'].search_count(project_time + [('employee_id', '=', absent.id)]))
+        self.assertEqual({kpi['key']: kpi['value'] for kpi in self.centre(hr, 'year')['kpis']}['timesheet_hours'], 16)
         centre = self.centre(hr)
         self.assertEqual((centre['family'], centre['title']), ('hr', 'HR Manager'))
         kpis = {kpi['key']: kpi for kpi in centre['kpis']}
@@ -257,7 +283,7 @@ class TestJakhResources(TransactionCase):
         self.assertEqual(kpis['leave_days']['unit'], 'days')
         gauges = {gauge['key']: gauge for gauge in centre['gauges']}
         self.assertEqual(gauges['wbs_coverage']['value'], 50)
-        self.assertEqual(gauges['checkouts']['value'], 50)
+        self.assertAlmostEqual(gauges['checkouts']['value'], 200 / 3, places=3)
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
         self.assertEqual(reminders['Missing check-outs'], 1)
         self.assertEqual(reminders['Timesheets without a WBS'], 1)
@@ -277,10 +303,12 @@ class TestJakhResources(TransactionCase):
         Equipment = self.env['maintenance.equipment'].with_user(plant)
         excavator, crane = Equipment.create([{'name': 'QA Excavator 20 t'}, {'name': 'QA Mobile crane 50 t'}])
         Requests = self.env['maintenance.request'].with_user(plant)
-        Requests.create([
+        _leak, service, _next = Requests.create([
             {'name': 'QA hydraulic leak', 'equipment_id': excavator.id, 'maintenance_type': 'corrective'},
             {'name': 'QA 250 h service', 'equipment_id': crane.id, 'maintenance_type': 'preventive'},
+            {'name': 'QA 500 h service', 'equipment_id': crane.id, 'maintenance_type': 'preventive'},
         ])
+        service.write({'state': 'done'})
         brand = self.env['fleet.vehicle.model.brand'].create({'name': 'QA Trucks'})
         model = self.env['fleet.vehicle.model'].create({'name': 'QA Tipper', 'brand_id': brand.id})
         vehicle = self.env['fleet.vehicle'].with_user(plant).create({'model_id': model.id, 'license_plate': 'QA-1234'})
@@ -293,14 +321,17 @@ class TestJakhResources(TransactionCase):
         self.assertEqual(kpis['equipment']['value'], 2)
         self.assertEqual(kpis['open_requests']['value'], 2)
         self.assertEqual(kpis['breakdowns']['value'], 1)
+        self.assertEqual(kpis['completed']['value'], 1)
         self.assertEqual(kpis['vehicles']['value'], 1)
         self.assertEqual(kpis['fleet_costs']['value'], 500)
+        # Planned share and the chart measure completed work by its close date.
         gauges = {gauge['key']: gauge['value'] for gauge in centre['gauges']}
-        self.assertEqual(gauges, {'availability': 50, 'planned_share': 50})
+        self.assertEqual(gauges, {'availability': 50, 'planned_share': 100})
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
         self.assertEqual(reminders['Open breakdowns'], 1)
         self.assertEqual(reminders['Vehicle services to complete'], 1)
-        self.assertEqual([series['label'] for series in centre['chart']['series']], ['Preventive', 'Breakdowns'])
+        self.assertEqual([(series['label'], series['points'][-1]['value']) for series in centre['chart']['series']],
+                         [('Preventive', 1), ('Breakdowns', 0)])
         self.assertTrue(centre['reports'])
 
     def test_preset_arabic_survives_core_catalog_loads_and_upgrades(self):

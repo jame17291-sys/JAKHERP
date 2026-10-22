@@ -26,6 +26,14 @@ class Dashboard(models.AbstractModel):
         return [(date_field, '>=', day(start)), (date_field, '<=', day(end))]
 
     @api.model
+    def _jakh_project_time(self):
+        """Timesheet lines that record project work. Approved time off is also
+        booked as timesheet lines (on the company's internal project); it is
+        absence, so it never counts as project time or as time without a WBS."""
+        Line = self.env['account.analytic.line']
+        return TIMESHEETS + [(name, '=', False) for name in ('holiday_id', 'global_leave_id') if name in Line._fields]
+
+    @api.model
     def _jakh_role_centre_hr(self, period):
         scope = self._jakh_scope()
         user = self.env.user
@@ -35,7 +43,10 @@ class Dashboard(models.AbstractModel):
         timesheets = self._jakh_readable('account.analytic.line', 'unit_amount', 'jakh_wbs_id')
         # Attendance has no company of its own; it follows the employee's.
         attendance_scope = [('employee_id.company_id', '=', self.env.company.id)]
-        lines = scope + TIMESHEETS
+        # Shifts that started today may still be running: only earlier days can miss a check-out.
+        today = fields.Datetime.to_string(fields.Datetime.now().replace(hour=0, minute=0, second=0, microsecond=0))
+        project_time = self._jakh_project_time()
+        lines = scope + project_time
         kpis = []
         if hr_officer:
             kpis += [self._jakh_count_balance('headcount', self.env._('Headcount'), 'hr.employee', [], 'hr.open_view_employee_list_my'),
@@ -63,7 +74,8 @@ class Dashboard(models.AbstractModel):
                                            'hr_timesheet.timesheet_action_all', period_lines))
         if attendance:
             since = fields.Datetime.to_string(fields.Datetime.now() - relativedelta(days=30))
-            recent = attendance_scope + [('check_in', '>=', since)]
+            # Shifts as checked in: overtime rules split a shift into linked pieces, all closed.
+            recent = attendance_scope + [('check_in', '>=', since), ('check_in', '<', today), ('source_attendance_id', '=', False)]
             closed = self._jakh_total('hr.attendance', recent + [('check_out', '!=', False)])
             gauges.append(self._jakh_gauge('checkouts', self.env._('Attendance with check-out (30 days)'),
                                            self._jakh_ratio(closed * 100, self._jakh_total('hr.attendance', recent)), 95, 100,
@@ -83,12 +95,11 @@ class Dashboard(models.AbstractModel):
                            LEAVE_PENDING + [('employee_company_id', '=', self.env.company.id)],
                            'hr_holidays.hr_leave_allocation_action_approve_department')]
         if attendance:
-            today = fields.Datetime.to_string(fields.Datetime.now().replace(hour=0, minute=0, second=0, microsecond=0))
             reminders.append((self.env._('Missing check-outs'), 'hr.attendance',
                               attendance_scope + [('check_out', '=', False), ('check_in', '<', today)], 'hr_attendance.hr_attendance_action'))
         if timesheets:
             reminders.append((self.env._('Timesheets without a WBS'), 'account.analytic.line',
-                              TIMESHEETS + [('jakh_wbs_id', '=', False)] + self._jakh_period_domain('date', period),
+                              project_time + [('jakh_wbs_id', '=', False)] + self._jakh_period_domain('date', period),
                               'hr_timesheet.timesheet_action_all'))
         reports = []
         if hr_officer:
@@ -134,15 +145,18 @@ class Dashboard(models.AbstractModel):
                                            self._jakh_ratio((equipment - down) * 100, equipment), 95, 100, 'percent', 'high',
                                            'maintenance.hr_equipment_action', scope))
         if requests:
-            since = fields.Datetime.to_string(fields.Datetime.now() - relativedelta(days=90))
-            recent = scope + [('create_date', '>=', since)]
+            # Completed work by its close date: record creation times would put
+            # imported or migrated maintenance history all in one month.
+            done = scope + [('state', '=', 'done')]
+            since = fields.Date.to_string(fields.Date.context_today(self) - relativedelta(days=90))
+            recent = done + [('close_date', '>=', since)]
             planned = self._jakh_total('maintenance.request', recent + [('maintenance_type', '=', 'preventive')])
-            gauges.append(self._jakh_gauge('planned_share', self.env._('Planned maintenance share (90 days)'),
+            gauges.append(self._jakh_gauge('planned_share', self.env._('Planned share of completed maintenance (90 days)'),
                                            self._jakh_ratio(planned * 100, self._jakh_total('maintenance.request', recent)),
                                            60, 100, 'percent', 'high', REQUESTS, recent))
-            chart = self._jakh_monthly_count_chart('requests', self.env._('Maintenance requests by month'), [
-                (self.env._('Preventive'), 'maintenance.request', scope + [('maintenance_type', '=', 'preventive')], 'create_date'),
-                (self.env._('Breakdowns'), 'maintenance.request', scope + [('maintenance_type', '=', 'corrective')], 'create_date')],
+            chart = self._jakh_monthly_count_chart('requests', self.env._('Maintenance completed by month'), [
+                (self.env._('Preventive'), 'maintenance.request', done + [('maintenance_type', '=', 'preventive')], 'close_date'),
+                (self.env._('Breakdowns'), 'maintenance.request', done + [('maintenance_type', '=', 'corrective')], 'close_date')],
                 period)
         now = fields.Datetime.to_string(fields.Datetime.now())
         soon = fields.Date.to_string(fields.Date.context_today(self) + relativedelta(days=30))
