@@ -1,0 +1,134 @@
+"""Designation workspaces: each access preset can narrow the menus its users see.
+
+Presentation only. Hiding a menu removes clutter, never access: record rules and
+the action's model access still decide what a user may open. Administrators
+always see every menu. Presets nobody customised follow the reviewed defaults
+below, resolved when menus load, so menus added by later modules join their
+workspace without a data migration.
+"""
+from odoo import api, fields, models
+
+# Shown in every workspace: home, approvals, messages, own tasks and employee self-service.
+ESSENTIAL_MENUS = (
+    'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'mail.menu_root_discuss',
+    'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
+)
+REPORTS = 'jakh_core.menu_reports'
+_PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
+                'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
+                'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'contacts.menu_contacts')
+_STORES = ('stock.menu_stock_root', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns')
+
+# Reviewed default workspace per designation code (a menu brings its sub-menus). Designations not
+# listed (director, CFO, financial controller, accountant, auditor) keep every menu their rights
+# allow. Menus of modules that are not installed are skipped.
+DEFAULT_WORKSPACES = {
+    'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
+                          'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_construction_reports'),
+    'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
+                      'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases'),
+    'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
+                           'jakh_operations.menu_purchase_requests'),
+    'storekeeper': _STORES,
+    'inventory_manager': _STORES + ('purchase.menu_purchase_root', REPORTS),
+    'procurement': _PROCUREMENT,
+    'purchase_manager': _PROCUREMENT + (REPORTS,),
+    'subcontractor_manager': ('purchase.menu_purchase_root', 'jakh_operations.menu_subcontract_finance',
+                              'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses',
+                              'jakh_operations.menu_service_reversals', 'jakh_operations.menu_project_contracts',
+                              'contacts.menu_contacts'),
+    'commercial_manager': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
+                           'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
+                           'jakh_operations.menu_project_final_accounts', REPORTS),
+    'tendering_manager': ('crm.crm_menu_root', 'jakh_estimate.menu_estimates', 'sale.sale_menu_root',
+                          'jakh_operations.menu_bank_guarantees', REPORTS),
+    'estimator': ('crm.crm_menu_root', 'jakh_estimate.menu_estimates'),
+    'project_manager': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_project_contracts',
+                        'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
+                        'jakh_operations.menu_material_requests', 'jakh_operations.menu_site_diaries',
+                        'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
+                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance', REPORTS),
+    'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule_progress',
+                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', REPORTS),
+    'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
+    'document_controller': ('jakh_core.menu_assurance', REPORTS),
+    'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
+                           'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds', REPORTS),
+    'ap_clerk': ('account.menu_finance', 'purchase.menu_purchase_root', 'jakh_operations.menu_subcontract_finance'),
+    'ar_clerk': ('account.menu_finance', 'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_contract_cash_documents'),
+    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', REPORTS),
+    'timekeeper': ('hr_timesheet.timesheet_menu_root',),
+    'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments'),
+}
+
+
+def _menus(env, xmlids):
+    return env['ir.ui.menu'].sudo().union(*(menu for xmlid in xmlids if (menu := env.ref(xmlid, raise_if_not_found=False))))
+
+
+class AccessPreset(models.Model):
+    _inherit = 'jakh.access.preset'
+
+    workspace_customized = fields.Boolean(
+        string='Custom workspace',
+        help='Off: the reviewed default workspace for this designation. On: the menus listed here; '
+             'an empty custom list shows every menu the user\'s rights allow.')
+    workspace_menu_ids = fields.Many2many(
+        'ir.ui.menu', 'jakh_access_preset_workspace_menu_rel', 'preset_id', 'menu_id', string='Workspace menus',
+        help='Menus this designation sees, with their sub-menus. Hiding a menu never removes access.')
+    workspace_effective_ids = fields.Many2many(
+        'ir.ui.menu', string='Menus shown', compute='_compute_workspace_effective_ids',
+        help='Empty: every menu the user\'s rights allow. Dashboard, approvals, messages, tasks and '
+             'self-service are always shown.')
+
+    @api.depends('code', 'workspace_customized', 'workspace_menu_ids')
+    def _compute_workspace_effective_ids(self):
+        for preset in self:
+            preset.workspace_effective_ids = preset._jakh_workspace_menus()
+
+    def _jakh_workspace_menus(self):
+        """The menus that define this designation's workspace; empty means every menu."""
+        self.ensure_one()
+        if self.workspace_customized:
+            return self.sudo().workspace_menu_ids
+        return _menus(self.env, DEFAULT_WORKSPACES.get(self.code, ()))
+
+    @api.onchange('workspace_customized')
+    def _onchange_workspace_customized(self):
+        if self.workspace_customized and not self.workspace_menu_ids:
+            self.workspace_menu_ids = _menus(self.env, DEFAULT_WORKSPACES.get(self.code, ()))
+
+    def write(self, vals):
+        result = super().write(vals)
+        if {'workspace_customized', 'workspace_menu_ids'} & vals.keys():
+            self.env.transaction.invalidate_ormcache()  # menus are cached per user
+        return result
+
+
+class Users(models.Model):
+    _inherit = 'res.users'
+
+    def _jakh_workspace_menus(self):
+        """Workspace menus for this user, or None for the full menu (administrators, no designation)."""
+        self.ensure_one()
+        if not self._is_internal() or self._is_system():
+            return None
+        preset = self.sudo().jakh_access_preset_id
+        return (preset and preset._jakh_workspace_menus()) or None
+
+
+class Menu(models.Model):
+    _inherit = 'ir.ui.menu'
+
+    def _load_menus_blacklist(self):
+        """Within the JAKH navigation, hide what the user's workspace does not include."""
+        hidden = set(super()._load_menus_blacklist())
+        workspace = self.env.user._jakh_workspace_menus()
+        root = self.env.ref('jakh_core.menu_construction', raise_if_not_found=False)
+        if workspace and root:
+            # Read-only sudo resolves menu IDs; it grants no menu, action or model access.
+            Menu = self.sudo().with_context(active_test=False)
+            keep = workspace | _menus(self.env, ESSENTIAL_MENUS)
+            keep_ids = set(Menu.search([('id', 'child_of', keep.ids)]).ids) | set(Menu.search([('id', 'parent_of', keep.ids)]).ids)
+            hidden.update(set(Menu.search([('id', 'child_of', root.id)]).ids) - keep_ids)
+        return sorted(hidden)

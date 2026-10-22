@@ -2936,3 +2936,62 @@ msgstr "لا توجد مؤشرات لهذا الدور بعد."
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "No chart for this role yet."
 msgstr "لا يوجد رسم بياني لهذا الدور بعد."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__workspace_customized
+msgid "Custom workspace"
+msgstr "مساحة عمل مخصصة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_access_preset__workspace_customized
+msgid ""
+"Off: the reviewed default workspace for this designation. On: the menus "
+"listed here; an empty custom list shows every menu the user's rights allow."
+msgstr ""
+"عند الإيقاف: مساحة العمل الافتراضية المعتمدة لهذا المسمى الوظيفي. عند "
+"التشغيل: القوائم المدرجة هنا؛ وإذا كانت القائمة المخصصة فارغة تظهر كل "
+"القوائم التي تسمح بها صلاحيات المستخدم."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__workspace_menu_ids
+msgid "Workspace menus"
+msgstr "قوائم مساحة العمل"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_access_preset__workspace_menu_ids
+msgid ""
+"Menus this designation sees, with their sub-menus. Hiding a menu never "
+"removes access."
+msgstr ""
+"القوائم التي يراها أصحاب هذا المسمى الوظيفي مع قوائمها الفرعية. إخفاء "
+"القائمة لا يلغي الصلاحية أبدًا."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__workspace_effective_ids
+msgid "Menus shown"
+msgstr "القوائم المعروضة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_access_preset__workspace_effective_ids
+msgid ""
+"Empty: every menu the user's rights allow. Dashboard, approvals, messages, "
+"tasks and self-service are always shown."
+msgstr ""
+"فارغة: كل القوائم التي تسمح بها صلاحيات المستخدم. تظهر دائمًا لوحة "
+"المعلومات والموافقات والرسائل والمهام والخدمة الذاتية."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid "Workspace"
+msgstr "مساحة العمل"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+msgid ""
+"The menus people with this designation see. Hiding a menu never removes "
+"access; their rights still decide what they can open. Administrators always "
+"see every menu."
+msgstr ""
+"القوائم التي يراها أصحاب هذا المسمى الوظيفي. إخفاء القائمة لا يلغي الصلاحية "
+"أبدًا؛ إذ تبقى الصلاحيات هي التي تحدد ما يمكنهم فتحه. يرى مديرو النظام كل "
+"القوائم دائمًا."

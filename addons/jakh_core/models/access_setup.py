@@ -173,6 +173,10 @@ class Users(models.Model):
 
     def _jakh_validate_policy(self):
         auditor = self.env.ref('jakh_core.group_auditor', raise_if_not_found=False)
+        # While modules load, jakh_core's data runs before jakh_operations' models
+        # exist, so ask the module state, not the registry, whether it is enabled.
+        operations = 'jakh.project.contract' in self.env or bool(self.env['ir.module.module'].sudo().search_count(
+            [('name', '=', 'jakh_operations'), ('state', 'in', ('installed', 'to upgrade'))]))
         for user in self.sudo():
             if auditor and auditor in user.all_group_ids and not (user.jakh_access_managed and user.jakh_access_readonly):
                 raise ValidationError(self.env._('Assign the auditor through Users & Access so its read-only policy is enforced.'))
@@ -180,7 +184,7 @@ class Users(models.Model):
             ar = self.env.ref('jakh_core.group_ar_clerk', raise_if_not_found=False)
             has_ap = bool(ap and ap in user.all_group_ids)
             has_ar = bool(ar and ar in user.all_group_ids)
-            if (has_ap or has_ar) and (not user.jakh_access_managed or 'jakh.project.contract' not in self.env):
+            if (has_ap or has_ar) and (not user.jakh_access_managed or not operations):
                 raise ValidationError(self.env._('Assign AP and AR clerks through Users & Access with the construction operations module enabled.'))
             if (has_ap or has_ar) and self.env.ref('account.group_account_user') in user.all_group_ids:
                 raise ValidationError(self.env._('AP or AR clerk access cannot be combined with unrestricted accounting access.'))
