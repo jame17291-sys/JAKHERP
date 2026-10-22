@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+  <record id="portal_entry_projects" model="portal.entry">
+    <field name="name">Construction projects</field>
+    <field name="description">Payment certificates, variations and site photos for your projects</field>
+    <field name="url">/my/jakh/projects</field>
+    <field name="image" type="bytes" file="web/static/img/folder.svg"/>
+    <field name="placeholder_count">jakh_project_count</field>
+    <field name="category">service_category</field>
+    <field name="sequence" eval="85"/>
+  </record>
+  <record id="portal_entry_subcontracts" model="portal.entry">
+    <field name="name">Subcontracts</field>
+    <field name="description">Your subcontracts, certificates and monthly payment applications</field>
+    <field name="url">/my/jakh/subcontracts</field>
+    <field name="image" type="bytes" file="web/static/img/folder.svg"/>
+    <field name="placeholder_count">jakh_subcontract_count</field>
+    <field name="category">service_category</field>
+    <field name="sequence" eval="86"/>
+  </record>
+</odoo>

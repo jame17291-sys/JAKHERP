@@ -1,0 +1,13 @@
+id,name,model_id,group_id/id,operation,domain
+client_response_internal,Client responses read,jakh.client.response,base.group_user,r,"[('company_id', 'in', company_ids)]"
+application_manager,Director applications,jakh.subcontract.application,jakh_core.group_manager,ru,
+application_commercial,QS applications,jakh.subcontract.application,jakh_core.group_commercial,ru,
+application_pm,PM applications,jakh.subcontract.application,jakh_core.group_project_manager,ru,
+application_finance,Finance applications,jakh.subcontract.application,jakh_core.group_finance,r,
+application_company,Application company scope,jakh.subcontract.application,,crud,"[('company_id', 'in', company_ids)]"
+auditor_read_jakh_subcontract_application,auditor read jakh subcontract application,jakh.subcontract.application,jakh_core.group_auditor,r,
+application_line_internal,Application lines read,jakh.subcontract.application.line,jakh_core.group_manager,r,
+application_line_commercial,QS application lines,jakh.subcontract.application.line,jakh_core.group_commercial,r,
+application_line_pm,PM application lines,jakh.subcontract.application.line,jakh_core.group_project_manager,r,
+application_line_finance,Finance application lines,jakh.subcontract.application.line,jakh_core.group_finance,r,
+application_line_scope,Application line scope,jakh.subcontract.application.line,,crud,"[('application_id', 'access', 'read')]"

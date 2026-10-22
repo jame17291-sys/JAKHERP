@@ -1,0 +1,796 @@
+# Arabic translation of JAKH ERP customer-facing modules.
+# Common framework terminology follows the bundled upstream Arabic catalogs.
+# Original component license and copyright notices remain in the source distribution.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "%(application)s — %(item)s"
+msgstr "%(application)s — %(item)s"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid ". Tax is shown on the invoice issued for this certificate."
+msgstr ". تظهر الضريبة في الفاتورة الصادرة لهذه الشهادة."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "<strong>Certificate: </strong>"
+msgstr "<strong>الشهادة: </strong>"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "<strong>Project: </strong>"
+msgstr "<strong>المشروع: </strong>"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid ""
+"A QS, commercial manager or project manager reviews payment applications."
+msgstr "يراجع مهندس الكميات أو المدير التجاري أو مدير المشروع طلبات الدفع."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.application_form
+msgid "Accept and create service entries"
+msgstr "قبول وإنشاء إدخالات الخدمة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_subcontract_application__state__accepted
+msgid "Accepted"
+msgstr "مقبول"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Accepted so far"
+msgstr "المقبول حتى الآن"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Acknowledge"
+msgstr "إقرار"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__acknowledged
+msgid "Acknowledged"
+msgstr "تم الإقرار"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Advance recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__agreement_id
+msgid "Agreement"
+msgstr "الاتفاقية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__application_id
+msgid "Application"
+msgstr "الطلب"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "Approve"
+msgstr "موافقة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_site_diary__share_with_client
+msgid "Approved diaries marked here show their photos in the client portal."
+msgstr "تظهر صور اليوميات المعتمدة المحددة هنا في بوابة العميل."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Awaiting"
+msgstr "بانتظار الرد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__certificate_id
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Certificates and payments"
+msgstr "الشهادات والدفعات"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Certified to date"
+msgstr "المعتمد حتى تاريخه"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid ""
+"Check the period and claim at least one quantity, no more than the ordered "
+"quantity."
+msgstr "تحقق من الفترة واطلب كمية واحدة على الأقل لا تتجاوز الكمية المطلوبة."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__claimed_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Claimed this period"
+msgstr "المطالب به في هذه الفترة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__partner_id
+msgid "Client"
+msgstr "العميل"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Client %(partner)s: %(decision)s. %(comment)s"
+msgstr "العميل %(partner)s: %(decision)s. %(comment)s"
+
+#. module: jakh_portal
+#: model:ir.actions.report,name:jakh_portal.report_client_certificate
+msgid "Client payment certificate"
+msgstr "شهادة الدفع للعميل"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_client_response
+msgid "Client portal response"
+msgstr "رد بوابة العميل"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.certificate_client_responses
+#: model_terms:ir.ui.view,arch_db:jakh_portal.variation_client_responses
+msgid "Client portal responses"
+msgstr "ردود بوابة العميل"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_payment_certificate__client_response_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_variation__client_response_ids
+msgid "Client responses"
+msgstr "ردود العميل"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Client responses are recorded from the client portal only."
+msgstr "تُسجل ردود العميل من بوابة العميل فقط."
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Client responses cannot be changed."
+msgstr "لا يمكن تغيير ردود العميل."
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Client responses cannot be deleted."
+msgstr "لا يمكن حذف ردود العميل."
+
+#. module: jakh_portal
+#: model:ir.module.module,summary:base.module_jakh_portal
+msgid ""
+"Clients review certificates, variations and site photos; subcontractors "
+"apply for payment online"
+msgstr ""
+"يراجع العملاء الشهادات والتغييرات وصور الموقع؛ ويقدّم مقاولو الباطن طلبات "
+"الدفع عبر الإنترنت"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__comment
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__comment
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Comment"
+msgstr "تعليق"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Comment (required to dispute)"
+msgstr "تعليق (إلزامي للاعتراض)"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "Comment (required to reject)"
+msgstr "تعليق (إلزامي للرفض)"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_portal
+#: model:portal.entry,name:jakh_portal.portal_entry_projects
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_projects
+msgid "Construction projects"
+msgstr "مشاريع الإنشاء"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_project_variation
+msgid "Controlled construction variation"
+msgstr "أمر تغيير إنشائي خاضع للرقابة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_payment_certificate
+msgid "Cumulative customer measurement certificate"
+msgstr "مستخلص قياس تراكمي للعميل"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_site_diary
+msgid "Daily site diary"
+msgstr "يومية الموقع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.certificate_client_responses
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+#: model_terms:ir.ui.view,arch_db:jakh_portal.variation_client_responses
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__decision
+msgid "Decision"
+msgstr "القرار"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_payment_certificate__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_variation__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_site_diary__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Dispute"
+msgstr "اعتراض"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__disputed
+msgid "Disputed"
+msgstr "معترض عليه"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Download PDF"
+msgstr "تنزيل PDF"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_projects
+msgid "End"
+msgstr "النهاية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "From the subcontractor payment application for %(start)s to %(end)s."
+msgstr "من طلب دفع مقاول الباطن للفترة من %(start)s إلى %(end)s."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Gross"
+msgstr "الإجمالي"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_payment_certificate__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_variation__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_site_diary__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_has_error
+#: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "Interim payment certificate"
+msgstr "شهادة الدفع المرحلية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Item"
+msgstr "البند"
+
+#. module: jakh_portal
+#: model:ir.module.module,shortdesc:base.module_jakh_portal
+msgid "JAKH Client and Subcontractor Portals"
+msgstr "بوابات JAKH للعملاء ومقاولي الباطن"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__line_ids
+msgid "Line"
+msgstr "السطر"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Net before tax"
+msgstr "الصافي قبل الضريبة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "New monthly payment application"
+msgstr "طلب دفع شهري جديد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "No certificates have been issued yet."
+msgstr "لم تصدر أي شهادات بعد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "No certificates yet."
+msgstr "لا توجد شهادات بعد."
+
+#. module: jakh_portal
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_applications
+msgid "No payment applications yet"
+msgstr "لا توجد طلبات دفع بعد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "No photos have been shared yet."
+msgstr "لم تُشارك أي صور بعد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_projects
+msgid "No projects are shared with your company yet."
+msgstr "لا توجد مشاريع مشاركة مع شركتك بعد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
+msgid "No subcontracts are shared with your company yet."
+msgstr "لا توجد عقود باطن مشاركة مع شركتك بعد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "No variations to review."
+msgstr "لا توجد تغييرات للمراجعة."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Only a submitted application can be accepted."
+msgstr "لا يمكن قبول إلا طلب مُرسل."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
+msgid "Order"
+msgstr "أمر الشراء"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__purchase_line_id
+msgid "Order line"
+msgstr "سطر الأمر"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Ordered"
+msgstr "المطلوب"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_portal.application_form
+msgid "Payment application"
+msgstr "طلب الدفع"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Payment application %s"
+msgstr "طلب الدفع %s"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Payment applications"
+msgstr "طلبات الدفع"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Payment applications are submitted from the subcontractor portal."
+msgstr "تُقدّم طلبات الدفع من بوابة مقاولي الباطن."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Payment certificates"
+msgstr "شهادات الدفع"
+
+#. module: jakh_portal
+#: model:portal.entry,description:jakh_portal.portal_entry_projects
+msgid "Payment certificates, variations and site photos for your projects"
+msgstr "شهادات الدفع والتغييرات وصور الموقع لمشاريعك"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__period_end
+msgid "Period End"
+msgstr "نهاية الفترة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__period_start
+msgid "Period Start"
+msgstr "بداية الفترة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Period from"
+msgstr "الفترة من"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Period to"
+msgstr "الفترة إلى"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+msgid "Previously certified"
+msgstr "المعتمد سابقًا"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_projects
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
+msgid "Project"
+msgstr "المشروع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.application_form
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "Reject"
+msgstr "رفض"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__rejected
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_subcontract_application__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_ir_actions_report
+msgid "Report Action"
+msgstr "إجراء التقرير"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__user_id
+msgid "Responded by"
+msgstr "رد بواسطة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_responses
+msgid "Responses"
+msgstr "الردود"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Retention"
+msgstr "المحتجزات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__review_note
+msgid "Review note"
+msgstr "ملاحظة المراجعة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.application_form
+msgid "Sent back to the subcontractor when rejecting"
+msgstr "تُرسل إلى مقاول الباطن عند الرفض"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__service_entry_ids
+msgid "Service entries"
+msgstr "إدخالات الخدمة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_site_diary__share_with_client
+msgid "Share photos with the client"
+msgstr "مشاركة الصور مع العميل"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Site progress photos"
+msgstr "صور تقدم الموقع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_projects
+msgid "Start"
+msgstr "البداية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "Status:"
+msgstr "الحالة:"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
+msgid "Subcontract"
+msgstr "عقد الباطن"
+
+#. module: jakh_portal
+#: model:ir.ui.menu,name:jakh_portal.menu_applications
+msgid "Subcontractor applications"
+msgstr "طلبات مقاولي الباطن"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_subcontract_application
+msgid "Subcontractor payment application"
+msgstr "طلب دفع مقاول الباطن"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_subcontract_application_line
+msgid "Subcontractor payment application line"
+msgstr "سطر طلب دفع مقاول الباطن"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_applications
+msgid "Subcontractor payment applications"
+msgstr "طلبات دفع مقاولي الباطن"
+
+#. module: jakh_portal
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_applications
+msgid ""
+"Subcontractors submit their monthly claims from the portal; accept one to "
+"create its draft service entries."
+msgstr ""
+"يقدّم مقاولو الباطن مطالباتهم الشهرية من البوابة؛ اقبل الطلب لإنشاء إدخالات "
+"الخدمة المسودة الخاصة به."
+
+#. module: jakh_portal
+#: model:portal.entry,name:jakh_portal.portal_entry_subcontracts
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Submit application"
+msgstr "تقديم الطلب"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_subcontract_application__state__submitted
+msgid "Submitted"
+msgstr "مُرسل"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__submitted_by
+msgid "Submitted By"
+msgstr "أرسله"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__attachment_ids
+msgid "Supporting documents"
+msgstr "المستندات الداعمة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Supporting documents (up to 5 files)"
+msgstr "المستندات الداعمة (حتى 5 ملفات)"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "The period must end after it starts."
+msgstr "يجب أن تنتهي الفترة بعد بدايتها."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "This certificate"
+msgstr "هذه الشهادة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
+msgid "To review"
+msgstr "للمراجعة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "Value"
+msgstr "القيمة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__variation_id
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Variation"
+msgstr "التغيير"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Variations"
+msgstr "التغييرات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__partner_id
+msgid "Vendor"
+msgstr "المورد"
+
+#. module: jakh_portal
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Write a review note for the subcontractor before rejecting."
+msgstr "اكتب ملاحظة مراجعة لمقاول الباطن قبل الرفض."
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__partner_id
+msgid "You can find a vendor by its Name, TIN, Email or Internal Reference."
+msgstr ""
+"يمكنك العثور على المورد باسمه أو رقمه الضريبي أو بريده أو مرجعه الداخلي."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
+msgid "Your response"
+msgstr "ردك"
+
+#. module: jakh_portal
+#: model:portal.entry,description:jakh_portal.portal_entry_subcontracts
+msgid "Your subcontracts, certificates and monthly payment applications"
+msgstr "عقود الباطن والشهادات وطلبات الدفع الشهرية الخاصة بك"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "· <strong>Client: </strong>"
+msgstr "· <strong>العميل: </strong>"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "· <strong>Currency: </strong>"
+msgstr "· <strong>العملة: </strong>"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+msgid "· <strong>Date: </strong>"
+msgstr "· <strong>التاريخ: </strong>"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "· <strong>Order: </strong>"
+msgstr "· <strong>الأمر: </strong>"

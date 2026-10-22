@@ -261,15 +261,20 @@ def _backend_available():
 class IrActionsReport(models.Model):
     _inherit = 'ir.actions.report'
 
+    @api.model
+    def _jakh_governed_reports(self):
+        """Reports printed through the sandboxed renderer; other JAKH addons may add theirs."""
+        return JAKH_REPORTS
+
     def _get_pdf_engine(self, report=None, default_engine='wkhtmltopdf'):
         engine = super()._get_pdf_engine(report, default_engine)
-        if report and report.report_name in JAKH_REPORTS and engine == 'wkhtmltopdf' and super().get_pdf_engine_state(engine) == 'install' and _backend_available():
+        if report and report.report_name in self._jakh_governed_reports() and engine == 'wkhtmltopdf' and super().get_pdf_engine_state(engine) == 'install' and _backend_available():
             return ENGINE
         return engine
 
     def report_action(self, docids, data=None, config=True):
         self.ensure_one()
-        if self.report_name in JAKH_REPORTS and not data and docids and self._get_pdf_engine(self) == ENGINE:
+        if self.report_name in self._jakh_governed_reports() and not data and docids and self._get_pdf_engine(self) == ENGINE:
             # Native frontend caches a single PDF-engine status globally. Keep
             # invoice/default-engine behaviour unchanged and download this
             # governed PDF through its existing permission-checked native route.
@@ -296,7 +301,7 @@ class IrActionsReport(models.Model):
         if engine_name != ENGINE:
             return super()._run_pdf_engine(engine_name, html, report_ref, landscape=landscape, **kwargs)
         report = self._get_report(report_ref) if report_ref else None
-        if not report or report.report_name not in JAKH_REPORTS:
+        if not report or report.report_name not in self._jakh_governed_reports():
             raise AccessError(_('The offline PDF fallback is restricted to governed JAKH reports.'))
         # Odoo 20 stores only explicit assignments in group_ids; a manager's
         # financial permission is inherited. Use the native effective group
@@ -321,7 +326,7 @@ class IrActionsReport(models.Model):
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):
         content, output_format = super()._render_qweb_pdf(report_ref, res_ids, data)
         report = self._get_report(report_ref)
-        if output_format == 'pdf' and report.report_name in JAKH_REPORTS:
+        if output_format == 'pdf' and report.report_name in self._jakh_governed_reports():
             # Native PDF merge writers inject their vendor name in metadata.
             # Rebrand these three JAKH exports only, never native invoice semantics.
             content = _jakh_pdf_bytes([content])

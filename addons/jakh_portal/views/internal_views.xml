@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- What clients answered in the portal, beside the certificate or variation (read-only). -->
+  <record id="certificate_client_responses" model="ir.ui.view">
+    <field name="name">jakh.payment.certificate.client.responses</field><field name="model">jakh.payment.certificate</field>
+    <field name="inherit_id" ref="jakh_operations.certificate_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Client portal responses" invisible="not client_response_ids">
+          <field name="client_response_ids" nolabel="1" colspan="2" readonly="1">
+            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="user_id"/><field name="decision" widget="badge"/><field name="comment"/></list>
+          </field>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="variation_client_responses" model="ir.ui.view">
+    <field name="name">jakh.project.variation.client.responses</field><field name="model">jakh.project.variation</field>
+    <field name="inherit_id" ref="jakh_operations.variation_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Client portal responses" invisible="not client_response_ids">
+          <field name="client_response_ids" nolabel="1" colspan="2" readonly="1">
+            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="user_id"/><field name="decision" widget="badge"/><field name="comment"/></list>
+          </field>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="site_diary_share_with_client" model="ir.ui.view">
+    <field name="name">jakh.site.diary.share.with.client</field><field name="model">jakh.site.diary</field>
+    <field name="inherit_id" ref="jakh_operations.site_diary_form"/>
+    <field name="arch" type="xml">
+      <field name="photo_ids" position="before">
+        <field name="share_with_client" readonly="state != 'draft'"/>
+      </field>
+    </field>
+  </record>
+
+  <!-- Subcontractor payment applications: the QS reviews and turns them into service entries. -->
+  <record id="application_list" model="ir.ui.view">
+    <field name="name">jakh.subcontract.application.list</field><field name="model">jakh.subcontract.application</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="partner_id"/><field name="project_id"/><field name="period_start"/><field name="period_end"/><field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'accepted'"/></list></field>
+  </record>
+  <record id="application_form" model="ir.ui.view">
+    <field name="name">jakh.subcontract.application.form</field><field name="model">jakh.subcontract.application</field>
+    <field name="arch" type="xml">
+      <form string="Payment application" create="0">
+        <header>
+          <button name="action_accept" type="object" string="Accept and create service entries" class="btn-primary" invisible="state != 'submitted'"/>
+          <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name"/></h1></div>
+          <group>
+            <group><field name="agreement_id"/><field name="partner_id"/><field name="project_id"/></group>
+            <group><field name="period_start"/><field name="period_end"/><field name="submitted_by"/></group>
+          </group>
+          <field name="line_ids"><list><field name="purchase_line_id"/><field name="claimed_quantity"/></list></field>
+          <group><field name="comment"/><field name="attachment_ids" widget="many2many_binary"/>
+            <field name="review_note" readonly="state != 'submitted'" placeholder="Sent back to the subcontractor when rejecting"/>
+            <field name="service_entry_ids" widget="many2many_tags" invisible="not service_entry_ids"/></group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_applications" model="ir.actions.act_window">
+    <field name="name">Subcontractor payment applications</field><field name="res_model">jakh.subcontract.application</field><field name="view_mode">list,form</field>
+    <field name="context">{'search_default_submitted': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No payment applications yet</p>
+      <p>Subcontractors submit their monthly claims from the portal; accept one to create its draft service entries.</p></field>
+  </record>
+  <record id="application_search" model="ir.ui.view">
+    <field name="name">jakh.subcontract.application.search</field><field name="model">jakh.subcontract.application</field>
+    <field name="arch" type="xml"><search><field name="partner_id"/><field name="project_id"/><filter name="submitted" string="To review" domain="[('state', '=', 'submitted')]"/></search></field>
+  </record>
+  <menuitem id="menu_applications" name="Subcontractor applications" parent="jakh_core.menu_construction" action="action_applications" sequence="57"
+            groups="jakh_core.group_manager,jakh_core.group_commercial,jakh_core.group_project_manager,jakh_core.group_finance"/>
+</odoo>

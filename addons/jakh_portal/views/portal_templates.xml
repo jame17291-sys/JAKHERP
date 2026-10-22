@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Client portal: projects, certificates, variations, site photos -->
+  <template id="portal_projects" name="JAKH construction projects">
+    <t t-call="portal.portal_layout">
+      <h3 class="mt-3">Construction projects</h3>
+      <p t-if="not projects" class="text-muted">No projects are shared with your company yet.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Project</th><th>Start</th><th>End</th></tr></thead>
+        <tbody><tr t-foreach="projects" t-as="project">
+          <td><a t-att-href="'/my/jakh/projects/%s' % project.id" t-out="project.name"/></td>
+          <td t-out="project.date_start or ''"/><td t-out="project.date or ''"/>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_project" name="JAKH construction project">
+    <t t-call="portal.portal_layout">
+      <h3 class="mt-3" t-out="project.name"/>
+      <h5 class="mt-4">Payment certificates</h5>
+      <p t-if="not certificates" class="text-muted">No certificates have been issued yet.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Certificate</th><th>Date</th><th class="text-end">This certificate</th><th class="text-end">Certified to date</th><th>Status</th><th>Your response</th></tr></thead>
+        <tbody><tr t-foreach="certificates" t-as="certificate">
+          <td><a t-att-href="'/my/jakh/certificates/%s' % certificate.id" t-out="certificate.name"/></td>
+          <td t-out="certificate.date"/>
+          <td class="text-end"><span t-field="certificate.period_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
+          <td class="text-end"><span t-field="certificate.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
+          <td><span t-field="certificate.state"/></td>
+          <td><t t-if="certificate.client_response_ids"><span t-field="certificate.client_response_ids[0].decision"/></t><span t-else="" class="text-muted">Awaiting</span></td>
+        </tr></tbody>
+      </table></div>
+      <h5 class="mt-4">Variations</h5>
+      <p t-if="not variations" class="text-muted">No variations to review.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Variation</th><th>Date</th><th class="text-end">Value</th><th>Status</th><th>Your response</th></tr></thead>
+        <tbody><tr t-foreach="variations" t-as="variation">
+          <td><a t-att-href="'/my/jakh/variations/%s' % variation.id" t-out="variation.name"/></td>
+          <td t-out="variation.date"/>
+          <td class="text-end"><span t-field="variation.amount" t-options="{'widget': 'monetary', 'display_currency': variation.currency_id}"/></td>
+          <td><span t-field="variation.state"/></td>
+          <td><t t-if="variation.client_response_ids"><span t-field="variation.client_response_ids[0].decision"/></t><span t-else="" class="text-muted">—</span></td>
+        </tr></tbody>
+      </table></div>
+      <h5 class="mt-4">Site progress photos</h5>
+      <p t-if="not photos" class="text-muted">No photos have been shared yet.</p>
+      <div t-else="" class="row g-2">
+        <div t-foreach="photos" t-as="item" class="col-6 col-md-3">
+          <a t-att-href="'/my/jakh/photo/%s' % item[1].id" target="_blank">
+            <img t-att-src="'/my/jakh/photo/%s' % item[1].id" class="img-fluid rounded border" loading="lazy" t-att-alt="item[1].name"/>
+          </a>
+          <div class="small text-muted" t-out="item[0]"/>
+        </div>
+      </div>
+    </t>
+  </template>
+
+  <template id="portal_certificate" name="JAKH payment certificate">
+    <t t-call="portal.portal_layout">
+      <h3 class="mt-3"><t t-out="certificate.name"/> · <span t-field="certificate.state"/></h3>
+      <p><strong>Project: </strong><span t-out="certificate.contract_id.project_id.name"/> · <strong>Date: </strong><span t-out="certificate.date"/></p>
+      <table class="table table-sm w-auto">
+        <tr><th>Certified to date</th><td class="text-end"><span t-field="certificate.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
+        <tr><th>Previously certified</th><td class="text-end"><span t-field="certificate.previous_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
+        <tr><th>This certificate</th><td class="text-end"><span t-field="certificate.period_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
+        <tr><th>Retention</th><td class="text-end"><span t-field="certificate.retention_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
+        <tr><th>Advance recovery</th><td class="text-end"><span t-field="certificate.recovery_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
+        <tr><th>Net before tax</th><td class="text-end"><strong><span t-field="certificate.net_before_tax" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></strong></td></tr>
+      </table>
+      <a class="btn btn-secondary" t-att-href="'/my/jakh/certificates/%s/pdf' % certificate.id" target="_blank">Download PDF</a>
+      <t t-call="jakh_portal.portal_responses"/>
+      <form t-if="can_respond" method="post" t-att-action="'/my/jakh/certificates/%s/respond' % certificate.id" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <label class="form-label" for="comment">Comment (required to dispute)</label>
+        <textarea id="comment" name="comment" class="form-control mb-2" rows="3" maxlength="2000"/>
+        <button type="submit" name="decision" value="acknowledged" class="btn btn-primary">Acknowledge</button>
+        <button type="submit" name="decision" value="disputed" class="btn btn-outline-danger ms-2">Dispute</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="portal_variation" name="JAKH variation">
+    <t t-call="portal.portal_layout">
+      <h3 class="mt-3"><t t-out="variation.name"/> · <span t-field="variation.state"/></h3>
+      <p><strong>Project: </strong><span t-out="variation.project_id.name"/> · <strong>Date: </strong><span t-out="variation.date"/></p>
+      <p t-out="variation.description"/>
+      <table class="table table-sm w-auto">
+        <tr><th>Quantity</th><td class="text-end"><span t-out="variation.quantity"/> <span t-out="variation.uom_id.name"/></td></tr>
+        <tr><th>Value</th><td class="text-end"><strong><span t-field="variation.amount" t-options="{'widget': 'monetary', 'display_currency': variation.currency_id}"/></strong></td></tr>
+      </table>
+      <t t-call="jakh_portal.portal_responses"/>
+      <form t-if="can_respond" method="post" t-att-action="'/my/jakh/variations/%s/respond' % variation.id" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <label class="form-label" for="comment">Comment (required to reject)</label>
+        <textarea id="comment" name="comment" class="form-control mb-2" rows="3" maxlength="2000"/>
+        <button type="submit" name="decision" value="approved" class="btn btn-primary">Approve</button>
+        <button type="submit" name="decision" value="rejected" class="btn btn-outline-danger ms-2">Reject</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="portal_responses" name="JAKH client responses">
+    <div t-if="responses" class="mt-4">
+      <h5>Responses</h5>
+      <ul class="list-unstyled">
+        <li t-foreach="responses" t-as="response"><span t-field="response.decision"/> · <span t-out="response.user_id.name"/> · <span t-field="response.create_date"/><div t-if="response.comment" class="text-muted" t-out="response.comment"/></li>
+      </ul>
+    </div>
+  </template>
+
+  <!-- Subcontractor portal: subcontracts, certificates and monthly payment applications -->
+  <template id="portal_subcontracts" name="JAKH subcontracts">
+    <t t-call="portal.portal_layout">
+      <h3 class="mt-3">Subcontracts</h3>
+      <p t-if="not agreements" class="text-muted">No subcontracts are shared with your company yet.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Subcontract</th><th>Project</th><th>Order</th></tr></thead>
+        <tbody><tr t-foreach="agreements" t-as="agreement">
+          <td><a t-att-href="'/my/jakh/subcontracts/%s' % agreement.id" t-out="agreement.name"/></td>
+          <td t-out="agreement.project_id.name"/><td t-out="agreement.purchase_order_id.name"/>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_subcontract" name="JAKH subcontract">
+    <t t-call="portal.portal_layout">
+      <h3 class="mt-3" t-out="agreement.name"/>
+      <p><strong>Project: </strong><span t-out="agreement.project_id.name"/> · <strong>Order: </strong><span t-out="agreement.purchase_order_id.name"/></p>
+      <h5 class="mt-4">Certificates and payments</h5>
+      <p t-if="not certificates" class="text-muted">No certificates yet.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Certificate</th><th>Date</th><th class="text-end">Gross</th><th class="text-end">Retention</th><th>Status</th></tr></thead>
+        <tbody><tr t-foreach="certificates" t-as="certificate">
+          <td t-out="certificate.name"/><td t-out="certificate.date"/>
+          <td class="text-end"><span t-field="certificate.gross_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
+          <td class="text-end"><span t-field="certificate.retention_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
+          <td><span t-field="certificate.state"/></td>
+        </tr></tbody>
+      </table></div>
+      <h5 class="mt-4">Payment applications</h5>
+      <ul class="list-unstyled"><li t-foreach="applications" t-as="application"><span t-out="application.name"/> · <span t-out="application.period_start"/> – <span t-out="application.period_end"/> · <span t-field="application.state"/><div t-if="application.review_note and application.state == 'rejected'" class="text-muted" t-out="application.review_note"/></li></ul>
+      <h5 class="mt-4">New monthly payment application</h5>
+      <div t-if="error" class="alert alert-warning" role="alert">Check the period and claim at least one quantity, no more than the ordered quantity.</div>
+      <form method="post" t-att-action="'/my/jakh/subcontracts/%s/apply' % agreement.id" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="row g-2 mb-2">
+          <div class="col-6 col-md-3"><label class="form-label" for="period_start">Period from</label><input id="period_start" type="date" name="period_start" class="form-control" required="1"/></div>
+          <div class="col-6 col-md-3"><label class="form-label" for="period_end">Period to</label><input id="period_end" type="date" name="period_end" class="form-control" required="1" t-att-value="today"/></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm align-middle">
+          <thead><tr><th>Item</th><th class="text-end">Ordered</th><th class="text-end">Accepted so far</th><th style="width:10rem">Claimed this period</th></tr></thead>
+          <tbody><tr t-foreach="lines" t-as="line">
+            <td t-out="line.name"/><td class="text-end" t-out="line.product_qty"/><td class="text-end" t-out="accepted.get(line.id, 0)"/>
+            <td><input type="number" step="any" min="0" t-att-max="line.product_qty" t-att-name="'qty_%s' % line.id" class="form-control form-control-sm"/></td>
+          </tr></tbody>
+        </table></div>
+        <label class="form-label" for="comment">Comment</label>
+        <textarea id="comment" name="comment" class="form-control mb-2" rows="2" maxlength="4000"/>
+        <label class="form-label" for="documents">Supporting documents (up to 5 files)</label>
+        <input id="documents" type="file" name="documents" multiple="1" class="form-control mb-3" accept="image/*,.pdf,.xlsx"/>
+        <button type="submit" class="btn btn-primary">Submit application</button>
+      </form>
+    </t>
+  </template>
+</odoo>
