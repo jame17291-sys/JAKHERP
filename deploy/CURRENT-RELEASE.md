@@ -4,6 +4,20 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Prepared website release: R7 (`jakh-website-20261023-r7`, not yet live)
+
+Trust strip, the EN/AR "For every role" page and the founder-led About page
+(58 pages, 118 redirects). Website-only: the ERP, database and the gateway's
+`nginx.conf` are untouched. Controller: `deploy/release/website_release.py`
+(reviewed build list `deploy/release/website-r7.json`). The new image is built
+FROM the observed live website image, so every currently served file stays; the
+gateway route map may only add routes (8 lines: the two pages with aliases and
+the new main JS/CSS). Steps: `ship` in Cloud Shell from a clean clone, then on
+the VM `facts` → `build` (no-network rehearsal of every page) → `cutover`;
+`rollback` restores the old website from its own Compose folder and the saved
+route map. After cut-over, add the new main JS/CSS to the retained assets before
+the next website release.
+
 ## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r4`)
 
 Dashboard figures that fit their cards, activity counts by business date,
