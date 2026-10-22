@@ -226,7 +226,8 @@ class ReleaseController(unittest.TestCase):
                        inspect=inspect, gateway_port=lambda: 8810, db_env=lambda: 'odoo', pdf_network=steps.pdf_network,
                        stop_app=steps.stop_app, backup_into=steps.backup_into, upgrade=steps.upgrade, start_pdf=steps.start_pdf,
                        run_app=steps.run_app, wait_http=steps.wait_http, checks=steps.checks, pdf_check=steps.pdf_check,
-                       evented_port_status=steps.evented_port_status, websocket_status=steps.websocket_status, run=steps.run)
+                       evented_port_status=steps.evented_port_status, websocket_status=steps.websocket_status, run=steps.run,
+                       restart_check=lambda name: (True, ''))
         return steps, patches
 
     def test_build_checks_the_same_start_script_the_launcher_requires(self):
@@ -396,7 +397,7 @@ class ReleaseController(unittest.TestCase):
                            write_private_facts=steps.write_private_facts, pdf_network=steps.pdf_network,
                            start_pdf=lambda *args: True, run_app=steps.run_app, wait_http=lambda port: True,
                            checks=steps.checks, pdf_refuses_without_token=lambda name: True, pdf_check=lambda name: True,
-                           evented_port_status=steps.evented_port_status)
+                           evented_port_status=steps.evented_port_status, restart_check=lambda name, network=None: (True, ''))
             with self.subTest(passed=passed), mock.patch.multiple(release, **patches), redirect_stdout(io.StringIO()):
                 if passed:
                     release.stage_rehearse(None)
@@ -407,6 +408,46 @@ class ReleaseController(unittest.TestCase):
                 steps.free_rehearsal_subnets.assert_called_once()
                 self.assertEqual(steps.run_app.call_args.kwargs['workers'], release.WORKERS)
                 self.assertTrue(release.read_receipt('rehearse')['results']['websocket_evented_port'])
+                self.assertTrue(release.read_receipt('rehearse')['results']['restarts_cleanly'])
+
+    def live_container(self):
+        return {'Image': release.PARENT_IMAGE,
+                'Config': {'Entrypoint': ['/usr/local/bin/python'],
+                           'Cmd': ['-B', '/run/control/promoted_launcher.py', 'serve', '--facts', '/run/control/facts.json',
+                                   '--facts-sha256', 'a' * 64, '--config', '/run/control/clone.conf', '--cron-threads', '1']},
+                'HostConfig': {'ExtraHosts': ['db:10.64.0.66']},
+                'Mounts': [{'Type': 'bind', 'Source': '/srv/release/serving.conf', 'Destination': '/run/control/clone.conf'},
+                           {'Type': 'volume', 'Name': release.DATA_VOLUME, 'Destination': '/var/lib/jakh-odoo'}]}
+
+    def test_restart_check_runs_the_containers_own_guard_read_only_without_serving(self):
+        calls = []
+
+        def fake_run(*args, **kwargs):
+            calls.append([str(arg) for arg in args])
+            return SimpleNamespace(returncode=2, stdout=b'', stderr=b'PROMOTION_START_REFUSED Existing ordinary owner/company membership differs\n')
+        with mock.patch.multiple(release, inspect=lambda name: self.live_container(), run=fake_run):
+            self.assertEqual(release.restart_check(release.LIVE_APP), (False, 'Existing ordinary owner/company membership differs'))
+        command = calls[0]
+        self.assertEqual(command[:4], ['docker', 'run', '--rm', '--network'])
+        self.assertIn('check', command)
+        self.assertNotIn('serve', command)
+        self.assertIn('--read-only', command)
+        self.assertIn('/srv/release/serving.conf:/run/control/clone.conf:ro', command)
+        self.assertIn('%s:/var/lib/jakh-odoo:ro' % release.DATA_VOLUME, command)
+        self.assertIn('db:10.64.0.66', command)
+        self.assertNotIn('-p', command)
+        with mock.patch.multiple(release, inspect=lambda name: self.live_container(),
+                                 run=lambda *a, **k: SimpleNamespace(returncode=0, stdout=b'JAKH_PROMOTION_START_GUARD {}\n', stderr=b'')):
+            self.assertEqual(release.restart_check(release.LIVE_APP), (True, ''))
+
+    def test_backup_refuses_to_stop_an_erp_that_would_not_start_again(self):
+        release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
+        steps = mock.Mock()
+        with self.live(), mock.patch.multiple(release, gateway_port=lambda: 8810, stop_app=steps.stop_app,
+                                              restart_check=lambda name: (False, 'Existing ordinary owner/company membership differs')), \
+                self.assertRaisesRegex(release.Stop, 'NOT stopped'):
+            release.stage_backup(None)
+        steps.stop_app.assert_not_called()
 
     def test_mail_stage_needs_the_cutover_and_a_plausible_key_before_changing_anything(self):
         with self.live(), self.assertRaises(release.Stop):
@@ -582,9 +623,10 @@ class ReleaseController(unittest.TestCase):
         steps.out.side_effect = ['', 'abc123']
         steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'counts': {'account_move': 30}}
         steps.seed_demo.return_value = {'scenario': 'jakh-sales-demo-v3', 'company': 'JAKH Demo Contracting LLC'}
+        steps.restart_check.return_value = (True, '')
         patches = dict(SOURCE=source, running=mock.Mock(return_value=True), gateway_port=mock.Mock(return_value=8080),
                        out=steps.out, stop_app=steps.stop_app, backup_into=steps.backup_into,
-                       start_and_check=steps.start_and_check, seed_demo=steps.seed_demo)
+                       start_and_check=steps.start_and_check, seed_demo=steps.seed_demo, restart_check=steps.restart_check)
         with mock.patch.multiple(release, **patches), self.assertRaises(release.Stop) as stopped:
             release.stage_demo(None)
         self.assertIn('DEMO_SEED', str(stopped.exception))
@@ -593,8 +635,10 @@ class ReleaseController(unittest.TestCase):
         with mock.patch.multiple(release, DEMO_SEED='fake_seed', **patches), redirect_stdout(stream):
             release.stage_demo(None)
         self.assertEqual(json.loads(stream.getvalue()), steps.seed_demo.return_value)
+        self.assertIs(json.loads(stream.getvalue())['restarts_cleanly'], True)
+        # Checked before the stop and again after the seed (the seed changed the owner's companies once).
         self.assertEqual([call[0] for call in steps.mock_calls if call[0] != 'out'],
-                         ['stop_app', 'backup_into', 'start_and_check', 'seed_demo'])
+                         ['restart_check', 'stop_app', 'backup_into', 'start_and_check', 'seed_demo', 'restart_check'])
         self.assertIs(steps.seed_demo.call_args.kwargs['commit'], True)
         done = release.read_receipt('demo')
         self.assertEqual((done['source_head'], set(done['scripts_sha256'])), ('abc123', {'fake_seed.py'}))
@@ -622,7 +666,7 @@ class ReleaseController(unittest.TestCase):
         steps = mock.Mock()
         steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'data_sha256': 'f' * 64, 'counts': {'account_move': 99}}
         steps.table_counts.return_value = {'account_move': 30, 'ir_ui_view': 950}
-        patches = dict(RESTORE_PARENT_DEMO_BACKUP=True, gateway_port=mock.Mock(return_value=8080), db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
+        patches = dict(RESTORE_PARENT_DEMO_BACKUP=True, restart_check=lambda name: (True, ''), gateway_port=mock.Mock(return_value=8080), db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
                        backup_into=steps.backup_into, run=steps.run, restore_into=steps.restore_into,
                        table_counts=steps.table_counts, start_and_check=steps.start_and_check)
         with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(tamper=True), **patches), \
@@ -646,7 +690,8 @@ class ReleaseController(unittest.TestCase):
         steps = mock.Mock()
         steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'data_sha256': 'f' * 64, 'counts': {}}
         steps.table_counts.return_value = {'account_move': 31}
-        with self.live(), mock.patch.multiple(release, RESTORE_PARENT_DEMO_BACKUP=True, RELEASES=self.parent_demo(),
+        with self.live(), mock.patch.multiple(release, RESTORE_PARENT_DEMO_BACKUP=True, restart_check=lambda name: (True, ''),
+                                              RELEASES=self.parent_demo(),
                                               gateway_port=mock.Mock(return_value=8080),
                                               db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
                                               backup_into=steps.backup_into, run=steps.run, restore_into=steps.restore_into,

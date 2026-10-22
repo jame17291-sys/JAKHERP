@@ -74,6 +74,20 @@ class ReleaseLauncher(unittest.TestCase):
         self.assertEqual(launcher.PARENTS[-1][:2], ('jakh-maintenance-20261022-r5', '/opt/jakh-maintenance-r5-release'))
         self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532')
 
+    def test_owner_may_also_belong_to_other_companies_but_keeps_the_retained_one(self):
+        facts = {'owner_uid': 2, 'company_id': 1}
+        ok = launcher.owner_membership_ok
+        self.assertTrue(ok((True, 'admin', 1, False, [1], 2), facts))
+        self.assertTrue(ok((True, 'admin', 12, False, [1, 12], 2), facts), 'after the demo load: retained + demo company')
+        for row in ((True, 'admin', 12, False, [12], 2),          # retained legal entity removed
+                    (True, 'admin', 7, False, [1, 12], 2),        # works in a company it does not belong to
+                    (False, 'admin', 1, False, [1], 2),           # inactive
+                    (True, 'owner', 1, False, [1], 2),            # another login
+                    (True, 'admin', 1, True, [1], 2),             # portal/share user
+                    (True, 'admin', 1, False, [1], 9), None):     # not the native admin record
+            with self.subTest(row=row):
+                self.assertFalse(ok(row, facts))
+
     def test_entry_text_is_what_the_framework_fork_writes_into_the_runtime(self):
         spec = importlib.util.spec_from_file_location('jakh_fork_entry', ROOT / 'scripts/build_framework_fork.py')
         fork = importlib.util.module_from_spec(spec)

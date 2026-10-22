@@ -139,6 +139,17 @@ def parse_config(data,facts):
     return options
 
 
+def owner_membership_ok(row,facts):
+    """The retained owner: active internal 'admin', member of the retained legal entity and of
+    the company it works in. Other companies of this customer's database (e.g. the sales
+    demonstration company, r3 onwards) may be added; requiring exactly one made every restart
+    after a demo load refuse to start (23 October 2026)."""
+    if not row or len(row)!=6:return False
+    active,login,company,share,companies,admin_uid=row
+    return (active is True and login=='admin' and share is False and admin_uid==facts['owner_uid']
+      and isinstance(companies,list) and facts['company_id'] in companies and company in companies)
+
+
 def identity_query(cr,facts):
     cr.execute('SELECT host(inet_server_addr()),inet_server_port(),current_database(),current_user,'
       'r.rolsuper,r.rolcreatedb,r.rolcreaterole,r.rolinherit,pg_get_userbyid(d.datdba) '
@@ -150,7 +161,7 @@ def identity_query(cr,facts):
         raise Hold('Retained legal entity or currency differs')
     cr.execute('SELECT u.active,u.login,u.company_id,u.share,ARRAY(SELECT cid FROM res_company_users_rel WHERE user_id=u.id ORDER BY cid),'
       "(SELECT res_id FROM ir_model_data WHERE module='base' AND name='user_admin' AND model='res.users') FROM res_users u WHERE u.id=%s",(facts['owner_uid'],))
-    if cr.fetchone()!=(True,'admin',facts['company_id'],False,[facts['company_id']],facts['owner_uid']):
+    if not owner_membership_ok(cr.fetchone(),facts):
         raise Hold('Existing ordinary owner/company membership differs')
     cr.execute("WITH RECURSIVE g(id) AS (SELECT gid FROM res_groups_users_rel WHERE uid=%s UNION SELECT r.hid FROM res_groups_implied_rel r JOIN g ON g.id=r.gid) "
       "SELECT module||'.'||name FROM ir_model_data WHERE model='res.groups' AND res_id IN(SELECT id FROM g) AND "

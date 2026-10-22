@@ -34,6 +34,20 @@ version changes, no new modules); the live data stays as it is (no demo reload).
 Stage order: `fetch` (Cloud Shell) → `facts` → `build` → `backup` →
 `gateway` → `rehearse` → `cutover`. Not deployed; needs the owner.
 
+**Incident, 22 October 2026 22:49–23:11 UTC (about 22 minutes, ERP only).** r6's
+`backup` stopped r5 and r5 then refused to start: its guard requires the owner
+(`admin`, uid 2) to belong to exactly the retained company, but r5's `demo` stage
+had added the owner to "JAKH Demo Contracting LLC" (company 2). From 21:54 UTC any
+restart (VM reboot, crash) would have done the same. Restored with the owner's
+approval by removing that one membership row (`res_company_users_rel` 2↔2); the
+owner's working company stayed 1 and no business data changed. Fixes in r6: the
+launcher accepts an owner who keeps the retained company and also belongs to other
+companies of the same database; every stage that stops a live ERP first runs its
+own launcher in `check` mode in a throwaway copy and refuses to stop it if that
+fails; the demo stage re-checks after seeding; the rehearsal and cut-over record
+`restarts_cleanly`. **After r6 is live, add the owner back to company 2** and
+confirm a restart.
+
 ## Prepared website release: R7 (`jakh-website-20261023-r7`, not yet live)
 
 Trust strip, the EN/AR "For every role" page and the founder-led About page

@@ -626,6 +626,37 @@ def backup_into(directory):
             'counts': table_counts(LIVE_DB, DATABASE), 'modules': module_versions(LIVE_DB, DATABASE)}
 
 
+def restart_check(name, network=DB_NET):
+    """Would this ERP container start again? Its own launcher runs in 'check' mode (guard
+    only: read-only database identity and owner checks, no serving) in a throwaway copy of
+    the container: same image, binds, data volume (read-only), hosts pin and hardening."""
+    container = inspect(name)
+    config, host = container.get('Config') or {}, container.get('HostConfig') or {}
+    args = list(config.get('Cmd') or [])
+    if 'serve' not in args or not config.get('Entrypoint'):
+        return False, 'not a launcher-started ERP container'
+    args[args.index('serve')] = 'check'
+    mounts = []
+    for mount in container.get('Mounts') or []:
+        source = mount.get('Source') if mount.get('Type') == 'bind' else mount.get('Name')
+        mounts += ['-v', '%s:%s:ro' % (source, mount['Destination'])]
+    hosts = [part for entry in host.get('ExtraHosts') or [] for part in ('--add-host', entry)]
+    result = run('docker', 'run', '--rm', '--network', network, *APP_HARDENING, *hosts, *mounts,
+                 '--entrypoint', config['Entrypoint'][0], container['Image'], *args, check=False, timeout=300)
+    text = ((result.stdout or b'') + (result.stderr or b'')).decode(errors='replace')
+    if result.returncode == 0 and 'JAKH_PROMOTION_START_GUARD' in text:
+        return True, ''
+    refused = re.search(r'PROMOTION_START_REFUSED (.+)', text)
+    return False, refused.group(1).strip() if refused else 'launcher check failed (exit %s)' % result.returncode
+
+
+def require_restartable(name):
+    """Never stop a live ERP that would refuse to start again (23 October 2026: the owner's
+    demo-company membership made r5's guard refuse, after the backup stage had stopped it)."""
+    ok, reason = restart_check(name)
+    require(ok, '%s would refuse to start again (%s); it was NOT stopped' % (name, reason))
+
+
 def stop_app(name):
     run('docker', 'stop', '--time', '45', name)
     require(not running(name), name + ' did not stop')
@@ -645,6 +676,7 @@ def stage_backup(_args):
     target = RELEASE_ROOT / 'backup'
     require(not target.exists(), 'A backup already exists; inspect it before taking another')
     port = gateway_port()
+    require_restartable(LIVE_APP)
     stop_app(LIVE_APP)
     stopped = time.time()
     try:
@@ -923,6 +955,8 @@ def stage_rehearse(_args):
     results, versions = checks(28069, db_name, user, backup['counts'])
     if WORKERS:
         results['websocket_evented_port'] = evented_port_status(app_name) == 101
+    # The backup may hold an owner in several companies (the demo): the new guard must still start.
+    results['restarts_cleanly'] = restart_check(app_name, network=network)[0]
     results['pdf_service_healthy'] = pdf_healthy
     results['pdf_service_requires_token'] = pdf_refuses_without_token(app_name)
     results['pdf_through_service'] = pdf_check(app_name)
@@ -996,6 +1030,7 @@ def stage_cutover(_args):
     require(json.loads((RELEASE_ROOT / 'launcher-facts.private.json').read_text())['db_ip'] ==
             inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'], 'Live DB address differs from facts')
     pdf_network(PDF_NET, PDF_SUBNET)  # before the stop: refuses here if the subnet is taken
+    require_restartable(LIVE_APP)  # rollback restarts it on this same data
     receipt('cutover-intent', {'old_app': LIVE_APP, 'new_app': NEW_APP, 'pdf_app': PDF_APP, 'image': image,
                                'parent_pdf_app': PARENT_PDF_APP})
     stop_app(LIVE_APP)
@@ -1019,6 +1054,7 @@ def stage_cutover(_args):
         results['websocket_evented_port'] = evented_port_status(NEW_APP) == 101
         # Through the gateway: only the evented port accepts it once the ERP runs workers.
         results['websocket_through_gateway'] = websocket_status(port) == 101
+    results['restarts_cleanly'] = restart_check(NEW_APP)[0]
     run('docker', 'update', '--restart', 'no', LIVE_APP)
     report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip,
                                'workers': WORKERS, 'parent_pdf_kept_stopped': bool(PARENT_PDF_APP)}))
@@ -1140,6 +1176,7 @@ def stage_demo(_args):
     head = out('git', '-c', 'safe.directory=' + str(SOURCE), '-C', SOURCE, 'rev-parse', 'HEAD')
     port = gateway_port()
     target = RELEASE_ROOT / ('demo-backup-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    require_restartable(NEW_APP)
     stop_app(NEW_APP)
     stopped = time.time()
     try:
@@ -1148,10 +1185,14 @@ def stage_demo(_args):
         start_and_check(NEW_APP, port)
     receipt('demo-backup', {'directory': str(target), 'erp_paused_seconds': round(time.time() - stopped), **details})
     result = seed_demo(NEW_APP, commit=True, log_path=RELEASE_ROOT / 'demo.log')
+    restartable, reason = restart_check(NEW_APP)
+    result['restarts_cleanly'] = restartable
     require('error' not in result, 'Demo seed did not complete (%s); the pre-seed backup is %s' % (result.get('error'), target))
     receipt('demo', {'backup': str(target), 'source_head': head, 'seed': DEMO_SEED, 'result': result,
                      'scripts_sha256': {name: sha(text.encode()) for name, text in sources.items()}})
     print(json.dumps(result, indent=1, sort_keys=True))
+    require(restartable, 'The demo data is loaded, but %s would refuse its next restart (%s); '
+                         'fix that before anything restarts it' % (NEW_APP, reason))
 
 
 def stage_mail(_args):
@@ -1265,6 +1306,7 @@ def stage_restore_demo_base(_args):
     port = gateway_port()
     safety = RELEASE_ROOT / 'pre-restore-backup'
     require(not safety.exists(), 'A pre-restore backup already exists; inspect it first')
+    require_restartable(LIVE_APP)  # the undo restarts it on this same data
     receipt('restore-demo-base-intent', {'source': str(source), 'safety_backup': str(safety)})
     stop_app(LIVE_APP)
     stopped = time.time()

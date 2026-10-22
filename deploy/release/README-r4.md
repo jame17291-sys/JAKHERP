@@ -190,6 +190,11 @@ gateway. No new modules, no demo stages.
 - Stage order on the VM: `facts`, `build`, `backup`, `gateway`, `rehearse`,
   `cutover`. `gateway` can run any time before the cut-over (r5 keeps working
   through the 8069 backup); the cut-over refuses without it.
+- Restart safety (after the 22 October incident): `restart_check` runs the live
+  container's own launcher in `check` mode (same image, binds, data volume
+  read-only, hosts pin) before `backup`, `cutover`, `restore-demo-base` and `demo`
+  stop an ERP, and after the demo seed; the launcher's `owner_membership_ok`
+  allows extra companies while keeping the retained one.
 - Shipping: in Cloud Shell, from a clean clone of the reviewed commit,
   `python3 JAKHERP/deploy/release/fetch_upstream.py fetch --checkout JAKHERP --work ~/jakh-r6-ship`
   packs the source alone (no upstream apps) and prints the `gcloud compute ssh … <`
