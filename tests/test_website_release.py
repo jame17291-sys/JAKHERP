@@ -69,6 +69,10 @@ class WebsiteRelease(unittest.TestCase):
         old = {'image': 'sha256:old', 'env_file': ['/r/old/web/intake.env'], 'environment': {'A': '1'}}
         new = {'image': 'sha256:new', 'env_file': ['/r/new/web/intake.env'], 'environment': {'A': '1'}}
         self.assertTrue(release.same_except_image(old, new, Path('/r/old/web'), Path('/r/new/web')))
+        # The VM's build context sits beside the folder (../jakh-landing); up never builds.
+        old['build'] = {'context': '/r/old/jakh-landing', 'dockerfile': 'Dockerfile'}
+        new['build'] = {'context': '/r/new/jakh-landing', 'dockerfile': 'Dockerfile'}
+        self.assertTrue(release.same_except_image(old, new, Path('/r/old/web'), Path('/r/new/web')))
         new['environment'] = {'A': '2'}
         self.assertFalse(release.same_except_image(old, new, Path('/r/old/web'), Path('/r/new/web')))
 

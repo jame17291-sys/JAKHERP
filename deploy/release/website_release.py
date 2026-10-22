@@ -311,8 +311,11 @@ def wait_healthy(container, attempts=40):
 
 
 def same_except_image(old_config, new_config, old_dir, new_dir):
-    """The resolved website service is identical apart from its image (paths name the folder)."""
-    strip = lambda config, folder: json.dumps({k: v for k, v in config.items() if k != 'image'}, sort_keys=True).replace(str(folder), '<dir>')
+    """The resolved website service is identical apart from its image (paths name the folder).
+    `build` is ignored: its context is resolved next to the Compose folder (../jakh-landing on
+    the VM), and `up` without --build only runs the pinned image, which already exists locally."""
+    strip = lambda config, folder: json.dumps({k: v for k, v in config.items() if k not in ('image', 'build')},
+                                              sort_keys=True).replace(str(folder), '<dir>')
     return strip(old_config, old_dir) == strip(new_config, new_dir)
 
 
@@ -394,7 +397,8 @@ def stage_cutover(_args):
     manifest, port = load_manifest(), facts['gateway_port']
     # Copied Compose folder: the same settings with only the website image changed.
     old_dir, new_dir = Path(facts['compose_dir']), RELEASE_ROOT / 'web'
-    require(not new_dir.exists(), 'Web release folder already exists')
+    if new_dir.exists():   # left by an attempt that stopped before cut-over began (no intent receipt)
+        shutil.rmtree(new_dir)
     shutil.copytree(old_dir, new_dir, ignore=shutil.ignore_patterns('*.log'))
     os.chmod(new_dir, 0o700)
     lines, seen = [], False
