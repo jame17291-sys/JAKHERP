@@ -72,6 +72,61 @@ jobs:
       - name: Record scope
         run: echo 'Website/gateway source checks only. Tests use injected mail; no enquiry is sent and nothing is deployed.'
 
+  pdf-service:
+    # The production PDF path: the sandboxed service under the exact container restrictions.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Match the Debian production host (unprivileged user namespaces allowed)
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build a test image with Debian Chromium and the service files
+        run: |
+          mkdir -p work/pdf-image
+          cp addons/jakh_operations/pdf_service.py addons/jakh_operations/pdf_browser.py addons/jakh_operations/browser_launch.py work/pdf-image/
+          cat > work/pdf-image/Dockerfile <<'DOCKERFILE'
+          FROM python:3.12.14-slim-bookworm
+          RUN apt-get update && apt-get install -y --no-install-recommends chromium chromium-sandbox fonts-noto-core && rm -rf /var/lib/apt/lists/*
+          RUN pip install --no-cache-dir lxml==5.2.1 websocket-client==1.9.0
+          COPY pdf_service.py pdf_browser.py browser_launch.py /opt/jakh-pdf/
+          DOCKERFILE
+          docker build -t jakh-pdf-ci work/pdf-image
+      - name: Run the service exactly as production does and render a bilingual PDF through it
+        run: |
+          set -eu
+          python3 -c "import secrets; print(secrets.token_urlsafe(32))" > work/pdf-token && chmod 444 work/pdf-token
+          docker network create --internal jakh-pdf-ci-net
+          docker run -d --name jakh-pdf --user 101:101 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
+            --cap-drop ALL --security-opt no-new-privileges --security-opt seccomp=deploy/pdf/chromium-seccomp.json \
+            --memory 1g --pids-limit 256 --shm-size 256m --network jakh-pdf-ci-net --network-alias pdf \
+            -e HOME=/tmp -e XDG_CACHE_HOME=/tmp -e JAKH_PDF_SERVICE_PORT=8070 -e JAKH_PDF_SERVICE_TOKEN_FILE=/run/control/pdf-token \
+            -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" --entrypoint python jakh-pdf-ci -B /opt/jakh-pdf/pdf_service.py
+          cat > work/render.py <<'PY'
+          import base64, json, sys, time, urllib.request
+          token = open('/run/control/pdf-token').read().strip()
+          paper = json.dumps({'width': 297, 'height': 210, 'top': 20, 'right': 8, 'bottom': 12, 'left': 8})
+          html = ("<html dir='rtl' data-jakh-paper='%s'><body><div class='article'><h2>تقرير المشروع</h2>"
+                  "<p>Project cost report 275.00 AED</p></div><div class='footer'>JAKH ERP</div></body></html>" % paper)
+          for attempt in range(30):
+              try:
+                  urllib.request.urlopen('http://pdf:8070/health', timeout=5); break
+              except OSError:
+                  time.sleep(1)
+          request = urllib.request.Request('http://pdf:8070/render', method='POST', headers={'X-JAKH-PDF-Token': token, 'Content-Type': 'application/json'},
+                                           data=json.dumps({'documents': [base64.b64encode(html.encode()).decode()]}).encode())
+          pdf = base64.b64decode(json.loads(urllib.request.urlopen(request, timeout=90).read())['pdfs'][0])
+          assert pdf.startswith(b'%PDF-') and len(pdf) > 1000, 'no valid PDF came back'
+          print('PDF_OK', len(pdf))
+          PY
+          docker run --rm --network jakh-pdf-ci-net -v "$PWD/work/render.py:/render.py:ro" -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" \
+            --entrypoint python jakh-pdf-ci /render.py
+      - name: Service log on failure (status lines only; content is never logged)
+        if: failure()
+        run: docker logs jakh-pdf 2>&1 | tail -40 || true
+
   native-regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 45

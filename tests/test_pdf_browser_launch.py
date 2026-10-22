@@ -41,7 +41,8 @@ class BrowserLaunch(unittest.TestCase):
         self.assertIs(launch.BROWSER_PREEXEC, expected)
 
     def test_renderer_uses_the_shared_arguments_and_cap_lifting(self):
-        source = (ROOT / 'addons/jakh_operations/models/pdf_renderer.py').read_text()
+        # The ERP (local mode) and the PDF service both launch through pdf_browser only.
+        source = (ROOT / 'addons/jakh_operations/pdf_browser.py').read_text()
         tree = ast.parse(source)
         popen = [node for node in ast.walk(tree) if isinstance(node, ast.Call)
                  and getattr(node.func, 'attr', None) == 'Popen']
@@ -49,7 +50,16 @@ class BrowserLaunch(unittest.TestCase):
         keywords = {keyword.arg: ast.unparse(keyword.value) for keyword in popen[0].keywords}
         self.assertEqual(keywords.get('preexec_fn'), 'BROWSER_PREEXEC')
         self.assertIn("args = browser_arguments(binary, directory / 'profile')", source)
-        self.assertNotIn("'--headless=new'", source)
+        for path in ('addons/jakh_operations/pdf_browser.py', 'addons/jakh_operations/models/pdf_renderer.py',
+                     'addons/jakh_operations/pdf_service.py'):
+            text = (ROOT / path).read_text()
+            # A flag would be a string literal of its own; comments may name it.
+            flags = {node.value.strip() for node in ast.walk(ast.parse(text))
+                     if isinstance(node, ast.Constant) and isinstance(node.value, str)}
+            self.assertNotIn("'--headless=new'", text, path)
+            self.assertNotIn('--no-sandbox', flags, path)
+            if path != 'addons/jakh_operations/pdf_browser.py':
+                self.assertNotIn('Popen', text, path)
 
     def test_checker_reports_a_browser_that_does_not_start(self):
         started, _tail = check_pdf_browser.start_browser(shutil.which('true') or '/usr/bin/true', preexec=None, timeout=5)

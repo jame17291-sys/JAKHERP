@@ -7,8 +7,8 @@ from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools.pdf import PdfReader
 
-from ..models.pdf_renderer import (ENGINE, _chromium_binary, _offline_documents,
-                                   _paper_spec, _render_chromium_documents)
+from ..models.pdf_renderer import (ENGINE, _chromium_binary, _offline_documents, _paper_spec, _pdf_service,
+                                   _render_chromium_documents, _render_service_documents)
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -63,6 +63,43 @@ class TestJakhOfflinePdf(TransactionCase):
         self.assertIn('JAKH ERP', reader.pages[0].extract_text())
         self.assertIn('Synthetic company footer', reader.pages[0].extract_text())
         self.assertEqual(reader.metadata.get('/Creator'), 'JAKH ERP')
+
+    def test_service_mode_renders_through_the_separate_pdf_service(self):
+        """Production path: the ERP posts sanitised documents to pdf_service.py and validates the PDFs."""
+        binary = _chromium_binary()
+        if not binary:
+            self.skipTest('Approved Chromium binary is not installed on this test host.')
+        import importlib.util, os, sys, tempfile, threading
+        from http.server import ThreadingHTTPServer
+        folder = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        sys.path.insert(0, folder)
+        spec = importlib.util.spec_from_file_location('jakh_pdf_service_native', os.path.join(folder, 'pdf_service.py'))
+        service = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(service)
+        token = 's' * 48
+        server = ThreadingHTTPServer(('127.0.0.1', 0), service.make_handler(token, binary, threading.BoundedSemaphore(2)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        with tempfile.NamedTemporaryFile('w', suffix='.token') as token_file:
+            token_file.write(token); token_file.flush()
+            environment = {'JAKH_PDF_SERVICE_URL': 'http://127.0.0.1:%s/render' % server.server_address[1],
+                           'JAKH_PDF_SERVICE_TOKEN_FILE': token_file.name}
+            with patch.dict(os.environ, environment):
+                configured = _pdf_service()
+                self.assertEqual(configured, (environment['JAKH_PDF_SERVICE_URL'], token))
+                source = '''<html><body><div class="article"><div class="page" dir="rtl"><h2>تقرير الخدمة</h2>
+                    <p>Service mode 4321</p></div></div><div class="footer">Synthetic service footer</div></body></html>'''
+                documents, _ids = _offline_documents(source, self._paper())
+                data = _render_service_documents(documents, configured)
+                reader = PdfReader(io.BytesIO(data), strict=False)
+                self.assertIn('4321', reader.pages[0].extract_text())
+                self.assertEqual(reader.metadata.get('/Creator'), 'JAKH ERP')
+                with self.assertRaises(Exception):
+                    _render_service_documents(documents, (configured[0], 'x' * 40))  # wrong token: 403
+            with patch.dict(os.environ, {'JAKH_PDF_SERVICE_URL': 'https://outside.invalid/render',
+                                         'JAKH_PDF_SERVICE_TOKEN_FILE': token_file.name}), self.assertRaises(ValueError):
+                _pdf_service()  # only plain HTTP on the private network, to /render
 
     def test_native_qweb_report_keeps_source_access_and_prints_actual_pdf(self):
         if not _chromium_binary():

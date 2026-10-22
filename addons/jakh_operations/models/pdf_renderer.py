@@ -2,9 +2,15 @@
 
 Odoo 20 resolves an engine before calling _run_wkhtmltopdf(self, args).
 Use the current engine interface; do not replace native invoice rendering.
+
+Production renders through the separate sandboxed PDF service
+(JAKH_PDF_SERVICE_URL + JAKH_PDF_SERVICE_TOKEN_FILE, see deploy/pdf/README.md),
+because the hardened ERP container cannot start the browser sandbox. Without
+those settings the ERP starts the browser itself (development and CI).
 """
 import copy
 import base64
+import http.client
 import io
 import json
 import os
@@ -12,10 +18,8 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
-import tempfile
-import time
-import socket
 from urllib.parse import urlencode
+import urllib.request
 
 from lxml import etree, html as lxml_html
 
@@ -23,7 +27,7 @@ from odoo import api, models, _
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.pdf import PdfReader, PdfWriter, PdfReadError
 
-from ..browser_launch import BROWSER_PREEXEC, browser_arguments
+from ..pdf_browser import CLASS, MAX_HTML, MAX_PDF, TIMEOUT_SECONDS, render_parts
 
 
 JAKH_REPORTS = frozenset({
@@ -32,10 +36,6 @@ JAKH_REPORTS = frozenset({
     'jakh_operations.financial_control_document',
 })
 ENGINE = 'jakh_chromium'
-MAX_HTML = 16 * 1024 * 1024
-MAX_PDF = 50 * 1024 * 1024
-TIMEOUT_SECONDS = 45
-CLASS = "contains(concat(' ', normalize-space(@class), ' '), ' %s ')"
 CSP = ("default-src 'none'; script-src 'none'; connect-src 'none'; object-src 'none'; "
        "frame-src 'none'; base-uri 'none'; form-action 'none'; "
        "img-src data:; font-src data:; style-src 'unsafe-inline' data:")
@@ -215,104 +215,47 @@ def _jakh_pdf_bytes(parts):
 
 
 def _render_chromium_documents(documents, binary):
-    if not binary:
-        raise ValueError('missing-chromium')
-    import websocket
-    parts = []
-    deadline = time.monotonic() + TIMEOUT_SECONDS
-    with tempfile.TemporaryDirectory(prefix='jakh-report-pdf-') as temporary:
-        directory = Path(temporary)
-        args = browser_arguments(binary, directory / 'profile')
-        # No --no-sandbox, credentials, browser session or user profile is reused.
-        # BROWSER_PREEXEC lifts Odoo's inherited address-space cap for the browser only.
-        process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                   start_new_session=True, preexec_fn=BROWSER_PREEXEC)
-        connection = None
-        try:
-            port_file = directory / 'profile' / 'DevToolsActivePort'
-            while not port_file.is_file():
-                if process.poll() is not None or time.monotonic() >= deadline:
-                    raise ValueError('chromium-start-failed')
-                time.sleep(0.05)
-            port_lines = port_file.read_text().splitlines()
-            if len(port_lines) != 2 or not port_lines[0].isdigit() or not port_lines[1].startswith('/devtools/browser/'):
-                raise ValueError('invalid-local-browser-endpoint')
-            # A custom loopback socket prevents proxy/environment routing.
-            browser_socket = socket.create_connection(('127.0.0.1', int(port_lines[0])), timeout=5)
-            connection = websocket.create_connection('ws://127.0.0.1:%s%s' % tuple(port_lines),
-                socket=browser_socket, suppress_origin=True, timeout=5, enable_multithread=False)
-            sequence = 0
-            def call(method, parameters=None, session=None):
-                nonlocal sequence
-                sequence += 1
-                payload = {'id': sequence, 'method': method, 'params': parameters or {}}
-                if session:
-                    payload['sessionId'] = session
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    raise ValueError('chromium-timeout')
-                connection.settimeout(remaining)
-                connection.send(json.dumps(payload))
-                while True:
-                    response = connection.recv()
-                    if not response or len(response) > MAX_PDF * 2:
-                        raise ValueError('invalid-browser-response')
-                    message = json.loads(response)
-                    if message.get('id') != sequence:
-                        continue
-                    if 'error' in message:
-                        raise ValueError('browser-command-failed')
-                    return message.get('result', {})
-            for source in documents:
-                root = lxml_html.document_fromstring(source, parser=lxml_html.HTMLParser(encoding='utf-8', no_network=True))
-                paper = json.loads(root.get('data-jakh-paper'))
-                direction = root.get('dir', 'ltr')
-                def template(kind):
-                    nodes = root.xpath('//*[%s]' % (CLASS % kind))
-                    inner = ''
-                    for node in nodes:
-                        node.getparent().remove(node)
-                        # Native page-count slots use the browser's trusted counters.
-                        for counter in node.xpath('.//span'):
-                            classes = counter.get('class', '').split()
-                            if 'page' in classes:
-                                counter.set('class', 'pageNumber')
-                            elif 'topage' in classes:
-                                counter.set('class', 'totalPages')
-                        inner += etree.tostring(node, encoding='unicode', method='html')
-                    counter = '<div dir="ltr" style="text-align:right;font-size:8px;"><span class="pageNumber"></span> / <span class="totalPages"></span></div>' if kind == 'footer' and 'pageNumber' not in inner else ''
-                    css = '<style>*{box-sizing:border-box}table{width:100%;border-collapse:collapse}td{vertical-align:top}img{max-height:17mm;max-width:40mm;object-fit:contain}.header,.footer{position:static!important;transform:none!important;margin:0!important}p,ul{margin:0;padding:0}.list-unstyled{list-style:none}.text-center{text-align:center}.w-100{width:100%}.row,.d-flex{display:flex;gap:8px}.col-6{width:50%}.footer img{max-height:6mm}.footer{font-size:8px}</style>'
-                    padding = '4mm 8mm 0' if kind == 'header' else '0 8mm 3mm'
-                    return css + '<div dir="%s" style="width:100%%;padding:%s;font:9px Arial,sans-serif;text-align:start;">%s%s</div>' % (direction, padding, inner, counter)
-                header, footer = template('header'), template('footer')
-                target = call('Target.createTarget', {'url': 'about:blank'})['targetId']
-                session = call('Target.attachToTarget', {'targetId': target, 'flatten': True})['sessionId']
-                call('Page.enable', session=session)
-                call('Network.enable', session=session)
-                call('Network.setBlockedURLs', {'urls': ['http://*', 'https://*', 'file://*', 'ftp://*', 'ws://*', 'wss://*']}, session)
-                frame = call('Page.getFrameTree', session=session)['frameTree']['frame']['id']
-                call('Page.setDocumentContent', {'frameId': frame, 'html': etree.tostring(root, encoding='unicode', method='html')}, session)
-                call('Runtime.evaluate', {'expression': 'Promise.all([document.fonts.ready,...Array.from(document.images).map(image=>image.complete?Promise.resolve():new Promise(resolve=>{image.onload=resolve;image.onerror=resolve}))])', 'awaitPromise': True, 'returnByValue': True}, session)
-                result = call('Page.printToPDF', {'printBackground': True, 'preferCSSPageSize': True,
-                    'paperWidth': paper['width'] / 25.4, 'paperHeight': paper['height'] / 25.4,
-                    'marginTop': paper['top'] / 25.4, 'marginBottom': paper['bottom'] / 25.4,
-                    'marginLeft': paper['left'] / 25.4, 'marginRight': paper['right'] / 25.4,
-                    'displayHeaderFooter': True, 'headerTemplate': header, 'footerTemplate': footer}, session)
-                pdf = base64.b64decode(result['data'], validate=True)
-                _validate_pdf(pdf); parts.append(pdf)
-                call('Target.closeTarget', {'targetId': target})
-        except websocket.WebSocketException as exc:
-            raise ValueError('local-browser-connection-failed') from exc
-        finally:
-            if connection:
-                connection.close()
-            if process.poll() is None:
-                process.terminate()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill(); process.wait(timeout=5)
+    """Local mode (development, CI): this process starts the sandboxed browser."""
+    return _jakh_pdf_bytes(render_parts(documents, binary))
+
+
+def _pdf_service():
+    """(url, token) of the separate sandboxed PDF service, or None for local mode."""
+    url = os.environ.get('JAKH_PDF_SERVICE_URL', '').strip()
+    token_file = os.environ.get('JAKH_PDF_SERVICE_TOKEN_FILE', '').strip()
+    if not url:
+        return None
+    if not re.fullmatch(r'http://[a-z0-9][a-z0-9.-]*(:\d{1,5})?/render', url) or not token_file:
+        raise ValueError('invalid-pdf-service-configuration')
+    token = Path(token_file).read_text().strip()
+    if len(token) < 32:
+        raise ValueError('invalid-pdf-service-token')
+    return url, token
+
+
+def _render_service_documents(documents, service):
+    """Service mode (production): POST the sanitised documents to the isolated renderer."""
+    url, token = service
+    body = json.dumps({'documents': [base64.b64encode(document).decode() for document in documents]}).encode()
+    request = urllib.request.Request(url, data=body, method='POST', headers={
+        'Content-Type': 'application/json', 'X-JAKH-PDF-Token': token})
+    # Never through a proxy: the service is on a private, internal network.
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    with opener.open(request, timeout=TIMEOUT_SECONDS + 10) as response:
+        if response.status != 200:
+            raise ValueError('pdf-service-refused')
+        payload = json.loads(response.read(MAX_PDF * 2 + 1))
+    parts = [base64.b64decode(part, validate=True) for part in payload.get('pdfs', [])]
+    if len(parts) != len(documents):
+        raise ValueError('pdf-service-incomplete')
     return _jakh_pdf_bytes(parts)
+
+
+def _backend_available():
+    try:
+        return bool(_pdf_service() or _chromium_binary())
+    except (ValueError, OSError):
+        return False
 
 
 class IrActionsReport(models.Model):
@@ -320,7 +263,7 @@ class IrActionsReport(models.Model):
 
     def _get_pdf_engine(self, report=None, default_engine='wkhtmltopdf'):
         engine = super()._get_pdf_engine(report, default_engine)
-        if report and report.report_name in JAKH_REPORTS and engine == 'wkhtmltopdf' and super().get_pdf_engine_state(engine) == 'install' and _chromium_binary():
+        if report and report.report_name in JAKH_REPORTS and engine == 'wkhtmltopdf' and super().get_pdf_engine_state(engine) == 'install' and _backend_available():
             return ENGINE
         return engine
 
@@ -345,7 +288,7 @@ class IrActionsReport(models.Model):
     @api.model
     def get_pdf_engine_state(self, engine_name):
         if engine_name == ENGINE:
-            return 'ok' if _chromium_binary() else 'install'
+            return 'ok' if _backend_available() else 'install'
         return super().get_pdf_engine_state(engine_name)
 
     @api.model
@@ -368,8 +311,11 @@ class IrActionsReport(models.Model):
             source_ids = [identity for identity in ids if identity]
             if source_ids:
                 self.env[report.model].browse(source_ids).check_access('read')
+            service = _pdf_service()
+            if service:
+                return _render_service_documents(documents, service), ids
             return _render_chromium_documents(documents, _chromium_binary()), ids
-        except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
+        except (ValueError, OSError, subprocess.TimeoutExpired, http.client.HTTPException) as exc:
             raise UserError(_('The offline JAKH PDF could not be rendered safely. Check the configured browser, paper margins and report size.')) from exc
 
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):
