@@ -10,7 +10,7 @@ launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
 FACTS = {
-    'schema': 2, 'release': 'jakh-maintenance-20261022-r4', 'candidate_image_id': 'sha256:' + 'b' * 64,
+    'schema': 2, 'release': 'jakh-maintenance-20261022-r5', 'candidate_image_id': 'sha256:' + 'b' * 64,
     'overlay_sha256': 'c' * 64, 'base_receipt_sha256': 'd' * 64, 'runtime_root': '/opt/jakh-runtime',
     'python_executable': '/usr/local/bin/python', 'import_aliases': [['jakh_erp', 'odoo']],
     'data_destination': '/var/lib/jakh-odoo', 'marker_sha256': 'e' * 64, 'config_sha256': 'f' * 64,
@@ -28,7 +28,7 @@ FACTS = {
 
 class ReleaseLauncher(unittest.TestCase):
     def test_reviewed_facts_validate(self):
-        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261022-r4')
+        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261022-r5')
 
     def test_old_image_wrong_release_or_versions_are_refused(self):
         for change in ({'candidate_image_id': launcher.EXPECTED_PARENT_IMAGE},

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261022-r4 release
-(dashboard figures, business-dated activity counts, employee self-service and the
-demonstration data reloaded on the UAE calendar; parent: the live r3 ERP).
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261022-r5 release
+(sandboxed PDF service, role workspaces, implementation workbook, project set-up,
+phone site entry, drawing register, client and subcontractor portals, and the
+demonstration data reloaded with them; parent: the live r4 ERP).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -21,13 +22,14 @@ first problem without guessing or retrying):
             restarted unchanged
   rehearse  copies only: restore the backup into a disposable stack, install
             NEW_MODULES (-i) and upgrade MODULES (-u) with the new image, start
-            it through the new guard and check login/Arabic/enquiries/PDF/
-            installed modules/record counts (and a rolled-back demo seed)
+            it and its sandboxed PDF service (deploy/pdf/README.md) through the
+            new guard and check login/Arabic/enquiries/PDF/installed modules/
+            record counts (and a rolled-back demo seed)
   cutover   short ERP stop: fresh final backup, install/upgrade on the live
-            database, start the new ERP through the guard; the old container
-            is kept stopped
+            database, start the PDF service and the new ERP through the guard;
+            the old container is kept stopped
   rollback  only if cut-over fails before new live writes: restore the final
-            backup and start the old ERP again
+            backup, remove the new PDF service and start the old ERP again
   demo      optional, after cut-over: fresh backup, then the reviewed demo seed
             inside the new ERP; prints only its JSON result
   mail      after cut-over: asks for the Brevo API key (hidden input), sets the
@@ -55,37 +57,45 @@ import urllib.request
 # ---------------------------------------------------------------- release identity
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
-RELEASE = 'jakh-maintenance-20261022-r4'
-RELEASE_FOLDER = 'maintenance-20261022-r4'        # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r4-release'  # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:9237ea37659c5a751ee1d4ceb770dc3401535ca9c474134848c41e987222d598'
-PARENT_TAG = 'jakh-erp:live-parent-r3'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261022-r3'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r3-live'
-NEW_APP = 'jakh-maintenance-r4-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261022-r4'
-REHEARSAL = 'jakh-maint-r4-rehearsal'
-# r4: dashboard figures that fit their cards, business dates for the activity counts,
-# employee self-service, and the demonstration data reloaded on the UAE calendar.
-MODULES = ('jakh_core', 'jakh_operations', 'jakh_branding', 'jakh_resources')   # upgraded with -u
-NEW_MODULES = ()          # installed with -i in the same run
+RELEASE = 'jakh-maintenance-20261022-r5'
+RELEASE_FOLDER = 'maintenance-20261022-r5'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r5-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:a3210ca06d3931cdcb878ad1195591d271f2bda245fc7beda27692d896d5d15a'
+PARENT_TAG = 'jakh-erp:live-parent-r4'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261022-r4'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r4-live'
+NEW_APP = 'jakh-maintenance-r5-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261022-r5'
+REHEARSAL = 'jakh-maint-r5-rehearsal'
+# r5: sandboxed PDF service, role workspaces, implementation workbook, project set-up, phone
+# site entry, drawing register, client and subcontractor portals, business-dated tender and
+# breakdown counts, and the demonstration data reloaded with all of them.
+MODULES = ('jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance', 'jakh_workflow',
+           'jakh_migration', 'jakh_branding', 'jakh_resources')   # upgraded with -u
+NEW_MODULES = ('jakh_portal',)          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
-                   'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
-                   'jakh_resources': '20.0.1.2.0'}
-# Existing business tables a reviewed install may add rows to. r4 installs nothing; the
-# jakh_resources upgrade adds employee self-service groups to the designations.
-INSTALL_MAY_CHANGE = ('jakh_access_preset_group_rel',)
+MODULE_VERSIONS = {'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
+                   'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
+                   'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0'}
+# Existing business tables a reviewed install may add rows to: jakh_portal adds its two
+# entries (Construction projects, Subcontracts) to the portal home.
+INSTALL_MAY_CHANGE = ('portal_entry',)
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 # Before its backup, this release returns the live database to the backup the parent's demo
-# stage took just before its seed, so the demo stage can load the data again (the owner chose
-# this on 22 October 2026: the demo data moves onto the UAE calendar).
+# stage took just before its seed, so the demo stage loads the data again with the r5 records
+# (site receipts, snags, drawings, set-up checklists, portal contacts).
 RESTORE_PARENT_DEMO_BACKUP = True
 DEMO_SEED = 'seed_sales_demo'   # scripts/<module> whose run(env, commit) the demo stage calls
+# The sandboxed PDF service (deploy/pdf/README.md): same image, its own container and an
+# internal network shared only with the ERP. Fixed subnets: Docker's pools are exhausted here.
+PDF_APP = 'jakh-pdf-r5'
+PDF_NET, PDF_SUBNET = 'jakh-pdf-net', '10.67.0.0/24'
+REHEARSAL_PDF_SUBNET = '10.68.0.0/24'
+PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 # ---------------------------------------------------------------- end of release identity
 
 # Release folders live in the operator's home (the account that runs sudo).
@@ -111,6 +121,12 @@ CONTROL = '/run/control'
 # Same hardening as the live ERP container (observed by the facts stage).
 APP_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=128m',
                  '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--log-driver', 'json-file']
+# The PDF service: exactly the restrictions the CI pdf-service job renders under.
+PDF_PORT = 8070
+PDF_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=256m',
+                 '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--memory', '1g',
+                 '--pids-limit', '256', '--shm-size', '256m', '--log-driver', 'json-file']
+PDF_SERVICE = '/opt/jakh-runtime/addons/jakh_operations/pdf_service.py'
 BUSINESS_PREFIXES = ('ir_', 'orm_', 'mail_', 'bus_', 'base_', 'web_', 'res_users_log', 'auth_', 'iap_', 'digest_',
                      'res_groups', 'res_lang', 'jakh_website_enquiry', 'res_config', 'rule_', 'report_')
 
@@ -329,6 +345,7 @@ def stage_facts(_args):
 
     usage = shutil.disk_usage('/')
     data = {'app': summary(app), 'db': summary(db), 'website': summary(website), 'gateway': summary(gateway),
+            'user_namespaces': user_namespaces(), 'docker_subnets': docker_subnets(),
             'app_cmd_tail': (app.get('Config') or {}).get('Cmd', [])[-6:], 'postgres_user_set': bool(db_env()),
             'serving_conf_keys': sorted(line.split('=')[0].strip() for line in
                                         (OLD_RUNTIME / 'serving.conf').read_text().splitlines() if '=' in line),
@@ -340,6 +357,37 @@ def stage_facts(_args):
     for name in ('app', 'db', 'website', 'gateway'):
         print(name.upper(), json.dumps(data[name], separators=(',', ':')))
     print('OTHER', json.dumps({k: v for k, v in data.items() if k not in ('app', 'db', 'website', 'gateway')}, separators=(',', ':')))
+
+
+def user_namespaces():
+    """Chromium's sandbox in the PDF container needs unprivileged user namespaces on the host."""
+    values = {}
+    for path in ('/proc/sys/kernel/unprivileged_userns_clone', '/proc/sys/user/max_user_namespaces',
+                 '/proc/sys/kernel/apparmor_restrict_unprivileged_userns'):
+        try:
+            values[Path(path).name] = Path(path).read_text().strip()
+        except OSError:
+            values[Path(path).name] = None
+    return values
+
+
+def user_namespaces_allowed(values):
+    return (values.get('unprivileged_userns_clone') in (None, '1') and (values.get('max_user_namespaces') or '0') != '0'
+            and values.get('apparmor_restrict_unprivileged_userns') in (None, '0'))
+
+
+def docker_subnets():
+    """Subnet -> network name for every Docker network on the host."""
+    subnets = {}
+    for name in out('docker', 'network', 'ls', '--format', '{{.Name}}').split():
+        for config in ((inspect_network(name).get('IPAM') or {}).get('Config') or []):
+            if config.get('Subnet'):
+                subnets[config['Subnet']] = name
+    return subnets
+
+
+def inspect_network(name):
+    return json.loads(out('docker', 'network', 'inspect', name))[0]
 
 
 SECRET_WORDS = re.compile(r'(?i)(pass|secret|token|key|smtp_user|recipient|smtp_from)')
@@ -539,9 +587,9 @@ def make_db(name, network, ip, volume, user):
 
 def clean_rehearsal():
     """Remove only this release's disposable rehearsal objects (all named REHEARSAL-*)."""
-    for name in (REHEARSAL + '-app', REHEARSAL + '-db'):
+    for name in (REHEARSAL + '-app', REHEARSAL + '-db', REHEARSAL + '-pdf'):
         run('docker', 'rm', '-f', name, check=False)
-    for name in (REHEARSAL + '-net', REHEARSAL + '-port'):
+    for name in (REHEARSAL + '-net', REHEARSAL + '-port', REHEARSAL + '-pdf-net'):
         run('docker', 'network', 'rm', name, check=False)
     for name in (REHEARSAL + '-pg', REHEARSAL + '-data'):
         run('docker', 'volume', 'rm', name, check=False)
@@ -576,7 +624,7 @@ def upgrade(image, network, data_volume, log_path, db_ip):
     require(result.returncode == 0 and not errors, 'Module upgrade failed; see %s (%d error lines)' % (log_path, len(errors)))
 
 
-def run_app(name, image, network, data_volume, facts_path, launcher, port=None, extra_networks=(), aliases=(), cron=1):
+def run_app(name, image, network, data_volume, facts_path, launcher, port=None, extra_networks=(), aliases=(), cron=1, pdf=False):
     facts_sha = file_sha(facts_path)
     db_ip = json.loads(facts_path.read_text())['db_ip']
     args = ['docker', 'create', '--name', name, *APP_HARDENING, '--add-host', 'db:' + db_ip,
@@ -586,6 +634,10 @@ def run_app(name, image, network, data_volume, facts_path, launcher, port=None, 
             '-v', '%s:/var/lib/jakh-odoo' % data_volume]
     if port:
         args += ['-p', '127.0.0.1:%s:8069' % port]
+    if pdf:
+        # Governed reports print through the sandboxed PDF service on the shared internal network.
+        args += ['-e', 'JAKH_PDF_SERVICE_URL=http://pdf:%d/render' % PDF_PORT, '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % CONTROL,
+                 '-v', '%s:%s/pdf-token:ro' % (pdf_token(), CONTROL)]
     run(*args, '--entrypoint', '/usr/local/bin/python', image, '-B', CONTROL + '/promoted_launcher.py', 'serve', '--facts', CONTROL + '/facts.json',
         '--facts-sha256', facts_sha, '--config', CONTROL + '/clone.conf', '--cron-threads', str(cron))
     for extra, alias in zip(extra_networks, aliases):
@@ -639,6 +691,78 @@ def pdf_check(container):
     return 'PDF_OK' in (result.stdout or b'').decode(errors='replace')
 
 
+def pdf_token():
+    """The shared PDF service token: made once per release, UID101-only, never printed."""
+    import secrets
+    path = RELEASE_ROOT / 'pdf-token'
+    if not path.exists():
+        path.write_text(secrets.token_urlsafe(48))
+    os.chown(path, 101, 101)
+    os.chmod(path, 0o400)
+    return path
+
+
+def pdf_seccomp():
+    path = SOURCE / 'deploy/pdf/chromium-seccomp.json'
+    require(path.is_file() and file_sha(path) == PDF_SECCOMP_SHA256, 'The reviewed Chromium seccomp profile is missing or changed')
+    return path
+
+
+def pdf_network(name, subnet):
+    """The internal network the PDF service shares only with the ERP."""
+    if exists_network(name):
+        network = inspect_network(name)
+        require(network.get('Internal') and [c.get('Subnet') for c in (network.get('IPAM') or {}).get('Config') or []] == [subnet],
+                name + ' exists but is not the reviewed internal network')
+        return
+    taken = docker_subnets()
+    require(subnet not in taken, 'Subnet %s is already used by %s' % (subnet, taken.get(subnet)))
+    run('docker', 'network', 'create', '--internal', '--subnet', subnet, name)
+
+
+def exists_network(name):
+    return run('docker', 'network', 'inspect', name, check=False).returncode == 0
+
+
+def pdf_health(name):
+    """The service's own health answer from inside its container, or None."""
+    result = run('docker', 'exec', name, '/usr/local/bin/python', '-c',
+                 "import sys, urllib.request; sys.stdout.write(urllib.request.urlopen("
+                 "'http://127.0.0.1:%d/health', timeout=5).read().decode())" % PDF_PORT, check=False)
+    try:
+        health = json.loads(result.stdout or b'{}')
+    except ValueError:
+        return None
+    return health if health.get('ok') is True and health.get('browser') is True else None
+
+
+def start_pdf(name, image, network):
+    """The sandboxed PDF service from the release image (deploy/pdf/README.md)."""
+    require(user_namespaces_allowed(user_namespaces()), 'The host does not allow unprivileged user namespaces (see the facts stage)')
+    run('docker', 'run', '-d', '--name', name, *PDF_HARDENING, '--security-opt', 'seccomp=%s' % pdf_seccomp(),
+        '--restart', 'unless-stopped', '--network', network, '--network-alias', 'pdf',
+        '-e', 'HOME=/tmp', '-e', 'XDG_CACHE_HOME=/tmp', '-e', 'JAKH_PDF_SERVICE_PORT=%d' % PDF_PORT,
+        '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % CONTROL, '-v', '%s:%s/pdf-token:ro' % (pdf_token(), CONTROL),
+        '--entrypoint', '/usr/local/bin/python', image, '-B', PDF_SERVICE)
+    for _ in range(30):
+        if pdf_health(name):
+            return True
+        time.sleep(2)
+    raise Stop('The PDF service did not report healthy; see: docker logs ' + name)
+
+
+def pdf_refuses_without_token(container):
+    """From the ERP container: a render request without the token is refused (403)."""
+    script = ("import urllib.error, urllib.request\n"
+              "try:\n"
+              "    urllib.request.urlopen(urllib.request.Request('http://pdf:%d/render', data=b'{}', method='POST'), timeout=10)\n"
+              "    print('OPEN')\n"
+              "except urllib.error.HTTPError as error:\n"
+              "    print('STATUS', error.code)\n" % PDF_PORT)
+    result = run('docker', 'exec', container, '/usr/local/bin/python', '-c', script, check=False)
+    return (result.stdout or b'').decode(errors='replace').strip() == 'STATUS 403'
+
+
 def stage_rehearse(_args):
     build, backup = read_receipt('build'), read_receipt('backup')
     image = build['candidate_image_id']
@@ -664,11 +788,16 @@ def stage_rehearse(_args):
     port_net = REHEARSAL + '-port'
     if not exists(port_net):
         run('docker', 'network', 'create', '--subnet', REHEARSAL_PORT_SUBNET, port_net)
+    pdf_net = REHEARSAL + '-pdf-net'
+    pdf_network(pdf_net, REHEARSAL_PDF_SUBNET)
+    pdf_healthy = start_pdf(REHEARSAL + '-pdf', image, pdf_net)
     run_app(app_name, image, port_net, data_volume, rehearsal_facts, RELEASE_ROOT / 'promoted_launcher.py', port=28069,
-            extra_networks=[network], aliases=[None], cron=0)
+            extra_networks=[network, pdf_net], aliases=[None, None], cron=0, pdf=True)
     require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
     results, versions = checks(28069, db_name, user, backup['counts'])
-    results['pdf_under_odoo_memory_cap'] = pdf_check(app_name)
+    results['pdf_service_healthy'] = pdf_healthy
+    results['pdf_service_requires_token'] = pdf_refuses_without_token(app_name)
+    results['pdf_through_service'] = pdf_check(app_name)
     demo = None
     if DEMO_SEED:
         # After the counts: the seed runs end to end on the copy and is rolled back.
@@ -683,11 +812,9 @@ def stage_rehearse(_args):
     require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
 
 
-KNOWN_LIMITATIONS = {
-    'pdf_under_odoo_memory_cap': 'Pre-existing: the hardened ERP container (no-new-privileges, no '
-                                 'capabilities) cannot start Chrome\'s sandbox, so these PDFs did not work '
-                                 'before this release either. Follow-up: a separate sandboxed PDF service.',
-}
+# Reviewed checks that may fail without blocking. r5 fixed the PDF limitation of r1-r4 (the
+# sandboxed PDF service), so every PDF check blocks.
+KNOWN_LIMITATIONS = {}
 
 
 def review_rehearsal(results):
@@ -726,6 +853,7 @@ def stage_cutover(_args):
     require(rehearsal['passed'], 'Rehearsal did not pass')
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require(not exists(NEW_APP), NEW_APP + ' already exists')
+    require(not exists(PDF_APP), PDF_APP + ' already exists')
     image = build['candidate_image_id']
     user = db_env()
     port = gateway_port()
@@ -733,17 +861,20 @@ def stage_cutover(_args):
     db_ip = old['NetworkSettings']['Networks'][DB_NET]['IPAddress']
     require(json.loads((RELEASE_ROOT / 'launcher-facts.private.json').read_text())['db_ip'] ==
             inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'], 'Live DB address differs from facts')
-    receipt('cutover-intent', {'old_app': LIVE_APP, 'new_app': NEW_APP, 'image': image})
+    pdf_network(PDF_NET, PDF_SUBNET)  # before the stop: refuses here if the subnet is taken
+    receipt('cutover-intent', {'old_app': LIVE_APP, 'new_app': NEW_APP, 'pdf_app': PDF_APP, 'image': image})
     stop_app(LIVE_APP)
     final = RELEASE_ROOT / 'final-backup'
     details = backup_into(final)
     receipt('final-backup', {k: v for k, v in details.items() if k != 'counts'} | {'counts': details['counts']})
     upgrade(image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'cutover-upgrade.log',
             inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'])
+    start_pdf(PDF_APP, image, PDF_NET)
     run_app(NEW_APP, image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'launcher-facts.private.json',
-            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET], aliases=['app'])
+            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET, PDF_NET], aliases=['app', None], pdf=True)
     require(wait_http(port, attempts=120), 'New ERP did not answer through the gateway; run the rollback stage')
     results, versions = checks(port, LIVE_DB, user, details['counts'])
+    results['pdf_through_service'] = pdf_check(NEW_APP)
     run('docker', 'update', '--restart', 'no', LIVE_APP)
     report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip}))
 
@@ -949,6 +1080,8 @@ def stage_rollback(_args):
     if exists(NEW_APP):
         run('docker', 'stop', '--time', '30', NEW_APP, check=False)
         run('docker', 'update', '--restart', 'no', NEW_APP, check=False)
+    # The PDF service holds no data; the old ERP never used it.
+    run('docker', 'rm', '-f', PDF_APP, check=False)
     run('docker', 'exec', LIVE_DB, 'dropdb', '-U', user, DATABASE)
     restore_into(LIVE_DB, DATA_VOLUME, final, user, clear_files=True)
     run('docker', 'update', '--restart', 'unless-stopped', LIVE_APP)

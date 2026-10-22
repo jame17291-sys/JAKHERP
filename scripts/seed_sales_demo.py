@@ -34,6 +34,7 @@ except ImportError:  # Odoo's requirements normally provide it; fall back to Odo
     freeze_time = None
 
 from seed_construction_demo import CONTEXT, Demo, RecoveryRejected
+import seed_sales_demo_field as field_demo
 from uae_calendar import require_covered, working_day
 
 SCENARIO = 'jakh-sales-demo-v3'
@@ -306,7 +307,8 @@ class SalesDemo(Demo):
         director, estimator = self.actor_env('director'), self.actor_env('estimator')
         stages = self.env['crm.stage'].search([], order='sequence')
         for index, (title, client, value, days, outcome) in enumerate(TENDERS):
-            with self.at(self.real_today - timedelta(days=60 + index * 9)):
+            received = self.real_today - timedelta(days=12 + index * 17)  # one tender arrived this month
+            with self.at(received):
                 lead = director['crm.lead'].create({'name': title, 'type': 'opportunity', 'partner_id': self.clients[client].id,
                                                     'company_id': self.company.id, 'expected_revenue': value,
                                                     'user_id': self.people['tendering_manager'].id,
@@ -324,7 +326,7 @@ class SalesDemo(Demo):
                     estimate.action_submit()
             self.save('tender_%d' % index, lead)
             if outcome == 'open':
-                issued = working_day(self.real_today - timedelta(days=40))
+                issued = working_day(min(received + timedelta(days=6), self.real_today))
                 with self.at(issued):
                     self._guarantee('bid', self.clients[client], round(value * 0.02, -3), lead=lead,
                                     issue=issued, expiry=self.real_today + timedelta(days=days + 90))
@@ -360,7 +362,8 @@ class SalesDemo(Demo):
             lead.with_env(director).action_set_won()
         with self.at(start):
             project, contract = estimate.project_id, estimate.commercial_contract_id
-            project.write({'privacy_visibility': 'employees', 'user_id': self.actors['project_manager'].id})
+            project.write({'privacy_visibility': 'employees', 'user_id': self.actors['project_manager'].id,
+                           'date_start': start, 'date': start + relativedelta(months=spec['months'])})
             project.message_subscribe(partner_ids=[user.partner_id.id for user in self.people.values()])
             project.jakh_wbs_ids.action_release()
             estimate.sale_order_id.action_confirm()
@@ -519,8 +522,12 @@ class SalesDemo(Demo):
         order = request.purchase_order_id
         order.write({'picking_type_id': self.receipt_operation.id})
         order.button_confirm()
-        incoming = order.picking_ids
-        incoming.move_ids.write({'quantity': quantity, 'picked': True}); self.validate(incoming)
+        if self.today >= self.real_today - timedelta(days=60) and not job['spec'].get('closed') and field_demo.Image:
+            # Recent deliveries: the site engineer confirms them with a delivery-note photo; stores receive them.
+            field_demo.FieldDemo(self).site_receipt(demand.request_id, quantity)
+        else:
+            incoming = order.picking_ids
+            incoming.move_ids.write({'quantity': quantity, 'picked': True}); self.validate(incoming)
         order.action_create_invoice()
         bill = order.invoice_ids.with_env(self.actor_env('finance'))
         bill.write({'invoice_date': self.today, 'invoice_date_due': self.today + timedelta(days=45)})
@@ -533,6 +540,10 @@ class SalesDemo(Demo):
         share = 0.92 if recent and not job['spec'].get('closed') else 1.0
         issue.move_ids.write({'quantity': max(round(quantity * share), 1), 'picked': True})
         self.validate(issue)
+        # The remainder is planned for the next site call-off, three weeks on.
+        rest = issue.backorder_ids.filtered(lambda picking: picking.state not in ('done', 'cancel'))
+        if rest:
+            rest.write({'scheduled_date': datetime.combine(self.today + timedelta(days=21), time(10, 0))})
 
     def _plant_and_labour(self, job, increment, month):
         director, finance = self.actor_env('director'), self.actor_env('finance')
@@ -574,15 +585,15 @@ class SalesDemo(Demo):
         pm, director = self.actor_env('project_manager'), self.actor_env('director')
         budget = sum(job['wbs_list'].mapped('budget_amount'))
         planned_done = _curve(month, job['spec']['months'])
-        planned_increment = planned_done - _curve(month - 1, job['spec']['months'])
+        # Progress updates are cumulative status observations (as P6 reports them), not monthly increments.
         for wbs in job['wbs_list']:
             share = wbs.budget_amount / budget if budget else 0
             progress = pm['jakh.project.schedule.progress'].create({
                 'name': 'Monthly progress — %s' % self.today.strftime('%b %Y'), 'source_system': 'verified',
                 'external_id': '%s-%s-%s-%d' % (SCENARIO, job['spec']['key'], wbs.id, month),
                 'source_reference': 'Planner review %s' % self.today, 'project_id': job['project'].id, 'wbs_id': wbs.id,
-                'as_of_date': self.today, 'planned_value': round(budget * share * planned_increment, 2),
-                'earned_value': round(budget * share * increment, 2), 'progress_percent': round(done * 100, 2)})
+                'as_of_date': self.today, 'planned_value': round(budget * share * planned_done, 2),
+                'earned_value': round(budget * share * done, 2), 'progress_percent': round(done * 100, 2)})
             progress.action_submit()
             progress.with_env(director).action_accept()
 
@@ -668,24 +679,36 @@ class SalesDemo(Demo):
             self.evidence(case, 'inspection-evidence.txt', b'Inspection record and photographs (demonstration).')
             case.action_close()
 
+    def _drawing_file(self, revision, job):
+        if field_demo.Image:
+            return field_demo.drawing_file(self, revision.document_id, revision, job)
+        return self.evidence(revision, '%s-rev-%s.txt' % (revision.document_id.code, revision.name), b'Drawing register entry (demonstration).')
+
     def documents(self, job):
+        from odoo import Command
         technical, documents = self.actor_env('technical'), self.actor_env('documents')
+        lines = job['contract'].line_ids
+        # Each sheet set is tagged to the BOQ items it covers.
+        covers = [lines, lines.filtered(lambda line: line.wbs_id.cost_code_id in (self.codes['SUB'] | self.codes['SUP'])) or lines[:1],
+                  lines.filtered(lambda line: line.wbs_id.cost_code_id == self.codes['MEP']) or lines[-1:]]
         for index, title in enumerate(['General arrangement drawings', 'Structural drawings', 'MEP coordination drawings']):
+            tags = [Command.set(covers[index].ids)]
             with self.at(job['start'] + timedelta(days=10 + index * 20)):
                 document = technical['jakh.document'].create({'name': title, 'code': '%s-%s-DWG-%03d' % (PREFIX, job['spec']['key'][:3].upper(), index + 1),
-                                                              'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
+                                                              'project_id': job['project'].id, 'wbs_id': job['wbs'].id, 'kind': 'drawing',
                                                               'location_id': job['building'].id, 'discipline_id': self.discipline.id})
                 revision = technical['jakh.document.revision'].create({
                     'document_id': document.id, 'name': 'A', 'summary': 'Issued for construction', 'reviewer_id': self.people['document_controller'].id,
-                    'due_date': self.today + timedelta(days=5)})
-                self.evidence(revision, '%s-rev-A.txt' % document.code, b'Drawing register entry (demonstration).')
+                    'due_date': self.today + timedelta(days=5), 'issued_for_construction': True, 'contract_line_ids': tags})
+                self._drawing_file(revision, job)
                 revision.action_submit(); revision.with_env(documents).action_approve()
             if not index and not job['spec'].get('closed'):
                 with self.at(self.real_today - timedelta(days=20)):
                     recent = technical['jakh.document.revision'].create({
                         'document_id': document.id, 'name': 'B', 'summary': 'Client comments incorporated',
-                        'reviewer_id': self.people['document_controller'].id, 'due_date': self.real_today - timedelta(days=12)})
-                    self.evidence(recent, '%s-rev-B.txt' % document.code, b'Drawing register entry (demonstration).')
+                        'reviewer_id': self.people['document_controller'].id, 'due_date': self.real_today - timedelta(days=12),
+                        'issued_for_construction': True, 'contract_line_ids': tags})
+                    self._drawing_file(recent, job)
                     recent.action_submit()
                 with self.at(self.real_today - timedelta(days=14)):
                     recent.with_env(documents).action_approve()
@@ -693,8 +716,9 @@ class SalesDemo(Demo):
                 with self.at(self.real_today - timedelta(days=index * 4)):
                     pending = technical['jakh.document.revision'].create({
                         'document_id': document.id, 'name': 'B', 'summary': 'Coordination comments incorporated',
-                        'reviewer_id': self.people['document_controller'].id, 'due_date': self.real_today + timedelta(days=6 - index * 4)})
-                    self.evidence(pending, '%s-rev-B.txt' % document.code, b'Drawing register entry (demonstration).')
+                        'reviewer_id': self.people['document_controller'].id, 'due_date': self.real_today + timedelta(days=6 - index * 4),
+                        'issued_for_construction': True, 'contract_line_ids': tags})
+                    self._drawing_file(pending, job)
                     pending.action_submit()
 
     def diaries(self, job):
@@ -716,6 +740,7 @@ class SalesDemo(Demo):
                                                                       ('MEP technicians', 16, SUBCONTRACTORS[0]), ('Foremen', 4, False)]],
                     'equipment_line_ids': [Command.create({'name': name, 'count': count, 'hours': 9})
                                            for name, count in [('Tower crane', 1), ('Concrete pump', 1), ('Telehandler', 2)]]})
+                field_demo.diary_photos(self, diary, job, weeks_ago)
                 if weeks_ago:
                     diary.action_submit()
                 if weeks_ago > 1:
@@ -762,7 +787,8 @@ class SalesDemo(Demo):
         self.save(job['prefix'] + 'final_account', account)
 
     def settle_history(self):
-        """Clients pay about 60 days after invoicing; suppliers after 45, in one payment per partner per month.
+        """Clients pay about 60 days after invoicing; the supplier run on the 15th pays the bills of the month
+        before last, in one payment per partner per month.
         Recent items stay open; the at-risk client is late, so some invoices go overdue."""
         batches = {}
         for job in self.jobs:
@@ -772,8 +798,9 @@ class SalesDemo(Demo):
                     when = (day + timedelta(days=58)).replace(day=28)
                     batches.setdefault((when, invoice.partner_id.id, 'in'), []).append(invoice)
             for day, bill in job['bills']:
-                if day <= self.real_today - timedelta(days=50):
-                    when = (day + timedelta(days=44)).replace(day=20)
+                # The supplier payment run on the 15th pays the bills of the month before last.
+                when = day.replace(day=1) + relativedelta(months=2, day=15)
+                if when <= self.real_today:
                     batches.setdefault((when, bill.partner_id.id, 'out'), []).append(bill)
         env = self.actor_env('finance')
         for (when, _partner, direction), moves in sorted(batches.items(), key=lambda item: item[0][0]):
@@ -820,6 +847,8 @@ class SalesDemo(Demo):
                     self._variation(job, approved=False)
                     pending = self._variation(job, approved=False)
                     pending.with_env(self.actor_env('finance')).action_price()
+        self.log('field entry, drawings, project set-up and portals')
+        field = field_demo.seed_field(self)
         if 'hr.employee' in self.env:
             # People, time, plant and fleet for the HR and plant role centres.
             from seed_sales_demo_resources import seed_resources
@@ -844,7 +873,7 @@ class SalesDemo(Demo):
         manifest = {'scenario': SCENARIO, 'company_id': self.company.id, 'company': COMPANY_NAME, 'currency': 'AED',
                     'people': {code: user.login for code, user in self.people.items()},
                     'jobs': [{'key': job['spec']['key'], 'project_id': job['project'].id, 'contract_id': job['contract'].id} for job in self.jobs],
-                    'records': len(self.records), 'seeded_on': str(self.real_today)}
+                    'records': len(self.records), 'seeded_on': str(self.real_today), 'portal': field.get('portal')}
         self.env['ir.config_parameter'].sudo().set_str(MANIFEST_KEY, json.dumps(manifest, sort_keys=True))
         return manifest
 

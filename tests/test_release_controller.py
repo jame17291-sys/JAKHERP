@@ -55,16 +55,79 @@ class ReleaseController(unittest.TestCase):
         self.assertIn('Rehearsal did not pass', str(stopped.exception))
 
     def test_accepting_a_rehearsal_tolerates_only_known_limitations_and_framework_tables(self):
-        good = {'login': True, 'pdf_under_odoo_memory_cap': False,
+        good = {'login': True, 'pdf_through_service': True, 'reviewed_gap': False,
                 'business_counts_changed': {'orm_signaling_registry': [10, 19]}}
+        known = mock.patch.dict(release.KNOWN_LIMITATIONS, {'reviewed_gap': 'Reviewed and accepted'})
+        known.start()
+        self.addCleanup(known.stop)
         release.receipt('rehearse', {'passed': False, 'results': good})
         with mock.patch.object(release, 'clean_rehearsal'):
             release.stage_accept_rehearsal(None)
         self.assertTrue(release.read_receipt('rehearse')['passed'])
-        for bad in ({**good, 'login': False}, {**good, 'business_counts_changed': {'account_move': [30, 31]}}):
+        for bad in ({**good, 'login': False}, {**good, 'pdf_through_service': False},
+                    {**good, 'business_counts_changed': {'account_move': [30, 31]}}):
             release.receipt('rehearse', {'passed': False, 'results': bad})
             with self.subTest(bad=bad), mock.patch.object(release, 'clean_rehearsal'), self.assertRaises(release.Stop):
                 release.stage_accept_rehearsal(None)
+
+    def test_pdf_checks_block_since_r5(self):
+        self.assertEqual(release.KNOWN_LIMITATIONS, {})
+
+    def test_pdf_service_runs_with_the_reviewed_restrictions_token_and_seccomp(self):
+        calls = []
+
+        def fake_run(*args, check=True, **kwargs):
+            calls.append([str(arg) for arg in args])
+            return SimpleNamespace(returncode=0, stdout=b'{"ok": true, "browser": true}', stderr=b'')
+
+        release.RELEASE_ROOT.mkdir(parents=True)
+        with mock.patch.multiple(release, run=fake_run, user_namespaces=mock.Mock(return_value={'max_user_namespaces': '1000'}),
+                                 pdf_seccomp=mock.Mock(return_value=Path('/reviewed/chromium-seccomp.json'))), \
+                mock.patch.object(release.os, 'chown'):
+            self.assertTrue(release.start_pdf('jakh-pdf-test', 'sha256:' + 'b' * 64, 'jakh-pdf-test-net'))
+        command = calls[0]
+        for flag in ('--read-only', '--cap-drop', 'no-new-privileges', 'seccomp=/reviewed/chromium-seccomp.json',
+                     '--memory', '--pids-limit', 'jakh-pdf-test-net', 'pdf', release.PDF_SERVICE):
+            self.assertIn(flag, command)
+        self.assertNotIn('--no-sandbox', ' '.join(command))
+        self.assertIn('%s:%s/pdf-token:ro' % (release.RELEASE_ROOT / 'pdf-token', release.CONTROL), command)
+        token = release.RELEASE_ROOT / 'pdf-token'
+        self.assertGreaterEqual(len(token.read_text()), 32)
+        self.assertEqual(oct(token.stat().st_mode & 0o777), '0o400')
+
+    def test_pdf_service_refuses_hosts_without_user_namespaces_and_changed_seccomp(self):
+        with mock.patch.object(release, 'user_namespaces', return_value={'unprivileged_userns_clone': '0', 'max_user_namespaces': '1000'}), \
+                self.assertRaises(release.Stop):
+            release.start_pdf('jakh-pdf-test', 'sha256:' + 'b' * 64, 'net')
+        self.assertFalse(release.user_namespaces_allowed({'max_user_namespaces': '1000', 'apparmor_restrict_unprivileged_userns': '1'}))
+        with tempfile.TemporaryDirectory() as folder:
+            profile = Path(folder) / 'deploy/pdf/chromium-seccomp.json'
+            profile.parent.mkdir(parents=True)
+            profile.write_text('{"defaultAction": "SCMP_ACT_ALLOW"}')
+            with mock.patch.object(release, 'SOURCE', Path(folder)), self.assertRaises(release.Stop):
+                release.pdf_seccomp()
+        self.assertEqual(release.file_sha(ROOT / 'deploy/pdf/chromium-seccomp.json'), release.PDF_SECCOMP_SHA256)
+
+    def test_pdf_network_refuses_a_subnet_in_use(self):
+        create = mock.Mock()
+        with mock.patch.multiple(release, exists_network=mock.Mock(return_value=False),
+                                 docker_subnets=mock.Mock(return_value={release.PDF_SUBNET: 'someone-else'}),
+                                 run=create), self.assertRaises(release.Stop):
+            release.pdf_network(release.PDF_NET, release.PDF_SUBNET)
+        create.assert_not_called()
+
+    def test_the_new_erp_gets_the_service_address_and_token(self):
+        calls = []
+        facts = Path(self.temporary.name) / 'facts.json'
+        facts.write_text(json.dumps({'db_ip': '10.64.0.66'}))
+        release.RELEASE_ROOT.mkdir(parents=True)
+        with mock.patch.object(release, 'run', side_effect=lambda *args, **kwargs: calls.append([str(a) for a in args])), \
+                mock.patch.object(release.os, 'chown'):
+            release.run_app('app', 'img', 'net', 'vol', facts, Path('/launcher.py'), extra_networks=['pdf-net'], aliases=[None], pdf=True)
+        create = calls[0]
+        self.assertIn('JAKH_PDF_SERVICE_URL=http://pdf:%d/render' % release.PDF_PORT, create)
+        self.assertIn('JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % release.CONTROL, create)
+        self.assertIn(['docker', 'network', 'connect', 'pdf-net', 'app'], calls)
 
     def test_mail_stage_needs_the_cutover_and_a_plausible_key_before_changing_anything(self):
         with self.live(), self.assertRaises(release.Stop):

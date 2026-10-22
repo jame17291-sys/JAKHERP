@@ -25,23 +25,45 @@ database the owner has chosen as a demonstration system (jakh.net, decided on
   - mobilisation advance, performance bond and advance-payment guarantee;
   - one subcontract with a received performance bond.
 - **Each month of each job records:**
-  - material demand, purchase, receipt, bill and issue;
+  - material demand, purchase, receipt, bill and issue. For the last two
+    months, the site engineer confirms each delivery on a site receipt with a
+    photo of the delivery note, and the storekeeper receives it into stock;
   - plant and crew actuals;
   - subcontract measurement, certificate and bill;
   - accepted progress (planned and earned value);
   - an interim payment certificate with its VAT invoice;
   - quality and HSE cases.
 - **Controls:** owner variations (approved, priced and submitted), quarterly
-  forecasts, drawings with revisions, and weekly site diaries for the last
-  three months.
-- **Cash:** clients pay about 60 days after invoicing and suppliers about 45
-  days after billing, with one payment per partner per month. Recent items stay
-  open, and the at-risk client is late.
-- **Tender pipeline:** four open tenders with bid bonds and two lost tenders.
+  forecasts and weekly site diaries for the last three months. Diaries from the
+  last six weeks carry a site photo shared with the client.
+- **Drawings:** three sheet sets per job (general arrangement, structural, MEP),
+  each revision a PDF sheet tagged to the BOQ items it covers and issued for
+  construction. On the open jobs the general arrangement has a current
+  revision B that superseded A, and the other two sets have a revision B
+  waiting for the document controller.
+- **Field entry (r5):** on each open job three snags with before photos (one
+  closed with an after photo, one in progress, one just raised), and on two
+  jobs this week's delivery confirmed on site and waiting for the storekeeper.
+- **Project set-up:** the G+4 tower's completed five-step checklist, and a
+  directly awarded project (Jumeirah Park Villa Renovation) created by the
+  director, with its BOQ still to import.
+- **Portals (r5, with `jakh_portal`):** a client contact at Marina Gate
+  Holdings who acknowledged the tower's last three invoiced certificates, and a
+  subcontractor contact at the tower's subcontractor with this month's payment
+  application waiting for the QS. **View as** offers "Client portal" and
+  "Subcontractor portal": portal-only users with no password
+  (`view-as.portal-client`, `view-as.portal-subcontractor`).
+- **Cash:** clients pay about 60 days after invoicing. The supplier payment
+  run on the 15th pays the bills of the month before last (about 65 days), with
+  one payment per partner per month. Recent items stay open, and the at-risk client is late.
+- **Tender pipeline:** four open tenders with bid bonds (one received this
+  month) and two lost tenders.
 - **Settings:** it turns on Settings → Demonstration database, so View as works.
 
-Document dates (certificates, invoices, bills, payments, progress, diaries)
-spread over the last twelve months. The script freezes the clock month by month
+Document dates (certificates, invoices, bills, payments, progress, diaries,
+tender received dates, breakdown reports) spread over the last twelve months.
+Photos, delivery notes and drawing sheets are generated pictures marked "Demo"
+(`scripts/seed_sales_demo_field.py`). The script freezes the clock month by month
 to set them. Database creation timestamps and audit times stay real. Nothing is
 sent by email or to a bank, payroll or vendor system. None of this is statutory
 or tax acceptance.

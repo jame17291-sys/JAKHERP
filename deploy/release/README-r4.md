@@ -129,6 +129,35 @@ redated, so the database goes back to r3's pre-seed backup first.
   - If it stops part-way, `restore-demo-base-undo` puts the safety backup back.
     The undo is allowed only before `backup`.
 
+**r5 (prepared 22 October 2026; parent: live r4).** Upgrades `jakh_core`,
+`jakh_estimate`, `jakh_operations`, `jakh_assurance`, `jakh_workflow`,
+`jakh_migration`, `jakh_branding` and `jakh_resources`, installs the new
+`jakh_portal`, starts the sandboxed PDF service and reloads the demonstration
+data with the r5 records.
+
+- `release.py`: r4's values as parent, `NEW_MODULES = ('jakh_portal',)`,
+  `INSTALL_MAY_CHANGE = ('portal_entry',)` (the portal's two home entries),
+  `RESTORE_PARENT_DEMO_BACKUP = True` (r4's pre-seed backup), and the PDF
+  service values: `PDF_APP`, `PDF_NET`/`PDF_SUBNET` (`10.67.0.0/24`),
+  `REHEARSAL_PDF_SUBNET` (`10.68.0.0/24`) and `PDF_SECCOMP_SHA256`.
+  `KNOWN_LIMITATIONS` is empty: the PDF checks block.
+- `promoted_launcher.py`: r4 appended to `PARENTS`, r4's runtime manifest as
+  `EXPECTED_PARENT_RUNTIME`, `jakh_portal` added to `ADDED_REQUIRED_MODULES`.
+- PDF service (`deploy/pdf/README.md`):
+  - `facts` reports the host's user-namespace settings and the Docker subnets
+    in use.
+  - `rehearse` creates the internal network `<rehearsal>-pdf-net`, starts
+    `<rehearsal>-pdf` from the candidate image and checks its health, that a
+    request without the token is refused, and a governed PDF through it.
+  - `cutover` creates `jakh-pdf-net` (refused before the ERP stops if the subnet
+    is taken), starts `jakh-pdf-r5`, then the new ERP with
+    `JAKH_PDF_SERVICE_URL` and the token mounted read-only.
+  - `rollback` removes the PDF container.
+  - The token is `pdf-token` in the release folder: 48 random characters,
+    UID101, mode 0400. It is never printed.
+- Stage order on the VM: `facts`, `build`, `restore-demo-base`, `backup`,
+  `rehearse`, `cutover`, `demo`.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

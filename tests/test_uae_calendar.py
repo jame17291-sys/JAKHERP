@@ -53,7 +53,7 @@ class UaeCalendar(unittest.TestCase):
                 calendar.is_working_day(day)
 
     def test_seeds_use_only_the_uae_calendar(self):
-        for name in ('seed_sales_demo.py', 'seed_sales_demo_resources.py', 'uae_calendar.py'):
+        for name in ('seed_sales_demo.py', 'seed_sales_demo_resources.py', 'seed_sales_demo_field.py', 'uae_calendar.py'):
             text = (PACKAGE / 'scripts' / name).read_text()
             with self.subTest(name=name):
                 self.assertEqual(set(re.findall(r"ref\('base\.([a-z]{2})'\)", text)) - {'ae'}, set())

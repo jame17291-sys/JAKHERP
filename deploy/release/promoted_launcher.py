@@ -5,9 +5,9 @@ Runs as UID101, reads only its existing private clone config, performs readonly
 DB identity/company/role checks, then execs jakh_erp. Never initializes, upgrades,
 seeds, grants roles, resets passwords or copies secrets into new files.
 
-Derived from the 20 October login launcher. This release (r4: dashboard
-figures, business-dated counts, employee self-service, UAE-calendar demo data)
-binds the access-presets, login and r1-r3 maintenance receipts as unchanged parents, then requires exactly one new reviewed source
+Derived from the 20 October login launcher. This release (r5: PDF service,
+workspaces, implementation workbook, project set-up, site entry, drawings, portals)
+binds the access-presets, login and r1-r4 maintenance receipts as unchanged parents, then requires exactly one new reviewed source
 overlay and the installed module versions. Candidate
 image, overlay and runtime hashes come from the facts file, which the container
 command pins by SHA-256. The reviewed release identity is one block below
@@ -33,24 +33,25 @@ KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha
  'source_manifest_sha256','runtime_manifest_sha256','module_versions'}
 SHA=re.compile(r'[0-9a-f]{64}')
 # ---- reviewed release identity (the only block that changes per release; keep in step with release.py)
-EXPECTED_RELEASE='jakh-maintenance-20261022-r4'
-RELEASE_DIR='/opt/jakh-maintenance-r4-release'
+EXPECTED_RELEASE='jakh-maintenance-20261022-r5'
+RELEASE_DIR='/opt/jakh-maintenance-r5-release'
 # Payload files of this release's source overlay, upstream vendor_new files included.
 EXPECTED_FILE_COUNT=17
-EXPECTED_PARENT_IMAGE='sha256:9237ea37659c5a751ee1d4ceb770dc3401535ca9c474134848c41e987222d598'
-EXPECTED_PARENT_RUNTIME='ccddc957f40ba2455fd1199b5cf7e32b54eddedc03d66b2862169e7ba4596e2b'
+EXPECTED_PARENT_IMAGE='sha256:a3210ca06d3931cdcb878ad1195591d271f2bda245fc7beda27692d896d5d15a'
+EXPECTED_PARENT_RUNTIME='9c1745f010a41a3cbc191f59f99d050736465ac11f0c69cfd737605b0c7b6728'
 # Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
 PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'),
  ('jakh-login-option1-20261020-r4','/opt/jakh-login-release','5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'),
  ('jakh-maintenance-20261021-r1','/opt/jakh-maintenance-release','a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'),
  ('jakh-maintenance-20261021-r2','/opt/jakh-maintenance-r2-release','c0df58ae64ea52b72571c6dbf1a3eb4394bc213d082c4fe41b9262ae2c3a2eac'),
- ('jakh-maintenance-20261022-r3','/opt/jakh-maintenance-r3-release','991d05822b8f0cbf0b8163a3a2d3c63165857cca2bb87afcf842acf61da5de4e'))
-EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
- 'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
- 'jakh_resources': '20.0.1.2.0'}
+ ('jakh-maintenance-20261022-r3','/opt/jakh-maintenance-r3-release','991d05822b8f0cbf0b8163a3a2d3c63165857cca2bb87afcf842acf61da5de4e'),
+ ('jakh-maintenance-20261022-r4','/opt/jakh-maintenance-r4-release','245bf779c4b22d486abc35a11170f81a57ee4f8a8450bddeb29397c77dda20fb'))
+EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
+ 'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
+ 'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0'}
 # Modules later releases installed (release.NEW_MODULES, cumulative), e.g. jakh_resources from r4.
 ADDED_REQUIRED_MODULES=('hr','hr_holidays','hr_attendance','hr_timesheet','maintenance','fleet',
- 'purchase_requisition','jakh_resources')
+ 'purchase_requisition','jakh_resources','jakh_portal')
 # ---- end of release identity
 REQUIRED_MODULES=frozenset({'jakh_core','jakh_estimate','jakh_operations','jakh_assurance','jakh_migration',
  'jakh_workflow','jakh_branding','jakh_designer',*ADDED_REQUIRED_MODULES})
