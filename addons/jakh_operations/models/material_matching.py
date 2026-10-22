@@ -88,14 +88,14 @@ def _move_scope(move, purchase):
             or not move.picking_id or move.picking_id.company_id != purchase.company_id
             or move.picking_id.partner_id.commercial_partner_id != purchase.order_id.partner_id.commercial_partner_id
             or _quantity(move.quantity) <= 0):
-        raise UserError(_('A material receipt or supplier return must match its approved PO product, unit, company and supplier.'))
+        raise UserError(move.env._('A material receipt or supplier return must match its approved PO product, unit, company and supplier.'))
     if move._is_purchase_return():
         original = move.origin_returned_move_id
         if (not original or original.state != 'done' or original.purchase_line_id != purchase
                 or original._is_purchase_return() or original.product_id != purchase.product_id
                 or original.uom_id != purchase.uom_id or original.company_id != purchase.company_id
                 or move.location_dest_id != original.location_id):
-            raise UserError(_('Return purchased material against its original completed PO receipt; do not infer or replace historical source links.'))
+            raise UserError(move.env._('Return purchased material against its original completed PO receipt; do not infer or replace historical source links.'))
 
 
 def _received(purchase):

@@ -347,9 +347,9 @@ RPO/RTO or availability. These require their own operational evidence.
 CI separates source/frontend checks from native database regression. The native
 job obtains checksum-verified vendor source, installs the reviewed offline RTL
 compiler, creates a new runner-local synthetic PostgreSQL cluster and runs the
-`jakh` tag for all eight addons. The log checker requires zero failures/errors,
-all eight addons loaded and seven native test packages started. Workflow handover
-is covered by the connected journey and portable tests. Private logs/configurations/DBs are not
+`jakh` tag for all ten addons. The log checker requires zero failures/errors,
+all ten addons loaded and each addon's native test package started (including
+`jakh_workflow`, `jakh_resources` and `jakh_portal`, from 23 October 2026). Private logs/configurations/DBs are not
 uploaded as artifacts. CI changes themselves need an actual workflow run.
 
 Locally, use `scripts/native_staging.py prepare` with a new absent child under

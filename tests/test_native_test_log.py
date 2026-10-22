@@ -20,8 +20,8 @@ class NativeLogTests(unittest.TestCase):
     def test_complete_run_records_scope_without_log_contents(self):
         result = checker.check_log(fixture())
         self.assertEqual((result['tests'], result['failures'], result['errors']), (210, 0, 0))
-        self.assertEqual(len(result['loaded_addons']), 8)
-        self.assertEqual(len(result['started_test_packages']), 7)
+        self.assertEqual(len(result['loaded_addons']), 10)
+        self.assertEqual(len(result['started_test_packages']), 10)
 
     def test_missing_or_multiple_completion_summaries_fail(self):
         for text in ['process exited zero', fixture() + '\n' + fixture()]:
@@ -37,7 +37,10 @@ class NativeLogTests(unittest.TestCase):
     def test_missing_designer_or_control_tests_fail_despite_clean_summary(self):
         for prefix in ['INFO odoo.modules.loading: Module jakh_designer ',
                        'INFO odoo.addons.jakh_operations.tests.',
-                       'INFO odoo.addons.jakh_designer.tests.']:
+                       'INFO odoo.addons.jakh_designer.tests.',
+                       'INFO odoo.modules.loading: Module jakh_portal ',
+                       'INFO odoo.addons.jakh_resources.tests.',
+                       'INFO odoo.addons.jakh_workflow.tests.']:
             text = '\n'.join(line for line in fixture().splitlines() if not line.startswith(prefix))
             with self.subTest(prefix=prefix), self.assertRaises(ValueError):
                 checker.check_log(text)

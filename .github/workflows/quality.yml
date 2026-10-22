@@ -188,7 +188,7 @@ jobs:
           python -B scripts/check_pdf_browser.py --binary "$JAKH_PDF_CHROMIUM_BINARY"
       - name: Check actual native source and RTL behavior
         run: python -B -m unittest discover -s tests -p 'test_*.py'
-      - name: Prepare a new synthetic target and run all eight addons
+      - name: Prepare a new synthetic target and run all ten addons
         run: |
           python -B - <<'PY'
           from pathlib import Path

@@ -66,7 +66,7 @@ DEFAULT_WORKSPACES = {
 
 
 def _menus(env, xmlids):
-    return env['ir.ui.menu'].sudo().union(*(menu for xmlid in xmlids if (menu := env.ref(xmlid, raise_if_not_found=False))))
+    return env['ir.ui.menu'].sudo().union((menu for xmlid in xmlids if (menu := env.ref(xmlid, raise_if_not_found=False))))
 
 
 class AccessPreset(models.Model):

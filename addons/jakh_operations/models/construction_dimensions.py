@@ -6,25 +6,25 @@ from odoo.addons.jakh_core.workflow import has_server_defaults
 
 def reject_derived_dimensions(env, values_list, names):
     if any(set(values) & set(names) for values in values_list) or has_server_defaults(env, names):
-        raise AccessError(_('Derived construction dimensions are assigned by their approved source documents only.'))
+        raise AccessError(env._('Derived construction dimensions are assigned by their approved source documents only.'))
 
 
 def check_dimensions(record, project, wbs=False, contract_line=False, location=False, discipline=False):
     company = project.company_id
     project.check_access('read')
     if not company or company not in record.env.companies:
-        raise AccessError(_('Select the matching project legal entity.'))
+        raise AccessError(record.env._('Select the matching project legal entity.'))
     for linked in (wbs, contract_line, location, discipline):
         if linked:
             linked.check_access('read')
             if linked.company_id != company:
-                raise ValidationError(_('Construction dimensions must belong to the project legal entity.'))
+                raise ValidationError(record.env._('Construction dimensions must belong to the project legal entity.'))
     if wbs and wbs.project_id != project:
-        raise ValidationError(_('The WBS must belong to the project.'))
+        raise ValidationError(record.env._('The WBS must belong to the project.'))
     if contract_line and (contract_line.contract_id.project_id != project or (wbs and contract_line.wbs_id != wbs)):
-        raise ValidationError(_('The BOQ item must match the project and WBS.'))
+        raise ValidationError(record.env._('The BOQ item must match the project and WBS.'))
     if location and location.project_id != project:
-        raise ValidationError(_('The execution location must belong to the project.'))
+        raise ValidationError(record.env._('The execution location must belong to the project.'))
 
 
 class ContractLine(models.Model):

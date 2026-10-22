@@ -6,6 +6,7 @@ and answers 404 for anything else. Internal records are then read with sudo
 through explicit field lists: never the finance-only internal fields beyond
 the figures a client or subcontractor is meant to see on their own documents.
 """
+import math
 
 from odoo import _, fields, http
 from odoo.http import request
@@ -16,6 +17,8 @@ from ..models.portal import portal_partner
 CERTIFICATE_STATES = ('submitted', 'approved', 'invoiced')
 VARIATION_STATES = ('submitted', 'priced', 'approved', 'certified', 'rejected')
 MAX_FILES, MAX_FILE_BYTES = 5, 10 * 1024 * 1024
+# Raster formats only: an SVG or HTML upload must never run as a page on the ERP's origin.
+PHOTO_TYPES = ('image/jpeg', 'image/png', 'image/webp', 'image/gif')
 
 
 class JakhPortal(CustomerPortal):
@@ -89,7 +92,7 @@ class JakhPortal(CustomerPortal):
         return request.render('jakh_portal.portal_project', {
             'page_name': 'jakh_project', 'project': project, 'certificates': certificates, 'variations': variations,
             'photos': [(diary.date, photo) for diary in diaries for photo in diary.photo_ids
-                       if (photo.mimetype or '').startswith('image/')]})
+                       if photo.mimetype in PHOTO_TYPES]})
 
     @http.route('/my/jakh/certificates/<int:certificate_id>', type='http', auth='user', website=False)
     def jakh_certificate(self, certificate_id, **kw):
@@ -145,9 +148,11 @@ class JakhPortal(CustomerPortal):
         diary = request.env['jakh.site.diary'].sudo().browse(photo.res_id if photo.res_model == 'jakh.site.diary' else 0).exists()
         if (not diary or photo not in diary.photo_ids or diary.state != 'approved' or not diary.share_with_client
                 or diary.project_id.partner_id.commercial_partner_id != self._partner()
-                or not (photo.mimetype or '').startswith('image/')):
+                or photo.mimetype not in PHOTO_TYPES):
             raise request.not_found()
-        return request.make_response(photo.raw.content, [('Content-Type', photo.mimetype), ('Cache-Control', 'private, max-age=3600')])
+        return request.make_response(photo.raw.content, [
+            ('Content-Type', photo.mimetype), ('Cache-Control', 'private, max-age=3600'),
+            ('X-Content-Type-Options', 'nosniff'), ('Content-Security-Policy', "default-src 'none'")])
 
     # ------------------------------------------------------------------ subcontractor
 
@@ -182,7 +187,7 @@ class JakhPortal(CustomerPortal):
             start, end = fields.Date.to_date(period_start), fields.Date.to_date(period_end)
             for line in lines:
                 quantity = float(kw.get('qty_%s' % line.id) or 0)
-                if quantity < 0 or quantity > line.product_qty:
+                if not math.isfinite(quantity) or quantity < 0 or quantity > line.product_qty:
                     raise ValueError
                 if quantity:
                     claims.append((line, quantity))

@@ -40,7 +40,7 @@ def _administrator(env):
 
 
 def _allowed_groups(env):
-    return env['res.groups'].union(*(
+    return env['res.groups'].union((
         group for xid in _BUSINESS_GROUPS
         if (group := env.ref(xid, raise_if_not_found=False))
     ))
@@ -49,7 +49,7 @@ def _allowed_groups(env):
 def _validate_groups(env, groups):
     if groups - _allowed_groups(env):
         raise ValidationError(env._('Choose only the supported business capabilities. System administration is managed separately.'))
-    forbidden = env['res.groups'].union(*(
+    forbidden = env['res.groups'].union((
         env.ref(xid) for xid in ('base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner',
                                  'base.group_portal', 'base.group_public')
     ))
@@ -211,7 +211,7 @@ class AccessGroups(models.Model):
 
     def _jakh_policy_candidates(self):
         """Include direct and inherited members without validating every employee."""
-        critical = self.env['res.groups'].union(*(
+        critical = self.env['res.groups'].union((
             group for xid in ('jakh_core.group_auditor', 'jakh_core.group_ap_clerk', 'jakh_core.group_ar_clerk')
             if (group := self.env.ref(xid, raise_if_not_found=False))
         ))
@@ -340,7 +340,7 @@ class AccessSetup(models.TransientModel):
             target.check_access('write')
             if target.company_ids - self.env.user.company_ids:
                 raise AccessError(self.env._('This user also belongs to companies outside your administration scope. Ask an administrator with access to all of those companies.'))
-            forbidden = self.env['res.groups'].union(*(self.env.ref(xid) for xid in (
+            forbidden = self.env['res.groups'].union((self.env.ref(xid) for xid in (
                 'base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner')))
             if target == self.env.user or target.all_group_ids & forbidden:
                 raise AccessError(self.env._('Use Advanced Native User Settings for your own account or a system administrator.'))
@@ -354,14 +354,14 @@ class AccessSetup(models.TransientModel):
         desired = retained | groups | self.env.ref('base.group_user')
         closure = desired.all_implied_ids
         # Revalidate residual privileges, not just the checked additions.
-        forbidden = self.env['res.groups'].union(*(self.env.ref(xid) for xid in (
+        forbidden = self.env['res.groups'].union((self.env.ref(xid) for xid in (
             'base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner', 'base.group_portal', 'base.group_public')))
         if closure & forbidden:
             raise ValidationError(self.env._('Existing permissions include administration or an external-user role. Review them in Advanced Native User Settings first.'))
         auditor = self.env.ref('jakh_core.group_auditor') in closure
         readonly = self.preset_id.readonly_business or auditor
         if readonly:
-            neutral = self.env['res.groups'].union(*(self.env.ref(xid) for xid in (
+            neutral = self.env['res.groups'].union((self.env.ref(xid) for xid in (
                 'base.group_user', 'base.group_multi_company')))
             if retained - neutral:
                 raise ValidationError(self.env._('Read-only presets require a clean business-role assignment. Remove unrelated legacy groups in Advanced Native User Settings, then review again.'))
@@ -372,8 +372,8 @@ class AccessSetup(models.TransientModel):
         if ap and ar:
             raise ValidationError(self.env._('Do not combine AP and AR capabilities.'))
         finance_scope = 'payable' if ap else 'receivable' if ar else 'all'
-        if (ap or ar) and closure & self.env['res.groups'].union(
-                self.env.ref('jakh_core.group_finance'), self.env.ref('account.group_account_user')):
+        if (ap or ar) and closure & self.env['res.groups'].union((
+                self.env.ref('jakh_core.group_finance'), self.env.ref('account.group_account_user'))):
             raise ValidationError(self.env._('AP or AR clerk access cannot be combined with unrestricted accounting access.'))
         return target, groups, retained, desired, readonly, finance_scope
 

@@ -66,7 +66,11 @@ class TestJakhPortals(HttpCase):
             'manpower_line_ids': [Command.create({'trade': 'Carpenters', 'count': 8, 'hours': 8})]})
         cls.photo = cls.env['ir.attachment'].with_user(cls.manager).create({
             'name': 'slab.png', 'raw': PNG, 'mimetype': 'image/png', 'res_model': 'jakh.site.diary', 'res_id': cls.diary.id})
-        cls.diary.write({'photo_ids': [Command.link(cls.photo.id)], 'share_with_client': True})
+        # Superuser upload keeps the SVG type (Odoo relabels it for other users); the portal must still refuse it.
+        cls.svg = cls.env['ir.attachment'].create({
+            'name': 'plan.svg', 'raw': b'<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>',
+            'mimetype': 'image/svg+xml', 'res_model': 'jakh.site.diary', 'res_id': cls.diary.id})
+        cls.diary.write({'photo_ids': [Command.link(cls.photo.id), Command.link(cls.svg.id)], 'share_with_client': True})
         # Workflow states are fixture data here; their own workflows are tested in jakh_operations.
         cls.env.cr.execute("UPDATE jakh_payment_certificate SET state='submitted', period_gross=1000, cumulative_gross=1000, "
                            "net_before_tax=900, retention_amount=100 WHERE id=%s", [cls.certificate.id])
@@ -91,7 +95,9 @@ class TestJakhPortals(HttpCase):
         project = self.url_open('/my/jakh/projects/%s' % self.project.id)
         self.assertIn('IPC 7', project.text)
         self.assertIn('VO 3', project.text)
-        self.assertEqual(self.url_open('/my/jakh/photo/%s' % self.photo.id).headers['Content-Type'], 'image/png')
+        photo = self.url_open('/my/jakh/photo/%s' % self.photo.id)
+        self.assertEqual((photo.headers['Content-Type'], photo.headers['X-Content-Type-Options'],
+                          photo.headers['Content-Security-Policy']), ('image/png', 'nosniff', "default-src 'none'"))
         from odoo.addons.jakh_operations.models.pdf_renderer import _backend_available
         if _backend_available():
             pdf = self.url_open('/my/jakh/certificates/%s/pdf' % self.certificate.id)
@@ -122,6 +128,13 @@ class TestJakhPortals(HttpCase):
         self.authenticate('portal.client', 'portal.client')
         self.assertEqual(self.url_open('/my/jakh/photo/%s' % self.photo.id).status_code, 404)
 
+    def test_shared_diary_serves_raster_photos_only(self):
+        self.assertEqual(self.svg.mimetype, 'image/svg+xml')
+        self.authenticate('portal.client', 'portal.client')
+        self.assertEqual(self.url_open('/my/jakh/photo/%s' % self.svg.id).status_code, 404, 'SVG never runs on the ERP origin')
+        self.assertNotIn('/my/jakh/photo/%s"' % self.svg.id, self.url_open('/my/jakh/projects/%s' % self.project.id).text)
+        self.assertEqual(self.url_open('/my/jakh/photo/%s' % self.photo.id).status_code, 200)
+
     def test_subcontractor_applies_and_the_project_manager_creates_service_entries(self):
         order = self._order()
         agreement = self._agreement(order)
@@ -134,6 +147,12 @@ class TestJakhPortals(HttpCase):
         self.assertEqual(self.post('/my/jakh/subcontracts/%s/apply' % agreement.id,
                                    {'period_start': '2026-09-01', 'period_end': '2026-09-30', 'qty_%s' % line.id: '99'}).status_code, 303)
         self.assertFalse(self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)]), 'over the ordered quantity')
+        for value in ('nan', 'inf', '-1'):
+            with self.subTest(quantity=value):
+                self.assertEqual(self.post('/my/jakh/subcontracts/%s/apply' % agreement.id, {
+                    'period_start': '2026-09-01', 'period_end': '2026-09-30', 'qty_%s' % line.id: value}).headers['Location'].split('?')[1],
+                    'error=values')
+        self.assertFalse(self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)]), 'no non-finite claim')
         self.post('/my/jakh/subcontracts/%s/apply' % agreement.id,
                   {'period_start': '2026-09-01', 'period_end': '2026-09-30', 'qty_%s' % line.id: '4', 'comment': 'September works'})
         application = self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)])

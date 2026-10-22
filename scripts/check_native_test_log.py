@@ -5,10 +5,11 @@ from pathlib import Path
 import re
 
 ADDONS = frozenset({'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance',
-                    'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer'})
-# Handover has no separate native test package: its journey is exercised by
-# operations.test_end_to_end and estimate tests, alongside portable workflow tests.
-TEST_PACKAGES = ADDONS - {'jakh_workflow'}
+                    'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer',
+                    'jakh_resources', 'jakh_portal'})
+# Every maintained addon now ships its own native test package (jakh_workflow:
+# guided project set-up), so a silently unloaded addon cannot pass.
+TEST_PACKAGES = ADDONS
 SUMMARY = re.compile(r"(\d+) failed, (\d+) error\(s\) of (\d+) tests when loading database '([^']+)'")
 
 
@@ -22,12 +23,12 @@ def check_log(text, *, database='jakh_staging_a', minimum_tests=208):
     loaded = set(re.findall(r'\bModule (jakh_\w+) loaded in ', text))
     started = set(re.findall(r'(?:odoo|jakh_erp)\.addons\.(jakh_\w+)\.tests\.[^\s:]+: Starting ', text))
     if not ADDONS.issubset(loaded) or not TEST_PACKAGES.issubset(started):
-        raise ValueError('All eight addons must load and all seven native test packages must run')
+        raise ValueError('All %d addons must load and all their native test packages must run' % len(ADDONS))
     return {'scope': 'synthetic native engineering regression; not customer acceptance',
             'database': database, 'tests': int(count), 'failures': 0, 'errors': 0,
             'loaded_addons': sorted(ADDONS), 'started_test_packages': sorted(TEST_PACKAGES),
             'skip_notices': len(re.findall(r'\b(?:skipped|SKIP)\b', text)),
-            'workflow_coverage': 'operations end-to-end, estimate and portable handover tests'}
+            'workflow_coverage': 'operations end-to-end, estimate, guided set-up, portal and portable handover tests'}
 
 
 RECORD = re.compile(r'^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d+ \d+ (DEBUG|INFO|WARNING|ERROR|CRITICAL) ')

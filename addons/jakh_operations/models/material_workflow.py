@@ -27,7 +27,7 @@ def _source_create_guard(env, values_list):
     if env.context.get('_jakh_material_flow') is not _MATERIAL_FLOW and (
             any(any(values.get(name) for name in _SOURCE_FIELDS) for values in values_list)
             or has_server_defaults(env, _SOURCE_FIELDS)):
-        raise AccessError(_('Material stock links are created by approved issue or return actions only.'))
+        raise AccessError(env._('Material stock links are created by approved issue or return actions only.'))
 
 
 def _native_material_finish_date(moves, values):

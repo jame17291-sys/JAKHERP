@@ -81,6 +81,7 @@ class BrevoSession:
         self.from_filter = server.from_filter
         self.smtp_from = smtp_from
         self.mail_server_name = server.display_name
+        self.env = server.env
 
     def _request(self, method, path, **kwargs):
         response = requests.request(method, self.base_url + path, timeout=TIMEOUT, headers={
@@ -91,7 +92,7 @@ class BrevoSession:
             except ValueError:
                 reason = response.reason
             # Never include the key or the request in the error.
-            raise UserError(_('Brevo refused the request (HTTP %(status)s): %(reason)s',
+            raise UserError(self.env._('Brevo refused the request (HTTP %(status)s): %(reason)s',
                               status=response.status_code, reason=reason))
         return response
 
