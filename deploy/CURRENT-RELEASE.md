@@ -55,16 +55,28 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
-## Prepared website release: R8 (`jakh-website-20261023-r8`, not yet live)
+## Current website release: R8 (`jakh-website-20261023-r8`), 23 October 2026
 
 ERP r5 is live, so the roles page drops its "Next release" badges
 (`NEXT_RELEASE_LIVE = true` in `website/src/release-status.js`). The R7 main
-JS/CSS are now retained assets, and the route map adds only R8's main JS (one
-line; SHA-256 `5ebf2a3b…270d`). Same controller and steps as R7 with
-`deploy/release/website-r8.json`; `build` and `cutover` also check that neither
-roles page shows a badge. Deploy only on the owner's instruction.
+JS/CSS are retained assets; the route map added only R8's main JS (one line).
+Shipped from `aa91952` with `deploy/release/website-r8.json`; `facts` → `build`
+→ `cutover` ran without a stop. Cut over at 23:43 UTC on 22 October (03:43 on
+23 October in the UAE). The cut-over receipt reported 58 pages, the R7 and new
+main JS/CSS and the ERP login all 200, no failures. Verified from outside
+afterwards: both roles pages 200 without a badge and loading `index-DqmqCCtB.js`,
+`/en/roles` 308, older main JS/CSS 200, `/web/login` 200.
 
-## Current website release: R7 (`jakh-website-20261023-r7`), 23 October 2026
+| Component | Identity |
+|---|---|
+| Website container | `jakh-public-website-1`, started from `~/.jakh-releases/website-20261023-r8/web/` (the R7 folder `website-20261023-r7/web/` is the rollback) |
+| Website image | `sha256:808941102fc39cb53f47b9a1ed48501262de969976e6ccf93499af58de9a77e6` (FROM the R7 image `sha256:2c9d7c65…ae1f`) |
+| Gateway route map | same mounted file, now SHA-256 `5ebf2a3b4ae7450e43cb3daec053a2933ef13000c279abbfe6e4cc79bd0f270d` (was `e0534abf…0a88`, saved as `previous-marketing-routes.conf` in the R8 folder) |
+| ERP, database, gateway container and `nginx.conf` | untouched by this release |
+
+Rollback: `sudo python3 ~/.jakh-releases/website-20261023-r8/source/deploy/release/website_release.py rollback`.
+
+## Previous website release: R7 (`jakh-website-20261023-r7`), 23 October 2026
 
 Live since the early hours of 23 October (UAE). Verified from outside afterwards:
 `/en/`, `/ar/`, `/en/roles/`, `/ar/roles/`, `/en/about/` 200 with the new text
