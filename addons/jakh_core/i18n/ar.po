@@ -2754,8 +2754,8 @@ msgstr "لا توجد مشاريع نشطة تطابق صلاحيات الوصو
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
-msgid "Last six months: %s"
-msgstr "آخر ستة أشهر: %s"
+msgid "Monthly totals, this month so far last: %s"
+msgstr "الإجماليات الشهرية، والشهر الحالي حتى اليوم في الأخير: %s"
 
 #. module: jakh_core
 #. odoo-javascript

@@ -137,6 +137,11 @@ const points = dashboard.sparkPoints([{ value: 0 }, { value: 50 }, { value: 100 
 assert.deepEqual(points, ['0.0,26.0', '50.0,14.0', '100.0,2.0']);
 assert.equal(dashboard.sparkPoints([]), '');
 assert.equal(dashboard.sparkPoints([{ value: -20 }, { value: 20 }]).split(' ').length, 2);
+// The current month is still running: solid line for complete months, dashed last segment.
+const trend = [{ value: 0 }, { value: 50 }, { value: 100 }];
+assert.equal(dashboard.sparkPoints(trend, 'complete'), '0.0,26.0 50.0,14.0');
+assert.equal(dashboard.sparkPoints(trend, 'current'), '50.0,14.0 100.0,2.0');
+assert.equal(dashboard.sparkPoints([{ value: 5 }], 'current'), '');
 const plain = (text) => text.replace(/[\u200e\u200f]/g, '');
 assert.equal(plain(dashboard.formatChange(150)), '+150%');
 assert.equal(plain(dashboard.formatChange(-12.34)), '-12.3%');
@@ -158,6 +163,17 @@ assert.equal(plain(dashboard.formatValue(12.345, 'percent', 'AED')), '12.3%');
 assert.equal(dashboard.formatValue(0.9876, 'index', 'AED'), '0.99');
 assert.equal(dashboard.formatValue(7, 'count', 'AED'), '7');
 assert.match(dashboard.formatValue(1500, 'currency', 'AED'), /1,500/);
+// Card headlines stay short enough for the card; exact values stay available.
+context.user.context.lang = 'en_US';
+const flat = (text) => plain(text).replace(/\u00a0/g, ' ');
+assert.equal(flat(dashboard.formatHeadline(17968108.75, 'currency', 'AED')), 'AED 17.97M');
+assert.equal(flat(dashboard.formatHeadline(945300.4, 'currency', 'AED')), 'AED 945,300');
+assert.equal(flat(dashboard.formatHeadline(-1250000, 'currency', 'AED')), '-AED 1.25M');
+assert.equal(dashboard.formatHeadline(null, 'currency', 'AED'), 'Not enough data');
+assert.equal(plain(dashboard.formatHeadline(12.345, 'percent', 'AED')), '12.3%');
+assert.match(dashboard.formatValue(17968108.75, 'currency', 'AED'), /17,968,108\.75/);
+context.user.context.lang = 'ar_001';
+assert.match(flat(dashboard.formatHeadline(17968108.75, 'currency', 'AED')), /17\.97 مليون د\.إ\./);
 // Charts: bars sit on the zero axis, negative values below it; lines span the width.
 const bars = dashboard.chartGeometry({ kind: 'bars', series: [{ label: 'A', points: [{ label: 'm1', value: 10 }, { label: 'm2', value: -10 }] }] });
 assert.equal(bars.bars.length, 2);

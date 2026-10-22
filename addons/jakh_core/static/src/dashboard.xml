@@ -5,7 +5,7 @@
       <t t-if="this.state.data.role_centre"><t t-set="rc" t-value="this.state.data.role_centre"/>
       <section class="jakh-role-centre" aria-labelledby="jakh-role-heading">
         <div class="jakh-role-header">
-          <div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · <bdi><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi> · <span>compared with</span> <bdi><span t-out="rc.period.previous_start"/> – <span t-out="rc.period.previous_end"/></bdi></p></div>
+          <div><p class="jakh-dashboard-eyebrow">Role centre</p><h2 id="jakh-role-heading" t-out="rc.title"/><p><span t-out="rc.company"/> · <span t-out="rc.currency"/> · <bdi dir="ltr" class="text-nowrap"><span t-out="rc.period.start"/> – <span t-out="rc.period.end"/></bdi> · <span>compared with</span> <bdi dir="ltr" class="text-nowrap"><span t-out="rc.period.previous_start"/> – <span t-out="rc.period.previous_end"/></bdi></p></div>
           <div class="jakh-role-tools">
             <div class="btn-group" role="group" aria-label="Period">
               <button t-foreach="this.periods" t-as="period" t-key="period.key" type="button" class="btn btn-outline-primary" t-att-class="{'active': this.state.period === period.key}" t-att-aria-pressed="this.state.period === period.key ? 'true' : 'false'" t-att-disabled="this.state.loading" t-on-click="() => this.setPeriod(period.key)" t-out="period.label"/>
@@ -25,13 +25,13 @@
               <div t-if="section === 'kpis'" class="jakh-kpi-grid">
                 <button t-foreach="rc.kpis" t-as="kpi" t-key="kpi.key" class="jakh-kpi jakh-role-kpi" t-on-click="() => this.openCard(kpi)">
                   <span t-out="kpi.label"/>
-                  <strong><bdi t-out="this.formatValue(kpi.value, kpi.unit, rc.currency)"/></strong>
+                  <strong t-att-title="this.formatValue(kpi.value, kpi.unit, rc.currency)"><bdi t-out="this.formatHeadline(kpi.value, kpi.unit, rc.currency)"/></strong>
                   <t t-if="kpi.kind === 'flow'">
-                    <small t-if="kpi.change_percent !== null and kpi.change_percent !== undefined" t-att-class="kpi.change_percent >= 0 ? 'jakh-change-up' : 'jakh-change-down'"><bdi t-out="this.formatChange(kpi.change_percent)"/> vs the previous period</small>
-                    <small t-else="">Previous period: <bdi t-out="this.formatValue(kpi.previous, kpi.unit, rc.currency)"/></small>
-                    <svg class="jakh-sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" t-att-aria-label="this.trendLabel(kpi, rc.currency)"><polyline t-att-points="this.sparkPoints(kpi.trend)"/></svg>
+                    <small t-if="kpi.change_percent !== null and kpi.change_percent !== undefined" t-att-class="kpi.change_percent >= 0 ? 'jakh-change-up' : 'jakh-change-down'" t-att-title="this.formatValue(kpi.previous, kpi.unit, rc.currency)"><bdi t-out="this.formatChange(kpi.change_percent)"/> vs the previous period</small>
+                    <small t-else="" t-att-title="this.formatValue(kpi.previous, kpi.unit, rc.currency)">Previous period: <bdi t-out="this.formatHeadline(kpi.previous, kpi.unit, rc.currency)"/></small>
+                    <svg class="jakh-sparkline" viewBox="0 0 100 28" preserveAspectRatio="none" role="img" t-att-aria-label="this.trendLabel(kpi, rc.currency)"><polyline t-att-points="this.sparkPoints(kpi.trend, 'complete')"/><polyline class="jakh-sparkline-current" t-att-points="this.sparkPoints(kpi.trend, 'current')"/></svg>
                   </t>
-                  <small t-elif="kpi.overdue !== undefined">Overdue: <bdi t-out="this.formatValue(kpi.overdue, kpi.unit, rc.currency)"/></small>
+                  <small t-elif="kpi.overdue !== undefined" t-att-title="this.formatValue(kpi.overdue, kpi.unit, rc.currency)">Overdue: <bdi t-out="this.formatHeadline(kpi.overdue, kpi.unit, rc.currency)"/></small>
                   <small t-else="">As of today</small>
                 </button>
                 <p t-if="!rc.kpis.length" class="text-muted">No figures are available for your current access.</p>
@@ -43,9 +43,9 @@
                     <path t-if="gauge.value !== null" class="jakh-gauge-value" t-att-d="this.gaugeArc(gauge.value, gauge.max)"/>
                     <line class="jakh-gauge-target" t-att-x1="this.gaugePoint(gauge.target, gauge.max, 33)[0]" t-att-y1="this.gaugePoint(gauge.target, gauge.max, 33)[1]" t-att-x2="this.gaugePoint(gauge.target, gauge.max, 47)[0]" t-att-y2="this.gaugePoint(gauge.target, gauge.max, 47)[1]"/>
                   </svg>
-                  <strong><bdi t-out="gauge.value === null ? this.notMeasured : this.formatValue(gauge.value, gauge.unit, rc.currency)"/></strong>
+                  <strong t-att-title="this.formatValue(gauge.value, gauge.unit, rc.currency)"><bdi t-out="this.formatHeadline(gauge.value, gauge.unit, rc.currency)"/></strong>
                   <span t-out="gauge.label"/>
-                  <small>Target <bdi t-out="this.formatValue(gauge.target, gauge.unit, rc.currency)"/> · <t t-if="gauge.good === 'high'">higher is better</t><t t-else="">lower is better</t></small>
+                  <small>Target <bdi t-out="this.formatHeadline(gauge.target, gauge.unit, rc.currency)"/> · <t t-if="gauge.good === 'high'">higher is better</t><t t-else="">lower is better</t></small>
                 </button>
                 <p t-if="!rc.gauges.length" class="text-muted">No gauges for this role yet.</p>
               </div>
@@ -92,7 +92,7 @@
       <t t-elif="!this.state.error">
         <section t-foreach="this.state.data.portfolio || []" t-as="company" t-key="company.company_id" class="jakh-portfolio" aria-label="Construction project control">
           <div class="jakh-section-heading jakh-portfolio-heading"><div><h2 t-out="company.company"/><p><span t-out="company.currency"/> · Company-currency posted and approved records · <span t-out="company.as_of"/></p></div><button class="btn btn-outline-primary" t-on-click="() => this.openProjectAlerts(company)"><span t-out="company.alerts"/> Project exceptions</button></div>
-          <div class="jakh-kpi-grid"><button t-foreach="company.cards" t-as="card" t-key="card.label" class="jakh-kpi" t-on-click="() => this.openCard(card)"><strong><bdi t-out="this.formatAmount(card.amount, company.currency)"/></strong><span t-out="card.label"/><small>Open contributing records</small></button></div>
+          <div class="jakh-kpi-grid"><button t-foreach="company.cards" t-as="card" t-key="card.label" class="jakh-kpi" t-on-click="() => this.openCard(card)"><strong t-att-title="this.formatAmount(card.amount, company.currency)"><bdi t-out="this.formatHeadline(card.amount, 'currency', company.currency)"/></strong><span t-out="card.label"/><small>Open contributing records</small></button></div>
           <div class="jakh-project-control-table" tabindex="0" role="region" aria-label="Project performance table">
             <table class="table align-middle"><thead><tr><th>Project</th><th>Revised budget</th><th>Forecast final cost</th><th>Forecast margin</th><th>Physical progress</th><th>Certified financial progress</th><th>CPI</th><th>SPI</th><th/></tr></thead>
               <tbody><tr t-if="!company.projects.length"><td colspan="9" class="text-muted">No active projects match your current access.</td></tr><tr t-foreach="company.projects" t-as="project" t-key="project.id"><th scope="row" t-out="project.name"/><td><bdi t-out="this.formatAmount(project.revised_budget, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_final_cost, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_margin, company.currency)"/></td><td><bdi t-out="this.formatIndex(project.physical_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.financial_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.cost_performance_index)"/></td><td><bdi t-out="this.formatIndex(project.schedule_performance_index)"/></td><td><button class="btn btn-link" t-on-click="() => this.openConstruction(project, company)">Open control report</button></td></tr></tbody>

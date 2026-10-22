@@ -147,6 +147,16 @@ export class JakhDashboard extends Component {
         return new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }).format(value);
     }
 
+    /** Card headline: whole amounts below a million, then compact (AED 6.27M). The exact value goes in the tooltip. */
+    formatHeadline(value, unit, currency) {
+        if (unit !== "currency" || value === null || value === undefined) { return this.formatValue(value, unit, currency); }
+        const compact = Math.abs(value) >= 1000000;
+        return new Intl.NumberFormat(user.context.lang?.replace("_", "-") || "en", {
+            style: "currency", currency, minimumFractionDigits: 0, maximumFractionDigits: compact ? 2 : 0,
+            ...(compact ? { notation: "compact" } : {}),
+        }).format(value);
+    }
+
     /** A point on the gauge's half circle (centre 50,50) at value/max, radius r. */
     gaugePoint(value, maximum, radius = 40) {
         const fraction = Math.min(Math.max((value || 0) / (maximum || 1), 0), 1);
@@ -225,18 +235,25 @@ export class JakhDashboard extends Component {
         return `${value}%`;
     }
 
-    /** Six monthly totals as an SVG polyline in a 100×28 box (oldest on the left). */
-    sparkPoints(trend) {
+    /**
+     * Monthly totals as an SVG polyline in a 100×28 box (oldest on the left).
+     * The last month is the current one so far, so "complete" stops before it
+     * and "current" is the last segment, drawn dashed.
+     */
+    sparkPoints(trend, part = "all") {
         const values = (trend || []).map((point) => point.value);
         if (!values.length) { return ""; }
         const low = Math.min(...values, 0);
         const span = (Math.max(...values, 0) - low) || 1;
         const step = values.length > 1 ? 100 / (values.length - 1) : 0;
-        return values.map((value, index) => `${(index * step).toFixed(1)},${(26 - ((value - low) / span) * 24).toFixed(1)}`).join(" ");
+        const points = values.map((value, index) => `${(index * step).toFixed(1)},${(26 - ((value - low) / span) * 24).toFixed(1)}`);
+        if (part === "complete") { return points.slice(0, -1).join(" "); }
+        if (part === "current") { return points.length > 1 ? points.slice(-2).join(" ") : ""; }
+        return points.join(" ");
     }
 
     trendLabel(kpi, currency) {
-        return _t("Last six months: %s", (kpi.trend || []).map((point) => `${point.month} ${this.formatValue(point.value, kpi.unit || "currency", currency)}`).join(", "));
+        return _t("Monthly totals, this month so far last: %s", (kpi.trend || []).map((point) => `${point.month} ${this.formatValue(point.value, kpi.unit || "currency", currency)}`).join(", "));
     }
 
     openModule(module) { return this.menu.selectMenu(module.destination); }
