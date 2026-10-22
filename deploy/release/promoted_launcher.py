@@ -36,7 +36,7 @@ SHA=re.compile(r'[0-9a-f]{64}')
 EXPECTED_RELEASE='jakh-maintenance-20261022-r4'
 RELEASE_DIR='/opt/jakh-maintenance-r4-release'
 # Payload files of this release's source overlay, upstream vendor_new files included.
-EXPECTED_FILE_COUNT=15
+EXPECTED_FILE_COUNT=17
 EXPECTED_PARENT_IMAGE='sha256:9237ea37659c5a751ee1d4ceb770dc3401535ca9c474134848c41e987222d598'
 EXPECTED_PARENT_RUNTIME='ccddc957f40ba2455fd1199b5cf7e32b54eddedc03d66b2862169e7ba4596e2b'
 # Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
@@ -47,7 +47,7 @@ PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a87
  ('jakh-maintenance-20261022-r3','/opt/jakh-maintenance-r3-release','991d05822b8f0cbf0b8163a3a2d3c63165857cca2bb87afcf842acf61da5de4e'))
 EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
  'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
- 'jakh_resources': '20.0.1.0.0'}
+ 'jakh_resources': '20.0.1.1.0'}
 # Modules later releases installed (release.NEW_MODULES, cumulative), e.g. jakh_resources from r4.
 ADDED_REQUIRED_MODULES=('hr','hr_holidays','hr_attendance','hr_timesheet','maintenance','fleet',
  'purchase_requisition','jakh_resources')

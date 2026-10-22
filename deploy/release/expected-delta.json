@@ -1,6 +1,6 @@
 {
  "release": "jakh-maintenance-20261022-r4",
- "source_commit": "73753e0a3a23e1b0384e6d5312e231813e7c866f",
+ "source_commit": "dcd48e3a612fd1493b870501f8da377e625a1dd5",
  "basis": "Live r3 runtime (addons from 8e6205e, upstream apps included) compared with the reviewed commit; no new upstream apps",
  "changed": [
   "addons/jakh_branding/static/src/language_switch.scss",
@@ -13,12 +13,15 @@
   "addons/jakh_operations/models/role_centre_delivery.py",
   "addons/jakh_operations/models/role_centre_supply.py",
   "addons/jakh_resources/__init__.py",
+  "addons/jakh_resources/__manifest__.py",
   "addons/jakh_resources/data/access_presets.xml",
   "addons/jakh_resources/i18n/ar.po",
   "addons/jakh_resources/models/access.py",
   "addons/jakh_resources/models/role_centre.py",
   "addons/jakh_resources/tests/test_resources.py"
  ],
- "new": [],
+ "new": [
+  "addons/jakh_resources/migrations/20.0.1.1.0/post-migrate.py"
+ ],
  "removed": []
 }
