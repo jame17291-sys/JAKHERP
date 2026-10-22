@@ -100,5 +100,5 @@ state. Evidence files record each scope.
 Future work still needs finance/access UAT, appropriate country localization,
 independent security review, monitored backups/recovery objectives, identity/MFA,
 representative load and native database regression for new functional changes.
-The latest login was checked anonymously and with invalid credentials; the owner
-must verify a fresh successful admin sign-in with their existing password.
+The latest login was checked anonymously and with invalid credentials; on 22 October
+2026 the owner confirmed a successful sign-in with their existing password.

@@ -41,6 +41,21 @@ PDF service (follow-up).
   Procurement, Site, Quality/HSE, Document control, Clerks.
 - Menus simplified per role with contracting names.
 
+## Prepared for r5 (22 October 2026, not yet released)
+
+- Sandboxed PDF service for the governed reports (`deploy/pdf/README.md`).
+- Role workspaces: each designation sees only its own menus.
+- Implementation workbook (Excel export, fill, preview, import) and BOQ imports
+  that recognise English and Arabic headings.
+- Project set-up checklist: Project, BOQ, Budget, Team, Review & activate.
+- Phone site entry: site receipts with a delivery-note photo, snags with before and
+  after photos tied to a BOQ item, diary photos. Online only.
+- Drawing register: current and superseded revisions tagged to BOQ items.
+- Client portal (certificates, variations, site photos) and subcontractor portal
+  (monthly payment applications).
+- Walkthrough by designation: the Claude Docs document "JAKH ERP walkthrough by
+  designation" (owner's account).
+
 ## Phase 2 — Site and schedule
 
 - Mobile daily site log: manpower, equipment, weather, progress, photos linked
