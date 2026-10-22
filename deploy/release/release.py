@@ -74,12 +74,13 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'ja
 # Existing business tables a reviewed install may add rows to (from the first rehearsal report).
 # Reviewed from the first r3 rehearsal: native setup rows the new apps add (timesheets' Internal
 # project with its tasks, stages and analytic account, a timesheet product, HR/plant designation
-# presets and groups, a portal entry, two spreadsheet dashboards) plus l10n_ae's UAE VAT report.
+# presets and groups, a portal entry, two spreadsheet dashboards) plus l10n_ae's UAE VAT report
+# and its tax-report tags (second rehearsal).
 INSTALL_MAY_CHANGE = ('account_analytic_account', 'jakh_access_preset', 'jakh_access_preset_group_rel', 'portal_entry',
                       'product_product', 'product_template', 'project_project', 'project_task', 'project_task_type',
                       'project_task_type_rel', 'project_task_user_rel', 'spreadsheet_dashboard',
                       'account_report', 'account_report_column', 'account_report_expression', 'account_report_line',
-                      'res_country_group', 'res_country_res_country_group_rel')
+                      'res_country_group', 'res_country_res_country_group_rel', 'account_account_tag')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 DEMO_SEED = 'seed_sales_demo'   # scripts/<module> whose run(env, commit) the demo stage calls
