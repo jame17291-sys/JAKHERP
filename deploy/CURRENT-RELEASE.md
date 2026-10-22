@@ -4,11 +4,39 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Prepared ERP release: r6 (`jakh-maintenance-20261023-r6`, not yet live)
+## Current hosted release: 22 October 2026 (`jakh-maintenance-20261023-r6`)
 
 Faster dashboards, several Odoo processes instead of one, and gateway hardening.
-Parent: live r5. Upgrades `jakh_core` and `jakh_operations` (6 changed files, no
+Parent: r5. Upgrades `jakh_core` and `jakh_operations` (6 changed files, no
 version changes, no new modules); the live data stays as it is (no demo reload).
+Cut over at 23:38:22 UTC on 22 October (03:38 on 23 October in the UAE) from GitHub
+`116efa5` (addons from `8fed592`). Receipts are private on the VM under
+`~/.jakh-releases/maintenance-20261023-r6/` (earlier attempts set aside in
+`superseded-add6e10/` and `superseded-61821b5/`).
+
+| Component | Identity |
+|---|---|
+| ERP container | `jakh-maintenance-r6-live`, 3 HTTP workers + 1 cron worker + evented port 8072 (r5 and older kept stopped) |
+| ERP image | `sha256:90d92f9e8ce28d31668d080cfb0f38b3bf84332a0492d51e85c3a4755f1b9f87` |
+| Source/runtime manifests | `d3abb6cb3e4895e85a71d70df375e96310aa2366738fca2f2b0858a42431e569` / `e93aba9e9e4fbcbc7f740d298016deeed9fe783b0cb3ba625a8ef90c86e1b6c2` |
+| Launcher | `abe5610602a094b1eb84bbea4e5a64f756b36d6b1e69351445bd609607d5d1ae` (facts `f2b5b691…dba0`) |
+| PDF service | `jakh-pdf-r6` on `jakh-pdf-net` under the `jakh-pdf` AppArmor profile (`jakh-pdf-r5` kept stopped) |
+| Gateway `nginx.conf` | `66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53` (previous `3e3d31fa…` saved as `previous-nginx.conf`) |
+| Database, data volume, website, route map | unchanged by r6 (website R8 went live separately at 23:43 UTC) |
+
+Checks: rehearsal (23:34 UTC) all true incl. `websocket_evented_port`,
+`restarts_cleanly` and the PDF service; no business-count change. Cut-over: login
+EN/AR, enquiries, invite-only sign-up, Brevo, module versions, a governed PDF
+through the service, `websocket_evented_port`, `websocket_through_gateway`,
+`restarts_cleanly` all true; `intake_rejects_without_key` false through the gateway
+as since r1. Verified from outside afterwards: login 200 (EN/AR), `/enquiries` and
+the portal 303, `/web/database/manager` and `/selector` 404, session cookie
+`HttpOnly; Path=/; Secure; SameSite=Lax`, HSTS `max-age=31536000` on the ERP and
+the website, `/websocket` through Cloudflare 101 (12 of 12 between 23:45:33 and
+23:47:25 UTC; one 500 at 23:45:06 fell in a planned restart before the evented
+process was up). Then, with the owner: owner added back to company 2
+(`owner now|1|{1,2}`), `restart-check` true, and two real restarts of
+`jakh-maintenance-r6-live` came back (`Up`, gateway 200).
 
 - **Dashboards** (`8fed592`): switching month/quarter/year reloads only the
   role centre; the project portfolio is calculated for all its projects together.
@@ -31,8 +59,14 @@ version changes, no new modules); the live data stays as it is (no demo reload).
   earlier releases' empty rehearsal networks on the fixed subnets are removed;
   `fetch_upstream.py fetch` ships source-only releases.
 
-Stage order: `fetch` (Cloud Shell) → `facts` → `build` → `backup` →
-`gateway` → `rehearse` → `cutover`. Not deployed; needs the owner.
+Stage order used: `fetch` (Cloud Shell) → `facts` → `build` → `backup` →
+`rehearse` → `gateway` → `cutover`; then the owner membership and `restart-check`.
+
+Rollback before new live writes: `release.py rollback` restores the final backup,
+removes `jakh-pdf-r6`, starts `jakh-pdf-r5` and r5. The gateway can stay: its
+8069 backup serves r5's websockets; `gateway-rollback` restores r1's file. The
+owner is now in companies 1 and 2, which r5's launcher refuses: after a rollback
+remove that one row first (as in the incident) or r5 will not start.
 
 **Incident, 22 October 2026 22:49–23:11 UTC (about 22 minutes, ERP only).** r6's
 `backup` stopped r5 and r5 then refused to start: its guard requires the owner
@@ -105,7 +139,7 @@ the VM `facts` → `build` (no-network rehearsal of every page) → `cutover`;
 route map. After cut-over, add the new main JS/CSS to the retained assets before
 the next website release.
 
-## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r5`)
+## Previous hosted release: 22 October 2026 (`jakh-maintenance-20261022-r5`)
 
 Sandboxed PDF service (governed reports print in production for the first
 time), role workspaces, implementation workbook, guided project set-up, phone

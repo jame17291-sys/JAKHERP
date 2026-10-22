@@ -12,9 +12,9 @@ workflow handover, CRM migration, branding and Designer. The connected fictional
 scenario lives in the existing My Company on the server. Designation presets
 and guided access setup were released on 19 October. The Project Command Centre
 login was released on 20 October using the same live database and filestore.
-The latest ERP release is r5 (`jakh-maintenance-20261022-r5`, live since 21:41 UTC
-on 22 October 2026): ten addons including the client/subcontractor portal, and
-governed PDFs through the sandboxed PDF service. `deploy/CURRENT-RELEASE.md` is the
+The latest ERP release is r6 (`jakh-maintenance-20261023-r6`, live since 23:38 UTC
+on 22 October 2026): ten addons including the client/subcontractor portal, governed
+PDFs through the sandboxed PDF service, 3 worker processes and a hardened gateway. `deploy/CURRENT-RELEASE.md` is the
 authority for current container, image and volume identities; the checkpoint
 table below is historical.
 

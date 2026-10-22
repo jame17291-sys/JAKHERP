@@ -56,7 +56,7 @@ PDF service (follow-up).
 - Walkthrough by designation: the Claude Docs document "JAKH ERP walkthrough by
   designation" (owner's account).
 
-## Prepared for r6 (23 October 2026, not yet released; details in `deploy/CURRENT-RELEASE.md`)
+## Released in r6 (22 October 2026, 23:38 UTC; details in `deploy/CURRENT-RELEASE.md`)
 
 - Faster dashboards: switching month/quarter/year reloads only the role centre
   (`jakh.dashboard.get_role_centre`), and the project portfolio page is
