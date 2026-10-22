@@ -1,5 +1,7 @@
 """Phone site entry: site receipts, snags and diary photos; fresh synthetic DB only."""
 import base64
+from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -116,6 +118,18 @@ class TestSiteEntry(TransactionCase):
         self.assertEqual((backorder.state != 'done', sum(backorder.move_ids.mapped('product_uom_qty'))), (True, 1))
         events = self.env['jakh.audit.event'].search([('resource_model', '=', 'jakh.site.receipt'), ('resource_id', '=', receipt.id)])
         self.assertEqual(set(events.mapped('operation')), {'site_receipt.submitted', 'site_receipt.validated'})
+
+    def test_receipt_validation_survives_a_clock_tick(self):
+        """Native Validate reads the clock twice; a second boundary in between must not block it."""
+        request = self.released_order(quantity=2)
+        receipt = self.env['jakh.site.receipt'].with_user(self.engineer).create({'request_id': request.id})
+        receipt.write({'photo_ids': [Command.link(self.photo(self.engineer, 'jakh.site.receipt', receipt).id)],
+                       'delivery_note_ref': 'DN-7783'})
+        receipt.action_submit()
+        start, ticks = fields.Datetime.now(), iter(range(10000))
+        with patch.object(fields.Datetime, 'now', side_effect=lambda *args: start + timedelta(seconds=next(ticks))):
+            receipt.with_user(self.storekeeper).action_validate()
+        self.assertEqual(request.purchase_order_id.picking_ids.state, 'done')
 
     def test_stores_return_a_receipt_to_site(self):
         request = self.released_order()

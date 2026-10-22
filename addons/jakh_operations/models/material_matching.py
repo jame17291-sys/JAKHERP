@@ -68,6 +68,16 @@ def _approved_order(purchase):
         raise UserError(_('Material matching requires the confirmed, unchanged approved requisition and purchase order.'))
 
 
+def _native_finish_revaluation(moves):
+    """Native Validate stamps the moves, then copies the picking's completion time onto them.
+    When the clock passes a second in between, that date change makes stock accounting
+    recompute the value of the just-completed moves; trust exactly that recomputation."""
+    from .material_workflow import _MATERIAL_FINISH
+    payload = moves.env.context.get('_jakh_material_finish_date')
+    return bool(isinstance(payload, tuple) and len(payload) == 3 and payload[0] is _MATERIAL_FINISH
+                and moves and all(move.picking_id.id in payload[1] for move in moves))
+
+
 def _counted_move(move):
     return bool(move._is_purchase_return() or move._should_count_for_quantity_received())
 
@@ -306,7 +316,8 @@ class MaterialReceiptMove(models.Model):
         # journal posts. Permit that private, already-matched calculation only;
         # it cannot grant permission to edit quantity, provenance or GL evidence.
         trusted = (self.env.context.get('_jakh_material_bill_post') is _BILL_POST
-                   or self.env.context.get('_jakh_material_receipt_post') is _STOCK_POST)
+                   or self.env.context.get('_jakh_material_receipt_post') is _STOCK_POST
+                   or _native_finish_revaluation(self))
         target = self.with_context(_jakh_material_receipt_value=_VALUE_POST) if trusted else self
         return super(MaterialReceiptMove, target)._set_value(recompute_date=recompute_date, skip_check=skip_check)
 
