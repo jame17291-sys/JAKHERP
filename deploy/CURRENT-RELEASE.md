@@ -18,7 +18,84 @@ the VM `facts` → `build` (no-network rehearsal of every page) → `cutover`;
 route map. After cut-over, add the new main JS/CSS to the retained assets before
 the next website release.
 
-## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r4`)
+## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r5`)
+
+Sandboxed PDF service (governed reports print in production for the first
+time), role workspaces, implementation workbook, guided project set-up, phone
+site entry, drawing register, client and subcontractor portals (`jakh_portal`),
+new tenders and breakdowns counted by business date, the review fixes of 23
+October (portal input/photo hardening, translated helper errors), and the
+demonstration data reloaded with the r5 records. Released with
+`deploy/release/release.py` from GitHub `09f69e8` (addons from `0ac6060`); cut
+over at 21:41 UTC on 22 October (01:41 on 23 October in the UAE). Receipts are
+private on the VM under `~/.jakh-releases/maintenance-20261022-r5/`.
+
+| Component | Identity |
+|---|---|
+| ERP container | `jakh-maintenance-r5-live` (r4 and older ERP containers kept stopped) |
+| PDF service | `jakh-pdf-r5` on the internal network `jakh-pdf-net` (`10.67.0.0/24`), shared only with the ERP; token `pdf-token` in the release folder, never printed |
+| ERP image | `sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532` |
+| Source/runtime manifests | `83b9ea21850895655b40c71dd795bf0795004da305e17d9293df75500d90bf77` / `87e73944157b43b9fd2d3a5f19046efdcaab0da20804a560265bb572abf95576` |
+| Overlay | 58 changed + 36 new JAKH files, none removed; no upstream changes |
+| AppArmor | `/etc/apparmor.d/jakh-pdf` (SHA-256 `0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157`), enforce mode; the host keeps `kernel.apparmor_restrict_unprivileged_userns=1` |
+| Database, data volume, website, gateway | unchanged identities |
+
+Upgraded: `jakh_core`, `jakh_estimate`, `jakh_operations`, `jakh_assurance`,
+`jakh_workflow`, `jakh_migration`, `jakh_branding`, `jakh_resources`.
+Installed: `jakh_portal` (20.0.1.0.0).
+
+**How it went.** A first attempt on 22 October from `f2c5282` completed
+`build` (19:26 UTC), `restore-demo-base` (the ERP was unavailable from about
+19:46 to 19:51 UTC) and `backup`; its `rehearse` stopped creating the rehearsal
+network because the finished r4 rehearsal's networks still held `10.65.0.0/24`
+and `10.66.0.0/24`. Facts also showed the VM is Ubuntu 24.04 with
+`apparmor_restrict_unprivileged_userns=1`, which the PDF service could not run
+under. The owner chose to remove the two empty r4 rehearsal networks, to set that
+build aside (`superseded-f2c5282/` in the release folder) and to rebuild from
+the commit with the review fixes and a narrow AppArmor profile for the PDF
+container only (`deploy/pdf/README.md`). Then: `build` from `09f69e8` (overlay
+verified against the real r4 runtime: 58/36/0) → `pdf-apparmor` → `rehearse`
+passed (21:24 UTC) → rehearsal containers removed → `cutover` (21:41:10 UTC)
+→ `demo`.
+
+Rehearsal and cut-over checks: login EN/AR (RTL), enquiries behind login,
+enquiry form and table, Brevo option, invite-only sign-up, module versions,
+`jakh_portal` installed, PDF service healthy, a request without the token
+refused, a governed PDF rendered through the service under the AppArmor
+profile. Record-count changes in both: 16 new tables created empty by the
+install and `portal_entry` 14 → 16 (the portal's two reviewed home entries);
+no existing business data changed. `intake_rejects_without_key` reads false
+through the gateway, as since r1 (the public path returns 404). The rehearsal
+also ran the demo seed and rolled it back. The ERP was unavailable from about
+21:38 to 21:41:11 UTC (observed from outside). Verified from outside
+afterwards: login 200 in English and Arabic (RTL), `/enquiries` 303 to login,
+`/my/jakh/projects` 303 to login (the portal route exists), `/web/signup` 404,
+website `/en/` and `/ar/` 200. The owner printed a governed PDF in production
+after the cut-over.
+
+**Demonstration data reloaded (owner's plan for r5, 22 October 2026).** The
+`demo` stage took its backup `demo-backup-20261022T214745Z` (ERP paused briefly),
+then loaded "JAKH Demo Contracting LLC" again with the r5 records: 135 records,
+26 designation people (`view-as.*`, no passwords) plus the portal client and
+subcontractor (`view-as.portal-client`, `view-as.portal-subcontractor`), seeded
+on 2026-10-22 (the VM's UTC date), no error. It finished at 21:54:50 UTC;
+afterwards login answered in under a second again in both languages.
+
+**Before r5's cut-over the live database had been reset** to r4's pre-seed
+backup by `restore-demo-base`; anything entered on jakh.net between the r4 demo
+load and 19:46 UTC on 22 October exists only in `pre-restore-backup/`.
+
+**Known limitations:** production runs one Odoo process (`workers=0`), so a
+long job such as the demo load slows every page while it runs (login took
+4-13 s during it). Finance dashboards compute each project's summary per page
+load (about 60 ms per project with the demo data).
+
+Rollback before new live writes: `release.py rollback` restores the final
+pre-cut-over backup (which has no demo data), removes `jakh-pdf-r5` and starts
+r4 again. The AppArmor profile stays installed; unused, it changes nothing.
+Removing only the demo means restoring this release's `demo-backup-*`.
+
+## Previous hosted release: 22 October 2026 (`jakh-maintenance-20261022-r4`)
 
 Dashboard figures that fit their cards, activity counts by business date,
 employee self-service, and the demonstration data reloaded on the UAE calendar.

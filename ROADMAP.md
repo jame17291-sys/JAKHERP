@@ -41,7 +41,7 @@ PDF service (follow-up).
   Procurement, Site, Quality/HSE, Document control, Clerks.
 - Menus simplified per role with contracting names.
 
-## Prepared for r5 (22 October 2026, not yet released)
+## Released in r5 (22 October 2026, 21:41 UTC; details in `deploy/CURRENT-RELEASE.md`)
 
 - Sandboxed PDF service for the governed reports (`deploy/pdf/README.md`).
 - Role workspaces: each designation sees only its own menus.
