@@ -234,7 +234,7 @@ class Dashboard(models.AbstractModel):
             kpis += [self._jakh_count_balance('estimates_draft', self.env._('Estimates in preparation'), 'jakh.estimate',
                                               [('state', '=', 'draft')], 'jakh_estimate.action_estimate'),
                      self._jakh_flow('estimates_approved', self.env._('Estimates approved'), 'jakh.estimate',
-                                     scope + [('state', 'in', ['approved', 'handed_over'])], 'write_date', None,
+                                     scope + [('state', 'in', ['approved', 'handed_over'])], 'approved_at', None,
                                      'jakh_estimate.action_estimate', period),
                      self._jakh_count_balance('boq_imports', self.env._('BOQ imports not yet committed'), 'jakh.boq.import.batch',
                                               [('state', '!=', 'committed')], 'jakh_estimate.action_boq_intake')]
@@ -250,7 +250,7 @@ class Dashboard(models.AbstractModel):
         gauges = [] if estimator else [self._jakh_win_rate_gauge()]
         if self._jakh_readable('jakh.estimate', 'margin_amount', 'sell_amount'):
             since = fields.Datetime.to_string(fields.Datetime.now() - relativedelta(months=12))
-            decided = scope + [('state', 'in', ['approved', 'handed_over']), ('write_date', '>=', since)]
+            decided = scope + [('state', 'in', ['approved', 'handed_over']), ('approved_at', '>=', since)]
             gauges.append(self._jakh_gauge('estimate_margin', self.env._('Approved estimate margin (12 months)'),
                                            self._jakh_ratio(self._jakh_total('jakh.estimate', decided, 'margin_amount') * 100,
                                                             self._jakh_total('jakh.estimate', decided, 'sell_amount')),

@@ -14274,8 +14274,8 @@ msgstr "التزامات مشاريع جديدة"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
-msgid "Requisitions raised"
-msgstr "طلبات الشراء المُنشأة"
+msgid "Requisitions approved"
+msgstr "طلبات الشراء المعتمدة"
 
 #. module: jakh_operations
 #. odoo-python
@@ -14412,8 +14412,8 @@ msgstr "مستودعات ومخازن مواقع الشركة النشطة. تت
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
-msgid "Material requests raised"
-msgstr "طلبات المواد المُنشأة"
+msgid "Material requests approved"
+msgstr "طلبات المواد المعتمدة"
 
 #. module: jakh_operations
 #. odoo-python

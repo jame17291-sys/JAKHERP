@@ -78,8 +78,8 @@ msgstr "الموظفون"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
-msgid "Employees added"
-msgstr "الموظفون المضافون"
+msgid "New joiners"
+msgstr "المنضمون الجدد"
 
 #. module: jakh_resources
 #. odoo-python

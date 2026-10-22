@@ -69,7 +69,7 @@ class Dashboard(models.AbstractModel):
                                         scope + [('state', 'in', ['purchase', 'done'])], 'date_approve', 'amount_untaxed',
                                         'purchase.purchase_form_action', period))
         kpis += [self._jakh_control_flow('commitments', self.env._('New project commitments'), 'commitment', period),
-                 self._jakh_flow('requisitions', self.env._('Requisitions raised'), 'jakh.purchase.request', scope, 'create_date', None,
+                 self._jakh_flow('requisitions', self.env._('Requisitions approved'), 'jakh.purchase.request', scope, 'approved_at', None,
                                  'jakh_operations.action_purchase_requests', period) if self._jakh_readable('jakh.purchase.request') else None,
                  self._jakh_count_balance('open_orders', self.env._('Orders not fully received'), 'purchase.order',
                                           [('state', '=', 'purchase'), ('receipt_status', '!=', 'full')], 'purchase.purchase_form_action')]
@@ -150,15 +150,15 @@ class Dashboard(models.AbstractModel):
     @api.model
     def _jakh_role_centre_site(self, period):
         scope = self._jakh_scope()
-        kpis = [self._jakh_flow('material_requests', self.env._('Material requests raised'), 'jakh.material.request', scope,
-                                'create_date', None, 'jakh_operations.action_material_requests', period)
+        kpis = [self._jakh_flow('material_requests', self.env._('Material requests approved'), 'jakh.material.request', scope,
+                                'approved_at', None, 'jakh_operations.action_material_requests', period)
                 if self._jakh_readable('jakh.material.request') else None,
                 self._jakh_flow('deliveries', self.env._('Deliveries received'), 'stock.picking',
                                 scope + [('state', '=', 'done'), ('picking_type_code', '=', 'incoming')], 'date_done', None,
                                 'stock.action_picking_tree_incoming', period)
                 if self._jakh_readable('stock.picking') else None,
                 self._jakh_flow('cases', self.env._('Quality and HSE cases raised'), 'jakh.assurance.case', scope,
-                                'create_date', None, 'jakh_assurance.action_cases', period)
+                                'submitted_at', None, 'jakh_assurance.action_cases', period)
                 if self._jakh_readable('jakh.assurance.case') else None,
                 self._jakh_flow('diaries', self.env._('Site diaries recorded'), 'jakh.site.diary', scope, 'date', None,
                                 'jakh_operations.action_site_diaries', period)
@@ -180,15 +180,15 @@ class Dashboard(models.AbstractModel):
             gauges.append(self._jakh_gauge('cases_overdue', self.env._('Open actions overdue'), self._jakh_ratio(overdue * 100, total),
                                            10, 100, 'percent', 'low', 'jakh_assurance.action_cases', open_cases))
         if self._jakh_readable('jakh.material.request'):
-            raised = self._jakh_period_sum('jakh.material.request', scope + [('state', '!=', 'cancelled')], 'create_date', None, period)
-            issued = self._jakh_period_sum('jakh.material.request', scope + [('state', '=', 'done')], 'create_date', None, period)
+            raised = self._jakh_period_sum('jakh.material.request', scope + [('state', '!=', 'cancelled')], 'approved_at', None, period)
+            issued = self._jakh_period_sum('jakh.material.request', scope + [('state', '=', 'done')], 'approved_at', None, period)
             gauges.append(self._jakh_gauge('requests_issued', self.env._('Material requests fully issued'), self._jakh_ratio(issued * 100, raised),
                                            80, 100, 'percent', 'high', 'jakh_operations.action_material_requests', scope))
         chart = self._jakh_monthly_count_chart('site_activity', self.env._('Site activity by month'), [
             (self.env._('Site diaries'), 'jakh.site.diary', scope, 'date'),
-            (self.env._('Material requests'), 'jakh.material.request', scope, 'create_date'),
+            (self.env._('Material requests'), 'jakh.material.request', scope, 'approved_at'),
             (self.env._('Deliveries'), 'stock.picking', scope + [('state', '=', 'done'), ('picking_type_code', '=', 'incoming')], 'date_done'),
-            (self.env._('Quality and HSE cases'), 'jakh.assurance.case', scope, 'create_date')], period)
+            (self.env._('Quality and HSE cases'), 'jakh.assurance.case', scope, 'submitted_at')], period)
         return {
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': gauges, 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick([
@@ -227,10 +227,10 @@ class Dashboard(models.AbstractModel):
             reminder_keys = ['revisions_review', 'revisions_overdue', 'revisions_draft']
         else:
             model = 'jakh.assurance.case'
-            kpis = [self._jakh_flow('raised', self.env._('Cases raised'), model, scope, 'create_date', None, 'jakh_assurance.action_cases', period),
-                    self._jakh_flow('ncrs', self.env._('Non-conformances raised'), model, scope + [('kind', '=', 'ncr')], 'create_date', None,
+            kpis = [self._jakh_flow('raised', self.env._('Cases raised'), model, scope, 'submitted_at', None, 'jakh_assurance.action_cases', period),
+                    self._jakh_flow('ncrs', self.env._('Non-conformances raised'), model, scope + [('kind', '=', 'ncr')], 'submitted_at', None,
                                     'jakh_assurance.action_cases', period),
-                    self._jakh_flow('incidents', self.env._('Incidents reported'), model, scope + [('kind', '=', 'incident')], 'create_date', None,
+                    self._jakh_flow('incidents', self.env._('Incidents reported'), model, scope + [('kind', '=', 'incident')], 'submitted_at', None,
                                     'jakh_assurance.action_cases', period),
                     self._jakh_count_balance('open', self.env._('Open cases'), model, [('state', 'not in', ['closed', 'cancelled'])],
                                              'jakh_assurance.action_cases'),
@@ -239,8 +239,8 @@ class Dashboard(models.AbstractModel):
                                              'jakh_assurance.action_cases')] if self._jakh_readable(model) else []
             gauges = []
             if self._jakh_readable(model):
-                raised = self._jakh_period_sum(model, scope, 'create_date', None, period)
-                closed = self._jakh_period_sum(model, scope + [('state', '=', 'closed')], 'create_date', None, period)
+                raised = self._jakh_period_sum(model, scope, 'submitted_at', None, period)
+                closed = self._jakh_period_sum(model, scope + [('state', '=', 'closed')], 'submitted_at', None, period)
                 open_cases = scope + [('state', 'not in', ['closed', 'cancelled'])]
                 gauges = [self._jakh_gauge('closure', self.env._('Cases raised this period now closed'), self._jakh_ratio(closed * 100, raised),
                                            80, 100, 'percent', 'high', 'jakh_assurance.action_cases', scope),

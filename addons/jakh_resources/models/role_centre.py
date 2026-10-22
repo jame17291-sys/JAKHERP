@@ -50,7 +50,7 @@ class Dashboard(models.AbstractModel):
         kpis = []
         if hr_officer:
             kpis += [self._jakh_count_balance('headcount', self.env._('Headcount'), 'hr.employee', [], 'hr.open_view_employee_list_my'),
-                     self._jakh_flow('joiners', self.env._('Employees added'), 'hr.employee', scope, 'create_date', None,
+                     self._jakh_flow('joiners', self.env._('New joiners'), 'hr.employee', scope, 'first_contract_date', None,
                                      'hr.open_view_employee_list_my', period)]
         if leave_officer:
             kpis += [self._jakh_flow('leave_days', self.env._('Time off taken'), 'hr.leave', scope + [('state', '=', 'validate')],
