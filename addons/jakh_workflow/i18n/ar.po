@@ -183,3 +183,564 @@ msgstr "استيراد ملفات جدول الكميات المُراجَعة"
 #: code:addons/jakh_workflow/process_navigation.py:0
 msgid "The opportunity must belong to the estimate company."
 msgstr "يجب أن تتبع الفرصة شركة التقدير نفسها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_project
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "1. Project"
+msgstr "1. المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_boq
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "2. BOQ"
+msgstr "2. جدول الكميات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_budget
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "3. Budget"
+msgstr "3. الموازنة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_team
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "4. Team"
+msgstr "4. الفريق"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_activate
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "5. Review & activate"
+msgstr "5. المراجعة والتفعيل"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "A director or project manager assigns the project team."
+msgstr "يعيّن المدير أو مدير المشروع فريق المشروع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Add %s to selected projects"
+msgstr "أضف %s إلى المشاريع المحددة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Apply team"
+msgstr "تطبيق الفريق"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Budgets are released."
+msgstr "تم اعتماد الموازنات."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Choose exactly one project manager."
+msgstr "اختر مدير مشروع واحدًا فقط."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Choose the project manager and team below, then apply."
+msgstr "اختر مدير المشروع والفريق أدناه، ثم طبّق."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Choose the tender estimate first."
+msgstr "اختر تقدير المناقصة أولًا."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__client_id
+msgid "Client"
+msgstr "العميل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Create the project"
+msgstr "إنشاء المشروع"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Create the project first."
+msgstr "أنشئ المشروع أولًا."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_activate__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_boq__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_budget__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_project__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_team__done
+msgid "Done"
+msgstr "منجز"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Enter the project name and client, then create the project."
+msgstr "أدخل اسم المشروع والعميل، ثم أنشئ المشروع."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Enter the project name."
+msgstr "أدخل اسم المشروع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__path__direct
+msgid "Existing or direct project"
+msgstr "مشروع قائم أو مباشر"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Finance completes the contract set-up and activates it."
+msgstr "تُكمل المالية إعداد العقد وتفعّله."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__path__tender
+msgid "From a won tender"
+msgstr "من مناقصة فائزة"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Give these people access to the project through Users & Access: %s"
+msgstr ""
+"امنح هؤلاء الأشخاص صلاحية الوصول إلى المشروع من خلال المستخدمون والصلاحيات: "
+"%s"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تشير إلى نشاط استثنائي."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_has_error
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Import the contract BOQ from Excel or enter it on the contract."
+msgstr "استورد جدول كميات العقد من إكسل أو أدخله في العقد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__jakh_process_intake_count
+msgid "Jakh Process Intake Count"
+msgstr "عدد دفعات الاستيراد المرتبطة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "New project set-up"
+msgstr "إعداد مشروع جديد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__onboarding_id
+msgid "Onboarding"
+msgstr "الإعداد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Open WBS & budgets"
+msgstr "فتح هيكل تجزئة العمل والموازنات"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Open the BOQ"
+msgstr "فتح جدول الكميات"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Open the contract"
+msgstr "فتح العقد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Open the estimate"
+msgstr "فتح التقدير"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__user_id
+msgid "Person"
+msgstr "الشخص"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__planner
+msgid "Planner"
+msgstr "مهندس التخطيط"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__progress
+msgid "Progress"
+msgstr "التقدم"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Project %s created."
+msgstr "تم إنشاء المشروع %s."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Project %s is ready."
+msgstr "المشروع %s جاهز."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__project_manager
+msgid "Project manager"
+msgstr "مدير المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__new_project_name
+msgid "Project name"
+msgstr "اسم المشروع"
+
+#. module: jakh_workflow
+#: model:ir.actions.act_window,name:jakh_workflow.action_project_onboarding
+#: model:ir.ui.menu,name:jakh_workflow.menu_project_onboarding
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Project set-up"
+msgstr "إعداد المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_project_onboarding
+msgid "Project set-up checklist"
+msgstr "قائمة إعداد المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_project_onboarding_team
+msgid "Project set-up team member"
+msgstr "عضو فريق إعداد المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__team_line_ids
+msgid "Project team"
+msgstr "فريق المشروع"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
+msgid ""
+"Project, BOQ, budget, team, then review and activate. Each step shows who "
+"does it and opens the right screen."
+msgstr ""
+"المشروع، ثم جدول الكميات، ثم الموازنة، ثم الفريق، ثم المراجعة والتفعيل. "
+"تُبيّن كل خطوة من ينفذها وتفتح الشاشة المناسبة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__quality
+msgid "Quality & HSE"
+msgstr "الجودة والصحة والسلامة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__quantity_surveyor
+msgid "Quantity surveyor"
+msgstr "مهندس الكميات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__role
+msgid "Role"
+msgstr "الدور"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسالة النصية"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
+msgid "Set up a project in five steps"
+msgstr "أعدّ مشروعًا في خمس خطوات"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.project_onboarding_button
+msgid "Set-up checklist"
+msgstr "قائمة الإعداد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__site_engineer
+msgid "Site engineer"
+msgstr "مهندس الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__path
+msgid "Starting point"
+msgstr "نقطة البداية"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"الحالة بناءً على الأنشطة\n"
+"متأخر: تجاوز تاريخ الاستحقاق\n"
+"اليوم: تاريخ النشاط هو اليوم\n"
+"مخطط: أنشطة مستقبلية."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_activate_note
+msgid "Step Activate Note"
+msgstr "ملاحظة خطوة التفعيل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_boq_note
+msgid "Step Boq Note"
+msgstr "ملاحظة خطوة جدول الكميات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_budget_note
+msgid "Step Budget Note"
+msgstr "ملاحظة خطوة الموازنة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_project_note
+msgid "Step Project Note"
+msgstr "ملاحظة خطوة المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_team_note
+msgid "Step Team Note"
+msgstr "ملاحظة خطوة الفريق"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__storekeeper
+msgid "Storekeeper"
+msgstr "أمين المخزن"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__team_applied
+msgid "Team Applied"
+msgstr "تم تطبيق الفريق"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Team assigned: %s"
+msgstr "تم تعيين الفريق: %s"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__estimate_id
+msgid "Tender estimate"
+msgstr "تقدير المناقصة"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The BOQ is in place."
+msgstr "جدول الكميات جاهز."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The contract is active."
+msgstr "العقد مفعّل."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid ""
+"The director approves the estimate and hands it over; this creates the "
+"project."
+msgstr "يعتمد المدير التقدير ويسلّمه؛ وينشئ ذلك المشروع."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The director checks each WBS budget and releases it."
+msgstr "يراجع المدير موازنة كل بند في هيكل تجزئة العمل ويعتمدها."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The estimator imports the BOQ workbook into the estimate."
+msgstr "يستورد مهندس التقدير ملف جدول الكميات إلى التقدير."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The project must be the one handed over from the tender estimate."
+msgstr "يجب أن يكون المشروع هو المُسلَّم من تقدير المناقصة."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The team is assigned."
+msgstr "تم تعيين الفريق."
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "There is no contract to activate yet."
+msgstr "لا يوجد عقد للتفعيل بعد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_activate__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_boq__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_budget__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_project__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_team__todo
+msgid "To do"
+msgstr "قيد التنفيذ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."

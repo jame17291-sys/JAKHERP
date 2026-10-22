@@ -83,6 +83,8 @@ export class JakhDashboard extends Component {
 
     openReport(report) { return this.action.doAction(report.action); }
 
+    openProjectSetup() { return this.action.doAction('jakh_workflow.action_project_onboarding'); }
+
     // ---------------------------------------------------------------- role centre
 
     async setPeriod(period) {

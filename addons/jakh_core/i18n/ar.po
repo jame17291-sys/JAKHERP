@@ -3010,3 +3010,8 @@ msgstr "نطاق المشاريع"
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_role_centre_layout
 msgid "Role centre layout"
 msgstr "تخطيط مركز الدور"
+
+#. module: jakh_core
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Set up a project"
+msgstr "إعداد مشروع"

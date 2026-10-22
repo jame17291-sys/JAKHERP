@@ -1,0 +1,18 @@
+id,name,model_id,group_id/id,operation,domain
+onboarding_manager,Director project set-up,jakh.project.onboarding,jakh_core.group_manager,crud,
+onboarding_pm,PM project set-up,jakh.project.onboarding,jakh_core.group_project_manager,cru,
+onboarding_estimator,Estimator project set-up,jakh.project.onboarding,jakh_core.group_estimator,cru,
+onboarding_commercial,Commercial project set-up,jakh.project.onboarding,jakh_core.group_commercial,cru,
+onboarding_finance,Finance project set-up,jakh.project.onboarding,jakh_core.group_finance,r,
+onboarding_company,Project set-up company scope,jakh.project.onboarding,,crud,"[('company_id', 'in', company_ids)]"
+onboarding_project,Project set-up project scope,jakh.project.onboarding,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+managed_readonly_jakh_project_onboarding,managed readonly jakh project onboarding,jakh.project.onboarding,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_onboarding,auditor read jakh project onboarding,jakh.project.onboarding,jakh_core.group_auditor,r,
+onboarding_team_manager,Director project set-up team,jakh.project.onboarding.team,jakh_core.group_manager,crud,
+onboarding_team_pm,PM project set-up team,jakh.project.onboarding.team,jakh_core.group_project_manager,crud,
+onboarding_team_estimator,Estimator project set-up team,jakh.project.onboarding.team,jakh_core.group_estimator,crud,
+onboarding_team_commercial,Commercial project set-up team,jakh.project.onboarding.team,jakh_core.group_commercial,crud,
+onboarding_team_finance,Finance project set-up team,jakh.project.onboarding.team,jakh_core.group_finance,r,
+onboarding_team_scope,Project set-up team scope,jakh.project.onboarding.team,,crud,"[('onboarding_id', 'access', 'read')]"
+managed_readonly_jakh_project_onboarding_team,managed readonly jakh project onboarding team,jakh.project.onboarding.team,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_onboarding_team,auditor read jakh project onboarding team,jakh.project.onboarding.team,jakh_core.group_auditor,r,

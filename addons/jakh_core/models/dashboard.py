@@ -88,6 +88,9 @@ class Dashboard(models.AbstractModel):
             'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
             'cards': cards,
             'portfolio': portfolio,
+            # The guided project set-up (jakh_workflow), for people who may start one.
+            'project_setup': bool('jakh.project.onboarding' in self.env
+                                  and self.env['jakh.project.onboarding'].has_access('create')),
             'notice': self.env._('Record counts for your selected companies and access rights. Overdue invoices and bills include only posted, unpaid or partially paid documents past their due date; payments in progress are excluded. Pending receipts exclude drafts and completed or cancelled transfers. No currency amounts are combined.'),
         }
 

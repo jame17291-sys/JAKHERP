@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Project set-up checklist: status from the real records; each step opens the existing action. -->
+  <record id="onboarding_list" model="ir.ui.view">
+    <field name="name">jakh.project.onboarding.list</field><field name="model">jakh.project.onboarding</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/><field name="path"/><field name="project_id" optional="show"/>
+        <field name="progress" widget="progressbar"/>
+        <field name="step_project" widget="badge" decoration-success="step_project == 'done'" optional="hide"/>
+        <field name="step_boq" widget="badge" decoration-success="step_boq == 'done'" optional="show"/>
+        <field name="step_budget" widget="badge" decoration-success="step_budget == 'done'" optional="show"/>
+        <field name="step_team" widget="badge" decoration-success="step_team == 'done'" optional="show"/>
+        <field name="step_activate" widget="badge" decoration-success="step_activate == 'done'" optional="show"/>
+      </list>
+    </field>
+  </record>
+  <record id="onboarding_form" model="ir.ui.view">
+    <field name="name">jakh.project.onboarding.form</field><field name="model">jakh.project.onboarding</field>
+    <field name="arch" type="xml">
+      <form string="Project set-up">
+        <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+          <field name="progress" widget="progressbar"/>
+          <group>
+            <group>
+              <field name="path" widget="radio" readonly="step_project == 'done'"/>
+              <field name="estimate_id" invisible="path != 'tender'" readonly="step_project == 'done'" options="{'no_create': True}"/>
+              <field name="new_project_name" invisible="path != 'direct' or project_id"/>
+              <field name="client_id" invisible="path != 'direct' or project_id"/>
+              <field name="project_id" invisible="not project_id" readonly="1"/>
+            </group>
+            <group><field name="company_id" groups="base.group_multi_company"/></group>
+          </group>
+          <group string="1. Project" col="1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <field name="step_project" widget="badge" decoration-success="step_project == 'done'" decoration-warning="step_project == 'todo'" nolabel="1"/>
+              <field name="step_project_note" nolabel="1" class="flex-grow-1"/>
+              <button name="action_step_project" type="object" class="btn-secondary" string="Open the estimate" invisible="path != 'tender'"/>
+              <button name="action_step_project" type="object" class="btn-primary" string="Create the project" invisible="path != 'direct' or project_id"/>
+            </div>
+          </group>
+          <group string="2. BOQ" col="1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <field name="step_boq" widget="badge" decoration-success="step_boq == 'done'" decoration-warning="step_boq == 'todo'" nolabel="1"/>
+              <field name="step_boq_note" nolabel="1" class="flex-grow-1"/>
+              <button name="action_step_boq" type="object" class="btn-secondary" string="Open the BOQ"/>
+            </div>
+          </group>
+          <group string="3. Budget" col="1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <field name="step_budget" widget="badge" decoration-success="step_budget == 'done'" decoration-warning="step_budget == 'todo'" nolabel="1"/>
+              <field name="step_budget_note" nolabel="1" class="flex-grow-1"/>
+              <button name="action_step_budget" type="object" class="btn-secondary" string="Open WBS &amp; budgets" invisible="step_project != 'done'"/>
+            </div>
+          </group>
+          <group string="4. Team" col="1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <field name="step_team" widget="badge" decoration-success="step_team == 'done'" decoration-warning="step_team == 'todo'" nolabel="1"/>
+              <field name="step_team_note" nolabel="1" class="flex-grow-1"/>
+              <button name="action_apply_team" type="object" class="btn-primary" string="Apply team" invisible="step_project != 'done'"
+                      groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+            </div>
+            <field name="team_line_ids" nolabel="1"><list editable="bottom"><field name="role"/><field name="user_id" options="{'no_create': True}"/></list></field>
+          </group>
+          <group string="5. Review &amp; activate" col="1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <field name="step_activate" widget="badge" decoration-success="step_activate == 'done'" decoration-warning="step_activate == 'todo'" nolabel="1"/>
+              <field name="step_activate_note" nolabel="1" class="flex-grow-1"/>
+              <button name="action_step_activate" type="object" class="btn-secondary" string="Open the contract" invisible="step_boq != 'done'"/>
+            </div>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_project_onboarding" model="ir.actions.act_window">
+    <field name="name">Project set-up</field><field name="res_model">jakh.project.onboarding</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Set up a project in five steps</p>
+      <p>Project, BOQ, budget, team, then review and activate. Each step shows who does it and opens the right screen.</p></field>
+  </record>
+  <menuitem id="menu_project_onboarding" name="Project set-up" parent="jakh_core.menu_construction" action="action_project_onboarding" sequence="31"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_estimator,jakh_core.group_commercial,jakh_core.group_finance"/>
+  <record id="project_onboarding_button" model="ir.ui.view">
+    <field name="name">project.project.jakh.onboarding</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/>
+    <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_jakh_onboarding" type="object" class="oe_stat_button" icon="fa-list-ol" string="Set-up checklist" groups="jakh_core.group_manager,jakh_core.group_project_manager"/></xpath></field>
+  </record>
+</odoo>
