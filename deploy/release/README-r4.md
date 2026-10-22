@@ -143,6 +143,10 @@ data with the r5 records.
   `KNOWN_LIMITATIONS` is empty: the PDF checks block.
 - `promoted_launcher.py`: r4 appended to `PARENTS`, r4's runtime manifest as
   `EXPECTED_PARENT_RUNTIME`, `jakh_portal` added to `ADDED_REQUIRED_MODULES`.
+- `expected-delta.json` (23 October 2026): source commit `0ac6060`, which adds the
+  review fixes (portal input/photo hardening, translated helper errors). Against
+  r4's addons (`dcd48e3`): 58 changed and 36 new files, nothing removed, so
+  `EXPECTED_FILE_COUNT = 94`. `build` re-checks this against the real r4 runtime.
 - PDF service (`deploy/pdf/README.md`):
   - `facts` reports the host's user-namespace settings and the Docker subnets
     in use.

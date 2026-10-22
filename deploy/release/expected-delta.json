@@ -1,6 +1,6 @@
 {
  "release": "jakh-maintenance-20261022-r5",
- "source_commit": "96dd5a557cca381273c55e3b0716824810306b5d",
+ "source_commit": "0ac606041614dca406ed700bbd3be4ec52997de9",
  "basis": "Live r4 runtime (addons from dcd48e3) compared with the reviewed commit; jakh_portal is new; no new upstream apps",
  "changed": [
   "addons/jakh_assurance/__manifest__.py",
@@ -11,6 +11,7 @@
   "addons/jakh_branding/__manifest__.py",
   "addons/jakh_branding/controllers/view_as.py",
   "addons/jakh_branding/i18n/ar.po",
+  "addons/jakh_branding/models/brevo_mail.py",
   "addons/jakh_branding/models/view_as.py",
   "addons/jakh_branding/static/src/view_as.js",
   "addons/jakh_branding/static/src/view_as.xml",
@@ -41,6 +42,7 @@
   "addons/jakh_operations/models/__init__.py",
   "addons/jakh_operations/models/construction_dimensions.py",
   "addons/jakh_operations/models/material_matching.py",
+  "addons/jakh_operations/models/material_workflow.py",
   "addons/jakh_operations/models/pdf_renderer.py",
   "addons/jakh_operations/models/role_centre.py",
   "addons/jakh_operations/models/role_centre_delivery.py",

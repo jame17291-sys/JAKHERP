@@ -36,7 +36,7 @@ SHA=re.compile(r'[0-9a-f]{64}')
 EXPECTED_RELEASE='jakh-maintenance-20261022-r5'
 RELEASE_DIR='/opt/jakh-maintenance-r5-release'
 # Payload files of this release's source overlay, upstream vendor_new files included.
-EXPECTED_FILE_COUNT=92
+EXPECTED_FILE_COUNT=94
 EXPECTED_PARENT_IMAGE='sha256:a3210ca06d3931cdcb878ad1195591d271f2bda245fc7beda27692d896d5d15a'
 EXPECTED_PARENT_RUNTIME='9c1745f010a41a3cbc191f59f99d050736465ac11f0c69cfd737605b0c7b6728'
 # Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
