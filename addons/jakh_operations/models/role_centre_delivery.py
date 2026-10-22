@@ -242,7 +242,7 @@ class Dashboard(models.AbstractModel):
             pipeline = scope + [('type', '=', 'opportunity'), ('won_status', '=', 'pending')]
             kpis += [self._jakh_balance('pipeline', self.env._('Open tender pipeline'), 'crm.lead', pipeline, 'expected_revenue', 'jakh_core.action_crm'),
                      self._jakh_flow('new_tenders', self.env._('New tender opportunities'), 'crm.lead', scope + [('type', '=', 'opportunity')],
-                                     'create_date', None, 'jakh_core.action_crm', period),
+                                     'jakh_received_on', None, 'jakh_core.action_crm', period),
                      self._jakh_awards_kpi(period)]
         if self._jakh_readable('jakh.estimate', 'sell_amount'):
             kpis.append(self._jakh_balance('estimates_review', self.env._('Estimates in review (sell value)'), 'jakh.estimate',

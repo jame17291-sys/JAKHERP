@@ -73,9 +73,9 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
                    'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
-                   'jakh_resources': '20.0.1.1.0'}
+                   'jakh_resources': '20.0.1.2.0'}
 # Existing business tables a reviewed install may add rows to. r4 installs nothing; the
 # jakh_resources upgrade adds employee self-service groups to the designations.
 INSTALL_MAY_CHANGE = ('jakh_access_preset_group_rel',)

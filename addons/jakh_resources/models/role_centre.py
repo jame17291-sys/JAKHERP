@@ -125,7 +125,7 @@ class Dashboard(models.AbstractModel):
                                          'maintenance.hr_equipment_action')]
         if requests:
             kpis += [self._jakh_flow('breakdowns', self.env._('Breakdowns reported'), 'maintenance.request',
-                                     scope + [('maintenance_type', '=', 'corrective')], 'create_date', None, REQUESTS, period),
+                                     scope + [('maintenance_type', '=', 'corrective')], 'jakh_reported_on', None, REQUESTS, period),
                      self._jakh_flow('completed', self.env._('Maintenance completed'), 'maintenance.request',
                                      scope + [('state', '=', 'done')], 'close_date', None, REQUESTS, period),
                      self._jakh_count_balance('open_requests', self.env._('Open maintenance requests'), 'maintenance.request',

@@ -232,3 +232,11 @@ class Dashboard(models.AbstractModel):
     def _jakh_reports(self, rows):
         return [{'label': label, 'action': action} for label, action in rows
                 if self.env.ref(action, raise_if_not_found=False)]
+
+
+class CrmLead(models.Model):
+    _inherit = 'crm.lead'
+
+    # The business date a tender or enquiry arrived, for activity counts (entry time is not it
+    # when opportunities are imported or entered later).
+    jakh_received_on = fields.Date(string='Received on', default=lambda self: fields.Date.context_today(self), index=True)

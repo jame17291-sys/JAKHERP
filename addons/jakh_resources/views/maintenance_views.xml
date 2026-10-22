@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_maintenance_request_jakh_reported" model="ir.ui.view">
+        <field name="name">maintenance.request.jakh.reported</field><field name="model">maintenance.request</field><field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='maintenance_type']" position="after"><field name="jakh_reported_on"/></xpath>
+        </field>
+    </record>
+</odoo>

@@ -358,3 +358,8 @@ msgstr "هيكل تقسيم العمل"
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Without a WBS"
 msgstr "دون هيكل تقسيم العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_reported_on
+msgid "Reported on"
+msgstr "تاريخ البلاغ"

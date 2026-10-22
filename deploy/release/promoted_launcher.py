@@ -45,9 +45,9 @@ PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a87
  ('jakh-maintenance-20261021-r1','/opt/jakh-maintenance-release','a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'),
  ('jakh-maintenance-20261021-r2','/opt/jakh-maintenance-r2-release','c0df58ae64ea52b72571c6dbf1a3eb4394bc213d082c4fe41b9262ae2c3a2eac'),
  ('jakh-maintenance-20261022-r3','/opt/jakh-maintenance-r3-release','991d05822b8f0cbf0b8163a3a2d3c63165857cca2bb87afcf842acf61da5de4e'))
-EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
+EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
  'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
- 'jakh_resources': '20.0.1.1.0'}
+ 'jakh_resources': '20.0.1.2.0'}
 # Modules later releases installed (release.NEW_MODULES, cumulative), e.g. jakh_resources from r4.
 ADDED_REQUIRED_MODULES=('hr','hr_holidays','hr_attendance','hr_timesheet','maintenance','fleet',
  'purchase_requisition','jakh_resources')

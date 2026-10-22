@@ -3015,3 +3015,8 @@ msgstr "تخطيط مركز الدور"
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Set up a project"
 msgstr "إعداد مشروع"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_crm_lead__jakh_received_on
+msgid "Received on"
+msgstr "تاريخ الاستلام"

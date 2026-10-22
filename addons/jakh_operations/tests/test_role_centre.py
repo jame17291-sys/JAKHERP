@@ -111,6 +111,18 @@ class TestRoleCentre(TransactionCase):
                         self.assertIn(centre['chart']['kind'], ('bars', 'line'))
                         self.assertTrue(all(point.keys() == {'label', 'value'} for series in centre['chart']['series'] for point in series['points']))
 
+    def test_new_tenders_count_by_received_date_not_entry_time(self):
+        tendering = self.designated(self.env.ref('jakh_core.access_preset_tendering_manager'))
+        before = self.kpi(self.centre(tendering), 'new_tenders')['value']
+        today = fields.Date.context_today(self.env['jakh.dashboard'])
+        Leads = self.env['crm.lead'].with_user(tendering)
+        fresh, imported = Leads.create([{'name': 'Role centre tender A', 'type': 'opportunity'},
+                                        {'name': 'Role centre tender B', 'type': 'opportunity',
+                                         'jakh_received_on': today - relativedelta(months=2)}])
+        self.assertEqual(fresh.jakh_received_on, today)
+        self.assertEqual(self.kpi(self.centre(tendering), 'new_tenders')['value'] - before, 1,
+                         'A tender received two months ago and entered today belongs to its received month')
+
     def test_quarter_and_year_compare_with_the_same_span_last_time(self):
         Dashboard = self.env['jakh.dashboard']
         today = fields.Date.context_today(Dashboard)

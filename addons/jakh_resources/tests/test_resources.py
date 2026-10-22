@@ -358,7 +358,7 @@ class TestJakhResources(TransactionCase):
         Equipment = self.env['maintenance.equipment'].with_user(plant)
         excavator, crane = Equipment.create([{'name': 'QA Excavator 20 t'}, {'name': 'QA Mobile crane 50 t'}])
         Requests = self.env['maintenance.request'].with_user(plant)
-        _leak, service, _next = Requests.create([
+        leak, service, _next = Requests.create([
             {'name': 'QA hydraulic leak', 'equipment_id': excavator.id, 'maintenance_type': 'corrective'},
             {'name': 'QA 250 h service', 'equipment_id': crane.id, 'maintenance_type': 'preventive'},
             {'name': 'QA 500 h service', 'equipment_id': crane.id, 'maintenance_type': 'preventive'},
@@ -388,6 +388,10 @@ class TestJakhResources(TransactionCase):
         self.assertEqual([(series['label'], series['points'][-1]['value']) for series in centre['chart']['series']],
                          [('Preventive', 1), ('Breakdowns', 0)])
         self.assertTrue(centre['reports'])
+        # Counts follow the reported date, not when the request was typed in.
+        self.assertEqual(leak.jakh_reported_on, fields.Date.context_today(leak))
+        leak.write({'jakh_reported_on': leak.jakh_reported_on - relativedelta(months=2)})
+        self.assertEqual({kpi['key']: kpi for kpi in self.centre(plant)['kpis']}['breakdowns']['value'], 0)
 
     def test_preset_arabic_survives_core_catalog_loads_and_upgrades(self):
         self.env['res.lang']._activate_lang('ar_001')
