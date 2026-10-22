@@ -4,7 +4,59 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r3`)
+## Current hosted release: 22 October 2026 (`jakh-maintenance-20261022-r4`)
+
+Dashboard figures that fit their cards, activity counts by business date,
+employee self-service, and the demonstration data reloaded on the UAE calendar.
+Released with `deploy/release/release.py` from GitHub `bae6e24` (addons from
+`dcd48e3`): facts → build → restore-demo-base → backup → rehearse (twice; the
+first found that self-service reached only fresh installations, fixed by the
+`jakh_resources` 20.0.1.1.0 migration) → rebuild → rehearse → cutover → demo.
+Receipts are private on the VM under `~/.jakh-releases/maintenance-20261022-r4/`.
+
+| Component | Identity |
+|---|---|
+| ERP container | `jakh-maintenance-r4-live` (r3/r2/r1 containers kept stopped) |
+| ERP image | `sha256:a3210ca06d3931cdcb878ad1195591d271f2bda245fc7beda27692d896d5d15a` (read from the VM screen) |
+| Source/runtime manifests | `245bf779c4b22d486abc35a11170f81a57ee4f8a8450bddeb29397c77dda20fb` / `9c1745f010a41a3cbc191f59f99d050736465ac11f0c69cfd737605b0c7b6728` |
+| Overlay | 16 changed + 1 new JAKH files; no upstream changes |
+| Database, data volume, website, gateway | unchanged identities |
+
+Upgraded: `jakh_core`, `jakh_operations`, `jakh_branding`, `jakh_resources`
+(20.0.1.1.0: its migration gives existing designations time-off and attendance
+self-service once; read-only designations excluded). Cut-over checks passed
+(login EN/AR, enquiries behind login, Brevo option, enquiry screens, invite-only
+sign-up, module versions); intake reads false through the gateway as in r3.
+Verified from outside afterwards: login 200 with the JAKH login, Arabic RTL,
+`/enquiries` 303, website home 200.
+
+**Demonstration data reloaded (owner's choice, 22 October 2026).** Posted
+records cannot be redated, so `restore-demo-base` first kept everything in a
+safety backup (`pre-restore-backup/`) and returned the database and filestore
+to r3's pre-seed backup (`maintenance-20261022-r3/demo-backup-20261022T084942Z`,
+hashes verified; ERP paused 110 s). Anything entered on jakh.net between the r3
+demo and this restore exists only in that safety backup. The r4 `demo` stage then
+loaded "JAKH Demo Contracting LLC" again on the UAE calendar (AED, 126 records,
+26 people, 5 projects, no error): documents on UAE working days only, the 14
+official MoHRE public holidays in HR, leave within its calendar year, demo
+people on Dubai time.
+
+**Disk:** 3.7 GB free (88%). About 6.9 GB of Docker volumes belong to stopped
+or still-running historical test stacks from 16-20 October
+(`jakh-control-fixes-r2-a5-working-db`, `jakh-rehearsal-…-designer-…-working-db`,
+`deploy-db-1` still run; 84 stopped containers). Review and remove them as a
+separate, owner-approved clean-up; they may hold old practice data.
+
+**Known limitations:** governed PDF reports still need the sandboxed PDF
+service. "Breakdowns reported" and "New tender opportunities" still count by
+entry time (Odoo keeps no other date for them), so on the demo they show the
+whole seeded history in October.
+
+Rollback before new live writes: `release.py rollback` restores the
+pre-cut-over backup (taken after the restore, so without demo data) and starts
+r3. Removing only the demo means restoring this release's `demo-backup-*`.
+
+## Previous hosted release: 22 October 2026 (`jakh-maintenance-20261022-r3`)
 
 Role centres for every designation, guarantees register, daily site diary,
 new HR/leave/attendance/timesheets/maintenance/fleet/purchase-agreement apps,
