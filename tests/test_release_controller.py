@@ -166,7 +166,8 @@ class ReleaseController(unittest.TestCase):
                                ({'NEW_MODULES': ('hr', 'jakh_resources'),
                                  'MODULE_VERSIONS': {k: v for k, v in versions.items() if k != 'jakh_resources'}}, 'MODULE_VERSIONS'),
                                ({'NEW_MODULES': ('hr', 'jakh_resources', 'jakh_branding'), 'MODULE_VERSIONS': versions}, 'both')):
-            with self.subTest(change=change), mock.patch.multiple(release, **change), self.assertRaises(release.Stop) as stopped:
+            with self.subTest(change=change), mock.patch.multiple(release, **{'MODULES': ('jakh_branding',), **change}), \
+                    self.assertRaises(release.Stop) as stopped:
                 release.check_plan(delta)
             self.assertIn(reason, str(stopped.exception))
 
@@ -257,6 +258,66 @@ class ReleaseController(unittest.TestCase):
         self.assertEqual((done['source_head'], set(done['scripts_sha256'])), ('abc123', {'fake_seed.py'}))
         with mock.patch.multiple(release, DEMO_SEED='fake_seed', **patches), self.assertRaises(release.Stop):
             release.stage_demo(None)  # once only
+
+    def parent_demo(self, tamper=False):
+        """A parent release folder with a completed demo stage and its pre-seed backup."""
+        releases = Path(self.temporary.name) / 'releases'
+        parent = releases / release.PARENT_FOLDER
+        backup = parent / 'demo-backup-20261022T080000Z'
+        backup.mkdir(parents=True, exist_ok=True)
+        (backup / 'jakh_prod.dump').write_bytes(b'dump')
+        (backup / 'data.tar').write_bytes(b'files')
+        taken = {'directory': str(backup), 'dump_sha256': release.sha(b'dump'), 'data_sha256': release.sha(b'files'),
+                 'counts': {'account_move': 30, 'ir_ui_view': 900}}
+        (parent / 'demo-backup.receipt.json').write_text(json.dumps(taken))
+        (parent / 'demo.receipt.json').write_text(json.dumps({'backup': str(backup)}))
+        if tamper:
+            (backup / 'data.tar').write_bytes(b'changed')
+        return releases
+
+    def test_restore_demo_base_keeps_a_safety_backup_and_restores_the_verified_parent_backup(self):
+        release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
+        steps = mock.Mock()
+        steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'data_sha256': 'f' * 64, 'counts': {'account_move': 99}}
+        steps.table_counts.return_value = {'account_move': 30, 'ir_ui_view': 950}
+        patches = dict(gateway_port=mock.Mock(return_value=8080), db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
+                       backup_into=steps.backup_into, run=steps.run, restore_into=steps.restore_into,
+                       table_counts=steps.table_counts, start_and_check=steps.start_and_check)
+        with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(tamper=True), **patches), \
+                self.assertRaises(release.Stop) as stopped:
+            release.stage_restore_demo_base(None)
+        self.assertIn('changed after it was taken', str(stopped.exception))
+        steps.stop_app.assert_not_called()
+        with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(), **patches), redirect_stdout(io.StringIO()):
+            release.stage_restore_demo_base(None)
+        self.assertEqual([call[0] for call in steps.mock_calls if call[0] in ('stop_app', 'backup_into', 'run', 'restore_into', 'start_and_check')],
+                         ['stop_app', 'backup_into', 'run', 'restore_into', 'start_and_check'])
+        self.assertEqual(steps.run.call_args.args[-1], release.DATABASE)
+        self.assertEqual(steps.backup_into.call_args.args[0], release.RELEASE_ROOT / 'pre-restore-backup')
+        self.assertTrue(steps.restore_into.call_args.kwargs['clear_files'])
+        self.assertEqual(release.read_receipt('pre-restore-backup')['counts'], {'account_move': 99})
+        with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(), **patches), self.assertRaises(release.Stop):
+            release.stage_restore_demo_base(None)  # once only
+
+    def test_restore_demo_base_stops_with_the_undo_hint_when_counts_differ(self):
+        release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
+        steps = mock.Mock()
+        steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'data_sha256': 'f' * 64, 'counts': {}}
+        steps.table_counts.return_value = {'account_move': 31}
+        with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(), gateway_port=mock.Mock(return_value=8080),
+                                              db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
+                                              backup_into=steps.backup_into, run=steps.run, restore_into=steps.restore_into,
+                                              table_counts=steps.table_counts, start_and_check=steps.start_and_check), \
+                self.assertRaises(release.Stop) as stopped:
+            release.stage_restore_demo_base(None)
+        self.assertIn('restore-demo-base-undo', str(stopped.exception))
+        steps.start_and_check.assert_not_called()
+
+    def test_backup_waits_for_the_demo_restore_when_the_release_reloads_the_demo(self):
+        release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
+        with self.live(), mock.patch.object(release, 'RESTORE_PARENT_DEMO_BACKUP', True), self.assertRaises(release.Stop) as stopped:
+            release.stage_backup(None)
+        self.assertIn('restore-demo-base', str(stopped.exception))
 
     def test_receipts_are_private_and_record_the_release(self):
         data = release.receipt('facts-check', {'value': 1})

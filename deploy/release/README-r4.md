@@ -105,6 +105,30 @@ in the image; the rehearsal run shows whether both hold.
   - Append r3 to `PARENTS`.
 - `expected-delta.json`: `vendor_new`, `vendor_tree` and `vendor_auto_install_skipped` as above.
 
+**r4 as released (22 October 2026; parent: live r3, which already combined the
+planned r3 and r4).** No new apps. It upgrades `jakh_core`, `jakh_operations`,
+`jakh_branding` and `jakh_resources` and reloads the demonstration data on the
+UAE calendar. The owner chose that on 22 October 2026. Posted records cannot be
+redated, so the database goes back to r3's pre-seed backup first.
+
+- `release.py`: r3's values as parent, `NEW_MODULES = ()`, `INSTALL_FROM_RUNTIME = ()`.
+  `INSTALL_MAY_CHANGE = ('jakh_access_preset_group_rel',)` covers the self-service
+  groups the `jakh_resources` upgrade adds to the designations.
+  `RESTORE_PARENT_DEMO_BACKUP = True`.
+- `promoted_launcher.py`: r3 appended to `PARENTS`. `EXPECTED_PARENT_RUNTIME`
+  is r3's runtime manifest (`ccddc957…6e2b`). `ADDED_REQUIRED_MODULES` stays
+  unchanged (cumulative).
+- Stage order on the VM: `facts`, `build`, `restore-demo-base`, `backup`,
+  `rehearse`, `cutover`, `demo`. `restore-demo-base` does the following:
+  - Checks the parent's `demo.receipt.json` and `demo-backup.receipt.json`
+    name the same backup, and that its files still have their recorded SHA-256.
+  - Stops the ERP and takes a safety backup of everything to `pre-restore-backup/`.
+  - Drops the database and restores the pre-seed backup (filestore too).
+  - Checks the business table counts against that backup's receipt, then
+    starts the ERP again.
+  - If it stops part-way, `restore-demo-base-undo` puts the safety backup back.
+    The undo is allowed only before `backup`.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

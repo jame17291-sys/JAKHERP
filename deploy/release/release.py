@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261021-r2 release
-(Brevo mail delivery and the compact enquiry screen; parent: the live r1 ERP).
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261022-r4 release
+(dashboard figures, business-dated activity counts, employee self-service and the
+demonstration data reloaded on the UAE calendar; parent: the live r3 ERP).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -12,6 +13,10 @@ first problem without guessing or retrying):
   facts     read-only: live identities, run configuration and space
   build     no downtime: verified overlay image (with any reviewed upstream
             addons shipped beside the checkout), launcher facts, website image
+  restore-demo-base  only when RESTORE_PARENT_DEMO_BACKUP (r4), after build:
+            short ERP stop, safety backup of everything, then the database and
+            filestore return to the parent's pre-seed demo backup (verified by
+            its receipts); restore-demo-base-undo puts the safety backup back
   backup    short ERP stop: matched database dump + filestore archive, ERP
             restarted unchanged
   rehearse  copies only: restore the backup into a disposable stack, install
@@ -50,39 +55,36 @@ import urllib.request
 # ---------------------------------------------------------------- release identity
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
-RELEASE = 'jakh-maintenance-20261022-r3'
-RELEASE_FOLDER = 'maintenance-20261022-r3'        # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r3-release'  # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:4d43d9ba0f572a16a5ee5568f364743335c067a30fc99e7009a7f0574aa40154'
-PARENT_TAG = 'jakh-erp:live-parent-r2'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261021-r2'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r2-live'
-NEW_APP = 'jakh-maintenance-r3-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261022-r3'
-REHEARSAL = 'jakh-maint-r3-rehearsal'
-# r3 combines the planned r3 (role centres, guarantees, site diary, demo data) and r4 (new apps).
-MODULES = ('jakh_core', 'jakh_operations', 'jakh_branding')   # upgraded with -u
-NEW_MODULES = ('hr', 'hr_holidays', 'hr_attendance', 'hr_timesheet', 'maintenance', 'fleet',
-               'purchase_requisition', 'jakh_resources')      # installed with -i in the same run
+RELEASE = 'jakh-maintenance-20261022-r4'
+RELEASE_FOLDER = 'maintenance-20261022-r4'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r4-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:9237ea37659c5a751ee1d4ceb770dc3401535ca9c474134848c41e987222d598'
+PARENT_TAG = 'jakh-erp:live-parent-r3'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261022-r3'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r3-live'
+NEW_APP = 'jakh-maintenance-r4-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261022-r4'
+REHEARSAL = 'jakh-maint-r4-rehearsal'
+# r4: dashboard figures that fit their cards, business dates for the activity counts,
+# employee self-service, and the demonstration data reloaded on the UAE calendar.
+MODULES = ('jakh_core', 'jakh_operations', 'jakh_branding', 'jakh_resources')   # upgraded with -u
+NEW_MODULES = ()          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with
-# -i too, not required by the guard): l10n_ae for the UAE demonstration company.
-INSTALL_FROM_RUNTIME = ('l10n_ae',)
+# -i too, not required by the guard).
+INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
 MODULE_VERSIONS = {'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
                    'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
                    'jakh_resources': '20.0.1.0.0'}
-# Existing business tables a reviewed install may add rows to (from the first rehearsal report).
-# Reviewed from the first r3 rehearsal: native setup rows the new apps add (timesheets' Internal
-# project with its tasks, stages and analytic account, a timesheet product, HR/plant designation
-# presets and groups, a portal entry, two spreadsheet dashboards) plus l10n_ae's UAE VAT report
-# and its tax-report tags (second rehearsal).
-INSTALL_MAY_CHANGE = ('account_analytic_account', 'jakh_access_preset', 'jakh_access_preset_group_rel', 'portal_entry',
-                      'product_product', 'product_template', 'project_project', 'project_task', 'project_task_type',
-                      'project_task_type_rel', 'project_task_user_rel', 'spreadsheet_dashboard',
-                      'account_report', 'account_report_column', 'account_report_expression', 'account_report_line',
-                      'res_country_group', 'res_country_res_country_group_rel', 'account_account_tag')
+# Existing business tables a reviewed install may add rows to. r4 installs nothing; the
+# jakh_resources upgrade adds employee self-service groups to the designations.
+INSTALL_MAY_CHANGE = ('jakh_access_preset_group_rel',)
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
+# Before its backup, this release returns the live database to the backup the parent's demo
+# stage took just before its seed, so the demo stage can load the data again (the owner chose
+# this on 22 October 2026: the demo data moves onto the UAE calendar).
+RESTORE_PARENT_DEMO_BACKUP = True
 DEMO_SEED = 'seed_sales_demo'   # scripts/<module> whose run(env, commit) the demo stage calls
 # ---------------------------------------------------------------- end of release identity
 
@@ -483,6 +485,8 @@ def start_and_check(name, port):
 
 def stage_backup(_args):
     read_receipt('build')
+    if RESTORE_PARENT_DEMO_BACKUP:
+        read_receipt('restore-demo-base')
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     target = RELEASE_ROOT / 'backup'
     require(not target.exists(), 'A backup already exists; inspect it before taking another')
@@ -952,9 +956,76 @@ def stage_rollback(_args):
     report(receipt('rollback', {'restored_from': str(final), 'old_app_running': running(LIVE_APP)}))
 
 
+def parent_demo_backup():
+    """The parent's pre-seed backup, verified against the parent's own receipts."""
+    parent = RELEASES / PARENT_FOLDER
+    paths = parent / 'demo.receipt.json', parent / 'demo-backup.receipt.json'
+    require(all(path.is_file() for path in paths), 'The parent release has no completed demo stage')
+    demo, taken = (json.loads(path.read_text()) for path in paths)
+    source = Path(taken['directory'])
+    require(source == Path(demo['backup']) and source.parent == parent and source.name.startswith('demo-backup-'),
+            'The parent demo receipts do not name the same backup')
+    require((source / 'jakh_prod.dump').is_file() and (source / 'data.tar').is_file(), 'The parent demo backup is missing')
+    require(file_sha(source / 'jakh_prod.dump') == taken['dump_sha256'] and file_sha(source / 'data.tar') == taken['data_sha256'],
+            'The parent demo backup changed after it was taken')
+    return source, taken
+
+
+def stage_restore_demo_base(_args):
+    """Before backup: keep everything in a safety backup, then return the live
+    database and filestore to the parent's pre-seed demo backup."""
+    require(RESTORE_PARENT_DEMO_BACKUP, 'This release does not restore the parent demo backup')
+    read_receipt('build')
+    require(not (RELEASE_ROOT / 'restore-demo-base.receipt.json').exists(), 'Already restored; see restore-demo-base.receipt.json')
+    require(not (RELEASE_ROOT / 'backup').exists(), 'The release backup already exists; restore only before it')
+    require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
+    source, taken = parent_demo_backup()
+    user = db_env()
+    port = gateway_port()
+    safety = RELEASE_ROOT / 'pre-restore-backup'
+    require(not safety.exists(), 'A pre-restore backup already exists; inspect it first')
+    receipt('restore-demo-base-intent', {'source': str(source), 'safety_backup': str(safety)})
+    stop_app(LIVE_APP)
+    stopped = time.time()
+    details = backup_into(safety)
+    receipt('pre-restore-backup', details)
+    try:
+        run('docker', 'exec', LIVE_DB, 'dropdb', '-U', user, DATABASE)
+        restore_into(LIVE_DB, DATA_VOLUME, source, user, clear_files=True)
+        require(business(table_counts(LIVE_DB, DATABASE, user)) == business(taken['counts']),
+                'Restored database differs from the demo backup counts')
+    except Stop as error:
+        raise Stop('%s. The ERP is stopped; run restore-demo-base-undo to put the safety backup back' % error) from None
+    start_and_check(LIVE_APP, port)
+    report(receipt('restore-demo-base', {'restored_from': str(source), 'safety_backup': str(safety),
+                                         'safety_dump_sha256': details['dump_sha256'],
+                                         'erp_paused_seconds': round(time.time() - stopped)}))
+
+
+def stage_restore_demo_base_undo(_args):
+    """Put back what restore-demo-base replaced (only before the release backup)."""
+    read_receipt('restore-demo-base-intent')
+    taken = read_receipt('pre-restore-backup')
+    require(not (RELEASE_ROOT / 'backup').exists(), 'The release continued after the restore; use the release rollback instead')
+    safety = RELEASE_ROOT / 'pre-restore-backup'
+    require(file_sha(safety / 'jakh_prod.dump') == taken['dump_sha256'] and file_sha(safety / 'data.tar') == taken['data_sha256'],
+            'The safety backup changed after it was taken')
+    user = db_env()
+    if running(LIVE_APP):
+        stop_app(LIVE_APP)
+    if psql(LIVE_DB, 'postgres', "select count(*) from pg_database where datname='%s'" % DATABASE, user) != '0':
+        run('docker', 'exec', LIVE_DB, 'dropdb', '-U', user, DATABASE)
+    restore_into(LIVE_DB, DATA_VOLUME, safety, user, clear_files=True)
+    require(business(table_counts(LIVE_DB, DATABASE, user)) == business(taken['counts']), 'Undo restored different counts')
+    start_and_check(LIVE_APP, gateway_port())
+    (RELEASE_ROOT / 'restore-demo-base.receipt.json').unlink(missing_ok=True)
+    report(receipt('restore-demo-base-undo', {'restored_from': str(safety)}))
+
+
 STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
           'cutover': stage_cutover, 'rollback': stage_rollback, 'accept-rehearsal': stage_accept_rehearsal,
-          'demo': stage_demo, 'mail': stage_mail, 'mail-rollback': stage_mail_rollback}
+          'demo': stage_demo, 'mail': stage_mail, 'mail-rollback': stage_mail_rollback,
+          'restore-demo-base': stage_restore_demo_base, 'restore-demo-base-undo': stage_restore_demo_base_undo}
 
 
 def main():
