@@ -70,7 +70,7 @@ cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns   # 1 on Ubuntu 24.04
 
 The production VM is **Ubuntu 24.04** (observed 23 October 2026), where
 AppArmor restricts unprivileged user namespaces for every process. That
-restriction stays on. The reviewed profile `apparmor-jakh-pdf` (Docker's
+restriction stays on. The reviewed profile `apparmor-jakh-pdf.txt` (Docker's
 `docker-default` rules plus `userns`) allows them to the PDF container only:
 
 - `sudo python3 deploy/release/release.py pdf-apparmor` checks its SHA-256,

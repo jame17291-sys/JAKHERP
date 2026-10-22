@@ -133,14 +133,14 @@ class ReleaseController(unittest.TestCase):
         self.assertFalse(release.user_namespaces_allowed(dict(self.RESTRICTED, max_user_namespaces='0'), apparmor_profile=True))
 
     def test_apparmor_profile_is_reviewed_and_only_adds_user_namespaces(self):
-        profile = (ROOT / 'deploy/pdf/apparmor-jakh-pdf').read_text()
-        self.assertEqual(release.file_sha(ROOT / 'deploy/pdf/apparmor-jakh-pdf'), release.PDF_APPARMOR_SHA256)
+        profile = (ROOT / 'deploy/pdf/apparmor-jakh-pdf.txt').read_text()
+        self.assertEqual(release.file_sha(ROOT / 'deploy/pdf/apparmor-jakh-pdf.txt'), release.PDF_APPARMOR_SHA256)
         self.assertIn('profile jakh-pdf ', profile)
         self.assertIn('  userns,', profile)
         for denied in ('deny mount,', 'deny @{PROC}/kcore rwklx,', 'deny /sys/kernel/security/** rwklx,'):
             self.assertIn(denied, profile)
         with tempfile.TemporaryDirectory() as folder:
-            changed = Path(folder) / 'deploy/pdf/apparmor-jakh-pdf'
+            changed = Path(folder) / 'deploy/pdf/apparmor-jakh-pdf.txt'
             changed.parent.mkdir(parents=True)
             changed.write_text(profile.replace('  deny mount,\n', ''))
             with mock.patch.object(release, 'SOURCE', Path(folder)), self.assertRaises(release.Stop):

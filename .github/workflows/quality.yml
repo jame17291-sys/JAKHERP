@@ -85,7 +85,7 @@ jobs:
         run: |
           set -eu
           test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
-          sudo install -o root -g root -m 0644 deploy/pdf/apparmor-jakh-pdf /etc/apparmor.d/jakh-pdf
+          sudo install -o root -g root -m 0644 deploy/pdf/apparmor-jakh-pdf.txt /etc/apparmor.d/jakh-pdf
           sudo apparmor_parser --replace --write-cache /etc/apparmor.d/jakh-pdf
           sudo grep -qx 'jakh-pdf (enforce)' /sys/kernel/security/apparmor/profiles
       - name: Build a test image with Debian Chromium and the service files

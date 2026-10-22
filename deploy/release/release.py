@@ -100,7 +100,7 @@ PDF_NET, PDF_SUBNET = 'jakh-pdf-net', '10.67.0.0/24'
 REHEARSAL_PDF_SUBNET = '10.68.0.0/24'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; this one profile
-# (deploy/pdf/apparmor-jakh-pdf) allows them to the PDF container only.
+# (deploy/pdf/apparmor-jakh-pdf.txt) allows them to the PDF container only.
 PDF_APPARMOR, PDF_APPARMOR_SHA256 = 'jakh-pdf', '0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157'
 # ---------------------------------------------------------------- end of release identity
 
@@ -400,7 +400,7 @@ def apparmor_profile_loaded(name=PDF_APPARMOR):
 
 
 def pdf_apparmor_source():
-    path = SOURCE / 'deploy/pdf/apparmor-jakh-pdf'
+    path = SOURCE / 'deploy/pdf/apparmor-jakh-pdf.txt'
     require(path.is_file() and file_sha(path) == PDF_APPARMOR_SHA256, 'The reviewed AppArmor profile is missing or changed')
     return path
 
