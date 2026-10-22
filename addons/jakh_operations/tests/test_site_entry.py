@@ -159,3 +159,33 @@ class TestSiteEntry(TransactionCase):
         diary.action_submit()
         with self.assertRaises(DENIED), self.cr.savepoint():
             photo.with_user(self.engineer).unlink()
+
+    def drawing_revision(self, document, name, lines):
+        revision = self.env['jakh.document.revision'].with_user(self.manager).create({
+            'document_id': document.id, 'name': name, 'summary': 'Beam detail', 'reviewer_id': self.quality.id,
+            'due_date': fields.Date.today(), 'issued_for_construction': True,
+            'contract_line_ids': [Command.set(lines.ids)]})
+        self.env['ir.attachment'].with_user(self.manager).create({
+            'name': 'beam-detail-%s.pdf' % name, 'raw': b'%PDF-1.4 synthetic', 'mimetype': 'application/pdf',
+            'res_model': 'jakh.document.revision', 'res_id': revision.id})
+        revision.action_submit()
+        revision.with_user(self.quality).action_approve()
+        return revision
+
+    def test_drawing_revisions_tagged_to_boq_items_show_current_and_superseded(self):
+        line = self.contract.line_ids
+        document = self.env['jakh.document'].with_user(self.manager).create({
+            'name': 'Beam details', 'code': 'S-301', 'project_id': self.project.id, 'kind': 'drawing'})
+        self.assertEqual(line.drawing_status, 'none')
+        first = self.drawing_revision(document, 'A', line)
+        self.assertEqual((first.register_status, line.drawing_status, document.current_revision_id), ('current', 'current', first))
+        viewer = first.action_view_drawing()
+        self.assertEqual((viewer['type'], viewer['target']), ('ir.actions.act_url', 'new'))
+        second = self.drawing_revision(document, 'B', self.env['jakh.project.contract.line'])
+        self.assertEqual((first.register_status, second.register_status, document.current_revision_id),
+                         ('superseded', 'current', second))
+        line.invalidate_recordset(['drawing_status'])
+        self.assertEqual(line.drawing_status, 'superseded', 'the item is only covered by an outdated sheet')
+        with self.assertRaises(DENIED), self.cr.savepoint():
+            first.write({'contract_line_ids': [Command.clear()]})  # tags lock with the revision
+        self.assertIn(first, self.env['jakh.document.revision'].search(line.action_open_drawings()['domain']))

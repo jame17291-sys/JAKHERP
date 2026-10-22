@@ -11,7 +11,7 @@
         'views/project_control_views.xml', 'views/execution_control_views.xml',
         'views/financial_report_views.xml', 'views/actual_integration_views.xml',
         'views/resource_workflow_views.xml', 'views/subcontract_workflow_views.xml',
-        'views/reporting_workflow_views.xml', 'views/closeout_workflow_views.xml', 'views/site_controls_views.xml', 'views/site_receipt_views.xml', 'views/snag_scope_views.xml',
+        'views/reporting_workflow_views.xml', 'views/closeout_workflow_views.xml', 'views/site_controls_views.xml', 'views/site_receipt_views.xml', 'views/snag_scope_views.xml', 'views/drawing_views.xml',
         'views/subcontract_cash_workflow_views.xml', 'views/construction_dimensions_views.xml',
         'views/material_workflow_views.xml', 'views/integration_mapping_views.xml',
         'views/material_return_views.xml',

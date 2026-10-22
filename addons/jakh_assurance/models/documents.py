@@ -25,6 +25,8 @@ class Document(models.Model):
     standard_edition = fields.Char()
     effective_date = fields.Date()
     revision_ids = fields.One2many('jakh.document.revision', 'document_id', string='Controlled Revisions')
+    current_revision_id = fields.Many2one('jakh.document.revision', string='Current revision',
+                                          compute='_compute_current_revision', store=True)
 
     _code_unique = models.Constraint('UNIQUE(project_id, code)', 'Document code must be unique within its project.')
 
@@ -43,6 +45,11 @@ class Document(models.Model):
         if self.revision_ids.filtered(lambda r: r.state != 'draft'):
             raise ValidationError(self.env._('Documents with submitted revisions cannot be deleted.'))
         return super().unlink()
+
+    @api.depends('revision_ids.register_status')
+    def _compute_current_revision(self):
+        for document in self:
+            document.current_revision_id = document.revision_ids.filtered(lambda revision: revision.register_status == 'current')[:1]
 
 
 class DocumentRevision(models.Model):
@@ -66,8 +73,34 @@ class DocumentRevision(models.Model):
     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.document.revision')], string='Files')
     cycle_days = fields.Float(compute='_compute_cycle', store=True, aggregator='avg')
     pending_days = fields.Float(compute='_compute_pending_days', string='Pending review age (days)')
+    issued_for_construction = fields.Boolean(string='Issued for construction', tracking=True,
+                                             help='Marked by the author before submission; locked with the revision.')
+    register_status = fields.Selection([('draft', 'In preparation'), ('review', 'In review'), ('current', 'Current'),
+                                        ('superseded', 'Superseded'), ('rejected', 'Rejected')],
+                                       string='Register status', compute='_compute_register_status', store=True,
+                                       help='Current: the latest approved revision of the document. Earlier approved revisions are superseded.')
 
     _revision_unique = models.Constraint('UNIQUE(document_id, name)', 'Revision must be unique within a document.')
+
+    @api.depends('state', 'completed_at', 'document_id.revision_ids.state', 'document_id.revision_ids.completed_at')
+    def _compute_register_status(self):
+        for row in self:
+            if row.state != 'approved':
+                row.register_status = {'draft': 'draft', 'submitted': 'review', 'rejected': 'rejected'}[row.state]
+                continue
+            latest = row.document_id.revision_ids.filtered(lambda revision: revision.state == 'approved').sorted(
+                lambda revision: (revision.completed_at or fields.Datetime.now(), revision.id))[-1:]
+            row.register_status = 'current' if latest == row else 'superseded'
+
+    def action_view_drawing(self):
+        """Open the revision's file in the browser's own viewer (PDF first)."""
+        self.ensure_one()
+        self.check_access('read')
+        files = self.env['ir.attachment'].search([('res_model', '=', self._name), ('res_id', '=', self.id)], order='id')
+        drawing = files.filtered(lambda attachment: attachment.mimetype == 'application/pdf')[:1] or files[:1]
+        if not drawing:
+            raise ValidationError(self.env._('This revision has no file attached.'))
+        return {'type': 'ir.actions.act_url', 'url': '/web/content/%s' % drawing.id, 'target': 'new'}
 
     @api.depends('submitted_at', 'completed_at')
     def _compute_cycle(self):

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- A drawing revision names the BOQ items it details; tags lock with the revision. -->
+  <record id="revision_form_boq_items" model="ir.ui.view">
+    <field name="name">jakh.document.revision.form.boq</field><field name="model">jakh.document.revision</field>
+    <field name="inherit_id" ref="jakh_assurance.view_revision_form"/>
+    <field name="arch" type="xml">
+      <field name="issued_for_construction" position="before">
+        <field name="contract_line_ids" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True}"
+               domain="[('contract_id.project_id', '=', project_id)]"/>
+      </field>
+    </field>
+  </record>
+  <!-- Each contract BOQ item shows whether a current drawing covers it. -->
+  <record id="contract_form_drawings" model="ir.ui.view">
+    <field name="name">jakh.project.contract.form.drawings</field><field name="model">jakh.project.contract</field>
+    <field name="inherit_id" ref="jakh_operations.contract_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="after">
+        <field name="drawing_status" widget="badge" optional="show" decoration-success="drawing_status == 'current'"
+               decoration-warning="drawing_status == 'superseded'"/>
+        <button name="action_open_drawings" type="object" icon="fa-file-image-o" title="Drawings" invisible="drawing_status == 'none'"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

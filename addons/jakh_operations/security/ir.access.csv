@@ -474,3 +474,5 @@ site_receipt_line_procurement,Procurement site receipt items,jakh.site.receipt.l
 site_receipt_line_scope,Site receipt item scope,jakh.site.receipt.line,,crud,"[('receipt_id', 'access', 'read')]"
 managed_readonly_jakh_site_receipt_line,managed readonly jakh site receipt line,jakh.site.receipt.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_site_receipt_line,auditor read jakh site receipt line,jakh.site.receipt.line,jakh_core.group_auditor,r,
+boq_document_controller,Document controller BOQ items,jakh.project.contract.line,jakh_core.group_document_controller,r,"[('contract_id', 'access', 'read')]"
+contract_document_controller,Document controller contracts,jakh.project.contract,jakh_core.group_document_controller,r,"[('project_id', 'access', 'read')]"

@@ -1165,3 +1165,67 @@ msgstr "ما الذي تم تنفيذه"
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_form
 msgid "e.g. Cracked tile, lobby level 2"
 msgstr "مثال: بلاطة متشققة، بهو الطابق الثاني"
+
+#. module: jakh_assurance
+#: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document_revision__register_status__current
+msgid "Current"
+msgstr "سارية"
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_search
+msgid "Current drawings"
+msgstr "المخططات السارية"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__current_revision_id
+msgid "Current revision"
+msgstr "المراجعة السارية"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,help:jakh_assurance.field_jakh_document_revision__register_status
+msgid ""
+"Current: the latest approved revision of the document. Earlier approved "
+"revisions are superseded."
+msgstr ""
+"سارية: آخر مراجعة معتمدة للمستند. المراجعات المعتمدة الأقدم تصبح مُستبدلة."
+
+#. module: jakh_assurance
+#: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document_revision__register_status__draft
+msgid "In preparation"
+msgstr "قيد الإعداد"
+
+#. module: jakh_assurance
+#: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document_revision__register_status__review
+msgid "In review"
+msgstr "قيد المراجعة"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__issued_for_construction
+msgid "Issued for construction"
+msgstr "صادر للتنفيذ"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,help:jakh_assurance.field_jakh_document_revision__issued_for_construction
+msgid "Marked by the author before submission; locked with the revision."
+msgstr "يحدده المُعِد قبل الإرسال؛ ويُقفل مع المراجعة."
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__register_status
+msgid "Register status"
+msgstr "حالة السجل"
+
+#. module: jakh_assurance
+#: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document_revision__register_status__superseded
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_search
+msgid "Superseded"
+msgstr "مُستبدلة"
+
+#. module: jakh_assurance
+#: code:addons/jakh_assurance/models/documents.py:0
+msgid "This revision has no file attached."
+msgstr "لا يوجد ملف مرفق بهذه المراجعة."
+
+#. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_form
+msgid "View drawing"
+msgstr "عرض المخطط"

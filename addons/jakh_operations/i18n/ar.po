@@ -15593,3 +15593,61 @@ msgstr "بانتظار الموافقة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.site_receipt_search
 msgid "Waiting for stores"
 msgstr "بانتظار المخازن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_document_revision__contract_line_ids
+msgid "BOQ items"
+msgstr "بنود جدول الكميات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_document_revision__contract_line_ids
+msgid ""
+"Contract BOQ items this revision details, e.g. the beam detail for item 3.2."
+msgstr ""
+"بنود جدول كميات العقد التي تفصّلها هذه المراجعة، مثل تفصيلة الكمرة للبند "
+"3.2."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__drawing_status__current
+msgid "Current drawing"
+msgstr "مخطط ساري"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__current_drawing_count
+msgid "Current drawings"
+msgstr "المخططات السارية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__drawing_revision_ids
+msgid "Drawing revisions"
+msgstr "مراجعات المخططات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__drawing_status
+msgid "Drawing status"
+msgstr "حالة المخطط"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_form_drawings
+msgid "Drawings"
+msgstr "المخططات"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/drawings.py:0
+msgid "Drawings for %s"
+msgstr "مخططات %s"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__drawing_status__none
+msgid "No drawing"
+msgstr "لا يوجد مخطط"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__drawing_status__superseded
+msgid "Only superseded drawings"
+msgstr "مخططات مُستبدلة فقط"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/drawings.py:0
+msgid "Tagged BOQ items must belong to the drawing's project."
+msgstr "يجب أن تتبع بنود جدول الكميات الموسومة مشروع المخطط."
