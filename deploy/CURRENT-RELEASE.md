@@ -4,6 +4,36 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Prepared ERP release: r6 (`jakh-maintenance-20261023-r6`, not yet live)
+
+Faster dashboards, several Odoo processes instead of one, and gateway hardening.
+Parent: live r5. Upgrades `jakh_core` and `jakh_operations` (6 changed files, no
+version changes, no new modules); the live data stays as it is (no demo reload).
+
+- **Dashboards** (`8fed592`): switching month/quarter/year reloads only the
+  role centre; the project portfolio is calculated for all its projects together.
+- **Workers:** the ERP runs 3 HTTP worker processes and 1 cron worker
+  (`WORKERS = 3`), with Odoo's evented port 8072 for `/websocket`, 600 s CPU /
+  1200 s real time per request and Odoo's default memory caps. The launcher
+  starts it through the runtime's verified `vendor/jakh-erp` script: Odoo re-runs
+  that file for its evented process, which crash-loops if started with
+  `-m jakh_erp` (found in a local multi-process run, 23 October 2026).
+- **Gateway** (`gateway/nginx.conf`, SHA-256 `66abeb24…7508c53`, replacing
+  r1's `3e3d31fa…54b59cb`): `Secure; SameSite=Lax` on cookies, HSTS
+  `max-age=31536000` (no subdomains, no preload), `/web/database/*` returns 404,
+  and `/websocket` goes to port 8072 with 8069 as backup, so the gateway works
+  with r5 and r6 alike.
+- **Tooling:** a `gateway` stage (no downtime; nginx -t, reload, checks, and
+  the previous file put back on any failure; `gateway-rollback`); the cut-over
+  requires it, stops r5's PDF service (`jakh-pdf-r5`) after the old ERP and
+  checks websockets on the evented port and through the gateway; rollback starts
+  `jakh-pdf-r5` again; a passed rehearsal removes its disposable stack and
+  earlier releases' empty rehearsal networks on the fixed subnets are removed;
+  `fetch_upstream.py fetch` ships source-only releases.
+
+Stage order: `fetch` (Cloud Shell) → `facts` → `build` → `backup` →
+`gateway` → `rehearse` → `cutover`. Not deployed; needs the owner.
+
 ## Prepared website release: R7 (`jakh-website-20261023-r7`, not yet live)
 
 Trust strip, the EN/AR "For every role" page and the founder-led About page

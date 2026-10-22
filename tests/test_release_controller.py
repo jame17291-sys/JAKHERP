@@ -203,6 +203,211 @@ class ReleaseController(unittest.TestCase):
         self.assertIn('JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % release.CONTROL, create)
         self.assertIn(['docker', 'network', 'connect', 'pdf-net', 'app'], calls)
 
+    # ---------------------------------------------------------------- r6: workers, gateway, parent PDF
+
+    def cutover_steps(self, gateway=True):
+        release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
+        release.receipt('rehearse', {'passed': True})
+        if gateway:
+            release.receipt('gateway', {'sha256': release.GATEWAY_SHA256})
+        (release.RELEASE_ROOT / 'launcher-facts.private.json').write_text(json.dumps({'db_ip': '10.64.0.66'}))
+
+        def inspect(name):
+            address = '10.64.0.66' if name == release.LIVE_DB else '10.64.0.67'
+            return {'Image': release.PARENT_IMAGE, 'NetworkSettings': {'Networks': {release.DB_NET: {'IPAddress': address}}}}
+        steps = mock.Mock()
+        steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'counts': {}}
+        steps.checks.return_value = ({'login': True}, {})
+        steps.pdf_check.return_value = True
+        steps.evented_port_status.return_value = 101
+        steps.websocket_status.return_value = 101
+        steps.wait_http.return_value = True
+        patches = dict(running=lambda name: name in (release.LIVE_APP, release.PARENT_PDF_APP), exists=lambda name: False,
+                       inspect=inspect, gateway_port=lambda: 8810, db_env=lambda: 'odoo', pdf_network=steps.pdf_network,
+                       stop_app=steps.stop_app, backup_into=steps.backup_into, upgrade=steps.upgrade, start_pdf=steps.start_pdf,
+                       run_app=steps.run_app, wait_http=steps.wait_http, checks=steps.checks, pdf_check=steps.pdf_check,
+                       evented_port_status=steps.evented_port_status, websocket_status=steps.websocket_status, run=steps.run)
+        return steps, patches
+
+    def test_build_checks_the_same_start_script_the_launcher_requires(self):
+        self.assertEqual(release.ENTRY_SHA256, release.sha(launcher.ENTRY_TEXT))
+        self.assertEqual(release.ENTRY_SCRIPT, '/opt/jakh-runtime/' + launcher.ENTRY_SCRIPT)
+
+    def test_cutover_needs_the_gateway_stage_before_a_multi_process_erp(self):
+        self.assertIn(release.WORKERS, launcher.WORKER_CHOICES)
+        self.assertGreater(release.WORKERS, 0)
+        steps, patches = self.cutover_steps(gateway=False)
+        with mock.patch.multiple(release, **patches), self.assertRaises(release.Stop) as stopped:
+            release.stage_cutover(None)
+        self.assertIn('gateway', str(stopped.exception))
+        steps.stop_app.assert_not_called()
+
+    def test_cutover_stops_the_parent_pdf_service_after_the_old_erp_and_starts_workers(self):
+        steps, patches = self.cutover_steps()
+        with mock.patch.multiple(release, **patches), redirect_stdout(io.StringIO()):
+            release.stage_cutover(None)
+        names = [(call[0], call[1]) for call in steps.mock_calls]
+        old_stop = names.index(('stop_app', (release.LIVE_APP,)))
+        parent_stop = names.index(('run', ('docker', 'stop', '--time', '15', release.PARENT_PDF_APP)))
+        self.assertLess(old_stop, parent_stop)
+        self.assertIn(('run', ('docker', 'update', '--restart', 'no', release.PARENT_PDF_APP)), names)
+        self.assertLess(parent_stop, [name for name, _ in names].index('start_pdf'))
+        self.assertEqual(steps.run_app.call_args.kwargs['workers'], release.WORKERS)
+        done = release.read_receipt('cutover')
+        self.assertTrue(done['results']['websocket_evented_port'] and done['results']['websocket_through_gateway'])
+        self.assertTrue(done['parent_pdf_kept_stopped'])
+
+    def test_rollback_starts_the_parent_pdf_service_before_the_old_erp(self):
+        release.receipt('cutover-intent', {'old_app': release.LIVE_APP})
+        final = release.RELEASE_ROOT / 'final-backup'
+        final.mkdir()
+        (final / 'jakh_prod.dump').write_bytes(b'dump')
+        steps = mock.Mock()
+        with mock.patch.multiple(release, exists=lambda name: True, db_env=lambda: 'odoo', run=steps.run,
+                                 restore_into=steps.restore_into, start_and_check=steps.start_and_check,
+                                 gateway_port=lambda: 8810, running=lambda name: True), redirect_stdout(io.StringIO()):
+            release.stage_rollback(None)
+        names = [(call[0], call[1]) for call in steps.mock_calls]
+        removed = names.index(('run', ('docker', 'rm', '-f', release.PDF_APP)))
+        parent = names.index(('run', ('docker', 'start', release.PARENT_PDF_APP)))
+        self.assertLess(removed, parent)
+        self.assertLess(parent, names.index(('start_and_check', (release.LIVE_APP, 8810))))
+
+    def gateway_fixture(self):
+        folder = Path(self.temporary.name)
+        source = folder / 'source'
+        (source / 'gateway').mkdir(parents=True)
+        (source / 'gateway/nginx.conf').write_bytes((ROOT / 'gateway/nginx.conf').read_bytes())
+        live = folder / 'live-nginx.conf'
+        old = b'# reviewed parent gateway configuration\n'
+        live.write_bytes(old)
+        release.RELEASE_ROOT.mkdir(parents=True, exist_ok=True)
+        good = {'erp_login': True, 'cookies_secure_samesite': True, 'hsts_erp': True, 'website': True,
+                'hsts_website': True, 'database_manager_hidden': True, 'websocket_upgrade': True}
+        patches = dict(SOURCE=source, GATEWAY_PARENT_SHA256=release.sha(old), gateway_conf_path=lambda: live,
+                       gateway_port=lambda: 8810)
+        return live, old, good, patches
+
+    def test_gateway_stage_installs_the_reviewed_config_in_place_and_keeps_the_previous(self):
+        self.assertEqual(release.file_sha(ROOT / 'gateway/nginx.conf'), release.GATEWAY_SHA256)
+        live, old, good, patches = self.gateway_fixture()
+        inode = live.stat().st_ino
+        with mock.patch.multiple(release, reload_gateway=lambda: True, gateway_checks=lambda port: dict(good), **patches), \
+                redirect_stdout(io.StringIO()):
+            release.stage_gateway(None)
+        self.assertEqual(release.file_sha(live), release.GATEWAY_SHA256)
+        self.assertEqual(live.stat().st_ino, inode, 'written in place for the single-file bind mount')
+        previous = release.RELEASE_ROOT / 'previous-nginx.conf'
+        self.assertEqual(previous.read_bytes(), old)
+        self.assertEqual(oct(previous.stat().st_mode & 0o777), '0o600')
+        self.assertEqual(release.read_receipt('gateway')['results'], good)
+        with mock.patch.multiple(release, reload_gateway=lambda: True, http_status=lambda port, path: (200, ''),
+                                 running=lambda name: False, **patches), redirect_stdout(io.StringIO()):
+            release.stage_gateway_rollback(None)
+        self.assertEqual(live.read_bytes(), old)
+
+    def test_gateway_stage_puts_the_previous_config_back_on_any_failure(self):
+        live, old, good, patches = self.gateway_fixture()
+        reloads = iter([False, True])
+        with mock.patch.multiple(release, reload_gateway=lambda: next(reloads), **patches), \
+                self.assertRaisesRegex(release.Stop, 'nginx -t refused'):
+            release.stage_gateway(None)
+        self.assertEqual(live.read_bytes(), old)
+        with mock.patch.multiple(release, reload_gateway=lambda: True,
+                                 gateway_checks=lambda port: {**good, 'cookies_secure_samesite': False}, **patches), \
+                self.assertRaisesRegex(release.Stop, 'cookies_secure_samesite'):
+            release.stage_gateway(None)
+        self.assertEqual(live.read_bytes(), old)
+        live.write_bytes(b'# someone else changed the gateway\n')
+        with mock.patch.multiple(release, reload_gateway=lambda: True, **patches), \
+                self.assertRaisesRegex(release.Stop, 'not the reviewed parent'):
+            release.stage_gateway(None)
+        self.assertEqual(live.read_bytes(), b'# someone else changed the gateway\n')
+
+    def test_gateway_checks_need_secure_samesite_cookies_hsts_hidden_database_pages_and_websocket(self):
+        hsts = ('Strict-Transport-Security', 'max-age=31536000')
+        cookie = ('Set-Cookie', 'session_id=x; Expires=Fri, 22 Oct 2027 19:52:37 GMT; HttpOnly; Path=/; Secure; SameSite=Lax')
+        pages = {'/web/login': (200, [hsts, cookie], '<div class="jakh-login-shell">'), '/en/': (200, [hsts], '')}
+        patches = dict(http_full=lambda port, path: pages[path], http_status=lambda port, path: (404, ''),
+                       websocket_status=lambda port: 101)
+        with mock.patch.multiple(release, **patches):
+            self.assertTrue(all(release.gateway_checks(8810).values()))
+        pages['/web/login'] = (200, [hsts, ('Set-Cookie', 'session_id=x; HttpOnly; Path=/')], '<div class="jakh-login-shell">')
+        with mock.patch.multiple(release, **patches):
+            self.assertFalse(release.gateway_checks(8810)['cookies_secure_samesite'])
+
+    def test_websocket_check_sends_a_browser_upgrade_and_reads_the_status(self):
+        import socket
+        import threading
+        server = socket.socket()
+        server.bind(('127.0.0.1', 0))
+        server.listen(1)
+        seen = []
+
+        def answer():
+            connection, _ = server.accept()
+            seen.append(connection.recv(4096).decode())
+            connection.sendall(b'HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\n\r\n')
+            connection.close()
+        thread = threading.Thread(target=answer)
+        thread.start()
+        self.assertEqual(release.websocket_status(server.getsockname()[1]), 101)
+        thread.join()
+        server.close()
+        for header in ('GET /websocket HTTP/1.1', 'Host: jakh.net', 'Upgrade: websocket', 'Origin: https://jakh.net',
+                       'Sec-WebSocket-Version: 13'):
+            self.assertIn(header, seen[0])
+        scripts = []
+        with mock.patch.object(release, 'run', side_effect=lambda *args, **kwargs: scripts.append(kwargs['input'].decode())
+                               or SimpleNamespace(stdout=b'STATUS 101\n')):
+            self.assertEqual(release.evented_port_status('app'), 101)
+        compile(scripts[0], 'evented-port-check', 'exec')
+        self.assertIn('8072', scripts[0])
+
+    def test_earlier_rehearsal_networks_on_the_fixed_subnets_are_removed_only_when_empty(self):
+        removed = []
+        taken = {release.REHEARSAL_SUBNET: 'jakh-maint-r5-rehearsal-net', release.REHEARSAL_PORT_SUBNET: 'jakh-maint-r5-rehearsal-port'}
+        with mock.patch.multiple(release, docker_subnets=lambda: dict(taken), inspect_network=lambda name: {'Containers': {}},
+                                 run=lambda *args, **kwargs: removed.append(args)):
+            release.free_rehearsal_subnets()
+        self.assertEqual(removed, [('docker', 'network', 'rm', 'jakh-maint-r5-rehearsal-net'),
+                                   ('docker', 'network', 'rm', 'jakh-maint-r5-rehearsal-port')])
+        for subnets, attached in (({release.REHEARSAL_PDF_SUBNET: 'jakh-public-network'}, {}),
+                                  ({release.REHEARSAL_SUBNET: 'jakh-maint-r5-rehearsal-net'}, {'abc': {}})):
+            removed.clear()
+            with self.subTest(subnets=subnets), mock.patch.multiple(
+                    release, docker_subnets=lambda: subnets, inspect_network=lambda name: {'Containers': attached},
+                    run=lambda *args, **kwargs: removed.append(args)), self.assertRaises(release.Stop):
+                release.free_rehearsal_subnets()
+            self.assertEqual(removed, [])
+
+    def test_a_passed_rehearsal_removes_its_disposable_stack_and_a_failed_one_keeps_it(self):
+        release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
+        release.receipt('backup', {'counts': {'account_move': 3}})
+        (release.RELEASE_ROOT / 'launcher-facts.private.json').write_text(json.dumps({'db_ip': '10.64.0.66'}))
+        for passed in (True, False):
+            steps = mock.Mock()
+            steps.table_counts.return_value = {'account_move': 3}
+            steps.checks.return_value = ({'login': passed}, {})
+            steps.evented_port_status.return_value = 101
+            patches = dict(db_env=lambda: 'odoo', exists=lambda name: False, clean_rehearsal=steps.clean_rehearsal,
+                           free_rehearsal_subnets=steps.free_rehearsal_subnets, run=steps.run, make_db=steps.make_db,
+                           restore_into=steps.restore_into, table_counts=steps.table_counts, upgrade=steps.upgrade,
+                           write_private_facts=steps.write_private_facts, pdf_network=steps.pdf_network,
+                           start_pdf=lambda *args: True, run_app=steps.run_app, wait_http=lambda port: True,
+                           checks=steps.checks, pdf_refuses_without_token=lambda name: True, pdf_check=lambda name: True,
+                           evented_port_status=steps.evented_port_status)
+            with self.subTest(passed=passed), mock.patch.multiple(release, **patches), redirect_stdout(io.StringIO()):
+                if passed:
+                    release.stage_rehearse(None)
+                else:
+                    with self.assertRaises(release.Stop):
+                        release.stage_rehearse(None)
+                self.assertEqual(steps.clean_rehearsal.call_count, 2 if passed else 1)
+                steps.free_rehearsal_subnets.assert_called_once()
+                self.assertEqual(steps.run_app.call_args.kwargs['workers'], release.WORKERS)
+                self.assertTrue(release.read_receipt('rehearse')['results']['websocket_evented_port'])
+
     def test_mail_stage_needs_the_cutover_and_a_plausible_key_before_changing_anything(self):
         with self.live(), self.assertRaises(release.Stop):
             release.stage_mail(None)
@@ -417,7 +622,7 @@ class ReleaseController(unittest.TestCase):
         steps = mock.Mock()
         steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'data_sha256': 'f' * 64, 'counts': {'account_move': 99}}
         steps.table_counts.return_value = {'account_move': 30, 'ir_ui_view': 950}
-        patches = dict(gateway_port=mock.Mock(return_value=8080), db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
+        patches = dict(RESTORE_PARENT_DEMO_BACKUP=True, gateway_port=mock.Mock(return_value=8080), db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
                        backup_into=steps.backup_into, run=steps.run, restore_into=steps.restore_into,
                        table_counts=steps.table_counts, start_and_check=steps.start_and_check)
         with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(tamper=True), **patches), \
@@ -441,7 +646,8 @@ class ReleaseController(unittest.TestCase):
         steps = mock.Mock()
         steps.backup_into.return_value = {'dump_sha256': 'e' * 64, 'data_sha256': 'f' * 64, 'counts': {}}
         steps.table_counts.return_value = {'account_move': 31}
-        with self.live(), mock.patch.multiple(release, RELEASES=self.parent_demo(), gateway_port=mock.Mock(return_value=8080),
+        with self.live(), mock.patch.multiple(release, RESTORE_PARENT_DEMO_BACKUP=True, RELEASES=self.parent_demo(),
+                                              gateway_port=mock.Mock(return_value=8080),
                                               db_env=mock.Mock(return_value='odoo'), stop_app=steps.stop_app,
                                               backup_into=steps.backup_into, run=steps.run, restore_into=steps.restore_into,
                                               table_counts=steps.table_counts, start_and_check=steps.start_and_check), \

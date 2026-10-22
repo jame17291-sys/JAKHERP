@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261022-r5 release
-(sandboxed PDF service, role workspaces, implementation workbook, project set-up,
-phone site entry, drawing register, client and subcontractor portals, and the
-demonstration data reloaded with them; parent: the live r4 ERP).
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261023-r6 release
+(faster dashboards, multi-process serving with the evented /websocket port, and the
+gateway hardening: secure cookies, HSTS, no database manager; parent: the live r5 ERP).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -20,16 +19,23 @@ first problem without guessing or retrying):
             its receipts); restore-demo-base-undo puts the safety backup back
   backup    short ERP stop: matched database dump + filestore archive, ERP
             restarted unchanged
+  gateway   no downtime, before cut-over: the reviewed gateway nginx.conf
+            (secure SameSite cookies, HSTS, no database manager, /websocket to
+            the evented port with 8069 as backup), nginx -t, reload and checks
+            through the gateway; any failure puts the previous file back.
+            gateway-rollback puts the previous file back on purpose
   rehearse  copies only: restore the backup into a disposable stack, install
             NEW_MODULES (-i) and upgrade MODULES (-u) with the new image, start
             it and its sandboxed PDF service (deploy/pdf/README.md) through the
             new guard and check login/Arabic/enquiries/PDF/installed modules/
-            record counts (and a rolled-back demo seed)
+            record counts/evented websocket port (and a rolled-back demo seed);
+            a passed rehearsal removes its disposable stack
   cutover   short ERP stop: fresh final backup, install/upgrade on the live
-            database, start the PDF service and the new ERP through the guard;
-            the old container is kept stopped
+            database, stop the parent's PDF service, start the new one and the
+            new ERP through the guard; the old containers are kept stopped
   rollback  only if cut-over fails before new live writes: restore the final
-            backup, remove the new PDF service and start the old ERP again
+            backup, remove the new PDF service and start the parent's PDF
+            service and the old ERP again
   demo      optional, after cut-over: fresh backup, then the reviewed demo seed
             inside the new ERP; prints only its JSON result
   pdf-apparmor  no downtime, before rehearse on hosts that restrict user
@@ -60,22 +66,20 @@ import urllib.request
 # ---------------------------------------------------------------- release identity
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
-RELEASE = 'jakh-maintenance-20261022-r5'
-RELEASE_FOLDER = 'maintenance-20261022-r5'        # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r5-release'  # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:a3210ca06d3931cdcb878ad1195591d271f2bda245fc7beda27692d896d5d15a'
-PARENT_TAG = 'jakh-erp:live-parent-r4'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261022-r4'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r4-live'
-NEW_APP = 'jakh-maintenance-r5-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261022-r5'
-REHEARSAL = 'jakh-maint-r5-rehearsal'
-# r5: sandboxed PDF service, role workspaces, implementation workbook, project set-up, phone
-# site entry, drawing register, client and subcontractor portals, business-dated tender and
-# breakdown counts, and the demonstration data reloaded with all of them.
-MODULES = ('jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance', 'jakh_workflow',
-           'jakh_migration', 'jakh_branding', 'jakh_resources')   # upgraded with -u
-NEW_MODULES = ('jakh_portal',)          # installed with -i in the same run
+RELEASE = 'jakh-maintenance-20261023-r6'
+RELEASE_FOLDER = 'maintenance-20261023-r6'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r6-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532'
+PARENT_TAG = 'jakh-erp:live-parent-r5'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261022-r5'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r5-live'
+NEW_APP = 'jakh-maintenance-r6-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261023-r6'
+REHEARSAL = 'jakh-maint-r6-rehearsal'
+# r6: faster dashboards (period switch reloads only the role centre; batched portfolio),
+# multi-process serving and the gateway hardening (secure cookies, HSTS, no database manager).
+MODULES = ('jakh_core', 'jakh_operations')   # upgraded with -u
+NEW_MODULES = ()          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
@@ -83,19 +87,28 @@ INSTALL_FROM_RUNTIME = ()
 MODULE_VERSIONS = {'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
                    'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
                    'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0'}
-# Existing business tables a reviewed install may add rows to: jakh_portal adds its two
-# entries (Construction projects, Subcontracts) to the portal home.
-INSTALL_MAY_CHANGE = ('portal_entry',)
+# Existing business tables a reviewed install may add rows to.
+INSTALL_MAY_CHANGE = ()
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
-# Before its backup, this release returns the live database to the backup the parent's demo
-# stage took just before its seed, so the demo stage loads the data again with the r5 records
-# (site receipts, snags, drawings, set-up checklists, portal contacts).
-RESTORE_PARENT_DEMO_BACKUP = True
-DEMO_SEED = 'seed_sales_demo'   # scripts/<module> whose run(env, commit) the demo stage calls
+# r6 keeps the live data as it is: no demo restore and no demo reload.
+RESTORE_PARENT_DEMO_BACKUP = False
+DEMO_SEED = None   # scripts/<module> whose run(env, commit) the demo stage calls
+# Odoo HTTP worker processes (promoted_launcher.WORKER_CHOICES); with workers the ERP also
+# serves /websocket on its evented port 8072, which the gateway prefers (gateway stage).
+WORKERS = 3
+# promoted_launcher.ENTRY_TEXT: with workers the ERP starts through the runtime's own start
+# script (Odoo re-runs it for the evented process); build checks the image has exactly it.
+ENTRY_SCRIPT, ENTRY_SHA256 = '/opt/jakh-runtime/vendor/jakh-erp', 'e9defedfa56628c5d841400b00c3a5bc9d0287f8a960f9bbb8ba4c14167a1df5'
+# The gateway's reviewed main configuration: the live one this release replaces and the new one.
+GATEWAY_PARENT_SHA256 = '3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb'
+GATEWAY_SHA256 = '66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53'
 # The sandboxed PDF service (deploy/pdf/README.md): same image, its own container and an
 # internal network shared only with the ERP. Fixed subnets: Docker's pools are exhausted here.
-PDF_APP = 'jakh-pdf-r5'
+PDF_APP = 'jakh-pdf-r6'
+# The parent's PDF service: stopped at cut-over (both would answer as "pdf" with different
+# tokens), started again by rollback.
+PARENT_PDF_APP = 'jakh-pdf-r5'
 PDF_NET, PDF_SUBNET = 'jakh-pdf-net', '10.67.0.0/24'
 REHEARSAL_PDF_SUBNET = '10.68.0.0/24'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
@@ -222,6 +235,12 @@ def conf_value(key):
 
 
 def http_status(port, path, method='GET', headers=None, data=None):
+    status, _headers, body = http_full(port, path, method, headers, data)
+    return status, body
+
+
+def http_full(port, path, method='GET', headers=None, data=None):
+    """Status, response header pairs and body of one request as jakh.net, without following redirects."""
     request = urllib.request.Request('http://127.0.0.1:%s%s' % (port, path), method=method, data=data,
                                      headers={'Host': 'jakh.net', **(headers or {})})
 
@@ -231,9 +250,39 @@ def http_status(port, path, method='GET', headers=None, data=None):
     opener = urllib.request.build_opener(NoRedirect)
     try:
         with opener.open(request, timeout=30) as response:
-            return response.status, response.read().decode(errors='replace')
+            return response.status, response.getheaders(), response.read().decode(errors='replace')
     except urllib.error.HTTPError as error:
-        return error.code, error.read().decode(errors='replace')
+        return error.code, list(error.headers.items()), error.read().decode(errors='replace')
+
+
+# A browser's websocket opening request for /websocket on jakh.net (live notifications).
+WEBSOCKET_REQUEST = ('GET /websocket HTTP/1.1\r\nHost: jakh.net\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n'
+                     'Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\nOrigin: https://jakh.net\r\n\r\n')
+
+
+def websocket_status(port, host='127.0.0.1'):
+    """HTTP status of a websocket upgrade of /websocket (101 = accepted), or None."""
+    import base64
+    import socket
+    try:
+        with socket.create_connection((host, port), timeout=15) as connection:
+            connection.sendall((WEBSOCKET_REQUEST % base64.b64encode(os.urandom(16)).decode()).encode())
+            line = connection.recv(1024).split(b'\r\n', 1)[0].decode(errors='replace').split()
+    except OSError:
+        return None
+    return int(line[1]) if len(line) > 1 and line[1].isdigit() else None
+
+
+def evented_port_status(container):
+    """Inside the ERP container: the websocket upgrade status on the evented port 8072."""
+    script = ('import base64, os, socket\n'
+              'c = socket.create_connection(("127.0.0.1", 8072), timeout=15)\n'
+              'c.sendall((%r %% base64.b64encode(os.urandom(16)).decode()).encode())\n'
+              'print("STATUS", c.recv(1024).split(b"\\r\\n", 1)[0].decode().split()[1])\n' % WEBSOCKET_REQUEST)
+    result = run('docker', 'exec', '-i', '--user', '101:101', container, 'python', '-B', '-', input=script.encode(),
+                 check=False, timeout=60)
+    match = re.search(r'STATUS (\d{3})', (result.stdout or b'').decode(errors='replace'))
+    return int(match.group(1)) if match else None
 
 
 def wait_http(port, attempts=60):
@@ -352,7 +401,15 @@ def stage_facts(_args):
         }
 
     usage = shutil.disk_usage('/')
+    meminfo = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines() if ':' in line)
+    conf = gateway_conf_path()
     data = {'app': summary(app), 'db': summary(db), 'website': summary(website), 'gateway': summary(gateway),
+            'host': {'cpus': os.cpu_count(), 'memory_gb': round(int(meminfo['MemTotal'].split()[0]) / 1e6, 2),
+                     'available_gb': round(int(meminfo['MemAvailable'].split()[0]) / 1e6, 2)},
+            'gateway_conf': {'path': str(conf), 'sha256': file_sha(conf),
+                             'is_reviewed_parent': file_sha(conf) == GATEWAY_PARENT_SHA256,
+                             'is_this_release': file_sha(conf) == GATEWAY_SHA256},
+            'parent_pdf_running': bool(PARENT_PDF_APP) and running(PARENT_PDF_APP),
             'user_namespaces': user_namespaces(), 'pdf_apparmor_ready': pdf_apparmor_ready(), 'docker_subnets': docker_subnets(),
             'app_cmd_tail': (app.get('Config') or {}).get('Cmd', [])[-6:], 'postgres_user_set': bool(db_env()),
             'serving_conf_keys': sorted(line.split('=')[0].strip() for line in
@@ -508,6 +565,10 @@ def stage_build(_args):
     require(verified.splitlines()[-1] == overlay['runtime_manifest_sha256'], 'New runtime manifest does not verify')
     run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', '/usr/local/bin/python', image, '-m', 'compileall', '-q',
         *module_paths(expected))
+    if WORKERS:
+        entry = out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
+                    "import hashlib;print(hashlib.sha256(open(%r,'rb').read()).hexdigest())" % ENTRY_SCRIPT)
+        require(entry.splitlines()[-1] == ENTRY_SHA256, 'The image lacks the reviewed start script that multi-process serving needs')
     # Launcher and facts: the old facts with only the reviewed release values
     # changed. Every installed module becomes one the guard requires.
     launcher = RELEASE_ROOT / 'promoted_launcher.py'
@@ -640,6 +701,23 @@ def clean_rehearsal():
         run('docker', 'volume', 'rm', name, check=False)
 
 
+EARLIER_REHEARSAL_NETWORK = re.compile(r'jakh-maint-r\d+-rehearsal-(?:net|port|pdf-net)')
+
+
+def free_rehearsal_subnets():
+    """Every release rehearses on the same fixed subnets. An earlier release's leftover
+    rehearsal network there is removed, but only when nothing is attached to it."""
+    taken = docker_subnets()
+    for subnet in (REHEARSAL_SUBNET, REHEARSAL_PORT_SUBNET, REHEARSAL_PDF_SUBNET):
+        name = taken.get(subnet)
+        if not name:
+            continue
+        require(EARLIER_REHEARSAL_NETWORK.fullmatch(name),
+                'Subnet %s is used by %s, which is not an earlier rehearsal network; inspect it first' % (subnet, name))
+        require(not inspect_network(name).get('Containers'), '%s still has containers attached; inspect it first' % name)
+        run('docker', 'network', 'rm', name)
+
+
 def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
     role = conf_value('db_user')
     password = conf_value('db_password')
@@ -669,7 +747,8 @@ def upgrade(image, network, data_volume, log_path, db_ip):
     require(result.returncode == 0 and not errors, 'Module upgrade failed; see %s (%d error lines)' % (log_path, len(errors)))
 
 
-def run_app(name, image, network, data_volume, facts_path, launcher, port=None, extra_networks=(), aliases=(), cron=1, pdf=False):
+def run_app(name, image, network, data_volume, facts_path, launcher, port=None, extra_networks=(), aliases=(), cron=1, pdf=False,
+            workers=0):
     facts_sha = file_sha(facts_path)
     db_ip = json.loads(facts_path.read_text())['db_ip']
     args = ['docker', 'create', '--name', name, *APP_HARDENING, '--add-host', 'db:' + db_ip,
@@ -684,7 +763,8 @@ def run_app(name, image, network, data_volume, facts_path, launcher, port=None, 
         args += ['-e', 'JAKH_PDF_SERVICE_URL=http://pdf:%d/render' % PDF_PORT, '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % CONTROL,
                  '-v', '%s:%s/pdf-token:ro' % (pdf_token(), CONTROL)]
     run(*args, '--entrypoint', '/usr/local/bin/python', image, '-B', CONTROL + '/promoted_launcher.py', 'serve', '--facts', CONTROL + '/facts.json',
-        '--facts-sha256', facts_sha, '--config', CONTROL + '/clone.conf', '--cron-threads', str(cron))
+        '--facts-sha256', facts_sha, '--config', CONTROL + '/clone.conf', '--cron-threads', str(cron),
+        '--workers', str(workers))
     for extra, alias in zip(extra_networks, aliases):
         run('docker', 'network', 'connect', *(['--alias', alias] if alias else []), extra, name)
     run('docker', 'start', name)
@@ -817,6 +897,7 @@ def stage_rehearse(_args):
     clean_rehearsal()  # disposable copies from an earlier attempt of this stage only
     for name in (network, db_name, app_name):
         require(not exists(name), name + ' could not be removed')
+    free_rehearsal_subnets()
     run('docker', 'network', 'create', '--internal', '--subnet', REHEARSAL_SUBNET, network)
     run('docker', 'volume', 'create', pg_volume)
     run('docker', 'volume', 'create', data_volume)
@@ -837,9 +918,11 @@ def stage_rehearse(_args):
     pdf_network(pdf_net, REHEARSAL_PDF_SUBNET)
     pdf_healthy = start_pdf(REHEARSAL + '-pdf', image, pdf_net)
     run_app(app_name, image, port_net, data_volume, rehearsal_facts, RELEASE_ROOT / 'promoted_launcher.py', port=28069,
-            extra_networks=[network, pdf_net], aliases=[None, None], cron=0, pdf=True)
+            extra_networks=[network, pdf_net], aliases=[None, None], cron=0, pdf=True, workers=WORKERS)
     require(wait_http(28069), 'Rehearsal app did not start; see: docker logs ' + app_name)
     results, versions = checks(28069, db_name, user, backup['counts'])
+    if WORKERS:
+        results['websocket_evented_port'] = evented_port_status(app_name) == 101
     results['pdf_service_healthy'] = pdf_healthy
     results['pdf_service_requires_token'] = pdf_refuses_without_token(app_name)
     results['pdf_through_service'] = pdf_check(app_name)
@@ -851,8 +934,10 @@ def stage_rehearse(_args):
     # Same reviewed criteria as accept-rehearsal.
     blocking, real_changes = review_rehearsal(results)
     passed = not blocking and not real_changes
+    if passed:
+        clean_rehearsal()  # a failed rehearsal stays up for inspection (docker logs)
     report(receipt('rehearse', {'passed': passed, 'results': results, 'versions': versions, 'blocking': blocking,
-                                'business_counts_changed_after_review': real_changes,
+                                'business_counts_changed_after_review': real_changes, 'disposable_stack_removed': passed,
                                 **({'demo_seed': demo} if demo is not None else {})}))
     require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
 
@@ -899,6 +984,10 @@ def stage_cutover(_args):
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require(not exists(NEW_APP), NEW_APP + ' already exists')
     require(not exists(PDF_APP), PDF_APP + ' already exists')
+    if WORKERS:
+        read_receipt('gateway')  # /websocket must already reach the evented port (with its 8069 backup)
+    if PARENT_PDF_APP:
+        require(running(PARENT_PDF_APP), 'The parent PDF service %s is not running as observed' % PARENT_PDF_APP)
     image = build['candidate_image_id']
     user = db_env()
     port = gateway_port()
@@ -907,8 +996,13 @@ def stage_cutover(_args):
     require(json.loads((RELEASE_ROOT / 'launcher-facts.private.json').read_text())['db_ip'] ==
             inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'], 'Live DB address differs from facts')
     pdf_network(PDF_NET, PDF_SUBNET)  # before the stop: refuses here if the subnet is taken
-    receipt('cutover-intent', {'old_app': LIVE_APP, 'new_app': NEW_APP, 'pdf_app': PDF_APP, 'image': image})
+    receipt('cutover-intent', {'old_app': LIVE_APP, 'new_app': NEW_APP, 'pdf_app': PDF_APP, 'image': image,
+                               'parent_pdf_app': PARENT_PDF_APP})
     stop_app(LIVE_APP)
+    if PARENT_PDF_APP:
+        # Only one service may answer as "pdf"; the parent's holds a different token.
+        run('docker', 'update', '--restart', 'no', PARENT_PDF_APP)
+        run('docker', 'stop', '--time', '15', PARENT_PDF_APP)
     final = RELEASE_ROOT / 'final-backup'
     details = backup_into(final)
     receipt('final-backup', {k: v for k, v in details.items() if k != 'counts'} | {'counts': details['counts']})
@@ -916,12 +1010,18 @@ def stage_cutover(_args):
             inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'])
     start_pdf(PDF_APP, image, PDF_NET)
     run_app(NEW_APP, image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'launcher-facts.private.json',
-            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET, PDF_NET], aliases=['app', None], pdf=True)
+            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET, PDF_NET], aliases=['app', None], pdf=True,
+            workers=WORKERS)
     require(wait_http(port, attempts=120), 'New ERP did not answer through the gateway; run the rollback stage')
     results, versions = checks(port, LIVE_DB, user, details['counts'])
     results['pdf_through_service'] = pdf_check(NEW_APP)
+    if WORKERS:
+        results['websocket_evented_port'] = evented_port_status(NEW_APP) == 101
+        # Through the gateway: only the evented port accepts it once the ERP runs workers.
+        results['websocket_through_gateway'] = websocket_status(port) == 101
     run('docker', 'update', '--restart', 'no', LIVE_APP)
-    report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip}))
+    report(receipt('cutover', {'results': results, 'versions': versions, 'old_app_kept_stopped': True, 'db_ip': db_ip,
+                               'workers': WORKERS, 'parent_pdf_kept_stopped': bool(PARENT_PDF_APP)}))
 
 
 def compose(project, directory, *args, **kwargs):
@@ -1125,10 +1225,13 @@ def stage_rollback(_args):
     if exists(NEW_APP):
         run('docker', 'stop', '--time', '30', NEW_APP, check=False)
         run('docker', 'update', '--restart', 'no', NEW_APP, check=False)
-    # The PDF service holds no data; the old ERP never used it.
+    # The PDF services hold no data: the new one goes, the parent's (if any) comes back.
     run('docker', 'rm', '-f', PDF_APP, check=False)
     run('docker', 'exec', LIVE_DB, 'dropdb', '-U', user, DATABASE)
     restore_into(LIVE_DB, DATA_VOLUME, final, user, clear_files=True)
+    if PARENT_PDF_APP and exists(PARENT_PDF_APP):
+        run('docker', 'update', '--restart', 'unless-stopped', PARENT_PDF_APP)
+        run('docker', 'start', PARENT_PDF_APP)
     run('docker', 'update', '--restart', 'unless-stopped', LIVE_APP)
     start_and_check(LIVE_APP, gateway_port())
     report(receipt('rollback', {'restored_from': str(final), 'old_app_running': running(LIVE_APP)}))
@@ -1221,11 +1324,107 @@ def stage_pdf_apparmor(_args):
                                     'user_namespaces': values}))
 
 
+GATEWAY_CONF = '/etc/nginx/nginx.conf'
+
+
+def gateway_conf_path():
+    """The host file bind-mounted as the gateway's nginx.conf."""
+    mounts = [m for m in inspect(GATEWAY).get('Mounts') or [] if m.get('Destination') == GATEWAY_CONF]
+    require(len(mounts) == 1 and mounts[0].get('Type') == 'bind', 'The gateway nginx.conf is not one bind-mounted file')
+    path = Path(mounts[0]['Source'])
+    require(path.is_file() and not path.is_symlink(), 'The gateway nginx.conf source is not a plain file: %s' % path)
+    return path
+
+
+def write_in_place(path, data):
+    """Same inode, so the gateway container's single-file bind mount sees the new bytes."""
+    with open(path, 'r+b') as stream:
+        stream.seek(0)
+        stream.write(data)
+        stream.truncate()
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def reload_gateway():
+    if run('docker', 'exec', GATEWAY, 'nginx', '-t', check=False).returncode != 0:
+        return False
+    run('docker', 'exec', GATEWAY, 'nginx', '-s', 'reload')
+    time.sleep(3)
+    return True
+
+
+def gateway_checks(port):
+    """Through the gateway as jakh.net: the hardening is served and both backends still answer."""
+    def values(headers, name):
+        return [value for key, value in headers if key.lower() == name]
+    results = {}
+    status, headers, body = http_full(port, '/web/login')
+    cookies = values(headers, 'set-cookie')
+    results['erp_login'] = status == 200 and 'jakh-login-shell' in body
+    results['cookies_secure_samesite'] = bool(cookies) and all(
+        '; secure' in cookie.lower() and 'samesite=lax' in cookie.lower() for cookie in cookies)
+    results['hsts_erp'] = values(headers, 'strict-transport-security') == ['max-age=31536000']
+    status, headers, _ = http_full(port, '/en/')
+    results['website'] = status == 200
+    results['hsts_website'] = values(headers, 'strict-transport-security') == ['max-age=31536000']
+    results['database_manager_hidden'] = all(http_status(port, path)[0] == 404
+                                             for path in ('/web/database/manager', '/web/database/selector'))
+    results['websocket_upgrade'] = websocket_status(port) == 101
+    return results
+
+
+def stage_gateway(_args):
+    """No downtime: install the reviewed gateway nginx.conf in place, test, reload and check;
+    any failure puts the previous configuration back."""
+    source = SOURCE / 'gateway/nginx.conf'
+    require(source.is_file() and file_sha(source) == GATEWAY_SHA256, 'The reviewed gateway configuration is missing or changed')
+    live = gateway_conf_path()
+    previous = RELEASE_ROOT / 'previous-nginx.conf'
+    current = file_sha(live)
+    if current != GATEWAY_SHA256:
+        require(current == GATEWAY_PARENT_SHA256,
+                'The live gateway configuration (%s...) is not the reviewed parent; inspect it first' % current[:12])
+        RELEASE_ROOT.mkdir(mode=0o700, exist_ok=True)
+        shutil.copyfile(live, previous)
+        os.chmod(previous, 0o600)
+    require(previous.is_file() and file_sha(previous) == GATEWAY_PARENT_SHA256, 'The saved previous gateway configuration is missing')
+    port = gateway_port()
+    receipt('gateway-intent', {'path': str(live), 'from_sha256': current, 'to_sha256': GATEWAY_SHA256})
+    write_in_place(live, source.read_bytes())
+    if not reload_gateway():
+        write_in_place(live, previous.read_bytes())
+        require(reload_gateway(), 'nginx -t refused the new AND the restored configuration; check the gateway now')
+        raise Stop('nginx -t refused the new configuration; the previous one is back in place')
+    results = gateway_checks(port)
+    failed = sorted(key for key, value in results.items() if value is not True)
+    if failed:
+        write_in_place(live, previous.read_bytes())
+        restored = reload_gateway()
+        raise Stop('Gateway checks failed (%s); the previous configuration is %s' % (
+            ', '.join(failed), 'back in place' if restored else 'written but nginx -t failed; check the gateway now'))
+    report(receipt('gateway', {'path': str(live), 'sha256': GATEWAY_SHA256, 'previous_sha256': GATEWAY_PARENT_SHA256,
+                               'results': results}))
+
+
+def stage_gateway_rollback(_args):
+    """Put the previous gateway nginx.conf back. With a multi-process ERP live, /websocket then
+    reaches only port 8069 and live notifications stop until the ERP is rolled back too."""
+    live = gateway_conf_path()
+    previous = RELEASE_ROOT / 'previous-nginx.conf'
+    require(previous.is_file() and file_sha(previous) == GATEWAY_PARENT_SHA256, 'No saved previous gateway configuration')
+    write_in_place(live, previous.read_bytes())
+    require(reload_gateway(), 'nginx -t refused the previous configuration; check the gateway now')
+    status, _ = http_status(gateway_port(), '/web/login')
+    report(receipt('gateway-rollback', {'path': str(live), 'sha256': file_sha(live), 'erp_login': status == 200,
+                                        'multi_process_erp_running': running(NEW_APP)}))
+
+
 STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
           'cutover': stage_cutover, 'rollback': stage_rollback, 'accept-rehearsal': stage_accept_rehearsal,
           'demo': stage_demo, 'mail': stage_mail, 'mail-rollback': stage_mail_rollback,
           'restore-demo-base': stage_restore_demo_base, 'restore-demo-base-undo': stage_restore_demo_base_undo,
-          'pdf-apparmor': stage_pdf_apparmor}
+          'pdf-apparmor': stage_pdf_apparmor, 'gateway': stage_gateway, 'gateway-rollback': stage_gateway_rollback}
 
 
 def main():

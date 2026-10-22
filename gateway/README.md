@@ -8,9 +8,16 @@ paths. Every other path remains with the native ERP, including `/web/login`,
 
 ## Preserved production references
 
-- `nginx.conf`: published gateway configuration plus the internal-only enquiry
-  intake listener (port 8081, website container only; public path returns 404).
-  SHA256 `3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb`. Not yet deployed until the enquiries release.
+- `nginx.conf`: the gateway configuration with the internal-only enquiry intake
+  listener (port 8081, website container only; public path returns 404), as
+  deployed by r1 (SHA256 `3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb`)
+  plus the r6 hardening: `Secure; SameSite=Lax` on every proxied cookie, HSTS
+  (`max-age=31536000`, also on `/api/enquiries`, which declares its own headers),
+  `/web/database/*` answers 404, and `/websocket` goes to the ERP's evented port
+  8072 with 8069 as backup (works with a single- or multi-process ERP). SHA256
+  `66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53`. It goes live
+  with `deploy/release/release.py gateway` (nginx -t, reload, checks, and the
+  previous file put back on any failure).
 - `marketing-routes.conf`: the R7 map (adds the two "For every role" pages with
   aliases and the new main JS/CSS to the published R6 map, SHA256
   `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`). SHA256

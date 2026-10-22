@@ -13,7 +13,9 @@ Nothing here connects to the VM; it prints the command that ships the result.
            SHA-256, extract only the vendor_new addon folders plus every addon
            manifest (for the auto-install check), compare them with
            vendor_tree, and write ship.tar.gz holding source/ (the checkout)
-           and upstream/ (the addons and a receipt) for ~/.jakh-releases/<folder>/
+           and upstream/ (the addons and a receipt) for ~/.jakh-releases/<folder>/.
+           A release without vendor_new (r5, r6) ships source/ only; the same
+           checkout checks apply and nothing is downloaded
 """
 import argparse
 import ast
@@ -114,11 +116,27 @@ def wanted(member, root, names):
     return parts[3] in names or (len(parts) == 5 and parts[4] == '__manifest__.py' and member.isfile())
 
 
+def ship_source(checkout, work, head, folder, upstream=None):
+    """Pack the clean checkout (with .git, so the VM can verify its commit) and print the ship command."""
+    ship = work / 'ship.tar.gz'
+    with tarfile.open(ship, mode='w:gz') as out:
+        out.add(checkout / '.git', arcname='source/.git')
+        for name in filter(None, git(checkout, 'ls-files', '-z').stdout.split('\0')):
+            out.add(checkout / name, arcname='source/' + name, recursive=False)
+        if upstream is not None:
+            out.add(upstream, arcname='upstream')
+    return ship
+
+
+def print_ship(folder, ship):
+    print('\nSend it to the VM (creates a NEW ~/.jakh-releases/%s; the owner enters the SSH passphrase):\n' % folder)
+    print("gcloud compute ssh %s --zone %s --project %s --command 'umask 077 && mkdir ~/.jakh-releases/%s && "
+          "tar -C ~/.jakh-releases/%s -xzf - && ls ~/.jakh-releases/%s' < %s" % (VM, ZONE, PROJECT, folder, folder, folder, ship))
+
+
 def fetch(args):
     checkout = args.checkout.resolve()
     delta, names, lock = reviewed_plan(checkout)
-    if not names:
-        raise SystemExit('expected-delta.json lists no vendor_new addons; nothing to fetch')
     if set(delta.get('vendor_tree', {})) != set(names):
         raise SystemExit('expected-delta.json needs a vendor_tree entry for every vendor_new addon (see the digests command)')
     if git(checkout, 'status', '--porcelain').stdout.strip():
@@ -133,6 +151,11 @@ def fetch(args):
     if work.exists() or work.is_relative_to(checkout):
         raise SystemExit('--work must be a new folder outside the checkout')
     work.mkdir(mode=0o700, parents=True)
+    if not names:
+        ship = ship_source(checkout, work, head, folder)
+        print(json.dumps({'checkout_head': head, 'vendor_new': 0, 'ship': str(ship), 'ship_sha256': file_sha(ship)}, indent=1))
+        print_ship(folder, ship)
+        return ship
     archive = args.archive
     if archive is None:
         archive = work / 'archive' / PurePosixPath(urllib.parse.urlparse(lock['url']).path).name
@@ -156,17 +179,10 @@ def fetch(args):
         'archive': {key: lock[key] for key in ('version', 'url', 'sha256', 'bytes', 'archiveRoot')},
         'source_commit': delta['source_commit'], 'checkout_head': head, 'vendor_tree': actual,
         'verified_at': datetime.datetime.now(datetime.timezone.utc).isoformat()}, indent=1, sort_keys=True) + '\n')
-    ship = work / 'ship.tar.gz'
-    with tarfile.open(ship, mode='w:gz') as out:
-        out.add(checkout / '.git', arcname='source/.git')
-        for name in filter(None, git(checkout, 'ls-files', '-z').stdout.split('\0')):
-            out.add(checkout / name, arcname='source/' + name, recursive=False)
-        out.add(upstream, arcname='upstream')
+    ship = ship_source(checkout, work, head, folder, upstream)
     print(json.dumps({'checkout_head': head, 'vendor_new': len(names), 'vendor_files': sum(e['files'] for e in actual.values()),
                       'ship': str(ship), 'ship_sha256': file_sha(ship)}, indent=1))
-    print('\nSend it to the VM (creates a NEW ~/.jakh-releases/%s; the owner enters the SSH passphrase):\n' % folder)
-    print("gcloud compute ssh %s --zone %s --project %s --command 'umask 077 && mkdir ~/.jakh-releases/%s && "
-          "tar -C ~/.jakh-releases/%s -xzf - && ls ~/.jakh-releases/%s' < %s" % (VM, ZONE, PROJECT, folder, folder, folder, ship))
+    print_ship(folder, ship)
 
 
 def main():

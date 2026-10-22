@@ -163,8 +163,18 @@ test('validated map output is deterministic and leaves no temporary output', asy
 
 test('the reviewed main nginx config and its native security/cache/proxy boundaries are unchanged', async () => {
   const config = await readFile(join(here, 'nginx.conf'));
-  assert.equal(createHash('sha256').update(config).digest('hex'), '3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb');
+  // r6 hardening (deploy/release/release.py gateway): HSTS, Secure/SameSite cookies, no database manager,
+  // /websocket to the evented port with the single-process port as backup.
+  assert.equal(createHash('sha256').update(config).digest('hex'), '66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53');
   const text = config.toString();
+  for (const directive of ['add_header Strict-Transport-Security "max-age=31536000" always;',
+    'proxy_cookie_flags ~ secure samesite=lax;', 'location ^~ /web/database/ {', 'server app:8072 resolve;',
+    'server app:8069 resolve backup;', 'proxy_pass http://jakh_erp_websocket;']) {
+    assert.ok(text.includes(directive), directive);
+  }
+  // HSTS also on the one location that declares its own headers (nginx does not inherit them there).
+  const enquiries = text.slice(text.indexOf('location = /api/enquiries {'), text.indexOf('location ^~ /jakh-intake/ {'));
+  assert.ok(enquiries.includes('Strict-Transport-Security'));
   for (const directive of ['default jakh_erp;', 'include /etc/nginx/marketing-routes.conf;', 'proxy_cache off;',
     "~^jakh_erp: 'no-store';", "location = /api/enquiries {", 'client_max_body_size 8k;',
     "add_header Cache-Control 'no-store' always;", 'location = /websocket {', 'proxy_read_timeout 3600s;',

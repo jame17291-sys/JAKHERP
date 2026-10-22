@@ -56,7 +56,7 @@ PDF service (follow-up).
 - Walkthrough by designation: the Claude Docs document "JAKH ERP walkthrough by
   designation" (owner's account).
 
-## Prepared for the next ERP release (23 October 2026, not yet released)
+## Prepared for r6 (23 October 2026, not yet released; details in `deploy/CURRENT-RELEASE.md`)
 
 - Faster dashboards: switching month/quarter/year reloads only the role centre
   (`jakh.dashboard.get_role_centre`), and the project portfolio page is
@@ -64,6 +64,10 @@ PDF service (follow-up).
   the portfolio went from 238 ms / 295 queries to 102 ms / 91 queries; each
   further project adds about 8 ms / 5 queries instead of 31 ms / 39. Every
   figure was compared before and after on the demo data and is unchanged.
+- Several ERP processes (3 HTTP workers, cron worker, evented websocket port)
+  instead of one, so a long job no longer slows every page.
+- Gateway hardening: secure SameSite cookies, HSTS, Odoo's database manager
+  hidden.
 
 ## Phase 2 — Site and schedule
 

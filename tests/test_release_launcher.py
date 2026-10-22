@@ -10,7 +10,7 @@ launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
 FACTS = {
-    'schema': 2, 'release': 'jakh-maintenance-20261022-r5', 'candidate_image_id': 'sha256:' + 'b' * 64,
+    'schema': 2, 'release': 'jakh-maintenance-20261023-r6', 'candidate_image_id': 'sha256:' + 'b' * 64,
     'overlay_sha256': 'c' * 64, 'base_receipt_sha256': 'd' * 64, 'runtime_root': '/opt/jakh-runtime',
     'python_executable': '/usr/local/bin/python', 'import_aliases': [['jakh_erp', 'odoo']],
     'data_destination': '/var/lib/jakh-odoo', 'marker_sha256': 'e' * 64, 'config_sha256': 'f' * 64,
@@ -28,7 +28,7 @@ FACTS = {
 
 class ReleaseLauncher(unittest.TestCase):
     def test_reviewed_facts_validate(self):
-        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261022-r5')
+        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261023-r6')
 
     def test_old_image_wrong_release_or_versions_are_refused(self):
         for change in ({'candidate_image_id': launcher.EXPECTED_PARENT_IMAGE},
@@ -38,6 +38,47 @@ class ReleaseLauncher(unittest.TestCase):
             facts = {**copy.deepcopy(FACTS), **change}
             with self.subTest(change=change), self.assertRaises(launcher.Hold):
                 launcher.validate_facts(facts)
+
+    def test_serving_is_single_process_unless_reviewed_workers_are_requested(self):
+        import tempfile
+        from types import SimpleNamespace
+        runtime = tempfile.TemporaryDirectory()
+        self.addCleanup(runtime.cleanup)
+        (Path(runtime.name) / 'vendor').mkdir()
+        entry = Path(runtime.name) / 'vendor/jakh-erp'
+        entry.write_bytes(launcher.ENTRY_TEXT)
+        facts = {**FACTS, 'runtime_root': runtime.name}
+        args = SimpleNamespace(config='/run/control/clone.conf', cron_threads=1, workers=0)
+        single = launcher.serve_command(facts, args)
+        self.assertEqual(single[1:3], ['-m', 'jakh_erp'])
+        self.assertEqual(single[single.index('--workers') + 1], '0')
+        self.assertNotIn('--gevent-port', single)
+        multi = launcher.serve_command(facts, SimpleNamespace(**{**vars(args), 'workers': 3}))
+        # Odoo re-runs argv[0] for its evented process, so it must be the runtime's start script.
+        self.assertEqual(multi[1], str(entry))
+        entry.write_bytes(launcher.ENTRY_TEXT.replace(b'main()', b'other()'))
+        with self.assertRaises(launcher.Hold):
+            launcher.serve_command(facts, SimpleNamespace(**{**vars(args), 'workers': 3}))
+        entry.write_bytes(launcher.ENTRY_TEXT)
+        self.assertEqual(multi[multi.index('--workers') + 1], '3')
+        self.assertEqual(multi[multi.index('--gevent-port') + 1], '8072')
+        self.assertEqual(multi[multi.index('--max-cron-threads') + 1], '1')
+        for option, value in (('--limit-time-cpu', '600'), ('--limit-time-real', '1200'),
+                              ('--limit-memory-hard', str(2560 * 1024 * 1024))):
+            self.assertEqual(multi[multi.index(option) + 1], value)
+        self.assertIn('--proxy-mode', multi)
+        self.assertEqual(multi[2], '-c')
+        self.assertEqual(launcher.WORKER_CHOICES, (0, 2, 3, 4), 'no unbounded process count from the command line')
+
+    def test_r5_is_the_newest_unchanged_parent(self):
+        self.assertEqual(launcher.PARENTS[-1][:2], ('jakh-maintenance-20261022-r5', '/opt/jakh-maintenance-r5-release'))
+        self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532')
+
+    def test_entry_text_is_what_the_framework_fork_writes_into_the_runtime(self):
+        spec = importlib.util.spec_from_file_location('jakh_fork_entry', ROOT / 'scripts/build_framework_fork.py')
+        fork = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fork)
+        self.assertEqual(launcher.ENTRY_TEXT, fork.CANONICAL_EXECUTABLE.encode())
 
     def test_expected_versions_match_the_addon_manifests(self):
         for module, version in launcher.EXPECTED_MODULE_VERSIONS.items():

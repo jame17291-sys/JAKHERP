@@ -172,6 +172,29 @@ data with the r5 records.
   networks, set that build aside in the release folder (`superseded-f2c5282/`)
   and rebuild from the commit that adds the review fixes and the profile.
 
+**r6 (prepared 23 October 2026; parent: live r5).** Upgrades `jakh_core` and
+`jakh_operations` (dashboard speed), runs the ERP with workers and hardens the
+gateway. No new modules, no demo stages.
+
+- `release.py`: r5's values as parent (`jakh-maintenance-r5-live`, image
+  `3ca0d651…2532`, folder `maintenance-20261022-r5`); `RESTORE_PARENT_DEMO_BACKUP
+  = False`, `DEMO_SEED = None`; `WORKERS = 3`; `ENTRY_SCRIPT`/`ENTRY_SHA256` (the
+  runtime start script `build` must find in the image); `GATEWAY_PARENT_SHA256`
+  (live `nginx.conf`) and `GATEWAY_SHA256` (this repo's); `PDF_APP = 'jakh-pdf-r6'`
+  and `PARENT_PDF_APP = 'jakh-pdf-r5'`.
+- `promoted_launcher.py`: r5 appended to `PARENTS`, r5's runtime manifest as
+  `EXPECTED_PARENT_RUNTIME`, `EXPECTED_FILE_COUNT = 6`; new `--workers`
+  (0, 2, 3 or 4) which adds `--gevent-port 8072` and the time/memory limits and
+  starts through `vendor/jakh-erp` after checking its exact text.
+- `expected-delta.json`: 6 changed files from `0ac6060` (r5's addons) to `8fed592`.
+- Stage order on the VM: `facts`, `build`, `backup`, `gateway`, `rehearse`,
+  `cutover`. `gateway` can run any time before the cut-over (r5 keeps working
+  through the 8069 backup); the cut-over refuses without it.
+- Shipping: in Cloud Shell, from a clean clone of the reviewed commit,
+  `python3 JAKHERP/deploy/release/fetch_upstream.py fetch --checkout JAKHERP --work ~/jakh-r6-ship`
+  packs the source alone (no upstream apps) and prints the `gcloud compute ssh … <`
+  command that creates the new release folder.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

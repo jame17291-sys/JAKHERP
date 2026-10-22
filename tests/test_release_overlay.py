@@ -305,6 +305,19 @@ class FetchUpstream(unittest.TestCase):
         folder = fetch_upstream.load('jakh_release_controller_folder', ROOT / 'deploy/release/release.py').RELEASE_FOLDER
         self.assertIn("mkdir ~/.jakh-releases/%s && tar -C ~/.jakh-releases/%s -xzf -" % (folder, folder), printed)
 
+    def test_a_release_without_upstream_apps_ships_the_clean_checkout_only(self):
+        self.commit_delta({})
+        printed = self.fetch('work-source', archive=self.temporary / 'never-read.tar.gz')
+        with tarfile.open(self.temporary / 'work-source/ship.tar.gz') as shipped:
+            names = set(shipped.getnames())
+        self.assertLessEqual({'source/.git/HEAD', 'source/deploy/release/expected-delta.json'}, names)
+        self.assertFalse(any(name.startswith('upstream') for name in names))
+        self.assertIn('"vendor_new": 0', printed)
+        self.assertIn('tar -C ~/.jakh-releases/', printed)
+        (self.checkout / 'stray.txt').write_text('x')
+        with self.assertRaisesRegex(SystemExit, 'local changes'):
+            self.fetch('work-source-dirty')
+
     def test_fetch_refuses_an_unverified_archive_dirty_checkout_or_other_addons(self):
         other = self.temporary / 'other.tar.gz'
         other.write_bytes(self.archive.read_bytes() + b'x')

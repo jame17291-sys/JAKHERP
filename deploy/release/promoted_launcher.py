@@ -5,9 +5,9 @@ Runs as UID101, reads only its existing private clone config, performs readonly
 DB identity/company/role checks, then execs jakh_erp. Never initializes, upgrades,
 seeds, grants roles, resets passwords or copies secrets into new files.
 
-Derived from the 20 October login launcher. This release (r5: PDF service,
-workspaces, implementation workbook, project set-up, site entry, drawings, portals)
-binds the access-presets, login and r1-r4 maintenance receipts as unchanged parents, then requires exactly one new reviewed source
+Derived from the 20 October login launcher. This release (r6: faster dashboards,
+multi-process serving with the evented /websocket port) binds the access-presets,
+login and r1-r5 maintenance receipts as unchanged parents, then requires exactly one new reviewed source
 overlay and the installed module versions. Candidate
 image, overlay and runtime hashes come from the facts file, which the container
 command pins by SHA-256. The reviewed release identity is one block below
@@ -33,19 +33,20 @@ KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha
  'source_manifest_sha256','runtime_manifest_sha256','module_versions'}
 SHA=re.compile(r'[0-9a-f]{64}')
 # ---- reviewed release identity (the only block that changes per release; keep in step with release.py)
-EXPECTED_RELEASE='jakh-maintenance-20261022-r5'
-RELEASE_DIR='/opt/jakh-maintenance-r5-release'
+EXPECTED_RELEASE='jakh-maintenance-20261023-r6'
+RELEASE_DIR='/opt/jakh-maintenance-r6-release'
 # Payload files of this release's source overlay, upstream vendor_new files included.
-EXPECTED_FILE_COUNT=94
-EXPECTED_PARENT_IMAGE='sha256:a3210ca06d3931cdcb878ad1195591d271f2bda245fc7beda27692d896d5d15a'
-EXPECTED_PARENT_RUNTIME='9c1745f010a41a3cbc191f59f99d050736465ac11f0c69cfd737605b0c7b6728'
+EXPECTED_FILE_COUNT=6
+EXPECTED_PARENT_IMAGE='sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532'
+EXPECTED_PARENT_RUNTIME='87e73944157b43b9fd2d3a5f19046efdcaab0da20804a560265bb572abf95576'
 # Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
 PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'),
  ('jakh-login-option1-20261020-r4','/opt/jakh-login-release','5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'),
  ('jakh-maintenance-20261021-r1','/opt/jakh-maintenance-release','a7093dedce63a6100ec1cc97fbc824e3a54108af25d8f7f82be74d4c4947ca09'),
  ('jakh-maintenance-20261021-r2','/opt/jakh-maintenance-r2-release','c0df58ae64ea52b72571c6dbf1a3eb4394bc213d082c4fe41b9262ae2c3a2eac'),
  ('jakh-maintenance-20261022-r3','/opt/jakh-maintenance-r3-release','991d05822b8f0cbf0b8163a3a2d3c63165857cca2bb87afcf842acf61da5de4e'),
- ('jakh-maintenance-20261022-r4','/opt/jakh-maintenance-r4-release','245bf779c4b22d486abc35a11170f81a57ee4f8a8450bddeb29397c77dda20fb'))
+ ('jakh-maintenance-20261022-r4','/opt/jakh-maintenance-r4-release','245bf779c4b22d486abc35a11170f81a57ee4f8a8450bddeb29397c77dda20fb'),
+ ('jakh-maintenance-20261022-r5','/opt/jakh-maintenance-r5-release','83b9ea21850895655b40c71dd795bf0795004da305e17d9293df75500d90bf77'))
 EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
  'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
  'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0'}
@@ -56,6 +57,22 @@ ADDED_REQUIRED_MODULES=('hr','hr_holidays','hr_attendance','hr_timesheet','maint
 REQUIRED_MODULES=frozenset({'jakh_core','jakh_estimate','jakh_operations','jakh_assurance','jakh_migration',
  'jakh_workflow','jakh_branding','jakh_designer',*ADDED_REQUIRED_MODULES})
 IDENT=re.compile(r'[a-z][a-z0-9_]{0,62}')
+# Multi-process serving (r6): HTTP worker processes plus Odoo's evented port for /websocket.
+# Explicit limits: generous time for imports and governed PDFs, Odoo's default memory caps.
+WORKER_CHOICES=(0,2,3,4)
+EVENTED_PORT=8072
+# With workers, Odoo starts its evented process by re-running sys.argv[0]. `-m jakh_erp` would
+# make that jakh_erp/__main__.py, which cannot run as a script (relative import), so the
+# evented process would crash and respawn forever. The runtime's own start script can; the
+# framework fork writes exactly this text (scripts/build_framework_fork.py CANONICAL_EXECUTABLE).
+ENTRY_SCRIPT='vendor/jakh-erp'
+ENTRY_TEXT=(b'#!/usr/bin/env python3\n'
+ b'"""JAKH ERP runtime entry point; engine version/provenance remain unchanged."""\n'
+ b'from jakh_erp.cli.command import main\n'
+ b"if __name__ == '__main__':\n"
+ b'    main()\n')
+WORKER_LIMITS=('--limit-time-cpu','600','--limit-time-real','1200',
+ '--limit-memory-soft',str(2048*1024*1024),'--limit-memory-hard',str(2560*1024*1024))
 
 
 class Hold(ValueError):pass
@@ -204,22 +221,38 @@ def guard(facts,config_path):
         if importlib.import_module(first) is not importlib.import_module(second):raise Hold('Framework alias objects differ')
 
 
+def entry_script(facts):
+    """The runtime's start script, only if it is exactly the reviewed text."""
+    path=Path(facts['runtime_root'])/ENTRY_SCRIPT
+    if plain(path)!=ENTRY_TEXT:raise Hold('Runtime start script differs from the reviewed entry point')
+    return str(path)
+
+
+def serve_command(facts,args):
+    entry=[entry_script(facts)] if args.workers else ['-m','jakh_erp']
+    command=[facts['python_executable'],*entry,'-c',args.config,'-d',facts['database'],
+      '--http-interface','0.0.0.0','--http-port','8069','--proxy-mode',
+      '--workers',str(args.workers),'--max-cron-threads',str(args.cron_threads)]
+    if args.workers:
+        command+=['--gevent-port',str(EVENTED_PORT),*WORKER_LIMITS]
+    return command
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=('check','serve'))
     parser.add_argument('--facts',required=True);parser.add_argument('--facts-sha256',required=True)
     parser.add_argument('--config',required=True);parser.add_argument('--cron-threads',type=int,choices=(0,1),default=0)
+    parser.add_argument('--workers',type=int,choices=WORKER_CHOICES,default=0)
     args=parser.parse_args()
     try:
         data=plain(args.facts,private=True)
         if digest(data)!=args.facts_sha256:raise Hold('Pinned launcher facts differ')
         facts=validate_facts(json.loads(data));guard(facts,args.config)
         print('JAKH_PROMOTION_START_GUARD '+json.dumps({'verified':True,'company_id':facts['company_id'],
-          'cron_threads':args.cron_threads,'credential_values_printed':False}),flush=True)
+          'cron_threads':args.cron_threads,'workers':args.workers,'credential_values_printed':False}),flush=True)
         if args.mode=='serve':
-            os.execv(facts['python_executable'],[facts['python_executable'],'-m','jakh_erp','-c',args.config,
-              '-d',facts['database'],'--http-interface','0.0.0.0','--http-port','8069','--proxy-mode',
-              '--workers','0','--max-cron-threads',str(args.cron_threads)])
+            os.execv(facts['python_executable'],serve_command(facts,args))
     except Exception as error:
         print('PROMOTION_START_REFUSED '+(str(error) if isinstance(error,Hold) else type(error).__name__),file=sys.stderr)
         raise SystemExit(2)
