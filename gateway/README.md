@@ -1,7 +1,7 @@
 # Public website gateway
 
-The recorded production configuration routes 56 canonical English/Arabic pages,
-114 declared redirects and explicit public assets/downloads to the separate Node
+The route map routes 58 canonical English/Arabic pages (R7),
+118 declared redirects and explicit public assets/downloads to the separate Node
 website. The website serves genuine 404 responses for unknown locale/download
 paths. Every other path remains with the native ERP, including `/web/login`,
 `/jakh`, `/web/assets`, module static resources, RPC, reports and `/websocket`.
@@ -11,8 +11,12 @@ paths. Every other path remains with the native ERP, including `/web/login`,
 - `nginx.conf`: published gateway configuration plus the internal-only enquiry
   intake listener (port 8081, website container only; public path returns 404).
   SHA256 `3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb`. Not yet deployed until the enquiries release.
-- `marketing-routes.conf`: exact published R6 map. SHA256
-  `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`.
+- `marketing-routes.conf`: the R7 map (adds the two "For every role" pages with
+  aliases and the new main JS/CSS to the published R6 map, SHA256
+  `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`). SHA256
+  `e0534abf3e320e77164332542c36d603397f0dbdf5dbd54415c82f9adfc60a88`. It goes live
+  with `deploy/release/website_release.py cutover`; CI requires it to equal the
+  generated candidate.
 - `compose.reference.yaml`: nonsecret reference to the existing two-service
   topology, updated for this folder layout and requiring an explicitly verified
   website image. It is not an instruction to replace running services. Live
