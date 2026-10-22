@@ -3290,3 +3290,59 @@ msgstr ""
 "تقدير تكاليف الإنشاءات مع استيراد جداول الكميات المضبوط، وتحليل الموارد، "
 "وكميات المباني المتكررة، والإصدارات المراجعة، وتسليم العقد والمشروع بعد "
 "الاعتماد."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid ""
+"Arabic or other common headings (Item, Qty, Rate, البند, الوصف, الكمية, "
+"الوحدة) are recognised automatically."
+msgstr ""
+"تُتعرَّف العناوين الشائعة بالعربية أو بغيرها (Item, Qty, Rate، البند، الوصف،"
+" الكمية، الوحدة) تلقائيًا."
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid ""
+"Common English and Arabic headings are recognised automatically, wherever "
+"the heading row is in the first 20 rows; map a column only if its heading "
+"differs. Every leaf must resolve an existing unit, product reference and "
+"company cost code. Parent groups cap child values and are not counted twice."
+" Formula cells are rejected; supply reviewed values. All files commit "
+"together only after a clean reconciliation."
+msgstr ""
+"تُتعرَّف العناوين الشائعة بالإنجليزية والعربية تلقائيًا أينما كان صف "
+"العناوين ضمن أول 20 صفًا؛ اربط العمود يدويًا فقط إذا اختلف عنوانه. يجب أن "
+"يرتبط كل بند فرعي بوحدة ومنتج ورمز تكلفة موجودة. تحدد المجموعات الأب قيم "
+"الأبناء ولا تُحتسب مرتين. تُرفض خلايا المعادلات؛ أدخل قيمًا مراجعة. تُعتمد "
+"جميع الملفات معًا فقط بعد مطابقة سليمة."
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid "Download BOQ template"
+msgstr "تنزيل قالب جدول الكميات"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid ""
+"Group rows: Group = yes, with child rows naming their Parent code. Enter "
+"values, not formulas."
+msgstr ""
+"صفوف المجموعات: Group = yes، مع ذكر رمز الأب في الصفوف الفرعية. أدخل قيمًا "
+"لا معادلات."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid ""
+"Leave Product and Cost code empty to use the defaults chosen on the intake."
+msgstr ""
+"اترك المنتج ورمز التكلفة فارغين لاستخدام القيم الافتراضية المختارة في "
+"الاستيراد."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid ""
+"One row per BOQ item from row 2. Required: Code, Description, Quantity and "
+"Unit (an existing unit)."
+msgstr ""
+"صف لكل بند في جدول الكميات بدءًا من الصف 2. الإلزامي: الرمز والوصف والكمية "
+"والوحدة (وحدة موجودة)."

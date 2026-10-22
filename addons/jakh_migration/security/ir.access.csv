@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 crm_import_manager,Reviewed CRM import,jakh.crm.import,jakh_core.group_manager,crud,
 crm_import_company,CRM import company scope,jakh.crm.import,,crud,"[('company_id', 'in', company_ids)]"
+implementation_import_manager,Implementation workbook,jakh.implementation.import,jakh_core.group_manager,crud,
+implementation_import_company,Implementation workbook company scope,jakh.implementation.import,,crud,"[('company_id', 'in', company_ids)]"

@@ -6,6 +6,7 @@ import zipfile
 from uuid import uuid4
 
 from openpyxl import load_workbook
+import xlsxwriter
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -19,6 +20,52 @@ DEFAULT_MAPPING = {'code': 'Code', 'description': 'Description', 'quantity': 'Qu
                    'unit_cost': 'Unit cost', 'uom': 'Unit', 'cost_code': 'Cost code',
                    'product': 'Product', 'parent_code': 'Parent code',
                    'allocation_percent': 'Parent %', 'is_group': 'Group'}
+# Headings contractors commonly use, in English and Arabic (compared in lower case,
+# without spaces around and a trailing '*'). Used when the mapped headers are not found.
+HEADER_SYNONYMS = {
+    'code': ('code', 'item', 'item no', 'item no.', 'item code', 'ref', 'ref.', 'boq ref', 'boq code', 'no.',
+             'البند', 'رقم البند', 'الرمز', 'رمز البند'),
+    'description': ('description', 'item description', 'description of work', 'works', 'الوصف', 'البيان', 'وصف البند'),
+    'quantity': ('quantity', 'qty', 'qty.', 'الكمية'),
+    'uom': ('unit', 'uom', 'unit of measure', 'units', 'الوحدة', 'وحدة القياس'),
+    'unit_cost': ('unit cost', 'rate', 'unit rate', 'direct unit cost', 'cost', 'سعر الوحدة', 'الفئة', 'تكلفة الوحدة'),
+    'cost_code': ('cost code', 'cost-code', 'رمز التكلفة'),
+    'product': ('product', 'product code', 'resource', 'material code', 'المنتج', 'رمز المنتج'),
+    'parent_code': ('parent code', 'parent', 'section', 'البند الأب', 'القسم'),
+    'allocation_percent': ('parent %', 'share %', 'allocation %', 'النسبة'),
+    'is_group': ('group', 'heading', 'is group', 'مجموعة', 'عنوان'),
+}
+REQUIRED_COLUMNS = {'code', 'description', 'quantity', 'uom'}
+
+
+def _heading(value):
+    return str(value).strip().rstrip('*').strip().lower() if value is not None else ''
+
+
+def detect_columns(sheet, mapping, header_row, scan=20):
+    """(header row, {field: column index}): the mapped headers first, then known headings in the first rows."""
+    def positions_in(cells):
+        headings = [_heading(cell.value) for cell in cells]
+        found = {}
+        for target, default in DEFAULT_MAPPING.items():
+            mapped = _heading(mapping.get(target))
+            # A heading the user typed is followed exactly; common headings only stand in for defaults.
+            customised = mapped and mapped != _heading(default)
+            candidates = (mapped,) if customised else ((mapped,) if mapped else ()) + HEADER_SYNONYMS[target]
+            for candidate in candidates:
+                if candidate and headings.count(candidate) == 1:
+                    found[target] = headings.index(candidate)
+                    break
+        return found
+    rows = list(sheet.iter_rows(min_row=1, max_row=max(scan, header_row)))
+    configured = positions_in(rows[header_row - 1]) if len(rows) >= header_row else {}
+    if REQUIRED_COLUMNS <= set(configured):
+        return header_row, configured
+    for number, cells in enumerate(rows, 1):
+        found = positions_in(cells)
+        if REQUIRED_COLUMNS <= set(found):
+            return number, found
+    return header_row, configured
 
 
 class BoqImportBatch(models.Model):
@@ -107,6 +154,34 @@ class BoqImportBatch(models.Model):
         super().write({'state': 'draft', 'preview_json': False, 'error_count': 0, 'fingerprint': False,
                        'reviewed_by': False, 'reviewed_at': False, 'confirmed': False})
         return _window(self._name, self.id, _('Reviewed BOQ intake'))
+
+    def action_download_template(self):
+        """An empty BOQ workbook with the headings the intake recognises (English and Arabic)."""
+        self.ensure_one()
+        self.check_access('read')
+        output = io.BytesIO()
+        book = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
+        bold = book.add_format({'bold': True, 'bg_color': '#E6F2EF', 'border': 1})
+        sheet = book.add_worksheet('BOQ')
+        if (self.env.user.lang or '').startswith('ar'):
+            sheet.right_to_left()
+        for column, (target, header) in enumerate(DEFAULT_MAPPING.items()):
+            sheet.write(0, column, header + (' *' if target in REQUIRED_COLUMNS else ''), bold)
+            sheet.set_column(column, column, 34 if target == 'description' else 14)
+        sheet.freeze_panes(1, 0)
+        notes = book.add_worksheet('Instructions')
+        notes.set_column(0, 0, 110)
+        for row, line in enumerate((
+                _('One row per BOQ item from row 2. Required: Code, Description, Quantity and Unit (an existing unit).'),
+                _('Arabic or other common headings (Item, Qty, Rate, البند, الوصف, الكمية, الوحدة) are recognised automatically.'),
+                _('Leave Product and Cost code empty to use the defaults chosen on the intake.'),
+                _('Group rows: Group = yes, with child rows naming their Parent code. Enter values, not formulas.'))):
+            notes.write(row, 0, line)
+        book.close()
+        attachment = self.env['ir.attachment'].create({
+            'name': 'JAKH BOQ template.xlsx', 'raw': output.getvalue(), 'res_model': self._name, 'res_id': self.id,
+            'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+        return {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % attachment.id, 'target': 'self'}
 
     def action_preview(self):
         self._locked()
@@ -259,21 +334,16 @@ class BoqImportFile(models.Model):
             sheet = book[self.sheet_name] if self.sheet_name else book.worksheets[0]
             if not 1 <= self.header_row <= 100 or sheet.max_row > 10000 or sheet.max_column > 200:
                 raise ValueError(_('Workbook dimensions or header row exceed the supported limits.'))
-            headers = [str(cell.value).strip() if cell.value is not None else '' for cell in next(sheet.iter_rows(min_row=self.header_row, max_row=self.header_row))]
             mapping = self._mapping()
             if not isinstance(mapping, dict) or set(mapping) - set(DEFAULT_MAPPING):
                 raise ValueError(_('Map only supported BOQ fields to workbook headers.'))
-            positions = {}
-            for target, header in mapping.items():
-                if not isinstance(header, str):
-                    raise ValueError(_('Column mapping values must be header text.'))
-                if header and header in headers:
-                    if headers.count(header) != 1:
-                        raise ValueError(_('Mapped workbook headers must be unique.'))
-                    positions[target] = headers.index(header)
-            if not {'code', 'description', 'quantity', 'uom'}.issubset(positions):
+            if any(not isinstance(header, str) for header in mapping.values()):
+                raise ValueError(_('Column mapping values must be header text.'))
+            # The mapped headers, or the usual English/Arabic headings found in the first rows.
+            header_row, positions = detect_columns(sheet, mapping, self.header_row)
+            if not REQUIRED_COLUMNS.issubset(positions):
                 raise ValueError(_('Map code, description, quantity and unit columns before previewing.'))
-            for number, cells in enumerate(sheet.iter_rows(min_row=self.header_row + 1), self.header_row + 1):
+            for number, cells in enumerate(sheet.iter_rows(min_row=header_row + 1), header_row + 1):
                 if not any(cell.value is not None for cell in cells):
                     continue
                 if len(rows) + len(failures) >= 500:

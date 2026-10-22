@@ -171,3 +171,26 @@ class TestReviewedBoqIntake(TransactionCase):
         fields_info = self.env['jakh.estimate'].with_context(lang='ar_001').fields_get(['overhead_percent', 'profit_percent'])
         for info in fields_info.values():
             self.assertRegex(info['string'], '[\u0600-\u06ff]')
+
+    def test_common_english_and_arabic_headings_are_found_without_mapping(self):
+        """Contractors' own workbooks: a title block above, their own heading words, no mapping."""
+        unit = self.product.uom_id.with_context(lang='en_US').name
+        for headings in (['Item', 'Description of work', 'Qty', 'Rate', 'UOM'], ['البند', 'الوصف', 'الكمية', 'سعر الوحدة', 'الوحدة']):
+            with self.subTest(headings=headings[0]):
+                book = Workbook(); sheet = book.active; sheet.title = 'Bill 1'
+                sheet.append(['Synthetic tower — Bill of quantities'])
+                sheet.append([])
+                sheet.append(headings)
+                sheet.append(['A1', 'Blockwork 200 mm', 12, 45, unit])
+                output = io.BytesIO(); book.save(output); book.close()
+                batch = self._batch()
+                self.env['jakh.boq.import.file'].with_user(self.manager).create({
+                    'batch_id': batch.id, 'filename': 'contractor.xlsx', 'upload': BinaryBytes(output.getvalue()),
+                    'default_product_id': self.product.id, 'default_cost_code_id': self.code.id})
+                batch.action_preview()
+                self.assertEqual(batch.error_count, 0, batch.preview_json)
+                self.assertEqual((batch.row_ids.code, batch.row_ids.source_row), ('A1', 4))
+        template = batch.action_download_template()
+        attachment = self.env['ir.attachment'].browse(int(template['url'].split('/')[3].split('?')[0]))
+        from openpyxl import load_workbook
+        self.assertEqual(load_workbook(io.BytesIO(attachment.raw))['BOQ']['A1'].value, 'Code *')
