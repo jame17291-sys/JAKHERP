@@ -81,8 +81,13 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - name: Match the Debian production host (unprivileged user namespaces allowed)
-        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Match the Ubuntu 24.04 production host (restriction on) and load the reviewed jakh-pdf profile
+        run: |
+          set -eu
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = 1
+          sudo install -o root -g root -m 0644 deploy/pdf/apparmor-jakh-pdf /etc/apparmor.d/jakh-pdf
+          sudo apparmor_parser --replace --write-cache /etc/apparmor.d/jakh-pdf
+          sudo grep -qx 'jakh-pdf (enforce)' /sys/kernel/security/apparmor/profiles
       - name: Build a test image with Debian Chromium and the service files
         run: |
           mkdir -p work/pdf-image
@@ -100,8 +105,8 @@ jobs:
           python3 -c "import secrets; print(secrets.token_urlsafe(32))" > work/pdf-token && chmod 444 work/pdf-token
           docker network create --internal jakh-pdf-ci-net
           docker run -d --name jakh-pdf --user 101:101 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
-            --cap-drop ALL --security-opt no-new-privileges --security-opt seccomp=deploy/pdf/chromium-seccomp.json \
-            --memory 1g --pids-limit 256 --shm-size 256m --network jakh-pdf-ci-net --network-alias pdf \
+            --cap-drop ALL --security-opt no-new-privileges --security-opt apparmor=jakh-pdf \
+            --security-opt seccomp=deploy/pdf/chromium-seccomp.json --memory 1g --pids-limit 256 --shm-size 256m --network jakh-pdf-ci-net --network-alias pdf \
             -e HOME=/tmp -e XDG_CACHE_HOME=/tmp -e JAKH_PDF_SERVICE_PORT=8070 -e JAKH_PDF_SERVICE_TOKEN_FILE=/run/control/pdf-token \
             -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" --entrypoint python jakh-pdf-ci -B /opt/jakh-pdf/pdf_service.py
           cat > work/render.py <<'PY'

@@ -108,6 +108,80 @@ class ReleaseController(unittest.TestCase):
                 release.pdf_seccomp()
         self.assertEqual(release.file_sha(ROOT / 'deploy/pdf/chromium-seccomp.json'), release.PDF_SECCOMP_SHA256)
 
+    RESTRICTED = {'unprivileged_userns_clone': None, 'max_user_namespaces': '1000', 'apparmor_restrict_unprivileged_userns': '1'}
+
+    def test_ubuntu_restricted_host_needs_the_reviewed_apparmor_profile(self):
+        calls = []
+
+        def fake_run(*args, check=True, **kwargs):
+            calls.append([str(arg) for arg in args])
+            return SimpleNamespace(returncode=0, stdout=b'{"ok": true, "browser": true}', stderr=b'')
+
+        release.RELEASE_ROOT.mkdir(parents=True)
+        common = dict(run=fake_run, user_namespaces=mock.Mock(return_value=self.RESTRICTED),
+                      pdf_seccomp=mock.Mock(return_value=Path('/reviewed/chromium-seccomp.json')))
+        with mock.patch.multiple(release, pdf_apparmor_ready=mock.Mock(return_value=False), **common), \
+                mock.patch.object(release.os, 'chown'), self.assertRaisesRegex(release.Stop, 'pdf-apparmor'):
+            release.start_pdf('jakh-pdf-test', 'sha256:' + 'b' * 64, 'net')
+        self.assertEqual(calls, [], 'no container starts without the profile')
+        with mock.patch.multiple(release, pdf_apparmor_ready=mock.Mock(return_value=True), **common), \
+                mock.patch.object(release.os, 'chown'):
+            self.assertTrue(release.start_pdf('jakh-pdf-test', 'sha256:' + 'b' * 64, 'net'))
+        self.assertIn('apparmor=jakh-pdf', calls[0])
+        self.assertIn('--cap-drop', calls[0])
+        self.assertTrue(release.user_namespaces_allowed(self.RESTRICTED, apparmor_profile=True))
+        self.assertFalse(release.user_namespaces_allowed(dict(self.RESTRICTED, max_user_namespaces='0'), apparmor_profile=True))
+
+    def test_apparmor_profile_is_reviewed_and_only_adds_user_namespaces(self):
+        profile = (ROOT / 'deploy/pdf/apparmor-jakh-pdf').read_text()
+        self.assertEqual(release.file_sha(ROOT / 'deploy/pdf/apparmor-jakh-pdf'), release.PDF_APPARMOR_SHA256)
+        self.assertIn('profile jakh-pdf ', profile)
+        self.assertIn('  userns,', profile)
+        for denied in ('deny mount,', 'deny @{PROC}/kcore rwklx,', 'deny /sys/kernel/security/** rwklx,'):
+            self.assertIn(denied, profile)
+        with tempfile.TemporaryDirectory() as folder:
+            changed = Path(folder) / 'deploy/pdf/apparmor-jakh-pdf'
+            changed.parent.mkdir(parents=True)
+            changed.write_text(profile.replace('  deny mount,\n', ''))
+            with mock.patch.object(release, 'SOURCE', Path(folder)), self.assertRaises(release.Stop):
+                release.pdf_apparmor_source()
+
+    def test_pdf_apparmor_stage_installs_and_loads_only_the_reviewed_profile(self):
+        folder = Path(self.temporary.name)
+        apparmor_dir, profiles = folder / 'apparmor.d', folder / 'profiles'
+        apparmor_dir.mkdir()
+        calls = []
+
+        def fake_run(*args, check=True, **kwargs):
+            calls.append([str(arg) for arg in args])
+            if '--replace' in calls[-1]:
+                profiles.write_text('docker-default (enforce)\njakh-pdf (enforce)\n')
+            return SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
+
+        patches = dict(run=fake_run, SOURCE=ROOT, APPARMOR_DIR=apparmor_dir, APPARMOR_PROFILES=profiles,
+                       user_namespaces=mock.Mock(return_value=self.RESTRICTED))
+        with mock.patch.multiple(release, **patches), mock.patch.object(release.shutil, 'which', return_value='/sbin/apparmor_parser'), \
+                mock.patch.object(release.os, 'chown'), redirect_stdout(io.StringIO()):
+            release.stage_pdf_apparmor(None)
+        installed = apparmor_dir / 'jakh-pdf'
+        self.assertEqual(release.file_sha(installed), release.PDF_APPARMOR_SHA256)
+        self.assertEqual(oct(installed.stat().st_mode & 0o777), '0o644')
+        self.assertIn('--skip-kernel-load', calls[0])
+        self.assertEqual(calls[1][1:], ['--replace', '--write-cache', str(installed)])
+        receipt = json.loads((release.RELEASE_ROOT / 'pdf-apparmor.receipt.json').read_text())
+        self.assertEqual((receipt['profile'], receipt['sha256']), ('jakh-pdf', release.PDF_APPARMOR_SHA256))
+        # A different profile under the same name is never overwritten.
+        installed.write_text('profile jakh-pdf {}\n')
+        calls.clear()
+        with mock.patch.multiple(release, **patches), mock.patch.object(release.shutil, 'which', return_value='/sbin/apparmor_parser'), \
+                self.assertRaisesRegex(release.Stop, 'different'):
+            release.stage_pdf_apparmor(None)
+        self.assertEqual(calls, [])
+        # Hosts without the AppArmor restriction do not need it.
+        patches['user_namespaces'] = mock.Mock(return_value={'max_user_namespaces': '1000'})
+        with mock.patch.multiple(release, **patches), self.assertRaisesRegex(release.Stop, 'not needed'):
+            release.stage_pdf_apparmor(None)
+
     def test_pdf_network_refuses_a_subnet_in_use(self):
         create = mock.Mock()
         with mock.patch.multiple(release, exists_network=mock.Mock(return_value=False),

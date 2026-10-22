@@ -60,14 +60,28 @@ with one rule added.
 
 ## Host requirement
 
-The host must allow unprivileged user namespaces. Check this on the VM
-(Debian 12 enables them by default):
+The host must allow unprivileged user namespaces:
 
 ```
-cat /proc/sys/kernel/unprivileged_userns_clone   # 1 (Debian)
+cat /proc/sys/kernel/unprivileged_userns_clone   # 1, or absent
 cat /proc/sys/user/max_user_namespaces           # greater than 0
+cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns   # 1 on Ubuntu 24.04
 ```
 
-Ubuntu 24.04 also restricts them through AppArmor
-(`kernel.apparmor_restrict_unprivileged_userns`). The CI job turns that off
-on its runner to match the Debian production host.
+The production VM is **Ubuntu 24.04** (observed 23 October 2026), where
+AppArmor restricts unprivileged user namespaces for every process. That
+restriction stays on. The reviewed profile `apparmor-jakh-pdf` (Docker's
+`docker-default` rules plus `userns`) allows them to the PDF container only:
+
+- `sudo python3 deploy/release/release.py pdf-apparmor` checks its SHA-256,
+  parse-checks it, installs it as `/etc/apparmor.d/jakh-pdf` (root, 0644, so it
+  loads again after a reboot) and loads it in enforce mode. It refuses to
+  overwrite a different profile of that name. No downtime.
+- `rehearse` and `cutover` then start the PDF container with
+  `--security-opt apparmor=jakh-pdf`, and refuse to start it on a restricting
+  host until the profile is installed and loaded.
+- Rolling a release back removes the PDF container, not the profile; an unused
+  profile changes nothing else.
+
+The CI `pdf-service` job runs on Ubuntu 24.04 with the restriction on, loads
+the same profile and renders a bilingual PDF through the service under it.

@@ -160,7 +160,17 @@ data with the r5 records.
   - The token is `pdf-token` in the release folder: 48 random characters,
     UID101, mode 0400. It is never printed.
 - Stage order on the VM: `facts`, `build`, `restore-demo-base`, `backup`,
-  `rehearse`, `cutover`, `demo`.
+  `pdf-apparmor`, `rehearse`, `cutover`, `demo`.
+- `pdf-apparmor` (added 23 October 2026): the VM is Ubuntu 24.04 with
+  `apparmor_restrict_unprivileged_userns=1`, so the PDF container runs under the
+  reviewed `jakh-pdf` AppArmor profile (`deploy/pdf/README.md`); the host-wide
+  restriction stays on.
+- First attempt (22 October 2026, from `f2c5282`): `build`, `restore-demo-base`
+  and `backup` completed; `rehearse` stopped creating its network because the
+  finished r4 rehearsal's networks still held `10.65.0.0/24` and `10.66.0.0/24`.
+  Nothing live changed after the backup. The owner chose to remove those two
+  networks, set that build aside in the release folder (`superseded-f2c5282/`)
+  and rebuild from the commit that adds the review fixes and the profile.
 
 ## Points to know
 

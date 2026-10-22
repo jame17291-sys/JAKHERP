@@ -32,6 +32,9 @@ first problem without guessing or retrying):
             backup, remove the new PDF service and start the old ERP again
   demo      optional, after cut-over: fresh backup, then the reviewed demo seed
             inside the new ERP; prints only its JSON result
+  pdf-apparmor  no downtime, before rehearse on hosts that restrict user
+            namespaces through AppArmor (Ubuntu 24.04): install and load the
+            reviewed jakh-pdf profile; the host-wide restriction stays on
   mail      after cut-over: asks for the Brevo API key (hidden input), sets the
             ERP's Brevo mail server and jakh.net sender, sends one test email
             to the owner, and starts the website with the key from a copied
@@ -96,6 +99,9 @@ PDF_APP = 'jakh-pdf-r5'
 PDF_NET, PDF_SUBNET = 'jakh-pdf-net', '10.67.0.0/24'
 REHEARSAL_PDF_SUBNET = '10.68.0.0/24'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
+# Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; this one profile
+# (deploy/pdf/apparmor-jakh-pdf) allows them to the PDF container only.
+PDF_APPARMOR, PDF_APPARMOR_SHA256 = 'jakh-pdf', '0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157'
 # ---------------------------------------------------------------- end of release identity
 
 # Release folders live in the operator's home (the account that runs sudo).
@@ -127,6 +133,8 @@ PDF_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,
                  '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--memory', '1g',
                  '--pids-limit', '256', '--shm-size', '256m', '--log-driver', 'json-file']
 PDF_SERVICE = '/opt/jakh-runtime/addons/jakh_operations/pdf_service.py'
+APPARMOR_DIR = Path('/etc/apparmor.d')
+APPARMOR_PROFILES = Path('/sys/kernel/security/apparmor/profiles')
 BUSINESS_PREFIXES = ('ir_', 'orm_', 'mail_', 'bus_', 'base_', 'web_', 'res_users_log', 'auth_', 'iap_', 'digest_',
                      'res_groups', 'res_lang', 'jakh_website_enquiry', 'res_config', 'rule_', 'report_')
 
@@ -345,7 +353,7 @@ def stage_facts(_args):
 
     usage = shutil.disk_usage('/')
     data = {'app': summary(app), 'db': summary(db), 'website': summary(website), 'gateway': summary(gateway),
-            'user_namespaces': user_namespaces(), 'docker_subnets': docker_subnets(),
+            'user_namespaces': user_namespaces(), 'pdf_apparmor_ready': pdf_apparmor_ready(), 'docker_subnets': docker_subnets(),
             'app_cmd_tail': (app.get('Config') or {}).get('Cmd', [])[-6:], 'postgres_user_set': bool(db_env()),
             'serving_conf_keys': sorted(line.split('=')[0].strip() for line in
                                         (OLD_RUNTIME / 'serving.conf').read_text().splitlines() if '=' in line),
@@ -371,9 +379,46 @@ def user_namespaces():
     return values
 
 
-def user_namespaces_allowed(values):
+def user_namespaces_allowed(values, apparmor_profile=False):
+    """Unprivileged namespaces are on, and AppArmor either does not restrict them
+    or the reviewed jakh-pdf profile (which permits them) is loaded."""
     return (values.get('unprivileged_userns_clone') in (None, '1') and (values.get('max_user_namespaces') or '0') != '0'
-            and values.get('apparmor_restrict_unprivileged_userns') in (None, '0'))
+            and (values.get('apparmor_restrict_unprivileged_userns') in (None, '0') or apparmor_profile))
+
+
+def apparmor_restricted(values):
+    return values.get('apparmor_restrict_unprivileged_userns') not in (None, '0')
+
+
+def apparmor_profile_loaded(name=PDF_APPARMOR):
+    """True when the kernel has the profile in enforce mode."""
+    try:
+        lines = APPARMOR_PROFILES.read_text().splitlines()
+    except OSError:
+        return False
+    return '%s (enforce)' % name in lines
+
+
+def pdf_apparmor_source():
+    path = SOURCE / 'deploy/pdf/apparmor-jakh-pdf'
+    require(path.is_file() and file_sha(path) == PDF_APPARMOR_SHA256, 'The reviewed AppArmor profile is missing or changed')
+    return path
+
+
+def pdf_apparmor_ready():
+    """The installed profile is the reviewed one and the kernel enforces it."""
+    installed = APPARMOR_DIR / PDF_APPARMOR
+    return installed.is_file() and file_sha(installed) == PDF_APPARMOR_SHA256 and apparmor_profile_loaded()
+
+
+def pdf_security(values):
+    """Extra docker run options for the PDF container on this host."""
+    if not apparmor_restricted(values):
+        require(user_namespaces_allowed(values), 'The host does not allow unprivileged user namespaces (see the facts stage)')
+        return []
+    require(user_namespaces_allowed(values, apparmor_profile=pdf_apparmor_ready()),
+            'AppArmor restricts user namespaces here; run the pdf-apparmor stage first (see the facts stage)')
+    return ['--security-opt', 'apparmor=' + PDF_APPARMOR]
 
 
 def docker_subnets():
@@ -738,8 +783,8 @@ def pdf_health(name):
 
 def start_pdf(name, image, network):
     """The sandboxed PDF service from the release image (deploy/pdf/README.md)."""
-    require(user_namespaces_allowed(user_namespaces()), 'The host does not allow unprivileged user namespaces (see the facts stage)')
-    run('docker', 'run', '-d', '--name', name, *PDF_HARDENING, '--security-opt', 'seccomp=%s' % pdf_seccomp(),
+    security = pdf_security(user_namespaces())
+    run('docker', 'run', '-d', '--name', name, *PDF_HARDENING, *security, '--security-opt', 'seccomp=%s' % pdf_seccomp(),
         '--restart', 'unless-stopped', '--network', network, '--network-alias', 'pdf',
         '-e', 'HOME=/tmp', '-e', 'XDG_CACHE_HOME=/tmp', '-e', 'JAKH_PDF_SERVICE_PORT=%d' % PDF_PORT,
         '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % CONTROL, '-v', '%s:%s/pdf-token:ro' % (pdf_token(), CONTROL),
@@ -1155,10 +1200,32 @@ def stage_restore_demo_base_undo(_args):
     report(receipt('restore-demo-base-undo', {'restored_from': str(safety)}))
 
 
+def stage_pdf_apparmor(_args):
+    """Install the reviewed jakh-pdf AppArmor profile and load it (no downtime).
+    /etc/apparmor.d keeps it across reboots, so the PDF container restarts too."""
+    values = user_namespaces()
+    require(apparmor_restricted(values), 'AppArmor does not restrict user namespaces on this host; the profile is not needed')
+    source = pdf_apparmor_source()
+    parser = shutil.which('apparmor_parser')
+    require(parser, 'apparmor_parser is not installed')
+    target = APPARMOR_DIR / PDF_APPARMOR
+    require(not target.exists() or file_sha(target) == PDF_APPARMOR_SHA256,
+            'A different %s profile is already installed; inspect it first' % target)
+    run(parser, '--skip-kernel-load', '--quiet', source)  # parse check before touching the host
+    shutil.copyfile(source, target)
+    os.chown(target, 0, 0)
+    os.chmod(target, 0o644)
+    run(parser, '--replace', '--write-cache', target)
+    require(pdf_apparmor_ready(), 'The jakh-pdf profile did not load in enforce mode')
+    report(receipt('pdf-apparmor', {'profile': PDF_APPARMOR, 'sha256': PDF_APPARMOR_SHA256, 'path': str(target),
+                                    'user_namespaces': values}))
+
+
 STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build, 'backup': stage_backup, 'rehearse': stage_rehearse,
           'cutover': stage_cutover, 'rollback': stage_rollback, 'accept-rehearsal': stage_accept_rehearsal,
           'demo': stage_demo, 'mail': stage_mail, 'mail-rollback': stage_mail_rollback,
-          'restore-demo-base': stage_restore_demo_base, 'restore-demo-base-undo': stage_restore_demo_base_undo}
+          'restore-demo-base': stage_restore_demo_base, 'restore-demo-base-undo': stage_restore_demo_base_undo,
+          'pdf-apparmor': stage_pdf_apparmor}
 
 
 def main():
