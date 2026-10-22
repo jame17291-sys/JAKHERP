@@ -36,7 +36,8 @@ the website, `/websocket` through Cloudflare 101 (12 of 12 between 23:45:33 and
 23:47:25 UTC; one 500 at 23:45:06 fell in a planned restart before the evented
 process was up). Then, with the owner: owner added back to company 2
 (`owner now|1|{1,2}`), `restart-check` true, and two real restarts of
-`jakh-maintenance-r6-live` came back (`Up`, gateway 200).
+`jakh-maintenance-r6-live` came back (`Up`, gateway 200). The owner then signed in, switched to
+"JAKH Demo Contracting LLC" and printed a governed PDF: all working.
 
 - **Dashboards** (`8fed592`): switching month/quarter/year reloads only the
   role centre; the project portfolio is calculated for all its projects together.
