@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Read-only inventory of the VM's Docker objects, for a reviewed clean-up.
 
-Run on the VM as root (Cloud Shell: pipe this file to `sudo python3 -`). It
-changes nothing. For every container, volume and image it prints what uses it
+Run on the VM as root (Cloud Shell: pipe this file to `sudo python3 - --brief`
+for a one-screen summary, or without --brief for every object). It changes
+nothing. For every container, volume and image it prints what uses it
 and whether it is protected: the live ERP, its database and data volume, the
 website and gateway, and the stopped release containers kept for rollback,
 together with everything those use. For PostgreSQL containers that are not
@@ -10,8 +11,10 @@ protected and still running, it lists database names and sizes only (no
 contents, settings or passwords).
 """
 import json
+import re
 import shutil
 import subprocess
+import sys
 
 # Live services and rollback points (deploy/CURRENT-RELEASE.md). Never removed.
 PROTECTED_CONTAINERS = {
@@ -52,7 +55,35 @@ def databases(name, env):
     return {line.split('|')[0]: mb(int(line.split('|')[1])) for line in result.stdout.splitlines() if '|' in line}
 
 
+def group(name):
+    """Stack name: the Compose-style prefix without the service and index."""
+    return re.sub(r'([-_](app|db|web|website|gateway|worker|canary|setup|client|backend|landing)([-_]?\d+)?)+$', '', name)
+
+
+def brief(rows, volume_rows, image_rows):
+    print('PROTECTED', ' '.join(sorted(r['name'] for r in rows if r['protected'])))
+    for row in rows:
+        if row['running'] and not row['protected']:
+            print('RUNNING_UNPROTECTED', row['name'], json.dumps(row.get('databases_mb')), 'volumes', row['volumes'])
+    stopped = {}
+    for row in rows:
+        if not row['running'] and not row['protected']:
+            stopped.setdefault(group(row['name']), []).append(row['created'])
+    print('STOPPED_UNPROTECTED %d containers in %d stacks' % (sum(map(len, stopped.values())), len(stopped)))
+    for name, created in sorted(stopped.items()):
+        print('  %-70s %3d  created %s..%s' % (name[:70], len(created), min(created), max(created)))
+    loose = [v for v in volume_rows if not v['protected']]
+    print('VOLUMES_UNPROTECTED %d, %.2f GB (protected %.2f GB)' % (
+        len(loose), sum(v['mb'] for v in loose) / 1e3, sum(v['mb'] for v in volume_rows if v['protected']) / 1e3))
+    for volume in sorted(loose, key=lambda v: -v['mb'])[:15]:
+        print('  %8.1f MB  %-60s used by %s' % (volume['mb'], volume['name'][:60], ', '.join(volume['used_by'])[:90] or '-'))
+    print('IMAGES protected %d, unprotected %d (%d not used by any container)' % (
+        sum(i['protected'] for i in image_rows), sum(not i['protected'] for i in image_rows),
+        sum(not i['used_by'] for i in image_rows)))
+
+
 def main():
+    short = '--brief' in sys.argv[1:]
     containers = inspect('container', docker('ps', '-aq').split())
     volumes = inspect('volume', docker('volume', 'ls', '-q').split())
     images = inspect('image', docker('images', '-aq', '--no-trunc').split())
@@ -81,31 +112,28 @@ def main():
             row['databases_mb'] = databases(name, env)
         rows.append(row)
 
+    volume_rows = [{'name': volume['Name'], 'mb': mb(size_of(volume['Mountpoint'])),
+                    'protected': volume['Name'] in protected_volumes, 'used_by': used_by_volume.get(volume['Name'], []),
+                    'anonymous': len(volume['Name']) == 64} for volume in sorted(volumes, key=lambda v: v['Name'])]
+    image_rows = [{'id': image['Id'][7:19], 'tags': image.get('RepoTags') or [], 'mb': mb(image['Size']),
+                   'created': image['Created'][:10], 'protected': image['Id'] in protected_images,
+                   'used_by': used_by_image.get(image['Id'], [])} for image in sorted(images, key=lambda i: i['Created'], reverse=True)]
+    total = sum(v['mb'] for v in volume_rows) * 1e6
+    removable = sum(v['mb'] for v in volume_rows if not v['protected']) * 1e6
+    image_total = sum(i['mb'] for i in image_rows) * 1e6
     print('DISK', json.dumps({k: round(v / 1e9, 1) for k, v in shutil.disk_usage('/')._asdict().items()}))
+    if short:
+        brief(rows, volume_rows, image_rows)
+        return
     print('\n# CONTAINERS (protected first)')
     for row in sorted(rows, key=lambda r: (not r['protected'], not r['running'], r['compose_project'] or '', r['name'])):
         print('CONTAINER', json.dumps(row, separators=(',', ':')))
-
     print('\n# VOLUMES')
-    total = removable = 0
-    for volume in sorted(volumes, key=lambda v: v['Name']):
-        name = volume['Name']
-        size = size_of(volume['Mountpoint'])
-        users = used_by_volume.get(name, [])
-        protected = name in protected_volumes
-        total += size
-        removable += 0 if protected else size
-        print('VOLUME', json.dumps({'name': name, 'mb': mb(size), 'protected': protected, 'used_by': users,
-                                    'anonymous': len(name) == 64}, separators=(',', ':')))
-
+    for row in volume_rows:
+        print('VOLUME', json.dumps(row, separators=(',', ':')))
     print('\n# IMAGES')
-    image_total = 0
-    for image in sorted(images, key=lambda i: i['Created'], reverse=True):
-        protected = image['Id'] in protected_images
-        image_total += image['Size']
-        print('IMAGE', json.dumps({'id': image['Id'][7:19], 'tags': image.get('RepoTags') or [], 'mb': mb(image['Size']),
-                                   'created': image['Created'][:10], 'protected': protected,
-                                   'used_by': used_by_image.get(image['Id'], [])}, separators=(',', ':')))
+    for row in image_rows:
+        print('IMAGE', json.dumps(row, separators=(',', ':')))
 
     print('\n# SUMMARY')
     print('SUMMARY', json.dumps({
