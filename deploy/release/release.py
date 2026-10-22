@@ -64,12 +64,22 @@ REHEARSAL = 'jakh-maint-r3-rehearsal'
 MODULES = ('jakh_core', 'jakh_operations', 'jakh_branding')   # upgraded with -u
 NEW_MODULES = ('hr', 'hr_holidays', 'hr_attendance', 'hr_timesheet', 'maintenance', 'fleet',
                'purchase_requisition', 'jakh_resources')      # installed with -i in the same run
+# Modules already present in the live runtime but not installed in the database (installed with
+# -i too, not required by the guard): l10n_ae for the UAE demonstration company.
+INSTALL_FROM_RUNTIME = ('l10n_ae',)
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
 MODULE_VERSIONS = {'jakh_core': '20.0.2.0.2', 'jakh_estimate': '20.0.2.0.2', 'jakh_operations': '20.0.5.0.3',
                    'jakh_assurance': '20.0.2.0.2', 'jakh_workflow': '20.0.2.0.1', 'jakh_branding': '20.0.1.10.0',
                    'jakh_resources': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to (from the first rehearsal report).
-INSTALL_MAY_CHANGE = ()
+# Reviewed from the first r3 rehearsal: native setup rows the new apps add (timesheets' Internal
+# project with its tasks, stages and analytic account, a timesheet product, HR/plant designation
+# presets and groups, a portal entry, two spreadsheet dashboards) plus l10n_ae's UAE VAT report.
+INSTALL_MAY_CHANGE = ('account_analytic_account', 'jakh_access_preset', 'jakh_access_preset_group_rel', 'portal_entry',
+                      'product_product', 'product_template', 'project_project', 'project_task', 'project_task_type',
+                      'project_task_type_rel', 'project_task_user_rel', 'spreadsheet_dashboard',
+                      'account_report', 'account_report_column', 'account_report_expression', 'account_report_line',
+                      'res_country_group', 'res_country_res_country_group_rel')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 DEMO_SEED = 'seed_sales_demo'   # scripts/<module> whose run(env, commit) the demo stage calls
@@ -246,7 +256,8 @@ def module_states(container, database, names, user=None):
 def module_args():
     """One native run: -i for the modules this release adds (no upstream demo
     records), -u for the upgraded ones."""
-    args = ['-i', ','.join(NEW_MODULES), '--without-demo=True'] if NEW_MODULES else []
+    install = (*NEW_MODULES, *INSTALL_FROM_RUNTIME)
+    args = ['-i', ','.join(install), '--without-demo=True'] if install else []
     return args + (['-u', ','.join(MODULES)] if MODULES else [])
 
 
@@ -254,8 +265,10 @@ def check_plan(expected):
     """The reviewed delta, the -i/-u lists and the guarded versions agree."""
     vendor = set(expected.get('vendor_new', []))
     jakh_new = {name.split('/')[1] for name in expected['new'] if name.count('/') == 2 and name.endswith('/__manifest__.py')}
-    names = set(MODULES) | set(NEW_MODULES)
+    names = set(MODULES) | set(NEW_MODULES) | set(INSTALL_FROM_RUNTIME)
     require(all(MODULE_NAME.fullmatch(name) for name in names), 'Unexpected module names')
+    require(not set(INSTALL_FROM_RUNTIME) & (set(MODULES) | set(NEW_MODULES) | vendor),
+            'INSTALL_FROM_RUNTIME lists modules that are already in the live runtime only')
     require(not set(MODULES) & set(NEW_MODULES), 'A module cannot be both installed and upgraded')
     require(set(NEW_MODULES) <= vendor | jakh_new,
             'NEW_MODULES must come with this release (vendor_new or a new JAKH addon): %s'
@@ -269,7 +282,7 @@ def module_paths(expected):
     """Runtime folders of the installed/upgraded modules, for the compile check."""
     vendor = set(expected.get('vendor_new', []))
     return ['/opt/jakh-runtime/' + ('vendor/jakh_erp/addons/' if name in vendor else 'addons/') + name
-            for name in (*MODULES, *NEW_MODULES)]
+            for name in (*MODULES, *NEW_MODULES)] + ['/opt/jakh-runtime/vendor/jakh_erp/addons/' + name for name in INSTALL_FROM_RUNTIME]
 
 
 def upstream_args(expected):
@@ -587,9 +600,10 @@ def checks(port, db_name, user, base_counts):
     results['intake_rejects_without_key'] = status == 401
     versions = module_versions(db_name, DATABASE, user)
     results['module_versions'] = all(versions.get(m, ('', ''))[1] == 'installed' for m in MODULES)
-    if NEW_MODULES:
-        states = module_states(db_name, DATABASE, NEW_MODULES, user)
-        results['new_modules_installed'] = all(states.get(m) == 'installed' for m in NEW_MODULES)
+    install = (*NEW_MODULES, *INSTALL_FROM_RUNTIME)
+    if install:
+        states = module_states(db_name, DATABASE, install, user)
+        results['new_modules_installed'] = all(states.get(m) == 'installed' for m in install)
     results['signup_invitation_only'] = psql(db_name, DATABASE, "select coalesce((select value from ir_config_parameter where key='auth_signup.invitation_scope'),'b2b')", user) == 'b2b'
     results['enquiry_table'] = psql(db_name, DATABASE, "select to_regclass('public.jakh_website_enquiry') is not null", user) == 't'
     results['brevo_mail_option'] = psql(db_name, DATABASE, "select count(*) from ir_model_fields_selection s join ir_model_fields f on f.id = s.field_id "

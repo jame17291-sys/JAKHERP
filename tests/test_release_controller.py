@@ -27,6 +27,10 @@ class ReleaseController(unittest.TestCase):
         patcher = mock.patch.object(release, 'RELEASE_ROOT', Path(self.temporary.name) / 'root')
         patcher.start()
         self.addCleanup(patcher.stop)
+        # Tests set the runtime-installed list themselves where it matters.
+        runtime = mock.patch.object(release, 'INSTALL_FROM_RUNTIME', ())
+        runtime.start()
+        self.addCleanup(runtime.stop)
 
     def live(self, image=None, running=True):
         image = image or release.PARENT_IMAGE
@@ -118,6 +122,17 @@ class ReleaseController(unittest.TestCase):
             command = list(run.call_args.args)
             self.assertEqual(command[command.index('-i'):command.index('--stop-after-init')],
                              ['-i', 'hr,jakh_resources', '--without-demo=True', '-u', 'jakh_core,jakh_branding'])
+
+    def test_modules_already_in_the_runtime_are_installed_and_checked_too(self):
+        with mock.patch.multiple(release, NEW_MODULES=('hr',), MODULES=('jakh_core',), INSTALL_FROM_RUNTIME=('l10n_ae',)):
+            self.assertEqual(release.module_args(), ['-i', 'hr,l10n_ae', '--without-demo=True', '-u', 'jakh_core'])
+            self.assertEqual(release.module_paths({'vendor_new': ['hr']})[-1], '/opt/jakh-runtime/vendor/jakh_erp/addons/l10n_ae')
+            with mock.patch.multiple(release, http_status=mock.Mock(return_value=(200, '')), psql=mock.Mock(return_value=''),
+                                     module_versions=mock.Mock(return_value={}), table_counts=mock.Mock(return_value={}),
+                                     module_states=mock.Mock(return_value={'hr': 'installed', 'l10n_ae': 'uninstalled'})):
+                self.assertIs(release.checks(8069, 'db', 'user', {})[0]['new_modules_installed'], False)
+        with mock.patch.multiple(release, NEW_MODULES=('hr',), INSTALL_FROM_RUNTIME=('hr',)), self.assertRaises(release.Stop):
+            release.check_plan({'new': [], 'vendor_new': ['hr']})
 
     def test_checks_confirm_the_new_modules_are_installed(self):
         with mock.patch.object(release, 'psql', return_value='hr|installed\njakh_resources|to install') as psql:
