@@ -41,11 +41,18 @@ loaded "JAKH Demo Contracting LLC" again on the UAE calendar (AED, 126 records,
 official MoHRE public holidays in HR, leave within its calendar year, demo
 people on Dubai time.
 
-**Disk:** 3.7 GB free (88%). About 6.9 GB of Docker volumes belong to stopped
-or still-running historical test stacks from 16-20 October
-(`jakh-control-fixes-r2-a5-working-db`, `jakh-rehearsal-…-designer-…-working-db`,
-`deploy-db-1` still run; 84 stopped containers). Review and remove them as a
-separate, owner-approved clean-up; they may hold old practice data.
+**Disk clean-up (22 October 2026, owner-approved):** `deploy/cleanup/cleanup.py`
+(plan → archive → remove) removed the 16-20 October test stacks: 87 containers
+(five still running old databases, including `deploy-db-1`,
+`jakh-control-fixes-r2-a5-working-db` and the connected-designer working DB),
+68 volumes and 48 images, plus the build cache. Every removed volume was first
+archived as `.tar.gz` (68 files, 1.22 GB) to
+`gs://jakh-erp-backups-312916931539/historical-20261022/`; the bucket's
+lifecycle deletes them after 35 days. Disk went from 3.8 GB to 14.1 GB free (53%
+used). Kept: the live ERP, database, website and gateway, the stopped r1-r3 ERP
+containers for rollback, 2 volumes (live database and data) and 10 images.
+Receipts: `~/.jakh-releases/cleanup-20261022/` on the VM. Docker networks were
+left unchanged.
 
 **Known limitations:** governed PDF reports still need the sandboxed PDF
 service. "Breakdowns reported" and "New tender opportunities" still count by
