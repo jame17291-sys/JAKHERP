@@ -45,8 +45,10 @@ launcher accepts an owner who keeps the retained company and also belongs to oth
 companies of the same database; every stage that stops a live ERP first runs its
 own launcher in `check` mode in a throwaway copy and refuses to stop it if that
 fails; the demo stage re-checks after seeding; the rehearsal and cut-over record
-`restarts_cleanly`. **After r6 is live, add the owner back to company 2** and
-confirm a restart.
+`restarts_cleanly`. **After r6 is live, add the owner back to company 2**, run
+`release.py restart-check` (read-only) and only then restart; if the check
+refuses, remove the row again (no outage). The incident's backup has no receipt
+(moved aside); r6 takes a fresh one.
 
 ## Prepared website release: R7 (`jakh-website-20261023-r7`, not yet live)
 

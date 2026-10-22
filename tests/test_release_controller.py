@@ -440,6 +440,18 @@ class ReleaseController(unittest.TestCase):
                                  run=lambda *a, **k: SimpleNamespace(returncode=0, stdout=b'JAKH_PROMOTION_START_GUARD {}\n', stderr=b'')):
             self.assertEqual(release.restart_check(release.LIVE_APP), (True, ''))
 
+    def test_restart_check_stage_reads_only_and_names_the_refusal(self):
+        checked = []
+        with mock.patch.multiple(release, running=lambda name: name == release.NEW_APP,
+                                 restart_check=lambda name: checked.append(name) or (True, '')), redirect_stdout(io.StringIO()) as out:
+            release.stage_restart_check(None)
+        self.assertEqual(checked, [release.NEW_APP])
+        self.assertIn('"restarts_cleanly": true', out.getvalue())
+        with mock.patch.multiple(release, running=lambda name: name == release.LIVE_APP,
+                                 restart_check=lambda name: (False, 'Existing ordinary owner/company membership differs')), \
+                redirect_stdout(io.StringIO()), self.assertRaisesRegex(release.Stop, 'membership differs'):
+            release.stage_restart_check(None)
+
     def test_backup_refuses_to_stop_an_erp_that_would_not_start_again(self):
         release.receipt('build', {'candidate_image_id': 'sha256:' + 'b' * 64})
         steps = mock.Mock()

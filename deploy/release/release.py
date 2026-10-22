@@ -38,6 +38,8 @@ first problem without guessing or retrying):
             service and the old ERP again
   demo      optional, after cut-over: fresh backup, then the reviewed demo seed
             inside the new ERP; prints only its JSON result
+  restart-check  read-only, any time: would the running ERP (this release's, else
+            the parent's) start again? Its launcher's guard in a throwaway copy
   pdf-apparmor  no downtime, before rehearse on hosts that restrict user
             namespaces through AppArmor (Ubuntu 24.04): install and load the
             reviewed jakh-pdf profile; the host-wide restriction stays on
@@ -1449,6 +1451,15 @@ def stage_gateway(_args):
                                'results': results}))
 
 
+def stage_restart_check(_args):
+    """Read-only: would the running ERP start again after a restart, a crash or a VM reboot?"""
+    name = NEW_APP if running(NEW_APP) else LIVE_APP
+    require(running(name), 'No running ERP release container to check')
+    ok, reason = restart_check(name)
+    report({'container': name, 'restarts_cleanly': ok, **({'refusal': reason} if reason else {})})
+    require(ok, '%s would refuse to start again: %s' % (name, reason))
+
+
 def stage_gateway_rollback(_args):
     """Put the previous gateway nginx.conf back. With a multi-process ERP live, /websocket then
     reaches only port 8069 and live notifications stop until the ERP is rolled back too."""
@@ -1466,7 +1477,8 @@ STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build
           'cutover': stage_cutover, 'rollback': stage_rollback, 'accept-rehearsal': stage_accept_rehearsal,
           'demo': stage_demo, 'mail': stage_mail, 'mail-rollback': stage_mail_rollback,
           'restore-demo-base': stage_restore_demo_base, 'restore-demo-base-undo': stage_restore_demo_base_undo,
-          'pdf-apparmor': stage_pdf_apparmor, 'gateway': stage_gateway, 'gateway-rollback': stage_gateway_rollback}
+          'pdf-apparmor': stage_pdf_apparmor, 'gateway': stage_gateway, 'gateway-rollback': stage_gateway_rollback,
+          'restart-check': stage_restart_check}
 
 
 def main():
