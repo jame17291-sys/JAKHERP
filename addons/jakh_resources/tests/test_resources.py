@@ -155,6 +155,27 @@ class TestJakhResources(TransactionCase):
         auditor_user = self.apply(self.wizard('auditor', 'qa.resources.auditor'))
         self.assertFalse(self_service & auditor_user.all_group_ids)
 
+    def test_upgrade_gives_existing_designations_self_service_once(self):
+        # A database that had this addon before self-service: the data file's call
+        # does not run on upgrade (noupdate), the version's migration does.
+        import importlib.util
+        from odoo.modules.module import get_module_path
+        path = get_module_path('jakh_resources') + '/migrations/20.0.1.1.0/post-migrate.py'
+        spec = importlib.util.spec_from_file_location('jakh_resources_self_service_migration', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        self_service = self.groups(SELF_SERVICE)
+        presets = self.env['jakh.access.preset'].search([('available', '=', True), ('readonly_business', '=', False),
+                                                         ('group_ids', 'in', self_service.ids)])
+        self.assertTrue(presets)
+        presets.write({'group_ids': [Command.unlink(group.id) for group in self_service]})
+        migration.migrate(self.env.cr, '20.0.1.0.0')
+        for preset in presets:
+            with self.subTest(code=preset.code):
+                self.assertTrue(self_service <= preset.group_ids)
+        auditor = self.env['jakh.access.preset'].search([('code', '=', 'auditor')])
+        self.assertFalse(self_service & auditor.group_ids)
+
     def test_plant_manager_preset_applies_through_access_setup(self):
         user = self.apply(self.wizard('plant_manager', 'qa.resources.plant'))
         self.assertTrue(user.jakh_access_managed)
