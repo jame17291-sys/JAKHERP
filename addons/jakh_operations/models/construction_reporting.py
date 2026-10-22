@@ -77,6 +77,18 @@ class ConstructionControl(models.AbstractModel):
         return project
 
     @api.model
+    def _scope_many(self, projects):
+        """_scope for a page of projects: the same checks and errors, done once."""
+        require_role(self.env, REPORT_READ_ROLES)
+        found = self.env['project.project'].with_context(active_test=False).browse(projects.ids).exists()
+        if len(found) != len(set(projects.ids)):
+            raise ValidationError(_('Choose an existing construction project.'))
+        found.check_access('read')
+        if found.company_id - self.env.companies:
+            raise AccessError(_('Select this project company in the company switcher.'))
+        return found
+
+    @api.model
     def _entries(self, project, as_of):
         self._scope(project)
         return self.env['jakh.project.control.entry'].search([
@@ -86,46 +98,57 @@ class ConstructionControl(models.AbstractModel):
     @api.model
     def _summary(self, project, as_of):
         project = self._scope(project)
+        return self._summaries(project, as_of)[project.id]
+
+    @api.model
+    def _summaries(self, projects, as_of):
+        """_summary for each of several projects already scoped by the caller,
+        with one query per fact type for all of them (the dashboard page)."""
         as_of = fields.Date.to_date(as_of)
-        rows = self.env['jakh.project.control.report']._calculation_rows(project, as_of)
-        totals = _totals(rows)
+        rows_by_project = self.env['jakh.project.control.report']._calculation_rows_many(projects, as_of)
         statuses = self.env['jakh.project.schedule.progress'].search([
-            ('project_id', '=', project.id), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of),
+            ('project_id', 'in', projects.ids), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of),
         ], order='as_of_date desc,id desc')
-        latest = {}
+        latest = defaultdict(dict)
         for status in statuses:
-            latest.setdefault(status.wbs_id.id, status)
-        weighted = Decimal(0)
-        total_weight = Decimal(0)
-        missing = []
-        for row in rows:
-            weight = _number(row['original_budget'])
-            if weight <= 0:
-                continue
-            total_weight += weight
-            status = latest.get(row['wbs_id'])
-            if status:
-                weighted += weight * _number(status.progress_percent)
-            else:
-                missing.append(row['wbs_id'])
-        # Missing progress is not silently treated as 0% or excluded from a total.
-        physical = float(weighted / total_weight) if total_weight > 0 and not missing else None
+            latest[status.project_id.id].setdefault(status.wbs_id.id, status)
         accounting_access = self.env['account.move'].has_access('read')
-        unbilled = self._unbilled_rows(project, as_of) if accounting_access else []
-        receipts = self._collections(project, as_of)
-        totals.update({
-            'physical_percent': physical,
-            'physical_complete': not missing and total_weight > 0,
-            'missing_progress_wbs': missing,
-            'financial_percent': _percent(totals['certified_revenue'], totals['revised_revenue']),
-            'billing_percent': _percent(totals['billed_revenue'], totals['revised_revenue']),
-            'unbilled_amount': float(sum(_number(row['unbilled_gross']) for row in unbilled)) if accounting_access else None,
-            'unbilled_days': max((row['age_days'] for row in unbilled if row['unbilled_gross'] > 0), default=0) if accounting_access else None,
-            'matched_receipts': receipts['amount'],
-            'forecast_approved_wbs': sum(row['forecast_basis'] == 'approved' for row in rows),
-            'forecast_fallback_wbs': sum(row['forecast_basis'] == 'budget_fallback' for row in rows),
-        })
-        return totals
+        unbilled_by_project = self._unbilled_rows_many(projects, as_of) if accounting_access else {}
+        receipts_by_project = self._collections_many(projects, as_of)
+        summaries = {}
+        for project in projects:
+            rows = rows_by_project[project.id]
+            totals = _totals(rows)
+            weighted = Decimal(0)
+            total_weight = Decimal(0)
+            missing = []
+            for row in rows:
+                weight = _number(row['original_budget'])
+                if weight <= 0:
+                    continue
+                total_weight += weight
+                status = latest[project.id].get(row['wbs_id'])
+                if status:
+                    weighted += weight * _number(status.progress_percent)
+                else:
+                    missing.append(row['wbs_id'])
+            # Missing progress is not silently treated as 0% or excluded from a total.
+            physical = float(weighted / total_weight) if total_weight > 0 and not missing else None
+            unbilled = unbilled_by_project.get(project.id, [])
+            totals.update({
+                'physical_percent': physical,
+                'physical_complete': not missing and total_weight > 0,
+                'missing_progress_wbs': missing,
+                'financial_percent': _percent(totals['certified_revenue'], totals['revised_revenue']),
+                'billing_percent': _percent(totals['billed_revenue'], totals['revised_revenue']),
+                'unbilled_amount': float(sum(_number(row['unbilled_gross']) for row in unbilled)) if accounting_access else None,
+                'unbilled_days': max((row['age_days'] for row in unbilled if row['unbilled_gross'] > 0), default=0) if accounting_access else None,
+                'matched_receipts': receipts_by_project[project.id]['amount'],
+                'forecast_approved_wbs': sum(row['forecast_basis'] == 'approved' for row in rows),
+                'forecast_fallback_wbs': sum(row['forecast_basis'] == 'budget_fallback' for row in rows),
+            })
+            summaries[project.id] = totals
+        return summaries
 
     @api.model
     def _collections(self, project, as_of):
@@ -136,30 +159,53 @@ class ConstructionControl(models.AbstractModel):
         certification/billing percentages. This is not a bank-cleared balance.
         """
         project = self._scope(project)
+        return self._collections_many(project, as_of)[project.id]
+
+    @api.model
+    def _collections_many(self, projects, as_of):
+        """_collections for each of several projects already scoped by the caller."""
         as_of = fields.Date.to_date(as_of)
         if not self.env['account.move'].has_access('read'):
-            return {'amount': None, 'payment_move_ids': []}
-        invoices = self.env['account.move'].search([
-            ('company_id', '=', project.company_id.id), ('state', '=', 'posted'), ('date', '<=', as_of),
-            '|', ('jakh_certificate_id.contract_id.project_id', '=', project.id),
-            ('jakh_cash_document_id.contract_id.project_id', '=', project.id),
-        ])
-        sources = invoices | invoices.reversal_move_ids.filtered(lambda move: move.state == 'posted' and move.date <= as_of)
-        amount = Decimal(0)
-        payment_move_ids = set()
+            return {project.id: {'amount': None, 'payment_move_ids': []} for project in projects}
+        Move = self.env['account.move']
+        # Each project keeps its own invoice search (either source link, within
+        # its own company); the line and payment reads below are shared.
+        owners = defaultdict(set)
+        for project in projects:
+            for invoice_id in Move.search([
+                ('company_id', '=', project.company_id.id), ('state', '=', 'posted'), ('date', '<=', as_of),
+                '|', ('jakh_certificate_id.contract_id.project_id', '=', project.id),
+                ('jakh_cash_document_id.contract_id.project_id', '=', project.id),
+            ]).ids:
+                owners[invoice_id].add(project.id)
+        # Like the single-project rule: a project's sources are its own invoices plus
+        # their posted reversals (one level), never reversals reached through another project.
+        found = {invoice_id: set(projects_found) for invoice_id, projects_found in owners.items()}
+        invoices = Move.browse(list(found))
+        for invoice in invoices:
+            for reversal in invoice.reversal_move_ids.filtered(lambda move: move.state == 'posted' and move.date <= as_of):
+                owners[reversal.id] |= found[invoice.id]
+        sources = Move.browse(list(owners))
+        company_of = {project.id: project.company_id for project in projects}
+        amounts = defaultdict(Decimal)
+        payment_move_ids = defaultdict(set)
         for line in sources.line_ids.filtered(lambda row: row.account_id.account_type == 'asset_receivable'):
             for partial in line.matched_debit_ids | line.matched_credit_ids:
                 if partial.max_date > as_of:
                     continue
                 counterpart = partial.credit_move_id if partial.debit_move_id == line else partial.debit_move_id
                 move = counterpart.move_id
-                if move.state != 'posted' or move.date > as_of or move.company_id != project.company_id:
+                if move.state != 'posted' or move.date > as_of:
                     continue
                 if not move.origin_payment_id and not move.statement_line_id:
                     continue
-                amount += _number(partial.amount) * (1 if line.balance > 0 else -1)
-                payment_move_ids.add(move.id)
-        return {'amount': float(amount), 'payment_move_ids': sorted(payment_move_ids)}
+                for project_id in owners[line.move_id.id]:
+                    if move.company_id != company_of[project_id]:
+                        continue
+                    amounts[project_id] += _number(partial.amount) * (1 if line.balance > 0 else -1)
+                    payment_move_ids[project_id].add(move.id)
+        return {project.id: {'amount': float(amounts[project.id]), 'payment_move_ids': sorted(payment_move_ids[project.id])}
+                for project in projects}
 
     @api.model
     def _cost_rows(self, project, as_of):
@@ -254,33 +300,43 @@ class ConstructionControl(models.AbstractModel):
         project = self._scope(project)
         if not self.env['account.move'].has_access('read'):
             raise AccessError(_('Accounting document access is required for the unbilled certificate report.'))
+        return self._unbilled_rows_many(project, as_of)[project.id]
+
+    @api.model
+    def _unbilled_rows_many(self, projects, as_of):
+        """_unbilled_rows for each of several projects already scoped (and with
+        accounting read access checked) by the caller."""
         as_of = fields.Date.to_date(as_of)
         certificates = self.env['jakh.payment.certificate'].search([
-            ('contract_id.project_id', '=', project.id), ('date', '<=', as_of),
+            ('contract_id.project_id', 'in', projects.ids), ('date', '<=', as_of),
             ('approval_sequence', '>', 0),
         ], order='date,id')
         facts = self.env['jakh.project.control.entry'].search([
-            ('project_id', '=', project.id), ('entry_type', 'in', ['certified_revenue', 'billed_revenue']),
+            ('project_id', 'in', projects.ids), ('entry_type', 'in', ['certified_revenue', 'billed_revenue']),
             ('date', '<=', as_of),
         ])
+        # Keyed by (project, source) so one project's facts never count for another.
         approved_by_certificate = defaultdict(Decimal)
         approved_by_credit = defaultdict(Decimal)
         billed_by_move = defaultdict(Decimal)
         for fact in facts:
+            key = (fact.project_id.id, fact.source_id)
             if fact.entry_type == 'certified_revenue' and fact.source_model == 'jakh.payment.certificate':
-                approved_by_certificate[fact.source_id] += _number(fact.amount)
+                approved_by_certificate[key] += _number(fact.amount)
             elif fact.entry_type == 'certified_revenue' and fact.source_model == 'account.move':
-                approved_by_credit[fact.source_id] += _number(fact.amount)
+                approved_by_credit[key] += _number(fact.amount)
             elif fact.entry_type == 'billed_revenue' and fact.source_model == 'account.move':
-                billed_by_move[fact.source_id] += _number(fact.amount)
-        rows = []
+                billed_by_move[key] += _number(fact.amount)
+        rows_by_project = {project.id: [] for project in projects}
         for certificate in certificates:
+            project_id = certificate.contract_id.project_id.id
             # A later cancellation/credit does not rewrite an earlier as-of view.
             # Use signed approval and posting facts, not the current invoice badge.
             original_ids = certificate.invoice_id.ids
             credit_ids = certificate.invoice_id.reversal_move_ids.ids
-            approved = approved_by_certificate[certificate.id] + sum((approved_by_credit[identity] for identity in credit_ids), Decimal(0))
-            billed = sum((billed_by_move[identity] for identity in original_ids + credit_ids), Decimal(0))
+            approved = approved_by_certificate[(project_id, certificate.id)] + sum(
+                (approved_by_credit[(project_id, identity)] for identity in credit_ids), Decimal(0))
+            billed = sum((billed_by_move[(project_id, identity)] for identity in original_ids + credit_ids), Decimal(0))
             gap = approved - billed
             if certificate.currency_id.is_zero(float(gap)):
                 continue
@@ -290,7 +346,7 @@ class ConstructionControl(models.AbstractModel):
                 'draft' if invoice and invoice.state == 'draft' else 'cancelled' if invoice.state == 'cancel' else 'not_created')
             approved_date = (fields.Date.to_date(certificate.approved_at) if 'approved_at' in certificate._fields
                              and certificate.approved_at else certificate.date)
-            rows.append({
+            rows_by_project[project_id].append({
                 'certificate_id': certificate.id, 'contract_id': certificate.contract_id.id,
                 'certificate': certificate.display_name, 'contract': certificate.contract_id.display_name,
                 'date': str(certificate.date), 'approved_date': str(approved_date),
@@ -298,7 +354,7 @@ class ConstructionControl(models.AbstractModel):
                 'posted_gross': float(billed), 'unbilled_gross': float(gap), 'invoice_id': invoice.id if invoice else False,
                 'invoice_status': invoice_state,
             })
-        return rows
+        return rows_by_project
 
     @api.model
     def _basis(self):
@@ -328,8 +384,9 @@ class ConstructionControl(models.AbstractModel):
             offset = min(project_offsets.get(str(company.id), 0), max(0, ((count - 1) // project_limit) * project_limit))
             projects = Project.search(project_domain, order='name,id', offset=offset, limit=project_limit)
             overview = []
+            summaries = self._summaries(self._scope_many(projects), as_of)
             for project in projects:
-                summary = self._summary(project, as_of)
+                summary = summaries[project.id]
                 overview.append({'id': project.id, 'name': project.display_name,
                                  **{key: summary[key] for key in ('revised_budget', 'forecast_final_cost', 'forecast_margin',
                                                                  'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index')}})

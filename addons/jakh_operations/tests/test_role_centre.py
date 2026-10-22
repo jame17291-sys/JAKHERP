@@ -1,8 +1,9 @@
 """Role centres: figures follow posted documents and the user's own access, for every designation."""
 from dateutil.relativedelta import relativedelta
+from freezegun import freeze_time
 
 from odoo import Command, fields
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -81,6 +82,16 @@ class TestRoleCentre(TransactionCase):
     def test_users_without_a_finance_designation_get_the_shared_overview_only(self):
         self.assertFalse(self.centre(self.staff))
         self.assertFalse(self.centre(self.env.ref('base.user_admin')))
+
+    def test_period_switch_returns_the_same_role_centre_without_the_full_dashboard(self):
+        Dashboard = self.env['jakh.dashboard'].with_user(self.controller)
+        for period in ('month', 'quarter', 'year'):
+            # Frozen clock: some gauges filter on "now minus a period".
+            with self.subTest(period=period), freeze_time(fields.Datetime.now()):
+                self.assertEqual(Dashboard.get_role_centre(period=period), self.centre(self.controller, period))
+        portal = new_test_user(self.env, login='role.centre.portal', groups='base.group_portal')
+        with self.assertRaises(AccessError):
+            self.env['jakh.dashboard'].with_user(portal).get_role_centre(period='month')
 
     def test_every_available_designation_gets_a_well_formed_role_centre(self):
         from odoo.addons.jakh_core.models.dashboard import ROLE_FAMILIES

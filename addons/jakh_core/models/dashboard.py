@@ -94,6 +94,14 @@ class Dashboard(models.AbstractModel):
             'notice': self.env._('Record counts for your selected companies and access rights. Overdue invoices and bills include only posted, unpaid or partially paid documents past their due date; payments in progress are excluded. Pending receipts exclude drafts and completed or cancelled transfers. No currency amounts are combined.'),
         }
 
+    @api.model
+    def get_role_centre(self, period='month'):
+        """Only the role centre depends on the period: switching month, quarter or
+        year reloads it alone, never the record cards or the project portfolio."""
+        if not self.env.user.has_group('base.group_user'):
+            raise AccessError(self.env._('An internal account is required.'))
+        return self._jakh_role_centre(period)
+
     # ------------------------------------------------------------ role centres
 
     @api.model

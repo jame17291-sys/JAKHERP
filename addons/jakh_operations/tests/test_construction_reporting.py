@@ -112,6 +112,46 @@ class TestConstructionReporting(TransactionCase):
             with self.subTest(limit=limit, offsets=offsets), self.assertRaises(ValidationError):
                 self.control.get_portfolio(project_limit=limit, project_offsets=offsets)
 
+    def test_portfolio_batch_gives_each_project_exactly_its_figures_computed_alone(self):
+        self._certificate()  # approved, not yet invoiced: unbilled on this project only
+        self._progress()
+        self._fact('actual_cost', 400, 'batch-project-one-cost')
+        other = self.env['project.project'].with_user(self.manager).create({
+            'name': 'Construction reporting batch project two', 'company_id': self.company.id,
+            'privacy_visibility': 'employees'})
+        other_wbs = self.env['jakh.wbs'].with_user(self.manager).create({
+            'name': 'Facade', 'code': 'JCR-02', 'project_id': other.id, 'budget_amount': 500})
+        other_wbs.action_release()
+        self.env['jakh.project.control.entry'].with_user(self.manager)._record(
+            name='Synthetic reporting fixture batch two', company=self.company, project=other, wbs=other_wbs,
+            entry_type='actual_cost', amount=75, source_model=other_wbs._name, source_id=other_wbs.id,
+            source_key='construction-report:batch-project-two-cost', entry_date=fields.Date.today(),
+            location=False, discipline=False)
+        today = fields.Date.today()
+        both = self.project | other
+        Report = self.env['jakh.project.control.report'].with_user(self.manager)
+        batched = self.control._summaries(self.control._scope_many(both), today)
+        batched_rows = Report._calculation_rows_many(both, today)
+        for project in both:
+            with self.subTest(project=project.name):
+                self.assertEqual(batched[project.id], self.control._summaries(self.control._scope_many(project), today)[project.id])
+                self.assertEqual(batched[project.id], self.control._summary(project, today))
+                self.assertEqual(batched_rows[project.id], Report._calculation_rows(project, today))
+        self.assertEqual((batched[self.project.id]['actual_cost'], batched[other.id]['actual_cost']), (400, 75))
+        self.assertGreater(batched[self.project.id]['unbilled_amount'], 0)
+        self.assertEqual(batched[other.id]['unbilled_amount'], 0)
+        self.assertEqual([row['wbs_id'] for row in batched_rows[other.id]], other_wbs.ids)
+        self.assertIsNotNone(batched[self.project.id]['physical_percent'])
+        self.assertIsNone(batched[other.id]['physical_percent'], 'the other project has no accepted progress of its own')
+
+        def queries(projects):
+            self.env.invalidate_all()
+            start = self.env.cr.sql_log_count
+            self.control._summaries(self.control._scope_many(projects), today)
+            return self.env.cr.sql_log_count - start
+        self.assertLess(queries(both) - queries(self.project), 12,
+                        'a second project adds a few queries to a dashboard page, not a second full calculation')
+
     def test_dimensions_reconcile_once_and_do_not_fabricate_historical_allocations(self):
         self._fact('commitment', 500, 'building-a-commitment')
         self._fact('actual_cost', 200, 'building-a-actual')

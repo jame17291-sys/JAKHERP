@@ -70,57 +70,69 @@ class ProjectControlReport(models.TransientModel):
         project.check_access('read')
         if project.company_id not in self.env.companies:
             raise AccessError(_('Select this project company in the company switcher.'))
+        return self._calculation_rows_many(project, as_of)[project.id]
+
+    @api.model
+    def _calculation_rows_many(self, projects, as_of):
+        """WBS rows for each of several projects the caller has already checked.
+
+        One query per fact type for all of them (the dashboard portfolio page),
+        with every fact kept to its own project and WBS.
+        """
         as_of = fields.Date.to_date(as_of)
         entries = self.env['jakh.project.control.entry'].search([
-            ('project_id', '=', project.id), ('date', '<=', as_of),
+            ('project_id', 'in', projects.ids), ('date', '<=', as_of),
         ])
         grouped = defaultdict(lambda: defaultdict(Decimal))
         latest_forecast = {}
         for entry in entries:
+            key = (entry.project_id.id, entry.wbs_id.id)
             if entry.entry_type == 'forecast_final_cost':
-                current = latest_forecast.get(entry.wbs_id.id)
+                current = latest_forecast.get(key)
                 if not current or (entry.date, entry.id) > (current.date, current.id):
-                    latest_forecast[entry.wbs_id.id] = entry
+                    latest_forecast[key] = entry
             elif entry.entry_type not in ('planned_value', 'earned_value', 'cash_in_forecast', 'cash_out_forecast'):
-                grouped[entry.wbs_id.id][entry.entry_type] += Decimal(str(entry.amount))
+                grouped[key][entry.entry_type] += Decimal(str(entry.amount))
         # P6 values are cumulative status observations. A later status replaces
         # the previous observation for that WBS; historic statuses remain auditable.
         progress = self.env['jakh.project.schedule.progress'].search([
-            ('project_id', '=', project.id), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of),
+            ('project_id', 'in', projects.ids), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of),
         ], order='as_of_date desc, id desc')
         latest_progress = {}
         for status in progress:
-            latest_progress.setdefault(status.wbs_id.id, status)
+            latest_progress.setdefault((status.project_id.id, status.wbs_id.id), status)
         for forecast in self.env['jakh.project.cash.forecast'].search([
-            ('project_id', '=', project.id), ('state', '=', 'approved'), ('expected_date', '<=', as_of),
+            ('project_id', 'in', projects.ids), ('state', '=', 'approved'), ('expected_date', '<=', as_of),
         ]):
-            key = 'cash_in_forecast' if forecast.cash_direction == 'in' else 'cash_out_forecast'
-            grouped[forecast.wbs_id.id][key] += Decimal(str(forecast.amount))
+            kind = 'cash_in_forecast' if forecast.cash_direction == 'in' else 'cash_out_forecast'
+            grouped[(forecast.project_id.id, forecast.wbs_id.id)][kind] += Decimal(str(forecast.amount))
         revenue = defaultdict(Decimal)
         contracts = self.env['jakh.project.contract'].search([
-            ('project_id', '=', project.id), ('state', 'in', ['active', 'closed']),
+            ('project_id', 'in', projects.ids), ('state', 'in', ['active', 'closed']),
         ])
-        for line in contracts.line_ids:
-            revenue[line.wbs_id.id] += Decimal(str(line.quantity)) * Decimal(str(line.unit_price))
-        rows = []
-        for wbs in self.env['jakh.wbs'].search([('project_id', '=', project.id)], order='sequence, code, id'):
-            facts = grouped[wbs.id]
+        for contract in contracts:
+            for line in contract.line_ids:
+                revenue[(contract.project_id.id, line.wbs_id.id)] += Decimal(str(line.quantity)) * Decimal(str(line.unit_price))
+        rows_by_project = {project.id: [] for project in projects}
+        for wbs in self.env['jakh.wbs'].search([('project_id', 'in', projects.ids)], order='sequence, code, id'):
+            key = (wbs.project_id.id, wbs.id)
+            facts = grouped[key]
             budget = Decimal(str(wbs.budget_amount))
             revised_budget = budget + facts['budget_revision']
             actual = facts['actual_cost']
-            final_cost = Decimal(str(latest_forecast[wbs.id].amount)) if wbs.id in latest_forecast else revised_budget
-            status = latest_progress.get(wbs.id)
+            final_cost = Decimal(str(latest_forecast[key].amount)) if key in latest_forecast else revised_budget
+            status = latest_progress.get(key)
             planned = Decimal(str(status.planned_value)) if status else Decimal(0)
             earned = Decimal(str(status.earned_value)) if status else Decimal(0)
-            revised_revenue = revenue[wbs.id] + facts['variation_revenue']
-            rows.append({
+            revised_revenue = revenue[key] + facts['variation_revenue']
+            rows_by_project[wbs.project_id.id].append({
                 'wbs_id': wbs.id, 'original_budget': float(budget), 'revised_budget': float(revised_budget),
                 'commitments': float(facts['commitment']), 'received_cost': float(facts['receipt']),
                 'actual_cost': float(actual), 'forecast_final_cost': float(final_cost),
-                'forecast_basis': 'approved' if wbs.id in latest_forecast else 'budget_fallback',
-                'forecast_date': str(latest_forecast[wbs.id].date) if wbs.id in latest_forecast else False,
+                'forecast_basis': 'approved' if key in latest_forecast else 'budget_fallback',
+                'forecast_date': str(latest_forecast[key].date) if key in latest_forecast else False,
                 'forecast_to_complete': float(max(Decimal(0), final_cost - actual)),
-                'original_revenue': float(revenue[wbs.id]), 'variation_revenue': float(facts['variation_revenue']),
+                'original_revenue': float(revenue[key]), 'variation_revenue': float(facts['variation_revenue']),
                 'variation_cost': float(facts['variation_cost']), 'revised_revenue': float(revised_revenue),
                 'certified_revenue': float(facts['certified_revenue']), 'billed_revenue': float(facts['billed_revenue']),
                 'forecast_margin': float(revised_revenue - final_cost), 'planned_value': float(planned),
@@ -129,7 +141,7 @@ class ProjectControlReport(models.TransientModel):
                 'cash_in_forecast': float(facts['cash_in_forecast']), 'cash_out_forecast': float(facts['cash_out_forecast']),
                 'forecast_cash_net': float(facts['cash_in_forecast'] - facts['cash_out_forecast']),
             })
-        return rows
+        return rows_by_project
 
     @api.model
     def _basis_note(self):

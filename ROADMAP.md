@@ -56,6 +56,15 @@ PDF service (follow-up).
 - Walkthrough by designation: the Claude Docs document "JAKH ERP walkthrough by
   designation" (owner's account).
 
+## Prepared for the next ERP release (23 October 2026, not yet released)
+
+- Faster dashboards: switching month/quarter/year reloads only the role centre
+  (`jakh.dashboard.get_role_centre`), and the project portfolio page is
+  calculated for all its projects together. On the demo data (CFO, 7 projects)
+  the portfolio went from 238 ms / 295 queries to 102 ms / 91 queries; each
+  further project adds about 8 ms / 5 queries instead of 31 ms / 39. Every
+  figure was compared before and after on the demo data and is unchanged.
+
 ## Phase 2 — Site and schedule
 
 - Mobile daily site log: manpower, equipment, weather, progress, photos linked

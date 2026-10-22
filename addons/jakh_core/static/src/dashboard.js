@@ -41,13 +41,18 @@ export class JakhDashboard extends Component {
     }
 
     async refresh() {
+        await this.load(() => this.orm.call("jakh.dashboard", "get_data", [], {
+            project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period,
+        }));
+    }
+
+    /** Show only the newest response; `fetch` resolves to the complete dashboard data. */
+    async load(fetch) {
         const revision = ++this.refreshRevision;
         this.state.loading = true;
         this.state.error = "";
         try {
-            const data = await this.orm.call("jakh.dashboard", "get_data", [], {
-                project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period,
-            });
+            const data = await fetch();
             if (revision === this.refreshRevision) {
                 this.state.data = data;
             }
@@ -90,7 +95,12 @@ export class JakhDashboard extends Component {
     async setPeriod(period) {
         if (this.state.loading || period === this.state.period) { return; }
         this.state.period = period;
-        await this.refresh();
+        // Only the role centre depends on the period: the cards and the project
+        // portfolio stay as loaded instead of being recalculated.
+        await this.load(async () => {
+            const roleCentre = await this.orm.call("jakh.dashboard", "get_role_centre", [], { period });
+            return { ...this.state.data, role_centre: roleCentre };
+        });
     }
 
     defaultSections() { return ["kpis", "gauges", "chart", "reminders", "reports"]; }

@@ -131,7 +131,37 @@ await newer;
 pending[0]({ cards: [{ label: 'Stale page' }], companies: [], portfolio: [] });
 await older;
 assert.equal(pager.state.data.cards[0].label, 'Current page');
-console.log('Dashboard scope, navigation during pending RPC, mounted loading, error handling, project paging and stale-response checks passed.');
+// Switching the period reloads only the role centre; cards and the portfolio are kept, not recalculated.
+const periodCalls = [];
+const periods = new context.Dashboard();
+periods.state.loading = false;
+periods.state.data = { cards: [{ label: 'Kept card' }], companies: ['Demo'], portfolio: [{ company: 'Demo', projects: [{ id: 3 }] }],
+    role_centre: { family: 'finance_exec', period: 'month' } };
+periods.orm = { call: async (...args) => { periodCalls.push(args); return { family: 'finance_exec', period: args[3].period }; } };
+await periods.setPeriod('year');
+assert.deepEqual(periodCalls.map((call) => call.slice(0, 2)), [['jakh.dashboard', 'get_role_centre']]);
+assert.equal(periodCalls[0][3].period, 'year');
+assert.equal(periods.state.data.role_centre.period, 'year');
+assert.equal(periods.state.data.cards[0].label, 'Kept card');
+assert.equal(periods.state.data.portfolio[0].projects[0].id, 3);
+assert.equal(periods.state.loading, false);
+await periods.setPeriod('year');
+assert.equal(periodCalls.length, 1, 'the same period is not reloaded');
+const periodPending = [];
+periods.orm.call = () => new Promise((resolve) => periodPending.push(resolve));
+const quarter = periods.setPeriod('quarter');
+const fullReload = periods.refresh();
+periodPending[1]({ cards: [{ label: 'Full reload' }], companies: [], portfolio: [], role_centre: { period: 'quarter' } });
+await fullReload;
+periodPending[0]({ family: 'finance_exec', period: 'stale' });
+await quarter;
+assert.equal(periods.state.data.cards[0].label, 'Full reload', 'a stale period response never overwrites a newer reload');
+assert.equal(periods.state.data.role_centre.period, 'quarter');
+periods.orm.call = async () => { throw new Error('Role centre failed'); };
+await periods.setPeriod('month');
+assert.equal(periods.state.error, 'Role centre failed');
+assert.equal(periods.state.data.cards[0].label, 'Full reload', 'a failed period switch keeps the loaded dashboard');
+console.log('Dashboard scope, navigation during pending RPC, mounted loading, error handling, project paging, stale-response and period-only reload checks passed.');
 // Role centre: sparkline geometry, change formatting and report shortcuts.
 const points = dashboard.sparkPoints([{ value: 0 }, { value: 50 }, { value: 100 }]).split(' ');
 assert.deepEqual(points, ['0.0,26.0', '50.0,14.0', '100.0,2.0']);
