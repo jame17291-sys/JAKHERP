@@ -1,0 +1,238 @@
+// A customer's life after the sale: activation, the subscription term and its
+// renewal, user changes (an increase is invoiced pro rata), user counts against
+// the contract, and the onboarding and offboarding checklists. The checklists
+// follow deploy/CUSTOMER-ONBOARDING.md; server steps show the exact commands,
+// which the owner runs (the CRM holds no cloud or server credentials).
+import { all, get, insert, run, touch, transaction, update } from './db.mjs';
+import { businessSettings, iso, log, need, today } from './common.mjs';
+import * as billing from './billing.mjs';
+import { CYCLE_MONTHS, addDays } from './domain.mjs';
+import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+
+function monthsLater(start, months) {
+  const date = new Date(`${start}T00:00:00Z`);
+  date.setUTCMonth(date.getUTCMonth() + months);
+  date.setUTCDate(date.getUTCDate() - 1);
+  return date.toISOString().slice(0, 10);
+}
+const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
+
+const step = (key, group, title, extra = {}) => ({ key, group, title, ...extra });
+const cmd = (...lines) => ({ commands: lines });
+export const ONBOARDING = [
+  step('order_signed', 'Commercial and legal', 'Order accepted (quotation accepted or signed)', { auto: 'order' }),
+  step('first_payment', 'Commercial and legal', 'First invoice paid', { auto: 'payment' }),
+  step('hosting_region', 'Commercial and legal', 'Hosting region agreed with the customer', { help: "Check what Google Cloud offers in the region and any data-residency rule the customer must follow." }),
+  step('country_needs', 'Commercial and legal', 'Country-specific needs scoped or excluded in writing', { help: 'Tax and e-invoicing, payroll/WPS and bank transfers are not claimed by JAKH ERP; scope them with a partner or exclude them.' }),
+  step('gcp_project', "Customer's Google Cloud", "Project on the customer's billing account, JAKH given the agreed roles, budget alert set", { help: 'The project and its billing stay the customer\'s; JAKH only gets roles in it.' }),
+  step('server', "Customer's Google Cloud", 'Server from the reviewed template (Ubuntu 24.04, Docker, reserved address) in the agreed region', { help: 'deploy/CUSTOMER-SERVER-RUNBOOK.md, step 2.' }),
+  step('release_shipped', 'Server', 'Current JAKH release shipped to the server and verified', cmd(
+    'sudo python3 deploy/release/host.py --host-of demo ship-export          # on jakh.net\'s server', 'sudo python3 deploy/release/host.py --host-of {name} ship-import       # on the customer server')),
+  step('gateway', 'Server', 'PDF sandbox, gateway and Cloudflare Tunnel with {name}.jakh.net', cmd(
+    'sudo python3 deploy/release/host.py --host-of {name} pdf-sandbox', 'sudo python3 deploy/release/host.py --host-of {name} gateway')),
+  step('tenant_record', 'Server', 'Customer record committed as deploy/tenants/{name}.json', { record: true }),
+  step('tenant_setup', 'Server', 'System created, initialised, served and routed', cmd(...['plan', 'create', 'init', 'facts', 'serve', 'route'].map(stage => `sudo python3 deploy/release/tenant.py --tenant {name} ${stage}`))),
+  step('backups', 'Server', "Daily backups to a bucket in the customer's project; first backup and a restore test", cmd('sudo python3 deploy/offsite/jakh_backup.py --tenant {name} install --bucket gs://<bucket in their project>')),
+  step('monitoring', 'Server', 'Uptime check and alert for https://{name}.jakh.net/web/login'),
+  step('mail', 'Server', 'Outgoing mail tested with one password-reset email', cmd('sudo python3 deploy/release/tenant.py --tenant {name} mail')),
+  step('owner_access', 'Their system', 'Owner signed in with the initial password and changed it', { help: 'The initial password stays on the server; hand it over privately, never by email or chat.' }),
+  step('company_setup', 'Their system', 'Legal entity details, logo, fiscal year and taxes checked with their adviser'),
+  step('users', 'Their system', 'Users invited with their designations; the JAKH support user reviewed with the customer'),
+  step('migration', 'Their system', 'Master data and open projects imported with the implementation workbook; opening balances agreed'),
+  step('training', 'Their system', 'Training by role; role workspaces checked with real users'),
+  step('parallel_run', 'Their system', 'Parallel run or dry-run month agreed'),
+  step('acceptance', 'Go-live', 'Customer sign-off on acceptance, in writing'),
+  step('go_live', 'Go-live', 'Restart check passed, a restore test within 7 days, rollback path written', cmd('sudo python3 deploy/release/tenant.py --tenant {name} restart-check')),
+];
+export const OFFBOARDING = [
+  step('notice', 'Notice', 'Written notice received', { auto: 'notice' }),
+  step('final_invoice', 'Money', 'Final invoice issued and paid'),
+  step('exports', 'Data', 'CSV/Excel exports of key records taken with the customer while the system still runs'),
+  step('retire_export', 'Data', "System stopped; final backup of database and files in the customer's bucket, restored as a test", cmd('sudo python3 deploy/release/tenant.py --tenant {name} retire-export')),
+  step('handover_confirmed', 'Data', 'Customer confirmed in writing that they have the backup', { help: 'Within {export_days} days, as the agreement says; the bucket keeps it for its lifecycle.' }),
+  step('access_removed', 'Access', "JAKH's roles removed from the customer's Google Cloud project", { help: "The project, its billing, the bucket and the backup remain the customer's." }),
+  step('retire_remove', 'Access', 'Server and system removed (receipts kept)', cmd('sudo python3 deploy/release/tenant.py --tenant {name} retire-remove --confirm {name}')),
+  step('hostname_removed', 'Access', 'Cloudflare hostname {name}.jakh.net and deploy/tenants/{name}.json removed'),
+];
+const PHASES = { onboarding: ONBOARDING, offboarding: OFFBOARDING };
+
+/** A tenant name such as "example-projects", from the company name. */
+export function tenantName(companyName) {
+  const words = String(companyName).toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, ' ').split(/[\s-]+/)
+    .filter(word => word && !['llc', 'l.l.c', 'co', 'company', 'fze', 'fzco', 'fz', 'est', 'the', 'and', 'contracting', 'contractors', 'group', 'ltd'].includes(word));
+  let name = (words.slice(0, 2).join('-') || 'customer').replace(/^[^a-z]+/, '');
+  if (!name) name = 'customer';
+  return name.slice(0, 24).replace(/-+$/, '');
+}
+
+/** The draft deploy/tenants/<name>.json for the customer's own server (as deploy/CUSTOMER-SERVER-RUNBOOK.md). */
+export function tenantRecord(company, contact, name) {
+  const snake = name.replace(/-/g, '_');
+  return {
+    schema: 1, name, adopted: false, host: '<server name> (project <customer project>, <zone>)',
+    purpose: `${company.name}: their JAKH ERP system.`, hostname: `${name}.jakh.net`, aliases: [], database: `jakh_${snake}`,
+    owner_login: contact?.email || '<owner email the customer controls>', db_role: `jakh_${snake}_app`, company_name: company.name,
+    country: company.emirate === 'outside' ? '<country code>' : 'AE', currency: company.emirate === 'outside' ? '<currency>' : 'AED',
+    localization: company.emirate === 'outside' ? '<localisation>' : 'l10n_ae', support_login: null,
+    db_container: `jakh-${name}-db`, db_network: `jakh-${name}-db-net`, db_subnet: '10.84.0.64/28', db_ip: '10.84.0.66',
+    pg_volume: `jakh-${name}-pg`, data_volume: `jakh-${name}-data`, app_network: 'jakh-private', app_alias: `app-${name}`,
+    gateway_container: 'jakh-gateway', website_container: null, website_enquiries: false, serving_config_folder: `jakh-${name}-serving`,
+    pdf_network: `jakh-${name}-pdf-net`, pdf_subnet: '10.87.0.0/24',
+    rehearsal: { subnet: '10.85.0.0/24', db_ip: '10.85.0.66', port_subnet: '10.86.0.0/24', pdf_subnet: '10.88.0.0/24' },
+  };
+}
+
+function checks(ctx, sub) {
+  const order = Boolean(get(ctx.db, `SELECT id FROM quotes WHERE status = 'accepted' AND company_id = ? AND (id = ? OR deal_id = ? OR ? IS NULL)`,
+    sub.company_id, sub.quote_id, sub.deal_id, sub.deal_id));
+  const payment = Boolean(get(ctx.db, "SELECT id FROM invoices WHERE kind = 'invoice' AND status = 'paid' AND company_id = ? AND (subscription_id = ? OR subscription_id IS NULL)", sub.company_id, sub.id));
+  return { order, payment, notice: Boolean(sub.non_renewal_at) };
+}
+
+export function lifecycle(ctx, sub) {
+  const settings = businessSettings(ctx.db);
+  const name = sub.tenant_name || tenantName(get(ctx.db, 'SELECT name FROM companies WHERE id = ?', sub.company_id).name);
+  const done = all(ctx.db, 'SELECT * FROM subscription_tasks WHERE subscription_id = ?', sub.id);
+  const auto = checks(ctx, sub);
+  const fillText = text => (text ? text.replaceAll('{name}', name).replaceAll('{export_days}', settings.export_days) : text);
+  const tasks = Object.fromEntries(Object.entries(PHASES).map(([phase, list]) => [phase, list.map(item => {
+    const row = done.find(task => task.phase === phase && task.key === item.key);
+    return { ...item, title: fillText(item.title), help: fillText(item.help), commands: item.commands?.map(fillText),
+      done: item.auto ? auto[item.auto] || Boolean(row?.done_at) : Boolean(row?.done_at), done_at: row?.done_at || null, note: row?.note || null, automatic: Boolean(item.auto) };
+  })]));
+  const company = get(ctx.db, 'SELECT * FROM companies WHERE id = ?', sub.company_id);
+  const contact = get(ctx.db, 'SELECT * FROM contacts WHERE company_id = ? AND email IS NOT NULL ORDER BY id LIMIT 1', sub.company_id);
+  const usage = all(ctx.db, 'SELECT * FROM usage_records WHERE subscription_id = ? ORDER BY date DESC, id DESC LIMIT 24', sub.id);
+  const notice = sub.term_end ? addDays(sub.term_end, -Number(settings.notice_days || 30)) : null;
+  return {
+    tenant: name, record: tenantRecord(company, contact, name), tasks, checks: auto, usage,
+    latest_usage: usage[0] || null, over_contract: Boolean(usage[0] && usage[0].active_users > sub.users),
+    notice_deadline: notice, renewal_due: Boolean(sub.term_end && sub.term_end <= addDays(today(ctx), 60) && sub.status === 'active'),
+  };
+}
+
+// ---- Actions ----------------------------------------------------------------------------------
+
+export function activate(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate({ start_date: ['Start date', r.date({ required: true })], term_months: ['Term (months)', r.integer(1, 60, { required: true })] },
+    { start_date: today(ctx), term_months: 12, ...input });
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    if (!['onboarding', 'paused'].includes(sub.status)) throw new HttpError(400, 'Only an onboarding or paused subscription can be activated.');
+    const termEnd = monthsLater(values.start_date, values.term_months);
+    update(ctx.db, 'subscriptions', id, version, { status: 'active', start_date: values.start_date, term_months: values.term_months, term_end: termEnd,
+      activated_at: sub.activated_at || iso(ctx) }, iso(ctx));
+    log(ctx, 'system', `Subscription active from ${values.start_date}; the first term ends ${termEnd}.`, { company_id: sub.company_id, subscription_id: id });
+    return { id };
+  });
+}
+
+export function renew(ctx, id, input) {
+  const version = requireVersion(input);
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    if (!sub.term_end) throw new HttpError(400, 'Activate the subscription first; then it has a term to renew.');
+    if (sub.non_renewal_at) throw new HttpError(400, 'Notice of non-renewal was given. Withdraw it first if the customer changed their mind.');
+    const next = monthsLater(addDays(sub.term_end, 1), sub.term_months || 12);
+    update(ctx.db, 'subscriptions', id, version, { term_end: next }, iso(ctx));
+    log(ctx, 'system', `Renewed: the term now ends ${next}.`, { company_id: sub.company_id, subscription_id: id });
+    return { id, term_end: next };
+  });
+}
+
+export function setRenewal(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate({ auto_renew: ['Renews automatically', r.bool()], withdraw_notice: ['Withdraw the notice', r.bool()], give_notice: ['Give notice', r.bool()] }, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    const changes = {};
+    if (values.give_notice) Object.assign(changes, { non_renewal_at: iso(ctx), auto_renew: 0 });
+    if (values.withdraw_notice) Object.assign(changes, { non_renewal_at: null, auto_renew: 1 });
+    if (values.auto_renew !== undefined && values.auto_renew !== null) changes.auto_renew = values.auto_renew;
+    update(ctx.db, 'subscriptions', id, version, changes, iso(ctx));
+    log(ctx, 'system', values.give_notice ? 'Notice of non-renewal recorded.' : values.withdraw_notice ? 'Notice of non-renewal withdrawn.' : changes.auto_renew ? 'Renews automatically.' : 'Does not renew automatically.',
+      { company_id: sub.company_id, subscription_id: id });
+    return { id };
+  });
+}
+
+export function end(ctx, id, input) {
+  const version = requireVersion(input);
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    update(ctx.db, 'subscriptions', id, version, { status: 'cancelled', ended_at: iso(ctx), auto_renew: 0, next_step: null, next_step_date: null }, iso(ctx));
+    log(ctx, 'system', 'Subscription ended.', { company_id: sub.company_id, subscription_id: id });
+    return { id };
+  });
+}
+
+/** More users now (invoiced pro rata to the end of what is already invoiced), or a new total from a date. */
+export function changeUsers(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate({ users: ['Users in total', r.integer(1, 100000, { required: true })], effective_date: ['From', r.date({ required: true })] },
+    { effective_date: today(ctx), ...input });
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    if (values.users === sub.users) throw new FieldError('users', 'That is the current number of users.');
+    update(ctx.db, 'subscriptions', id, version, { users: values.users }, iso(ctx));
+    log(ctx, 'system', `Users: ${sub.users} → ${values.users} from ${values.effective_date}.`, { company_id: sub.company_id, subscription_id: id });
+    let invoiceId = null;
+    const added = values.users - sub.users;
+    if (added > 0 && sub.billed_until && values.effective_date <= sub.billed_until) {
+      const months = CYCLE_MONTHS[sub.billing_cycle] || 1;
+      const periodStart = addDays(monthsLater(addDays(sub.billed_until, 1), -months), 1);
+      const periodDays = daysBetween(periodStart, sub.billed_until) + 1;
+      const remaining = daysBetween(values.effective_date, sub.billed_until) + 1;
+      const unit = Math.round((sub.price_cents * months * remaining) / periodDays);
+      invoiceId = billing.createInvoice(ctx, { kind: 'invoice', company_id: sub.company_id, subscription_id: id, currency: sub.currency,
+        period_start: values.effective_date, period_end: sub.billed_until,
+        lines: [{ description: `Additional users, JAKH ERP subscription: ${values.effective_date} to ${sub.billed_until} (pro rata, ${remaining} of ${periodDays} days)`,
+          quantity: added, unit_cents: unit, tax_bp: billing.defaultTaxBp(ctx, sub.company_id) }] }).id;
+    }
+    return { id, invoiceId };
+  });
+}
+
+export function recordUsage(ctx, id, input) {
+  const values = validate({ date: ['Date', r.date({ required: true })], active_users: ['Active users', r.integer(0, 100000, { required: true })], note: ['Note', r.line(200)] },
+    { date: today(ctx), ...input });
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    insert(ctx.db, 'usage_records', { subscription_id: id, ...values, source: 'manual', created_at: iso(ctx) });
+    if (values.active_users > sub.users) {
+      log(ctx, 'system', `${values.active_users} active users on ${values.date}: ${values.active_users - sub.users} more than the ${sub.users} contracted.`, { company_id: sub.company_id, subscription_id: id });
+    }
+    return { id };
+  });
+}
+
+export function setTask(ctx, id, input) {
+  const phase = r.choice(PHASES, { required: true })(input.phase, 'phase', 'Checklist');
+  const key = r.choice(Object.fromEntries(PHASES[phase].map(item => [item.key, 1])), { required: true })(input.key, 'key', 'Step');
+  const note = r.line(300)(input.note, 'note', 'Note');
+  const done = input.done === true;
+  return transaction(ctx.db, () => {
+    const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    run(ctx.db, `INSERT INTO subscription_tasks (subscription_id, phase, key, done_at, note, user_id) VALUES (?, ?, ?, ?, ?, ?)
+      ON CONFLICT(subscription_id, phase, key) DO UPDATE SET done_at = excluded.done_at, note = COALESCE(excluded.note, subscription_tasks.note), user_id = excluded.user_id`,
+    id, phase, key, done ? iso(ctx) : null, note, ctx.user?.id ?? null);
+    const item = PHASES[phase].find(entry => entry.key === key);
+    if (done) log(ctx, 'system', `${phase === 'onboarding' ? 'Onboarding' : 'Offboarding'} step done: ${item.title.replaceAll('{name}', sub.tenant_name || 'the system')}${note ? ` (${note})` : ''}.`, { company_id: sub.company_id, subscription_id: id });
+    if (!sub.tenant_name && key === 'tenant_record' && done) touch(ctx.db, 'subscriptions', id, { tenant_name: lifecycle(ctx, sub).tenant }, iso(ctx));
+    return { id };
+  });
+}
+
+export function renewalsAndUsage(ctx) {
+  const horizon = addDays(today(ctx), 60);
+  const settings = businessSettings(ctx.db);
+  const renewals = all(ctx.db, `SELECT subscriptions.id, subscriptions.term_end, subscriptions.auto_renew, subscriptions.non_renewal_at, subscriptions.users, companies.name AS company
+    FROM subscriptions JOIN companies ON companies.id = subscriptions.company_id WHERE subscriptions.status = 'active' AND subscriptions.term_end <= ? ORDER BY subscriptions.term_end`, horizon)
+    .map(row => ({ ...row, notice_deadline: addDays(row.term_end, -Number(settings.notice_days || 30)) }));
+  const over = all(ctx.db, `SELECT subscriptions.id, subscriptions.users, companies.name AS company,
+      (SELECT active_users FROM usage_records WHERE subscription_id = subscriptions.id ORDER BY date DESC, id DESC LIMIT 1) AS active_users
+    FROM subscriptions JOIN companies ON companies.id = subscriptions.company_id WHERE subscriptions.status IN ('onboarding', 'active')`)
+    .filter(row => row.active_users !== null && row.active_users > row.users);
+  return { renewals, over_contract: over };
+}

@@ -7,7 +7,7 @@ import { HttpError } from './validate.mjs';
 export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
-  'payment_allocations', 'legal_documents', 'emails', 'activities'];
+  'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'subscription_tasks', 'usage_records', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256']);
 
 export function exportAll(db, now) {
@@ -35,7 +35,7 @@ export function restoreAll(db, backup) {
       if (!Array.isArray(rows)) throw new HttpError(400, `The backup's ${table} are not a list.`);
       for (const row of rows) {
         const values = Object.fromEntries(Object.entries(row).filter(([key]) => columns[table].has(key)));
-        if (table === 'activities' && !userIds.has(values.user_id)) values.user_id = null;
+        if (Object.hasOwn(values, 'user_id') && !userIds.has(values.user_id)) values.user_id = null;
         insert(db, table, values);
       }
       counts[table] = rows.length;

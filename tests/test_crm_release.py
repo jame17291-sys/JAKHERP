@@ -128,6 +128,21 @@ class CrmReleaseTool(unittest.TestCase):
         self.assertIn('release.PDF_SECCOMP_SHA256', source)
         self.assertNotIn('--no-sandbox', source)
 
+    def test_the_crm_drafts_tenant_records_the_validator_accepts(self):
+        import shutil as sh
+        import subprocess
+        node = sh.which('node')
+        if not node:
+            self.skipTest('Node is not installed')
+        records = load('jakh_tenant_records_for_crm_test', ROOT / 'deploy/release/tenant_records.py')
+        script = ("import('./crm/server/lifecycle.mjs').then(m => console.log(JSON.stringify(['Sample Projects Contracting LLC', 'Al-Futtaim Engineering & Contracting Co.']"
+                  ".map(name => m.tenantRecord({ name, emirate: 'dubai' }, { email: 'owner@example.com' }, m.tenantName(name))))))")
+        result = subprocess.run([node, '--input-type=module', '-e', script], cwd=ROOT, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for record in json.loads(result.stdout):
+            record['host'] = 'jakh-sample-vm (project jakh-sample, us-central1-a)'
+            records.validate(record, record['name'])
+
     def test_the_backup_timer_runs_the_installed_copy(self):
         service = crm.UNITS['jakh-crm-backup.service']
         self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py backup', service)

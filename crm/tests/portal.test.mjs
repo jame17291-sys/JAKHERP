@@ -154,6 +154,14 @@ describe('customer portal', () => {
     assert.doesNotMatch(mail.at(-1).text, /portal\/auth/, 'an address that is not a contact gets no portal link');
   });
 
+  test('portal accounts and tickets are in the complete backup; sessions and sign-in links are not', async () => {
+    const backup = (await crm.request('GET', '/api/export/backup.json')).data;
+    assert.ok(backup.tables.portal_users.length >= 1);
+    assert.ok(backup.tables.tickets.length >= 1 && backup.tables.ticket_messages.length >= 1);
+    assert.equal(backup.tables.portal_sessions, undefined);
+    assert.equal(backup.tables.portal_tokens, undefined);
+  });
+
   test('removing access signs the person out', async () => {
     await crm.request('POST', `/api/contacts/${mine.contact}/portal`, { action: 'revoke' });
     assert.equal((await portal.call('GET', '/portal/quotes')).status, 303, 'back to sign-in');

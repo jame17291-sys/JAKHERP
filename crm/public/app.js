@@ -314,6 +314,17 @@ async function viewToday() {
           <span class="bar-count">${row.count}</span><span class="bar-value">${row.monthly_usd_cents ? html`${usd(row.monthly_usd_cents)}<span class="per">/mo</span>` : ''}</span></a>`)}</div>
         <p class="footnote">Monthly value = users × price per user. AED amounts are added at the 3.6725 peg.</p>
       </section>
+      ${s.renewals.length ? html`<section class="card">
+        <header class="card-head"><h3>Renewals in the next 60 days</h3></header>
+        <div class="items">${s.renewals.map(item => html`<a class="item" href="#/customers/${item.id}">
+          <span class="item-main"><strong dir="auto">${item.company}</strong><span class="muted">${item.non_renewal_at ? 'Not renewing: notice given' : item.auto_renew ? 'Renews automatically' : 'Does not renew automatically'} · notice by ${fmtDate(item.notice_deadline)}</span></span>
+          ${dayChip(item.term_end)}</a>`)}</div>
+      </section>` : ''}
+      ${s.over_contract.length ? html`<section class="card">
+        <header class="card-head"><h3>More users than contracted</h3></header>
+        <div class="items">${s.over_contract.map(item => html`<a class="item" href="#/customers/${item.id}">
+          <span class="item-main"><strong dir="auto">${item.company}</strong><span class="muted">${item.active_users} active, ${item.users} contracted</span></span>${badge(`+${item.active_users - item.users}`, 'red')}</a>`)}</div>
+      </section>` : ''}
       ${s.support.length ? html`<section class="card">
         <header class="card-head"><h3>Support waiting on you</h3><a href="#/support">All tickets</a></header>
         <div class="items">${s.support.map(ticket => html`<a class="item" href="#/support/${ticket.id}">
@@ -747,15 +758,59 @@ async function viewCustomers({ params }) {
     <div class="toolbar"><div class="chips">${SUB_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/customers${key === 'current' ? '' : `?status=${key}`}">${text}</a>`)}</div>
       <button class="button" data-action="customer-new-any">${raw(icon('plus'))}<span>Add customer</span></button></div>
     ${subscriptions.length ? html`<div class="table-wrap"><table class="table">
-      <thead><tr><th>Customer</th><th>Status</th><th>Implementation</th><th class="num">Users</th><th class="num">Monthly</th><th>System</th><th>Go-live target</th><th>Next step</th><th class="num">Outstanding</th></tr></thead>
+      <thead><tr><th>Customer</th><th>Status</th><th>Implementation</th><th class="num">Users</th><th class="num">Monthly</th><th>System</th><th>Term ends</th><th>Next step</th><th class="num">Outstanding</th></tr></thead>
       <tbody>${subscriptions.map(sub => html`<tr data-href="#/customers/${sub.id}">
         <td><a href="#/customers/${sub.id}" dir="auto"><strong>${sub.company_name}</strong></a></td><td>${subBadge(sub.status)}</td><td>${label('implementationStages', sub.implementation_stage)}</td>
         <td class="num">${sub.users}</td><td class="num">${perMonth(sub.monthly_cents, sub.currency)}</td>
         <td>${sub.system_address ? html`<a href="https://${sub.system_address}" target="_blank" rel="noopener noreferrer">${sub.system_address}</a>` : html`<span class="muted">—</span>`}</td>
-        <td>${sub.go_live_target ? fmtDate(sub.go_live_target) : html`<span class="muted">—</span>`}</td><td>${dayChip(sub.next_step_date)}</td>
+        <td>${sub.term_end ? html`${fmtDate(sub.term_end)}${sub.non_renewal_at ? html` ${badge('Ending', 'amber')}` : ''}` : html`<span class="muted">${sub.status === 'onboarding' ? 'Not active yet' : '—'}</span>`}</td><td>${dayChip(sub.next_step_date)}</td>
         <td class="num">${sub.outstanding_cents ? money(sub.outstanding_cents, sub.currency) : html`<span class="muted">—</span>`}</td></tr>`)}</tbody>
     </table></div>` : empty('No customers here', 'When you mark a deal as won, the customer and its subscription appear here.')}`;
   return { title: 'Customers', body };
+}
+
+function lifecycleCards(c) {
+  const sub = c.subscription;
+  const life = c.lifecycle;
+  const tick = ok => (ok ? html`<span class="tick ok">${raw(icon('check', 'icon icon-sm'))}</span>` : html`<span class="tick">–</span>`);
+  const checklist = (phase, items) => {
+    const groups = [...new Set(items.map(item => item.group))];
+    const done = items.filter(item => item.done).length;
+    return html`<section class="card"><header class="card-head"><h3>${phase === 'onboarding' ? 'Onboarding' : 'Offboarding'}</h3><span class="muted small">${done} of ${items.length} done</span></header>
+      <div class="progress"><span class="bar-fill" data-width="${Math.round((done / items.length) * 100)}"></span></div>
+      ${groups.map(group => html`<h4 class="group-title">${group}</h4><ol class="checklist">${items.filter(item => item.group === group).map(item => html`<li class="${item.done ? 'done' : ''}">
+        <button class="check-button" data-action="task-toggle" data-phase="${phase}" data-key="${item.key}" data-done="${item.done ? '1' : ''}" ${item.automatic ? raw('disabled') : ''}
+          aria-label="${item.done ? 'Mark not done' : 'Mark done'}">${item.done ? raw(icon('check', 'icon icon-sm')) : ''}</button>
+        <div><p class="step-title">${item.title}${item.automatic ? html` <span class="muted small">(from the records)</span>` : ''}</p>
+          ${item.help ? html`<p class="muted small">${item.help}</p>` : ''}
+          ${item.commands ? html`<pre class="cmd">${item.commands.join('\n')}</pre><button class="link-button" data-action="copy-commands" data-phase="${phase}" data-key="${item.key}">Copy commands</button>` : ''}
+          ${item.record ? html`<button class="link-button" data-action="tenant-record">Show the record for deploy/tenants/${life.tenant}.json</button>` : ''}
+          ${item.done_at ? html`<p class="muted small">Done ${fmtDate(item.done_at.slice(0, 10))}${item.note ? ` · ${item.note}` : ''}</p>` : ''}</div></li>`)}</ol>`)}</section>`;
+  };
+  return html`
+    ${sub.status === 'onboarding' || sub.status === 'paused' ? html`<section class="card activation"><header class="card-head"><h3>Activate the subscription</h3></header>
+      <ul class="plain">${[['Order accepted', life.checks.order], ['First invoice paid', life.checks.payment]].map(([text, ok]) => html`<li>${tick(ok)} ${text}</li>`)}</ul>
+      <p class="muted small">Activation starts the term (12 months unless the order says otherwise) and its renewal date.${life.checks.order && life.checks.payment ? '' : ' One of the usual conditions is not met yet; you can still activate.'}</p>
+      <button class="button button-primary" data-action="customer-activate">Activate</button></section>` : ''}
+    <section class="card"><header class="card-head"><h3>Term and renewal</h3>${life.renewal_due ? badge('Renewal due soon', 'amber') : ''}</header>${details([
+      ['Term', sub.term_end ? `${sub.term_months} months` : 'Starts at activation'], ['Started', sub.start_date ? fmtDate(sub.start_date) : null],
+      ['Current term ends', sub.term_end ? fmtDate(sub.term_end) : null], ['Notice deadline', life.notice_deadline ? fmtDate(life.notice_deadline) : null],
+      ['Renews automatically', sub.non_renewal_at ? 'No: notice of non-renewal given' : sub.auto_renew ? 'Yes' : 'No'],
+      ['Notice given', sub.non_renewal_at ? fmtDateTime(sub.non_renewal_at) : null]])}
+      <div class="row-actions">
+        ${sub.term_end && !sub.non_renewal_at ? html`<button class="button" data-action="customer-renew">Renew for another ${sub.term_months} months</button>` : ''}
+        ${!sub.non_renewal_at ? html`<button class="button button-quiet" data-action="customer-autorenew">${sub.auto_renew ? 'Turn auto-renewal off' : 'Turn auto-renewal on'}</button>
+          <button class="button button-quiet" data-action="customer-notice">Record notice of non-renewal</button>`
+          : html`<button class="button button-quiet" data-action="customer-withdraw">Withdraw the notice</button>`}
+        ${sub.status !== 'cancelled' && sub.non_renewal_at ? html`<button class="button button-quiet danger" data-action="customer-end">End the subscription</button>` : ''}
+      </div></section>
+    <section class="card"><header class="card-head"><h3>Users</h3>${life.over_contract ? badge('Over contract', 'red') : ''}</header>${details([
+      ['Contracted', sub.users], ['Last count', life.latest_usage ? `${life.latest_usage.active_users} active on ${fmtDate(life.latest_usage.date)}` : 'Not recorded yet']])}
+      ${life.over_contract ? html`<p class="notice">${life.latest_usage.active_users - sub.users} more active users than contracted. Change the users to invoice them pro rata, or agree it with the customer.</p>` : ''}
+      <div class="row-actions"><button class="button" data-action="customer-usage">Record the user count</button><button class="button button-primary" data-action="customer-users">Change users</button></div>
+      <p class="muted small">Count the active users in their JAKH ERP (Settings → Users). Automatic counts from the customer's system come with the next ERP release.</p></section>
+    ${checklist('onboarding', life.tasks.onboarding)}
+    ${sub.non_renewal_at || sub.status === 'cancelled' ? checklist('offboarding', life.tasks.offboarding) : ''}`;
 }
 
 async function viewCustomer({ id }) {
@@ -783,6 +838,7 @@ async function viewCustomer({ id }) {
           ${sub.next_step ? html`<p class="step-text" dir="auto">${sub.next_step}</p><div class="row-actions"><button class="button button-primary" data-action="customer-step-done">${raw(icon('check'))}<span>Done — what's next?</span></button><button class="button button-quiet" data-action="customer-step-edit">Change</button></div>`
             : html`<p class="muted">No next step. Kick-off, data migration, training and go-live each need one.</p><button class="button button-primary" data-action="customer-step-edit">Set the next step</button>`}
         </section>
+        ${lifecycleCards(c)}
         <section class="card"><header class="card-head"><h3>Invoices</h3></header>${c.invoices.length ? invoiceTable(c.invoices, { company: false }) : html`<p class="muted small">No invoices yet.</p>`}</section>
         <section class="card"><header class="card-head"><h3>History</h3></header>${composer('subscription_id', sub.id)}${timeline(c.activities)}</section>
       </div>
@@ -801,7 +857,7 @@ async function viewCustomer({ id }) {
       </aside>
     </div>
   </article>`;
-  return { title: c.company.name, body };
+  return { title: c.company.name, body, after: setBars };
 }
 
 const subscriptionFields = ({ withStatus = true } = {}) => [
@@ -1648,6 +1704,66 @@ const actions = {
   },
   'customer-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.subscription, method: 'POST', path: `/api/customers/${current.subscription.id}/step` }),
   'customer-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.subscription, method: 'PATCH', path: `/api/customers/${current.subscription.id}` }),
+  'customer-activate': () => openForm({
+    title: 'Activate the subscription', values: { start_date: current.subscription.start_date || todayUae(), term_months: current.subscription.term_months || 12 },
+    fields: [{ name: 'start_date', label: 'Start date', type: 'date', required: true }, { name: 'term_months', label: 'First term', type: 'select', numeric: true, required: true, options: state.meta.termMonths }],
+    submitLabel: 'Activate',
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/activate`, { ...values, version: current.subscription.version }); toast('Active.'); rerender(); },
+  }),
+  'customer-renew': async () => {
+    if (!(await confirmDialog({ title: 'Renew the subscription?', message: `The term is extended by ${current.subscription.term_months} months. Invoice the new periods as usual.`, confirmLabel: 'Renew' }))) return;
+    const result = await api('POST', `/api/customers/${current.subscription.id}/renew`, { version: current.subscription.version });
+    toast(`Renewed to ${fmtDate(result.term_end)}.`);
+    rerender();
+  },
+  'customer-autorenew': async () => {
+    await api('POST', `/api/customers/${current.subscription.id}/renewal`, { version: current.subscription.version, auto_renew: !current.subscription.auto_renew });
+    rerender();
+  },
+  'customer-notice': async () => {
+    if (!(await confirmDialog({ title: 'Record notice of non-renewal?', message: 'Use this when the customer told you in writing outside the portal. Auto-renewal turns off and the offboarding checklist appears.', confirmLabel: 'Record notice' }))) return;
+    await api('POST', `/api/customers/${current.subscription.id}/renewal`, { version: current.subscription.version, give_notice: true });
+    rerender();
+  },
+  'customer-withdraw': async () => {
+    await api('POST', `/api/customers/${current.subscription.id}/renewal`, { version: current.subscription.version, withdraw_notice: true });
+    rerender();
+  },
+  'customer-end': async () => {
+    if (!(await confirmDialog({ title: 'End the subscription?', message: 'Do this when offboarding is complete. The customer and its history stay in the CRM.', confirmLabel: 'End', danger: true }))) return;
+    await api('POST', `/api/customers/${current.subscription.id}/end`, { version: current.subscription.version });
+    rerender();
+  },
+  'customer-users': () => openForm({
+    title: 'Change users', intro: 'An increase within a period that is already invoiced gets a pro rata invoice draft for the rest of that period. The agreement lets the customer reduce users from the next renewal.',
+    values: { users: current.subscription.users, effective_date: todayUae() },
+    fields: [{ name: 'users', label: 'Users in total', type: 'number', required: true, min: 1, max: 100000 }, { name: 'effective_date', label: 'From', type: 'date', required: true }],
+    submitLabel: 'Change',
+    onSubmit: async values => {
+      const result = await api('POST', `/api/customers/${current.subscription.id}/users`, { ...values, version: current.subscription.version });
+      if (result.invoiceId) { toast('Users changed; a pro rata invoice is drafted.'); go(`#/invoices/${result.invoiceId}`); } else { toast('Users changed.'); rerender(); }
+    },
+  }),
+  'customer-usage': () => openForm({
+    title: 'Record the user count', values: { date: todayUae() },
+    fields: [{ name: 'active_users', label: 'Active users in their system', type: 'number', required: true, min: 0, max: 100000 }, { name: 'date', label: 'Counted on', type: 'date', required: true }, { name: 'note', label: 'Note', max: 200 }],
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/usage`, values); rerender(); },
+  }),
+  'task-toggle': async button => {
+    await api('POST', `/api/customers/${current.subscription.id}/task`, { phase: button.dataset.phase, key: button.dataset.key, done: !button.dataset.done });
+    rerender();
+  },
+  'copy-commands': async button => {
+    const item = current.lifecycle.tasks[button.dataset.phase].find(entry => entry.key === button.dataset.key);
+    try { await navigator.clipboard.writeText(item.commands.join('\n')); toast('Commands copied. Run them on the server named in the step.'); } catch { toast('Select the commands and copy them.', 'error'); }
+  },
+  'tenant-record': () => openForm({
+    title: `deploy/tenants/${current.lifecycle.tenant}.json`,
+    intro: "A draft record for the customer's own server, from deploy/CUSTOMER-SERVER-RUNBOOK.md. Fill in the placeholders in <…>, then give it to Claude to validate, commit and push before running tenant.py.",
+    values: { record: JSON.stringify(current.lifecycle.record, null, 1) },
+    fields: [{ name: 'record', label: 'Record', type: 'textarea', rows: 18, max: 20000 }], submitLabel: 'Copy',
+    onSubmit: async values => { await navigator.clipboard.writeText(values.record); toast('Record copied.'); },
+  }),
   'portal-invite': async button => {
     const person = current.contacts.find(item => item.id === Number(button.dataset.id));
     const result = await api('POST', `/api/contacts/${person.id}/portal`, { action: 'invite' });

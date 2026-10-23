@@ -11,6 +11,7 @@ import {
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today } from './common.mjs';
 import { defaultTaxBp, letterhead, receivables } from './billing.mjs';
+import { lifecycle, renewalsAndUsage } from './lifecycle.mjs';
 import { AGREEMENT_KEY, AGREEMENT_TITLE, AGREEMENT_V1, fill } from './legal.mjs';
 
 export { businessSettings };
@@ -420,9 +421,13 @@ export function winDeal(ctx, id, input) {
       status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', users: deal.users, price_cents: deal.price_cents,
       currency: deal.currency, start_date: today(ctx), ...input,
     });
+    const quoteId = r.id()(input.quote_id, 'quote_id', 'Quotation');
+    const quote = quoteId ? need(get(ctx.db, 'SELECT id, company_id, term_months FROM quotes WHERE id = ?', quoteId), 'quotation') : null;
+    if (quote && quote.company_id !== deal.company_id) throw new FieldError('quote_id', 'That quotation is for another company.');
     update(ctx.db, 'deals', id, version, { stage: 'won', stage_changed_at: iso(ctx), closed_at: iso(ctx), users: values.users, price_cents: values.price_cents,
       currency: values.currency, next_step: null, next_step_date: null }, iso(ctx));
-    const subscriptionId = insert(ctx.db, 'subscriptions', { ...values, company_id: deal.company_id, deal_id: id, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    const subscriptionId = insert(ctx.db, 'subscriptions', { ...values, company_id: deal.company_id, deal_id: id, quote_id: quote?.id ?? null, term_months: quote?.term_months ?? 12,
+      created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     log(ctx, 'system', `Won: ${values.users} users at ${(values.price_cents / 100).toFixed(2)} ${values.currency} per user per month.`, { company_id: deal.company_id, deal_id: id, subscription_id: subscriptionId });
     return { id, subscriptionId };
   });
@@ -472,6 +477,7 @@ export function getSubscription(ctx, id) {
     contacts: all(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', subscription.company_id),
     deal: subscription.deal_id ? get(ctx.db, 'SELECT id, title, closed_at FROM deals WHERE id = ?', subscription.deal_id) : null,
     invoices: all(ctx.db, 'SELECT * FROM invoices WHERE subscription_id = ? ORDER BY issue_date DESC, id DESC', id),
+    lifecycle: lifecycle(ctx, subscription),
     activities: activities(ctx, 'subscription_id', id),
   };
 }
@@ -801,6 +807,7 @@ export function summary(ctx) {
       users: customers.reduce((total, row) => total + row.users, 0), monthly_usd_cents: monthly, annual_usd_cents: monthly * 12,
     },
     billing: receivables(ctx),
+    ...renewalsAndUsage(ctx),
     last90: {
       enquiries: get(ctx.db, "SELECT count(*) AS n FROM enquiries WHERE received_at >= ? AND status != 'spam'", since).n,
       converted: get(ctx.db, "SELECT count(*) AS n FROM enquiries WHERE received_at >= ? AND status = 'converted'", since).n,

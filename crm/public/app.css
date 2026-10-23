@@ -460,3 +460,19 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .msg-internal { background: var(--amber-soft); border-color: #f0d3ad; }
 .msg-system { background: none; border-style: dashed; color: var(--muted); font-size: 13px; }
 .who { margin: 0 0 6px; display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* ---- Customer lifecycle ---- */
+.progress { height: 6px; background: var(--grey-soft); border-radius: 3px; overflow: hidden; margin: -4px 0 8px; }
+.progress .bar-fill { display: block; height: 100%; width: 0; background: var(--teal); }
+.checklist { list-style: none; padding: 0; margin: 0 0 6px; display: flex; flex-direction: column; gap: 8px; }
+.checklist li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: start; }
+.checklist li.done .step-title { color: var(--muted); }
+.check-button { width: 22px; height: 22px; margin-top: 1px; border: 1.5px solid #b5c2c5; border-radius: 6px; background: var(--card); display: grid; place-items: center; cursor: pointer; color: #fff; padding: 0; }
+.checklist li.done .check-button { background: var(--teal); border-color: var(--teal); }
+.check-button:disabled { cursor: default; opacity: .8; }
+.step-title { margin: 0; font-weight: 550; }
+.cmd { margin: 6px 0 2px; padding: 8px 10px; background: #14242f; color: #e6efee; border-radius: 6px; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.plain { list-style: none; padding: 0; margin: 0 0 8px; } .plain li { display: flex; gap: 8px; align-items: center; padding: 2px 0; }
+.tick { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--grey-soft); color: var(--muted); font-size: 12px; }
+.tick.ok { background: var(--green-soft); color: var(--green); }
+.button.danger { color: var(--red); }

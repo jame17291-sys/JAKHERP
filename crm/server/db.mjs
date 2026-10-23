@@ -368,6 +368,31 @@ const MIGRATIONS = [
   ALTER TABLE quotes ADD COLUMN accepted_user_agent TEXT;
   ALTER TABLE subscriptions ADD COLUMN non_renewal_at TEXT;
   `,
+  `
+  ALTER TABLE subscriptions ADD COLUMN activated_at TEXT;
+  ALTER TABLE subscriptions ADD COLUMN ended_at TEXT;
+  ALTER TABLE subscriptions ADD COLUMN tenant_name TEXT;
+  CREATE TABLE subscription_tasks (
+    id INTEGER PRIMARY KEY,
+    subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+    phase TEXT NOT NULL,
+    key TEXT NOT NULL,
+    done_at TEXT,
+    note TEXT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    UNIQUE (subscription_id, phase, key)
+  );
+  CREATE TABLE usage_records (
+    id INTEGER PRIMARY KEY,
+    subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+    date TEXT NOT NULL,
+    active_users INTEGER NOT NULL,
+    source TEXT NOT NULL,
+    note TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX usage_subscription ON usage_records(subscription_id, date);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
@@ -386,8 +411,13 @@ export function openDatabase(path) {
   return db;
 }
 
+const open = new WeakMap();
+
+/** One transaction; work that calls another transactional step joins it (all or nothing). */
 export function transaction(db, work) {
+  if (open.get(db)) return work();
   db.exec('BEGIN IMMEDIATE');
+  open.set(db, true);
   try {
     const result = work();
     db.exec('COMMIT');
@@ -395,6 +425,8 @@ export function transaction(db, work) {
   } catch (error) {
     db.exec('ROLLBACK');
     throw error;
+  } finally {
+    open.delete(db);
   }
 }
 

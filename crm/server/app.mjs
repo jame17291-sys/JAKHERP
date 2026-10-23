@@ -11,6 +11,7 @@ import { MAX_INTAKE_BYTES, cleanSubmission, storeEnquiry } from './intake.mjs';
 import * as billing from './billing.mjs';
 import * as outbox from './outbox.mjs';
 import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
+import * as lifecycle from './lifecycle.mjs';
 import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
 import { HttpError } from './validate.mjs';
@@ -221,6 +222,13 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('GET', '/api/customers/:id', ({ ctx, params }) => store.getSubscription(ctx, id(params)));
   route('PATCH', '/api/customers/:id', ({ ctx, params, body }) => store.updateSubscription(ctx, id(params), body));
   route('POST', '/api/customers/:id/step', ({ ctx, params, body }) => store.completeSubscriptionStep(ctx, id(params), body));
+  route('POST', '/api/customers/:id/activate', ({ ctx, params, body }) => lifecycle.activate(ctx, id(params), body));
+  route('POST', '/api/customers/:id/renew', ({ ctx, params, body }) => lifecycle.renew(ctx, id(params), body));
+  route('POST', '/api/customers/:id/renewal', ({ ctx, params, body }) => lifecycle.setRenewal(ctx, id(params), body));
+  route('POST', '/api/customers/:id/end', ({ ctx, params, body }) => lifecycle.end(ctx, id(params), body));
+  route('POST', '/api/customers/:id/users', ({ ctx, params, body }) => lifecycle.changeUsers(ctx, id(params), body));
+  route('POST', '/api/customers/:id/usage', ({ ctx, params, body }) => lifecycle.recordUsage(ctx, id(params), body));
+  route('POST', '/api/customers/:id/task', ({ ctx, params, body }) => lifecycle.setTask(ctx, id(params), body));
 
   route('GET', '/api/invoices', ({ ctx, url }) => billing.listInvoices(ctx, { status: url.searchParams.get('status') || 'open', kind: url.searchParams.get('kind') || '' }));
   route('POST', '/api/invoices', ({ ctx, body }) => billing.createInvoice(ctx, body));
