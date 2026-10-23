@@ -118,7 +118,9 @@ LISTENER = '        listen 8081;\n'   # the base's internal enquiry listener (ja
 
 def enquiry_listener(base, record):
     """A copy of the base's internal enquiry listener (its allowed address, limits and headers)
-    for the system that receives the website enquiries, made the default server of its port."""
+    for the system that receives the website enquiries, made the default server of its port. Its
+    answers name the system (X-JAKH-Enquiries, seen only by the website server), so tenant.py
+    route can tell them from jakh.net's ERP, which refuses a keyless request the same way."""
     if LISTENER not in base:
         raise ValueError('The base configuration has no internal enquiry listener for %s' % record['name'])
     at = base.index(LISTENER)
@@ -128,7 +130,10 @@ def enquiry_listener(base, record):
     for pattern, replacement in ((r'listen 8081;', 'listen 8081 default_server;'), (r'server_name _;', 'server_name "";'),
                                  (r'proxy_set_header Host [^;\n]+;', 'proxy_set_header Host %s;' % record['hostname']),
                                  (r'proxy_set_header X-Forwarded-Host [^;\n]+;', 'proxy_set_header X-Forwarded-Host %s;' % record['hostname']),
-                                 (r'proxy_pass http://[a-z_]+;', 'proxy_pass http://%s;' % upstream)):
+                                 (r'proxy_pass http://[a-z_]+;', 'proxy_pass http://%s;' % upstream),
+                                 (r"add_header Cache-Control 'no-store' always;",
+                                  "add_header Cache-Control 'no-store' always;\n            add_header X-JAKH-Enquiries %s always;"
+                                  % record['name'])):
         block, count = re.subn(pattern, lambda match: replacement, block)
         if count != 1:
             raise ValueError('The base enquiry listener is not the reviewed one (%s)' % pattern)

@@ -1,13 +1,17 @@
 """tenant.py: a new customer system, stage by stage, with Docker simulated (no containers are touched)."""
 from contextlib import redirect_stdout
 import copy
+import http.server
 import importlib.util
 import io
 import json
 import os
 from pathlib import Path
-import tempfile
 import re
+import shutil
+import subprocess
+import tempfile
+import threading
 from types import SimpleNamespace
 import unittest
 from unittest import mock
@@ -398,30 +402,68 @@ class TenantTool(unittest.TestCase):
             return 200, [hsts, cookie], '<div class="jakh-login-shell">'
         with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
                                  websocket_status=lambda port: 101), \
-                mock.patch.object(tenant, 'enquiry_listener_status', return_value=401):
+                mock.patch.object(tenant, 'enquiry_listener_answer', return_value=True):
             results = tenant.route_checks(8810)
-        self.assertTrue(all(results.values()), results)
+        self.assertTrue(all(value is True for value in results.values()), results)
         self.assertEqual(seen, ['ops.jakh.net', 'jakh.net'])
         self.assertIn('still_answers:jakh.net', results)
         with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
                                  websocket_status=lambda port: 101), \
-                mock.patch.object(tenant, 'enquiry_listener_status', return_value=502):
-            self.assertFalse(tenant.route_checks(8810)['enquiry_listener'], 'the receiving ERP is unreachable')
+                mock.patch.object(tenant, 'enquiry_listener_answer', return_value='HTTP 401 from jakh.net'):
+            self.assertEqual(tenant.route_checks(8810)['enquiry_listener'], 'HTTP 401 from jakh.net')
 
-    def test_the_enquiry_listener_is_checked_from_the_website_container_without_the_key(self):
+    def test_route_says_what_a_failed_check_saw(self):
+        base = JAKH_NET_BASE
+        reviewed = tenant.gateway_config.render(base, [DEMO, ops_record()])
+        with self.assertRaisesRegex(release.Stop, r'enquiry_listener: HTTP 401 from jakh.net\); the previous configuration is back'):
+            self.routed(base, reviewed, reloads=(True, True), checks={'login': True, 'enquiry_listener': 'HTTP 401 from jakh.net'})
+
+    @unittest.skipUnless(shutil.which('node'), 'Node is needed to run the website-side check')
+    def test_the_enquiry_check_uses_the_websites_own_url_and_needs_this_systems_answer(self):
+        # 23 October 2026: the first check used the gateway's ERP-network address, which the website
+        # container cannot reach. It now posts to the website's ENQUIRY_INTAKE_URL, without the key.
         self.select()
+        answers = []
+
+        class Intake(http.server.BaseHTTPRequestHandler):
+            def do_POST(self):
+                self.rfile.read(int(self.headers.get('Content-Length') or 0))
+                answers.append((self.path, self.headers.get('Authorization')))
+                self.send_response(401)
+                if self.server.system:
+                    self.send_header('X-JAKH-Enquiries', self.server.system)
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+        server = http.server.HTTPServer(('127.0.0.1', 0), Intake)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        url = 'http://127.0.0.1:%d/jakh-intake/enquiry' % server.server_address[1]
         calls = []
 
-        def fake_run(*args, **kwargs):
+        def in_website(*args, check=True, timeout=60, **kwargs):
+            # docker exec <website> node -e SCRIPT, run here with the website's environment.
             calls.append(list(args))
-            return SimpleNamespace(returncode=0, stdout=b'STATUS 401\n', stderr=b'')
-        gateway = {'NetworkSettings': {'Networks': {DEMO['app_network']: {'IPAddress': '172.30.42.10'}}}}
-        with mock.patch.object(release, 'inspect', return_value=gateway), mock.patch.object(tenant, 'run', fake_run):
-            self.assertEqual(tenant.enquiry_listener_status(), 401)
-        self.assertEqual(calls[0][:5], ['docker', 'exec', DEMO['website_container'], 'node', '-e'])
-        self.assertEqual(calls[0][-1], '172.30.42.10')
-        self.assertIn(':8081/jakh-intake/enquiry', calls[0][5])
-        self.assertNotIn('authorization', calls[0][5].lower(), 'never the intake key')
+            self.assertEqual(list(args[:5]), ['docker', 'exec', DEMO['website_container'], 'node', '-e'])
+            return subprocess.run(['node', '-e', args[5]], capture_output=True, timeout=30,
+                                  env={**os.environ, **({'ENQUIRY_INTAKE_URL': url} if self.url_set else {})})
+        self.url_set = True
+        with mock.patch.object(tenant, 'run', in_website):
+            server.system = 'ops'
+            self.assertIs(tenant.enquiry_listener_answer(), True)
+            server.system = None
+            self.assertEqual(tenant.enquiry_listener_answer(), 'HTTP 401 from jakh.net', "jakh.net's ERP refuses it the same way")
+            self.url_set = False
+            self.assertEqual(tenant.enquiry_listener_answer(), 'the website has no ENQUIRY_INTAKE_URL')
+            self.url_set = True
+            server.shutdown()
+            server.server_close()
+            self.assertEqual(tenant.enquiry_listener_answer(), 'no connection from the website')
+        self.assertEqual(answers, [('/jakh-intake/enquiry', None)] * 2, 'never the intake key')
+        self.assertEqual(len(calls[0]), 6, 'no address is passed: the website knows its own')
 
     def test_on_a_customer_server_plan_needs_the_shipped_image_not_jakh_nets_release(self):
         self.select()

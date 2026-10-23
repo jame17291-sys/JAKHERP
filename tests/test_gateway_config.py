@@ -71,8 +71,11 @@ class GatewayConfig(unittest.TestCase):
         self.assertIn('allow 172.30.42.20;', base, 'only the website container may use the listener')
         self.assertEqual(listener[listener.index('    server {'):],
                          base.replace('listen 8081;', 'listen 8081 default_server;').replace('server_name _;', 'server_name "";')
-                         .replace('Host jakh.net;', 'Host ops.jakh.net;').replace('proxy_pass http://jakh_erp;', 'proxy_pass http://jakh_erp_ops;'),
-                         "the base listener's address rule, limits and headers; only the default, host and ERP change")
+                         .replace('Host jakh.net;', 'Host ops.jakh.net;').replace('proxy_pass http://jakh_erp;', 'proxy_pass http://jakh_erp_ops;')
+                         .replace("add_header Cache-Control 'no-store' always;",
+                                  "add_header Cache-Control 'no-store' always;\n            add_header X-JAKH-Enquiries ops always;"),
+                         "the base listener's address rule, limits and headers; only the default, host, ERP and the "
+                         "answering system's name change")
         self.assertIn(base, text, "the base listener stays, for jakh.net's ERP when no system receives them")
         self.assertEqual(text.count('default_server'), BASE.count('default_server') + 1)
         self.assertNotIn('# ops receives', gateway.render(BASE, [DEMO, ops()]))

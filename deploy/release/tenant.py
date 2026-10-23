@@ -551,18 +551,27 @@ def others_answer(port):
             for record in on_host() if record['name'] != RECORD['name']}
 
 
-# From inside the website container (the only address the internal listener allows): a request
-# without the intake key. The receiving ERP refuses it (401); 502 would mean it is unreachable.
-ENQUIRY_CHECK = ("fetch('http://' + process.argv[1] + ':8081/jakh-intake/enquiry', {method: 'POST', "
-                 "headers: {'content-type': 'application/json'}, body: '{}'})"
-                 ".then(response => console.log('STATUS ' + response.status), () => console.log('STATUS 0'))")
+# Inside the website container, to the URL the website itself sends enquiries to (its
+# ENQUIRY_INTAKE_URL; only that container's address may use the internal listener): a request
+# without the intake key. The receiving ERP refuses it (401) and the gateway names the system
+# that answered (X-JAKH-Enquiries, gateway_config.enquiry_listener); jakh.net's ERP sends none.
+ENQUIRY_CHECK = ("const url = process.env.ENQUIRY_INTAKE_URL; if (!url) { console.log('STATUS none -'); } else "
+                 "fetch(url, {method: 'POST', headers: {'content-type': 'application/json'}, body: '{}'})"
+                 ".then(response => console.log('STATUS ' + response.status + ' ' + (response.headers.get('x-jakh-enquiries') || '-')),"
+                 " () => console.log('STATUS 0 -'))")
 
 
-def enquiry_listener_status():
-    address = release.inspect(RECORD['gateway_container'])['NetworkSettings']['Networks'][RECORD['app_network']]['IPAddress']
-    result = run('docker', 'exec', RECORD['website_container'], 'node', '-e', ENQUIRY_CHECK, address, check=False, timeout=60)
-    match = re.search(r'STATUS (\d+)', (result.stdout or b'').decode(errors='replace'))
-    return int(match.group(1)) if match else None
+def enquiry_listener_answer():
+    """True when this system answered the website's enquiry path as expected, else what happened."""
+    result = run('docker', 'exec', RECORD['website_container'], 'node', '-e', ENQUIRY_CHECK, check=False, timeout=60)
+    match = re.search(r'STATUS (\S+) (\S+)', (result.stdout or b'').decode(errors='replace'))
+    if not match:
+        return 'no answer from the website container'
+    if match.groups() == ('401', RECORD['name']):
+        return True
+    if match.group(1) in ('none', '0'):
+        return {'none': 'the website has no ENQUIRY_INTAKE_URL', '0': 'no connection from the website'}[match.group(1)]
+    return 'HTTP %s from %s' % (match.group(1), 'jakh.net' if match.group(2) == '-' else match.group(2))
 
 
 def route_checks(port):
@@ -577,7 +586,7 @@ def route_checks(port):
                'database_manager_hidden': release.http_status(port, '/web/database/manager')[0] == 404,
                'websocket': release.websocket_accepted(lambda: release.websocket_status(port))}
     if RECORD['website_enquiries']:
-        results['enquiry_listener'] = enquiry_listener_status() == 401
+        results['enquiry_listener'] = enquiry_listener_answer()
     results.update(others_answer(port))
     return results
 
@@ -614,7 +623,8 @@ def stage_route(_args):
         release.write_in_place(live, previous.read_bytes())
         restored = release.reload_gateway()
         raise Stop('Gateway checks failed (%s); the previous configuration is %s' % (
-            ', '.join(failed), 'back in place' if restored else 'written but nginx -t failed; check the gateway now'))
+            ', '.join('%s: %s' % (key, results[key]) for key in failed),
+            'back in place' if restored else 'written but nginx -t failed; check the gateway now'))
     release.report(receipt('route', {'hostname': RECORD['hostname'], 'sha256': release.sha(reviewed.encode()), 'results': results}))
 
 
