@@ -73,7 +73,11 @@ shows JAKH CRM 3 (`crm/`), fed by the website's forms. Run by the owner on the V
 | Import (16:40 UTC) | ops ERP: 2 exported, 2 created; demo ERP: 2 exported (the kept copies), already here, 0 left out; none missing |
 | Backups (16:41 UTC) | `jakh-crm-backup.timer` (daily 03:10 UTC) and `jakh-crm-restore-test.timer` (Sundays 04:20 UTC); first backup `gs://…/crm/daily/2026-10-23T164044Z/` restored as a test (integrity ok, no foreign-key problems, JSON restore with the same records) |
 | Outside checks (about 16:45 UTC, through Cloudflare) | `ops.jakh.net` 200 "JAKH CRM", HSTS, CSP, `X-Frame-Options: DENY`, public `/jakh-intake/enquiry` 404, `/portal/` 404; jakh.net 200; demo.jakh.net login 200. `my.jakh.net` has no DNS record yet (Cloudflare step 3b) |
-| Not yet | Cloudflare `my.jakh.net`; the owner's checks (step 5). `retire-remove` (and `retire-undo`) run from a checkout that still has `deploy/tenants/ops.json` (for example `~/jakh-tools/0d36dd1…/jakherp-r6`) |
+| Cloudflare `my.jakh.net` (16:49 UTC) | route 4 on the tunnel `jakh-erp`: `my.jakh.net` → `http://localhost:8810` (the same service and defaults as the other three routes), added by the agent in the owner's signed-in dashboard at the owner's request. From outside: the portal's sign-in page loads with its security headers, the bare address forwards to `/portal/`, the staff API is refused there |
+| Test customer (17:00 UTC) | "Jameel Test Customer" (marked as not a real customer) with the owner's own test address as contact; portal invitation accepted by Brevo (the CRM shows "Portal invited, not signed in yet"). Arrival and the portal sign-in not yet confirmed by the owner |
+| Update (18:27 UTC) | `crm_release.py update` from GitHub `31ef683` (tools `~/jakh-tools/31ef683…`), run by the owner: backup `gs://jakh-erp-backups-312916931539/crm/daily/2026-10-23T182715Z/` first, then image `sha256:25f1537e749f…` (`jakh-crm:e6ca82ed6a9f`) in place of `sha256:829491842aa8…` on the same volume; the stage's health and gateway checks passed (it puts the previous CRM back otherwise); previous container kept stopped as `jakh-crm-previous`; PDF renderer unchanged (`sha256:90d92f9e…`). Adds the contact-role fix (`8ef1bb2`) and the CRM side of demo accounts (schema 11, off until the demo key is set). `update-rollback` is only for an unchanged schema, so going back from this one means restoring the backup above |
+| Outside checks (about 18:35 UTC) | `ops.jakh.net` 200 serving the new app (`app.js?v=CQAn3bmjhU`, with the demo-account card), `/api/session` "Please sign in."; `my.jakh.net/portal/` 200 |
+| Not yet | the owner's checks (step 5) and the test portal sign-in; the demo key (runbook 4f) once the ERP side reaches demo.jakh.net. `retire-remove` (and `retire-undo`) run from a checkout that still has `deploy/tenants/ops.json` (for example `~/jakh-tools/0d36dd1…/jakherp-r6`) |
 | Committed after the route | `gateway/nginx.conf` = the live file `72cfff7e…`; `deploy/tenants/ops.json` removed; `ops` reserved (no customer system can take `ops.jakh.net`); demo.json says the enquiries go to JAKH CRM; the r6 base pin leaves out the generated and CRM regions (still `66abeb24…`). `tenant.py route` for another system works again |
 
 Since then (same day, also local only): quotations with English/Arabic order forms
@@ -239,8 +243,10 @@ R8's main JS is now retained. Build list `deploy/release/website-r9.json` (127 f
 route map `cef2ed23…`, which only adds R9's main JS/CSS). `website_release.py` now accepts
 jakh.net's sign-in page or, after `tenant.py --tenant demo website-only`, its 302 to
 `https://demo.jakh.net/web/login`, so R9 can go live before or after that switch. Built and
-checked locally only (website, gateway and release tests; English/Arabic and phone width in a
-browser).
+checked locally (website, gateway and release tests; English/Arabic and phone width in a
+browser). `ship` ran in Cloud Shell from `31ef683` on 23 October: build equal to the manifest
+(127 files, 58 pages, 118 redirects), `ship.tar.gz` SHA-256 `785e22710d1a6d1777437eecf0bb08d126c73723a1f4c07d7e289c7da5c5d5f6`.
+Not yet sent to the VM; `facts`, `build` and `cutover` follow there.
 
 ## Current website release: R8 (`jakh-website-20261023-r8`), 23 October 2026
 
