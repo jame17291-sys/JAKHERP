@@ -64,7 +64,7 @@ Audit log; request bodies are never logged.
   account and changes its password. 30 days after expiry the name becomes "Former demo
   visitor" and the address hash is removed.
 
-## Turning it on (after the ERP release that contains it)
+## Turning it on (after ERP release r7, `jakh-maintenance-20261023-r7`)
 
 On the VM, from that release's checkout, with the CRM's key piped in so it is never typed
 into chat or a file:

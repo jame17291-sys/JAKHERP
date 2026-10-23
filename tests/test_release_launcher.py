@@ -10,7 +10,7 @@ launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
 FACTS = {
-    'schema': 2, 'release': 'jakh-maintenance-20261023-r6', 'candidate_image_id': 'sha256:' + 'b' * 64,
+    'schema': 2, 'release': 'jakh-maintenance-20261023-r7', 'candidate_image_id': 'sha256:' + 'b' * 64,
     'overlay_sha256': 'c' * 64, 'base_receipt_sha256': 'd' * 64, 'runtime_root': '/opt/jakh-runtime',
     'python_executable': '/usr/local/bin/python', 'import_aliases': [['jakh_erp', 'odoo']],
     'data_destination': '/var/lib/jakh-odoo', 'marker_sha256': 'e' * 64, 'config_sha256': 'f' * 64,
@@ -28,7 +28,7 @@ FACTS = {
 
 class ReleaseLauncher(unittest.TestCase):
     def test_reviewed_facts_validate(self):
-        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261023-r6')
+        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261023-r7')
 
     def test_old_image_wrong_release_or_versions_are_refused(self):
         for change in ({'candidate_image_id': launcher.EXPECTED_PARENT_IMAGE},
@@ -71,9 +71,11 @@ class ReleaseLauncher(unittest.TestCase):
         self.assertEqual(multi[2], '-c')
         self.assertEqual(launcher.WORKER_CHOICES, (0, 2, 3, 4), 'no unbounded process count from the command line')
 
-    def test_r5_is_the_newest_unchanged_parent(self):
-        self.assertEqual(launcher.PARENTS[-1][:2], ('jakh-maintenance-20261022-r5', '/opt/jakh-maintenance-r5-release'))
-        self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532')
+    def test_r6_is_the_newest_unchanged_parent(self):
+        self.assertEqual(launcher.PARENTS[-1], ('jakh-maintenance-20261023-r6', '/opt/jakh-maintenance-r6-release',
+                                                'd3abb6cb3e4895e85a71d70df375e96310aa2366738fca2f2b0858a42431e569'))
+        self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:90d92f9e8ce28d31668d080cfb0f38b3bf84332a0492d51e85c3a4755f1b9f87')
+        self.assertEqual(launcher.EXPECTED_PARENT_RUNTIME, 'e93aba9e9e4fbcbc7f740d298016deeed9fe783b0cb3ba625a8ef90c86e1b6c2')
 
     def test_owner_may_also_belong_to_other_companies_but_keeps_the_retained_one(self):
         facts = {'owner_uid': 2, 'company_id': 1, 'owner_login': 'admin'}

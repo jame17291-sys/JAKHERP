@@ -4,6 +4,46 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Prepared, not live: ERP release r7 for demo.jakh.net (`jakh-maintenance-20261023-r7`)
+
+Parent: the live r6 (`jakh-maintenance-r6-live`, image `sha256:90d92f9e…1b9f87`). Carries the
+two sections below (demo accounts for leads with the nightly reset's account handling; Excel
+export for every user), JAKH CRM's `/jakh/usage` endpoint (`c790372`) and a PDF render that
+logs why it failed and tries a transient failure once more (`6cdf7af`). Upgrades `jakh_core`,
+`jakh_branding`, `jakh_designer`, `jakh_migration` and `jakh_operations` (44 addon files changed
+since r6's `8fed592`; no version changes, no new modules, no upstream apps); the live data stays
+as it is. Release tooling: the ERP is checked at `demo.jakh.net` (jakh.net is website-only), the
+gateway is not touched (`GATEWAY_CHANGES = False`: the cut-over requires the live file to be the
+checkout's reviewed one), `jakh_designer`'s version is guarded too.
+
+Checked locally (23 October 2026): a new synthetic database installed with r6's addons
+(`8fed592`) and upgraded with r7's exactly as the cut-over does (`-u` the five addons): exit 0,
+no ERROR lines, every JAKH module installed at the guarded versions, no business table changed
+rows and no tables added, the demo-account models and their job present, the Excel export
+default applied once. Portable 462 tests and the frontend suites green. Not yet done: the
+VM's own `rehearse` on a copy of the live database.
+
+Owner steps (nothing runs until the owner runs it; ERP downtime: about a minute at `backup`,
+a few minutes at `cutover`):
+
+1. **Cloud Shell (`jame17291@cloudshell`):** in the clean clone, check out the reviewed
+   commit and pack it (source only, nothing downloaded):
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q <r7 commit> && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r7-ship
+   ```
+   then run the `gcloud compute ssh … < ~/jakh-r7-ship/ship.tar.gz` line it prints. It
+   creates `~/.jakh-releases/maintenance-20261023-r7/` on the VM.
+2. **VM (`jame17291@instance-20261015-185136`):** each stage in turn, pasting each output;
+   `R=~/.jakh-releases/maintenance-20261023-r7/source/deploy/release/release.py`, then
+   `sudo python3 $R --tenant demo` with `facts`, `build`, `backup`, `rehearse`, `cutover`,
+   `restart-check` (the long ones with `sudo nohup setsid … &` and a `pgrep` waiter).
+3. **Then** demo accounts: from `~/.jakh-releases/maintenance-20261023-r7/source`, the key
+   line in `docs/DEMO-ACCESS.md` (JAKH CRM chat gives it), then `demo_reset.py plan`,
+   `golden --confirm demo` and `install`.
+
+Rollback before new live writes: `release.py --tenant demo rollback` restores the final backup
+and starts `jakh-pdf-r6` and r6 again.
+
 ## Prepared, not live: demo accounts for leads, ERP side (23 October 2026)
 
 JAKH CRM gives a lead a time-limited account on the demo ERP after the qualification meeting
