@@ -131,6 +131,15 @@ class CrmStagesDryRun(unittest.TestCase):
         crm.stage_import(None)   # repeatable
         self.assertEqual(json.loads((self.state / 'import.receipt.json').read_text())['crm_records']['enquiries'], 3)
 
+    def test_demo_reset_step_c_accepts_this_import_receipt(self):
+        """The demo ERP's step C (demo_reset.py) deletes only the enquiries this receipt and export say the CRM holds."""
+        crm.stage_import(None)
+        reset_spec = importlib.util.spec_from_file_location('jakh_demo_reset_for_crm', ROOT / 'deploy/release/demo_reset.py')
+        reset = importlib.util.module_from_spec(reset_spec)
+        reset_spec.loader.exec_module(reset)
+        with mock.patch.object(reset, 'CRM_STATE', self.state):
+            self.assertEqual(reset.crm_held_enquiries(), ['00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000004'])
+
     def test_backup_install_backs_up_to_the_bucket_and_restores_it_as_a_test(self):
         crm.stage_import(None)
         crm.stage_backup_install(None)

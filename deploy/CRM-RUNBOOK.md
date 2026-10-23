@@ -221,6 +221,12 @@ days; 3 by default, at most 14). The password is shown once with a message to pa
 lead signs in with their email. Extend, a new password or End access are on the same card;
 the daily round reports leads who signed in and accounts that ended.
 
+After the key, the demo ERP's step C, golden copy and nightly reset follow (`docs/DEMO-ACCESS.md`,
+"The nightly reset": `demo_reset.py plan`, `golden --confirm demo`, `install`). Step C reads this
+CRM's `/var/lib/jakh-crm/import.receipt.json` and `exports/demo-enquiries.private.json` to delete
+only the demo database's enquiries the CRM holds: keep both files until it has run. The reset
+re-applies the demo-access and usage keys each night, so the CRM's keys keep working.
+
 ## 5. The owner checks
 
 1. Sign in at `https://ops.jakh.net` (website enquiry address, the new password).
