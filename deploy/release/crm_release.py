@@ -90,6 +90,7 @@ UNITS = {
                                    'RandomizedDelaySec=10m\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n',
 }
 TIMERS = ('jakh-crm-backup.timer', 'jakh-crm-restore-test.timer')
+SYSTEMD = Path('/etc/systemd/system')
 RESTORE_SCRATCH = STATE / 'restore-test'
 NODE_UID = 1000                     # the image's "node" user, which reads the downloaded copy
 # The ERP's website enquiries, exactly as deploy/release/move_enquiries.py exports them.
@@ -559,7 +560,7 @@ def stage_import(_args):
     since = retire_started()
     known = set()
     for name in (RETIRED, 'demo'):   # the ops ERP's own history first: its statuses and notes win
-        path = SOURCE / 'deploy/tenants/%s.json' % name
+        path = SOURCE / ('deploy/tenants/%s.json' % name)
         if not path.is_file():
             results[name] = 'record removed (its system is gone)'
             continue
@@ -633,7 +634,7 @@ def stage_backup_install(_args):
     INSTALL_DIR.mkdir(mode=0o755, parents=True, exist_ok=True)
     shutil.copy2(Path(__file__).resolve(), INSTALL_DIR / 'crm_release.py')
     for name, text in UNITS.items():
-        Path('/etc/systemd/system', name).write_text(text)
+        (SYSTEMD / name).write_text(text)
     run('systemctl', 'daemon-reload')
     for timer in TIMERS:
         run('systemctl', 'enable', '--now', timer)
@@ -671,7 +672,7 @@ def restore_test():
         shutil.rmtree(RESTORE_SCRATCH, ignore_errors=True)
     result.update({'bucket_copy': stamp, 'age_hours': round(age.total_seconds() / 3600, 1)})
     require(result.get('ok') is True, 'The restore test failed: %s' % json.dumps({key: result.get(key) for key in
-            ('integrity', 'foreign_key_problems', 'file_contents_match', 'json', 'error')}))
+            ('integrity', 'foreign_key_problems', 'users', 'file_contents_match', 'json', 'error')}))
     require(age.total_seconds() < 36 * 3600, 'The newest CRM backup in the bucket is %d hours old; the daily backup is not running' % (age.total_seconds() // 3600))
     return {key: result[key] for key in ('bucket_copy', 'age_hours', 'schema_from', 'schema', 'integrity', 'foreign_key_problems', 'file_contents_match',
                                          'json', 'records') if key in result}
