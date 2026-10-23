@@ -30,6 +30,7 @@ function records(db, email) {
       JOIN tickets ON tickets.id = ticket_messages.ticket_id WHERE ticket_messages.portal_user_id IN (${inList(portalIds)}) ORDER BY ticket_messages.id`, ...portalIds),
     emails_sent_to_them: all(db, 'SELECT id, kind, subject, body, status, created_at FROM emails WHERE to_address = ? COLLATE NOCASE ORDER BY id', email),
     emails_from_them: all(db, 'SELECT id, subject, outcome, received_at FROM inbound_emails WHERE from_address = ? COLLATE NOCASE ORDER BY id', email),
+    demo_accounts: all(db, 'SELECT id, name, status, granted_at, expires_at, last_login_at FROM demo_access WHERE email = ? COLLATE NOCASE', email),
   };
 }
 
@@ -72,6 +73,8 @@ export function erasePerson(ctx, { email, confirm }) {
     for (const activity of all(ctx.db, 'SELECT id, body FROM activities WHERE body LIKE ?', `%${address}%`)) run(ctx.db, 'UPDATE activities SET body = ? WHERE id = ?', scrub(activity.body), activity.id);
     run(ctx.db, 'UPDATE emails SET to_address = ?, body = ? WHERE to_address = ? COLLATE NOCASE', 'erased@erased.invalid', ERASED, address);
     run(ctx.db, 'UPDATE inbound_emails SET from_address = ?, subject = ? WHERE from_address = ? COLLATE NOCASE', 'erased@erased.invalid', ERASED, address);
+    // The demo ERP removes the account itself 30 days after it ends; the record here goes now.
+    run(ctx.db, 'DELETE FROM demo_access WHERE email = ? COLLATE NOCASE', address);
     const counts = Object.fromEntries(Object.entries(found).map(([key, rows]) => [key, rows.length]));
     insert(ctx.db, 'privacy_log', { action: 'erase', email_sha256: digest(address), counts: JSON.stringify(counts), user_id: ctx.user?.id ?? null, created_at: iso(ctx) });
     if (!Object.values(counts).some(Boolean)) throw new HttpError(404, 'Nothing is held under that address.');

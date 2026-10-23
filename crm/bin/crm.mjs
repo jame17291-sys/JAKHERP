@@ -7,6 +7,7 @@
 //   node bin/crm.mjs set-intake-key  < key      the website's ENQUIRY_INTAKE_KEY; only its SHA-256 is kept
 //   node bin/crm.mjs set-intake-hash < sha256   the same, when only the SHA-256 is at hand
 //   node bin/crm.mjs set-inbound-key < key      the key Brevo's inbound webhook presents; only its SHA-256 is kept
+//   node bin/crm.mjs set-demo-key < key         the key for the demo ERP's /jakh/demo-access (kept as given: it is sent)
 //   node bin/crm.mjs import-erp-enquiries FILE  enquiries exported from JAKH ERP (move_enquiries.py export format)
 //   node bin/crm.mjs backup DIR                 consistent copy of the database plus a JSON export
 //   node bin/crm.mjs export FILE | restore FILE complete JSON backup / restore into an empty CRM
@@ -113,6 +114,12 @@ const commands = {
     if (key.length < 32 || key.length > 512 || /[\s:]/.test(key)) fail('The key must be 32 to 512 characters, without spaces or colons.');
     setSetting(db, 'inbound_key_sha256', sha256(key));
     return { inbound_key: 'set', sha256_prefix: sha256(key).slice(0, 8) };
+  },
+  async 'set-demo-key'(db) {
+    const key = (await readSecret('Demo access key: ')).trim();
+    if (key.length < 32 || key.length > 512 || /\s/.test(key)) fail('The key must be 32 to 512 characters without spaces.');
+    setSetting(db, 'demo_access_key', key);
+    return { demo_access_key: 'set', sha256_prefix: sha256(key).slice(0, 8) };
   },
   async 'set-intake-hash'(db) {
     const hash = (await readSecret('SHA-256 of the website intake key: ')).trim().toLowerCase();

@@ -11,6 +11,7 @@ import { isEmail } from './mailer.mjs';
 import * as outbox from './outbox.mjs';
 import { checkUsage } from './usage.mjs';
 import { retentionCleanUp } from './privacy.mjs';
+import { syncDemo } from './demo.mjs';
 
 const days = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
 
@@ -142,7 +143,16 @@ export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetch
     }
   }
 
-  // 4. Data kept only as long as needed.
+  // 4. Leads' demo accounts: who signed in, which ended.
+  try {
+    const demo = await syncDemo(ctx, fetchImpl);
+    result.demo_checked = demo.checked;
+    for (const lead of demo.signed_in) result.needs_you.push(`${lead.name} signed in to the demo: a good moment to follow up.`);
+  } catch (error) {
+    result.needs_you.push(`Demo accounts could not be checked: ${error.message}`);
+  }
+
+  // 5. Data kept only as long as needed.
   result.cleaned = retentionCleanUp(ctx);
 
   insert(ctx.db, 'automation_runs', { ran_at: iso(ctx), day, result: JSON.stringify(result) });

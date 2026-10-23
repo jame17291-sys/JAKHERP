@@ -109,6 +109,7 @@ const SETTINGS = {
   demo_minutes: ['Demo length (minutes)', r.integer(15, 240, { required: true })],
   booking_url: ['Booking page', r.httpsUrl()],
   spam_retention_days: ['Delete spam after (days)', r.integer(7, 3650, { required: true })],
+  demo_access_days: ['Demo access for (days)', r.integer(1, 14, { required: true })],
 };
 const QUOTE = {
   contact_id: ['Contact', r.id()],
@@ -371,6 +372,7 @@ export function getDeal(ctx, id) {
     company: get(ctx.db, 'SELECT id, name, segment, size, emirate, website, phone FROM companies WHERE id = ?', deal.company_id),
     contact: deal.contact_id ? get(ctx.db, 'SELECT * FROM contacts WHERE id = ?', deal.contact_id) : null,
     owner: deal.owner_id ? get(ctx.db, 'SELECT id, name FROM users WHERE id = ?', deal.owner_id) : null,
+    demo_access: all(ctx.db, 'SELECT id, email, name, language, status, granted_at, expires_at, last_login_at, checked_at, ended_at FROM demo_access WHERE deal_id = ? ORDER BY granted_at DESC', id),
     contacts: all(ctx.db, 'SELECT id, name, title, email, phone, language FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', deal.company_id),
     enquiries: all(ctx.db, 'SELECT id, kind, received_at, message FROM enquiries WHERE deal_id = ? ORDER BY received_at', id),
     subscription: get(ctx.db, 'SELECT id, status, implementation_stage FROM subscriptions WHERE deal_id = ?', id) || null,
@@ -907,6 +909,7 @@ export function publicSettings(ctx) {
     reminders_enabled: values.reminders_enabled !== '0',
     inbound_address: values.inbound_address, meeting_link: values.meeting_link, demo_minutes: Number(values.demo_minutes) || 45, booking_url: values.booking_url,
     inbound_configured: /^[0-9a-f]{64}$/.test(values.inbound_key_sha256 || ''), spam_retention_days: Number(values.spam_retention_days) || 90,
+    demo_access_days: Number(values.demo_access_days) || 3, demo_access_configured: Boolean(values.demo_access_key),
     last_inbound_at: get(ctx.db, 'SELECT max(received_at) AS at FROM inbound_emails').at,
     intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
     last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
