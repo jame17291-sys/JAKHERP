@@ -22,9 +22,22 @@ phase 2 `ae386a6` (customer portal at `my.jakh.net`: emailed sign-in links, onli
 acceptance with an audit record, invoices, receipts, support tickets, subscription
 requests); phase 3 `cbb68ed` (activation, renewals, pro rata user changes, user counts,
 onboarding/offboarding checklists with each customer's commands and tenant record).
+Then (same day, local only, CRM schema 10): `9d2e2c1` daily round (subscription invoices,
+payment reminders, notice before suspension), implementation scope annex, VAT report;
+`cbd6bd8` two-step sign-in, ticket attachments, weekly restore test of the newest bucket
+copy (`crm_release.py restore-test` + timer), uptime-check steps; `909f100` replies by email
+(Brevo inbound), demo calendar invitations, business reports, and gateway body limits
+raised only for attachment uploads and inbound mail; `f10829c` team roles and invitations,
+deal owners and ticket assignees, customer-managed portal teams, announcements, Stripe card
+payments (off until keys, `crm_release.py stripe`); `c790372` CSV import, personal data
+requests and spam retention, automatic user counts. `c790372` also adds the ERP endpoint
+`/jakh/usage` (jakh_branding) and `tenant.py usage-key`: an ERP change that reaches jakh.net,
+`ops` and customer systems only with the next ERP release; its native test runs in CI.
 Owner decisions still open: the courts' emirate in the agreement (placeholder), the
 agreement's legal review and publication, TRN (VAT off until entered), bank details and the
 public email for documents; the Cloudflare hostname `my.jakh.net` is added at deployment.
+Optional owner set-up after deployment (runbook 4b–4e): uptime checks, the reply subdomain's
+MX records and Brevo inbound webhook, Stripe keys (test mode first), team invitations.
 
 ## Demo split done: JAKH's own system `ops` (23 October 2026)
 
