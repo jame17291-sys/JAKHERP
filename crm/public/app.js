@@ -4,7 +4,7 @@ import {
   money, openForm, plural, raw, replyChip, session, toast, todayUae, uaeInputToIso, workday,
 } from './ui.js';
 
-const state = { user: null, meta: null, settings: null, version: '' };
+const state = { user: null, meta: null, settings: null, version: '', services: {} };
 const app = document.getElementById('app');
 let current = null;
 let keepScroll = false;
@@ -209,6 +209,8 @@ const ROUTES = [
   [/^\/customers$/, 'customers', viewCustomers],
   [/^\/customers\/(\d+)$/, 'customers', viewCustomer],
   [/^\/billing$/, 'billing', viewBilling],
+  [/^\/invoices\/(\d+)$/, 'billing', viewInvoice],
+  [/^\/payments\/(\d+)$/, 'billing', viewPayment],
   [/^\/settings$/, 'settings', viewSettings],
 ];
 async function route() {
@@ -654,6 +656,9 @@ async function viewCompany({ id }) {
       <button class="button" data-action="contact-new">Add contact</button>
       <button class="button button-primary" data-action="new-deal" data-company="${company.id}">${raw(icon('plus'))}<span>New deal</span></button>
       <button class="button" data-action="quote-new" data-company="${company.id}">${raw(icon('quote'))}<span>New quotation</span></button>
+      <button class="button" data-action="statement-open">Statement</button>
+      <button class="button" data-action="statement-email">Email statement</button>
+      <button class="button" data-action="payment-new" data-company="${company.id}">Record payment</button>
       ${c.subscriptions.length ? '' : html`<button class="button" data-action="customer-new">Add as customer</button>`}
       ${c.subscriptions.length ? html`<button class="button" data-action="new-invoice" data-company="${company.id}">New invoice</button>` : ''}
       <button class="button button-quiet" data-action="company-archive">${company.archived ? 'Restore' : 'Archive'}</button>
@@ -666,6 +671,7 @@ async function viewCompany({ id }) {
           <span class="item-main"><strong>${plural(sub.users, 'user')} · ${perMonth(sub.monthly_cents, sub.currency)}</strong><span class="muted">${label('implementationStages', sub.implementation_stage)}${sub.system_address ? ` · ${sub.system_address}` : ''}</span></span>${subBadge(sub.status)}</a>`)}</div></section>` : ''}
         ${c.quotes.length ? html`<section class="card"><header class="card-head"><h3>Quotations</h3><a href="#/quotes?status=all">All quotations</a></header>${quoteItems(c.quotes)}</section>` : ''}
         ${c.invoices.length ? html`<section class="card"><header class="card-head"><h3>Invoices</h3><a href="#/billing?status=all">Billing</a></header>${invoiceTable(c.invoices, { company: false })}</section>` : ''}
+        ${c.payments.length ? html`<section class="card"><header class="card-head"><h3>Payments</h3></header>${paymentTable(c.payments)}</section>` : ''}
         ${c.enquiries.length ? html`<section class="card"><header class="card-head"><h3>Website enquiries</h3></header><div class="items">${c.enquiries.map(item => html`<a class="item" href="#/enquiries/${item.id}">
           <span class="item-main"><strong dir="auto">${item.name}</strong><span class="muted">${label('enquiryKinds', item.kind)} · ${fmtDateTime(item.received_at)}</span></span>${enquiryBadge(item.status)}</a>`)}</div></section>` : ''}
         <section class="card"><header class="card-head"><h3>History</h3></header>${composer('company_id', company.id)}${timeline(c.activities, { showDeal: true })}</section>
@@ -681,6 +687,8 @@ async function viewCompany({ id }) {
         <section class="card"><header class="card-head"><h3>Details</h3></header>${details([
           ['Website', company.website ? html`<a href="https://${company.website}" target="_blank" rel="noopener noreferrer">${company.website}</a>` : null],
           ['Phone', company.phone ? html`<a href="tel:${company.phone.replace(/\s/g, '')}" dir="ltr">${company.phone}</a>` : null],
+          ['Billing address', company.address ? html`<span class="pre" dir="auto">${company.address}</span>` : null],
+          ['TRN', company.trn || null], ['VAT', label('vatTreatments', company.vat_treatment)],
           ['Added', fmtDate(company.created_at.slice(0, 10))],
         ])}${company.notes ? html`<p class="pre" dir="auto">${company.notes}</p>` : ''}</section>
       </aside>
@@ -696,6 +704,9 @@ const companyFields = () => [
   { name: 'emirate', label: 'Emirate', type: 'select', options: state.meta.emirates },
   { name: 'website', label: 'Website', placeholder: 'example.ae' },
   { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'address', label: 'Billing address', type: 'textarea', rows: 2, max: 500, help: 'Printed on invoices; a tax invoice needs it.' },
+  { name: 'trn', label: 'Customer TRN', max: 20, help: 'If the customer is VAT-registered in the UAE.' },
+  { name: 'vat_treatment', label: 'VAT', type: 'select', required: true, options: state.meta.vatTreatments },
   { name: 'notes', label: 'Notes', type: 'textarea', rows: 4, max: 20000 },
 ];
 const contactFields = () => [
@@ -749,7 +760,8 @@ async function viewCustomer({ id }) {
     </header>
     <div class="actions">
       <button class="button" data-action="customer-edit">Edit</button>
-      <button class="button button-primary" data-action="new-invoice" data-company="${c.company.id}" data-subscription="${sub.id}">New invoice</button>
+      <button class="button button-primary" data-action="customer-invoice">Invoice the next period${sub.billed_until ? '' : ''}</button>
+      <button class="button" data-action="new-invoice" data-company="${c.company.id}">Other invoice</button>
       ${sub.system_address ? html`<a class="button" href="https://${sub.system_address}" target="_blank" rel="noopener noreferrer">${raw(icon('link'))}<span>${sub.system_address}</span></a>` : ''}
     </div>
     <ol class="stepper" aria-label="Implementation">${stages.map(([key, text]) => html`<li><button class="${key === sub.implementation_stage ? 'on' : ''}" data-action="impl-stage" data-stage="${key}" ${key === sub.implementation_stage ? raw('aria-current="step"') : ''}>${text}</button></li>`)}</ol>
@@ -768,7 +780,8 @@ async function viewCustomer({ id }) {
           ['Users', sub.users], ['Price per user', html`${money(sub.price_cents, sub.currency, { exact: true })}<span class="per">/mo</span>`],
           ['Monthly', money(sub.monthly_cents, sub.currency)], ['Yearly', money(sub.monthly_cents * 12, sub.currency)],
           ['Billing', label('billingCycles', sub.billing_cycle)], ['Per invoice', money(sub.monthly_cents * state.meta.cycleMonths[sub.billing_cycle], sub.currency)],
-          ['Started', sub.start_date ? fmtDate(sub.start_date) : null], ['Go-live target', sub.go_live_target ? fmtDate(sub.go_live_target) : null],
+          ['Started', sub.start_date ? fmtDate(sub.start_date) : null], ['Invoiced up to', sub.billed_until ? fmtDate(sub.billed_until) : 'Nothing invoiced yet'],
+          ['Go-live target', sub.go_live_target ? fmtDate(sub.go_live_target) : null],
           ['Won deal', c.deal ? html`<a href="#/deals/${c.deal.id}" dir="auto">${c.deal.title}</a>` : null],
         ])}${sub.notes ? html`<p class="pre" dir="auto">${sub.notes}</p>` : ''}</section>
         <section class="card"><header class="card-head"><h3>Contacts</h3><a href="#/companies/${c.company.id}">Company</a></header>
@@ -793,85 +806,263 @@ const subscriptionFields = ({ withStatus = true } = {}) => [
   { name: 'notes', label: 'Notes', type: 'textarea', rows: 3, max: 20000 },
 ];
 
+// ---- Documents: preview, print, PDF, email -------------------------------------------------------
+function documentFrame(type, id) {
+  return html`<div class="doc-frame"><iframe src="/api/documents/${type}/${id}?at=${Date.now()}" title="Document preview" data-doc="${type}"></iframe></div>`;
+}
+function fitFrames(root) {
+  root.querySelectorAll('.doc-frame iframe').forEach(frame => frame.addEventListener('load', () => {
+    try { frame.style.height = `${frame.contentDocument.documentElement.scrollHeight + 8}px`; } catch { /* the page keeps its default height */ }
+  }));
+}
+function documentButtons(type, id) {
+  return html`${state.services.pdf ? html`<a class="button" href="/api/documents/${type}/${id}/pdf" target="_blank" rel="noopener">${raw(icon('download'))}<span>PDF</span></a>` : ''}
+    <button class="button" data-action="doc-print">${raw(icon('print'))}<span>Print${state.services.pdf ? '' : ' or save PDF'}</span></button>`;
+}
+const EMAIL_TEXT = {
+  en: {
+    hello: name => (name ? `Dear ${name},` : 'Hello,'), regards: 'Kind regards,',
+    quote: d => [`JAKH ERP quotation ${d.number}`, `Please find attached our quotation ${d.number} for JAKH ERP${d.valid ? `, valid until ${d.valid}` : ''}.\n\nTo accept it, sign the acceptance section and send it back to us. If you have any questions, reply to this email.`],
+    invoice: d => [`${d.title}${d.number ? ` ${d.number}` : ''} from ${d.legal}`, `Please find attached ${d.title.toLowerCase()}${d.number ? ` ${d.number}` : ''} for ${d.amount}${d.due ? `, due on ${d.due}` : ''}.${d.bank ? ' Our bank details are on the document.' : ''}`],
+    receipt: d => [`Payment receipt ${d.number}`, `Thank you for your payment of ${d.amount}, received on ${d.date}. Your receipt ${d.number} is attached.`],
+    statement: d => [`Statement of account, ${d.date}`, `Please find attached your statement of account as of ${d.date}. The balance is ${d.amount}.`],
+  },
+  ar: {
+    hello: name => (name ? `مرحباً ${name}،` : 'مرحباً،'), regards: 'مع خالص التحية،',
+    quote: d => [`عرض سعر JAKH ERP رقم ${d.number}`, `مرفق عرض السعر رقم ${d.number} لنظام JAKH ERP${d.valid ? `، وهو صالح حتى ${d.valid}` : ''}.\n\nللموافقة عليه يرجى توقيع قسم القبول وإعادته إلينا، ويسعدنا الرد على أي استفسار.`],
+    invoice: d => [`${d.title}${d.number ? ` ${d.number}` : ''} من ${d.legal}`, `مرفق ${d.title}${d.number ? ` رقم ${d.number}` : ''} بمبلغ ${d.amount}${d.due ? `، تستحق في ${d.due}` : ''}.${d.bank ? ' بيانات الحساب المصرفي مذكورة في المستند.' : ''}`],
+    receipt: d => [`إيصال دفع ${d.number}`, `شكراً لكم على دفعتكم بمبلغ ${d.amount} المستلمة بتاريخ ${d.date}. مرفق الإيصال رقم ${d.number}.`],
+    statement: d => [`كشف حساب بتاريخ ${d.date}`, `مرفق كشف حسابكم بتاريخ ${d.date}، والرصيد ${d.amount}.`],
+  },
+};
+const AR_KIND = { invoice: 'الفاتورة', proforma: 'الفاتورة المبدئية', credit_note: 'الإشعار الدائن' };
+const langDate = (date, language) => (date ? new Intl.DateTimeFormat(language === 'ar' ? 'ar-AE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn' })
+  .format(new Date(`${String(date).slice(0, 10)}T00:00:00Z`)) : '');
+function composeEmail({ type, id, language = 'en', contacts = [], contact = null, facts }) {
+  const words = EMAIL_TEXT[language] || EMAIL_TEXT.en;
+  const [subject, body] = words[type](facts);
+  const to = contact?.email || contacts.find(item => item.email)?.email || '';
+  const name = firstName(contact?.name || contacts.find(item => item.email === to)?.name || '');
+  const others = contacts.filter(item => item.email && item.email !== to).map(item => `${item.name} <${item.email}>`);
+  openForm({
+    title: 'Send by email',
+    intro: state.services.pdf ? `The document goes as a PDF attachment. Replies go to ${state.settings.business_email || 'the public email in Settings'}.`
+      : 'There is no PDF service here, so the document goes in the email itself.',
+    values: { to, subject, message: `${words.hello(name)}\n\n${body}\n\n${words.regards}\n${state.user.name}\n${state.settings.legal_name}` },
+    fields: [
+      { name: 'to', label: 'To', type: 'email', required: true, help: others.length ? `Other contacts: ${others.join(', ')}` : '' },
+      { name: 'cc', label: 'Copy to', placeholder: 'Optional; separate addresses with commas' },
+      { name: 'subject', label: 'Subject', required: true, max: 200, wide: true },
+      { name: 'message', label: 'Message', type: 'textarea', rows: 9, required: true, max: 10000 },
+    ],
+    submitLabel: 'Send',
+    onSubmit: async values => {
+      const result = await api('POST', '/api/emails', { type, id, ...values });
+      toast(`Sent to ${result.to}${result.attachment ? ` with ${result.attachment}` : ''}.`);
+      rerender();
+    },
+  });
+}
+function emailList(emails) {
+  return emails?.length ? html`<section class="card"><header class="card-head"><h3>Emails</h3></header><div class="items">${emails.map(item => html`<div class="item">
+    <span class="item-main"><strong dir="auto">${item.subject}</strong><span class="muted">${item.to_address} · ${fmtDateTime(item.created_at)}</span></span>
+    ${badge(item.status === 'sent' ? 'Sent' : 'Failed', item.status === 'sent' ? 'green' : 'red')}</div>`)}</div></section>` : '';
+}
+
 // ---- Billing ------------------------------------------------------------------------------------
-const INVOICE_FILTERS = [['open', 'Unpaid'], ['overdue', 'Overdue'], ['draft', 'Drafts'], ['paid', 'Paid'], ['void', 'Void'], ['all', 'All']];
+const BILLING_TABS = [['invoice', 'Invoices'], ['proforma', 'Proformas'], ['credit_note', 'Credit notes'], ['payments', 'Payments']];
+const INVOICE_FILTERS = [['open', 'Unpaid'], ['overdue', 'Overdue'], ['draft', 'Drafts'], ['paid', 'Paid'], ['all', 'All']];
+function invoiceState(invoice) {
+  if (invoice.status === 'draft') return badge('Draft', 'grey');
+  if (invoice.kind === 'proforma') return invoice.status === 'converted' ? badge('Invoiced', 'green') : badge('Issued', 'blue');
+  if (invoice.kind === 'credit_note') return badge('Issued', 'blue');
+  if (invoice.status === 'paid') return badge('Paid', 'green');
+  if (invoice.overdue) return badge('Overdue', 'red');
+  return invoice.paid_cents ? badge('Partly paid', 'amber') : badge('Unpaid', 'blue');
+}
+const invoiceNumber = invoice => (invoice.status === 'draft' ? html`<span class="muted">Draft</span>` : invoice.number);
 function invoiceTable(invoices, { company = true } = {}) {
   return html`<div class="table-wrap"><table class="table">
-    <thead><tr><th>Number</th>${company ? html`<th>Customer</th>` : ''}<th>Description</th><th>Issued</th><th>Due</th><th class="num">Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
-    <tbody>${invoices.map(invoice => {
-      const overdue = invoice.overdue ?? (invoice.status === 'sent' && invoice.due_date && invoice.due_date < todayUae());
-      return html`<tr>
-      <td class="nowrap"><strong>${invoice.number}</strong></td>${company ? html`<td><a href="#/companies/${invoice.company_id}" dir="auto">${invoice.company_name}</a></td>` : ''}
-      <td dir="auto">${invoice.description}</td><td class="nowrap">${fmtDate(invoice.issue_date)}</td><td class="nowrap">${invoice.due_date ? fmtDate(invoice.due_date) : html`<span class="muted">—</span>`}</td>
-      <td class="num">${money(invoice.amount_cents, invoice.currency, { exact: true })}</td><td>${invoiceBadge({ ...invoice, overdue })}${invoice.paid_date ? html` <span class="muted small">${fmtDate(invoice.paid_date, { short: true })}</span>` : ''}</td>
-      <td class="row-buttons">${invoice.status === 'draft' ? html`<button class="link-button" data-action="invoice-status" data-id="${invoice.id}" data-status="sent">Mark sent</button>` : ''}
-        ${invoice.status === 'sent' ? html`<button class="link-button" data-action="invoice-paid" data-id="${invoice.id}">Mark paid</button>` : ''}
-        <button class="link-button" data-action="invoice-edit" data-id="${invoice.id}">Edit</button></td></tr>`;
-    })}</tbody></table></div>`;
+    <thead><tr><th>Number</th>${company ? html`<th>Customer</th>` : ''}<th>Type</th><th>Date</th><th>Due</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th></tr></thead>
+    <tbody>${invoices.map(invoice => html`<tr data-href="#/invoices/${invoice.id}">
+      <td class="nowrap"><a href="#/invoices/${invoice.id}"><strong>${invoiceNumber(invoice)}</strong></a></td>${company ? html`<td dir="auto">${invoice.company_name}</td>` : ''}
+      <td>${label('invoiceKinds', invoice.kind)}</td><td class="nowrap">${fmtDate(invoice.issue_date)}</td><td class="nowrap">${invoice.due_date && invoice.kind === 'invoice' ? fmtDate(invoice.due_date) : html`<span class="muted">—</span>`}</td>
+      <td class="num">${money(invoice.amount_cents, invoice.currency, { exact: true })}</td>
+      <td class="num">${invoice.kind === 'invoice' && invoice.status !== 'draft' ? money(invoice.balance_cents ?? invoice.amount_cents, invoice.currency, { exact: true }) : html`<span class="muted">—</span>`}</td>
+      <td>${invoiceState(invoice)}</td></tr>`)}</tbody></table></div>`;
+}
+function paymentTable(payments) {
+  return html`<div class="table-wrap"><table class="table"><thead><tr><th>Receipt</th><th>Customer</th><th>Date</th><th>Method</th><th>Reference</th><th class="num">Amount</th><th class="num">Unapplied</th></tr></thead>
+    <tbody>${payments.map(payment => html`<tr data-href="#/payments/${payment.id}"><td class="nowrap"><a href="#/payments/${payment.id}"><strong>${payment.number}</strong></a></td>
+      <td dir="auto">${payment.company_name || ''}</td><td class="nowrap">${fmtDate(payment.date)}</td><td>${label('paymentMethods', payment.method)}</td><td dir="ltr">${payment.reference || ''}</td>
+      <td class="num">${money(payment.amount_cents, payment.currency, { exact: true })}</td>
+      <td class="num">${payment.allocated_cents !== undefined && payment.amount_cents > payment.allocated_cents ? money(payment.amount_cents - payment.allocated_cents, payment.currency, { exact: true }) : html`<span class="muted">—</span>`}</td></tr>`)}</tbody></table></div>`;
 }
 
 async function viewBilling({ params }) {
-  const status = params.get('status') || 'open';
-  const [{ invoices, nextNumber }, s] = await Promise.all([api('GET', `/api/invoices?status=${encodeURIComponent(status)}`), api('GET', '/api/summary')]);
-  current = { invoices, nextNumber };
+  const tab = params.get('tab') || 'invoice';
+  const status = params.get('status') || (tab === 'invoice' ? 'open' : 'all');
+  const [list, s] = await Promise.all([
+    tab === 'payments' ? api('GET', '/api/payments') : api('GET', `/api/invoices?${new URLSearchParams({ status, kind: tab })}`), api('GET', '/api/summary')]);
   const body = html`<div class="kpis kpis-small">
-      ${kpi('#/billing', 'Unpaid', usd(s.billing.outstanding_usd_cents), 'sent, not yet paid')}
+      ${kpi('#/billing', 'Unpaid', usd(s.billing.outstanding_usd_cents), 'issued invoices, balance due')}
       ${kpi('#/billing?status=overdue', 'Overdue', usd(s.billing.overdue_usd_cents), plural(s.billing.overdue, 'invoice'), s.billing.overdue ? 'bad' : '')}
-      ${kpi('#/billing?status=draft', 'Drafts', s.billing.drafts, 'not sent yet')}
+      ${kpi('#/billing?status=draft', 'Drafts', s.billing.drafts, 'not issued yet')}
       ${kpi('#/customers', 'Monthly recurring', usd(s.customers.monthly_usd_cents), plural(s.customers.count, 'customer'))}
     </div>
-    <div class="toolbar"><div class="chips">${INVOICE_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/billing${key === 'open' ? '' : `?status=${key}`}">${text}</a>`)}</div>
+    <div class="toolbar"><div class="segmented-links">${BILLING_TABS.map(([key, text]) => html`<a class="${tab === key ? 'on' : ''}" href="#/billing${key === 'invoice' ? '' : `?tab=${key}`}">${text}</a>`)}</div>
+      ${tab === 'invoice' ? html`<div class="chips">${INVOICE_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/billing${key === 'open' ? '' : `?status=${key}`}">${text}</a>`)}</div>` : ''}
+      <span class="push"></span>
+      <button class="button" data-action="payment-new">Record payment</button>
       <button class="button button-primary" data-action="new-invoice">${raw(icon('plus'))}<span>New invoice</span></button></div>
-    ${invoices.length ? invoiceTable(invoices) : empty('No invoices here', 'Record what you bill each customer and when it is paid.')}
-    <p class="footnote">This is a record of what you bill and collect. Issue the tax invoice itself from your accounting system.</p>`;
+    ${tab === 'payments' ? (list.payments.length ? paymentTable(list.payments) : empty('No payments yet', 'Record a payment when a bank transfer arrives; the receipt is made for you.'))
+      : list.invoices.length ? invoiceTable(list.invoices) : empty('Nothing here', tab === 'invoice' ? 'Make an invoice from an accepted quotation, from a customer subscription, or with New invoice.' : 'None yet.')}
+    ${s.billing && !state.settings.vat_charged ? html`<p class="footnote">VAT is not charged: there is no TRN in Settings → VAT and invoicing. Once JAKH Enterprises is registered, enter the TRN and new documents become tax invoices at 5%.</p>` : ''}`;
   return { title: 'Billing', body };
 }
 
-async function invoiceForm({ invoice = null, companyId = null, subscriptionId = null } = {}) {
-  const { companies, subscriptions } = await api('GET', '/api/options');
-  const names = Object.fromEntries(companies.map(item => [item.id, item.name]));
-  const monthName = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Dubai' }).format(new Date());
-  const fromSubscription = sub => ({
-    company_id: sub.company_id, currency: sub.currency, amount_cents: sub.users * sub.price_cents * state.meta.cycleMonths[sub.billing_cycle],
-    description: `JAKH ERP subscription, ${sub.users} users, ${label('billingCycles', sub.billing_cycle).toLowerCase()} — ${monthName}`,
-  });
-  const startSub = subscriptionId ? subscriptions.find(sub => sub.id === subscriptionId)
-    : companyId ? subscriptions.filter(sub => sub.company_id === companyId).length === 1 ? subscriptions.find(sub => sub.company_id === companyId) : null : null;
-  const values = invoice || {
-    company_id: companyId, subscription_id: startSub?.id || null, issue_date: todayUae(), due_date: addDays(todayUae(), 14), status: 'draft', currency: state.settings.default_currency,
-    ...(startSub ? fromSubscription(startSub) : {}),
-  };
-  const fields = [
-    ...(invoice ? [] : [{ name: 'company_id', label: 'Customer', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }]),
-    { name: 'subscription_id', label: 'Subscription', type: 'select', numeric: true, blank: 'None', options: subscriptions.filter(sub => !invoice || sub.company_id === invoice.company_id)
-      .map(sub => [sub.id, `${names[sub.company_id] || 'Customer'} · ${sub.users} users · ${label('billingCycles', sub.billing_cycle)}`]), wide: true, help: invoice ? '' : 'Choosing one fills in the amount for one billing period.' },
-    { name: 'description', label: 'Description', required: true, max: 200, wide: true },
-    { name: 'number', label: 'Invoice number', max: 40, placeholder: invoice ? '' : current?.nextNumber || '', help: invoice ? '' : 'Leave empty for the next number.' },
-    { name: 'status', label: 'Status', type: 'select', required: true, options: state.meta.invoiceStatuses },
-    { name: 'issue_date', label: 'Issue date', type: 'date', required: true },
-    { name: 'due_date', label: 'Due date', type: 'date' },
-    { name: 'amount_cents', label: 'Amount', type: 'money', required: true },
-    { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
-    { name: 'paid_date', label: 'Paid on', type: 'date' },
-    { name: 'notes', label: 'Notes', type: 'textarea', rows: 2, max: 5000 },
-  ];
+async function viewInvoice({ id }) {
+  const d = await api('GET', `/api/invoices/${id}`);
+  current = d;
+  const { invoice } = d;
+  const draft = invoice.status === 'draft';
+  const kindName = d.taxRegistered && invoice.kind !== 'proforma' ? (invoice.kind === 'credit_note' ? 'Tax credit note' : 'Tax invoice') : label('invoiceKinds', invoice.kind);
+  const body = html`<div class="quote-page">
+    <div class="record">
+      <a class="back" href="#/billing${invoice.kind === 'invoice' ? '' : `?tab=${invoice.kind}`}">${raw(icon('back'))} Billing</a>
+      <header class="record-head">
+        <div><h2>${draft ? `Draft ${kindName.toLowerCase()}` : `${kindName} ${invoice.number}`}</h2><p><a href="#/companies/${d.company.id}" dir="auto">${d.company.name}</a>${d.subscription ? html` · <a href="#/customers/${d.subscription.id}">Subscription</a>` : ''}${d.quote ? html` · <a href="#/quotes/${d.quote.id}">${d.quote.number}</a>` : ''}</p></div>
+        <div class="tags">${invoiceState({ ...invoice, paid_cents: d.paid_cents })}<span class="big-money">${money(d.totals.total_cents, invoice.currency, { exact: true })}</span></div>
+      </header>
+      <div class="actions">
+        ${draft ? html`<button class="button" data-action="invoice-edit">Edit details</button><button class="button" data-action="invoice-line-add">${raw(icon('plus'))}<span>Add line</span></button>
+          <button class="button button-primary" data-action="doc-email" data-type="invoice">${raw(icon('mail'))}<span>Issue and email</span></button>
+          <button class="button" data-action="invoice-issue">Issue without email</button>` : html`<button class="button button-primary" data-action="doc-email" data-type="invoice">${raw(icon('mail'))}<span>Email</span></button>`}
+        ${documentButtons('invoice', invoice.id)}
+        ${invoice.kind === 'invoice' && invoice.status === 'sent' ? html`<button class="button button-success" data-action="payment-new" data-invoice="${invoice.id}">Record payment</button>` : ''}
+        ${invoice.kind === 'proforma' && invoice.status === 'sent' ? html`<button class="button button-success" data-action="invoice-convert">Make the invoice</button>` : ''}
+        ${invoice.kind === 'invoice' && ['sent', 'paid'].includes(invoice.status) ? html`<button class="button button-quiet" data-action="invoice-credit">Credit note</button>` : ''}
+        ${draft ? html`<button class="button button-quiet" data-action="invoice-delete">Delete draft</button>` : ''}
+      </div>
+      ${draft ? html`<p class="muted small">A draft has no number yet. Issuing gives it the next number and freezes it; corrections after that are credit notes.</p>` : ''}
+      ${invoice.kind === 'invoice' && invoice.status !== 'draft' ? details([['Total', money(d.totals.total_cents, invoice.currency, { exact: true })],
+        ['Paid', d.paid_cents ? money(d.paid_cents, invoice.currency, { exact: true }) : null], ['Credited', d.credited_cents ? money(d.credited_cents, invoice.currency, { exact: true }) : null],
+        ['Balance due', money(d.balance_cents, invoice.currency, { exact: true })], ['Due', invoice.due_date ? fmtDate(invoice.due_date) : null]]) : ''}
+      ${draft ? html`<section class="card"><header class="card-head"><h3>Lines</h3></header><div class="table-wrap"><table class="table">
+        <thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">VAT</th><th class="num">Total</th><th></th></tr></thead>
+        <tbody>${d.lines.map(line => html`<tr><td dir="auto">${line.description}</td><td class="num">${line.quantity}</td><td class="num">${money(line.unit_cents, invoice.currency, { exact: true })}</td>
+          <td class="num">${line.discount_bp ? `${line.discount_bp / 100}%` : '—'}</td><td class="num">${line.tax_bp ? `${line.tax_bp / 100}%` : '—'}</td><td class="num">${money(line.total_cents, invoice.currency, { exact: true })}</td>
+          <td class="row-buttons"><button class="link-button" data-action="invoice-line-edit" data-id="${line.id}">Edit</button><button class="link-button danger" data-action="invoice-line-delete" data-id="${line.id}">Remove</button></td></tr>`)}
+        ${d.lines.length ? '' : html`<tr><td colspan="7" class="muted">No lines yet.</td></tr>`}</tbody></table></div></section>` : ''}
+      ${d.payments.length ? html`<section class="card"><header class="card-head"><h3>Payments</h3></header><div class="items">${d.payments.map(item => html`<a class="item" href="#/payments/${item.id}">
+        <span class="item-main"><strong>${item.number}</strong><span class="muted">${fmtDate(item.date)}</span></span>${money(item.amount_cents, invoice.currency, { exact: true })}</a>`)}</div></section>` : ''}
+      ${d.derived.length || d.source ? html`<section class="card"><header class="card-head"><h3>Related documents</h3></header><div class="items">
+        ${d.source ? html`<a class="item" href="#/invoices/${d.source.id}"><span class="item-main"><strong>${d.source.number}</strong><span class="muted">${label('invoiceKinds', d.source.kind)}</span></span></a>` : ''}
+        ${d.derived.map(item => html`<a class="item" href="#/invoices/${item.id}"><span class="item-main"><strong>${item.status === 'draft' ? 'Draft' : item.number}</strong><span class="muted">${label('invoiceKinds', item.kind)}</span></span>${money(item.amount_cents, invoice.currency, { exact: true })}</a>`)}</div></section>` : ''}
+      ${emailList(d.emails)}
+    </div>
+    ${documentFrame('invoice', invoice.id)}
+  </div>`;
+  return { title: draft ? 'Draft invoice' : invoice.number, body, after: fitFrames };
+}
+
+async function viewPayment({ id }) {
+  const d = await api('GET', `/api/payments/${id}`);
+  current = d;
+  const { payment } = d;
+  const body = html`<div class="quote-page"><div class="record">
+      <a class="back" href="#/billing?tab=payments">${raw(icon('back'))} Payments</a>
+      <header class="record-head"><div><h2>Receipt ${payment.number}</h2><p><a href="#/companies/${d.company.id}" dir="auto">${d.company.name}</a> · ${fmtDate(payment.date)} · ${label('paymentMethods', payment.method)}${payment.reference ? ` · ${payment.reference}` : ''}</p></div>
+        <div class="tags"><span class="big-money">${money(payment.amount_cents, payment.currency, { exact: true })}</span></div></header>
+      <div class="actions"><button class="button button-primary" data-action="doc-email" data-type="receipt">${raw(icon('mail'))}<span>Email the receipt</span></button>
+        ${documentButtons('receipt', payment.id)}<button class="button button-quiet" data-action="payment-delete">Remove payment</button></div>
+      ${d.allocations.length ? html`<section class="card"><header class="card-head"><h3>Applied to</h3></header><div class="items">${d.allocations.map(item => html`<a class="item" href="#/invoices/${item.invoice_id}">
+        <span class="item-main"><strong>${item.number}</strong><span class="muted">Balance now ${money(item.balance_cents, payment.currency, { exact: true })}</span></span>${money(item.amount_cents, payment.currency, { exact: true })}</a>`)}</div></section>`
+        : html`<p class="notice">Not applied to an invoice: it is held as credit for this customer.</p>`}
+      ${emailList(d.emails)}
+    </div>${documentFrame('receipt', payment.id)}</div>`;
+  return { title: `Receipt ${payment.number}`, body, after: fitFrames };
+}
+
+const invoiceHeaderFields = d => [
+  { name: 'contact_id', label: 'For the attention of', type: 'select', numeric: true, options: d.contacts.map(item => [item.id, item.name]) },
+  { name: 'language', label: 'Document language', type: 'select', required: true, options: state.meta.languages },
+  { name: 'issue_date', label: 'Date', type: 'date', required: true },
+  { name: 'due_date', label: 'Due date', type: 'date' },
+  { name: 'period_start', label: 'Service from', type: 'date' },
+  { name: 'period_end', label: 'Service to', type: 'date' },
+  { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+  { name: 'notes', label: 'Internal notes (not printed)', type: 'textarea', rows: 2, max: 5000 },
+];
+function invoiceLineForm(d, line = null) {
   openForm({
-    title: invoice ? `Invoice ${invoice.number}` : 'New invoice', fields, values, submitLabel: invoice ? 'Save' : 'Add invoice',
-    onChange: (name, data, form) => {
-      if (name !== 'subscription_id' || !data.subscription_id) return;
-      const sub = subscriptions.find(item => item.id === data.subscription_id);
-      if (!sub) return;
-      const filled = fromSubscription(sub);
-      if (form.elements.company_id) form.elements.company_id.value = String(filled.company_id);
-      form.elements.currency.value = filled.currency;
-      form.elements.amount_cents.value = (filled.amount_cents / 100).toFixed(2).replace(/\.00$/, '');
-      if (!form.elements.description.value) form.elements.description.value = filled.description;
-    },
-    onSubmit: async data => {
-      if (invoice) await api('PATCH', `/api/invoices/${invoice.id}`, { ...data, version: invoice.version });
-      else await api('POST', '/api/invoices', data);
-      toast(invoice ? 'Invoice saved.' : 'Invoice added.');
+    title: line ? 'Edit line' : 'Add a line',
+    values: line || { quantity: 1, discount_bp: 0, tax_bp: state.settings.vat_charged ? state.settings.vat_rate_bp : 0 },
+    fields: [
+      { name: 'description', label: 'Description', required: true, max: 200, wide: true },
+      { name: 'quantity', label: 'Quantity', type: 'number', required: true, min: 1, max: 100000 },
+      { name: 'unit_cents', label: `Unit price (${d.invoice.currency})`, type: 'money', required: true },
+      { name: 'discount_bp', label: 'Discount (%)', type: 'money' },
+      { name: 'tax_bp', label: 'VAT (%)', type: 'money', help: state.settings.vat_charged ? 'UAE standard rate 5%; 0 for a zero-rated supply.' : 'No VAT is charged until your TRN is in Settings.' },
+    ],
+    submitLabel: line ? 'Save line' : 'Add line',
+    onSubmit: async values => {
+      const body = { ...values, discount_bp: values.discount_bp ?? 0, tax_bp: values.tax_bp ?? 0, version: d.invoice.version };
+      if (line) await api('PATCH', `/api/invoices/${d.invoice.id}/lines/${line.id}`, body);
+      else await api('POST', `/api/invoices/${d.invoice.id}/lines`, body);
       rerender();
+    },
+  });
+}
+
+async function newInvoice({ companyId = null } = {}) {
+  const { companies, subscriptions } = await api('GET', '/api/options');
+  openForm({
+    title: 'New invoice', intro: 'A draft to complete on the next page. From a quotation or a subscription the lines are filled in for you (use the button there).',
+    values: { kind: 'invoice', company_id: companyId, quantity: 1, language: 'en' },
+    fields: [
+      { name: 'kind', label: 'Type', type: 'select', required: true, options: [['invoice', 'Invoice'], ['proforma', 'Proforma invoice']] },
+      { name: 'company_id', label: 'Customer', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]) },
+      { name: 'subscription_id', label: 'Subscription (optional)', type: 'select', numeric: true, blank: 'None', options: subscriptions.map(sub => [sub.id, `${companies.find(item => item.id === sub.company_id)?.name || 'Customer'} · ${sub.users} users`]), wide: true },
+      { name: 'language', label: 'Document language', type: 'select', required: true, options: state.meta.languages },
+      { name: 'description', label: 'First line', required: true, max: 200, wide: true },
+      { name: 'quantity', label: 'Quantity', type: 'number', required: true, min: 1, max: 100000 },
+      { name: 'unit_cents', label: 'Unit price', type: 'money', required: true },
+    ],
+    submitLabel: 'Create draft',
+    onSubmit: async values => {
+      const { description, quantity, unit_cents: unit, ...header } = values;
+      const result = await api('POST', '/api/invoices', { ...header, lines: [{ description, quantity, unit_cents: unit, tax_bp: state.settings.vat_charged ? state.settings.vat_rate_bp : 0 }] });
+      go(`#/invoices/${result.id}`);
+    },
+  });
+}
+
+async function paymentForm({ invoiceId = null, companyId = null } = {}) {
+  const invoice = invoiceId ? (await api('GET', `/api/invoices/${invoiceId}`)) : null;
+  const { companies } = await api('GET', '/api/options');
+  openForm({
+    title: 'Record a payment',
+    intro: invoice ? `Applied to ${invoice.invoice.number}; anything above its balance is held as credit.` : 'Applied to the customer’s oldest unpaid invoices in the same currency.',
+    values: { company_id: invoice?.company.id ?? companyId, amount_cents: invoice?.balance_cents ?? null, currency: invoice?.invoice.currency ?? state.settings.default_currency,
+      date: todayUae(), method: 'bank_transfer', language: invoice?.invoice.language ?? 'en' },
+    fields: [
+      ...(invoice ? [] : [{ name: 'company_id', label: 'Customer', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }]),
+      { name: 'amount_cents', label: 'Amount received', type: 'money', required: true },
+      { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+      { name: 'date', label: 'Date received', type: 'date', required: true },
+      { name: 'method', label: 'Method', type: 'select', required: true, options: state.meta.paymentMethods },
+      { name: 'reference', label: 'Bank reference', max: 80 },
+      { name: 'language', label: 'Receipt language', type: 'select', required: true, options: state.meta.languages },
+      { name: 'notes', label: 'Internal notes', type: 'textarea', rows: 2, max: 2000 },
+    ],
+    submitLabel: 'Record payment',
+    onSubmit: async values => {
+      const body = { ...values, company_id: values.company_id ?? invoice.company.id };
+      if (invoice) body.allocations = [{ invoice_id: invoice.invoice.id, amount_cents: Math.min(values.amount_cents, invoice.balance_cents) }];
+      const result = await api('POST', '/api/payments', body);
+      toast('Payment recorded. The receipt is ready.');
+      go(`#/payments/${result.id}`);
     },
   });
 }
@@ -907,124 +1098,52 @@ async function viewQuotes({ params }) {
   return { title: 'Quotations', body };
 }
 
-// The printed document, in the quotation's language.
-const AR_MONTHS = months => (months === 1 ? 'الشهر الأول' : months === 2 ? 'أول شهرين' : months <= 10 ? `أول ${months} أشهر` : `أول ${months} شهراً`);
-const PAPER = {
-  en: {
-    title: 'Quotation', number: 'Quotation no.', date: 'Date', valid: 'Valid until', to: 'Prepared for', item: 'Description', qty: 'Qty',
-    unit: 'Unit price', discount: 'Discount', amount: 'Amount', perMonth: 'per month', monthly: 'Subscription per month',
-    billed: { quarterly: 'Billed every quarter', annual: 'Billed every year' }, once: 'One-off charges',
-    subtotal: months => `First ${months === 1 ? 'month' : `${months} months`}, before tax`, total: months => `Total for the first ${months === 1 ? 'month' : `${months} months`}`,
-    terms: 'Terms', trn: 'TRN', tax: label => label, locale: 'en-GB',
-  },
-  ar: {
-    title: 'عرض سعر', number: 'رقم العرض', date: 'التاريخ', valid: 'صالح حتى', to: 'مقدَّم إلى', item: 'البند', qty: 'الكمية',
-    unit: 'سعر الوحدة', discount: 'الخصم', amount: 'المبلغ', perMonth: 'شهرياً', monthly: 'الاشتراك الشهري',
-    billed: { quarterly: 'الفوترة كل ثلاثة أشهر', annual: 'الفوترة سنوياً' }, once: 'رسوم لمرة واحدة',
-    subtotal: months => `${AR_MONTHS(months)} قبل الضريبة`, total: months => `الإجمالي عن ${AR_MONTHS(months)}`,
-    terms: 'الشروط', trn: 'رقم التسجيل الضريبي', tax: label => (label === 'VAT' ? 'ضريبة القيمة المضافة' : label), locale: 'ar-AE',
-  },
-};
-const AR_EMIRATES = { dubai: 'دبي', abu_dhabi: 'أبوظبي', sharjah: 'الشارقة', ajman: 'عجمان', umm_al_quwain: 'أم القيوين', ras_al_khaimah: 'رأس الخيمة', fujairah: 'الفجيرة' };
-function paperDate(date, words) {
-  return date ? new Intl.DateTimeFormat(words.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn' })
-    .format(new Date(`${date}T00:00:00Z`)) : '';
-}
-const amount = (cents, currency) => html`<span dir="ltr" class="nowrap">${money(cents, currency, { exact: true, code: true })}</span>`;
-const percent = bp => `${(bp / 100).toFixed(2).replace(/\.?0+$/, '')}%`;
-
-function quotePaper(d, { editable = false } = {}) {
-  const { quote, totals, letterhead: head, company, contact } = d;
-  const words = PAPER[quote.language] || PAPER.en;
-  const discounts = d.lines.some(line => line.discount_bp);
-  const from = [head.business_email, head.business_phone, head.business_website].filter(Boolean);
-  const rows = [
-    totals.monthly_cents ? [words.monthly, totals.monthly_cents] : null,
-    totals.monthly_cents && words.billed[quote.billing_cycle] ? [words.billed[quote.billing_cycle], totals.per_period_cents] : null,
-    totals.once_cents ? [words.once, totals.once_cents] : null,
-    quote.tax_bp ? [words.subtotal(quote.term_months), totals.subtotal_cents] : null,
-    quote.tax_bp ? [`${words.tax(quote.tax_label || 'VAT')} ${percent(quote.tax_bp)}`, totals.tax_cents] : null,
-  ].filter(Boolean);
-  return html`<article class="paper" dir="${quote.language === 'ar' ? 'rtl' : 'ltr'}" lang="${quote.language}">
-    <header class="paper-head">
-      <div class="paper-brand"><span class="brand-mark" aria-hidden="true">J</span>
-        <div class="paper-from"><strong>${head.legal_name}</strong>
-          ${head.business_address ? html`<span class="pre">${head.business_address}</span>` : ''}
-          ${from.length ? html`<span dir="ltr">${from.join('  ·  ')}</span>` : ''}
-          ${head.tax_number ? html`<span>${words.trn}: <span dir="ltr">${head.tax_number}</span></span>` : ''}</div></div>
-      <div class="paper-title"><h1>${words.title}</h1>
-        <dl class="paper-meta"><dt>${words.number}</dt><dd dir="ltr">${quote.number}</dd><dt>${words.date}</dt><dd>${paperDate(quote.issue_date, words)}</dd>
-          ${quote.valid_until ? html`<dt>${words.valid}</dt><dd>${paperDate(quote.valid_until, words)}</dd>` : ''}</dl></div>
-    </header>
-    <section class="paper-to"><p class="paper-label">${words.to}</p><strong><bdi>${company.name}</bdi></strong>
-      ${contact ? html`<span><bdi>${contact.name}</bdi>${contact.title ? html`${quote.language === 'ar' ? '، ' : ', '}<bdi>${contact.title}</bdi>` : ''}</span>` : ''}
-      ${company.emirate && company.emirate !== 'outside' ? html`<span>${quote.language === 'ar' ? AR_EMIRATES[company.emirate] : label('emirates', company.emirate)}</span>` : ''}</section>
-    ${quote.intro ? html`<p class="paper-intro pre">${quote.intro}</p>` : ''}
-    <div class="paper-lines-wrap"><table class="paper-lines">
-      <thead><tr><th>${words.item}</th><th class="num">${words.qty}</th><th class="num">${words.unit}</th>${discounts ? html`<th class="num">${words.discount}</th>` : ''}<th class="num">${words.amount}</th>${editable ? html`<th class="no-print"><span class="sr-only">Change</span></th>` : ''}</tr></thead>
-      <tbody>${d.lines.map(line => html`<tr>
-        <td><bdi>${line.description}</bdi></td><td class="num">${line.quantity}</td>
-        <td class="num">${amount(line.unit_cents, quote.currency)}${line.frequency === 'monthly' ? html` <span class="suffix">${words.perMonth}</span>` : ''}</td>
-        ${discounts ? html`<td class="num">${line.discount_bp ? percent(line.discount_bp) : '—'}</td>` : ''}
-        <td class="num">${amount(line.amount_cents, quote.currency)}${line.frequency === 'monthly' ? html` <span class="suffix">${words.perMonth}</span>` : ''}</td>
-        ${editable ? html`<td class="no-print row-buttons"><button class="link-button" data-action="quote-line-edit" data-id="${line.id}">Edit</button><button class="link-button danger" data-action="quote-line-delete" data-id="${line.id}">Remove</button></td>` : ''}
-      </tr>`)}${d.lines.length ? '' : html`<tr><td colspan="6" class="muted">No lines yet.</td></tr>`}</tbody>
-    </table></div>
-    <section class="paper-totals">
-      ${rows.map(([text, cents]) => html`<div><span>${text}</span>${amount(cents, quote.currency)}</div>`)}
-      <div class="grand"><span>${words.total(quote.term_months)}</span>${amount(totals.total_cents, quote.currency)}</div>
-    </section>
-    ${quote.terms ? html`<section class="paper-terms"><p class="paper-label">${words.terms}</p><div class="pre">${quote.terms}</div></section>` : ''}
-    <footer class="paper-foot">${head.legal_name}${head.business_website ? html` · <span dir="ltr">${head.business_website}</span>` : ''}</footer>
-  </article>`;
-}
-
 async function viewQuote({ id }) {
   const d = await api('GET', `/api/quotes/${id}`);
   current = d;
   const { quote, deal } = d;
   const draft = quote.status === 'draft';
   const dealOpen = deal && openStages().some(stage => stage.id === deal.stage);
+  const unpublished = d.agreement && d.agreement.status !== 'published';
   const body = html`<div class="quote-page">
-    <div class="no-print record">
+    <div class="record">
       <a class="back" href="#/quotes">${raw(icon('back'))} Quotations</a>
       <header class="record-head">
         <div><h2>${quote.number}</h2><p><a href="#/companies/${d.company.id}" dir="auto">${d.company.name}</a>${deal ? html` · <a href="#/deals/${deal.id}" dir="auto">${deal.title}</a>` : ''}</p></div>
         <div class="tags">${quoteBadge(quote)}${badge(quote.language === 'ar' ? 'Arabic' : 'English')}<span class="big-money">${money(d.totals.total_cents, quote.currency)}<span class="per"> / ${quote.term_months} mo</span></span></div>
       </header>
       <div class="actions">
-        ${draft ? html`<button class="button" data-action="quote-edit">Edit details</button><button class="button" data-action="quote-line-add">${raw(icon('plus'))}<span>Add line</span></button>
-          <button class="button button-primary" data-action="quote-status" data-status="sent">Mark as sent</button>` : ''}
+        ${draft ? html`<button class="button" data-action="quote-edit">Edit details</button><button class="button" data-action="quote-line-add">${raw(icon('plus'))}<span>Add line</span></button>` : ''}
+        ${['draft', 'sent'].includes(quote.status) ? html`<button class="button button-primary" data-action="doc-email" data-type="quote">${raw(icon('mail'))}<span>${draft ? 'Send by email' : 'Email again'}</span></button>` : ''}
+        ${documentButtons('quote', quote.id)}
         ${quote.status === 'sent' ? html`<button class="button button-success" data-action="quote-status" data-status="accepted">${raw(icon('check'))}<span>Accepted</span></button>
-          <button class="button" data-action="quote-status" data-status="declined">Declined</button>
-          <a class="button" href="${quoteMail(d)}">${raw(icon('mail'))}<span>Email</span></a>` : ''}
+          <button class="button" data-action="quote-status" data-status="declined">Declined</button>` : ''}
         ${quote.status === 'accepted' && dealOpen ? html`<button class="button button-primary" data-action="quote-win">Mark the deal won</button>` : ''}
-        <button class="button" data-action="quote-print">${raw(icon('print'))}<span>Print or save PDF</span></button>
+        ${['sent', 'accepted'].includes(quote.status) ? html`<button class="button" data-action="quote-invoice" data-kind="proforma">Proforma invoice</button><button class="button" data-action="quote-invoice" data-kind="invoice">Invoice</button>` : ''}
         <button class="button button-quiet" data-action="quote-duplicate">Duplicate</button>
+        ${draft ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Mark sent without email</button>` : ''}
         ${quote.status === 'sent' ? html`<button class="button button-quiet" data-action="quote-status" data-status="draft">Back to draft</button>` : ''}
         ${['accepted', 'declined'].includes(quote.status) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
         ${draft ? html`<button class="button button-quiet" data-action="quote-delete">Delete draft</button>` : ''}
       </div>
+      ${unpublished && draft ? html`<p class="notice">The subscription agreement these terms refer to is still a draft. Have it reviewed, then publish it in Settings → Agreement before sending quotations.</p>` : ''}
       ${quote.expired ? html`<p class="notice">This quotation expired on ${fmtDate(quote.valid_until)}. Duplicate it to send a new one.</p>` : ''}
-      ${draft ? html`<p class="muted small">Draft: edit the details and lines here. Sending it moves the deal to Proposal. To send, print or save the PDF and email it.</p>`
-        : html`<p class="muted small">${quote.sent_at ? `Sent ${fmtDateTime(quote.sent_at)}. ` : ''}${quote.decided_at ? `${label('quoteStatuses', quote.status)} ${fmtDateTime(quote.decided_at)}. ` : ''}A sent quotation is not changed; Duplicate makes a new version.</p>`}
+      ${draft ? html`<section class="card"><header class="card-head"><h3>Lines</h3></header><div class="table-wrap"><table class="table">
+        <thead><tr><th>Description</th><th>Charged</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Discount</th><th class="num">Amount</th><th></th></tr></thead>
+        <tbody>${d.lines.map(line => html`<tr><td dir="auto">${line.description}</td><td>${label('lineFrequencies', line.frequency)}</td><td class="num">${line.quantity}</td>
+          <td class="num">${money(line.unit_cents, quote.currency, { exact: true })}</td><td class="num">${line.discount_bp ? `${line.discount_bp / 100}%` : '—'}</td>
+          <td class="num">${money(line.amount_cents, quote.currency, { exact: true })}</td>
+          <td class="row-buttons"><button class="link-button" data-action="quote-line-edit" data-id="${line.id}">Edit</button><button class="link-button danger" data-action="quote-line-delete" data-id="${line.id}">Remove</button></td></tr>`)}
+        ${d.lines.length ? '' : html`<tr><td colspan="7" class="muted">No lines yet.</td></tr>`}</tbody></table></div></section>`
+        : html`<p class="muted small">${quote.sent_at ? `Sent ${fmtDateTime(quote.sent_at)}${quote.agreement_version ? `, under agreement version ${quote.agreement_version}` : ''}. ` : ''}${quote.decided_at ? `${label('quoteStatuses', quote.status)} ${fmtDateTime(quote.decided_at)}. ` : ''}A sent quotation is not changed; Duplicate makes a new version.</p>`}
+      ${d.invoices.length ? html`<section class="card"><header class="card-head"><h3>Invoices from this quotation</h3></header><div class="items">${d.invoices.map(item => html`<a class="item" href="#/invoices/${item.id}">
+        <span class="item-main"><strong>${item.status === 'draft' ? 'Draft' : item.number}</strong><span class="muted">${label('invoiceKinds', item.kind)}</span></span>${money(item.amount_cents, item.currency, { exact: true })}</a>`)}</div></section>` : ''}
       ${quote.notes ? html`<p class="pre small"><strong>Internal notes:</strong> ${quote.notes}</p>` : ''}
+      ${emailList(d.emails)}
     </div>
-    ${quotePaper(d, { editable: draft })}
+    ${documentFrame('quote', quote.id)}
   </div>`;
-  return { title: `${quote.number} · ${d.company.name}`, body };
-}
-
-function quoteMail(d) {
-  const { quote, totals, contact } = d;
-  const arabic = quote.language === 'ar';
-  const name = contact ? firstName(contact.name) : '';
-  const total = money(totals.total_cents, quote.currency, { exact: true, code: true });
-  const subject = arabic ? `عرض سعر JAKH ERP رقم ${quote.number}` : `JAKH ERP quotation ${quote.number}`;
-  const text = arabic
-    ? `${name ? `مرحباً ${name}،` : 'مرحباً،'}\n\nمرفق عرض السعر رقم ${quote.number} لنظام JAKH ERP. الإجمالي عن ${AR_MONTHS(quote.term_months)}: ${total}.\n\n`
-    : `Hello${name ? ` ${name}` : ''},\n\nPlease find attached our JAKH ERP quotation ${quote.number}. Total for the first ${quote.term_months} months: ${total}${quote.valid_until ? `, valid until ${fmtDate(quote.valid_until)}` : ''}.\n\n`;
-  return `mailto:${contact?.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  return { title: `${quote.number} · ${d.company.name}`, body, after: fitFrames };
 }
 
 const quoteFields = d => [
@@ -1094,7 +1213,7 @@ async function newQuote({ companyId = null } = {}) {
 
 // ---- Settings ------------------------------------------------------------------------------------
 async function viewSettings() {
-  const [settings, account] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account')]);
+  const [settings, account, legal] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal')]);
   state.settings = settings;
   const body = html`<div class="settings">
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
@@ -1112,21 +1231,48 @@ async function viewSettings() {
       <div class="wide"><button class="button button-primary" type="submit">Save defaults</button></div>
     </form>
     <form class="card form-grid quote-settings" data-form="quote-settings">
-      <header class="card-head wide"><h3>Quotations</h3></header>
-      <p class="help wide">Printed at the top of every quotation. Empty fields are left off. Use a public business email here, not a private one.</p>
-      <div class="field"><label for="q-legal">Legal name</label><input id="q-legal" name="legal_name" value="${settings.legal_name}" maxlength="120" required></div>
-      <div class="field"><label for="q-trn">Tax registration number</label><input id="q-trn" name="tax_number" value="${settings.tax_number}" maxlength="40" dir="ltr"></div>
+      <header class="card-head wide"><h3>Letterhead and quotations</h3></header>
+      <p class="help wide">Printed at the top of every document. Empty fields are left off. Use a public business email: customers see it and their replies go to it.</p>
+      <div class="field wide"><label for="q-legal">Legal name</label><input id="q-legal" name="legal_name" value="${settings.legal_name}" maxlength="120" required></div>
       <div class="field wide"><label for="q-address">Address</label><textarea id="q-address" name="business_address" rows="2" maxlength="500" dir="auto">${settings.business_address}</textarea></div>
       <div class="field"><label for="q-email">Email</label><input id="q-email" type="email" name="business_email" value="${settings.business_email}"></div>
       <div class="field"><label for="q-phone">Phone</label><input id="q-phone" type="tel" name="business_phone" value="${settings.business_phone}"></div>
       <div class="field"><label for="q-web">Website</label><input id="q-web" name="business_website" value="${settings.business_website}"></div>
       <div class="field"><label for="q-valid">Valid for (days)</label><input id="q-valid" type="number" name="quote_validity_days" min="1" max="365" value="${settings.quote_validity_days}" required></div>
-      <div class="field"><label for="q-tax">Tax rate (%)</label><input id="q-tax" name="quote_tax" inputmode="decimal" value="${centsToInput(settings.quote_tax_bp)}" required><p class="help">0 leaves tax off new quotations.</p></div>
-      <div class="field"><label for="q-taxname">Tax name</label><input id="q-taxname" name="quote_tax_label" value="${settings.quote_tax_label}" maxlength="30"></div>
+      <div class="field"><label for="q-taxname">Tax name on quotations</label><input id="q-taxname" name="quote_tax_label" value="${settings.quote_tax_label}" maxlength="30"></div>
       <div class="field wide"><label for="q-terms-en">Terms (English)</label><textarea id="q-terms-en" name="quote_terms_en" rows="5" maxlength="4000">${settings.quote_terms_en}</textarea></div>
       <div class="field wide"><label for="q-terms-ar">Terms (Arabic)</label><textarea id="q-terms-ar" name="quote_terms_ar" rows="5" maxlength="4000" dir="rtl" lang="ar">${settings.quote_terms_ar}</textarea></div>
-      <p class="help wide">New quotations copy these; quotations already made keep their own.</p>
-      <div class="wide"><button class="button button-primary" type="submit">Save quotation details</button></div>
+      <p class="help wide">New quotations copy these; quotations already made keep their own. {payment_terms_days}, {notice_days} and {agreement_version} are filled in on the document.</p>
+      <div class="wide"><button class="button button-primary" type="submit">Save letterhead and quotations</button></div>
+    </form>
+    <form class="card form-grid" data-form="billing-settings">
+      <header class="card-head wide"><h3>VAT and invoicing</h3></header>
+      ${settings.vat_charged ? html`<p class="notice notice-good wide">VAT is charged at ${settings.vat_rate_bp / 100}% and invoices are tax invoices with your TRN.</p>`
+        : html`<p class="notice wide">No TRN yet, so no VAT is charged and invoices are plain invoices. Enter the TRN once JAKH Enterprises is registered.</p>`}
+      <div class="field"><label for="b-trn">TRN (tax registration number)</label><input id="b-trn" name="tax_number" value="${settings.tax_number}" maxlength="40" dir="ltr" inputmode="numeric"></div>
+      <div class="field"><label for="b-vat">VAT rate (%)</label><input id="b-vat" name="vat_rate" inputmode="decimal" value="${centsToInput(settings.vat_rate_bp)}" required><p class="help">The UAE standard rate is 5%.</p></div>
+      <div class="field"><label for="b-days">Invoices due after (days)</label><input id="b-days" type="number" name="payment_terms_days" min="0" max="120" value="${settings.payment_terms_days}" required></div>
+      <div class="field"><label for="b-bank">Bank</label><input id="b-bank" name="bank_name" value="${settings.bank_name}" maxlength="80"></div>
+      <div class="field"><label for="b-account">Account name</label><input id="b-account" name="bank_account_name" value="${settings.bank_account_name}" maxlength="120"></div>
+      <div class="field"><label for="b-iban">IBAN</label><input id="b-iban" name="bank_iban" value="${settings.bank_iban}" maxlength="40" dir="ltr"></div>
+      <div class="field"><label for="b-swift">SWIFT/BIC</label><input id="b-swift" name="bank_swift" value="${settings.bank_swift}" maxlength="20" dir="ltr"></div>
+      <p class="help wide">Tax invoices show both parties' details and TRNs, VAT per line and, for USD invoices, the totals in AED at 3.6725. Have your accountant check one before you rely on it. The UAE has announced mandatory e-invoicing through accredited providers, phased in from 2026 to 2027 by company size; these PDFs are not e-invoices.</p>
+      <div class="wide"><button class="button button-primary" type="submit">Save VAT and invoicing</button></div>
+    </form>
+    <form class="card form-grid" data-form="agreement-settings">
+      <header class="card-head wide"><h3>Agreement</h3></header>
+      <div class="wide items">${legal.documents.map(doc => html`<div class="item">
+        <span class="item-main"><strong>${doc.title}, version ${doc.version}</strong><span class="muted">${doc.status === 'published' ? `Published ${fmtDate(doc.published_at.slice(0, 10))}` : 'Draft for legal review: not published'}</span></span>
+        <span class="row-buttons"><button type="button" class="link-button" data-action="legal-view" data-id="${doc.id}">Read</button>
+          ${doc.status === 'draft' ? html`<button type="button" class="link-button" data-action="legal-edit" data-id="${doc.id}">Edit</button><button type="button" class="link-button" data-action="legal-publish" data-id="${doc.id}">Publish</button>`
+            : html`<button type="button" class="link-button" data-action="legal-version" data-id="${doc.id}">New version</button>`}</span></div>`)}</div>
+      <p class="help wide">The standard agreement every quotation refers to. It is a starting draft written for JAKH; a UAE lawyer should review it before you publish it.</p>
+      <div class="field"><label for="a-notice">Notice before renewal (days)</label><input id="a-notice" type="number" name="notice_days" min="1" max="180" value="${settings.notice_days}" required></div>
+      <div class="field"><label for="a-suspend">Overdue days before suspension</label><input id="a-suspend" type="number" name="suspension_days" min="1" max="180" value="${settings.suspension_days}" required></div>
+      <div class="field"><label for="a-export">Days to collect the final backup</label><input id="a-export" type="number" name="export_days" min="7" max="180" value="${settings.export_days}" required></div>
+      <div class="field"><label for="a-law">Governing law</label><input id="a-law" name="jurisdiction" value="${settings.jurisdiction}" maxlength="120" required></div>
+      <div class="field wide"><label for="a-courts">Courts</label><input id="a-courts" name="courts" value="${settings.courts}" maxlength="120" required><p class="help">For example "Dubai, United Arab Emirates". Left as a placeholder until the licence emirate is chosen.</p></div>
+      <div class="wide"><button class="button button-primary" type="submit">Save agreement settings</button></div>
     </form>
     <section class="card"><header class="card-head"><h3>Your data</h3></header>
       <p>Download everything for safekeeping: a complete backup (all records and history, JSON) or spreadsheets (CSV, opens in Excel).</p>
@@ -1142,7 +1288,9 @@ async function viewSettings() {
       <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" name="password" autocomplete="new-password" minlength="12" required><p class="help">At least 12 characters.</p></div>
       <div class="wide actions"><button class="button button-primary" type="submit">Change password</button><button class="button button-quiet" type="button" data-action="sign-out-all">Sign out on every device</button></div>
     </form>
-    <p class="footnote">JAKH CRM ${state.version}</p>
+    <section class="card"><header class="card-head"><h3>On this server</h3></header>${details([
+      ['Email to customers', state.services.email ? 'Connected (Brevo)' : 'Not connected'], ['PDF documents', state.services.pdf ? 'Connected (sandboxed renderer)' : 'Not connected: Print is used instead'],
+      ['Version', state.version]])}</section>
   </div>`;
   return { title: 'Settings', body };
 }
@@ -1256,7 +1404,106 @@ const actions = {
   },
   'new-deal': button => newDeal(button.dataset.company ? Number(button.dataset.company) : null),
   'new-company': newCompany,
-  'new-invoice': button => invoiceForm({ companyId: button.dataset.company ? Number(button.dataset.company) : null, subscriptionId: button.dataset.subscription ? Number(button.dataset.subscription) : null }),
+  'new-invoice': button => newInvoice({ companyId: button.dataset.company ? Number(button.dataset.company) : null }),
+  'payment-new': button => paymentForm({ invoiceId: button.dataset.invoice ? Number(button.dataset.invoice) : null, companyId: button.dataset.company ? Number(button.dataset.company) : null }),
+  'invoice-edit': () => openForm({
+    title: 'Invoice details', fields: invoiceHeaderFields(current), values: current.invoice,
+    onSubmit: async values => { await api('PATCH', `/api/invoices/${current.invoice.id}`, { ...values, version: current.invoice.version }); rerender(); },
+  }),
+  'invoice-line-add': () => invoiceLineForm(current),
+  'invoice-line-edit': button => invoiceLineForm(current, current.lines.find(line => line.id === Number(button.dataset.id))),
+  'invoice-line-delete': async button => {
+    await api('DELETE', `/api/invoices/${current.invoice.id}/lines/${button.dataset.id}`, { version: current.invoice.version });
+    rerender();
+  },
+  'invoice-issue': async () => {
+    if (!(await confirmDialog({ title: 'Issue this document?', message: 'It gets the next number and can no longer be changed. Corrections are made with a credit note.', confirmLabel: 'Issue' }))) return;
+    await api('POST', `/api/invoices/${current.invoice.id}/issue`, { version: current.invoice.version });
+    toast('Issued.');
+    rerender();
+  },
+  'invoice-convert': async () => {
+    const result = await api('POST', `/api/invoices/${current.invoice.id}/convert`, {});
+    toast('Invoice drafted from the proforma.');
+    go(`#/invoices/${result.id}`);
+  },
+  'invoice-credit': async () => {
+    if (!(await confirmDialog({ title: 'Make a credit note?', message: 'A draft credit note for the whole invoice is made. Remove or reduce lines for a partial credit, then issue it.', confirmLabel: 'Make the draft' }))) return;
+    const result = await api('POST', `/api/invoices/${current.invoice.id}/credit`, {});
+    go(`#/invoices/${result.id}`);
+  },
+  'invoice-delete': async () => {
+    if (!(await confirmDialog({ title: 'Delete this draft?', message: 'It has no number yet, so nothing is lost from the numbering.', confirmLabel: 'Delete', danger: true }))) return;
+    await api('DELETE', `/api/invoices/${current.invoice.id}`, {});
+    go('#/billing');
+  },
+  'payment-delete': async () => {
+    if (!(await confirmDialog({ title: `Remove payment ${current.payment.number}?`, message: 'Use this only for a payment recorded by mistake. The invoices it paid become unpaid again. If the receipt was sent, tell the customer.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/payments/${current.payment.id}`, {});
+    go('#/billing?tab=payments');
+  },
+  'customer-invoice': async () => {
+    const result = await api('POST', `/api/customers/${current.subscription.id}/invoice`, {});
+    toast('Invoice drafted for the next billing period.');
+    go(`#/invoices/${result.id}`);
+  },
+  'quote-invoice': async button => {
+    const result = await api('POST', `/api/quotes/${current.quote.id}/invoice`, { kind: button.dataset.kind });
+    toast(`${button.dataset.kind === 'proforma' ? 'Proforma invoice' : 'Invoice'} drafted.`);
+    go(`#/invoices/${result.id}`);
+  },
+  'doc-print': () => {
+    const frame = document.querySelector('.doc-frame iframe');
+    if (frame?.contentWindow) frame.contentWindow.print();
+  },
+  'statement-open': () => window.open(`/api/documents/statement/${current.company.id}`, '_blank', 'noopener'),
+  'statement-email': async () => {
+    const d = await api('GET', `/api/companies/${current.company.id}/statement`);
+    const balance = d.rows.length ? d.rows[d.rows.length - 1].balance_cents : 0;
+    composeEmail({ type: 'statement', id: current.company.id, language: d.language, contacts: d.contacts,
+      facts: { date: langDate(d.today, d.language), amount: money(balance, d.currency, { exact: true, code: true }) } });
+  },
+  'doc-email': button => {
+    const type = button.dataset.type;
+    if (type === 'quote') {
+      return composeEmail({ type, id: current.quote.id, language: current.quote.language, contacts: current.contacts.map(item => ({ ...item, email: item.email })), contact: current.contact,
+        facts: { number: current.quote.number, valid: langDate(current.quote.valid_until, current.quote.language) } });
+    }
+    if (type === 'invoice') {
+      const { invoice } = current;
+      const english = current.taxRegistered && invoice.kind !== 'proforma' ? (invoice.kind === 'credit_note' ? 'Tax credit note' : 'Tax invoice') : label('invoiceKinds', invoice.kind);
+      return composeEmail({ type, id: invoice.id, language: invoice.language, contacts: current.contacts, contact: current.contact,
+        facts: { title: invoice.language === 'ar' ? AR_KIND[invoice.kind] : english, number: invoice.status === 'draft' ? '' : invoice.number, amount: money(current.totals.total_cents, invoice.currency, { exact: true, code: true }),
+          due: invoice.kind === 'invoice' ? langDate(invoice.due_date, invoice.language) : '', bank: Boolean(state.settings.bank_iban), legal: state.settings.legal_name } });
+    }
+    if (type === 'receipt') {
+      const { payment } = current;
+      return composeEmail({ type, id: payment.id, language: payment.language, contacts: current.contacts,
+        facts: { number: payment.number, amount: money(payment.amount_cents, payment.currency, { exact: true, code: true }), date: langDate(payment.date, payment.language) } });
+    }
+    return null;
+  },
+  'legal-view': button => window.open(`/api/documents/agreement/${button.dataset.id}`, '_blank', 'noopener'),
+  'legal-edit': async button => {
+    const { document } = await api('GET', `/api/legal/${button.dataset.id}`);
+    openForm({
+      title: `${document.title}, version ${document.version} (draft)`,
+      intro: 'Placeholders in braces, such as {legal_name}, {payment_terms_days}, {notice_days}, {jurisdiction} and {courts}, are filled from Settings when the document is shown.',
+      values: document, fields: [{ name: 'title', label: 'Title', required: true, max: 120, wide: true }, { name: 'body', label: 'Text', type: 'textarea', rows: 18, required: true, max: 60000 }],
+      onSubmit: async values => { await api('PATCH', `/api/legal/${document.id}`, values); toast('Draft saved.'); rerender(); },
+    });
+  },
+  'legal-publish': async button => {
+    if (!(await confirmDialog({ title: 'Publish this version?', message: 'Have it reviewed by a UAE lawyer first. Once published it is never changed; quotations sent from now on refer to it. Later changes are a new version.', confirmLabel: 'Publish' }))) return;
+    await api('POST', `/api/legal/${button.dataset.id}/publish`, {});
+    toast('Published.');
+    rerender();
+  },
+  'legal-version': async button => {
+    await api('POST', `/api/legal/${button.dataset.id}/version`, {});
+    toast('A new draft version was made.');
+    rerender();
+  },
   'sign-out': async () => { await api('POST', '/api/logout').catch(() => {}); showLogin('You are signed out.'); },
   'sign-out-all': async () => {
     if (!(await confirmDialog({ title: 'Sign out on every device?', message: 'Every browser and phone signed in to JAKH CRM, this one included, will need the password again.', confirmLabel: 'Sign out everywhere' }))) return;
@@ -1388,28 +1635,7 @@ const actions = {
     toast('Draft deleted.');
     go('#/quotes');
   },
-  'quote-print': () => {
-    const before = document.title;
-    document.title = `${current.quote.number} ${current.company.name}`;
-    window.addEventListener('afterprint', () => { document.title = before; }, { once: true });
-    window.print();
-  },
-  'invoice-status': async button => {
-    const invoice = findInvoice(button.dataset.id);
-    await api('PATCH', `/api/invoices/${invoice.id}`, { version: invoice.version, status: button.dataset.status });
-    toast(`Invoice ${invoice.number} marked ${button.dataset.status}.`);
-    rerender();
-  },
-  'invoice-paid': button => {
-    const invoice = findInvoice(button.dataset.id);
-    openForm({ title: `Invoice ${invoice.number} paid`, values: { paid_date: todayUae() }, fields: [{ name: 'paid_date', label: 'Paid on', type: 'date', required: true }], submitLabel: 'Mark paid',
-      onSubmit: async values => { await api('PATCH', `/api/invoices/${invoice.id}`, { version: invoice.version, status: 'paid', paid_date: values.paid_date }); toast('Marked paid.'); rerender(); } });
-  },
-  'invoice-edit': button => invoiceForm({ invoice: findInvoice(button.dataset.id) }),
 };
-function findInvoice(id) {
-  return current.invoices.find(item => item.id === Number(id));
-}
 
 document.addEventListener('click', async event => {
   const button = event.target.closest('[data-action]');
@@ -1457,16 +1683,28 @@ const forms = {
     toast('Defaults saved.');
   },
   'quote-settings': async form => {
-    const tax = inputToCents(form.elements.quote_tax.value);
-    if (!Number.isInteger(tax) || tax > 10000) throw new Error('Enter a tax rate such as 0 or 5.');
     const text = name => form.elements[name].value.trim() || null;
     state.settings = await api('PATCH', '/api/settings', {
-      legal_name: form.elements.legal_name.value, tax_number: text('tax_number'), business_address: text('business_address'),
+      legal_name: form.elements.legal_name.value, business_address: text('business_address'),
       business_email: text('business_email'), business_phone: text('business_phone'), business_website: text('business_website'),
-      quote_validity_days: Number(form.elements.quote_validity_days.value), quote_tax_bp: tax, quote_tax_label: text('quote_tax_label'),
+      quote_validity_days: Number(form.elements.quote_validity_days.value), quote_tax_label: text('quote_tax_label'),
       quote_terms_en: text('quote_terms_en'), quote_terms_ar: text('quote_terms_ar'),
     });
-    toast('Quotation details saved.');
+    toast('Letterhead and quotation details saved.');
+  },
+  'billing-settings': async form => {
+    const vat = inputToCents(form.elements.vat_rate.value);
+    if (!Number.isInteger(vat) || vat > 10000) throw new Error('Enter a VAT rate such as 5.');
+    const text = name => form.elements[name].value.trim() || null;
+    state.settings = await api('PATCH', '/api/settings', { tax_number: text('tax_number'), vat_rate_bp: vat, payment_terms_days: Number(form.elements.payment_terms_days.value),
+      bank_name: text('bank_name'), bank_account_name: text('bank_account_name'), bank_iban: text('bank_iban'), bank_swift: text('bank_swift') });
+    toast('VAT and invoicing saved.');
+    rerender();
+  },
+  'agreement-settings': async form => {
+    state.settings = await api('PATCH', '/api/settings', { notice_days: Number(form.elements.notice_days.value), suspension_days: Number(form.elements.suspension_days.value),
+      export_days: Number(form.elements.export_days.value), jurisdiction: form.elements.jurisdiction.value, courts: form.elements.courts.value });
+    toast('Agreement settings saved.');
   },
   password: async form => {
     await api('POST', '/api/password', { current: form.elements.current.value, password: form.elements.password.value });
@@ -1532,7 +1770,7 @@ function showLogin(message = '') {
 async function start() {
   try {
     const data = await api('GET', '/api/session');
-    Object.assign(state, { user: data.user, meta: data.meta, settings: data.settings, version: data.version });
+    Object.assign(state, { user: data.user, meta: data.meta, settings: data.settings, version: data.version, services: data.services || {} });
     session.csrf = data.csrf;
     renderShell();
     await route();

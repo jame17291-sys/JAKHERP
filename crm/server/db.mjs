@@ -212,6 +212,103 @@ const MIGRATIONS = [
   );
   CREATE INDEX quote_lines_quote ON quote_lines(quote_id, position);
   `,
+  `
+  ALTER TABLE companies ADD COLUMN address TEXT;
+  ALTER TABLE companies ADD COLUMN trn TEXT;
+  ALTER TABLE companies ADD COLUMN vat_treatment TEXT NOT NULL DEFAULT 'standard';
+  ALTER TABLE quotes ADD COLUMN agreement_version INTEGER;
+  ALTER TABLE quotes ADD COLUMN accepted_name TEXT;
+  ALTER TABLE quotes ADD COLUMN accepted_title TEXT;
+  ALTER TABLE quotes ADD COLUMN accepted_ip TEXT;
+  ALTER TABLE quotes ADD COLUMN accepted_sha256 TEXT;
+  ALTER TABLE quotes ADD COLUMN decline_reason TEXT;
+  ALTER TABLE subscriptions ADD COLUMN quote_id INTEGER REFERENCES quotes(id) ON DELETE SET NULL;
+  ALTER TABLE subscriptions ADD COLUMN term_months INTEGER NOT NULL DEFAULT 12;
+  ALTER TABLE subscriptions ADD COLUMN term_end TEXT;
+  ALTER TABLE subscriptions ADD COLUMN auto_renew INTEGER NOT NULL DEFAULT 1;
+  ALTER TABLE subscriptions ADD COLUMN billed_until TEXT;
+
+  ALTER TABLE invoices ADD COLUMN kind TEXT NOT NULL DEFAULT 'invoice';
+  ALTER TABLE invoices ADD COLUMN language TEXT NOT NULL DEFAULT 'en';
+  ALTER TABLE invoices ADD COLUMN contact_id INTEGER REFERENCES contacts(id) ON DELETE SET NULL;
+  ALTER TABLE invoices ADD COLUMN quote_id INTEGER REFERENCES quotes(id) ON DELETE SET NULL;
+  ALTER TABLE invoices ADD COLUMN source_id INTEGER REFERENCES invoices(id) ON DELETE SET NULL;
+  ALTER TABLE invoices ADD COLUMN period_start TEXT;
+  ALTER TABLE invoices ADD COLUMN period_end TEXT;
+  ALTER TABLE invoices ADD COLUMN issued_at TEXT;
+  ALTER TABLE invoices ADD COLUMN snapshot TEXT;
+  CREATE INDEX invoices_kind ON invoices(kind, status);
+  CREATE TABLE invoice_lines (
+    id INTEGER PRIMARY KEY,
+    invoice_id INTEGER NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    description TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    unit_cents INTEGER NOT NULL,
+    discount_bp INTEGER NOT NULL DEFAULT 0,
+    tax_bp INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX invoice_lines_invoice ON invoice_lines(invoice_id, position);
+  INSERT INTO invoice_lines (invoice_id, position, description, quantity, unit_cents, discount_bp, tax_bp, created_at)
+    SELECT id, 1, description, 1, amount_cents, 0, 0, created_at FROM invoices;
+
+  CREATE TABLE payments (
+    id INTEGER PRIMARY KEY,
+    number TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    company_id INTEGER NOT NULL REFERENCES companies(id),
+    date TEXT NOT NULL,
+    amount_cents INTEGER NOT NULL,
+    currency TEXT NOT NULL,
+    method TEXT NOT NULL,
+    reference TEXT,
+    notes TEXT,
+    language TEXT NOT NULL DEFAULT 'en',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE INDEX payments_company ON payments(company_id, date);
+  CREATE TABLE payment_allocations (
+    id INTEGER PRIMARY KEY,
+    payment_id INTEGER NOT NULL REFERENCES payments(id) ON DELETE CASCADE,
+    invoice_id INTEGER NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+    amount_cents INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX allocations_invoice ON payment_allocations(invoice_id);
+  CREATE INDEX allocations_payment ON payment_allocations(payment_id);
+
+  CREATE TABLE legal_documents (
+    id INTEGER PRIMARY KEY,
+    key TEXT NOT NULL,
+    version INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    status TEXT NOT NULL,
+    published_at TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    UNIQUE (key, version)
+  );
+
+  CREATE TABLE emails (
+    id INTEGER PRIMARY KEY,
+    kind TEXT NOT NULL,
+    record_id INTEGER,
+    company_id INTEGER REFERENCES companies(id) ON DELETE SET NULL,
+    to_address TEXT NOT NULL,
+    cc TEXT,
+    subject TEXT NOT NULL,
+    body TEXT NOT NULL,
+    attachment TEXT,
+    status TEXT NOT NULL,
+    error TEXT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX emails_record ON emails(kind, record_id);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

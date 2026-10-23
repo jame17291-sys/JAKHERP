@@ -1,3 +1,5 @@
+import { QUOTE_TERMS } from './legal.mjs';
+
 // Business vocabulary and rules for JAKH's own sales: website enquiries become
 // deals, won deals become subscriptions ($ per user per month), subscriptions
 // are billed. Shared by the server and (through /api/meta) the browser.
@@ -55,7 +57,13 @@ export const IMPLEMENTATION_STAGES = {
 export const BILLING_CYCLES = { monthly: 'Monthly', quarterly: 'Quarterly', annual: 'Annual' };
 export const CYCLE_MONTHS = { monthly: 1, quarterly: 3, annual: 12 };
 
-export const INVOICE_STATUSES = { draft: 'Draft', sent: 'Sent', paid: 'Paid', void: 'Void' };
+export const INVOICE_STATUSES = { draft: 'Draft', sent: 'Issued', paid: 'Paid', converted: 'Invoiced', void: 'Void' };
+export const INVOICE_KINDS = { invoice: 'Invoice', proforma: 'Proforma invoice', credit_note: 'Credit note' };
+export const PAYMENT_METHODS = { bank_transfer: 'Bank transfer', cheque: 'Cheque', cash: 'Cash', card: 'Card', other: 'Other' };
+// UAE VAT: 5% standard rate; a supply can be zero-rated (for example some exports
+// of services). VAT is charged only once JAKH's TRN is entered in Settings.
+export const VAT_TREATMENTS = { standard: 'Standard rate (UAE)', zero_rated: 'Zero-rated' };
+export const UAE_VAT_BP = 500;
 
 // Quotations for the JAKH ERP subscription. Lines are charged per month (the
 // subscription) or once (implementation, migration, training). The document
@@ -75,18 +83,6 @@ export const QUOTE_INTRO = {
   en: 'Thank you for considering JAKH ERP. Please find our quotation below.',
   ar: 'شكراً لاهتمامكم بنظام JAKH ERP. يسعدنا أن نقدم لكم عرض السعر التالي.',
 };
-// Only facts the owner confirmed: price basis, hosting paid to Google, about three months.
-export const QUOTE_TERMS = {
-  en: ['1. The JAKH ERP subscription includes all apps and is priced per user per month.',
-    '2. Hosting on Google Cloud is not included. It is agreed per project and paid directly to Google.',
-    '3. Implementation usually takes about three months, depending on scope.',
-    '4. This quotation is valid until the date shown.'].join('\n'),
-  ar: ['1. يشمل اشتراك JAKH ERP جميع التطبيقات، ويُسعَّر لكل مستخدم شهرياً.',
-    '2. الاستضافة على Google Cloud غير مشمولة، ويُتفق عليها لكل مشروع وتُدفع مباشرةً إلى Google.',
-    '3. يستغرق التنفيذ عادةً نحو ثلاثة أشهر حسب نطاق العمل.',
-    '4. هذا العرض صالح حتى التاريخ المذكور.'].join('\n'),
-};
-
 export function lineAmount(line) {
   return Math.round((line.quantity * line.unit_cents * (10000 - (line.discount_bp || 0))) / 10000);
 }
@@ -128,10 +124,20 @@ export const DEFAULT_SETTINGS = {
   business_website: 'jakh.net',
   tax_number: '',
   quote_validity_days: '30',
-  quote_tax_bp: '0',
   quote_tax_label: 'VAT',
   quote_terms_en: QUOTE_TERMS.en,
   quote_terms_ar: QUOTE_TERMS.ar,
+  vat_rate_bp: String(UAE_VAT_BP),
+  payment_terms_days: '14',
+  notice_days: '30',
+  suspension_days: '30',
+  export_days: '30',
+  jurisdiction: 'the United Arab Emirates',
+  courts: '[emirate to be confirmed]',
+  bank_name: '',
+  bank_account_name: '',
+  bank_iban: '',
+  bank_swift: '',
 };
 
 // Asia/Dubai is UTC+4 all year (no daylight saving). The UAE weekend is
@@ -176,6 +182,6 @@ export function meta() {
     invoiceStatuses: INVOICE_STATUSES, lostReasons: LOST_REASONS, activityKinds: ACTIVITY_KINDS,
     loggedActivityKinds: LOGGED_ACTIVITY_KINDS, currencies: CURRENCIES,
     quoteStatuses: QUOTE_STATUSES, lineFrequencies: LINE_FREQUENCIES, termMonths: TERM_MONTHS, lineTemplates: LINE_TEMPLATES,
-    quoteIntro: QUOTE_INTRO,
+    quoteIntro: QUOTE_INTRO, invoiceKinds: INVOICE_KINDS, paymentMethods: PAYMENT_METHODS, vatTreatments: VAT_TREATMENTS,
   };
 }

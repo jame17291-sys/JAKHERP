@@ -115,6 +115,16 @@ class CrmReleaseTool(unittest.TestCase):
         self.assertNotIn('--publish', crm.HARDENING)
         self.assertTrue(crm.CRM_IP.startswith('10.79.0.') and crm.GATEWAY_IP.startswith('10.79.0.'))
 
+    def test_the_pdf_renderer_is_internal_and_separate_from_the_crm_network(self):
+        import ipaddress
+        crm_net, pdf_net = ipaddress.ip_network(crm.SUBNET), ipaddress.ip_network(crm.PDF_SUBNET)
+        self.assertFalse(crm_net.overlaps(pdf_net))
+        source = (ROOT / 'deploy/release/crm_release.py').read_text()
+        self.assertIn("'docker', 'network', 'create', '--internal', '--subnet', PDF_SUBNET, PDF_NETWORK", source)
+        self.assertIn("'%s:/run/control/pdf-token:ro' % crm_copy", source)
+        self.assertIn('release.PDF_SECCOMP_SHA256', source)
+        self.assertNotIn('--no-sandbox', source)
+
     def test_the_backup_timer_runs_the_installed_copy(self):
         service = crm.UNITS['jakh-crm-backup.service']
         self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py backup', service)

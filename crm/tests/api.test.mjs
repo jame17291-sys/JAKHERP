@@ -165,15 +165,20 @@ describe('selling: enquiry → deal → customer → invoice', () => {
     assert.equal(summary.customers.annual_usd_cents, 15400 * 12);
 
     const invoice = await crm.request('POST', '/api/invoices', { company_id: customer.company.id, subscription_id: customer.subscription.id, description: 'Subscription',
-      issue_date: '2026-01-01', due_date: '2026-01-15', amount_cents: 15400, currency: 'USD', status: 'sent' });
+      issue_date: '2026-01-01', due_date: '2026-01-15', amount_cents: 15400, currency: 'USD' });
     assert.equal(invoice.status, 200, JSON.stringify(invoice.data));
+    let draft = (await crm.request('GET', `/api/invoices/${invoice.data.id}`)).data;
+    assert.equal(draft.invoice.status, 'draft');
+    assert.equal(draft.totals.total_cents, 15400);
+    const issued = await crm.request('POST', `/api/invoices/${invoice.data.id}/issue`, { version: draft.invoice.version });
+    assert.equal(issued.status, 200, JSON.stringify(issued.data));
+    assert.match(issued.data.invoice.number, /^JAKH-INV-\d{4}-0001$/);
     const { invoices } = (await crm.request('GET', '/api/invoices?status=overdue')).data;
     assert.equal(invoices.length, 1);
-    assert.match(invoices[0].number, /^JAKH-\d{4}-0001$/);
-    assert.equal((await crm.request('POST', '/api/invoices', { company_id: customer.company.id, number: invoices[0].number, description: 'Dup', issue_date: '2026-01-01',
-      amount_cents: 1, currency: 'USD', status: 'draft' })).data.field, 'number');
-    const paid = await crm.request('PATCH', `/api/invoices/${invoices[0].id}`, { version: invoices[0].version, status: 'paid' });
-    assert.equal(paid.status, 200);
+    assert.equal((await crm.request('PATCH', `/api/invoices/${invoice.data.id}`, { version: issued.data.invoice.version, notes: 'x' })).status, 400, 'an issued invoice is not changed');
+    const payment = await crm.request('POST', '/api/payments', { company_id: customer.company.id, amount_cents: 15400, currency: 'USD', reference: 'TT-1' });
+    assert.equal(payment.status, 200, JSON.stringify(payment.data));
+    assert.equal((await crm.request('GET', `/api/invoices/${invoice.data.id}`)).data.invoice.status, 'paid', 'the payment went to the open invoice');
     assert.equal((await crm.request('GET', '/api/summary')).data.billing.outstanding_usd_cents, 0);
   });
 
@@ -259,7 +264,8 @@ describe('quotations for the JAKH ERP subscription', () => {
     assert.match(quote.number, /^JAKH-Q-\d{4}-0001$/);
     assert.equal(quote.status, 'draft');
     assert.equal(quote.language, 'en');
-    assert.match(quote.terms, /Hosting on Google Cloud is not included/);
+    assert.match(quote.terms, /JAKH Subscription Agreement \(version \{agreement_version\}\)/);
+    assert.doesNotMatch(quote.terms, /Google Cloud|three months/);
     assert.deepEqual(lines.map(line => [line.frequency, line.quantity, line.unit_cents]), [['monthly', 25, 700], ['once', 1, 500000]]);
     assert.equal(totals.monthly_cents, 17500);
     assert.equal(totals.total_cents, 17500 * 12 + 500000);
@@ -309,7 +315,8 @@ describe('quotations for the JAKH ERP subscription', () => {
     const { data: { id } } = await crm.request('POST', '/api/quotes', { deal_id: dealId, language: 'ar' });
     let d = (await crm.request('GET', `/api/quotes/${id}`)).data;
     assert.match(d.quote.intro, /JAKH ERP/);
-    assert.match(d.quote.terms, /Google Cloud غير مشمولة/);
+    assert.match(d.quote.terms, /اتفاقية اشتراك JAKH/);
+    assert.match(d.terms, /الإصدار 1/, 'the agreement version is filled in');
     assert.match(d.lines[0].description, /^اشتراك JAKH ERP/);
     d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, language: 'en' })).data;
     assert.match(d.lines[0].description, /^JAKH ERP subscription/);
@@ -332,13 +339,17 @@ describe('quotations for the JAKH ERP subscription', () => {
   });
 
   test('letterhead settings, exports and restore include quotations', async () => {
-    const saved = await crm.request('PATCH', '/api/settings', { legal_name: 'JAKH Enterprises', business_email: 'hello@example.com', tax_number: null, quote_tax_bp: 500 });
-    assert.equal(saved.status, 200, JSON.stringify(saved.data));
-    assert.equal(saved.data.business_email, 'hello@example.com');
-    assert.equal(saved.data.tax_number, '');
-    assert.equal(saved.data.quote_tax_bp, 500);
+    const cleared = await crm.request('PATCH', '/api/settings', { legal_name: 'JAKH Enterprises', business_email: 'hello@example.com', tax_number: null });
+    assert.equal(cleared.status, 200, JSON.stringify(cleared.data));
+    assert.equal(cleared.data.tax_number, '');
+    assert.equal(cleared.data.vat_charged, false);
+    const before = await crm.request('POST', '/api/quotes', { deal_id: dealId });
+    assert.equal((await crm.request('GET', `/api/quotes/${before.data.id}`)).data.quote.tax_bp, 0, 'no VAT without a TRN');
+    const saved = await crm.request('PATCH', '/api/settings', { tax_number: '100000000000003' });
+    assert.equal(saved.data.vat_charged, true);
+    assert.equal(saved.data.vat_rate_bp, 500, 'the UAE standard rate');
     const { data: { id } } = await crm.request('POST', '/api/quotes', { deal_id: dealId });
-    assert.equal((await crm.request('GET', `/api/quotes/${id}`)).data.quote.tax_bp, 500, 'new quotations take the tax rate');
+    assert.equal((await crm.request('GET', `/api/quotes/${id}`)).data.quote.tax_bp, 500, 'with a TRN new quotations charge 5% VAT');
     const backup = (await crm.request('GET', '/api/export/backup.json')).data;
     assert.ok(backup.tables.quotes.length >= 4 && backup.tables.quote_lines.length >= 4);
     assert.equal((await crm.request('GET', '/api/export/quote_lines.csv')).status, 200);

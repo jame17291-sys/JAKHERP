@@ -4,9 +4,11 @@
 Run on the VM as root from the shipped checkout:  sudo python3 deploy/release/crm_release.py STAGE
   plan            read-only: what is there, and which stage may run next
   install         the CRM image from this checkout's crm/, its network (10.79.0.0/28), volume and
-                  container (reachable only on that network until route); the website's intake key
-                  check (SHA-256 only) and new-enquiry emails with the website's own Brevo key, sender
-                  and recipient, read from the website container and never printed
+                  container (reachable only on that network until route); its own sandboxed PDF
+                  renderer (jakh.net's reviewed renderer image, internal network 10.79.0.32/28); the
+                  website's intake key check (SHA-256 only); new-enquiry emails and customer emails with
+                  the website's own Brevo key, sender and recipient, read from the website container and
+                  never printed
   owner           the owner's account, signing in with the website's private enquiry address; the
                   password is typed into the container's own hidden prompt. --reset sets a new one
   route           after "tenant.py --tenant ops retire-export": ops.jakh.net and the website's
@@ -45,6 +47,10 @@ CONTAINER, PREVIOUS = 'jakh-crm-live', 'jakh-crm-previous'
 VOLUME = 'jakh-crm-data'
 NETWORK, SUBNET, BRIDGE_IP, GATEWAY_IP, CRM_IP = 'jakh-crm-net', '10.79.0.0/28', '10.79.0.1', '10.79.0.2', '10.79.0.10'
 ALIAS, PORT = 'crm-ops', 8090
+# The CRM's own copy of the sandboxed PDF renderer (deploy/pdf/README.md): the image of
+# jakh.net's renderer, an internal network (no internet) shared only with the CRM.
+PDF_CONTAINER, PDF_NETWORK, PDF_SUBNET = 'jakh-pdf-crm', 'jakh-crm-pdf-net', '10.79.0.32/28'
+PDF_TOKEN_SERVICE, PDF_TOKEN_CRM = 'pdf-token-service', 'pdf-token-crm'
 HOSTNAME = 'ops.jakh.net'
 GATEWAY, WEBSITE = 'jakh-public-gateway-1', 'jakh-public-website-1'
 RETIRED = 'ops'                     # the ERP record this CRM replaces at HOSTNAME
@@ -273,9 +279,54 @@ def build():
     return tag, inspect(tag, 'image')['Id']
 
 
+def pdf_tokens():
+    """One token, two root-made copies: readable by the renderer (UID 101) and by the CRM (UID 1000)."""
+    import secrets
+    STATE.mkdir(mode=0o700, parents=True, exist_ok=True)
+    service, crm_copy = STATE / PDF_TOKEN_SERVICE, STATE / PDF_TOKEN_CRM
+    if not service.exists():
+        service.write_text(secrets.token_urlsafe(48))
+    crm_copy.write_text(service.read_text())
+    for path, uid in ((service, 101), (crm_copy, 1000)):
+        os.chown(path, uid, uid)
+        os.chmod(path, 0o400)
+    return service, crm_copy
+
+
+def ensure_pdf(release):
+    """The CRM's renderer: started once, from the image jakh.net's reviewed renderer runs."""
+    if running(PDF_CONTAINER):
+        return inspect(PDF_CONTAINER)['Image']
+    source = inspect(release.PDF_APP)
+    require(source and source['State']['Running'], "jakh.net's PDF renderer %s is not running; its image is the reviewed one to use" % release.PDF_APP)
+    seccomp = SOURCE / 'deploy/pdf/chromium-seccomp.json'
+    require(seccomp.is_file() and file_sha(seccomp) == release.PDF_SECCOMP_SHA256, 'The reviewed Chromium seccomp profile is missing or changed')
+    network = inspect(PDF_NETWORK, 'network')
+    if network:
+        require(network.get('Internal') and [item.get('Subnet') for item in (network.get('IPAM') or {}).get('Config') or []] == [PDF_SUBNET],
+                PDF_NETWORK + ' exists but is not the reviewed internal network')
+    else:
+        run('docker', 'network', 'create', '--internal', '--subnet', PDF_SUBNET, PDF_NETWORK)
+    service, _crm_copy = pdf_tokens()
+    if inspect(PDF_CONTAINER):
+        run('docker', 'rm', '--force', PDF_CONTAINER)
+    run('docker', 'run', '-d', '--name', PDF_CONTAINER, *release.PDF_HARDENING, *release.pdf_security(release.user_namespaces()),
+        '--security-opt', 'seccomp=%s' % seccomp, '--restart', 'unless-stopped', '--network', PDF_NETWORK, '--network-alias', 'pdf',
+        '-e', 'HOME=/tmp', '-e', 'XDG_CACHE_HOME=/tmp', '-e', 'JAKH_PDF_SERVICE_PORT=8070', '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=/run/control/pdf-token',
+        '-v', '%s:/run/control/pdf-token:ro' % service, '--entrypoint', '/usr/local/bin/python', source['Image'], '-B', release.PDF_SERVICE)
+    for _ in range(30):
+        if release.pdf_health(PDF_CONTAINER):
+            return source['Image']
+        time.sleep(2)
+    raise Stop('The CRM PDF renderer did not report healthy; see: sudo docker logs ' + PDF_CONTAINER)
+
+
 def start(image):
+    _service, crm_copy = pdf_tokens()
     run('docker', 'run', '--detach', '--name', CONTAINER, '--restart', 'unless-stopped', '--network', NETWORK, '--ip', CRM_IP,
-        '--network-alias', ALIAS, '--volume', '%s:/data' % VOLUME, '--env-file', ENV_FILE, *HARDENING, image)
+        '--network-alias', ALIAS, '--volume', '%s:/data' % VOLUME, '--volume', '%s:/run/control/pdf-token:ro' % crm_copy,
+        '--env-file', ENV_FILE, *HARDENING, image)
+    run('docker', 'network', 'connect', PDF_NETWORK, CONTAINER)
 
 
 def healthy(name=CONTAINER, attempts=30):
@@ -306,7 +357,8 @@ def subnet_free():
 def env_text():
     values = {'PUBLIC_ORIGIN': 'https://' + HOSTNAME, 'TRUST_PROXY_IP': GATEWAY_IP, 'CRM_DB': '/data/crm.sqlite',
               'BREVO_API_KEY': website_setting('BREVO_API_KEY'), 'CRM_NOTIFY_TO': website_setting('ENQUIRY_RECIPIENT'),
-              'CRM_NOTIFY_FROM': website_setting('SMTP_FROM')}
+              'CRM_NOTIFY_FROM': website_setting('SMTP_FROM'), 'CRM_MAIL_FROM': website_setting('SMTP_FROM'),
+              'CRM_PDF_URL': 'http://pdf:8070/render', 'CRM_PDF_TOKEN_FILE': '/run/control/pdf-token'}
     for key, value in values.items():
         require(value and '\n' not in value, 'The website container has no %s; nothing was changed' % key)
     return ''.join('%s=%s\n' % item for item in values.items())
@@ -344,6 +396,8 @@ def stage_install(_args):
     key = website_setting('ENQUIRY_INTAKE_KEY')
     require(key and len(key) >= 32, 'The website has no intake key (ENQUIRY_INTAKE_KEY); nothing was changed')
     environment = env_text()
+    release, _gateway_config = modules()
+    pdf_image = ensure_pdf(release)
     tag, image = build()
     if not inspect(NETWORK, 'network'):
         run('docker', 'network', 'create', '--driver', 'bridge', '--subnet', SUBNET, '--gateway', BRIDGE_IP, NETWORK)
@@ -355,7 +409,7 @@ def stage_install(_args):
     stored = crm_json('set-intake-key', input=(key + '\n').encode())
     require(stored['sha256_prefix'] == sha(key.encode())[:8], 'The intake key check was not stored')
     status = crm_json('status')
-    report(receipt('install', {'image': image, 'tag': tag, 'container': CONTAINER, 'network': NETWORK, 'ip': CRM_IP,
+    report(receipt('install', {'image': image, 'tag': tag, 'container': CONTAINER, 'network': NETWORK, 'ip': CRM_IP, 'pdf_renderer': PDF_CONTAINER, 'pdf_image': pdf_image,
                                'volume': VOLUME, 'intake_key_sha256_prefix': stored['sha256_prefix'],
                                'notifications': 'Brevo, sender and recipient from the website (not printed)',
                                'schema': status['schema'], 'integrity': status['integrity'], 'records': status['records']}))
@@ -531,6 +585,8 @@ def stage_update(_args):
         report({'update': 'nothing to do', 'image': image})
         return
     done = backup()
+    pdf_image = ensure_pdf(release)
+    private_file(ENV_FILE, env_text())
     if inspect(PREVIOUS):
         require(not running(PREVIOUS), '%s is running; inspect it first' % PREVIOUS)
         run('docker', 'rm', PREVIOUS)
@@ -551,7 +607,7 @@ def stage_update(_args):
         run('docker', 'update', '--restart', 'unless-stopped', CONTAINER)
         run('docker', 'start', CONTAINER)
         raise Stop('Update failed (%s); the previous CRM runs again (%s)' % (error, 'healthy' if healthy() else 'NOT healthy: check it now'))
-    report(receipt('update', {'from_image': current, 'image': image, 'tag': tag, 'backup': done['destination'], 'previous_kept_stopped': PREVIOUS}))
+    report(receipt('update', {'from_image': current, 'image': image, 'tag': tag, 'backup': done['destination'], 'previous_kept_stopped': PREVIOUS, 'pdf_image': pdf_image}))
 
 
 def stage_update_rollback(_args):
@@ -568,7 +624,8 @@ def stage_status(_args):
     info = inspect(CONTAINER)
     report({'container': (info['State'].get('Health') or {}).get('Status') or info['State']['Status'] if info else 'absent',
             'image': info['Image'] if info else None, 'previous_container': bool(inspect(PREVIOUS)),
-            'gateway_on_network': NETWORK in gateway_networks(), 'crm': crm_json('status') if info and info['State']['Running'] else None,
+            'gateway_on_network': NETWORK in gateway_networks(), 'pdf_renderer': 'running' if running(PDF_CONTAINER) else 'absent',
+            'crm': crm_json('status') if info and info['State']['Running'] else None,
             'backup_timer': run('systemctl', 'is-active', 'jakh-crm-backup.timer', check=False).stdout.decode().strip(),
             'receipts': sorted(path.name for path in STATE.glob('*.receipt.json')) if STATE.is_dir() else []})
 

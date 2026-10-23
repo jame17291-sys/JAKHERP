@@ -446,3 +446,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .paper-lines tr { break-inside: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+
+/* ---- Server-rendered documents in the app ---- */
+.doc-frame { background: #e7ecec; border-radius: 10px; padding: 18px; }
+.doc-frame iframe { display: block; width: min(210mm, 100%); min-height: 900px; margin: 0 auto; border: 0; background: #fff; border-radius: 4px; box-shadow: 0 4px 24px rgba(20, 36, 47, .1); }
+.toolbar .push { flex: 1 1 auto; }
+@media (max-width: 560px) { .doc-frame { padding: 0; background: none; } .doc-frame iframe { box-shadow: none; border: 1px solid var(--line); } }

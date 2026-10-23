@@ -8,6 +8,8 @@ import { CSV_TABLES, csv, exportAll } from './backup.mjs';
 import { get, settings, transaction } from './db.mjs';
 import { meta, replyDueAt } from './domain.mjs';
 import { MAX_INTAKE_BYTES, cleanSubmission, storeEnquiry } from './intake.mjs';
+import * as billing from './billing.mjs';
+import * as outbox from './outbox.mjs';
 import * as store from './store.mjs';
 import { HttpError } from './validate.mjs';
 
@@ -19,7 +21,7 @@ const TYPES = {
   '.json': 'application/manifest+json', '.png': 'image/png',
 };
 const SECURITY_HEADERS = {
-  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
   'Referrer-Policy': 'same-origin',
@@ -109,12 +111,14 @@ function compile(pattern) {
   const names = [];
   const source = pattern.replace(/:(\w+)/g, (_, name) => {
     names.push(name);
-    return name === 'table' ? '([a-z_]+)' : '([1-9][0-9]{0,15})';
+    return ['table', 'type'].includes(name) ? '([a-z_]+)' : '([1-9][0-9]{0,15})';
   });
   return { regex: new RegExp(`^${source}$`), names };
 }
 
-export function createApp({ db, env = process.env, now = Date.now, notify = null, publicDir }) {
+const DOCUMENT_CSP = "default-src 'none'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
+
+export function createApp({ db, env = process.env, now = Date.now, notify = null, mailer = null, renderPdf = null, publicDir }) {
   const origin = env.PUBLIC_ORIGIN || '';
   if (origin && !/^https?:\/\/[a-z0-9.-]+(?::\d+)?$/.test(origin)) throw new Error('PUBLIC_ORIGIN must be an origin such as https://ops.jakh.net');
   const secure = origin.startsWith('https://');
@@ -151,7 +155,8 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.setHeader('Set-Cookie', cookie(result.token, Math.floor(auth.SESSION_MAX_MS / 1000)));
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
-  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: meta(), settings: store.publicSettings({ db }) }));
+  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: meta(), settings: store.publicSettings({ db }),
+    services: { email: Boolean(mailer), pdf: Boolean(renderPdf) } }));
   route('POST', '/api/logout', ({ session, res }) => {
     auth.logout(db, session.tokenHash);
     res.setHeader('Set-Cookie', cookie('', 0));
@@ -203,9 +208,38 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('PATCH', '/api/customers/:id', ({ ctx, params, body }) => store.updateSubscription(ctx, id(params), body));
   route('POST', '/api/customers/:id/step', ({ ctx, params, body }) => store.completeSubscriptionStep(ctx, id(params), body));
 
-  route('GET', '/api/invoices', ({ ctx, url }) => store.listInvoices(ctx, { status: url.searchParams.get('status') || 'open' }));
-  route('POST', '/api/invoices', ({ ctx, body }) => store.createInvoice(ctx, body));
-  route('PATCH', '/api/invoices/:id', ({ ctx, params, body }) => store.updateInvoice(ctx, id(params), body));
+  route('GET', '/api/invoices', ({ ctx, url }) => billing.listInvoices(ctx, { status: url.searchParams.get('status') || 'open', kind: url.searchParams.get('kind') || '' }));
+  route('POST', '/api/invoices', ({ ctx, body }) => billing.createInvoice(ctx, body));
+  route('GET', '/api/invoices/:id', ({ ctx, params }) => billing.getInvoice(ctx, id(params)));
+  route('PATCH', '/api/invoices/:id', ({ ctx, params, body }) => billing.updateInvoice(ctx, id(params), body));
+  route('DELETE', '/api/invoices/:id', ({ ctx, params }) => billing.deleteDraftInvoice(ctx, id(params)));
+  route('POST', '/api/invoices/:id/issue', ({ ctx, params, body }) => billing.issueInvoice(ctx, id(params), body));
+  route('POST', '/api/invoices/:id/credit', ({ ctx, params }) => billing.creditNoteFor(ctx, id(params)));
+  route('POST', '/api/invoices/:id/convert', ({ ctx, params }) => billing.convertProforma(ctx, id(params)));
+  route('POST', '/api/invoices/:id/lines', ({ ctx, params, body }) => billing.addInvoiceLine(ctx, id(params), body));
+  route('PATCH', '/api/invoices/:id/lines/:line', ({ ctx, params, body }) => billing.updateInvoiceLine(ctx, id(params), Number(params.line), body));
+  route('DELETE', '/api/invoices/:id/lines/:line', ({ ctx, params, body }) => billing.deleteInvoiceLine(ctx, id(params), Number(params.line), body));
+  route('POST', '/api/quotes/:id/invoice', ({ ctx, params, body }) => billing.invoiceFromQuote(ctx, id(params), body));
+  route('POST', '/api/customers/:id/invoice', ({ ctx, params }) => billing.invoiceFromSubscription(ctx, id(params)));
+  route('GET', '/api/payments', ({ ctx }) => billing.listPayments(ctx));
+  route('POST', '/api/payments', ({ ctx, body }) => billing.recordPayment(ctx, body));
+  route('GET', '/api/payments/:id', ({ ctx, params }) => billing.getPayment(ctx, id(params)));
+  route('DELETE', '/api/payments/:id', ({ ctx, params }) => billing.deletePayment(ctx, id(params)));
+  route('GET', '/api/companies/:id/statement', ({ ctx, params, url }) => billing.statement(ctx, id(params), { currency: url.searchParams.get('currency') || undefined }));
+  route('POST', '/api/emails', ({ ctx, body }) => outbox.sendDocument(ctx, body, { mailer, renderPdf }));
+  route('GET', '/api/documents/:type/:id', ({ ctx, params, res }) => {
+    res.raw = { body: outbox.documentFor(ctx, params.type, id(params)).page('url'), type: 'text/html; charset=utf-8',
+      headers: { 'Content-Security-Policy': DOCUMENT_CSP, 'X-Frame-Options': 'SAMEORIGIN' } };
+  });
+  route('GET', '/api/documents/:type/:id/pdf', async ({ ctx, params, res }) => {
+    const { pdf, filename } = await outbox.pdfFor(ctx, params.type, id(params), renderPdf);
+    res.raw = { body: pdf, type: 'application/pdf', name: filename, inline: true };
+  });
+  route('GET', '/api/legal', ({ ctx }) => store.listLegal(ctx));
+  route('GET', '/api/legal/:id', ({ ctx, params }) => store.getLegal(ctx, id(params)));
+  route('PATCH', '/api/legal/:id', ({ ctx, params, body }) => store.updateLegal(ctx, id(params), body));
+  route('POST', '/api/legal/:id/publish', ({ ctx, params }) => store.publishLegal(ctx, id(params)));
+  route('POST', '/api/legal/:id/version', ({ ctx, params }) => store.newLegalVersion(ctx, id(params)));
 
   route('GET', '/api/quotes', ({ ctx, url }) => store.listQuotes(ctx, { status: url.searchParams.get('status') || 'open' }));
   route('POST', '/api/quotes', ({ ctx, body }) => store.createQuote(ctx, body));
@@ -279,7 +313,8 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     const ctx = { db, now: now(), user: session?.user };
     const result = await entry.handler({ ctx, params, body, url, req, res, session });
     if (res.raw) {
-      return send(res, 200, res.raw.body, { 'Content-Type': res.raw.type, 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="${res.raw.name}"` });
+      const disposition = res.raw.name ? { 'Content-Disposition': `${res.raw.inline ? 'inline' : 'attachment'}; filename="${res.raw.name.replace(/["\\\r\n]/g, '')}"` } : {};
+      return send(res, 200, res.raw.body, { 'Content-Type': res.raw.type, 'Cache-Control': 'no-store', ...disposition, ...(res.raw.headers || {}) });
     }
     return json(res, 200, result ?? { ok: true });
   }

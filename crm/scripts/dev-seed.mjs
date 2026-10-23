@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createUser } from '../server/auth.mjs';
 import { get, openDatabase } from '../server/db.mjs';
 import { storeEnquiry } from '../server/intake.mjs';
+import * as billing from '../server/billing.mjs';
 import * as store from '../server/store.mjs';
 
 export const DEV_ACCOUNT = { email: 'owner@example.com', name: 'Sample Owner', password: 'jakh-crm-local-dev' };
@@ -73,10 +74,12 @@ const { id: wonCompany } = store.createCompany(ctx, { name: 'Example Projects Co
 const { id: wonDeal } = store.createDeal(ctx, { company_id: wonCompany, title: 'Example Projects Contracting — JAKH ERP', stage: 'negotiation', source: 'website_demo', users: 35 });
 const { subscriptionId } = store.winDeal(ctx, wonDeal, { version: 1, users: 35, start_date: date(-20), go_live_target: date(70), system_address: 'example-projects.jakh.net',
   next_step: 'Data migration workshop', next_step_date: date(1) });
-store.createInvoice(ctx, { company_id: wonCompany, subscription_id: subscriptionId, description: 'JAKH ERP subscription, 35 users, monthly (sample)', issue_date: date(-20), due_date: date(-6),
-  amount_cents: 35 * 700, currency: 'USD', status: 'sent' });
-store.createInvoice(ctx, { company_id: wonCompany, subscription_id: subscriptionId, description: 'Implementation, first instalment (sample)', issue_date: date(-2), due_date: date(12),
-  amount_cents: 500000, currency: 'USD', status: 'draft' });
+store.updateCompany(ctx, wonCompany, { version: store.getCompany(ctx, wonCompany).company.version, address: 'Office 100, Sample Business Bay Tower\nDubai, United Arab Emirates' });
+const { id: firstInvoice } = billing.invoiceFromSubscription({ ...ctx, now: now - 20 * DAY }, subscriptionId);
+billing.issueInvoice({ ...ctx, now: now - 20 * DAY }, firstInvoice, { version: billing.getInvoice(ctx, firstInvoice).invoice.version });
+billing.recordPayment({ ...ctx, now: now - 5 * DAY }, { company_id: wonCompany, amount_cents: 10000, currency: 'USD', date: date(-5), reference: 'SAMPLE-TT-001' });
+billing.createInvoice(ctx, { company_id: wonCompany, subscription_id: subscriptionId, kind: 'proforma', currency: 'USD',
+  lines: [{ description: 'Implementation, first instalment (sample)', quantity: 1, unit_cents: 500000 }] });
 
 db.close();
 console.log(JSON.stringify({ seeded: true, db: path, sign_in: DEV_ACCOUNT.email }));

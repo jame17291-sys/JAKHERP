@@ -6,7 +6,8 @@ import { HttpError } from './validate.mjs';
 
 export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
-export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'subscriptions', 'invoices', 'quotes', 'quote_lines', 'activities'];
+export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
+  'payment_allocations', 'legal_documents', 'emails', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256']);
 
 export function exportAll(db, now) {
@@ -47,7 +48,7 @@ export function restoreAll(db, backup) {
 }
 
 const CSV_COLUMNS = {
-  companies: ['id', 'name', 'segment', 'size', 'emirate', 'website', 'phone', 'archived', 'notes', 'created_at', 'updated_at'],
+  companies: ['id', 'name', 'segment', 'size', 'emirate', 'website', 'phone', 'address', 'trn', 'vat_treatment', 'archived', 'notes', 'created_at', 'updated_at'],
   contacts: ['id', 'company_id', 'name', 'title', 'role', 'email', 'phone', 'language', 'notes', 'created_at', 'updated_at'],
   deals: ['id', 'company_id', 'title', 'stage', 'source', 'users', 'price_cents', 'currency', 'implementation_cents', 'expected_close', 'demo_at',
     'next_step', 'next_step_date', 'lost_reason', 'closed_at', 'notes', 'created_at', 'updated_at'],
@@ -55,7 +56,11 @@ const CSV_COLUMNS = {
     'language', 'message', 'follow_up_date', 'notes', 'deal_id'],
   subscriptions: ['id', 'company_id', 'status', 'users', 'price_cents', 'currency', 'billing_cycle', 'start_date', 'implementation_stage',
     'go_live_target', 'system_address', 'next_step', 'next_step_date', 'notes'],
-  invoices: ['id', 'company_id', 'subscription_id', 'number', 'description', 'issue_date', 'due_date', 'amount_cents', 'currency', 'status', 'paid_date', 'notes'],
+  invoices: ['id', 'kind', 'company_id', 'subscription_id', 'quote_id', 'source_id', 'number', 'description', 'issue_date', 'due_date', 'period_start', 'period_end',
+    'amount_cents', 'currency', 'status', 'paid_date', 'issued_at', 'notes'],
+  invoice_lines: ['id', 'invoice_id', 'position', 'description', 'quantity', 'unit_cents', 'discount_bp', 'tax_bp'],
+  payments: ['id', 'number', 'company_id', 'date', 'amount_cents', 'currency', 'method', 'reference', 'notes'],
+  payment_allocations: ['id', 'payment_id', 'invoice_id', 'amount_cents'],
   quotes: ['id', 'number', 'company_id', 'deal_id', 'contact_id', 'status', 'language', 'currency', 'issue_date', 'valid_until',
     'billing_cycle', 'term_months', 'tax_bp', 'tax_label', 'sent_at', 'decided_at', 'notes'],
   quote_lines: ['id', 'quote_id', 'position', 'description', 'frequency', 'quantity', 'unit_cents', 'discount_bp'],

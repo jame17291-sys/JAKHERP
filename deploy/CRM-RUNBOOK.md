@@ -18,6 +18,7 @@ What changes on the VM:
 | Website enquiries | gateway listener → ops ERP | gateway listener → CRM (same URL and key; the website is not changed) |
 | ops ERP | running, daily backups | stopped; final backup in `gs://…/ops/` restored as a test; then removed |
 | Backups | `jakh-backup@ops` daily | `jakh-crm-backup.timer` daily to `<bucket>/crm/daily/<stamp>/` |
+| PDF documents | the ops ERP's `jakh-pdf-ops` | the CRM's `jakh-pdf-crm` (internal network, no internet) |
 | jakh.net, demo.jakh.net, website | unchanged | unchanged |
 | Cloudflare | `ops.jakh.net` route on the tunnel | **unchanged: keep it** (the CRM uses the same address) |
 
@@ -50,10 +51,17 @@ sudo python3 deploy/release/crm_release.py plan
 sudo python3 deploy/release/crm_release.py install
 ```
 Builds the image from this checkout's `crm/` (base `node:24.22.0-bookworm-slim`, no
-npm packages), creates the network and volume, starts `jakh-crm-live` (read-only, no
-capabilities, 512 MB, no published port), stores the SHA-256 of the website's intake key
-and turns on new-enquiry emails with the website's Brevo key, sender and recipient. None
-of these values is printed.
+npm packages), creates the network and volume, starts the CRM's own PDF renderer
+`jakh-pdf-crm` (the image of jakh.net's reviewed renderer `jakh-pdf-r6`, same hardening,
+seccomp and AppArmor profile, on the internal network `jakh-crm-pdf-net` 10.79.0.32/28
+with no internet), starts `jakh-crm-live` (read-only, no capabilities, 512 MB, no
+published port), stores the SHA-256 of the website's intake key and turns on emails
+(new-enquiry alerts to you; quotations, invoices, receipts and statements to customers)
+with the website's Brevo key and sender. None of these values is printed.
+
+Before sending anything to a customer, fill in Settings → Letterhead (a public email:
+replies go there), VAT and invoicing (TRN once registered, bank details) and Agreement
+(have the subscription agreement reviewed, then publish it).
 
 ```bash
 sudo python3 deploy/release/crm_release.py owner

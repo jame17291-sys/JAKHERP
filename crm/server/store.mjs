@@ -5,15 +5,19 @@ import {
   ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS, DEFAULT_SETTINGS,
   EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, INVOICE_STATUSES, LANGUAGES, LINE_FREQUENCIES, LINE_TEMPLATES,
   LOGGED_ACTIVITY_KINDS, LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_QUOTE_STATUSES, OPEN_STAGES, QUOTE_INTRO, QUOTE_STATUSES, ROLES,
-  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, addDays, dubaiDate, monthlyCents, quoteTotals, replyDueAt,
+  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, addDays, dubaiDate, monthlyCents, quoteTotals, replyDueAt,
   toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today } from './common.mjs';
+import { defaultTaxBp, letterhead, receivables } from './billing.mjs';
+import { AGREEMENT_KEY, AGREEMENT_TITLE, AGREEMENT_V1, fill } from './legal.mjs';
+
+export { businessSettings };
 
 const OPEN_STAGE_CHOICES = Object.fromEntries(OPEN_STAGES.map(id => [id, STAGE_IDS[id]]));
 const ENQUIRY_EDIT_STATUSES = Object.fromEntries(Object.entries(ENQUIRY_STATUSES).filter(([id]) => id !== 'converted'));
 const LOGGED_KINDS = Object.fromEntries(LOGGED_ACTIVITY_KINDS.map(id => [id, ACTIVITY_KINDS[id]]));
-const DRAFT_OR_SENT = { draft: 'Draft', sent: 'Sent' };
 const READABLE_DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
 
 const COMPANY = {
@@ -23,6 +27,9 @@ const COMPANY = {
   emirate: ['Emirate', r.choice(EMIRATES)],
   website: ['Website', r.host()],
   phone: ['Phone', r.phone()],
+  address: ['Billing address', r.text(500)],
+  trn: ['Tax registration number (TRN)', r.line(20)],
+  vat_treatment: ['VAT', r.choice(VAT_TREATMENTS)],
   notes: ['Notes', r.text(20000)],
   archived: ['Archived', r.bool()],
 };
@@ -65,19 +72,6 @@ const SUBSCRIPTION = {
   next_step_date: ['Next step date', r.date()],
   notes: ['Notes', r.text(20000)],
 };
-const INVOICE = {
-  company_id: ['Company', r.id({ required: true })],
-  subscription_id: ['Subscription', r.id()],
-  number: ['Invoice number', r.line(40)],
-  description: ['Description', r.line(200, { required: true })],
-  issue_date: ['Issue date', r.date({ required: true })],
-  due_date: ['Due date', r.date()],
-  amount_cents: ['Amount', r.cents({ required: true })],
-  currency: ['Currency', r.choice(CURRENCIES, { required: true })],
-  status: ['Status', r.choice(INVOICE_STATUSES, { required: true })],
-  paid_date: ['Paid on', r.date()],
-  notes: ['Notes', r.text(5000)],
-};
 const SETTINGS = {
   business_name: ['Business name', r.line(80, { required: true })],
   default_price_cents: ['Default price per user per month', r.cents({ required: true, max: 1_000_000_00 })],
@@ -90,8 +84,18 @@ const SETTINGS = {
   business_website: ['Website', r.host()],
   tax_number: ['Tax registration number', r.line(40)],
   quote_validity_days: ['Quotations valid for (days)', r.integer(1, 365, { required: true })],
-  quote_tax_bp: ['Tax on quotations', r.integer(0, 10000, { required: true })],
   quote_tax_label: ['Tax name', r.line(30)],
+  vat_rate_bp: ['VAT rate', r.integer(0, 10000, { required: true })],
+  payment_terms_days: ['Invoices due after (days)', r.integer(0, 120, { required: true })],
+  notice_days: ['Notice before renewal (days)', r.integer(1, 180, { required: true })],
+  suspension_days: ['Overdue days before suspension', r.integer(1, 180, { required: true })],
+  export_days: ['Days to collect the final backup', r.integer(7, 180, { required: true })],
+  jurisdiction: ['Governing law', r.line(120, { required: true })],
+  courts: ['Courts', r.line(120, { required: true })],
+  bank_name: ['Bank', r.line(80)],
+  bank_account_name: ['Account name', r.line(120)],
+  bank_iban: ['IBAN', r.line(40)],
+  bank_swift: ['SWIFT/BIC', r.line(20)],
   quote_terms_en: ['Terms (English)', r.text(4000)],
   quote_terms_ar: ['Terms (Arabic)', r.text(4000)],
 };
@@ -117,49 +121,8 @@ const QUOTE_LINE = {
   discount_bp: ['Discount', r.integer(0, 10000)],
 };
 
-function iso(ctx) {
-  return new Date(ctx.now).toISOString();
-}
-
-function today(ctx) {
-  return dubaiDate(ctx.now);
-}
-
-function need(row, what = 'record') {
-  if (!row) throw new HttpError(404, `This ${what} no longer exists.`);
-  return row;
-}
-
-function log(ctx, kind, body, links) {
-  insert(ctx.db, 'activities', { kind, body, occurred_at: links.occurred_at || iso(ctx), company_id: links.company_id ?? null, contact_id: links.contact_id ?? null,
-    deal_id: links.deal_id ?? null, enquiry_id: links.enquiry_id ?? null, subscription_id: links.subscription_id ?? null, user_id: ctx.user?.id ?? null, created_at: iso(ctx) });
-}
-
-function activities(ctx, column, id) {
-  return all(ctx.db, `SELECT activities.*, users.name AS user_name, deals.title AS deal_title FROM activities
-    LEFT JOIN users ON users.id = activities.user_id LEFT JOIN deals ON deals.id = activities.deal_id
-    WHERE activities.${column} = ? ORDER BY activities.occurred_at DESC, activities.id DESC LIMIT 500`, id);
-}
-
-function like(q) {
-  return `%${q.replace(/[\\%_]/g, character => `\\${character}`)}%`;
-}
-
-function query(value) {
-  return typeof value === 'string' ? value.trim().slice(0, 100) : '';
-}
-
 function changes(before, after, labels) {
   return Object.keys(after).filter(key => labels[key] && (before[key] ?? null) !== (after[key] ?? null));
-}
-
-export function businessSettings(db) {
-  return { ...DEFAULT_SETTINGS, ...settings(db) };
-}
-
-function defaults(ctx) {
-  const values = businessSettings(ctx.db);
-  return { price_cents: Number(values.default_price_cents), currency: values.default_currency };
 }
 
 // ---- Enquiries -------------------------------------------------------------
@@ -234,7 +197,7 @@ function findOrCreateCompany(ctx, input, fallback = {}) {
   const values = scoped('company', () => validate(COMPANY, { ...fallback, ...input.company }));
   const same = get(ctx.db, 'SELECT id FROM companies WHERE name = ? COLLATE NOCASE AND archived = 0', values.name);
   if (same) return same.id;
-  const id = insert(ctx.db, 'companies', { ...values, archived: values.archived ?? 0, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+  const id = insert(ctx.db, 'companies', { ...values, vat_treatment: values.vat_treatment ?? 'standard', archived: values.archived ?? 0, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
   log(ctx, 'system', 'Company added.', { company_id: id });
   return id;
 }
@@ -292,6 +255,7 @@ export function getCompany(ctx, id) {
     subscriptions: all(ctx.db, 'SELECT * FROM subscriptions WHERE company_id = ? ORDER BY created_at DESC', id).map(withMonthly),
     invoices: all(ctx.db, 'SELECT * FROM invoices WHERE company_id = ? ORDER BY issue_date DESC, id DESC', id),
     quotes: quoteSummaries(ctx, 'WHERE quotes.company_id = ?', [id]),
+    payments: all(ctx.db, 'SELECT id, number, date, amount_cents, currency, method FROM payments WHERE company_id = ? ORDER BY date DESC, id DESC', id),
     enquiries: all(ctx.db, `SELECT id, kind, status, received_at, name FROM enquiries WHERE contact_id IN (SELECT id FROM contacts WHERE company_id = ?)
       OR deal_id IN (SELECT id FROM deals WHERE company_id = ?) ORDER BY received_at DESC`, id, id),
     activities: activities(ctx, 'company_id', id),
@@ -304,7 +268,7 @@ export function createCompany(ctx, input) {
     if (get(ctx.db, 'SELECT id FROM companies WHERE name = ? COLLATE NOCASE AND archived = 0', values.name)) {
       throw new FieldError('name', 'A company with this name already exists.');
     }
-    const id = insert(ctx.db, 'companies', { ...values, archived: values.archived ?? 0, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    const id = insert(ctx.db, 'companies', { ...values, vat_treatment: values.vat_treatment ?? 'standard', archived: values.archived ?? 0, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     log(ctx, 'system', 'Company added.', { company_id: id });
     return { id };
   });
@@ -313,6 +277,7 @@ export function createCompany(ctx, input) {
 export function updateCompany(ctx, id, input) {
   const version = requireVersion(input);
   const values = validate(COMPANY, input, { partial: true });
+  if (Object.hasOwn(values, 'vat_treatment')) values.vat_treatment ??= 'standard';
   return transaction(ctx.db, () => {
     const before = need(get(ctx.db, 'SELECT * FROM companies WHERE id = ?', id), 'company');
     if (values.name && values.name.toLowerCase() !== before.name.toLowerCase()
@@ -543,69 +508,6 @@ export function completeSubscriptionStep(ctx, id, input) {
   return completeStep(ctx, 'subscriptions', id, input, row => ({ company_id: row.company_id, subscription_id: id }));
 }
 
-// ---- Invoices ------------------------------------------------------------------
-
-export function listInvoices(ctx, { status = 'open' } = {}) {
-  const day = today(ctx);
-  const filters = {
-    open: ["invoices.status = 'sent'", []], overdue: ["invoices.status = 'sent' AND invoices.due_date < ?", [day]],
-    draft: ["invoices.status = 'draft'", []], paid: ["invoices.status = 'paid'", []], void: ["invoices.status = 'void'", []], all: ['1 = 1', []],
-  };
-  const [where, params] = filters[status] || filters.open;
-  const invoices = all(ctx.db, `SELECT invoices.*, companies.name AS company_name FROM invoices JOIN companies ON companies.id = invoices.company_id
-    WHERE ${where} ORDER BY invoices.issue_date DESC, invoices.id DESC LIMIT 1000`, ...params)
-    .map(invoice => ({ ...invoice, overdue: invoice.status === 'sent' && Boolean(invoice.due_date) && invoice.due_date < day }));
-  return { invoices, nextNumber: nextInvoiceNumber(ctx) };
-}
-
-function nextInvoiceNumber(ctx) {
-  const prefix = `${businessSettings(ctx.db).invoice_prefix}-${today(ctx).slice(0, 4)}-`;
-  const rows = all(ctx.db, "SELECT number FROM invoices WHERE number LIKE ? ESCAPE '\\'", like(prefix).slice(1));
-  const highest = rows.reduce((max, row) => Math.max(max, Number(row.number.slice(prefix.length)) || 0), 0);
-  return `${prefix}${String(highest + 1).padStart(4, '0')}`;
-}
-
-function checkInvoice(ctx, values, companyId) {
-  if (values.subscription_id) {
-    const subscription = need(get(ctx.db, 'SELECT company_id FROM subscriptions WHERE id = ?', values.subscription_id), 'customer subscription');
-    if (subscription.company_id !== companyId) throw new FieldError('subscription_id', 'Choose a subscription of this company.');
-  }
-  if (values.due_date && values.issue_date && values.due_date < values.issue_date) throw new FieldError('due_date', 'The due date is before the issue date.');
-  if (values.number && get(ctx.db, 'SELECT id FROM invoices WHERE number = ? AND id != ?', values.number, values.id ?? 0)) {
-    throw new FieldError('number', 'This invoice number is already used.');
-  }
-}
-
-export function createInvoice(ctx, input) {
-  const values = validate(INVOICE, { status: 'draft', issue_date: today(ctx), ...input });
-  return transaction(ctx.db, () => {
-    need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', values.company_id), 'company');
-    values.number = values.number || nextInvoiceNumber(ctx);
-    if (values.status === 'paid' && !values.paid_date) values.paid_date = today(ctx);
-    checkInvoice(ctx, values, values.company_id);
-    const id = insert(ctx.db, 'invoices', { ...values, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
-    log(ctx, 'system', `Invoice ${values.number} added (${INVOICE_STATUSES[values.status]}).`, { company_id: values.company_id, subscription_id: values.subscription_id });
-    return { id };
-  });
-}
-
-export function updateInvoice(ctx, id, input) {
-  const version = requireVersion(input);
-  const values = validate(INVOICE, input, { partial: true });
-  delete values.company_id;
-  return transaction(ctx.db, () => {
-    const before = need(get(ctx.db, 'SELECT * FROM invoices WHERE id = ?', id), 'invoice');
-    if (values.status === 'paid' && !values.paid_date && !before.paid_date) values.paid_date = today(ctx);
-    if (values.status && values.status !== 'paid') values.paid_date = null;
-    checkInvoice(ctx, { ...before, ...values, id }, before.company_id);
-    update(ctx.db, 'invoices', id, version, values, iso(ctx));
-    if (values.status && values.status !== before.status) {
-      log(ctx, 'system', `Invoice ${before.number}: ${INVOICE_STATUSES[before.status]} → ${INVOICE_STATUSES[values.status]}.`, { company_id: before.company_id, subscription_id: before.subscription_id });
-    }
-    return { id };
-  });
-}
-
 // ---- Quotations ------------------------------------------------------------------
 
 function quoteLines(ctx, quoteId) {
@@ -624,10 +526,7 @@ function quoteSummaries(ctx, where, params) {
 }
 
 function nextQuoteNumber(ctx) {
-  const prefix = `${businessSettings(ctx.db).invoice_prefix}-Q-${today(ctx).slice(0, 4)}-`;
-  const rows = all(ctx.db, "SELECT number FROM quotes WHERE number LIKE ? ESCAPE '\\'", like(prefix).slice(1));
-  const highest = rows.reduce((max, row) => Math.max(max, Number(row.number.slice(prefix.length)) || 0), 0);
-  return `${prefix}${String(highest + 1).padStart(4, '0')}`;
+  return nextNumber(ctx, 'quotes', 'Q');
 }
 
 function quoteLinks(quote) {
@@ -652,11 +551,16 @@ export function getQuote(ctx, id) {
   return {
     quote: { ...quote, expired: quote.status === 'sent' && Boolean(quote.valid_until) && quote.valid_until < today(ctx) },
     lines: totals.lines, totals,
-    company: get(ctx.db, 'SELECT id, name, emirate, website, phone FROM companies WHERE id = ?', quote.company_id),
+    company: get(ctx.db, 'SELECT id, name, emirate, website, phone, address, trn, vat_treatment FROM companies WHERE id = ?', quote.company_id),
     contact: quote.contact_id ? get(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE id = ?', quote.contact_id) : null,
-    contacts: all(ctx.db, 'SELECT id, name FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', quote.company_id),
+    contacts: all(ctx.db, 'SELECT id, name, email FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', quote.company_id),
     deal: quote.deal_id ? get(ctx.db, 'SELECT id, title, stage, version FROM deals WHERE id = ?', quote.deal_id) : null,
     letterhead: publicSettings(ctx),
+    head: letterhead(ctx.db),
+    terms: fill(quote.terms, termValues(ctx, quote.agreement_version || currentAgreement(ctx)?.version)),
+    invoices: all(ctx.db, 'SELECT id, number, kind, status, amount_cents, currency FROM invoices WHERE quote_id = ? ORDER BY id', id),
+    emails: all(ctx.db, "SELECT id, to_address, subject, status, created_at FROM emails WHERE kind = 'quote' AND record_id = ? ORDER BY id DESC", id),
+    agreement: currentAgreement(ctx),
   };
 }
 
@@ -674,7 +578,7 @@ export function createQuote(ctx, input) {
     const id = insert(ctx.db, 'quotes', {
       number: nextQuoteNumber(ctx), company_id: companyId, deal_id: deal?.id ?? null, contact_id: contact?.id ?? null, status: 'draft', language,
       currency: deal?.currency || base.currency, issue_date: today(ctx), valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30),
-      billing_cycle: 'monthly', term_months: 12, tax_bp: Number(settings.quote_tax_bp) || 0, tax_label: settings.quote_tax_label || null,
+      billing_cycle: 'monthly', term_months: 12, tax_bp: defaultTaxBp(ctx, companyId), tax_label: settings.quote_tax_label || null,
       intro: QUOTE_INTRO[language], terms: settings[`quote_terms_${language}`] || null, created_at: iso(ctx), updated_at: iso(ctx), version: 1,
     });
     const lines = [{ template: 'subscription', quantity: deal?.users || 1, unit_cents: deal?.price_cents ?? base.price_cents }];
@@ -766,7 +670,7 @@ export function setQuoteStatus(ctx, id, input) {
     const lines = quoteLines(ctx, id);
     if (status === 'sent' && !lines.length) throw new HttpError(400, 'Add at least one line before sending.');
     const changes = { status };
-    if (status === 'sent' && quote.status === 'draft') changes.sent_at = iso(ctx);
+    if (status === 'sent' && quote.status === 'draft') Object.assign(changes, { sent_at: iso(ctx), agreement_version: currentAgreement(ctx)?.version ?? null });
     if (['accepted', 'declined'].includes(status)) changes.decided_at = iso(ctx);
     if (status === 'sent' && quote.status !== 'draft') changes.decided_at = null;
     update(ctx.db, 'quotes', id, version, changes, iso(ctx));
@@ -786,7 +690,8 @@ export function duplicateQuote(ctx, id) {
   return transaction(ctx.db, () => {
     const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
     const settings = businessSettings(ctx.db);
-    const { id: _id, number: _number, status: _status, sent_at: _sent, decided_at: _decided, created_at: _created, updated_at: _updated, version: _version, ...copy } = quote;
+    const { id: _id, number: _number, status: _status, sent_at: _sent, decided_at: _decided, created_at: _created, updated_at: _updated, version: _version,
+      agreement_version: _agreement, accepted_name: _name, accepted_title: _title, accepted_ip: _ip, accepted_sha256: _sha, decline_reason: _reason, ...copy } = quote;
     const newId = insert(ctx.db, 'quotes', { ...copy, number: nextQuoteNumber(ctx), status: 'draft', issue_date: today(ctx),
       valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     for (const line of quoteLines(ctx, id)) {
@@ -878,8 +783,6 @@ export function summary(ctx) {
   const demos = open.filter(deal => deal.demo_at && Date.parse(deal.demo_at) >= ctx.now - 12 * 60 * 60 * 1000 && Date.parse(deal.demo_at) <= soon)
     .sort((a, b) => a.demo_at.localeCompare(b.demo_at));
   const customers = all(ctx.db, `SELECT status, users, price_cents, currency FROM subscriptions WHERE status IN (${BILLED_SUBSCRIPTION_STATUSES.map(() => '?').join(', ')})`, ...BILLED_SUBSCRIPTION_STATUSES);
-  const sent = all(ctx.db, "SELECT amount_cents, currency, due_date FROM invoices WHERE status = 'sent'");
-  const overdue = sent.filter(invoice => invoice.due_date && invoice.due_date < day);
   const since = new Date(ctx.now - 90 * 24 * 60 * 60 * 1000).toISOString();
   const monthly = sumUsd(customers, row => monthlyCents(row.users, row.price_cents));
   return {
@@ -894,8 +797,7 @@ export function summary(ctx) {
       count: customers.length, onboarding: customers.filter(row => row.status === 'onboarding').length,
       users: customers.reduce((total, row) => total + row.users, 0), monthly_usd_cents: monthly, annual_usd_cents: monthly * 12,
     },
-    billing: { outstanding_usd_cents: sumUsd(sent, row => row.amount_cents), overdue_usd_cents: sumUsd(overdue, row => row.amount_cents), overdue: overdue.length,
-      drafts: get(ctx.db, "SELECT count(*) AS n FROM invoices WHERE status = 'draft'").n },
+    billing: receivables(ctx),
     last90: {
       enquiries: get(ctx.db, "SELECT count(*) AS n FROM enquiries WHERE received_at >= ? AND status != 'spam'", since).n,
       converted: get(ctx.db, "SELECT count(*) AS n FROM enquiries WHERE received_at >= ? AND status = 'converted'", since).n,
@@ -943,11 +845,74 @@ export function publicSettings(ctx) {
     business_name: values.business_name, default_price_cents: Number(values.default_price_cents), default_currency: values.default_currency,
     invoice_prefix: values.invoice_prefix, legal_name: values.legal_name, business_address: values.business_address,
     business_email: values.business_email, business_phone: values.business_phone, business_website: values.business_website,
-    tax_number: values.tax_number, quote_validity_days: Number(values.quote_validity_days), quote_tax_bp: Number(values.quote_tax_bp),
+    tax_number: values.tax_number, quote_validity_days: Number(values.quote_validity_days),
     quote_tax_label: values.quote_tax_label, quote_terms_en: values.quote_terms_en, quote_terms_ar: values.quote_terms_ar,
+    vat_rate_bp: Number(values.vat_rate_bp), vat_charged: Boolean(values.tax_number), payment_terms_days: Number(values.payment_terms_days),
+    notice_days: Number(values.notice_days), suspension_days: Number(values.suspension_days), export_days: Number(values.export_days),
+    jurisdiction: values.jurisdiction, courts: values.courts, bank_name: values.bank_name, bank_account_name: values.bank_account_name,
+    bank_iban: values.bank_iban, bank_swift: values.bank_swift,
     intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
     last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
   };
 }
 
-export { CYCLE_MONTHS, DRAFT_OR_SENT };
+// ---- Legal documents (versioned; a published version is never changed) ------------------------
+
+export function currentAgreement(ctx) {
+  return get(ctx.db, "SELECT * FROM legal_documents WHERE key = ? ORDER BY CASE status WHEN 'published' THEN 0 ELSE 1 END, version DESC LIMIT 1", AGREEMENT_KEY)
+    || ensureAgreement(ctx);
+}
+
+function ensureAgreement(ctx) {
+  if (get(ctx.db, 'SELECT id FROM legal_documents WHERE key = ?', AGREEMENT_KEY)) return null;
+  insert(ctx.db, 'legal_documents', { key: AGREEMENT_KEY, version: 1, title: AGREEMENT_TITLE, body: AGREEMENT_V1, status: 'draft', created_at: iso(ctx), updated_at: iso(ctx) });
+  return get(ctx.db, 'SELECT * FROM legal_documents WHERE key = ? AND version = 1', AGREEMENT_KEY);
+}
+
+export function termValues(ctx, agreementVersion) {
+  const values = businessSettings(ctx.db);
+  return { legal_name: values.legal_name, payment_terms_days: values.payment_terms_days, notice_days: values.notice_days, suspension_days: values.suspension_days,
+    export_days: values.export_days, jurisdiction: values.jurisdiction, courts: values.courts, agreement_version: agreementVersion };
+}
+
+export function listLegal(ctx) {
+  currentAgreement(ctx);
+  return { documents: all(ctx.db, 'SELECT id, key, version, title, status, published_at, updated_at FROM legal_documents ORDER BY key, version DESC') };
+}
+
+export function getLegal(ctx, id) {
+  const document = need(get(ctx.db, 'SELECT * FROM legal_documents WHERE id = ?', id), 'document');
+  return { document, filled: fill(document.body, termValues(ctx, document.version)), head: letterhead(ctx.db) };
+}
+
+export function updateLegal(ctx, id, input) {
+  const values = validate({ title: ['Title', r.line(120, { required: true })], body: ['Text', r.text(60000, { required: true })] }, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const document = need(get(ctx.db, 'SELECT * FROM legal_documents WHERE id = ?', id), 'document');
+    if (document.status !== 'draft') throw new HttpError(400, 'A published version is not changed. Make a new version.');
+    const keys = Object.keys(values);
+    if (keys.length) run(ctx.db, `UPDATE legal_documents SET ${keys.map(key => `${key} = ?`).join(', ')}, updated_at = ? WHERE id = ?`, ...keys.map(key => values[key]), iso(ctx), id);
+    return getLegal(ctx, id);
+  });
+}
+
+export function publishLegal(ctx, id) {
+  return transaction(ctx.db, () => {
+    const document = need(get(ctx.db, 'SELECT * FROM legal_documents WHERE id = ?', id), 'document');
+    if (document.status !== 'draft') throw new HttpError(400, 'This version is already published.');
+    run(ctx.db, "UPDATE legal_documents SET status = 'published', published_at = ?, updated_at = ? WHERE id = ?", iso(ctx), iso(ctx), id);
+    return getLegal(ctx, id);
+  });
+}
+
+export function newLegalVersion(ctx, id) {
+  return transaction(ctx.db, () => {
+    const document = need(get(ctx.db, 'SELECT * FROM legal_documents WHERE id = ?', id), 'document');
+    if (get(ctx.db, "SELECT id FROM legal_documents WHERE key = ? AND status = 'draft'", document.key)) throw new HttpError(400, 'A draft version exists already; change that one.');
+    const version = get(ctx.db, 'SELECT max(version) AS n FROM legal_documents WHERE key = ?', document.key).n + 1;
+    const newId = insert(ctx.db, 'legal_documents', { key: document.key, version, title: document.title, body: document.body, status: 'draft', created_at: iso(ctx), updated_at: iso(ctx) });
+    return { id: newId };
+  });
+}
+
+export { CYCLE_MONTHS };
