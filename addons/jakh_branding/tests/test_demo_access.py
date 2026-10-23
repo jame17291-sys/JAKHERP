@@ -108,6 +108,14 @@ class TestDemoAccess(HttpCase):
             self.sign_in(EMAIL, answer['password'])
         self.assertEqual(self.sign_in(EMAIL, again['password']), user.id)
 
+    def test_the_actions_are_not_callable_over_rpc(self):
+        answer = self.grant()
+        self.authenticate(EMAIL, answer['password'])
+        for method in ('_grant', '_extend', '_status', 'grant', 'extend'):
+            with self.assertRaises(JsonRpcException, msg=method):
+                self.make_jsonrpc_request('/web/dataset/call_kw/jakh.demo.access/' + method, {
+                    'model': 'jakh.demo.access', 'method': method, 'args': [], 'kwargs': {'email': EMAIL, 'days': 14}})
+
     def test_another_account_with_that_address_is_never_taken(self):
         new_test_user(self.env, login='qa.owner.real@example.com', groups='base.group_user')
         response = self.call({'action': 'grant', 'email': 'QA.Owner.Real@example.com', 'name': 'Someone', 'days': 3})

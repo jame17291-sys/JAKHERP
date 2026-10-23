@@ -174,6 +174,8 @@ class IrMailServer(models.Model):
 
 
 class DemoAccess(models.AbstractModel):
+    """Every action is private (never callable over RPC, not even by a lead): only the
+    key-protected endpoint in controllers/demo_access.py calls them."""
     _name = 'jakh.demo.access'
     _description = "Leads' demo accounts on the demonstration database"
 
@@ -239,7 +241,7 @@ class DemoAccess(models.AbstractModel):
         return {'ok': True, 'expires_at': user.jakh_demo_expires_at.strftime('%Y-%m-%dT%H:%M:%SZ'), **values}
 
     @api.model
-    def grant(self, email, name, days, lang=None):
+    def _grant(self, email, name, days, lang=None):
         """Create or reactivate the lead's account with a new password (returned once)."""
         email, first, days = self._email(email), self._first_name(name), self._days(days)
         language = LANGUAGES.get(lang, 'en_US') if lang is not None else 'en_US'
@@ -270,7 +272,7 @@ class DemoAccess(models.AbstractModel):
         return self._answer(user, login=email, password=password)
 
     @api.model
-    def extend(self, email, days):
+    def _extend(self, email, days):
         email, days = self._email(email), self._days(days)
         user = self._lead(email)
         if not user:
@@ -282,7 +284,7 @@ class DemoAccess(models.AbstractModel):
         return self._answer(user)
 
     @api.model
-    def revoke(self, email):
+    def _revoke(self, email):
         user = self._lead(self._email(email))
         if user and user.active:
             user._jakh_demo_end()
@@ -290,7 +292,7 @@ class DemoAccess(models.AbstractModel):
         return {'ok': True}
 
     @api.model
-    def status(self, emails):
+    def _status(self, emails):
         if not isinstance(emails, list) or len(emails) > 200:
             raise DemoAccessError(400, 'invalid_emails')
         users = []
