@@ -158,7 +158,7 @@ class DemoReset(models.AbstractModel):
             if key in PARAMETERS and value is not None:
                 parameters.set_str(key, value)
         self.env.invalidate_all()
-        self.env.registry.clear_cache()
+        self.env.transaction.invalidate_ormcache()   # session tokens and access caches see the new values
         return {'users': len(state['users']), 'created': len(created), 'updated': len(updated), 'unmatched': unmatched}
 
     @api.model
