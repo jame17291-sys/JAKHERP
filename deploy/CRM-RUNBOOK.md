@@ -107,6 +107,8 @@ sudo python3 deploy/release/crm_release.py import
 Read-only exports of the website enquiries in the stopped ops ERP (with its statuses,
 follow-up dates and notes) and in jakh.net's ERP (anything that arrived during step 3),
 imported once each by submission ID; `missing` must be 0. It can be run again safely.
+jakh.net's ERP is the public demo, so from it only enquiries received since step 3 began
+(and copies of the ops ERP's own) are taken; the receipt counts what was left out.
 
 ```bash
 sudo python3 deploy/release/crm_release.py backup-install
@@ -224,7 +226,8 @@ containers, volumes, networks and configuration and keeps its receipts in
 
 Then, on the Mac, Claude removes `deploy/tenants/ops.json`, adds `ops` to
 `RESERVED_NAMES` in `deploy/release/tenant_records.py` (so no customer system can take
-`ops.jakh.net` again), commits `gateway/nginx.conf` as routed (it must equal the live file)
+`ops.jakh.net` again), rewords the `purpose` of `deploy/tenants/demo.json` (the website
+enquiries go to JAKH CRM, not to `ops`), commits `gateway/nginx.conf` as routed (it must equal the live file)
 and records the release in `CURRENT-RELEASE.md`. Until that commit, the live gateway file
 differs from the committed one, so `tenant.py route` for another system refuses to run:
 route no new system on this VM in between.

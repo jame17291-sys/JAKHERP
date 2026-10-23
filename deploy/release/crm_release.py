@@ -194,6 +194,25 @@ def ops_retired():
         (tenants / 'retired').glob('%s-*/retire-export.receipt.json' % RETIRED))
 
 
+def retire_started():
+    """When retire-export began moving the website enquiries away from the ops ERP (its retire-intent
+    receipt, written just before the gateway change), as the ERPs store enquiry times: UTC, to the second."""
+    tenants = operator_home() / '.jakh-tenants'
+    paths = [tenants / RETIRED / 'retire-intent.receipt.json', *sorted((tenants / 'retired').glob('%s-*/retire-intent.receipt.json' % RETIRED))]
+    path = next((candidate for candidate in paths if candidate.is_file()), None)
+    require(path, 'No retire-intent receipt for %s; run tenant.py --tenant %s retire-export first' % (RETIRED, RETIRED))
+    at = datetime.datetime.fromisoformat(json.loads(path.read_text())['at']) - datetime.timedelta(minutes=1)
+    return at.astimezone(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M:%S')
+
+
+def real_demo_rows(rows, since, known):
+    """jakh.net's (demo) ERP is a public demo: only enquiries the website delivered there after the ops ERP
+    stopped taking them, or copies of the ops ERP's own, are real. Anything a demo visitor typed into its
+    Website Enquiries screen is left out (and counted)."""
+    keep = [row for row in rows if row['received_at'] >= since or row['submission_id'] in known]
+    return keep, len(rows) - len(keep)
+
+
 # ---- The gateway ------------------------------------------------------------------------
 
 def region(root=SOURCE):
@@ -537,6 +556,8 @@ def stage_import(_args):
     read_receipt('install')
     require(ops_retired(), 'Retire the ops ERP first, so that its enquiries no longer change')
     results = {}
+    since = retire_started()
+    known = set()
     for name in (RETIRED, 'demo'):   # the ops ERP's own history first: its statuses and notes win
         path = SOURCE / 'deploy/tenants/%s.json' % name
         if not path.is_file():
@@ -544,11 +565,17 @@ def stage_import(_args):
             continue
         record = json.loads(path.read_text())
         rows = export_enquiries(record)
+        left_out = 0
+        if name == RETIRED:
+            known = {row['submission_id'] for row in rows}
+        else:
+            rows, left_out = real_demo_rows(rows, since, known)
         path = STATE / 'exports' / ('%s-enquiries.private.json' % name)
         private_file(path, json.dumps(rows, indent=1, sort_keys=True) + '\n')
         imported = crm_json('import-erp-enquiries', '/dev/stdin', input=path.read_bytes())
         require(imported['missing'] == 0 and imported['total'] == len(rows), 'Enquiries from %s are missing in the CRM' % name)
-        results[name] = {'exported': len(rows), 'sha256': file_sha(path), 'created': imported['created'], 'already_here': imported['already_here']}
+        results[name] = {'exported': len(rows), 'sha256': file_sha(path), 'created': imported['created'], 'already_here': imported['already_here'],
+                         **({'left_out_demo_records': left_out, 'since_utc': since} if name != RETIRED else {})}
     report(receipt('import', {'from': results, 'crm_records': crm_json('status')['records']}))
 
 

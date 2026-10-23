@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -114,6 +115,22 @@ class CrmReleaseTool(unittest.TestCase):
         fields = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
                       and any(getattr(target, 'id', '') == 'FIELDS' for target in node.targets))
         self.assertEqual(crm.ENQUIRY_FIELDS, fields)
+
+    def test_from_the_public_demo_only_real_enquiries_are_imported(self):
+        rows = [{'submission_id': 'copied-from-ops', 'received_at': '2026-10-01 09:00:00'},
+                {'submission_id': 'typed-by-a-demo-visitor', 'received_at': '2026-10-20 12:00:00'},
+                {'submission_id': 'arrived-after-retire', 'received_at': '2026-10-24 08:00:00'}]
+        keep, left_out = crm.real_demo_rows(rows, '2026-10-24 07:59:00', {'copied-from-ops'})
+        self.assertEqual([row['submission_id'] for row in keep], ['copied-from-ops', 'arrived-after-retire'])
+        self.assertEqual(left_out, 1)
+
+    def test_the_import_starts_from_when_retire_export_moved_the_enquiries(self):
+        with tempfile.TemporaryDirectory() as home:
+            folder = Path(home) / '.jakh-tenants' / 'ops'
+            folder.mkdir(parents=True)
+            (folder / 'retire-intent.receipt.json').write_text(json.dumps({'at': '2026-10-24T08:00:30.5+00:00'}))
+            with mock.patch.object(crm, 'operator_home', lambda: Path(home)):
+                self.assertEqual(crm.retire_started(), '2026-10-24 07:59:30', 'a minute of margin, in the ERP format')
 
     def test_the_image_is_named_after_its_runtime_files_only(self):
         first = crm.image_tag()
