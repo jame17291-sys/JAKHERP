@@ -12,7 +12,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - User selected the SECOND displayed Option 2 image: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-ab051e9b-5334-420a-91b9-164369eebbfa.png.
 - Faithful white/teal centered hero, illustrative project dashboard, lifecycle row. English/Arabic with RTL.
 - Keep site lean; no invented pricing, testimonials, customer counts, compliance or installs. Dashboard uses labelled sample data.
-- Sign in links to https://jakh.net/web/login?login_version=20261016-csrf2 so browsers retaining the former month-cached login form fetch a fresh native form. Preserve native session and CSRF protection. Contact/demo enquiries require private server-side SMTP; do not expose recipient address in public assets and do not claim sent unless SMTP accepts it.
+- Since R9, Sign in links to the customer portal https://my.jakh.net/portal/ (see "Sign-in links" below); the former https://jakh.net/web/login?login_version=20261016-csrf2 link is gone. Contact/demo enquiries require private server-side SMTP; do not expose recipient address in public assets and do not claim sent unless SMTP accepts it.
 - This is a local review prototype. Do not deploy without user instruction. Root requests production-ready robots/sitemap metadata for the separate public host routes; no production SEO changes are applied here.
 
 ## Product-detail feedback (2026-10-16)
@@ -72,9 +72,10 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - R7 went live on 23 October 2026. ERP r5 (portals, phone site entry, snags, drawing register, guided set-up, role workspaces) went live on 22 October, so `NEXT_RELEASE_LIVE` is now true and the "Next release" badges are gone (prepared as website release R8). The R7 main JS/CSS are retained in `public/assets` and `deploy/retained-assets.json`.
 - R8 went live at 23:43 UTC on 22 October 2026 (03:43 UAE on 23 October). Before the next website release, retain the R8 main JS (`index-DqmqCCtB.js` and its sidecars) as R7 was.
 
-## Sign-in links (owner, 23 October 2026; prepared as website release R9)
+## Sign-in links (owner, 23 October 2026; live as website release R9)
 - JAKH CRM now runs at `ops.jakh.net` and its customer portal at `my.jakh.net`; the ops ERP was retired and jakh.net is becoming website-only (its ERP paths forward to `demo.jakh.net`).
 - Header and mobile **Sign in** (and the contact page's sign-in link) go to the customer portal `https://my.jakh.net/portal/`. **Request a demo** stays the main demo button.
 - The footer keeps two small links next to each other: **OPS sign in** → `https://ops.jakh.net/` (JAKH CRM, for the owner's convenience) and **DEMO sign in** → `https://demo.jakh.net/web/login` (for leads given a demo account after a qualification meeting). Arabic: "تسجيل دخول OPS" and "تسجيل دخول DEMO".
 - The links live in `SIGN_IN_HREFS` (`scripts/site-routes.mjs`); `server/index.mjs` refuses a build whose route manifest carries other values. The old `/web/login?login_version=20261016-csrf2` link is gone from the pages; the path itself keeps forwarding to the demo for old bookmarks.
 - R8's main JS (`index-DqmqCCtB.js` and sidecars) is now a retained asset. Before the next website release, retain R9's main JS/CSS the same way.
+- R9 went live at 18:38 UTC on 23 October 2026 (22:38 UAE). Its main JS/CSS to retain next are `index-CbCjLe-N.js` and `index-i5DtSepX.css` (with their sidecars).

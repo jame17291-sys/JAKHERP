@@ -234,7 +234,7 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
-## Prepared, not live: website R9 (`jakh-website-20261023-r9`), 23 October 2026
+## Current website release: R9 (`jakh-website-20261023-r9`), 23 October 2026
 
 Sign in (header, mobile menu, contact page) goes to the customer portal `https://my.jakh.net/portal/`;
 the footer gets small "OPS sign in" (`https://ops.jakh.net/`, JAKH CRM) and "DEMO sign in"
@@ -246,9 +246,27 @@ jakh.net's sign-in page or, after `tenant.py --tenant demo website-only`, its 30
 checked locally (website, gateway and release tests; English/Arabic and phone width in a
 browser). `ship` ran in Cloud Shell from `31ef683` on 23 October: build equal to the manifest
 (127 files, 58 pages, 118 redirects), `ship.tar.gz` SHA-256 `785e22710d1a6d1777437eecf0bb08d126c73723a1f4c07d7e289c7da5c5d5f6`.
-Not yet sent to the VM; `facts`, `build` and `cutover` follow there.
+On the VM the owner ran `facts` → `build` → `cutover` without a stop; cut over at 18:38 UTC
+(22:38 in the UAE). The build rehearsal and the cut-over receipt reported 58 pages, the R8
+and new main JS/CSS, the ERP sign-in (302 to the demo, after `website-only`) and no failures.
+Verified from outside afterwards (about 18:45 UTC): `/en/` and `/ar/` 200 with HSTS, loading
+`index-CbCjLe-N.js` and `index-i5DtSepX.css`; header/contact Sign in → `https://my.jakh.net/portal/`,
+footer "OPS sign in" → `https://ops.jakh.net/` and "DEMO sign in" → `https://demo.jakh.net/web/login`
+(Arabic labels on `/ar/`); the old `login_version` link is gone; R8's `index-DqmqCCtB.js` and
+`index-CR7SANfd.css` 200; `/web/login` 302 to the demo; demo.jakh.net login, `ops.jakh.net` and
+`my.jakh.net/portal/` 200.
 
-## Current website release: R8 (`jakh-website-20261023-r8`), 23 October 2026
+| Component | Identity |
+|---|---|
+| Website container | `jakh-public-website-1`, started from `~/.jakh-releases/website-20261023-r9/web/` (the R8 folder `website-20261023-r8/web/` is the rollback) |
+| Website image | `sha256:cfa0cd8714195509715a9c23632ae98388481d7a77747a680f903d89b133eb8c` (FROM the R8 image `sha256:80894110…77e6`) |
+| Gateway route map | same mounted file, now the reviewed map from the shipped build (equal to the manifest, which pins `gateway/marketing-routes.conf` `cef2ed23…`; 2 routes added; was `5ebf2a3b…0d270d`, saved as `previous-marketing-routes.conf` in the R9 folder) |
+| ERP, database, gateway container and `nginx.conf` | untouched by this release |
+
+Before the next website release, retain R9's main JS/CSS (`index-CbCjLe-N.js`, `index-i5DtSepX.css`
+and their sidecars) as R8's were.
+
+## Previous website release: R8 (`jakh-website-20261023-r8`), 23 October 2026
 
 ERP r5 is live, so the roles page drops its "Next release" badges
 (`NEXT_RELEASE_LIVE = true` in `website/src/release-status.js`). The R7 main
