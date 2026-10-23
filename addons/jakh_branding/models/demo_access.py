@@ -24,8 +24,8 @@ import secrets
 from odoo import api, fields, models
 from odoo.exceptions import AccessDenied
 from odoo.fields import Command, Domain
-from odoo.http import SessionExpiredException, request
-from odoo.http.session import logout
+from odoo.http import request
+from odoo.http.session import SessionExpiredException, logout
 from odoo.tools.sql import escape_like_value
 
 from .view_as import DEMONSTRATION_PARAMETER
@@ -79,7 +79,8 @@ class Users(models.Model):
     def _get_login_domain(self, login):
         domain = super()._get_login_domain(login)
         if login and '@' in login and len(login) <= 320:
-            # A lead types their email; only its hash is stored (sudo search in _login).
+            # A lead types their email; only its hash is stored. Every caller of this domain
+            # (_login, auth_signup) searches as superuser, as that field is for administrators.
             domain |= Domain('jakh_demo_email_sha256', '=', email_digest(login)) & Domain('jakh_demo_lead', '=', True)
         return domain
 
