@@ -36,7 +36,7 @@ in place of `R6_ERP_PATHS`).
 | Install (17:29 UTC) | `sudo python3 deploy/release/tenant.py --tenant demo website-only`, run by the owner: live gateway `nginx.conf` `72cfff7e…` → `ebe35bca907a4eefffcd617e36e2f207a3ba4862a760a4c613934f25d67936ec` (equal to the committed file); all 11 checks true (redirects with HSTS, website `/en/`, `/ar/`, `/robots.txt`, database manager and intake hidden, sign-in at `demo.jakh.net`, jakh.net still answering, website enquiries still answered by JAKH CRM); receipt private under `~/.jakh-tenants/demo/` |
 | Outside checks (about 17:35 UTC, from the Mac through Cloudflare) | `jakh.net/web/login?login_version=20261016-csrf2` 302 to the same path at `demo.jakh.net`, HSTS present; `/odoo` 302 to `demo.jakh.net/odoo`; `/en/` and `/ar/` 200; `/` 308 to `/en/` (the website); database manager and public intake 404; `demo.jakh.net/web/login` 200 with the JAKH login; `ops.jakh.net` 200 |
 | Undo | `sudo python3 deploy/release/tenant.py --tenant demo website-only-rollback` (the exact swap back) |
-| Uptime check | `jakh-erp-login` must check `demo.jakh.net/web/login`; the owner was asked to change it before the install (not confirmed in the output) |
+| Uptime check | The owner confirmed that `jakh-erp-login` now checks `demo.jakh.net/web/login` (same expected text and alert policy) |
 | Not yet adapted | `release.py` (jakh.net's ERP releases) still checks the ERP through the gateway as jakh.net; the next jakh.net ERP release must check `demo.jakh.net`. `tenant.py`, `crm_release.py` and `website_release.py` accept the redirect as jakh.net still answering. CRM updates must now come from a checkout at or after `2f9d10a` |
 
 ## Live: JAKH CRM at `ops.jakh.net` in place of the ops ERP (23 October 2026)
@@ -501,7 +501,8 @@ should be received. Mail rollback: `release.py mail-rollback`.
   procedure; RPO is about one day.
 - **Uptime monitoring**: Cloud Monitoring check `jakh-erp-login` loads
   `https://jakh.net/web/login` every 5 minutes and expects the JAKH login;
-  alert policy "jakh.net is down" emails the owner.
+  alert policy "jakh.net is down" emails the owner. Since 23 October 2026 (jakh.net
+  website-only) it loads `https://demo.jakh.net/web/login` instead.
 - **VM**: external address `136.71.184.203` is now reserved (`jakh-erp-ip`,
   it was ephemeral); the VM was restarted once to change its scopes. All live
   containers restart automatically (`unless-stopped`).
