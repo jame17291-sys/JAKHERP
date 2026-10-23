@@ -20,7 +20,7 @@ What changes on the VM:
 | Backups | `jakh-backup@ops` daily | `jakh-crm-backup.timer` daily to `<bucket>/crm/daily/<stamp>/` |
 | PDF documents | the ops ERP's `jakh-pdf-ops` | the CRM's `jakh-pdf-crm` (internal network, no internet) |
 | jakh.net, demo.jakh.net, website | unchanged | unchanged |
-| Cloudflare | `ops.jakh.net` route on the tunnel | **unchanged: keep it** (the CRM uses the same address) |
+| Cloudflare | `ops.jakh.net` route on the tunnel | **keep it** (the CRM uses the same address), and **add `my.jakh.net`** (the customer portal) the same way |
 
 `ops.jakh.net` is unavailable for a few minutes (from step 3 to step 4). Enquiries sent
 in that time go to jakh.net's ERP and step 4 copies them into the CRM; none are lost.
@@ -80,6 +80,12 @@ ops ERP and its PDF service stop, a final backup goes to the bucket's `ops/` fol
 restored as a test (users, companies and attachments must match), and its daily backups
 stop. The database container keeps running for step 4.
 
+## 3b. Cloudflare dashboard (owner): the portal's address
+
+In the tunnel `jakh-erp`, add a public hostname `my.jakh.net` pointing to the same service
+as `ops.jakh.net` (`http://localhost:8810`), as was done for `ops.jakh.net` on 23 October.
+Nothing answers there until step 4.
+
 ## 4. VM: ops.jakh.net to the CRM, then the enquiries
 
 ```bash
@@ -89,6 +95,8 @@ Joins the gateway to `jakh-crm-net` (10.79.0.2, live, no restart), adds the revi
 `gateway/crm.nginx.conf` entry, `nginx -t`, reload, then checks through the gateway:
 the CRM page with HSTS and its security policy at `ops.jakh.net`, its API refusing a
 request without a session, `/jakh-intake/` and `/healthz` hidden from the public, the
+portal's sign-in page at `my.jakh.net` (which refuses the staff API, while `ops.jakh.net`
+refuses the portal), the
 website's enquiry listener answered by the CRM (`401 crm` from inside the website
 container), and jakh.net, demo.jakh.net and the website still answering. Any failure puts
 the previous file back.

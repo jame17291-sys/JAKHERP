@@ -46,7 +46,7 @@ table.lines{width:100%;border-collapse:collapse;margin:12px 0 14px}
 .signs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px;break-inside:avoid}
 .sign{border:1px solid #e1e7e8;border-radius:6px;padding:10px 12px;min-height:118px}
 .line{display:flex;gap:8px;margin-top:12px}.line span:first-child{color:#687680;min-width:66px}.line span:last-child{flex:1;border-bottom:1px solid #b5c2c5;min-height:18px}
-.signed{color:#1d6f46;font-weight:600}
+.signed{color:#1d6f46;font-weight:600}.sigimg{display:block;max-height:64px;max-width:100%;margin:6px 0}
 .stamp{display:inline-block;margin-top:6px;padding:3px 10px;border:2px solid #1d6f46;color:#1d6f46;border-radius:6px;font-weight:700;transform:rotate(-4deg)}
 .note{margin-top:14px;padding:8px 10px;background:#fdf1e3;color:#9a4a06;border-radius:6px;font-size:11.5px}
 .foot{margin-top:24px;padding-top:8px;border-top:1px solid #e1e7e8;text-align:center;color:#687680;font-size:10.5px}
@@ -172,7 +172,7 @@ export function quoteDocument(d, { fonts = 'url' } = {}) {
     ${quote.terms ? html`<section class="terms"><p class="label">${words.terms}</p><div class="pre">${d.terms}</div></section>` : ''}
     <section class="signs">
       <div class="sign"><p class="label">${words.acceptedFor(company.name)}</p>
-        ${accepted ? html`<p class="signed">${words.acceptedOnline(quote.accepted_name, quote.accepted_title, docDate(quote.decided_at, words))}</p>
+        ${accepted ? html`${quote.accepted_signature ? html`<img class="sigimg" src="${quote.accepted_signature}" alt="">` : ''}<p class="signed">${words.acceptedOnline(quote.accepted_name, quote.accepted_title, docDate(quote.decided_at, words))}</p>
           <p class="small muted">${words.fingerprint}: <span dir="ltr">${String(quote.accepted_sha256 || '').slice(0, 16)}</span></p>`
           : html`<div class="line"><span>${words.name}</span><span></span></div><div class="line"><span>${words.role}</span><span></span></div>
             <div class="line"><span>${words.signature}</span><span></span></div><div class="line"><span>${words.signedDate}</span><span></span></div>`}</div>

@@ -86,7 +86,7 @@ function composer(link, id, placeholder = 'What happened? Call notes, an email s
 // ---- Shell ------------------------------------------------------------------------------
 const NAV = [
   ['today', 'Today', 'today'], ['enquiries', 'Enquiries', 'inbox'], ['pipeline', 'Pipeline', 'pipeline'], ['quotes', 'Quotations', 'quote'], ['companies', 'Companies', 'companies'],
-  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['settings', 'Settings', 'settings'],
+  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['support', 'Support', 'chat'], ['settings', 'Settings', 'settings'],
 ];
 const TABS = ['today', 'enquiries', 'pipeline', 'customers'];
 
@@ -211,6 +211,8 @@ const ROUTES = [
   [/^\/billing$/, 'billing', viewBilling],
   [/^\/invoices\/(\d+)$/, 'billing', viewInvoice],
   [/^\/payments\/(\d+)$/, 'billing', viewPayment],
+  [/^\/support$/, 'support', viewSupport],
+  [/^\/support\/(\d+)$/, 'support', viewTicket],
   [/^\/settings$/, 'settings', viewSettings],
 ];
 async function route() {
@@ -312,6 +314,12 @@ async function viewToday() {
           <span class="bar-count">${row.count}</span><span class="bar-value">${row.monthly_usd_cents ? html`${usd(row.monthly_usd_cents)}<span class="per">/mo</span>` : ''}</span></a>`)}</div>
         <p class="footnote">Monthly value = users × price per user. AED amounts are added at the 3.6725 peg.</p>
       </section>
+      ${s.support.length ? html`<section class="card">
+        <header class="card-head"><h3>Support waiting on you</h3><a href="#/support">All tickets</a></header>
+        <div class="items">${s.support.map(ticket => html`<a class="item" href="#/support/${ticket.id}">
+          <span class="item-main"><strong dir="auto">${ticket.subject}</strong><span class="muted" dir="auto">${ticket.company} · ${ticket.number}</span></span>
+          ${ticket.priority === 'normal' ? badge(TICKET_STATUS[ticket.status], TICKET_TONE[ticket.status]) : badge(TICKET_PRIORITY[ticket.priority], ticket.priority === 'urgent' ? 'red' : 'amber')}</a>`)}</div>
+      </section>` : ''}
       ${s.quotes.length ? html`<section class="card">
         <header class="card-head"><h3>Quotations awaiting an answer</h3><a href="#/quotes?status=sent">All sent</a></header>
         <div class="items">${s.quotes.map(quote => html`<a class="item" href="#/quotes/${quote.id}">
@@ -681,6 +689,9 @@ async function viewCompany({ id }) {
           ${c.contacts.length ? c.contacts.map(person => html`<div class="person">
             <div class="person-head"><strong dir="auto">${person.name}</strong>
               <span class="person-actions"><button class="link-button" data-action="contact-edit" data-id="${person.id}">Edit</button><button class="link-button danger" data-action="contact-delete" data-id="${person.id}">Remove</button></span></div>
+            ${person.email ? html`<p class="small">${person.portal_active ? html`${badge('Portal', 'teal')} <span class="muted">${person.portal_last_login ? `signed in ${ago(person.portal_last_login)}` : 'invited, not signed in yet'}</span>
+              <button class="link-button" data-action="portal-invite" data-id="${person.id}">Send a new link</button><button class="link-button danger" data-action="portal-revoke" data-id="${person.id}">Remove access</button>`
+              : html`<button class="link-button" data-action="portal-invite" data-id="${person.id}">Invite to the customer portal</button>`}</p>` : ''}
             ${person.title || person.role ? html`<p class="muted small" dir="auto">${[person.title, person.role && label('roles', person.role)].filter(Boolean).join(' · ')}</p>` : ''}
             ${contactLinks(person)}</div>`) : html`<p class="muted small">No contacts yet.</p>`}
         </section>
@@ -1211,6 +1222,54 @@ async function newQuote({ companyId = null } = {}) {
   });
 }
 
+// ---- Support (tickets from the customer portal) -------------------------------------------------
+const TICKET_TONE = { new: 'amber', open: 'blue', waiting: 'grey', resolved: 'green', closed: 'grey' };
+const TICKET_STATUS = { new: 'New', open: 'In progress', waiting: 'Waiting for the customer', resolved: 'Resolved', closed: 'Closed' };
+const TICKET_PRIORITY = { normal: 'Normal', high: 'High', urgent: 'Urgent' };
+const SUPPORT_FILTERS = [['open', 'Open'], ['new', 'New'], ['waiting', 'Waiting for customer'], ['resolved', 'Resolved'], ['closed', 'Closed'], ['all', 'All']];
+
+async function viewSupport({ params }) {
+  const status = params.get('status') || 'open';
+  const { tickets } = await api('GET', `/api/tickets?status=${encodeURIComponent(status)}`);
+  const body = html`<div class="toolbar"><div class="chips">${SUPPORT_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/support${key === 'open' ? '' : `?status=${key}`}">${text}</a>`)}</div></div>
+    ${tickets.length ? html`<div class="table-wrap"><table class="table"><thead><tr><th>Ticket</th><th>Customer</th><th>Subject</th><th>Priority</th><th>Status</th><th>Last message</th></tr></thead>
+      <tbody>${tickets.map(ticket => html`<tr data-href="#/support/${ticket.id}"><td class="nowrap"><a href="#/support/${ticket.id}"><strong>${ticket.number}</strong></a></td>
+        <td dir="auto">${ticket.company_name}</td><td dir="auto">${ticket.subject}</td>
+        <td>${ticket.priority === 'normal' ? html`<span class="muted">Normal</span>` : badge(TICKET_PRIORITY[ticket.priority], ticket.priority === 'urgent' ? 'red' : 'amber')}</td>
+        <td>${badge(TICKET_STATUS[ticket.status], TICKET_TONE[ticket.status])}</td>
+        <td class="nowrap">${ticket.last_message_at ? html`${ago(ticket.last_message_at)} <span class="muted small">${ticket.last_author === 'customer' ? '· customer' : ticket.last_author === 'staff' ? '· JAKH' : ''}</span>` : ''}</td></tr>`)}</tbody></table></div>`
+      : empty('No tickets here', 'Customers raise requests from the portal; they appear here, newest and most urgent first.')}`;
+  return { title: 'Support', body };
+}
+
+async function viewTicket({ id }) {
+  const d = await api('GET', `/api/tickets/${id}`);
+  current = d;
+  const { ticket, messages } = d;
+  const request = ticket.request;
+  const body = html`<article class="record">
+    <a class="back" href="#/support">${raw(icon('back'))} Support</a>
+    <header class="record-head"><div><h2 dir="auto">${ticket.subject}</h2><p><a href="#/companies/${ticket.company_id}" dir="auto">${ticket.company_name}</a> · ${ticket.number}${ticket.raised_by ? ` · ${ticket.raised_by}` : ''}</p></div>
+      <div class="tags">${badge(TICKET_STATUS[ticket.status], TICKET_TONE[ticket.status])}${ticket.priority !== 'normal' ? badge(TICKET_PRIORITY[ticket.priority], ticket.priority === 'urgent' ? 'red' : 'amber') : ''}</div></header>
+    <div class="actions">
+      ${['new', 'waiting'].includes(ticket.status) ? html`<button class="button" data-action="ticket-status" data-status="open">Mark in progress</button>` : ''}
+      ${ticket.status !== 'resolved' && ticket.status !== 'closed' ? html`<button class="button button-success" data-action="ticket-status" data-status="resolved">${raw(icon('check'))}<span>Resolved</span></button>` : ''}
+      ${ticket.status !== 'closed' ? html`<button class="button button-quiet" data-action="ticket-status" data-status="closed">Close</button>` : html`<button class="button" data-action="ticket-status" data-status="open">Reopen</button>`}
+      ${request?.subscription_id ? html`<a class="button" href="#/customers/${request.subscription_id}">Open the subscription</a>` : ''}
+      ${request && ['add_users', 'reduce_users'].includes(request.kind) ? html`<button class="button button-primary" data-action="quote-new" data-company="${ticket.company_id}">Amendment quotation</button>` : ''}
+    </div>
+    ${request ? html`<p class="notice">${{ add_users: 'Request to add users', reduce_users: 'Request for fewer users from the renewal', non_renewal: 'Notice of non-renewal: auto-renewal is now off for this subscription' }[request.kind]}${request.users ? `: ${request.users} users in total (now ${request.current_users})` : ''}${request.from ? `, from ${fmtDate(request.from)}` : ''}.</p>` : ''}
+    <ol class="thread">${messages.map(message => html`<li class="msg msg-${message.author} ${message.internal ? 'msg-internal' : ''}">
+      <p class="who"><strong>${message.author === 'customer' ? message.customer_name || 'Customer' : message.author === 'staff' ? `${message.staff_name || 'JAKH'}${message.internal ? ' · internal note' : ''}` : 'Update'}</strong>
+        <time datetime="${message.created_at}">${fmtDateTime(message.created_at)}</time></p><div class="pre" dir="auto">${message.body}</div></li>`)}</ol>
+    ${ticket.status !== 'closed' ? html`<form class="card composer" data-form="ticket-reply">
+      <label class="sr-only" for="reply-body">Reply</label><textarea id="reply-body" name="body" rows="4" required maxlength="10000" dir="auto" placeholder="Reply to the customer (they get an email with a link back to this ticket)…"></textarea>
+      <div class="composer-foot"><label class="inline-field"><input type="checkbox" name="internal"> <span>Internal note: the customer does not see it</span></label>
+        <button class="button button-primary" type="submit">Send</button></div></form>` : ''}
+  </article>`;
+  return { title: ticket.number, body };
+}
+
 // ---- Settings ------------------------------------------------------------------------------------
 async function viewSettings() {
   const [settings, account, legal] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal')]);
@@ -1589,6 +1648,22 @@ const actions = {
   },
   'customer-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.subscription, method: 'POST', path: `/api/customers/${current.subscription.id}/step` }),
   'customer-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.subscription, method: 'PATCH', path: `/api/customers/${current.subscription.id}` }),
+  'portal-invite': async button => {
+    const person = current.contacts.find(item => item.id === Number(button.dataset.id));
+    const result = await api('POST', `/api/contacts/${person.id}/portal`, { action: 'invite' });
+    toast(`Portal invitation sent to ${result.email}.`);
+    rerender();
+  },
+  'portal-revoke': async button => {
+    const person = current.contacts.find(item => item.id === Number(button.dataset.id));
+    if (!(await confirmDialog({ title: `Remove ${person.name}'s portal access?`, message: 'They are signed out everywhere and their links stop working. You can invite them again later.', confirmLabel: 'Remove access', danger: true }))) return;
+    await api('POST', `/api/contacts/${person.id}/portal`, { action: 'revoke' });
+    rerender();
+  },
+  'ticket-status': async button => {
+    await api('PATCH', `/api/tickets/${current.ticket.id}`, { version: current.ticket.version, status: button.dataset.status });
+    rerender();
+  },
   'new-quote': () => newQuote(),
   'quote-new': async button => {
     if (button.dataset.company) return newQuote({ companyId: Number(button.dataset.company) });
@@ -1666,6 +1741,13 @@ const forms = {
   'enquiry-notes': async form => {
     await api('PATCH', `/api/enquiries/${current.enquiry.id}`, { version: current.enquiry.version, follow_up_date: form.elements.follow_up_date.value || null, notes: form.elements.notes.value });
     toast('Saved.');
+    rerender();
+  },
+  'ticket-reply': async form => {
+    const body = form.elements.body.value.trim();
+    if (!body) return;
+    await api('POST', `/api/tickets/${current.ticket.id}/reply`, { body, internal: form.elements.internal.checked });
+    toast(form.elements.internal.checked ? 'Note added.' : 'Reply sent.');
     rerender();
   },
   activity: async form => {

@@ -249,7 +249,8 @@ export function getCompany(ctx, id) {
   const company = need(get(ctx.db, 'SELECT * FROM companies WHERE id = ?', id), 'company');
   return {
     company,
-    contacts: all(ctx.db, 'SELECT * FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', id),
+    contacts: all(ctx.db, `SELECT contacts.*, portal_users.active AS portal_active, portal_users.last_login_at AS portal_last_login, portal_users.invited_at AS portal_invited_at
+      FROM contacts LEFT JOIN portal_users ON portal_users.contact_id = contacts.id WHERE contacts.company_id = ? ORDER BY contacts.name COLLATE NOCASE`, id),
     deals: all(ctx.db, 'SELECT id, title, stage, users, price_cents, currency, next_step, next_step_date, expected_close, closed_at, updated_at FROM deals WHERE company_id = ? ORDER BY updated_at DESC', id)
       .map(deal => ({ ...deal, monthly_cents: monthlyCents(deal.users, deal.price_cents) })),
     subscriptions: all(ctx.db, 'SELECT * FROM subscriptions WHERE company_id = ? ORDER BY created_at DESC', id).map(withMonthly),
@@ -792,6 +793,8 @@ export function summary(ctx) {
     demos,
     pipeline,
     withoutNextStep: open.filter(deal => !deal.next_step || !deal.next_step_date).slice(0, 10),
+    support: all(ctx.db, `SELECT tickets.id, tickets.number, tickets.subject, tickets.priority, tickets.status, companies.name AS company FROM tickets
+      JOIN companies ON companies.id = tickets.company_id WHERE tickets.status IN ('new', 'open') ORDER BY CASE tickets.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, tickets.updated_at LIMIT 20`),
     quotes: quoteSummaries(ctx, "WHERE quotes.status = 'sent'", []).sort((a, b) => (a.valid_until || '9').localeCompare(b.valid_until || '9')).slice(0, 20),
     customers: {
       count: customers.length, onboarding: customers.filter(row => row.status === 'onboarding').length,

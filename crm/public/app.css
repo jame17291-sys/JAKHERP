@@ -452,3 +452,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .doc-frame iframe { display: block; width: min(210mm, 100%); min-height: 900px; margin: 0 auto; border: 0; background: #fff; border-radius: 4px; box-shadow: 0 4px 24px rgba(20, 36, 47, .1); }
 .toolbar .push { flex: 1 1 auto; }
 @media (max-width: 560px) { .doc-frame { padding: 0; background: none; } .doc-frame iframe { box-shadow: none; border: 1px solid var(--line); } }
+
+/* ---- Support threads ---- */
+.thread { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.msg { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.msg-staff { background: #f6faf9; border-color: var(--teal-line); }
+.msg-internal { background: var(--amber-soft); border-color: #f0d3ad; }
+.msg-system { background: none; border-style: dashed; color: var(--muted); font-size: 13px; }
+.who { margin: 0 0 6px; display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--muted); }

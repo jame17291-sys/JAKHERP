@@ -10,6 +10,7 @@ import { html } from './html.mjs';
 import { isEmail } from './mailer.mjs';
 import * as store from './store.mjs';
 import { HttpError } from './validate.mjs';
+import { ensurePortalUser } from './portal.mjs';
 
 export const DOCUMENT_TYPES = ['quote', 'invoice', 'receipt', 'statement', 'agreement'];
 
@@ -63,7 +64,7 @@ function emailHtml(message, documentPage) {
   return documentPage.replace('<div class="page">', `<div class="page">${note}<hr style="border:0;border-top:1px solid #e1e7e8;margin:18px 0">`);
 }
 
-export async function sendDocument(ctx, input, { mailer, renderPdf }) {
+export async function sendDocument(ctx, input, { mailer, renderPdf, portal = null }) {
   if (!mailer) throw new HttpError(503, 'Email is not set up on this server (Brevo key and sender), so nothing was sent.');
   const type = DOCUMENT_TYPES.includes(input.type) ? input.type : null;
   const id = Number(input.id);
@@ -94,11 +95,23 @@ export async function sendDocument(ctx, input, { mailer, renderPdf }) {
       throw new HttpError(502, 'The PDF could not be made, so nothing was sent. Try again in a minute.');
     }
   }
+  // A recipient who is a contact of the customer gets a sign-in link to this document in the portal.
+  let text = message;
+  const contact = portal && document.companyId ? get(ctx.db, 'SELECT id FROM contacts WHERE company_id = ? AND email = ?', document.companyId, to) : null;
+  if (contact) {
+    const user = ensurePortalUser(ctx.db, contact.id, iso(ctx));
+    const target = { quote: `/portal/quotes/${id}`, invoice: `/portal/invoices/${id}`, receipt: `/portal/payments/${id}`, statement: '/portal/invoices' }[type];
+    if (user && target) {
+      const arabic = document.language === 'ar';
+      const lead = type === 'quote' ? (arabic ? 'للاطلاع على العرض وقبوله إلكترونياً' : 'View and accept it online') : (arabic ? 'للاطلاع عليه في بوابة العملاء' : 'View it in your customer portal');
+      text = `${message}\n\n${lead}:\n${portal.issueLink(user.id, target, { days: 7 })}`;
+    }
+  }
   const row = { kind: type, record_id: id, company_id: document.companyId, to_address: to, cc: cc.join(', ') || null, subject, body: message,
     attachment: attachment?.name || null, user_id: ctx.user?.id ?? null, created_at: iso(ctx) };
   try {
-    await mailer({ to, cc, replyTo: settings.business_email, fromName: settings.legal_name, subject, text: message,
-      html: emailHtml(message, attachment ? null : document.page('none')), attachments: attachment ? [attachment] : [] });
+    await mailer({ to, cc, replyTo: settings.business_email, fromName: settings.legal_name, subject, text,
+      html: emailHtml(text, attachment ? null : document.page('none')), attachments: attachment ? [attachment] : [] });
   } catch (error) {
     insert(ctx.db, 'emails', { ...row, status: 'failed', error: 'provider-refused' });
     throw error instanceof HttpError ? error : new HttpError(502, 'The mail service did not accept the email. Nothing was sent.');

@@ -11,9 +11,10 @@ Run on the VM as root from the shipped checkout:  sudo python3 deploy/release/cr
                   never printed
   owner           the owner's account, signing in with the website's private enquiry address; the
                   password is typed into the container's own hidden prompt. --reset sets a new one
-  route           after "tenant.py --tenant ops retire-export": ops.jakh.net and the website's
-                  enquiry listener go to the CRM (gateway/crm.nginx.conf); nginx -t, reload and checks
-                  through the gateway; any failure puts the previous file back
+  route           after "tenant.py --tenant ops retire-export": ops.jakh.net (staff), my.jakh.net (the
+                  customer portal) and the website's enquiry listener go to the CRM
+                  (gateway/crm.nginx.conf); nginx -t, reload and checks through the gateway; any failure
+                  puts the previous file back
   route-rollback  the file before route: ops.jakh.net refused, enquiries to jakh.net's ERP again
   import          read-only exports of the enquiries in the stopped ops ERP and in jakh.net's ERP
                   (which receives them between retire-export and route), into the CRM once each
@@ -52,6 +53,7 @@ ALIAS, PORT = 'crm-ops', 8090
 PDF_CONTAINER, PDF_NETWORK, PDF_SUBNET = 'jakh-pdf-crm', 'jakh-crm-pdf-net', '10.79.0.32/28'
 PDF_TOKEN_SERVICE, PDF_TOKEN_CRM = 'pdf-token-service', 'pdf-token-crm'
 HOSTNAME = 'ops.jakh.net'
+PORTAL_HOSTNAME = 'my.jakh.net'
 GATEWAY, WEBSITE = 'jakh-public-gateway-1', 'jakh-public-website-1'
 RETIRED = 'ops'                     # the ERP record this CRM replaces at HOSTNAME
 REGION_FILE = 'crm.nginx.conf'      # in gateway/
@@ -179,7 +181,8 @@ def ops_retired():
 
 def region(root=SOURCE):
     text = (root / 'gateway' / REGION_FILE).read_text()
-    require(text.startswith(REGION_START) and text.endswith(REGION_END) and text.count('server_name %s;' % HOSTNAME) == 1,
+    require(text.startswith(REGION_START) and text.endswith(REGION_END) and text.count('server_name %s;' % HOSTNAME) == 1
+            and text.count('server_name %s;' % PORTAL_HOSTNAME) == 1,
             'gateway/%s is not the reviewed CRM entry' % REGION_FILE)
     return text
 
@@ -251,6 +254,12 @@ def through_gateway(release, port):
         'crm_intake_hidden': get('/jakh-intake/enquiry', method='POST', data=b'{}')[0] == 404,
         'crm_health_hidden': get('/healthz')[0] == 404,
     }
+    status, headers, body = get('/', host=PORTAL_HOSTNAME)
+    results['portal_redirects_to_portal'] = status == 302 and header(headers, 'location') == ['/portal/']
+    status, headers, body = get('/portal/', host=PORTAL_HOSTNAME)
+    results['portal_sign_in'] = status == 200 and 'JAKH' in body and header(headers, 'strict-transport-security') == ['max-age=31536000']
+    results['portal_hides_staff_api'] = get('/api/session', host=PORTAL_HOSTNAME)[0] == 404
+    results['staff_address_hides_portal'] = get('/portal/')[0] == 404
     answer = run('docker', 'exec', WEBSITE, 'node', '-e', ENQUIRY_CHECK, check=False, timeout=60)
     match = re.search(r'STATUS (\S+) (\S+)', (answer.stdout or b'').decode(errors='replace'))
     results['enquiry_listener'] = True if match and match.groups() == ('401', 'crm') else (
@@ -355,7 +364,7 @@ def subnet_free():
 
 
 def env_text():
-    values = {'PUBLIC_ORIGIN': 'https://' + HOSTNAME, 'TRUST_PROXY_IP': GATEWAY_IP, 'CRM_DB': '/data/crm.sqlite',
+    values = {'PUBLIC_ORIGIN': 'https://' + HOSTNAME, 'PORTAL_ORIGIN': 'https://' + PORTAL_HOSTNAME, 'TRUST_PROXY_IP': GATEWAY_IP, 'CRM_DB': '/data/crm.sqlite',
               'BREVO_API_KEY': website_setting('BREVO_API_KEY'), 'CRM_NOTIFY_TO': website_setting('ENQUIRY_RECIPIENT'),
               'CRM_NOTIFY_FROM': website_setting('SMTP_FROM'), 'CRM_MAIL_FROM': website_setting('SMTP_FROM'),
               'CRM_PDF_URL': 'http://pdf:8070/render', 'CRM_PDF_TOKEN_FILE': '/run/control/pdf-token'}

@@ -1,11 +1,13 @@
 // Local development only: fills crm-dev.sqlite with clearly fictional records so
 // every screen has something to show. Never run against a real database.
 // Sign in at http://127.0.0.1:8766 with the account below.
+import { createHash, randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createUser } from '../server/auth.mjs';
-import { get, openDatabase } from '../server/db.mjs';
+import { get, insert, openDatabase } from '../server/db.mjs';
 import { storeEnquiry } from '../server/intake.mjs';
+import { ensurePortalUser } from '../server/portal.mjs';
 import * as billing from '../server/billing.mjs';
 import * as store from '../server/store.mjs';
 
@@ -81,5 +83,10 @@ billing.recordPayment({ ...ctx, now: now - 5 * DAY }, { company_id: wonCompany, 
 billing.createInvoice(ctx, { company_id: wonCompany, subscription_id: subscriptionId, kind: 'proforma', currency: 'USD',
   lines: [{ description: 'Implementation, first instalment (sample)', quantity: 1, unit_cents: 500000 }] });
 
+// A portal account for one fictional contact, and a one-time local sign-in link to try the portal.
+const portalUser = ensurePortalUser(db, get(db, "SELECT id FROM contacts WHERE email = 'placeholder@example.com'").id, new Date(now).toISOString());
+const portalToken = randomBytes(24).toString('base64url');
+insert(db, 'portal_tokens', { token_hash: createHash('sha256').update(portalToken).digest('hex'), portal_user_id: portalUser.id, next_path: '/portal/', expires_at: now + 7 * DAY, created_at: now });
+
 db.close();
-console.log(JSON.stringify({ seeded: true, db: path, sign_in: DEV_ACCOUNT.email }));
+console.log(JSON.stringify({ seeded: true, db: path, sign_in: DEV_ACCOUNT.email, portal_link: `http://localhost:8766/portal/auth?t=${portalToken}` }));

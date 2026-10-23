@@ -36,6 +36,7 @@ class CrmGatewayEntry(unittest.TestCase):
 
     def test_the_crm_takes_ops_jakh_net_and_the_enquiry_listener(self):
         self.assertEqual(self.wanted.count('server_name ops.jakh.net;'), 1)
+        self.assertEqual(self.wanted.count('server_name my.jakh.net;'), 1)
         self.assertEqual(self.wanted.count('listen 8081 default_server;'), 1)
         self.assertNotIn('app-ops:', self.wanted)
         entry = crm.region()
@@ -46,6 +47,8 @@ class CrmGatewayEntry(unittest.TestCase):
             self.assertIn(hidden, entry)
         self.assertIn('add_header Strict-Transport-Security "max-age=31536000" always;', entry)
         self.assertEqual(entry.count('{'), entry.count('}'))
+        portal = entry[entry.index('server_name my.jakh.net;'):]
+        self.assertIn('location ^~ /api/ {\n            return 404;', portal[:portal.index('# JAKH CRM receives')], 'the staff API is refused on the portal address')
 
     def test_jakh_net_and_its_aliases_are_untouched(self):
         self.assertEqual(crm.without_crm(self.wanted), self.without)

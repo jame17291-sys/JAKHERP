@@ -10,6 +10,8 @@ import { meta, replyDueAt } from './domain.mjs';
 import { MAX_INTAKE_BYTES, cleanSubmission, storeEnquiry } from './intake.mjs';
 import * as billing from './billing.mjs';
 import * as outbox from './outbox.mjs';
+import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
+import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
 import { HttpError } from './validate.mjs';
 
@@ -127,6 +129,9 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   if (trustedProxy && !isIP(trustedProxy)) throw new Error('TRUST_PROXY_IP must be one IP address');
   const limiter = auth.createLimiter();
   const files = publicDir ? loadStatic(publicDir) : new Map();
+  const portalOrigin = env.PORTAL_ORIGIN || '';
+  if (portalOrigin && !/^https?:\/\/[a-z0-9.-]+(?::\d+)?$/.test(portalOrigin)) throw new Error('PORTAL_ORIGIN must be an origin such as https://my.jakh.net');
+  const portalHost = portalOrigin ? new URL(portalOrigin).host : '';
 
   function clientIp(req) {
     const remote = req.socket.remoteAddress || 'unknown';
@@ -142,6 +147,15 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     return origin ? presented === origin : presented === `http://${req.headers.host}`;
   }
 
+  function portalSameOrigin(req, wanted) {
+    if (req.headers['sec-fetch-site'] === 'cross-site') return false;
+    const presented = req.headers.origin;
+    if (!presented) return req.headers['sec-fetch-site'] === 'same-origin';
+    return wanted ? presented === wanted : presented === `http://${req.headers.host}`;
+  }
+  const portal = createPortal({ db, env, now, mailer, renderPdf, files,
+    helpers: { send, readBody, cookies, clientIp, sameOrigin: portalSameOrigin } });
+
   function cookie(value, maxAgeSeconds) {
     return `${cookieName}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure ? '; Secure' : ''}`;
   }
@@ -156,7 +170,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
   route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: meta(), settings: store.publicSettings({ db }),
-    services: { email: Boolean(mailer), pdf: Boolean(renderPdf) } }));
+    services: { email: Boolean(mailer), pdf: Boolean(renderPdf), portal: portalOrigin || '/portal/' } }));
   route('POST', '/api/logout', ({ session, res }) => {
     auth.logout(db, session.tokenHash);
     res.setHeader('Set-Cookie', cookie('', 0));
@@ -226,7 +240,46 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('GET', '/api/payments/:id', ({ ctx, params }) => billing.getPayment(ctx, id(params)));
   route('DELETE', '/api/payments/:id', ({ ctx, params }) => billing.deletePayment(ctx, id(params)));
   route('GET', '/api/companies/:id/statement', ({ ctx, params, url }) => billing.statement(ctx, id(params), { currency: url.searchParams.get('currency') || undefined }));
-  route('POST', '/api/emails', ({ ctx, body }) => outbox.sendDocument(ctx, body, { mailer, renderPdf }));
+  route('POST', '/api/emails', ({ ctx, body }) => outbox.sendDocument(ctx, body, { mailer, renderPdf, portal }));
+  route('POST', '/api/contacts/:id/portal', async ({ ctx, params, body }) => {
+    const contact = get(db, 'SELECT * FROM contacts WHERE id = ?', id(params));
+    if (!contact) throw new HttpError(404, 'This contact no longer exists.');
+    if (body.action === 'revoke') {
+      const user = get(db, 'SELECT id FROM portal_users WHERE contact_id = ?', contact.id);
+      if (user) {
+        db.prepare('UPDATE portal_users SET active = 0 WHERE id = ?').run(user.id);
+        db.prepare('DELETE FROM portal_sessions WHERE portal_user_id = ?').run(user.id);
+        db.prepare('DELETE FROM portal_tokens WHERE portal_user_id = ?').run(user.id);
+      }
+      return { portal: 'revoked' };
+    }
+    if (!mailer) throw new HttpError(503, 'Email is not set up on this server, so the invitation cannot be sent.');
+    const user = ensurePortalUser(db, contact.id, new Date(now()).toISOString());
+    if (!user) throw new HttpError(400, 'The contact needs a company and an email address that no other contact uses.');
+    const words = INVITE_TEXT[user.language] || INVITE_TEXT.en;
+    const company = get(db, 'SELECT name FROM companies WHERE id = ?', user.company_id).name;
+    const settings = store.businessSettings(db);
+    await mailer({ to: user.email, subject: words.subject, fromName: settings.legal_name, replyTo: settings.business_email || undefined,
+      text: words.text(user.name, portal.issueLink(user.id, '/portal/', { days: 7 }), company) });
+    db.prepare('UPDATE portal_users SET invited_at = ? WHERE id = ?').run(new Date(now()).toISOString(), user.id);
+    return { portal: 'invited', email: user.email };
+  });
+  route('GET', '/api/tickets', ({ ctx, url }) => ({ tickets: tickets.listTickets(ctx, { status: url.searchParams.get('status') || 'open' }) }));
+  route('GET', '/api/tickets/:id', ({ ctx, params }) => tickets.getTicket(ctx, id(params)));
+  route('PATCH', '/api/tickets/:id', ({ ctx, params, body }) => tickets.updateTicket(ctx, id(params), body));
+  route('POST', '/api/tickets/:id/reply', async ({ ctx, params, body }) => {
+    tickets.addMessage(ctx, id(params), { author: 'staff', body: body.body, internal: body.internal === true, status: body.status || null });
+    const { ticket } = tickets.getTicket(ctx, id(params));
+    if (body.internal !== true && mailer && ticket.raised_by_email) {
+      const arabic = ticket.raised_by_language === 'ar';
+      const link = portal.issueLink(ticket.portal_user_id, `/portal/support/${ticket.id}`, { days: 7 });
+      const settings = store.businessSettings(db);
+      Promise.resolve(mailer({ to: ticket.raised_by_email, fromName: settings.legal_name, replyTo: settings.business_email || undefined,
+        subject: arabic ? `رد على طلبكم ${ticket.number}` : `Reply on your request ${ticket.number}`,
+        text: `${body.body}\n\n${arabic ? 'للرد أو المتابعة' : 'To reply or follow it'}: ${link}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_ticket_mail_failure' })));
+    }
+    return tickets.getTicket(ctx, id(params));
+  });
   route('GET', '/api/documents/:type/:id', ({ ctx, params, res }) => {
     res.raw = { body: outbox.documentFor(ctx, params.type, id(params)).page('url'), type: 'text/html; charset=utf-8',
       headers: { 'Content-Security-Policy': DOCUMENT_CSP, 'X-Frame-Options': 'SAMEORIGIN' } };
@@ -336,6 +389,18 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       return send(res, 400, 'Bad request');
     }
     try {
+      const onPortalHost = portalHost && req.headers.host === portalHost;
+      if (onPortalHost || (!portalHost && url.pathname.startsWith('/portal'))) {
+        if (onPortalHost && url.pathname === '/') return send(res, 302, '', { Location: '/portal/', 'Cache-Control': 'no-store' });
+        if (url.pathname.startsWith('/portal')) {
+          const handled = await portal.handle(req, res, url, outbox);
+          if (handled !== null) return handled;
+          return staticFile(req, res, url);
+        }
+        if (url.pathname.startsWith('/fonts/') || url.pathname === '/icon.svg') return staticFile(req, res, url);
+        return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      }
+      if (portalHost && url.pathname.startsWith('/portal')) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
       if (url.pathname === '/jakh-intake/enquiry') return await intake(req, res);
       if (url.pathname === '/healthz') return send(res, 200, 'ok', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
       if (url.pathname.startsWith('/api/')) return await api(req, res, url);

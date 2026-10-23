@@ -309,6 +309,65 @@ const MIGRATIONS = [
   );
   CREATE INDEX emails_record ON emails(kind, record_id);
   `,
+  `
+  CREATE TABLE portal_users (
+    id INTEGER PRIMARY KEY,
+    company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    contact_id INTEGER UNIQUE REFERENCES contacts(id) ON DELETE CASCADE,
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    name TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'en',
+    active INTEGER NOT NULL DEFAULT 1,
+    invited_at TEXT,
+    last_login_at TEXT,
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE portal_tokens (
+    token_hash TEXT PRIMARY KEY,
+    portal_user_id INTEGER NOT NULL REFERENCES portal_users(id) ON DELETE CASCADE,
+    next_path TEXT,
+    expires_at INTEGER NOT NULL,
+    used_at INTEGER,
+    created_at INTEGER NOT NULL
+  );
+  CREATE TABLE portal_sessions (
+    token_hash TEXT PRIMARY KEY,
+    portal_user_id INTEGER NOT NULL REFERENCES portal_users(id) ON DELETE CASCADE,
+    csrf TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    seen_at INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+  );
+  CREATE TABLE tickets (
+    id INTEGER PRIMARY KEY,
+    number TEXT NOT NULL UNIQUE,
+    company_id INTEGER NOT NULL REFERENCES companies(id),
+    portal_user_id INTEGER REFERENCES portal_users(id) ON DELETE SET NULL,
+    subject TEXT NOT NULL,
+    category TEXT NOT NULL,
+    priority TEXT NOT NULL,
+    status TEXT NOT NULL,
+    request TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE INDEX tickets_company ON tickets(company_id, status);
+  CREATE TABLE ticket_messages (
+    id INTEGER PRIMARY KEY,
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+    author TEXT NOT NULL,
+    portal_user_id INTEGER REFERENCES portal_users(id) ON DELETE SET NULL,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    body TEXT NOT NULL,
+    internal INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX ticket_messages_ticket ON ticket_messages(ticket_id, id);
+  ALTER TABLE quotes ADD COLUMN accepted_signature TEXT;
+  ALTER TABLE quotes ADD COLUMN accepted_user_agent TEXT;
+  ALTER TABLE subscriptions ADD COLUMN non_renewal_at TEXT;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
