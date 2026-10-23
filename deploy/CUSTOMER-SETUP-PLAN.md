@@ -120,9 +120,14 @@ agreement.
   UAE / AED, and the owner signs in with the website's private enquiry address. A record
   may name that address by reference only (`website:enquiry-recipient`); `tenant.py`
   reads it on the server, so it is never in Git or output, and the backup tool finds the
-  owner account itself. `deploy/tenants/ops.json` is committed; not run on the VM yet.
-- **Step 3 prepared:** `deploy/DEMO-SPLIT-RUNBOOK.md` (needs four answers from the
-  owner) and `deploy/release/move_enquiries.py` (key, export, import, verify).
+  owner account itself. `deploy/tenants/ops.json` is committed and was run (step 3 below).
+- **Step 3 done (23 October 2026):** `ops` (JAKH Enterprises) runs beside jakh.net at
+  `ops.jakh.net` (r6 image, its own database, PDF service, backups and Brevo mail), the
+  website enquiries go there and the two existing ones were moved; the owner signed in.
+  Run with `deploy/DEMO-SPLIT-RUNBOOK.md`; record in `deploy/CURRENT-RELEASE.md`. The run
+  found and fixed three tool faults (init's module check, route's enquiry-listener check,
+  and no way to restart an unserved set-up: `discard`) and added `tenant.py mail`. Next for
+  the demo: its own address `demo.jakh.net` and, once nothing real is left in it, a reset.
 - **Step 5 prepared:** `deploy/CUSTOMER-ONBOARDING.md` (go/no-go checklist).
 
 ## Customer records

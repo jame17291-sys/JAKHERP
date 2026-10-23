@@ -4,7 +4,7 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Demo split in progress: JAKH's own system `ops` (23 October 2026)
+## Demo split done: JAKH's own system `ops` (23 October 2026)
 
 `deploy/DEMO-SPLIT-RUNBOOK.md`, run by the owner on the jakh.net VM with tools from
 GitHub `6b42ba5` (`discard` to `serve`) and `1fdaea3` (`route` onwards); receipts
@@ -23,7 +23,8 @@ unchanged; only the gateway file changed (below).
 | Cloudflare | route 2 on the dashboard-managed tunnel `jakh-erp` (`dff91275-…`): `ops.jakh.net` → `http://localhost:8810` (the same service as jakh.net's route 1, defaults), DNS CNAME created by Cloudflare; added by the agent in the owner's signed-in dashboard at the owner's request |
 | Outside checks (10:53 UTC, through Cloudflare) | `ops.jakh.net`: login 200 (EN/AR RTL, no sign-up link), HSTS `max-age=31536000`, session cookie `HttpOnly; Path=/; Secure; SameSite=Lax`, `/web/database/manager` and `/selector` 404, public `/jakh-intake/enquiry` 404, `/websocket` 101. jakh.net unchanged: the same results |
 | Mail (11:11 UTC) | `tenant.py --tenant ops mail` (GitHub `b847bad`): Brevo server "Brevo (jakh.net)" with the website's own key, read on the VM (never printed or stored elsewhere), sender `notifications@jakh.net`, key accepted, test email to the owner `sent`, no other active mail server |
-| Still open | first owner sign-in and password change (the initial password was shown in the owner's chat, so it must be changed at first sign-in), check `/enquiries`, one test enquiry through the website |
+| Owner (about 11:30 UTC) | signed in at `https://ops.jakh.net` and changed the initial password (it had been shown in the owner's chat); `/enquiries` lists the 2 moved enquiries |
+| Not yet done | one real enquiry through the website's contact form to see it arrive in `ops` end to end (route already showed the listener answered by `ops`); `demo.jakh.net` for the demo and resetting the demo database are later steps |
 
 Rollback: `tenant.py --tenant ops route-rollback` (enquiries go to the demo database
 again). Nothing here removed data.

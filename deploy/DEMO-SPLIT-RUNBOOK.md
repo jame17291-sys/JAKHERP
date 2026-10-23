@@ -5,7 +5,7 @@ created with `deploy/release/tenant.py` on the jakh.net VM, and the real website
 enquiries moved into it, so the demo database can be reset without losing leads.
 jakh.net, its demo and the website keep running throughout; nothing here stops them.
 
-Prepared 23 October 2026. Not run yet.
+Prepared and run 23 October 2026; the result is in `deploy/CURRENT-RELEASE.md` ("Demo split done").
 
 ## The owner's answers (23 October 2026)
 
