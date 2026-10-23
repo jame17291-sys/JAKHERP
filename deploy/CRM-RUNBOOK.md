@@ -113,8 +113,34 @@ sudo python3 deploy/release/crm_release.py backup-install
 ```
 Installs this tool to `/opt/jakh-crm`, the daily `jakh-crm-backup.timer` (03:10 UTC)
 and takes the first backup: a consistent SQLite copy checked with `integrity_check`
-and record counts, plus a JSON export, uploaded and listed in the bucket. Failures email
-the ERP backups' alert address.
+and record counts, plus a JSON export, uploaded and listed in the bucket. Then it runs
+the first restore test, which `jakh-crm-restore-test.timer` repeats every Sunday
+(04:20 UTC): the newest copy **from the bucket** is downloaded and opened in a
+throwaway container of the live image (no network, the live volume not mounted):
+`integrity_check`, foreign keys, every attachment's SHA-256, and the JSON export
+restored into an empty CRM with the same record counts; it also fails if the newest
+backup is more than 36 hours old. Failures of either email the ERP backups' alert
+address. Run it by hand at any time:
+
+```bash
+sudo python3 deploy/release/crm_release.py restore-test
+```
+
+## 4b. Google Cloud console (owner): uptime checks
+
+Monitoring → Uptime checks → Create, twice, like `jakh-erp-login` for jakh.net. The
+CRM's `/healthz` is not reachable from outside, so each check loads a page the CRM
+itself serves:
+
+| Name | Protocol, host, path | Response must contain |
+|---|---|---|
+| `jakh-crm-staff` | HTTPS, `ops.jakh.net`, `/` | `<title>JAKH CRM</title>` |
+| `jakh-crm-portal` | HTTPS, `my.jakh.net`, `/portal/` | ` · JAKH</title>` |
+
+Every 5 minutes, from at least three regions. Alert: add both checks to the
+"jakh.net is down" policy (or a new policy "JAKH CRM is down" with the same email
+channel). Test it once: `sudo docker stop jakh-crm-live` on the VM, wait for the
+email (about 10 minutes), then `sudo docker start jakh-crm-live`.
 
 ## 5. The owner checks
 
@@ -170,6 +196,11 @@ sudo docker start jakh-crm-live && sudo python3 deploy/release/crm_release.py st
 
 ## Not covered
 
-No load test, monitoring beyond the backup alert, MFA or independent security review.
-The CRM has one owner account; more accounts can be added with
+No load test or independent security review. Monitoring is the two uptime checks of
+step 4b and the backup and restore-test alerts, once the owner has set them up.
+Two-step sign-in (authenticator app codes and recovery codes) is available under
+Settings → Two-step sign-in and is off until each person turns it on; if a phone is
+lost and the recovery codes too, the owner turns it off on the VM:
+`sudo docker exec jakh-crm-live node bin/crm.mjs reset-2fa --email …` (this also signs
+that person out everywhere). More accounts can be added with
 `sudo docker exec -it jakh-crm-live node bin/crm.mjs add-user --email … --name …`.

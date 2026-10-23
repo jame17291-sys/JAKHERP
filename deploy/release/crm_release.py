@@ -21,7 +21,12 @@ Run on the VM as root from the shipped checkout:  sudo python3 deploy/release/cr
                   (by submission ID; repeatable); none may be missing
   backup          a checked copy of the CRM database and a JSON export to <bucket>/crm/daily/<stamp>/
                   (bucket from /etc/jakh-backup/config.json); failures are emailed like ERP backups
-  backup-install  this tool to /opt/jakh-crm and a daily backup timer (jakh-crm-backup.timer)
+  backup-install  this tool to /opt/jakh-crm, a daily backup timer (jakh-crm-backup.timer) and a weekly
+                  restore test (jakh-crm-restore-test.timer)
+  restore-test    the newest backup in the bucket, downloaded and restored into scratch databases inside a
+                  throwaway container of the live image (no network, nothing mounted from the live volume):
+                  integrity, foreign keys, attachment hashes, and the JSON export restored into an empty
+                  CRM with the same records; failures are emailed like backup failures
   update          a newer CRM from this checkout: backup, new image and container on the same volume,
                   health and gateway checks; on failure the previous container runs again
   update-rollback the previous container again (only while the database schema is unchanged)
@@ -74,7 +79,14 @@ UNITS = {
                                'ExecStart=/usr/bin/python3 %s/crm_release.py backup\nNice=10\n' % INSTALL_DIR,
     'jakh-crm-backup.timer': '[Unit]\nDescription=Daily JAKH CRM backup\n\n[Timer]\nOnCalendar=*-*-* 03:10:00 UTC\n'
                              'RandomizedDelaySec=10m\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n',
+    'jakh-crm-restore-test.service': '[Unit]\nDescription=JAKH CRM restore test of the newest off-VM backup\nAfter=docker.service\n\n[Service]\n'
+                                     'Type=oneshot\nExecStart=/usr/bin/python3 %s/crm_release.py restore-test\nNice=10\n' % INSTALL_DIR,
+    'jakh-crm-restore-test.timer': '[Unit]\nDescription=Weekly JAKH CRM restore test\n\n[Timer]\nOnCalendar=Sun *-*-* 04:20:00 UTC\n'
+                                   'RandomizedDelaySec=10m\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n',
 }
+TIMERS = ('jakh-crm-backup.timer', 'jakh-crm-restore-test.timer')
+RESTORE_SCRATCH = STATE / 'restore-test'
+NODE_UID = 1000                     # the image's "node" user, which reads the downloaded copy
 # The ERP's website enquiries, exactly as deploy/release/move_enquiries.py exports them.
 ENQUIRY_FIELDS = ('submission_id', 'kind', 'name', 'email', 'company', 'phone', 'role', 'company_size', 'contact_topic',
                   'message', 'language', 'received_at', 'state', 'follow_up_date', 'notes')
@@ -578,10 +590,55 @@ def stage_backup_install(_args):
     for name, text in UNITS.items():
         Path('/etc/systemd/system', name).write_text(text)
     run('systemctl', 'daemon-reload')
-    run('systemctl', 'enable', '--now', 'jakh-crm-backup.timer')
+    for timer in TIMERS:
+        run('systemctl', 'enable', '--now', timer)
     done = backup()
+    tested = restore_test()
     report(receipt('backup-install', {'installed': str(INSTALL_DIR / 'crm_release.py'), 'sha256': file_sha(INSTALL_DIR / 'crm_release.py'),
-                                      'timer': out('systemctl', 'is-active', 'jakh-crm-backup.timer'), 'first_backup': done}))
+                                      'timers': {timer: out('systemctl', 'is-active', timer) for timer in TIMERS}, 'first_backup': done,
+                                      'first_restore_test': tested}))
+
+
+def restore_test():
+    """The newest off-VM backup, restored and checked in a throwaway container; the live volume is never mounted."""
+    require(BACKUP_CONFIG.is_file(), 'No backup configuration (%s)' % BACKUP_CONFIG)
+    info = inspect(CONTAINER)
+    require(info, '%s does not exist' % CONTAINER)
+    bucket = json.loads(BACKUP_CONFIG.read_text())['bucket'].rstrip('/')
+    stamps = sorted(line.rstrip('/').rsplit('/', 1)[-1] for line in out('gcloud', 'storage', 'ls', '%s/crm/daily/' % bucket).splitlines()
+                    if re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{6}Z', line.rstrip('/').rsplit('/', 1)[-1]))
+    require(stamps, 'There is no CRM backup in %s/crm/daily/' % bucket)
+    stamp = stamps[-1]
+    age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.strptime(stamp, '%Y-%m-%dT%H%M%SZ').replace(tzinfo=datetime.timezone.utc)
+    shutil.rmtree(RESTORE_SCRATCH, ignore_errors=True)
+    RESTORE_SCRATCH.mkdir(mode=0o700, parents=True)
+    try:
+        run('gcloud', 'storage', 'cp', '%s/crm/daily/%s/*' % (bucket, stamp), str(RESTORE_SCRATCH), timeout=1800)
+        for path in [RESTORE_SCRATCH, *RESTORE_SCRATCH.iterdir()]:
+            os.chown(path, NODE_UID, NODE_UID)
+        checked = run('docker', 'run', '--rm', '--network', 'none', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=512m', '--cap-drop', 'ALL',
+                      '--security-opt', 'no-new-privileges', '--memory', '512m', '--pids-limit', '64', '--env', 'CRM_DB=/tmp/unused.sqlite',
+                      '--volume', '%s:/restore:ro' % RESTORE_SCRATCH, info['Image'], 'node', 'bin/crm.mjs', 'restore-test', '/restore',
+                      check=False, timeout=1800)
+        lines = checked.stdout.decode().strip().splitlines()
+        result = json.loads(lines[-1]) if lines and lines[-1].startswith('{') else {'ok': False, 'error': checked.stderr.decode().strip()[-300:]}
+    finally:
+        shutil.rmtree(RESTORE_SCRATCH, ignore_errors=True)
+    result.update({'bucket_copy': stamp, 'age_hours': round(age.total_seconds() / 3600, 1)})
+    require(result.get('ok') is True, 'The restore test failed: %s' % json.dumps({key: result.get(key) for key in
+            ('integrity', 'foreign_key_problems', 'file_contents_match', 'json', 'error')}))
+    require(age.total_seconds() < 36 * 3600, 'The newest CRM backup in the bucket is %d hours old; the daily backup is not running' % (age.total_seconds() // 3600))
+    return {key: result[key] for key in ('bucket_copy', 'age_hours', 'schema_from', 'schema', 'integrity', 'foreign_key_problems', 'file_contents_match',
+                                         'json', 'records') if key in result}
+
+
+def stage_restore_test(_args):
+    try:
+        done = restore_test()
+    except Stop as error:
+        alert('JAKH CRM restore test FAILED', 'The weekly JAKH CRM restore test failed: %s\n\nsudo journalctl -u jakh-crm-restore-test' % error)
+        raise
+    report(receipt('restore-test', done))
 
 
 def stage_update(_args):
@@ -635,12 +692,12 @@ def stage_status(_args):
             'image': info['Image'] if info else None, 'previous_container': bool(inspect(PREVIOUS)),
             'gateway_on_network': NETWORK in gateway_networks(), 'pdf_renderer': 'running' if running(PDF_CONTAINER) else 'absent',
             'crm': crm_json('status') if info and info['State']['Running'] else None,
-            'backup_timer': run('systemctl', 'is-active', 'jakh-crm-backup.timer', check=False).stdout.decode().strip(),
+            'timers': {timer: run('systemctl', 'is-active', timer, check=False).stdout.decode().strip() for timer in TIMERS},
             'receipts': sorted(path.name for path in STATE.glob('*.receipt.json')) if STATE.is_dir() else []})
 
 
 STAGES = {'plan': stage_plan, 'install': stage_install, 'owner': stage_owner, 'route': stage_route, 'route-rollback': stage_route_rollback,
-          'import': stage_import, 'backup': stage_backup, 'backup-install': stage_backup_install, 'update': stage_update,
+          'import': stage_import, 'backup': stage_backup, 'backup-install': stage_backup_install, 'restore-test': stage_restore_test, 'update': stage_update,
           'update-rollback': stage_update_rollback, 'status': stage_status}
 
 

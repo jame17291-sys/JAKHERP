@@ -7,11 +7,13 @@ import { HttpError } from './validate.mjs';
 export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
-  'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'subscription_tasks', 'usage_records', 'activities'];
+  'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'subscription_tasks', 'usage_records',
+  'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256']);
 
 export function exportAll(db, now) {
-  const tables = Object.fromEntries(TABLES.map(table => [table, all(db, `SELECT * FROM ${table} ORDER BY id`)]));
+  // File contents stay in the database copy; the JSON lists them without their bytes.
+  const tables = Object.fromEntries(TABLES.map(table => [table, all(db, table === 'files' ? 'SELECT id, name, type, size, sha256, created_at FROM files ORDER BY id' : `SELECT * FROM ${table} ORDER BY id`)]));
   return {
     format: FORMAT, schema: SCHEMA_VERSION, exported_at: new Date(now).toISOString(),
     users: all(db, 'SELECT id, email, name FROM users ORDER BY id'),

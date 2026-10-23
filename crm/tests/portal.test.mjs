@@ -131,6 +131,59 @@ describe('customer portal', () => {
     assert.equal((await crm.request('GET', `/api/tickets/${ticket.id}`)).data.ticket.status, 'open', 'a customer reply reopens it');
   });
 
+  test('support attachments: checked by content, only for this company, never internal ones, always downloaded', async () => {
+    const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.from('synthetic image bytes')]);
+    const file = (name, type, bytes) => ({ name, type, data: Buffer.from(bytes).toString('base64') });
+    let csrf = await portal.csrf();
+    const refused = await portal.call('POST', '/portal/support', { csrf, subject: 'Bad file', category: 'question', priority: 'normal', body: 'See attached.',
+      files_json: JSON.stringify([file('page.html', 'text/html', '<script>alert(1)</script>')]) });
+    assert.equal(refused.status, 400);
+    assert.match(refused.text, /was not sent[\s\S]*attach images/, 'the customer is told why');
+    assert.match(refused.text, /value="Bad file"/, 'and what they typed is kept');
+    csrf = await portal.csrf();
+    const disguised = await portal.call('POST', '/portal/support', { csrf, subject: 'Bad file', category: 'question', priority: 'normal', body: 'See attached.',
+      files_json: JSON.stringify([file('shot.png', 'image/png', '<script>alert(1)</script>')]) });
+    assert.equal(disguised.status, 400, 'a file that is not what its type says is refused');
+    assert.match(disguised.text, /does not match its type/);
+    csrf = await portal.csrf();
+    const sent = await portal.call('POST', '/portal/support', { csrf, subject: 'Screenshot of the error', category: 'problem', priority: 'normal', body: 'See the screenshot.',
+      files_json: JSON.stringify([file('error "1".png', 'image/png', png)]) });
+    assert.equal(sent.status, 303);
+    const ticket = (await crm.request('GET', '/api/tickets')).data.tickets.find(item => item.subject === 'Screenshot of the error');
+    const thread = (await crm.request('GET', `/api/tickets/${ticket.id}`)).data;
+    const [attached] = thread.messages[0].files;
+    assert.equal(attached.type, 'image/png');
+    assert.equal(attached.size, png.length);
+    const staffCopy = await crm.request('GET', `/api/files/${attached.id}`, undefined, { raw: true });
+    assert.equal(staffCopy.status, 200);
+    assert.match(staffCopy.headers.get('content-disposition'), /^attachment; filename="error _1_.png"$/);
+    assert.equal(staffCopy.headers.get('x-content-type-options'), 'nosniff');
+    assert.deepEqual(Buffer.from(await staffCopy.arrayBuffer()), png);
+    const customerCopy = await portal.call('GET', `/portal/files/${attached.id}`);
+    assert.equal(customerCopy.status, 200);
+    assert.match(customerCopy.headers.get('content-disposition'), /^attachment/);
+
+    const pdf = file('notes.pdf', 'application/pdf', '%PDF-1.4 synthetic');
+    await crm.request('POST', `/api/tickets/${ticket.id}/reply`, { body: 'Internal: log from the server.', internal: true, files: [pdf] });
+    await crm.request('POST', `/api/tickets/${ticket.id}/reply`, { body: 'Here is the guide.', files: [file('guide.pdf', 'application/pdf', '%PDF-1.4 guide')] });
+    const files = (await crm.request('GET', `/api/tickets/${ticket.id}`)).data.messages.flatMap(message => message.files);
+    const internal = files.find(item => item.name === 'notes.pdf');
+    const guide = files.find(item => item.name === 'guide.pdf');
+    assert.equal((await portal.call('GET', `/portal/files/${internal.id}`)).status, 404, 'an internal note file is never shown to the customer');
+    assert.equal((await portal.call('GET', `/portal/files/${guide.id}`)).status, 200);
+    const page = (await portal.call('GET', `/portal/support/${ticket.id}`)).text;
+    assert.match(page, /guide\.pdf/);
+    assert.doesNotMatch(page, /notes\.pdf/);
+
+    const other = (await crm.request('POST', '/api/tickets/0/reply', { body: 'x' })).status;
+    assert.equal(other, 404);
+    const many = await crm.request('POST', `/api/tickets/${ticket.id}/reply`, { body: 'Too many.', files: [pdf, pdf, pdf, pdf] });
+    assert.equal(many.status, 400);
+    const backup = (await crm.request('GET', '/api/export/backup.json')).data;
+    assert.ok(backup.tables.files.length >= 3);
+    assert.ok(backup.tables.files.every(row => !('content' in row)), 'the JSON backup lists files without their bytes');
+  });
+
   test('a notice of non-renewal turns auto-renewal off and becomes a ticket', async () => {
     const deal = (await crm.request('GET', `/api/deals/${mine.deal}`)).data.deal;
     const won = await crm.request('POST', `/api/deals/${mine.deal}/won`, { version: deal.version, users: 12 });

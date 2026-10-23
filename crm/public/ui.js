@@ -103,10 +103,11 @@ export const plural = (count, one, many = `${one}s`) => `${count} ${count === 1 
 // ---- API ------------------------------------------------------------------------
 export const session = { csrf: '' };
 export class ApiError extends Error {
-  constructor(status, message, field) {
+  constructor(status, message, field, data = {}) {
     super(message);
     this.status = status;
     this.field = field;
+    this.data = data;
   }
 }
 export async function api(method, path, body) {
@@ -124,7 +125,7 @@ export async function api(method, path, body) {
   }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const error = new ApiError(response.status, data.message || 'Something went wrong.', data.field);
+    const error = new ApiError(response.status, data.message || 'Something went wrong.', data.field, data);
     if (response.status === 401 && path !== '/api/login') window.dispatchEvent(new CustomEvent('crm:signed-out'));
     throw error;
   }

@@ -12,6 +12,8 @@ import { html, raw } from './html.mjs';
 import { isEmail } from './mailer.mjs';
 import * as store from './store.mjs';
 import * as tickets from './tickets.mjs';
+import * as attachments from './files.mjs';
+import { HttpError } from './validate.mjs';
 
 const LINK_MINUTES = 20;
 const DOCUMENT_LINK_DAYS = 7;
@@ -37,8 +39,8 @@ export const WORDS = {
     decline: 'Decline', declineReason: 'Tell us why (optional)', declineButton: 'Decline this quotation', accepted: 'Thank you. The order is accepted; we will be in touch about the next steps.',
     declined: 'Thank you for letting us know.', expired: 'This quotation has expired. Ask us for a new one.', download: 'Download PDF', print: 'Print',
     agreement: 'JAKH Subscription Agreement', orders: 'Signed orders', statement: 'Statement of account', receipts: 'Payment receipts',
-    newTicket: 'New request', subject: 'Subject', topic: 'Topic', priority: 'Priority', message: 'Message', send: 'Send', reply: 'Reply', close: 'Close this ticket',
-    ticketSent: 'Thank you. We have your message and will reply here.', closed: 'This ticket is closed.', you: 'You', jakh: 'JAKH',
+    newTicket: 'New request', attach: 'Attach files (optional: screenshots, PDF, Excel; up to 3, 5 MB each)', subject: 'Subject', topic: 'Topic', priority: 'Priority', message: 'Message', send: 'Send', reply: 'Reply', close: 'Close this ticket',
+    ticketSent: 'Thank you. We have your message and will reply here.', notSent: 'Your message was not sent. Check it and the attachments (images, PDF, text, CSV, Excel or Word; up to 3 files, 5 MB each), then send it again.', closed: 'This ticket is closed.', you: 'You', jakh: 'JAKH',
     changeTitle: 'Change your subscription', addUsers: 'Add users', reduceUsers: 'Fewer users from the renewal', nonRenewal: 'Give notice not to renew',
     howMany: 'How many users in total?', fromDate: 'From', reason: 'Anything we should know', requestSent: 'Your request is with us. You can follow it under Support.',
     nonRenewalWarning: 'The subscription then ends at the end of the current term. Your final backup is handed to you as the agreement describes.',
@@ -59,8 +61,8 @@ export const WORDS = {
     decline: 'رفض', declineReason: 'سبب الرفض (اختياري)', declineButton: 'رفض عرض السعر', accepted: 'شكراً لكم. تم قبول الطلب وسنتواصل معكم بشأن الخطوات التالية.',
     declined: 'شكراً لإبلاغنا.', expired: 'انتهت صلاحية عرض السعر هذا. اطلبوا منا عرضاً جديداً.', download: 'تنزيل PDF', print: 'طباعة',
     agreement: 'اتفاقية اشتراك JAKH', orders: 'الطلبات الموقعة', statement: 'كشف الحساب', receipts: 'إيصالات الدفع',
-    newTicket: 'طلب جديد', subject: 'الموضوع', topic: 'النوع', priority: 'الأولوية', message: 'الرسالة', send: 'إرسال', reply: 'رد', close: 'إغلاق التذكرة',
-    ticketSent: 'شكراً لكم. وصلتنا رسالتكم وسنرد هنا.', closed: 'هذه التذكرة مغلقة.', you: 'أنتم', jakh: 'JAKH',
+    newTicket: 'طلب جديد', attach: 'إرفاق ملفات (اختياري: صور شاشة أو PDF أو Excel، حتى 3 ملفات بحجم 5 ميغابايت لكل منها)', subject: 'الموضوع', topic: 'النوع', priority: 'الأولوية', message: 'الرسالة', send: 'إرسال', reply: 'رد', close: 'إغلاق التذكرة',
+    ticketSent: 'شكراً لكم. وصلتنا رسالتكم وسنرد هنا.', notSent: 'لم تُرسل رسالتكم. يرجى مراجعتها ومراجعة المرفقات (صور أو PDF أو نص أو CSV أو Excel أو Word، حتى 3 ملفات بحجم 5 ميغابايت لكل منها) ثم الإرسال مرة أخرى.', closed: 'هذه التذكرة مغلقة.', you: 'أنتم', jakh: 'JAKH',
     changeTitle: 'تعديل الاشتراك', addUsers: 'إضافة مستخدمين', reduceUsers: 'تقليل المستخدمين من التجديد', nonRenewal: 'إشعار بعدم التجديد',
     howMany: 'كم عدد المستخدمين الإجمالي؟', fromDate: 'اعتباراً من', reason: 'ملاحظات', requestSent: 'وصلنا طلبكم ويمكنكم متابعته في قسم الدعم.',
     nonRenewalWarning: 'ينتهي الاشتراك عندها بنهاية المدة الحالية، وتُسلَّم إليكم النسخة الاحتياطية النهائية كما تنص الاتفاقية.',
@@ -162,8 +164,8 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
     send(res, 303, '', { Location: location, 'Cache-Control': 'no-store', ...headers });
   }
 
-  async function form(req) {
-    const buffer = await readBody(req, MAX_FORM);
+  async function form(req, limit = MAX_FORM) {
+    const buffer = await readBody(req, limit);
     return Object.fromEntries(new URLSearchParams(buffer.toString('utf8')));
   }
 
@@ -314,23 +316,30 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         <button class="button primary">${words.send}</button></form>`) : html`<p class="muted">${words.none}</p>`}` });
   }
 
-  function supportPage(res, user, lang, done = '') {
+  /** The reason a customer's message was refused, in their language. */
+  const refusal = (lang, error) => (lang === 'en' && error instanceof HttpError && error.status === 400 ? `${WORDS.en.notSent} ${error.message}` : WORDS[lang].notSent);
+
+  function supportPage(res, user, lang, done = '', failed = null) {
     const words = WORDS[lang];
     const list = tickets.listTickets(ctxOf(), { status: 'all', companyId: user.company_id });
     const categories = lang === 'ar' ? AR_CATEGORIES : tickets.TICKET_CATEGORIES;
     const priorities = lang === 'ar' ? AR_PRIORITIES : tickets.TICKET_PRIORITIES;
-    page(res, 200, { lang, user, active: 'support', title: words.support, body: html`<h1>${words.support}</h1>
+    const kept = failed?.values || {};
+    page(res, failed ? 400 : 200, { lang, user, active: 'support', title: words.support, body: html`<h1>${words.support}</h1>
       ${done ? html`<p class="notice good">${words.ticketSent}</p>` : ''}
+      ${failed ? html`<p class="notice" role="alert">${failed.message}</p>` : ''}
       <div class="grid"><form class="card stack" method="post" action="/portal/support">${csrfField(user)}<h2>${words.newTicket}</h2>
-        <label>${words.subject}<input name="subject" required maxlength="160"></label>
+        <label>${words.subject}<input name="subject" required maxlength="160" value="${kept.subject || ''}"></label>
         <label>${words.topic}<select name="category">${Object.entries(categories).filter(([key]) => key !== 'subscription').map(([key, text]) => html`<option value="${key}">${text}</option>`)}</select></label>
         <label>${words.priority}<select name="priority">${Object.entries(priorities).map(([key, text]) => html`<option value="${key}">${text}</option>`)}</select></label>
-        <label>${words.message}<textarea name="body" rows="6" required maxlength="10000"></textarea></label><button class="button primary">${words.send}</button></form>
+        <label>${words.message}<textarea name="body" rows="6" required maxlength="10000">${kept.body || ''}</textarea></label>
+        <label>${words.attach}<input type="file" data-files multiple accept="${attachments.ACCEPT}"><input type="hidden" name="files_json"></label>
+        <button class="button primary">${words.send}</button></form>
       <section class="card"><h2>${words.support}</h2>${list.length ? html`<ul class="list">${list.map(ticket => html`<li><a href="/portal/support/${ticket.id}"><bdi>${ticket.subject}</bdi></a>
         <span class="muted small"> · <span dir="ltr">${ticket.number}</span> · ${lang === 'ar' ? AR_TICKET[ticket.status] : tickets.TICKET_STATUSES[ticket.status]}</span></li>`)}</ul>` : html`<p class="muted">${words.none}</p>`}</section></div>` });
   }
 
-  function ticketPage(res, user, lang, id) {
+  function ticketPage(res, user, lang, id, failed = null) {
     const words = WORDS[lang];
     let data;
     try {
@@ -339,12 +348,15 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
       return notFound(res, lang, user);
     }
     const { ticket, messages } = data;
-    page(res, 200, { lang, user, active: 'support', title: ticket.subject, body: html`<h1><bdi>${ticket.subject}</bdi></h1>
+    page(res, failed ? 400 : 200, { lang, user, active: 'support', title: ticket.subject, body: html`<h1><bdi>${ticket.subject}</bdi></h1>
+      ${failed ? html`<p class="notice" role="alert">${failed.message}</p>` : ''}
       <p class="muted"><span dir="ltr">${ticket.number}</span> · ${lang === 'ar' ? AR_TICKET[ticket.status] : tickets.TICKET_STATUSES[ticket.status]}</p>
       <ol class="thread">${messages.map(message => html`<li class="msg ${message.author}"><p class="who">${message.author === 'customer' ? message.customer_name || words.you : message.author === 'staff' ? `${message.staff_name || ''} · ${words.jakh}` : ''}
-        <time>${new Date(message.created_at).toISOString().slice(0, 16).replace('T', ' ')} UTC</time></p><div class="pre" dir="auto">${message.body}</div></li>`)}</ol>
+        <time>${new Date(message.created_at).toISOString().slice(0, 16).replace('T', ' ')} UTC</time></p><div class="pre" dir="auto">${message.body}</div>
+        ${message.files?.length ? html`<p class="files">${message.files.map(file => html`<a href="/portal/files/${file.id}" download>${file.name}</a>`)}</p>` : ''}</li>`)}</ol>
       ${ticket.status === 'closed' ? html`<p class="notice">${words.closed}</p>` : html`<form class="card stack" method="post" action="/portal/support/${ticket.id}">${csrfField(user)}
-        <label>${words.reply}<textarea name="body" rows="4" required maxlength="10000"></textarea></label><div class="row"><button class="button primary">${words.send}</button>
+        <label>${words.reply}<textarea name="body" rows="4" required maxlength="10000">${failed?.values?.body || ''}</textarea></label>
+        <label>${words.attach}<input type="file" data-files multiple accept="${attachments.ACCEPT}"><input type="hidden" name="files_json"></label><div class="row"><button class="button primary">${words.send}</button>
         <button class="button" name="close" value="yes" formnovalidate>${words.close}</button></div></form>`}` });
   }
 
@@ -442,30 +454,34 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
     return redirect(res, `/portal/quotes/${id}?done=declined`);
   }
 
-  async function newTicket(req, res, user, values) {
+  async function newTicket(req, res, user, values, lang) {
     try {
       const { number } = tickets.createTicket(ctxOf(), { companyId: user.company_id, portalUserId: user.user_id, subject: values.subject, category: values.category,
-        priority: values.priority, body: values.body });
+        priority: values.priority, body: values.body, files: attachments.acceptFiles(values.files_json) });
       ownerAlert(`Support ${number}: ${String(values.subject).slice(0, 80)}`, `${user.name} of ${user.company_name} (${values.priority}):\n\n${values.body}`);
-    } catch {
-      return redirect(res, '/portal/support');
+    } catch (error) {
+      return supportPage(res, user, lang, '', { message: refusal(lang, error), values });
     }
     return redirect(res, '/portal/support?done=1');
   }
 
-  async function replyTicket(req, res, user, id, values) {
+  async function replyTicket(req, res, user, id, values, lang) {
     try {
       tickets.getTicket(ctxOf(), id, { companyId: user.company_id, internal: false });
+    } catch {
+      return notFound(res, lang, user);
+    }
+    try {
       if (values.close === 'yes') {
         const ticket = get(db, 'SELECT version FROM tickets WHERE id = ?', id);
         tickets.updateTicket(ctxOf(), id, { version: ticket.version, status: 'closed' });
       } else {
-        tickets.addMessage(ctxOf(), id, { author: 'customer', body: values.body, portalUserId: user.user_id });
+        tickets.addMessage(ctxOf(), id, { author: 'customer', body: values.body, portalUserId: user.user_id, files: attachments.acceptFiles(values.files_json) });
         const ticket = get(db, 'SELECT number, subject FROM tickets WHERE id = ?', id);
         ownerAlert(`Reply on ${ticket.number}: ${ticket.subject.slice(0, 80)}`, `${user.name} of ${user.company_name}:\n\n${values.body}`);
       }
-    } catch {
-      return redirect(res, `/portal/support/${id}`);
+    } catch (error) {
+      return ticketPage(res, user, lang, id, { message: refusal(lang, error), values });
     }
     return redirect(res, `/portal/support/${id}`);
   }
@@ -527,7 +543,7 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
       if (!user) return path === '/portal/' || path === '/portal' ? signInPage(res, lang) : redirect(res, '/portal/');
       let values = null;
       if (req.method === 'POST') {
-        values = await form(req).catch(() => null);
+        values = await form(req, path.startsWith('/portal/support') ? 24 * 1024 * 1024 : MAX_FORM).catch(() => null);
         if (!values || values.csrf !== user.csrf) return send(res, 403, 'Your session changed. Go back and try again.', { 'Content-Type': 'text/plain; charset=utf-8' });
       }
       const match = (pattern) => pattern.exec(path);
@@ -543,6 +559,10 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         if (path === '/portal/subscription') return subscriptionPage(res, user, lang, url.searchParams.get('done') || '');
         if (path === '/portal/support') return supportPage(res, user, lang, url.searchParams.get('done') || '');
         if ((found = match(/^\/portal\/support\/(\d+)$/))) return ticketPage(res, user, lang, Number(found[1]));
+        if ((found = match(/^\/portal\/files\/(\d+)$/))) {
+          const file = attachments.fileWithTicket(db, Number(found[1]));
+          return attachments.download(send, res, file && file.company_id === user.company_id && !file.internal ? file : null);
+        }
         if ((found = match(/^\/portal\/documents\/(quote|invoice|receipt|statement|agreement)\/(\d+|current)(\/pdf)?$/))) {
           const allowed = documentResponse(res, user, found[1], found[2], Boolean(found[3]));
           if (!allowed) return undefined;
@@ -563,8 +583,8 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         }
         if ((found = match(/^\/portal\/quotes\/(\d+)\/accept$/))) return acceptQuote(req, res, user, Number(found[1]), values);
         if ((found = match(/^\/portal\/quotes\/(\d+)\/decline$/))) return declineQuote(req, res, user, Number(found[1]), values);
-        if (path === '/portal/support') return newTicket(req, res, user, values);
-        if ((found = match(/^\/portal\/support\/(\d+)$/))) return replyTicket(req, res, user, Number(found[1]), values);
+        if (path === '/portal/support') return newTicket(req, res, user, values, lang);
+        if ((found = match(/^\/portal\/support\/(\d+)$/))) return replyTicket(req, res, user, Number(found[1]), values, lang);
         if ((found = match(/^\/portal\/subscription\/(\d+)\/request$/))) return subscriptionRequest(req, res, user, Number(found[1]), values);
       }
       return notFound(res, lang, user);

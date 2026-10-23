@@ -2,6 +2,7 @@
 // random token whose SHA-256 is stored, never the token itself.
 import { createHash, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { all, get, insert, run } from './db.mjs';
+import { newRecoveryCodes, newSecret, otpauthUri, useRecoveryCode, verifyCode } from './totp.mjs';
 import { HttpError } from './validate.mjs';
 
 const SCRYPT = { N: 2 ** 15, r: 8, p: 1, maxmem: 64 * 1024 * 1024 };
@@ -80,7 +81,7 @@ export function createLimiter() {
   };
 }
 
-export function login(db, limiter, { email, password, ip }, now) {
+export function login(db, limiter, { email, password, ip, code = '' }, now) {
   if (typeof email !== 'string' || typeof password !== 'string' || email.length > 254 || password.length > 200) {
     throw new HttpError(400, 'Enter your email and password.');
   }
@@ -90,6 +91,22 @@ export function login(db, limiter, { email, password, ip }, now) {
   if (!ok) {
     limiter.fail(ip, email, now);
     throw new HttpError(401, 'The email or password is not right.');
+  }
+  if (user.totp_enabled) {
+    // The second step: a code from the authenticator app, or one recovery code (used up).
+    const given = typeof code === 'string' ? code.trim() : '';
+    if (!given) throw new HttpError(401, 'Enter the 6-digit code from your authenticator app, or a recovery code.', { two_factor: true });
+    const step = verifyCode(user.totp_secret, given, now, user.totp_last_step);
+    if (step !== null) {
+      run(db, 'UPDATE users SET totp_last_step = ? WHERE id = ?', step, user.id);
+    } else {
+      const remaining = useRecoveryCode(JSON.parse(user.recovery_hashes || '[]'), given);
+      if (!remaining) {
+        limiter.fail(ip, email, now);
+        throw new HttpError(401, 'That code is not right. Codes change every 30 seconds.', { two_factor: true });
+      }
+      run(db, 'UPDATE users SET recovery_hashes = ? WHERE id = ?', JSON.stringify(remaining), user.id);
+    }
   }
   limiter.succeed(email);
   run(db, 'DELETE FROM sessions WHERE expires_at <= ? OR seen_at <= ?', now, now - SESSION_IDLE_MS);
@@ -123,6 +140,48 @@ export function sessionCount(db, userId, now) {
 
 function publicUser(row) {
   return { id: row.id, email: row.email, name: row.name };
+}
+
+// ---- Two-step sign-in -------------------------------------------------------------------
+
+export function twoFactorStatus(db, userId) {
+  const user = get(db, 'SELECT totp_enabled, recovery_hashes FROM users WHERE id = ?', userId);
+  return { enabled: Boolean(user.totp_enabled), recovery_left: user.totp_enabled ? JSON.parse(user.recovery_hashes || '[]').length : 0 };
+}
+
+export function startTwoFactor(db, user) {
+  if (get(db, 'SELECT totp_enabled FROM users WHERE id = ?', user.id).totp_enabled) throw new HttpError(400, 'Two-step sign-in is already on.');
+  const secret = newSecret();
+  run(db, 'UPDATE users SET totp_secret = ?, totp_last_step = NULL WHERE id = ?', secret, user.id);
+  return { secret: secret.replace(/(.{4})/g, '$1 ').trim(), uri: otpauthUri(secret, user.email) };
+}
+
+export function enableTwoFactor(db, userId, code, now) {
+  const user = get(db, 'SELECT * FROM users WHERE id = ?', userId);
+  if (user.totp_enabled) throw new HttpError(400, 'Two-step sign-in is already on.');
+  if (!user.totp_secret) throw new HttpError(400, 'Start the set-up first.');
+  const step = verifyCode(user.totp_secret, String(code || ''), now);
+  if (step === null) throw new HttpError(400, 'That code is not right. Check the time on your phone and try the newest code.', { field: 'code' });
+  const { codes, hashes } = newRecoveryCodes();
+  run(db, 'UPDATE users SET totp_enabled = 1, totp_last_step = ?, recovery_hashes = ? WHERE id = ?', step, JSON.stringify(hashes), userId);
+  return { recovery_codes: codes };
+}
+
+export function disableTwoFactor(db, userId, password, code, now) {
+  const user = get(db, 'SELECT * FROM users WHERE id = ?', userId);
+  if (typeof password !== 'string' || !verifyPassword(password, user.password_hash)) throw new HttpError(400, 'Your password is not right.', { field: 'password' });
+  if (user.totp_enabled && verifyCode(user.totp_secret, String(code || ''), now) === null) throw new HttpError(400, 'That code is not right.', { field: 'code' });
+  run(db, 'UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_hashes = NULL WHERE id = ?', userId);
+  return { enabled: false };
+}
+
+export function newRecovery(db, userId, password) {
+  const user = get(db, 'SELECT * FROM users WHERE id = ?', userId);
+  if (!user.totp_enabled) throw new HttpError(400, 'Two-step sign-in is off.');
+  if (typeof password !== 'string' || !verifyPassword(password, user.password_hash)) throw new HttpError(400, 'Your password is not right.', { field: 'password' });
+  const { codes, hashes } = newRecoveryCodes();
+  run(db, 'UPDATE users SET recovery_hashes = ? WHERE id = ?', JSON.stringify(hashes), userId);
+  return { recovery_codes: codes };
 }
 
 /** The website's intake key: only its SHA-256 is kept, compared in constant time. */

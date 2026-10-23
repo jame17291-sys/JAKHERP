@@ -43,3 +43,17 @@ for (const frame of document.querySelectorAll('.doc iframe')) {
 for (const button of document.querySelectorAll('[data-print]')) {
   button.addEventListener('click', () => document.querySelector('.doc iframe')?.contentWindow?.print());
 }
+// Attachments: read the chosen files into the form as base64 before it is sent.
+for (const input of document.querySelectorAll('input[data-files]')) {
+  const field = input.parentElement.querySelector('input[name=files_json]');
+  input.addEventListener('change', async () => {
+    const files = [...input.files].slice(0, 3);
+    const read = file => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ name: file.name, type: file.type, data: String(reader.result).split(',')[1] || '' });
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+    field.value = JSON.stringify(await Promise.all(files.map(read)));
+  });
+}

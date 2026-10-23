@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, test } from 'node:test';
@@ -76,4 +76,35 @@ test('backup makes a checked copy and status reports counts only', () => {
   assert.equal(status.intake_key, true);
   assert.equal(status.integrity, 'ok');
   assert.doesNotMatch(JSON.stringify(status), /example\.com/);
+});
+
+test('restore-test restores the newest backup into scratch databases and checks it', () => {
+  const db = openDatabase(env.CRM_DB);
+  const content = Buffer.from('%PDF-1.4 synthetic attachment');
+  db.prepare("INSERT INTO files (name, type, size, sha256, content, created_at) VALUES ('a.pdf', 'application/pdf', ?, ?, ?, '2026-10-23T00:00:00Z')")
+    .run(content.length, sha256(content), content);
+  db.close();
+  const backups = join(folder, 'restore-test');
+  assert.equal(crm(['backup', backups]).code, 0);
+  const result = crm(['restore-test', backups]);
+  assert.equal(result.code, 0, result.err);
+  assert.equal(result.out.ok, true);
+  assert.equal(result.out.integrity, 'ok');
+  assert.equal(result.out.foreign_key_problems, 0);
+  assert.equal(result.out.file_contents_match, true);
+  assert.equal(result.out.json, 'restored, same records');
+  assert.equal(result.out.records.files, 1);
+
+  // A damaged copy fails, with a non-zero exit for the timer and the alert.
+  const damaged = join(folder, 'damaged');
+  crm(['backup', damaged]);
+  const name = readdirSync(damaged).find(item => item.endsWith('.sqlite'));
+  const copy = openDatabase(join(damaged, name));
+  copy.prepare("UPDATE files SET content = X'00'").run();
+  copy.close();
+  const failed = crm(['restore-test', damaged]);
+  assert.equal(failed.code, 1);
+  assert.equal(failed.out.ok, false);
+  assert.equal(failed.out.file_contents_match, false);
+  assert.equal(crm(['restore-test', join(folder, 'nothing-here')]).code, 1);
 });

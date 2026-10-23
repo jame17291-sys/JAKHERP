@@ -1344,10 +1344,12 @@ async function viewTicket({ id }) {
     ${request ? html`<p class="notice">${{ add_users: 'Request to add users', reduce_users: 'Request for fewer users from the renewal', non_renewal: 'Notice of non-renewal: auto-renewal is now off for this subscription' }[request.kind]}${request.users ? `: ${request.users} users in total (now ${request.current_users})` : ''}${request.from ? `, from ${fmtDate(request.from)}` : ''}.</p>` : ''}
     <ol class="thread">${messages.map(message => html`<li class="msg msg-${message.author} ${message.internal ? 'msg-internal' : ''}">
       <p class="who"><strong>${message.author === 'customer' ? message.customer_name || 'Customer' : message.author === 'staff' ? `${message.staff_name || 'JAKH'}${message.internal ? ' · internal note' : ''}` : 'Update'}</strong>
-        <time datetime="${message.created_at}">${fmtDateTime(message.created_at)}</time></p><div class="pre" dir="auto">${message.body}</div></li>`)}</ol>
+        <time datetime="${message.created_at}">${fmtDateTime(message.created_at)}</time></p><div class="pre" dir="auto">${message.body}</div>
+      ${message.files?.length ? html`<p class="files">${message.files.map(file => html`<a href="/api/files/${file.id}" download>${raw(icon('download'))}<span>${file.name}</span> <span class="muted">${Math.max(1, Math.round(file.size / 1024))} KB</span></a>`)}</p>` : ''}</li>`)}</ol>
     ${ticket.status !== 'closed' ? html`<form class="card composer" data-form="ticket-reply">
       <label class="sr-only" for="reply-body">Reply</label><textarea id="reply-body" name="body" rows="4" required maxlength="10000" dir="auto" placeholder="Reply to the customer (they get an email with a link back to this ticket)…"></textarea>
       <div class="composer-foot"><label class="inline-field"><input type="checkbox" name="internal"> <span>Internal note: the customer does not see it</span></label>
+        <label class="inline-field"><span>Attach</span> <input type="file" name="files" multiple accept=".png,.jpg,.jpeg,.pdf,.txt,.csv,.xlsx,.docx"></label>
         <button class="button button-primary" type="submit">Send</button></div></form>` : ''}
   </article>`;
   return { title: ticket.number, body };
@@ -1440,6 +1442,14 @@ async function viewSettings() {
       <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" name="password" autocomplete="new-password" minlength="12" required><p class="help">At least 12 characters.</p></div>
       <div class="wide actions"><button class="button button-primary" type="submit">Change password</button><button class="button button-quiet" type="button" data-action="sign-out-all">Sign out on every device</button></div>
     </form>
+    <section class="card">
+      <header class="card-head"><h3>Two-step sign-in</h3>${account.two_factor.enabled ? badge('On', 'green') : badge('Off', 'amber')}</header>
+      ${account.two_factor.enabled
+        ? html`<p>Each sign-in asks for your password and a 6-digit code from your authenticator app. ${plural(account.two_factor.recovery_left, 'recovery code')} left for when your phone is not at hand.</p>
+          <div class="actions"><button class="button" type="button" data-action="2fa-recovery">New recovery codes</button><button class="button button-quiet" type="button" data-action="2fa-disable">Turn off</button></div>`
+        : html`<p>Turn this on so a stolen password is not enough to open JAKH CRM, which holds your customers, contracts and invoices. Each sign-in will also ask for a 6-digit code from an authenticator app on your phone (Google or Microsoft Authenticator, 1Password, Apple Passwords and others).</p>
+          <div class="actions"><button class="button button-primary" type="button" data-action="2fa-setup">Turn on two-step sign-in</button></div>`}
+    </section>
     <section class="card"><header class="card-head"><h3>On this server</h3></header>${details([
       ['Email to customers', state.services.email ? 'Connected (Brevo)' : 'Not connected'], ['PDF documents', state.services.pdf ? 'Connected (sandboxed renderer)' : 'Not connected: Print is used instead'],
       ['Version', state.version]])}</section>
@@ -1657,6 +1667,45 @@ const actions = {
     rerender();
   },
   'sign-out': async () => { await api('POST', '/api/logout').catch(() => {}); showLogin('You are signed out.'); },
+  '2fa-setup': async () => {
+    const { secret, uri } = await api('POST', '/api/2fa/setup', {});
+    openForm({
+      title: 'Turn on two-step sign-in',
+      intro: html`In your authenticator app, add an account by entering this key (time-based, 6 digits): <code class="secret">${secret}</code>
+        On the phone with the app, you can <a href="${uri}">open the key in the app</a> instead. Then type the code the app shows.`,
+      fields: [{ name: 'code', label: 'Code from the app', required: true, max: 10, autocomplete: 'one-time-code' }],
+      submitLabel: 'Turn on',
+      onSubmit: async data => {
+        const { recovery_codes: codes } = await api('POST', '/api/2fa/enable', { code: data.code });
+        rerender();
+        setTimeout(() => showRecoveryCodes(codes), 0);
+      },
+    });
+  },
+  '2fa-recovery': () => openForm({
+    title: 'New recovery codes',
+    intro: 'The old recovery codes stop working.',
+    fields: [{ name: 'password', label: 'Your password', type: 'password', required: true, autocomplete: 'current-password' }],
+    submitLabel: 'Make new codes',
+    onSubmit: async data => {
+      const { recovery_codes: codes } = await api('POST', '/api/2fa/recovery', { password: data.password });
+      rerender();
+      setTimeout(() => showRecoveryCodes(codes), 0);
+    },
+  }),
+  '2fa-disable': () => openForm({
+    title: 'Turn off two-step sign-in?',
+    intro: 'Signing in will need only your password again.',
+    fields: [{ name: 'password', label: 'Your password', type: 'password', required: true, autocomplete: 'current-password' },
+      { name: 'code', label: 'Code from the app', required: true, max: 10, autocomplete: 'one-time-code' }],
+    submitLabel: 'Turn off',
+    danger: true,
+    onSubmit: async data => {
+      await api('POST', '/api/2fa/disable', data);
+      toast('Two-step sign-in is off.');
+      rerender();
+    },
+  }),
   'sign-out-all': async () => {
     if (!(await confirmDialog({ title: 'Sign out on every device?', message: 'Every browser and phone signed in to JAKH CRM, this one included, will need the password again.', confirmLabel: 'Sign out everywhere' }))) return;
     await api('POST', '/api/logout-all').catch(() => {});
@@ -1922,7 +1971,15 @@ const forms = {
   'ticket-reply': async form => {
     const body = form.elements.body.value.trim();
     if (!body) return;
-    await api('POST', `/api/tickets/${current.ticket.id}/reply`, { body, internal: form.elements.internal.checked });
+    const chosen = [...form.elements.files.files];
+    if (chosen.length > 3 || chosen.some(file => file.size > 5 * 1024 * 1024)) throw new Error('Attach at most 3 files of up to 5 MB each.');
+    const files = await Promise.all(chosen.map(file => new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve({ name: file.name, type: file.type, data: String(reader.result).split(',')[1] || '' });
+      reader.onerror = () => reject(new Error(`${file.name} could not be read.`));
+      reader.readAsDataURL(file);
+    })));
+    await api('POST', `/api/tickets/${current.ticket.id}/reply`, { body, internal: form.elements.internal.checked, files });
     toast(form.elements.internal.checked ? 'Note added.' : 'Reply sent.');
     rerender();
   },
@@ -1995,6 +2052,17 @@ document.addEventListener('change', event => {
 });
 
 // ---- Sign-in -------------------------------------------------------------------------------------
+function showRecoveryCodes(codes) {
+  openForm({
+    title: 'Save your recovery codes',
+    intro: html`Each code signs you in once if your phone is lost or replaced. Keep them somewhere private, such as your password manager. They are not shown again.
+      <span class="recovery-codes">${codes.map(code => html`<code>${code}</code>`)}</span>`,
+    fields: [],
+    submitLabel: 'I have saved them',
+    onSubmit: async () => {},
+  });
+}
+
 function showLogin(message = '') {
   state.user = null;
   session.csrf = '';
@@ -2006,6 +2074,8 @@ function showLogin(message = '') {
       ${message ? html`<p class="notice">${message}</p>` : ''}
       <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" name="email" autocomplete="username" required></div>
       <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" name="password" autocomplete="current-password" required></div>
+      <div class="field" data-code hidden><label for="login-code">Code from your authenticator app</label><input id="login-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="20">
+        <p class="help">Lost your phone? Enter one of your recovery codes instead.</p></div>
       <p class="form-error" role="alert" hidden></p>
       <button class="button button-primary button-block" type="submit">Sign in</button>
     </form>
@@ -2019,13 +2089,19 @@ function showLogin(message = '') {
     const button = form.querySelector('button');
     button.disabled = true;
     try {
-      await api('POST', '/api/login', { email: form.elements.email.value.trim(), password: form.elements.password.value });
+      await api('POST', '/api/login', { email: form.elements.email.value.trim(), password: form.elements.password.value, code: form.elements.code.value.trim() });
       await start();
     } catch (failure) {
       error.textContent = failure.message;
-      error.hidden = false;
       button.disabled = false;
-      form.elements.password.select();
+      const asked = failure.data?.two_factor && !form.elements.code.value.trim();
+      error.hidden = Boolean(asked);   // the first time, the code field itself is the message
+      if (failure.data?.two_factor) {
+        form.querySelector('[data-code]').hidden = false;
+        form.elements.code.select();
+      } else {
+        form.elements.password.select();
+      }
     }
   });
 }

@@ -3,18 +3,23 @@
 //   node bin/crm.mjs status
 //   node bin/crm.mjs add-user --email you@example.com --name "Your name"   (asks for a password)
 //   node bin/crm.mjs set-password --email you@example.com                  (asks for a password)
+//   node bin/crm.mjs reset-2fa --email you@example.com                     two-step sign-in off (a lost phone)
 //   node bin/crm.mjs set-intake-key  < key      the website's ENQUIRY_INTAKE_KEY; only its SHA-256 is kept
 //   node bin/crm.mjs set-intake-hash < sha256   the same, when only the SHA-256 is at hand
 //   node bin/crm.mjs import-erp-enquiries FILE  enquiries exported from JAKH ERP (move_enquiries.py export format)
 //   node bin/crm.mjs backup DIR                 consistent copy of the database plus a JSON export
 //   node bin/crm.mjs export FILE | restore FILE complete JSON backup / restore into an empty CRM
+//   node bin/crm.mjs restore-test DIR           restores the newest backup in DIR into scratch databases and
+//                                               checks it (the live database is not touched)
 // Passwords and keys are read from the terminal or standard input, never from arguments.
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createUser, setPassword, sha256 } from '../server/auth.mjs';
 import { TABLES, exportAll, restoreAll } from '../server/backup.mjs';
+import { DatabaseSync } from 'node:sqlite';
 import { SCHEMA_VERSION, all, get, openDatabase, setSetting, transaction } from '../server/db.mjs';
 import { cleanSubmission, storeEnquiry } from '../server/intake.mjs';
 
@@ -89,6 +94,13 @@ const commands = {
     setPassword(db, user.id, await newPassword(), Date.now());
     return { user: user.id, password_changed: true, sessions_signed_out: true };
   },
+  'reset-2fa'(db, args) {
+    const user = get(db, 'SELECT id FROM users WHERE email = ?', option(args, 'email') || '');
+    if (!user) fail('No user with that --email.');
+    db.prepare('UPDATE users SET totp_enabled = 0, totp_secret = NULL, totp_last_step = NULL, recovery_hashes = NULL WHERE id = ?').run(user.id);
+    db.prepare('DELETE FROM sessions WHERE user_id = ?').run(user.id);
+    return { user: user.id, two_step_sign_in: 'off', sessions_signed_out: true };
+  },
   async 'set-intake-key'(db) {
     const key = (await readSecret('Website intake key: ')).trim();
     if (key.length < 32) fail('The key must be at least 32 characters.');
@@ -154,13 +166,50 @@ const commands = {
     const file = args[0] || fail('Give the backup file.');
     return { restored: restoreAll(db, JSON.parse(readFileSync(file, 'utf8'))) };
   },
+  'restore-test'(_db, args) {
+    const folder = resolve(args[0] || fail('Give the folder with the backup files.'));
+    const stamp = readdirSync(folder).filter(name => /^crm-\d{8}T\d{6}Z\.sqlite$/.test(name)).sort().at(-1)?.slice(4, -7);
+    if (!stamp) fail(`No crm-*.sqlite backup in ${folder}.`);
+    const scratch = mkdtempSync(join(tmpdir(), 'crm-restore-test-'));
+    try {
+      // 1. The database copy, opened as the CRM would open it after a restore (older schemas are migrated).
+      copyFileSync(join(folder, `crm-${stamp}.sqlite`), join(scratch, 'copy.sqlite'));
+      const probe = new DatabaseSync(join(scratch, 'copy.sqlite'), { readOnly: true });
+      const schemaFrom = probe.prepare('PRAGMA user_version').get().user_version;
+      probe.close();
+      const copy = openDatabase(join(scratch, 'copy.sqlite'));
+      const result = { backup: stamp, schema_from: schemaFrom, schema: SCHEMA_VERSION, integrity: get(copy, 'PRAGMA integrity_check').integrity_check,
+        foreign_key_problems: all(copy, 'PRAGMA foreign_key_check').length, users: get(copy, 'SELECT count(*) AS n FROM users WHERE active = 1').n, records: counts(copy) };
+      const files = all(copy, 'SELECT sha256, content FROM files');
+      result.file_contents_match = files.every(file => file.content && createHash('sha256').update(file.content).digest('hex') === file.sha256);
+      copy.close();
+      // 2. The JSON export, restored into a new, empty CRM.
+      let json = null;
+      try { json = JSON.parse(readFileSync(join(folder, `crm-${stamp}.json`), 'utf8')); } catch { result.json = 'missing or unreadable'; }
+      if (json && json.schema !== SCHEMA_VERSION) result.json = `schema ${json.schema}: restore it with that CRM version`;
+      else if (json) {
+        const empty = openDatabase(join(scratch, 'empty.sqlite'));
+        restoreAll(empty, json);
+        result.json = JSON.stringify(counts(empty)) === JSON.stringify(result.records) ? 'restored, same records' : 'restored, DIFFERENT records';
+        result.json_records = counts(empty);
+        empty.close();
+      }
+      result.ok = result.integrity === 'ok' && result.foreign_key_problems === 0 && result.users > 0 && result.file_contents_match
+        && (result.json === 'restored, same records' || /^schema /.test(result.json));
+      return result;
+    } finally {
+      rmSync(scratch, { recursive: true, force: true });
+    }
+  },
 };
 
 const [command, ...args] = process.argv.slice(2);
 if (!commands[command]) fail(`Commands: ${Object.keys(commands).join(', ')}`);
 const db = openDatabase(process.env.CRM_DB || fileURLToPath(new URL('../crm-dev.sqlite', import.meta.url)));
 try {
-  console.log(JSON.stringify(await commands[command](db, args)));
+  const result = await commands[command](db, args);
+  console.log(JSON.stringify(result));
+  if (result?.ok === false) process.exitCode = 1;
 } catch (error) {
   fail(error.message);
 } finally {

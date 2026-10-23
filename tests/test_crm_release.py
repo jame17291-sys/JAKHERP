@@ -148,6 +148,17 @@ class CrmReleaseTool(unittest.TestCase):
         self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py backup', service)
         self.assertIn('Persistent=true', crm.UNITS['jakh-crm-backup.timer'])
 
+    def test_the_restore_test_is_weekly_and_never_mounts_the_live_volume(self):
+        self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py restore-test', crm.UNITS['jakh-crm-restore-test.service'])
+        self.assertIn('OnCalendar=Sun ', crm.UNITS['jakh-crm-restore-test.timer'])
+        self.assertEqual(set(crm.TIMERS), {name for name in crm.UNITS if name.endswith('.timer')})
+        self.assertIn('restore-test', crm.STAGES)
+        source = Path(crm.__file__).read_text()
+        body = source[source.index('def restore_test():'):source.index('def stage_restore_test')]
+        self.assertIn("'--network', 'none'", body)
+        self.assertNotIn('VOLUME', body)
+        self.assertNotIn("'docker', 'exec'", body)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -410,6 +410,28 @@ const MIGRATIONS = [
     result TEXT NOT NULL
   );
   `,
+  `
+  ALTER TABLE users ADD COLUMN totp_secret TEXT;
+  ALTER TABLE users ADD COLUMN totp_enabled INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE users ADD COLUMN totp_last_step INTEGER;
+  ALTER TABLE users ADD COLUMN recovery_hashes TEXT;
+  CREATE TABLE files (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    type TEXT NOT NULL,
+    size INTEGER NOT NULL,
+    sha256 TEXT NOT NULL,
+    content BLOB,
+    created_at TEXT NOT NULL
+  );
+  CREATE TABLE ticket_files (
+    id INTEGER PRIMARY KEY,
+    ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+    message_id INTEGER REFERENCES ticket_messages(id) ON DELETE CASCADE,
+    file_id INTEGER NOT NULL REFERENCES files(id) ON DELETE CASCADE
+  );
+  CREATE INDEX ticket_files_ticket ON ticket_files(ticket_id);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

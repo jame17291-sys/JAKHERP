@@ -12,6 +12,7 @@ import * as billing from './billing.mjs';
 import * as outbox from './outbox.mjs';
 import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
 import * as automation from './automation.mjs';
+import * as attachments from './files.mjs';
 import * as lifecycle from './lifecycle.mjs';
 import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
@@ -163,11 +164,11 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   }
 
   const routes = [];
-  const route = (method, pattern, handler, { open = false } = {}) => routes.push({ method, ...compile(pattern), handler, open });
+  const route = (method, pattern, handler, { open = false, limit = MAX_API_BYTES } = {}) => routes.push({ method, ...compile(pattern), handler, open, limit });
   const id = params => Number(params.id);
 
   route('POST', '/api/login', ({ body, req, res }) => {
-    const result = auth.login(db, limiter, { email: body.email, password: body.password, ip: clientIp(req) }, now());
+    const result = auth.login(db, limiter, { email: body.email, password: body.password, code: body.code, ip: clientIp(req) }, now());
     res.setHeader('Set-Cookie', cookie(result.token, Math.floor(auth.SESSION_MAX_MS / 1000)));
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
@@ -190,7 +191,11 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.setHeader('Set-Cookie', cookie('', 0));
     return { ok: true };
   });
-  route('GET', '/api/account', ({ session }) => ({ sessions: auth.sessionCount(db, session.user.id, now()) }));
+  route('GET', '/api/account', ({ session }) => ({ sessions: auth.sessionCount(db, session.user.id, now()), two_factor: auth.twoFactorStatus(db, session.user.id) }));
+  route('POST', '/api/2fa/setup', ({ session }) => auth.startTwoFactor(db, session.user));
+  route('POST', '/api/2fa/enable', ({ session, body }) => auth.enableTwoFactor(db, session.user.id, body.code, now()));
+  route('POST', '/api/2fa/disable', ({ session, body }) => auth.disableTwoFactor(db, session.user.id, body.password, body.code, now()));
+  route('POST', '/api/2fa/recovery', ({ session, body }) => auth.newRecovery(db, session.user.id, body.password));
 
   route('GET', '/api/summary', ({ ctx }) => store.summary(ctx));
   route('GET', '/api/search', ({ ctx, url }) => store.search(ctx, url.searchParams.get('q')));
@@ -276,8 +281,12 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('GET', '/api/tickets', ({ ctx, url }) => ({ tickets: tickets.listTickets(ctx, { status: url.searchParams.get('status') || 'open' }) }));
   route('GET', '/api/tickets/:id', ({ ctx, params }) => tickets.getTicket(ctx, id(params)));
   route('PATCH', '/api/tickets/:id', ({ ctx, params, body }) => tickets.updateTicket(ctx, id(params), body));
+  route('GET', '/api/files/:id', ({ params, res }) => {
+    attachments.download(send, res, attachments.fileWithTicket(db, id(params)));
+    res.done = true;
+  });
   route('POST', '/api/tickets/:id/reply', async ({ ctx, params, body }) => {
-    tickets.addMessage(ctx, id(params), { author: 'staff', body: body.body, internal: body.internal === true, status: body.status || null });
+    tickets.addMessage(ctx, id(params), { author: 'staff', body: body.body, internal: body.internal === true, status: body.status || null, files: attachments.acceptFiles(body.files) });
     const { ticket } = tickets.getTicket(ctx, id(params));
     if (body.internal !== true && mailer && ticket.raised_by_email) {
       const arabic = ticket.raised_by_language === 'ar';
@@ -288,7 +297,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
         text: `${body.body}\n\n${arabic ? 'للرد أو المتابعة' : 'To reply or follow it'}: ${link}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_ticket_mail_failure' })));
     }
     return tickets.getTicket(ctx, id(params));
-  });
+  }, { limit: 24 * 1024 * 1024 });
   route('GET', '/api/documents/:type/:id', ({ ctx, params, res }) => {
     res.raw = { body: outbox.documentFor(ctx, params.type, id(params)).page('url'), type: 'text/html; charset=utf-8',
       headers: { 'Content-Security-Policy': DOCUMENT_CSP, 'X-Frame-Options': 'SAMEORIGIN' } };
@@ -378,9 +387,10 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       if (!session) return json(res, 401, { message: 'Please sign in.' });
       if (unsafe && req.headers['x-csrf-token'] !== session.csrf) return json(res, 403, { message: 'Your session changed. Reload the page and try again.' });
     }
-    const body = unsafe ? parseJson(await readBody(req, MAX_API_BYTES)) : {};
+    const body = unsafe ? parseJson(await readBody(req, entry.limit)) : {};
     const ctx = { db, now: now(), user: session?.user };
     const result = await entry.handler({ ctx, params, body, url, req, res, session });
+    if (res.done) return undefined;
     if (res.raw) {
       const disposition = res.raw.name ? { 'Content-Disposition': `${res.raw.inline ? 'inline' : 'attachment'}; filename="${res.raw.name.replace(/["\\\r\n]/g, '')}"` } : {};
       return send(res, 200, res.raw.body, { 'Content-Type': res.raw.type, 'Cache-Control': 'no-store', ...disposition, ...(res.raw.headers || {}) });
@@ -418,7 +428,10 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       }
       if (portalHost && url.pathname.startsWith('/portal')) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
       if (url.pathname === '/jakh-intake/enquiry') return await intake(req, res);
-      if (url.pathname === '/healthz') return send(res, 200, 'ok', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      if (url.pathname === '/healthz') {
+        db.prepare('SELECT 1').get();   // the database answers, or this is a 500 and the container is unhealthy
+        return send(res, 200, 'ok', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+      }
       if (url.pathname.startsWith('/api/')) return await api(req, res, url);
       return staticFile(req, res, url);
     } catch (error) {

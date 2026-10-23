@@ -476,3 +476,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tick { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--grey-soft); color: var(--muted); font-size: 12px; }
 .tick.ok { background: var(--green-soft); color: var(--green); }
 .button.danger { color: var(--red); }
+.modal-intro code.secret { display: block; margin: 10px 0; padding: 10px 12px; font: 600 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; background: var(--bg); border-radius: 8px; user-select: all; word-break: break-all; }
+.recovery-codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 12px 0 4px; padding: 12px; background: var(--bg); border-radius: 8px; user-select: all; }
+.recovery-codes code { font: 600 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.msg .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.msg .files a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: 13px; text-decoration: none; }
+.msg .files .icon { width: 14px; height: 14px; }
+.composer-foot input[type=file] { max-width: 240px; font-size: 13px; }

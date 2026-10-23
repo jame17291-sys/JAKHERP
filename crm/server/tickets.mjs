@@ -4,6 +4,7 @@
 import { all, get, insert, run, touch, transaction } from './db.mjs';
 import { iso, log, need, nextNumber, today } from './common.mjs';
 import { HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+import { attach, ticketFiles } from './files.mjs';
 
 export const TICKET_CATEGORIES = { question: 'Question', problem: 'Something is not working', request: 'Request', billing: 'Billing', access: 'Access and users', subscription: 'Subscription change' };
 export const TICKET_PRIORITIES = { normal: 'Normal', high: 'High', urgent: 'Urgent: work is stopped' };
@@ -18,27 +19,29 @@ const NEW_TICKET = {
   body: ['Message', r.text(10000, { required: true })],
 };
 
-export function createTicket(ctx, { companyId, portalUserId = null, request = null, ...input }) {
+export function createTicket(ctx, { companyId, portalUserId = null, request = null, files = [], ...input }) {
   const values = validate(NEW_TICKET, { priority: 'normal', ...input });
   return transaction(ctx.db, () => {
     const number = nextNumber(ctx, 'tickets', 'T');
     const id = insert(ctx.db, 'tickets', { number, company_id: companyId, portal_user_id: portalUserId, subject: values.subject, category: values.category,
       priority: values.priority, status: 'new', request: request ? JSON.stringify(request) : null, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
-    insert(ctx.db, 'ticket_messages', { ticket_id: id, author: portalUserId ? 'customer' : 'staff', portal_user_id: portalUserId, user_id: ctx.user?.id ?? null,
+    const messageId = insert(ctx.db, 'ticket_messages', { ticket_id: id, author: portalUserId ? 'customer' : 'staff', portal_user_id: portalUserId, user_id: ctx.user?.id ?? null,
       body: values.body, internal: 0, created_at: iso(ctx) });
+    attach(ctx.db, id, messageId, files, iso(ctx));
     log(ctx, 'system', `Support ticket ${number}: ${values.subject}`, { company_id: companyId });
     return { id, number };
   });
 }
 
 /** A customer's reply reopens the ticket; a JAKH reply waits for the customer unless a status is given. */
-export function addMessage(ctx, ticketId, { author, body, internal = false, portalUserId = null, status = null }) {
+export function addMessage(ctx, ticketId, { author, body, internal = false, portalUserId = null, status = null, files = [] }) {
   const text = r.text(10000, { required: true })(body, 'body', 'Message');
   return transaction(ctx.db, () => {
     const ticket = need(get(ctx.db, 'SELECT * FROM tickets WHERE id = ?', ticketId), 'ticket');
     if (author === 'customer' && ticket.status === 'closed') throw new HttpError(400, 'This ticket is closed. Open a new one.');
-    insert(ctx.db, 'ticket_messages', { ticket_id: ticketId, author, portal_user_id: portalUserId, user_id: author === 'staff' ? ctx.user?.id ?? null : null,
+    const messageId = insert(ctx.db, 'ticket_messages', { ticket_id: ticketId, author, portal_user_id: portalUserId, user_id: author === 'staff' ? ctx.user?.id ?? null : null,
       body: text, internal: internal ? 1 : 0, created_at: iso(ctx) });
+    attach(ctx.db, ticketId, messageId, files, iso(ctx));
     const next = status || (internal ? ticket.status : author === 'customer' ? (ticket.status === 'new' ? 'new' : 'open') : 'waiting');
     touch(ctx.db, 'tickets', ticketId, { status: next }, iso(ctx));
     return { id: ticketId };
@@ -64,11 +67,13 @@ export function getTicket(ctx, id, { companyId = null, internal = true } = {}) {
     portal_users.language AS raised_by_language FROM tickets JOIN companies ON companies.id = tickets.company_id
     LEFT JOIN portal_users ON portal_users.id = tickets.portal_user_id WHERE tickets.id = ?`, id), 'ticket');
   if (companyId && ticket.company_id !== companyId) throw new HttpError(404, 'This ticket no longer exists.');
+  const files = ticketFiles(ctx.db, id);
   return {
     ticket: { ...ticket, request: ticket.request ? JSON.parse(ticket.request) : null },
     messages: all(ctx.db, `SELECT ticket_messages.*, users.name AS staff_name, portal_users.name AS customer_name FROM ticket_messages
       LEFT JOIN users ON users.id = ticket_messages.user_id LEFT JOIN portal_users ON portal_users.id = ticket_messages.portal_user_id
-      WHERE ticket_id = ? ${internal ? '' : 'AND internal = 0'} ORDER BY ticket_messages.id`, id),
+      WHERE ticket_id = ? ${internal ? '' : 'AND internal = 0'} ORDER BY ticket_messages.id`, id)
+      .map(message => ({ ...message, files: files.filter(file => file.message_id === message.id) })),
   };
 }
 
