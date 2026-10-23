@@ -23,7 +23,8 @@ def second(**changes):
     record = copy.deepcopy(DEMO)
     record.update(name='ops', purpose='JAKH own business', hostname='ops.jakh.net', database='jakh_ops',
                   owner_login='owner@jakh.net', db_container='jakh-ops-db', db_network='jakh-ops-db-net',
-                  data_volume='jakh-ops-data', app_alias='app-ops', pdf_network='jakh-ops-pdf-net',
+                  data_volume='jakh-ops-data', pg_volume='jakh-ops-pg', db_subnet='10.74.0.64/28', db_ip='10.74.0.66',
+                  app_alias='app-ops', pdf_network='jakh-ops-pdf-net',
                   serving_config_folder='ops-runtime', pdf_subnet='10.77.0.0/24',
                   rehearsal={'subnet': '10.75.0.0/24', 'db_ip': '10.75.0.66', 'port_subnet': '10.76.0.0/24',
                              'pdf_subnet': '10.78.0.0/24'})
@@ -97,7 +98,8 @@ class TenantRecords(unittest.TestCase):
                        {'owner_login': 'two words'}, {'db_container': '-bad'}, {'website_container': 'x y'},
                        {'pdf_subnet': '10.67.0.1/24'}, {'pdf_subnet': '8.8.8.0/24'},
                        {'rehearsal': {**DEMO['rehearsal'], 'db_ip': '10.66.0.5'}},
-                       {'rehearsal': {**DEMO['rehearsal'], 'pdf_subnet': '10.67.0.0/25'}}, {'schema': 2}):
+                       {'rehearsal': {**DEMO['rehearsal'], 'pdf_subnet': '10.67.0.0/25'}}, {'schema': 2},
+                       {'db_ip': '10.64.0.80'}, {'adopted': 'yes'}, {'country': 'UAE'}, {'localization': 'l10n-ae'}):
             record = {**copy.deepcopy(DEMO), **change}
             with self.subTest(change=change), self.assertRaises(records.RecordError):
                 records.validate(record)
@@ -107,10 +109,19 @@ class TenantRecords(unittest.TestCase):
             records.validate(missing)
         self.assertIsNone(records.validate({**copy.deepcopy(DEMO), 'website_container': None})['website_container'],
                           'a customer VM may have no marketing website')
+        # A new (not adopted) system must say who owns it and what it is set up as.
+        new = {**copy.deepcopy(DEMO), 'adopted': False, 'owner_login': 'owner@customer.example', 'db_role': 'cust_app',
+               'company_name': 'Customer LLC', 'country': 'AE', 'currency': 'AED', 'support_login': 'support@jakh.example'}
+        records.validate(copy.deepcopy(new))
+        for change in ({'owner_login': 'admin'}, {'db_role': None}, {'db_role': 'postgres'}, {'company_name': None},
+                       {'company_name': 'Line\nbreak'}, {'country': None}, {'currency': None}, {'support_login': 'support'}):
+            with self.subTest(new_system=change), self.assertRaises(records.RecordError):
+                records.validate({**copy.deepcopy(new), **change})
 
     def test_systems_on_one_host_share_only_the_gateway_website_and_its_network(self):
         records.check_host([copy.deepcopy(DEMO), second()])
         for change in ({'db_container': DEMO['db_container']}, {'data_volume': DEMO['data_volume']},
+                       {'pg_volume': DEMO['pg_volume']}, {'db_subnet': '10.64.0.64/28', 'db_ip': '10.64.0.70'},
                        {'app_alias': 'app'}, {'hostname': 'jakh.net'}, {'pdf_network': 'jakh-pdf-net'},
                        {'serving_config_folder': DEMO['serving_config_folder']}, {'pdf_subnet': '10.67.0.0/24'},
                        {'rehearsal': {'subnet': '10.65.0.0/24', 'db_ip': '10.65.0.70', 'port_subnet': '10.76.0.0/24',

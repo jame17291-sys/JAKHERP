@@ -57,8 +57,22 @@ agreement.
 - **Step 1 (23 October 2026, in source, ships with the next ERP release):** records
   in `deploy/tenants/` (`demo.json` = today's jakh.net names), validator
   `deploy/release/tenant_records.py`, `release.py --tenant` required, owner login in
-  the launcher facts. Not yet: backups per tenant (`jakh_backup.py` still has the
-  demo names as defaults), release identities per tenant, `tenant.py`.
+  the launcher facts.
+- **Step 2a (23 October 2026, in source, not run on a server yet):**
+  `deploy/release/tenant.py` with `plan`, `create`, `init`, `facts`, `serve` and
+  `status` (see its header). Records gained the database range/address/volume,
+  database role, legal entity name, country, currency, localisation, support login
+  and `adopted` (jakh.net = `demo` is adopted: never created or changed by the
+  tool). `init` installs the base system, sets the company's country and currency,
+  then installs the release's required modules and the localisation (so the chart
+  follows the country), sets the owner (email login, Platform Owner, initial
+  password in the system's secrets folder, never printed), the JAKH support user
+  (no password) and invitation-only sign-up, and writes the enrolment marker. A
+  new system needs a host release whose launcher takes the owner login (r7+).
+  Tested with Docker simulated; the first real run is step 4's rehearsal.
+  Still to do in step 2: gateway entry per address, backups per system,
+  monitoring, `retire`, release identities per system, and shipping the release
+  image to a new customer VM.
 
 ## Customer records
 

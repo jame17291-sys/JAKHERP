@@ -19,10 +19,16 @@ DOCKER_NAME = re.compile(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{1,127}')
 DATABASE = re.compile(r'[a-z][a-z0-9_]{0,62}')
 HOSTNAME = re.compile(r'(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}')
 LOGIN = re.compile(r'[^\s\x00-\x1f\x7f]{1,254}')
-DOCKER_FIELDS = ('db_container', 'db_network', 'data_volume', 'app_network', 'app_alias', 'gateway_container',
-                 'pdf_network', 'serving_config_folder')
-FIELDS = {'schema', 'name', 'host', 'purpose', 'hostname', 'database', 'owner_login', 'website_container',
-          'pdf_subnet', 'rehearsal', *DOCKER_FIELDS}
+DOCKER_FIELDS = ('db_container', 'db_network', 'data_volume', 'pg_volume', 'app_network', 'app_alias',
+                 'gateway_container', 'pdf_network', 'serving_config_folder')
+# Set when tenant.py creates the system; an adopted (pre-existing) system may leave them null.
+SETUP_FIELDS = ('db_role', 'company_name', 'support_login')
+FIELDS = {'schema', 'name', 'host', 'purpose', 'adopted', 'hostname', 'database', 'owner_login', 'website_container',
+          'db_subnet', 'db_ip', 'country', 'currency', 'localization', 'pdf_subnet', 'rehearsal', *DOCKER_FIELDS, *SETUP_FIELDS}
+CURRENCY = re.compile(r'[A-Z]{3}')
+COUNTRY = re.compile(r'[A-Z]{2}')
+MODULE = re.compile(r'[a-z][a-z0-9_]{1,62}')
+EMAIL = re.compile(r'[^@\s]{1,64}@[a-z0-9.-]{3,190}\.[a-z]{2,63}')
 REHEARSAL_FIELDS = {'subnet', 'db_ip', 'port_subnet', 'pdf_subnet'}
 # Shared by the systems on one host: its gateway, its website and the gateway's network.
 SHARED_ON_HOST = {'gateway_container', 'website_container', 'app_network'}
@@ -39,7 +45,7 @@ def check(condition, message):
 
 def subnets(record):
     rehearsal = record['rehearsal']
-    return {'pdf_subnet': record['pdf_subnet'], 'rehearsal.subnet': rehearsal['subnet'],
+    return {'db_subnet': record['db_subnet'], 'pdf_subnet': record['pdf_subnet'], 'rehearsal.subnet': rehearsal['subnet'],
             'rehearsal.port_subnet': rehearsal['port_subnet'], 'rehearsal.pdf_subnet': rehearsal['pdf_subnet']}
 
 
@@ -51,6 +57,24 @@ def validate(record, expected_name=None):
     check(expected_name is None or record['name'] == expected_name, 'The record name differs from its file name')
     for key in ('host', 'purpose'):
         check(isinstance(record[key], str) and record[key].strip(), 'The record needs a %s' % key)
+    check(isinstance(record['adopted'], bool), 'adopted must be true or false')
+    adopted = record['adopted']
+    role = record['db_role']
+    check((adopted and role is None) or (isinstance(role, str) and DATABASE.fullmatch(role)
+                                         and role not in ('postgres', 'jakh_cluster_admin')), 'Invalid db_role')
+    company = record['company_name']
+    check((adopted and company is None) or (isinstance(company, str) and company.strip() and len(company) <= 120
+                                            and not any(ord(c) < 32 for c in company)), 'Invalid company_name')
+    support = record['support_login']
+    check(support is None or (isinstance(support, str) and EMAIL.fullmatch(support)), 'Invalid support_login')
+    check(adopted or (isinstance(record['owner_login'], str) and EMAIL.fullmatch(record['owner_login'])),
+          'A new system needs the owner email as owner_login')
+    check((adopted and record['currency'] is None) or (isinstance(record['currency'], str) and CURRENCY.fullmatch(record['currency'])),
+          'Invalid currency')
+    check((adopted and record['country'] is None) or (isinstance(record['country'], str) and COUNTRY.fullmatch(record['country'])),
+          'Invalid country')
+    check(record['localization'] is None or (isinstance(record['localization'], str) and MODULE.fullmatch(record['localization'])),
+          'Invalid localization module')
     check(isinstance(record['hostname'], str) and HOSTNAME.fullmatch(record['hostname']), 'Invalid hostname')
     check(isinstance(record['database'], str) and DATABASE.fullmatch(record['database']), 'Invalid database name')
     check(isinstance(record['owner_login'], str) and LOGIN.fullmatch(record['owner_login']), 'Invalid owner login')
@@ -69,13 +93,13 @@ def validate(record, expected_name=None):
         check(networks[key].version == 4 and networks[key].is_private, '%s must be a private IPv4 range' % key)
     for first, second in ((a, b) for a in networks for b in networks if a < b):
         check(not networks[first].overlaps(networks[second]), '%s overlaps %s' % (first, second))
-    try:
-        db_ip = ipaddress.ip_address(record['rehearsal']['db_ip'])
-    except (TypeError, ValueError):
-        raise RecordError('rehearsal.db_ip is not an address')
-    check(db_ip in networks['rehearsal.subnet'] and db_ip not in (networks['rehearsal.subnet'].network_address,
-                                                                    networks['rehearsal.subnet'].broadcast_address),
-          'rehearsal.db_ip must be a host address inside rehearsal.subnet')
+    for address, network in ((record['db_ip'], 'db_subnet'), (record['rehearsal']['db_ip'], 'rehearsal.subnet')):
+        try:
+            ip = ipaddress.ip_address(address)
+        except (TypeError, ValueError):
+            raise RecordError('%s address is not an address' % network)
+        check(ip in networks[network] and ip not in (networks[network].network_address, networks[network].broadcast_address),
+              'The database address must be a host address inside %s' % network)
     return record
 
 
