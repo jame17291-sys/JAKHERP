@@ -20,8 +20,9 @@ Checked locally (23 October 2026): a new synthetic database installed with r6's 
 (`8fed592`) and upgraded with r7's exactly as the cut-over does (`-u` the five addons): exit 0,
 no ERROR lines, every JAKH module installed at the guarded versions, no business table changed
 rows and no tables added, the demo-account models and their job present, the Excel export
-default applied once. Portable 462 tests and the frontend suites green. Not yet done: the
-VM's own `rehearse` on a copy of the live database.
+default applied once. Portable 462 tests and the frontend suites green; CI on `368b98e` all
+five jobs green (native regression included). Not yet done: the VM's own `rehearse` on a
+copy of the live database.
 
 Owner steps (nothing runs until the owner runs it; ERP downtime: about a minute at `backup`,
 a few minutes at `cutover`):
@@ -29,7 +30,7 @@ a few minutes at `cutover`):
 1. **Cloud Shell (`jame17291@cloudshell`):** in the clean clone, check out the reviewed
    commit and pack it (source only, nothing downloaded):
    ```bash
-   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q <r7 commit> && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r7-ship
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 368b98e && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r7-ship
    ```
    then run the `gcloud compute ssh … < ~/jakh-r7-ship/ship.tar.gz` line it prints. It
    creates `~/.jakh-releases/maintenance-20261023-r7/` on the VM.
