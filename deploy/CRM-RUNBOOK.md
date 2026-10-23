@@ -205,6 +205,22 @@ by the server. Changing a role or removing access signs that person out at once.
 have an owner and tickets an assignee; both are told by email when something is given to
 them.
 
+## 4f. Demo accounts for leads (after the ERP release that brings them)
+
+The demo ERP at demo.jakh.net gives leads their own demo account (`jakh_branding`, built by
+the ERP side); JAKH CRM asks it through `POST https://demo.jakh.net/jakh/demo-access` with a
+key the two share. Once that ERP release is live, one line on the VM sets the same new key on
+both sides; the key is piped, never typed or shown:
+
+```bash
+K=$(openssl rand -hex 32); printf %s "$K" | sudo python3 deploy/release/tenant.py --tenant demo demo-access-key && printf %s "$K" | sudo docker exec -i jakh-crm-live node bin/crm.mjs set-demo-key; unset K
+```
+
+Then on a deal: **Demo account → Give demo access** (the lead's email, name, language and
+days; 3 by default, at most 14). The password is shown once with a message to pass on; the
+lead signs in with their email. Extend, a new password or End access are on the same card;
+the daily round reports leads who signed in and accounts that ended.
+
 ## 5. The owner checks
 
 1. Sign in at `https://ops.jakh.net` (website enquiry address, the new password).

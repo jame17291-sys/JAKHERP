@@ -17,7 +17,7 @@ export const ROLE_NAMES = { admin: 'Admin', sales: 'Sales', finance: 'Finance', 
 const INVITE_DAYS = 3;
 
 const WRITES = {
-  sales: [/^\/api\/(enquiries|companies|contacts|deals|quotes|customers|activities|import)(\/|$)/],
+  sales: [/^\/api\/(enquiries|companies|contacts|deals|quotes|customers|activities|import|demo)(\/|$)/],
   finance: [/^\/api\/(invoices|payments|customers|companies|activities)(\/|$)/, /^\/api\/quotes\/\d+\/invoice$/],
   support: [/^\/api\/(tickets|announcements|activities)(\/|$)/, /^\/api\/contacts\/\d+\/portal$/],
 };

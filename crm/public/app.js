@@ -629,6 +629,7 @@ async function viewDeal({ id }) {
             : html`<p class="notice">The time changed after the invitation was sent. Send the update so their calendar moves too.</p>`) : ''}
           <div class="row-actions">${Date.parse(deal.demo_at) > Date.now() ? html`<button class="button ${deal.demo_invited_for === deal.demo_at ? '' : 'button-primary'}" data-action="demo-invite">${raw(icon('calendar'))}<span>${deal.demo_invited_for ? 'Send updated invitation' : 'Send calendar invitation'}</span></button>` : ''}
             <a class="button button-quiet" href="/api/deals/${deal.id}/demo.ics" download>Add to my calendar</a></div></section>` : ''}
+        ${demoAccessCard(d)}
         <section class="card"><header class="card-head"><h3>Contact</h3>${d.contact ? '' : html`<a href="#/companies/${d.company.id}">Add on company</a>`}</header>
           ${d.contact ? html`<p><strong dir="auto">${d.contact.name}</strong>${d.contact.title ? html`<br><span class="muted" dir="auto">${d.contact.title}</span>` : ''}</p>${contactLinks(d.contact)}` : html`<p class="muted small">No main contact.</p>`}
         </section>
@@ -639,6 +640,48 @@ async function viewDeal({ id }) {
     </div>
   </article>`;
   return { title: d.company.name, body };
+}
+
+function demoAccessCard(d) {
+  const account = d.demo_access?.[0];
+  const active = account?.status === 'active' && Date.parse(account.expires_at) > Date.now();
+  return html`<section class="card"><header class="card-head"><h3>Demo account</h3>${account ? (active ? badge('Active', 'green') : badge('Ended', 'grey')) : ''}</header>
+    ${account ? html`<p><strong dir="auto">${account.name}</strong><br><span class="muted small">${account.email}</span></p>
+      <p class="small">${active ? html`Until ${fmtDateTime(account.expires_at)} · ${account.last_login_at ? `signed in ${ago(account.last_login_at)}` : 'not signed in yet'}`
+        : html`Ended ${fmtDateTime(account.ended_at || account.expires_at)}${account.last_login_at ? ` · last signed in ${ago(account.last_login_at)}` : ' · never signed in'}`}</p>
+      <div class="row-actions">${active ? html`<button class="button" data-action="demo-extend" data-id="${account.id}">Extend</button>
+        <button class="button button-quiet" data-action="demo-grant" data-again="1">New password</button>
+        <button class="button button-quiet" data-action="demo-revoke" data-id="${account.id}">End access</button>`
+        : html`<button class="button button-primary" data-action="demo-grant" data-again="1">Give access again</button>`}</div>`
+      : html`<p class="muted small">After the qualification meeting, give the lead their own account on demo.jakh.net: they sign in with their email, and you pass on the password. It ends by itself after ${plural(state.settings.demo_access_days || 3, 'day')}.</p>
+        ${state.settings.demo_access_configured ? html`<button class="button button-primary" data-action="demo-grant">Give demo access</button>`
+          : html`<p class="notice">Not connected yet: the demo key is set on the server once (runbook, demo accounts).</p>`}`}
+  </section>`;
+}
+
+const DEMO_MESSAGE = {
+  en: (first, login, password, until) => `Hello ${first},\n\nHere is your JAKH ERP demo account:\nSign in: https://demo.jakh.net/web/login\nEmail: ${login}\nPassword: ${password}\nAvailable until: ${until} (UAE time)\n\nIt holds sample data only. Other demo visitors can see what you enter and everything is reset every night, so please don't enter real business information.`,
+  ar: (first, login, password, until) => `مرحباً ${first}،\n\nهذا حسابكم التجريبي في JAKH ERP:\nالدخول: https://demo.jakh.net/web/login\nالبريد الإلكتروني: ${login}\nكلمة المرور: ${password}\nمتاح حتى: ${until} (بتوقيت الإمارات)\n\nيحتوي على بيانات نموذجية فقط. يمكن لزوار العرض التجريبي الآخرين رؤية ما تُدخلونه، ويُعاد ضبط كل شيء كل ليلة، لذا يرجى عدم إدخال معلومات عمل حقيقية.`,
+};
+
+function showDemoCredentials(result, name, language) {
+  const message = (DEMO_MESSAGE[language] || DEMO_MESSAGE.en)(firstName(name) || name, result.login, result.password, fmtDateTime(result.expires_at));
+  const dialog = openForm({
+    title: 'Demo account ready',
+    intro: 'The password is shown only now. Pass this message to the lead yourself (WhatsApp, email or in person).',
+    fields: [{ name: 'message', label: 'Message for the lead', type: 'textarea', rows: 11, wide: true }],
+    values: { message },
+    submitLabel: 'Done',
+    onSubmit: async () => {},
+  });
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'button';
+  copy.textContent = 'Copy message';
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(dialog.querySelector('[name=message]').value); toast('Copied.'); } catch { dialog.querySelector('[name=message]').select(); }
+  });
+  dialog.querySelector('.modal-foot').prepend(copy);
 }
 
 const dealFields = deal => [
@@ -1667,6 +1710,8 @@ async function viewSettings() {
       <p class="help wide">Used when you send a calendar invitation from a deal, and in replies to website demo requests.</p>
       <div class="field wide"><label for="dm-link">Video meeting link</label><input id="dm-link" type="url" name="meeting_link" value="${settings.meeting_link}" maxlength="500" placeholder="https://meet.google.com/…"><p class="help">Your usual Google Meet, Teams or Zoom room. You can change it per invitation.</p></div>
       <div class="field"><label for="dm-minutes">Demo length (minutes)</label><input id="dm-minutes" type="number" name="demo_minutes" min="15" max="240" step="15" value="${settings.demo_minutes}" required></div>
+      <div class="field"><label for="dm-days">Demo accounts last (days)</label><input id="dm-days" type="number" name="demo_access_days" min="1" max="14" value="${settings.demo_access_days}" required>
+        <p class="help">${settings.demo_access_configured ? 'Connected to demo.jakh.net.' : 'Not connected yet: the demo key is set on the server.'}</p></div>
       <div class="field wide"><label for="dm-booking">Booking page</label><input id="dm-booking" type="url" name="booking_url" value="${settings.booking_url}" maxlength="500" placeholder="https://calendar.app.google/…"><p class="help">Optional: a page where people pick a time themselves (Google Calendar appointment schedule, Microsoft Bookings, Calendly). Replies to demo requests offer it.</p></div>
       <div class="wide"><button class="button button-primary" type="submit">Save</button></div>
     </form>
@@ -2087,6 +2132,39 @@ ${state.settings.legal_name}` });
       },
     });
   },
+  'demo-grant': button => {
+    const deal = current.deal;
+    const account = current.demo_access?.[0];
+    const person = current.contact && current.contact.email ? current.contact : current.contacts.find(item => item.email);
+    const again = button.dataset.again === '1' && account;
+    openForm({
+      title: again ? 'A new password for the demo' : 'Give demo access',
+      intro: again ? 'The current password stops working. The lead keeps the same sign-in email.' : 'The lead signs in at demo.jakh.net with this email. You get the password once, to pass on yourself.',
+      fields: [{ name: 'email', label: 'Lead\u2019s email (their sign-in)', type: 'email', required: true },
+        { name: 'name', label: 'Lead\u2019s name', required: true, max: 100 },
+        { name: 'language', label: 'Language', type: 'select', required: true, options: [['en', 'English'], ['ar', 'Arabic']] },
+        { name: 'days', label: 'Days', type: 'number', required: true, min: 1, max: 14 }],
+      values: { email: again ? account.email : person?.email || '', name: again ? account.name : person?.name || '', language: (again ? account.language : person?.language) || 'en',
+        days: state.settings.demo_access_days || 3 },
+      submitLabel: again ? 'Make a new password' : 'Give access',
+      onSubmit: async data => {
+        const result = await api('POST', `/api/deals/${deal.id}/demo`, data);
+        rerender();
+        setTimeout(() => showDemoCredentials(result, data.name, data.language), 0);
+      },
+    });
+  },
+  'demo-extend': button => openForm({
+    title: 'Extend the demo account', intro: 'Counted from today or from the current end, whichever is later (at most 14 days ahead).',
+    fields: [{ name: 'days', label: 'Days', type: 'number', required: true, min: 1, max: 14 }], values: { days: state.settings.demo_access_days || 3 },
+    onSubmit: async data => { const result = await api('POST', `/api/demo/${button.dataset.id}/extend`, data); toast(`Extended until ${fmtDateTime(result.expires_at)}.`); rerender(); },
+  }),
+  'demo-revoke': async button => {
+    if (!(await confirmDialog({ title: 'End this demo account now?', message: 'The lead is signed out at once and cannot sign in again unless you give access again.', confirmLabel: 'End access', danger: true }))) return;
+    await api('POST', `/api/demo/${button.dataset.id}/revoke`, {});
+    toast('Demo access ended.');
+    rerender();
+  },
   'deal-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.deal, method: 'PATCH', path: `/api/deals/${current.deal.id}` }),
   'deal-won': () => wonForm(current.deal),
   'quote-win': async () => {
@@ -2458,7 +2536,7 @@ const forms = {
   },
   'demo-settings': async form => {
     state.settings = await api('PATCH', '/api/settings', { meeting_link: form.elements.meeting_link.value.trim() || null, demo_minutes: Number(form.elements.demo_minutes.value),
-      booking_url: form.elements.booking_url.value.trim() || null });
+      booking_url: form.elements.booking_url.value.trim() || null, demo_access_days: Number(form.elements.demo_access_days.value) });
     toast('Saved.');
   },
   'automation-settings': async form => {
@@ -2507,7 +2585,8 @@ document.addEventListener('change', event => {
 
 // ---- Sign-in -------------------------------------------------------------------------------------
 const PRIVACY_LABELS = { enquiries: ['enquiry', 'enquiries'], contacts: ['contact', 'contacts'], portal_accounts: ['portal account', 'portal accounts'],
-  support_messages: ['support message', 'support messages'], emails_sent_to_them: ['email sent to them', 'emails sent to them'], emails_from_them: ['email from them', 'emails from them'] };
+  support_messages: ['support message', 'support messages'], emails_sent_to_them: ['email sent to them', 'emails sent to them'], emails_from_them: ['email from them', 'emails from them'],
+  demo_accounts: ['demo account', 'demo accounts'] };
 
 function privacyResult(found) {
   const held = Object.entries(found.counts).filter(([, n]) => n);

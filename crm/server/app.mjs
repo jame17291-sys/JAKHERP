@@ -20,6 +20,7 @@ import * as team from './team.mjs';
 import * as importer from './importer.mjs';
 import * as privacy from './privacy.mjs';
 import * as usage from './usage.mjs';
+import * as demo from './demo.mjs';
 import { createInbound } from './inbound.mjs';
 import * as reports from './reports.mjs';
 import * as lifecycle from './lifecycle.mjs';
@@ -367,6 +368,10 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     await calendar.sendDemoInvite(ctx, id(params), body, { mailer });
     return store.getDeal(ctx, id(params));
   });
+  route('POST', '/api/deals/:id/demo', ({ ctx, params, body }) => demo.grantDemo(ctx, id(params), body, fetchImpl));
+  route('POST', '/api/demo/:id/extend', ({ ctx, params, body }) => demo.extendDemo(ctx, id(params), body, fetchImpl));
+  route('POST', '/api/demo/:id/revoke', ({ ctx, params }) => demo.revokeDemo(ctx, id(params), fetchImpl));
+  route('POST', '/api/demo/sync', ({ ctx }) => demo.syncDemo(ctx, fetchImpl));
   route('GET', '/api/deals/:id/demo.ics', ({ ctx, params, res }) => {
     res.raw = { body: calendar.demoFile(ctx, id(params)), type: 'text/calendar; charset=utf-8', name: `jakh-demo-${id(params)}.ics` };
   });

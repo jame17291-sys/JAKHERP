@@ -519,6 +519,26 @@ const MIGRATIONS = [
     created_at TEXT NOT NULL
   );
   `,
+  `
+  -- Leads' demo accounts on the demo ERP (demo.jakh.net). The password is never stored here.
+  CREATE TABLE demo_access (
+    id INTEGER PRIMARY KEY,
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    name TEXT NOT NULL,
+    language TEXT NOT NULL DEFAULT 'en',
+    deal_id INTEGER REFERENCES deals(id) ON DELETE SET NULL,
+    company_id INTEGER REFERENCES companies(id) ON DELETE SET NULL,
+    contact_id INTEGER REFERENCES contacts(id) ON DELETE SET NULL,
+    status TEXT NOT NULL,
+    granted_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL,
+    last_login_at TEXT,
+    checked_at TEXT,
+    ended_at TEXT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL
+  );
+  CREATE INDEX demo_access_deal ON demo_access(deal_id);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

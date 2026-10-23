@@ -68,7 +68,7 @@ describe('personal data requests and retention', () => {
     const invoice = (await crm.request('POST', '/api/invoices', { company_id: company, amount_cents: 5000, description: 'Kept' })).data.id;
 
     const found = await crm.request('POST', '/api/privacy/find', { email: 'erase.me@example.com' });
-    assert.deepEqual(found.data.counts, { enquiries: 1, contacts: 1, portal_accounts: 1, support_messages: 1, emails_sent_to_them: 0, emails_from_them: 0 });
+    assert.deepEqual(found.data.counts, { enquiries: 1, contacts: 1, portal_accounts: 1, support_messages: 1, emails_sent_to_them: 0, emails_from_them: 0, demo_accounts: 0 });
     const exported = (await crm.request('POST', '/api/privacy/export', { email: 'erase.me@example.com' })).data;
     assert.equal(exported.enquiries[0].name, 'Erin Erase');
     assert.equal(exported.portal_accounts[0].email, 'erase.me@example.com');

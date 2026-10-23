@@ -146,6 +146,7 @@ export const DEFAULT_SETTINGS = {
   demo_minutes: '45',
   booking_url: '',
   spam_retention_days: '90',
+  demo_access_days: '3',
 };
 export const AUTO_INVOICE = { off: 'Off', draft: 'Draft them for me to check and send', send: 'Issue and email them automatically' };
 
