@@ -49,7 +49,15 @@ sudo python3 deploy/release/tenant.py --tenant ops serve
 
 `plan` checks the host runs r6 with this checkout's launcher, every name and range is
 free, and there is room (about 1–1.5 GB of the 6.9 GB available is needed). `init`
-takes a few minutes (it installs the full add-on set and the UAE chart). `serve` ends
+takes a few minutes (it installs the full add-on set and the UAE chart).
+
+`init`'s database steps were rehearsed on 23 October on a new synthetic database
+(`scripts/native_staging.py`, the upstream engine source, so the owner script imported
+`odoo` instead of `jakh_erp`): base with English and Arabic, company JAKH Enterprises /
+AE / AED, the release's required modules plus `l10n_ae`, then the owner. Result: Arabic
+and English active with English the default, chart of accounts `ae`, the owner a
+Platform Owner, invitation-only sign-up, every module installed, and every JAKH menu
+named in Arabic except the brand name "JAKH ERP". It did not run the r6 image or Docker. `serve` ends
 with a login check inside the container and a restart check.
 
 ## 3. VM: move the enquiries (website keeps working)

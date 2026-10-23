@@ -23,7 +23,10 @@ unrecorded edits in a generated framework copy.
   SHA-256 `4f200ca23dfb120ff9838f13ce06014aad1d3c432d16ee9f93ab2000c0eeef7b`.
 - `.local-tools/postgresql/` contains the existing macOS PostgreSQL 16.15 tools.
   It contains no database cluster. These binaries are specific to this laptop;
-  other platforms should install their own PostgreSQL 16 tools.
+  other platforms should install their own PostgreSQL 16 tools. They still name
+  their library at the old build folder, so set
+  `DYLD_LIBRARY_PATH="$PWD/.local-tools/postgresql/lib"` (from the root folder)
+  for `scripts/native_staging.py`; without it `initdb` aborts (checked 23 October 2026).
 - `.venv/` was created at this folder's new location with Python 3.12.14. Only
   dependency packages were copied from the existing working environment for
   offline use; old executable scripts were not copied. Its new Python and pip
