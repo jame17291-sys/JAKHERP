@@ -115,7 +115,7 @@ class TestDemoAccess(HttpCase):
     def test_the_actions_are_not_callable_over_rpc(self):
         answer = self.grant()
         self.authenticate(EMAIL, answer['password'])
-        for method in ('_grant', '_extend', '_status', 'grant', 'extend'):
+        for method in ('_grant', '_extend', '_revoke', '_status'):
             with self.assertRaises(JsonRpcException, msg=method):
                 self.make_jsonrpc_request('/web/dataset/call_kw/jakh.demo.access/' + method, {
                     'model': 'jakh.demo.access', 'method': method, 'args': [], 'kwargs': {'email': EMAIL, 'days': 14}})
@@ -130,9 +130,9 @@ class TestDemoAccess(HttpCase):
         answer = self.grant()
         user = self.lead()
         first = user.jakh_demo_expires_at
-        answer = self.call({'action': 'extend', 'email': EMAIL, 'days': 2}).json()
+        extended = self.call({'action': 'extend', 'email': EMAIL, 'days': 2}).json()
         self.assertAlmostEqual(user.jakh_demo_expires_at, first + timedelta(days=2), delta=timedelta(seconds=5))
-        self.assertTrue(answer['ok'])
+        self.assertTrue(extended['ok'])
         self.call({'action': 'extend', 'email': EMAIL, 'days': 14})
         self.assertLessEqual(user.jakh_demo_expires_at, fields.Datetime.now() + timedelta(days=14, seconds=5), 'at most 14 days ahead')
         status = self.call({'action': 'status', 'emails': [EMAIL, 'qa.unknown@example.com']}).json()
