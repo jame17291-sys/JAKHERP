@@ -4,6 +4,27 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Demo split in progress: JAKH's own system `ops` (23 October 2026)
+
+`deploy/DEMO-SPLIT-RUNBOOK.md`, run by the owner on the jakh.net VM with tools from
+GitHub `6b42ba5` (`discard` to `serve`) and `1fdaea3` (`route` onwards); receipts
+private under `~/.jakh-tenants/ops/`. The r6 ERP, its database and the website are
+unchanged; only the gateway file changed (below).
+
+| Item | State |
+|---|---|
+| System | `ops` = `deploy/tenants/ops.json`: JAKH Enterprises, AE / AED, UAE chart `ae`, English and Arabic; owner signs in with the website's private enquiry address (read on the VM, never in Git) |
+| Containers | `jakh-ops-db` (PostgreSQL, pinned image as jakh.net), `jakh-ops-live` (r6 image `sha256:90d92f9e…`, 3 workers, this checkout's launcher), `jakh-pdf-ops` |
+| Set-up | first `init` (from `1f571a8`) stopped on its own final module check (it read only JAKH modules); `discard` and a clean `plan` → `serve` followed (10:27–10:28 UTC): 18 required modules + `l10n_ae`, owner uid 2, login and restart checks true |
+| Gateway `nginx.conf` | `e3ef705b65e1f777164f9f810d218a33d0214e29f811a876645d19710d393870` = committed file: r6's `66abeb24…` plus the generated `ops` block and enquiry-listener copy (previous saved as `~/.jakh-tenants/ops/previous-nginx.conf`) |
+| `route` (10:41:52 UTC) | `ops.jakh.net` through the gateway: login, Secure SameSite cookies, HSTS, database manager hidden, websocket, enquiry listener answered by `ops`, jakh.net still answers: all true. A first attempt stopped on a wrong check (gateway address on the ERP network) and put the previous file back |
+| Enquiries | key check copied (hash only); 2 exported from the demo database, 2 created in `ops`, `missing` 0; the demo database keeps its copy; new website enquiries go to `ops` |
+| Backups | `jakh-backup@ops` daily (~02:56 UTC) and monthly restore test to `gs://jakh-erp-backups-312916931539/ops/`; first backup `2026-10-23T104333Z` restored as a test (4 users, 1 company, 141 modules, 159 attachments); jakh.net's backups still listed |
+| Still open | Cloudflare hostname `ops.jakh.net`, first owner sign-in and password change, Brevo mail server in `ops`, one test enquiry, outside checks |
+
+Rollback: `tenant.py --tenant ops route-rollback` (enquiries go to the demo database
+again). Nothing here removed data.
+
 ## Current hosted release: 22 October 2026 (`jakh-maintenance-20261023-r6`)
 
 Faster dashboards, several Odoo processes instead of one, and gateway hardening.
