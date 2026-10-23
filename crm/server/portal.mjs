@@ -14,6 +14,7 @@ import * as store from './store.mjs';
 import * as tickets from './tickets.mjs';
 import * as attachments from './files.mjs';
 import { HttpError } from './validate.mjs';
+import * as announcements from './announcements.mjs';
 
 const LINK_MINUTES = 20;
 const DOCUMENT_LINK_DAYS = 7;
@@ -45,6 +46,12 @@ export const WORDS = {
     howMany: 'How many users in total?', fromDate: 'From', reason: 'Anything we should know', requestSent: 'Your request is with us. You can follow it under Support.',
     nonRenewalWarning: 'The subscription then ends at the end of the current term. Your final backup is handed to you as the agreement describes.',
     bankTitle: 'How to pay', reference: 'Please use the invoice number as the payment reference.', footer: 'Questions? Raise a request under Support.',
+    team: 'Team', teamAdmin: 'Admin: can invite colleagues', teamMember: 'Member', teamRole: 'Access', inviteColleague: 'Invite a colleague',
+    inviteText: 'They get an email with a sign-in link and see the same subscription, invoices, documents and support requests.', invite: 'Send the invitation',
+    invited: 'The invitation is on its way.', notEmailed: 'Access was added, but the email could not be sent. Ask them to sign in with their address.', removed: 'Access removed.',
+    removeAccess: 'Remove access', noAccess: 'no access', cannotInvite: 'This address cannot be invited here. Raise a request under Support and we will help.',
+    lastSignIn: 'last signed in', never: 'not signed in yet', payCard: 'Pay by card', payCardText: amount => `Pay ${amount} now on Stripe's secure page. Card details never reach JAKH.`,
+    paid: 'Thank you. Your card payment is being confirmed; the invoice shows as paid within a few minutes.', orTransfer: 'Or pay by bank transfer',
   },
   ar: {
     dir: 'rtl', portal: 'بوابة العملاء', home: 'نظرة عامة', quotes: 'عروض الأسعار', invoices: 'الفواتير', documents: 'المستندات', support: 'الدعم',
@@ -67,6 +74,12 @@ export const WORDS = {
     howMany: 'كم عدد المستخدمين الإجمالي؟', fromDate: 'اعتباراً من', reason: 'ملاحظات', requestSent: 'وصلنا طلبكم ويمكنكم متابعته في قسم الدعم.',
     nonRenewalWarning: 'ينتهي الاشتراك عندها بنهاية المدة الحالية، وتُسلَّم إليكم النسخة الاحتياطية النهائية كما تنص الاتفاقية.',
     bankTitle: 'طريقة الدفع', reference: 'يرجى استخدام رقم الفاتورة مرجعاً للتحويل.', footer: 'لأي استفسار، قدّموا طلباً في قسم الدعم.',
+    team: 'الفريق', teamAdmin: 'مسؤول: يمكنه دعوة الزملاء', teamMember: 'عضو', teamRole: 'الصلاحية', inviteColleague: 'دعوة زميل',
+    inviteText: 'يصله بريد إلكتروني برابط دخول، ويرى الاشتراك والفواتير والمستندات وطلبات الدعم نفسها.', invite: 'إرسال الدعوة',
+    invited: 'تم إرسال الدعوة.', notEmailed: 'أُضيفت الصلاحية لكن تعذّر إرسال البريد. اطلبوا منه الدخول باستخدام بريده الإلكتروني.', removed: 'أُلغيت الصلاحية.',
+    removeAccess: 'إلغاء الصلاحية', noAccess: 'بلا صلاحية', cannotInvite: 'لا يمكن دعوة هذا العنوان هنا. قدّموا طلباً في قسم الدعم وسنساعدكم.',
+    lastSignIn: 'آخر دخول', never: 'لم يدخل بعد', payCard: 'الدفع بالبطاقة', payCardText: amount => `ادفعوا ${amount} الآن عبر صفحة Stripe الآمنة. لا تصل بيانات البطاقة إلى JAKH.`,
+    paid: 'شكراً لكم. يجري تأكيد الدفع بالبطاقة، وستظهر الفاتورة مدفوعة خلال دقائق.', orTransfer: 'أو الدفع بالتحويل المصرفي',
   },
 };
 const AR_CATEGORIES = { question: 'استفسار', problem: 'مشكلة في النظام', request: 'طلب', billing: 'الفوترة', access: 'الدخول والمستخدمون', subscription: 'تعديل الاشتراك' };
@@ -95,7 +108,7 @@ export const INVITE_TEXT = {
   ar: { subject: 'بوابة عملاء JAKH', text: (name, link, company) => `مرحباً ${name}،\n\nأصبح بإمكانكم الدخول إلى بوابة عملاء JAKH الخاصة بـ ${company}: الاشتراك وعروض الأسعار والفواتير والإيصالات والاتفاقيات وطلبات الدعم في مكان واحد.\n\nادخلوا من هنا (الرابط صالح لمرة واحدة خلال 7 أيام):\n${link}\n\nوبعد ذلك يمكنكم الدخول في أي وقت من عنوان البوابة باستخدام بريدكم الإلكتروني.` },
 };
 
-export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }) {
+export function createPortal({ db, env, now, mailer, renderPdf, files, helpers, stripe = null }) {
   const origin = env.PORTAL_ORIGIN || '';
   const secure = origin.startsWith('https://');
   const cookieName = secure ? '__Host-jakh_portal' : 'jakh_portal_dev';
@@ -128,7 +141,7 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
   function session(req) {
     const value = cookies(req)[cookieName];
     if (!value || value.length > 100) return null;
-    const row = get(db, `SELECT portal_sessions.*, portal_users.id AS user_id, portal_users.name, portal_users.email, portal_users.language, portal_users.company_id,
+    const row = get(db, `SELECT portal_sessions.*, portal_users.id AS user_id, portal_users.name, portal_users.email, portal_users.language, portal_users.company_id, portal_users.role,
       companies.name AS company_name FROM portal_sessions JOIN portal_users ON portal_users.id = portal_sessions.portal_user_id
       JOIN companies ON companies.id = portal_users.company_id WHERE token_hash = ? AND portal_users.active = 1`, sha256(value));
     if (!row || row.expires_at <= now() || row.seen_at <= now() - SESSION_IDLE_MS) return null;
@@ -144,7 +157,9 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
   function page(res, status, { lang, title, body, user = null, active = '' }) {
     const words = WORDS[lang];
     const nav = [['home', '/portal/', words.home], ['subscription', '/portal/subscription', words.subscription], ['quotes', '/portal/quotes', words.quotes],
-      ['invoices', '/portal/invoices', words.invoices], ['documents', '/portal/documents', words.documents], ['support', '/portal/support', words.support]];
+      ['invoices', '/portal/invoices', words.invoices], ['documents', '/portal/documents', words.documents], ['support', '/portal/support', words.support],
+      ...(user?.role === 'admin' ? [['team', '/portal/team', words.team]] : [])];
+    const notices = user ? announcements.current(db, new Date(now()).toISOString()) : [];
     const css = files.get('/portal/portal.css')?.etag.slice(1, 11) || '';
     const js = files.get('/portal/portal.js')?.etag.slice(1, 11) || '';
     const text = `<!doctype html><html lang="${lang}" dir="${words.dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">`
@@ -155,7 +170,10 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         <a class="lang" href="/portal/lang/${lang === 'ar' ? 'en' : 'ar'}">${words.other}</a>
         ${user ? html`<form method="post" action="/portal/sign-out"><input type="hidden" name="csrf" value="${user.csrf}"><button class="link">${words.signOut}</button></form>` : ''}</header>
         ${user ? html`<nav class="nav">${nav.map(([key, href, text]) => html`<a href="${href}" ${key === active ? raw('aria-current="page"') : ''}>${text}</a>`)}</nav>` : ''}
-        <main class="main">${body}</main><footer class="foot">${businessSettings(db).legal_name}${user ? html` · ${words.footer}` : ''}</footer>`)
+        <main class="main">${notices.map(item => {
+          const arabic = lang === 'ar' && item.title_ar;
+          return html`<div class="announce announce-${item.level}" role="status"><strong>${arabic ? item.title_ar : item.title_en}</strong><p class="pre">${arabic ? item.body_ar : item.body_en}</p></div>`;
+        })}${body}</main><footer class="foot">${businessSettings(db).legal_name}${user ? html` · ${words.footer}` : ''}</footer>`)
       + '</body></html>';
     send(res, status, text, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
   }
@@ -267,13 +285,17 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         <td>${day(receipt.date, lang)}</td><td class="num">${money(receipt.amount_cents, receipt.currency)}</td></tr>`)}</tbody></table>` : ''}` });
   }
 
-  function invoicePage(res, user, lang, id) {
+  function invoicePage(res, user, lang, id, paid = false) {
     const words = WORDS[lang];
     const invoice = companyInvoices(user).find(item => item.id === id);
     if (!invoice) return notFound(res, lang, user);
     const settings = businessSettings(db);
+    const card = stripe && invoice.kind === 'invoice' && invoice.status === 'sent' && invoice.balance_cents > 0;
     page(res, 200, { lang, user, active: 'invoices', title: invoice.number, body: html`<h1 dir="ltr">${invoice.number}</h1>
-      ${invoice.kind !== 'credit_note' && invoice.status === 'sent' && settings.bank_iban ? html`<section class="card"><h2>${words.bankTitle}</h2>
+      ${paid ? html`<p class="notice good">${words.paid}</p>` : ''}
+      ${card && !paid ? html`<section class="card"><h2>${words.payCard}</h2><p>${words.payCardText(docs.money(invoice.balance_cents, invoice.currency))}</p>
+        <p><a class="button primary" href="/portal/invoices/${invoice.id}/pay">${words.payCard}</a></p></section>` : ''}
+      ${invoice.kind !== 'credit_note' && invoice.status === 'sent' && settings.bank_iban ? html`<section class="card"><h2>${card ? words.orTransfer : words.bankTitle}</h2>
         <dl class="facts">${[['Bank', settings.bank_name], ['Account', settings.bank_account_name], ['IBAN', settings.bank_iban], ['SWIFT', settings.bank_swift]].filter(([, value]) => value)
           .map(([term, value]) => html`<dt>${term}</dt><dd dir="ltr">${value}</dd>`)}</dl><p class="muted">${words.reference}</p></section>` : ''}
       ${documentBlock('invoice', invoice.id, words)}` });
@@ -358,6 +380,81 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         <label>${words.reply}<textarea name="body" rows="4" required maxlength="10000">${failed?.values?.body || ''}</textarea></label>
         <label>${words.attach}<input type="file" data-files multiple accept="${attachments.ACCEPT}"><input type="hidden" name="files_json"></label><div class="row"><button class="button primary">${words.send}</button>
         <button class="button" name="close" value="yes" formnovalidate>${words.close}</button></div></form>`}` });
+  }
+
+  function teamPage(res, user, lang, notice = '', status = 200) {
+    const words = WORDS[lang];
+    const people = all(db, 'SELECT id, name, email, role, active, last_login_at FROM portal_users WHERE company_id = ? ORDER BY active DESC, name COLLATE NOCASE', user.company_id);
+    page(res, status, { lang, user, active: 'team', title: words.team, body: html`<h1>${words.team}</h1>
+      ${notice ? html`<p class="notice" role="status">${notice}</p>` : ''}
+      <div class="grid"><section class="card"><h2>${words.team}</h2><ul class="list">${people.map(person => html`<li><bdi>${person.name}</bdi>
+        <span class="muted small"><span dir="ltr">${person.email}</span> · ${person.role === 'admin' ? words.teamAdmin : words.teamMember} · ${person.active
+          ? (person.last_login_at ? `${words.lastSignIn} ${day(person.last_login_at.slice(0, 10), lang)}` : words.never) : words.noAccess}</span>
+        ${person.id !== user.user_id && person.active ? html`<form method="post" action="/portal/team/${person.id}/remove" class="inline">${csrfField(user)}<button class="link">${words.removeAccess}</button></form>` : ''}</li>`)}</ul></section>
+      <form class="card stack" method="post" action="/portal/team">${csrfField(user)}<h2>${words.inviteColleague}</h2><p class="muted">${words.inviteText}</p>
+        <label>${words.fullName}<input name="name" required minlength="2" maxlength="100"></label>
+        <label>${words.email}<input type="email" name="email" required maxlength="254" dir="ltr"></label>
+        <label>${words.teamRole}<select name="role"><option value="member">${words.teamMember}</option><option value="admin">${words.teamAdmin}</option></select></label>
+        <button class="button primary">${words.invite}</button></form></div>` });
+  }
+
+  async function inviteColleague(res, user, lang, values) {
+    const words = WORDS[lang];
+    const name = String(values.name || '').replace(/[\u0000-\u001f]/g, ' ').trim();
+    const email = String(values.email || '').trim();
+    if (limited(`invite:${user.user_id}`, 10)) return teamPage(res, user, lang, words.cannotInvite, 429);
+    if (name.length < 2 || name.length > 100 || !isEmail(email)) return teamPage(res, user, lang, words.cannotInvite, 400);
+    let person;
+    try {
+      person = transaction(db, () => {
+        const ctx = ctxOf();
+        const elsewhere = get(db, 'SELECT company_id FROM contacts WHERE email = ? COLLATE NOCASE AND (company_id IS NULL OR company_id != ?)', email, user.company_id)
+          || get(db, 'SELECT company_id FROM portal_users WHERE email = ? AND company_id != ?', email, user.company_id);
+        if (elsewhere) throw new HttpError(400, 'elsewhere');
+        const contactId = get(db, 'SELECT id FROM contacts WHERE email = ? COLLATE NOCASE AND company_id = ?', email, user.company_id)?.id
+          || store.createContact(ctx, { company_id: user.company_id, name, email, language: lang }).id;
+        const portalUser = ensurePortalUser(db, contactId, iso(ctx));
+        if (!portalUser) throw new HttpError(400, 'unavailable');
+        run(db, 'UPDATE portal_users SET role = ?, invited_by = ?, invited_at = ? WHERE id = ?', values.role === 'admin' ? 'admin' : 'member', user.user_id, iso(ctx), portalUser.id);
+        log(ctx, 'system', `${user.name} gave ${name} <${email}> portal access.`, { company_id: user.company_id, contact_id: contactId });
+        return get(db, 'SELECT * FROM portal_users WHERE id = ?', portalUser.id);
+      });
+    } catch {
+      return teamPage(res, user, lang, words.cannotInvite, 400);
+    }
+    ownerAlert(`Portal access added at ${user.company_name}`, `${user.name} invited ${person.name} <${person.email}> to the customer portal.`);
+    let emailed = false;
+    if (mailer) {
+      const text = INVITE_TEXT[person.language === 'ar' ? 'ar' : 'en'];
+      try {
+        await mailer({ to: person.email, subject: text.subject, fromName: businessSettings(db).legal_name, replyTo: businessSettings(db).business_email || undefined,
+          text: text.text(person.name.split(' ')[0], issueLink(person.id, '/portal/', { days: 7 }), user.company_name) });
+        emailed = true;
+      } catch { /* told below */ }
+    }
+    return teamPage(res, user, lang, emailed ? words.invited : words.notEmailed);
+  }
+
+  function removeColleague(res, user, lang, id) {
+    const person = get(db, 'SELECT * FROM portal_users WHERE id = ? AND company_id = ?', id, user.company_id);
+    if (!person || person.id === user.user_id) return notFound(res, lang, user);
+    transaction(db, () => {
+      run(db, 'UPDATE portal_users SET active = 0 WHERE id = ?', id);
+      run(db, 'DELETE FROM portal_sessions WHERE portal_user_id = ?', id);
+      run(db, 'DELETE FROM portal_tokens WHERE portal_user_id = ?', id);
+      log(ctxOf(), 'system', `${user.name} removed portal access for ${person.name}.`, { company_id: user.company_id, contact_id: person.contact_id });
+    });
+    return teamPage(res, user, lang, WORDS[lang].removed);
+  }
+
+  async function payByCard(req, res, user, lang, id) {
+    const invoice = companyInvoices(user).find(item => item.id === id);
+    if (!stripe || !invoice || invoice.kind !== 'invoice' || invoice.status !== 'sent' || invoice.balance_cents <= 0) return redirect(res, `/portal/invoices/${id}`);
+    const base = origin || `http://${req.headers.host}`;
+    const url = await stripe.checkout({ invoice, balanceCents: invoice.balance_cents, email: user.email,
+      successUrl: `${base}/portal/invoices/${id}?paid=1`, cancelUrl: `${base}/portal/invoices/${id}` });
+    log(ctxOf(), 'system', `${user.name} opened card payment for ${invoice.number}.`, { company_id: user.company_id });
+    return send(res, 303, '', { Location: url, 'Cache-Control': 'no-store' });
   }
 
   function notFound(res, lang, user) {
@@ -553,7 +650,9 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         if (path === '/portal/quotes') return quoteList(res, user, lang);
         if ((found = match(/^\/portal\/quotes\/(\d+)$/))) return quotePage(res, user, lang, Number(found[1]), url.searchParams.get('done') || '');
         if (path === '/portal/invoices') return invoiceList(res, user, lang);
-        if ((found = match(/^\/portal\/invoices\/(\d+)$/))) return invoicePage(res, user, lang, Number(found[1]));
+        if ((found = match(/^\/portal\/invoices\/(\d+)$/))) return invoicePage(res, user, lang, Number(found[1]), url.searchParams.get('paid') === '1');
+        if ((found = match(/^\/portal\/invoices\/(\d+)\/pay$/))) return await payByCard(req, res, user, lang, Number(found[1]));
+        if (path === '/portal/team' && user.role === 'admin') return teamPage(res, user, lang);
         if ((found = match(/^\/portal\/payments\/(\d+)$/))) return receiptPage(res, user, lang, Number(found[1]));
         if (path === '/portal/documents') return documentsPage(res, user, lang);
         if (path === '/portal/subscription') return subscriptionPage(res, user, lang, url.searchParams.get('done') || '');
@@ -584,6 +683,8 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers }
         if ((found = match(/^\/portal\/quotes\/(\d+)\/accept$/))) return acceptQuote(req, res, user, Number(found[1]), values);
         if ((found = match(/^\/portal\/quotes\/(\d+)\/decline$/))) return declineQuote(req, res, user, Number(found[1]), values);
         if (path === '/portal/support') return newTicket(req, res, user, values, lang);
+        if (path === '/portal/team' && user.role === 'admin') return inviteColleague(res, user, lang, values);
+        if ((found = match(/^\/portal\/team\/(\d+)\/remove$/)) && user.role === 'admin') return removeColleague(res, user, lang, Number(found[1]));
         if ((found = match(/^\/portal\/support\/(\d+)$/))) return replyTicket(req, res, user, Number(found[1]), values, lang);
         if ((found = match(/^\/portal\/subscription\/(\d+)\/request$/))) return subscriptionRequest(req, res, user, Number(found[1]), values);
       }

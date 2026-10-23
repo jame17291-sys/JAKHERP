@@ -471,6 +471,40 @@ const MIGRATIONS = [
       CASE currency WHEN 'AED' THEN CAST(round(users * price_cents / 3.6725) AS INTEGER) ELSE users * price_cents END, 0, ended_at
     FROM subscriptions WHERE status = 'cancelled' AND ended_at IS NOT NULL;
   `,
+  `
+  ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'admin';
+  ALTER TABLE users ADD COLUMN invite_hash TEXT;
+  ALTER TABLE users ADD COLUMN invite_expires_at INTEGER;
+  ALTER TABLE deals ADD COLUMN owner_id INTEGER REFERENCES users(id) ON DELETE SET NULL;
+  UPDATE deals SET owner_id = (SELECT min(id) FROM users);
+  ALTER TABLE tickets ADD COLUMN assignee_id INTEGER REFERENCES users(id) ON DELETE SET NULL;
+  ALTER TABLE portal_users ADD COLUMN role TEXT NOT NULL DEFAULT 'admin';
+  ALTER TABLE portal_users ADD COLUMN invited_by INTEGER REFERENCES portal_users(id) ON DELETE SET NULL;
+  CREATE TABLE announcements (
+    id INTEGER PRIMARY KEY,
+    level TEXT NOT NULL,
+    title_en TEXT NOT NULL,
+    body_en TEXT NOT NULL,
+    title_ar TEXT,
+    body_ar TEXT,
+    starts_at TEXT NOT NULL,
+    ends_at TEXT,
+    emailed_at TEXT,
+    emailed_count INTEGER,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  ALTER TABLE payments ADD COLUMN external_id TEXT;
+  CREATE UNIQUE INDEX payments_external ON payments(external_id) WHERE external_id IS NOT NULL;
+  CREATE TABLE stripe_events (
+    id TEXT PRIMARY KEY,
+    type TEXT NOT NULL,
+    outcome TEXT NOT NULL,
+    received_at TEXT NOT NULL
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

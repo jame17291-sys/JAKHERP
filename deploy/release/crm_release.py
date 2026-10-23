@@ -28,13 +28,18 @@ Run on the VM as root from the shipped checkout:  sudo python3 deploy/release/cr
                   integrity, foreign keys, attachment hashes, and the JSON export restored into an empty
                   CRM with the same records; failures are emailed like backup failures
   update          a newer CRM from this checkout: backup, new image and container on the same volume,
-                  health and gateway checks; on failure the previous container runs again
+                  health and gateway checks; on failure the previous container runs again.
+                  --restart: the same image again, after its settings changed (stripe)
+  stripe          card payments: the Stripe secret key and webhook signing secret, typed into hidden
+                  prompts and kept root-only in /var/lib/jakh-crm/stripe.env (never printed);
+                  --remove turns card payments off. Then: update --restart
   update-rollback the previous container again (only while the database schema is unchanged)
   status          read-only
 Receipts (counts and hashes, no personal data) and private files are in /var/lib/jakh-crm (root only).
 """
 import argparse
 import datetime
+import getpass
 import hashlib
 import importlib.util
 import json
@@ -375,6 +380,17 @@ def subnet_free():
     return [name for name, subnet in used if subnet == SUBNET and name != NETWORK]
 
 
+STRIPE_FILE = STATE / 'stripe.env'
+STRIPE_FORMATS = {'STRIPE_SECRET_KEY': r'(sk|rk)_(live|test)_[A-Za-z0-9]{16,}', 'STRIPE_WEBHOOK_SECRET': r'whsec_[A-Za-z0-9+/=]{16,}'}
+
+
+def stripe_values(text):
+    """The two Stripe settings from stripe.env, both valid, or nothing."""
+    values = dict(line.split('=', 1) for line in text.splitlines() if '=' in line)
+    found = {key: values.get(key, '').strip() for key in STRIPE_FORMATS}
+    return found if all(re.fullmatch(pattern, found[key]) for key, pattern in STRIPE_FORMATS.items()) else {}
+
+
 def env_text():
     values = {'PUBLIC_ORIGIN': 'https://' + HOSTNAME, 'PORTAL_ORIGIN': 'https://' + PORTAL_HOSTNAME, 'TRUST_PROXY_IP': GATEWAY_IP, 'CRM_DB': '/data/crm.sqlite',
               'BREVO_API_KEY': website_setting('BREVO_API_KEY'), 'CRM_NOTIFY_TO': website_setting('ENQUIRY_RECIPIENT'),
@@ -382,6 +398,8 @@ def env_text():
               'CRM_PDF_URL': 'http://pdf:8070/render', 'CRM_PDF_TOKEN_FILE': '/run/control/pdf-token'}
     for key, value in values.items():
         require(value and '\n' not in value, 'The website container has no %s; nothing was changed' % key)
+    if STRIPE_FILE.is_file():
+        values.update(stripe_values(STRIPE_FILE.read_text()))
     return ''.join('%s=%s\n' % item for item in values.items())
 
 
@@ -641,13 +659,25 @@ def stage_restore_test(_args):
     report(receipt('restore-test', done))
 
 
-def stage_update(_args):
+def stage_stripe(args):
+    if args.remove:
+        STRIPE_FILE.unlink(missing_ok=True)
+        report({'card_payments': 'off after: sudo python3 deploy/release/crm_release.py update --restart'})
+        return
+    values = {key: getpass.getpass('%s (hidden): ' % key).strip() for key in STRIPE_FORMATS}
+    require(stripe_values(''.join('%s=%s\n' % item for item in values.items())), 'One of the two values is not in Stripe\'s format; nothing was saved')
+    private_file(STRIPE_FILE, ''.join('%s=%s\n' % item for item in values.items()))
+    report({'card_payments': '%s mode, after: sudo python3 deploy/release/crm_release.py update --restart' % ('test' if '_test_' in values['STRIPE_SECRET_KEY'] else 'live'),
+            'webhook_url': 'https://%s/jakh-payments/stripe' % HOSTNAME})
+
+
+def stage_update(args):
     release, _gateway_config = modules()
     read_receipt('install')
     require(running(CONTAINER), '%s is not running' % CONTAINER)
     tag, image = build()
     current = inspect(CONTAINER)['Image']
-    if current == image:
+    if current == image and not args.restart:
         report({'update': 'nothing to do', 'image': image})
         return
     done = backup()
@@ -697,7 +727,7 @@ def stage_status(_args):
 
 
 STAGES = {'plan': stage_plan, 'install': stage_install, 'owner': stage_owner, 'route': stage_route, 'route-rollback': stage_route_rollback,
-          'import': stage_import, 'backup': stage_backup, 'backup-install': stage_backup_install, 'restore-test': stage_restore_test, 'update': stage_update,
+          'import': stage_import, 'backup': stage_backup, 'backup-install': stage_backup_install, 'restore-test': stage_restore_test, 'update': stage_update, 'stripe': stage_stripe,
           'update-rollback': stage_update_rollback, 'status': stage_status}
 
 
@@ -705,6 +735,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--reset', action='store_true', help='owner: set a new password for the existing account')
+    parser.add_argument('--restart', action='store_true', help='update: recreate the container with the same image (after stripe)')
+    parser.add_argument('--remove', action='store_true', help='stripe: turn card payments off')
     args = parser.parse_args()
     if os.geteuid() != 0:
         sys.exit('Run as root (sudo)')

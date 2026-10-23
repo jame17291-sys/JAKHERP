@@ -171,6 +171,38 @@ from a portal user → a new ticket; from another contact → the company's hist
 anyone else → an enquiry. Automatic replies are ignored. Attachments are fetched from
 Brevo with the same limits as the portal (3 files, 5 MB, checked types).
 
+## 4d. Optional: card payments (Stripe)
+
+Off until both values are set; customers then see **Pay by card** on unpaid invoices in
+the portal, next to the bank details. Stripe's fee is not deducted in Billing.
+
+1. **Stripe dashboard (owner):** Developers → Webhooks → add the endpoint
+   `https://ops.jakh.net/jakh-payments/stripe` for the events
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded`; copy its
+   signing secret (`whsec_…`) and a secret or restricted key (`sk_…`/`rk_…`; a restricted
+   key needs write access to Checkout Sessions). Start with test-mode values.
+2. **VM:** the two values go into hidden prompts and stay root-only on the server:
+   ```bash
+   sudo python3 deploy/release/crm_release.py stripe
+   ```
+   ```bash
+   sudo python3 deploy/release/crm_release.py update --restart
+   ```
+   Settings → On this server then says *Connected (Stripe, test mode)*. To turn it off:
+   `stripe --remove`, then `update --restart`.
+3. **Check (test mode):** issue a small invoice to a test customer, pay it in the portal
+   with Stripe's test card; within a minute the invoice is paid, a receipt is in Billing,
+   and the owner gets an email. Then repeat steps 1-2 with live values.
+
+## 4e. The team
+
+Settings → Team → **Invite someone** (Admin, Sales, Finance or Support). They get an email
+to choose their own password (the link works once, within 3 days). Everyone can read
+everything except exports; what each role may change is listed on the card and enforced
+by the server. Changing a role or removing access signs that person out at once. Deals
+have an owner and tickets an assignee; both are told by email when something is given to
+them.
+
 ## 5. The owner checks
 
 1. Sign in at `https://ops.jakh.net` (website enquiry address, the new password).
@@ -231,5 +263,4 @@ Two-step sign-in (authenticator app codes and recovery codes) is available under
 Settings → Two-step sign-in and is off until each person turns it on; if a phone is
 lost and the recovery codes too, the owner turns it off on the VM:
 `sudo docker exec jakh-crm-live node bin/crm.mjs reset-2fa --email …` (this also signs
-that person out everywhere). More accounts can be added with
-`sudo docker exec -it jakh-crm-live node bin/crm.mjs add-user --email … --name …`.
+that person out everywhere). More accounts are invited from Settings → Team (4e); `add-user` on the VM adds an admin.

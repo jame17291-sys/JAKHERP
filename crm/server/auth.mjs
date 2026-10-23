@@ -119,7 +119,7 @@ export function login(db, limiter, { email, password, ip, code = '' }, now) {
 
 export function session(db, token, now) {
   if (typeof token !== 'string' || token.length < 20 || token.length > 100) return null;
-  const row = get(db, `SELECT sessions.token_hash, sessions.csrf, sessions.seen_at, sessions.expires_at, users.id, users.email, users.name
+  const row = get(db, `SELECT sessions.token_hash, sessions.csrf, sessions.seen_at, sessions.expires_at, users.id, users.email, users.name, users.role
     FROM sessions JOIN users ON users.id = sessions.user_id WHERE sessions.token_hash = ? AND users.active = 1`, sha256(token));
   if (!row || row.expires_at <= now || row.seen_at <= now - SESSION_IDLE_MS) return null;
   if (now - row.seen_at > 60_000) run(db, 'UPDATE sessions SET seen_at = ? WHERE token_hash = ?', now, row.token_hash);
@@ -139,7 +139,7 @@ export function sessionCount(db, userId, now) {
 }
 
 function publicUser(row) {
-  return { id: row.id, email: row.email, name: row.name };
+  return { id: row.id, email: row.email, name: row.name, role: row.role || 'admin' };
 }
 
 // ---- Two-step sign-in -------------------------------------------------------------------

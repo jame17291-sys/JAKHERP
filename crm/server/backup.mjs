@@ -8,7 +8,7 @@ export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
   'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'subscription_tasks', 'usage_records',
-  'inbound_emails', 'mrr_events', 'activities'];
+  'inbound_emails', 'mrr_events', 'announcements', 'stripe_events', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256', 'inbound_key_sha256']);
 
 export function exportAll(db, now) {
@@ -16,7 +16,7 @@ export function exportAll(db, now) {
   const tables = Object.fromEntries(TABLES.map(table => [table, all(db, table === 'files' ? 'SELECT id, name, type, size, sha256, created_at FROM files ORDER BY id' : `SELECT * FROM ${table} ORDER BY id`)]));
   return {
     format: FORMAT, schema: SCHEMA_VERSION, exported_at: new Date(now).toISOString(),
-    users: all(db, 'SELECT id, email, name FROM users ORDER BY id'),
+    users: all(db, 'SELECT id, email, name, role FROM users ORDER BY id'),
     settings: Object.fromEntries(all(db, 'SELECT key, value FROM settings').filter(row => !PRIVATE_SETTINGS.has(row.key)).map(row => [row.key, row.value])),
     tables,
   };
@@ -37,7 +37,9 @@ export function restoreAll(db, backup) {
       if (!Array.isArray(rows)) throw new HttpError(400, `The backup's ${table} are not a list.`);
       for (const row of rows) {
         const values = Object.fromEntries(Object.entries(row).filter(([key]) => columns[table].has(key)));
-        if (Object.hasOwn(values, 'user_id') && !userIds.has(values.user_id)) values.user_id = null;
+        for (const key of ['user_id', 'owner_id', 'assignee_id']) {
+          if (Object.hasOwn(values, key) && !userIds.has(values[key])) values[key] = null;
+        }
         insert(db, table, values);
       }
       counts[table] = rows.length;

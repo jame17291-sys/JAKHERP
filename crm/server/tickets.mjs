@@ -48,24 +48,27 @@ export function addMessage(ctx, ticketId, { author, body, internal = false, port
   });
 }
 
-export function listTickets(ctx, { status = 'open', companyId = null } = {}) {
+export function listTickets(ctx, { status = 'open', companyId = null, assignee = '' } = {}) {
   const where = [];
   const params = [];
+  if (assignee === 'me') where.push('tickets.assignee_id = ?'), params.push(ctx.user?.id ?? 0);
+  else if (assignee === 'none') where.push('tickets.assignee_id IS NULL');
   if (status === 'open') where.push(`tickets.status IN (${OPEN_TICKET_STATUSES.map(() => '?').join(', ')})`), params.push(...OPEN_TICKET_STATUSES);
   else if (Object.hasOwn(TICKET_STATUSES, status)) where.push('tickets.status = ?'), params.push(status);
   if (companyId) where.push('tickets.company_id = ?'), params.push(companyId);
-  return all(ctx.db, `SELECT tickets.*, companies.name AS company_name, portal_users.name AS raised_by,
+  return all(ctx.db, `SELECT tickets.*, companies.name AS company_name, portal_users.name AS raised_by, assignees.name AS assignee_name,
       (SELECT max(created_at) FROM ticket_messages WHERE ticket_id = tickets.id AND internal = 0) AS last_message_at,
       (SELECT author FROM ticket_messages WHERE ticket_id = tickets.id AND internal = 0 ORDER BY id DESC LIMIT 1) AS last_author
     FROM tickets JOIN companies ON companies.id = tickets.company_id LEFT JOIN portal_users ON portal_users.id = tickets.portal_user_id
+    LEFT JOIN users assignees ON assignees.id = tickets.assignee_id
     ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
     ORDER BY CASE tickets.priority WHEN 'urgent' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, tickets.updated_at DESC LIMIT 500`, ...params);
 }
 
 export function getTicket(ctx, id, { companyId = null, internal = true } = {}) {
   const ticket = need(get(ctx.db, `SELECT tickets.*, companies.name AS company_name, portal_users.name AS raised_by, portal_users.email AS raised_by_email,
-    portal_users.language AS raised_by_language FROM tickets JOIN companies ON companies.id = tickets.company_id
-    LEFT JOIN portal_users ON portal_users.id = tickets.portal_user_id WHERE tickets.id = ?`, id), 'ticket');
+    portal_users.language AS raised_by_language, assignees.name AS assignee_name FROM tickets JOIN companies ON companies.id = tickets.company_id
+    LEFT JOIN portal_users ON portal_users.id = tickets.portal_user_id LEFT JOIN users assignees ON assignees.id = tickets.assignee_id WHERE tickets.id = ?`, id), 'ticket');
   if (companyId && ticket.company_id !== companyId) throw new HttpError(404, 'This ticket no longer exists.');
   const files = ticketFiles(ctx.db, id);
   return {
@@ -79,16 +82,21 @@ export function getTicket(ctx, id, { companyId = null, internal = true } = {}) {
 
 export function updateTicket(ctx, id, input) {
   const version = requireVersion(input);
-  const values = validate({ status: ['Status', r.choice(TICKET_STATUSES)], priority: ['Priority', r.choice(TICKET_PRIORITIES)] }, input, { partial: true });
+  const values = validate({ status: ['Status', r.choice(TICKET_STATUSES)], priority: ['Priority', r.choice(TICKET_PRIORITIES)], assignee_id: ['Assigned to', r.id()] }, input, { partial: true });
   return transaction(ctx.db, () => {
     const ticket = need(get(ctx.db, 'SELECT * FROM tickets WHERE id = ?', id), 'ticket');
-    const keys = Object.keys(values).filter(key => values[key]);
+    if (values.assignee_id && !get(ctx.db, 'SELECT id FROM users WHERE id = ? AND active = 1', values.assignee_id)) throw new HttpError(400, 'Choose someone on the team.');
+    const keys = Object.keys(values).filter(key => values[key] || (key === 'assignee_id' && Object.hasOwn(input, 'assignee_id')));
     if (!keys.length) return { id };
     const result = run(ctx.db, `UPDATE tickets SET ${keys.map(key => `${key} = ?`).join(', ')}, updated_at = ?, version = version + 1 WHERE id = ? AND version = ?`,
       ...keys.map(key => values[key]), iso(ctx), id, version);
     if (!result.changes) throw new HttpError(409, 'This ticket was changed somewhere else. It has been reloaded; please try again.');
     if (values.status && values.status !== ticket.status) {
       insert(ctx.db, 'ticket_messages', { ticket_id: id, author: 'system', body: `Status: ${TICKET_STATUSES[values.status]}.`, internal: 0, created_at: iso(ctx) });
+    }
+    if (keys.includes('assignee_id') && (values.assignee_id ?? null) !== ticket.assignee_id) {
+      const name = values.assignee_id ? get(ctx.db, 'SELECT name FROM users WHERE id = ?', values.assignee_id).name : null;
+      insert(ctx.db, 'ticket_messages', { ticket_id: id, author: 'system', body: name ? `Assigned to ${name}.` : 'No longer assigned.', internal: 1, created_at: iso(ctx) });
     }
     return { id };
   });

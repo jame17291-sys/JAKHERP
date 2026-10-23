@@ -48,6 +48,7 @@ const CONTACT = {
 const DEAL = {
   title: ['Deal name', r.line(160, { required: true })],
   contact_id: ['Main contact', r.id()],
+  owner_id: ['Owner', r.id()],
   stage: ['Stage', r.choice(OPEN_STAGE_CHOICES, { required: true })],
   source: ['Source', r.choice(SOURCES, { required: true })],
   users: ['Users', r.integer(1, 100000)],
@@ -336,9 +337,15 @@ function withMonthly(row) {
   return { ...row, monthly_cents: monthlyCents(row.users, row.price_cents) };
 }
 
-export function listDeals(ctx, { stage = 'open', source = '', q = '' } = {}) {
+function checkOwner(ctx, ownerId) {
+  if (ownerId && !get(ctx.db, 'SELECT id FROM users WHERE id = ? AND active = 1', ownerId)) throw new FieldError('owner_id', 'Choose someone on the team.');
+}
+
+export function listDeals(ctx, { stage = 'open', source = '', q = '', owner = '' } = {}) {
   const where = [];
   const params = [];
+  if (owner === 'me') where.push('deals.owner_id = ?'), params.push(ctx.user?.id ?? 0);
+  else if (/^\d+$/.test(owner)) where.push('deals.owner_id = ?'), params.push(Number(owner));
   if (stage === 'open') where.push(`deals.stage IN (${OPEN_STAGES.map(() => '?').join(', ')})`), params.push(...OPEN_STAGES);
   else if (Object.hasOwn(STAGE_IDS, stage)) where.push('deals.stage = ?'), params.push(stage);
   if (Object.hasOwn(SOURCES, source)) where.push('deals.source = ?'), params.push(source);
@@ -346,8 +353,8 @@ export function listDeals(ctx, { stage = 'open', source = '', q = '' } = {}) {
   if (search) where.push("(deals.title LIKE ? ESCAPE '\\' OR companies.name LIKE ? ESCAPE '\\' OR contacts.name LIKE ? ESCAPE '\\')"), params.push(like(search), like(search), like(search));
   const deals = all(ctx.db, `SELECT deals.id, deals.title, deals.stage, deals.source, deals.users, deals.price_cents, deals.currency, deals.expected_close, deals.demo_at,
       deals.next_step, deals.next_step_date, deals.stage_changed_at, deals.closed_at, deals.lost_reason, deals.updated_at, deals.version,
-      deals.company_id, companies.name AS company_name, contacts.name AS contact_name
-    FROM deals JOIN companies ON companies.id = deals.company_id LEFT JOIN contacts ON contacts.id = deals.contact_id
+      deals.company_id, deals.owner_id, companies.name AS company_name, contacts.name AS contact_name, owners.name AS owner_name
+    FROM deals JOIN companies ON companies.id = deals.company_id LEFT JOIN contacts ON contacts.id = deals.contact_id LEFT JOIN users owners ON owners.id = deals.owner_id
     ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
     ORDER BY CASE WHEN deals.next_step_date IS NULL THEN 1 ELSE 0 END, deals.next_step_date, deals.updated_at DESC LIMIT 1000`, ...params);
   const closed = Object.fromEntries(all(ctx.db, "SELECT stage, count(*) AS n FROM deals WHERE stage IN ('won', 'lost') GROUP BY stage").map(row => [row.stage, row.n]));
@@ -360,6 +367,7 @@ export function getDeal(ctx, id) {
     deal,
     company: get(ctx.db, 'SELECT id, name, segment, size, emirate, website, phone FROM companies WHERE id = ?', deal.company_id),
     contact: deal.contact_id ? get(ctx.db, 'SELECT * FROM contacts WHERE id = ?', deal.contact_id) : null,
+    owner: deal.owner_id ? get(ctx.db, 'SELECT id, name FROM users WHERE id = ?', deal.owner_id) : null,
     contacts: all(ctx.db, 'SELECT id, name, title, email, phone, language FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', deal.company_id),
     enquiries: all(ctx.db, 'SELECT id, kind, received_at, message FROM enquiries WHERE deal_id = ? ORDER BY received_at', id),
     subscription: get(ctx.db, 'SELECT id, status, implementation_stage FROM subscriptions WHERE deal_id = ?', id) || null,
@@ -370,8 +378,9 @@ export function getDeal(ctx, id) {
 
 export function createDeal(ctx, input) {
   const base = defaults(ctx);
-  const values = validate(DEAL, { price_cents: base.price_cents, currency: base.currency, stage: 'new', ...input });
+  const values = validate(DEAL, { price_cents: base.price_cents, currency: base.currency, stage: 'new', owner_id: ctx.user?.id ?? null, ...input });
   return transaction(ctx.db, () => {
+    checkOwner(ctx, values.owner_id);
     const companyId = findOrCreateCompany(ctx, input);
     if (values.contact_id && get(ctx.db, 'SELECT company_id FROM contacts WHERE id = ?', values.contact_id)?.company_id !== companyId) {
       throw new FieldError('contact_id', 'Choose a contact from this company.');
@@ -394,8 +403,13 @@ export function updateDeal(ctx, id, input) {
       throw new FieldError('contact_id', 'Choose a contact from this company.');
     }
     if (values.stage && values.stage !== before.stage) values.stage_changed_at = iso(ctx);
+    checkOwner(ctx, values.owner_id);
     update(ctx.db, 'deals', id, version, values, iso(ctx));
     const links = { company_id: before.company_id, deal_id: id };
+    if (Object.hasOwn(values, 'owner_id') && values.owner_id !== before.owner_id) {
+      const name = userId => get(ctx.db, 'SELECT name FROM users WHERE id = ?', userId)?.name || 'nobody';
+      log(ctx, 'system', `Owner: ${name(before.owner_id)} → ${name(values.owner_id)}.`, links);
+    }
     if (values.stage && values.stage !== before.stage) log(ctx, 'system', `Stage: ${STAGE_IDS[before.stage]} → ${STAGE_IDS[values.stage]}.`, links);
     if (Object.hasOwn(values, 'demo_at') && values.demo_at !== before.demo_at && values.demo_at) log(ctx, 'system', 'Demo scheduled.', { ...links, occurred_at: iso(ctx) });
     const money = changes(before, values, { users: 1, price_cents: 1, currency: 1 });

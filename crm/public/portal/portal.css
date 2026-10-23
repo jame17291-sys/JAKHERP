@@ -55,3 +55,9 @@ label.check input { margin-top: 4px; }
 @media (max-width: 600px) { .main { padding: 20px 14px 40px; } .top { padding: 12px 14px; } .nav { padding: 0 8px; } .doc { padding: 0; background: none; } }
 .files { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; } .files a { font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; }
 input[type=file] { padding: 6px; }
+.announce { margin: 0 0 16px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #eef4fb; }
+.announce strong { display: block; margin-bottom: 2px; }
+.announce p { margin: 0; }
+.announce-maintenance { background: #fdf3e3; border-color: #f0d6ad; }
+.announce-incident { background: #fdeceb; border-color: #f3c6c2; }
+form.inline { display: inline; margin-inline-start: 8px; }

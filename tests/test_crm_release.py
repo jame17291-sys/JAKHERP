@@ -160,6 +160,15 @@ class CrmReleaseTool(unittest.TestCase):
         self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py backup', service)
         self.assertIn('Persistent=true', crm.UNITS['jakh-crm-backup.timer'])
 
+    def test_stripe_settings_are_used_only_when_both_are_valid(self):
+        # Synthetic values in Stripe's formats, built here so no secret-shaped literal is in the source.
+        key, signing = '_'.join(['sk', 'test', 'EXAMPLE' * 3]), '_'.join(['whsec', 'EXAMPLE' * 3])
+        good = 'STRIPE_SECRET_KEY=%s\nSTRIPE_WEBHOOK_SECRET=%s\n' % (key, signing)
+        self.assertEqual(set(crm.stripe_values(good)), {'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'})
+        self.assertEqual(crm.stripe_values('STRIPE_SECRET_KEY=%s\n' % key), {})
+        self.assertEqual(crm.stripe_values(good.replace('whsec_', 'pk_')), {})
+        self.assertIn('stripe', crm.STAGES)
+
     def test_the_restore_test_is_weekly_and_never_mounts_the_live_volume(self):
         self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py restore-test', crm.UNITS['jakh-crm-restore-test.service'])
         self.assertIn('OnCalendar=Sun ', crm.UNITS['jakh-crm-restore-test.timer'])

@@ -14,6 +14,9 @@ import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
 import * as automation from './automation.mjs';
 import * as attachments from './files.mjs';
 import * as calendar from './calendar.mjs';
+import * as announcements from './announcements.mjs';
+import { createStripe, handleEvent } from './stripe.mjs';
+import * as team from './team.mjs';
 import { createInbound } from './inbound.mjs';
 import * as reports from './reports.mjs';
 import * as lifecycle from './lifecycle.mjs';
@@ -159,7 +162,8 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     if (!presented) return req.headers['sec-fetch-site'] === 'same-origin';
     return wanted ? presented === wanted : presented === `http://${req.headers.host}`;
   }
-  const portal = createPortal({ db, env, now, mailer, renderPdf, files,
+  const stripe = createStripe(env, { fetchImpl });
+  const portal = createPortal({ db, env, now, mailer, renderPdf, files, stripe,
     helpers: { send, readBody, cookies, clientIp, sameOrigin: portalSameOrigin } });
   const inbound = createInbound({ db, env, now, mailer, fetchImpl });
 
@@ -176,8 +180,21 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.setHeader('Set-Cookie', cookie(result.token, Math.floor(auth.SESSION_MAX_MS / 1000)));
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
-  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: meta(), settings: store.publicSettings({ db }),
-    services: { email: Boolean(mailer), pdf: Boolean(renderPdf), portal: portalOrigin || '/portal/' } }));
+  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), roles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS },
+    settings: store.publicSettings({ db }), team: team.userOptions(db),
+    services: { email: Boolean(mailer), pdf: Boolean(renderPdf), portal: portalOrigin || '/portal/', cards: stripe ? stripe.mode : null } }));
+  route('POST', '/api/invite/accept', ({ body }) => team.acceptInvite(db, body, now()), { open: true });
+  route('GET', '/api/users', () => ({ users: team.listUsers(db, now()), roles: team.ROLES }));
+  // Links in emails use the public address; on a development machine without one, the address in use.
+  const linkOrigin = req => origin || `http://${req.headers.host}`;
+  route('POST', '/api/users', ({ ctx, body, req }) => team.inviteUser(ctx, body, { mailer, origin: linkOrigin(req) }));
+  route('PATCH', '/api/users/:id', ({ ctx, params, body }) => team.updateUser(ctx, id(params), body));
+  route('POST', '/api/users/:id/invite', ({ ctx, params, req }) => team.resendInvite(ctx, id(params), { mailer, origin: linkOrigin(req) }));
+  route('GET', '/api/announcements', ({ ctx }) => ({ announcements: announcements.listAnnouncements(ctx) }));
+  route('POST', '/api/announcements', ({ ctx, body }) => announcements.createAnnouncement(ctx, body));
+  route('PATCH', '/api/announcements/:id', ({ ctx, params, body }) => announcements.updateAnnouncement(ctx, id(params), body));
+  route('DELETE', '/api/announcements/:id', ({ ctx, params }) => announcements.deleteAnnouncement(ctx, id(params)));
+  route('POST', '/api/announcements/:id/email', ({ ctx, params }) => announcements.emailAnnouncement(ctx, id(params), { mailer, portalOrigin }));
   route('POST', '/api/logout', ({ session, res }) => {
     auth.logout(db, session.tokenHash);
     res.setHeader('Set-Cookie', cookie('', 0));
@@ -221,7 +238,13 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('GET', '/api/deals', ({ ctx, url }) => store.listDeals(ctx, Object.fromEntries(url.searchParams)));
   route('POST', '/api/deals', ({ ctx, body }) => store.createDeal(ctx, body));
   route('GET', '/api/deals/:id', ({ ctx, params }) => store.getDeal(ctx, id(params)));
-  route('PATCH', '/api/deals/:id', ({ ctx, params, body }) => store.updateDeal(ctx, id(params), body));
+  route('PATCH', '/api/deals/:id', ({ ctx, params, body }) => {
+    const before = get(db, 'SELECT owner_id, title FROM deals WHERE id = ?', id(params));
+    const result = store.updateDeal(ctx, id(params), body);
+    const after = get(db, 'SELECT owner_id FROM deals WHERE id = ?', id(params));
+    if (before && after.owner_id !== before.owner_id) team.notifyAssignment(ctx, { mailer, origin }, after.owner_id, `Deal assigned to you: ${before.title}`, `/deals/${id(params)}`);
+    return result;
+  });
   route('POST', '/api/deals/:id/step', ({ ctx, params, body }) => store.completeDealStep(ctx, id(params), body));
   route('POST', '/api/deals/:id/won', ({ ctx, params, body }) => store.winDeal(ctx, id(params), body));
   route('POST', '/api/deals/:id/lost', ({ ctx, params, body }) => store.loseDeal(ctx, id(params), body));
@@ -282,9 +305,15 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     db.prepare('UPDATE portal_users SET invited_at = ? WHERE id = ?').run(new Date(now()).toISOString(), user.id);
     return { portal: 'invited', email: user.email };
   });
-  route('GET', '/api/tickets', ({ ctx, url }) => ({ tickets: tickets.listTickets(ctx, { status: url.searchParams.get('status') || 'open' }) }));
+  route('GET', '/api/tickets', ({ ctx, url }) => ({ tickets: tickets.listTickets(ctx, { status: url.searchParams.get('status') || 'open', assignee: url.searchParams.get('assignee') || '' }) }));
   route('GET', '/api/tickets/:id', ({ ctx, params }) => tickets.getTicket(ctx, id(params)));
-  route('PATCH', '/api/tickets/:id', ({ ctx, params, body }) => tickets.updateTicket(ctx, id(params), body));
+  route('PATCH', '/api/tickets/:id', ({ ctx, params, body }) => {
+    const before = get(db, 'SELECT assignee_id, number, subject FROM tickets WHERE id = ?', id(params));
+    const result = tickets.updateTicket(ctx, id(params), body);
+    const after = get(db, 'SELECT assignee_id FROM tickets WHERE id = ?', id(params));
+    if (before && after.assignee_id !== before.assignee_id) team.notifyAssignment(ctx, { mailer, origin }, after.assignee_id, `Ticket ${before.number} assigned to you: ${before.subject}`, `/support/${id(params)}`);
+    return result;
+  });
   route('GET', '/api/files/:id', ({ params, res }) => {
     attachments.download(send, res, attachments.fileWithTicket(db, id(params)));
     res.done = true;
@@ -363,6 +392,27 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.raw = { body: csv(db, table), type: 'text/csv; charset=utf-8', name: `jakh-crm-${table}-${new Date(now()).toISOString().slice(0, 10)}.csv` };
   });
 
+  /** Stripe's signed webhook: only a valid signature on this exact body is acted on. */
+  async function stripeWebhook(req, res) {
+    if (req.method !== 'POST') return json(res, 405, { ok: false }, { Allow: 'POST' });
+    if (!stripe) return json(res, 404, { ok: false });
+    let raw;
+    try {
+      raw = await readBody(req, 1024 * 1024);
+    } catch (error) {
+      return json(res, error.status === 413 ? 413 : 400, { ok: false });
+    }
+    const event = stripe.verify(raw, req.headers['stripe-signature'], now());
+    if (!event) return json(res, 400, { ok: false });
+    const ctx = { db, now: now(), user: null };
+    const outcome = transaction(db, () => handleEvent(ctx, event));
+    if (outcome?.recorded && mailer && env.CRM_NOTIFY_TO) {
+      Promise.resolve(mailer({ to: env.CRM_NOTIFY_TO, fromName: 'JAKH CRM', subject: `Card payment received for ${outcome.invoice}`,
+        text: `${(outcome.amount / 100).toFixed(2)} ${outcome.currency} was paid by card for invoice ${outcome.invoice}. It is recorded in Billing; Stripe's fee is not deducted there.` })).catch(() => {});
+    }
+    return json(res, 200, { ok: true });
+  }
+
   /** Brevo inbound parsing: the key as a bearer token or as the Basic password. */
   async function inboundMail(req, res) {
     if (req.method !== 'POST') return json(res, 405, { ok: false }, { Allow: 'POST' });
@@ -422,6 +472,9 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       if (unsafe && req.headers['x-csrf-token'] !== session.csrf) return json(res, 403, { message: 'Your session changed. Reload the page and try again.' });
     }
     const body = unsafe ? parseJson(await readBody(req, entry.limit)) : {};
+    if (session && !(unsafe ? team.canWrite(session.user.role, req.method, url.pathname, body) : team.canRead(session.user.role, url.pathname))) {
+      return json(res, 403, { message: `${team.ROLE_NAMES[session.user.role] || 'This'} accounts cannot do this. Ask an admin.` });
+    }
     const ctx = { db, now: now(), user: session?.user };
     const result = await entry.handler({ ctx, params, body, url, req, res, session });
     if (res.done) return undefined;
@@ -463,6 +516,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       if (portalHost && url.pathname.startsWith('/portal')) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
       if (url.pathname === '/jakh-intake/enquiry') return await intake(req, res);
       if (url.pathname === '/jakh-inbound/brevo') return await inboundMail(req, res);
+      if (url.pathname === '/jakh-payments/stripe') return await stripeWebhook(req, res);
       if (url.pathname === '/healthz') {
         db.prepare('SELECT 1').get();   // the database answers, or this is a 500 and the container is unhealthy
         return send(res, 200, 'ok', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });

@@ -515,3 +515,4 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 860px) { .report-grid { grid-template-columns: minmax(0, 1fr); } }
 .static { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .static code { font-size: 12px; }
+.toolbar .push-end { margin-inline-start: auto; }

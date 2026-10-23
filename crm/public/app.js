@@ -4,7 +4,8 @@ import {
   money, openForm, plural, raw, replyChip, session, toast, todayUae, uaeInputToIso, workday,
 } from './ui.js';
 
-const state = { user: null, meta: null, settings: null, version: '', services: {} };
+const state = { user: null, meta: null, settings: null, version: '', services: {}, team: [] };
+const isAdmin = () => state.user?.role === 'admin';
 const app = document.getElementById('app');
 let current = null;
 let keepScroll = false;
@@ -214,12 +215,15 @@ const ROUTES = [
   [/^\/payments\/(\d+)$/, 'billing', viewPayment],
   [/^\/support$/, 'support', viewSupport],
   [/^\/support\/(\d+)$/, 'support', viewTicket],
+  [/^\/announcements$/, 'support', viewAnnouncements],
   [/^\/reports$/, 'reports', viewReports],
   [/^\/settings$/, 'settings', viewSettings],
 ];
 async function route() {
-  if (!state.user) return;
   const [path, search = ''] = (location.hash.replace(/^#/, '') || '/today').split('?');
+  const welcome = /^\/welcome\/([A-Za-z0-9_-]{20,100})$/.exec(path);
+  if (welcome) return showWelcome(welcome[1]);
+  if (!state.user) return;
   const found = ROUTES.find(([pattern]) => pattern.test(path));
   if (!found) { location.replace('#/today'); return; }
   const [pattern, section, view] = found;
@@ -509,7 +513,8 @@ async function viewPipeline({ params }) {
   const stage = mode === 'list' ? params.get('stage') || 'open' : 'open';
   const q = params.get('q') || '';
   const source = params.get('source') || '';
-  const { deals, closed } = await api('GET', `/api/deals?${new URLSearchParams({ stage, q, source })}`);
+  const owner = params.get('owner') || '';
+  const { deals, closed } = await api('GET', `/api/deals?${new URLSearchParams({ stage, q, source, owner })}`);
   const monthly = deals.filter(deal => state.meta.stages.find(item => item.id === deal.stage)?.open)
     .reduce((total, deal) => total + Math.round(deal.monthly_cents / state.meta.currencies[deal.currency]), 0);
   const toolbar = html`<div class="toolbar">
@@ -520,6 +525,8 @@ async function viewPipeline({ params }) {
     <form class="filter-row" data-form="pipeline-filter">
       <input type="search" name="q" value="${q}" placeholder="Deal, company or contact" aria-label="Search deals">
       <select name="source" aria-label="Source"><option value="">All sources</option>${choices('sources').map(([key, text]) => html`<option value="${key}" ${source === key ? raw('selected') : ''}>${text}</option>`)}</select>
+      ${state.team.length > 1 ? html`<select name="owner" aria-label="Owner"><option value="">Everyone's deals</option><option value="me" ${owner === 'me' ? raw('selected') : ''}>My deals</option>
+        ${state.team.filter(person => person.id !== state.user.id).map(person => html`<option value="${person.id}" ${owner === String(person.id) ? raw('selected') : ''}>${person.name}</option>`)}</select>` : ''}
       ${mode === 'list' ? html`<select name="stage" aria-label="Stage">
         ${[['open', 'Open deals'], ...state.meta.stages.map(item => [item.id, item.label]), ['all', 'All deals']].map(([key, text]) => html`<option value="${key}" ${stage === key ? raw('selected') : ''}>${text}</option>`)}</select>` : ''}
     </form>
@@ -614,7 +621,7 @@ async function viewDeal({ id }) {
           ['Monthly', deal.monthly_cents ? money(deal.monthly_cents, deal.currency) : null], ['Yearly', deal.monthly_cents ? money(deal.monthly_cents * 12, deal.currency) : null],
           ['Implementation fee', deal.implementation_cents !== null ? money(deal.implementation_cents, deal.currency) : null],
           ['Demo', deal.demo_at ? fmtDateTime(deal.demo_at) : null], ['Expected close', deal.expected_close ? fmtDate(deal.expected_close) : null],
-          ['Source', label('sources', deal.source)], ['In this stage since', fmtDate(deal.stage_changed_at.slice(0, 10))], ['Created', fmtDate(deal.created_at.slice(0, 10))],
+          ['Owner', d.owner?.name || null], ['Source', label('sources', deal.source)], ['In this stage since', fmtDate(deal.stage_changed_at.slice(0, 10))], ['Created', fmtDate(deal.created_at.slice(0, 10))],
         ])}<p class="footnote">Google Cloud hosting is billed by Google directly and is not part of this price.</p></section>
         ${deal.demo_at && isOpen ? html`<section class="card"><header class="card-head"><h3>Demo</h3>${Date.parse(deal.demo_at) < Date.now() ? badge('Past', 'grey') : ''}</header>
           <p><strong>${fmtDateTime(deal.demo_at)}</strong>${deal.demo_minutes ? html`<span class="muted"> · ${deal.demo_minutes} min</span>` : ''}</p>
@@ -637,6 +644,7 @@ async function viewDeal({ id }) {
 const dealFields = deal => [
   { name: 'title', label: 'Deal name', required: true, max: 160, wide: true },
   { name: 'contact_id', label: 'Main contact', type: 'select', numeric: true, options: current.contacts.map(item => [item.id, item.name]) },
+  ...(state.team.length > 1 ? [{ name: 'owner_id', label: 'Owner', type: 'select', numeric: true, blank: 'Nobody', options: state.team.map(person => [person.id, person.name]) }] : []),
   { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
   ...(openStages().some(stage => stage.id === deal.stage) ? [
     { name: 'users', label: 'Users', type: 'number', min: 1, max: 100000 },
@@ -1323,16 +1331,49 @@ const SUPPORT_FILTERS = [['open', 'Open'], ['new', 'New'], ['waiting', 'Waiting 
 
 async function viewSupport({ params }) {
   const status = params.get('status') || 'open';
-  const { tickets } = await api('GET', `/api/tickets?status=${encodeURIComponent(status)}`);
-  const body = html`<div class="toolbar"><div class="chips">${SUPPORT_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/support${key === 'open' ? '' : `?status=${key}`}">${text}</a>`)}</div></div>
-    ${tickets.length ? html`<div class="table-wrap"><table class="table"><thead><tr><th>Ticket</th><th>Customer</th><th>Subject</th><th>Priority</th><th>Status</th><th>Last message</th></tr></thead>
+  const assignee = params.get('assignee') || '';
+  const { tickets } = await api('GET', `/api/tickets?${new URLSearchParams({ status, assignee })}`);
+  const body = html`<div class="toolbar"><div class="chips">${SUPPORT_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="${withParams('#/support', params, { status: key === 'open' ? '' : key })}">${text}</a>`)}</div>
+      ${state.team.length > 1 ? html`<div class="chips">${[['', 'Everyone'], ['me', 'Mine'], ['none', 'Not assigned']].map(([key, text]) => html`<a class="filter ${assignee === key ? 'on' : ''}" href="${withParams('#/support', params, { assignee: key })}">${text}</a>`)}</div>` : ''}
+      <a class="button push-end" href="#/announcements">Announcements</a></div>
+    ${tickets.length ? html`<div class="table-wrap"><table class="table"><thead><tr><th>Ticket</th><th>Customer</th><th>Subject</th><th>Priority</th><th>Status</th>${state.team.length > 1 ? html`<th>Assigned</th>` : ''}<th>Last message</th></tr></thead>
       <tbody>${tickets.map(ticket => html`<tr data-href="#/support/${ticket.id}"><td class="nowrap"><a href="#/support/${ticket.id}"><strong>${ticket.number}</strong></a></td>
         <td dir="auto">${ticket.company_name}</td><td dir="auto">${ticket.subject}</td>
         <td>${ticket.priority === 'normal' ? html`<span class="muted">Normal</span>` : badge(TICKET_PRIORITY[ticket.priority], ticket.priority === 'urgent' ? 'red' : 'amber')}</td>
         <td>${badge(TICKET_STATUS[ticket.status], TICKET_TONE[ticket.status])}</td>
+        ${state.team.length > 1 ? html`<td class="nowrap">${ticket.assignee_name || html`<span class="muted">—</span>`}</td>` : ''}
         <td class="nowrap">${ticket.last_message_at ? html`${ago(ticket.last_message_at)} <span class="muted small">${ticket.last_author === 'customer' ? '· customer' : ticket.last_author === 'staff' ? '· JAKH' : ''}</span>` : ''}</td></tr>`)}</tbody></table></div>`
       : empty('No tickets here', 'Customers raise requests from the portal; they appear here, newest and most urgent first.')}`;
   return { title: 'Support', body };
+}
+
+const announcementFields = [
+  { name: 'level', label: 'Kind', type: 'select', required: true, options: () => Object.entries(state.meta.announcementLevels) },
+  { name: 'starts_at', label: 'Shown from (UAE time)', type: 'datetime', required: true },
+  { name: 'ends_at', label: 'Shown until (UAE time)', type: 'datetime', help: 'Leave empty to keep it until you remove it.' },
+  { name: 'title_en', label: 'Title (English)', required: true, max: 160, wide: true, section: 'English' },
+  { name: 'body_en', label: 'Text (English)', type: 'textarea', required: true, rows: 4, max: 3000 },
+  { name: 'title_ar', label: 'Title (Arabic)', max: 160, wide: true, section: 'Arabic (optional; Arabic readers see English without it)' },
+  { name: 'body_ar', label: 'Text (Arabic)', type: 'textarea', rows: 4, max: 3000 },
+];
+const withOptions = fields => fields.map(field => (typeof field.options === 'function' ? { ...field, options: field.options() } : field));
+
+async function viewAnnouncements() {
+  const { announcements } = await api('GET', '/api/announcements');
+  current = { announcements };
+  const now = new Date().toISOString();
+  const stateOf = item => (item.current ? badge('Showing now', 'green') : item.starts_at > now ? badge('Scheduled', 'blue') : badge('Ended', 'grey'));
+  const body = html`<a class="back" href="#/support">${raw(icon('back'))} Support</a>
+    <div class="toolbar"><p class="muted report-note">Shown at the top of every page of the customer portal while current. Use them for planned maintenance, a service problem, or news.</p>
+      <button class="button button-primary" data-action="announcement-new">${raw(icon('plus'))}<span>New announcement</span></button></div>
+    ${announcements.length ? html`<div class="items card">${announcements.map(item => html`<div class="item">
+      <span class="item-main"><strong dir="auto">${item.title_en}</strong>
+        <span class="muted">${state.meta.announcementLevels[item.level]} · ${fmtDateTime(item.starts_at)}${item.ends_at ? ` to ${fmtDateTime(item.ends_at)}` : ''}${item.title_ar ? ' · English and Arabic' : ''}${item.emailed_at ? ` · emailed to ${plural(item.emailed_count, 'person', 'people')} ${ago(item.emailed_at)}` : ''}</span></span>
+      <span class="row-tags">${stateOf(item)}</span>
+      <span class="row-buttons">${!item.emailed_at && state.services.email && (item.current || item.starts_at > now) ? html`<button class="link-button" data-action="announcement-email" data-id="${item.id}">Email all customers</button>` : ''}
+        <button class="link-button" data-action="announcement-edit" data-id="${item.id}">Change</button><button class="link-button" data-action="announcement-delete" data-id="${item.id}">Remove</button></span></div>`)}</div>`
+      : empty('No announcements', 'Nothing is shown to customers at the moment.')}`;
+  return { title: 'Announcements', body };
 }
 
 async function viewTicket({ id }) {
@@ -1345,6 +1386,7 @@ async function viewTicket({ id }) {
     <header class="record-head"><div><h2 dir="auto">${ticket.subject}</h2><p><a href="#/companies/${ticket.company_id}" dir="auto">${ticket.company_name}</a> · ${ticket.number}${ticket.raised_by ? ` · ${ticket.raised_by}` : ''}</p></div>
       <div class="tags">${badge(TICKET_STATUS[ticket.status], TICKET_TONE[ticket.status])}${ticket.priority !== 'normal' ? badge(TICKET_PRIORITY[ticket.priority], ticket.priority === 'urgent' ? 'red' : 'amber') : ''}</div></header>
     <div class="actions">
+      ${state.team.length > 1 ? html`<button class="button" data-action="ticket-assign">${ticket.assignee_name ? `Assigned: ${ticket.assignee_name}` : 'Assign'}</button>` : ''}
       ${['new', 'waiting'].includes(ticket.status) ? html`<button class="button" data-action="ticket-status" data-status="open">Mark in progress</button>` : ''}
       ${ticket.status !== 'resolved' && ticket.status !== 'closed' ? html`<button class="button button-success" data-action="ticket-status" data-status="resolved">${raw(icon('check'))}<span>Resolved</span></button>` : ''}
       ${ticket.status !== 'closed' ? html`<button class="button button-quiet" data-action="ticket-status" data-status="closed">Close</button>` : html`<button class="button" data-action="ticket-status" data-status="open">Reopen</button>`}
@@ -1530,11 +1572,27 @@ async function viewReports() {
 }
 
 // ---- Settings ------------------------------------------------------------------------------------
+function teamCard({ users }) {
+  return html`<section class="card">
+    <header class="card-head"><h3>Team</h3><button type="button" class="link-button" data-action="user-invite">Invite someone</button></header>
+    <div class="items">${users.map(user => html`<div class="item">
+      <span class="item-main"><strong>${user.name}${user.id === state.user.id ? ' (you)' : ''}</strong>
+        <span class="muted">${user.email} · ${state.meta.roles[user.role]}${!user.active ? ' · no access' : user.invited ? (user.invite_expired ? ' · invitation expired' : ' · invited, no password yet')
+          : user.seen_at ? ` · active ${ago(new Date(user.seen_at).toISOString())}` : ''}${user.two_factor ? ' · two-step sign-in' : ''}</span></span>
+      <span class="row-buttons">${user.invited && user.active ? html`<button type="button" class="link-button" data-action="user-resend" data-id="${user.id}">Send the invitation again</button>` : ''}
+        <button type="button" class="link-button" data-action="user-edit" data-id="${user.id}">Change</button></span></div>`)}</div>
+    <p class="muted small">Admins can do everything. Sales: enquiries, deals, quotations, companies and onboarding. Finance: invoices, payments, customers and companies. Support: tickets, announcements and portal access. Everyone can read everything except exports.</p>
+  </section>`;
+}
+
 async function viewSettings() {
-  const [settings, account, legal, automation, inbound] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal'), api('GET', '/api/automation'),
-    api('GET', '/api/inbound')]);
+  const admin = isAdmin();
+  const [settings, account, legal, automation, inbound, users] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'),
+    admin ? api('GET', '/api/legal') : { documents: [] }, admin ? api('GET', '/api/automation') : { runs: [] }, admin ? api('GET', '/api/inbound') : { emails: [] },
+    admin ? api('GET', '/api/users') : { users: [] }]);
   state.settings = settings;
   const body = html`<div class="settings">
+    ${admin ? html`${teamCard(users)}
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
       ${settings.intake_configured ? html`<p class="notice notice-good">Connected. Forms on jakh.net are saved here${settings.last_enquiry_at ? html`; the last one arrived ${ago(settings.last_enquiry_at)}` : ''}.</p>`
         : html`<p class="notice">Not connected yet: the website's intake key has not been set on this server. Until it is, website forms are delivered by email instead.</p>`}
@@ -1628,6 +1686,7 @@ async function viewSettings() {
         ${['enquiries', 'companies', 'contacts', 'deals', 'quotes', 'subscriptions', 'invoices', 'activities'].map(table => html`<a class="button" href="/api/export/${table}.csv" download>${table === 'subscriptions' ? 'Customers' : table[0].toUpperCase() + table.slice(1)}</a>`)}</div>
       <p class="muted small">Backups contain personal data from enquiries. Keep them somewhere private.</p>
     </section>
+` : ''}
     <form class="card form-grid" data-form="password" autocomplete="on">
       <header class="card-head wide"><h3>Account</h3></header>
       <p class="wide">Signed in as <strong>${state.user.email}</strong> · ${plural(account.sessions, 'signed-in device')}</p>
@@ -1645,7 +1704,9 @@ async function viewSettings() {
           <div class="actions"><button class="button button-primary" type="button" data-action="2fa-setup">Turn on two-step sign-in</button></div>`}
     </section>
     <section class="card"><header class="card-head"><h3>On this server</h3></header>${details([
+      ['Signed in as', `${state.user.name} · ${state.meta.roles[state.user.role] || state.user.role}`],
       ['Email to customers', state.services.email ? 'Connected (Brevo)' : 'Not connected'], ['PDF documents', state.services.pdf ? 'Connected (sandboxed renderer)' : 'Not connected: Print is used instead'],
+      ['Card payments', state.services.cards ? `Connected (Stripe${state.services.cards === 'test' ? ', test mode' : ''})` : 'Not set up: customers pay by bank transfer'],
       ['Version', state.version]])}</section>
   </div>`;
   return { title: 'Settings', body };
@@ -1861,6 +1922,40 @@ const actions = {
     rerender();
   },
   'sign-out': async () => { await api('POST', '/api/logout').catch(() => {}); showLogin('You are signed out.'); },
+  'user-invite': () => openForm({
+    title: 'Invite someone to JAKH CRM',
+    intro: 'They get an email to choose their own password. You can change their role or remove access at any time.',
+    fields: [{ name: 'name', label: 'Name', required: true, max: 100 }, { name: 'email', label: 'Email', type: 'email', required: true },
+      { name: 'role', label: 'Role', type: 'select', required: true, options: Object.entries(state.meta.roles) }],
+    values: { role: 'sales' },
+    submitLabel: 'Send the invitation',
+    onSubmit: async data => {
+      const result = await api('POST', '/api/users', data);
+      rerender();
+      if (result.link) setTimeout(() => showLink(result.link), 0); else toast('Invitation sent.');
+    },
+  }),
+  'user-resend': async button => {
+    const result = await api('POST', `/api/users/${button.dataset.id}/invite`, {});
+    if (result.link) showLink(result.link); else toast('Invitation sent again.');
+    rerender();
+  },
+  'user-edit': async button => {
+    const { users } = await api('GET', '/api/users');
+    const user = users.find(item => item.id === Number(button.dataset.id));
+    openForm({
+      title: user.name,
+      intro: 'A change of role or access signs them out, so it applies at once.',
+      fields: [{ name: 'role', label: 'Role', type: 'select', required: true, options: Object.entries(state.meta.roles) },
+        { name: 'active', label: 'Can sign in', type: 'checkbox' }],
+      values: { role: user.role, active: user.active },
+      onSubmit: async data => {
+        await api('PATCH', `/api/users/${user.id}`, data);
+        toast('Saved.');
+        rerender();
+      },
+    });
+  },
   '2fa-setup': async () => {
     const { secret, uri } = await api('POST', '/api/2fa/setup', {});
     openForm({
@@ -2127,6 +2222,37 @@ ${state.settings.legal_name}` });
     await api('POST', `/api/contacts/${person.id}/portal`, { action: 'revoke' });
     rerender();
   },
+  'announcement-new': () => openForm({
+    title: 'New announcement', fields: withOptions(announcementFields), values: { level: 'maintenance', starts_at: new Date().toISOString() },
+    submitLabel: 'Publish',
+    onSubmit: async data => { await api('POST', '/api/announcements', data); toast('Published in the portal.'); rerender(); },
+  }),
+  'announcement-edit': button => {
+    const item = current.announcements.find(row => row.id === Number(button.dataset.id));
+    openForm({ title: 'Change the announcement', fields: withOptions(announcementFields), values: item,
+      onSubmit: async data => { await api('PATCH', `/api/announcements/${item.id}`, { ...data, version: item.version }); toast('Saved.'); rerender(); } });
+  },
+  'announcement-delete': async button => {
+    if (!(await confirmDialog({ title: 'Remove this announcement?', message: 'It disappears from the portal at once.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/announcements/${button.dataset.id}`);
+    rerender();
+  },
+  'announcement-email': async button => {
+    if (!(await confirmDialog({ title: 'Email this to every customer?', message: 'Everyone with portal access gets it once, in Arabic when they chose Arabic and the Arabic text is filled in. This cannot be undone.', confirmLabel: 'Send to everyone' }))) return;
+    const result = await api('POST', `/api/announcements/${button.dataset.id}/email`, {});
+    toast(`Sent to ${plural(result.sent, 'person', 'people')}${result.sent < result.of ? ` (${result.of - result.sent} failed)` : ''}.`);
+    rerender();
+  },
+  'ticket-assign': () => openForm({
+    title: 'Assign this ticket',
+    intro: 'They get an email with a link to it.',
+    fields: [{ name: 'assignee_id', label: 'Assigned to', type: 'select', numeric: true, blank: 'Nobody', options: state.team.map(person => [person.id, person.name]) }],
+    values: { assignee_id: current.ticket.assignee_id },
+    onSubmit: async data => {
+      await api('PATCH', `/api/tickets/${current.ticket.id}`, { version: current.ticket.version, assignee_id: data.assignee_id ?? null });
+      rerender();
+    },
+  }),
   'ticket-status': async button => {
     await api('PATCH', `/api/tickets/${current.ticket.id}`, { version: current.ticket.version, status: button.dataset.status });
     rerender();
@@ -2203,7 +2329,7 @@ document.addEventListener('click', async event => {
 const forms = {
   'enquiry-filter': form => go(withParams('#/enquiries', new URLSearchParams(location.hash.split('?')[1] || ''), { q: form.elements.q.value.trim(), kind: form.elements.kind.value })),
   'pipeline-filter': form => go(withParams('#/pipeline', new URLSearchParams(location.hash.split('?')[1] || ''), {
-    q: form.elements.q.value.trim(), source: form.elements.source.value, stage: form.elements.stage?.value === 'open' ? '' : form.elements.stage?.value || '' })),
+    q: form.elements.q.value.trim(), source: form.elements.source.value, owner: form.elements.owner?.value || '', stage: form.elements.stage?.value === 'open' ? '' : form.elements.stage?.value || '' })),
   'vat-filter': form => go(`#/billing?tab=vat&from=${form.elements.from.value}&to=${form.elements.to.value}`),
   'companies-filter': form => go(withParams('#/companies', new URLSearchParams(location.hash.split('?')[1] || ''), { q: form.elements.q.value.trim() })),
   'enquiry-notes': async form => {
@@ -2305,6 +2431,12 @@ document.addEventListener('change', event => {
 });
 
 // ---- Sign-in -------------------------------------------------------------------------------------
+/** When email is not set up, the admin passes the invitation link on privately. */
+function showLink(link) {
+  openForm({ title: 'Send this link yourself', intro: html`Email is not set up on this server, so no invitation was sent. Send this link privately; it works once, within 3 days: <code class="secret">${link}</code>`,
+    fields: [], submitLabel: 'Done', onSubmit: async () => {} });
+}
+
 function showRecoveryCodes(codes) {
   openForm({
     title: 'Save your recovery codes',
@@ -2316,7 +2448,39 @@ function showRecoveryCodes(codes) {
   });
 }
 
-function showLogin(message = '') {
+/** An invited teammate chooses a password; the token stays in the address's #fragment, never in server logs. */
+function showWelcome(token) {
+  document.title = 'Welcome · JAKH CRM';
+  app.innerHTML = String(html`<main class="login">
+    <form class="login-card" id="welcome" novalidate>
+      <div class="brand brand-login"><span class="brand-mark" aria-hidden="true">J</span><span>JAKH <b>CRM</b></span></div>
+      <h1>Choose your password</h1>
+      <p class="muted">You were invited to JAKH CRM. Choose a password of at least 12 characters; you sign in with it and your email.</p>
+      <div class="field"><label for="w-password">New password</label><input id="w-password" type="password" name="password" autocomplete="new-password" minlength="12" required></div>
+      <div class="field"><label for="w-again">Type it again</label><input id="w-again" type="password" name="again" autocomplete="new-password" minlength="12" required></div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="button button-primary button-block" type="submit">Set my password</button>
+    </form>
+  </main>`);
+  const form = document.getElementById('welcome');
+  form.elements.password.focus();
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const error = form.querySelector('.form-error');
+    error.hidden = true;
+    if (form.elements.password.value !== form.elements.again.value) { error.textContent = 'The two passwords are different.'; error.hidden = false; return; }
+    try {
+      const { email } = await api('POST', '/api/invite/accept', { token, password: form.elements.password.value });
+      history.replaceState(null, '', '/');
+      showLogin('Your password is set. Sign in now.', email);
+    } catch (failure) {
+      error.textContent = failure.message;
+      error.hidden = false;
+    }
+  });
+}
+
+function showLogin(message = '', email = '') {
   state.user = null;
   session.csrf = '';
   document.title = 'Sign in · JAKH CRM';
@@ -2334,7 +2498,8 @@ function showLogin(message = '') {
     </form>
   </main>`);
   const form = document.getElementById('login');
-  form.elements.email.focus();
+  form.elements.email.value = email;
+  (email ? form.elements.password : form.elements.email).focus();
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const error = form.querySelector('.form-error');
@@ -2360,9 +2525,11 @@ function showLogin(message = '') {
 }
 
 async function start() {
+  const welcome = /^#\/welcome\/([A-Za-z0-9_-]{20,100})$/.exec(location.hash);
+  if (welcome) return showWelcome(welcome[1]);
   try {
     const data = await api('GET', '/api/session');
-    Object.assign(state, { user: data.user, meta: data.meta, settings: data.settings, version: data.version, services: data.services || {} });
+    Object.assign(state, { user: data.user, meta: data.meta, settings: data.settings, version: data.version, services: data.services || {}, team: data.team || [] });
     session.csrf = data.csrf;
     renderShell();
     await route();
