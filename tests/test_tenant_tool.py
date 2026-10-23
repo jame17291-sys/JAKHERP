@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import re
 from types import SimpleNamespace
 import unittest
 from unittest import mock
@@ -89,7 +90,7 @@ class TenantTool(unittest.TestCase):
         for stage in (tenant.stage_plan, tenant.stage_create, tenant.stage_init, tenant.stage_facts, tenant.stage_serve,
                       tenant.stage_restart_check, tenant.stage_release_plan, tenant.stage_release_rehearse,
                       tenant.stage_release_cutover, tenant.stage_release_rollback, tenant.stage_retire_export,
-                      tenant.stage_retire_undo, tenant.stage_retire_remove):
+                      tenant.stage_retire_undo, tenant.stage_retire_remove, tenant.stage_discard):
             with self.subTest(stage=stage.__name__), self.assertRaisesRegex(release.Stop, 'adopted'):
                 stage(None)
 
@@ -222,7 +223,7 @@ class TenantTool(unittest.TestCase):
             return 'ar_001\nen_US' if 'res_lang' in query else '0'
         with mock.patch.multiple(tenant, image_run=fake_image_run, db_sql=fake_sql,
                                  out=lambda *args, **kwargs: '/opt/jakh-runtime/bootstrap_addons'), \
-                mock.patch.object(release, 'module_versions', return_value={m: ('1', 'installed') for m in modules}), \
+                mock.patch.object(release, 'psql', self.module_rows({})), \
                 redirect_stdout(io.StringIO()):
             tenant.stage_init(None)
         self.assertEqual(steps, ['install base', 'company', 'install ' + ','.join(modules), 'owner', 'marker'])
@@ -230,6 +231,30 @@ class TenantTool(unittest.TestCase):
         done = release.read_receipt('init')
         self.assertEqual((done['modules'], done['owner_uid'], done['chart'], done['support_user']), (modules, 2, 'ae', True))
         self.assertEqual(done['languages'], ['ar_001', 'en_US'])
+
+    def module_rows(self, states):
+        """The database's answer to release.module_states: every asked module installed unless states says otherwise."""
+        def psql(container, database, query, user=None):
+            self.assertEqual((container, database, user), ('jakh-ops-db', 'jakh_ops', tenant.PG_ADMIN))
+            names = re.findall(r"'([a-z0-9_]+)'", query)
+            return '\n'.join('%s|%s' % (name, states.get(name, 'installed')) for name in names)
+        return psql
+
+    def test_init_checks_every_module_it_installed_not_only_the_jakh_ones(self):
+        # 23 October 2026: the check read the JAKH-only module list, so hr, fleet and l10n_ae looked missing.
+        self.created()
+
+        def fake_image_run(image, *args, mounts=(), input=None, timeout=3600):
+            if input and b'group_platform_owner' in input:
+                return SimpleNamespace(returncode=0, stderr=b'', stdout=b'TENANT_RESULT {"owner_uid": 2, "chart": "ae", "support_user": false}\n')
+            if input:
+                return SimpleNamespace(returncode=0, stderr=b'', stdout=b'TENANT_RESULT {"company_id": 1}\n')
+            return OK
+        common = dict(image_run=fake_image_run, out=lambda *args, **kwargs: '/opt/jakh-runtime/bootstrap_addons',
+                      db_sql=lambda query, database=None: 'ar_001\nen_US' if 'res_lang' in query else '0')
+        with mock.patch.multiple(tenant, **common), mock.patch.object(release, 'psql', self.module_rows({'hr': 'uninstalled'})), \
+                self.assertRaisesRegex(release.Stop, r'^Modules not installed: hr$'):
+            tenant.stage_init(None)
 
     def test_init_refuses_a_system_without_arabic(self):
         self.created()
@@ -834,6 +859,37 @@ class TenantTool(unittest.TestCase):
                          'jakh-ops-pdf-net'} <= removed)
         self.assertFalse({DEMO['app_network'], DEMO['gateway_container'], DEMO['db_container']} & removed,
                          'shared and other systems\' objects stay')
+
+    def test_discard_removes_a_set_up_that_never_served_and_keeps_its_receipts(self):
+        self.created()
+        root = self.home / '.jakh-tenants/ops'
+        (root / 'init-modules.log').write_text('log')
+        commands = []
+
+        def discard(confirm, exists=lambda name: False):
+            with mock.patch.multiple(release, exists=exists), \
+                    mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK,
+                                        volume_exists=lambda name: False, network_exists=lambda name: False), \
+                    redirect_stdout(io.StringIO()):
+                tenant.stage_discard(SimpleNamespace(confirm=confirm))
+        with self.assertRaisesRegex(release.Stop, 'confirm with --confirm ops'):
+            discard('demo')
+        with self.assertRaisesRegex(release.Stop, 'jakh-ops-live exists'):
+            discard('ops', exists=lambda name: name == 'jakh-ops-live')
+        release.receipt('serve', {})
+        with self.assertRaisesRegex(release.Stop, 'was served; retire it instead'):
+            discard('ops')
+        (root / 'serve.receipt.json').unlink()
+        self.assertEqual(commands, [], 'nothing is removed before the checks pass')
+        discard('ops')
+        self.assertEqual(commands, [['docker', 'rm', '-f', 'jakh-ops-db'], ['docker', 'volume', 'rm', 'jakh-ops-pg'],
+                                    ['docker', 'volume', 'rm', 'jakh-ops-data'], ['docker', 'network', 'rm', 'jakh-ops-db-net'],
+                                    ['docker', 'network', 'rm', 'jakh-ops-pdf-net']])
+        self.assertFalse(root.exists() or (self.releases / 'ops-serving').exists())
+        kept = next((self.home / '.jakh-tenants/retired').iterdir())
+        self.assertTrue(kept.name.startswith('ops-discarded-'))
+        self.assertEqual(sorted(path.name for path in kept.iterdir()), ['create.receipt.json', 'discard.receipt.json', 'plan.receipt.json'])
+        self.assertEqual(json.loads((kept / 'discard.receipt.json').read_text())['stages_before'], ['create', 'plan'])
 
     def test_the_scripts_run_inside_the_image_compile(self):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):

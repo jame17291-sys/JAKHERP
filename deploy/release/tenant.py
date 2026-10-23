@@ -40,6 +40,11 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           Add and route one system at a time.
           The address also needs its Cloudflare hostname (the owner adds it).
   status  read-only: this system's containers and receipts
+  discard  irreversible, --confirm NAME: only for a system never served (set-up stopped
+          before serve: no users, no business records): removes what plan, create and
+          init made (database container, volumes, networks, serving configuration and
+          folder; the receipts are kept in ~/.jakh-tenants/retired/), so set-up can
+          start again from plan
   restart-check  read-only, any time: would the ERP start again (restart, crash, reboot)?
 
 A release of a served system (receipts in ~/.jakh-tenants/NAME/releases/<release folder>/).
@@ -452,8 +457,8 @@ def stage_init(_args):
     marker = image_run(image, '-B', '-c', "from pathlib import Path; p = Path('/var/lib/jakh-odoo/.owner-enrolled'); "
                                          "assert not p.exists(); p.write_text(%r)" % (RECORD['database'] + '\n'))
     require(marker.returncode == 0, 'The enrolment marker could not be written')
-    versions = release.module_versions(RECORD['db_container'], RECORD['database'], PG_ADMIN)
-    missing = [module for module in modules if versions.get(module, ('', ''))[1] != 'installed']
+    states = release.module_states(RECORD['db_container'], RECORD['database'], modules, PG_ADMIN)
+    missing = [module for module in modules if states.get(module) != 'installed']
     require(not missing, 'Modules not installed: %s' % ', '.join(missing))
     release.report(receipt('init', {'modules': modules, 'languages': languages, 'company': company, 'owner_uid': owner['owner_uid'],
                                     'chart': owner['chart'], 'support_user': owner['support_user'], 'image': image}))
@@ -1104,6 +1109,55 @@ def stage_retire_undo(_args):
     release.report(receipt('retire-undo', {'app': current['app'], 'login': True, 'gateway': results, 'daily_backups_enabled': True}))
 
 
+def remove_docker_objects(containers, volumes, networks):
+    for name in containers:
+        run('docker', 'rm', '-f', name, check=False)
+    for name in volumes:
+        run('docker', 'volume', 'rm', name, check=False)
+    for name in networks:
+        run('docker', 'network', 'rm', name, check=False)
+    left = ([name for name in containers if release.exists(name)] + [name for name in volumes if volume_exists(name)]
+            + [name for name in networks if network_exists(name)])
+    require(not left, 'Still present: %s; inspect them (files and receipts were kept)' % ', '.join(left))
+
+
+def keep_only_receipts(label):
+    """Move this system's receipts to ~/.jakh-tenants/retired/ and remove its folder (secrets, facts,
+    logs, backups); later receipts are written there."""
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
+    kept = TENANTS_ROOT / 'retired' / ('%s-%s%s' % (RECORD['name'], label, stamp))
+    kept.mkdir(mode=0o700, parents=True)
+    for path in sorted(ROOT.rglob('*.receipt.json')):
+        target = kept / path.relative_to(ROOT)
+        target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+    shutil.rmtree(ROOT)
+    release.RELEASE_ROOT = kept
+    return kept
+
+
+def stage_discard(args):
+    """A system whose set-up stopped before it was ever served (no users, no business records):
+    remove what plan, create and init made, so that set-up can start again from plan."""
+    new_system()
+    require(args.confirm == RECORD['name'], 'Irreversible: confirm with --confirm %s' % RECORD['name'])
+    require(ROOT.exists(), 'Nothing of %s to discard on this server' % RECORD['name'])
+    require(not (ROOT / 'serve.receipt.json').exists() and not (ROOT / 'state.json').exists(),
+            '%s was served; retire it instead (retire-export, then retire-remove)' % RECORD['name'])
+    for name in (app_name(), pdf_name()):
+        require(not release.exists(name), '%s exists, so %s was started; retire it instead' % (name, RECORD['name']))
+    containers, volumes = [RECORD['db_container']], [RECORD['pg_volume'], RECORD['data_volume']]
+    networks = [RECORD['db_network'], RECORD['pdf_network']]
+    remove_docker_objects(containers, volumes, networks)
+    if serving_conf().parent.exists():
+        shutil.rmtree(serving_conf().parent)
+    stages = sorted(path.name[:-len('.receipt.json')] for path in ROOT.glob('*.receipt.json'))
+    kept = keep_only_receipts('discarded-')
+    release.report(release.receipt('discard', {'tenant': RECORD['name'], 'stages_before': stages, 'containers': containers,
+                                               'volumes': volumes, 'networks': networks,
+                                               'serving_config': str(serving_conf().parent), 'receipts_kept': str(kept)}))
+
+
 def stage_retire_remove(args):
     """Irreversible. Only after the customer confirmed in writing that they received the export."""
     new_system()
@@ -1121,15 +1175,7 @@ def stage_retire_remove(args):
                                     rehearsal['pdf'], rehearsal['db'], RECORD['db_container']) if name]
     volumes = [RECORD['pg_volume'], RECORD['data_volume'], rehearsal['pg'], rehearsal['data']]
     networks = [RECORD['db_network'], RECORD['pdf_network'], rehearsal['net'], rehearsal['pdf-net']]
-    for name in containers:
-        run('docker', 'rm', '-f', name, check=False)
-    for name in volumes:
-        run('docker', 'volume', 'rm', name, check=False)
-    for name in networks:
-        run('docker', 'network', 'rm', name, check=False)
-    left =([name for name in containers if release.exists(name)] + [name for name in volumes if volume_exists(name)]
-            + [name for name in networks if network_exists(name)])
-    require(not left, 'Still present: %s; inspect them (files and receipts were kept)' % ', '.join(left))
+    remove_docker_objects(containers, volumes, networks)
     files = [serving_conf().parent, backup_tool.config_path(RECORD['name']),
              backup_tool.CONFIG.parent / ('alert-%s.key' % RECORD['name']), backup_tool.LOCAL / RECORD['name']]
     for path in files:
@@ -1137,14 +1183,7 @@ def stage_retire_remove(args):
             shutil.rmtree(path)
         elif path.exists():
             path.unlink()
-    retired = TENANTS_ROOT / 'retired' / ('%s-%s' % (RECORD['name'], datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')))
-    retired.mkdir(mode=0o700, parents=True)
-    for path in sorted(ROOT.rglob('*.receipt.json')):
-        target = retired / path.relative_to(ROOT)
-        target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        shutil.copy2(path, target)
-    shutil.rmtree(ROOT)
-    release.RELEASE_ROOT = retired
+    retired = keep_only_receipts('')
     release.report(release.receipt('retire-remove', {'tenant': RECORD['name'], 'containers': containers, 'volumes': volumes,
                                                      'networks': networks, 'files': [str(path) for path in files],
                                                      'final_backup': done['final_backup'], 'receipts_kept': str(retired)}))
@@ -1154,14 +1193,14 @@ STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts
           'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status, 'restart-check': stage_restart_check,
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
-          'retire-remove': stage_retire_remove}
+          'retire-remove': stage_retire_remove, 'discard': stage_discard}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--tenant', required=True, help='the customer system, deploy/tenants/<name>.json')
-    parser.add_argument('--confirm', help='retire-remove: the system name, typed to confirm an irreversible removal')
+    parser.add_argument('--confirm', help='retire-remove, discard: the system name, typed to confirm an irreversible removal')
     args = parser.parse_args()
     if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
         sys.exit('Run with sudo from the operator account')
