@@ -77,7 +77,55 @@ It refuses unless Demonstration database is on and the running release has demo
 accounts. Its receipt lists the real accounts whose contact has an email (a lead can read
 a contact's email), so the owner can clear any that should stay private.
 
-## Not built yet
+## The nightly reset (02:00 UAE time)
 
-The nightly reset at 02:00 UAE (golden copy restored, every account kept) and the owner's
-step C before the golden copy (deleting the two real enquiry copies) are the next piece.
+Every night at 22:00 UTC the demo database goes back to its **golden copy**, and no account
+changes because of it (`deploy/release/demo_reset.py`, account handling in
+`addons/jakh_branding/models/demo_reset.py`):
+
+1. Every account is exported from the running ERP, by login: password hash and authenticator
+   secret, active, expiry, groups, companies, language, time zone, contact name and email,
+   last sign-in, API keys and passkeys, plus the CRM's keys and the demo switches.
+2. A safety copy of the database and its filestore is taken (the ERP stopped).
+3. The golden copy is restored, the ERP started and checked at `demo.jakh.net`.
+4. Every account is applied again and compared with the export (login, password hash, active,
+   expiry, groups, last sign-in must all match).
+
+Any failure puts the safety copy back, starts the ERP and emails the backups' alert address.
+The ERP is down for about a minute. A lead whose account the golden copy does not hold gets
+it back with a new user ID, so they sign in again with the same password. Designations
+(Users & Access policies) come from the golden copy itself, so it is taken after they are
+prepared. The account export is root-only on the VM and deleted after each run.
+
+### Step C and the golden copy (owner, once, after the ERP release with demo accounts)
+
+On the VM, from that release's checkout:
+
+```bash
+sudo python3 deploy/release/tenant.py --tenant demo demo-access-key
+```
+(with the key piped in, as above) prepares every designation; then:
+
+```bash
+sudo python3 deploy/release/demo_reset.py plan
+```
+read-only: the running ERP, the enquiries still in the demo database, JAKH CRM's import
+receipt, the golden copy and the timer.
+
+```bash
+sudo python3 deploy/release/demo_reset.py golden --confirm demo
+```
+**Step C**, approved by the owner on 23 October 2026: the website enquiries still in the
+demo database are deleted, but only when JAKH CRM's import receipt and its unchanged export
+of that database show the CRM holds every one of them (any other enquiry stops it, nothing
+deleted). Then, after the launcher's restart check, the ERP stops for about a minute while
+the golden copy is taken; it is kept on the VM (`/var/lib/jakh-demo-reset/golden/`, the last
+two) and in the backup bucket (`demo-golden/<stamp>/`).
+
+```bash
+sudo python3 deploy/release/demo_reset.py install
+```
+installs the tool in `/opt/jakh-demo-reset` and the daily `jakh-demo-reset.timer`
+(22:00 UTC). `demo_reset.py status` shows the last golden copy, reset or failure. To change
+the demo's settings or sample data for good, change them in the ERP and run `golden` again;
+step C has nothing left to delete then.

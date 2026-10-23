@@ -17,9 +17,13 @@ for prepared designations only, the sample-data notice on every page and a line 
 page (English and Arabic), and outgoing email off. `tenant.py --tenant demo demo-access-key`
 sets the key and turns it on. Checked on branch `demo-access`: portable 450 tests, frontend
 suites, and the native regression on a new synthetic database (CI run on `b653e17`, all five
-jobs green). Not built yet: the nightly 02:00 UAE reset with its golden copy, and step C
-(the owner approved deleting the two real enquiry copies from the demo database before the
-golden copy). Nothing is deployed.
+jobs green). Also prepared: the nightly 02:00 UAE reset (`deploy/release/demo_reset.py`:
+`golden --confirm demo` does step C, which the owner approved on 23 October, deleting the
+demo database's enquiries only when JAKH CRM's import holds every one, then takes the golden
+copy; `install` adds the 22:00 UTC timer; each night every account is exported, the golden
+copy restored, the accounts applied and compared, and any failure puts the safety copy back
+and emails the alert address). Owner steps in `docs/DEMO-ACCESS.md`, after the ERP release
+with demo accounts and the `demo-access-key` stage. Nothing is deployed.
 
 ## Prepared, not live: Excel export for every user (23 October 2026)
 
