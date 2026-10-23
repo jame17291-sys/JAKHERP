@@ -80,6 +80,16 @@ describe('the JAKH team: invitations, roles, assignment', () => {
     }
   });
 
+  test("the team's roles and a contact's role are separate lists; names can be changed", async () => {
+    const meta = (await crm.request('GET', '/api/session')).data.meta;
+    assert.ok(Object.hasOwn(meta.roles, 'director'), "contacts keep the website's roles");
+    assert.ok(!Object.hasOwn(meta.roles, 'admin'), 'and not the team roles');
+    assert.deepEqual(Object.keys(meta.teamRoles), ['admin', 'sales', 'finance', 'support']);
+    const me = (await crm.request('GET', '/api/session')).data.user;
+    assert.equal((await crm.request('PATCH', `/api/users/${me.id}`, { name: 'Renamed Owner' })).status, 200);
+    assert.equal((await crm.request('GET', '/api/users')).data.users.find(user => user.id === me.id).name, 'Renamed Owner');
+  });
+
   test('each role changes only its own area; everyone reads; exports and the team are for admins', async () => {
     const { sales, finance, support } = people;
     const deal = await sales.request('POST', '/api/deals', { company: { name: 'Roles Customer LLC' }, title: 'Roles deal', stage: 'proposal', source: 'referral', users: 10 });

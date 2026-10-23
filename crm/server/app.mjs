@@ -183,7 +183,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.setHeader('Set-Cookie', cookie(result.token, Math.floor(auth.SESSION_MAX_MS / 1000)));
     return { user: result.user, csrf: result.csrf };
   }, { open: true });
-  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), roles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS },
+  route('GET', '/api/session', ({ session }) => ({ user: session.user, csrf: session.csrf, version: VERSION, meta: { ...meta(), teamRoles: team.ROLE_NAMES, announcementLevels: announcements.LEVELS },
     settings: store.publicSettings({ db }), team: team.userOptions(db),
     services: { email: Boolean(mailer), pdf: Boolean(renderPdf), portal: portalOrigin || '/portal/', cards: stripe ? stripe.mode : null } }));
   route('POST', '/api/invite/accept', ({ body }) => team.acceptInvite(db, body, now()), { open: true });

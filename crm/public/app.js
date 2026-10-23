@@ -1581,7 +1581,7 @@ function teamCard({ users }) {
     <header class="card-head"><h3>Team</h3><button type="button" class="link-button" data-action="user-invite">Invite someone</button></header>
     <div class="items">${users.map(user => html`<div class="item">
       <span class="item-main"><strong>${user.name}${user.id === state.user.id ? ' (you)' : ''}</strong>
-        <span class="muted">${user.email} · ${state.meta.roles[user.role]}${!user.active ? ' · no access' : user.invited ? (user.invite_expired ? ' · invitation expired' : ' · invited, no password yet')
+        <span class="muted">${user.email} · ${state.meta.teamRoles[user.role]}${!user.active ? ' · no access' : user.invited ? (user.invite_expired ? ' · invitation expired' : ' · invited, no password yet')
           : user.seen_at ? ` · active ${ago(new Date(user.seen_at).toISOString())}` : ''}${user.two_factor ? ' · two-step sign-in' : ''}</span></span>
       <span class="row-buttons">${user.invited && user.active ? html`<button type="button" class="link-button" data-action="user-resend" data-id="${user.id}">Send the invitation again</button>` : ''}
         <button type="button" class="link-button" data-action="user-edit" data-id="${user.id}">Change</button></span></div>`)}</div>
@@ -1719,7 +1719,7 @@ async function viewSettings() {
           <div class="actions"><button class="button button-primary" type="button" data-action="2fa-setup">Turn on two-step sign-in</button></div>`}
     </section>
     <section class="card"><header class="card-head"><h3>On this server</h3></header>${details([
-      ['Signed in as', `${state.user.name} · ${state.meta.roles[state.user.role] || state.user.role}`],
+      ['Signed in as', `${state.user.name} · ${state.meta.teamRoles[state.user.role] || state.user.role}`],
       ['Email to customers', state.services.email ? 'Connected (Brevo)' : 'Not connected'], ['PDF documents', state.services.pdf ? 'Connected (sandboxed renderer)' : 'Not connected: Print is used instead'],
       ['Card payments', state.services.cards ? `Connected (Stripe${state.services.cards === 'test' ? ', test mode' : ''})` : 'Not set up: customers pay by bank transfer'],
       ['Version', state.version]])}</section>
@@ -1941,7 +1941,7 @@ const actions = {
     title: 'Invite someone to JAKH CRM',
     intro: 'They get an email to choose their own password. You can change their role or remove access at any time.',
     fields: [{ name: 'name', label: 'Name', required: true, max: 100 }, { name: 'email', label: 'Email', type: 'email', required: true },
-      { name: 'role', label: 'Role', type: 'select', required: true, options: Object.entries(state.meta.roles) }],
+      { name: 'role', label: 'Role', type: 'select', required: true, options: Object.entries(state.meta.teamRoles) }],
     values: { role: 'sales' },
     submitLabel: 'Send the invitation',
     onSubmit: async data => {
@@ -1961,9 +1961,10 @@ const actions = {
     openForm({
       title: user.name,
       intro: 'A change of role or access signs them out, so it applies at once.',
-      fields: [{ name: 'role', label: 'Role', type: 'select', required: true, options: Object.entries(state.meta.roles) },
+      fields: [{ name: 'name', label: 'Name', required: true, max: 100, wide: true },
+        { name: 'role', label: 'Role', type: 'select', required: true, options: Object.entries(state.meta.teamRoles) },
         { name: 'active', label: 'Can sign in', type: 'checkbox' }],
-      values: { role: user.role, active: user.active },
+      values: { name: user.name, role: user.role, active: user.active },
       onSubmit: async data => {
         await api('PATCH', `/api/users/${user.id}`, data);
         toast('Saved.');
