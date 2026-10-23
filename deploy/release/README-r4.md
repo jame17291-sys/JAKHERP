@@ -212,6 +212,26 @@ record; the build writes the owner login into the launcher facts
 Per-tenant release identities (parent image, folders) still live in the identity
 block; step 2 of the plan moves them to receipts.
 
+**r7 (prepared 23 October 2026; parent: live r6).** Demo accounts for leads, Excel
+export for every user, JAKH CRM's `/jakh/usage` and a retried PDF render; no version
+changes, no new modules, no upstream apps, the live data kept as it is.
+
+- `release.py`: r6's values as parent (image `sha256:90d92f9e…1b9f87`, folder
+  `maintenance-20261023-r6`, `jakh-maintenance-r6-live`, `jakh-pdf-r6`).
+  `MODULES = ('jakh_core', 'jakh_branding', 'jakh_designer', 'jakh_migration',
+  'jakh_operations')`. `jakh_designer` now has its guarded version (`20.0.1.0.0`) in
+  `MODULE_VERSIONS`, as the plan check requires for every upgraded JAKH addon.
+- New since r6: `GATEWAY_CHANGES = False`. tenant.py and crm_release.py manage the
+  gateway now (`gateway_config.py`); the `gateway` stage refuses, and the cut-over
+  instead requires the live gateway file to be this checkout's `gateway/nginx.conf`.
+- New since r6: jakh.net serves the website only, so `main()` checks the ERP at
+  `demo.jakh.net` (`WEBSITE_ONLY`, equal to `gateway_config.WEBSITE_ONLY_TARGET`) and
+  the website at jakh.net (`WEBSITE_HOST`).
+- `promoted_launcher.py`: r6 appended to `PARENTS` (source manifest
+  `d3abb6cb…e569`), `EXPECTED_PARENT_RUNTIME` = r6's runtime manifest
+  (`e93aba9e…b6c2`), `EXPECTED_FILE_COUNT = 44` (28 changed + 16 new).
+- `expected-delta.json`: every addon file changed since r6's addons (`8fed592`).
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

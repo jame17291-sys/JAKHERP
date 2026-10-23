@@ -235,7 +235,14 @@ class ReleaseController(unittest.TestCase):
         steps.evented_port_status.return_value = 101
         steps.websocket_status.return_value = 101
         steps.wait_http.return_value = True
-        patches = dict(running=lambda name: name in (release.LIVE_APP, release.PARENT_PDF_APP), exists=lambda name: False,
+        # r7 does not change the gateway: the live file must be this checkout's reviewed one.
+        source = Path(self.temporary.name) / 'cutover-source'
+        (source / 'gateway').mkdir(parents=True, exist_ok=True)
+        (source / 'gateway/nginx.conf').write_text('# reviewed gateway\n')
+        self.live_gateway = Path(self.temporary.name) / 'live-gateway.conf'
+        self.live_gateway.write_text('# reviewed gateway\n')
+        patches = dict(SOURCE=source, gateway_conf_path=lambda: self.live_gateway,
+                       running=lambda name: name in (release.LIVE_APP, release.PARENT_PDF_APP), exists=lambda name: False,
                        inspect=inspect, gateway_port=lambda: 8810, db_env=lambda: 'odoo', pdf_network=steps.pdf_network,
                        stop_app=steps.stop_app, backup_into=steps.backup_into, upgrade=steps.upgrade, start_pdf=steps.start_pdf,
                        run_app=steps.run_app, wait_http=steps.wait_http, checks=steps.checks, pdf_check=steps.pdf_check,
@@ -251,10 +258,34 @@ class ReleaseController(unittest.TestCase):
         self.assertIn(release.WORKERS, launcher.WORKER_CHOICES)
         self.assertGreater(release.WORKERS, 0)
         steps, patches = self.cutover_steps(gateway=False)
-        with mock.patch.multiple(release, **patches), self.assertRaises(release.Stop) as stopped:
+        with mock.patch.multiple(release, **{**patches, 'GATEWAY_CHANGES': True}), self.assertRaises(release.Stop) as stopped:
             release.stage_cutover(None)
         self.assertIn('gateway', str(stopped.exception))
         steps.stop_app.assert_not_called()
+
+    def test_a_release_that_keeps_the_gateway_needs_the_live_file_to_be_the_reviewed_one(self):
+        self.assertFalse(release.GATEWAY_CHANGES, 'r7 keeps the gateway')
+        steps, patches = self.cutover_steps(gateway=False)
+        self.live_gateway.write_text('# changed by hand\n')
+        with mock.patch.multiple(release, **patches), self.assertRaisesRegex(release.Stop, "not this checkout's reviewed"):
+            release.stage_cutover(None)
+        steps.stop_app.assert_not_called()
+        with mock.patch.multiple(release, **patches), self.assertRaisesRegex(release.Stop, 'does not change the gateway'):
+            release.stage_gateway(None)
+
+    def test_the_erp_is_checked_at_its_own_address_and_the_website_at_jakh_net(self):
+        spec = importlib.util.spec_from_file_location('jakh_gateway_for_release_hosts', ROOT / 'deploy/release/gateway_config.py')
+        gateway = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(gateway)
+        self.assertEqual('https://' + release.WEBSITE_ONLY['jakh.net'], gateway.WEBSITE_ONLY_TARGET)
+        seen = {}
+        with mock.patch.object(sys, 'argv', ['release.py', 'restart-check', '--tenant', 'demo']), \
+                mock.patch.object(release.os, 'geteuid', return_value=0), mock.patch.dict(release.os.environ, {'SUDO_USER': 'op'}), \
+                mock.patch.object(release, 'select_tenant', lambda name: None), \
+                mock.patch.dict(release.STAGES, {'restart-check': lambda args: seen.update(erp=release.HOSTNAME, website=release.WEBSITE_HOST)}), \
+                mock.patch.multiple(release, HOSTNAME='jakh.net', WEBSITE_HOST='x'):
+            release.main()
+        self.assertEqual(seen, {'erp': 'demo.jakh.net', 'website': 'jakh.net'})
 
     def test_cutover_stops_the_parent_pdf_service_after_the_old_erp_and_starts_workers(self):
         steps, patches = self.cutover_steps()
@@ -298,8 +329,9 @@ class ReleaseController(unittest.TestCase):
         release.RELEASE_ROOT.mkdir(parents=True, exist_ok=True)
         good = {'erp_login': True, 'cookies_secure_samesite': True, 'hsts_erp': True, 'website': True,
                 'hsts_website': True, 'database_manager_hidden': True, 'websocket_upgrade': True}
+        # A release that changes the gateway (r6); r7 leaves it to tenant.py and crm_release.py.
         patches = dict(SOURCE=source, GATEWAY_PARENT_SHA256=release.sha(old), gateway_conf_path=lambda: live,
-                       gateway_port=lambda: 8810)
+                       gateway_port=lambda: 8810, GATEWAY_CHANGES=True)
         return live, old, good, patches
 
     def test_gateway_stage_installs_the_reviewed_config_in_place_and_keeps_the_previous(self):
@@ -343,10 +375,15 @@ class ReleaseController(unittest.TestCase):
         hsts = ('Strict-Transport-Security', 'max-age=31536000')
         cookie = ('Set-Cookie', 'session_id=x; Expires=Fri, 22 Oct 2027 19:52:37 GMT; HttpOnly; Path=/; Secure; SameSite=Lax')
         pages = {'/web/login': (200, [hsts, cookie], '<div class="jakh-login-shell">'), '/en/': (200, [hsts], '')}
-        patches = dict(http_full=lambda port, path: pages[path], http_status=lambda port, path: (404, ''),
-                       websocket_status=lambda port: 101)
+        hosts = {}
+
+        def full(port, path, headers=None):
+            hosts[path] = (headers or {}).get('Host', release.HOSTNAME)
+            return pages[path]
+        patches = dict(http_full=full, http_status=lambda port, path: (404, ''), websocket_status=lambda port: 101)
         with mock.patch.multiple(release, **patches):
             self.assertTrue(all(release.gateway_checks(8810).values()))
+        self.assertEqual(hosts['/en/'], release.WEBSITE_HOST, 'the website is checked at jakh.net')
         pages['/web/login'] = (200, [hsts, ('Set-Cookie', 'session_id=x; HttpOnly; Path=/')], '<div class="jakh-login-shell">')
         with mock.patch.multiple(release, **patches):
             self.assertFalse(release.gateway_checks(8810)['cookies_secure_samesite'])

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261023-r6 release
-(faster dashboards, multi-process serving with the evented /websocket port, and the
-gateway hardening: secure cookies, HSTS, no database manager; parent: the live r5 ERP).
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261023-r7 release
+(demo accounts for leads, Excel export for every user, JAKH CRM's usage endpoint and a
+retried PDF render; parent: the live r6 ERP, which already serves the evented /websocket
+port and the hardened gateway).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -70,19 +71,21 @@ import urllib.request
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
 TENANT = 'demo'   # the customer system (deploy/tenants/demo.json) this release identity belongs to
-RELEASE = 'jakh-maintenance-20261023-r6'
-RELEASE_FOLDER = 'maintenance-20261023-r6'        # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r6-release'  # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532'
-PARENT_TAG = 'jakh-erp:live-parent-r5'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261022-r5'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r5-live'
-NEW_APP = 'jakh-maintenance-r6-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261023-r6'
-REHEARSAL = 'jakh-maint-r6-rehearsal'
-# r6: faster dashboards (period switch reloads only the role centre; batched portfolio),
-# multi-process serving and the gateway hardening (secure cookies, HSTS, no database manager).
-MODULES = ('jakh_core', 'jakh_operations')   # upgraded with -u
+RELEASE = 'jakh-maintenance-20261023-r7'
+RELEASE_FOLDER = 'maintenance-20261023-r7'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r7-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:90d92f9e8ce28d31668d080cfb0f38b3bf84332a0492d51e85c3a4755f1b9f87'
+PARENT_TAG = 'jakh-erp:live-parent-r6'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261023-r6'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r6-live'
+NEW_APP = 'jakh-maintenance-r7-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261023-r7'
+REHEARSAL = 'jakh-maint-r7-rehearsal'
+# r7: demo accounts for leads (jakh_branding: /jakh/demo-access, sample-data notice, outgoing
+# email off on the demo database), Excel export for every user with Business Audit (jakh_core,
+# jakh_designer, jakh_migration), JAKH CRM's /jakh/usage and a PDF render tried once more after
+# a transient failure (jakh_operations). No version changes, no new modules.
+MODULES = ('jakh_core', 'jakh_branding', 'jakh_designer', 'jakh_migration', 'jakh_operations')   # upgraded with -u
 NEW_MODULES = ()          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with
 # -i too, not required by the guard).
@@ -90,12 +93,13 @@ INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
 MODULE_VERSIONS = {'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
                    'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
-                   'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0'}
+                   'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0',
+                   'jakh_designer': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to.
 INSTALL_MAY_CHANGE = ()
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
-# r6 keeps the live data as it is: no demo restore and no demo reload.
+# r7 keeps the live data as it is: no demo restore and no demo reload.
 RESTORE_PARENT_DEMO_BACKUP = False
 DEMO_SEED = None   # scripts/<module> whose run(env, commit) the demo stage calls
 # Odoo HTTP worker processes (promoted_launcher.WORKER_CHOICES); with workers the ERP also
@@ -104,15 +108,19 @@ WORKERS = 3
 # promoted_launcher.ENTRY_TEXT: with workers the ERP starts through the runtime's own start
 # script (Odoo re-runs it for the evented process); build checks the image has exactly it.
 ENTRY_SCRIPT, ENTRY_SHA256 = '/opt/jakh-runtime/vendor/jakh-erp', 'e9defedfa56628c5d841400b00c3a5bc9d0287f8a960f9bbb8ba4c14167a1df5'
-# The gateway's reviewed main configuration: the live one this release replaces and the new one.
+# The gateway's reviewed main configuration: the live one this release replaces and the new one
+# (r6's hardening; the gateway stage installs it). Since then tenant.py and crm_release.py manage
+# the gateway (deploy/release/gateway_config.py), and a release that does not change it sets
+# GATEWAY_CHANGES = False: its cut-over then checks the live file is this checkout's reviewed one.
 GATEWAY_PARENT_SHA256 = '3e3d31facf4172290a2f00bd6ba37407831587e28eaacf24f69edf9f054b59cb'
 GATEWAY_SHA256 = '66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53'
+GATEWAY_CHANGES = False
 # The sandboxed PDF service (deploy/pdf/README.md): same image, its own container and an
 # internal network shared only with the ERP. Fixed subnets: Docker's pools are exhausted here.
-PDF_APP = 'jakh-pdf-r6'
+PDF_APP = 'jakh-pdf-r7'
 # The parent's PDF service: stopped at cut-over (both would answer as "pdf" with different
 # tokens), started again by rollback.
-PARENT_PDF_APP = 'jakh-pdf-r5'
+PARENT_PDF_APP = 'jakh-pdf-r6'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; this one profile
 # (deploy/pdf/apparmor-jakh-pdf.txt) allows them to the PDF container only.
@@ -130,6 +138,10 @@ PARENT_FACTS = RELEASES / PARENT_FOLDER / 'launcher-facts.private.json'
 # ---- the customer system: main() applies its record (deploy/tenants/<name>.json) over these
 # defaults, which are the demo record's values (a test keeps them equal).
 HOSTNAME = 'jakh.net'
+# jakh.net serves the website only since 23 October 2026 (gateway_config.WEBSITE_ONLY): this tool
+# then checks the ERP at the demo ERP's own address and the website at jakh.net (main()).
+WEBSITE_ONLY = {'jakh.net': 'demo.jakh.net'}
+WEBSITE_HOST = 'jakh.net'
 DATABASE = 'jakh_prod'
 OWNER_LOGIN = 'admin'
 LIVE_DB = 'jakh-access-presets-r1-a4-working-db'
@@ -467,7 +479,9 @@ def stage_facts(_args):
                      'available_gb': round(int(meminfo['MemAvailable'].split()[0]) / 1e6, 2)},
             'gateway_conf': {'path': str(conf), 'sha256': file_sha(conf),
                              'is_reviewed_parent': file_sha(conf) == GATEWAY_PARENT_SHA256,
-                             'is_this_release': file_sha(conf) == GATEWAY_SHA256},
+                             'is_this_release': file_sha(conf) == GATEWAY_SHA256,
+                             'is_this_checkout': (SOURCE / 'gateway/nginx.conf').is_file()
+                                                 and file_sha(conf) == file_sha(SOURCE / 'gateway/nginx.conf')},
             'parent_pdf_running': bool(PARENT_PDF_APP) and running(PARENT_PDF_APP),
             'user_namespaces': user_namespaces(), 'pdf_apparmor_ready': pdf_apparmor_ready(), 'docker_subnets': docker_subnets(),
             'app_cmd_tail': (app.get('Config') or {}).get('Cmd', [])[-6:], 'postgres_user_set': bool(db_env()),
@@ -1080,8 +1094,11 @@ def stage_cutover(_args):
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require(not exists(NEW_APP), NEW_APP + ' already exists')
     require(not exists(PDF_APP), PDF_APP + ' already exists')
-    if WORKERS:
+    if WORKERS and GATEWAY_CHANGES:
         read_receipt('gateway')  # /websocket must already reach the evented port (with its 8069 backup)
+    elif not GATEWAY_CHANGES:
+        require(file_sha(gateway_conf_path()) == file_sha(SOURCE / 'gateway/nginx.conf'),
+                "The live gateway configuration is not this checkout's reviewed gateway/nginx.conf; inspect it first")
     if PARENT_PDF_APP:
         require(running(PARENT_PDF_APP), 'The parent PDF service %s is not running as observed' % PARENT_PDF_APP)
     image = build['candidate_image_id']
@@ -1303,7 +1320,7 @@ def stage_mail(_args):
     compose(project, new_dir, 'up', '-d', '--no-deps', 'website')
     port = gateway_port()
     require(wait_http(port), 'Gateway is not serving /web/login; run: sudo python3 release.py mail-rollback')
-    status, _ = http_status(port, '/en/')
+    status, _ = http_status(port, '/en/', headers={'Host': WEBSITE_HOST})
     results = {'website_home': status == 200, 'website_brevo_configured': True, **erp}
     report(receipt('mail', {'results': results, 'website_image_id': build['website_image_id']}))
     require(erp.get('brevo_key_accepted') and erp.get('test_email_state') == 'sent',
@@ -1469,7 +1486,7 @@ def gateway_checks(port):
     results['cookies_secure_samesite'] = bool(cookies) and all(
         '; secure' in cookie.lower() and 'samesite=lax' in cookie.lower() for cookie in cookies)
     results['hsts_erp'] = values(headers, 'strict-transport-security') == ['max-age=31536000']
-    status, headers, _ = http_full(port, '/en/')
+    status, headers, _ = http_full(port, '/en/', headers={'Host': WEBSITE_HOST})
     results['website'] = status == 200
     results['hsts_website'] = values(headers, 'strict-transport-security') == ['max-age=31536000']
     results['database_manager_hidden'] = all(http_status(port, path)[0] == 404
@@ -1481,6 +1498,7 @@ def gateway_checks(port):
 def stage_gateway(_args):
     """No downtime: install the reviewed gateway nginx.conf in place, test, reload and check;
     any failure puts the previous configuration back."""
+    require(GATEWAY_CHANGES, 'This release does not change the gateway (tenant.py and crm_release.py manage it now)')
     source = SOURCE / 'gateway/nginx.conf'
     require(source.is_file() and file_sha(source) == GATEWAY_SHA256, 'The reviewed gateway configuration is missing or changed')
     live = gateway_conf_path()
@@ -1542,6 +1560,7 @@ STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build
 
 
 def main():
+    global HOSTNAME, WEBSITE_HOST
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--tenant', required=True, help='the customer system, deploy/tenants/<name>.json (jakh.net: demo)')
@@ -1550,6 +1569,7 @@ def main():
         sys.exit('Run with sudo from the operator account')
     try:
         select_tenant(args.tenant)
+        WEBSITE_HOST, HOSTNAME = HOSTNAME, WEBSITE_ONLY.get(HOSTNAME, HOSTNAME)
         STAGES[args.stage](args)
     except Stop as error:
         print('STOPPED: ' + str(error), file=sys.stderr)

@@ -13,11 +13,13 @@ import base64
 import http.client
 import io
 import json
+import logging
 import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
+import time
 from urllib.parse import urlencode
 import urllib.request
 
@@ -251,6 +253,22 @@ def _render_service_documents(documents, service):
     return _jakh_pdf_bytes(parts)
 
 
+_logger = logging.getLogger(__name__)
+# A browser that did not start, a busy or restarting service, a dropped connection: tried once more.
+# Malformed or oversized documents (ValueError) are refused at once.
+TRANSIENT_FAILURES = (OSError, subprocess.TimeoutExpired, http.client.HTTPException)
+
+
+def _render_once_more(render):
+    """render(), and once more after a short pause if it failed for a transient reason."""
+    try:
+        return render()
+    except TRANSIENT_FAILURES as exc:
+        _logger.warning('JAKH PDF: rendering failed (%s), trying once more', type(exc).__name__)
+        time.sleep(1)
+        return render()
+
+
 def _backend_available():
     try:
         return bool(_pdf_service() or _chromium_binary())
@@ -318,9 +336,12 @@ class IrActionsReport(models.Model):
                 self.env[report.model].browse(source_ids).check_access('read')
             service = _pdf_service()
             if service:
-                return _render_service_documents(documents, service), ids
-            return _render_chromium_documents(documents, _chromium_binary()), ids
+                return _render_once_more(lambda: _render_service_documents(documents, service)), ids
+            binary = _chromium_binary()
+            return _render_once_more(lambda: _render_chromium_documents(documents, binary)), ids
         except (ValueError, OSError, subprocess.TimeoutExpired, http.client.HTTPException) as exc:
+            # The reason only (never document content), so a failed print can be explained.
+            _logger.warning('JAKH PDF could not be rendered: %s: %s', type(exc).__name__, str(exc)[:120])
             raise UserError(_('The offline JAKH PDF could not be rendered safely. Check the configured browser, paper margins and report size.')) from exc
 
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):
