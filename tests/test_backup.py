@@ -78,6 +78,47 @@ class Backup(unittest.TestCase):
         with mock.patch.object(backup, 'ALERT_KEY', Path('/nonexistent/key')):
             backup.alert(CONFIG, 'subject', 'text')
 
+    def test_a_customer_system_has_its_own_folder_bucket_prefix_and_verify_container(self):
+        config = {**CONFIG, 'tenant': 'ops', 'db_container': 'jakh-ops-db', 'database': 'jakh_ops', 'data_volume': 'jakh-ops-data'}
+        host = FakeHost()
+        with mock.patch.object(backup.subprocess, 'run', side_effect=host):
+            result = backup.backup(config)
+        self.assertTrue(result['destination'].startswith('gs://jakh-test-backups/ops/daily/'))
+        self.assertTrue((backup.LOCAL / 'ops' / result['stamp']).is_dir())
+        self.assertIn(['docker', 'exec', 'jakh-ops-db', 'pg_dump', '-U', 'jakh_app', '-Fc', 'jakh_ops'], host.calls)
+        self.assertEqual(backup.remote_root(CONFIG), 'gs://jakh-test-backups', 'jakh.net keeps its original bucket layout')
+
+    def test_pruning_jakh_net_copies_never_touches_a_customer_systems_folder(self):
+        (backup.LOCAL / 'ops' / '2026-10-01T025000Z').mkdir(parents=True)
+        for stamp in ('2026-10-20T023000Z', '2026-10-21T023000Z'):
+            (backup.LOCAL / stamp).mkdir(parents=True)
+        host = FakeHost()
+        with mock.patch.object(backup.subprocess, 'run', side_effect=host), \
+                mock.patch.object(backup.datetime, 'datetime', wraps=backup.datetime.datetime) as clock:
+            clock.now.return_value = backup.datetime.datetime(2026, 10, 22, 2, 30, tzinfo=backup.datetime.timezone.utc)
+            backup.backup(CONFIG)
+        self.assertTrue((backup.LOCAL / 'ops' / '2026-10-01T025000Z').is_dir())
+        self.assertEqual(sorted(path.name for path in backup.LOCAL.iterdir() if backup.STAMP.fullmatch(path.name)),
+                         ['2026-10-21T023000Z', '2026-10-22T023000Z'])
+
+    def test_tenant_configs_and_units_are_separate_and_names_are_checked(self):
+        self.assertEqual(backup.config_path(), backup.CONFIG)
+        self.assertEqual(backup.config_path('ops'), backup.CONFIG.parent / 'tenants' / 'ops.json')
+        for name in ('../x', 'Ops', ''):
+            with self.subTest(name=name), self.assertRaises(backup.Failed):
+                backup.config_path(name)
+        service = backup.TENANT_UNITS['jakh-backup@.service']
+        self.assertIn('jakh_backup.py --tenant %i run', service)
+        self.assertIn('--tenant %i verify', backup.TENANT_UNITS['jakh-backup-verify@.service'])
+        self.assertIn('02:50:00', backup.TENANT_UNITS['jakh-backup@.timer'], 'after the jakh.net backup at 02:30')
+
+    def test_install_for_a_customer_host_without_the_website_needs_an_alert_key_file(self):
+        record = {'db_container': 'jakh-ops-db', 'database': 'jakh_ops', 'data_volume': 'jakh-ops-data',
+                  'website_container': None, 'owner_login': 'owner@customer.example'}
+        with mock.patch.object(backup, 'tenant_record', return_value=record), \
+                self.assertRaisesRegex(backup.Failed, 'alert-key-file'):
+            backup.install_tenant('ops', 'gs://jakh-test-backups')
+
     def test_install_requires_a_bucket(self):
         with self.assertRaises(backup.Failed):
             backup.install('not-a-bucket')
