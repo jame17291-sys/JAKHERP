@@ -21,6 +21,7 @@ spec.loader.exec_module(launcher)
 release, records = tenant.release, tenant.records
 DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
 OK = SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
+OLD = 'sha256:' + 'b' * 64   # the release a served system runs before a new one
 
 
 def ops_record():
@@ -83,7 +84,10 @@ class TenantTool(unittest.TestCase):
 
     def test_an_adopted_system_like_jakh_net_is_never_created_or_changed(self):
         self.select('demo')
-        for stage in (tenant.stage_plan, tenant.stage_create, tenant.stage_init, tenant.stage_facts, tenant.stage_serve):
+        for stage in (tenant.stage_plan, tenant.stage_create, tenant.stage_init, tenant.stage_facts, tenant.stage_serve,
+                      tenant.stage_restart_check, tenant.stage_release_plan, tenant.stage_release_rehearse,
+                      tenant.stage_release_cutover, tenant.stage_release_rollback, tenant.stage_retire_export,
+                      tenant.stage_retire_undo, tenant.stage_retire_remove):
             with self.subTest(stage=stage.__name__), self.assertRaisesRegex(release.Stop, 'adopted'):
                 stage(None)
 
@@ -201,6 +205,10 @@ class TenantTool(unittest.TestCase):
             if '-i' in args:
                 steps.append('install ' + args[args.index('-i') + 1])
                 self.assertIn('/opt/jakh-runtime/bootstrap_addons', text)
+                if args[args.index('-i') + 1] == 'base':
+                    self.assertEqual(args[args.index('--load-language') + 1], 'en_US,ar_001', 'Arabic, with English the default')
+                else:
+                    self.assertNotIn('--load-language', args)
                 return OK
             if '.owner-enrolled' in text:
                 steps.append('marker')
@@ -208,7 +216,9 @@ class TenantTool(unittest.TestCase):
                 return OK
             raise AssertionError(text)
         modules = ['hr', 'jakh_core', 'jakh_portal', 'l10n_ae']
-        with mock.patch.multiple(tenant, image_run=fake_image_run, db_sql=lambda query, database=None: '0',
+        def fake_sql(query, database=None):
+            return 'ar_001\nen_US' if 'res_lang' in query else '0'
+        with mock.patch.multiple(tenant, image_run=fake_image_run, db_sql=fake_sql,
                                  out=lambda *args, **kwargs: '/opt/jakh-runtime/bootstrap_addons'), \
                 mock.patch.object(release, 'module_versions', return_value={m: ('1', 'installed') for m in modules}), \
                 redirect_stdout(io.StringIO()):
@@ -217,6 +227,17 @@ class TenantTool(unittest.TestCase):
         self.assertFalse((self.home / '.jakh-tenants/ops/owner-password').exists(), 'the owner secret copy is removed')
         done = release.read_receipt('init')
         self.assertEqual((done['modules'], done['owner_uid'], done['chart'], done['support_user']), (modules, 2, 'ae', True))
+        self.assertEqual(done['languages'], ['ar_001', 'en_US'])
+
+    def test_init_refuses_a_system_without_arabic(self):
+        self.created()
+
+        def fake_image_run(image, *args, mounts=(), input=None, timeout=3600):
+            return SimpleNamespace(returncode=0, stderr=b'', stdout=b'TENANT_RESULT {"company_id": 1}\n')
+        with mock.patch.multiple(tenant, image_run=fake_image_run, out=lambda *args, **kwargs: '/opt/jakh-runtime/bootstrap_addons',
+                                 db_sql=lambda query, database=None: 'en_US' if 'res_lang' in query else '0'), \
+                self.assertRaisesRegex(release.Stop, 'English and Arabic'):
+            tenant.stage_init(None)
 
     def test_facts_are_the_releases_image_facts_plus_this_systems_own(self):
         self.created()
@@ -265,6 +286,8 @@ class TenantTool(unittest.TestCase):
         self.assertEqual((kwargs['aliases'], kwargs['workers'], kwargs['pdf']), (['app-ops', None], release.WORKERS, True))
         state = json.loads((root / 'state.json').read_text())
         self.assertEqual((state['app'], state['pdf'], state['image']), ('jakh-ops-live', 'jakh-pdf-ops', self.image))
+        self.assertEqual(set(state), set(tenant.STATE_KEYS), 'a release reads everything it needs from state.json')
+        self.assertEqual((state['facts'], state['release_folder']), (str(root / 'launcher-facts.private.json'), release.RELEASE_FOLDER))
 
     def routed(self, live_text, source_text, reloads=(True,), checks=None):
         """Run the route stage against a fake gateway file; returns the live file afterwards."""
@@ -367,6 +390,400 @@ class TenantTool(unittest.TestCase):
         self.assertIn('server_name ops.jakh.net;', live.read_text())
         with mock.patch.object(tenant, 'on_host', lambda: here):
             self.assertEqual(tenant.others_answer(8911), {})
+
+    # ------------------------------------------------------------ a release of a served system
+
+    def served(self, previous=None, **target_changes):
+        """ops runs r5 (its state.json); the host holds the release this checkout belongs to."""
+        self.select()
+        root = self.home / '.jakh-tenants/ops'
+        root.mkdir(parents=True, exist_ok=True)
+        target = dict(self.base_facts, module_versions={'jakh_core': '20.0.2.1.0'}, **target_changes)
+        (self.releases / release.RELEASE_FOLDER / 'launcher-facts.private.json').write_text(json.dumps(target))
+        facts = dict(self.base_facts, release='jakh-maintenance-20261022-r5', candidate_image_id=OLD, database='jakh_ops',
+                     db_ip='10.74.0.66', owner_login='owner@jakh.example', owner_uid=2, launcher_sha256='a' * 64)
+        path = root / 'launcher-facts.private.json'
+        path.write_text(json.dumps(facts))
+        current = {'app': 'jakh-ops-live', 'pdf': 'jakh-pdf-ops', 'image': OLD, 'release': facts['release'],
+                   'release_folder': 'maintenance-20261022-r5', 'facts': str(path), 'launcher': str(root / 'promoted_launcher.py'),
+                   'facts_sha256': release.file_sha(path), 'workers': 3, **({'previous': previous} if previous else {})}
+        tenant.write_state(current)
+        return current, target
+
+    def release_root(self):
+        root = self.home / '.jakh-tenants/ops/releases' / release.RELEASE_FOLDER
+        root.mkdir(parents=True, exist_ok=True)
+        release.RELEASE_ROOT = root
+        return root
+
+    def test_a_release_upgrades_every_installed_jakh_module_and_installs_missing_required_ones(self):
+        self.select()
+        rows = 'base|installed\nhr|installed\njakh_core|installed\njakh_designer|uninstalled\njakh_portal|installed\nl10n_ae|installed'
+        with mock.patch.object(release, 'psql', return_value=rows):
+            update, install = tenant.module_plan('jakh-ops-db', {'required_modules': ['hr', 'jakh_core', 'jakh_designer']})
+        self.assertEqual((update, install), (['jakh_core', 'jakh_portal'], ['jakh_designer']))
+
+    def test_release_plan_needs_a_newer_release_with_the_same_serving_layout_and_room_for_its_copies(self):
+        current, _target = self.served()
+        rows = 'base|installed\nhr|installed\njakh_core|installed\njakh_portal|uninstalled'
+        patches = dict(running=lambda name: True, inspect=lambda name: {'Image': OLD}, exists=lambda name: False,
+                       docker_subnets=lambda: {}, psql=lambda *args: rows)
+        common = dict(run=mock.Mock(return_value=OK), db_sql=lambda query, database=None: '2000000000',
+                      out=lambda *args, **kwargs: '1000000000\t/data')
+
+        def plan(free=40e9):
+            with mock.patch.multiple(release, **patches), mock.patch.multiple(tenant, **common), \
+                    mock.patch.object(tenant.shutil, 'disk_usage', return_value=SimpleNamespace(free=free)), \
+                    redirect_stdout(io.StringIO()):
+                tenant.stage_release_plan(None)
+        plan()
+        done = release.read_receipt('release-plan')
+        self.assertEqual(release.RELEASE_ROOT, self.home / '.jakh-tenants/ops/releases' / release.RELEASE_FOLDER)
+        self.assertEqual((done['from_release'], done['to_release'], done['to_image']),
+                         ('jakh-maintenance-20261022-r5', launcher.EXPECTED_RELEASE, self.image))
+        self.assertEqual((done['update'], done['install']), (['jakh_core'], ['jakh_portal']))
+        with self.assertRaisesRegex(release.Stop, 'Not enough free disk: 12.0 GB free, 14.0 GB needed'):
+            plan(free=12e9)
+        tenant.write_state(dict(current, release=launcher.EXPECTED_RELEASE))
+        with self.assertRaisesRegex(release.Stop, 'already runs'):
+            plan()
+        self.served(addons_paths=['/opt/jakh-runtime/addons'])
+        with self.assertRaisesRegex(release.Stop, 'changes addons_paths'):
+            plan()
+
+    def test_release_rehearsal_upgrades_a_restored_copy_on_the_rehearsal_ranges_and_removes_it_when_it_passes(self):
+        current, target = self.served()
+        root = self.release_root()
+        release.receipt('release-plan', {'from_facts_sha256': current['facts_sha256'], 'to_image': self.image})
+        steps = mock.Mock()
+        steps.backup_into.side_effect = lambda directory, image=None: directory.mkdir() or {'counts': {'project_project': 2}}
+        steps.table_counts.return_value = {'project_project': 2}
+        steps.start_pdf.return_value = True
+        steps.module_plan.return_value = (['jakh_core'], [])
+        commands = []
+
+        def rehearse(results):
+            steps.release_checks.return_value = (dict(results, business_counts_changed={}), {})
+            with mock.patch.multiple(release, exists=lambda name: False, docker_subnets=lambda: {}, backup_into=steps.backup_into,
+                                     make_db=steps.make_db, restore_into=steps.restore_into, table_counts=steps.table_counts,
+                                     pdf_network=steps.pdf_network, start_pdf=steps.start_pdf, run_app=steps.run_app), \
+                    mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK, upgrade=steps.upgrade,
+                                        module_plan=steps.module_plan, release_checks=steps.release_checks), \
+                    redirect_stdout(io.StringIO()):
+                tenant.stage_release_rehearse(None)
+        rehearse({'login': True, 'arabic_login_rtl': True})
+        copy = root / 'rehearsal-backup'
+        self.assertEqual(steps.backup_into.call_args, mock.call(copy, image=OLD))
+        self.assertEqual(steps.make_db.call_args.args, ('jakh-ops-rehearsal-db', 'jakh-ops-rehearsal-net', '10.75.0.66',
+                                                        'jakh-ops-rehearsal-pg', tenant.PG_ADMIN))
+        self.assertEqual(steps.restore_into.call_args, mock.call('jakh-ops-rehearsal-db', 'jakh-ops-rehearsal-data', copy,
+                                                                 tenant.PG_ADMIN, image=OLD))
+        self.assertEqual(steps.upgrade.call_args, mock.call(self.image, ['jakh_core'], [], 'rehearsal-upgrade.log',
+                                                            network='jakh-ops-rehearsal-net', db_ip='10.75.0.66',
+                                                            data_volume='jakh-ops-rehearsal-data'))
+        facts = json.loads((root / 'rehearsal-facts.private.json').read_text())
+        self.assertEqual((facts['db_ip'], facts['candidate_image_id'], facts['release'], facts['database'], facts['owner_login']),
+                         ('10.75.0.66', self.image, launcher.EXPECTED_RELEASE, 'jakh_ops', 'owner@jakh.example'))
+        self.assertEqual(facts['launcher_sha256'], release.file_sha(ROOT / 'deploy/release/promoted_launcher.py'))
+        self.assertEqual(steps.run_app.call_args.args[:4], ('jakh-ops-rehearsal-app', self.image, 'jakh-ops-rehearsal-net',
+                                                            'jakh-ops-rehearsal-data'))
+        self.assertIn(['docker', 'network', 'create', '--internal', '--subnet', '10.75.0.0/24', 'jakh-ops-rehearsal-net'], commands)
+        self.assertEqual(commands[-1], ['docker', 'volume', 'rm', 'jakh-ops-rehearsal-data'], 'a passed rehearsal removes its copies')
+        self.assertFalse(copy.exists())
+        touched = {arg for command in commands for arg in command if arg.startswith('jakh-ops')}
+        self.assertTrue(all(name.startswith('jakh-ops-rehearsal-') for name in touched), touched)
+        self.assertTrue(release.read_receipt('release-rehearse')['passed'])
+        commands.clear()
+        with self.assertRaisesRegex(release.Stop, 'did not all pass; the live system was not touched'):
+            rehearse({'login': True, 'arabic_login_rtl': False})
+        self.assertFalse(any(command[:3] == ['docker', 'rm', '-f'] for command in commands[3:]), 'a failed rehearsal stays up')
+        self.assertEqual(release.read_receipt('release-rehearse')['blocking'], ['arabic_login_rtl'])
+
+    def test_release_checks_cover_login_arabic_versions_modules_signup_websocket_restart_and_pdf(self):
+        self.select()
+        facts = {'module_versions': {'jakh_core': '20.0.2.1.0'}, 'required_modules': ['hr', 'jakh_core']}
+
+        def checks(version):
+            with mock.patch.multiple(release, module_versions=lambda *args: {'jakh_core': (version, 'installed')},
+                                     module_states=lambda *args: {'hr': 'installed', 'jakh_core': 'installed'},
+                                     psql=lambda *args: 'b2b', websocket_accepted=lambda check: True,
+                                     restart_check=lambda name, network: (True, ''), pdf_refuses_without_token=lambda name: True,
+                                     table_counts=lambda *args: {'project_project': 2, 'ir_logging': 9}), \
+                    mock.patch.multiple(tenant, in_app_checks=lambda name: {'login': True, 'arabic_login_rtl': True},
+                                        pdf_check=lambda name: True):
+                return tenant.release_checks('app', 'db', facts, {'project_project': 2, 'ir_logging': 4}, 'net')[0]
+        results = checks('20.0.2.1.0')
+        self.assertEqual(results.pop('business_counts_changed'), {}, 'framework tables do not count')
+        self.assertEqual(set(results), {'login', 'arabic_login_rtl', 'guarded_module_versions', 'required_modules_installed',
+                                        'signup_invitation_only', 'websocket_evented_port', 'restarts_cleanly',
+                                        'pdf_service_requires_token', 'pdf_through_service'})
+        self.assertTrue(all(results.values()), results)
+        self.assertFalse(checks('20.0.2.0.2')['guarded_module_versions'])
+        results = {'login': True, 'pdf_through_service': False,
+                   'business_counts_changed': {'project_project': [2, 3], 'jakh_new_table': [None, 4]}}
+        self.assertEqual(tenant.review(results, []), (['pdf_through_service'], {'project_project': [2, 3], 'jakh_new_table': [None, 4]}))
+        self.assertEqual(tenant.review(results, ['jakh_new']), (['pdf_through_service'], {'project_project': [2, 3]}))
+        for name in ('IN_APP_CHECK', 'PDF_CHECK'):
+            compile(getattr(tenant, name), name, 'exec')
+
+    def test_release_cutover_needs_a_passed_rehearsal_of_what_runs_now(self):
+        current, _target = self.served()
+        self.release_root()
+        release.receipt('release-rehearse', {'passed': False})
+        with self.assertRaisesRegex(release.Stop, 'did not pass'):
+            tenant.stage_release_cutover(None)
+        release.receipt('release-rehearse', {'passed': True, 'from_facts_sha256': 'f' * 64, 'to_image': self.image})
+        with self.assertRaisesRegex(release.Stop, 'changed since the rehearsal'):
+            tenant.stage_release_cutover(None)
+
+    def test_a_failed_final_backup_starts_the_previous_erp_again(self):
+        def failing(directory, image=None):
+            raise release.Stop('pg_dump failed')
+        commands = []
+        with self.assertRaisesRegex(release.Stop, r'final backup failed \(pg_dump failed\); nothing was changed and jakh-ops-live runs'):
+            self.cut_over({'login': True}, backup=failing, commands=commands)
+        self.assertEqual(commands[-4:], [['docker', 'update', '--restart', 'unless-stopped', 'jakh-pdf-ops'], ['docker', 'start', 'jakh-pdf-ops'],
+                                         ['docker', 'update', '--restart', 'unless-stopped', 'jakh-ops-live'], ['docker', 'start', 'jakh-ops-live']])
+
+    def cut_over(self, results, previous=None, backup=None, commands=None):
+        current, target = self.served(previous=previous)
+        root = self.release_root()
+        release.receipt('release-rehearse', {'passed': True, 'from_facts_sha256': current['facts_sha256'], 'to_image': self.image,
+                                             'update': ['jakh_core'], 'install': []})
+        (self.home / '.jakh-tenants/ops/route.receipt.json').write_text('{}')
+        older = self.home / '.jakh-tenants/ops/releases/maintenance-20261022-r5/final-backup-20261101T000000Z'
+        older.mkdir(parents=True)
+        steps = mock.Mock()
+        steps.restart_check.return_value = (True, '')
+        steps.backup_into.side_effect = backup or (lambda directory, image=None: directory.mkdir() or {'counts': {'project_project': 2}})
+        steps.release_checks.return_value = (dict(results, business_counts_changed={}), {})
+        steps.module_plan.return_value = (['jakh_core'], [])
+        steps.wait_http.return_value = True
+        existing = {'jakh-ops-live', 'jakh-pdf-ops', 'jakh-ops-old', 'jakh-pdf-ops-old'}
+        commands = [] if commands is None else commands
+        with mock.patch.multiple(release, exists=lambda name: name in existing, running=lambda name: name == 'jakh-ops-live',
+                                 inspect=lambda name: {'Image': OLD}, restart_check=steps.restart_check, stop_app=steps.stop_app,
+                                 backup_into=steps.backup_into, start_pdf=steps.start_pdf, run_app=steps.run_app,
+                                 gateway_port=lambda: 8810, wait_http=steps.wait_http), \
+                mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK, upgrade=steps.upgrade,
+                                    module_plan=steps.module_plan, release_checks=steps.release_checks), \
+                redirect_stdout(io.StringIO()):
+            tenant.stage_release_cutover(None)
+        return current, root, older, steps, commands
+
+    def test_release_cutover_keeps_the_previous_containers_stopped_and_one_rollback_point(self):
+        older_state = {'app': 'jakh-ops-old', 'pdf': 'jakh-pdf-ops-old'}
+        current, root, older, steps, commands = self.cut_over({'login': True}, previous=older_state)
+        app, pdf = 'jakh-ops-' + release.RELEASE_FOLDER, 'jakh-pdf-ops-' + release.RELEASE_FOLDER
+        order = [call[0] for call in steps.mock_calls if call[0] in ('restart_check', 'stop_app', 'backup_into', 'upgrade',
+                                                                      'start_pdf', 'run_app', 'release_checks')]
+        self.assertEqual(order, ['restart_check', 'stop_app', 'backup_into', 'upgrade', 'start_pdf', 'run_app', 'release_checks'])
+        self.assertEqual(steps.restart_check.call_args, mock.call('jakh-ops-live', network='jakh-ops-db-net'))
+        self.assertIn(['docker', 'update', '--restart', 'no', 'jakh-ops-live', 'jakh-pdf-ops'], commands)
+        self.assertIn(['docker', 'stop', '--time', '15', 'jakh-pdf-ops'], commands)
+        self.assertEqual(steps.upgrade.call_args, mock.call(self.image, ['jakh_core'], [], 'cutover-upgrade.log'))
+        self.assertEqual(steps.start_pdf.call_args.args, (pdf, self.image, 'jakh-ops-pdf-net'))
+        args, kwargs = steps.run_app.call_args
+        self.assertEqual(args[:4], (app, self.image, 'jakh-ops-db-net', 'jakh-ops-data'))
+        self.assertEqual((kwargs['extra_networks'], kwargs['aliases']), ([DEMO['app_network'], 'jakh-ops-pdf-net'], ['app-ops', None]))
+        facts = json.loads((root / 'launcher-facts.private.json').read_text())
+        self.assertEqual((facts['db_ip'], facts['candidate_image_id'], facts['owner_uid']), ('10.74.0.66', self.image, 2))
+        state = json.loads((self.home / '.jakh-tenants/ops/state.json').read_text())
+        self.assertEqual((state['app'], state['pdf'], state['image'], state['release']), (app, pdf, self.image, launcher.EXPECTED_RELEASE))
+        self.assertEqual(state['previous'], {key: value for key, value in current.items() if key != 'previous'})
+        self.assertEqual(set(state) - {'previous'}, set(tenant.STATE_KEYS))
+        self.assertIn(['docker', 'rm', 'jakh-ops-old'], commands)
+        self.assertIn(['docker', 'rm', 'jakh-pdf-ops-old'], commands)
+        self.assertFalse(older.exists())
+        final = steps.backup_into.call_args.args[0]
+        self.assertTrue(final.is_dir() and final.parent == root and final.name.startswith('final-backup-'))
+        done = release.read_receipt('release-cutover')
+        self.assertEqual((done['rollback_point'], done['previous_kept_stopped']), (str(final), ['jakh-ops-live', 'jakh-pdf-ops']))
+        self.assertTrue(done['results']['login_through_gateway'])
+
+    def test_a_failed_cutover_changes_no_state_and_says_to_roll_back(self):
+        with self.assertRaisesRegex(release.Stop, r'Checks failed after the cut-over \(pdf_through_service\): run release-rollback'):
+            self.cut_over({'login': True, 'pdf_through_service': False})
+        state = json.loads((self.home / '.jakh-tenants/ops/state.json').read_text())
+        self.assertEqual(state['app'], 'jakh-ops-live')
+        self.assertEqual(release.read_receipt('release-cutover-failed')['blocking'], ['pdf_through_service'])
+
+    def test_release_rollback_restores_the_final_backup_and_starts_the_previous_containers(self):
+        current, _target = self.served()
+        root = self.release_root()
+        final = root / 'final-backup-20261102T000000Z'
+        final.mkdir()
+        (final / 'jakh_prod.dump').write_bytes(b'dump')
+        (final / 'data.tar').write_bytes(b'files')
+        app, pdf = 'jakh-ops-' + release.RELEASE_FOLDER, 'jakh-pdf-ops-' + release.RELEASE_FOLDER
+        release.receipt('release-cutover-intent', {'from': current, 'app': app, 'pdf': pdf, 'image': self.image,
+                                                   'final_backup': str(final)})
+        release.receipt('release-final-backup', {'directory': str(final), 'dump_sha256': release.sha(b'dump'),
+                                                 'data_sha256': release.sha(b'files'), 'counts': {'project_project': 2}})
+        for name in ('release-rehearse', 'release-cutover'):
+            release.receipt(name, {})
+        tenant.write_state(dict(current, app=app, pdf=pdf, image=self.image, previous=current))
+        steps = mock.Mock()
+        steps.table_counts.return_value = {'project_project': 2}
+        commands = []
+
+        def fake_run(*args, **kwargs):
+            commands.append(list(args))
+            steps.docker(*args)
+            return OK
+        with mock.patch.multiple(release, exists=lambda name: True, running=lambda name: False, restore_into=steps.restore_into,
+                                 table_counts=steps.table_counts), \
+                mock.patch.multiple(tenant, run=fake_run, login_answers=lambda name: True), redirect_stdout(io.StringIO()):
+            tenant.stage_release_rollback(None)
+        self.assertEqual(commands[1:4], [['docker', 'rm', '-f', app], ['docker', 'rm', '-f', pdf],
+                                         ['docker', 'exec', 'jakh-ops-db', 'dropdb', '-U', tenant.PG_ADMIN, '--if-exists', 'jakh_ops']])
+        self.assertEqual(steps.restore_into.call_args, mock.call('jakh-ops-db', 'jakh-ops-data', final, tenant.PG_ADMIN,
+                                                                 clear_files=True, image=OLD))
+        self.assertEqual(commands[-4:], [['docker', 'update', '--restart', 'unless-stopped', 'jakh-pdf-ops'],
+                                         ['docker', 'start', 'jakh-pdf-ops'],
+                                         ['docker', 'update', '--restart', 'unless-stopped', 'jakh-ops-live'],
+                                         ['docker', 'start', 'jakh-ops-live']])
+        self.assertEqual(json.loads((self.home / '.jakh-tenants/ops/state.json').read_text()), current)
+        self.assertFalse((root / 'release-rehearse.receipt.json').exists(), 'another attempt rehearses again')
+        self.assertTrue((root / 'rolled-back-app.log').exists())
+        (final / 'jakh_prod.dump').write_bytes(b'changed')
+        with self.assertRaisesRegex(release.Stop, 'missing or changed'):
+            tenant.stage_release_rollback(None)
+
+    def test_restart_check_reads_the_running_container_from_state(self):
+        self.served()
+        with mock.patch.multiple(release, running=lambda name: True, restart_check=lambda name, network: (False, 'owner moved')), \
+                redirect_stdout(io.StringIO()) as printed, self.assertRaisesRegex(release.Stop, 'jakh-ops-live would refuse'):
+            tenant.stage_restart_check(None)
+        self.assertEqual(json.loads(printed.getvalue())['refusal'], 'owner moved')
+
+    # ------------------------------------------------------------ retiring a system
+
+    def gateway_files(self):
+        """jakh.net's server: the committed configuration with ops's entry, in a checkout and live."""
+        reviewed = tenant.gateway_config.render((ROOT / 'gateway/nginx.conf').read_text(), [DEMO, ops_record()])
+        source = self.home / 'source'
+        (source / 'gateway').mkdir(parents=True, exist_ok=True)
+        (source / 'gateway/nginx.conf').write_text(reviewed)
+        live = self.home / 'live-nginx.conf'
+        live.write_text(reviewed)
+        return source, live, reviewed
+
+    def retire_export(self, others=True, restored=(4, 1, 10), commands=None):
+        current, _target = self.served()
+        source, live, reviewed = self.gateway_files()
+        running = {'jakh-ops-live', 'jakh-pdf-ops'}
+        commands = [] if commands is None else commands
+
+        def fake_run(*args, **kwargs):
+            commands.append(list(args))
+            if args[:2] == ('docker', 'stop'):
+                running.discard(args[-1])
+            return OK
+        taken = {'stamp': '2026-11-03T025000Z', 'destination': 'gs://jakh-zero/ops/daily/2026-11-03T025000Z/',
+                 'bytes': {'jakh_prod.dump': 5000000, 'data.tar.gz': 6000}, 'dump_entries': 300}
+        tested = dict(zip(('users', 'companies', 'attachments'), restored), restored=taken['stamp'], installed_modules=90)
+        steps = mock.Mock()
+        steps.backup.return_value, steps.verify.return_value = taken, tested
+        with mock.patch.object(tenant, 'SOURCE', source), \
+                mock.patch.object(tenant.gateway_config, 'host_records', lambda name: [DEMO, ops_record()]), \
+                mock.patch.multiple(tenant.backup_tool, load_config=lambda name: {'tenant': name}, backup=steps.backup, verify=steps.verify), \
+                mock.patch.multiple(release, gateway_conf_path=lambda: live, gateway_port=lambda: 8810, reload_gateway=lambda: True,
+                                    exists=lambda name: True, running=lambda name: name in running), \
+                mock.patch.multiple(tenant, run=fake_run, address_refused=lambda port: True, db_sql=lambda query, database=None: '4|1|10',
+                                    others_answer=lambda port: {'still_answers:jakh.net': others}), \
+                redirect_stdout(io.StringIO()):
+            tenant.stage_retire_export(None)
+        return live, reviewed, commands, steps
+
+    def test_retire_export_refuses_the_address_stops_the_erp_and_tests_the_final_backup(self):
+        live, reviewed, commands, steps = self.retire_export()
+        base = (ROOT / 'gateway/nginx.conf').read_text()
+        self.assertEqual(live.read_text(), base, "the reviewed configuration without ops's entry")
+        self.assertEqual((self.home / '.jakh-tenants/ops/retire-previous-nginx.conf').read_text(), reviewed)
+        self.assertEqual(commands, [['docker', 'update', '--restart', 'no', 'jakh-ops-live'], ['docker', 'stop', '--time', '45', 'jakh-ops-live'],
+                                    ['docker', 'update', '--restart', 'no', 'jakh-pdf-ops'], ['docker', 'stop', '--time', '45', 'jakh-pdf-ops'],
+                                    ['systemctl', 'disable', '--now', 'jakh-backup@ops.timer', 'jakh-backup-verify@ops.timer']])
+        self.assertEqual([call[0] for call in steps.mock_calls], ['backup', 'verify'])
+        done = release.read_receipt('retire-export')
+        self.assertEqual((done['final_backup'], done['erp_stopped']), ('gs://jakh-zero/ops/daily/2026-11-03T025000Z/', True))
+        with self.assertRaisesRegex(release.Stop, 'Already exported'):
+            self.retire_export()
+
+    def test_retire_export_keeps_the_erp_running_if_another_system_stops_answering(self):
+        commands = []
+        with self.assertRaisesRegex(release.Stop, r'still_answers:jakh.net.*ERP was not stopped'):
+            self.retire_export(others=False, commands=commands)
+        reviewed = tenant.gateway_config.render((ROOT / 'gateway/nginx.conf').read_text(), [DEMO, ops_record()])
+        self.assertEqual((self.home / 'live-nginx.conf').read_text(), reviewed, 'the entry is back')
+        self.assertEqual(commands, [], 'the ERP was not touched')
+
+    def test_retire_export_refuses_a_final_backup_that_differs_from_the_stopped_system(self):
+        with self.assertRaisesRegex(release.Stop, 'differs from the stopped system'):
+            self.retire_export(restored=(4, 1, 9))
+        self.assertFalse((self.home / '.jakh-tenants/ops/retire-export.receipt.json').exists())
+
+    def test_retire_undo_brings_back_the_erp_backups_and_the_address(self):
+        live, reviewed, _commands, _steps = self.retire_export()
+        commands = []
+        with mock.patch.object(tenant.gateway_config, 'host_records', lambda name: [DEMO, ops_record()]), \
+                mock.patch.multiple(release, gateway_conf_path=lambda: live, gateway_port=lambda: 8810, reload_gateway=lambda: True), \
+                mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK,
+                                    login_answers=lambda name: True, route_checks=lambda port: {'login': True}), \
+                redirect_stdout(io.StringIO()):
+            tenant.stage_retire_undo(None)
+        self.assertEqual(live.read_text(), reviewed)
+        self.assertEqual(commands, [['docker', 'update', '--restart', 'unless-stopped', 'jakh-pdf-ops'], ['docker', 'start', 'jakh-pdf-ops'],
+                                    ['docker', 'update', '--restart', 'unless-stopped', 'jakh-ops-live'], ['docker', 'start', 'jakh-ops-live'],
+                                    ['systemctl', 'enable', '--now', 'jakh-backup@ops.timer', 'jakh-backup-verify@ops.timer']])
+        root = self.home / '.jakh-tenants/ops'
+        self.assertFalse((root / 'retire-export.receipt.json').exists() or (root / 'retire-previous-nginx.conf').exists())
+
+    def test_retire_remove_needs_the_typed_name_and_the_final_backup_in_the_bucket_and_keeps_only_receipts(self):
+        self.retire_export()
+        root = self.home / '.jakh-tenants/ops'
+        (root / 'secrets').mkdir()
+        (root / 'secrets/owner').write_text('secret')
+        (root / 'releases/r7').mkdir(parents=True)
+        (root / 'releases/r7/release-cutover.receipt.json').write_text('{}')
+        serving = self.releases / 'ops-serving'
+        serving.mkdir()
+        (serving / 'serving.conf').write_text('db_password = x\n')
+        backups = self.home / 'backup-etc'
+        (backups / 'tenants').mkdir(parents=True)
+        (backups / 'tenants/ops.json').write_text('{}')
+        (backups / 'alert-ops.key').write_text('key')
+        local = self.home / 'backup-local'
+        (local / 'ops/2026-11-03T025000Z').mkdir(parents=True)
+        listing = ('   5000000  2026-11-03T02:51:00Z  gs://jakh-zero/ops/daily/2026-11-03T025000Z/jakh_prod.dump\n'
+                   '      6000  2026-11-03T02:51:00Z  gs://jakh-zero/ops/daily/2026-11-03T025000Z/data.tar.gz\n')
+        commands = []
+
+        def remove(confirm, listed=listing):
+            with mock.patch.multiple(tenant.backup_tool, CONFIG=backups / 'config.json', LOCAL=local), \
+                    mock.patch.multiple(release, running=lambda name: False, exists=lambda name: False), \
+                    mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK, out=lambda *args, **kwargs: listed,
+                                        volume_exists=lambda name: False, network_exists=lambda name: False), \
+                    redirect_stdout(io.StringIO()):
+                tenant.stage_retire_remove(SimpleNamespace(confirm=confirm))
+        with self.assertRaisesRegex(release.Stop, 'confirm with --confirm ops'):
+            remove('demo')
+        with self.assertRaisesRegex(release.Stop, r'final backup \(data.tar.gz\) is not in the bucket'):
+            remove('ops', listing.splitlines()[0])
+        self.assertEqual(commands, [], 'nothing is removed before both checks pass')
+        remove('ops')
+        self.assertFalse(root.exists())
+        for path in (serving, backups / 'tenants/ops.json', backups / 'alert-ops.key', local / 'ops'):
+            self.assertFalse(path.exists(), path)
+        retired = next((self.home / '.jakh-tenants/retired').iterdir())
+        kept = sorted(str(path.relative_to(retired)) for path in retired.rglob('*') if path.is_file())
+        self.assertEqual(kept, ['releases/r7/release-cutover.receipt.json', 'retire-export.receipt.json', 'retire-intent.receipt.json',
+                                'retire-remove.receipt.json'])
+        removed = {command[-1] for command in commands}
+        self.assertTrue({'jakh-ops-live', 'jakh-pdf-ops', 'jakh-ops-db', 'jakh-ops-pg', 'jakh-ops-data', 'jakh-ops-db-net',
+                         'jakh-ops-pdf-net'} <= removed)
+        self.assertFalse({DEMO['app_network'], DEMO['gateway_container'], DEMO['db_container']} & removed,
+                         'shared and other systems\' objects stay')
 
     def test_the_scripts_run_inside_the_image_compile(self):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):

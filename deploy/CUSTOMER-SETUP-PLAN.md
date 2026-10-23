@@ -84,8 +84,32 @@ agreement.
   `gateway` (fixed network `10.80.0.0/24`, hardened gateway on `127.0.0.1:8911`, base
   `gateway/customer-host.nginx.conf`). `tenant.py plan` and `route` now work on such a
   server (no jakh.net there; route checks every other system on the server). Runbook:
-  `deploy/CUSTOMER-SERVER-RUNBOOK.md`. Still to build: a release with rollback for a
-  customer system (release identities from receipts) and `retire`.
+  `deploy/CUSTOMER-SERVER-RUNBOOK.md`.
+- **Life cycle (23 October 2026, in source, not run yet):** `tenant.py` releases and
+  retires a served system; nothing about a release is coded per system (what it runs is
+  `state.json`; the release is the host's facts that this checkout's launcher belongs
+  to). Decisions:
+  - **Release:** `release-plan` (read-only), `release-rehearse` (an online backup
+    restored on the record's rehearsal ranges, upgraded, started and checked; removed when
+    it passes), `release-cutover` (short stop, final backup, upgrade, new containers named
+    after the release, the same checks), `release-rollback` (only before users write to the
+    new release). Every installed JAKH module is upgraded, because r3 and r6 changed modules
+    without raising their version and a customer may skip releases; missing required
+    modules are installed. One rollback point is kept per system: the latest cut-over's
+    final backup and the containers it stopped; older ones are removed at the next
+    successful cut-over (the daily off-server backups remain). A release that changes the
+    addons paths is refused (the serving configuration would need renewing).
+  - **Retire:** `retire-export` (address refused, ERP stopped, final backup through the
+    reviewed backup tool to the system's bucket folder and restored as a test, daily
+    backups off), `retire-undo`, `retire-remove --confirm NAME` (only while that final
+    backup is still in the bucket as recorded; removes containers, volumes, networks,
+    serving and backup configuration and local copies; keeps the receipts in
+    `~/.jakh-tenants/retired/`). The bucket's 35-day lifecycle is the customer's window to
+    collect the export; the record and the Cloudflare hostname go after removal.
+  - `restart-check` per system (the onboarding checklist named `release.py`, which only
+    serves jakh.net).
+  - A new system now loads Arabic with the base install (English stays the default); before
+    this, nothing activated Arabic on a new system.
 - **Step 3 prepared:** `deploy/DEMO-SPLIT-RUNBOOK.md` (needs four answers from the
   owner) and `deploy/release/move_enquiries.py` (key, export, import, verify).
 - **Step 5 prepared:** `deploy/CUSTOMER-ONBOARDING.md` (go/no-go checklist).

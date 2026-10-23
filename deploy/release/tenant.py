@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Set up a new customer system on this VM (deploy/CUSTOMER-SETUP-PLAN.md, step 2).
+"""Set up, release and retire a customer system on this VM (deploy/CUSTOMER-SETUP-PLAN.md).
 
 Run on the VM as root from the reviewed checkout, naming the system's record
 (deploy/tenants/<name>.json):
@@ -18,8 +18,8 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           system's own cluster secret, a restricted role and an empty database, the
           data volume (owned by the application user) and the private serving
           configuration
-  init    empty database only: install the base system; set the legal entity name,
-          country and currency; install the release's required modules and the
+  init    empty database only: install the base system with English and Arabic; set the
+          legal entity name, country and currency; install the release's required modules and the
           localisation (its chart of accounts follows the company's country); set the
           owner (email login, Platform Owner, initial password from the secrets
           folder), the JAKH support user (no password: it signs in after a reset
@@ -39,13 +39,51 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           Add and route one system at a time.
           The address also needs its Cloudflare hostname (the owner adds it).
   status  read-only: this system's containers and receipts
+  restart-check  read-only, any time: would the ERP start again (restart, crash, reboot)?
+
+A release of a served system (receipts in ~/.jakh-tenants/NAME/releases/<release folder>/).
+The release is the one this checkout's launcher belongs to, with its image and image-level
+facts on this host (jakh.net's server: its own release; a customer server: host.py
+ship-import); what the system runs now is state.json. Nothing about the release is coded
+per system:
+  release-plan      read-only: a newer release, its image here, the same serving layout,
+                    the modules to change (-u every installed JAKH module: r3 and r6 changed
+                    modules without raising their version, and a system may skip releases;
+                    -i every required module not installed), names, ranges and disk
+  release-rehearse  copies only, no downtime: an online backup restored into a disposable
+                    stack on the record's rehearsal ranges, upgraded with the new image and
+                    started through the new launcher with its own PDF service; checks login
+                    (English, Arabic), guarded module versions, required modules,
+                    invitation-only sign-up, websocket, restart, the PDF service and a governed
+                    PDF, unchanged business records. A passed rehearsal removes its copies
+  release-cutover   short stop: final backup, upgrade, the new PDF service and ERP (named
+                    after the release), the same checks, through the gateway too. The previous
+                    containers are kept stopped and this final backup is the one rollback point
+                    kept (older ones and the containers before them are removed)
+  release-rollback  only before users write to the new release (their writes are lost):
+                    restore the final backup and start the previous containers again
+
+Retiring a system, after the customer confirmed the exit and export in writing
+(deploy/CUSTOMER-ONBOARDING.md):
+  retire-export  the address is refused (its gateway entry removed; every other system still
+                 answers), the ERP and its PDF service stop for good, a final backup goes to the
+                 system's bucket folder (deploy/offsite/jakh_backup.py) and is restored as a
+                 test, daily backups stop. Hand that backup to the customer
+  retire-undo    before retire-remove: the ERP, daily backups and the address come back
+  retire-remove  irreversible, --confirm NAME: only while the final backup is still in the
+                 bucket as recorded; removes the system's containers, volumes, networks,
+                 serving configuration, backup configuration and local copies; keeps only its
+                 receipts in ~/.jakh-tenants/retired/. Then remove the Cloudflare hostname and
+                 the record (regenerating gateway/nginx.conf on jakh.net's server)
+
 Adopted systems (records with "adopted": true, such as demo = jakh.net) are never
-created, initialised, served or routed from here. Backups: deploy/offsite/jakh_backup.py
---tenant NAME install.
+created, initialised, served, routed, released or retired from here (jakh.net: release.py).
+Backups: deploy/offsite/jakh_backup.py --tenant NAME install.
 """
 import argparse
 import datetime
 import hashlib
+import http.client
 import importlib.util
 import json
 import os
@@ -78,6 +116,7 @@ def load(name, path):
 release = load('jakh_release_for_tenant', HERE / 'release.py')
 records = load('jakh_tenant_records_for_tenant', HERE / 'tenant_records.py')
 gateway_config = load('jakh_gateway_config_for_tenant', HERE / 'gateway_config.py')
+backup_tool = load('jakh_backup_for_tenant', HERE.parent / 'offsite' / 'jakh_backup.py')
 Stop, require, run, out = release.Stop, release.require, release.run, release.out
 TENANTS_ROOT = release.RELEASES.parent / '.jakh-tenants'
 RECORD = None
@@ -176,18 +215,19 @@ def db_sql(query, database=None):
                '-At', '-v', 'ON_ERROR_STOP=1', '-c', query)
 
 
-def image_run(image, *args, mounts=(), input=None, timeout=3600):
-    """A one-off container of the release image as the application user on the database network."""
-    return run('docker', 'run', '--rm', '-i', '--network', RECORD['db_network'], *release.APP_HARDENING,
-               '--add-host', 'db:' + RECORD['db_ip'], '-v', '%s:%s/clone.conf:ro' % (serving_conf(), release.CONTROL),
-               '-v', '%s:/var/lib/jakh-odoo' % RECORD['data_volume'], *mounts,
+def image_run(image, *args, mounts=(), input=None, timeout=3600, network=None, db_ip=None, data_volume=None):
+    """A one-off container of the release image as the application user on the database network
+    (this system's, or a rehearsal copy's)."""
+    return run('docker', 'run', '--rm', '-i', '--network', network or RECORD['db_network'], *release.APP_HARDENING,
+               '--add-host', 'db:' + (db_ip or RECORD['db_ip']), '-v', '%s:%s/clone.conf:ro' % (serving_conf(), release.CONTROL),
+               '-v', '%s:/var/lib/jakh-odoo' % (data_volume or RECORD['data_volume']), *mounts,
                '--entrypoint', '/usr/local/bin/python', image, *args, input=b'' if input is None else input,
                check=False, timeout=timeout)
 
 
 def require_clean_log(result, log_name, step):
     log = (result.stdout or b'') + (result.stderr or b'')
-    path = ROOT / log_name
+    path = release.RELEASE_ROOT / log_name
     path.write_bytes(log)
     os.chmod(path, 0o600)
     errors = [line for line in log.decode(errors='replace').splitlines() if ' ERROR ' in line or ' CRITICAL ' in line]
@@ -354,7 +394,7 @@ def shell(image, script, env_vars, mounts=(), log_name='shell.log', step='shell'
     result = image_run(image, *args, mounts=(*extra, *mounts), input=script.encode(), timeout=1800)
     text = require_clean_log(result, log_name, step)
     lines = [line for line in text.splitlines() if line.startswith('TENANT_RESULT ')]
-    require(lines, '%s printed no result; see %s' % (step, ROOT / log_name))
+    require(lines, '%s printed no result; see %s' % (step, release.RELEASE_ROOT / log_name))
     return json.loads(lines[-1][len('TENANT_RESULT '):])
 
 
@@ -372,11 +412,16 @@ def stage_init(_args):
                                          "print(validate_bootstrap_metadata(Path('/opt/jakh-runtime'), required=True))").splitlines()[-1]]
     install = ['-B', '-m', 'jakh_erp', '-c', release.CONTROL + '/clone.conf', '-d', RECORD['database'],
                '--addons-path', ','.join(paths), '--without-demo', '--no-http', '--stop-after-init', '--max-cron-threads', '0']
-    require_clean_log(image_run(image, *install, '-i', 'base'), 'init-base.log', 'Base installation')
+    # English stays the default; Arabic is loaded with base, so every module installed after it
+    # gets its Arabic terms too (nothing else activates a language on a new system).
+    require_clean_log(image_run(image, *install, '-i', 'base', '--load-language', 'en_US,ar_001'), 'init-base.log',
+                      'Base installation')
     company = shell(image, COMPANY_SCRIPT, {'JAKH_COMPANY_NAME': RECORD['company_name'], 'JAKH_COUNTRY': RECORD['country'],
                                             'JAKH_CURRENCY': RECORD['currency']}, log_name='init-company.log', step='Company setup')
     modules = sorted(set(facts['required_modules']) | ({RECORD['localization']} if RECORD['localization'] else set()))
     require_clean_log(image_run(image, *install, '-i', ','.join(modules)), 'init-modules.log', 'Module installation')
+    languages = db_sql('select code from res_lang where active order by 1').split()
+    require('ar_001' in languages and 'en_US' in languages, 'English and Arabic are not both active: %s' % languages)
     owner_secret = ROOT / 'owner-password'
     shutil.copyfile(ROOT / 'secrets' / 'owner', owner_secret)
     os.chown(owner_secret, 101, 101)
@@ -396,7 +441,7 @@ def stage_init(_args):
     versions = release.module_versions(RECORD['db_container'], RECORD['database'], PG_ADMIN)
     missing = [module for module in modules if versions.get(module, ('', ''))[1] != 'installed']
     require(not missing, 'Modules not installed: %s' % ', '.join(missing))
-    release.report(receipt('init', {'modules': modules, 'company': company, 'owner_uid': owner['owner_uid'],
+    release.report(receipt('init', {'modules': modules, 'languages': languages, 'company': company, 'owner_uid': owner['owner_uid'],
                                     'chart': owner['chart'], 'support_user': owner['support_user'], 'image': image}))
 
 
@@ -426,6 +471,19 @@ def stage_facts(_args):
                                      'owner_uid': owner_uid, 'company_id': company_id}))
 
 
+def state():
+    """What this system runs now: serve writes it, then each release cut-over or rollback."""
+    path = ROOT / 'state.json'
+    require(path.is_file(), '%s is not served yet (no state.json)' % RECORD['name'])
+    return json.loads(path.read_text())
+
+
+def write_state(data):
+    path = ROOT / 'state.json'
+    path.write_text(json.dumps(data, indent=1, sort_keys=True) + '\n')
+    os.chmod(path, 0o600)
+
+
 LOGIN_CHECK = '''
 import sys, time, urllib.request
 for attempt in range(60):
@@ -439,6 +497,13 @@ for attempt in range(60):
 '''
 
 
+def login_answers(app):
+    """Inside the ERP container: its login page answers for this system's address."""
+    result = run('docker', 'exec', '-i', '--user', '101:101', app, 'python', '-B', '-', RECORD['hostname'],
+                 input=LOGIN_CHECK.encode(), check=False, timeout=240)
+    return 'LOGIN 200' in (result.stdout or b'').decode(errors='replace')
+
+
 def stage_serve(_args):
     new_system()
     read_receipt('facts')
@@ -450,18 +515,15 @@ def stage_serve(_args):
     release.run_app(app_name(), image, release.DB_NET, release.DATA_VOLUME, ROOT / 'launcher-facts.private.json',
                     ROOT / 'promoted_launcher.py', extra_networks=[release.PRIVATE_NET, release.PDF_NET],
                     aliases=[release.APP_ALIAS, None], pdf=True, workers=release.WORKERS)
-    result = run('docker', 'exec', '-i', '--user', '101:101', app_name(), 'python', '-B', '-', RECORD['hostname'],
-                 input=LOGIN_CHECK.encode(), check=False, timeout=240)
-    require('LOGIN 200' in (result.stdout or b'').decode(errors='replace'),
-            '%s did not answer its login page; see: docker logs %s' % (app_name(), app_name()))
+    require(login_answers(app_name()), '%s did not answer its login page; see: docker logs %s' % (app_name(), app_name()))
     restartable, reason = release.restart_check(app_name(), network=release.DB_NET)
     require(restartable, '%s would not start again: %s' % (app_name(), reason))
-    state = {'app': app_name(), 'pdf': pdf_name(), 'image': image, 'release': facts['release'],
-             'facts_sha256': release.file_sha(ROOT / 'launcher-facts.private.json'), 'workers': release.WORKERS}
-    path = ROOT / 'state.json'
-    path.write_text(json.dumps(state, indent=1, sort_keys=True) + '\n')
-    os.chmod(path, 0o600)
-    release.report(receipt('serve', {**state, 'login': True, 'restarts_cleanly': True}))
+    current = {'app': app_name(), 'pdf': pdf_name(), 'image': image, 'release': facts['release'],
+               'release_folder': release.RELEASE_FOLDER, 'facts': str(ROOT / 'launcher-facts.private.json'),
+               'launcher': str(ROOT / 'promoted_launcher.py'), 'facts_sha256': release.file_sha(ROOT / 'launcher-facts.private.json'),
+               'workers': release.WORKERS}
+    write_state(current)
+    release.report(receipt('serve', {**current, 'login': True, 'restarts_cleanly': True}))
 
 
 def others_answer(port):
@@ -532,21 +594,544 @@ def stage_route_rollback(_args):
 
 
 def stage_status(_args):
-    names = [RECORD['db_container'], app_name(), pdf_name()]
+    current = state() if (ROOT / 'state.json').is_file() else {'app': app_name(), 'pdf': pdf_name()}
+    names = [RECORD['db_container'], current['app'], current['pdf']]
     release.report({'tenant': RECORD['name'], 'adopted': RECORD['adopted'], 'hostname': RECORD['hostname'],
+                    'release': current.get('release'),
                     'containers': {name: ('running' if release.running(name) else 'present' if release.exists(name) else 'absent')
                                    for name in names},
-                    'receipts': sorted(path.name for path in ROOT.glob('*.receipt.json')) if ROOT.exists() else []})
+                    'receipts': sorted(str(path.relative_to(ROOT)) for path in ROOT.rglob('*.receipt.json')) if ROOT.exists() else []})
+
+
+def stage_restart_check(_args):
+    """Read-only, any time: would this system's ERP start again after a restart, a crash or a reboot?"""
+    new_system()
+    current = state()
+    require(release.running(current['app']), '%s is not running' % current['app'])
+    ok, reason = release.restart_check(current['app'], network=release.DB_NET)
+    release.report({'tenant': RECORD['name'], 'container': current['app'], 'restarts_cleanly': ok, **({'refusal': reason} if reason else {})})
+    require(ok, '%s would refuse to start again: %s' % (current['app'], reason))
+
+
+# ---------------------------------------------------------------- a release of a served system
+
+STATE_KEYS = ('app', 'pdf', 'image', 'release', 'release_folder', 'facts', 'launcher', 'facts_sha256', 'workers')
+
+IN_APP_CHECK = '''
+import json, sys, time, urllib.error, urllib.request
+def get(language=None):
+    headers = {'Host': sys.argv[1], **({'Accept-Language': language} if language else {})}
+    try:
+        request = urllib.request.Request('http://127.0.0.1:8069/web/login', headers=headers)
+        with urllib.request.urlopen(request, timeout=20) as response:
+            return response.status, response.read().decode(errors='replace')
+    except urllib.error.HTTPError as error:
+        return error.code, ''
+    except OSError:
+        return 0, ''
+for attempt in range(60):
+    status, body = get()
+    if status == 200:
+        break
+    time.sleep(3)
+arabic_status, arabic = get('ar')
+print('CHECK ' + json.dumps({'login': status == 200 and 'jakh-login-shell' in body and 'jakh-login-languages' in body
+                                      and '/web/signup' not in body,
+                             'arabic_login_rtl': arabic_status == 200 and 'dir="rtl"' in arabic}))
+'''
+
+# A governed PDF through the sandboxed service; a new system without projects uses a temporary
+# one. Everything is rolled back.
+PDF_CHECK = '''
+import resource
+resource.setrlimit(resource.RLIMIT_AS, (2560*1024*1024, resource.getrlimit(resource.RLIMIT_AS)[1]))
+admin = env(user=env.ref('base.user_admin'))
+project = admin['project.project'].search([], limit=1) or admin['project.project'].create({'name': 'JAKH release check'})
+report = admin['jakh.construction.report'].create({'project_id': project.id})
+data, kind = admin['ir.actions.report'].with_context(force_report_rendering=True)._render_qweb_pdf(
+    'jakh_operations.report_construction_control', report.ids)
+print('PDF_OK' if kind == 'pdf' and data.startswith(b'%PDF-') else 'PDF_BAD')
+env.cr.rollback()
+'''
+
+
+def release_context():
+    """What this system runs now (state.json), the release on this host (its image-level facts;
+    this checkout's launcher must belong to it) and this release's folder for the system."""
+    new_system()
+    current = state()
+    target, _launcher = base_release()
+    root = ROOT / 'releases' / release.RELEASE_FOLDER
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
+    release.RELEASE_ROOT = root   # receipts, logs, backups, facts and the PDF token of this release
+    return current, target, root
+
+
+def release_names():
+    """The ERP and PDF containers of this release of the system."""
+    return 'jakh-%s-%s' % (RECORD['name'], release.RELEASE_FOLDER), 'jakh-pdf-%s-%s' % (RECORD['name'], release.RELEASE_FOLDER)
+
+
+def rehearsal_names():
+    base = 'jakh-%s-rehearsal' % RECORD['name']
+    return {key: '%s-%s' % (base, key) for key in ('db', 'app', 'pdf', 'net', 'pdf-net', 'pg', 'data')}
+
+
+def clean_rehearsal():
+    """Remove only this system's disposable rehearsal copies (all named jakh-NAME-rehearsal-*)."""
+    names = rehearsal_names()
+    for key in ('app', 'pdf', 'db'):
+        run('docker', 'rm', '-f', names[key], check=False)
+    for key in ('net', 'pdf-net'):
+        run('docker', 'network', 'rm', names[key], check=False)
+    for key in ('pg', 'data'):
+        run('docker', 'volume', 'rm', names[key], check=False)
+
+
+def module_plan(container, facts):
+    """-u every installed JAKH module (r3 and r6 changed modules without raising their version,
+    and a system may skip releases); -i every module the release requires that is not installed."""
+    rows = release.psql(container, RECORD['database'], 'select name, state from ir_module_module order by 1', PG_ADMIN)
+    states = dict(line.split('|') for line in rows.splitlines())
+    update = sorted(name for name, value in states.items() if name.startswith('jakh_') and value == 'installed')
+    install = sorted(name for name in facts['required_modules'] if states.get(name) != 'installed')
+    require(update and all(release.MODULE_NAME.fullmatch(name) for name in update + install), 'Unexpected module names')
+    return update, install
+
+
+def upgrade(image, update, install, log_name, **where):
+    """One native run of the release image on this system's database (or a rehearsal copy's)."""
+    args = ['-B', '-m', 'jakh_erp', '-c', release.CONTROL + '/clone.conf', '-d', RECORD['database'], '--no-http',
+            '--stop-after-init', '--max-cron-threads', '0']
+    if install:
+        args += ['-i', ','.join(install), '--without-demo=True']
+    require_clean_log(image_run(image, *args, '-u', ','.join(update), **where), log_name, 'Module upgrade')
+
+
+def release_facts(current, target, path, db_ip=None):
+    """This system's launcher facts with the release's image-level facts, and this checkout's
+    launcher beside them; db_ip for a rehearsal copy."""
+    launcher = path.parent / 'promoted_launcher.py'
+    if not launcher.exists():
+        shutil.copyfile(LAUNCHER, launcher)
+        os.chmod(launcher, 0o444)
+    require(release.file_sha(launcher) == release.file_sha(LAUNCHER), 'A different launcher is at %s; inspect it first' % launcher)
+    facts = json.loads(Path(current['facts']).read_text())
+    facts.update({key: target[key] for key in IMAGE_FACTS}, launcher_sha256=release.file_sha(launcher))
+    if db_ip:
+        facts['db_ip'] = db_ip
+    release.write_private_facts(path, facts)
+    return path, launcher
+
+
+def in_app_checks(container):
+    """Inside the ERP container (no published port needed): the login page in English and Arabic."""
+    result = run('docker', 'exec', '-i', '--user', '101:101', container, 'python', '-B', '-', RECORD['hostname'],
+                 input=IN_APP_CHECK.encode(), check=False, timeout=300)
+    lines = [line for line in (result.stdout or b'').decode(errors='replace').splitlines() if line.startswith('CHECK ')]
+    return json.loads(lines[-1][len('CHECK '):]) if lines else {'login': False, 'arabic_login_rtl': False}
+
+
+def pdf_check(container):
+    result = run('docker', 'exec', '-i', '--user', '101:101', container, 'python', '-B', '-m', 'jakh_erp', 'shell',
+                 '-c', release.CONTROL + '/clone.conf', '-d', RECORD['database'], '--no-http', input=PDF_CHECK.encode(),
+                 check=False, timeout=600)
+    return 'PDF_OK' in (result.stdout or b'').decode(errors='replace')
+
+
+def release_checks(app, db_container, facts, base_counts, network):
+    """The release's checks on a running ERP of this system (a rehearsal copy or the live one)."""
+    results = in_app_checks(app)
+    versions = release.module_versions(db_container, RECORD['database'], PG_ADMIN)
+    results['guarded_module_versions'] = all(tuple(versions.get(name, ())) == (version, 'installed')
+                                             for name, version in facts['module_versions'].items())
+    states = release.module_states(db_container, RECORD['database'], sorted(facts['required_modules']), PG_ADMIN)
+    results['required_modules_installed'] = all(states.get(name) == 'installed' for name in facts['required_modules'])
+    results['signup_invitation_only'] = release.psql(
+        db_container, RECORD['database'], "select coalesce((select value from ir_config_parameter "
+        "where key='auth_signup.invitation_scope'),'b2b')", PG_ADMIN) == 'b2b'
+    if release.WORKERS:
+        results['websocket_evented_port'] = release.websocket_accepted(lambda: release.evented_port_status(app))
+    results['restarts_cleanly'] = release.restart_check(app, network=network)[0]
+    results['pdf_service_requires_token'] = release.pdf_refuses_without_token(app)
+    results['pdf_through_service'] = pdf_check(app)
+    before = release.business(base_counts)
+    after = release.business(release.table_counts(db_container, RECORD['database'], PG_ADMIN))
+    results['business_counts_changed'] = {table: [before.get(table), after.get(table)] for table in sorted(set(before) | set(after))
+                                          if before.get(table) != after.get(table)}
+    return results, versions
+
+
+def review(results, install):
+    """Blocking checks, and business-table count changes that need review (as release.py: the
+    reviewed INSTALL_MAY_CHANGE tables, and tables that a module install creates, do not block)."""
+    blocking = sorted(key for key, value in results.items() if key != 'business_counts_changed' and value is not True)
+    changes = {table: values for table, values in results['business_counts_changed'].items()
+               if table not in release.INSTALL_MAY_CHANGE and not (install and values[0] is None)}
+    return blocking, changes
+
+
+def data_bytes(image):
+    text = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data:ro' % RECORD['data_volume'],
+               '--entrypoint', 'du', image, '-sb', '/data')
+    return int(text.split()[0])
+
+
+def require_running_as_recorded(current):
+    require(release.running(current['app']) and release.inspect(current['app'])['Image'] == current['image'],
+            '%s is not running as state.json records; inspect it first' % current['app'])
+
+
+def stage_release_plan(_args):
+    current, target, _root = release_context()
+    image = target['candidate_image_id']
+    require(target['release'] != current['release'], '%s already runs %s' % (RECORD['name'], current['release']))
+    require_running_as_recorded(current)
+    require(run('docker', 'image', 'inspect', image, check=False).returncode == 0,
+            'The release image is not on this server (a customer server: host.py ship-import)')
+    facts = json.loads(Path(current['facts']).read_text())
+    for key in ('addons_paths', 'data_destination'):
+        require(target[key] == facts[key], 'This release changes %s; the serving configuration would have to be renewed, '
+                                           'which this tool does not do yet' % key)
+    for name in release_names():
+        require(not release.exists(name), '%s already exists; inspect it first' % name)
+    names, taken = rehearsal_names(), release.docker_subnets()
+    for key, subnet in (('net', RECORD['rehearsal']['subnet']), ('pdf-net', RECORD['rehearsal']['pdf_subnet'])):
+        require(taken.get(subnet) in (None, names[key]), 'Rehearsal subnet %s is used by %s' % (subnet, taken.get(subnet)))
+    update, install = module_plan(RECORD['db_container'], target)
+    database, files = int(db_sql('select pg_database_size(current_database())')), data_bytes(current['image'])
+    # The rehearsal's backup and restored copy, then the final backup at cut-over.
+    needed, free = 3 * (database + files) / 1e9 + MIN_FREE_GB, shutil.disk_usage('/').free / 1e9
+    require(free >= needed, 'Not enough free disk: %.1f GB free, %.1f GB needed' % (free, needed))
+    release.report(receipt('release-plan', {'from_release': current['release'], 'from_facts_sha256': current['facts_sha256'],
+                                            'to_release': target['release'], 'to_image': image, 'update': update,
+                                            'install': install, 'database_gb': round(database / 1e9, 2),
+                                            'files_gb': round(files / 1e9, 2), 'free_gb': round(free, 2)}))
+
+
+def stage_release_rehearse(_args):
+    current, target, root = release_context()
+    plan = read_receipt('release-plan')
+    image = target['candidate_image_id']
+    require((plan['from_facts_sha256'], plan['to_image']) == (current['facts_sha256'], image),
+            'The system or the release changed since release-plan; run it again')
+    names, rehearsal = rehearsal_names(), RECORD['rehearsal']
+    clean_rehearsal()   # disposable copies from an earlier attempt of this stage only
+    for key in ('db', 'app', 'pdf'):
+        require(not release.exists(names[key]), names[key] + ' could not be removed')
+    taken = release.docker_subnets()
+    for subnet in (rehearsal['subnet'], rehearsal['pdf_subnet']):
+        require(subnet not in taken, 'Rehearsal subnet %s is used by %s' % (subnet, taken.get(subnet)))
+    copy = root / 'rehearsal-backup'
+    if copy.exists():
+        shutil.rmtree(copy)
+    # Online: pg_dump's snapshot is consistent; the filestore archive may hold extra files, never miss any.
+    backup = release.backup_into(copy, image=current['image'])
+    run('docker', 'network', 'create', '--internal', '--subnet', rehearsal['subnet'], names['net'])
+    run('docker', 'volume', 'create', names['pg'])
+    run('docker', 'volume', 'create', names['data'])
+    release.make_db(names['db'], names['net'], rehearsal['db_ip'], names['pg'], PG_ADMIN)
+    release.restore_into(names['db'], names['data'], copy, PG_ADMIN, image=current['image'])
+    require(release.business(release.table_counts(names['db'], RECORD['database'], PG_ADMIN)) == release.business(backup['counts']),
+            'The restored copy differs from the backup counts')
+    update, install = module_plan(names['db'], target)
+    upgrade(image, update, install, 'rehearsal-upgrade.log', network=names['net'], db_ip=rehearsal['db_ip'], data_volume=names['data'])
+    facts, launcher = release_facts(current, target, root / 'rehearsal-facts.private.json', db_ip=rehearsal['db_ip'])
+    release.pdf_network(names['pdf-net'], rehearsal['pdf_subnet'])
+    pdf_healthy = release.start_pdf(names['pdf'], image, names['pdf-net'])
+    release.run_app(names['app'], image, names['net'], names['data'], facts, launcher, extra_networks=[names['pdf-net']],
+                    aliases=[None], cron=0, pdf=True, workers=release.WORKERS)
+    results, versions = release_checks(names['app'], names['db'], target, backup['counts'], names['net'])
+    results['pdf_service_healthy'] = pdf_healthy
+    blocking, changes = review(results, install)
+    passed = not blocking and not changes
+    if passed:
+        clean_rehearsal()   # a failed rehearsal stays up for inspection (docker logs)
+        shutil.rmtree(copy)
+    release.report(receipt('release-rehearse', {
+        'passed': passed, 'from_release': current['release'], 'from_facts_sha256': current['facts_sha256'],
+        'to_release': target['release'], 'to_image': image, 'update': update, 'install': install, 'results': results,
+        'versions': versions, 'blocking': blocking, 'business_counts_changed_after_review': changes,
+        'disposable_copies_removed': passed}))
+    require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
+
+
+def prune(current, keep):
+    """One rollback point is kept: this cut-over's final backup and the containers it stopped.
+    The containers stopped by the release before, and every other final backup, go."""
+    removed = []
+    previous = current.get('previous') or {}
+    for name in (previous.get('app'), previous.get('pdf')):
+        if name and release.exists(name) and not release.running(name):
+            run('docker', 'rm', name)
+            removed.append(name)
+    for folder in sorted((ROOT / 'releases').glob('*/final-backup-*')):
+        if folder != keep and folder.is_dir():
+            shutil.rmtree(folder)
+            removed.append(str(folder.relative_to(ROOT)))
+    return removed
+
+
+def stage_release_cutover(_args):
+    current, target, root = release_context()
+    rehearsed = read_receipt('release-rehearse')
+    image = target['candidate_image_id']
+    require(rehearsed['passed'], 'The rehearsal did not pass')
+    require((rehearsed['from_facts_sha256'], rehearsed['to_image']) == (current['facts_sha256'], image),
+            'The system or the release changed since the rehearsal; rehearse again')
+    app, pdf = release_names()
+    for name in (app, pdf):
+        require(not release.exists(name), '%s already exists; inspect it first' % name)
+    require_running_as_recorded(current)
+    update, install = module_plan(RECORD['db_container'], target)
+    require([update, install] == [rehearsed['update'], rehearsed['install']], 'The modules to change differ from the rehearsal; rehearse again')
+    restartable, reason = release.restart_check(current['app'], network=release.DB_NET)
+    require(restartable, '%s would refuse to start again (%s); it was NOT stopped' % (current['app'], reason))  # rollback restarts it
+    routed = (ROOT / 'route.receipt.json').exists()
+    port = release.gateway_port() if routed else None
+    final = root / ('final-backup-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
+    receipt('release-cutover-intent', {'from': current, 'app': app, 'pdf': pdf, 'image': image, 'final_backup': str(final)})
+    release.stop_app(current['app'])
+    run('docker', 'update', '--restart', 'no', current['app'], current['pdf'])
+    run('docker', 'stop', '--time', '15', current['pdf'])   # only one service may answer as "pdf"
+    try:
+        details = release.backup_into(final, image=current['image'])
+    except Stop as error:
+        for name in (current['pdf'], current['app']):   # nothing was changed yet
+            run('docker', 'update', '--restart', 'unless-stopped', name)
+            run('docker', 'start', name)
+        raise Stop('The final backup failed (%s); nothing was changed and %s runs again' % (error, current['app'])) from None
+    receipt('release-final-backup', {'directory': str(final), **details})
+    try:
+        upgrade(image, update, install, 'cutover-upgrade.log')
+        release.start_pdf(pdf, image, release.PDF_NET)
+        facts, launcher = release_facts(current, target, root / 'launcher-facts.private.json')
+        release.run_app(app, image, release.DB_NET, release.DATA_VOLUME, facts, launcher,
+                        extra_networks=[release.PRIVATE_NET, release.PDF_NET], aliases=[release.APP_ALIAS, None], pdf=True,
+                        workers=release.WORKERS)
+    except Stop as error:
+        raise Stop('%s. %s is stopped: run release-rollback' % (error, RECORD['name'])) from None
+    results, versions = release_checks(app, RECORD['db_container'], target, details['counts'], release.DB_NET)
+    if routed:
+        results['login_through_gateway'] = release.wait_http(port, attempts=40)
+    blocking = sorted(key for key, value in results.items() if key != 'business_counts_changed' and value is not True)
+    if blocking:
+        receipt('release-cutover-failed', {'results': results, 'versions': versions, 'blocking': blocking})
+        raise Stop('Checks failed after the cut-over (%s): run release-rollback' % ', '.join(blocking))
+    removed = prune(current, final)
+    previous = {key: value for key, value in current.items() if key != 'previous'}
+    write_state({'app': app, 'pdf': pdf, 'image': image, 'release': target['release'], 'release_folder': release.RELEASE_FOLDER,
+                 'facts': str(facts), 'launcher': str(launcher), 'facts_sha256': release.file_sha(facts),
+                 'workers': release.WORKERS, 'previous': previous})
+    release.report(receipt('release-cutover', {'from_release': current['release'], 'to_release': target['release'], 'app': app,
+                                               'pdf': pdf, 'image': image, 'results': results, 'versions': versions,
+                                               'previous_kept_stopped': [previous['app'], previous['pdf']],
+                                               'rollback_point': str(final), 'removed': removed}))
+
+
+def stage_release_rollback(_args):
+    """Only before users write to the new release: their writes would be lost."""
+    new_system()
+    root = ROOT / 'releases' / release.RELEASE_FOLDER
+    release.RELEASE_ROOT = root
+    intent, taken = read_receipt('release-cutover-intent'), read_receipt('release-final-backup')
+    final, previous = Path(intent['final_backup']), intent['from']
+    require(taken['directory'] == str(final) and (final / 'jakh_prod.dump').is_file() and (final / 'data.tar').is_file()
+            and release.file_sha(final / 'jakh_prod.dump') == taken['dump_sha256']
+            and release.file_sha(final / 'data.tar') == taken['data_sha256'],
+            'The final backup is missing or changed; restore from the off-server backups instead')
+    for name in (previous['app'], previous['pdf']):
+        require(release.exists(name), '%s is gone; restore from the off-server backups instead' % name)
+    if release.exists(intent['app']):
+        logs = run('docker', 'logs', '--tail', '400', intent['app'], check=False)
+        log = root / 'rolled-back-app.log'
+        log.write_bytes((logs.stdout or b'') + (logs.stderr or b''))
+        os.chmod(log, 0o600)
+        run('docker', 'rm', '-f', intent['app'])
+    run('docker', 'rm', '-f', intent['pdf'], check=False)   # the PDF service holds no data
+    if release.running(previous['app']):
+        release.stop_app(previous['app'])
+    run('docker', 'exec', RECORD['db_container'], 'dropdb', '-U', PG_ADMIN, '--if-exists', RECORD['database'])
+    release.restore_into(RECORD['db_container'], RECORD['data_volume'], final, PG_ADMIN, clear_files=True, image=previous['image'])
+    require(release.business(release.table_counts(RECORD['db_container'], RECORD['database'], PG_ADMIN)) == release.business(taken['counts']),
+            'The restored database differs from the final backup counts; the ERP stays stopped')
+    for name in (previous['pdf'], previous['app']):
+        run('docker', 'update', '--restart', 'unless-stopped', name)
+        run('docker', 'start', name)
+    login = login_answers(previous['app'])
+    write_state(previous)
+    for name in ('release-cutover', 'release-rehearse'):   # another attempt rehearses again
+        (root / ('%s.receipt.json' % name)).unlink(missing_ok=True)
+    release.report(receipt('release-rollback', {'restored_from': str(final), 'app': previous['app'], 'release': previous['release'],
+                                                'login': login}))
+    require(login, '%s did not answer its login page; see: docker logs %s' % (previous['app'], previous['app']))
+
+
+# ---------------------------------------------------------------- retiring a system
+
+def backup_timers():
+    return 'jakh-backup@%s.timer' % RECORD['name'], 'jakh-backup-verify@%s.timer' % RECORD['name']
+
+
+def address_refused(port):
+    """Through the gateway: this system's address no longer reaches an ERP (the default server closes it)."""
+    try:
+        status, _headers, body = release.http_full(port, '/web/login')
+    except (OSError, http.client.HTTPException):
+        return True
+    return not (status == 200 and 'jakh-login-shell' in body)
+
+
+def stage_retire_export(_args):
+    new_system()
+    current = state()
+    require(not (ROOT / 'retire-export.receipt.json').exists(), 'Already exported; see retire-export.receipt.json')
+    try:
+        config = backup_tool.load_config(RECORD['name'])
+    except backup_tool.Failed as error:
+        raise Stop('Backups: %s' % error) from None
+    # 1. The address: the reviewed gateway configuration without this system's entry.
+    here = gateway_config.host_records(RECORD['name'])
+    try:
+        reviewed = gateway_config.reviewed(here, SOURCE)
+    except ValueError as error:
+        raise Stop("This checkout's gateway configuration: %s" % error) from None
+    without = gateway_config.render(reviewed, [record for record in here if record['name'] != RECORD['name']])
+    live, port = release.gateway_conf_path(), release.gateway_port()
+    text = live.read_text()
+    previous = ROOT / 'retire-previous-nginx.conf'
+    receipt('retire-intent', {'app': current['app'], 'pdf': current['pdf'], 'gateway_entry': text != without})
+    if text != without:
+        require(text == reviewed, 'The live gateway configuration is not the reviewed one; inspect it first')
+        previous.write_text(text)
+        os.chmod(previous, 0o600)
+        release.write_in_place(live, without.encode())
+        if not release.reload_gateway():
+            release.write_in_place(live, text.encode())
+            require(release.reload_gateway(), 'nginx -t refused the new AND the restored configuration; check the gateway now')
+            raise Stop('nginx -t refused the configuration without this system; the previous one is back in place')
+    results = {'address_refused': address_refused(port), **others_answer(port)}
+    failed = sorted(key for key, value in results.items() if value is not True)
+    if failed:
+        if previous.exists():
+            release.write_in_place(live, previous.read_bytes())
+            release.reload_gateway()
+        raise Stop('Gateway checks failed (%s); the previous gateway configuration is back and the ERP was not stopped'
+                   % ', '.join(failed))
+    # 2. The ERP and its PDF service stop for good: nothing is written after the final backup.
+    for name in (current['app'], current['pdf']):
+        if release.exists(name):
+            run('docker', 'update', '--restart', 'no', name)
+            if release.running(name):
+                run('docker', 'stop', '--time', '45', name)
+    require(not release.running(current['app']), '%s did not stop' % current['app'])
+    users, companies, attachments = (int(value) for value in db_sql(
+        'select (select count(*) from res_users), (select count(*) from res_company), (select count(*) from ir_attachment)').split('|'))
+    # 3. The final backup in the system's bucket folder, restored as a test.
+    try:
+        taken = backup_tool.backup(config)
+        tested = backup_tool.verify(config)
+    except backup_tool.Failed as error:
+        raise Stop('The final backup failed (%s). The ERP stays stopped: run retire-export again, or retire-undo' % error) from None
+    require(tested['restored'] == taken['stamp'], 'The restore test used another backup than the final one')
+    require((tested['users'], tested['companies'], tested['attachments']) == (users, companies, attachments),
+            'The restored final backup differs from the stopped system')
+    # 4. No daily backups of a stopped system.
+    run('systemctl', 'disable', '--now', *backup_timers())
+    release.report(receipt('retire-export', {'final_backup': taken['destination'], 'stamp': taken['stamp'], 'bytes': taken['bytes'],
+                                             'dump_entries': taken['dump_entries'], 'restore_test': tested, 'gateway': results,
+                                             'erp_stopped': True, 'daily_backups_disabled': True}))
+
+
+def stage_retire_undo(_args):
+    new_system()
+    current = state()
+    read_receipt('retire-intent')
+    for name in (current['pdf'], current['app']):
+        run('docker', 'update', '--restart', 'unless-stopped', name)
+        run('docker', 'start', name)
+    require(login_answers(current['app']), '%s did not answer its login page; see: docker logs %s' % (current['app'], current['app']))
+    run('systemctl', 'enable', '--now', *backup_timers())
+    previous = ROOT / 'retire-previous-nginx.conf'
+    results = {}
+    if previous.exists():
+        here = gateway_config.host_records(RECORD['name'])
+        live = release.gateway_conf_path()
+        text = live.read_text()
+        require(text == gateway_config.render(previous.read_text(), [record for record in here if record['name'] != RECORD['name']]),
+                'The gateway configuration changed since retire-export; inspect it first (the ERP runs again)')
+        release.write_in_place(live, previous.read_bytes())
+        if not release.reload_gateway():
+            release.write_in_place(live, text.encode())
+            release.reload_gateway()
+            raise Stop('nginx -t refused the saved configuration; the address stays off (the ERP runs again)')
+        results = route_checks(release.gateway_port())
+        failed = sorted(key for key, value in results.items() if value is not True)
+        require(not failed, 'The address is back but its checks failed (%s); inspect the gateway' % ', '.join(failed))
+        previous.unlink()
+    for name in ('retire-export', 'retire-intent'):
+        (ROOT / ('%s.receipt.json' % name)).unlink(missing_ok=True)
+    release.report(receipt('retire-undo', {'app': current['app'], 'login': True, 'gateway': results, 'daily_backups_enabled': True}))
+
+
+def stage_retire_remove(args):
+    """Irreversible. Only after the customer confirmed in writing that they received the export."""
+    new_system()
+    done = read_receipt('retire-export')
+    require(args.confirm == RECORD['name'], 'Irreversible: confirm with --confirm %s' % RECORD['name'])
+    current = state()
+    require(not release.running(current['app']), '%s runs again since retire-export; nothing was removed' % current['app'])
+    # An off-server copy must exist when the server's copy goes.
+    listed = out('gcloud', 'storage', 'ls', '-l', done['final_backup']).splitlines()
+    for name, size in done['bytes'].items():
+        require(any(line.split()[:1] == [str(size)] and line.endswith('/' + name) for line in listed),
+                'The final backup (%s) is not in the bucket as recorded; nothing was removed' % name)
+    previous, rehearsal = current.get('previous') or {}, rehearsal_names()
+    containers = [name for name in (current['app'], current['pdf'], previous.get('app'), previous.get('pdf'), rehearsal['app'],
+                                    rehearsal['pdf'], rehearsal['db'], RECORD['db_container']) if name]
+    volumes = [RECORD['pg_volume'], RECORD['data_volume'], rehearsal['pg'], rehearsal['data']]
+    networks = [RECORD['db_network'], RECORD['pdf_network'], rehearsal['net'], rehearsal['pdf-net']]
+    for name in containers:
+        run('docker', 'rm', '-f', name, check=False)
+    for name in volumes:
+        run('docker', 'volume', 'rm', name, check=False)
+    for name in networks:
+        run('docker', 'network', 'rm', name, check=False)
+    left =([name for name in containers if release.exists(name)] + [name for name in volumes if volume_exists(name)]
+            + [name for name in networks if network_exists(name)])
+    require(not left, 'Still present: %s; inspect them (files and receipts were kept)' % ', '.join(left))
+    files = [serving_conf().parent, backup_tool.config_path(RECORD['name']),
+             backup_tool.CONFIG.parent / ('alert-%s.key' % RECORD['name']), backup_tool.LOCAL / RECORD['name']]
+    for path in files:
+        if path.is_dir():
+            shutil.rmtree(path)
+        elif path.exists():
+            path.unlink()
+    retired = TENANTS_ROOT / 'retired' / ('%s-%s' % (RECORD['name'], datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')))
+    retired.mkdir(mode=0o700, parents=True)
+    for path in sorted(ROOT.rglob('*.receipt.json')):
+        target = retired / path.relative_to(ROOT)
+        target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+    shutil.rmtree(ROOT)
+    release.RELEASE_ROOT = retired
+    release.report(release.receipt('retire-remove', {'tenant': RECORD['name'], 'containers': containers, 'volumes': volumes,
+                                                     'networks': networks, 'files': [str(path) for path in files],
+                                                     'final_backup': done['final_backup'], 'receipts_kept': str(retired)}))
 
 
 STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts': stage_facts, 'serve': stage_serve,
-          'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status}
+          'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status, 'restart-check': stage_restart_check,
+          'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
+          'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
+          'retire-remove': stage_retire_remove}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--tenant', required=True, help='the customer system, deploy/tenants/<name>.json')
+    parser.add_argument('--confirm', help='retire-remove: the system name, typed to confirm an irreversible removal')
     args = parser.parse_args()
     if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
         sys.exit('Run with sudo from the operator account')

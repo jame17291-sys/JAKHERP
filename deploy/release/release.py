@@ -668,8 +668,10 @@ def write_private_facts(path, facts, uid=101):
     os.chmod(path, 0o400)
 
 
-def backup_into(directory):
-    """ERP must already be stopped. Writes a dump and a filestore archive."""
+def backup_into(directory, image=None):
+    """ERP must already be stopped. Writes a dump and a filestore archive. The tools come from
+    the parent image, or from the given one (a customer system: the image it runs)."""
+    image = image or PARENT_IMAGE
     directory.mkdir(mode=0o700, parents=True)
     user = db_env()
     with open(directory / 'jakh_prod.dump', 'wb') as stream:
@@ -677,9 +679,9 @@ def backup_into(directory):
                                 stderr=subprocess.PIPE, timeout=1800)
     require(result.returncode == 0, 'pg_dump failed')
     run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data:ro' % DATA_VOLUME, '-v', '%s:/backup' % directory,
-        '--entrypoint', 'tar', PARENT_IMAGE, '-C', '/data', '-cf', '/backup/data.tar', '.')
+        '--entrypoint', 'tar', image, '-C', '/data', '-cf', '/backup/data.tar', '.')
     listed = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/backup:ro' % directory,
-                 '--entrypoint', 'pg_restore', PARENT_IMAGE, '--list', '/backup/jakh_prod.dump', check=False)
+                 '--entrypoint', 'pg_restore', image, '--list', '/backup/jakh_prod.dump', check=False)
     return {'dump_sha256': file_sha(directory / 'jakh_prod.dump'), 'dump_bytes': (directory / 'jakh_prod.dump').stat().st_size,
             'data_sha256': file_sha(directory / 'data.tar'), 'data_bytes': (directory / 'data.tar').stat().st_size,
             'dump_entries': len([line for line in listed.splitlines() if line and not line.startswith(';')]),
@@ -810,7 +812,7 @@ def free_rehearsal_subnets():
         run('docker', 'network', 'rm', name)
 
 
-def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
+def restore_into(db_name, data_volume, source_dir, user, clear_files=False, image=None):
     role = conf_value('db_user')
     password = conf_value('db_password')
     require(re.fullmatch(r'[a-z][a-z0-9_]{0,62}', role), 'Unexpected role name')
@@ -823,7 +825,7 @@ def restore_into(db_name, data_volume, source_dir, user, clear_files=False):
     run('docker', 'exec', db_name, 'pg_restore', '-U', user, '--no-owner', '--role', role, '-d', DATABASE, '--exit-on-error', '/tmp/jakh_prod.dump')
     run('docker', 'exec', db_name, 'rm', '-f', '/tmp/jakh_prod.dump')
     run('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data' % data_volume, '-v', '%s:/backup:ro' % source_dir,
-        '--entrypoint', 'sh', PARENT_IMAGE, '-c', ('find /data -mindepth 1 -delete && ' if clear_files else '') +
+        '--entrypoint', 'sh', image or PARENT_IMAGE, '-c', ('find /data -mindepth 1 -delete && ' if clear_files else '') +
         'tar -C /data -xf /backup/data.tar && chown -R 101:101 /data')
 
 

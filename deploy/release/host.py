@@ -28,7 +28,9 @@ Stages (receipts in ~/.jakh-host/; nothing secret is printed):
                container on 127.0.0.1:8911, answering no address yet (tenant.py route
                adds each system's entry)
 Then, per system: tenant.py plan, create, init, facts, serve, route; backups with
-deploy/offsite/jakh_backup.py --tenant NAME install.
+deploy/offsite/jakh_backup.py --tenant NAME install. A later release: its shipment
+from jakh.net once jakh.net runs it (ship-export, the image streamed, ship-import, from
+that release's checkout), then tenant.py release-plan, release-rehearse, release-cutover.
 """
 import argparse
 import importlib.util

@@ -172,8 +172,17 @@ every 5 minutes, response must contain `jakh-login-shell`; alert by email to the
       by themselves; sign-in works.
 - [ ] Backup restore test passed; the uptime alert fires when the ERP is stopped for 10
       minutes (`sudo docker stop jakh-zero-live`, then start it again).
-- [ ] Not possible yet (tooling still to build): a release with rollback for a customer
-      system, and `retire` (archive, then remove).
+- [ ] A release with rollback, once jakh.net runs its next release (r7): ship it as in
+      steps 1 and 4 (that release's shipment and image), `host.py --host-of zero
+      ship-import`, then `tenant.py --tenant zero release-plan`, `release-rehearse`,
+      `release-cutover`; sign in and print a PDF; then `release-rollback` on purpose (zero
+      holds no real users) and check r6 answers again; then rehearse and cut over once more.
+- [ ] Retire, last: `tenant.py --tenant zero retire-export` (zero.jakh.net is refused,
+      the ERP stops, the final backup is in `gs://jakh-zero-backups-jakh-customer-zero/zero/daily/`
+      and restored as a test); `retire-undo` and check sign-in works again;
+      `retire-export` again, download the final backup as the customer would
+      (`gcloud storage cp -r <folder> .`), then `retire-remove --confirm zero`. Remove the
+      Cloudflare hostname; the agent removes `deploy/tenants/zero.json`.
 
 ## Rollback
 

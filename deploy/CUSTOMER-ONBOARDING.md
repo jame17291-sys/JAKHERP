@@ -49,15 +49,24 @@ or a signed document). Nothing here is claimed done yet.
 ## 4. Go/no-go
 
 - [ ] Every item above ticked with evidence.
-- [ ] `release.py --tenant <customer> restart-check` true; one real restart done.
+- [ ] `tenant.py --tenant <customer> restart-check` true; one real restart done.
 - [ ] Restore test of the latest backup passed within the last 7 days.
 - [ ] Rollback path written for the go-live day (what to restore, who decides).
 - [ ] Customer sign-off on acceptance, in writing.
 
 ## 5. Running and leaving
 
-- Releases: each customer system is released with `release.py --tenant <customer>`
-  after the same rehearsal; schedule with the customer.
+- Releases: after jakh.net runs a release, ship it to the customer server
+  (`host.py ship-export` / `ship-import`) and run `tenant.py --tenant <customer>`
+  `release-plan`, `release-rehearse` (copies only), then `release-cutover` in a window
+  agreed with the customer. `release-rollback` only before their users write to the new
+  release (later writes would be lost).
 - Monthly: restore test result, uptime, costs reviewed with the customer.
-- Exit: export (database dump, files, CSV/Excel of key records) handed over, then
-  `retire` (archive, then remove) only after written confirmation.
+- Exit, after the customer's written notice: CSV/Excel of key records exported with
+  them while the system still runs; then `tenant.py --tenant <customer> retire-export`
+  (the address is refused, the ERP stops, a final backup of database and files goes
+  to their bucket and is restored as a test). Hand them that backup within the bucket's
+  35-day lifecycle (it is deleted after that). Only after their written confirmation
+  of receipt: `retire-remove --confirm <customer>` (removes everything on the server,
+  keeps the receipts), the Cloudflare hostname and the record; deleting their Google
+  Cloud project is their decision. `retire-undo` reverses `retire-export` before that.
