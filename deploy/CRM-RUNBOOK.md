@@ -216,6 +216,16 @@ both sides; the key is piped, never typed or shown:
 K=$(openssl rand -hex 32); printf %s "$K" | sudo python3 deploy/release/tenant.py --tenant demo demo-access-key && printf %s "$K" | sudo docker exec -i jakh-crm-live node bin/crm.mjs set-demo-key; unset K
 ```
 
+Run it from the release's own checkout (r7: `~/.jakh-releases/maintenance-20261023-r7/source`),
+whose `release.py` names the running ERP container. Then check that the two keys match, from
+the CRM itself (prints only the answer; `200 {"ok": true, "users": []}` means connected; 401
+means the keys differ, 404 that demo accounts are off; before the release the demo ERP answers
+400, invalid CSRF token, because it has no such endpoint):
+
+```bash
+sudo docker exec jakh-crm-live node --input-type=module -e "import {openDatabase,settings} from '/app/server/db.mjs'; const k=settings(openDatabase(process.env.CRM_DB)).demo_access_key; const r=await fetch('https://demo.jakh.net/jakh/demo-access',{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+k,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({action:'status',emails:[]})}); console.log('demo-access check:', r.status, await r.text())"
+```
+
 Then on a deal: **Demo account → Give demo access** (the lead's email, name, language and
 days; 3 by default, at most 14). The password is shown once with a message to pass on; the
 lead signs in with their email. Extend, a new password or End access are on the same card;
