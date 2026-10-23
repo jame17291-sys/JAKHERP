@@ -56,6 +56,11 @@ class JakhDemoAccess(http.Controller):
             return _json(400, {'ok': False, 'error': 'invalid_request'})
         arguments = {key: data[key] for key in ACTIONS[action] if key in data}
         try:
-            return _json(200, getattr(env['jakh.demo.access'], '_' + action)(**arguments))
+            answer = getattr(env['jakh.demo.access'], '_' + action)(**arguments)
         except DemoAccessError as error:   # raised before anything is written
             return _json(error.status, {'ok': False, 'error': error.code})
+        # Finish the dependent computations here, as the superuser: the request's own
+        # environment has no user (the CRM has no session), and fields computed from the
+        # user's account need one.
+        env.flush_all()
+        return _json(200, answer)
