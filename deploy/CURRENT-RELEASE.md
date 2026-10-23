@@ -7,7 +7,7 @@ they are not a fresh server observation made during local cleanup.
 ## Prepared, not live: demo accounts for leads, ERP side (23 October 2026)
 
 JAKH CRM gives a lead a time-limited account on the demo ERP after the qualification meeting
-(the owner's decision of 24 October; contract and details in `docs/DEMO-ACCESS.md`; CRM side
+(the owner's decision of 23 October; contract and details in `docs/DEMO-ACCESS.md`; CRM side
 `31ef683`). In `jakh_branding`, no version change, so it ships with the next ERP release:
 `POST /jakh/demo-access` (bearer key, SHA-256 only; grant, extend, revoke, status), the lead
 signing in with their email though only its SHA-256 is stored (login `demo.xxxxxxxxxx`, first
