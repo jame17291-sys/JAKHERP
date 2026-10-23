@@ -186,6 +186,6 @@ describe('business reports', () => {
     assert.equal(report.sales.win_rate, 1);
     assert.ok(report.sources.find(row => row.key === 'referral').won === 2);
     const csv = await crm.request('GET', '/api/reports/mrr.csv', undefined, { raw: true });
-    assert.match(await csv.text(), /^﻿?month,start_usd,new_usd/);
+    assert.match(await csv.text(), /^\ufeff?month,start_usd,new_usd/);
   });
 });

@@ -505,6 +505,20 @@ const MIGRATIONS = [
     received_at TEXT NOT NULL
   );
   `,
+  `
+  ALTER TABLE subscriptions ADD COLUMN usage_key TEXT;
+  ALTER TABLE subscriptions ADD COLUMN usage_checked_at TEXT;
+  ALTER TABLE subscriptions ADD COLUMN usage_error TEXT;
+  -- Requests about a person's data: who asked is kept only as a SHA-256 of the address.
+  CREATE TABLE privacy_log (
+    id INTEGER PRIMARY KEY,
+    action TEXT NOT NULL,
+    email_sha256 TEXT NOT NULL,
+    counts TEXT NOT NULL,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    created_at TEXT NOT NULL
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

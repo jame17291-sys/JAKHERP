@@ -666,6 +666,7 @@ async function viewCompanies({ params }) {
       <form class="filter-row" data-form="companies-filter"><input type="search" name="q" value="${q}" placeholder="Company, contact or email" aria-label="Search companies"></form>
       <a class="filter ${archived ? 'on' : ''}" href="${withParams('#/companies', params, { archived: archived ? '' : '1' })}">${archived ? 'Showing archived' : 'Show archived'}</a>
       <p class="toolbar-total">${plural(companies.length, 'company', 'companies')}</p>
+      ${['admin', 'sales'].includes(state.user.role) ? html`<button class="button" data-action="import">Import CSV</button>` : ''}
       <button class="button button-primary" data-action="new-company">${raw(icon('plus'))}<span>New company</span></button>
     </div>
     ${companies.length ? html`<div class="table-wrap"><table class="table">
@@ -823,10 +824,13 @@ function lifecycleCards(c) {
         ${sub.status !== 'cancelled' && sub.non_renewal_at ? html`<button class="button button-quiet danger" data-action="customer-end">End the subscription</button>` : ''}
       </div></section>
     <section class="card"><header class="card-head"><h3>Users</h3>${life.over_contract ? badge('Over contract', 'red') : ''}</header>${details([
-      ['Contracted', sub.users], ['Last count', life.latest_usage ? `${life.latest_usage.active_users} active on ${fmtDate(life.latest_usage.date)}` : 'Not recorded yet']])}
+      ['Contracted', sub.users], ['Last count', life.latest_usage ? `${life.latest_usage.active_users} active on ${fmtDate(life.latest_usage.date)}${life.latest_usage.source === 'automatic' ? ' (automatic)' : ''}` : 'Not recorded yet'],
+      ['Automatic count', sub.usage_connected ? (sub.usage_error ? html`<span class="danger-text">${sub.usage_error}</span>` : sub.usage_checked_at ? `Daily; last checked ${ago(sub.usage_checked_at)}` : 'Connected; not checked yet') : 'Not connected']])}
       ${life.over_contract ? html`<p class="notice">${life.latest_usage.active_users - sub.users} more active users than contracted. Change the users to invoice them pro rata, or agree it with the customer.</p>` : ''}
       <div class="row-actions"><button class="button" data-action="customer-usage">Record the user count</button><button class="button button-primary" data-action="customer-users">Change users</button></div>
-      <p class="muted small">Count the active users in their JAKH ERP (Settings → Users). Automatic counts from the customer's system come with the next ERP release.</p></section>
+      <div class="row-actions">${sub.usage_connected ? html`<button class="button button-quiet" data-action="usage-check">Check now</button><button class="button button-quiet" data-action="usage-connect">New key</button>
+        <button class="button button-quiet" data-action="usage-disconnect">Disconnect</button>` : html`<button class="button button-quiet" data-action="usage-connect">Connect automatic counts</button>`}</div>
+      <p class="muted small">Automatic counts ask the customer's JAKH ERP once a day how many people can sign in (no names). Or count them yourself in their system (Settings → Users).</p></section>
     ${checklist('onboarding', life.tasks.onboarding)}
     ${sub.non_renewal_at || sub.status === 'cancelled' ? checklist('offboarding', life.tasks.offboarding) : ''}`;
 }
@@ -1590,6 +1594,7 @@ async function viewSettings() {
   const [settings, account, legal, automation, inbound, users] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'),
     admin ? api('GET', '/api/legal') : { documents: [] }, admin ? api('GET', '/api/automation') : { runs: [] }, admin ? api('GET', '/api/inbound') : { emails: [] },
     admin ? api('GET', '/api/users') : { users: [] }]);
+  const privacyLog = admin ? await api('GET', '/api/privacy') : { log: [] };
   state.settings = settings;
   const body = html`<div class="settings">
     ${admin ? html`${teamCard(users)}
@@ -1686,6 +1691,16 @@ async function viewSettings() {
         ${['enquiries', 'companies', 'contacts', 'deals', 'quotes', 'subscriptions', 'invoices', 'activities'].map(table => html`<a class="button" href="/api/export/${table}.csv" download>${table === 'subscriptions' ? 'Customers' : table[0].toUpperCase() + table.slice(1)}</a>`)}</div>
       <p class="muted small">Backups contain personal data from enquiries. Keep them somewhere private.</p>
     </section>
+    <form class="card form-grid" data-form="privacy-settings">
+      <header class="card-head wide"><h3>Personal data requests</h3><button type="button" class="link-button" data-action="privacy-clean">Clean up now</button></header>
+      <p class="help wide">When someone asks what you hold about them, or asks you to erase it (UAE PDPL and most customers' own laws): find them by email, download their data, or erase it. Invoices, quotations, signed acceptances and payments are kept, as the law requires; they name the company, not the person.</p>
+      <div class="wide actions"><button type="button" class="button" data-action="privacy-find">Find a person by email</button></div>
+      <div class="field"><label for="pr-days">Delete spam enquiries after (days)</label><input id="pr-days" type="number" name="spam_retention_days" min="7" max="3650" value="${settings.spam_retention_days}" required>
+        <p class="help">Checked every morning, with ignored automatic emails and expired sign-in links.</p></div>
+      ${privacyLog.log.length ? html`<div class="wide items">${privacyLog.log.slice(0, 5).map(row => html`<div class="item"><span class="item-main"><strong>${row.action === 'erase' ? 'Erased' : 'Exported'}</strong>
+        <span class="muted">${fmtDateTime(row.created_at)}${row.user_name ? ` · ${row.user_name}` : ''} · ${Object.entries(row.counts).filter(([, n]) => n).map(([key, n]) => `${n} ${key.replace(/_/g, ' ')}`).join(', ') || 'nothing found'}</span></span></div>`)}</div>` : ''}
+      <div class="wide"><button class="button button-primary" type="submit">Save</button></div>
+    </form>
 ` : ''}
     <form class="card form-grid" data-form="password" autocomplete="on">
       <header class="card-head wide"><h3>Account</h3></header>
@@ -2168,6 +2183,61 @@ ${state.settings.legal_name}` });
       if (result.invoiceId) { toast('Users changed; a pro rata invoice is drafted.'); go(`#/invoices/${result.invoiceId}`); } else { toast('Users changed.'); rerender(); }
     },
   }),
+  import: () => {
+    const kinds = [['companies', 'Companies'], ['contacts', 'Contacts (and their companies)'], ['leads', 'Leads: a company, contact and open deal per row']];
+    const dialog = openForm({
+      title: 'Import from a spreadsheet',
+      intro: html`Save the sheet as CSV (Excel: File → Save as → CSV UTF-8). The first row names the columns; they are matched loosely, so most exports work as they are.
+        Templates: ${kinds.map(([kind, text], index) => html`${index ? ', ' : ''}<a href="/api/import/template/${kind}.csv" download>${text.split(' ')[0].replace(':', '')}</a>`)}.
+        You see what would happen before anything is saved.`,
+      fields: [{ name: 'kind', label: 'The file contains', type: 'select', required: true, options: kinds },
+        { name: 'file', label: 'CSV file', type: 'file', required: true, wide: true }],
+      values: { kind: 'leads' },
+      submitLabel: 'Check the file',
+      onSubmit: async data => {
+        const file = dialog.querySelector('input[name=file]').files[0];
+        if (!file) throw new Error('Choose the CSV file.');
+        if (file.size > 2 * 1024 * 1024) throw new Error('The file is larger than 2 MB. Split it into smaller files.');
+        const csv = await file.text();
+        const preview = await api('POST', '/api/import/preview', { kind: data.kind, csv });
+        setTimeout(() => importResult(data.kind, csv, preview), 0);
+      },
+    });
+    dialog.querySelector('input[name=file]').setAttribute('accept', '.csv,text/csv');
+  },
+  'privacy-clean': async () => {
+    const done = await api('POST', '/api/privacy/clean-up', {});
+    toast(`Removed ${plural(done.spam_enquiries, 'spam enquiry', 'spam enquiries')}, ${plural(done.ignored_emails, 'ignored email')} and ${plural(done.expired_links + done.expired_sessions, 'expired link or session', 'expired links and sessions')}.`);
+  },
+  'privacy-find': () => openForm({
+    title: 'Find a person', intro: 'Everything held under this email address.',
+    fields: [{ name: 'email', label: 'Email', type: 'email', required: true }],
+    submitLabel: 'Find',
+    onSubmit: async data => {
+      const found = await api('POST', '/api/privacy/find', data);
+      setTimeout(() => privacyResult(found), 0);
+    },
+  }),
+  'usage-connect': async () => {
+    const sub = current.subscription;
+    if (sub.usage_connected && !(await confirmDialog({ title: 'Make a new key?', message: 'The current key stops working until the new one is set on the server.', confirmLabel: 'New key' }))) return;
+    const { key, command } = await api('POST', `/api/customers/${sub.id}/usage/connect`, {});
+    rerender();
+    setTimeout(() => openForm({ title: 'Set the key on the server',
+      intro: html`On the server that runs ${current.company.name}'s system (Cloud Shell, then the VM), run the command below and paste this key at its hidden prompt. It is shown only now.
+        <code class="secret">${key}</code><code class="secret">${command}</code>Then use <strong>Check now</strong>. Until their system runs the JAKH release with user counts, the check says so.`,
+      fields: [], submitLabel: 'Done', onSubmit: async () => {} }), 0);
+  },
+  'usage-check': async () => {
+    const result = await api('POST', `/api/customers/${current.subscription.id}/usage/check`, {});
+    toast(result.ok ? `${plural(result.users, 'user')} can sign in (contract: ${result.contracted}).` : result.problem, result.ok ? 'ok' : 'error');
+    rerender();
+  },
+  'usage-disconnect': async () => {
+    if (!(await confirmDialog({ title: 'Disconnect automatic counts?', message: 'Daily counts stop. Counts already recorded stay.', confirmLabel: 'Disconnect' }))) return;
+    await api('POST', `/api/customers/${current.subscription.id}/usage/disconnect`, {});
+    rerender();
+  },
   'customer-usage': () => openForm({
     title: 'Record the user count', values: { date: todayUae() },
     fields: [{ name: 'active_users', label: 'Active users in their system', type: 'number', required: true, min: 0, max: 100000 }, { name: 'date', label: 'Counted on', type: 'date', required: true }, { name: 'note', label: 'Note', max: 200 }],
@@ -2376,6 +2446,10 @@ const forms = {
     });
     toast('Letterhead and quotation details saved.');
   },
+  'privacy-settings': async form => {
+    state.settings = await api('PATCH', '/api/settings', { spam_retention_days: Number(form.elements.spam_retention_days.value) });
+    toast('Saved.');
+  },
   'inbound-settings': async form => {
     state.settings = await api('PATCH', '/api/settings', { inbound_address: form.elements.inbound_address.value.trim() || null });
     toast('Saved.');
@@ -2431,6 +2505,62 @@ document.addEventListener('change', event => {
 });
 
 // ---- Sign-in -------------------------------------------------------------------------------------
+const PRIVACY_LABELS = { enquiries: ['enquiry', 'enquiries'], contacts: ['contact', 'contacts'], portal_accounts: ['portal account', 'portal accounts'],
+  support_messages: ['support message', 'support messages'], emails_sent_to_them: ['email sent to them', 'emails sent to them'], emails_from_them: ['email from them', 'emails from them'] };
+
+function privacyResult(found) {
+  const held = Object.entries(found.counts).filter(([, n]) => n);
+  const dialog = openForm({
+    title: found.email,
+    intro: held.length ? `Held: ${held.map(([key, n]) => plural(n, ...(PRIVACY_LABELS[key] || [key]))).join(', ')}.` : 'Nothing is held under this address.',
+    fields: held.length ? [{ name: 'confirm', label: 'To erase, type the address again', type: 'email', help: 'Erasing cannot be undone. Download their data first if they asked for it.' }] : [],
+    submitLabel: held.length ? 'Erase their personal data' : 'Close',
+    danger: Boolean(held.length),
+    onSubmit: async data => {
+      if (!held.length) return;
+      await api('POST', '/api/privacy/erase', { email: found.email, confirm: data.confirm || '' });
+      toast('Personal data erased.');
+      rerender();
+    },
+  });
+  if (held.length) {
+    const download = document.createElement('button');
+    download.type = 'button';
+    download.className = 'button';
+    download.textContent = 'Download their data (JSON)';
+    download.addEventListener('click', async () => {
+      const data = await api('POST', '/api/privacy/export', { email: found.email });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+      link.download = `personal-data-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+    dialog.querySelector('.modal-foot').prepend(download);
+  }
+}
+
+function importSummary(result) {
+  return html`<span class="import-summary">${plural(result.rows, 'row')}: <strong>${result.created} ${result.preview ? 'to add' : 'added'}</strong>, ${result.duplicates} already here, ${result.errors} with problems.</span>
+    ${result.columns_ignored.length ? html`<span class="muted small">Columns not used: ${result.columns_ignored.join(', ')}.</span>` : ''}
+    ${result.problems.length ? html`<span class="import-problems">${result.problems.map(row => html`<span>Row ${row.line}: ${row.message}</span>`)}</span>` : ''}`;
+}
+
+function importResult(kind, csv, preview) {
+  openForm({
+    title: preview.created ? 'Ready to import' : 'Nothing to import',
+    intro: importSummary(preview),
+    fields: [],
+    submitLabel: preview.created ? `Import ${plural(preview.created, 'row')}` : 'Close',
+    onSubmit: async () => {
+      if (!preview.created) return;
+      const done = await api('POST', '/api/import', { kind, csv });
+      toast(`${plural(done.created, 'row')} imported${done.errors ? `, ${done.errors} skipped` : ''}.`);
+      rerender();
+    },
+  });
+}
+
 /** When email is not set up, the admin passes the invitation link on privately. */
 function showLink(link) {
   openForm({ title: 'Send this link yourself', intro: html`Email is not set up on this server, so no invitation was sent. Send this link privately; it works once, within 3 days: <code class="secret">${link}</code>`,

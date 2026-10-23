@@ -17,6 +17,9 @@ import * as calendar from './calendar.mjs';
 import * as announcements from './announcements.mjs';
 import { createStripe, handleEvent } from './stripe.mjs';
 import * as team from './team.mjs';
+import * as importer from './importer.mjs';
+import * as privacy from './privacy.mjs';
+import * as usage from './usage.mjs';
 import { createInbound } from './inbound.mjs';
 import * as reports from './reports.mjs';
 import * as lifecycle from './lifecycle.mjs';
@@ -262,6 +265,20 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('POST', '/api/customers/:id/users', ({ ctx, params, body }) => lifecycle.changeUsers(ctx, id(params), body));
   route('POST', '/api/customers/:id/usage', ({ ctx, params, body }) => lifecycle.recordUsage(ctx, id(params), body));
   route('POST', '/api/customers/:id/task', ({ ctx, params, body }) => lifecycle.setTask(ctx, id(params), body));
+  route('POST', '/api/customers/:id/usage/connect', ({ ctx, params }) => usage.connectUsage(ctx, id(params)));
+  route('POST', '/api/customers/:id/usage/disconnect', ({ ctx, params }) => usage.disconnectUsage(ctx, id(params)));
+  route('POST', '/api/customers/:id/usage/check', ({ ctx, params }) => usage.checkUsage(ctx, id(params), fetchImpl));
+  route('POST', '/api/import/preview', ({ ctx, body }) => importer.runImport(ctx, { kind: body.kind, csv: body.csv, dryRun: true }), { limit: 3 * 1024 * 1024 });
+  route('POST', '/api/import', ({ ctx, body }) => importer.runImport(ctx, { kind: body.kind, csv: body.csv, dryRun: false }), { limit: 3 * 1024 * 1024 });
+  route('GET', '/api/import/template/:table.csv', ({ params, res }) => {
+    res.raw = { body: importer.template(params.table), type: 'text/csv; charset=utf-8', name: `jakh-crm-${params.table}-template.csv` };
+  });
+  // Addresses travel in the request body, never in a URL (and so never in a log).
+  route('GET', '/api/privacy', ({ ctx }) => ({ log: privacy.privacyLog(ctx) }));
+  route('POST', '/api/privacy/find', ({ ctx, body }) => privacy.findPerson(ctx, body.email));
+  route('POST', '/api/privacy/export', ({ ctx, body }) => privacy.exportPerson(ctx, body.email));
+  route('POST', '/api/privacy/erase', ({ ctx, body }) => privacy.erasePerson(ctx, body));
+  route('POST', '/api/privacy/clean-up', ({ ctx }) => privacy.retentionCleanUp(ctx));
 
   route('GET', '/api/invoices', ({ ctx, url }) => billing.listInvoices(ctx, { status: url.searchParams.get('status') || 'open', kind: url.searchParams.get('kind') || '' }));
   route('POST', '/api/invoices', ({ ctx, body }) => billing.createInvoice(ctx, body));
@@ -359,7 +376,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     res.raw = { body: billing.vatCsv(report), type: 'text/csv; charset=utf-8', name: `jakh-vat-${report.from}-${report.to}.csv` };
   });
   route('GET', '/api/automation', ({ ctx }) => ({ runs: automation.lastRuns(ctx) }));
-  route('POST', '/api/automation/run', async ({ ctx }) => automation.runDaily(ctx, { mailer, renderPdf, portal, env }));
+  route('POST', '/api/automation/run', async ({ ctx }) => automation.runDaily(ctx, { mailer, renderPdf, portal, env, fetchImpl }));
   route('GET', '/api/legal', ({ ctx }) => store.listLegal(ctx));
   route('GET', '/api/legal/:id', ({ ctx, params }) => store.getLegal(ctx, id(params)));
   route('PATCH', '/api/legal/:id', ({ ctx, params, body }) => store.updateLegal(ctx, id(params), body));
@@ -530,6 +547,6 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       res.end();
     }
   }
-  handle.runDaily = () => automation.runDaily({ db, now: now(), user: null }, { mailer, renderPdf, portal, env });
+  handle.runDaily = () => automation.runDaily({ db, now: now(), user: null }, { mailer, renderPdf, portal, env, fetchImpl });
   return handle;
 }

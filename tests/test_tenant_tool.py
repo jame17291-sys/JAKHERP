@@ -2,6 +2,7 @@
 import contextlib
 from contextlib import redirect_stdout
 import copy
+import hashlib
 import http.server
 import importlib.util
 import io
@@ -1049,6 +1050,29 @@ class TenantTool(unittest.TestCase):
                                      asked=('erp@customer.example', 'h' * 40))
         self.assertIn("'Brevo (customer.example)'", inputs[0].decode())
         self.assertIn(repr('h' * 40), inputs[0].decode())
+
+    def test_usage_key_reaches_the_erp_as_its_hash_only(self):
+        self.served()
+        key = 'u' * 43
+        commands, inputs = [], []
+
+        def fake_run(*args, input=None, **kwargs):
+            commands.append(list(args))
+            inputs.append(input or b'')
+            return SimpleNamespace(returncode=0, stderr=b'', stdout=b'JAKH_USAGE_RESULT {"usage_key_sha256_prefix": "abcd1234"}\n')
+        printed = io.StringIO()
+        with mock.patch.multiple(release, running=lambda name: True), mock.patch.object(tenant, 'run', fake_run), \
+                mock.patch('getpass.getpass', return_value=key), redirect_stdout(printed):
+            tenant.stage_usage_key(None)
+        script = inputs[0].decode()
+        self.assertIn(repr(hashlib.sha256(key.encode()).hexdigest()), script)
+        compile(script, 'usage', 'exec')
+        done = (self.home / '.jakh-tenants/ops/usage-key.receipt.json').read_text()
+        for text in (script, ' '.join(commands[0]), done, printed.getvalue()):
+            self.assertNotIn(key, text, 'the key itself never leaves the prompt')
+        with mock.patch.multiple(release, running=lambda name: True), mock.patch('getpass.getpass', return_value='short'):
+            with self.assertRaisesRegex(release.Stop, 'nothing was changed'):
+                tenant.stage_usage_key(None)
 
     def test_the_scripts_run_inside_the_image_compile(self):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):

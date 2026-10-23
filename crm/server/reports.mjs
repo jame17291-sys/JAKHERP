@@ -128,5 +128,5 @@ export function movementCsv(ctx) {
   const usd = cents => (cents / 100).toFixed(2);
   const rows = mrrMovement(ctx, 24).map(row => [row.month, usd(row.start_cents), usd(row.new_cents), usd(row.expansion_cents), usd(row.contraction_cents),
     usd(row.churn_cents), usd(row.net_cents), usd(row.mrr_cents)].join(','));
-  return `﻿${[header.join(','), ...rows].join('\r\n')}\r\n`;
+  return `\ufeff${[header.join(','), ...rows].join('\r\n')}\r\n`;
 }

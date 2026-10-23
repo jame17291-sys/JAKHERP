@@ -9,6 +9,8 @@ import * as docs from './documents.mjs';
 import { addDays, CYCLE_MONTHS } from './domain.mjs';
 import { isEmail } from './mailer.mjs';
 import * as outbox from './outbox.mjs';
+import { checkUsage } from './usage.mjs';
+import { retentionCleanUp } from './privacy.mjs';
 
 const days = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
 
@@ -63,10 +65,10 @@ export function reminderKind(dueDate, day, suspensionDays) {
   return 'suspension';
 }
 
-export async function runDaily(ctx, { mailer, renderPdf, portal, env = {} }) {
+export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl = fetch }) {
   const settings = businessSettings(ctx.db);
   const day = today(ctx);
-  const result = { day, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, needs_you: [] };
+  const result = { day, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, cleaned: {}, needs_you: [] };
   const canEmail = Boolean(mailer && isEmail(settings.business_email));
 
   // 1. Next-period invoices for active subscriptions, a few days before the period starts.
@@ -129,12 +131,26 @@ export async function runDaily(ctx, { mailer, renderPdf, portal, env = {} }) {
     result.needs_you.push('Reminders are on, but email is not set up (Brevo and the public email in Settings), so none were sent.');
   }
 
+  // 3. User counts from connected customer systems.
+  for (const sub of all(ctx.db, `SELECT subscriptions.id, companies.name FROM subscriptions JOIN companies ON companies.id = subscriptions.company_id
+    WHERE subscriptions.status IN ('onboarding', 'active', 'paused') AND subscriptions.usage_key IS NOT NULL AND subscriptions.system_address IS NOT NULL`)) {
+    const counted = await checkUsage(ctx, sub.id, fetchImpl).catch(error => ({ ok: false, problem: error.message }));
+    if (!counted.ok) result.needs_you.push(`${sub.name}: user count failed. ${counted.problem}`);
+    else {
+      result.usage_checked += 1;
+      if (counted.over) result.needs_you.push(`${sub.name}: ${counted.users} users can sign in; the contract is for ${counted.contracted}. Offer the extra users.`);
+    }
+  }
+
+  // 4. Data kept only as long as needed.
+  result.cleaned = retentionCleanUp(ctx);
+
   insert(ctx.db, 'automation_runs', { ran_at: iso(ctx), day, result: JSON.stringify(result) });
   const alertTo = env.CRM_NOTIFY_TO;
   const happened = result.invoices_drafted + result.invoices_sent + result.reminders + result.suspension_notices;
   if (mailer && isEmail(alertTo || '') && (happened || result.needs_you.length)) {
     const lines = [`Invoices drafted: ${result.invoices_drafted}`, `Invoices issued and emailed: ${result.invoices_sent}`, `Payment reminders: ${result.reminders}`,
-      `Notices before suspension: ${result.suspension_notices}`, ...(result.needs_you.length ? ['', 'Needs you:', ...result.needs_you.map(item => `- ${item}`)] : [])];
+      `Notices before suspension: ${result.suspension_notices}`, `Customer systems counted: ${result.usage_checked}`, ...(result.needs_you.length ? ['', 'Needs you:', ...result.needs_you.map(item => `- ${item}`)] : [])];
     await Promise.resolve(mailer({ to: alertTo, subject: `JAKH CRM daily round, ${day}`, text: lines.join('\n'), fromName: 'JAKH CRM' })).catch(() => {});
   }
   return result;

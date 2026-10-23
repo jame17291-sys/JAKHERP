@@ -51,6 +51,9 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           domain, one test email to the owner); on a host with the website, its own key
           and sender are read there, otherwise asked for (hidden); the key is never
           printed, in a command line or a receipt
+  usage-key  the key JAKH CRM shows under "Automatic user counts" for this customer,
+          pasted into a hidden prompt; only its SHA-256 reaches the ERP, which then
+          answers /jakh/usage (two counts, no names) for that key only
 
 A release of a served system (receipts in ~/.jakh-tenants/NAME/releases/<release folder>/).
 The release is the one this checkout's launcher belongs to, with its image and image-level
@@ -717,6 +720,32 @@ def stage_mail(_args):
             'Brevo did not accept the key or the test email; see the results above')
 
 
+USAGE_SCRIPT = '''
+import json
+env['ir.config_parameter'].sudo().set_str('jakh.usage_key_sha256', %r)
+env.cr.commit()
+print('JAKH_USAGE_RESULT ' + json.dumps({'usage_key_sha256_prefix': %r}))
+'''
+
+
+def stage_usage_key(_args):
+    """The CRM's per-system usage key: typed hidden, stored in the ERP as its SHA-256 only."""
+    import getpass
+    new_system()
+    current = state()
+    require(release.running(current['app']), '%s is not running' % current['app'])
+    key = getpass.getpass('Usage key from JAKH CRM (input hidden): ').strip()
+    require(32 <= len(key) <= 512 and not any(c.isspace() for c in key), 'That does not look like the key JAKH CRM shows; nothing was changed')
+    digest = hashlib.sha256(key.encode()).hexdigest()
+    result = run('docker', 'exec', '-i', '--user', '101:101', current['app'], 'python', '-B', '-m', 'jakh_erp', 'shell',
+                 '-c', release.CONTROL + '/clone.conf', '-d', RECORD['database'], '--no-http', input=(USAGE_SCRIPT % (digest, digest[:8])).encode(),
+                 check=False, timeout=600)
+    text = (result.stdout or b'').decode(errors='replace')
+    line = next((row for row in text.splitlines() if row.startswith('JAKH_USAGE_RESULT ')), None)
+    require(line, 'The ERP did not confirm the usage key (exit %s); see: docker logs %s' % (result.returncode, current['app']))
+    release.report(receipt('usage-key', json.loads(line.split(' ', 1)[1])))
+
+
 def stage_restart_check(_args):
     """Read-only, any time: would this system's ERP start again after a restart, a crash or a reboot?"""
     new_system()
@@ -1272,7 +1301,7 @@ STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts
           'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status, 'restart-check': stage_restart_check,
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
-          'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail}
+          'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail, 'usage-key': stage_usage_key}
 
 
 def main():

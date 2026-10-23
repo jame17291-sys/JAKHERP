@@ -8,12 +8,13 @@ export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
   'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'subscription_tasks', 'usage_records',
-  'inbound_emails', 'mrr_events', 'announcements', 'stripe_events', 'activities'];
+  'inbound_emails', 'mrr_events', 'announcements', 'stripe_events', 'privacy_log', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256', 'inbound_key_sha256']);
 
 export function exportAll(db, now) {
   // File contents stay in the database copy; the JSON lists them without their bytes.
-  const tables = Object.fromEntries(TABLES.map(table => [table, all(db, table === 'files' ? 'SELECT id, name, type, size, sha256, created_at FROM files ORDER BY id' : `SELECT * FROM ${table} ORDER BY id`)]));
+  const tables = Object.fromEntries(TABLES.map(table => [table, all(db, table === 'files' ? 'SELECT id, name, type, size, sha256, created_at FROM files ORDER BY id' : `SELECT * FROM ${table} ORDER BY id`)
+    .map(row => (table === 'subscriptions' ? { ...row, usage_key: null } : row))]));   // usage keys are made again after a restore
   return {
     format: FORMAT, schema: SCHEMA_VERSION, exported_at: new Date(now).toISOString(),
     users: all(db, 'SELECT id, email, name, role FROM users ORDER BY id'),
@@ -83,7 +84,7 @@ export function csv(db, table) {
   const columns = CSV_COLUMNS[table];
   if (!columns) throw new HttpError(404, 'There is no such export.');
   const rows = all(db, `SELECT ${columns.join(', ')} FROM ${table} ORDER BY id`);
-  return `﻿${[columns.join(','), ...rows.map(row => columns.map(column => cell(row[column])).join(','))].join('\r\n')}\r\n`;
+  return `\ufeff${[columns.join(','), ...rows.map(row => columns.map(column => cell(row[column])).join(','))].join('\r\n')}\r\n`;
 }
 
 export const CSV_TABLES = Object.keys(CSV_COLUMNS);

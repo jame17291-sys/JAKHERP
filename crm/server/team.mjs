@@ -17,12 +17,12 @@ export const ROLE_NAMES = { admin: 'Admin', sales: 'Sales', finance: 'Finance', 
 const INVITE_DAYS = 3;
 
 const WRITES = {
-  sales: [/^\/api\/(enquiries|companies|contacts|deals|quotes|customers|activities)(\/|$)/],
+  sales: [/^\/api\/(enquiries|companies|contacts|deals|quotes|customers|activities|import)(\/|$)/],
   finance: [/^\/api\/(invoices|payments|customers|companies|activities)(\/|$)/, /^\/api\/quotes\/\d+\/invoice$/],
   support: [/^\/api\/(tickets|announcements|activities)(\/|$)/, /^\/api\/contacts\/\d+\/portal$/],
 };
 const OWN_ACCOUNT = /^\/api\/(logout|logout-all|password|2fa\/[a-z]+)$/;
-const ADMIN_READS = [/^\/api\/export\//, /^\/api\/users(\/|$)/, /^\/api\/automation(\/|$)/];
+const ADMIN_READS = [/^\/api\/export\//, /^\/api\/users(\/|$)/, /^\/api\/automation(\/|$)/, /^\/api\/privacy(\/|$)/];
 const FINANCE_ONLY = [/^\/api\/(quotes|customers)\/\d+\/invoice$/];
 const SALES_DOCUMENTS = ['quote', 'agreement'];
 

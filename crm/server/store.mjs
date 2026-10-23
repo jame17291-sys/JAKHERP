@@ -108,6 +108,7 @@ const SETTINGS = {
   meeting_link: ['Video meeting link', r.httpsUrl()],
   demo_minutes: ['Demo length (minutes)', r.integer(15, 240, { required: true })],
   booking_url: ['Booking page', r.httpsUrl()],
+  spam_retention_days: ['Delete spam after (days)', r.integer(7, 3650, { required: true })],
 };
 const QUOTE = {
   contact_id: ['Contact', r.id()],
@@ -334,7 +335,9 @@ export function deleteContact(ctx, id) {
 // ---- Deals -------------------------------------------------------------------
 
 function withMonthly(row) {
-  return { ...row, monthly_cents: monthlyCents(row.users, row.price_cents) };
+  // A subscription's usage key is a secret for its customer's system: never sent to the browser.
+  const { usage_key: key, ...rest } = row;
+  return { ...rest, monthly_cents: monthlyCents(row.users, row.price_cents), ...(key !== undefined ? { usage_connected: Boolean(key) } : {}) };
 }
 
 function checkOwner(ctx, ownerId) {
@@ -902,7 +905,7 @@ export function publicSettings(ctx) {
     bank_iban: values.bank_iban, bank_swift: values.bank_swift, auto_invoice: values.auto_invoice, auto_invoice_days: Number(values.auto_invoice_days),
     reminders_enabled: values.reminders_enabled !== '0',
     inbound_address: values.inbound_address, meeting_link: values.meeting_link, demo_minutes: Number(values.demo_minutes) || 45, booking_url: values.booking_url,
-    inbound_configured: /^[0-9a-f]{64}$/.test(values.inbound_key_sha256 || ''),
+    inbound_configured: /^[0-9a-f]{64}$/.test(values.inbound_key_sha256 || ''), spam_retention_days: Number(values.spam_retention_days) || 90,
     last_inbound_at: get(ctx.db, 'SELECT max(received_at) AS at FROM inbound_emails').at,
     intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
     last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
