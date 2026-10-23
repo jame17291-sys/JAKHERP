@@ -18,6 +18,20 @@ server.keepAliveTimeout = 65_000;
 const host = env.HOST || '127.0.0.1';
 const port = Number(env.PORT || 8090);
 
+// The daily round (automatic invoices, reminders) after 07:00 UAE time, once a day.
+const UAE = 4 * 3600 * 1000;
+setInterval(async () => {
+  const local = new Date(Date.now() + UAE);
+  const day = local.toISOString().slice(0, 10);
+  if (local.getUTCHours() < 7 || db.prepare('SELECT 1 FROM automation_runs WHERE day = ?').get(day)) return;
+  try {
+    const result = await handler.runDaily();
+    console.log(JSON.stringify({ event: 'crm_daily_round', day, drafted: result.invoices_drafted, sent: result.invoices_sent, reminders: result.reminders }));
+  } catch (error) {
+    console.warn(JSON.stringify({ event: 'crm_daily_round_failure', message: String(error?.message || '').slice(0, 200) }));
+  }
+}, 10 * 60 * 1000).unref();
+
 server.listen(port, host, () => {
   console.log(JSON.stringify({ event: 'crm_started', version: VERSION, host, port, notifications: Boolean(notify), email: Boolean(mailer), pdf: Boolean(renderPdf) }));
 });

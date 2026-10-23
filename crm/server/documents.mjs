@@ -4,7 +4,7 @@
 // sandboxed renderer gets a self-contained page) and email. English or Arabic.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CURRENCIES, EMIRATES } from './domain.mjs';
+import { CURRENCIES, EMIRATES, SCOPE_SECTIONS } from './domain.mjs';
 import { html, raw } from './html.mjs';
 
 const FONT_FILES = { inter: '../public/fonts/inter-latin-wght.woff2', arabic: '../public/fonts/noto-sans-arabic-400.woff2' };
@@ -51,6 +51,7 @@ table.lines{width:100%;border-collapse:collapse;margin:12px 0 14px}
 .note{margin-top:14px;padding:8px 10px;background:#fdf1e3;color:#9a4a06;border-radius:6px;font-size:11.5px}
 .foot{margin-top:24px;padding-top:8px;border-top:1px solid #e1e7e8;text-align:center;color:#687680;font-size:10.5px}
 .legal h2{font-size:13px;margin:16px 0 4px;color:#235653}.legal p{margin:0 0 5px}
+.annex{margin-top:22px;padding-top:12px;border-top:2px solid #326c6a;break-before:auto}.annex h2{font-size:15px;color:#235653;margin:0 0 6px}.annex h3{font-size:12.5px;margin:12px 0 3px;color:#14242f}
 @page{size:A4;margin:10mm}@media print{.page{padding:0;max-width:none}}
 @media (max-width:600px){.page{padding:16px 12px}.head,.parties{flex-direction:column;gap:12px}.title{text-align:start}.signs{grid-template-columns:1fr}}
 `;
@@ -170,6 +171,8 @@ export function quoteDocument(d, { fonts = 'url' } = {}) {
     <section class="totals">${rows.map(([text, cents]) => html`<div><span>${text}</span>${amount(cents, quote.currency)}</div>`)}
       <div class="grand"><span>${words.firstTerm(quote.term_months)}</span>${amount(totals.total_cents, quote.currency)}</div></section>
     ${quote.terms ? html`<section class="terms"><p class="label">${words.terms}</p><div class="pre">${d.terms}</div></section>` : ''}
+    ${d.scope ? html`<section class="annex"><h2>${quote.language === 'ar' ? 'الملحق أ: نطاق التنفيذ' : 'Annex A: Implementation scope'}</h2>
+      ${SCOPE_SECTIONS.filter(section => d.scope[section.key]).map(section => html`<h3>${section[quote.language] || section.en}</h3><div class="pre">${d.scope[section.key]}</div>`)}</section>` : ''}
     <section class="signs">
       <div class="sign"><p class="label">${words.acceptedFor(company.name)}</p>
         ${accepted ? html`${quote.accepted_signature ? html`<img class="sigimg" src="${quote.accepted_signature}" alt="">` : ''}<p class="signed">${words.acceptedOnline(quote.accepted_name, quote.accepted_title, docDate(quote.decided_at, words))}</p>

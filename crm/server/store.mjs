@@ -5,7 +5,7 @@ import {
   ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS, DEFAULT_SETTINGS,
   EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, INVOICE_STATUSES, LANGUAGES, LINE_FREQUENCIES, LINE_TEMPLATES,
   LOGGED_ACTIVITY_KINDS, LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_QUOTE_STATUSES, OPEN_STAGES, QUOTE_INTRO, QUOTE_STATUSES, ROLES,
-  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, addDays, dubaiDate, monthlyCents, quoteTotals, replyDueAt,
+  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, AUTO_INVOICE, SCOPE_SECTIONS, addDays, dubaiDate, monthlyCents, quoteTotals, replyDueAt,
   toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
@@ -97,6 +97,9 @@ const SETTINGS = {
   bank_account_name: ['Account name', r.line(120)],
   bank_iban: ['IBAN', r.line(40)],
   bank_swift: ['SWIFT/BIC', r.line(20)],
+  auto_invoice: ['Subscription invoices', r.choice(AUTO_INVOICE, { required: true })],
+  auto_invoice_days: ['Days before the period starts', r.integer(0, 31, { required: true })],
+  reminders_enabled: ['Payment reminders', r.choice({ 1: 'On', 0: 'Off' }, { required: true })],
   quote_terms_en: ['Terms (English)', r.text(4000)],
   quote_terms_ar: ['Terms (Arabic)', r.text(4000)],
 };
@@ -564,6 +567,7 @@ export function getQuote(ctx, id) {
     deal: quote.deal_id ? get(ctx.db, 'SELECT id, title, stage, version FROM deals WHERE id = ?', quote.deal_id) : null,
     letterhead: publicSettings(ctx),
     head: letterhead(ctx.db),
+    scope: quote.scope ? JSON.parse(quote.scope) : null,
     terms: fill(quote.terms, termValues(ctx, quote.agreement_version || currentAgreement(ctx)?.version)),
     invoices: all(ctx.db, 'SELECT id, number, kind, status, amount_cents, currency FROM invoices WHERE quote_id = ? ORDER BY id', id),
     emails: all(ctx.db, "SELECT id, to_address, subject, status, created_at FROM emails WHERE kind = 'quote' AND record_id = ? ORDER BY id DESC", id),
@@ -603,6 +607,7 @@ export function createQuote(ctx, input) {
 export function updateQuote(ctx, id, input) {
   const version = requireVersion(input);
   const values = validate(QUOTE, input, { partial: true });
+  if (Object.hasOwn(input, 'scope')) values.scope = scopeValue(input.scope);
   return transaction(ctx.db, () => {
     const before = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
     if (before.status !== 'draft' && Object.keys(values).some(key => key !== 'notes')) {
@@ -622,6 +627,18 @@ export function updateQuote(ctx, id, input) {
     }
     return getQuote(ctx, id);
   });
+}
+
+/** Annex A as stored: only the known sections, plain text, or nothing at all. */
+function scopeValue(input) {
+  if (input === null) return null;
+  if (!input || typeof input !== 'object' || Array.isArray(input)) throw new FieldError('scope', 'The implementation scope is not valid.');
+  const clean = {};
+  for (const section of SCOPE_SECTIONS) {
+    const text = r.text(4000)(input[section.key], `scope_${section.key}`, section.en);
+    if (text) clean[section.key] = text;
+  }
+  return Object.keys(clean).length ? JSON.stringify(clean) : null;
 }
 
 function lineValues(input, partial) {
@@ -860,7 +877,8 @@ export function publicSettings(ctx) {
     vat_rate_bp: Number(values.vat_rate_bp), vat_charged: Boolean(values.tax_number), payment_terms_days: Number(values.payment_terms_days),
     notice_days: Number(values.notice_days), suspension_days: Number(values.suspension_days), export_days: Number(values.export_days),
     jurisdiction: values.jurisdiction, courts: values.courts, bank_name: values.bank_name, bank_account_name: values.bank_account_name,
-    bank_iban: values.bank_iban, bank_swift: values.bank_swift,
+    bank_iban: values.bank_iban, bank_swift: values.bank_swift, auto_invoice: values.auto_invoice, auto_invoice_days: Number(values.auto_invoice_days),
+    reminders_enabled: values.reminders_enabled !== '0',
     intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
     last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
   };

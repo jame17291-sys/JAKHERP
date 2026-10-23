@@ -937,7 +937,30 @@ function emailList(emails) {
 }
 
 // ---- Billing ------------------------------------------------------------------------------------
-const BILLING_TABS = [['invoice', 'Invoices'], ['proforma', 'Proformas'], ['credit_note', 'Credit notes'], ['payments', 'Payments']];
+const BILLING_TABS = [['invoice', 'Invoices'], ['proforma', 'Proformas'], ['credit_note', 'Credit notes'], ['payments', 'Payments'], ['vat', 'VAT report']];
+function quarterOf(date) {
+  const [year, month] = date.split('-').map(Number);
+  const first = Math.floor((month - 1) / 3) * 3 + 1;
+  const last = new Date(Date.UTC(year, first + 2, 0)).toISOString().slice(0, 10);
+  return [`${year}-${String(first).padStart(2, '0')}-01`, last];
+}
+async function vatTab(params) {
+  const [from, to] = params.get('from') && params.get('to') ? [params.get('from'), params.get('to')] : quarterOf(todayUae());
+  const report = await api('GET', `/api/reports/vat?${new URLSearchParams({ from, to })}`);
+  const aed = fils => money(fils, 'AED', { exact: true });
+  return html`<form class="filter-row" data-form="vat-filter"><label class="inline-field"><span>From</span><input type="date" name="from" value="${from}"></label>
+      <label class="inline-field"><span>To</span><input type="date" name="to" value="${to}"></label><button class="button" type="submit">Show</button>
+      <a class="button" href="/api/reports/vat.csv?${new URLSearchParams({ from, to })}" download>${raw(icon('download'))}<span>CSV for your accountant</span></a></form>
+    <div class="kpis kpis-small">${kpi('#/billing?tab=vat', 'Output VAT', aed(report.totals.vat_aed_fils), 'issued invoices less credit notes')}
+      ${kpi('#/billing?tab=vat', 'Standard-rated supplies', aed(report.totals.standard_rated_net_aed_fils), 'net, at 5%')}
+      ${kpi('#/billing?tab=vat', 'Zero-rated or no VAT', aed(report.totals.zero_rated_net_aed_fils), 'net')}
+      ${kpi('#/billing?tab=vat', 'Documents', report.rows.length, `${fmtDate(from)} – ${fmtDate(to)}`)}</div>
+    ${report.rows.length ? html`<div class="table-wrap"><table class="table"><thead><tr><th>Number</th><th>Date</th><th>Customer</th><th>TRN</th><th class="num">Net</th><th class="num">VAT</th><th class="num">Net (AED)</th><th class="num">VAT (AED)</th></tr></thead>
+      <tbody>${report.rows.map(row => html`<tr data-href="#/invoices/${row.id}"><td class="nowrap"><strong>${row.number}</strong></td><td class="nowrap">${fmtDate(row.issue_date)}</td><td dir="auto">${row.company}</td>
+        <td dir="ltr">${row.customer_trn || ''}</td><td class="num">${money(row.net_cents, row.currency, { exact: true })}</td><td class="num">${money(row.vat_cents, row.currency, { exact: true })}</td>
+        <td class="num">${aed(row.net_aed_fils)}</td><td class="num">${aed(row.vat_aed_fils)}</td></tr>`)}</tbody></table></div>` : empty('No issued invoices in this period', 'Choose another period.')}
+    <p class="footnote">USD amounts are converted to AED at 3.6725. This summary is for your accountant to check and file; it is not a VAT return.</p>`;
+}
 const INVOICE_FILTERS = [['open', 'Unpaid'], ['overdue', 'Overdue'], ['draft', 'Drafts'], ['paid', 'Paid'], ['all', 'All']];
 function invoiceState(invoice) {
   if (invoice.status === 'draft') return badge('Draft', 'grey');
@@ -970,7 +993,7 @@ async function viewBilling({ params }) {
   const tab = params.get('tab') || 'invoice';
   const status = params.get('status') || (tab === 'invoice' ? 'open' : 'all');
   const [list, s] = await Promise.all([
-    tab === 'payments' ? api('GET', '/api/payments') : api('GET', `/api/invoices?${new URLSearchParams({ status, kind: tab })}`), api('GET', '/api/summary')]);
+    tab === 'payments' ? api('GET', '/api/payments') : tab === 'vat' ? vatTab(params) : api('GET', `/api/invoices?${new URLSearchParams({ status, kind: tab })}`), api('GET', '/api/summary')]);
   const body = html`<div class="kpis kpis-small">
       ${kpi('#/billing', 'Unpaid', usd(s.billing.outstanding_usd_cents), 'issued invoices, balance due')}
       ${kpi('#/billing?status=overdue', 'Overdue', usd(s.billing.overdue_usd_cents), plural(s.billing.overdue, 'invoice'), s.billing.overdue ? 'bad' : '')}
@@ -982,7 +1005,7 @@ async function viewBilling({ params }) {
       <span class="push"></span>
       <button class="button" data-action="payment-new">Record payment</button>
       <button class="button button-primary" data-action="new-invoice">${raw(icon('plus'))}<span>New invoice</span></button></div>
-    ${tab === 'payments' ? (list.payments.length ? paymentTable(list.payments) : empty('No payments yet', 'Record a payment when a bank transfer arrives; the receipt is made for you.'))
+    ${tab === 'vat' ? list : tab === 'payments' ? (list.payments.length ? paymentTable(list.payments) : empty('No payments yet', 'Record a payment when a bank transfer arrives; the receipt is made for you.'))
       : list.invoices.length ? invoiceTable(list.invoices) : empty('Nothing here', tab === 'invoice' ? 'Make an invoice from an accepted quotation, from a customer subscription, or with New invoice.' : 'None yet.')}
     ${s.billing && !state.settings.vat_charged ? html`<p class="footnote">VAT is not charged: there is no TRN in Settings → VAT and invoicing. Once JAKH Enterprises is registered, enter the TRN and new documents become tax invoices at 5%.</p>` : ''}`;
   return { title: 'Billing', body };
@@ -1203,6 +1226,10 @@ async function viewQuote({ id }) {
           <td class="row-buttons"><button class="link-button" data-action="quote-line-edit" data-id="${line.id}">Edit</button><button class="link-button danger" data-action="quote-line-delete" data-id="${line.id}">Remove</button></td></tr>`)}
         ${d.lines.length ? '' : html`<tr><td colspan="7" class="muted">No lines yet.</td></tr>`}</tbody></table></div></section>`
         : html`<p class="muted small">${quote.sent_at ? `Sent ${fmtDateTime(quote.sent_at)}${quote.agreement_version ? `, under agreement version ${quote.agreement_version}` : ''}. ` : ''}${quote.decided_at ? `${label('quoteStatuses', quote.status)} ${fmtDateTime(quote.decided_at)}. ` : ''}A sent quotation is not changed; Duplicate makes a new version.</p>`}
+      <section class="card"><header class="card-head"><h3>Implementation scope (Annex A)</h3>
+        ${draft ? html`<span class="row-buttons"><button class="link-button" data-action="quote-scope">${d.scope ? 'Edit' : 'Add'}</button>${d.scope ? html`<button class="link-button danger" data-action="quote-scope-remove">Remove</button>` : ''}</span>` : ''}</header>
+        ${d.scope ? html`<dl class="details">${state.meta.scopeSections.filter(section => d.scope[section.key]).map(section => html`<div><dt>${section.en}</dt><dd class="pre clip-3" dir="auto">${d.scope[section.key]}</dd></div>`)}</dl>`
+          : html`<p class="muted small">${d.lines.some(line => line.frequency === 'once') ? 'This quotation has one-off services but no written scope. Add one so the customer accepts what is included.' : 'Add one when the quotation includes implementation, migration or training.'}</p>`}</section>
       ${d.invoices.length ? html`<section class="card"><header class="card-head"><h3>Invoices from this quotation</h3></header><div class="items">${d.invoices.map(item => html`<a class="item" href="#/invoices/${item.id}">
         <span class="item-main"><strong>${item.status === 'draft' ? 'Draft' : item.number}</strong><span class="muted">${label('invoiceKinds', item.kind)}</span></span>${money(item.amount_cents, item.currency, { exact: true })}</a>`)}</div></section>` : ''}
       ${quote.notes ? html`<p class="pre small"><strong>Internal notes:</strong> ${quote.notes}</p>` : ''}
@@ -1328,7 +1355,7 @@ async function viewTicket({ id }) {
 
 // ---- Settings ------------------------------------------------------------------------------------
 async function viewSettings() {
-  const [settings, account, legal] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal')]);
+  const [settings, account, legal, automation] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal'), api('GET', '/api/automation')]);
   state.settings = settings;
   const body = html`<div class="settings">
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
@@ -1373,6 +1400,16 @@ async function viewSettings() {
       <div class="field"><label for="b-swift">SWIFT/BIC</label><input id="b-swift" name="bank_swift" value="${settings.bank_swift}" maxlength="20" dir="ltr"></div>
       <p class="help wide">Tax invoices show both parties' details and TRNs, VAT per line and, for USD invoices, the totals in AED at 3.6725. Have your accountant check one before you rely on it. The UAE has announced mandatory e-invoicing through accredited providers, phased in from 2026 to 2027 by company size; these PDFs are not e-invoices.</p>
       <div class="wide"><button class="button button-primary" type="submit">Save VAT and invoicing</button></div>
+    </form>
+    <form class="card form-grid" data-form="automation-settings">
+      <header class="card-head wide"><h3>Automation</h3><button type="button" class="link-button" data-action="automation-run">Run the daily round now</button></header>
+      <p class="help wide">Every morning after 07:00 UAE time: next-period invoices for active subscriptions, and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension the agreement requires. You get an email with what happened and what needs you.</p>
+      <div class="field wide"><label for="au-mode">Subscription invoices</label><select id="au-mode" name="auto_invoice">${Object.entries(state.meta.autoInvoice).map(([key, text]) => html`<option value="${key}" ${settings.auto_invoice === key ? raw('selected') : ''}>${text}</option>`)}</select></div>
+      <div class="field"><label for="au-days">Days before the period starts</label><input id="au-days" type="number" name="auto_invoice_days" min="0" max="31" value="${settings.auto_invoice_days}" required></div>
+      <div class="field"><label for="au-rem">Payment reminders</label><select id="au-rem" name="reminders_enabled"><option value="1" ${settings.reminders_enabled ? raw('selected') : ''}>On</option><option value="0" ${settings.reminders_enabled ? '' : raw('selected')}>Off</option></select></div>
+      ${automation.runs.length ? html`<div class="wide items">${automation.runs.slice(0, 5).map(run => html`<div class="item"><span class="item-main"><strong>${fmtDate(run.day)}</strong>
+        <span class="muted">${run.result.invoices_drafted} drafted · ${run.result.invoices_sent} emailed · ${run.result.reminders} reminders · ${run.result.suspension_notices} suspension notices${run.result.needs_you.length ? ` · ${run.result.needs_you.length} need you` : ''}</span></span></div>`)}</div>` : html`<p class="muted small wide">Not run yet.</p>`}
+      <div class="wide"><button class="button button-primary" type="submit">Save automation</button></div>
     </form>
     <form class="card form-grid" data-form="agreement-settings">
       <header class="card-head wide"><h3>Agreement</h3></header>
@@ -1764,6 +1801,28 @@ const actions = {
     fields: [{ name: 'record', label: 'Record', type: 'textarea', rows: 18, max: 20000 }], submitLabel: 'Copy',
     onSubmit: async values => { await navigator.clipboard.writeText(values.record); toast('Record copied.'); },
   }),
+  'automation-run': async () => {
+    const result = await api('POST', '/api/automation/run', {});
+    toast(`Done: ${result.invoices_drafted} drafted, ${result.invoices_sent} emailed, ${result.reminders} reminders${result.needs_you.length ? `; ${result.needs_you.length} need you` : ''}.`);
+    rerender();
+  },
+  'quote-scope': () => {
+    const d = current;
+    const language = d.quote.language;
+    const values = Object.fromEntries(state.meta.scopeSections.map(section => [section.key, d.scope?.[section.key] ?? (d.scope ? '' : section[`default_${language}`] || '')]));
+    openForm({
+      title: 'Implementation scope (Annex A)',
+      intro: 'Printed after the terms and accepted with the order. Write what is included, so both sides know what done means. Empty sections are left out.',
+      values, fields: state.meta.scopeSections.map(section => ({ name: section.key, label: section[language] || section.en, type: 'textarea', rows: 3, max: 4000 })),
+      submitLabel: 'Save scope',
+      onSubmit: async data => { await api('PATCH', `/api/quotes/${d.quote.id}`, { version: d.quote.version, scope: data }); rerender(); },
+    });
+  },
+  'quote-scope-remove': async () => {
+    if (!(await confirmDialog({ title: 'Remove the implementation scope?', message: 'Annex A is taken off this quotation.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('PATCH', `/api/quotes/${current.quote.id}`, { version: current.quote.version, scope: null });
+    rerender();
+  },
   'portal-invite': async button => {
     const person = current.contacts.find(item => item.id === Number(button.dataset.id));
     const result = await api('POST', `/api/contacts/${person.id}/portal`, { action: 'invite' });
@@ -1853,6 +1912,7 @@ const forms = {
   'enquiry-filter': form => go(withParams('#/enquiries', new URLSearchParams(location.hash.split('?')[1] || ''), { q: form.elements.q.value.trim(), kind: form.elements.kind.value })),
   'pipeline-filter': form => go(withParams('#/pipeline', new URLSearchParams(location.hash.split('?')[1] || ''), {
     q: form.elements.q.value.trim(), source: form.elements.source.value, stage: form.elements.stage?.value === 'open' ? '' : form.elements.stage?.value || '' })),
+  'vat-filter': form => go(`#/billing?tab=vat&from=${form.elements.from.value}&to=${form.elements.to.value}`),
   'companies-filter': form => go(withParams('#/companies', new URLSearchParams(location.hash.split('?')[1] || ''), { q: form.elements.q.value.trim() })),
   'enquiry-notes': async form => {
     await api('PATCH', `/api/enquiries/${current.enquiry.id}`, { version: current.enquiry.version, follow_up_date: form.elements.follow_up_date.value || null, notes: form.elements.notes.value });
@@ -1889,6 +1949,11 @@ const forms = {
       quote_terms_en: text('quote_terms_en'), quote_terms_ar: text('quote_terms_ar'),
     });
     toast('Letterhead and quotation details saved.');
+  },
+  'automation-settings': async form => {
+    state.settings = await api('PATCH', '/api/settings', { auto_invoice: form.elements.auto_invoice.value, auto_invoice_days: Number(form.elements.auto_invoice_days.value),
+      reminders_enabled: form.elements.reminders_enabled.value });
+    toast('Automation saved.');
   },
   'billing-settings': async form => {
     const vat = inputToCents(form.elements.vat_rate.value);

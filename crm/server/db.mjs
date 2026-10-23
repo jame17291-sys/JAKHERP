@@ -393,6 +393,23 @@ const MIGRATIONS = [
   );
   CREATE INDEX usage_subscription ON usage_records(subscription_id, date);
   `,
+  `
+  ALTER TABLE quotes ADD COLUMN scope TEXT;
+  ALTER TABLE subscriptions ADD COLUMN suspension_notice_at TEXT;
+  CREATE TABLE reminders (
+    id INTEGER PRIMARY KEY,
+    invoice_id INTEGER NOT NULL REFERENCES invoices(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    sent_at TEXT NOT NULL,
+    UNIQUE (invoice_id, kind)
+  );
+  CREATE TABLE automation_runs (
+    id INTEGER PRIMARY KEY,
+    ran_at TEXT NOT NULL,
+    day TEXT NOT NULL,
+    result TEXT NOT NULL
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

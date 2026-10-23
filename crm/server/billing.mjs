@@ -472,6 +472,37 @@ export function receivables(ctx) {
     drafts: get(ctx.db, "SELECT count(*) AS n FROM invoices WHERE status = 'draft'").n };
 }
 
+/** Output VAT for a period: issued invoices and credit notes (credit notes negative), in AED at the peg. */
+export function vatReport(ctx, { from, to }) {
+  const start = r.date({ required: true })(from, 'from', 'From');
+  const end = r.date({ required: true })(to, 'to', 'To');
+  if (end < start) throw new FieldError('to', 'The period ends before it starts.');
+  const rows = all(ctx.db, `SELECT invoices.*, companies.name AS company_name FROM invoices JOIN companies ON companies.id = invoices.company_id
+    WHERE invoices.kind IN ('invoice', 'credit_note') AND invoices.status IN ('sent', 'paid') AND invoices.issue_date BETWEEN ? AND ?
+    ORDER BY invoices.issue_date, invoices.id`, start, end).map(invoice => {
+    const totals = invoiceTotals(lines(ctx, invoice.id));
+    const sign = invoice.kind === 'credit_note' ? -1 : 1;
+    const snapshot = invoice.snapshot ? JSON.parse(invoice.snapshot) : {};
+    const rate = CURRENCIES[invoice.currency] === 1 ? CURRENCIES.AED : 1;   // USD to AED at 3.6725; AED as is
+    return { id: invoice.id, number: invoice.number, kind: invoice.kind, issue_date: invoice.issue_date, company: invoice.company_name,
+      customer_trn: snapshot.company?.trn || null, currency: invoice.currency, net_cents: sign * totals.net_cents, vat_cents: sign * totals.tax_cents,
+      total_cents: sign * totals.total_cents, net_aed_fils: Math.round(sign * totals.net_cents * rate), vat_aed_fils: Math.round(sign * totals.tax_cents * rate),
+      rates: totals.rates.map(item => item.tax_bp) };
+  });
+  const sum = key => rows.reduce((total, row) => total + row[key], 0);
+  return { from: start, to: end, rows, totals: { net_aed_fils: sum('net_aed_fils'), vat_aed_fils: sum('vat_aed_fils'),
+    standard_rated_net_aed_fils: rows.filter(row => row.rates.includes(500)).reduce((total, row) => total + row.net_aed_fils, 0),
+    zero_rated_net_aed_fils: rows.filter(row => !row.rates.length).reduce((total, row) => total + row.net_aed_fils, 0) } };
+}
+
+export function vatCsv(report) {
+  const cell = value => { const text = value === null || value === undefined ? '' : String(value); return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text; };
+  const header = ['number', 'type', 'issue_date', 'customer', 'customer_trn', 'currency', 'net', 'vat', 'total', 'net_aed', 'vat_aed'];
+  const rows = report.rows.map(row => [row.number, row.kind, row.issue_date, row.company, row.customer_trn, row.currency, (row.net_cents / 100).toFixed(2),
+    (row.vat_cents / 100).toFixed(2), (row.total_cents / 100).toFixed(2), (row.net_aed_fils / 100).toFixed(2), (row.vat_aed_fils / 100).toFixed(2)]);
+  return `\ufeff${[header, ...rows].map(row => row.map(cell).join(',')).join('\r\n')}\r\n`;
+}
+
 export function invoiceHistory(ctx, invoice) {
   return activities(ctx, 'company_id', invoice.company_id).filter(item => item.body.includes(invoice.number)).slice(0, 50);
 }

@@ -11,6 +11,7 @@ import { MAX_INTAKE_BYTES, cleanSubmission, storeEnquiry } from './intake.mjs';
 import * as billing from './billing.mjs';
 import * as outbox from './outbox.mjs';
 import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
+import * as automation from './automation.mjs';
 import * as lifecycle from './lifecycle.mjs';
 import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
@@ -296,6 +297,13 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     const { pdf, filename } = await outbox.pdfFor(ctx, params.type, id(params), renderPdf);
     res.raw = { body: pdf, type: 'application/pdf', name: filename, inline: true };
   });
+  route('GET', '/api/reports/vat', ({ ctx, url }) => billing.vatReport(ctx, Object.fromEntries(url.searchParams)));
+  route('GET', '/api/reports/vat.csv', ({ ctx, url, res }) => {
+    const report = billing.vatReport(ctx, Object.fromEntries(url.searchParams));
+    res.raw = { body: billing.vatCsv(report), type: 'text/csv; charset=utf-8', name: `jakh-vat-${report.from}-${report.to}.csv` };
+  });
+  route('GET', '/api/automation', ({ ctx }) => ({ runs: automation.lastRuns(ctx) }));
+  route('POST', '/api/automation/run', async ({ ctx }) => automation.runDaily(ctx, { mailer, renderPdf, portal, env }));
   route('GET', '/api/legal', ({ ctx }) => store.listLegal(ctx));
   route('GET', '/api/legal/:id', ({ ctx, params }) => store.getLegal(ctx, id(params)));
   route('PATCH', '/api/legal/:id', ({ ctx, params, body }) => store.updateLegal(ctx, id(params), body));
@@ -389,7 +397,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     return send(res, 200, req.method === 'HEAD' ? '' : file.body, headers);
   }
 
-  return async function handle(req, res) {
+  async function handle(req, res) {
     let url;
     try {
       url = new URL(req.url || '/', 'http://crm.invalid');
@@ -419,5 +427,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       if (!res.headersSent) return json(res, 500, { message: 'Something went wrong. Reload the page and check your last change.' });
       res.end();
     }
-  };
+  }
+  handle.runDaily = () => automation.runDaily({ db, now: now(), user: null }, { mailer, renderPdf, portal, env });
+  return handle;
 }

@@ -138,7 +138,30 @@ export const DEFAULT_SETTINGS = {
   bank_account_name: '',
   bank_iban: '',
   bank_swift: '',
+  auto_invoice: 'draft',
+  auto_invoice_days: '7',
+  reminders_enabled: '1',
 };
+export const AUTO_INVOICE = { off: 'Off', draft: 'Draft them for me to check and send', send: 'Issue and email them automatically' };
+
+// Annex A of a quotation: the implementation scope, accepted with the order. Headings in
+// both languages; bodies are written per customer (standard wording only where it is generic).
+export const SCOPE_SECTIONS = [
+  { key: 'modules', en: 'Modules and processes in scope', ar: 'التطبيقات والعمليات المشمولة' },
+  { key: 'migration', en: 'Data migration', ar: 'ترحيل البيانات' },
+  { key: 'training', en: 'Training', ar: 'التدريب' },
+  { key: 'timeline', en: 'Timeline and milestones', ar: 'الجدول الزمني والمراحل' },
+  { key: 'acceptance', en: 'Acceptance', ar: 'القبول',
+    default_en: "Each milestone is accepted in writing by the Customer once its acceptance criteria are met. Go-live follows the Customer's written acceptance.",
+    default_ar: 'يقبل العميل كل مرحلة كتابياً عند استيفاء معايير قبولها، ويبدأ التشغيل بعد القبول الكتابي من العميل.' },
+  { key: 'customer', en: 'Customer responsibilities', ar: 'مسؤوليات العميل',
+    default_en: 'The Customer names a project lead, makes its data and staff available for workshops and training on time, and provides the Google Cloud project as agreed.',
+    default_ar: 'يعيّن العميل مسؤولاً للمشروع، ويتيح بياناته وموظفيه لورش العمل والتدريب في الوقت المحدد، ويوفر مشروع Google Cloud كما اتُّفق.' },
+  { key: 'out_of_scope', en: 'Out of scope', ar: 'خارج النطاق' },
+  { key: 'change', en: 'Changes to the scope', ar: 'تعديل النطاق',
+    default_en: 'Work outside this scope is agreed in writing before it starts and quoted separately.',
+    default_ar: 'يُتفق كتابياً على أي عمل خارج هذا النطاق قبل البدء به، ويُسعَّر بشكل منفصل.' },
+];
 
 // Asia/Dubai is UTC+4 all year (no daylight saving). The UAE weekend is
 // Saturday and Sunday. Public holidays are not counted here.
@@ -183,5 +206,6 @@ export function meta() {
     loggedActivityKinds: LOGGED_ACTIVITY_KINDS, currencies: CURRENCIES,
     quoteStatuses: QUOTE_STATUSES, lineFrequencies: LINE_FREQUENCIES, termMonths: TERM_MONTHS, lineTemplates: LINE_TEMPLATES,
     quoteIntro: QUOTE_INTRO, invoiceKinds: INVOICE_KINDS, paymentMethods: PAYMENT_METHODS, vatTreatments: VAT_TREATMENTS,
+    autoInvoice: AUTO_INVOICE, scopeSections: SCOPE_SECTIONS,
   };
 }
