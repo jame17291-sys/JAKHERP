@@ -49,13 +49,25 @@ const deals = [
   ['Fictional Facades LLC', 'specialist', 'dubai', 'negotiation', 18, 'Agree the go-live month', 5],
   ['Sample Interiors Group', 'fitout', 'ajman', 'new', null, null, null],
 ];
+const dealIds = {};
 for (const [name, segment, emirate, stage, users, step, days] of deals) {
   const { id: companyId } = store.createCompany(ctx, { name, segment, emirate, size: '51-200' });
   store.createContact(ctx, { company_id: companyId, name: `Contact at ${name}`, title: 'Commercial manager', email: `${name.split(' ')[0].toLowerCase()}@example.com`, phone: '+971 4 000 0000' });
   const { id } = store.createDeal(ctx, { company_id: companyId, title: `${name} — JAKH ERP`, stage, source: 'referral', users, next_step: step, next_step_date: days === null ? null : date(days),
     demo_at: stage === 'demo' ? new Date(now + 2 * DAY).toISOString() : null, expected_close: date(30) });
   store.addActivity({ ...ctx, now: now - DAY }, { kind: 'call', body: `Sample call note for ${name} (fictional).`, deal_id: id, occurred_at: at(1) });
+  dealIds[name] = id;
 }
+
+// Sample quotations: one sent in English, one Arabic draft with an implementation line.
+const { id: sentQuote } = store.createQuote(ctx, { deal_id: dealIds['Placeholder Builders'] });
+let quote = store.getQuote(ctx, sentQuote);
+quote = store.addQuoteLine(ctx, sentQuote, { version: quote.quote.version, description: 'Implementation (one-off)', frequency: 'once', quantity: 1, unit_cents: 750000, discount_bp: 1000 });
+quote = store.updateQuote(ctx, sentQuote, { version: quote.quote.version, billing_cycle: 'quarterly', tax_bp: 500, tax_label: 'VAT' });
+store.setQuoteStatus(ctx, sentQuote, { version: quote.quote.version, status: 'sent' });
+const { id: arabicQuote } = store.createQuote(ctx, { deal_id: dealIds['Illustrative Civil Co.'], language: 'ar' });
+quote = store.getQuote(ctx, arabicQuote);
+store.addQuoteLine(ctx, arabicQuote, { version: quote.quote.version, description: 'التنفيذ (لمرة واحدة)', frequency: 'once', quantity: 1, unit_cents: 1200000 });
 
 const { id: wonCompany } = store.createCompany(ctx, { name: 'Example Projects Contracting', segment: 'general', emirate: 'dubai', size: '201-500' });
 const { id: wonDeal } = store.createDeal(ctx, { company_id: wonCompany, title: 'Example Projects Contracting — JAKH ERP', stage: 'negotiation', source: 'website_demo', users: 35 });

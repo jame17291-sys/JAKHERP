@@ -3,9 +3,10 @@
 import { all, get, insert, run, settings, setSetting, touch, transaction, update } from './db.mjs';
 import {
   ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS, DEFAULT_SETTINGS,
-  EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, INVOICE_STATUSES, LANGUAGES, LOGGED_ACTIVITY_KINDS,
-  LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_STAGES, ROLES, SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS,
-  SUBSCRIPTION_STATUSES, addDays, dubaiDate, monthlyCents, replyDueAt, toUsdCents,
+  EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, INVOICE_STATUSES, LANGUAGES, LINE_FREQUENCIES, LINE_TEMPLATES,
+  LOGGED_ACTIVITY_KINDS, LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_QUOTE_STATUSES, OPEN_STAGES, QUOTE_INTRO, QUOTE_STATUSES, ROLES,
+  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, addDays, dubaiDate, monthlyCents, quoteTotals, replyDueAt,
+  toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 
@@ -82,6 +83,38 @@ const SETTINGS = {
   default_price_cents: ['Default price per user per month', r.cents({ required: true, max: 1_000_000_00 })],
   default_currency: ['Default currency', r.choice(CURRENCIES, { required: true })],
   invoice_prefix: ['Invoice number prefix', r.line(12, { required: true })],
+  legal_name: ['Legal name', r.line(120, { required: true })],
+  business_address: ['Address', r.text(500)],
+  business_email: ['Email on quotations', r.email()],
+  business_phone: ['Phone on quotations', r.phone()],
+  business_website: ['Website', r.host()],
+  tax_number: ['Tax registration number', r.line(40)],
+  quote_validity_days: ['Quotations valid for (days)', r.integer(1, 365, { required: true })],
+  quote_tax_bp: ['Tax on quotations', r.integer(0, 10000, { required: true })],
+  quote_tax_label: ['Tax name', r.line(30)],
+  quote_terms_en: ['Terms (English)', r.text(4000)],
+  quote_terms_ar: ['Terms (Arabic)', r.text(4000)],
+};
+const QUOTE = {
+  contact_id: ['Contact', r.id()],
+  language: ['Language', r.choice(LANGUAGES, { required: true })],
+  currency: ['Currency', r.choice(CURRENCIES, { required: true })],
+  issue_date: ['Date', r.date({ required: true })],
+  valid_until: ['Valid until', r.date()],
+  billing_cycle: ['Billing', r.choice(BILLING_CYCLES, { required: true })],
+  term_months: ['First term (months)', r.integer(1, 60, { required: true })],
+  tax_bp: ['Tax rate', r.integer(0, 10000, { required: true })],
+  tax_label: ['Tax name', r.line(30)],
+  intro: ['Introduction', r.text(2000)],
+  terms: ['Terms', r.text(4000)],
+  notes: ['Internal notes', r.text(5000)],
+};
+const QUOTE_LINE = {
+  description: ['Description', r.line(200, { required: true })],
+  frequency: ['Charged', r.choice(LINE_FREQUENCIES, { required: true })],
+  quantity: ['Quantity', r.integer(1, 100000, { required: true })],
+  unit_cents: ['Unit price', r.cents({ required: true, max: 1_000_000_00 })],
+  discount_bp: ['Discount', r.integer(0, 10000)],
 };
 
 function iso(ctx) {
@@ -258,6 +291,7 @@ export function getCompany(ctx, id) {
       .map(deal => ({ ...deal, monthly_cents: monthlyCents(deal.users, deal.price_cents) })),
     subscriptions: all(ctx.db, 'SELECT * FROM subscriptions WHERE company_id = ? ORDER BY created_at DESC', id).map(withMonthly),
     invoices: all(ctx.db, 'SELECT * FROM invoices WHERE company_id = ? ORDER BY issue_date DESC, id DESC', id),
+    quotes: quoteSummaries(ctx, 'WHERE quotes.company_id = ?', [id]),
     enquiries: all(ctx.db, `SELECT id, kind, status, received_at, name FROM enquiries WHERE contact_id IN (SELECT id FROM contacts WHERE company_id = ?)
       OR deal_id IN (SELECT id FROM deals WHERE company_id = ?) ORDER BY received_at DESC`, id, id),
     activities: activities(ctx, 'company_id', id),
@@ -354,6 +388,7 @@ export function getDeal(ctx, id) {
     contacts: all(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', deal.company_id),
     enquiries: all(ctx.db, 'SELECT id, kind, received_at, message FROM enquiries WHERE deal_id = ? ORDER BY received_at', id),
     subscription: get(ctx.db, 'SELECT id, status, implementation_stage FROM subscriptions WHERE deal_id = ?', id) || null,
+    quotes: quoteSummaries(ctx, 'WHERE quotes.deal_id = ?', [id]),
     activities: activities(ctx, 'deal_id', id),
   };
 }
@@ -571,6 +606,208 @@ export function updateInvoice(ctx, id, input) {
   });
 }
 
+// ---- Quotations ------------------------------------------------------------------
+
+function quoteLines(ctx, quoteId) {
+  return all(ctx.db, 'SELECT * FROM quote_lines WHERE quote_id = ? ORDER BY position, id', quoteId);
+}
+
+function quoteSummaries(ctx, where, params) {
+  const day = today(ctx);
+  return all(ctx.db, `SELECT quotes.*, companies.name AS company_name, deals.title AS deal_title FROM quotes
+    JOIN companies ON companies.id = quotes.company_id LEFT JOIN deals ON deals.id = quotes.deal_id
+    ${where} ORDER BY quotes.issue_date DESC, quotes.id DESC LIMIT 1000`, ...params).map(quote => {
+    const totals = quoteTotals(quote, quoteLines(ctx, quote.id));
+    return { ...quote, monthly_cents: totals.monthly_cents, once_cents: totals.once_cents, total_cents: totals.total_cents,
+      expired: quote.status === 'sent' && Boolean(quote.valid_until) && quote.valid_until < day };
+  });
+}
+
+function nextQuoteNumber(ctx) {
+  const prefix = `${businessSettings(ctx.db).invoice_prefix}-Q-${today(ctx).slice(0, 4)}-`;
+  const rows = all(ctx.db, "SELECT number FROM quotes WHERE number LIKE ? ESCAPE '\\'", like(prefix).slice(1));
+  const highest = rows.reduce((max, row) => Math.max(max, Number(row.number.slice(prefix.length)) || 0), 0);
+  return `${prefix}${String(highest + 1).padStart(4, '0')}`;
+}
+
+function quoteLinks(quote) {
+  return { company_id: quote.company_id, deal_id: quote.deal_id, contact_id: quote.contact_id };
+}
+
+function editableQuote(ctx, id) {
+  const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
+  if (quote.status !== 'draft') throw new HttpError(400, 'Only a draft can be changed. Duplicate it to make a new version.');
+  return quote;
+}
+
+export function listQuotes(ctx, { status = 'open' } = {}) {
+  if (status === 'open') return { quotes: quoteSummaries(ctx, `WHERE quotes.status IN (${OPEN_QUOTE_STATUSES.map(() => '?').join(', ')})`, OPEN_QUOTE_STATUSES) };
+  if (Object.hasOwn(QUOTE_STATUSES, status)) return { quotes: quoteSummaries(ctx, 'WHERE quotes.status = ?', [status]) };
+  return { quotes: quoteSummaries(ctx, '', []) };
+}
+
+export function getQuote(ctx, id) {
+  const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
+  const totals = quoteTotals(quote, quoteLines(ctx, id));
+  return {
+    quote: { ...quote, expired: quote.status === 'sent' && Boolean(quote.valid_until) && quote.valid_until < today(ctx) },
+    lines: totals.lines, totals,
+    company: get(ctx.db, 'SELECT id, name, emirate, website, phone FROM companies WHERE id = ?', quote.company_id),
+    contact: quote.contact_id ? get(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE id = ?', quote.contact_id) : null,
+    contacts: all(ctx.db, 'SELECT id, name FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', quote.company_id),
+    deal: quote.deal_id ? get(ctx.db, 'SELECT id, title, stage, version FROM deals WHERE id = ?', quote.deal_id) : null,
+    letterhead: publicSettings(ctx),
+  };
+}
+
+export function createQuote(ctx, input) {
+  const values = validate({ deal_id: ['Deal', r.id()], company_id: ['Company', r.id()], language: ['Language', r.choice(LANGUAGES)] }, input);
+  return transaction(ctx.db, () => {
+    const deal = values.deal_id ? need(get(ctx.db, 'SELECT * FROM deals WHERE id = ?', values.deal_id), 'deal') : null;
+    const companyId = deal ? deal.company_id : values.company_id;
+    if (!companyId) throw new FieldError('company_id', 'Choose a deal or a company.');
+    need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', companyId), 'company');
+    const contact = deal?.contact_id ? get(ctx.db, 'SELECT id, language FROM contacts WHERE id = ?', deal.contact_id) : null;
+    const language = values.language || contact?.language || 'en';
+    const settings = businessSettings(ctx.db);
+    const base = defaults(ctx);
+    const id = insert(ctx.db, 'quotes', {
+      number: nextQuoteNumber(ctx), company_id: companyId, deal_id: deal?.id ?? null, contact_id: contact?.id ?? null, status: 'draft', language,
+      currency: deal?.currency || base.currency, issue_date: today(ctx), valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30),
+      billing_cycle: 'monthly', term_months: 12, tax_bp: Number(settings.quote_tax_bp) || 0, tax_label: settings.quote_tax_label || null,
+      intro: QUOTE_INTRO[language], terms: settings[`quote_terms_${language}`] || null, created_at: iso(ctx), updated_at: iso(ctx), version: 1,
+    });
+    const lines = [{ template: 'subscription', quantity: deal?.users || 1, unit_cents: deal?.price_cents ?? base.price_cents }];
+    if (deal?.implementation_cents) lines.push({ template: 'implementation', quantity: 1, unit_cents: deal.implementation_cents });
+    lines.forEach((line, index) => insert(ctx.db, 'quote_lines', {
+      quote_id: id, position: index + 1, description: LINE_TEMPLATES[line.template][language], frequency: LINE_TEMPLATES[line.template].frequency,
+      quantity: line.quantity, unit_cents: line.unit_cents, discount_bp: 0, created_at: iso(ctx),
+    }));
+    const quote = get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id);
+    log(ctx, 'system', `Quotation ${quote.number} drafted.`, quoteLinks(quote));
+    return { id };
+  });
+}
+
+export function updateQuote(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate(QUOTE, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const before = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
+    if (before.status !== 'draft' && Object.keys(values).some(key => key !== 'notes')) {
+      throw new HttpError(400, 'Only a draft can be changed. Duplicate it to make a new version.');
+    }
+    const after = { ...before, ...values };
+    if (after.valid_until && after.valid_until < after.issue_date) throw new FieldError('valid_until', 'This is before the quotation date.');
+    if (values.contact_id && get(ctx.db, 'SELECT company_id FROM contacts WHERE id = ?', values.contact_id)?.company_id !== before.company_id) {
+      throw new FieldError('contact_id', 'Choose a contact from this company.');
+    }
+    update(ctx.db, 'quotes', id, version, values, iso(ctx));
+    if (values.language && values.language !== before.language) {
+      // Standard line wording follows the language; lines you wrote yourself stay as they are.
+      for (const template of Object.values(LINE_TEMPLATES)) {
+        run(ctx.db, 'UPDATE quote_lines SET description = ? WHERE quote_id = ? AND description = ?', template[values.language], id, template[before.language]);
+      }
+    }
+    return getQuote(ctx, id);
+  });
+}
+
+function lineValues(input, partial) {
+  const values = validate(QUOTE_LINE, input, { partial });
+  if (Object.hasOwn(values, 'discount_bp')) values.discount_bp ??= 0;
+  return values;
+}
+
+export function addQuoteLine(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = lineValues({ discount_bp: 0, ...input }, false);
+  return transaction(ctx.db, () => {
+    editableQuote(ctx, id);
+    update(ctx.db, 'quotes', id, version, {}, iso(ctx));
+    const position = (get(ctx.db, 'SELECT max(position) AS n FROM quote_lines WHERE quote_id = ?', id).n || 0) + 1;
+    insert(ctx.db, 'quote_lines', { ...values, quote_id: id, position, created_at: iso(ctx) });
+    return getQuote(ctx, id);
+  });
+}
+
+export function updateQuoteLine(ctx, id, lineId, input) {
+  const version = requireVersion(input);
+  const values = lineValues(input, true);
+  return transaction(ctx.db, () => {
+    editableQuote(ctx, id);
+    need(get(ctx.db, 'SELECT id FROM quote_lines WHERE id = ? AND quote_id = ?', lineId, id), 'quotation line');
+    update(ctx.db, 'quotes', id, version, {}, iso(ctx));
+    const keys = Object.keys(values);
+    if (keys.length) run(ctx.db, `UPDATE quote_lines SET ${keys.map(key => `${key} = ?`).join(', ')} WHERE id = ?`, ...keys.map(key => values[key]), lineId);
+    return getQuote(ctx, id);
+  });
+}
+
+export function deleteQuoteLine(ctx, id, lineId, input) {
+  const version = requireVersion(input);
+  return transaction(ctx.db, () => {
+    editableQuote(ctx, id);
+    need(get(ctx.db, 'SELECT id FROM quote_lines WHERE id = ? AND quote_id = ?', lineId, id), 'quotation line');
+    update(ctx.db, 'quotes', id, version, {}, iso(ctx));
+    run(ctx.db, 'DELETE FROM quote_lines WHERE id = ?', lineId);
+    return getQuote(ctx, id);
+  });
+}
+
+const QUOTE_MOVES = { draft: ['sent'], sent: ['accepted', 'declined', 'draft'], accepted: ['sent'], declined: ['sent'] };
+
+export function setQuoteStatus(ctx, id, input) {
+  const version = requireVersion(input);
+  const { status } = validate({ status: ['Status', r.choice(QUOTE_STATUSES, { required: true })] }, input);
+  return transaction(ctx.db, () => {
+    const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
+    if (!QUOTE_MOVES[quote.status].includes(status)) throw new HttpError(400, `A ${QUOTE_STATUSES[quote.status].toLowerCase()} quotation cannot become ${QUOTE_STATUSES[status].toLowerCase()}.`);
+    const lines = quoteLines(ctx, id);
+    if (status === 'sent' && !lines.length) throw new HttpError(400, 'Add at least one line before sending.');
+    const changes = { status };
+    if (status === 'sent' && quote.status === 'draft') changes.sent_at = iso(ctx);
+    if (['accepted', 'declined'].includes(status)) changes.decided_at = iso(ctx);
+    if (status === 'sent' && quote.status !== 'draft') changes.decided_at = null;
+    update(ctx.db, 'quotes', id, version, changes, iso(ctx));
+    const totals = quoteTotals(quote, lines);
+    log(ctx, 'system', `Quotation ${quote.number}: ${QUOTE_STATUSES[quote.status]} → ${QUOTE_STATUSES[status]} (${(totals.total_cents / 100).toFixed(2)} ${quote.currency} for the first ${quote.term_months} months).`, quoteLinks(quote));
+    // A quotation sent is the proposal stage of its deal.
+    const deal = quote.deal_id ? get(ctx.db, 'SELECT * FROM deals WHERE id = ?', quote.deal_id) : null;
+    if (status === 'sent' && deal && ['new', 'qualified', 'demo'].includes(deal.stage)) {
+      touch(ctx.db, 'deals', deal.id, { stage: 'proposal', stage_changed_at: iso(ctx) }, iso(ctx));
+      log(ctx, 'system', `Stage: ${STAGE_IDS[deal.stage]} → ${STAGE_IDS.proposal} (quotation ${quote.number} sent).`, { company_id: deal.company_id, deal_id: deal.id });
+    }
+    return getQuote(ctx, id);
+  });
+}
+
+export function duplicateQuote(ctx, id) {
+  return transaction(ctx.db, () => {
+    const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
+    const settings = businessSettings(ctx.db);
+    const { id: _id, number: _number, status: _status, sent_at: _sent, decided_at: _decided, created_at: _created, updated_at: _updated, version: _version, ...copy } = quote;
+    const newId = insert(ctx.db, 'quotes', { ...copy, number: nextQuoteNumber(ctx), status: 'draft', issue_date: today(ctx),
+      valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    for (const line of quoteLines(ctx, id)) {
+      const { id: _line, quote_id: _quote, created_at: _at, ...rest } = line;
+      insert(ctx.db, 'quote_lines', { ...rest, quote_id: newId, created_at: iso(ctx) });
+    }
+    const created = get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', newId);
+    log(ctx, 'system', `Quotation ${created.number} drafted from ${quote.number}.`, quoteLinks(created));
+    return { id: newId };
+  });
+}
+
+export function deleteQuote(ctx, id) {
+  return transaction(ctx.db, () => {
+    const quote = editableQuote(ctx, id);
+    run(ctx.db, 'DELETE FROM quotes WHERE id = ?', id);
+    log(ctx, 'system', `Draft quotation ${quote.number} deleted.`, quoteLinks(quote));
+    return { id };
+  });
+}
+
 // ---- Activities ------------------------------------------------------------------
 
 export function addActivity(ctx, input) {
@@ -652,6 +889,7 @@ export function summary(ctx) {
     demos,
     pipeline,
     withoutNextStep: open.filter(deal => !deal.next_step || !deal.next_step_date).slice(0, 10),
+    quotes: quoteSummaries(ctx, "WHERE quotes.status = 'sent'", []).sort((a, b) => (a.valid_until || '9').localeCompare(b.valid_until || '9')).slice(0, 20),
     customers: {
       count: customers.length, onboarding: customers.filter(row => row.status === 'onboarding').length,
       users: customers.reduce((total, row) => total + row.users, 0), monthly_usd_cents: monthly, annual_usd_cents: monthly * 12,
@@ -678,6 +916,7 @@ export function search(ctx, q) {
     ...all(ctx.db, `SELECT 'deal' AS type, deals.id, deals.title, companies.name AS detail FROM deals JOIN companies ON companies.id = deals.company_id
       WHERE deals.title LIKE ? ESCAPE '\\' LIMIT 8`, pattern),
     ...all(ctx.db, "SELECT 'enquiry' AS type, id, name AS title, coalesce(company, email) AS detail FROM enquiries WHERE name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\' LIMIT 8", pattern, pattern, pattern),
+    ...all(ctx.db, "SELECT 'quote' AS type, quotes.id, quotes.number AS title, companies.name AS detail FROM quotes JOIN companies ON companies.id = quotes.company_id WHERE quotes.number LIKE ? ESCAPE '\\' LIMIT 5", pattern),
     ...all(ctx.db, "SELECT 'invoice' AS type, invoices.id, invoices.number AS title, companies.name AS detail FROM invoices JOIN companies ON companies.id = invoices.company_id WHERE invoices.number LIKE ? ESCAPE '\\' LIMIT 5", pattern),
   ];
   return { results };
@@ -693,7 +932,7 @@ export function companyOptions(ctx) {
 export function updateSettings(ctx, input) {
   const values = validate(SETTINGS, input, { partial: true });
   transaction(ctx.db, () => {
-    for (const [key, value] of Object.entries(values)) setSetting(ctx.db, key, value);
+    for (const [key, value] of Object.entries(values)) setSetting(ctx.db, key, value ?? '');
   });
   return publicSettings(ctx);
 }
@@ -702,7 +941,11 @@ export function publicSettings(ctx) {
   const values = businessSettings(ctx.db);
   return {
     business_name: values.business_name, default_price_cents: Number(values.default_price_cents), default_currency: values.default_currency,
-    invoice_prefix: values.invoice_prefix, intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
+    invoice_prefix: values.invoice_prefix, legal_name: values.legal_name, business_address: values.business_address,
+    business_email: values.business_email, business_phone: values.business_phone, business_website: values.business_website,
+    tax_number: values.tax_number, quote_validity_days: Number(values.quote_validity_days), quote_tax_bp: Number(values.quote_tax_bp),
+    quote_tax_label: values.quote_tax_label, quote_terms_en: values.quote_terms_en, quote_terms_ar: values.quote_terms_ar,
+    intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
     last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
   };
 }

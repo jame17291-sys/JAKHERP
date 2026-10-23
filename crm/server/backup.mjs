@@ -6,7 +6,7 @@ import { HttpError } from './validate.mjs';
 
 export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
-export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'subscriptions', 'invoices', 'activities'];
+export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'subscriptions', 'invoices', 'quotes', 'quote_lines', 'activities'];
 const PRIVATE_SETTINGS = new Set(['intake_key_sha256']);
 
 export function exportAll(db, now) {
@@ -56,6 +56,9 @@ const CSV_COLUMNS = {
   subscriptions: ['id', 'company_id', 'status', 'users', 'price_cents', 'currency', 'billing_cycle', 'start_date', 'implementation_stage',
     'go_live_target', 'system_address', 'next_step', 'next_step_date', 'notes'],
   invoices: ['id', 'company_id', 'subscription_id', 'number', 'description', 'issue_date', 'due_date', 'amount_cents', 'currency', 'status', 'paid_date', 'notes'],
+  quotes: ['id', 'number', 'company_id', 'deal_id', 'contact_id', 'status', 'language', 'currency', 'issue_date', 'valid_until',
+    'billing_cycle', 'term_months', 'tax_bp', 'tax_label', 'sent_at', 'decided_at', 'notes'],
+  quote_lines: ['id', 'quote_id', 'position', 'description', 'frequency', 'quantity', 'unit_cents', 'discount_bp'],
   activities: ['id', 'kind', 'occurred_at', 'company_id', 'contact_id', 'deal_id', 'enquiry_id', 'subscription_id', 'body'],
 };
 

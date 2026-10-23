@@ -56,6 +56,54 @@ export const BILLING_CYCLES = { monthly: 'Monthly', quarterly: 'Quarterly', annu
 export const CYCLE_MONTHS = { monthly: 1, quarterly: 3, annual: 12 };
 
 export const INVOICE_STATUSES = { draft: 'Draft', sent: 'Sent', paid: 'Paid', void: 'Void' };
+
+// Quotations for the JAKH ERP subscription. Lines are charged per month (the
+// subscription) or once (implementation, migration, training). The document
+// is printed in English or Arabic.
+export const QUOTE_STATUSES = { draft: 'Draft', sent: 'Sent', accepted: 'Accepted', declined: 'Declined' };
+export const OPEN_QUOTE_STATUSES = ['draft', 'sent'];
+export const LINE_FREQUENCIES = { monthly: 'Per month', once: 'One-off' };
+export const TERM_MONTHS = { 1: '1 month', 3: '3 months', 6: '6 months', 12: '12 months', 24: '24 months', 36: '36 months' };
+export const LINE_TEMPLATES = {
+  subscription: { label: 'JAKH ERP subscription', frequency: 'monthly', en: 'JAKH ERP subscription, all apps (per user, per month)', ar: 'اشتراك JAKH ERP، جميع التطبيقات (لكل مستخدم شهرياً)' },
+  implementation: { label: 'Implementation', frequency: 'once', en: 'Implementation (one-off)', ar: 'التنفيذ (لمرة واحدة)' },
+  migration: { label: 'Data migration', frequency: 'once', en: 'Data migration', ar: 'ترحيل البيانات' },
+  training: { label: 'Training', frequency: 'once', en: 'Training', ar: 'التدريب' },
+  custom: { label: 'Custom work', frequency: 'once', en: 'Custom work', ar: 'أعمال مخصصة' },
+};
+export const QUOTE_INTRO = {
+  en: 'Thank you for considering JAKH ERP. Please find our quotation below.',
+  ar: 'شكراً لاهتمامكم بنظام JAKH ERP. يسعدنا أن نقدم لكم عرض السعر التالي.',
+};
+// Only facts the owner confirmed: price basis, hosting paid to Google, about three months.
+export const QUOTE_TERMS = {
+  en: ['1. The JAKH ERP subscription includes all apps and is priced per user per month.',
+    '2. Hosting on Google Cloud is not included. It is agreed per project and paid directly to Google.',
+    '3. Implementation usually takes about three months, depending on scope.',
+    '4. This quotation is valid until the date shown.'].join('\n'),
+  ar: ['1. يشمل اشتراك JAKH ERP جميع التطبيقات، ويُسعَّر لكل مستخدم شهرياً.',
+    '2. الاستضافة على Google Cloud غير مشمولة، ويُتفق عليها لكل مشروع وتُدفع مباشرةً إلى Google.',
+    '3. يستغرق التنفيذ عادةً نحو ثلاثة أشهر حسب نطاق العمل.',
+    '4. هذا العرض صالح حتى التاريخ المذكور.'].join('\n'),
+};
+
+export function lineAmount(line) {
+  return Math.round((line.quantity * line.unit_cents * (10000 - (line.discount_bp || 0))) / 10000);
+}
+
+/** Per month, per billing period, one-off, and the first term with tax. */
+export function quoteTotals(quote, lines) {
+  const priced = lines.map(line => ({ ...line, amount_cents: lineAmount(line) }));
+  const monthly = priced.filter(line => line.frequency === 'monthly').reduce((total, line) => total + line.amount_cents, 0);
+  const once = priced.filter(line => line.frequency === 'once').reduce((total, line) => total + line.amount_cents, 0);
+  const periodMonths = CYCLE_MONTHS[quote.billing_cycle] || 1;
+  const subtotal = monthly * quote.term_months + once;
+  const tax = Math.round((subtotal * (quote.tax_bp || 0)) / 10000);
+  return {
+    lines: priced, monthly_cents: monthly, period_months: periodMonths, per_period_cents: monthly * periodMonths, once_cents: once,
+    term_months: quote.term_months, subtotal_cents: subtotal, tax_cents: tax, total_cents: subtotal + tax,
+  };
+}
 export const LOST_REASONS = {
   price: 'Price', timing: 'Timing', no_response: 'No response', competitor: 'Chose another system',
   not_fit: 'Not a fit', internal: 'Built or kept their own', other: 'Other',
@@ -72,6 +120,18 @@ export const DEFAULT_SETTINGS = {
   default_price_cents: '700',
   default_currency: 'USD',
   invoice_prefix: 'JAKH',
+  // The letterhead on quotations; empty values are left off the document.
+  legal_name: 'JAKH Enterprises',
+  business_address: '',
+  business_email: '',
+  business_phone: '',
+  business_website: 'jakh.net',
+  tax_number: '',
+  quote_validity_days: '30',
+  quote_tax_bp: '0',
+  quote_tax_label: 'VAT',
+  quote_terms_en: QUOTE_TERMS.en,
+  quote_terms_ar: QUOTE_TERMS.ar,
 };
 
 // Asia/Dubai is UTC+4 all year (no daylight saving). The UAE weekend is
@@ -115,5 +175,7 @@ export function meta() {
     implementationStages: IMPLEMENTATION_STAGES, billingCycles: BILLING_CYCLES, cycleMonths: CYCLE_MONTHS,
     invoiceStatuses: INVOICE_STATUSES, lostReasons: LOST_REASONS, activityKinds: ACTIVITY_KINDS,
     loggedActivityKinds: LOGGED_ACTIVITY_KINDS, currencies: CURRENCIES,
+    quoteStatuses: QUOTE_STATUSES, lineFrequencies: LINE_FREQUENCIES, termMonths: TERM_MONTHS, lineTemplates: LINE_TEMPLATES,
+    quoteIntro: QUOTE_INTRO,
   };
 }

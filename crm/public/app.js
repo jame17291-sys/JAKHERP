@@ -1,6 +1,6 @@
 // JAKH CRM: website enquiry → deal → demo → proposal → customer → billing.
 import {
-  addDays, ago, api, confirmDialog, dayChip, dayState, fmtDate, fmtDateTime, fmtLongToday, html, icon, isoToUaeInput,
+  addDays, ago, api, centsToInput, confirmDialog, dayChip, dayState, fmtDate, fmtDateTime, fmtLongToday, html, icon, inputToCents, isoToUaeInput,
   money, openForm, plural, raw, replyChip, session, toast, todayUae, uaeInputToIso, workday,
 } from './ui.js';
 
@@ -24,9 +24,11 @@ const STAGE_TONE = { new: 'blue', qualified: 'blue', demo: 'teal', proposal: 'te
 const ENQUIRY_TONE = { new: 'amber', replied: 'blue', converted: 'green', not_fit: 'grey', spam: 'grey' };
 const SUB_TONE = { onboarding: 'amber', active: 'green', paused: 'grey', cancelled: 'grey' };
 const INVOICE_TONE = { draft: 'grey', sent: 'blue', paid: 'green', void: 'grey' };
+const QUOTE_TONE = { draft: 'grey', sent: 'blue', accepted: 'green', declined: 'grey' };
 const stageBadge = stage => badge(stageLabel(stage), STAGE_TONE[stage]);
 const enquiryBadge = status => badge(label('enquiryStatuses', status), ENQUIRY_TONE[status]);
 const subBadge = status => badge(label('subscriptionStatuses', status), SUB_TONE[status]);
+const quoteBadge = quote => (quote.expired ? badge('Expired', 'red') : badge(label('quoteStatuses', quote.status), QUOTE_TONE[quote.status]));
 const invoiceBadge = invoice => (invoice.overdue ? badge('Overdue', 'red') : badge(label('invoiceStatuses', invoice.status), INVOICE_TONE[invoice.status]));
 const perMonth = (cents, currency = 'USD') => (cents ? html`${money(cents, currency)}<span class="per">/mo</span>` : html`<span class="muted">—</span>`);
 
@@ -83,7 +85,7 @@ function composer(link, id, placeholder = 'What happened? Call notes, an email s
 
 // ---- Shell ------------------------------------------------------------------------------
 const NAV = [
-  ['today', 'Today', 'today'], ['enquiries', 'Enquiries', 'inbox'], ['pipeline', 'Pipeline', 'pipeline'], ['companies', 'Companies', 'companies'],
+  ['today', 'Today', 'today'], ['enquiries', 'Enquiries', 'inbox'], ['pipeline', 'Pipeline', 'pipeline'], ['quotes', 'Quotations', 'quote'], ['companies', 'Companies', 'companies'],
   ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['settings', 'Settings', 'settings'],
 ];
 const TABS = ['today', 'enquiries', 'pipeline', 'customers'];
@@ -111,6 +113,7 @@ function renderShell() {
           <button class="button button-primary" data-action="toggle-new" aria-haspopup="menu" aria-expanded="false">${raw(icon('plus'))}<span class="only-desktop">New</span></button>
           <div class="menu" role="menu" hidden>
             <button role="menuitem" data-action="new-deal">Deal</button>
+            <button role="menuitem" data-action="new-quote">Quotation</button>
             <button role="menuitem" data-action="new-company">Company</button>
             <button role="menuitem" data-action="new-invoice">Invoice</button>
           </div>
@@ -156,8 +159,8 @@ async function refreshBadge() {
 }
 
 // ---- Search -----------------------------------------------------------------------------
-const SEARCH_LINKS = { company: id => `#/companies/${id}`, deal: id => `#/deals/${id}`, enquiry: id => `#/enquiries/${id}`, invoice: () => '#/billing?status=all' };
-const SEARCH_TYPES = { company: 'Company', contact: 'Contact', deal: 'Deal', enquiry: 'Enquiry', invoice: 'Invoice' };
+const SEARCH_LINKS = { company: id => `#/companies/${id}`, deal: id => `#/deals/${id}`, enquiry: id => `#/enquiries/${id}`, quote: id => `#/quotes/${id}`, invoice: () => '#/billing?status=all' };
+const SEARCH_TYPES = { company: 'Company', contact: 'Contact', deal: 'Deal', enquiry: 'Enquiry', quote: 'Quotation', invoice: 'Invoice' };
 function setupSearch() {
   const input = document.getElementById('search');
   const box = document.getElementById('search-results');
@@ -199,6 +202,8 @@ const ROUTES = [
   [/^\/enquiries(?:\/(\d+))?$/, 'enquiries', viewEnquiries],
   [/^\/pipeline$/, 'pipeline', viewPipeline],
   [/^\/deals\/(\d+)$/, 'pipeline', viewDeal],
+  [/^\/quotes$/, 'quotes', viewQuotes],
+  [/^\/quotes\/(\d+)$/, 'quotes', viewQuote],
   [/^\/companies$/, 'companies', viewCompanies],
   [/^\/companies\/(\d+)$/, 'companies', viewCompany],
   [/^\/customers$/, 'customers', viewCustomers],
@@ -305,6 +310,12 @@ async function viewToday() {
           <span class="bar-count">${row.count}</span><span class="bar-value">${row.monthly_usd_cents ? html`${usd(row.monthly_usd_cents)}<span class="per">/mo</span>` : ''}</span></a>`)}</div>
         <p class="footnote">Monthly value = users × price per user. AED amounts are added at the 3.6725 peg.</p>
       </section>
+      ${s.quotes.length ? html`<section class="card">
+        <header class="card-head"><h3>Quotations awaiting an answer</h3><a href="#/quotes?status=sent">All sent</a></header>
+        <div class="items">${s.quotes.map(quote => html`<a class="item" href="#/quotes/${quote.id}">
+          <span class="item-main"><strong dir="auto">${quote.company_name}</strong><span class="muted">${quote.number} · ${money(quote.total_cents, quote.currency)}</span></span>
+          ${validChip(quote)}</a>`)}</div>
+      </section>` : ''}
       ${s.withoutNextStep.length ? html`<section class="card">
         <header class="card-head"><h3>Deals without a next step</h3></header>
         <div class="items">${s.withoutNextStep.map(item => html`<a class="item" href="#/deals/${item.id}">
@@ -558,6 +569,7 @@ async function viewDeal({ id }) {
       ${isOpen ? html`<button class="button button-success" data-action="deal-won">${raw(icon('check'))}<span>Won</span></button><button class="button button-quiet" data-action="deal-lost">Lost</button>` : ''}
       ${deal.stage === 'lost' ? html`<button class="button" data-action="deal-reopen">Reopen</button>` : ''}
       ${d.subscription ? html`<a class="button button-primary" href="#/customers/${d.subscription.id}">Open customer · ${label('implementationStages', d.subscription.implementation_stage)}</a>` : ''}
+      ${isOpen ? html`<button class="button" data-action="quote-new" data-deal="${deal.id}">${raw(icon('quote'))}<span>New quotation</span></button>` : ''}
     </div>
     ${isOpen ? html`<ol class="stepper" aria-label="Stage">${openStages().map(stage => html`<li><button class="${stage.id === deal.stage ? 'on' : ''}" data-action="deal-stage" data-stage="${stage.id}" ${stage.id === deal.stage ? raw('aria-current="step"') : ''}>${stage.label}</button></li>`)}</ol>`
       : deal.stage === 'lost' ? html`<p class="notice">Lost ${fmtDate(deal.closed_at?.slice(0, 10))}: ${label('lostReasons', deal.lost_reason)}.</p>` : html`<p class="notice notice-good">Won ${fmtDate(deal.closed_at?.slice(0, 10))}.</p>`}
@@ -568,6 +580,7 @@ async function viewDeal({ id }) {
           ${step ? html`<p class="step-text" dir="auto">${step}</p><div class="row-actions"><button class="button button-primary" data-action="deal-step-done">${raw(icon('check'))}<span>Done — what's next?</span></button><button class="button button-quiet" data-action="deal-step-edit">Change</button></div>`
             : html`<p class="muted">No next step yet. An open deal needs one, with a date.</p><button class="button button-primary" data-action="deal-step-edit">Set the next step</button>`}
         </section>` : ''}
+        ${d.quotes.length ? html`<section class="card"><header class="card-head"><h3>Quotations</h3></header>${quoteItems(d.quotes)}</section>` : ''}
         <section class="card"><header class="card-head"><h3>History</h3></header>${composer('deal_id', deal.id)}${timeline(d.activities)}</section>
       </div>
       <aside class="record-side">
@@ -640,6 +653,7 @@ async function viewCompany({ id }) {
       <button class="button" data-action="company-edit">Edit</button>
       <button class="button" data-action="contact-new">Add contact</button>
       <button class="button button-primary" data-action="new-deal" data-company="${company.id}">${raw(icon('plus'))}<span>New deal</span></button>
+      <button class="button" data-action="quote-new" data-company="${company.id}">${raw(icon('quote'))}<span>New quotation</span></button>
       ${c.subscriptions.length ? '' : html`<button class="button" data-action="customer-new">Add as customer</button>`}
       ${c.subscriptions.length ? html`<button class="button" data-action="new-invoice" data-company="${company.id}">New invoice</button>` : ''}
       <button class="button button-quiet" data-action="company-archive">${company.archived ? 'Restore' : 'Archive'}</button>
@@ -650,6 +664,7 @@ async function viewCompany({ id }) {
           <span class="item-main"><strong dir="auto">${deal.title}</strong><span class="muted">${deal.users ? html`${plural(deal.users, 'user')} · ${perMonth(deal.monthly_cents, deal.currency)}` : 'Users not set'}</span></span>${stageBadge(deal.stage)}</a>`)}</div>` : html`<p class="muted small">No deals yet.</p>`}</section>
         ${c.subscriptions.length ? html`<section class="card"><header class="card-head"><h3>Customer</h3></header><div class="items">${c.subscriptions.map(sub => html`<a class="item" href="#/customers/${sub.id}">
           <span class="item-main"><strong>${plural(sub.users, 'user')} · ${perMonth(sub.monthly_cents, sub.currency)}</strong><span class="muted">${label('implementationStages', sub.implementation_stage)}${sub.system_address ? ` · ${sub.system_address}` : ''}</span></span>${subBadge(sub.status)}</a>`)}</div></section>` : ''}
+        ${c.quotes.length ? html`<section class="card"><header class="card-head"><h3>Quotations</h3><a href="#/quotes?status=all">All quotations</a></header>${quoteItems(c.quotes)}</section>` : ''}
         ${c.invoices.length ? html`<section class="card"><header class="card-head"><h3>Invoices</h3><a href="#/billing?status=all">Billing</a></header>${invoiceTable(c.invoices, { company: false })}</section>` : ''}
         ${c.enquiries.length ? html`<section class="card"><header class="card-head"><h3>Website enquiries</h3></header><div class="items">${c.enquiries.map(item => html`<a class="item" href="#/enquiries/${item.id}">
           <span class="item-main"><strong dir="auto">${item.name}</strong><span class="muted">${label('enquiryKinds', item.kind)} · ${fmtDateTime(item.received_at)}</span></span>${enquiryBadge(item.status)}</a>`)}</div></section>` : ''}
@@ -861,6 +876,222 @@ async function invoiceForm({ invoice = null, companyId = null, subscriptionId = 
   });
 }
 
+// ---- Quotations -----------------------------------------------------------------------------------
+const QUOTE_FILTERS = [['open', 'Open'], ['draft', 'Drafts'], ['sent', 'Sent'], ['accepted', 'Accepted'], ['declined', 'Declined'], ['all', 'All']];
+function validChip(quote) {
+  if (!quote.valid_until) return '';
+  if (quote.expired) return html`<span class="chip chip-overdue">Expired ${fmtDate(quote.valid_until, { short: true })}</span>`;
+  const state = dayState(quote.valid_until);
+  return html`<span class="chip ${state === 'today' || state === 'soon' ? 'chip-today' : 'chip-soon'}">Valid until ${fmtDate(quote.valid_until, { short: true })}</span>`;
+}
+function quoteItems(quotes) {
+  return html`<div class="items">${quotes.map(quote => html`<a class="item" href="#/quotes/${quote.id}">
+    <span class="item-main"><strong>${quote.number}</strong><span class="muted">${fmtDate(quote.issue_date)} · ${money(quote.total_cents, quote.currency)} for ${quote.term_months} months</span></span>
+    ${quoteBadge(quote)}</a>`)}</div>`;
+}
+
+async function viewQuotes({ params }) {
+  const status = params.get('status') || 'open';
+  const { quotes } = await api('GET', `/api/quotes?status=${encodeURIComponent(status)}`);
+  const body = html`<div class="toolbar"><div class="chips">${QUOTE_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/quotes${key === 'open' ? '' : `?status=${key}`}">${text}</a>`)}</div>
+      <button class="button button-primary" data-action="new-quote">${raw(icon('plus'))}<span>New quotation</span></button></div>
+    ${quotes.length ? html`<div class="table-wrap"><table class="table">
+      <thead><tr><th>Number</th><th>Customer</th><th>Deal</th><th>Date</th><th>Valid until</th><th class="num">Monthly</th><th class="num">First term</th><th>Status</th></tr></thead>
+      <tbody>${quotes.map(quote => html`<tr data-href="#/quotes/${quote.id}">
+        <td class="nowrap"><a href="#/quotes/${quote.id}"><strong>${quote.number}</strong></a></td><td dir="auto">${quote.company_name}</td>
+        <td dir="auto">${quote.deal_title || html`<span class="muted">—</span>`}</td><td class="nowrap">${fmtDate(quote.issue_date)}</td>
+        <td class="nowrap">${quote.valid_until ? fmtDate(quote.valid_until) : html`<span class="muted">—</span>`}</td>
+        <td class="num">${perMonth(quote.monthly_cents, quote.currency)}</td><td class="num">${money(quote.total_cents, quote.currency)} <span class="muted small">/ ${quote.term_months} mo</span></td>
+        <td>${quoteBadge(quote)}</td></tr>`)}</tbody></table></div>`
+      : empty('No quotations here', 'Make a quotation from a deal (New quotation on the deal) or with New quotation above.')}`;
+  return { title: 'Quotations', body };
+}
+
+// The printed document, in the quotation's language.
+const AR_MONTHS = months => (months === 1 ? 'الشهر الأول' : months === 2 ? 'أول شهرين' : months <= 10 ? `أول ${months} أشهر` : `أول ${months} شهراً`);
+const PAPER = {
+  en: {
+    title: 'Quotation', number: 'Quotation no.', date: 'Date', valid: 'Valid until', to: 'Prepared for', item: 'Description', qty: 'Qty',
+    unit: 'Unit price', discount: 'Discount', amount: 'Amount', perMonth: 'per month', monthly: 'Subscription per month',
+    billed: { quarterly: 'Billed every quarter', annual: 'Billed every year' }, once: 'One-off charges',
+    subtotal: months => `First ${months === 1 ? 'month' : `${months} months`}, before tax`, total: months => `Total for the first ${months === 1 ? 'month' : `${months} months`}`,
+    terms: 'Terms', trn: 'TRN', tax: label => label, locale: 'en-GB',
+  },
+  ar: {
+    title: 'عرض سعر', number: 'رقم العرض', date: 'التاريخ', valid: 'صالح حتى', to: 'مقدَّم إلى', item: 'البند', qty: 'الكمية',
+    unit: 'سعر الوحدة', discount: 'الخصم', amount: 'المبلغ', perMonth: 'شهرياً', monthly: 'الاشتراك الشهري',
+    billed: { quarterly: 'الفوترة كل ثلاثة أشهر', annual: 'الفوترة سنوياً' }, once: 'رسوم لمرة واحدة',
+    subtotal: months => `${AR_MONTHS(months)} قبل الضريبة`, total: months => `الإجمالي عن ${AR_MONTHS(months)}`,
+    terms: 'الشروط', trn: 'رقم التسجيل الضريبي', tax: label => (label === 'VAT' ? 'ضريبة القيمة المضافة' : label), locale: 'ar-AE',
+  },
+};
+const AR_EMIRATES = { dubai: 'دبي', abu_dhabi: 'أبوظبي', sharjah: 'الشارقة', ajman: 'عجمان', umm_al_quwain: 'أم القيوين', ras_al_khaimah: 'رأس الخيمة', fujairah: 'الفجيرة' };
+function paperDate(date, words) {
+  return date ? new Intl.DateTimeFormat(words.locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC', numberingSystem: 'latn' })
+    .format(new Date(`${date}T00:00:00Z`)) : '';
+}
+const amount = (cents, currency) => html`<span dir="ltr" class="nowrap">${money(cents, currency, { exact: true, code: true })}</span>`;
+const percent = bp => `${(bp / 100).toFixed(2).replace(/\.?0+$/, '')}%`;
+
+function quotePaper(d, { editable = false } = {}) {
+  const { quote, totals, letterhead: head, company, contact } = d;
+  const words = PAPER[quote.language] || PAPER.en;
+  const discounts = d.lines.some(line => line.discount_bp);
+  const from = [head.business_email, head.business_phone, head.business_website].filter(Boolean);
+  const rows = [
+    totals.monthly_cents ? [words.monthly, totals.monthly_cents] : null,
+    totals.monthly_cents && words.billed[quote.billing_cycle] ? [words.billed[quote.billing_cycle], totals.per_period_cents] : null,
+    totals.once_cents ? [words.once, totals.once_cents] : null,
+    quote.tax_bp ? [words.subtotal(quote.term_months), totals.subtotal_cents] : null,
+    quote.tax_bp ? [`${words.tax(quote.tax_label || 'VAT')} ${percent(quote.tax_bp)}`, totals.tax_cents] : null,
+  ].filter(Boolean);
+  return html`<article class="paper" dir="${quote.language === 'ar' ? 'rtl' : 'ltr'}" lang="${quote.language}">
+    <header class="paper-head">
+      <div class="paper-brand"><span class="brand-mark" aria-hidden="true">J</span>
+        <div class="paper-from"><strong>${head.legal_name}</strong>
+          ${head.business_address ? html`<span class="pre">${head.business_address}</span>` : ''}
+          ${from.length ? html`<span dir="ltr">${from.join('  ·  ')}</span>` : ''}
+          ${head.tax_number ? html`<span>${words.trn}: <span dir="ltr">${head.tax_number}</span></span>` : ''}</div></div>
+      <div class="paper-title"><h1>${words.title}</h1>
+        <dl class="paper-meta"><dt>${words.number}</dt><dd dir="ltr">${quote.number}</dd><dt>${words.date}</dt><dd>${paperDate(quote.issue_date, words)}</dd>
+          ${quote.valid_until ? html`<dt>${words.valid}</dt><dd>${paperDate(quote.valid_until, words)}</dd>` : ''}</dl></div>
+    </header>
+    <section class="paper-to"><p class="paper-label">${words.to}</p><strong><bdi>${company.name}</bdi></strong>
+      ${contact ? html`<span><bdi>${contact.name}</bdi>${contact.title ? html`${quote.language === 'ar' ? '، ' : ', '}<bdi>${contact.title}</bdi>` : ''}</span>` : ''}
+      ${company.emirate && company.emirate !== 'outside' ? html`<span>${quote.language === 'ar' ? AR_EMIRATES[company.emirate] : label('emirates', company.emirate)}</span>` : ''}</section>
+    ${quote.intro ? html`<p class="paper-intro pre">${quote.intro}</p>` : ''}
+    <div class="paper-lines-wrap"><table class="paper-lines">
+      <thead><tr><th>${words.item}</th><th class="num">${words.qty}</th><th class="num">${words.unit}</th>${discounts ? html`<th class="num">${words.discount}</th>` : ''}<th class="num">${words.amount}</th>${editable ? html`<th class="no-print"><span class="sr-only">Change</span></th>` : ''}</tr></thead>
+      <tbody>${d.lines.map(line => html`<tr>
+        <td><bdi>${line.description}</bdi></td><td class="num">${line.quantity}</td>
+        <td class="num">${amount(line.unit_cents, quote.currency)}${line.frequency === 'monthly' ? html` <span class="suffix">${words.perMonth}</span>` : ''}</td>
+        ${discounts ? html`<td class="num">${line.discount_bp ? percent(line.discount_bp) : '—'}</td>` : ''}
+        <td class="num">${amount(line.amount_cents, quote.currency)}${line.frequency === 'monthly' ? html` <span class="suffix">${words.perMonth}</span>` : ''}</td>
+        ${editable ? html`<td class="no-print row-buttons"><button class="link-button" data-action="quote-line-edit" data-id="${line.id}">Edit</button><button class="link-button danger" data-action="quote-line-delete" data-id="${line.id}">Remove</button></td>` : ''}
+      </tr>`)}${d.lines.length ? '' : html`<tr><td colspan="6" class="muted">No lines yet.</td></tr>`}</tbody>
+    </table></div>
+    <section class="paper-totals">
+      ${rows.map(([text, cents]) => html`<div><span>${text}</span>${amount(cents, quote.currency)}</div>`)}
+      <div class="grand"><span>${words.total(quote.term_months)}</span>${amount(totals.total_cents, quote.currency)}</div>
+    </section>
+    ${quote.terms ? html`<section class="paper-terms"><p class="paper-label">${words.terms}</p><div class="pre">${quote.terms}</div></section>` : ''}
+    <footer class="paper-foot">${head.legal_name}${head.business_website ? html` · <span dir="ltr">${head.business_website}</span>` : ''}</footer>
+  </article>`;
+}
+
+async function viewQuote({ id }) {
+  const d = await api('GET', `/api/quotes/${id}`);
+  current = d;
+  const { quote, deal } = d;
+  const draft = quote.status === 'draft';
+  const dealOpen = deal && openStages().some(stage => stage.id === deal.stage);
+  const body = html`<div class="quote-page">
+    <div class="no-print record">
+      <a class="back" href="#/quotes">${raw(icon('back'))} Quotations</a>
+      <header class="record-head">
+        <div><h2>${quote.number}</h2><p><a href="#/companies/${d.company.id}" dir="auto">${d.company.name}</a>${deal ? html` · <a href="#/deals/${deal.id}" dir="auto">${deal.title}</a>` : ''}</p></div>
+        <div class="tags">${quoteBadge(quote)}${badge(quote.language === 'ar' ? 'Arabic' : 'English')}<span class="big-money">${money(d.totals.total_cents, quote.currency)}<span class="per"> / ${quote.term_months} mo</span></span></div>
+      </header>
+      <div class="actions">
+        ${draft ? html`<button class="button" data-action="quote-edit">Edit details</button><button class="button" data-action="quote-line-add">${raw(icon('plus'))}<span>Add line</span></button>
+          <button class="button button-primary" data-action="quote-status" data-status="sent">Mark as sent</button>` : ''}
+        ${quote.status === 'sent' ? html`<button class="button button-success" data-action="quote-status" data-status="accepted">${raw(icon('check'))}<span>Accepted</span></button>
+          <button class="button" data-action="quote-status" data-status="declined">Declined</button>
+          <a class="button" href="${quoteMail(d)}">${raw(icon('mail'))}<span>Email</span></a>` : ''}
+        ${quote.status === 'accepted' && dealOpen ? html`<button class="button button-primary" data-action="quote-win">Mark the deal won</button>` : ''}
+        <button class="button" data-action="quote-print">${raw(icon('print'))}<span>Print or save PDF</span></button>
+        <button class="button button-quiet" data-action="quote-duplicate">Duplicate</button>
+        ${quote.status === 'sent' ? html`<button class="button button-quiet" data-action="quote-status" data-status="draft">Back to draft</button>` : ''}
+        ${['accepted', 'declined'].includes(quote.status) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
+        ${draft ? html`<button class="button button-quiet" data-action="quote-delete">Delete draft</button>` : ''}
+      </div>
+      ${quote.expired ? html`<p class="notice">This quotation expired on ${fmtDate(quote.valid_until)}. Duplicate it to send a new one.</p>` : ''}
+      ${draft ? html`<p class="muted small">Draft: edit the details and lines here. Sending it moves the deal to Proposal. To send, print or save the PDF and email it.</p>`
+        : html`<p class="muted small">${quote.sent_at ? `Sent ${fmtDateTime(quote.sent_at)}. ` : ''}${quote.decided_at ? `${label('quoteStatuses', quote.status)} ${fmtDateTime(quote.decided_at)}. ` : ''}A sent quotation is not changed; Duplicate makes a new version.</p>`}
+      ${quote.notes ? html`<p class="pre small"><strong>Internal notes:</strong> ${quote.notes}</p>` : ''}
+    </div>
+    ${quotePaper(d, { editable: draft })}
+  </div>`;
+  return { title: `${quote.number} · ${d.company.name}`, body };
+}
+
+function quoteMail(d) {
+  const { quote, totals, contact } = d;
+  const arabic = quote.language === 'ar';
+  const name = contact ? firstName(contact.name) : '';
+  const total = money(totals.total_cents, quote.currency, { exact: true, code: true });
+  const subject = arabic ? `عرض سعر JAKH ERP رقم ${quote.number}` : `JAKH ERP quotation ${quote.number}`;
+  const text = arabic
+    ? `${name ? `مرحباً ${name}،` : 'مرحباً،'}\n\nمرفق عرض السعر رقم ${quote.number} لنظام JAKH ERP. الإجمالي عن ${AR_MONTHS(quote.term_months)}: ${total}.\n\n`
+    : `Hello${name ? ` ${name}` : ''},\n\nPlease find attached our JAKH ERP quotation ${quote.number}. Total for the first ${quote.term_months} months: ${total}${quote.valid_until ? `, valid until ${fmtDate(quote.valid_until)}` : ''}.\n\n`;
+  return `mailto:${contact?.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+}
+
+const quoteFields = d => [
+  { name: 'contact_id', label: 'For the attention of', type: 'select', numeric: true, options: d.contacts.map(item => [item.id, item.name]) },
+  { name: 'language', label: 'Document language', type: 'select', required: true, options: state.meta.languages },
+  { name: 'issue_date', label: 'Date', type: 'date', required: true },
+  { name: 'valid_until', label: 'Valid until', type: 'date' },
+  { name: 'billing_cycle', label: 'Billing', type: 'select', required: true, options: state.meta.billingCycles },
+  { name: 'term_months', label: 'Totals cover the first', type: 'select', numeric: true, required: true, options: state.meta.termMonths },
+  { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+  { name: 'tax_bp', label: 'Tax rate (%)', type: 'money', required: true, help: '0 leaves tax off the document.' },
+  { name: 'tax_label', label: 'Tax name', max: 30, placeholder: 'VAT' },
+  { name: 'intro', label: 'Introduction', type: 'textarea', rows: 2, max: 2000 },
+  { name: 'terms', label: 'Terms', type: 'textarea', rows: 5, max: 4000 },
+  { name: 'notes', label: 'Internal notes (not printed)', type: 'textarea', rows: 2, max: 5000 },
+];
+function lineForm(d, line = null) {
+  const templates = Object.entries(state.meta.lineTemplates);
+  openForm({
+    title: line ? 'Edit line' : 'Add a line',
+    values: line || { template: '', frequency: 'once', quantity: 1, discount_bp: 0 },
+    fields: [
+      ...(line ? [] : [{ name: 'template', label: 'Start from', type: 'select', blank: 'Blank line', options: templates.map(([key, item]) => [key, item.label]), wide: true }]),
+      { name: 'description', label: 'Description', required: true, max: 200, wide: true },
+      { name: 'frequency', label: 'Charged', type: 'select', required: true, options: state.meta.lineFrequencies },
+      { name: 'quantity', label: 'Quantity (users for the subscription)', type: 'number', required: true, min: 1, max: 100000 },
+      { name: 'unit_cents', label: `Unit price (${d.quote.currency})`, type: 'money', required: true },
+      { name: 'discount_bp', label: 'Discount (%)', type: 'money' },
+    ],
+    onChange: (name, data, form) => {
+      if (name !== 'template' || !data.template) return;
+      const template = state.meta.lineTemplates[data.template];
+      form.elements.description.value = template[d.quote.language] || template.en;
+      form.elements.frequency.value = template.frequency;
+      if (data.template === 'subscription' && !form.elements.unit_cents.value) form.elements.unit_cents.value = centsToInput(state.settings.default_price_cents);
+    },
+    submitLabel: line ? 'Save line' : 'Add line',
+    onSubmit: async values => {
+      const { template: _template, ...fields } = values;
+      const body = { ...fields, discount_bp: fields.discount_bp ?? 0, version: d.quote.version };
+      if (body.discount_bp > 10000) throw Object.assign(new Error('A discount is at most 100%.'), { field: 'discount_bp' });
+      if (line) await api('PATCH', `/api/quotes/${d.quote.id}/lines/${line.id}`, body);
+      else await api('POST', `/api/quotes/${d.quote.id}/lines`, body);
+      rerender();
+    },
+  });
+}
+
+async function newQuote({ companyId = null } = {}) {
+  const [{ companies }, { deals }] = await Promise.all([api('GET', '/api/options'), api('GET', '/api/deals?stage=open')]);
+  openForm({
+    title: 'New quotation',
+    intro: 'From a deal, the users, price and any implementation fee are filled in. You can change every line afterwards.',
+    values: { company_id: companyId, language: 'en' },
+    fields: [
+      { name: 'deal_id', label: 'Deal', type: 'select', numeric: true, blank: 'No deal', options: deals.filter(deal => !companyId || deal.company_id === companyId).map(deal => [deal.id, `${deal.company_name} · ${deal.title}`]), wide: true },
+      { name: 'company_id', label: 'Company (when there is no deal)', type: 'select', numeric: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true },
+      { name: 'language', label: 'Document language', type: 'select', required: true, options: state.meta.languages },
+    ],
+    submitLabel: 'Create draft',
+    onSubmit: async values => {
+      const result = await api('POST', '/api/quotes', values.deal_id ? { deal_id: values.deal_id, language: values.language } : { company_id: values.company_id, language: values.language });
+      go(`#/quotes/${result.id}`);
+    },
+  });
+}
+
 // ---- Settings ------------------------------------------------------------------------------------
 async function viewSettings() {
   const [settings, account] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account')]);
@@ -880,10 +1111,27 @@ async function viewSettings() {
       <p class="help wide">New deals start with this price. Existing deals and customers keep theirs.</p>
       <div class="wide"><button class="button button-primary" type="submit">Save defaults</button></div>
     </form>
+    <form class="card form-grid quote-settings" data-form="quote-settings">
+      <header class="card-head wide"><h3>Quotations</h3></header>
+      <p class="help wide">Printed at the top of every quotation. Empty fields are left off. Use a public business email here, not a private one.</p>
+      <div class="field"><label for="q-legal">Legal name</label><input id="q-legal" name="legal_name" value="${settings.legal_name}" maxlength="120" required></div>
+      <div class="field"><label for="q-trn">Tax registration number</label><input id="q-trn" name="tax_number" value="${settings.tax_number}" maxlength="40" dir="ltr"></div>
+      <div class="field wide"><label for="q-address">Address</label><textarea id="q-address" name="business_address" rows="2" maxlength="500" dir="auto">${settings.business_address}</textarea></div>
+      <div class="field"><label for="q-email">Email</label><input id="q-email" type="email" name="business_email" value="${settings.business_email}"></div>
+      <div class="field"><label for="q-phone">Phone</label><input id="q-phone" type="tel" name="business_phone" value="${settings.business_phone}"></div>
+      <div class="field"><label for="q-web">Website</label><input id="q-web" name="business_website" value="${settings.business_website}"></div>
+      <div class="field"><label for="q-valid">Valid for (days)</label><input id="q-valid" type="number" name="quote_validity_days" min="1" max="365" value="${settings.quote_validity_days}" required></div>
+      <div class="field"><label for="q-tax">Tax rate (%)</label><input id="q-tax" name="quote_tax" inputmode="decimal" value="${centsToInput(settings.quote_tax_bp)}" required><p class="help">0 leaves tax off new quotations.</p></div>
+      <div class="field"><label for="q-taxname">Tax name</label><input id="q-taxname" name="quote_tax_label" value="${settings.quote_tax_label}" maxlength="30"></div>
+      <div class="field wide"><label for="q-terms-en">Terms (English)</label><textarea id="q-terms-en" name="quote_terms_en" rows="5" maxlength="4000">${settings.quote_terms_en}</textarea></div>
+      <div class="field wide"><label for="q-terms-ar">Terms (Arabic)</label><textarea id="q-terms-ar" name="quote_terms_ar" rows="5" maxlength="4000" dir="rtl" lang="ar">${settings.quote_terms_ar}</textarea></div>
+      <p class="help wide">New quotations copy these; quotations already made keep their own.</p>
+      <div class="wide"><button class="button button-primary" type="submit">Save quotation details</button></div>
+    </form>
     <section class="card"><header class="card-head"><h3>Your data</h3></header>
       <p>Download everything for safekeeping: a complete backup (all records and history, JSON) or spreadsheets (CSV, opens in Excel).</p>
       <div class="actions"><a class="button button-primary" href="/api/export/backup.json" download>${raw(icon('download'))}<span>Complete backup</span></a>
-        ${['enquiries', 'companies', 'contacts', 'deals', 'subscriptions', 'invoices', 'activities'].map(table => html`<a class="button" href="/api/export/${table}.csv" download>${table === 'subscriptions' ? 'Customers' : table[0].toUpperCase() + table.slice(1)}</a>`)}</div>
+        ${['enquiries', 'companies', 'contacts', 'deals', 'quotes', 'subscriptions', 'invoices', 'activities'].map(table => html`<a class="button" href="/api/export/${table}.csv" download>${table === 'subscriptions' ? 'Customers' : table[0].toUpperCase() + table.slice(1)}</a>`)}</div>
       <p class="muted small">Backups contain personal data from enquiries. Keep them somewhere private.</p>
     </section>
     <form class="card form-grid" data-form="password" autocomplete="on">
@@ -963,6 +1211,22 @@ async function newCustomer(companyId) {
   });
 }
 
+function wonForm(deal, overrides = {}, lead = '') {
+  openForm({
+    title: 'Deal won', intro: `${lead}This starts the customer subscription and its implementation. You can change everything later.`,
+    values: { users: deal.users, price_cents: deal.price_cents, currency: deal.currency, billing_cycle: 'monthly', start_date: todayUae(), go_live_target: addDays(todayUae(), 90),
+      implementation_stage: 'kickoff', next_step: 'Kick-off meeting: scope, data to migrate, users and roles', next_step_date: workday(3), ...overrides },
+    fields: [...subscriptionFields({ withStatus: false }).filter(field => field.name !== 'notes'),
+      { name: 'next_step', label: 'First step', type: 'textarea', rows: 2, max: 2000 }, { name: 'next_step_date', label: 'Date', type: 'date' }],
+    submitLabel: 'Mark won',
+    onSubmit: async values => {
+      const result = await api('POST', `/api/deals/${deal.id}/won`, { ...values, version: deal.version });
+      toast('Won. The customer is set up.');
+      go(`#/customers/${result.subscriptionId}`);
+    },
+  });
+}
+
 function stepForm({ title, done, record, path, method }) {
   openForm({
     title, intro: done ? html`Done: “${record.next_step}”. It moves to the history. What happens next?` : '',
@@ -1022,21 +1286,12 @@ const actions = {
   }),
   'deal-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.deal, method: 'POST', path: `/api/deals/${current.deal.id}/step` }),
   'deal-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.deal, method: 'PATCH', path: `/api/deals/${current.deal.id}` }),
-  'deal-won': () => {
-    const deal = current.deal;
-    openForm({
-      title: 'Deal won', intro: 'This starts the customer subscription and its implementation. You can change everything later.',
-      values: { users: deal.users, price_cents: deal.price_cents, currency: deal.currency, billing_cycle: 'monthly', start_date: todayUae(), go_live_target: addDays(todayUae(), 90),
-        implementation_stage: 'kickoff', next_step: 'Kick-off meeting: scope, data to migrate, users and roles', next_step_date: workday(3) },
-      fields: [...subscriptionFields({ withStatus: false }).filter(field => field.name !== 'notes'),
-        { name: 'next_step', label: 'First step', type: 'textarea', rows: 2, max: 2000 }, { name: 'next_step_date', label: 'Date', type: 'date' }],
-      submitLabel: 'Mark won',
-      onSubmit: async values => {
-        const result = await api('POST', `/api/deals/${deal.id}/won`, { ...values, version: deal.version });
-        toast('Won. The customer is set up.');
-        go(`#/customers/${result.subscriptionId}`);
-      },
-    });
+  'deal-won': () => wonForm(current.deal),
+  'quote-win': async () => {
+    const { deal } = await api('GET', `/api/deals/${current.deal.id}`);
+    const line = current.lines.find(item => item.frequency === 'monthly');
+    wonForm(deal, line ? { users: line.quantity, price_cents: Math.round(line.unit_cents * (10000 - line.discount_bp) / 10000),
+      currency: current.quote.currency, billing_cycle: current.quote.billing_cycle } : {}, `Quotation ${current.quote.number} was accepted. `);
   },
   'deal-lost': () => openForm({
     title: 'Deal lost', fields: [{ name: 'lost_reason', label: 'Reason', type: 'select', required: true, blank: 'Choose…', options: state.meta.lostReasons }, { name: 'note', label: 'What happened', type: 'textarea', rows: 3, max: 2000 }],
@@ -1087,6 +1342,58 @@ const actions = {
   },
   'customer-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.subscription, method: 'POST', path: `/api/customers/${current.subscription.id}/step` }),
   'customer-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.subscription, method: 'PATCH', path: `/api/customers/${current.subscription.id}` }),
+  'new-quote': () => newQuote(),
+  'quote-new': async button => {
+    if (button.dataset.company) return newQuote({ companyId: Number(button.dataset.company) });
+    const result = await api('POST', '/api/quotes', { deal_id: Number(button.dataset.deal) });
+    toast('Draft quotation created.');
+    go(`#/quotes/${result.id}`);
+  },
+  'quote-edit': () => {
+    const d = current;
+    openForm({
+      title: `Quotation ${d.quote.number}`, fields: quoteFields(d), values: d.quote,
+      onChange: (name, data, form) => {
+        if (name !== 'language') return;
+        const other = data.language === 'ar' ? 'en' : 'ar';
+        if (form.elements.intro.value.trim() === state.meta.quoteIntro[other]) form.elements.intro.value = state.meta.quoteIntro[data.language];
+        if (form.elements.terms.value.trim() === (state.settings[`quote_terms_${other}`] || '').trim()) form.elements.terms.value = state.settings[`quote_terms_${data.language}`] || '';
+      },
+      onSubmit: async values => { await api('PATCH', `/api/quotes/${d.quote.id}`, { ...values, version: d.quote.version }); rerender(); },
+    });
+  },
+  'quote-line-add': () => lineForm(current),
+  'quote-line-edit': button => lineForm(current, current.lines.find(line => line.id === Number(button.dataset.id))),
+  'quote-line-delete': async button => {
+    if (!(await confirmDialog({ title: 'Remove this line?', message: current.lines.find(line => line.id === Number(button.dataset.id))?.description, confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/quotes/${current.quote.id}/lines/${button.dataset.id}`, { version: current.quote.version });
+    rerender();
+  },
+  'quote-status': async button => {
+    const status = button.dataset.status;
+    if (status === 'sent' && current.quote.status === 'draft' && !(await confirmDialog({ title: 'Mark as sent?',
+      message: 'Send the PDF yourself (Print or save PDF, then email it). After this the quotation is not changed; its deal moves to Proposal.', confirmLabel: 'Mark as sent' }))) return;
+    await api('POST', `/api/quotes/${current.quote.id}/status`, { version: current.quote.version, status });
+    toast(`Quotation ${label('quoteStatuses', status).toLowerCase()}.`);
+    rerender();
+  },
+  'quote-duplicate': async () => {
+    const result = await api('POST', `/api/quotes/${current.quote.id}/duplicate`, {});
+    toast('A new draft was made from this quotation.');
+    go(`#/quotes/${result.id}`);
+  },
+  'quote-delete': async () => {
+    if (!(await confirmDialog({ title: `Delete draft ${current.quote.number}?`, message: 'The draft and its lines are removed. This cannot be undone.', confirmLabel: 'Delete', danger: true }))) return;
+    await api('DELETE', `/api/quotes/${current.quote.id}`, {});
+    toast('Draft deleted.');
+    go('#/quotes');
+  },
+  'quote-print': () => {
+    const before = document.title;
+    document.title = `${current.quote.number} ${current.company.name}`;
+    window.addEventListener('afterprint', () => { document.title = before; }, { once: true });
+    window.print();
+  },
   'invoice-status': async button => {
     const invoice = findInvoice(button.dataset.id);
     await api('PATCH', `/api/invoices/${invoice.id}`, { version: invoice.version, status: button.dataset.status });
@@ -1148,6 +1455,18 @@ const forms = {
     state.settings = await api('PATCH', '/api/settings', { business_name: form.elements.business_name.value, invoice_prefix: form.elements.invoice_prefix.value,
       default_price_cents: price, default_currency: form.elements.default_currency.value });
     toast('Defaults saved.');
+  },
+  'quote-settings': async form => {
+    const tax = inputToCents(form.elements.quote_tax.value);
+    if (!Number.isInteger(tax) || tax > 10000) throw new Error('Enter a tax rate such as 0 or 5.');
+    const text = name => form.elements[name].value.trim() || null;
+    state.settings = await api('PATCH', '/api/settings', {
+      legal_name: form.elements.legal_name.value, tax_number: text('tax_number'), business_address: text('business_address'),
+      business_email: text('business_email'), business_phone: text('business_phone'), business_website: text('business_website'),
+      quote_validity_days: Number(form.elements.quote_validity_days.value), quote_tax_bp: tax, quote_tax_label: text('quote_tax_label'),
+      quote_terms_en: text('quote_terms_en'), quote_terms_ar: text('quote_terms_ar'),
+    });
+    toast('Quotation details saved.');
   },
   password: async form => {
     await api('POST', '/api/password', { current: form.elements.current.value, password: form.elements.password.value });

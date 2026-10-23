@@ -84,11 +84,11 @@ export function replyChip(enquiry) {
 
 // ---- Money: integer cents in, readable amounts out ---------------------------
 const moneyFormats = new Map();
-export function money(cents, currency = 'USD', { exact = false } = {}) {
+export function money(cents, currency = 'USD', { exact = false, code = false } = {}) {
   if (cents === null || cents === undefined) return '';
   const fraction = exact || cents % 100 ? 2 : 0;
-  const key = `${currency}:${fraction}`;
-  if (!moneyFormats.has(key)) moneyFormats.set(key, new Intl.NumberFormat('en-US', { style: 'currency', currency, minimumFractionDigits: fraction, maximumFractionDigits: fraction }));
+  const key = `${currency}:${fraction}:${code}`;
+  if (!moneyFormats.has(key)) moneyFormats.set(key, new Intl.NumberFormat('en-US', { style: 'currency', currency, currencyDisplay: code ? 'code' : 'symbol', minimumFractionDigits: fraction, maximumFractionDigits: fraction }));
   return moneyFormats.get(key).format(cents / 100);
 }
 export const centsToInput = cents => (cents === null || cents === undefined ? '' : (cents / 100).toFixed(2).replace(/\.00$/, ''));
@@ -279,6 +279,8 @@ const ICONS = {
   more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   link: '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
   download: '<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+  quote: '<path d="M7 3h7.5L19 7.5V21H7z"/><path d="M14 3v5h5"/><path d="M10 12.5h6M10 16.5h6"/><path d="M4 7v14h2"/>',
+  print: '<path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/>',
   logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/>',
 };
 export function icon(name, className = 'icon') {

@@ -40,3 +40,17 @@ test('everything the website accepts, JAKH CRM accepts too', () => {
   }
   assert.equal(cleanSubmission({ ...submission(), submissionId: undefined }), null, 'the submission ID is required');
 });
+
+test('quotation totals: per month, per billing period, one-off, first term and tax', async () => {
+  const { quoteTotals } = await import('../server/domain.mjs');
+  const totals = quoteTotals({ billing_cycle: 'annual', term_months: 12, tax_bp: 500 }, [
+    { frequency: 'monthly', quantity: 40, unit_cents: 700, discount_bp: 0 },
+    { frequency: 'once', quantity: 1, unit_cents: 800000, discount_bp: 2500 },
+  ]);
+  assert.equal(totals.monthly_cents, 28000);
+  assert.equal(totals.per_period_cents, 28000 * 12);
+  assert.equal(totals.once_cents, 600000);
+  assert.equal(totals.subtotal_cents, 28000 * 12 + 600000);
+  assert.equal(totals.tax_cents, Math.round((28000 * 12 + 600000) * 0.05));
+  assert.equal(totals.total_cents, totals.subtotal_cents + totals.tax_cents);
+});

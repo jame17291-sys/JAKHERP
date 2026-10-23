@@ -109,7 +109,7 @@ function compile(pattern) {
   const names = [];
   const source = pattern.replace(/:(\w+)/g, (_, name) => {
     names.push(name);
-    return name === 'table' ? '([a-z]+)' : '([1-9][0-9]{0,15})';
+    return name === 'table' ? '([a-z_]+)' : '([1-9][0-9]{0,15})';
   });
   return { regex: new RegExp(`^${source}$`), names };
 }
@@ -206,6 +206,17 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('GET', '/api/invoices', ({ ctx, url }) => store.listInvoices(ctx, { status: url.searchParams.get('status') || 'open' }));
   route('POST', '/api/invoices', ({ ctx, body }) => store.createInvoice(ctx, body));
   route('PATCH', '/api/invoices/:id', ({ ctx, params, body }) => store.updateInvoice(ctx, id(params), body));
+
+  route('GET', '/api/quotes', ({ ctx, url }) => store.listQuotes(ctx, { status: url.searchParams.get('status') || 'open' }));
+  route('POST', '/api/quotes', ({ ctx, body }) => store.createQuote(ctx, body));
+  route('GET', '/api/quotes/:id', ({ ctx, params }) => store.getQuote(ctx, id(params)));
+  route('PATCH', '/api/quotes/:id', ({ ctx, params, body }) => store.updateQuote(ctx, id(params), body));
+  route('DELETE', '/api/quotes/:id', ({ ctx, params }) => store.deleteQuote(ctx, id(params)));
+  route('POST', '/api/quotes/:id/status', ({ ctx, params, body }) => store.setQuoteStatus(ctx, id(params), body));
+  route('POST', '/api/quotes/:id/duplicate', ({ ctx, params }) => store.duplicateQuote(ctx, id(params)));
+  route('POST', '/api/quotes/:id/lines', ({ ctx, params, body }) => store.addQuoteLine(ctx, id(params), body));
+  route('PATCH', '/api/quotes/:id/lines/:line', ({ ctx, params, body }) => store.updateQuoteLine(ctx, id(params), Number(params.line), body));
+  route('DELETE', '/api/quotes/:id/lines/:line', ({ ctx, params, body }) => store.deleteQuoteLine(ctx, id(params), Number(params.line), body));
 
   route('POST', '/api/activities', ({ ctx, body }) => store.addActivity(ctx, body));
   route('DELETE', '/api/activities/:id', ({ ctx, params }) => store.deleteActivity(ctx, id(params)));

@@ -171,6 +171,47 @@ const MIGRATIONS = [
   CREATE INDEX activities_enquiry ON activities(enquiry_id, occurred_at);
   CREATE INDEX activities_subscription ON activities(subscription_id, occurred_at);
   `,
+  `
+  CREATE TABLE quotes (
+    id INTEGER PRIMARY KEY,
+    number TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    company_id INTEGER NOT NULL REFERENCES companies(id),
+    deal_id INTEGER REFERENCES deals(id) ON DELETE SET NULL,
+    contact_id INTEGER REFERENCES contacts(id) ON DELETE SET NULL,
+    status TEXT NOT NULL,
+    language TEXT NOT NULL,
+    currency TEXT NOT NULL,
+    issue_date TEXT NOT NULL,
+    valid_until TEXT,
+    billing_cycle TEXT NOT NULL,
+    term_months INTEGER NOT NULL,
+    tax_bp INTEGER NOT NULL DEFAULT 0,
+    tax_label TEXT,
+    intro TEXT,
+    terms TEXT,
+    notes TEXT,
+    sent_at TEXT,
+    decided_at TEXT,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    version INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE INDEX quotes_company ON quotes(company_id);
+  CREATE INDEX quotes_deal ON quotes(deal_id);
+  CREATE INDEX quotes_status ON quotes(status, valid_until);
+  CREATE TABLE quote_lines (
+    id INTEGER PRIMARY KEY,
+    quote_id INTEGER NOT NULL REFERENCES quotes(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    description TEXT NOT NULL,
+    frequency TEXT NOT NULL,
+    quantity INTEGER NOT NULL,
+    unit_cents INTEGER NOT NULL,
+    discount_bp INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX quote_lines_quote ON quote_lines(quote_id, position);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

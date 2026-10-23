@@ -239,3 +239,111 @@ describe('selling: enquiry → deal → customer → invoice', () => {
     target.close();
   });
 });
+
+describe('quotations for the JAKH ERP subscription', () => {
+  let crm;
+  let dealId;
+  before(async () => {
+    crm = await startCrm();
+    await crm.login();
+    const { data } = await crm.request('POST', '/api/deals', { company: { name: 'Quote Contracting LLC', emirate: 'dubai' }, title: 'Quote deal', stage: 'demo',
+      source: 'website_demo', users: 25, implementation_cents: 500000 });
+    dealId = data.id;
+  });
+  after(() => crm.stop());
+
+  test('a quotation from a deal starts with its users, price and implementation fee', async () => {
+    const created = await crm.request('POST', '/api/quotes', { deal_id: dealId });
+    assert.equal(created.status, 200, JSON.stringify(created.data));
+    const { quote, lines, totals, letterhead } = (await crm.request('GET', `/api/quotes/${created.data.id}`)).data;
+    assert.match(quote.number, /^JAKH-Q-\d{4}-0001$/);
+    assert.equal(quote.status, 'draft');
+    assert.equal(quote.language, 'en');
+    assert.match(quote.terms, /Hosting on Google Cloud is not included/);
+    assert.deepEqual(lines.map(line => [line.frequency, line.quantity, line.unit_cents]), [['monthly', 25, 700], ['once', 1, 500000]]);
+    assert.equal(totals.monthly_cents, 17500);
+    assert.equal(totals.total_cents, 17500 * 12 + 500000);
+    assert.equal(letterhead.legal_name, 'JAKH Enterprises');
+    assert.equal(letterhead.business_email, '', 'no email is printed until the owner sets one');
+  });
+
+  test('edits, lines, tax and discount; only a draft changes', async () => {
+    const { data: { id } } = await crm.request('POST', '/api/quotes', { deal_id: dealId });
+    let d = (await crm.request('GET', `/api/quotes/${id}`)).data;
+    d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, billing_cycle: 'quarterly', tax_bp: 500, tax_label: 'VAT' })).data;
+    assert.equal(d.totals.per_period_cents, 17500 * 3);
+    assert.equal(d.totals.tax_cents, Math.round((17500 * 12 + 500000) * 0.05));
+    const implementation = d.lines.find(line => line.frequency === 'once');
+    d = (await crm.request('PATCH', `/api/quotes/${id}/lines/${implementation.id}`, { version: d.quote.version, discount_bp: 1000 })).data;
+    assert.equal(d.lines.find(line => line.id === implementation.id).amount_cents, 450000);
+    assert.equal((await crm.request('POST', `/api/quotes/${id}/lines`, { version: d.quote.version - 1, description: 'Stale', frequency: 'once', quantity: 1, unit_cents: 1 })).status, 409);
+    d = (await crm.request('POST', `/api/quotes/${id}/lines`, { version: d.quote.version, description: 'Training', frequency: 'once', quantity: 2, unit_cents: 75000 })).data;
+    assert.equal(d.lines.length, 3);
+    d = (await crm.request('DELETE', `/api/quotes/${id}/lines/${d.lines[2].id}`, { version: d.quote.version })).data;
+    assert.equal(d.lines.length, 2);
+    assert.equal((await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, valid_until: '2000-01-01' })).data.field, 'valid_until');
+
+    const sent = await crm.request('POST', `/api/quotes/${id}/status`, { version: d.quote.version, status: 'sent' });
+    assert.equal(sent.status, 200);
+    assert.ok(sent.data.quote.sent_at);
+    assert.equal((await crm.request('GET', `/api/deals/${dealId}`)).data.deal.stage, 'proposal', 'sending moves the deal to Proposal');
+    d = sent.data;
+    assert.equal((await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, tax_bp: 0 })).status, 400);
+    assert.equal((await crm.request('POST', `/api/quotes/${id}/lines`, { version: d.quote.version, description: 'Late', frequency: 'once', quantity: 1, unit_cents: 1 })).status, 400);
+    d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, notes: 'Asked for the annual option.' })).data;
+    assert.equal(d.quote.notes, 'Asked for the annual option.', 'internal notes can always change');
+    assert.equal((await crm.request('DELETE', `/api/quotes/${id}`, {})).status, 400, 'a sent quotation is kept');
+    const accepted = await crm.request('POST', `/api/quotes/${id}/status`, { version: d.quote.version, status: 'accepted' });
+    assert.ok(accepted.data.quote.decided_at);
+    assert.equal((await crm.request('POST', `/api/quotes/${id}/status`, { version: accepted.data.quote.version, status: 'draft' })).status, 400);
+
+    const copy = await crm.request('POST', `/api/quotes/${id}/duplicate`, {});
+    const duplicate = (await crm.request('GET', `/api/quotes/${copy.data.id}`)).data;
+    assert.equal(duplicate.quote.status, 'draft');
+    assert.notEqual(duplicate.quote.number, d.quote.number);
+    assert.equal(duplicate.totals.total_cents, accepted.data.totals.total_cents);
+    assert.equal((await crm.request('DELETE', `/api/quotes/${copy.data.id}`, {})).status, 200);
+  });
+
+  test('an Arabic quotation uses Arabic wording, and switching language swaps the standard lines', async () => {
+    const { data: { id } } = await crm.request('POST', '/api/quotes', { deal_id: dealId, language: 'ar' });
+    let d = (await crm.request('GET', `/api/quotes/${id}`)).data;
+    assert.match(d.quote.intro, /JAKH ERP/);
+    assert.match(d.quote.terms, /Google Cloud غير مشمولة/);
+    assert.match(d.lines[0].description, /^اشتراك JAKH ERP/);
+    d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, language: 'en' })).data;
+    assert.match(d.lines[0].description, /^JAKH ERP subscription/);
+    assert.match(d.lines[1].description, /^Implementation/);
+  });
+
+  test('a quotation for a company without a deal, and the follow-up list', async () => {
+    const { data: { id: companyId } } = await crm.request('POST', '/api/companies', { name: 'No Deal Builders' });
+    assert.equal((await crm.request('POST', '/api/quotes', {})).data.field, 'company_id');
+    const { data: { id } } = await crm.request('POST', '/api/quotes', { company_id: companyId });
+    let d = (await crm.request('GET', `/api/quotes/${id}`)).data;
+    assert.equal(d.deal, null);
+    assert.equal(d.lines.length, 1);
+    d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, issue_date: '2026-01-01', valid_until: '2026-01-15' })).data;
+    await crm.request('POST', `/api/quotes/${id}/status`, { version: d.quote.version, status: 'sent' });
+    const summary = (await crm.request('GET', '/api/summary')).data;
+    const listed = summary.quotes.find(quote => quote.id === id);
+    assert.ok(listed && listed.expired, 'a sent quotation past its date is flagged');
+    assert.ok((await crm.request('GET', '/api/search?q=JAKH-Q')).data.results.some(item => item.type === 'quote'));
+  });
+
+  test('letterhead settings, exports and restore include quotations', async () => {
+    const saved = await crm.request('PATCH', '/api/settings', { legal_name: 'JAKH Enterprises', business_email: 'hello@example.com', tax_number: null, quote_tax_bp: 500 });
+    assert.equal(saved.status, 200, JSON.stringify(saved.data));
+    assert.equal(saved.data.business_email, 'hello@example.com');
+    assert.equal(saved.data.tax_number, '');
+    assert.equal(saved.data.quote_tax_bp, 500);
+    const { data: { id } } = await crm.request('POST', '/api/quotes', { deal_id: dealId });
+    assert.equal((await crm.request('GET', `/api/quotes/${id}`)).data.quote.tax_bp, 500, 'new quotations take the tax rate');
+    const backup = (await crm.request('GET', '/api/export/backup.json')).data;
+    assert.ok(backup.tables.quotes.length >= 4 && backup.tables.quote_lines.length >= 4);
+    assert.equal((await crm.request('GET', '/api/export/quote_lines.csv')).status, 200);
+    const target = openDatabase(':memory:');
+    assert.equal(restoreAll(target, backup).quotes, backup.tables.quotes.length);
+    target.close();
+  });
+});
