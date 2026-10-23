@@ -185,6 +185,18 @@ def base_release():
     return facts, LAUNCHER
 
 
+def owner_login():
+    """The owner's login: the record's email, or for records.WEBSITE_RECIPIENT the address the
+    host's website delivers its enquiries to, read here from its configuration and never printed."""
+    if RECORD['owner_login'] != records.WEBSITE_RECIPIENT:
+        return RECORD['owner_login']
+    variables = release.inspect(RECORD['website_container'])['Config']['Env'] or []
+    values = [item.split('=', 1)[1].strip() for item in variables if item.startswith('ENQUIRY_RECIPIENT=')]
+    require(len(values) == 1 and records.EMAIL.fullmatch(values[0]),
+            'The website %s has no usable enquiry recipient address for the owner' % RECORD['website_container'])
+    return values[0]
+
+
 def memory_available_gb():
     meminfo = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines() if ':' in line)
     return int(meminfo['MemAvailable'].split()[0]) / 1e6
@@ -430,7 +442,7 @@ def stage_init(_args):
     os.chmod(owner_secret, 0o400)
     chart = RECORD['localization'][len('l10n_'):] if (RECORD['localization'] or '').startswith('l10n_') else ''
     try:
-        owner = shell(image, OWNER_SCRIPT, {'JAKH_OWNER_LOGIN': RECORD['owner_login'], 'JAKH_COMPANY_NAME': RECORD['company_name'],
+        owner = shell(image, OWNER_SCRIPT, {'JAKH_OWNER_LOGIN': owner_login(), 'JAKH_COMPANY_NAME': RECORD['company_name'],
                                             'JAKH_SUPPORT_LOGIN': RECORD['support_login'] or '', 'JAKH_CHART': chart},
                       mounts=('-v', '%s:/run/control/owner-password:ro' % owner_secret), log_name='init-owner.log',
                       step='Owner setup')
@@ -465,7 +477,7 @@ def stage_facts(_args):
     os.chmod(copy, 0o444)
     tenant_facts = {key: facts[key] for key in IMAGE_FACTS}
     tenant_facts.update(launcher_sha256=release.file_sha(copy), database=RECORD['database'], db_role=RECORD['db_role'], db_ip=RECORD['db_ip'], owner_uid=owner_uid,
-                        owner_login=RECORD['owner_login'], company_id=company_id, company_name=company_name,
+                        owner_login=owner_login(), company_id=company_id, company_name=company_name,
                         currency=currency, config_sha256=release.file_sha(serving_conf()), marker_sha256=marker)
     path = ROOT / 'launcher-facts.private.json'
     release.write_private_facts(path, tenant_facts)

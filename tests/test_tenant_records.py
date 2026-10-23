@@ -131,6 +131,14 @@ class TenantRecords(unittest.TestCase):
         records.check_host([copy.deepcopy(DEMO), second(host='another-vm', db_container=DEMO['db_container'],
                                                          pdf_subnet=DEMO['pdf_subnet'])])
 
+    def test_a_new_systems_owner_may_be_the_websites_private_enquiry_address_by_reference_only(self):
+        new = dict(second(), adopted=False, db_role='jakh_ops_app', company_name='JAKH Test', country='AE', currency='AED')
+        records.validate(dict(new, owner_login=records.WEBSITE_RECIPIENT))
+        with self.assertRaisesRegex(records.RecordError, 'owner email'):
+            records.validate(dict(new, owner_login=records.WEBSITE_RECIPIENT, website_container=None))
+        with self.assertRaisesRegex(records.RecordError, 'owner email'):
+            records.validate(dict(new, owner_login='website:other'))
+
     def test_one_new_system_on_a_host_with_the_website_receives_its_enquiries(self):
         new = dict(second(), adopted=False, db_role='jakh_ops_app', company_name='JAKH Test', country='AE', currency='AED')
         receiver = records.validate(dict(new, website_enquiries=True))

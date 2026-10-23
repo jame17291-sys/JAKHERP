@@ -119,6 +119,21 @@ class Backup(unittest.TestCase):
                 self.assertRaisesRegex(backup.Failed, 'alert-key-file'):
             backup.install_tenant('ops', 'gs://jakh-test-backups')
 
+    def test_install_finds_the_owner_account_itself_not_by_the_records_login(self):
+        record = {'db_container': 'jakh-ops-db', 'database': 'jakh_ops', 'data_volume': 'jakh-ops-data',
+                  'website_container': 'jakh-public-website-1', 'owner_login': 'website:enquiry-recipient'}
+        queries = []
+        with tempfile.TemporaryDirectory() as folder:
+            key = Path(folder) / 'brevo.key'
+            key.write_text('k' * 40)
+            with mock.patch.object(backup, 'tenant_record', return_value=record), \
+                    mock.patch.object(backup, 'db_user_and_image', return_value=('jakh_cluster_admin', 'postgres')), \
+                    mock.patch.object(backup, 'out', side_effect=lambda *args, **kwargs: queries.append(args[-1]) or ''), \
+                    self.assertRaisesRegex(backup.Failed, 'no email address'):
+                backup.install_tenant('ops', 'gs://jakh-test-backups', alert_key_file=key)
+        self.assertIn("module = 'base' and name = 'user_admin'", queries[0])
+        self.assertNotIn('website:enquiry-recipient', queries[0])
+
     def test_install_requires_a_bucket(self):
         with self.assertRaises(backup.Failed):
             backup.install('not-a-bucket')

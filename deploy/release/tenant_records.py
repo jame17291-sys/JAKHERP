@@ -30,6 +30,10 @@ COUNTRY = re.compile(r'[A-Z]{2}')
 MODULE = re.compile(r'[a-z][a-z0-9_]{1,62}')
 EMAIL = re.compile(r'[^@\s]{1,64}@[a-z0-9.-]{3,190}\.[a-z]{2,63}')
 REHEARSAL_FIELDS = {'subnet', 'db_ip', 'port_subnet', 'pdf_subnet'}
+# A new system's owner may sign in with the address the host's website delivers its enquiries
+# to (ENQUIRY_RECIPIENT in the website's private configuration). tenant.py reads it on the
+# server, so it is never in Git, receipts or output.
+WEBSITE_RECIPIENT = 'website:enquiry-recipient'
 # Shared by the systems on one host: its gateway, its website and the gateway's network.
 SHARED_ON_HOST = {'gateway_container', 'website_container', 'app_network'}
 
@@ -67,8 +71,10 @@ def validate(record, expected_name=None):
                                             and not any(ord(c) < 32 for c in company)), 'Invalid company_name')
     support = record['support_login']
     check(support is None or (isinstance(support, str) and EMAIL.fullmatch(support)), 'Invalid support_login')
-    check(adopted or (isinstance(record['owner_login'], str) and EMAIL.fullmatch(record['owner_login'])),
-          'A new system needs the owner email as owner_login')
+    owner = record['owner_login']
+    check(adopted or (isinstance(owner, str) and (EMAIL.fullmatch(owner) or (owner == WEBSITE_RECIPIENT
+                                                                             and record['website_container']))),
+          'A new system needs the owner email as owner_login (or %s on a host with the website)' % WEBSITE_RECIPIENT)
     check((adopted and record['currency'] is None) or (isinstance(record['currency'], str) and CURRENCY.fullmatch(record['currency'])),
           'Invalid currency')
     check((adopted and record['country'] is None) or (isinstance(record['country'], str) and COUNTRY.fullmatch(record['country'])),

@@ -116,8 +116,11 @@ agreement.
   server of port 8081, so `route`, `route-rollback` and `retire-export` move the website
   enquiries with the system and jakh.net's own part of the file is never edited (editing
   it by hand would also have made `route` refuse the live file). `route` checks the
-  listener from the website container. Owner answers so far: `ops.jakh.net`, UAE / AED;
-  the owner email and legal entity name are still needed.
+  listener from the website container. Owner answers: `ops.jakh.net`, JAKH Enterprises,
+  UAE / AED, and the owner signs in with the website's private enquiry address. A record
+  may name that address by reference only (`website:enquiry-recipient`); `tenant.py`
+  reads it on the server, so it is never in Git or output, and the backup tool finds the
+  owner account itself. `deploy/tenants/ops.json` is committed; not run on the VM yet.
 - **Step 3 prepared:** `deploy/DEMO-SPLIT-RUNBOOK.md` (needs four answers from the
   owner) and `deploy/release/move_enquiries.py` (key, export, import, verify).
 - **Step 5 prepared:** `deploy/CUSTOMER-ONBOARDING.md` (go/no-go checklist).

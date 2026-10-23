@@ -264,9 +264,11 @@ def install_tenant(name, bucket, alert_key_file=None):
     if len(key) < 20 or any(c.isspace() for c in key):
         raise Failed('The alert key does not look like a Brevo API key')
     user, _image = db_user_and_image(config)
-    login = record['owner_login'].replace("'", "''")
+    # The system's owner account (base.user_admin, which tenant.py enrols), whatever its login: a
+    # record may name the owner by reference only (tenant_records.WEBSITE_RECIPIENT).
     owner_email = out('docker', 'exec', config['db_container'], 'psql', '-U', user, '-d', config['database'], '-Atc',
-                      "select p.email from res_users u join res_partner p on p.id = u.partner_id where u.login = '%s'" % login)
+                      "select p.email from res_users u join res_partner p on p.id = u.partner_id where u.id = "
+                      "(select res_id from ir_model_data where module = 'base' and name = 'user_admin')")
     if '@' not in owner_email:
         raise Failed("The system's owner account has no email address for alerts")
     path = config_path(name)

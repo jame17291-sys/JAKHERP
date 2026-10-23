@@ -268,6 +268,34 @@ class TenantTool(unittest.TestCase):
         self.assertEqual(facts['launcher_sha256'], release.file_sha(copied))
         self.assertNotEqual(facts['launcher_sha256'], self.base_facts['launcher_sha256'])
 
+    def test_an_owner_named_by_reference_signs_in_with_the_websites_enquiry_address_never_shown(self):
+        hidden = 'owner.private@jakh-mail.example'
+        reference = dict(ops_record(), owner_login=records.WEBSITE_RECIPIENT)
+        (self.tenants / 'ops.json').write_text(json.dumps(reference))
+        self.created()
+        release.receipt('init', {'image': self.image})
+        website = {'Config': {'Env': ['BREVO_API_KEY=' + 'x' * 40, 'ENQUIRY_RECIPIENT=' + hidden, 'SMTP_FROM=notifications@jakh.net']}}
+        answers = {"name = 'user_admin'": '2', "name = 'main_company'": '1', 'select name from res_company': 'JAKH Business Test',
+                   'res_currency': 'AED'}
+        with mock.patch.object(release, 'inspect', return_value=website):
+            self.assertEqual(tenant.owner_login(), hidden)
+            with mock.patch.multiple(tenant, db_sql=lambda query, database=None: next(v for k, v in answers.items() if k in query),
+                                     out=lambda *args, **kwargs: 'd' * 64), \
+                    mock.patch.object(release, 'write_private_facts',
+                                      side_effect=lambda path, facts: Path(path).write_text(json.dumps(facts))), \
+                    redirect_stdout(io.StringIO()) as printed:
+                tenant.stage_facts(None)
+        facts = json.loads((self.home / '.jakh-tenants/ops/launcher-facts.private.json').read_text())
+        self.assertEqual(facts['owner_login'], hidden, 'the launcher checks the real login')
+        self.assertNotIn(hidden, printed.getvalue())
+        for path in (self.home / '.jakh-tenants/ops').glob('*.receipt.json'):
+            self.assertNotIn(hidden, path.read_text(), path.name)
+        for env in ({'Config': {'Env': ['BREVO_API_KEY=' + 'x' * 40]}}, {'Config': {'Env': ['ENQUIRY_RECIPIENT=not an address']}}):
+            with mock.patch.object(release, 'inspect', return_value=env), \
+                    self.assertRaisesRegex(release.Stop, 'no usable enquiry recipient') as stopped:
+                tenant.owner_login()
+            self.assertNotIn('x' * 40, str(stopped.exception))
+
     def test_serve_starts_the_pdf_service_and_a_multi_process_erp_and_checks_login_and_restart(self):
         self.select()
         root = self.home / '.jakh-tenants/ops'

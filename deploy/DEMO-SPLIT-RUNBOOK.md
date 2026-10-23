@@ -7,36 +7,23 @@ jakh.net, its demo and the website keep running throughout; nothing here stops t
 
 Prepared 23 October 2026. Not run yet.
 
-## Before you start: four answers from the owner
+## The owner's answers (23 October 2026)
 
-1. **Address** for JAKH's own system: `ops.jakh.net` (owner, 23 October).
-2. **Owner email** for it (its owner login; the initial password stays on the VM): *open*.
-3. **Legal entity name** as it should appear on documents: *open*.
-4. **Country and currency**: UAE / AED with the UAE chart of accounts (owner, 23 October).
+1. **Address:** `ops.jakh.net`.
+2. **Owner login:** the address the website's Contact form delivers to, kept private: the
+   record says `"owner_login": "website:enquiry-recipient"` and `tenant.py` reads the
+   address on the VM from the website container's private configuration
+   (`ENQUIRY_RECIPIENT`). It is never in Git, chat, receipts or output; the initial
+   password stays on the VM.
+3. **Legal entity name:** JAKH Enterprises.
+4. **Country and currency:** UAE / AED with the UAE chart of accounts.
 
-With these, the agent commits `deploy/tenants/ops.json` and regenerates
-`gateway/nginx.conf` (`python3 deploy/release/gateway_config.py --host-of demo
---write`), runs the tests and pushes. The generated part of the file holds the `ops`
-server block and, because the record has `"website_enquiries": true`, a copy of the
+The record is `deploy/tenants/ops.json` (names and ranges checked against the host on
+23 October). `gateway/nginx.conf` is regenerated from it (`python3
+deploy/release/gateway_config.py --host-of demo --write`): its generated part holds the
+`ops` server block and, because the record has `"website_enquiries": true`, a copy of the
 gateway's internal enquiry listener (port 8081, the website container's address only)
-that sends the website's enquiries to `ops`; jakh.net's own part of the file is not
-edited. The draft record (names and ranges checked against the host on 23 October):
-
-```json
-{
- "schema": 1, "name": "ops", "adopted": false,
- "host": "instance-20261015-185136 (project-ac4b53c4-ae4e-44ca-a52, us-central1-a)",
- "purpose": "JAKH's own business system: website enquiries, prospects and proposals.",
- "hostname": "ops.jakh.net", "database": "jakh_ops", "owner_login": "<owner email>",
- "db_role": "jakh_ops_app", "company_name": "<legal entity name>", "country": "AE", "currency": "AED",
- "localization": "l10n_ae", "support_login": null,
- "db_container": "jakh-ops-db", "db_network": "jakh-ops-db-net", "db_subnet": "10.74.0.64/28", "db_ip": "10.74.0.66",
- "pg_volume": "jakh-ops-pg", "data_volume": "jakh-ops-data", "app_network": "deploy_private", "app_alias": "app-ops",
- "gateway_container": "jakh-public-gateway-1", "website_container": "jakh-public-website-1", "website_enquiries": true,
- "serving_config_folder": "jakh-ops-serving", "pdf_network": "jakh-ops-pdf-net", "pdf_subnet": "10.77.0.0/24",
- "rehearsal": {"subnet": "10.75.0.0/24", "db_ip": "10.75.0.66", "port_subnet": "10.76.0.0/24", "pdf_subnet": "10.78.0.0/24"}
-}
-```
+that sends the website's enquiries to `ops`. jakh.net's own part of the file is not edited.
 
 ## 1. Cloud Shell: ship the reviewed checkout (no release folder needed)
 
@@ -99,8 +86,9 @@ Backups go to `gs://jakh-erp-backups-312916931539/ops/daily/…` (same bucket an
 1. Cloudflare: add the public hostname `ops.jakh.net` exactly like `jakh.net`'s entry
    (same tunnel or proxied record, same origin service). The gateway already knows it.
 2. Read the initial owner password privately on the VM (never in chat):
-   `sudo cat ~/.jakh-tenants/ops/secrets/owner`. Sign in at `https://ops.jakh.net`, then
-   change the password straight away (Preferences → Account Security).
+   `sudo cat ~/.jakh-tenants/ops/secrets/owner`. Sign in at `https://ops.jakh.net` with the
+   address the website's Contact form delivers to, then change the password straight away
+   (Preferences → Account Security).
 3. Settings → Technical → Outgoing Mail Servers: add Brevo as on jakh.net (API key),
    so enquiry notifications and password resets are emailed from `ops`.
 4. Check `https://ops.jakh.net/enquiries` lists every enquiry. Then send one test
