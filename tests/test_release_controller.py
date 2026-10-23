@@ -18,6 +18,14 @@ spec.loader.exec_module(release)
 spec = importlib.util.spec_from_file_location('jakh_release_launcher_identity', ROOT / 'deploy/release/promoted_launcher.py')
 launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
+spec = importlib.util.spec_from_file_location('jakh_gateway_config_for_release', ROOT / 'deploy/release/gateway_config.py')
+gateway_config = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gateway_config)
+
+
+def r6_gateway_base():
+    """The committed gateway/nginx.conf without its generated customer entries: what r6 installed."""
+    return gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text())
 
 
 class ReleaseController(unittest.TestCase):
@@ -278,7 +286,7 @@ class ReleaseController(unittest.TestCase):
         folder = Path(self.temporary.name)
         source = folder / 'source'
         (source / 'gateway').mkdir(parents=True)
-        (source / 'gateway/nginx.conf').write_bytes((ROOT / 'gateway/nginx.conf').read_bytes())
+        (source / 'gateway/nginx.conf').write_text(r6_gateway_base())
         live = folder / 'live-nginx.conf'
         old = b'# reviewed parent gateway configuration\n'
         live.write_bytes(old)
@@ -290,7 +298,8 @@ class ReleaseController(unittest.TestCase):
         return live, old, good, patches
 
     def test_gateway_stage_installs_the_reviewed_config_in_place_and_keeps_the_previous(self):
-        self.assertEqual(release.file_sha(ROOT / 'gateway/nginx.conf'), release.GATEWAY_SHA256)
+        # The committed file is r6's reviewed configuration plus any generated customer entries.
+        self.assertEqual(release.sha(r6_gateway_base().encode()), release.GATEWAY_SHA256)
         live, old, good, patches = self.gateway_fixture()
         inode = live.stat().st_ino
         with mock.patch.multiple(release, reload_gateway=lambda: True, gateway_checks=lambda port: dict(good), **patches), \

@@ -20,6 +20,8 @@ launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 release, records = tenant.release, tenant.records
 DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
+# jakh.net's own gateway configuration: the committed file without its generated entries.
+JAKH_NET_BASE = tenant.gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text())
 OK = SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
 OLD = 'sha256:' + 'b' * 64   # the release a served system runs before a new one
 
@@ -32,7 +34,7 @@ def ops_record():
                   support_login='support@jakh.example', db_container='jakh-ops-db', db_network='jakh-ops-db-net',
                   db_subnet='10.74.0.64/28', db_ip='10.74.0.66', pg_volume='jakh-ops-pg', data_volume='jakh-ops-data',
                   app_alias='app-ops', pdf_network='jakh-ops-pdf-net', pdf_subnet='10.77.0.0/24',
-                  serving_config_folder='ops-serving',
+                  serving_config_folder='ops-serving', website_enquiries=True,
                   rehearsal={'subnet': '10.75.0.0/24', 'db_ip': '10.75.0.66', 'port_subnet': '10.76.0.0/24',
                              'pdf_subnet': '10.78.0.0/24'})
     return record
@@ -312,14 +314,14 @@ class TenantTool(unittest.TestCase):
         return live.read_text()
 
     def test_route_installs_the_reviewed_entry_and_keeps_the_previous_file(self):
-        base = (ROOT / 'gateway/nginx.conf').read_text()
+        base = JAKH_NET_BASE
         reviewed = tenant.gateway_config.render(base, [DEMO, ops_record()])
         self.assertEqual(self.routed(base, reviewed), reviewed)
         self.assertEqual((self.home / '.jakh-tenants/ops/previous-nginx.conf').read_text(), base)
         self.assertEqual(release.read_receipt('route')['hostname'], 'ops.jakh.net')
 
     def test_route_refuses_an_unreviewed_checkout_or_an_unexpected_live_file_and_restores_on_failure(self):
-        base = (ROOT / 'gateway/nginx.conf').read_text()
+        base = JAKH_NET_BASE
         reviewed = tenant.gateway_config.render(base, [DEMO, ops_record()])
         with self.assertRaisesRegex(release.Stop, "does not hold this system's reviewed entry"):
             self.routed(base, base)
@@ -342,15 +344,35 @@ class TenantTool(unittest.TestCase):
             seen.append((headers or {}).get('Host', release.HOSTNAME))
             return 200, [hsts, cookie], '<div class="jakh-login-shell">'
         with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
-                                 websocket_status=lambda port: 101):
+                                 websocket_status=lambda port: 101), \
+                mock.patch.object(tenant, 'enquiry_listener_status', return_value=401):
             results = tenant.route_checks(8810)
         self.assertTrue(all(results.values()), results)
         self.assertEqual(seen, ['ops.jakh.net', 'jakh.net'])
         self.assertIn('still_answers:jakh.net', results)
+        with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
+                                 websocket_status=lambda port: 101), \
+                mock.patch.object(tenant, 'enquiry_listener_status', return_value=502):
+            self.assertFalse(tenant.route_checks(8810)['enquiry_listener'], 'the receiving ERP is unreachable')
+
+    def test_the_enquiry_listener_is_checked_from_the_website_container_without_the_key(self):
+        self.select()
+        calls = []
+
+        def fake_run(*args, **kwargs):
+            calls.append(list(args))
+            return SimpleNamespace(returncode=0, stdout=b'STATUS 401\n', stderr=b'')
+        gateway = {'NetworkSettings': {'Networks': {DEMO['app_network']: {'IPAddress': '172.30.42.10'}}}}
+        with mock.patch.object(release, 'inspect', return_value=gateway), mock.patch.object(tenant, 'run', fake_run):
+            self.assertEqual(tenant.enquiry_listener_status(), 401)
+        self.assertEqual(calls[0][:5], ['docker', 'exec', DEMO['website_container'], 'node', '-e'])
+        self.assertEqual(calls[0][-1], '172.30.42.10')
+        self.assertIn(':8081/jakh-intake/enquiry', calls[0][5])
+        self.assertNotIn('authorization', calls[0][5].lower(), 'never the intake key')
 
     def test_on_a_customer_server_plan_needs_the_shipped_image_not_jakh_nets_release(self):
         self.select()
-        here = [dict(ops_record(), host='customer-vm')]
+        here = [dict(ops_record(), host='customer-vm', website_container=None, website_enquiries=False)]
         common = dict(volume_exists=lambda name: False, network_exists=lambda name: False, memory_available_gb=lambda: 6.0,
                       on_host=lambda: here)
         images = []
@@ -369,7 +391,7 @@ class TenantTool(unittest.TestCase):
         self.assertEqual(release.read_receipt('plan')['image'], self.image)
 
     def test_on_a_customer_server_route_uses_the_customer_base_and_checks_no_jakh_net(self):
-        here = [dict(ops_record(), host='customer-vm')]
+        here = [dict(ops_record(), host='customer-vm', website_container=None, website_enquiries=False)]
         base = (ROOT / 'gateway/customer-host.nginx.conf').read_text()
         source = self.home / 'source'
         (source / 'gateway').mkdir(parents=True)
@@ -661,7 +683,7 @@ class TenantTool(unittest.TestCase):
 
     def gateway_files(self):
         """jakh.net's server: the committed configuration with ops's entry, in a checkout and live."""
-        reviewed = tenant.gateway_config.render((ROOT / 'gateway/nginx.conf').read_text(), [DEMO, ops_record()])
+        reviewed = tenant.gateway_config.render(JAKH_NET_BASE, [DEMO, ops_record()])
         source = self.home / 'source'
         (source / 'gateway').mkdir(parents=True, exist_ok=True)
         (source / 'gateway/nginx.conf').write_text(reviewed)
@@ -698,7 +720,7 @@ class TenantTool(unittest.TestCase):
 
     def test_retire_export_refuses_the_address_stops_the_erp_and_tests_the_final_backup(self):
         live, reviewed, commands, steps = self.retire_export()
-        base = (ROOT / 'gateway/nginx.conf').read_text()
+        base = JAKH_NET_BASE
         self.assertEqual(live.read_text(), base, "the reviewed configuration without ops's entry")
         self.assertEqual((self.home / '.jakh-tenants/ops/retire-previous-nginx.conf').read_text(), reviewed)
         self.assertEqual(commands, [['docker', 'update', '--restart', 'no', 'jakh-ops-live'], ['docker', 'stop', '--time', '45', 'jakh-ops-live'],
@@ -714,7 +736,7 @@ class TenantTool(unittest.TestCase):
         commands = []
         with self.assertRaisesRegex(release.Stop, r'still_answers:jakh.net.*ERP was not stopped'):
             self.retire_export(others=False, commands=commands)
-        reviewed = tenant.gateway_config.render((ROOT / 'gateway/nginx.conf').read_text(), [DEMO, ops_record()])
+        reviewed = tenant.gateway_config.render(JAKH_NET_BASE, [DEMO, ops_record()])
         self.assertEqual((self.home / 'live-nginx.conf').read_text(), reviewed, 'the entry is back')
         self.assertEqual(commands, [], 'the ERP was not touched')
 

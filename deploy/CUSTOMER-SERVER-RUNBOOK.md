@@ -32,7 +32,7 @@ gateway network `10.80.0.0/24` on a customer server is fixed by `host.py`):
  "localization": "l10n_ae", "support_login": null,
  "db_container": "jakh-zero-db", "db_network": "jakh-zero-db-net", "db_subnet": "10.84.0.64/28", "db_ip": "10.84.0.66",
  "pg_volume": "jakh-zero-pg", "data_volume": "jakh-zero-data", "app_network": "jakh-private", "app_alias": "app-zero",
- "gateway_container": "jakh-gateway", "website_container": null,
+ "gateway_container": "jakh-gateway", "website_container": null, "website_enquiries": false,
  "serving_config_folder": "jakh-zero-serving", "pdf_network": "jakh-zero-pdf-net", "pdf_subnet": "10.87.0.0/24",
  "rehearsal": {"subnet": "10.85.0.0/24", "db_ip": "10.85.0.66", "port_subnet": "10.86.0.0/24", "pdf_subnet": "10.88.0.0/24"}
 }

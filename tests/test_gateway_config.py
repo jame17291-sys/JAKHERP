@@ -13,7 +13,8 @@ spec = importlib.util.spec_from_file_location('jakh_gateway_config', ROOT / 'dep
 gateway = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gateway)
 DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
-BASE = (ROOT / 'gateway/nginx.conf').read_text()
+COMMITTED = (ROOT / 'gateway/nginx.conf').read_text()
+BASE = gateway.strip(COMMITTED)   # jakh.net's own configuration, without generated entries
 
 
 def ops():
@@ -26,7 +27,7 @@ def ops():
 
 class GatewayConfig(unittest.TestCase):
     def test_the_committed_gateway_configuration_is_current_for_its_host(self):
-        self.assertEqual(gateway.render(BASE, gateway.host_records('demo')), BASE)
+        self.assertEqual(gateway.render(COMMITTED, gateway.host_records('demo')), COMMITTED)
         result = subprocess.run([sys.executable, '-B', str(ROOT / 'deploy/release/gateway_config.py'), '--host-of', 'demo', '--check'],
                                 capture_output=True, text=True, timeout=60)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -60,6 +61,33 @@ class GatewayConfig(unittest.TestCase):
         with self.assertRaises(ValueError):
             gateway.strip(BASE + gateway.END)
 
+    def test_the_system_receiving_the_website_enquiries_gets_a_copy_of_the_internal_listener(self):
+        receiver = dict(ops(), website_enquiries=True)
+        text = gateway.render(BASE, [DEMO, receiver])
+        region = text[text.index(gateway.BEGIN):text.index(gateway.END)]
+        listener = region[region.index('    # ops receives the website enquiries'):]
+        base = BASE[BASE.rindex('    server {\n', 0, BASE.index(gateway.LISTENER)):]
+        base = base[:base.index('\n    }\n') + len('\n    }\n')]
+        self.assertIn('allow 172.30.42.20;', base, 'only the website container may use the listener')
+        self.assertEqual(listener[listener.index('    server {'):],
+                         base.replace('listen 8081;', 'listen 8081 default_server;').replace('server_name _;', 'server_name "";')
+                         .replace('Host jakh.net;', 'Host ops.jakh.net;').replace('proxy_pass http://jakh_erp;', 'proxy_pass http://jakh_erp_ops;'),
+                         "the base listener's address rule, limits and headers; only the default, host and ERP change")
+        self.assertIn(base, text, "the base listener stays, for jakh.net's ERP when no system receives them")
+        self.assertEqual(text.count('default_server'), BASE.count('default_server') + 1)
+        self.assertNotIn('# ops receives', gateway.render(BASE, [DEMO, ops()]))
+        self.assertEqual(gateway.render(text, [DEMO]), BASE, 'without ops the enquiries go back to the base listener')
+        second = dict(receiver, name='acme', hostname='acme.jakh.net', app_alias='app-acme')
+        with self.assertRaisesRegex(ValueError, 'Only one system'):
+            gateway.render(BASE, [DEMO, receiver, second])
+        customer = (ROOT / 'gateway' / gateway.CUSTOMER_BASE).read_text()
+        with self.assertRaisesRegex(ValueError, 'no internal enquiry listener'):
+            gateway.render(customer, [receiver])
+        with self.assertRaisesRegex(ValueError, 'not the reviewed one'):
+            gateway.render(BASE.replace('proxy_pass http://jakh_erp;\n        }\n        location / {\n            return 404;',
+                                        'proxy_pass http://jakh_erp;\n            proxy_pass http://jakh_erp;\n        }\n'
+                                        '        location / {\n            return 404;'), [DEMO, receiver])
+
     def test_systems_on_another_host_are_not_added(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -71,9 +99,12 @@ class GatewayConfig(unittest.TestCase):
         self.assertEqual([record['name'] for record in gateway.host_records('acme', folder.name)], ['acme'])
 
     def test_each_server_has_its_reviewed_configuration(self):
-        self.assertEqual(gateway.reviewed([DEMO]), BASE, "jakh.net's server: the committed file")
+        here = gateway.host_records('demo')
+        self.assertEqual(gateway.reviewed(here), COMMITTED, "jakh.net's server: the committed file")
+        extra = ops()
+        extra.update(name='acme', hostname='acme.jakh.net', app_alias='app-acme')
         with self.assertRaisesRegex(ValueError, 'not current'):
-            gateway.reviewed([DEMO, ops()])
+            gateway.reviewed(here + [extra])
         customer = (ROOT / 'gateway' / gateway.CUSTOMER_BASE).read_text()
         self.assertEqual(gateway.reviewed([]), customer, 'a customer server before any system')
         acme = ops()

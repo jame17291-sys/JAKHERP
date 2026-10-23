@@ -5,8 +5,11 @@ render(base, records) returns the gateway nginx.conf with one server block per n
 (not adopted) system on the host: its own address; the same security headers, Secure
 SameSite cookies, HSTS and proxy settings as jakh.net; Odoo's database manager and the
 website intake hidden; /websocket to the system's evented port with 8069 as backup;
-everything else to its ERP. jakh.net's own server is never changed, and with no new
-systems the output is the base file byte for byte. The generated region sits between
+everything else to its ERP. The one new system whose record has "website_enquiries"
+also gets the website's internal enquiry listener (a copy of the base's, made the
+default server of port 8081, which the website calls by address); without it the base
+listener sends them to jakh.net's ERP again. jakh.net's own server is never changed, and
+with no new systems the output is the base file byte for byte. The generated region sits between
 marker lines and is replaced, never edited by hand.
 
     python3 deploy/release/gateway_config.py --host-of demo --check   gateway/nginx.conf is current
@@ -20,6 +23,7 @@ plus its systems' entries, generated the same way (reviewed()).
 import argparse
 import importlib.util
 from pathlib import Path
+import re
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -109,6 +113,28 @@ def server_block(record):
                          name=record['name'], purpose_line=purpose)
 
 
+LISTENER = '        listen 8081;\n'   # the base's internal enquiry listener (jakh.net's server)
+
+
+def enquiry_listener(base, record):
+    """A copy of the base's internal enquiry listener (its allowed address, limits and headers)
+    for the system that receives the website enquiries, made the default server of its port."""
+    if LISTENER not in base:
+        raise ValueError('The base configuration has no internal enquiry listener for %s' % record['name'])
+    at = base.index(LISTENER)
+    start = base.rindex('    server {\n', 0, at)
+    block = base[start:base.index('\n    }\n', at) + len('\n    }\n')]
+    upstream = 'jakh_erp_' + record['name'].replace('-', '_')
+    for pattern, replacement in ((r'listen 8081;', 'listen 8081 default_server;'), (r'server_name _;', 'server_name "";'),
+                                 (r'proxy_set_header Host [^;\n]+;', 'proxy_set_header Host %s;' % record['hostname']),
+                                 (r'proxy_set_header X-Forwarded-Host [^;\n]+;', 'proxy_set_header X-Forwarded-Host %s;' % record['hostname']),
+                                 (r'proxy_pass http://[a-z_]+;', 'proxy_pass http://%s;' % upstream)):
+        block, count = re.subn(pattern, lambda match: replacement, block)
+        if count != 1:
+            raise ValueError('The base enquiry listener is not the reviewed one (%s)' % pattern)
+    return '    # %s receives the website enquiries: this copy is the default server of the internal listener\n' % record['name'] + block
+
+
 def render(base, records):
     text = strip(base)
     new = sorted((record for record in records if not record['adopted']), key=lambda record: record['name'])
@@ -116,7 +142,11 @@ def render(base, records):
         return text
     if not text.endswith('}\n'):
         raise ValueError('The base configuration must end with the http block')
-    region = BEGIN + CACHE_MAP + ''.join(server_block(record) for record in new) + END
+    receivers = [record for record in new if record['website_enquiries']]
+    if len(receivers) > 1:
+        raise ValueError('Only one system on a server can receive the website enquiries')
+    region = (BEGIN + CACHE_MAP + ''.join(server_block(record) for record in new)
+              + ''.join(enquiry_listener(text, record) for record in receivers) + END)
     return text[:-2] + region + '}\n'
 
 

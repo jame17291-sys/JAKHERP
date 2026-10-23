@@ -54,6 +54,10 @@ class MoveEnquiries(unittest.TestCase):
             move.select('demo', 'ops')
         with self.assertRaisesRegex(release.Stop, 'created by tenant.py'):
             move.select('ops', 'demo')
+        other = dict(fixture.ops_record(), website_enquiries=False)
+        (self.home / 'tenants/ops.json').write_text(json.dumps(other))
+        with self.assertRaisesRegex(release.Stop, "ops's record does not receive the website enquiries"):
+            move.select('demo', 'ops')
 
     def test_the_key_check_is_copied_as_its_hash_only(self):
         self.serving()

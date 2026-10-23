@@ -131,6 +131,23 @@ class TenantRecords(unittest.TestCase):
         records.check_host([copy.deepcopy(DEMO), second(host='another-vm', db_container=DEMO['db_container'],
                                                          pdf_subnet=DEMO['pdf_subnet'])])
 
+    def test_one_new_system_on_a_host_with_the_website_receives_its_enquiries(self):
+        new = dict(second(), adopted=False, db_role='jakh_ops_app', company_name='JAKH Test', country='AE', currency='AED')
+        receiver = records.validate(dict(new, website_enquiries=True))
+        for change in ({'website_enquiries': 'yes'}, {'website_container': None}):
+            with self.subTest(change=change), self.assertRaises(records.RecordError):
+                records.validate({**receiver, **change})
+        with self.assertRaisesRegex(records.RecordError, 'Only a new system'):
+            records.validate(dict(copy.deepcopy(DEMO), website_enquiries=True))
+        records.check_host([copy.deepcopy(DEMO), receiver])
+        other = dict(receiver, name='crm', hostname='crm.jakh.net', db_container='jakh-crm-db', db_network='jakh-crm-db-net',
+                     data_volume='jakh-crm-data', pg_volume='jakh-crm-pg', app_alias='app-crm', pdf_network='jakh-crm-pdf-net',
+                     serving_config_folder='crm-runtime', db_subnet='10.84.0.64/28', db_ip='10.84.0.66', pdf_subnet='10.87.0.0/24',
+                     rehearsal={'subnet': '10.85.0.0/24', 'db_ip': '10.85.0.66', 'port_subnet': '10.86.0.0/24', 'pdf_subnet': '10.88.0.0/24'})
+        records.check_host([copy.deepcopy(DEMO), receiver, dict(other, website_enquiries=False)])
+        with self.assertRaisesRegex(records.RecordError, 'Only one system'):
+            records.check_host([copy.deepcopy(DEMO), receiver, other])
+
     def test_the_file_name_must_match_and_names_cannot_escape_the_folder(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)

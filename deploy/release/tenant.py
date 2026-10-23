@@ -32,8 +32,9 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           checkout's gateway/nginx.conf, which must be exactly the live file plus this
           system's generated entry (deploy/release/gateway_config.py), then nginx -t,
           reload and checks through the gateway (this address: login, Secure SameSite
-          cookie, HSTS, database manager hidden, websocket; every other system on the
-          server, such as jakh.net, still answers); any failure puts the previous file
+          cookie, HSTS, database manager hidden, websocket; for the system that receives
+          the website enquiries, the internal listener reaches it; every other system on
+          the server, such as jakh.net, still answers); any failure puts the previous file
           back. route-rollback puts it back on purpose. On a customer's own server the
           reviewed file is gateway/customer-host.nginx.conf plus its systems' entries.
           Add and route one system at a time.
@@ -88,6 +89,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import sys
@@ -532,6 +534,20 @@ def others_answer(port):
             for record in on_host() if record['name'] != RECORD['name']}
 
 
+# From inside the website container (the only address the internal listener allows): a request
+# without the intake key. The receiving ERP refuses it (401); 502 would mean it is unreachable.
+ENQUIRY_CHECK = ("fetch('http://' + process.argv[1] + ':8081/jakh-intake/enquiry', {method: 'POST', "
+                 "headers: {'content-type': 'application/json'}, body: '{}'})"
+                 ".then(response => console.log('STATUS ' + response.status), () => console.log('STATUS 0'))")
+
+
+def enquiry_listener_status():
+    address = release.inspect(RECORD['gateway_container'])['NetworkSettings']['Networks'][RECORD['app_network']]['IPAddress']
+    result = run('docker', 'exec', RECORD['website_container'], 'node', '-e', ENQUIRY_CHECK, address, check=False, timeout=60)
+    match = re.search(r'STATUS (\d+)', (result.stdout or b'').decode(errors='replace'))
+    return int(match.group(1)) if match else None
+
+
 def route_checks(port):
     """Through the gateway: this system's address is served, hardened, and the others still answer."""
     def values(headers, name):
@@ -543,6 +559,8 @@ def route_checks(port):
                'hsts': values(headers, 'strict-transport-security') == ['max-age=31536000'],
                'database_manager_hidden': release.http_status(port, '/web/database/manager')[0] == 404,
                'websocket': release.websocket_accepted(lambda: release.websocket_status(port))}
+    if RECORD['website_enquiries']:
+        results['enquiry_listener'] = enquiry_listener_status() == 401
     results.update(others_answer(port))
     return results
 

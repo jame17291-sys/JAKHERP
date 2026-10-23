@@ -24,7 +24,7 @@ DOCKER_FIELDS = ('db_container', 'db_network', 'data_volume', 'pg_volume', 'app_
 # Set when tenant.py creates the system; an adopted (pre-existing) system may leave them null.
 SETUP_FIELDS = ('db_role', 'company_name', 'support_login')
 FIELDS = {'schema', 'name', 'host', 'purpose', 'adopted', 'hostname', 'database', 'owner_login', 'website_container',
-          'db_subnet', 'db_ip', 'country', 'currency', 'localization', 'pdf_subnet', 'rehearsal', *DOCKER_FIELDS, *SETUP_FIELDS}
+          'website_enquiries', 'db_subnet', 'db_ip', 'country', 'currency', 'localization', 'pdf_subnet', 'rehearsal', *DOCKER_FIELDS, *SETUP_FIELDS}
 CURRENCY = re.compile(r'[A-Z]{3}')
 COUNTRY = re.compile(r'[A-Z]{2}')
 MODULE = re.compile(r'[a-z][a-z0-9_]{1,62}')
@@ -82,6 +82,11 @@ def validate(record, expected_name=None):
         check(isinstance(record[key], str) and DOCKER_NAME.fullmatch(record[key]), 'Invalid %s' % key)
     website = record['website_container']
     check(website is None or (isinstance(website, str) and DOCKER_NAME.fullmatch(website)), 'Invalid website_container')
+    # The new system the host's website sends its enquiries to (gateway_config.py). An adopted
+    # system's routing is its committed gateway file's own, so it is never marked here.
+    check(isinstance(record['website_enquiries'], bool), 'website_enquiries must be true or false')
+    check(not record['website_enquiries'] or (not adopted and website is not None),
+          'Only a new system on a host with the website can receive the website enquiries')
     check(isinstance(record['rehearsal'], dict) and set(record['rehearsal']) == REHEARSAL_FIELDS,
           'rehearsal needs exactly %s' % sorted(REHEARSAL_FIELDS))
     networks = {}
@@ -117,6 +122,8 @@ def check_host(records):
                 check((key, value) not in seen, '%s %r is used by both %s and %s on %s'
                       % (key, value, seen.get((key, value)), record['name'], host))
                 seen[(key, value)] = record['name']
+        receivers = [record['name'] for record in group if record['website_enquiries']]
+        check(len(receivers) <= 1, 'Only one system on %s can receive the website enquiries: %s' % (host, ', '.join(receivers)))
         ranges = [(record['name'], key, ipaddress.ip_network(value)) for record in group for key, value in subnets(record).items()]
         for index, (name, key, network) in enumerate(ranges):
             for other_name, other_key, other in ranges[index + 1:]:

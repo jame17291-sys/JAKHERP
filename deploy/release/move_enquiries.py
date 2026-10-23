@@ -53,6 +53,7 @@ def select(source, target):
     require(SOURCE_RECORD['host'] == TARGET_RECORD['host'], 'Both systems must be on this host')
     require(SOURCE_RECORD['website_container'], 'The source system has no website sending enquiries')
     require(not TARGET_RECORD['adopted'], 'Enquiries move to a system created by tenant.py')
+    require(TARGET_RECORD['website_enquiries'], "%s's record does not receive the website enquiries" % target)
     tenant.select(target)
     ROOT = tenant.ROOT
     require(ROOT.is_dir() and (ROOT / 'serve.receipt.json').is_file(), '%s is not set up and serving yet' % target)

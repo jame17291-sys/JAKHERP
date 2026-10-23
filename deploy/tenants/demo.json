@@ -23,6 +23,7 @@
  "app_alias": "app",
  "gateway_container": "jakh-public-gateway-1",
  "website_container": "jakh-public-website-1",
+ "website_enquiries": false,
  "serving_config_folder": "login-option1-20261020-r4-final-runtime",
  "pdf_network": "jakh-pdf-net",
  "pdf_subnet": "10.67.0.0/24",

@@ -9,16 +9,18 @@ Prepared 23 October 2026. Not run yet.
 
 ## Before you start: four answers from the owner
 
-1. **Address** for JAKH's own system (default `ops.jakh.net`).
-2. **Owner email** for it (its owner login; the initial password stays on the VM).
-3. **Legal entity name** as it should appear on documents.
-4. **Country and currency** (default UAE / AED with the UAE chart of accounts).
+1. **Address** for JAKH's own system: `ops.jakh.net` (owner, 23 October).
+2. **Owner email** for it (its owner login; the initial password stays on the VM): *open*.
+3. **Legal entity name** as it should appear on documents: *open*.
+4. **Country and currency**: UAE / AED with the UAE chart of accounts (owner, 23 October).
 
-With these, the agent commits `deploy/tenants/ops.json`, regenerates
+With these, the agent commits `deploy/tenants/ops.json` and regenerates
 `gateway/nginx.conf` (`python3 deploy/release/gateway_config.py --host-of demo
---write`, which adds the `ops` server block) and points the gateway's internal
-enquiry listener (port 8081, website only) at `ops`, runs the tests and pushes. The
-draft record (names and ranges checked against the host on 23 October):
+--write`), runs the tests and pushes. The generated part of the file holds the `ops`
+server block and, because the record has `"website_enquiries": true`, a copy of the
+gateway's internal enquiry listener (port 8081, the website container's address only)
+that sends the website's enquiries to `ops`; jakh.net's own part of the file is not
+edited. The draft record (names and ranges checked against the host on 23 October):
 
 ```json
 {
@@ -30,7 +32,7 @@ draft record (names and ranges checked against the host on 23 October):
  "localization": "l10n_ae", "support_login": null,
  "db_container": "jakh-ops-db", "db_network": "jakh-ops-db-net", "db_subnet": "10.74.0.64/28", "db_ip": "10.74.0.66",
  "pg_volume": "jakh-ops-pg", "data_volume": "jakh-ops-data", "app_network": "deploy_private", "app_alias": "app-ops",
- "gateway_container": "jakh-public-gateway-1", "website_container": "jakh-public-website-1",
+ "gateway_container": "jakh-public-gateway-1", "website_container": "jakh-public-website-1", "website_enquiries": true,
  "serving_config_folder": "jakh-ops-serving", "pdf_network": "jakh-ops-pdf-net", "pdf_subnet": "10.77.0.0/24",
  "rehearsal": {"subnet": "10.75.0.0/24", "db_ip": "10.75.0.66", "port_subnet": "10.76.0.0/24", "pdf_subnet": "10.78.0.0/24"}
 }
@@ -75,7 +77,9 @@ sudo python3 deploy/release/move_enquiries.py --from demo --to ops verify
 
 `route` installs the reviewed gateway file: `ops.jakh.net` gets its server block and the
 website's enquiry listener now delivers to `ops`. It checks `ops` and jakh.net through
-the gateway and puts the previous file back on any failure. After `route`, new
+the gateway, and from inside the website container that the listener reaches an ERP that
+refuses a request without the intake key (401), and puts the previous file back on any
+failure. After `route`, new
 enquiries land in `ops`; `export` then takes everything the demo database holds, and
 `import` skips anything already moved. The demo database keeps its copy.
 
@@ -99,7 +103,8 @@ Backups go to `gs://jakh-erp-backups-312916931539/ops/daily/…` (same bucket an
    change the password straight away (Preferences → Account Security).
 3. Settings → Technical → Outgoing Mail Servers: add Brevo as on jakh.net (API key),
    so enquiry notifications and password resets are emailed from `ops`.
-4. Check `https://ops.jakh.net/enquiries` lists every enquiry.
+4. Check `https://ops.jakh.net/enquiries` lists every enquiry. Then send one test
+   enquiry through the website's contact form: it must appear in `ops`.
 
 The agent then checks from outside: login 200, HSTS, Secure SameSite cookie,
 `/web/database/manager` 404, websocket 101 through Cloudflare, and that jakh.net is
@@ -112,8 +117,9 @@ unchanged; and records the result in `deploy/CURRENT-RELEASE.md`.
 - After `route`: `sudo python3 deploy/release/tenant.py --tenant ops route-rollback`
   puts the previous gateway file back (enquiries go to the demo database again;
   anything received meanwhile is in `ops` and can be exported the same way back).
-- Nothing in this runbook deletes data. Retiring `ops` (export, archive, remove) is a
-  separate, reviewed step.
+- Nothing in this runbook deletes data. Retiring `ops` later uses `tenant.py`
+  `retire-export` / `retire-remove`; it also gives the enquiry listener back to jakh.net's
+  ERP (the demo database).
 
 ## After the split
 
