@@ -1,0 +1,4 @@
+<odoo>
+  <!-- Runs on install and every upgrade; acts only once per database (see models/export_access.py). -->
+  <function model="res.groups" name="_jakh_default_export_for_everyone"/>
+</odoo>

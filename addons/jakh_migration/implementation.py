@@ -152,6 +152,8 @@ class ImplementationImport(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': 'JAKH implementation workbook.xlsx', 'raw': data, 'res_model': self._name, 'res_id': self.id,
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+        self.env['jakh.audit.event']._append(self.company_id, 'export.xlsx', self, {
+            'source': 'implementation workbook', 'existing_records': self.include_existing})
         return {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % attachment.id, 'target': 'self'}
 
     def _template_bytes(self):

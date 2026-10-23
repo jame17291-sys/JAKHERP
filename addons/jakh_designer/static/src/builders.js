@@ -84,6 +84,14 @@ export class JakhReportBuilder extends BuilderBase {
             if(data.truncated) this.state.message=_t('Export includes the first 1,000 records. Narrow the filters for a complete export.');
         });
     }
+    async exportXlsx() {
+        return this.run(async()=>{
+            const data=await this.orm.call('jakh.designer.report','export_xlsx',[this.state.reportId]);
+            const bytes=Uint8Array.from(atob(data.xlsx),char=>char.charCodeAt(0));
+            this.download(data.filename,bytes,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+            if(data.truncated) this.state.message=_t('Export includes the first 1,000 records. Narrow the filters for a complete export.');
+        });
+    }
     async print(pdf=false) { return this.run(async()=>{const action=await this.orm.call('jakh.designer.report','print_report',[this.state.reportId,pdf]); await this.action.doAction(action);}); }
     get groups() {
         const data=this.state.result; if(!data) return [];

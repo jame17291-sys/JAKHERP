@@ -3174,3 +3174,18 @@ msgstr "حمّل البيانات التجريبية أولًا: فهي تنشئ
 #: code:addons/jakh_branding/static/src/view_as.xml:0
 msgid "Portals"
 msgstr "البوابات"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.settings_export
+msgid "Data export"
+msgstr "تصدير البيانات"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.settings_export
+msgid "Excel export for every user"
+msgstr "التصدير إلى Excel لكل مستخدم"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.settings_export
+msgid "Every internal user can export the records and columns they can already see to Excel or CSV. Each export is recorded in Business Audit with the user, the model, the number of records and the columns."
+msgstr "يمكن لكل مستخدم داخلي تصدير السجلات والأعمدة التي يمكنه رؤيتها أصلًا إلى Excel أو CSV. يُسجَّل كل تصدير في تدقيق الأعمال مع المستخدم والنموذج وعدد السجلات والأعمدة."

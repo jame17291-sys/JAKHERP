@@ -10,6 +10,21 @@
       <xpath expr="//field[@name='web_app_name']" position="attributes"><attribute name="placeholder">JAKH ERP</attribute></xpath>
     </field>
   </record>
+  <record id="settings_export" model="ir.ui.view">
+    <field name="name">JAKH Excel export setting</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='general_settings']" position="inside">
+        <block title="Data export" name="jakh_data_export">
+          <setting id="jakh_export_for_everyone" string="Excel export for every user"
+                   help="Every internal user can export the records and columns they can already see to Excel or CSV. Each export is recorded in Business Audit with the user, the model, the number of records and the columns.">
+            <field name="group_jakh_export_for_everyone"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
   <record id="external_services_label" model="ir.ui.view">
     <field name="name">JAKH external services label</field>
     <field name="model">res.config.settings</field>

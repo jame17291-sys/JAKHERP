@@ -1,6 +1,11 @@
+import base64
 import csv
 import io
 import math
+from datetime import timezone as utc_zone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+import xlsxwriter
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -227,8 +232,86 @@ class JakhDesignerReport(models.Model):
                 if column['type'] == 'monetary':
                     values.append(safe_cell(row['_currency_codes'][column['key']]))
             writer.writerow(values)
+        self._record_export(report_id, 'csv', data)
         return {'filename': f'jakh-report-{report_id}.csv', 'csv': '\ufeff' + stream.getvalue(),
                 'truncated': data['total'] > 1000}
+
+    @api.model
+    def export_xlsx(self, report_id):
+        data = self.get_report_data(report_id, 1000)
+        output = io.BytesIO()
+        # Text stays text: no formulas, links or numbers are inferred from strings.
+        book = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False,
+                                            'strings_to_urls': False, 'strings_to_numbers': False})
+        rtl = (self.env.user.lang or '').startswith('ar')
+        header = book.add_format({'bold': True, 'bg_color': '#E6F2EF', 'border': 1, 'text_wrap': True, 'valign': 'top'})
+        formats = {'integer': book.add_format({'num_format': '#,##0'}),
+                   'float': book.add_format({'num_format': '#,##0.00'}),
+                   'monetary': book.add_format({'num_format': '#,##0.00'}),
+                   'date': book.add_format({'num_format': 'yyyy-mm-dd'}),
+                   'datetime': book.add_format({'num_format': 'yyyy-mm-dd hh:mm'})}
+        try:
+            timezone = ZoneInfo(self.env.context.get('tz') or self.env.user.tz or 'UTC')
+        except (ZoneInfoNotFoundError, ValueError):
+            timezone = utc_zone.utc
+        sheet = book.add_worksheet(self.env._('Report'))
+        if rtl:
+            sheet.right_to_left()
+        headers = []
+        for column in data['columns']:
+            headers.append((column['label'], column['type']))
+            if column['type'] == 'monetary':
+                headers.append((column['label'] + ' · ' + self.env._('Currency'), 'char'))
+        for index, (label, kind) in enumerate(headers):
+            sheet.write_string(0, index, label, header)
+            sheet.set_column(index, index, 14 if kind in formats or kind == 'boolean' else 28)
+        for line, row in enumerate(data['rows'], 1):
+            index = 0
+            for column in data['columns']:
+                kind, value = column['type'], row[column['key']]
+                if kind == 'boolean':
+                    sheet.write_boolean(line, index, bool(value))
+                elif value is False or value is None:
+                    sheet.write_blank(line, index, None)
+                elif kind in {'integer', 'float', 'monetary'}:
+                    sheet.write_number(line, index, value, formats[kind])
+                elif kind == 'date':
+                    sheet.write_datetime(line, index, fields.Date.to_date(value), formats['date'])
+                elif kind == 'datetime':
+                    local = fields.Datetime.to_datetime(value).replace(tzinfo=utc_zone.utc).astimezone(timezone)
+                    sheet.write_datetime(line, index, local.replace(tzinfo=None), formats['datetime'])
+                else:
+                    sheet.write_string(line, index, row['_display'][column['key']])
+                index += 1
+                if kind == 'monetary':
+                    sheet.write_string(line, index, row['_currency_codes'][column['key']])
+                    index += 1
+        sheet.freeze_panes(1, 0)
+        sheet.autofilter(0, 0, max(len(data['rows']), 1), len(headers) - 1)
+        about = book.add_worksheet(self.env._('About'))
+        if rtl:
+            about.right_to_left()
+        about.set_column(0, 0, 24, header)
+        about.set_column(1, 1, 60)
+        truncated = data['total'] > 1000
+        for line, (label, value) in enumerate((
+                (self.env._('Report'), data['name']), (self.env._('Company'), data['company']),
+                (self.env._('Generated (UTC)'), data['at']),
+                (self.env._('Records'), self.env._('%(shown)s of %(total)s', shown=len(data['rows']), total=data['total'])),
+                (self.env._('Note'), self.env._('Only the first 1,000 records are included. Narrow the filters for a complete export.')
+                    if truncated else self.env._('All matching records are included.')))):
+            about.write_string(line, 0, label)
+            about.write_string(line, 1, str(value))
+        book.close()
+        self._record_export(report_id, 'xlsx', data)
+        return {'filename': f'jakh-report-{report_id}.xlsx', 'xlsx': base64.b64encode(output.getvalue()).decode(),
+                'truncated': truncated}
+
+    def _record_export(self, report_id, file_format, data):
+        row = self.browse(report_id)
+        self.env['jakh.audit.event']._append(row.company_id, 'export.' + file_format, row, {
+            'model': data['model'], 'records': len(data['rows']),
+            'fields': [column['key'] for column in data['columns']], 'source': 'report builder'})
 
     @api.model
     def print_report(self, report_id, pdf=False):

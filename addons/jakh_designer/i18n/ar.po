@@ -227,6 +227,8 @@ msgstr "اختر إحدى الشركات المحددة لديك."
 
 #. module: jakh_designer
 #. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Company"
 msgstr "الشركة"
@@ -377,8 +379,8 @@ msgstr ""
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid ""
 "Each report uses one selected company and your current record and field "
-"permissions. Preview shows up to 200 records; CSV and print show up to "
-"1,000. This builder does not aggregate financial statements or approve "
+"permissions. Preview shows up to 200 records; Excel, CSV and print show "
+"up to 1,000. This builder does not aggregate financial statements or approve "
 "transactions."
 msgstr ""
 "يستخدم كل تقرير شركة محددة واحدة وصلاحياتك الحالية للسجلات والحقول. تعرض "
@@ -1423,3 +1425,57 @@ msgstr "من"
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "permitted records ·"
 msgstr "سجلات مسموح بها ·"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Export Excel"
+msgstr "تصدير Excel"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Report"
+msgstr "التقرير"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "About"
+msgstr "معلومات التقرير"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Generated (UTC)"
+msgstr "وقت الإنشاء (UTC)"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Records"
+msgstr "السجلات"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "%(shown)s of %(total)s"
+msgstr "%(shown)s من %(total)s"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Only the first 1,000 records are included. Narrow the filters for a complete export."
+msgstr "يتضمن الملف أول 1,000 سجل فقط. ضيّق عوامل التصفية لتصدير النتيجة كاملة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "All matching records are included."
+msgstr "يتضمن الملف جميع السجلات المطابقة."

@@ -4,6 +4,21 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Prepared, not live: Excel export for every user (23 October 2026)
+
+Step 1 of the AI/Excel/Studio plan in `ROADMAP.md`. Upgrades `jakh_core`, `jakh_branding`,
+`jakh_designer` and `jakh_migration` (no version changes, no new modules). Settings →
+"Excel export for every user" is switched on once per database at upgrade (marker
+`jakh_core.export_for_everyone_applied`), so every internal user gets native list export
+within their existing record and field access; turning it off is kept through later
+upgrades. Export is declared a light permission (as native multi-currency is), so light
+users stay light. `/web/export/xlsx` and `/web/export/csv` now refuse users without the export
+permission on the server (the native routes only hid the button), and list, CSV, pivot,
+Designer report and implementation-workbook exports each append a Business Audit event
+(`export.xlsx` / `export.csv`: user, model, record count, columns; no values). Designer
+reports gain "Export Excel". Checked locally only (portable, frontend and native tests);
+needs the usual backup-then-upgrade release.
+
 ## Live: JAKH CRM at `ops.jakh.net` in place of the ops ERP (23 October 2026)
 
 The owner decided not to use a JAKH ERP system for JAKH's own business: `ops.jakh.net`

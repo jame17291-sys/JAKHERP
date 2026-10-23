@@ -1,10 +1,13 @@
+import base64
 import csv
 import io
+import json
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from lxml import etree
+from openpyxl import load_workbook
 
 from ..models.designer import TARGETS
 
@@ -136,6 +139,21 @@ class TestDesigner(TransactionCase):
         self.assertEqual(rows[1][1:5], ['0.0', foreign.name, '0.0', company_currency.name])
         self.assertEqual(rows[1][5], 'False')
         self.assertEqual(rows[1][6], '2026-10-17')
+        exported = api.export_xlsx(report['id'])
+        self.assertFalse(exported['truncated'])
+        book = load_workbook(io.BytesIO(base64.b64decode(exported['xlsx'])))
+        sheet = book.worksheets[0]
+        self.assertEqual(sheet.max_column, 7)
+        cells = next(row for row in sheet.iter_rows(min_row=2) if row[0].value == '=DJR(1)')
+        self.assertEqual(cells[0].data_type, 's')
+        self.assertEqual([cell.value for cell in cells[1:5]], [0, foreign.name, 0, company_currency.name])
+        self.assertIs(cells[5].value, False)
+        self.assertEqual(cells[6].value.date().isoformat(), '2026-10-17')
+        self.assertIn('2 of 2', [cell.value for cell in book.worksheets[1]['B']])
+        events = self.env['jakh.audit.event'].search([('resource_model', '=', 'jakh.designer.report'),
+                                                      ('resource_id', '=', report['id'])])
+        self.assertEqual(sorted(events.mapped('operation')), ['export.csv', 'export.xlsx'])
+        self.assertEqual(json.loads(events[0].details)['records'], 2)
 
     def test_changed_rule_reenable_and_idempotent_activity(self):
         document = self._document('changed')

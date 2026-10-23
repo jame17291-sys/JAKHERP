@@ -69,6 +69,42 @@ PDF service (follow-up).
 - Gateway hardening: secure SameSite cookies, HSTS, Odoo's database manager
   hidden.
 
+## AI connection, Excel everywhere and Studio (agreed 23 October 2026)
+
+Owner decisions:
+
+- **MCP:** anyone on any AI platform that connects through MCP may use it, as
+  long as the customer's JAKH subscription is active and valid. Remote MCP
+  inside the ERP (`jakh_mcp`, `/jakh/mcp`) with the user's own designation
+  rights; OAuth sign-in for platforms that need it (claude.ai, ChatGPT and
+  similar), API keys for clients that send headers. Fixed tools only, never the
+  raw `/json/2` method API; every call recorded in Business Audit.
+- **What AI may do:** drafts only. People still approve, post, pay and change
+  access; AI never deletes or changes security.
+- **Export:** everyone can export what they can see; every export is recorded.
+- **Python:** recommended and adopted: allowed in customer systems for a
+  Developer role, off until the platform owner switches it on per system, so
+  JAKH implementers can script without a code release. Runs with the owner's
+  rights, a time limit and a rolled-back test run; accounting, approval and
+  security actions are blocked.
+
+Steps, in order:
+
+1. Excel export for every user (Settings switch, on by default), refused on the
+   server when off, and every list, CSV, pivot, Designer report and
+   implementation-workbook export recorded in Business Audit; Designer reports
+   gain XLSX. **Prepared 23 Oct (local, not live).**
+2. MCP read-only, including the subscription check.
+3. Excel template and import (preview first, drafts only) for every data-entry
+   screen, with a coverage test that fails when a data-entry model has none.
+4. MCP implementation tools on the step 3 engine (workbook, Excel import,
+   Designer drafts).
+5. Studio zero code: dropdown/link/amount fields, any data-entry form, custom
+   screens with list, form and menu, conditional show/require, richer
+   automations.
+6. Formulas (spreadsheet style, own parser, compiled to stored computed fields).
+7. Python for the Developer role, as above.
+
 ## Phase 2 — Site and schedule
 
 - Mobile daily site log: manpower, equipment, weather, progress, photos linked

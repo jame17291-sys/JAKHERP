@@ -36,8 +36,10 @@ maintaining an exported addon, and test upgrades in isolation.
 Select a supported model, one permitted company, up to 12 accessible scalar
 columns, their order, a grouping column and up to eight AND filters. Saved report
 definitions are owner-private and company-scoped. Live preview reads at most 200
-permitted records; CSV and printable HTML read at most 1,000 and disclose
-truncation. Previews and HTML use localized numbers, dates and Yes/No values.
+permitted records; Excel, CSV and printable HTML read at most 1,000 and disclose
+truncation. Excel writes numbers, dates and Yes/No as typed cells, text only as
+text (never a formula), a currency column beside each amount and an About sheet.
+Excel and CSV exports are recorded in Business Audit. Previews and HTML use localized numbers, dates and Yes/No values.
 Every monetary value shows the currency from that field's native currency
 dependency on that record, including foreign versus company-currency amounts.
 CSV retains raw machine values and adds an explicit adjacent currency-code

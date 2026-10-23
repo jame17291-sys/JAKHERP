@@ -39,15 +39,18 @@ columns, ordering, an optional grouping and bounded AND filters. Native record
 and field permissions apply again when each preview or export runs. Definitions
 are private to their owner and selected company.
 
-Preview reads up to 200 records; CSV and printable HTML read at most 1,000 and
-show truncation when more records match. These are operational record reports,
+Preview reads up to 200 records; Excel, CSV and printable HTML read at most
+1,000 and show truncation when more records match. Excel keeps numbers, dates
+and Yes/No as real cells, adds a currency column beside each amount and an
+About sheet with the report, company, time and record count. These are operational record reports,
 not a replacement for the governed posted-ledger, CVR, cash-flow or statutory
 reports. Grouping arranges rows; it does not silently sum different currencies.
-CSV text is protected against spreadsheet formula execution.
+CSV text is protected against spreadsheet formula execution, and Excel writes
+text only as text. Each Excel or CSV export is recorded in Business Audit.
 
 Native PDF export stays disabled until the exact deployed PDF runtime has been
-accepted. The native PDF route enforces the same restriction. HTML printing and
-CSV remain available independently.
+accepted. The native PDF route enforces the same restriction. HTML printing,
+Excel and CSV remain available independently.
 
 ## Automations
 

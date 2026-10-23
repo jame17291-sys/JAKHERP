@@ -3020,3 +3020,19 @@ msgstr "إعداد مشروع"
 #: model:ir.model.fields,field_description:jakh_core.field_crm_lead__jakh_received_on
 msgid "Received on"
 msgstr "تاريخ الاستلام"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/controllers/export.py:0
+msgid "Your access does not include exporting data. Ask an administrator to enable Excel export in Settings."
+msgstr "لا تشمل صلاحياتك تصدير البيانات. اطلب من المسؤول تفعيل التصدير إلى Excel من الإعدادات."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__group_jakh_export_for_everyone
+msgid "Excel export for every user"
+msgstr "التصدير إلى Excel لكل مستخدم"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_res_config_settings__group_jakh_export_for_everyone
+msgid "Every internal user can export the records and columns they can already see to Excel or CSV. Each export is recorded in Business Audit."
+msgstr "يمكن لكل مستخدم داخلي تصدير السجلات والأعمدة التي يمكنه رؤيتها أصلًا إلى Excel أو CSV. يُسجَّل كل تصدير في تدقيق الأعمال."
