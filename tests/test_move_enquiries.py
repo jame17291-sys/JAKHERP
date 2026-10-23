@@ -31,7 +31,7 @@ class MoveEnquiries(unittest.TestCase):
         self.home = Path(temporary.name)
         folder = self.home / 'tenants'
         folder.mkdir()
-        for record in (DEMO, fixture.ops_record()):
+        for record in (DEMO, fixture.atlas_record()):
             (folder / ('%s.json' % record['name'])).write_text(json.dumps(record))
         real_load, real_load_all = records.load, records.load_all
         self.addCleanup(release.apply_tenant, copy.deepcopy(DEMO))
@@ -40,24 +40,24 @@ class MoveEnquiries(unittest.TestCase):
                         mock.patch.object(tenant, 'TENANTS_ROOT', self.home / '.jakh-tenants')):
             patcher.start()
             self.addCleanup(patcher.stop)
-        self.ops = self.home / '.jakh-tenants/ops'
+        self.atlas = self.home / '.jakh-tenants/atlas'
 
     def serving(self):
-        self.ops.mkdir(parents=True)
-        tenant.select('ops')
+        self.atlas.mkdir(parents=True)
+        tenant.select('atlas')
         tenant.receipt('serve', {})
-        (self.ops / 'state.json').write_text(json.dumps({'app': 'jakh-ops-live'}))
-        move.select('demo', 'ops')
+        (self.atlas / 'state.json').write_text(json.dumps({'app': 'jakh-atlas-live'}))
+        move.select('demo', 'atlas')
 
     def test_only_from_the_website_system_to_a_serving_system_created_by_the_tool(self):
         with self.assertRaisesRegex(release.Stop, 'not set up and serving'):
-            move.select('demo', 'ops')
+            move.select('demo', 'atlas')
         with self.assertRaisesRegex(release.Stop, 'created by tenant.py'):
-            move.select('ops', 'demo')
-        other = dict(fixture.ops_record(), website_enquiries=False)
-        (self.home / 'tenants/ops.json').write_text(json.dumps(other))
-        with self.assertRaisesRegex(release.Stop, "ops's record does not receive the website enquiries"):
-            move.select('demo', 'ops')
+            move.select('atlas', 'demo')
+        other = dict(fixture.atlas_record(), website_enquiries=False)
+        (self.home / 'tenants/atlas.json').write_text(json.dumps(other))
+        with self.assertRaisesRegex(release.Stop, "atlas's record does not receive the website enquiries"):
+            move.select('demo', 'atlas')
 
     def test_the_key_check_is_copied_as_its_hash_only(self):
         self.serving()
@@ -85,7 +85,7 @@ class MoveEnquiries(unittest.TestCase):
                 redirect_stdout(io.StringIO()):
             move.stage_export(None)
         self.assertIn("to_char(received_at, 'YYYY-MM-DD HH24:MI:SS') as received_at", queries[0])
-        path = self.ops / 'enquiries-export.private.json'
+        path = self.atlas / 'enquiries-export.private.json'
         self.assertEqual(json.loads(path.read_text()), [ROW])
         self.assertEqual(oct(path.stat().st_mode & 0o777), '0o600')
         self.assertEqual(release.read_receipt('enquiries-export')['enquiries'], 1)
@@ -109,7 +109,7 @@ class MoveEnquiries(unittest.TestCase):
         with mock.patch.object(move, 'target_shell', return_value={'missing': [], 'total': 3}), redirect_stdout(io.StringIO()):
             move.stage_verify(None)
         self.assertEqual(release.read_receipt('enquiries-verify')['missing'], 0)
-        (self.ops / 'enquiries-export.private.json').write_text('[]')
+        (self.atlas / 'enquiries-export.private.json').write_text('[]')
         with self.assertRaisesRegex(release.Stop, 'changed after it was taken'):
             move.stage_import(None)
 
@@ -122,8 +122,8 @@ class MoveEnquiries(unittest.TestCase):
             return SimpleNamespace(returncode=0, stdout=b'noise\nMOVE_RESULT {"set": true}\n', stderr=b'')
         with mock.patch.object(release, 'run', side_effect=fake_run):
             self.assertEqual(move.target_shell('print(1)'), {'set': True})
-        self.assertEqual(calls[0][:7], ('docker', 'exec', '-i', '--user', '101:101', 'jakh-ops-live', 'python'))
-        self.assertIn('jakh_ops', calls[0])
+        self.assertEqual(calls[0][:7], ('docker', 'exec', '-i', '--user', '101:101', 'jakh-atlas-live', 'python'))
+        self.assertIn('jakh_atlas', calls[0])
 
 
 if __name__ == '__main__':

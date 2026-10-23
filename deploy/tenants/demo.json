@@ -2,7 +2,7 @@
  "schema": 1,
  "name": "demo",
  "host": "instance-20261015-185136 (project-ac4b53c4-ae4e-44ca-a52, us-central1-a)",
- "purpose": "The demo ERP (fictional My Company, JAKH Demo Contracting LLC) at jakh.net and demo.jakh.net. Since the 23 October 2026 split new website enquiries go to ops; the two earlier ones are also kept here.",
+ "purpose": "The demo ERP (fictional My Company, JAKH Demo Contracting LLC) at jakh.net and demo.jakh.net. Since 23 October 2026 the website enquiries go to JAKH CRM at ops.jakh.net, not to an ERP.",
  "adopted": true,
  "hostname": "jakh.net",
  "aliases": [

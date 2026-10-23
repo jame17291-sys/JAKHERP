@@ -120,7 +120,8 @@ agreement.
   UAE / AED, and the owner signs in with the website's private enquiry address. A record
   may name that address by reference only (`website:enquiry-recipient`); `tenant.py`
   reads it on the server, so it is never in Git or output, and the backup tool finds the
-  owner account itself. `deploy/tenants/ops.json` is committed and was run (step 3 below).
+  owner account itself. `deploy/tenants/ops.json` was committed and run (step 3 below), then
+  removed when JAKH CRM replaced the ops ERP the same day (`deploy/CRM-RUNBOOK.md`).
 - **Step 3 done (23 October 2026):** `ops` (JAKH Enterprises) runs beside jakh.net at
   `ops.jakh.net` (r6 image, its own database, PDF service, backups and Brevo mail), the
   website enquiries go there and the two existing ones were moved; the owner signed in.

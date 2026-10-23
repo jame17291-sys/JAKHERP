@@ -22,8 +22,8 @@ Prepared and run 23 October 2026; the result is in `deploy/CURRENT-RELEASE.md` (
 3. **Legal entity name:** JAKH Enterprises.
 4. **Country and currency:** UAE / AED with the UAE chart of accounts.
 
-The record is `deploy/tenants/ops.json` (names and ranges checked against the host on
-23 October). `gateway/nginx.conf` is regenerated from it (`python3
+The record was `deploy/tenants/ops.json` (names and ranges checked against the host on
+23 October; removed later that day, when JAKH CRM replaced the ops ERP: `deploy/CRM-RUNBOOK.md`). `gateway/nginx.conf` is regenerated from it (`python3
 deploy/release/gateway_config.py --host-of demo --write`): its generated part holds the
 `ops` server block and, because the record has `"website_enquiries": true`, a copy of the
 gateway's internal enquiry listener (port 8081, the website container's address only)

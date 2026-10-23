@@ -224,14 +224,13 @@ containers, volumes, networks and configuration and keeps its receipts in
 `~/.jakh-tenants/retired/`. **Do not remove the `ops.jakh.net` Cloudflare hostname**
 (tenant.py's general note says to; here the CRM uses it).
 
-Run it from a checkout that still has `deploy/tenants/ops.json` (the one used for steps
-1–4 is kept in `~/jakh-tools/`). The commit that removes that record, commits
-`gateway/nginx.conf` as routed (it must equal the live file, `72cfff7e…`), moves the r6
-base pin, reserves `ops` in `deploy/release/tenant_records.py` (with the release tests'
-sample names) and rewords `deploy/tenants/demo.json` belongs to the ERP release work and
-comes with the jakh.net redirect; it may land before or after this step. Until it does, the
-live gateway file differs from the committed one, so `tenant.py route` for another system
-refuses to run: route no new system on this VM in between.
+Run it, and `retire-undo` below, from a checkout that still has `deploy/tenants/ops.json`
+(the one used for steps 1–4 is kept in `~/jakh-tools/`, for example
+`~/jakh-tools/0d36dd1…/jakherp-r6`). Later checkouts no longer have that record: on
+23 October 2026 it was removed, `gateway/nginx.conf` was committed as routed (equal to the
+live file, `72cfff7e…`), the r6 base pin now leaves out the CRM's region, and `ops` is
+reserved in `deploy/release/tenant_records.py`, so no customer system can take
+`ops.jakh.net`. `tenant.py route` for another system works again from those checkouts.
 
 ## Undo
 

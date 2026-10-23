@@ -34,10 +34,10 @@ REHEARSAL_FIELDS = {'subnet', 'db_ip', 'port_subnet', 'pdf_subnet'}
 # to (ENQUIRY_RECIPIENT in the website's private configuration). tenant.py reads it on the
 # server, so it is never in Git, receipts or output.
 WEBSITE_RECIPIENT = 'website:enquiry-recipient'
-# Names and addresses JAKH itself uses: JAKH CRM (its backups are under crm/ in the bucket), the
-# customer portal my.jakh.net and the email-reply domain. ops.jakh.net joins them once the ops
-# record is removed (deploy/CRM-RUNBOOK.md step 6).
-RESERVED_NAMES = {'crm', 'my', 'reply', 'www', 'api', 'mail'}
+# Names and addresses JAKH itself uses: JAKH CRM at ops.jakh.net (its backups are under crm/ in
+# the bucket; the ops ERP it replaced was retired on 23 October 2026), the customer portal
+# my.jakh.net and the email-reply domain.
+RESERVED_NAMES = {'crm', 'my', 'reply', 'www', 'api', 'mail', 'ops'}
 RESERVED_HOSTNAMES = {'%s.jakh.net' % name for name in RESERVED_NAMES}
 # Shared by the systems on one host: its gateway, its website and the gateway's network.
 SHARED_ON_HOST = {'gateway_container', 'website_container', 'app_network'}

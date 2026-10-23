@@ -21,11 +21,11 @@ DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
 def second(**changes):
     """A second system on the demo host with its own names and ranges."""
     record = copy.deepcopy(DEMO)
-    record.update(name='ops', purpose='JAKH own business', hostname='ops.jakh.net', aliases=[], database='jakh_ops',
-                  owner_login='owner@jakh.net', db_container='jakh-ops-db', db_network='jakh-ops-db-net',
-                  data_volume='jakh-ops-data', pg_volume='jakh-ops-pg', db_subnet='10.74.0.64/28', db_ip='10.74.0.66',
-                  app_alias='app-ops', pdf_network='jakh-ops-pdf-net',
-                  serving_config_folder='ops-runtime', pdf_subnet='10.77.0.0/24',
+    record.update(name='atlas', purpose='JAKH own business', hostname='atlas.jakh.net', aliases=[], database='jakh_atlas',
+                  owner_login='owner@jakh.net', db_container='jakh-atlas-db', db_network='jakh-atlas-db-net',
+                  data_volume='jakh-atlas-data', pg_volume='jakh-atlas-pg', db_subnet='10.74.0.64/28', db_ip='10.74.0.66',
+                  app_alias='app-atlas', pdf_network='jakh-atlas-pdf-net',
+                  serving_config_folder='atlas-runtime', pdf_subnet='10.77.0.0/24',
                   rehearsal={'subnet': '10.75.0.0/24', 'db_ip': '10.75.0.66', 'port_subnet': '10.76.0.0/24',
                              'pdf_subnet': '10.78.0.0/24'})
     record.update(changes)
@@ -70,15 +70,15 @@ class TenantRecords(unittest.TestCase):
             module.load = lambda name: records.load(name, folder.name)
             return module
         with mock.patch.object(release, 'tenant_records', fake_records), \
-                self.assertRaisesRegex(release.Stop, "belongs to tenant 'demo', not 'ops'"):
-            release.select_tenant('ops')
-        with mock.patch.object(release, 'tenant_records', fake_records), mock.patch.object(release, 'TENANT', 'ops'):
-            release.select_tenant('ops')
+                self.assertRaisesRegex(release.Stop, "belongs to tenant 'demo', not 'atlas'"):
+            release.select_tenant('atlas')
+        with mock.patch.object(release, 'tenant_records', fake_records), mock.patch.object(release, 'TENANT', 'atlas'):
+            release.select_tenant('atlas')
         self.assertEqual((release.HOSTNAME, release.DATABASE, release.LIVE_DB, release.OWNER_LOGIN, release.APP_ALIAS),
-                         ('ops.jakh.net', 'jakh_ops', 'jakh-ops-db', 'owner@jakh.net', 'app-ops'))
-        self.assertEqual(release.OLD_RUNTIME.name, 'ops-runtime')
-        self.assertIn('Host: ops.jakh.net', release.websocket_request())
-        self.assertIn('Origin: https://ops.jakh.net', release.websocket_request())
+                         ('atlas.jakh.net', 'jakh_atlas', 'jakh-atlas-db', 'owner@jakh.net', 'app-atlas'))
+        self.assertEqual(release.OLD_RUNTIME.name, 'atlas-runtime')
+        self.assertIn('Host: atlas.jakh.net', release.websocket_request())
+        self.assertIn('Origin: https://atlas.jakh.net', release.websocket_request())
         with mock.patch.object(release, 'tenant_records', fake_records), \
                 self.assertRaisesRegex(release.Stop, 'No tenant record'):
             release.select_tenant('absent')
@@ -138,7 +138,7 @@ class TenantRecords(unittest.TestCase):
                                                          pdf_subnet=DEMO['pdf_subnet'])])
 
     def test_a_new_systems_owner_may_be_the_websites_private_enquiry_address_by_reference_only(self):
-        new = dict(second(), adopted=False, db_role='jakh_ops_app', company_name='JAKH Test', country='AE', currency='AED')
+        new = dict(second(), adopted=False, db_role='jakh_atlas_app', company_name='JAKH Test', country='AE', currency='AED')
         records.validate(dict(new, owner_login=records.WEBSITE_RECIPIENT))
         with self.assertRaisesRegex(records.RecordError, 'owner email'):
             records.validate(dict(new, owner_login=records.WEBSITE_RECIPIENT, website_container=None))
@@ -146,7 +146,7 @@ class TenantRecords(unittest.TestCase):
             records.validate(dict(new, owner_login='website:other'))
 
     def test_one_new_system_on_a_host_with_the_website_receives_its_enquiries(self):
-        new = dict(second(), adopted=False, db_role='jakh_ops_app', company_name='JAKH Test', country='AE', currency='AED')
+        new = dict(second(), adopted=False, db_role='jakh_atlas_app', company_name='JAKH Test', country='AE', currency='AED')
         receiver = records.validate(dict(new, website_enquiries=True))
         for change in ({'website_enquiries': 'yes'}, {'website_container': None}):
             with self.subTest(change=change), self.assertRaises(records.RecordError):

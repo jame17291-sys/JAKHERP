@@ -21,11 +21,15 @@ spec.loader.exec_module(launcher)
 spec = importlib.util.spec_from_file_location('jakh_gateway_config_for_release', ROOT / 'deploy/release/gateway_config.py')
 gateway_config = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gateway_config)
+spec = importlib.util.spec_from_file_location('jakh_crm_release_for_release', ROOT / 'deploy/release/crm_release.py')
+crm_release = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(crm_release)
 
 
 def r6_gateway_base():
-    """The committed gateway/nginx.conf without its generated customer entries: what r6 installed."""
-    return gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text())
+    """The committed gateway/nginx.conf without its generated customer entries and JAKH CRM's entry:
+    what r6 installed."""
+    return crm_release.without_crm(gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text()))
 
 
 class ReleaseController(unittest.TestCase):

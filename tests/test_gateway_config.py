@@ -19,10 +19,10 @@ COMMITTED = (ROOT / 'gateway/nginx.conf').read_text()
 BASE = gateway.strip(COMMITTED)   # jakh.net's own configuration, without generated entries
 
 
-def ops():
+def atlas():
     record = copy.deepcopy(DEMO)
-    record.update(name='ops', adopted=False, hostname='ops.jakh.net', aliases=[], app_alias='app-ops', purpose="JAKH's own business system",
-                  owner_login='owner@jakh.example', db_role='jakh_ops_app', company_name='JAKH Business Test',
+    record.update(name='atlas', adopted=False, hostname='atlas.jakh.net', aliases=[], app_alias='app-atlas', purpose="JAKH's own business system",
+                  owner_login='owner@jakh.example', db_role='jakh_atlas_app', company_name='JAKH Business Test',
                   country='AE', currency='AED')
     return record
 
@@ -38,13 +38,13 @@ class GatewayConfig(unittest.TestCase):
         self.assertEqual(gateway.render(BASE, [DEMO]), BASE)
 
     def test_a_new_system_gets_its_own_hardened_server_and_jakh_net_is_unchanged(self):
-        text = gateway.render(BASE, [DEMO, ops()])
+        text = gateway.render(BASE, [DEMO, atlas()])
         self.assertTrue(text.startswith(BASE[:-2]), "jakh.net's configuration is kept as it is")
         region = text[text.index(gateway.BEGIN):text.index(gateway.END)]
-        for line in ('server_name ops.jakh.net;', 'server app-ops:8069 resolve;', 'server app-ops:8072 resolve;',
-                     'server app-ops:8069 resolve backup;', 'proxy_cookie_flags ~ secure samesite=lax;',
+        for line in ('server_name atlas.jakh.net;', 'server app-atlas:8069 resolve;', 'server app-atlas:8072 resolve;',
+                     'server app-atlas:8069 resolve backup;', 'proxy_cookie_flags ~ secure samesite=lax;',
                      'add_header Strict-Transport-Security "max-age=31536000" always;', 'location ^~ /web/database/ {',
-                     'location ^~ /jakh-intake/ {', 'proxy_pass http://jakh_erp_ops_websocket;', 'proxy_pass http://jakh_erp_ops;',
+                     'location ^~ /jakh-intake/ {', 'proxy_pass http://jakh_erp_atlas_websocket;', 'proxy_pass http://jakh_erp_atlas;',
                      "add_header X-Robots-Tag 'noindex, nofollow' always;", 'map $uri $jakh_tenant_cache {'):
             self.assertIn(line, region)
         self.assertNotIn('marketing-routes', region, 'customer systems never serve the JAKH website')
@@ -53,35 +53,35 @@ class GatewayConfig(unittest.TestCase):
         self.assertEqual(text.count('{'), text.count('}'))
 
     def test_regenerating_replaces_the_region_and_removing_the_system_restores_the_base(self):
-        once = gateway.render(BASE, [DEMO, ops()])
-        self.assertEqual(gateway.render(once, [DEMO, ops()]), once)
+        once = gateway.render(BASE, [DEMO, atlas()])
+        self.assertEqual(gateway.render(once, [DEMO, atlas()]), once)
         self.assertEqual(gateway.render(once, [DEMO]), BASE)
-        second = copy.deepcopy(ops())
+        second = copy.deepcopy(atlas())
         second.update(name='acme', hostname='acme.jakh.net', app_alias='app-acme')
-        both = gateway.render(once, [DEMO, ops(), second])
-        self.assertLess(both.index('server_name acme.jakh.net;'), both.index('server_name ops.jakh.net;'), 'sorted by name')
+        both = gateway.render(once, [DEMO, atlas(), second])
+        self.assertLess(both.index('server_name acme.jakh.net;'), both.index('server_name atlas.jakh.net;'), 'sorted by name')
         with self.assertRaises(ValueError):
             gateway.strip(BASE + gateway.END)
 
     def test_the_system_receiving_the_website_enquiries_gets_a_copy_of_the_internal_listener(self):
-        receiver = dict(ops(), website_enquiries=True)
+        receiver = dict(atlas(), website_enquiries=True)
         text = gateway.render(BASE, [DEMO, receiver])
         region = text[text.index(gateway.BEGIN):text.index(gateway.END)]
-        listener = region[region.index('    # ops receives the website enquiries'):]
+        listener = region[region.index('    # atlas receives the website enquiries'):]
         base = BASE[BASE.rindex('    server {\n', 0, BASE.index(gateway.LISTENER)):]
         base = base[:base.index('\n    }\n') + len('\n    }\n')]
         self.assertIn('allow 172.30.42.20;', base, 'only the website container may use the listener')
         self.assertEqual(listener[listener.index('    server {'):],
                          base.replace('listen 8081;', 'listen 8081 default_server;').replace('server_name _;', 'server_name "";')
-                         .replace('Host jakh.net;', 'Host ops.jakh.net;').replace('proxy_pass http://jakh_erp;', 'proxy_pass http://jakh_erp_ops;')
+                         .replace('Host jakh.net;', 'Host atlas.jakh.net;').replace('proxy_pass http://jakh_erp;', 'proxy_pass http://jakh_erp_atlas;')
                          .replace("add_header Cache-Control 'no-store' always;",
-                                  "add_header Cache-Control 'no-store' always;\n            add_header X-JAKH-Enquiries ops always;"),
+                                  "add_header Cache-Control 'no-store' always;\n            add_header X-JAKH-Enquiries atlas always;"),
                          "the base listener's address rule, limits and headers; only the default, host, ERP and the "
                          "answering system's name change")
         self.assertIn(base, text, "the base listener stays, for jakh.net's ERP when no system receives them")
         self.assertEqual(text.count('default_server'), BASE.count('default_server') + 1)
-        self.assertNotIn('# ops receives', gateway.render(BASE, [DEMO, ops()]))
-        self.assertEqual(gateway.render(text, [DEMO]), BASE, 'without ops the enquiries go back to the base listener')
+        self.assertNotIn('# atlas receives', gateway.render(BASE, [DEMO, atlas()]))
+        self.assertEqual(gateway.render(text, [DEMO]), BASE, 'without atlas the enquiries go back to the base listener')
         second = dict(receiver, name='acme', hostname='acme.jakh.net', app_alias='app-acme')
         with self.assertRaisesRegex(ValueError, 'Only one system'):
             gateway.render(BASE, [DEMO, receiver, second])
@@ -95,10 +95,10 @@ class GatewayConfig(unittest.TestCase):
 
     def test_an_alias_of_jakh_nets_erp_gets_its_own_hardened_server_and_jakh_net_is_unchanged(self):
         self.assertEqual(DEMO_RECORD['aliases'], ['demo.jakh.net'])
-        text = gateway.render(BASE, [DEMO_RECORD, ops()])
+        text = gateway.render(BASE, [DEMO_RECORD, atlas()])
         self.assertTrue(text.startswith(BASE[:-2]), "jakh.net's own part is kept as it is")
         region = text[text.index(gateway.BEGIN):text.index(gateway.END)]
-        demo = region[region.index('upstream jakh_erp_demo {'):region.index('upstream jakh_erp_ops {')]
+        demo = region[region.index('upstream jakh_erp_demo {'):]   # after atlas: sorted by name
         for line in ('server app:8069 resolve;', 'server app:8072 resolve;', 'server app:8069 resolve backup;',
                      'server_name demo.jakh.net;', 'add_header Strict-Transport-Security "max-age=31536000" always;',
                      'proxy_cookie_flags ~ secure samesite=lax;', 'location ^~ /web/database/ {', 'location ^~ /jakh-intake/ {',
@@ -106,16 +106,16 @@ class GatewayConfig(unittest.TestCase):
             self.assertIn(line, demo)
         self.assertEqual(text.count('server_name jakh.net;'), 1)
         self.assertNotIn('server_name jakh.net demo.jakh.net', text, "jakh.net's address stays in its own server")
-        self.assertEqual(gateway.render(text, [DEMO, ops()]), gateway.render(BASE, [DEMO, ops()]), 'removing the alias removes only it')
+        self.assertEqual(gateway.render(text, [DEMO, atlas()]), gateway.render(BASE, [DEMO, atlas()]), 'removing the alias removes only it')
         self.assertEqual(gateway.render(BASE, [DEMO_RECORD]).count('server {'), BASE.count('server {') + 1)
         self.assertEqual(gateway.served_names(DEMO_RECORD), ['demo.jakh.net'])
-        self.assertEqual(gateway.served_names(dict(ops(), aliases=['erp.customer.example'])), ['ops.jakh.net', 'erp.customer.example'])
-        self.assertIn('server_name ops.jakh.net erp.customer.example;', gateway.render(BASE, [DEMO, dict(ops(), aliases=['erp.customer.example'])]))
+        self.assertEqual(gateway.served_names(dict(atlas(), aliases=['erp.customer.example'])), ['atlas.jakh.net', 'erp.customer.example'])
+        self.assertIn('server_name atlas.jakh.net erp.customer.example;', gateway.render(BASE, [DEMO, dict(atlas(), aliases=['erp.customer.example'])]))
 
     def test_systems_on_another_host_are_not_added(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        elsewhere = ops()
+        elsewhere = atlas()
         elsewhere.update(host='customer-vm', name='acme', hostname='acme.jakh.net', app_alias='app-acme')
         for record in (DEMO, elsewhere):
             (Path(folder.name) / ('%s.json' % record['name'])).write_text(json.dumps(record))
@@ -125,13 +125,13 @@ class GatewayConfig(unittest.TestCase):
     def test_each_server_has_its_reviewed_configuration(self):
         here = gateway.host_records('demo')
         self.assertEqual(gateway.reviewed(here), COMMITTED, "jakh.net's server: the committed file")
-        extra = ops()
+        extra = atlas()
         extra.update(name='acme', hostname='acme.jakh.net', app_alias='app-acme')
         with self.assertRaisesRegex(ValueError, 'not current'):
             gateway.reviewed(here + [extra])
         customer = (ROOT / 'gateway' / gateway.CUSTOMER_BASE).read_text()
         self.assertEqual(gateway.reviewed([]), customer, 'a customer server before any system')
-        acme = ops()
+        acme = atlas()
         acme.update(host='customer-vm', name='acme', hostname='acme.jakh.net', app_alias='app-acme')
         text = gateway.reviewed([acme])
         self.assertEqual(text, gateway.render(customer, [acme]))
