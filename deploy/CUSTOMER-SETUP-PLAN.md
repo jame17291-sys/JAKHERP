@@ -75,9 +75,17 @@ agreement.
   backups per system (`jakh_backup.py --tenant`), and a new system now runs this
   checkout's reviewed launcher, which must belong to the release the host runs, so
   JAKH's own system can be created on the current r6 server without an ERP release.
-  Still to do for customer servers (step 4): VM template and host bootstrap,
-  shipping the release image and its facts to a new VM, release identities per
-  system, monitoring set-up and `retire`.
+  Customer servers: see step 4 tooling below.
+- **Step 4 tooling (23 October 2026, in source, not run yet):**
+  `deploy/release/host.py` prepares a customer's own server: `survey` (read-only, any
+  server), `ship-export` on jakh.net (image-level facts and exact image identities
+  only), the release image streamed from Cloud Shell, `ship-import` (the image is the
+  shipped release; gateway and PostgreSQL images pulled by digest), `pdf-sandbox` and
+  `gateway` (fixed network `10.80.0.0/24`, hardened gateway on `127.0.0.1:8911`, base
+  `gateway/customer-host.nginx.conf`). `tenant.py plan` and `route` now work on such a
+  server (no jakh.net there; route checks every other system on the server). Runbook:
+  `deploy/CUSTOMER-SERVER-RUNBOOK.md`. Still to build: a release with rollback for a
+  customer system (release identities from receipts) and `retire`.
 - **Step 3 prepared:** `deploy/DEMO-SPLIT-RUNBOOK.md` (needs four answers from the
   owner) and `deploy/release/move_enquiries.py` (key, export, import, verify).
 - **Step 5 prepared:** `deploy/CUSTOMER-ONBOARDING.md` (go/no-go checklist).

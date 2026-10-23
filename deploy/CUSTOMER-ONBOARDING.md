@@ -23,8 +23,9 @@ or a signed document). Nothing here is claimed done yet.
 - [ ] VM from the reviewed template (Ubuntu 24.04, Docker, the `jakh-pdf` AppArmor
       profile, reserved address) in the agreed region and zone.
 - [ ] The current JAKH release image and its launcher facts shipped to the VM and
-      verified (plan step 4 tooling).
-- [ ] Gateway running; Cloudflare public hostname `<customer>.jakh.net`.
+      verified (`host.py ship-export` / `ship-import`, `deploy/CUSTOMER-SERVER-RUNBOOK.md`).
+- [ ] `host.py pdf-sandbox` and `gateway` passed; Cloudflare Tunnel with the public
+      hostname `<customer>.jakh.net` → `127.0.0.1:8911`.
 - [ ] Customer record `deploy/tenants/<customer>.json` reviewed and committed.
 - [ ] `tenant.py --tenant <customer>`: `plan`, `create`, `init`, `facts`, `serve`,
       `route` all passed (receipts kept on the VM).

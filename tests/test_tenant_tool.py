@@ -59,7 +59,7 @@ class TenantTool(unittest.TestCase):
                                database='jakh_prod', company_id=1)
         (base / 'launcher-facts.private.json').write_text(json.dumps(self.base_facts))
         real_load, real_load_all = records.load, records.load_all
-        saved = {name: getattr(release, name) for name in ('RELEASES', 'RELEASE_ROOT')}
+        saved = {name: getattr(release, name) for name in ('RELEASES', 'RELEASE_ROOT', 'SOURCE')}
         self.addCleanup(lambda: [setattr(release, name, value) for name, value in saved.items()])
         self.addCleanup(release.apply_tenant, copy.deepcopy(DEMO))
         for patcher in (mock.patch.object(records, 'load', lambda name: real_load(name, self.tenants)),
@@ -279,7 +279,7 @@ class TenantTool(unittest.TestCase):
         live.write_text(live_text)
         answers = iter(reloads)
         good = {'login': True, 'cookies_secure_samesite': True, 'hsts': True, 'database_manager_hidden': True,
-                'websocket': True, 'jakh_net_still_answers': True}
+                'websocket': True, 'still_answers:jakh.net': True}
         with mock.patch.object(tenant, 'SOURCE', source), \
                 mock.patch.object(tenant.gateway_config, 'host_records', lambda name: [DEMO, ops_record()]), \
                 mock.patch.object(tenant, 'route_checks', lambda port: dict(checks or good)), \
@@ -309,7 +309,7 @@ class TenantTool(unittest.TestCase):
             self.routed(base, reviewed, reloads=(True, True), checks={'login': True, 'hsts': False})
         self.assertEqual((self.home / 'live-nginx.conf').read_text(), base)
 
-    def test_route_checks_the_new_address_and_that_jakh_net_still_answers(self):
+    def test_route_checks_the_new_address_and_that_every_other_system_still_answers(self):
         self.select()
         hsts = ('Strict-Transport-Security', 'max-age=31536000')
         cookie = ('Set-Cookie', 'session_id=x; HttpOnly; Path=/; Secure; SameSite=Lax')
@@ -323,6 +323,50 @@ class TenantTool(unittest.TestCase):
             results = tenant.route_checks(8810)
         self.assertTrue(all(results.values()), results)
         self.assertEqual(seen, ['ops.jakh.net', 'jakh.net'])
+        self.assertIn('still_answers:jakh.net', results)
+
+    def test_on_a_customer_server_plan_needs_the_shipped_image_not_jakh_nets_release(self):
+        self.select()
+        here = [dict(ops_record(), host='customer-vm')]
+        common = dict(volume_exists=lambda name: False, network_exists=lambda name: False, memory_available_gb=lambda: 6.0,
+                      on_host=lambda: here)
+        images = []
+
+        def fake_run(*args, **kwargs):
+            images.append(args[-1])
+            return SimpleNamespace(returncode=1 if args[-1] == self.image else 0, stdout=b'', stderr=b'')
+        patches = self.plan_patches(running=lambda name: name == 'jakh-public-gateway-1')
+        with mock.patch.multiple(tenant, **common), mock.patch.object(tenant, 'run', side_effect=fake_run), \
+                mock.patch.multiple(release, **patches), self.assertRaisesRegex(release.Stop, 'host.py ship-import'):
+            tenant.stage_plan(None)
+        self.assertEqual(images, [self.image])
+        with mock.patch.multiple(tenant, **common), mock.patch.object(tenant, 'run', return_value=OK), \
+                mock.patch.multiple(release, **patches), redirect_stdout(io.StringIO()):
+            tenant.stage_plan(None)
+        self.assertEqual(release.read_receipt('plan')['image'], self.image)
+
+    def test_on_a_customer_server_route_uses_the_customer_base_and_checks_no_jakh_net(self):
+        here = [dict(ops_record(), host='customer-vm')]
+        base = (ROOT / 'gateway/customer-host.nginx.conf').read_text()
+        source = self.home / 'source'
+        (source / 'gateway').mkdir(parents=True)
+        (source / 'gateway/customer-host.nginx.conf').write_text(base)
+        self.select()
+        (self.home / '.jakh-tenants/ops').mkdir(parents=True)
+        release.receipt('serve', {})
+        live = self.home / 'live-nginx.conf'
+        live.write_text(base)
+        good = {'login': True, 'cookies_secure_samesite': True, 'hsts': True, 'database_manager_hidden': True, 'websocket': True}
+        with mock.patch.object(tenant, 'SOURCE', source), mock.patch.object(tenant, 'on_host', lambda: here), \
+                mock.patch.object(tenant.gateway_config, 'host_records', lambda name: here), \
+                mock.patch.object(tenant, 'route_checks', lambda port: dict(good)), \
+                mock.patch.multiple(release, gateway_conf_path=lambda: live, gateway_port=lambda: 8911,
+                                    reload_gateway=lambda: True), redirect_stdout(io.StringIO()):
+            tenant.stage_route(None)
+        self.assertEqual(live.read_text(), tenant.gateway_config.render(base, here))
+        self.assertIn('server_name ops.jakh.net;', live.read_text())
+        with mock.patch.object(tenant, 'on_host', lambda: here):
+            self.assertEqual(tenant.others_answer(8911), {})
 
     def test_the_scripts_run_inside_the_image_compile(self):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):

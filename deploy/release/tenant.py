@@ -10,7 +10,8 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
   plan    read-only: the record is valid and agrees with the other records on this
           host; this host runs the JAKH release this checkout's reviewed launcher
           belongs to (the system runs that image with this checkout's launcher, which
-          takes the owner login from its facts), and its image and facts are here; every
+          takes the owner login from its facts), and its image and facts are here (on a
+          customer's own server: shipped and prepared by host.py); every
           container, volume, network and configuration name is free; the record's
           network ranges are unused; disk and memory headroom
   create  secrets (owner-only files), the database network, PostgreSQL with this
@@ -31,8 +32,11 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           checkout's gateway/nginx.conf, which must be exactly the live file plus this
           system's generated entry (deploy/release/gateway_config.py), then nginx -t,
           reload and checks through the gateway (this address: login, Secure SameSite
-          cookie, HSTS, database manager hidden, websocket; jakh.net still answers);
-          any failure puts the previous file back. route-rollback puts it back on purpose.
+          cookie, HSTS, database manager hidden, websocket; every other system on the
+          server, such as jakh.net, still answers); any failure puts the previous file
+          back. route-rollback puts it back on purpose. On a customer's own server the
+          reviewed file is gateway/customer-host.nginx.conf plus its systems' entries.
+          Add and route one system at a time.
           The address also needs its Cloudflare hostname (the owner adds it).
   status  read-only: this system's containers and receipts
 Adopted systems (records with "adopted": true, such as demo = jakh.net) are never
@@ -93,6 +97,7 @@ def select(name):
     release.apply_tenant(RECORD)
     ROOT = TENANTS_ROOT / RECORD['name']
     release.RELEASE_ROOT = ROOT   # release helpers keep their receipts and PDF token here
+    release.SOURCE = SOURCE       # the PDF sandbox profiles come from this checkout (hash-checked)
     return RECORD
 
 
@@ -144,6 +149,11 @@ def memory_available_gb():
     return int(meminfo['MemAvailable'].split()[0]) / 1e6
 
 
+def on_host():
+    """Every record on this system's server, this one included."""
+    return [record for record in records.load_all() if record['host'] == RECORD['host']]
+
+
 def pg_image():
     """The exact PostgreSQL image an adopted system on this host runs (jakh.net's), else the pinned one."""
     for record in records.load_all():
@@ -191,8 +201,12 @@ def stage_plan(_args):
     new_system()
     facts, _launcher = base_release()
     image = facts['candidate_image_id']
-    require(release.running(release.NEW_APP) and release.inspect(release.NEW_APP)['Image'] == image,
-            'The release %s is not the one running on this host' % release.RELEASE)
+    if any(record['adopted'] for record in on_host()):
+        require(release.running(release.NEW_APP) and release.inspect(release.NEW_APP)['Image'] == image,
+                'The release %s is not the one running on this host' % release.RELEASE)
+    else:
+        require(run('docker', 'image', 'inspect', image, check=False).returncode == 0,
+                'The release image is not on this server; prepare it with host.py ship-import')
     for kind, check, names in (('container', release.exists, (RECORD['db_container'], app_name(), pdf_name())),
                                ('volume', volume_exists, (RECORD['pg_volume'], RECORD['data_volume'])),
                                ('network', network_exists, (RECORD['db_network'], RECORD['pdf_network']))):
@@ -450,8 +464,14 @@ def stage_serve(_args):
     release.report(receipt('serve', {**state, 'login': True, 'restarts_cleanly': True}))
 
 
+def others_answer(port):
+    """Through the gateway: every other system on this server (jakh.net's too) still shows its login."""
+    return {'still_answers:' + record['hostname']: release.http_full(port, '/web/login', headers={'Host': record['hostname']})[0] == 200
+            for record in on_host() if record['name'] != RECORD['name']}
+
+
 def route_checks(port):
-    """Through the gateway: this system's address is served, hardened, and jakh.net still answers."""
+    """Through the gateway: this system's address is served, hardened, and the others still answer."""
     def values(headers, name):
         return [value for key, value in headers if key.lower() == name]
     status, headers, body = release.http_full(port, '/web/login')
@@ -461,19 +481,21 @@ def route_checks(port):
                'hsts': values(headers, 'strict-transport-security') == ['max-age=31536000'],
                'database_manager_hidden': release.http_status(port, '/web/database/manager')[0] == 404,
                'websocket': release.websocket_accepted(lambda: release.websocket_status(port))}
-    status, _headers, _body = release.http_full(port, '/web/login', headers={'Host': 'jakh.net'})
-    results['jakh_net_still_answers'] = status == 200
+    results.update(others_answer(port))
     return results
 
 
 def stage_route(_args):
     new_system()
     read_receipt('serve')
-    on_host = gateway_config.host_records(RECORD['name'])
-    reviewed = (SOURCE / 'gateway' / 'nginx.conf').read_text()
-    require(gateway_config.render(reviewed, on_host) == reviewed and f'server_name {RECORD["hostname"]};' in reviewed,
+    here = gateway_config.host_records(RECORD['name'])
+    try:
+        reviewed = gateway_config.reviewed(here, SOURCE)
+    except ValueError:
+        reviewed = ''
+    require(f'server_name {RECORD["hostname"]};' in reviewed,
             "This checkout's gateway/nginx.conf does not hold this system's reviewed entry; regenerate and review it")
-    without = gateway_config.render(reviewed, [record for record in on_host if record['name'] != RECORD['name']])
+    without = gateway_config.render(reviewed, [record for record in here if record['name'] != RECORD['name']])
     live = release.gateway_conf_path()
     current = live.read_text()
     previous = ROOT / 'previous-nginx.conf'
@@ -506,8 +528,7 @@ def stage_route_rollback(_args):
     live = release.gateway_conf_path()
     release.write_in_place(live, previous.read_bytes())
     require(release.reload_gateway(), 'nginx -t refused the previous configuration; check the gateway now')
-    status, _body = release.http_status(release.gateway_port(), '/web/login', headers={'Host': 'jakh.net'})
-    release.report(receipt('route-rollback', {'sha256': release.file_sha(live), 'jakh_net_login': status == 200}))
+    release.report(receipt('route-rollback', {'sha256': release.file_sha(live), **others_answer(release.gateway_port())}))
 
 
 def stage_status(_args):

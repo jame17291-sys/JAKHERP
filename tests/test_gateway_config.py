@@ -70,6 +70,22 @@ class GatewayConfig(unittest.TestCase):
         self.assertEqual([record['name'] for record in gateway.host_records('demo', folder.name)], ['demo'])
         self.assertEqual([record['name'] for record in gateway.host_records('acme', folder.name)], ['acme'])
 
+    def test_each_server_has_its_reviewed_configuration(self):
+        self.assertEqual(gateway.reviewed([DEMO]), BASE, "jakh.net's server: the committed file")
+        with self.assertRaisesRegex(ValueError, 'not current'):
+            gateway.reviewed([DEMO, ops()])
+        customer = (ROOT / 'gateway' / gateway.CUSTOMER_BASE).read_text()
+        self.assertEqual(gateway.reviewed([]), customer, 'a customer server before any system')
+        acme = ops()
+        acme.update(host='customer-vm', name='acme', hostname='acme.jakh.net', app_alias='app-acme')
+        text = gateway.reviewed([acme])
+        self.assertEqual(text, gateway.render(customer, [acme]))
+        self.assertIn('server_name acme.jakh.net;', text)
+        self.assertNotIn('jakh.net;\n', text.replace('acme.jakh.net;', ''), 'no jakh.net server on a customer server')
+        self.assertIn('set_real_ip_from 10.80.0.1;', customer, 'only the gateway network address (host.py PRIVATE_GATEWAY)')
+        self.assertIn('listen 8080 default_server;', customer)
+        self.assertIn('return 444;', customer)
+
 
 if __name__ == '__main__':
     unittest.main()
