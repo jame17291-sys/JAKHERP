@@ -8,7 +8,7 @@ from odoo.tests.common import new_test_user
 from odoo.tools.pdf import PdfReader
 
 from ..models.pdf_renderer import (ENGINE, _chromium_binary, _offline_documents, _paper_spec, _pdf_service,
-                                   _render_chromium_documents, _render_service_documents)
+                                   _render_chromium_documents, _render_once_more, _render_service_documents)
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -16,6 +16,30 @@ class TestJakhOfflinePdf(TransactionCase):
     def _paper(self):
         return _paper_spec(SimpleNamespace(format='A4', orientation='Landscape', page_width=0, page_height=0,
             margin_top=32, margin_bottom=20, margin_left=8, margin_right=8))
+
+    def test_a_transient_failure_is_tried_once_more_and_bad_documents_are_not(self):
+        calls = []
+
+        def flaky():
+            calls.append(len(calls))
+            if len(calls) == 1:
+                raise OSError('browser did not start')
+            return b'%PDF-1.7'
+
+        def refused():
+            calls.append(len(calls))
+            raise ValueError('document-size')
+        with patch('odoo.addons.jakh_operations.models.pdf_renderer.time.sleep'):
+            self.assertEqual(_render_once_more(flaky), b'%PDF-1.7')
+            self.assertEqual(len(calls), 2)
+            calls.clear()
+            with self.assertRaises(ValueError):
+                _render_once_more(refused)
+            self.assertEqual(len(calls), 1, 'a malformed document is not retried')
+            calls.clear()
+            with self.assertRaises(OSError):
+                _render_once_more(lambda: calls.append(1) or (_ for _ in ()).throw(OSError('still down')))
+            self.assertEqual(len(calls), 2, 'only once more')
 
     def test_external_resources_and_scripts_are_blocked_with_private_inline_html(self):
         source = '''<html><head><link href="https://outside.invalid/style.css"/><script>alert(1)</script></head><body>
