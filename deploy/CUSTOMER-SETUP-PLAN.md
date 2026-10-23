@@ -68,11 +68,19 @@ agreement.
   follows the country), sets the owner (email login, Platform Owner, initial
   password in the system's secrets folder, never printed), the JAKH support user
   (no password) and invitation-only sign-up, and writes the enrolment marker. A
-  new system needs a host release whose launcher takes the owner login (r7+).
+  new system runs a launcher that takes the owner login (see step 2b).
   Tested with Docker simulated; the first real run is step 4's rehearsal.
-  Still to do in step 2: gateway entry per address, backups per system,
-  monitoring, `retire`, release identities per system, and shipping the release
-  image to a new customer VM.
+- **Step 2b (23 October 2026, in source, not run yet):** gateway entries per
+  address (`deploy/release/gateway_config.py`, `tenant.py route`/`route-rollback`),
+  backups per system (`jakh_backup.py --tenant`), and a new system now runs this
+  checkout's reviewed launcher, which must belong to the release the host runs, so
+  JAKH's own system can be created on the current r6 server without an ERP release.
+  Still to do for customer servers (step 4): VM template and host bootstrap,
+  shipping the release image and its facts to a new VM, release identities per
+  system, monitoring set-up and `retire`.
+- **Step 3 prepared:** `deploy/DEMO-SPLIT-RUNBOOK.md` (needs four answers from the
+  owner) and `deploy/release/move_enquiries.py` (key, export, import, verify).
+- **Step 5 prepared:** `deploy/CUSTOMER-ONBOARDING.md` (go/no-go checklist).
 
 ## Customer records
 

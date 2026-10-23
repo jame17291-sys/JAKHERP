@@ -8,8 +8,9 @@ Run on the VM as root from the reviewed checkout, naming the system's record
 Stages (each refuses unless its preconditions hold and keeps a receipt under
 ~/.jakh-tenants/NAME/; nothing secret is printed):
   plan    read-only: the record is valid and agrees with the other records on this
-          host; this host runs a JAKH release whose launcher takes the owner login
-          from its facts (r7 or later), and its image and facts are here; every
+          host; this host runs the JAKH release this checkout's reviewed launcher
+          belongs to (the system runs that image with this checkout's launcher, which
+          takes the owner login from its facts), and its image and facts are here; every
           container, volume, network and configuration name is free; the record's
           network ranges are unused; disk and memory headroom
   create  secrets (owner-only files), the database network, PostgreSQL with this
@@ -26,10 +27,17 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           this system's database, owner, company, configuration and marker
   serve   the sandboxed PDF service and the ERP (workers) through the launcher guard,
           a login check inside the container and a restart check
+  route   no downtime: the gateway entry for this system's address. Installs this
+          checkout's gateway/nginx.conf, which must be exactly the live file plus this
+          system's generated entry (deploy/release/gateway_config.py), then nginx -t,
+          reload and checks through the gateway (this address: login, Secure SameSite
+          cookie, HSTS, database manager hidden, websocket; jakh.net still answers);
+          any failure puts the previous file back. route-rollback puts it back on purpose.
+          The address also needs its Cloudflare hostname (the owner adds it).
   status  read-only: this system's containers and receipts
 Adopted systems (records with "adopted": true, such as demo = jakh.net) are never
-created, initialised or served from here. The gateway entry for the address,
-backups and monitoring are plan step 2b.
+created, initialised, served or routed from here. Backups: deploy/offsite/jakh_backup.py
+--tenant NAME install.
 """
 import argparse
 import datetime
@@ -65,6 +73,7 @@ def load(name, path):
 
 release = load('jakh_release_for_tenant', HERE / 'release.py')
 records = load('jakh_tenant_records_for_tenant', HERE / 'tenant_records.py')
+gateway_config = load('jakh_gateway_config_for_tenant', HERE / 'gateway_config.py')
 Stop, require, run, out = release.Stop, release.require, release.run, release.out
 TENANTS_ROOT = release.RELEASES.parent / '.jakh-tenants'
 RECORD = None
@@ -112,21 +121,35 @@ def serving_conf():
     return release.OLD_RUNTIME / 'serving.conf'
 
 
+LAUNCHER = HERE / 'promoted_launcher.py'
+
+
 def base_release():
-    """The JAKH release running on this host: its launcher facts, launcher and image."""
+    """The JAKH release running on this host (its image-level launcher facts) and this
+    checkout's reviewed launcher, which a new system runs with: it must belong to that
+    release, and it takes the owner login from the facts (jakh.net's copy expects 'admin')."""
     folder = release.RELEASES / release.RELEASE_FOLDER
-    facts_path, launcher = folder / 'launcher-facts.private.json', folder / 'promoted_launcher.py'
-    require(facts_path.is_file() and launcher.is_file(), 'The release %s is not on this host' % release.RELEASE_FOLDER)
+    facts_path = folder / 'launcher-facts.private.json'
+    require(facts_path.is_file(), 'The release %s is not on this host' % release.RELEASE_FOLDER)
     facts = json.loads(facts_path.read_text())
-    require('owner_login' in facts, 'This host runs a release whose launcher still expects the login "admin"; '
-                                    'a new system needs r7 or later (owner login in the launcher facts)')
-    require(release.file_sha(launcher) == facts['launcher_sha256'], 'The release launcher differs from its facts')
-    return facts, launcher
+    reviewed = load('jakh_launcher_for_tenant', LAUNCHER)
+    require(facts['release'] == reviewed.EXPECTED_RELEASE == release.RELEASE,
+            "This checkout's launcher is for %s; the host runs %s" % (reviewed.EXPECTED_RELEASE, facts['release']))
+    require('owner_login' in reviewed.KEYS, "This checkout's launcher does not take the owner login from its facts")
+    return facts, LAUNCHER
 
 
 def memory_available_gb():
     meminfo = dict(line.split(':', 1) for line in Path('/proc/meminfo').read_text().splitlines() if ':' in line)
     return int(meminfo['MemAvailable'].split()[0]) / 1e6
+
+
+def pg_image():
+    """The exact PostgreSQL image an adopted system on this host runs (jakh.net's), else the pinned one."""
+    for record in records.load_all():
+        if record['host'] == RECORD['host'] and record['adopted'] and release.running(record['db_container']):
+            return release.inspect(record['db_container'])['Image']
+    return PG_IMAGE
 
 
 def volume_exists(name):
@@ -181,7 +204,7 @@ def stage_plan(_args):
     for key, subnet in records.subnets(RECORD).items():
         require(subnet not in taken, '%s %s is already used by %s' % (key, subnet, taken.get(subnet)))
     require(release.running(RECORD['gateway_container']), 'The gateway %s is not running' % RECORD['gateway_container'])
-    require(run('docker', 'image', 'inspect', PG_IMAGE, check=False).returncode == 0, 'The PostgreSQL image is not on this host')
+    require(run('docker', 'image', 'inspect', pg_image(), check=False).returncode == 0, 'The PostgreSQL image is not on this host')
     usage = shutil.disk_usage('/')
     available = memory_available_gb()
     require(usage.free / 1e9 >= MIN_FREE_GB, 'Less than %d GB free disk' % MIN_FREE_GB)
@@ -205,8 +228,9 @@ def stage_create(_args):
         path.write_text(secrets.token_urlsafe(48))
         os.chmod(path, 0o400)
     # PostgreSQL reads its two secrets as its own user; the files are copies the database container mounts.
-    pg_uid = int(out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'id', PG_IMAGE, '-u', 'postgres'))
-    pg_gid = int(out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'id', PG_IMAGE, '-g', 'postgres'))
+    image_pg = pg_image()
+    pg_uid = int(out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'id', image_pg, '-u', 'postgres'))
+    pg_gid = int(out('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'id', image_pg, '-g', 'postgres'))
     db_files = ROOT / 'db'
     db_files.mkdir(mode=0o755)
     for name in DB_FILES:
@@ -237,7 +261,7 @@ def stage_create(_args):
         '-e', 'POSTGRES_PASSWORD_FILE=/run/secrets/cluster_password',
         '-e', 'POSTGRES_INITDB_ARGS=--data-checksums --auth-host=scram-sha-256',
         '-e', 'JAKH_DATABASE=' + RECORD['database'], '-e', 'JAKH_DB_USER=' + RECORD['db_role'],
-        '--entrypoint', '/bin/bash', PG_IMAGE, '/deploy/db-entrypoint.sh')
+        '--entrypoint', '/bin/bash', image_pg, '/deploy/db-entrypoint.sh')
     for _ in range(90):
         if run('docker', 'exec', RECORD['db_container'], 'pg_isready', '-h', '127.0.0.1', '-U', PG_ADMIN,
                check=False).returncode == 0:
@@ -262,7 +286,7 @@ def stage_create(_args):
     conf.write_text(text)
     os.chown(conf, 101, 101)
     os.chmod(conf, 0o400)
-    release.report(receipt('create', {'db_container': RECORD['db_container'], 'db_network': RECORD['db_network'],
+    release.report(receipt('create', {'db_container': RECORD['db_container'], 'db_network': RECORD['db_network'], 'pg_image': image_pg,
                                       'pg_volume': RECORD['pg_volume'], 'data_volume': RECORD['data_volume'],
                                       'config_sha256': release.file_sha(conf), 'secrets': sorted(SECRET_NAMES)}))
 
@@ -375,16 +399,15 @@ def stage_facts(_args):
     marker = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data:ro' % RECORD['data_volume'],
                  '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
                  "import hashlib; print(hashlib.sha256(open('/data/.owner-enrolled', 'rb').read()).hexdigest())").splitlines()[-1]
+    copy = ROOT / 'promoted_launcher.py'
+    shutil.copyfile(launcher, copy)
+    os.chmod(copy, 0o444)
     tenant_facts = {key: facts[key] for key in IMAGE_FACTS}
-    tenant_facts.update(database=RECORD['database'], db_role=RECORD['db_role'], db_ip=RECORD['db_ip'], owner_uid=owner_uid,
+    tenant_facts.update(launcher_sha256=release.file_sha(copy), database=RECORD['database'], db_role=RECORD['db_role'], db_ip=RECORD['db_ip'], owner_uid=owner_uid,
                         owner_login=RECORD['owner_login'], company_id=company_id, company_name=company_name,
                         currency=currency, config_sha256=release.file_sha(serving_conf()), marker_sha256=marker)
     path = ROOT / 'launcher-facts.private.json'
     release.write_private_facts(path, tenant_facts)
-    copy = ROOT / 'promoted_launcher.py'
-    shutil.copyfile(launcher, copy)
-    os.chmod(copy, 0o444)
-    require(release.file_sha(copy) == facts['launcher_sha256'], 'The copied launcher differs')
     release.report(receipt('facts', {'release': facts['release'], 'facts_sha256': release.file_sha(path),
                                      'owner_uid': owner_uid, 'company_id': company_id}))
 
@@ -427,6 +450,66 @@ def stage_serve(_args):
     release.report(receipt('serve', {**state, 'login': True, 'restarts_cleanly': True}))
 
 
+def route_checks(port):
+    """Through the gateway: this system's address is served, hardened, and jakh.net still answers."""
+    def values(headers, name):
+        return [value for key, value in headers if key.lower() == name]
+    status, headers, body = release.http_full(port, '/web/login')
+    cookies = values(headers, 'set-cookie')
+    results = {'login': status == 200 and 'jakh-login-shell' in body,
+               'cookies_secure_samesite': bool(cookies) and all('; secure' in c.lower() and 'samesite=lax' in c.lower() for c in cookies),
+               'hsts': values(headers, 'strict-transport-security') == ['max-age=31536000'],
+               'database_manager_hidden': release.http_status(port, '/web/database/manager')[0] == 404,
+               'websocket': release.websocket_accepted(lambda: release.websocket_status(port))}
+    status, _headers, _body = release.http_full(port, '/web/login', headers={'Host': 'jakh.net'})
+    results['jakh_net_still_answers'] = status == 200
+    return results
+
+
+def stage_route(_args):
+    new_system()
+    read_receipt('serve')
+    on_host = gateway_config.host_records(RECORD['name'])
+    reviewed = (SOURCE / 'gateway' / 'nginx.conf').read_text()
+    require(gateway_config.render(reviewed, on_host) == reviewed and f'server_name {RECORD["hostname"]};' in reviewed,
+            "This checkout's gateway/nginx.conf does not hold this system's reviewed entry; regenerate and review it")
+    without = gateway_config.render(reviewed, [record for record in on_host if record['name'] != RECORD['name']])
+    live = release.gateway_conf_path()
+    current = live.read_text()
+    previous = ROOT / 'previous-nginx.conf'
+    if current != reviewed:
+        require(current == without, 'The live gateway configuration is not the reviewed one without this system; inspect it first')
+        previous.write_text(current)
+        os.chmod(previous, 0o600)
+    require(previous.is_file() and previous.read_text() == without, 'The saved previous gateway configuration is missing')
+    port = release.gateway_port()
+    receipt('route-intent', {'path': str(live), 'from_sha256': release.sha(current.encode()), 'to_sha256': release.sha(reviewed.encode())})
+    release.write_in_place(live, reviewed.encode())
+    if not release.reload_gateway():
+        release.write_in_place(live, previous.read_bytes())
+        require(release.reload_gateway(), 'nginx -t refused the new AND the restored configuration; check the gateway now')
+        raise Stop('nginx -t refused the new configuration; the previous one is back in place')
+    results = route_checks(port)
+    failed = sorted(key for key, value in results.items() if value is not True)
+    if failed:
+        release.write_in_place(live, previous.read_bytes())
+        restored = release.reload_gateway()
+        raise Stop('Gateway checks failed (%s); the previous configuration is %s' % (
+            ', '.join(failed), 'back in place' if restored else 'written but nginx -t failed; check the gateway now'))
+    release.report(receipt('route', {'hostname': RECORD['hostname'], 'sha256': release.sha(reviewed.encode()), 'results': results}))
+
+
+def stage_route_rollback(_args):
+    new_system()
+    previous = ROOT / 'previous-nginx.conf'
+    require(previous.is_file(), 'No saved previous gateway configuration')
+    live = release.gateway_conf_path()
+    release.write_in_place(live, previous.read_bytes())
+    require(release.reload_gateway(), 'nginx -t refused the previous configuration; check the gateway now')
+    status, _body = release.http_status(release.gateway_port(), '/web/login', headers={'Host': 'jakh.net'})
+    release.report(receipt('route-rollback', {'sha256': release.file_sha(live), 'jakh_net_login': status == 200}))
+
+
 def stage_status(_args):
     names = [RECORD['db_container'], app_name(), pdf_name()]
     release.report({'tenant': RECORD['name'], 'adopted': RECORD['adopted'], 'hostname': RECORD['hostname'],
@@ -436,7 +519,7 @@ def stage_status(_args):
 
 
 STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts': stage_facts, 'serve': stage_serve,
-          'status': stage_status}
+          'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status}
 
 
 def main():
