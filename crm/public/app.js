@@ -1,0 +1,1228 @@
+// JAKH CRM: website enquiry → deal → demo → proposal → customer → billing.
+import {
+  addDays, ago, api, confirmDialog, dayChip, dayState, fmtDate, fmtDateTime, fmtLongToday, html, icon, isoToUaeInput,
+  money, openForm, plural, raw, replyChip, session, toast, todayUae, uaeInputToIso, workday,
+} from './ui.js';
+
+const state = { user: null, meta: null, settings: null, version: '' };
+const app = document.getElementById('app');
+let current = null;
+let keepScroll = false;
+let renderToken = 0;
+
+// ---- Labels ----------------------------------------------------------------------
+const label = (group, key) => (state.meta[group] && state.meta[group][key]) || key || '';
+const stageLabel = id => state.meta.stages.find(stage => stage.id === id)?.label || id;
+const openStages = () => state.meta.stages.filter(stage => stage.open);
+const choices = group => Object.entries(state.meta[group]);
+const firstName = name => String(name || '').trim().split(/\s+/)[0];
+const usd = cents => money(cents, 'USD');
+function badge(text, tone = '') {
+  return html`<span class="badge ${tone ? `badge-${tone}` : ''}">${text}</span>`;
+}
+const STAGE_TONE = { new: 'blue', qualified: 'blue', demo: 'teal', proposal: 'teal', negotiation: 'amber', won: 'green', lost: 'grey' };
+const ENQUIRY_TONE = { new: 'amber', replied: 'blue', converted: 'green', not_fit: 'grey', spam: 'grey' };
+const SUB_TONE = { onboarding: 'amber', active: 'green', paused: 'grey', cancelled: 'grey' };
+const INVOICE_TONE = { draft: 'grey', sent: 'blue', paid: 'green', void: 'grey' };
+const stageBadge = stage => badge(stageLabel(stage), STAGE_TONE[stage]);
+const enquiryBadge = status => badge(label('enquiryStatuses', status), ENQUIRY_TONE[status]);
+const subBadge = status => badge(label('subscriptionStatuses', status), SUB_TONE[status]);
+const invoiceBadge = invoice => (invoice.overdue ? badge('Overdue', 'red') : badge(label('invoiceStatuses', invoice.status), INVOICE_TONE[invoice.status]));
+const perMonth = (cents, currency = 'USD') => (cents ? html`${money(cents, currency)}<span class="per">/mo</span>` : html`<span class="muted">—</span>`);
+
+function waLink(phone) {
+  if (!phone) return '';
+  let digits = phone.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x6f0)).replace(/\D/g, '');
+  if (digits.startsWith('00')) digits = digits.slice(2);
+  else if (digits.startsWith('0')) digits = `971${digits.slice(1)}`;
+  return digits.length >= 9 && digits.length <= 15 ? `https://wa.me/${digits}` : '';
+}
+function contactLinks(person) {
+  const whatsapp = waLink(person.phone);
+  return html`<div class="contact-links">
+    ${person.email ? html`<a class="link-chip" href="mailto:${person.email}">${raw(icon('mail'))}<span>${person.email}</span></a>` : ''}
+    ${person.phone ? html`<a class="link-chip" href="tel:${person.phone.replace(/\s/g, '')}">${raw(icon('phone'))}<span dir="ltr">${person.phone}</span></a>` : ''}
+    ${whatsapp ? html`<a class="link-chip" href="${whatsapp}" target="_blank" rel="noopener noreferrer">${raw(icon('chat'))}<span>WhatsApp</span></a>` : ''}
+  </div>`;
+}
+function empty(title, text, action = '') {
+  return html`<div class="empty"><h3>${title}</h3><p>${text}</p>${action}</div>`;
+}
+function details(rows) {
+  return html`<dl class="details">${rows.filter(([, value]) => value !== null && value !== undefined && value !== '' && value !== false)
+    .map(([term, value]) => html`<div><dt>${term}</dt><dd>${value}</dd></div>`)}</dl>`;
+}
+
+// ---- Timeline and activity composer -------------------------------------------------
+function timeline(activities, { showDeal = false } = {}) {
+  if (!activities.length) return html`<p class="muted small">No history yet.</p>`;
+  return html`<ol class="timeline">${activities.map(item => html`<li class="t-item t-${item.kind}">
+    <div class="t-head">
+      <span class="t-kind">${label('activityKinds', item.kind)}</span>
+      <time datetime="${item.occurred_at}">${fmtDateTime(item.occurred_at)}</time>
+      ${showDeal && item.deal_title ? html`<a class="t-deal" href="#/deals/${item.deal_id}">${item.deal_title}</a>` : ''}
+      ${state.meta.loggedActivityKinds.includes(item.kind) ? html`<button class="icon-button t-delete" data-action="delete-activity" data-id="${item.id}" aria-label="Remove this entry">${raw(icon('x'))}</button>` : ''}
+    </div>
+    <div class="t-body" dir="auto">${item.body}</div>
+  </li>`)}</ol>`;
+}
+function composer(link, id, placeholder = 'What happened? Call notes, an email summary, a meeting outcome…') {
+  const kinds = state.meta.loggedActivityKinds;
+  return html`<form class="composer" data-form="activity" data-link="${link}" data-id="${id}">
+    <fieldset class="segmented" aria-label="Type">
+      ${kinds.map((kind, index) => html`<label><input type="radio" name="kind" value="${kind}" ${index === 0 ? raw('checked') : ''}><span>${label('activityKinds', kind)}</span></label>`)}
+    </fieldset>
+    <label class="sr-only" for="composer-body">Details</label>
+    <textarea id="composer-body" name="body" rows="3" maxlength="7000" required dir="auto" placeholder="${placeholder}"></textarea>
+    <div class="composer-foot">
+      <label class="inline-field"><span>When</span><input type="datetime-local" name="occurred_at" value="${isoToUaeInput(new Date().toISOString())}"></label>
+      <button class="button button-primary" type="submit">Add to history</button>
+    </div>
+  </form>`;
+}
+
+// ---- Shell ------------------------------------------------------------------------------
+const NAV = [
+  ['today', 'Today', 'today'], ['enquiries', 'Enquiries', 'inbox'], ['pipeline', 'Pipeline', 'pipeline'], ['companies', 'Companies', 'companies'],
+  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['settings', 'Settings', 'settings'],
+];
+const TABS = ['today', 'enquiries', 'pipeline', 'customers'];
+
+function renderShell() {
+  app.innerHTML = String(html`<div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#/today"><span class="brand-mark" aria-hidden="true">J</span><span>JAKH <b>CRM</b></span></a>
+      <nav class="nav" aria-label="Main">${NAV.map(([id, text, glyph]) => html`<a href="#/${id}" data-nav="${id}">${raw(icon(glyph))}<span>${text}</span>${id === 'enquiries' ? raw('<span class="nav-count" data-badge hidden></span>') : ''}</a>`)}</nav>
+      <div class="side-foot"><span class="who" title="${state.user.email}">${state.user.name}</span>
+        <button class="button button-quiet" data-action="sign-out">${raw(icon('logout'))}<span>Sign out</span></button></div>
+    </aside>
+    <div class="scrim" data-action="close-drawer" hidden></div>
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-button only-mobile" data-action="open-drawer" aria-label="Menu">${raw(icon('menu'))}</button>
+        <h1 id="page-title">JAKH CRM</h1>
+        <div class="search" role="search">
+          ${raw(icon('search'))}
+          <input id="search" type="search" placeholder="Search people, companies, deals" autocomplete="off" aria-label="Search" aria-controls="search-results">
+          <kbd class="only-desktop">/</kbd>
+          <div class="search-results" id="search-results" role="listbox" hidden></div>
+        </div>
+        <div class="menu-wrap">
+          <button class="button button-primary" data-action="toggle-new" aria-haspopup="menu" aria-expanded="false">${raw(icon('plus'))}<span class="only-desktop">New</span></button>
+          <div class="menu" role="menu" hidden>
+            <button role="menuitem" data-action="new-deal">Deal</button>
+            <button role="menuitem" data-action="new-company">Company</button>
+            <button role="menuitem" data-action="new-invoice">Invoice</button>
+          </div>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+    <nav class="tabbar" aria-label="Quick">
+      ${TABS.map(id => { const [, text, glyph] = NAV.find(item => item[0] === id); return html`<a href="#/${id}" data-nav="${id}">${raw(icon(glyph))}<span>${text}</span>${id === 'enquiries' ? raw('<span class="nav-count" data-badge hidden></span>') : ''}</a>`; })}
+      <button data-action="open-drawer">${raw(icon('more'))}<span>More</span></button>
+    </nav>
+  </div>`);
+  setupSearch();
+}
+
+function setActive(section) {
+  document.querySelectorAll('[data-nav]').forEach(link => {
+    if (link.dataset.nav === section) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+}
+function setTitle(title) {
+  document.getElementById('page-title').textContent = title;
+  document.title = `${title} · JAKH CRM`;
+}
+function openDrawer() {
+  document.getElementById('sidebar').classList.add('open');
+  document.querySelector('.scrim').hidden = false;
+}
+function closeDrawer() {
+  document.getElementById('sidebar')?.classList.remove('open');
+  const scrim = document.querySelector('.scrim');
+  if (scrim) scrim.hidden = true;
+}
+async function refreshBadge() {
+  try {
+    const { counts } = await api('GET', '/api/enquiries?status=new');
+    document.querySelectorAll('[data-badge]').forEach(item => {
+      item.textContent = counts.new || '';
+      item.hidden = !counts.new;
+    });
+  } catch { /* the page itself reports errors */ }
+}
+
+// ---- Search -----------------------------------------------------------------------------
+const SEARCH_LINKS = { company: id => `#/companies/${id}`, deal: id => `#/deals/${id}`, enquiry: id => `#/enquiries/${id}`, invoice: () => '#/billing?status=all' };
+const SEARCH_TYPES = { company: 'Company', contact: 'Contact', deal: 'Deal', enquiry: 'Enquiry', invoice: 'Invoice' };
+function setupSearch() {
+  const input = document.getElementById('search');
+  const box = document.getElementById('search-results');
+  let timer;
+  let results = [];
+  const hide = () => { box.hidden = true; };
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = input.value.trim();
+      if (q.length < 2) return hide();
+      try {
+        results = (await api('GET', `/api/search?q=${encodeURIComponent(q)}`)).results;
+      } catch { return hide(); }
+      box.innerHTML = String(results.length ? html`${results.map((item, index) => html`<a role="option" class="result" href="${item.type === 'contact' ? (item.company_id ? `#/companies/${item.company_id}` : '#/companies') : SEARCH_LINKS[item.type](item.id)}" data-index="${index}">
+        <span class="result-type">${SEARCH_TYPES[item.type]}</span><span class="result-title" dir="auto">${item.title}</span>${item.detail ? html`<span class="result-detail" dir="auto">${item.detail}</span>` : ''}</a>`)}`
+        : html`<p class="result-none">Nothing found for “${q}”.</p>`);
+      box.hidden = false;
+    }, 180);
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { input.value = ''; hide(); input.blur(); }
+    if (event.key === 'Enter') { const first = box.querySelector('a.result'); if (first) { location.hash = first.getAttribute('href'); input.value = ''; hide(); } }
+    if (event.key === 'ArrowDown') { event.preventDefault(); box.querySelector('a.result')?.focus(); }
+  });
+  box.addEventListener('click', event => { if (event.target.closest('a')) { input.value = ''; hide(); } });
+  document.addEventListener('click', event => { if (!event.target.closest('.search')) hide(); });
+}
+document.addEventListener('keydown', event => {
+  if (event.key === '/' && !event.target.closest('input, textarea, select, [contenteditable]') && !document.querySelector('dialog[open]')) {
+    event.preventDefault();
+    document.getElementById('search')?.focus();
+  }
+});
+
+// ---- Router -------------------------------------------------------------------------------
+const ROUTES = [
+  [/^\/today$/, 'today', viewToday],
+  [/^\/enquiries(?:\/(\d+))?$/, 'enquiries', viewEnquiries],
+  [/^\/pipeline$/, 'pipeline', viewPipeline],
+  [/^\/deals\/(\d+)$/, 'pipeline', viewDeal],
+  [/^\/companies$/, 'companies', viewCompanies],
+  [/^\/companies\/(\d+)$/, 'companies', viewCompany],
+  [/^\/customers$/, 'customers', viewCustomers],
+  [/^\/customers\/(\d+)$/, 'customers', viewCustomer],
+  [/^\/billing$/, 'billing', viewBilling],
+  [/^\/settings$/, 'settings', viewSettings],
+];
+async function route() {
+  if (!state.user) return;
+  const [path, search = ''] = (location.hash.replace(/^#/, '') || '/today').split('?');
+  const found = ROUTES.find(([pattern]) => pattern.test(path));
+  if (!found) { location.replace('#/today'); return; }
+  const [pattern, section, view] = found;
+  const match = path.match(pattern);
+  setActive(section);
+  closeDrawer();
+  document.querySelector('.menu')?.setAttribute('hidden', '');
+  const token = ++renderToken;
+  const main = document.getElementById('view');
+  main.setAttribute('aria-busy', 'true');
+  try {
+    const result = await view({ id: match[1] ? Number(match[1]) : null, params: new URLSearchParams(search) });
+    if (token !== renderToken) return;
+    setTitle(result.title);
+    main.innerHTML = String(result.body);
+    result.after?.(main);
+    if (!keepScroll) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
+  } catch (error) {
+    if (token !== renderToken || error.status === 401) return;
+    setTitle('Not available');
+    main.innerHTML = String(empty('This page could not be opened', error.message, html`<a class="button" href="#/today">Go to Today</a>`));
+  } finally {
+    main.removeAttribute('aria-busy');
+  }
+  refreshBadge();
+}
+async function rerender() {
+  keepScroll = true;
+  try { await route(); } finally { keepScroll = false; }
+}
+function go(hash) {
+  if (location.hash === hash) rerender(); else location.hash = hash;
+}
+function withParams(base, params, changes) {
+  const next = new URLSearchParams(params);
+  for (const [key, value] of Object.entries(changes)) { if (value) next.set(key, value); else next.delete(key); }
+  const text = next.toString();
+  return `${base}${text ? `?${text}` : ''}`;
+}
+
+// ---- Today -------------------------------------------------------------------------------
+function kpi(href, title, value, detail, tone = '') {
+  return html`<a class="kpi ${tone ? `kpi-${tone}` : ''}" href="${href}"><span class="kpi-label">${title}</span><strong class="kpi-value">${value}</strong><span class="kpi-detail">${detail}</span></a>`;
+}
+const FOLLOW_LINKS = { deal: id => `#/deals/${id}`, customer: id => `#/customers/${id}`, enquiry: id => `#/enquiries/${id}` };
+
+async function viewToday() {
+  const s = await api('GET', '/api/summary');
+  const hour = new Date(Date.now() + 4 * 3600e3).getUTCHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+  const openCount = s.pipeline.reduce((total, row) => total + row.count, 0);
+  const openMonthly = s.pipeline.reduce((total, row) => total + row.monthly_usd_cents, 0);
+  const widest = Math.max(1, ...s.pipeline.map(row => row.count));
+  const groups = [['overdue', 'Overdue'], ['today', 'Today'], ['soon', 'This week']]
+    .map(([key, title]) => [title, s.followUps.filter(item => (dayState(item.date) || 'soon') === key)]).filter(([, items]) => items.length);
+  const body = html`
+    <section class="hello">
+      <div><h2>${greeting}, ${firstName(state.user.name)}</h2><p class="muted">${fmtLongToday()} · UAE time</p></div>
+      <button class="button button-primary" data-action="new-deal">${raw(icon('plus'))}<span>New deal</span></button>
+    </section>
+    <div class="kpis">
+      ${kpi('#/enquiries?status=new', 'Replies due', s.enquiries.new.length, s.enquiries.overdue ? `${s.enquiries.overdue} overdue` : s.enquiries.new.length ? 'All within one working day' : 'Nothing waiting', s.enquiries.overdue ? 'bad' : '')}
+      ${kpi('#/pipeline', 'Open pipeline', html`${usd(openMonthly)}<span class="per">/mo</span>`, plural(openCount, 'open deal'))}
+      ${kpi('#/customers', 'Customers', s.customers.count, s.customers.count ? html`${usd(s.customers.monthly_usd_cents)}/mo · ${plural(s.customers.users, 'user')}` : 'Won deals become customers')}
+      ${kpi('#/billing', 'Outstanding', usd(s.billing.outstanding_usd_cents), s.billing.overdue ? `${usd(s.billing.overdue_usd_cents)} overdue` : 'Nothing overdue', s.billing.overdue ? 'bad' : '')}
+    </div>
+    <div class="cards">
+      <section class="card">
+        <header class="card-head"><h3>Reply to these enquiries</h3><a href="#/enquiries">All enquiries</a></header>
+        ${s.enquiries.new.length ? html`<div class="items">${s.enquiries.new.map(item => html`<a class="item" href="#/enquiries/${item.id}">
+          <span class="item-main"><strong dir="auto">${item.name}</strong><span class="muted" dir="auto">${item.company || item.email} · ${label('enquiryKinds', item.kind)}</span></span>
+          ${replyChip({ ...item, status: 'new' })}</a>`)}</div>`
+          : empty('No new enquiries', 'Demo requests, contact messages and checklist requests from jakh.net arrive here.')}
+      </section>
+      <section class="card">
+        <header class="card-head"><h3>Follow-ups</h3><a href="#/pipeline?view=list">Pipeline list</a></header>
+        ${groups.length ? groups.map(([title, items]) => html`<h4 class="group-title">${title}</h4><div class="items">${items.map(item => html`<a class="item" href="${FOLLOW_LINKS[item.type](item.id)}">
+          <span class="item-main"><strong dir="auto">${item.step}</strong><span class="muted" dir="auto">${item.type === 'deal' ? `${item.title} · ${item.company}` : item.type === 'customer' ? `Customer · ${item.title}` : `Enquiry · ${item.title}${item.company ? `, ${item.company}` : ''}`}</span></span>
+          ${dayChip(item.date)}</a>`)}</div>`)
+          : empty('Nothing due this week', 'Give every open deal a next step and a date, and it will show here when it is due.')}
+      </section>
+      <section class="card">
+        <header class="card-head"><h3>Demos coming up</h3></header>
+        ${s.demos.length ? html`<div class="items">${s.demos.map(item => html`<a class="item" href="#/deals/${item.id}">
+          <span class="item-main"><strong dir="auto">${item.company}</strong><span class="muted" dir="auto">${item.title}</span></span>
+          <span class="chip chip-soon">${raw(icon('calendar', 'icon icon-sm'))} ${fmtDateTime(item.demo_at)}</span></a>`)}</div>`
+          : empty('No demos booked', 'Set a demo time on a deal and it appears here for the coming week.')}
+      </section>
+      <section class="card">
+        <header class="card-head"><h3>Pipeline</h3><a href="#/pipeline">Board</a></header>
+        <div class="bars">${s.pipeline.map(row => html`<a class="bar-row" href="#/pipeline">
+          <span class="bar-label">${stageLabel(row.stage)}</span>
+          <span class="bar-track"><span class="bar-fill" data-width="${Math.round((row.count / widest) * 100)}"></span></span>
+          <span class="bar-count">${row.count}</span><span class="bar-value">${row.monthly_usd_cents ? html`${usd(row.monthly_usd_cents)}<span class="per">/mo</span>` : ''}</span></a>`)}</div>
+        <p class="footnote">Monthly value = users × price per user. AED amounts are added at the 3.6725 peg.</p>
+      </section>
+      ${s.withoutNextStep.length ? html`<section class="card">
+        <header class="card-head"><h3>Deals without a next step</h3></header>
+        <div class="items">${s.withoutNextStep.map(item => html`<a class="item" href="#/deals/${item.id}">
+          <span class="item-main"><strong dir="auto">${item.company}</strong><span class="muted" dir="auto">${item.title}</span></span>${stageBadge(item.stage)}</a>`)}</div>
+      </section>` : ''}
+      <section class="card">
+        <header class="card-head"><h3>Last 90 days</h3></header>
+        <div class="funnel">
+          <div><strong>${s.last90.enquiries}</strong><span>Enquiries</span></div>
+          <div><strong>${s.last90.converted}</strong><span>Became deals</span></div>
+          <div><strong>${s.last90.won}</strong><span>Won</span></div>
+          <div><strong>${s.last90.lost}</strong><span>Lost</span></div>
+        </div>
+      </section>
+    </div>`;
+  return { title: 'Today', body, after: setBars };
+}
+function setBars(root) {
+  root.querySelectorAll('[data-width]').forEach(item => { item.style.width = `${item.dataset.width}%`; });
+}
+
+// ---- Enquiries ----------------------------------------------------------------------------
+const ENQUIRY_FILTERS = [['open', 'Open'], ['new', 'New'], ['replied', 'Replied'], ['converted', 'Converted'], ['not_fit', 'Not a fit'], ['spam', 'Spam'], ['all', 'All']];
+
+async function viewEnquiries({ id, params }) {
+  const status = params.get('status') || 'open';
+  const kind = params.get('kind') || '';
+  const q = params.get('q') || '';
+  const [list, detail] = await Promise.all([
+    api('GET', `/api/enquiries?${new URLSearchParams({ status, kind, q })}`),
+    id ? api('GET', `/api/enquiries/${id}`) : null,
+  ]);
+  current = detail;
+  const keep = params.toString() ? `?${params}` : '';
+  const counts = list.counts;
+  const countFor = key => key === 'open' ? (counts.new || 0) + (counts.replied || 0) : key === 'all' ? Object.values(counts).reduce((a, b) => a + b, 0) : counts[key] || 0;
+  const body = html`<div class="split ${id ? 'has-detail' : ''}">
+    <section class="list-pane" aria-label="Enquiries">
+      <div class="filters">
+        <div class="chips">${ENQUIRY_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="${withParams('#/enquiries', params, { status: key === 'open' ? '' : key })}">${text} <span>${countFor(key)}</span></a>`)}</div>
+        <form class="filter-row" data-form="enquiry-filter">
+          <input type="search" name="q" value="${q}" placeholder="Name, email or company" aria-label="Search enquiries">
+          <select name="kind" aria-label="Form"><option value="">All forms</option>${choices('enquiryKinds').map(([key, text]) => html`<option value="${key}" ${kind === key ? raw('selected') : ''}>${text}</option>`)}</select>
+        </form>
+      </div>
+      ${list.enquiries.length ? html`<div class="rows">${list.enquiries.map(item => html`<a class="row ${item.id === id ? 'active' : ''}" href="#/enquiries/${item.id}${keep}">
+        <span class="row-top"><strong dir="auto">${item.name}</strong><time datetime="${item.received_at}">${ago(item.received_at)}</time></span>
+        <span class="row-sub" dir="auto">${item.company || item.email}</span>
+        <span class="row-preview" dir="auto">${item.preview}</span>
+        <span class="row-tags">${badge(label('enquiryKinds', item.kind), item.kind === 'demo' ? 'teal' : '')}${item.status === 'new' ? replyChip(item) : enquiryBadge(item.status)}</span>
+      </a>`)}</div>` : empty(status === 'open' ? 'No open enquiries' : 'Nothing here', status === 'open' ? 'New website enquiries will appear here as soon as a visitor sends a form.' : 'Try another filter.')}
+    </section>
+    <section class="detail-pane">${detail ? enquiryDetail(detail, keep) : html`<div class="placeholder">${raw(icon('inbox', 'icon icon-xl'))}<p>Choose an enquiry to read it and reply.</p></div>`}</section>
+  </div>`;
+  return { title: detail ? detail.enquiry.name : 'Enquiries', body };
+}
+
+function replyMail(enquiry) {
+  const name = firstName(enquiry.name);
+  const arabic = enquiry.language === 'ar';
+  const subject = arabic ? 'رسالتك إلى JAKH' : enquiry.kind === 'demo' ? 'Your JAKH ERP demo' : enquiry.kind === 'resource' ? 'Your JAKH checklist' : 'Your message to JAKH';
+  const text = arabic ? `مرحباً ${name}،\n\nشكراً لتواصلك مع JAKH.\n\n` : enquiry.kind === 'demo'
+    ? `Hello ${name},\n\nThank you for asking for a JAKH ERP demo. The demo takes about 30 minutes. Which of these times suits you?\n\n- \n- \n\n`
+    : `Hello ${name},\n\nThank you for contacting JAKH.\n\n`;
+  return `mailto:${enquiry.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+}
+
+function enquiryDetail(detail, keep) {
+  const e = detail.enquiry;
+  const open = e.status !== 'converted';
+  return html`<article class="record">
+    <a class="back only-mobile" href="#/enquiries${keep}">${raw(icon('back'))} Enquiries</a>
+    <header class="record-head">
+      <div><h2 dir="auto">${e.name}</h2><p class="muted" dir="auto">${e.company || 'No company given'}</p></div>
+      <div class="tags">${badge(label('enquiryKinds', e.kind), e.kind === 'demo' ? 'teal' : '')}${enquiryBadge(e.status)}${replyChip(e)}</div>
+    </header>
+    <div class="actions">
+      <a class="button button-primary" href="${replyMail(e)}">${raw(icon('mail'))}<span>Reply by email</span></a>
+      ${e.status === 'new' ? html`<button class="button" data-action="enquiry-status" data-status="replied">${raw(icon('check'))}<span>Mark replied</span></button>` : ''}
+      ${open ? html`<button class="button" data-action="enquiry-convert">Make it a deal</button>` : ''}
+      ${detail.deal ? html`<a class="button" href="#/deals/${detail.deal.id}">Open deal · ${stageLabel(detail.deal.stage)}</a>` : ''}
+      ${open && e.status !== 'not_fit' ? html`<button class="button button-quiet" data-action="enquiry-status" data-status="not_fit">Not a fit</button>` : ''}
+      ${open && e.status !== 'spam' ? html`<button class="button button-quiet" data-action="enquiry-status" data-status="spam">Spam</button>` : ''}
+      ${open && ['not_fit', 'spam'].includes(e.status) ? html`<button class="button button-quiet" data-action="enquiry-status" data-status="new">Back to new</button>` : ''}
+    </div>
+    ${contactLinks(e)}
+    <section class="message" lang="${e.language}" dir="auto">${e.message}</section>
+    ${details([
+      ['Received', html`${fmtDateTime(e.received_at)} <span class="muted">(${ago(e.received_at)})</span>`],
+      ['Replied', e.replied_at ? fmtDateTime(e.replied_at) : null],
+      ['Role', e.role ? label('roles', e.role) : null], ['Company size', e.company_size ? label('companySizes', e.company_size) : null],
+      ['Topic', e.contact_topic ? label('contactTopics', e.contact_topic) : null], ['Language', label('languages', e.language)],
+      ['Known contact', detail.contact ? html`<a href="#/companies/${detail.contact.company_id}">${detail.contact.name}${detail.contact.company_name ? ` · ${detail.contact.company_name}` : ''}</a>` : null],
+      ['Earlier enquiries', detail.earlier.length ? html`${detail.earlier.map(item => html`<a class="inline-link" href="#/enquiries/${item.id}">${fmtDate(item.received_at.slice(0, 10))} · ${label('enquiryKinds', item.kind)}</a>`)}` : null],
+    ])}
+    <form class="card form-inline" data-form="enquiry-notes">
+      <div class="field"><label for="enquiry-follow">Follow up on</label><input type="date" id="enquiry-follow" name="follow_up_date" value="${e.follow_up_date || ''}"></div>
+      <div class="field wide"><label for="enquiry-notes">Internal notes</label><textarea id="enquiry-notes" name="notes" rows="3" maxlength="5000" dir="auto">${e.notes || ''}</textarea></div>
+      <div><button class="button" type="submit">Save notes</button></div>
+    </form>
+    <section class="card"><header class="card-head"><h3>History</h3></header>
+      ${composer('enquiry_id', e.id, 'Log the reply you sent, a call or a WhatsApp message…')}
+      ${timeline(detail.activities)}
+    </section>
+  </article>`;
+}
+
+async function convertEnquiry() {
+  const { enquiry: e, companies: suggested } = current;
+  const { companies } = await api('GET', '/api/options');
+  const match = suggested.find(company => company.name.toLowerCase() === (e.company || '').toLowerCase());
+  const demo = e.kind === 'demo';
+  openForm({
+    title: 'Make this enquiry a deal',
+    intro: 'Creates the company (or uses an existing one), the contact and a deal in the pipeline. The enquiry message is kept in the deal history.',
+    values: {
+      company_id: match?.id || '', company_name: e.company || '', company_size: e.company_size, contact_name: e.name, contact_email: e.email,
+      contact_phone: e.phone, contact_role: e.role, deal_title: `${e.company || e.name} — JAKH ERP`, deal_stage: demo ? 'demo' : 'qualified',
+      deal_next_step: demo ? 'Confirm the 30-minute demo time' : 'Reply and qualify: users, current system, timeline', deal_next_step_date: workday(1),
+    },
+    fields: [
+      { section: 'Company', name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
+      { name: 'company_name', label: 'New company name', max: 160, help: 'Used when “Create a new company” is chosen.' },
+      { name: 'company_segment', label: 'Type of contractor', type: 'select', options: state.meta.segments },
+      { name: 'company_emirate', label: 'Emirate', type: 'select', options: state.meta.emirates },
+      { name: 'company_size', label: 'Company size', type: 'select', options: state.meta.companySizes },
+      { section: 'Contact', name: 'contact_name', label: 'Name', required: true, max: 120 },
+      { name: 'contact_title', label: 'Job title', max: 120 },
+      { name: 'contact_email', label: 'Email', type: 'email' },
+      { name: 'contact_phone', label: 'Phone', type: 'tel' },
+      { name: 'contact_role', label: 'Role', type: 'select', options: state.meta.roles },
+      { section: 'Deal', name: 'deal_title', label: 'Deal name', required: true, max: 160, wide: true },
+      { name: 'deal_stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) },
+      { name: 'deal_users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
+      { name: 'deal_demo_at', label: 'Demo (UAE time)', type: 'datetime' },
+      { name: 'deal_expected_close', label: 'Expected close', type: 'date' },
+      { name: 'deal_next_step', label: 'Next step', type: 'textarea', rows: 2, max: 2000 },
+      { name: 'deal_next_step_date', label: 'Next step date', type: 'date' },
+    ],
+    submitLabel: 'Create deal',
+    onSubmit: async values => {
+      const pick = prefix => Object.fromEntries(Object.entries(values).filter(([key]) => key.startsWith(`${prefix}_`)).map(([key, value]) => [key.slice(prefix.length + 1), value]));
+      const company = pick('company');
+      delete company.id;
+      const result = await api('POST', `/api/enquiries/${e.id}/convert`, {
+        version: e.version, company_id: values.company_id, company: values.company_id ? undefined : company, contact: { ...pick('contact'), language: e.language }, deal: pick('deal'),
+      });
+      toast('Deal created.');
+      go(`#/deals/${result.dealId}`);
+    },
+  });
+}
+
+// ---- Pipeline --------------------------------------------------------------------------------
+function dealCard(deal) {
+  return html`<a class="deal-card" href="#/deals/${deal.id}" draggable="true" data-id="${deal.id}" data-version="${deal.version}" data-stage="${deal.stage}">
+    <strong dir="auto">${deal.company_name}</strong>
+    <span class="muted small" dir="auto">${deal.title}</span>
+    <span class="deal-money">${deal.users ? html`${plural(deal.users, 'user')} · ${perMonth(deal.monthly_cents, deal.currency)}` : html`<span class="muted">Users not set</span>`}</span>
+    <span class="deal-tags">${deal.demo_at && deal.stage === 'demo' ? html`<span class="chip chip-soon">${raw(icon('calendar', 'icon icon-sm'))} ${fmtDateTime(deal.demo_at)}</span>` : ''}${dayChip(deal.next_step_date, { empty: 'No next step' })}</span>
+  </a>`;
+}
+
+async function viewPipeline({ params }) {
+  const mode = params.get('view') === 'list' ? 'list' : 'board';
+  const stage = mode === 'list' ? params.get('stage') || 'open' : 'open';
+  const q = params.get('q') || '';
+  const source = params.get('source') || '';
+  const { deals, closed } = await api('GET', `/api/deals?${new URLSearchParams({ stage, q, source })}`);
+  const monthly = deals.filter(deal => state.meta.stages.find(item => item.id === deal.stage)?.open)
+    .reduce((total, deal) => total + Math.round(deal.monthly_cents / state.meta.currencies[deal.currency]), 0);
+  const toolbar = html`<div class="toolbar">
+    <div class="segmented-links" role="tablist">
+      <a href="${withParams('#/pipeline', params, { view: '', stage: '' })}" class="${mode === 'board' ? 'on' : ''}">Board</a>
+      <a href="${withParams('#/pipeline', params, { view: 'list' })}" class="${mode === 'list' ? 'on' : ''}">List</a>
+    </div>
+    <form class="filter-row" data-form="pipeline-filter">
+      <input type="search" name="q" value="${q}" placeholder="Deal, company or contact" aria-label="Search deals">
+      <select name="source" aria-label="Source"><option value="">All sources</option>${choices('sources').map(([key, text]) => html`<option value="${key}" ${source === key ? raw('selected') : ''}>${text}</option>`)}</select>
+      ${mode === 'list' ? html`<select name="stage" aria-label="Stage">
+        ${[['open', 'Open deals'], ...state.meta.stages.map(item => [item.id, item.label]), ['all', 'All deals']].map(([key, text]) => html`<option value="${key}" ${stage === key ? raw('selected') : ''}>${text}</option>`)}</select>` : ''}
+    </form>
+    <p class="toolbar-total">${plural(deals.length, 'deal')}${monthly ? html` · ${usd(monthly)}<span class="per">/mo</span> · ${usd(monthly * 12)}<span class="per">/yr</span>` : ''}</p>
+    <button class="button button-primary" data-action="new-deal">${raw(icon('plus'))}<span>New deal</span></button>
+  </div>`;
+  if (mode === 'list') {
+    return {
+      title: 'Pipeline', body: html`${toolbar}${deals.length ? html`<div class="table-wrap"><table class="table">
+        <thead><tr><th>Company</th><th>Deal</th><th>Stage</th><th class="num">Users</th><th class="num">Monthly</th><th>Next step</th><th>Expected close</th></tr></thead>
+        <tbody>${deals.map(deal => html`<tr data-href="#/deals/${deal.id}">
+          <td><a href="#/deals/${deal.id}" dir="auto"><strong>${deal.company_name}</strong></a></td><td dir="auto">${deal.title}</td><td>${stageBadge(deal.stage)}</td>
+          <td class="num">${deal.users ?? '—'}</td><td class="num">${perMonth(deal.monthly_cents, deal.currency)}</td>
+          <td>${deal.next_step ? html`<span class="clip" dir="auto">${deal.next_step}</span> ${dayChip(deal.next_step_date)}` : html`<span class="muted">—</span>`}</td>
+          <td>${deal.expected_close ? fmtDate(deal.expected_close) : html`<span class="muted">—</span>`}</td></tr>`)}</tbody></table></div>`
+        : empty('No deals', 'Create a deal, or make one from a website enquiry.')}`,
+    };
+  }
+  const body = html`${toolbar}
+    <div class="board" aria-label="Pipeline board">${openStages().map(column => {
+      const items = deals.filter(deal => deal.stage === column.id);
+      const value = items.reduce((total, deal) => total + Math.round(deal.monthly_cents / state.meta.currencies[deal.currency]), 0);
+      return html`<section class="column" data-drop="${column.id}" aria-label="${column.label}">
+        <header class="column-head"><h3>${column.label}</h3><span class="count">${items.length}</span>${value ? html`<span class="column-value">${usd(value)}<span class="per">/mo</span></span>` : ''}</header>
+        <div class="column-body">${items.length ? items.map(dealCard) : html`<p class="column-empty">Drag a deal here</p>`}</div>
+      </section>`;
+    })}</div>
+    <p class="closed-links"><a href="#/pipeline?view=list&stage=won">Won (${closed.won || 0})</a> · <a href="#/pipeline?view=list&stage=lost">Lost (${closed.lost || 0})</a></p>`;
+  return { title: 'Pipeline', body, after: setupBoard };
+}
+
+function setupBoard(root) {
+  let dragged = null;
+  root.querySelectorAll('.deal-card').forEach(card => {
+    card.addEventListener('dragstart', event => { dragged = card; card.classList.add('dragging'); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', card.dataset.id); });
+    card.addEventListener('dragend', () => { card.classList.remove('dragging'); root.querySelectorAll('.drop-target').forEach(item => item.classList.remove('drop-target')); });
+  });
+  root.querySelectorAll('[data-drop]').forEach(column => {
+    column.addEventListener('dragover', event => { if (dragged) { event.preventDefault(); column.classList.add('drop-target'); } });
+    column.addEventListener('dragleave', event => { if (!column.contains(event.relatedTarget)) column.classList.remove('drop-target'); });
+    column.addEventListener('drop', async event => {
+      event.preventDefault();
+      column.classList.remove('drop-target');
+      if (!dragged || dragged.dataset.stage === column.dataset.drop) return;
+      const card = dragged;
+      dragged = null;
+      column.querySelector('.column-body').prepend(card);
+      try {
+        await api('PATCH', `/api/deals/${card.dataset.id}`, { version: Number(card.dataset.version), stage: column.dataset.drop });
+        toast(`Moved to ${stageLabel(column.dataset.drop)}.`);
+      } catch (error) { toast(error.message, 'error'); }
+      rerender();
+    });
+  });
+}
+
+// ---- Deal -------------------------------------------------------------------------------------
+async function viewDeal({ id }) {
+  const d = await api('GET', `/api/deals/${id}`);
+  current = d;
+  const deal = d.deal;
+  const isOpen = openStages().some(stage => stage.id === deal.stage);
+  const step = deal.next_step;
+  const body = html`<article class="record">
+    <a class="back" href="#/pipeline">${raw(icon('back'))} Pipeline</a>
+    <header class="record-head">
+      <div><h2 dir="auto">${deal.title}</h2><p><a href="#/companies/${d.company.id}" dir="auto">${d.company.name}</a></p></div>
+      <div class="tags">${stageBadge(deal.stage)}${deal.monthly_cents ? html`<span class="big-money">${perMonth(deal.monthly_cents, deal.currency)}</span>` : ''}</div>
+    </header>
+    <div class="actions">
+      <button class="button" data-action="deal-edit">Edit</button>
+      ${isOpen ? html`<button class="button button-success" data-action="deal-won">${raw(icon('check'))}<span>Won</span></button><button class="button button-quiet" data-action="deal-lost">Lost</button>` : ''}
+      ${deal.stage === 'lost' ? html`<button class="button" data-action="deal-reopen">Reopen</button>` : ''}
+      ${d.subscription ? html`<a class="button button-primary" href="#/customers/${d.subscription.id}">Open customer · ${label('implementationStages', d.subscription.implementation_stage)}</a>` : ''}
+    </div>
+    ${isOpen ? html`<ol class="stepper" aria-label="Stage">${openStages().map(stage => html`<li><button class="${stage.id === deal.stage ? 'on' : ''}" data-action="deal-stage" data-stage="${stage.id}" ${stage.id === deal.stage ? raw('aria-current="step"') : ''}>${stage.label}</button></li>`)}</ol>`
+      : deal.stage === 'lost' ? html`<p class="notice">Lost ${fmtDate(deal.closed_at?.slice(0, 10))}: ${label('lostReasons', deal.lost_reason)}.</p>` : html`<p class="notice notice-good">Won ${fmtDate(deal.closed_at?.slice(0, 10))}.</p>`}
+    <div class="record-grid">
+      <div class="record-main">
+        ${isOpen ? html`<section class="card next-step ${step ? `next-${dayState(deal.next_step_date) || 'later'}` : 'next-missing'}">
+          <header class="card-head"><h3>Next step</h3>${step ? dayChip(deal.next_step_date, { empty: 'No date' }) : ''}</header>
+          ${step ? html`<p class="step-text" dir="auto">${step}</p><div class="row-actions"><button class="button button-primary" data-action="deal-step-done">${raw(icon('check'))}<span>Done — what's next?</span></button><button class="button button-quiet" data-action="deal-step-edit">Change</button></div>`
+            : html`<p class="muted">No next step yet. An open deal needs one, with a date.</p><button class="button button-primary" data-action="deal-step-edit">Set the next step</button>`}
+        </section>` : ''}
+        <section class="card"><header class="card-head"><h3>History</h3></header>${composer('deal_id', deal.id)}${timeline(d.activities)}</section>
+      </div>
+      <aside class="record-side">
+        <section class="card"><header class="card-head"><h3>Deal</h3></header>${details([
+          ['Users', deal.users ?? 'Not set'], ['Price per user', html`${money(deal.price_cents, deal.currency, { exact: true })}<span class="per">/mo</span>`],
+          ['Monthly', deal.monthly_cents ? money(deal.monthly_cents, deal.currency) : null], ['Yearly', deal.monthly_cents ? money(deal.monthly_cents * 12, deal.currency) : null],
+          ['Implementation fee', deal.implementation_cents !== null ? money(deal.implementation_cents, deal.currency) : null],
+          ['Demo', deal.demo_at ? fmtDateTime(deal.demo_at) : null], ['Expected close', deal.expected_close ? fmtDate(deal.expected_close) : null],
+          ['Source', label('sources', deal.source)], ['In this stage since', fmtDate(deal.stage_changed_at.slice(0, 10))], ['Created', fmtDate(deal.created_at.slice(0, 10))],
+        ])}<p class="footnote">Google Cloud hosting is billed by Google directly and is not part of this price.</p></section>
+        <section class="card"><header class="card-head"><h3>Contact</h3>${d.contact ? '' : html`<a href="#/companies/${d.company.id}">Add on company</a>`}</header>
+          ${d.contact ? html`<p><strong dir="auto">${d.contact.name}</strong>${d.contact.title ? html`<br><span class="muted" dir="auto">${d.contact.title}</span>` : ''}</p>${contactLinks(d.contact)}` : html`<p class="muted small">No main contact.</p>`}
+        </section>
+        ${d.enquiries.length ? html`<section class="card"><header class="card-head"><h3>Website enquiry</h3></header>${d.enquiries.map(item => html`<a class="quote" href="#/enquiries/${item.id}">
+          <span class="muted small">${label('enquiryKinds', item.kind)} · ${fmtDateTime(item.received_at)}</span><span class="clip-3" dir="auto">${item.message}</span></a>`)}</section>` : ''}
+        ${deal.notes ? html`<section class="card"><header class="card-head"><h3>Notes</h3></header><p class="pre" dir="auto">${deal.notes}</p></section>` : ''}
+      </aside>
+    </div>
+  </article>`;
+  return { title: d.company.name, body };
+}
+
+const dealFields = deal => [
+  { name: 'title', label: 'Deal name', required: true, max: 160, wide: true },
+  { name: 'contact_id', label: 'Main contact', type: 'select', numeric: true, options: current.contacts.map(item => [item.id, item.name]) },
+  { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
+  ...(openStages().some(stage => stage.id === deal.stage) ? [
+    { name: 'users', label: 'Users', type: 'number', min: 1, max: 100000 },
+    { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
+    { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+  ] : []),
+  { name: 'implementation_cents', label: 'Implementation fee (one-off)', type: 'money', help: 'Leave empty until agreed.' },
+  { name: 'demo_at', label: 'Demo (UAE time)', type: 'datetime' },
+  { name: 'expected_close', label: 'Expected close', type: 'date' },
+  { name: 'notes', label: 'Notes', type: 'textarea', rows: 5, max: 20000 },
+];
+
+// ---- Companies -------------------------------------------------------------------------------
+async function viewCompanies({ params }) {
+  const q = params.get('q') || '';
+  const archived = params.get('archived') === '1';
+  const { companies } = await api('GET', `/api/companies?${new URLSearchParams({ q, archived: archived ? '1' : '' })}`);
+  const body = html`<div class="toolbar">
+      <form class="filter-row" data-form="companies-filter"><input type="search" name="q" value="${q}" placeholder="Company, contact or email" aria-label="Search companies"></form>
+      <a class="filter ${archived ? 'on' : ''}" href="${withParams('#/companies', params, { archived: archived ? '' : '1' })}">${archived ? 'Showing archived' : 'Show archived'}</a>
+      <p class="toolbar-total">${plural(companies.length, 'company', 'companies')}</p>
+      <button class="button button-primary" data-action="new-company">${raw(icon('plus'))}<span>New company</span></button>
+    </div>
+    ${companies.length ? html`<div class="table-wrap"><table class="table">
+      <thead><tr><th>Company</th><th>Type</th><th>Emirate</th><th class="num">Contacts</th><th class="num">Open deals</th><th>Customer</th><th>Last contact</th></tr></thead>
+      <tbody>${companies.map(item => html`<tr data-href="#/companies/${item.id}">
+        <td><a href="#/companies/${item.id}" dir="auto"><strong>${item.name}</strong></a></td><td>${item.segment ? label('segments', item.segment) : html`<span class="muted">—</span>`}</td>
+        <td>${item.emirate ? label('emirates', item.emirate) : html`<span class="muted">—</span>`}</td><td class="num">${item.contacts}</td><td class="num">${item.open_deals || html`<span class="muted">0</span>`}</td>
+        <td>${item.customer_status ? subBadge(item.customer_status) : html`<span class="muted">—</span>`}</td><td>${item.last_contact ? ago(item.last_contact) : html`<span class="muted">—</span>`}</td></tr>`)}</tbody>
+    </table></div>` : empty(q ? 'No companies match' : 'No companies yet', q ? 'Try another search.' : 'Companies are created when you make a deal from an enquiry, or with New company.')}`;
+  return { title: 'Companies', body };
+}
+
+async function viewCompany({ id }) {
+  const c = await api('GET', `/api/companies/${id}`);
+  current = c;
+  const company = c.company;
+  const body = html`<article class="record">
+    <a class="back" href="#/companies">${raw(icon('back'))} Companies</a>
+    <header class="record-head">
+      <div><h2 dir="auto">${company.name}</h2><p class="muted">${[company.segment && label('segments', company.segment), company.emirate && label('emirates', company.emirate), company.size && `${label('companySizes', company.size)} people`].filter(Boolean).join(' · ') || 'Add the type, emirate and size with Edit'}</p></div>
+      <div class="tags">${company.archived ? badge('Archived', 'grey') : ''}${c.subscriptions[0] ? subBadge(c.subscriptions[0].status) : ''}</div>
+    </header>
+    <div class="actions">
+      <button class="button" data-action="company-edit">Edit</button>
+      <button class="button" data-action="contact-new">Add contact</button>
+      <button class="button button-primary" data-action="new-deal" data-company="${company.id}">${raw(icon('plus'))}<span>New deal</span></button>
+      ${c.subscriptions.length ? '' : html`<button class="button" data-action="customer-new">Add as customer</button>`}
+      ${c.subscriptions.length ? html`<button class="button" data-action="new-invoice" data-company="${company.id}">New invoice</button>` : ''}
+      <button class="button button-quiet" data-action="company-archive">${company.archived ? 'Restore' : 'Archive'}</button>
+    </div>
+    <div class="record-grid">
+      <div class="record-main">
+        <section class="card"><header class="card-head"><h3>Deals</h3></header>${c.deals.length ? html`<div class="items">${c.deals.map(deal => html`<a class="item" href="#/deals/${deal.id}">
+          <span class="item-main"><strong dir="auto">${deal.title}</strong><span class="muted">${deal.users ? html`${plural(deal.users, 'user')} · ${perMonth(deal.monthly_cents, deal.currency)}` : 'Users not set'}</span></span>${stageBadge(deal.stage)}</a>`)}</div>` : html`<p class="muted small">No deals yet.</p>`}</section>
+        ${c.subscriptions.length ? html`<section class="card"><header class="card-head"><h3>Customer</h3></header><div class="items">${c.subscriptions.map(sub => html`<a class="item" href="#/customers/${sub.id}">
+          <span class="item-main"><strong>${plural(sub.users, 'user')} · ${perMonth(sub.monthly_cents, sub.currency)}</strong><span class="muted">${label('implementationStages', sub.implementation_stage)}${sub.system_address ? ` · ${sub.system_address}` : ''}</span></span>${subBadge(sub.status)}</a>`)}</div></section>` : ''}
+        ${c.invoices.length ? html`<section class="card"><header class="card-head"><h3>Invoices</h3><a href="#/billing?status=all">Billing</a></header>${invoiceTable(c.invoices, { company: false })}</section>` : ''}
+        ${c.enquiries.length ? html`<section class="card"><header class="card-head"><h3>Website enquiries</h3></header><div class="items">${c.enquiries.map(item => html`<a class="item" href="#/enquiries/${item.id}">
+          <span class="item-main"><strong dir="auto">${item.name}</strong><span class="muted">${label('enquiryKinds', item.kind)} · ${fmtDateTime(item.received_at)}</span></span>${enquiryBadge(item.status)}</a>`)}</div></section>` : ''}
+        <section class="card"><header class="card-head"><h3>History</h3></header>${composer('company_id', company.id)}${timeline(c.activities, { showDeal: true })}</section>
+      </div>
+      <aside class="record-side">
+        <section class="card"><header class="card-head"><h3>Contacts</h3><button class="link-button" data-action="contact-new">Add</button></header>
+          ${c.contacts.length ? c.contacts.map(person => html`<div class="person">
+            <div class="person-head"><strong dir="auto">${person.name}</strong>
+              <span class="person-actions"><button class="link-button" data-action="contact-edit" data-id="${person.id}">Edit</button><button class="link-button danger" data-action="contact-delete" data-id="${person.id}">Remove</button></span></div>
+            ${person.title || person.role ? html`<p class="muted small" dir="auto">${[person.title, person.role && label('roles', person.role)].filter(Boolean).join(' · ')}</p>` : ''}
+            ${contactLinks(person)}</div>`) : html`<p class="muted small">No contacts yet.</p>`}
+        </section>
+        <section class="card"><header class="card-head"><h3>Details</h3></header>${details([
+          ['Website', company.website ? html`<a href="https://${company.website}" target="_blank" rel="noopener noreferrer">${company.website}</a>` : null],
+          ['Phone', company.phone ? html`<a href="tel:${company.phone.replace(/\s/g, '')}" dir="ltr">${company.phone}</a>` : null],
+          ['Added', fmtDate(company.created_at.slice(0, 10))],
+        ])}${company.notes ? html`<p class="pre" dir="auto">${company.notes}</p>` : ''}</section>
+      </aside>
+    </div>
+  </article>`;
+  return { title: company.name, body };
+}
+
+const companyFields = () => [
+  { name: 'name', label: 'Company name', required: true, max: 160, wide: true },
+  { name: 'segment', label: 'Type of contractor', type: 'select', options: state.meta.segments },
+  { name: 'size', label: 'Company size', type: 'select', options: state.meta.companySizes },
+  { name: 'emirate', label: 'Emirate', type: 'select', options: state.meta.emirates },
+  { name: 'website', label: 'Website', placeholder: 'example.ae' },
+  { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'notes', label: 'Notes', type: 'textarea', rows: 4, max: 20000 },
+];
+const contactFields = () => [
+  { name: 'name', label: 'Name', required: true, max: 120 },
+  { name: 'title', label: 'Job title', max: 120 },
+  { name: 'role', label: 'Role', type: 'select', options: state.meta.roles },
+  { name: 'language', label: 'Prefers', type: 'select', options: state.meta.languages },
+  { name: 'email', label: 'Email', type: 'email' },
+  { name: 'phone', label: 'Phone', type: 'tel' },
+  { name: 'notes', label: 'Notes', type: 'textarea', rows: 3, max: 5000 },
+];
+
+// ---- Customers -----------------------------------------------------------------------------------
+const SUB_FILTERS = [['current', 'Current'], ['onboarding', 'Onboarding'], ['active', 'Active'], ['paused', 'Paused'], ['cancelled', 'Cancelled'], ['all', 'All']];
+
+async function viewCustomers({ params }) {
+  const status = params.get('status') || 'current';
+  const { subscriptions } = await api('GET', `/api/customers?status=${encodeURIComponent(status)}`);
+  const billed = subscriptions.filter(sub => ['onboarding', 'active'].includes(sub.status));
+  const monthly = billed.reduce((total, sub) => total + Math.round(sub.monthly_cents / state.meta.currencies[sub.currency]), 0);
+  const body = html`<div class="kpis kpis-small">
+      ${kpi('#/customers', 'Customers', billed.length, `${billed.filter(sub => sub.status === 'onboarding').length} onboarding`)}
+      ${kpi('#/customers', 'Users', billed.reduce((total, sub) => total + sub.users, 0), 'on current subscriptions')}
+      ${kpi('#/customers', 'Monthly recurring', usd(monthly), 'AED at the 3.6725 peg')}
+      ${kpi('#/customers', 'Yearly recurring', usd(monthly * 12), 'monthly × 12')}
+    </div>
+    <div class="toolbar"><div class="chips">${SUB_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/customers${key === 'current' ? '' : `?status=${key}`}">${text}</a>`)}</div>
+      <button class="button" data-action="customer-new-any">${raw(icon('plus'))}<span>Add customer</span></button></div>
+    ${subscriptions.length ? html`<div class="table-wrap"><table class="table">
+      <thead><tr><th>Customer</th><th>Status</th><th>Implementation</th><th class="num">Users</th><th class="num">Monthly</th><th>System</th><th>Go-live target</th><th>Next step</th><th class="num">Outstanding</th></tr></thead>
+      <tbody>${subscriptions.map(sub => html`<tr data-href="#/customers/${sub.id}">
+        <td><a href="#/customers/${sub.id}" dir="auto"><strong>${sub.company_name}</strong></a></td><td>${subBadge(sub.status)}</td><td>${label('implementationStages', sub.implementation_stage)}</td>
+        <td class="num">${sub.users}</td><td class="num">${perMonth(sub.monthly_cents, sub.currency)}</td>
+        <td>${sub.system_address ? html`<a href="https://${sub.system_address}" target="_blank" rel="noopener noreferrer">${sub.system_address}</a>` : html`<span class="muted">—</span>`}</td>
+        <td>${sub.go_live_target ? fmtDate(sub.go_live_target) : html`<span class="muted">—</span>`}</td><td>${dayChip(sub.next_step_date)}</td>
+        <td class="num">${sub.outstanding_cents ? money(sub.outstanding_cents, sub.currency) : html`<span class="muted">—</span>`}</td></tr>`)}</tbody>
+    </table></div>` : empty('No customers here', 'When you mark a deal as won, the customer and its subscription appear here.')}`;
+  return { title: 'Customers', body };
+}
+
+async function viewCustomer({ id }) {
+  const c = await api('GET', `/api/customers/${id}`);
+  current = c;
+  const sub = c.subscription;
+  const stages = Object.entries(state.meta.implementationStages);
+  const body = html`<article class="record">
+    <a class="back" href="#/customers">${raw(icon('back'))} Customers</a>
+    <header class="record-head">
+      <div><h2 dir="auto"><a href="#/companies/${c.company.id}">${c.company.name}</a></h2><p class="muted">${plural(sub.users, 'user')} · ${label('billingCycles', sub.billing_cycle)} billing${sub.start_date ? ` · since ${fmtDate(sub.start_date)}` : ''}</p></div>
+      <div class="tags">${subBadge(sub.status)}<span class="big-money">${perMonth(sub.monthly_cents, sub.currency)}</span></div>
+    </header>
+    <div class="actions">
+      <button class="button" data-action="customer-edit">Edit</button>
+      <button class="button button-primary" data-action="new-invoice" data-company="${c.company.id}" data-subscription="${sub.id}">New invoice</button>
+      ${sub.system_address ? html`<a class="button" href="https://${sub.system_address}" target="_blank" rel="noopener noreferrer">${raw(icon('link'))}<span>${sub.system_address}</span></a>` : ''}
+    </div>
+    <ol class="stepper" aria-label="Implementation">${stages.map(([key, text]) => html`<li><button class="${key === sub.implementation_stage ? 'on' : ''}" data-action="impl-stage" data-stage="${key}" ${key === sub.implementation_stage ? raw('aria-current="step"') : ''}>${text}</button></li>`)}</ol>
+    <div class="record-grid">
+      <div class="record-main">
+        <section class="card next-step ${sub.next_step ? `next-${dayState(sub.next_step_date) || 'later'}` : 'next-missing'}">
+          <header class="card-head"><h3>Next step</h3>${sub.next_step ? dayChip(sub.next_step_date, { empty: 'No date' }) : ''}</header>
+          ${sub.next_step ? html`<p class="step-text" dir="auto">${sub.next_step}</p><div class="row-actions"><button class="button button-primary" data-action="customer-step-done">${raw(icon('check'))}<span>Done — what's next?</span></button><button class="button button-quiet" data-action="customer-step-edit">Change</button></div>`
+            : html`<p class="muted">No next step. Kick-off, data migration, training and go-live each need one.</p><button class="button button-primary" data-action="customer-step-edit">Set the next step</button>`}
+        </section>
+        <section class="card"><header class="card-head"><h3>Invoices</h3></header>${c.invoices.length ? invoiceTable(c.invoices, { company: false }) : html`<p class="muted small">No invoices yet.</p>`}</section>
+        <section class="card"><header class="card-head"><h3>History</h3></header>${composer('subscription_id', sub.id)}${timeline(c.activities)}</section>
+      </div>
+      <aside class="record-side">
+        <section class="card"><header class="card-head"><h3>Subscription</h3></header>${details([
+          ['Users', sub.users], ['Price per user', html`${money(sub.price_cents, sub.currency, { exact: true })}<span class="per">/mo</span>`],
+          ['Monthly', money(sub.monthly_cents, sub.currency)], ['Yearly', money(sub.monthly_cents * 12, sub.currency)],
+          ['Billing', label('billingCycles', sub.billing_cycle)], ['Per invoice', money(sub.monthly_cents * state.meta.cycleMonths[sub.billing_cycle], sub.currency)],
+          ['Started', sub.start_date ? fmtDate(sub.start_date) : null], ['Go-live target', sub.go_live_target ? fmtDate(sub.go_live_target) : null],
+          ['Won deal', c.deal ? html`<a href="#/deals/${c.deal.id}" dir="auto">${c.deal.title}</a>` : null],
+        ])}${sub.notes ? html`<p class="pre" dir="auto">${sub.notes}</p>` : ''}</section>
+        <section class="card"><header class="card-head"><h3>Contacts</h3><a href="#/companies/${c.company.id}">Company</a></header>
+          ${c.contacts.length ? c.contacts.map(person => html`<div class="person"><strong dir="auto">${person.name}</strong>${person.title ? html`<p class="muted small" dir="auto">${person.title}</p>` : ''}${contactLinks(person)}</div>`) : html`<p class="muted small">No contacts.</p>`}
+        </section>
+      </aside>
+    </div>
+  </article>`;
+  return { title: c.company.name, body };
+}
+
+const subscriptionFields = ({ withStatus = true } = {}) => [
+  ...(withStatus ? [{ name: 'status', label: 'Status', type: 'select', required: true, options: state.meta.subscriptionStatuses }] : []),
+  { name: 'implementation_stage', label: 'Implementation', type: 'select', required: true, options: state.meta.implementationStages },
+  { name: 'users', label: 'Users', type: 'number', required: true, min: 1, max: 100000 },
+  { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
+  { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+  { name: 'billing_cycle', label: 'Billing', type: 'select', required: true, options: state.meta.billingCycles },
+  { name: 'start_date', label: 'Subscription start', type: 'date' },
+  { name: 'go_live_target', label: 'Go-live target', type: 'date' },
+  { name: 'system_address', label: 'System address', placeholder: 'customer.jakh.net', wide: true },
+  { name: 'notes', label: 'Notes', type: 'textarea', rows: 3, max: 20000 },
+];
+
+// ---- Billing ------------------------------------------------------------------------------------
+const INVOICE_FILTERS = [['open', 'Unpaid'], ['overdue', 'Overdue'], ['draft', 'Drafts'], ['paid', 'Paid'], ['void', 'Void'], ['all', 'All']];
+function invoiceTable(invoices, { company = true } = {}) {
+  return html`<div class="table-wrap"><table class="table">
+    <thead><tr><th>Number</th>${company ? html`<th>Customer</th>` : ''}<th>Description</th><th>Issued</th><th>Due</th><th class="num">Amount</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+    <tbody>${invoices.map(invoice => {
+      const overdue = invoice.overdue ?? (invoice.status === 'sent' && invoice.due_date && invoice.due_date < todayUae());
+      return html`<tr>
+      <td class="nowrap"><strong>${invoice.number}</strong></td>${company ? html`<td><a href="#/companies/${invoice.company_id}" dir="auto">${invoice.company_name}</a></td>` : ''}
+      <td dir="auto">${invoice.description}</td><td class="nowrap">${fmtDate(invoice.issue_date)}</td><td class="nowrap">${invoice.due_date ? fmtDate(invoice.due_date) : html`<span class="muted">—</span>`}</td>
+      <td class="num">${money(invoice.amount_cents, invoice.currency, { exact: true })}</td><td>${invoiceBadge({ ...invoice, overdue })}${invoice.paid_date ? html` <span class="muted small">${fmtDate(invoice.paid_date, { short: true })}</span>` : ''}</td>
+      <td class="row-buttons">${invoice.status === 'draft' ? html`<button class="link-button" data-action="invoice-status" data-id="${invoice.id}" data-status="sent">Mark sent</button>` : ''}
+        ${invoice.status === 'sent' ? html`<button class="link-button" data-action="invoice-paid" data-id="${invoice.id}">Mark paid</button>` : ''}
+        <button class="link-button" data-action="invoice-edit" data-id="${invoice.id}">Edit</button></td></tr>`;
+    })}</tbody></table></div>`;
+}
+
+async function viewBilling({ params }) {
+  const status = params.get('status') || 'open';
+  const [{ invoices, nextNumber }, s] = await Promise.all([api('GET', `/api/invoices?status=${encodeURIComponent(status)}`), api('GET', '/api/summary')]);
+  current = { invoices, nextNumber };
+  const body = html`<div class="kpis kpis-small">
+      ${kpi('#/billing', 'Unpaid', usd(s.billing.outstanding_usd_cents), 'sent, not yet paid')}
+      ${kpi('#/billing?status=overdue', 'Overdue', usd(s.billing.overdue_usd_cents), plural(s.billing.overdue, 'invoice'), s.billing.overdue ? 'bad' : '')}
+      ${kpi('#/billing?status=draft', 'Drafts', s.billing.drafts, 'not sent yet')}
+      ${kpi('#/customers', 'Monthly recurring', usd(s.customers.monthly_usd_cents), plural(s.customers.count, 'customer'))}
+    </div>
+    <div class="toolbar"><div class="chips">${INVOICE_FILTERS.map(([key, text]) => html`<a class="filter ${status === key ? 'on' : ''}" href="#/billing${key === 'open' ? '' : `?status=${key}`}">${text}</a>`)}</div>
+      <button class="button button-primary" data-action="new-invoice">${raw(icon('plus'))}<span>New invoice</span></button></div>
+    ${invoices.length ? invoiceTable(invoices) : empty('No invoices here', 'Record what you bill each customer and when it is paid.')}
+    <p class="footnote">This is a record of what you bill and collect. Issue the tax invoice itself from your accounting system.</p>`;
+  return { title: 'Billing', body };
+}
+
+async function invoiceForm({ invoice = null, companyId = null, subscriptionId = null } = {}) {
+  const { companies, subscriptions } = await api('GET', '/api/options');
+  const names = Object.fromEntries(companies.map(item => [item.id, item.name]));
+  const monthName = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'Asia/Dubai' }).format(new Date());
+  const fromSubscription = sub => ({
+    company_id: sub.company_id, currency: sub.currency, amount_cents: sub.users * sub.price_cents * state.meta.cycleMonths[sub.billing_cycle],
+    description: `JAKH ERP subscription, ${sub.users} users, ${label('billingCycles', sub.billing_cycle).toLowerCase()} — ${monthName}`,
+  });
+  const startSub = subscriptionId ? subscriptions.find(sub => sub.id === subscriptionId)
+    : companyId ? subscriptions.filter(sub => sub.company_id === companyId).length === 1 ? subscriptions.find(sub => sub.company_id === companyId) : null : null;
+  const values = invoice || {
+    company_id: companyId, subscription_id: startSub?.id || null, issue_date: todayUae(), due_date: addDays(todayUae(), 14), status: 'draft', currency: state.settings.default_currency,
+    ...(startSub ? fromSubscription(startSub) : {}),
+  };
+  const fields = [
+    ...(invoice ? [] : [{ name: 'company_id', label: 'Customer', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }]),
+    { name: 'subscription_id', label: 'Subscription', type: 'select', numeric: true, blank: 'None', options: subscriptions.filter(sub => !invoice || sub.company_id === invoice.company_id)
+      .map(sub => [sub.id, `${names[sub.company_id] || 'Customer'} · ${sub.users} users · ${label('billingCycles', sub.billing_cycle)}`]), wide: true, help: invoice ? '' : 'Choosing one fills in the amount for one billing period.' },
+    { name: 'description', label: 'Description', required: true, max: 200, wide: true },
+    { name: 'number', label: 'Invoice number', max: 40, placeholder: invoice ? '' : current?.nextNumber || '', help: invoice ? '' : 'Leave empty for the next number.' },
+    { name: 'status', label: 'Status', type: 'select', required: true, options: state.meta.invoiceStatuses },
+    { name: 'issue_date', label: 'Issue date', type: 'date', required: true },
+    { name: 'due_date', label: 'Due date', type: 'date' },
+    { name: 'amount_cents', label: 'Amount', type: 'money', required: true },
+    { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+    { name: 'paid_date', label: 'Paid on', type: 'date' },
+    { name: 'notes', label: 'Notes', type: 'textarea', rows: 2, max: 5000 },
+  ];
+  openForm({
+    title: invoice ? `Invoice ${invoice.number}` : 'New invoice', fields, values, submitLabel: invoice ? 'Save' : 'Add invoice',
+    onChange: (name, data, form) => {
+      if (name !== 'subscription_id' || !data.subscription_id) return;
+      const sub = subscriptions.find(item => item.id === data.subscription_id);
+      if (!sub) return;
+      const filled = fromSubscription(sub);
+      if (form.elements.company_id) form.elements.company_id.value = String(filled.company_id);
+      form.elements.currency.value = filled.currency;
+      form.elements.amount_cents.value = (filled.amount_cents / 100).toFixed(2).replace(/\.00$/, '');
+      if (!form.elements.description.value) form.elements.description.value = filled.description;
+    },
+    onSubmit: async data => {
+      if (invoice) await api('PATCH', `/api/invoices/${invoice.id}`, { ...data, version: invoice.version });
+      else await api('POST', '/api/invoices', data);
+      toast(invoice ? 'Invoice saved.' : 'Invoice added.');
+      rerender();
+    },
+  });
+}
+
+// ---- Settings ------------------------------------------------------------------------------------
+async function viewSettings() {
+  const [settings, account] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account')]);
+  state.settings = settings;
+  const body = html`<div class="settings">
+    <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
+      ${settings.intake_configured ? html`<p class="notice notice-good">Connected. Forms on jakh.net are saved here${settings.last_enquiry_at ? html`; the last one arrived ${ago(settings.last_enquiry_at)}` : ''}.</p>`
+        : html`<p class="notice">Not connected yet: the website's intake key has not been set on this server. Until it is, website forms are delivered by email instead.</p>`}
+      <p class="muted small">Replies are due within one working day (UAE weekend: Saturday and Sunday; public holidays are not counted).</p>
+    </section>
+    <form class="card form-grid" data-form="settings">
+      <header class="card-head wide"><h3>Business defaults</h3></header>
+      <div class="field"><label for="s-name">Business name</label><input id="s-name" name="business_name" value="${settings.business_name}" maxlength="80" required></div>
+      <div class="field"><label for="s-prefix">Invoice number prefix</label><input id="s-prefix" name="invoice_prefix" value="${settings.invoice_prefix}" maxlength="12" required></div>
+      <div class="field"><label for="s-price">Price per user per month</label><input id="s-price" name="default_price" value="${(settings.default_price_cents / 100).toFixed(2).replace(/\.00$/, '')}" inputmode="decimal" required></div>
+      <div class="field"><label for="s-currency">Currency</label><select id="s-currency" name="default_currency">${Object.keys(state.meta.currencies).map(code => html`<option ${code === settings.default_currency ? raw('selected') : ''}>${code}</option>`)}</select></div>
+      <p class="help wide">New deals start with this price. Existing deals and customers keep theirs.</p>
+      <div class="wide"><button class="button button-primary" type="submit">Save defaults</button></div>
+    </form>
+    <section class="card"><header class="card-head"><h3>Your data</h3></header>
+      <p>Download everything for safekeeping: a complete backup (all records and history, JSON) or spreadsheets (CSV, opens in Excel).</p>
+      <div class="actions"><a class="button button-primary" href="/api/export/backup.json" download>${raw(icon('download'))}<span>Complete backup</span></a>
+        ${['enquiries', 'companies', 'contacts', 'deals', 'subscriptions', 'invoices', 'activities'].map(table => html`<a class="button" href="/api/export/${table}.csv" download>${table === 'subscriptions' ? 'Customers' : table[0].toUpperCase() + table.slice(1)}</a>`)}</div>
+      <p class="muted small">Backups contain personal data from enquiries. Keep them somewhere private.</p>
+    </section>
+    <form class="card form-grid" data-form="password" autocomplete="on">
+      <header class="card-head wide"><h3>Account</h3></header>
+      <p class="wide">Signed in as <strong>${state.user.email}</strong> · ${plural(account.sessions, 'signed-in device')}</p>
+      <input type="email" name="username" value="${state.user.email}" autocomplete="username" hidden>
+      <div class="field"><label for="p-current">Current password</label><input id="p-current" type="password" name="current" autocomplete="current-password" required></div>
+      <div class="field"><label for="p-new">New password</label><input id="p-new" type="password" name="password" autocomplete="new-password" minlength="12" required><p class="help">At least 12 characters.</p></div>
+      <div class="wide actions"><button class="button button-primary" type="submit">Change password</button><button class="button button-quiet" type="button" data-action="sign-out-all">Sign out on every device</button></div>
+    </form>
+    <p class="footnote">JAKH CRM ${state.version}</p>
+  </div>`;
+  return { title: 'Settings', body };
+}
+
+// ---- New-record dialogs ------------------------------------------------------------------------
+async function newDeal(companyId = null) {
+  const { companies } = await api('GET', '/api/options');
+  openForm({
+    title: 'New deal',
+    values: { company_id: companyId, stage: 'new', source: 'outbound', price_cents: state.settings.default_price_cents, currency: state.settings.default_currency, next_step_date: workday(1),
+      title: companyId ? `${companies.find(item => item.id === companyId)?.name} — JAKH ERP` : '' },
+    fields: [
+      { name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
+      { name: 'company_name', label: 'New company name', max: 160, help: 'Used when “Create a new company” is chosen.' },
+      { name: 'title', label: 'Deal name', required: true, max: 160 },
+      { name: 'stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) },
+      { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
+      { name: 'users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
+      { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
+      { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
+      { name: 'expected_close', label: 'Expected close', type: 'date' },
+      { name: 'next_step', label: 'Next step', type: 'textarea', rows: 2, max: 2000 },
+      { name: 'next_step_date', label: 'Next step date', type: 'date' },
+    ],
+    onChange: (name, data, form) => {
+      if (['company_id', 'company_name'].includes(name) && !form.elements.title.dataset.touched) {
+        const company = data.company_id ? companies.find(item => item.id === data.company_id)?.name : data.company_name;
+        if (company) form.elements.title.value = `${company} — JAKH ERP`;
+      }
+      if (name === 'title') form.elements.title.dataset.touched = '1';
+    },
+    submitLabel: 'Create deal',
+    onSubmit: async values => {
+      const { company_name: name, ...deal } = values;
+      const result = await api('POST', '/api/deals', { ...deal, company: deal.company_id ? undefined : { name } });
+      toast('Deal created.');
+      go(`#/deals/${result.id}`);
+    },
+  });
+}
+
+function newCompany() {
+  openForm({
+    title: 'New company', fields: companyFields(), submitLabel: 'Add company',
+    onSubmit: async values => {
+      const result = await api('POST', '/api/companies', values);
+      toast('Company added.');
+      go(`#/companies/${result.id}`);
+    },
+  });
+}
+
+async function newCustomer(companyId) {
+  const { companies } = await api('GET', '/api/options');
+  openForm({
+    title: 'Add a customer subscription',
+    intro: 'For a customer who did not come through a deal here. Won deals create their subscription themselves.',
+    values: { company_id: companyId, status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', price_cents: state.settings.default_price_cents, currency: state.settings.default_currency, start_date: todayUae() },
+    fields: [{ name: 'company_id', label: 'Company', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }, ...subscriptionFields()],
+    submitLabel: 'Add customer',
+    onSubmit: async values => {
+      const result = await api('POST', '/api/customers', values);
+      toast('Customer added.');
+      go(`#/customers/${result.id}`);
+    },
+  });
+}
+
+function stepForm({ title, done, record, path, method }) {
+  openForm({
+    title, intro: done ? html`Done: “${record.next_step}”. It moves to the history. What happens next?` : '',
+    values: done ? { next_step_date: workday(2) } : { next_step: record.next_step, next_step_date: record.next_step_date },
+    fields: [
+      { name: 'next_step', label: done ? 'Next step' : 'Step', type: 'textarea', rows: 3, max: 2000, required: !done },
+      { name: 'next_step_date', label: 'Date', type: 'date' },
+    ],
+    submitLabel: done ? 'Save' : 'Save step',
+    onSubmit: async values => {
+      await api(method, path, { ...values, version: record.version });
+      toast(done ? 'Step completed.' : 'Next step saved.');
+      rerender();
+    },
+  });
+}
+
+// ---- Actions (clicks) ----------------------------------------------------------------------------
+const actions = {
+  reload: () => location.reload(),
+  'open-drawer': openDrawer,
+  'close-drawer': closeDrawer,
+  'toggle-new': button => {
+    const menu = button.parentElement.querySelector('.menu');
+    menu.hidden = !menu.hidden;
+    button.setAttribute('aria-expanded', String(!menu.hidden));
+  },
+  'new-deal': button => newDeal(button.dataset.company ? Number(button.dataset.company) : null),
+  'new-company': newCompany,
+  'new-invoice': button => invoiceForm({ companyId: button.dataset.company ? Number(button.dataset.company) : null, subscriptionId: button.dataset.subscription ? Number(button.dataset.subscription) : null }),
+  'sign-out': async () => { await api('POST', '/api/logout').catch(() => {}); showLogin('You are signed out.'); },
+  'sign-out-all': async () => {
+    if (!(await confirmDialog({ title: 'Sign out on every device?', message: 'Every browser and phone signed in to JAKH CRM, this one included, will need the password again.', confirmLabel: 'Sign out everywhere' }))) return;
+    await api('POST', '/api/logout-all').catch(() => {});
+    showLogin('You are signed out on every device.');
+  },
+  'delete-activity': async button => {
+    if (!(await confirmDialog({ title: 'Remove this history entry?', message: 'This cannot be undone.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/activities/${button.dataset.id}`);
+    rerender();
+  },
+  'enquiry-status': async button => {
+    await api('PATCH', `/api/enquiries/${current.enquiry.id}`, { version: current.enquiry.version, status: button.dataset.status });
+    toast(`Marked ${label('enquiryStatuses', button.dataset.status).toLowerCase()}.`);
+    rerender();
+  },
+  'enquiry-convert': convertEnquiry,
+  'deal-stage': async button => {
+    if (button.dataset.stage === current.deal.stage) return;
+    await api('PATCH', `/api/deals/${current.deal.id}`, { version: current.deal.version, stage: button.dataset.stage });
+    toast(`Moved to ${stageLabel(button.dataset.stage)}.`);
+    rerender();
+  },
+  'deal-edit': () => openForm({
+    title: 'Edit deal', fields: dealFields(current.deal), values: current.deal,
+    onSubmit: async values => { await api('PATCH', `/api/deals/${current.deal.id}`, { ...values, version: current.deal.version }); toast('Deal saved.'); rerender(); },
+  }),
+  'deal-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.deal, method: 'POST', path: `/api/deals/${current.deal.id}/step` }),
+  'deal-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.deal, method: 'PATCH', path: `/api/deals/${current.deal.id}` }),
+  'deal-won': () => {
+    const deal = current.deal;
+    openForm({
+      title: 'Deal won', intro: 'This starts the customer subscription and its implementation. You can change everything later.',
+      values: { users: deal.users, price_cents: deal.price_cents, currency: deal.currency, billing_cycle: 'monthly', start_date: todayUae(), go_live_target: addDays(todayUae(), 90),
+        implementation_stage: 'kickoff', next_step: 'Kick-off meeting: scope, data to migrate, users and roles', next_step_date: workday(3) },
+      fields: [...subscriptionFields({ withStatus: false }).filter(field => field.name !== 'notes'),
+        { name: 'next_step', label: 'First step', type: 'textarea', rows: 2, max: 2000 }, { name: 'next_step_date', label: 'Date', type: 'date' }],
+      submitLabel: 'Mark won',
+      onSubmit: async values => {
+        const result = await api('POST', `/api/deals/${deal.id}/won`, { ...values, version: deal.version });
+        toast('Won. The customer is set up.');
+        go(`#/customers/${result.subscriptionId}`);
+      },
+    });
+  },
+  'deal-lost': () => openForm({
+    title: 'Deal lost', fields: [{ name: 'lost_reason', label: 'Reason', type: 'select', required: true, blank: 'Choose…', options: state.meta.lostReasons }, { name: 'note', label: 'What happened', type: 'textarea', rows: 3, max: 2000 }],
+    submitLabel: 'Mark lost', danger: true,
+    onSubmit: async values => { await api('POST', `/api/deals/${current.deal.id}/lost`, { ...values, version: current.deal.version }); toast('Marked lost.'); rerender(); },
+  }),
+  'deal-reopen': () => openForm({
+    title: 'Reopen deal', values: { stage: 'qualified' }, fields: [{ name: 'stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) }],
+    submitLabel: 'Reopen', onSubmit: async values => { await api('POST', `/api/deals/${current.deal.id}/reopen`, { ...values, version: current.deal.version }); rerender(); },
+  }),
+  'company-edit': () => openForm({
+    title: 'Edit company', fields: companyFields(), values: current.company,
+    onSubmit: async values => { await api('PATCH', `/api/companies/${current.company.id}`, { ...values, version: current.company.version }); toast('Company saved.'); rerender(); },
+  }),
+  'company-archive': async () => {
+    const archive = !current.company.archived;
+    if (archive && !(await confirmDialog({ title: 'Archive this company?', message: 'It leaves the company list. Its deals, customers and history stay, and you can restore it from “Show archived”.', confirmLabel: 'Archive' }))) return;
+    await api('PATCH', `/api/companies/${current.company.id}`, { archived: archive, version: current.company.version });
+    rerender();
+  },
+  'contact-new': () => openForm({
+    title: 'Add contact', fields: contactFields(), submitLabel: 'Add contact',
+    onSubmit: async values => { await api('POST', '/api/contacts', { ...values, company_id: current.company.id }); toast('Contact added.'); rerender(); },
+  }),
+  'contact-edit': button => {
+    const person = current.contacts.find(item => item.id === Number(button.dataset.id));
+    openForm({ title: 'Edit contact', fields: contactFields(), values: person,
+      onSubmit: async values => { await api('PATCH', `/api/contacts/${person.id}`, { ...values, version: person.version }); toast('Contact saved.'); rerender(); } });
+  },
+  'contact-delete': async button => {
+    const person = current.contacts.find(item => item.id === Number(button.dataset.id));
+    if (!(await confirmDialog({ title: `Remove ${person.name}?`, message: 'The contact is removed from this company. History entries stay.', confirmLabel: 'Remove', danger: true }))) return;
+    await api('DELETE', `/api/contacts/${person.id}`);
+    rerender();
+  },
+  'customer-new': () => newCustomer(current.company.id),
+  'customer-new-any': () => newCustomer(null),
+  'customer-edit': () => openForm({
+    title: 'Edit customer subscription', fields: subscriptionFields(), values: current.subscription,
+    onSubmit: async values => { await api('PATCH', `/api/customers/${current.subscription.id}`, { ...values, version: current.subscription.version }); toast('Saved.'); rerender(); },
+  }),
+  'impl-stage': async button => {
+    if (button.dataset.stage === current.subscription.implementation_stage) return;
+    await api('PATCH', `/api/customers/${current.subscription.id}`, { version: current.subscription.version, implementation_stage: button.dataset.stage,
+      ...(button.dataset.stage === 'complete' && current.subscription.status === 'onboarding' ? { status: 'active' } : {}) });
+    toast(`Implementation: ${label('implementationStages', button.dataset.stage)}.`);
+    rerender();
+  },
+  'customer-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.subscription, method: 'POST', path: `/api/customers/${current.subscription.id}/step` }),
+  'customer-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.subscription, method: 'PATCH', path: `/api/customers/${current.subscription.id}` }),
+  'invoice-status': async button => {
+    const invoice = findInvoice(button.dataset.id);
+    await api('PATCH', `/api/invoices/${invoice.id}`, { version: invoice.version, status: button.dataset.status });
+    toast(`Invoice ${invoice.number} marked ${button.dataset.status}.`);
+    rerender();
+  },
+  'invoice-paid': button => {
+    const invoice = findInvoice(button.dataset.id);
+    openForm({ title: `Invoice ${invoice.number} paid`, values: { paid_date: todayUae() }, fields: [{ name: 'paid_date', label: 'Paid on', type: 'date', required: true }], submitLabel: 'Mark paid',
+      onSubmit: async values => { await api('PATCH', `/api/invoices/${invoice.id}`, { version: invoice.version, status: 'paid', paid_date: values.paid_date }); toast('Marked paid.'); rerender(); } });
+  },
+  'invoice-edit': button => invoiceForm({ invoice: findInvoice(button.dataset.id) }),
+};
+function findInvoice(id) {
+  return current.invoices.find(item => item.id === Number(id));
+}
+
+document.addEventListener('click', async event => {
+  const button = event.target.closest('[data-action]');
+  if (!button) {
+    const row = event.target.closest('tr[data-href]');
+    if (row && !event.target.closest('a, button')) location.hash = row.dataset.href;
+    if (!event.target.closest('.menu-wrap')) document.querySelector('.menu')?.setAttribute('hidden', '');
+    return;
+  }
+  const action = actions[button.dataset.action];
+  if (!action) return;
+  event.preventDefault();
+  if (button.closest('.menu')) button.closest('.menu').hidden = true;
+  try {
+    await action(button, event);
+  } catch (error) {
+    toast(error.message, 'error');
+    if (error.status === 409) rerender();
+  }
+});
+
+// ---- Forms on the page ---------------------------------------------------------------------------
+const forms = {
+  'enquiry-filter': form => go(withParams('#/enquiries', new URLSearchParams(location.hash.split('?')[1] || ''), { q: form.elements.q.value.trim(), kind: form.elements.kind.value })),
+  'pipeline-filter': form => go(withParams('#/pipeline', new URLSearchParams(location.hash.split('?')[1] || ''), {
+    q: form.elements.q.value.trim(), source: form.elements.source.value, stage: form.elements.stage?.value === 'open' ? '' : form.elements.stage?.value || '' })),
+  'companies-filter': form => go(withParams('#/companies', new URLSearchParams(location.hash.split('?')[1] || ''), { q: form.elements.q.value.trim() })),
+  'enquiry-notes': async form => {
+    await api('PATCH', `/api/enquiries/${current.enquiry.id}`, { version: current.enquiry.version, follow_up_date: form.elements.follow_up_date.value || null, notes: form.elements.notes.value });
+    toast('Saved.');
+    rerender();
+  },
+  activity: async form => {
+    const body = form.elements.body.value.trim();
+    if (!body) { form.elements.body.focus(); return; }
+    await api('POST', '/api/activities', { kind: form.elements.kind.value, body, occurred_at: uaeInputToIso(form.elements.occurred_at.value), [form.dataset.link]: Number(form.dataset.id) });
+    toast('Added to history.');
+    rerender();
+  },
+  settings: async form => {
+    const price = Math.round(Number(String(form.elements.default_price.value).replace(/,/g, '')) * 100);
+    if (!Number.isInteger(price) || price < 0) throw new Error('Enter a price such as 7.');
+    state.settings = await api('PATCH', '/api/settings', { business_name: form.elements.business_name.value, invoice_prefix: form.elements.invoice_prefix.value,
+      default_price_cents: price, default_currency: form.elements.default_currency.value });
+    toast('Defaults saved.');
+  },
+  password: async form => {
+    await api('POST', '/api/password', { current: form.elements.current.value, password: form.elements.password.value });
+    showLogin('Password changed. Sign in with the new password.');
+  },
+};
+document.addEventListener('submit', async event => {
+  const form = event.target.closest('form[data-form]');
+  if (!form) return;
+  event.preventDefault();
+  const submit = form.querySelector('[type=submit]');
+  if (submit) submit.disabled = true;
+  try {
+    await forms[form.dataset.form](form);
+  } catch (error) {
+    toast(error.message, 'error');
+    if (error.status === 409) rerender();
+  } finally {
+    if (submit) submit.disabled = false;
+  }
+});
+document.addEventListener('change', event => {
+  const form = event.target.closest('form[data-form$="-filter"]');
+  if (form && event.target.tagName === 'SELECT') form.requestSubmit();
+});
+
+// ---- Sign-in -------------------------------------------------------------------------------------
+function showLogin(message = '') {
+  state.user = null;
+  session.csrf = '';
+  document.title = 'Sign in · JAKH CRM';
+  app.innerHTML = String(html`<main class="login">
+    <form class="login-card" id="login" novalidate>
+      <div class="brand brand-login"><span class="brand-mark" aria-hidden="true">J</span><span>JAKH <b>CRM</b></span></div>
+      <h1>Sign in</h1>
+      ${message ? html`<p class="notice">${message}</p>` : ''}
+      <div class="field"><label for="login-email">Email</label><input id="login-email" type="email" name="email" autocomplete="username" required></div>
+      <div class="field"><label for="login-password">Password</label><input id="login-password" type="password" name="password" autocomplete="current-password" required></div>
+      <p class="form-error" role="alert" hidden></p>
+      <button class="button button-primary button-block" type="submit">Sign in</button>
+    </form>
+  </main>`);
+  const form = document.getElementById('login');
+  form.elements.email.focus();
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const error = form.querySelector('.form-error');
+    error.hidden = true;
+    const button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      await api('POST', '/api/login', { email: form.elements.email.value.trim(), password: form.elements.password.value });
+      await start();
+    } catch (failure) {
+      error.textContent = failure.message;
+      error.hidden = false;
+      button.disabled = false;
+      form.elements.password.select();
+    }
+  });
+}
+
+async function start() {
+  try {
+    const data = await api('GET', '/api/session');
+    Object.assign(state, { user: data.user, meta: data.meta, settings: data.settings, version: data.version });
+    session.csrf = data.csrf;
+    renderShell();
+    await route();
+  } catch (error) {
+    if (error.status === 401) showLogin();
+    else app.innerHTML = String(html`<main class="login"><div class="login-card"><h1>JAKH CRM is not available</h1><p>${error.message}</p><button class="button" data-action="reload">Try again</button></div></main>`);
+  }
+}
+
+window.addEventListener('hashchange', route);
+window.addEventListener('crm:signed-out', () => { if (state.user) showLogin('Your session has ended. Please sign in again.'); });
+start();

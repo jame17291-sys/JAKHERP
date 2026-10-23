@@ -1,0 +1,5 @@
+*.sqlite
+*.sqlite-*
+tests
+scripts
+node_modules

@@ -1,0 +1,241 @@
+import assert from 'node:assert/strict';
+import { after, before, describe, test } from 'node:test';
+import { restoreAll } from '../server/backup.mjs';
+import { openDatabase } from '../server/db.mjs';
+import { startCrm, submission } from './helpers.mjs';
+
+describe('signing in', () => {
+  let crm;
+  before(async () => { crm = await startCrm(); });
+  after(() => crm.stop());
+
+  test('everything but the page and the intake needs a session', async () => {
+    assert.equal((await crm.request('GET', '/api/session')).status, 401);
+    assert.equal((await crm.request('GET', '/api/summary')).status, 401);
+    assert.equal((await crm.request('GET', '/api/export/backup.json')).status, 401);
+    const page = await crm.request('GET', '/');
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get('content-security-policy'), /script-src 'self'/);
+    assert.equal(page.headers.get('x-frame-options'), 'DENY');
+    assert.equal(page.headers.get('x-robots-tag'), 'noindex, nofollow');
+  });
+
+  test('wrong passwords are refused and then rate limited', async () => {
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      assert.equal((await crm.request('POST', '/api/login', { email: 'nobody@example.com', password: 'not the password' })).status, 401);
+    }
+    assert.equal((await crm.request('POST', '/api/login', { email: 'nobody@example.com', password: 'not the password' })).status, 429);
+  });
+
+  test('a login from another site is refused', async () => {
+    const result = await crm.request('POST', '/api/login', { email: 'owner@example.com', password: 'x' }, { headers: { Origin: 'https://attacker.example' } });
+    assert.equal(result.status, 403);
+  });
+
+  test('a session cookie is HttpOnly and SameSite, and unsafe calls need the CSRF token', async () => {
+    const result = await crm.login();
+    assert.equal(result.status, 200);
+    assert.match(result.headers.get('set-cookie'), /HttpOnly; SameSite=Lax/);
+    const session = await crm.request('GET', '/api/session');
+    assert.equal(session.data.user.email, 'owner@example.com');
+    const csrf = crm.jar.csrf;
+    crm.jar.csrf = '';
+    assert.equal((await crm.request('POST', '/api/companies', { name: 'No Token LLC' })).status, 403);
+    crm.jar.csrf = 'wrong';
+    assert.equal((await crm.request('POST', '/api/companies', { name: 'No Token LLC' })).status, 403);
+    crm.jar.csrf = csrf;
+    assert.equal((await crm.request('POST', '/api/companies', { name: 'With Token LLC' })).status, 200);
+  });
+
+  test('signing out ends the session', async () => {
+    await crm.request('POST', '/api/logout', {});
+    assert.equal((await crm.request('GET', '/api/session')).status, 401);
+  });
+
+  test('static files: only the app, no directory tricks', async () => {
+    assert.equal((await crm.request('GET', '/app.js')).status, 200);
+    assert.equal((await crm.request('GET', '/index.html')).status, 404);
+    assert.equal((await crm.request('GET', '/../server/app.mjs')).status, 404);
+    assert.equal((await crm.request('GET', '/%2e%2e/server/app.mjs')).status, 404);
+    assert.equal((await crm.request('GET', '/healthz')).status, 200);
+  });
+
+  test('the page asks for versioned assets, so an update is never half cached', async () => {
+    const page = (await crm.request('GET', '/')).data;
+    assert.match(page, /href="\/app\.css\?v=[\w-]{10}"/);
+    assert.match(page, /src="\/app\.js\?v=[\w-]{10}"/);
+    assert.match((await crm.request('GET', '/app.js?v=anything')).data, /from '\.\/ui\.js\?v=[\w-]{10}'/);
+  });
+});
+
+describe('website intake (same request the website sends to JAKH ERP)', () => {
+  let crm;
+  const sent = [];
+  before(async () => { crm = await startCrm({ notify: async (enquiry, due) => { sent.push({ enquiry, due }); return true; } }); });
+  after(() => crm.stop());
+
+  test('needs the bearer key', async () => {
+    assert.equal((await crm.intake(submission(), '')).status, 401);
+    assert.equal((await crm.intake(submission(), 'a-wrong-key-that-is-long-enough-to-check-000')).status, 401);
+  });
+
+  test('stores one enquiry per submission ID and notifies once', async () => {
+    const payload = submission();
+    const first = await crm.intake(payload);
+    assert.deepEqual(first, { status: 200, data: { ok: true, id: first.data.id } });
+    const again = await crm.intake(payload);
+    assert.equal(again.data.id, first.data.id);
+    await new Promise(resolve => setTimeout(resolve, 20));
+    assert.equal(sent.length, 1);
+    assert.match(sent[0].due, /\(UAE\)$/);
+  });
+
+  test('re-validates every field', async () => {
+    for (const bad of [{ type: 'job' }, { name: 'X' }, { email: 'not-an-email' }, { message: 'short' }, { company: '' }, { role: 'ceo' },
+      { companySize: '7' }, { language: 'fr' }, { submissionId: 'short' }, { name: 'Line\nbreak' }]) {
+      assert.equal((await crm.intake(submission(bad))).status, 400, JSON.stringify(bad));
+    }
+    assert.equal((await crm.intake('{not json')).status, 400);
+    assert.equal((await crm.intake(submission({ type: 'resource', company: '' }))).status, 200);
+  });
+
+  test('refuses more than 8 KiB', async () => {
+    assert.equal((await crm.intake(JSON.stringify({ ...submission(), padding: 'x'.repeat(9000) }))).status, 413);
+  });
+});
+
+describe('selling: enquiry → deal → customer → invoice', () => {
+  let crm;
+  before(async () => { crm = await startCrm(); await crm.login(); });
+  after(() => crm.stop());
+
+  test('the whole flow', async () => {
+    const { data: { id: enquiryId } } = await crm.intake(submission({ company: 'Flow Contracting LLC', email: 'flow@example.com' }));
+    let enquiry = (await crm.request('GET', `/api/enquiries/${enquiryId}`)).data.enquiry;
+    assert.equal(enquiry.status, 'new');
+    assert.ok(enquiry.reply_due_at > enquiry.received_at);
+
+    const replied = await crm.request('PATCH', `/api/enquiries/${enquiryId}`, { version: enquiry.version, status: 'replied' });
+    assert.equal(replied.data.enquiry.status, 'replied');
+    assert.ok(replied.data.enquiry.replied_at);
+    assert.equal((await crm.request('PATCH', `/api/enquiries/${enquiryId}`, { version: enquiry.version, status: 'spam' })).status, 409, 'a stale version is refused');
+    enquiry = replied.data.enquiry;
+
+    const missing = await crm.request('POST', `/api/enquiries/${enquiryId}/convert`, { version: enquiry.version, company: { name: '' }, contact: {}, deal: {} });
+    assert.equal(missing.status, 400);
+    assert.equal(missing.data.field, 'company_name');
+
+    const converted = await crm.request('POST', `/api/enquiries/${enquiryId}/convert`, {
+      version: enquiry.version, company: { name: 'Flow Contracting LLC', emirate: 'dubai' }, contact: { name: 'Synthetic Visitor', email: 'flow@example.com' },
+      deal: { title: 'Flow — JAKH ERP', stage: 'demo', users: 20, next_step: 'Run the demo', next_step_date: '2030-01-02' },
+    });
+    assert.equal(converted.status, 200, JSON.stringify(converted.data));
+    const dealId = converted.data.dealId;
+    let deal = (await crm.request('GET', `/api/deals/${dealId}`)).data;
+    assert.equal(deal.deal.stage, 'demo');
+    assert.equal(deal.deal.source, 'website_demo');
+    assert.equal(deal.deal.price_cents, 700);
+    assert.equal(deal.deal.monthly_cents, 14000);
+    assert.equal(deal.contact.email, 'flow@example.com');
+    assert.ok(deal.activities.some(item => item.body.includes('synthetic demo request')), 'the enquiry message is in the deal history');
+    assert.equal((await crm.request('GET', `/api/enquiries/${enquiryId}`)).data.enquiry.status, 'converted');
+
+    const moved = await crm.request('PATCH', `/api/deals/${dealId}`, { version: deal.deal.version, stage: 'proposal' });
+    assert.equal(moved.status, 200);
+    assert.equal((await crm.request('PATCH', `/api/deals/${dealId}`, { version: deal.deal.version, stage: 'negotiation' })).status, 409);
+    assert.equal((await crm.request('PATCH', `/api/deals/${dealId}`, { version: deal.deal.version + 1, stage: 'won' })).status, 400, 'won only through the won action');
+
+    deal = (await crm.request('GET', `/api/deals/${dealId}`)).data;
+    const stepped = await crm.request('POST', `/api/deals/${dealId}/step`, { version: deal.deal.version, next_step: 'Send the proposal', next_step_date: '2030-01-05' });
+    assert.equal(stepped.status, 200);
+    deal = (await crm.request('GET', `/api/deals/${dealId}`)).data;
+    assert.equal(deal.deal.next_step, 'Send the proposal');
+    assert.ok(deal.activities.some(item => item.kind === 'step' && item.body.startsWith('Run the demo') && item.body.includes('Planned: 2030-01-02')));
+
+    const won = await crm.request('POST', `/api/deals/${dealId}/won`, { version: deal.deal.version, users: 22, system_address: 'flow.jakh.net' });
+    assert.equal(won.status, 200, JSON.stringify(won.data));
+    const customer = (await crm.request('GET', `/api/customers/${won.data.subscriptionId}`)).data;
+    assert.equal(customer.subscription.status, 'onboarding');
+    assert.equal(customer.subscription.monthly_cents, 22 * 700);
+    assert.equal((await crm.request('GET', `/api/deals/${dealId}`)).data.deal.stage, 'won');
+
+    const summary = (await crm.request('GET', '/api/summary')).data;
+    assert.equal(summary.customers.count, 1);
+    assert.equal(summary.customers.monthly_usd_cents, 15400);
+    assert.equal(summary.customers.annual_usd_cents, 15400 * 12);
+
+    const invoice = await crm.request('POST', '/api/invoices', { company_id: customer.company.id, subscription_id: customer.subscription.id, description: 'Subscription',
+      issue_date: '2026-01-01', due_date: '2026-01-15', amount_cents: 15400, currency: 'USD', status: 'sent' });
+    assert.equal(invoice.status, 200, JSON.stringify(invoice.data));
+    const { invoices } = (await crm.request('GET', '/api/invoices?status=overdue')).data;
+    assert.equal(invoices.length, 1);
+    assert.match(invoices[0].number, /^JAKH-\d{4}-0001$/);
+    assert.equal((await crm.request('POST', '/api/invoices', { company_id: customer.company.id, number: invoices[0].number, description: 'Dup', issue_date: '2026-01-01',
+      amount_cents: 1, currency: 'USD', status: 'draft' })).data.field, 'number');
+    const paid = await crm.request('PATCH', `/api/invoices/${invoices[0].id}`, { version: invoices[0].version, status: 'paid' });
+    assert.equal(paid.status, 200);
+    assert.equal((await crm.request('GET', '/api/summary')).data.billing.outstanding_usd_cents, 0);
+  });
+
+  test('AED amounts are added at the peg', async () => {
+    const { data: { id } } = await crm.request('POST', '/api/deals', { company: { name: 'Dirham Builders' }, title: 'Dirham deal', stage: 'qualified', source: 'referral',
+      users: 10, price_cents: 2571, currency: 'AED' });
+    const summary = (await crm.request('GET', '/api/summary')).data;
+    assert.equal(summary.pipeline.find(row => row.stage === 'qualified').monthly_usd_cents, Math.round(25710 / 3.6725));
+    assert.ok(id);
+  });
+
+  test('a lost deal can be reopened', async () => {
+    const { data: { id } } = await crm.request('POST', '/api/deals', { company: { name: 'Lost Then Found LLC' }, title: 'Second try', stage: 'new', source: 'event' });
+    let deal = (await crm.request('GET', `/api/deals/${id}`)).data.deal;
+    assert.equal((await crm.request('POST', `/api/deals/${id}/lost`, { version: deal.version })).status, 400, 'a reason is required');
+    assert.equal((await crm.request('POST', `/api/deals/${id}/lost`, { version: deal.version, lost_reason: 'timing' })).status, 200);
+    deal = (await crm.request('GET', `/api/deals/${id}`)).data.deal;
+    assert.equal(deal.stage, 'lost');
+    assert.equal((await crm.request('POST', `/api/deals/${id}/reopen`, { version: deal.version, stage: 'qualified' })).status, 200);
+  });
+
+  test('history: notes can be logged and removed, automatic lines cannot', async () => {
+    const { data: { id: companyId } } = await crm.request('POST', '/api/companies', { name: 'History Co' });
+    assert.equal((await crm.request('POST', '/api/activities', { kind: 'call', body: 'Called about pricing.', company_id: companyId })).status, 200);
+    assert.equal((await crm.request('POST', '/api/activities', { kind: 'system', body: 'Forged.', company_id: companyId })).status, 400);
+    const activities = (await crm.request('GET', `/api/companies/${companyId}`)).data.activities;
+    const call = activities.find(item => item.kind === 'call');
+    const system = activities.find(item => item.kind === 'system');
+    assert.equal((await crm.request('DELETE', `/api/activities/${system.id}`)).status, 400);
+    assert.equal((await crm.request('DELETE', `/api/activities/${call.id}`)).status, 200);
+  });
+
+  test('duplicate company names are refused', async () => {
+    const result = await crm.request('POST', '/api/companies', { name: 'history co' });
+    assert.equal(result.status, 400);
+    assert.equal(result.data.field, 'name');
+  });
+
+  test('search finds companies, contacts, deals and enquiries', async () => {
+    const { results } = (await crm.request('GET', '/api/search?q=flow')).data;
+    assert.deepEqual([...new Set(results.map(item => item.type))].sort(), ['company', 'contact', 'deal', 'enquiry']);
+    assert.deepEqual((await crm.request('GET', '/api/search?q=%25')).data.results, [], 'LIKE wildcards are literal');
+  });
+
+  test('exports: complete backup without secrets, CSV safe for spreadsheets, restore', async () => {
+    await crm.request('POST', '/api/companies', { name: '=HYPERLINK("http://example.com")' });
+    const backup = await crm.request('GET', '/api/export/backup.json');
+    assert.equal(backup.status, 200);
+    assert.match(backup.headers.get('content-disposition'), /attachment; filename="jakh-crm-backup-/);
+    const text = JSON.stringify(backup.data);
+    assert.doesNotMatch(text, /password_hash|scrypt\$|intake_key_sha256/);
+    assert.ok(backup.data.tables.deals.length >= 3);
+
+    const csv = await crm.request('GET', '/api/export/companies.csv');
+    assert.equal(csv.status, 200);
+    assert.match(csv.data, /"'=HYPERLINK\(""http:\/\/example.com""\)"/);
+    assert.equal((await crm.request('GET', '/api/export/users.csv')).status, 404);
+
+    const target = openDatabase(':memory:');
+    const counts = restoreAll(target, backup.data);
+    assert.equal(counts.deals, backup.data.tables.deals.length);
+    assert.throws(() => restoreAll(target, backup.data), /empty/);
+    target.close();
+  });
+});

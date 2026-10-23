@@ -1,0 +1,59 @@
+# JAKH CRM 3 (ops.jakh.net)
+
+JAKH's own sales system: the website's enquiries arrive here, become deals, deals
+become customers with a subscription, and customers are billed. It replaces the ops
+JAKH ERP system at `ops.jakh.net` (owner's decision, 23 October 2026; deployment in
+`deploy/CRM-RUNBOOK.md`).
+
+It is a redesign of JAKH CRM 2 (GitHub `jame17291-sys/JAKHCRM`, the local Mac app made
+for Oracle NetSuite channel sales). That app and its records stay where they are; nothing
+of them is copied here. What carried over: next steps that move into the history when
+done (with the planned date), readable records with separate editing, the activity
+history, complete backups, spreadsheet exports, and refusing an edit made on a stale copy.
+What went: partners, PDR/DDA checkpoints, iLines exports and NetSuite vocabulary.
+
+## How JAKH sells, and what each screen does
+
+| Screen | For |
+|---|---|
+| **Today** | Replies due (the website promises a reply within one working day; UAE weekend Saturday–Sunday), follow-ups overdue/today/this week, demos coming up, pipeline by stage, deals without a next step, last 90 days |
+| **Enquiries** | Every website form (demo request, contact, checklist). Reply by email (pre-written English or Arabic), WhatsApp or phone; mark replied, not a fit or spam; follow-up date and notes; **Make it a deal** creates the company, contact and deal in one step and keeps the message in the deal history |
+| **Pipeline** | Board (drag between stages) or list. Stages: New lead → Qualified → Demo → Proposal → Negotiation, then Won or Lost (with a reason). Value = users × price per user per month ($7 by default, Settings) |
+| **Deal** | Stage bar, the one next step with a date ("Done — what's next?"), call/email/meeting/WhatsApp notes, users, price, monthly and yearly value, one-off implementation fee, demo time, the website message |
+| **Companies** | Contractors (type, emirate, size), their contacts, deals, subscription, invoices and the full history |
+| **Customers** | Won deals: subscription (users, price, monthly/quarterly/annual billing), status (onboarding, active, paused, cancelled), implementation (kick-off → configuration → data migration → training → go-live → complete), the customer's system address, go-live target and next step |
+| **Billing** | What was invoiced and paid; unpaid and overdue totals; the amount for one billing period filled in from the subscription. A record for follow-up, not a tax invoice |
+| **Settings** | Website connection status, default price/currency/invoice prefix, complete backup (JSON) and CSV exports, password, sign out everywhere |
+
+Money is kept in cents; USD and AED (AED added to USD totals at the 3.6725 peg). Google
+Cloud hosting is billed by Google to the customer and is not part of the price.
+
+## Technical shape
+
+- Node 24, **no npm packages**: `node:http` and `node:sqlite` (one SQLite file, WAL).
+  `server/` (API, sign-in, intake, store), `public/` (the app: plain JavaScript modules,
+  no build step), `bin/crm.mjs` (owner tasks: accounts, intake key, import, backup).
+- **Sign-in:** scrypt password hashes, a random session token whose SHA-256 is stored,
+  `__Host-` cookie (HttpOnly, Secure, SameSite=Lax), a CSRF token and same-origin check on
+  every change, lockout after repeated failures (per address and per account), sessions
+  ending after 7 idle days or 30 days. Strict Content-Security-Policy (no inline script or
+  style), `frame-ancestors 'none'`, `noindex`.
+- **Website intake:** `POST /jakh-intake/enquiry` accepts exactly what the website already
+  sends to JAKH ERP (`website/server/enquiries.mjs`): bearer key checked against its stored
+  SHA-256, 8 KiB limit, the same field rules as the ERP, one enquiry per submission ID, then
+  an email to the owner (Brevo). The gateway exposes it only on its internal listener.
+- **Data safety:** every change is one transaction and leaves a history line; edits carry
+  the version you saw and are refused (409) if the record changed elsewhere; nothing is
+  hard-deleted except contacts and your own notes; complete backup excludes passwords,
+  sessions and the intake key hash; CSV cells that look like formulas are neutralised.
+
+## Develop and test
+
+```sh
+npm run dev     # seeds crm-dev.sqlite with fictional records; http://127.0.0.1:8766
+npm test        # node --test: API, intake parity with the website, CLI, UI helpers
+```
+
+The development account is in `scripts/dev-seed.mjs` and works only with that local
+database. `crm-dev.sqlite` and any `*.sqlite` file are ignored by Git. The Python tests for
+the release tool and the gateway entry are `tests/test_crm_release.py` at the repository root.

@@ -1,0 +1,710 @@
+// Business operations. Every change runs in one transaction and leaves a line
+// in the activity timeline; edits carry the version the user saw (409 if stale).
+import { all, get, insert, run, settings, setSetting, touch, transaction, update } from './db.mjs';
+import {
+  ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS, DEFAULT_SETTINGS,
+  EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, INVOICE_STATUSES, LANGUAGES, LOGGED_ACTIVITY_KINDS,
+  LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_STAGES, ROLES, SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS,
+  SUBSCRIPTION_STATUSES, addDays, dubaiDate, monthlyCents, replyDueAt, toUsdCents,
+} from './domain.mjs';
+import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+
+const OPEN_STAGE_CHOICES = Object.fromEntries(OPEN_STAGES.map(id => [id, STAGE_IDS[id]]));
+const ENQUIRY_EDIT_STATUSES = Object.fromEntries(Object.entries(ENQUIRY_STATUSES).filter(([id]) => id !== 'converted'));
+const LOGGED_KINDS = Object.fromEntries(LOGGED_ACTIVITY_KINDS.map(id => [id, ACTIVITY_KINDS[id]]));
+const DRAFT_OR_SENT = { draft: 'Draft', sent: 'Sent' };
+const READABLE_DATE = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Dubai' });
+
+const COMPANY = {
+  name: ['Company name', r.line(160, { required: true })],
+  segment: ['Type of contractor', r.choice(SEGMENTS)],
+  size: ['Company size', r.choice(COMPANY_SIZES)],
+  emirate: ['Emirate', r.choice(EMIRATES)],
+  website: ['Website', r.host()],
+  phone: ['Phone', r.phone()],
+  notes: ['Notes', r.text(20000)],
+  archived: ['Archived', r.bool()],
+};
+const CONTACT = {
+  company_id: ['Company', r.id()],
+  name: ['Name', r.line(120, { required: true, min: 2 })],
+  title: ['Job title', r.line(120)],
+  role: ['Role', r.choice(ROLES)],
+  email: ['Email', r.email()],
+  phone: ['Phone', r.phone()],
+  language: ['Language', r.choice(LANGUAGES)],
+  notes: ['Notes', r.text(5000)],
+};
+const DEAL = {
+  title: ['Deal name', r.line(160, { required: true })],
+  contact_id: ['Main contact', r.id()],
+  stage: ['Stage', r.choice(OPEN_STAGE_CHOICES, { required: true })],
+  source: ['Source', r.choice(SOURCES, { required: true })],
+  users: ['Users', r.integer(1, 100000)],
+  price_cents: ['Price per user per month', r.cents({ required: true, max: 1_000_000_00 })],
+  currency: ['Currency', r.choice(CURRENCIES, { required: true })],
+  implementation_cents: ['Implementation fee', r.cents()],
+  expected_close: ['Expected close', r.date()],
+  demo_at: ['Demo', r.instant()],
+  next_step: ['Next step', r.text(2000)],
+  next_step_date: ['Next step date', r.date()],
+  notes: ['Notes', r.text(20000)],
+};
+const SUBSCRIPTION = {
+  status: ['Status', r.choice(SUBSCRIPTION_STATUSES, { required: true })],
+  users: ['Users', r.integer(1, 100000, { required: true })],
+  price_cents: ['Price per user per month', r.cents({ required: true, max: 1_000_000_00 })],
+  currency: ['Currency', r.choice(CURRENCIES, { required: true })],
+  billing_cycle: ['Billing', r.choice(BILLING_CYCLES, { required: true })],
+  start_date: ['Subscription start', r.date()],
+  implementation_stage: ['Implementation', r.choice(IMPLEMENTATION_STAGES, { required: true })],
+  go_live_target: ['Go-live target', r.date()],
+  system_address: ['System address', r.host()],
+  next_step: ['Next step', r.text(2000)],
+  next_step_date: ['Next step date', r.date()],
+  notes: ['Notes', r.text(20000)],
+};
+const INVOICE = {
+  company_id: ['Company', r.id({ required: true })],
+  subscription_id: ['Subscription', r.id()],
+  number: ['Invoice number', r.line(40)],
+  description: ['Description', r.line(200, { required: true })],
+  issue_date: ['Issue date', r.date({ required: true })],
+  due_date: ['Due date', r.date()],
+  amount_cents: ['Amount', r.cents({ required: true })],
+  currency: ['Currency', r.choice(CURRENCIES, { required: true })],
+  status: ['Status', r.choice(INVOICE_STATUSES, { required: true })],
+  paid_date: ['Paid on', r.date()],
+  notes: ['Notes', r.text(5000)],
+};
+const SETTINGS = {
+  business_name: ['Business name', r.line(80, { required: true })],
+  default_price_cents: ['Default price per user per month', r.cents({ required: true, max: 1_000_000_00 })],
+  default_currency: ['Default currency', r.choice(CURRENCIES, { required: true })],
+  invoice_prefix: ['Invoice number prefix', r.line(12, { required: true })],
+};
+
+function iso(ctx) {
+  return new Date(ctx.now).toISOString();
+}
+
+function today(ctx) {
+  return dubaiDate(ctx.now);
+}
+
+function need(row, what = 'record') {
+  if (!row) throw new HttpError(404, `This ${what} no longer exists.`);
+  return row;
+}
+
+function log(ctx, kind, body, links) {
+  insert(ctx.db, 'activities', { kind, body, occurred_at: links.occurred_at || iso(ctx), company_id: links.company_id ?? null, contact_id: links.contact_id ?? null,
+    deal_id: links.deal_id ?? null, enquiry_id: links.enquiry_id ?? null, subscription_id: links.subscription_id ?? null, user_id: ctx.user?.id ?? null, created_at: iso(ctx) });
+}
+
+function activities(ctx, column, id) {
+  return all(ctx.db, `SELECT activities.*, users.name AS user_name, deals.title AS deal_title FROM activities
+    LEFT JOIN users ON users.id = activities.user_id LEFT JOIN deals ON deals.id = activities.deal_id
+    WHERE activities.${column} = ? ORDER BY activities.occurred_at DESC, activities.id DESC LIMIT 500`, id);
+}
+
+function like(q) {
+  return `%${q.replace(/[\\%_]/g, character => `\\${character}`)}%`;
+}
+
+function query(value) {
+  return typeof value === 'string' ? value.trim().slice(0, 100) : '';
+}
+
+function changes(before, after, labels) {
+  return Object.keys(after).filter(key => labels[key] && (before[key] ?? null) !== (after[key] ?? null));
+}
+
+export function businessSettings(db) {
+  return { ...DEFAULT_SETTINGS, ...settings(db) };
+}
+
+function defaults(ctx) {
+  const values = businessSettings(ctx.db);
+  return { price_cents: Number(values.default_price_cents), currency: values.default_currency };
+}
+
+// ---- Enquiries -------------------------------------------------------------
+
+function withDue(row) {
+  return row && { ...row, reply_due_at: replyDueAt(row.received_at) };
+}
+
+export function listEnquiries(ctx, { status = 'open', kind = '', q = '' } = {}) {
+  const where = [];
+  const params = [];
+  if (status === 'open') where.push(`status IN (${OPEN_ENQUIRY_STATUSES.map(() => '?').join(', ')})`), params.push(...OPEN_ENQUIRY_STATUSES);
+  else if (Object.hasOwn(ENQUIRY_STATUSES, status)) where.push('status = ?'), params.push(status);
+  if (Object.hasOwn(ENQUIRY_KINDS, kind)) where.push('kind = ?'), params.push(kind);
+  const search = query(q);
+  if (search) where.push("(name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')"), params.push(like(search), like(search), like(search));
+  const rows = all(ctx.db, `SELECT id, kind, name, email, company, phone, status, received_at, replied_at, follow_up_date, deal_id, language, substr(message, 1, 160) AS preview
+    FROM enquiries ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY received_at DESC, id DESC LIMIT 300`, ...params);
+  const counts = Object.fromEntries(all(ctx.db, 'SELECT status, count(*) AS n FROM enquiries GROUP BY status').map(row => [row.status, row.n]));
+  return { enquiries: rows.map(withDue), counts };
+}
+
+export function getEnquiry(ctx, id) {
+  const enquiry = withDue(need(get(ctx.db, 'SELECT * FROM enquiries WHERE id = ?', id), 'enquiry'));
+  return {
+    enquiry,
+    earlier: all(ctx.db, 'SELECT id, kind, status, received_at FROM enquiries WHERE email = ? AND id != ? ORDER BY received_at DESC LIMIT 20', enquiry.email, id),
+    contact: enquiry.contact_id ? get(ctx.db, `SELECT contacts.id, contacts.name, contacts.company_id, companies.name AS company_name FROM contacts
+      LEFT JOIN companies ON companies.id = contacts.company_id WHERE contacts.id = ?`, enquiry.contact_id) : null,
+    deal: enquiry.deal_id ? get(ctx.db, 'SELECT id, title, stage FROM deals WHERE id = ?', enquiry.deal_id) : null,
+    companies: enquiry.company ? all(ctx.db, "SELECT id, name FROM companies WHERE archived = 0 AND name LIKE ? ESCAPE '\\' ORDER BY name LIMIT 5", like(enquiry.company)) : [],
+    activities: activities(ctx, 'enquiry_id', id),
+  };
+}
+
+export function updateEnquiry(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate({
+    status: ['Status', r.choice(ENQUIRY_EDIT_STATUSES, { required: true })],
+    follow_up_date: ['Follow up on', r.date()],
+    notes: ['Internal notes', r.text(5000)],
+  }, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const before = need(get(ctx.db, 'SELECT * FROM enquiries WHERE id = ?', id), 'enquiry');
+    if (before.status === 'converted' && values.status && values.status !== 'converted') throw new HttpError(400, 'This enquiry is already a deal. Change the deal instead.');
+    if (values.status === 'replied' && !before.replied_at) values.replied_at = iso(ctx);
+    update(ctx.db, 'enquiries', id, version, values, iso(ctx));
+    const links = { enquiry_id: id, contact_id: before.contact_id };
+    if (values.status && values.status !== before.status) log(ctx, 'system', `Status: ${ENQUIRY_STATUSES[before.status]} → ${ENQUIRY_STATUSES[values.status]}.`, links);
+    if (Object.hasOwn(values, 'follow_up_date') && values.follow_up_date !== before.follow_up_date) {
+      log(ctx, 'system', values.follow_up_date ? `Follow up on ${values.follow_up_date}.` : 'Follow-up date cleared.', links);
+    }
+    return getEnquiry(ctx, id);
+  });
+}
+
+/** Field errors from a nested part of a form name that part: company_name, contact_email. */
+function scoped(prefix, work) {
+  try {
+    return work();
+  } catch (error) {
+    if (error instanceof FieldError) error.extra.field = `${prefix}_${error.extra.field}`;
+    throw error;
+  }
+}
+
+function findOrCreateCompany(ctx, input, fallback = {}) {
+  if (input.company_id !== undefined && input.company_id !== null && input.company_id !== '') {
+    const id = r.id({ required: true })(input.company_id, 'company_id', 'Company');
+    return need(get(ctx.db, 'SELECT id, name FROM companies WHERE id = ?', id), 'company').id;
+  }
+  const values = scoped('company', () => validate(COMPANY, { ...fallback, ...input.company }));
+  const same = get(ctx.db, 'SELECT id FROM companies WHERE name = ? COLLATE NOCASE AND archived = 0', values.name);
+  if (same) return same.id;
+  const id = insert(ctx.db, 'companies', { ...values, archived: values.archived ?? 0, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+  log(ctx, 'system', 'Company added.', { company_id: id });
+  return id;
+}
+
+export function convertEnquiry(ctx, id, input) {
+  const version = requireVersion(input);
+  return transaction(ctx.db, () => {
+    const enquiry = need(get(ctx.db, 'SELECT * FROM enquiries WHERE id = ?', id), 'enquiry');
+    if (enquiry.version !== version) throw new HttpError(409, 'This enquiry was changed somewhere else. It has been reloaded; please try again.');
+    if (enquiry.status === 'converted' && enquiry.deal_id) throw new HttpError(400, 'This enquiry is already a deal.');
+    const companyId = findOrCreateCompany(ctx, input, { name: enquiry.company, size: enquiry.company_size });
+    const contactValues = scoped('contact', () => validate(CONTACT, { name: enquiry.name, email: enquiry.email, phone: enquiry.phone, role: enquiry.role, language: enquiry.language, ...input.contact, company_id: companyId }));
+    let contactId = null;
+    const known = enquiry.contact_id ? get(ctx.db, 'SELECT id, company_id FROM contacts WHERE id = ?', enquiry.contact_id) : null;
+    if (known && known.company_id === companyId) contactId = known.id;
+    if (!contactId && contactValues.email) contactId = get(ctx.db, 'SELECT id FROM contacts WHERE company_id = ? AND email = ?', companyId, contactValues.email)?.id ?? null;
+    if (!contactId) {
+      contactId = insert(ctx.db, 'contacts', { ...contactValues, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+      log(ctx, 'system', `Contact ${contactValues.name} added.`, { company_id: companyId, contact_id: contactId });
+    }
+    const base = defaults(ctx);
+    const dealValues = scoped('deal', () => validate(DEAL, {
+      title: enquiry.company ? `${enquiry.company} — JAKH ERP` : `${enquiry.name} — JAKH ERP`, stage: enquiry.kind === 'demo' ? 'demo' : 'qualified',
+      source: SOURCE_BY_KIND[enquiry.kind], price_cents: base.price_cents, currency: base.currency, ...input.deal, contact_id: contactId,
+    }));
+    const dealId = insert(ctx.db, 'deals', { ...dealValues, company_id: companyId, stage_changed_at: iso(ctx), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', `Deal created from the ${ENQUIRY_KINDS[enquiry.kind].toLowerCase()} received ${READABLE_DATE.format(new Date(enquiry.received_at))}:\n\n${enquiry.message}`,
+      { company_id: companyId, contact_id: contactId, deal_id: dealId, enquiry_id: id });
+    run(ctx.db, 'UPDATE activities SET company_id = ?, contact_id = COALESCE(contact_id, ?) WHERE enquiry_id = ?', companyId, contactId, id);
+    touch(ctx.db, 'enquiries', id, { status: 'converted', deal_id: dealId, contact_id: contactId, replied_at: enquiry.replied_at }, iso(ctx));
+    return { dealId };
+  });
+}
+
+// ---- Companies and contacts --------------------------------------------------
+
+export function listCompanies(ctx, { q = '', archived = false } = {}) {
+  const search = query(q);
+  return all(ctx.db, `SELECT companies.id, companies.name, companies.segment, companies.size, companies.emirate, companies.archived, companies.updated_at,
+      (SELECT count(*) FROM contacts WHERE contacts.company_id = companies.id) AS contacts,
+      (SELECT count(*) FROM deals WHERE deals.company_id = companies.id AND deals.stage IN (${OPEN_STAGES.map(() => '?').join(', ')})) AS open_deals,
+      (SELECT status FROM subscriptions WHERE subscriptions.company_id = companies.id ORDER BY CASE status WHEN 'active' THEN 0 WHEN 'onboarding' THEN 1 WHEN 'paused' THEN 2 ELSE 3 END LIMIT 1) AS customer_status,
+      (SELECT max(occurred_at) FROM activities WHERE activities.company_id = companies.id AND activities.kind != 'system') AS last_contact
+    FROM companies WHERE archived = ? ${search ? "AND (companies.name LIKE ? ESCAPE '\\' OR EXISTS (SELECT 1 FROM contacts WHERE contacts.company_id = companies.id AND (contacts.name LIKE ? ESCAPE '\\' OR contacts.email LIKE ? ESCAPE '\\')))" : ''}
+    ORDER BY companies.name COLLATE NOCASE LIMIT 1000`, ...OPEN_STAGES, archived ? 1 : 0, ...(search ? [like(search), like(search), like(search)] : []));
+}
+
+export function getCompany(ctx, id) {
+  const company = need(get(ctx.db, 'SELECT * FROM companies WHERE id = ?', id), 'company');
+  return {
+    company,
+    contacts: all(ctx.db, 'SELECT * FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', id),
+    deals: all(ctx.db, 'SELECT id, title, stage, users, price_cents, currency, next_step, next_step_date, expected_close, closed_at, updated_at FROM deals WHERE company_id = ? ORDER BY updated_at DESC', id)
+      .map(deal => ({ ...deal, monthly_cents: monthlyCents(deal.users, deal.price_cents) })),
+    subscriptions: all(ctx.db, 'SELECT * FROM subscriptions WHERE company_id = ? ORDER BY created_at DESC', id).map(withMonthly),
+    invoices: all(ctx.db, 'SELECT * FROM invoices WHERE company_id = ? ORDER BY issue_date DESC, id DESC', id),
+    enquiries: all(ctx.db, `SELECT id, kind, status, received_at, name FROM enquiries WHERE contact_id IN (SELECT id FROM contacts WHERE company_id = ?)
+      OR deal_id IN (SELECT id FROM deals WHERE company_id = ?) ORDER BY received_at DESC`, id, id),
+    activities: activities(ctx, 'company_id', id),
+  };
+}
+
+export function createCompany(ctx, input) {
+  const values = validate(COMPANY, input);
+  return transaction(ctx.db, () => {
+    if (get(ctx.db, 'SELECT id FROM companies WHERE name = ? COLLATE NOCASE AND archived = 0', values.name)) {
+      throw new FieldError('name', 'A company with this name already exists.');
+    }
+    const id = insert(ctx.db, 'companies', { ...values, archived: values.archived ?? 0, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', 'Company added.', { company_id: id });
+    return { id };
+  });
+}
+
+export function updateCompany(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate(COMPANY, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const before = need(get(ctx.db, 'SELECT * FROM companies WHERE id = ?', id), 'company');
+    if (values.name && values.name.toLowerCase() !== before.name.toLowerCase()
+        && get(ctx.db, 'SELECT id FROM companies WHERE name = ? COLLATE NOCASE AND archived = 0 AND id != ?', values.name, id)) {
+      throw new FieldError('name', 'A company with this name already exists.');
+    }
+    update(ctx.db, 'companies', id, version, values, iso(ctx));
+    if (Object.hasOwn(values, 'archived') && values.archived !== before.archived) log(ctx, 'system', values.archived ? 'Company archived.' : 'Company restored.', { company_id: id });
+    if (values.name && values.name !== before.name) log(ctx, 'system', `Renamed from ${before.name}.`, { company_id: id });
+    return { id };
+  });
+}
+
+export function createContact(ctx, input) {
+  const values = validate(CONTACT, input);
+  return transaction(ctx.db, () => {
+    if (values.company_id) need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', values.company_id), 'company');
+    const id = insert(ctx.db, 'contacts', { ...values, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', `Contact ${values.name} added.`, { company_id: values.company_id, contact_id: id });
+    return { id };
+  });
+}
+
+export function updateContact(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate(CONTACT, input, { partial: true });
+  return transaction(ctx.db, () => {
+    if (values.company_id) need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', values.company_id), 'company');
+    update(ctx.db, 'contacts', id, version, values, iso(ctx));
+    return { id };
+  });
+}
+
+export function deleteContact(ctx, id) {
+  return transaction(ctx.db, () => {
+    const contact = need(get(ctx.db, 'SELECT * FROM contacts WHERE id = ?', id), 'contact');
+    run(ctx.db, 'DELETE FROM contacts WHERE id = ?', id);
+    log(ctx, 'system', `Contact ${contact.name} removed.`, { company_id: contact.company_id });
+    return { id };
+  });
+}
+
+// ---- Deals -------------------------------------------------------------------
+
+function withMonthly(row) {
+  return { ...row, monthly_cents: monthlyCents(row.users, row.price_cents) };
+}
+
+export function listDeals(ctx, { stage = 'open', source = '', q = '' } = {}) {
+  const where = [];
+  const params = [];
+  if (stage === 'open') where.push(`deals.stage IN (${OPEN_STAGES.map(() => '?').join(', ')})`), params.push(...OPEN_STAGES);
+  else if (Object.hasOwn(STAGE_IDS, stage)) where.push('deals.stage = ?'), params.push(stage);
+  if (Object.hasOwn(SOURCES, source)) where.push('deals.source = ?'), params.push(source);
+  const search = query(q);
+  if (search) where.push("(deals.title LIKE ? ESCAPE '\\' OR companies.name LIKE ? ESCAPE '\\' OR contacts.name LIKE ? ESCAPE '\\')"), params.push(like(search), like(search), like(search));
+  const deals = all(ctx.db, `SELECT deals.id, deals.title, deals.stage, deals.source, deals.users, deals.price_cents, deals.currency, deals.expected_close, deals.demo_at,
+      deals.next_step, deals.next_step_date, deals.stage_changed_at, deals.closed_at, deals.lost_reason, deals.updated_at, deals.version,
+      deals.company_id, companies.name AS company_name, contacts.name AS contact_name
+    FROM deals JOIN companies ON companies.id = deals.company_id LEFT JOIN contacts ON contacts.id = deals.contact_id
+    ${where.length ? `WHERE ${where.join(' AND ')}` : ''}
+    ORDER BY CASE WHEN deals.next_step_date IS NULL THEN 1 ELSE 0 END, deals.next_step_date, deals.updated_at DESC LIMIT 1000`, ...params);
+  const closed = Object.fromEntries(all(ctx.db, "SELECT stage, count(*) AS n FROM deals WHERE stage IN ('won', 'lost') GROUP BY stage").map(row => [row.stage, row.n]));
+  return { deals: deals.map(withMonthly), closed };
+}
+
+export function getDeal(ctx, id) {
+  const deal = withMonthly(need(get(ctx.db, 'SELECT * FROM deals WHERE id = ?', id), 'deal'));
+  return {
+    deal,
+    company: get(ctx.db, 'SELECT id, name, segment, size, emirate, website, phone FROM companies WHERE id = ?', deal.company_id),
+    contact: deal.contact_id ? get(ctx.db, 'SELECT * FROM contacts WHERE id = ?', deal.contact_id) : null,
+    contacts: all(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', deal.company_id),
+    enquiries: all(ctx.db, 'SELECT id, kind, received_at, message FROM enquiries WHERE deal_id = ? ORDER BY received_at', id),
+    subscription: get(ctx.db, 'SELECT id, status, implementation_stage FROM subscriptions WHERE deal_id = ?', id) || null,
+    activities: activities(ctx, 'deal_id', id),
+  };
+}
+
+export function createDeal(ctx, input) {
+  const base = defaults(ctx);
+  const values = validate(DEAL, { price_cents: base.price_cents, currency: base.currency, stage: 'new', ...input });
+  return transaction(ctx.db, () => {
+    const companyId = findOrCreateCompany(ctx, input);
+    if (values.contact_id && get(ctx.db, 'SELECT company_id FROM contacts WHERE id = ?', values.contact_id)?.company_id !== companyId) {
+      throw new FieldError('contact_id', 'Choose a contact from this company.');
+    }
+    const id = insert(ctx.db, 'deals', { ...values, company_id: companyId, stage_changed_at: iso(ctx), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', `Deal created in ${STAGE_IDS[values.stage]}.`, { company_id: companyId, deal_id: id, contact_id: values.contact_id });
+    return { id };
+  });
+}
+
+export function updateDeal(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate(DEAL, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const before = need(get(ctx.db, 'SELECT * FROM deals WHERE id = ?', id), 'deal');
+    if (!OPEN_STAGES.includes(before.stage) && Object.keys(values).some(key => ['stage', 'users', 'price_cents', 'currency'].includes(key))) {
+      throw new HttpError(400, before.stage === 'won' ? 'This deal is won. Change the customer subscription instead.' : 'Reopen this deal before changing it.');
+    }
+    if (values.contact_id && get(ctx.db, 'SELECT company_id FROM contacts WHERE id = ?', values.contact_id)?.company_id !== before.company_id) {
+      throw new FieldError('contact_id', 'Choose a contact from this company.');
+    }
+    if (values.stage && values.stage !== before.stage) values.stage_changed_at = iso(ctx);
+    update(ctx.db, 'deals', id, version, values, iso(ctx));
+    const links = { company_id: before.company_id, deal_id: id };
+    if (values.stage && values.stage !== before.stage) log(ctx, 'system', `Stage: ${STAGE_IDS[before.stage]} → ${STAGE_IDS[values.stage]}.`, links);
+    if (Object.hasOwn(values, 'demo_at') && values.demo_at !== before.demo_at && values.demo_at) log(ctx, 'system', 'Demo scheduled.', { ...links, occurred_at: iso(ctx) });
+    const money = changes(before, values, { users: 1, price_cents: 1, currency: 1 });
+    if (money.length) log(ctx, 'system', 'Users or price changed.', links);
+    return { id };
+  });
+}
+
+function completeStep(ctx, table, id, input, linksFor) {
+  const version = requireVersion(input);
+  const next = validate({ next_step: ['Next step', r.text(2000)], next_step_date: ['Next step date', r.date()] }, input);
+  return transaction(ctx.db, () => {
+    const row = need(get(ctx.db, `SELECT * FROM ${table} WHERE id = ?`, id));
+    if (!row.next_step) throw new HttpError(400, 'There is no next step to complete.');
+    update(ctx.db, table, id, version, next, iso(ctx));
+    log(ctx, 'step', `${row.next_step}\n\nPlanned: ${row.next_step_date || 'Not set'}`, linksFor(row));
+    return { id };
+  });
+}
+
+export function completeDealStep(ctx, id, input) {
+  return completeStep(ctx, 'deals', id, input, row => ({ company_id: row.company_id, deal_id: id, contact_id: row.contact_id }));
+}
+
+export function winDeal(ctx, id, input) {
+  const version = requireVersion(input);
+  return transaction(ctx.db, () => {
+    const deal = need(get(ctx.db, 'SELECT * FROM deals WHERE id = ?', id), 'deal');
+    if (!OPEN_STAGES.includes(deal.stage)) throw new HttpError(400, 'Only an open deal can be won.');
+    const values = validate(SUBSCRIPTION, {
+      status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', users: deal.users, price_cents: deal.price_cents,
+      currency: deal.currency, start_date: today(ctx), ...input,
+    });
+    update(ctx.db, 'deals', id, version, { stage: 'won', stage_changed_at: iso(ctx), closed_at: iso(ctx), users: values.users, price_cents: values.price_cents,
+      currency: values.currency, next_step: null, next_step_date: null }, iso(ctx));
+    const subscriptionId = insert(ctx.db, 'subscriptions', { ...values, company_id: deal.company_id, deal_id: id, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', `Won: ${values.users} users at ${(values.price_cents / 100).toFixed(2)} ${values.currency} per user per month.`, { company_id: deal.company_id, deal_id: id, subscription_id: subscriptionId });
+    return { id, subscriptionId };
+  });
+}
+
+export function loseDeal(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate({ lost_reason: ['Reason', r.choice(LOST_REASONS, { required: true })], note: ['Note', r.text(2000)] }, input);
+  return transaction(ctx.db, () => {
+    const deal = need(get(ctx.db, 'SELECT * FROM deals WHERE id = ?', id), 'deal');
+    if (!OPEN_STAGES.includes(deal.stage)) throw new HttpError(400, 'Only an open deal can be marked lost.');
+    update(ctx.db, 'deals', id, version, { stage: 'lost', stage_changed_at: iso(ctx), closed_at: iso(ctx), lost_reason: values.lost_reason, next_step: null, next_step_date: null }, iso(ctx));
+    log(ctx, 'system', `Lost: ${LOST_REASONS[values.lost_reason]}.${values.note ? `\n\n${values.note}` : ''}`, { company_id: deal.company_id, deal_id: id });
+    return { id };
+  });
+}
+
+export function reopenDeal(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate({ stage: ['Stage', r.choice(OPEN_STAGE_CHOICES, { required: true })] }, input);
+  return transaction(ctx.db, () => {
+    const deal = need(get(ctx.db, 'SELECT * FROM deals WHERE id = ?', id), 'deal');
+    if (deal.stage !== 'lost') throw new HttpError(400, 'Only a lost deal can be reopened.');
+    update(ctx.db, 'deals', id, version, { stage: values.stage, stage_changed_at: iso(ctx), closed_at: null, lost_reason: null }, iso(ctx));
+    log(ctx, 'system', `Reopened in ${STAGE_IDS[values.stage]}.`, { company_id: deal.company_id, deal_id: id });
+    return { id };
+  });
+}
+
+// ---- Customers (subscriptions) -------------------------------------------------
+
+export function listSubscriptions(ctx, { status = 'current' } = {}) {
+  const where = status === 'current' ? `WHERE subscriptions.status IN ('onboarding', 'active', 'paused')`
+    : Object.hasOwn(SUBSCRIPTION_STATUSES, status) ? 'WHERE subscriptions.status = ?' : '';
+  return all(ctx.db, `SELECT subscriptions.*, companies.name AS company_name,
+      (SELECT coalesce(sum(amount_cents), 0) FROM invoices WHERE invoices.subscription_id = subscriptions.id AND invoices.status = 'sent') AS outstanding_cents
+    FROM subscriptions JOIN companies ON companies.id = subscriptions.company_id ${where}
+    ORDER BY CASE subscriptions.status WHEN 'onboarding' THEN 0 WHEN 'active' THEN 1 WHEN 'paused' THEN 2 ELSE 3 END, companies.name COLLATE NOCASE`,
+  ...(where.includes('?') ? [status] : [])).map(withMonthly);
+}
+
+export function getSubscription(ctx, id) {
+  const subscription = withMonthly(need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription'));
+  return {
+    subscription,
+    company: get(ctx.db, 'SELECT id, name, segment, size, emirate, website, phone FROM companies WHERE id = ?', subscription.company_id),
+    contacts: all(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', subscription.company_id),
+    deal: subscription.deal_id ? get(ctx.db, 'SELECT id, title, closed_at FROM deals WHERE id = ?', subscription.deal_id) : null,
+    invoices: all(ctx.db, 'SELECT * FROM invoices WHERE subscription_id = ? ORDER BY issue_date DESC, id DESC', id),
+    activities: activities(ctx, 'subscription_id', id),
+  };
+}
+
+export function createSubscription(ctx, input) {
+  const base = defaults(ctx);
+  const values = validate(SUBSCRIPTION, { status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', price_cents: base.price_cents, currency: base.currency, ...input });
+  const companyId = r.id({ required: true })(input.company_id, 'company_id', 'Company');
+  return transaction(ctx.db, () => {
+    need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', companyId), 'company');
+    const id = insert(ctx.db, 'subscriptions', { ...values, company_id: companyId, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', `Customer subscription added: ${values.users} users.`, { company_id: companyId, subscription_id: id });
+    return { id };
+  });
+}
+
+export function updateSubscription(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate(SUBSCRIPTION, input, { partial: true });
+  return transaction(ctx.db, () => {
+    const before = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    update(ctx.db, 'subscriptions', id, version, values, iso(ctx));
+    const links = { company_id: before.company_id, subscription_id: id };
+    if (values.status && values.status !== before.status) log(ctx, 'system', `Status: ${SUBSCRIPTION_STATUSES[before.status]} → ${SUBSCRIPTION_STATUSES[values.status]}.`, links);
+    if (values.implementation_stage && values.implementation_stage !== before.implementation_stage) {
+      log(ctx, 'system', `Implementation: ${IMPLEMENTATION_STAGES[before.implementation_stage]} → ${IMPLEMENTATION_STAGES[values.implementation_stage]}.`, links);
+    }
+    if (values.users && values.users !== before.users) log(ctx, 'system', `Users: ${before.users} → ${values.users}.`, links);
+    if (values.price_cents !== undefined && values.price_cents !== before.price_cents) log(ctx, 'system', 'Price per user changed.', links);
+    return { id };
+  });
+}
+
+export function completeSubscriptionStep(ctx, id, input) {
+  return completeStep(ctx, 'subscriptions', id, input, row => ({ company_id: row.company_id, subscription_id: id }));
+}
+
+// ---- Invoices ------------------------------------------------------------------
+
+export function listInvoices(ctx, { status = 'open' } = {}) {
+  const day = today(ctx);
+  const filters = {
+    open: ["invoices.status = 'sent'", []], overdue: ["invoices.status = 'sent' AND invoices.due_date < ?", [day]],
+    draft: ["invoices.status = 'draft'", []], paid: ["invoices.status = 'paid'", []], void: ["invoices.status = 'void'", []], all: ['1 = 1', []],
+  };
+  const [where, params] = filters[status] || filters.open;
+  const invoices = all(ctx.db, `SELECT invoices.*, companies.name AS company_name FROM invoices JOIN companies ON companies.id = invoices.company_id
+    WHERE ${where} ORDER BY invoices.issue_date DESC, invoices.id DESC LIMIT 1000`, ...params)
+    .map(invoice => ({ ...invoice, overdue: invoice.status === 'sent' && Boolean(invoice.due_date) && invoice.due_date < day }));
+  return { invoices, nextNumber: nextInvoiceNumber(ctx) };
+}
+
+function nextInvoiceNumber(ctx) {
+  const prefix = `${businessSettings(ctx.db).invoice_prefix}-${today(ctx).slice(0, 4)}-`;
+  const rows = all(ctx.db, "SELECT number FROM invoices WHERE number LIKE ? ESCAPE '\\'", like(prefix).slice(1));
+  const highest = rows.reduce((max, row) => Math.max(max, Number(row.number.slice(prefix.length)) || 0), 0);
+  return `${prefix}${String(highest + 1).padStart(4, '0')}`;
+}
+
+function checkInvoice(ctx, values, companyId) {
+  if (values.subscription_id) {
+    const subscription = need(get(ctx.db, 'SELECT company_id FROM subscriptions WHERE id = ?', values.subscription_id), 'customer subscription');
+    if (subscription.company_id !== companyId) throw new FieldError('subscription_id', 'Choose a subscription of this company.');
+  }
+  if (values.due_date && values.issue_date && values.due_date < values.issue_date) throw new FieldError('due_date', 'The due date is before the issue date.');
+  if (values.number && get(ctx.db, 'SELECT id FROM invoices WHERE number = ? AND id != ?', values.number, values.id ?? 0)) {
+    throw new FieldError('number', 'This invoice number is already used.');
+  }
+}
+
+export function createInvoice(ctx, input) {
+  const values = validate(INVOICE, { status: 'draft', issue_date: today(ctx), ...input });
+  return transaction(ctx.db, () => {
+    need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', values.company_id), 'company');
+    values.number = values.number || nextInvoiceNumber(ctx);
+    if (values.status === 'paid' && !values.paid_date) values.paid_date = today(ctx);
+    checkInvoice(ctx, values, values.company_id);
+    const id = insert(ctx.db, 'invoices', { ...values, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
+    log(ctx, 'system', `Invoice ${values.number} added (${INVOICE_STATUSES[values.status]}).`, { company_id: values.company_id, subscription_id: values.subscription_id });
+    return { id };
+  });
+}
+
+export function updateInvoice(ctx, id, input) {
+  const version = requireVersion(input);
+  const values = validate(INVOICE, input, { partial: true });
+  delete values.company_id;
+  return transaction(ctx.db, () => {
+    const before = need(get(ctx.db, 'SELECT * FROM invoices WHERE id = ?', id), 'invoice');
+    if (values.status === 'paid' && !values.paid_date && !before.paid_date) values.paid_date = today(ctx);
+    if (values.status && values.status !== 'paid') values.paid_date = null;
+    checkInvoice(ctx, { ...before, ...values, id }, before.company_id);
+    update(ctx.db, 'invoices', id, version, values, iso(ctx));
+    if (values.status && values.status !== before.status) {
+      log(ctx, 'system', `Invoice ${before.number}: ${INVOICE_STATUSES[before.status]} → ${INVOICE_STATUSES[values.status]}.`, { company_id: before.company_id, subscription_id: before.subscription_id });
+    }
+    return { id };
+  });
+}
+
+// ---- Activities ------------------------------------------------------------------
+
+export function addActivity(ctx, input) {
+  const values = validate({
+    kind: ['Type', r.choice(LOGGED_KINDS, { required: true })],
+    body: ['Details', r.text(7000, { required: true })],
+    occurred_at: ['When', r.instant()],
+    deal_id: ['Deal', r.id()], company_id: ['Company', r.id()], contact_id: ['Contact', r.id()],
+    enquiry_id: ['Enquiry', r.id()], subscription_id: ['Subscription', r.id()],
+  }, input);
+  return transaction(ctx.db, () => {
+    const links = { ...values };
+    if (values.deal_id) {
+      const deal = need(get(ctx.db, 'SELECT company_id, contact_id FROM deals WHERE id = ?', values.deal_id), 'deal');
+      links.company_id = deal.company_id;
+      links.contact_id ??= deal.contact_id;
+    } else if (values.subscription_id) {
+      links.company_id = need(get(ctx.db, 'SELECT company_id FROM subscriptions WHERE id = ?', values.subscription_id), 'customer subscription').company_id;
+    } else if (values.enquiry_id) {
+      const enquiry = need(get(ctx.db, 'SELECT contact_id, deal_id FROM enquiries WHERE id = ?', values.enquiry_id), 'enquiry');
+      const contact = enquiry.contact_id ? get(ctx.db, 'SELECT company_id FROM contacts WHERE id = ?', enquiry.contact_id) : null;
+      links.company_id = contact?.company_id ?? null;
+      links.contact_id ??= enquiry.contact_id;
+    } else if (values.contact_id) {
+      links.company_id ??= need(get(ctx.db, 'SELECT company_id FROM contacts WHERE id = ?', values.contact_id), 'contact').company_id;
+    } else if (values.company_id) {
+      need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', values.company_id), 'company');
+    } else {
+      throw new HttpError(400, 'Choose what this activity is about.');
+    }
+    log(ctx, values.kind, values.body, { ...links, occurred_at: values.occurred_at || iso(ctx) });
+    return { ok: true };
+  });
+}
+
+export function deleteActivity(ctx, id) {
+  const activity = need(get(ctx.db, 'SELECT kind FROM activities WHERE id = ?', id), 'activity');
+  if (!LOGGED_ACTIVITY_KINDS.includes(activity.kind)) throw new HttpError(400, 'Automatic history lines cannot be removed.');
+  run(ctx.db, 'DELETE FROM activities WHERE id = ?', id);
+  return { id };
+}
+
+// ---- Today, search, settings -------------------------------------------------------
+
+function sumUsd(rows, centsOf) {
+  return rows.reduce((total, row) => total + toUsdCents(centsOf(row), row.currency), 0);
+}
+
+export function summary(ctx) {
+  const day = today(ctx);
+  const week = addDays(day, 7);
+  const newEnquiries = all(ctx.db, "SELECT id, kind, name, company, email, received_at FROM enquiries WHERE status = 'new' ORDER BY received_at LIMIT 50").map(withDue);
+  const followUps = [
+    ...all(ctx.db, `SELECT 'deal' AS type, deals.id, deals.title AS title, companies.name AS company, deals.next_step AS step, deals.next_step_date AS date
+      FROM deals JOIN companies ON companies.id = deals.company_id WHERE deals.stage IN (${OPEN_STAGES.map(() => '?').join(', ')}) AND deals.next_step_date <= ?`, ...OPEN_STAGES, week),
+    ...all(ctx.db, `SELECT 'customer' AS type, subscriptions.id, companies.name AS title, companies.name AS company, subscriptions.next_step AS step, subscriptions.next_step_date AS date
+      FROM subscriptions JOIN companies ON companies.id = subscriptions.company_id WHERE subscriptions.status IN ('onboarding', 'active', 'paused') AND subscriptions.next_step_date <= ?`, week),
+    ...all(ctx.db, `SELECT 'enquiry' AS type, id, name AS title, company, 'Follow up' AS step, follow_up_date AS date
+      FROM enquiries WHERE status IN ('new', 'replied') AND follow_up_date <= ?`, week),
+  ].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+  const open = all(ctx.db, `SELECT deals.id, deals.title, deals.stage, deals.users, deals.price_cents, deals.currency, deals.next_step, deals.next_step_date, deals.demo_at, companies.name AS company
+    FROM deals JOIN companies ON companies.id = deals.company_id WHERE deals.stage IN (${OPEN_STAGES.map(() => '?').join(', ')})`, ...OPEN_STAGES);
+  const pipeline = OPEN_STAGES.map(stage => {
+    const deals = open.filter(deal => deal.stage === stage);
+    return { stage, count: deals.length, monthly_usd_cents: sumUsd(deals, deal => monthlyCents(deal.users, deal.price_cents)) };
+  });
+  const soon = ctx.now + 8 * 24 * 60 * 60 * 1000;
+  const demos = open.filter(deal => deal.demo_at && Date.parse(deal.demo_at) >= ctx.now - 12 * 60 * 60 * 1000 && Date.parse(deal.demo_at) <= soon)
+    .sort((a, b) => a.demo_at.localeCompare(b.demo_at));
+  const customers = all(ctx.db, `SELECT status, users, price_cents, currency FROM subscriptions WHERE status IN (${BILLED_SUBSCRIPTION_STATUSES.map(() => '?').join(', ')})`, ...BILLED_SUBSCRIPTION_STATUSES);
+  const sent = all(ctx.db, "SELECT amount_cents, currency, due_date FROM invoices WHERE status = 'sent'");
+  const overdue = sent.filter(invoice => invoice.due_date && invoice.due_date < day);
+  const since = new Date(ctx.now - 90 * 24 * 60 * 60 * 1000).toISOString();
+  const monthly = sumUsd(customers, row => monthlyCents(row.users, row.price_cents));
+  return {
+    today: day,
+    enquiries: { new: newEnquiries, overdue: newEnquiries.filter(row => Date.parse(row.reply_due_at) < ctx.now).length },
+    followUps: followUps.slice(0, 50),
+    demos,
+    pipeline,
+    withoutNextStep: open.filter(deal => !deal.next_step || !deal.next_step_date).slice(0, 10),
+    customers: {
+      count: customers.length, onboarding: customers.filter(row => row.status === 'onboarding').length,
+      users: customers.reduce((total, row) => total + row.users, 0), monthly_usd_cents: monthly, annual_usd_cents: monthly * 12,
+    },
+    billing: { outstanding_usd_cents: sumUsd(sent, row => row.amount_cents), overdue_usd_cents: sumUsd(overdue, row => row.amount_cents), overdue: overdue.length,
+      drafts: get(ctx.db, "SELECT count(*) AS n FROM invoices WHERE status = 'draft'").n },
+    last90: {
+      enquiries: get(ctx.db, "SELECT count(*) AS n FROM enquiries WHERE received_at >= ? AND status != 'spam'", since).n,
+      converted: get(ctx.db, "SELECT count(*) AS n FROM enquiries WHERE received_at >= ? AND status = 'converted'", since).n,
+      won: get(ctx.db, "SELECT count(*) AS n FROM deals WHERE stage = 'won' AND closed_at >= ?", since).n,
+      lost: get(ctx.db, "SELECT count(*) AS n FROM deals WHERE stage = 'lost' AND closed_at >= ?", since).n,
+    },
+  };
+}
+
+export function search(ctx, q) {
+  const term = query(q);
+  if (term.length < 2) return { results: [] };
+  const pattern = like(term);
+  const results = [
+    ...all(ctx.db, "SELECT 'company' AS type, id, name AS title, NULL AS detail FROM companies WHERE name LIKE ? ESCAPE '\\' LIMIT 8", pattern),
+    ...all(ctx.db, `SELECT 'contact' AS type, contacts.id, contacts.name AS title, coalesce(companies.name, contacts.email) AS detail, contacts.company_id
+      FROM contacts LEFT JOIN companies ON companies.id = contacts.company_id WHERE contacts.name LIKE ? ESCAPE '\\' OR contacts.email LIKE ? ESCAPE '\\' OR contacts.phone LIKE ? ESCAPE '\\' LIMIT 8`, pattern, pattern, pattern),
+    ...all(ctx.db, `SELECT 'deal' AS type, deals.id, deals.title, companies.name AS detail FROM deals JOIN companies ON companies.id = deals.company_id
+      WHERE deals.title LIKE ? ESCAPE '\\' LIMIT 8`, pattern),
+    ...all(ctx.db, "SELECT 'enquiry' AS type, id, name AS title, coalesce(company, email) AS detail FROM enquiries WHERE name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\' LIMIT 8", pattern, pattern, pattern),
+    ...all(ctx.db, "SELECT 'invoice' AS type, invoices.id, invoices.number AS title, companies.name AS detail FROM invoices JOIN companies ON companies.id = invoices.company_id WHERE invoices.number LIKE ? ESCAPE '\\' LIMIT 5", pattern),
+  ];
+  return { results };
+}
+
+export function companyOptions(ctx) {
+  return {
+    companies: all(ctx.db, 'SELECT id, name FROM companies WHERE archived = 0 ORDER BY name COLLATE NOCASE'),
+    subscriptions: all(ctx.db, "SELECT subscriptions.id, subscriptions.company_id, subscriptions.users, subscriptions.price_cents, subscriptions.currency, subscriptions.billing_cycle FROM subscriptions WHERE status != 'cancelled'"),
+  };
+}
+
+export function updateSettings(ctx, input) {
+  const values = validate(SETTINGS, input, { partial: true });
+  transaction(ctx.db, () => {
+    for (const [key, value] of Object.entries(values)) setSetting(ctx.db, key, value);
+  });
+  return publicSettings(ctx);
+}
+
+export function publicSettings(ctx) {
+  const values = businessSettings(ctx.db);
+  return {
+    business_name: values.business_name, default_price_cents: Number(values.default_price_cents), default_currency: values.default_currency,
+    invoice_prefix: values.invoice_prefix, intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
+    last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
+  };
+}
+
+export { CYCLE_MONTHS, DRAFT_OR_SENT };

@@ -4,6 +4,16 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Prepared, not live: JAKH CRM at `ops.jakh.net` in place of the ops ERP (23 October 2026)
+
+The owner decided not to use a JAKH ERP system for JAKH's own business: `ops.jakh.net`
+is to show JAKH CRM 3 (`crm/`, redesigned for JAKH's own sales), fed by the website's
+forms. Steps, checks and undo: `deploy/CRM-RUNBOOK.md` (`crm_release.py` install, owner;
+`tenant.py --tenant ops retire-export`; `crm_release.py` route, import, backup-install;
+owner checks; then `retire-remove`). Built and tested locally only (CRM tests, the release
+tool's and gateway entry's Python tests, a browser run on fictional data); **nothing has
+run on the VM yet**, and the ops ERP below is still what serves `ops.jakh.net`.
+
 ## Demo split done: JAKH's own system `ops` (23 October 2026)
 
 `deploy/DEMO-SPLIT-RUNBOOK.md`, run by the owner on the jakh.net VM with tools from

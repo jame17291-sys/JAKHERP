@@ -26,7 +26,7 @@ MAX_TOTAL_BYTES = 1024 * 1024 * 1024
 MAX_ARCHIVE_BYTES = 50 * 1024 * 1024
 MAX_ARCHIVE_MEMBERS = 5000
 SOURCE_DIRECTORIES = {'addons', 'deploy', 'requirements', 'scripts', 'tests', 'docs', '.github',
-                      'website', 'gateway', 'handover'}
+                      'website', 'gateway', 'handover', 'crm'}
 ROOT_FILES = {'LICENSE', 'COPYRIGHT', 'NOTICE', 'COPYING', 'AUTHORS', 'vendor.lock.json',
               '.gitignore', '.gitattributes', '.dockerignore', '.editorconfig',
               '.env.example', '.env.template', 'requirements.txt', 'pyproject.toml'}

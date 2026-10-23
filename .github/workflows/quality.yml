@@ -72,6 +72,24 @@ jobs:
       - name: Record scope
         run: echo 'Website/gateway source checks only. Tests use injected mail; no enquiry is sent and nothing is deployed.'
 
+  crm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, verified official tag
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4, verified official tag
+        with:
+          node-version: '24'
+      - name: Test JAKH CRM (no npm packages; synthetic data only)
+        working-directory: crm
+        run: npm test
+      - name: Record scope
+        run: echo 'JAKH CRM source checks only. Tests use throwaway databases and injected mail; nothing is deployed.'
+
   pdf-service:
     # The production PDF path: the sandboxed service under the exact container restrictions.
     runs-on: ubuntu-24.04

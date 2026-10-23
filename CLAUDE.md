@@ -26,6 +26,7 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 | repo root | Maintained ERP: eight addons, tests, scripts, deploy notes, CI |
 | `website/` | Published R6 English/Arabic website (React/Vite/SSR, Node enquiry server); read `website/AGENTS.md` |
 | `gateway/` | Nginx config, preserved production route map, candidate-map generator |
+| `crm/` | JAKH CRM 3 for JAKH's own sales at ops.jakh.net (Node 24, no npm packages); deploy with `deploy/CRM-RUNBOOK.md` |
 | `handover/docs/` | Current handover, development/framework setup, cleanup notes |
 | `handover/operations/` | Pending-review provenance and frozen 20 Oct login release helpers (reference only, never rerun) |
 | `handover/WORKSPACE-*.md`, `START-PROMPT.md` | The original laptop workspace instructions and start prompt |

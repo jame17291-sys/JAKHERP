@@ -1,0 +1,125 @@
+"""JAKH CRM at ops.jakh.net in place of the ops ERP: the gateway entry and the release tool's fixed parts."""
+import ast
+import importlib.util
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+crm = load('jakh_crm_release', ROOT / 'deploy/release/crm_release.py')
+gateway = load('jakh_gateway_config_for_crm_test', ROOT / 'deploy/release/gateway_config.py')
+COMMITTED = (ROOT / 'gateway/nginx.conf').read_text()
+RECORDS = gateway.host_records('demo')
+
+
+class CrmGatewayEntry(unittest.TestCase):
+    def setUp(self):
+        self.without, self.wanted = crm.gateway_plan(gateway)
+
+    def test_without_is_exactly_what_retire_export_leaves(self):
+        others = [record for record in RECORDS if record['name'] != 'ops']
+        if any(record['name'] == 'ops' for record in RECORDS):
+            self.assertEqual(self.without, gateway.render(gateway.reviewed(RECORDS, ROOT), others))
+        self.assertNotIn('app-ops:', self.without)
+        self.assertNotIn('server_name ops.jakh.net;', self.without)
+
+    def test_the_crm_takes_ops_jakh_net_and_the_enquiry_listener(self):
+        self.assertEqual(self.wanted.count('server_name ops.jakh.net;'), 1)
+        self.assertEqual(self.wanted.count('listen 8081 default_server;'), 1)
+        self.assertNotIn('app-ops:', self.wanted)
+        entry = crm.region()
+        self.assertIn('server crm-ops:8090 resolve;', entry)
+        self.assertIn('add_header X-JAKH-Enquiries crm always;', entry)
+        self.assertIn('allow 172.30.42.20;\n        deny all;', entry)
+        for hidden in ('location ^~ /jakh-intake/ {\n            return 404;', 'location = /healthz {\n            return 404;'):
+            self.assertIn(hidden, entry)
+        self.assertIn('add_header Strict-Transport-Security "max-age=31536000" always;', entry)
+        self.assertEqual(entry.count('{'), entry.count('}'))
+
+    def test_jakh_net_and_its_aliases_are_untouched(self):
+        self.assertEqual(crm.without_crm(self.wanted), self.without)
+        self.assertEqual(crm.without_crm(gateway.strip(self.wanted)), crm.without_crm(gateway.strip(COMMITTED)), "jakh.net's own part is unchanged")
+        self.assertIn('server_name demo.jakh.net;', self.wanted)
+        self.assertEqual(self.wanted.count('server_name jakh.net;'), COMMITTED.count('server_name jakh.net;'))
+
+    def test_the_generator_keeps_the_crm_entry_when_it_regenerates(self):
+        others = [record for record in RECORDS if record['name'] != 'ops']
+        self.assertEqual(gateway.render(self.wanted, others), self.wanted)
+        self.assertLess(self.wanted.index(crm.REGION_START), self.wanted.index(gateway.BEGIN))
+
+    def test_placing_the_entry_is_idempotent_and_replaces_an_older_one(self):
+        entry = crm.region()
+        self.assertEqual(crm.with_crm(self.wanted, entry), self.wanted)
+        older = entry.replace('keepalive 8;', 'keepalive 4;')
+        self.assertEqual(crm.with_crm(crm.with_crm(self.without, older), entry), self.wanted)
+
+    def test_after_the_ops_record_is_removed_the_same_files_result(self):
+        """The second commit: deploy/tenants without ops.json and gateway/nginx.conf = the routed file."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shutil.copytree(ROOT / 'deploy/tenants', root / 'deploy/tenants')
+            (root / 'deploy/tenants/ops.json').unlink(missing_ok=True)
+            (root / 'gateway').mkdir()
+            (root / 'gateway/nginx.conf').write_text(self.wanted)
+            shutil.copy(ROOT / 'gateway' / crm.REGION_FILE, root / 'gateway' / crm.REGION_FILE)
+            shutil.copy(ROOT / 'gateway' / gateway.CUSTOMER_BASE, root / 'gateway' / gateway.CUSTOMER_BASE)
+            without, wanted = crm.gateway_plan(gateway, root, root / 'deploy/tenants')
+            self.assertEqual((without, wanted), (self.without, self.wanted))
+
+    def test_no_other_system_may_receive_the_website_enquiries(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tenants = Path(folder)
+            shutil.copytree(ROOT / 'deploy/tenants', tenants, dirs_exist_ok=True)
+            demo = json.loads((tenants / 'demo.json').read_text())
+            demo['website_enquiries'] = True
+            (tenants / 'demo.json').write_text(json.dumps(demo))
+            ops = tenants / 'ops.json'
+            if ops.exists():
+                record = json.loads(ops.read_text())
+                record['website_enquiries'] = False
+                ops.write_text(json.dumps(record))
+            with self.assertRaises((crm.Stop, ValueError)):
+                crm.gateway_plan(gateway, ROOT, tenants)
+
+
+class CrmReleaseTool(unittest.TestCase):
+    def test_enquiry_export_matches_move_enquiries(self):
+        tree = ast.parse((ROOT / 'deploy/release/move_enquiries.py').read_text())
+        fields = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                      and any(getattr(target, 'id', '') == 'FIELDS' for target in node.targets))
+        self.assertEqual(crm.ENQUIRY_FIELDS, fields)
+
+    def test_the_image_is_named_after_its_runtime_files_only(self):
+        first = crm.image_tag()
+        self.assertRegex(first, r'^jakh-crm:[0-9a-f]{12}$')
+        self.assertEqual(crm.image_tag(), first)
+        dockerfile = (ROOT / 'crm/Dockerfile').read_text()
+        self.assertIn('FROM node:24.22.0-bookworm-slim', dockerfile)
+        self.assertIn('USER node', dockerfile)
+        self.assertNotIn('npm install', dockerfile)
+
+    def test_the_container_is_hardened_and_reachable_only_on_its_network(self):
+        for flag in ('--read-only', '--cap-drop', 'no-new-privileges', '--pids-limit', '--memory'):
+            self.assertIn(flag, crm.HARDENING)
+        self.assertNotIn('--publish', crm.HARDENING)
+        self.assertTrue(crm.CRM_IP.startswith('10.79.0.') and crm.GATEWAY_IP.startswith('10.79.0.'))
+
+    def test_the_backup_timer_runs_the_installed_copy(self):
+        service = crm.UNITS['jakh-crm-backup.service']
+        self.assertIn('ExecStart=/usr/bin/python3 /opt/jakh-crm/crm_release.py backup', service)
+        self.assertIn('Persistent=true', crm.UNITS['jakh-crm-backup.timer'])
+
+
+if __name__ == '__main__':
+    unittest.main()

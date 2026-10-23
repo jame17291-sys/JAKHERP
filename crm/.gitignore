@@ -1,0 +1,5 @@
+# Local databases (dev, tests) and backups never enter Git.
+*.sqlite
+*.sqlite-*
+*.sqlite3
+crm-backups/

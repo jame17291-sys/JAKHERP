@@ -1,0 +1,159 @@
+# JAKH CRM at ops.jakh.net, in place of the ops ERP
+
+The owner asked on 23 October 2026 to stop using a JAKH ERP system for JAKH's own
+business and to use JAKH CRM there instead: `ops.jakh.net` shows the CRM, and the
+website's forms (demo request, contact, checklist) arrive in it. The CRM is redesigned
+for JAKH's own sales (see `crm/README.md`); the earlier JAKH CRM for Oracle channel
+work (GitHub `jame17291-sys/JAKHCRM`, the Mac app) and its records are not touched or
+copied.
+
+**Prepared, not yet run.** Nothing below has been run on the VM. Each stage checks
+itself and stops on any problem; paste the output of each one.
+
+What changes on the VM:
+
+| Item | Now | After |
+|---|---|---|
+| `ops.jakh.net` | the ops ERP (`jakh-ops-live`, `jakh-pdf-ops`, `jakh-ops-db`) | JAKH CRM (`jakh-crm-live`, volume `jakh-crm-data`, network `jakh-crm-net` 10.79.0.0/28) |
+| Website enquiries | gateway listener → ops ERP | gateway listener → CRM (same URL and key; the website is not changed) |
+| ops ERP | running, daily backups | stopped; final backup in `gs://…/ops/` restored as a test; then removed |
+| Backups | `jakh-backup@ops` daily | `jakh-crm-backup.timer` daily to `<bucket>/crm/daily/<stamp>/` |
+| jakh.net, demo.jakh.net, website | unchanged | unchanged |
+| Cloudflare | `ops.jakh.net` route on the tunnel | **unchanged: keep it** (the CRM uses the same address) |
+
+`ops.jakh.net` is unavailable for a few minutes (from step 3 to step 4). Enquiries sent
+in that time go to jakh.net's ERP and step 4 copies them into the CRM; none are lost.
+
+## 1. Cloud Shell (`jame17291@cloudshell`): ship the reviewed checkout
+
+These two commands run in **Google Cloud Shell**, not in the Claude app and not on the VM.
+
+```bash
+git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q <commit> && git -C ~/jakherp-r6 log --oneline -1 && tar -C ~/jakherp-r6/.. -czf ~/jakh-crm.tar.gz jakherp-r6
+```
+```bash
+gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'T=~/jakh-tools/<commit>; test ! -e $T && mkdir -p $T && tar -C $T -xzf - && git -C $T/jakherp-r6 rev-parse HEAD' < ~/jakh-crm.tar.gz
+```
+
+It must print the full `<commit>` hash. Then connect to the VM and
+`cd ~/jakh-tools/<commit>/jakherp-r6`.
+
+## 2. VM (`jame17291@instance-20261015-185136`): the CRM, not reachable yet
+
+```bash
+sudo python3 deploy/release/crm_release.py plan
+```
+`plan` changes nothing. Check: both containers `true`, every website setting `true`,
+`subnet_…_used_by_others` empty, `crm_container` `absent`, `gateway_now` `with the ops ERP`.
+
+```bash
+sudo python3 deploy/release/crm_release.py install
+```
+Builds the image from this checkout's `crm/` (base `node:24.22.0-bookworm-slim`, no
+npm packages), creates the network and volume, starts `jakh-crm-live` (read-only, no
+capabilities, 512 MB, no published port), stores the SHA-256 of the website's intake key
+and turns on new-enquiry emails with the website's Brevo key, sender and recipient. None
+of these values is printed.
+
+```bash
+sudo python3 deploy/release/crm_release.py owner
+```
+Asks for the name the CRM greets you with, then the container asks for your password
+twice (hidden, at least 12 characters). You sign in with the website's private enquiry
+address, as on the ops ERP.
+
+## 3. VM: retire the ops ERP (final backup, address refused)
+
+```bash
+sudo python3 deploy/release/tenant.py --tenant ops retire-export
+```
+`ops.jakh.net` is refused at the gateway (jakh.net and demo.jakh.net are checked), the
+ops ERP and its PDF service stop, a final backup goes to the bucket's `ops/` folder and is
+restored as a test (users, companies and attachments must match), and its daily backups
+stop. The database container keeps running for step 4.
+
+## 4. VM: ops.jakh.net to the CRM, then the enquiries
+
+```bash
+sudo python3 deploy/release/crm_release.py route
+```
+Joins the gateway to `jakh-crm-net` (10.79.0.2, live, no restart), adds the reviewed
+`gateway/crm.nginx.conf` entry, `nginx -t`, reload, then checks through the gateway:
+the CRM page with HSTS and its security policy at `ops.jakh.net`, its API refusing a
+request without a session, `/jakh-intake/` and `/healthz` hidden from the public, the
+website's enquiry listener answered by the CRM (`401 crm` from inside the website
+container), and jakh.net, demo.jakh.net and the website still answering. Any failure puts
+the previous file back.
+
+```bash
+sudo python3 deploy/release/crm_release.py import
+```
+Read-only exports of the website enquiries in the stopped ops ERP (with its statuses,
+follow-up dates and notes) and in jakh.net's ERP (anything that arrived during step 3),
+imported once each by submission ID; `missing` must be 0. It can be run again safely.
+
+```bash
+sudo python3 deploy/release/crm_release.py backup-install
+```
+Installs this tool to `/opt/jakh-crm`, the daily `jakh-crm-backup.timer` (03:10 UTC)
+and takes the first backup: a consistent SQLite copy checked with `integrity_check`
+and record counts, plus a JSON export, uploaded and listed in the bucket. Failures email
+the ERP backups' alert address.
+
+## 5. The owner checks
+
+1. Sign in at `https://ops.jakh.net` (website enquiry address, the new password).
+2. **Enquiries** lists the enquiries moved from the ops ERP.
+3. Send one clearly labelled test from `https://jakh.net/en/contact/`. It must appear
+   under Enquiries within seconds, and the notification email must arrive. Then mark it
+   **Spam**.
+4. On a phone: open `https://ops.jakh.net`, sign in, and add it to the home screen.
+
+## 6. VM: remove the ops ERP for good (irreversible, after step 5)
+
+```bash
+sudo python3 deploy/release/tenant.py --tenant ops retire-remove --confirm ops
+```
+Only while its final backup is still in the bucket as recorded; removes the ops ERP's
+containers, volumes, networks and configuration and keeps its receipts in
+`~/.jakh-tenants/retired/`. **Do not remove the `ops.jakh.net` Cloudflare hostname**
+(tenant.py's general note says to; here the CRM uses it).
+
+Then, on the Mac, Claude removes `deploy/tenants/ops.json`, commits `gateway/nginx.conf`
+as routed (it must equal the live file) and records the release in `CURRENT-RELEASE.md`.
+
+## Undo
+
+- **Before step 6:** `sudo python3 deploy/release/crm_release.py route-rollback`, then
+  `sudo python3 deploy/release/tenant.py --tenant ops retire-undo`: the ops ERP serves
+  `ops.jakh.net` and the enquiries again. Enquiries received by the CRM meanwhile stay in
+  the CRM (Settings → Your data → Enquiries CSV).
+- **A CRM update that misbehaves:** `sudo python3 deploy/release/crm_release.py update-rollback`.
+
+## Later CRM releases
+
+Ship the new checkout as in step 1, then on the VM
+`sudo python3 deploy/release/crm_release.py update`: backup first, the new image on the
+same volume, health and gateway checks, the previous container back on failure (kept
+stopped as `jakh-crm-previous` otherwise).
+
+## Restoring a backup
+
+The newest copies are in `/var/backups/jakh/crm/<stamp>/` and in the bucket
+(`<bucket>/crm/daily/<stamp>/`). To put one back (it replaces everything entered since):
+
+```bash
+sudo docker stop jakh-crm-live
+```
+```bash
+S=<stamp>; sudo docker run --rm --user 1000 -v jakh-crm-data:/data -v /var/backups/jakh/crm/$S:/restore:ro node:24.22.0-bookworm-slim sh -c "cp /data/crm.sqlite /data/crm.sqlite.before-restore && cp /restore/crm-*.sqlite /data/crm.sqlite && rm -f /data/crm.sqlite-wal /data/crm.sqlite-shm"
+```
+```bash
+sudo docker start jakh-crm-live && sudo python3 deploy/release/crm_release.py status
+```
+
+## Not covered
+
+No load test, monitoring beyond the backup alert, MFA or independent security review.
+The CRM has one owner account; more accounts can be added with
+`sudo docker exec -it jakh-crm-live node bin/crm.mjs add-user --email … --name …`.
