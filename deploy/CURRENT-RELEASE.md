@@ -14,6 +14,18 @@ owner checks; then `retire-remove`). Built and tested locally only (CRM tests, t
 tool's and gateway entry's Python tests, a browser run on fictional data); **nothing has
 run on the VM yet**, and the ops ERP below is still what serves `ops.jakh.net`.
 
+Since then (same day, also local only): quotations with English/Arabic order forms
+(`6275d31`); phase 1 `1970f2a` (standard terms, a draft JAKH Subscription Agreement for
+legal review, proforma/invoice/UAE tax invoice once a TRN is set, credit notes, payments,
+receipts, statements, email through Brevo with PDFs from the CRM's own sandboxed renderer);
+phase 2 `ae386a6` (customer portal at `my.jakh.net`: emailed sign-in links, online
+acceptance with an audit record, invoices, receipts, support tickets, subscription
+requests); phase 3 `cbb68ed` (activation, renewals, pro rata user changes, user counts,
+onboarding/offboarding checklists with each customer's commands and tenant record).
+Owner decisions still open: the courts' emirate in the agreement (placeholder), the
+agreement's legal review and publication, TRN (VAT off until entered), bank details and the
+public email for documents; the Cloudflare hostname `my.jakh.net` is added at deployment.
+
 ## Demo split done: JAKH's own system `ops` (23 October 2026)
 
 `deploy/DEMO-SPLIT-RUNBOOK.md`, run by the owner on the jakh.net VM with tools from
