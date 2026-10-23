@@ -22,7 +22,9 @@ jobs green). Also prepared: the nightly 02:00 UAE reset (`deploy/release/demo_re
 demo database's enquiries only when JAKH CRM's import holds every one, then takes the golden
 copy; `install` adds the 22:00 UTC timer; each night every account is exported, the golden
 copy restored, the accounts applied and compared, and any failure puts the safety copy back
-and emails the alert address). Owner steps in `docs/DEMO-ACCESS.md`, after the ERP release
+and emails the alert address; the account handling is tested natively and the tool with Docker simulated,
+CI on `70015a5` all five jobs green; not run against a copy of the demo database yet). Owner steps in
+`docs/DEMO-ACCESS.md`, after the ERP release
 with demo accounts and the `demo-access-key` stage. Nothing is deployed.
 
 ## Prepared, not live: Excel export for every user (23 October 2026)
