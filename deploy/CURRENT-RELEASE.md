@@ -4,6 +4,23 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
+## Prepared, not live: demo accounts for leads, ERP side (23 October 2026)
+
+JAKH CRM gives a lead a time-limited account on the demo ERP after the qualification meeting
+(the owner's decision of 24 October; contract and details in `docs/DEMO-ACCESS.md`; CRM side
+`31ef683`). In `jakh_branding`, no version change, so it ships with the next ERP release:
+`POST /jakh/demo-access` (bearer key, SHA-256 only; grant, extend, revoke, status), the lead
+signing in with their email though only its SHA-256 is stored (login `demo.xxxxxxxxxx`, first
+name only, no contact email), the Construction Director role, access ending at expiry (sign-in,
+every request including View as, a 15-minute job; name and hash removed 30 days later), View as
+for prepared designations only, the sample-data notice on every page and a line on the sign-in
+page (English and Arabic), and outgoing email off. `tenant.py --tenant demo demo-access-key`
+sets the key and turns it on. Checked on branch `demo-access`: portable 450 tests, frontend
+suites, and the native regression on a new synthetic database (CI run on `b653e17`, all five
+jobs green). Not built yet: the nightly 02:00 UAE reset with its golden copy, and step C
+(the owner approved deleting the two real enquiry copies from the demo database before the
+golden copy). Nothing is deployed.
+
 ## Prepared, not live: Excel export for every user (23 October 2026)
 
 Step 1 of the AI/Excel/Studio plan in `ROADMAP.md`. Upgrades `jakh_core`, `jakh_branding`,
