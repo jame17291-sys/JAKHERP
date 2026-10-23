@@ -3,7 +3,7 @@ import { access, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import test from 'node:test';
-import { ROUTES, NATIVE_SIGN_IN_HREF, resolvePage, pageFile } from '../scripts/site-routes.mjs';
+import { ROUTES, SIGN_IN_HREFS, resolvePage, pageFile } from '../scripts/site-routes.mjs';
 import { loadPage } from '../scripts/page-content.mjs';
 import { FOUNDER_READY } from '../src/about-founder.js';
 import { NEXT_RELEASE_LIVE } from '../src/release-status.js';
@@ -35,7 +35,8 @@ test('all58 actual built page bodies are substantive with one H1 and matching hy
       assert.equal((body.match(/class="snapshot"/g) || []).length, 2);
       for (const capability of page.workflow.capabilities) assert.ok(decode(body.replace(/<[^>]*>/g, '')).includes(capability));
     }
-    assert.ok(html.includes(NATIVE_SIGN_IN_HREF));
+    for (const href of Object.values(SIGN_IN_HREFS)) assert.ok(html.includes(href), `${route.path} links ${href}`);
+    assert.ok(!html.includes('/web/login?login_version='), 'the old ERP sign-in link is gone');
   }
   assert.equal(bodies.size, 58, 'No repeated homepage presented as a separate page');
 });
@@ -46,7 +47,7 @@ test('actual page anchors and images resolve to canonical pages, native login, s
     const body = html.split('<script id="jakh-page-data"')[0];
     for (const match of body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const href = decode(match[1]);
-      if (href === NATIVE_SIGN_IN_HREF || href.startsWith('https://') && !href.startsWith('https://jakh.net')) continue;
+      if (Object.values(SIGN_IN_HREFS).includes(href) || href.startsWith('https://') && !href.startsWith('https://jakh.net')) continue;
       const url = new URL(href, 'https://jakh.net' + route.path);
       if (url.pathname.startsWith('/assets/') || downloads.has(url.pathname)) { await access(join(dist, url.pathname.slice(1)));continue; }
       assert.ok(resolvePage(url.pathname), `${route.path}: broken page link ${href}`);

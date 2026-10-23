@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { ROUTES, NATIVE_SIGN_IN_HREF, alternateFor } from './site-routes.mjs';
+import { ROUTES, SIGN_IN_HREFS, alternateFor } from './site-routes.mjs';
 
 let content;
 async function allContent() {
@@ -24,6 +24,6 @@ export async function loadPage(route) {
   return {
     ...route, article, workflow,
     alternatePath: alternateFor(route).path,
-    nativeSignInHref: NATIVE_SIGN_IN_HREF,
+    signInHrefs: SIGN_IN_HREFS,
   };
 }

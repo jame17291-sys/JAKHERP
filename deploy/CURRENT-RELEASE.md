@@ -231,6 +231,18 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
+## Prepared, not live: website R9 (`jakh-website-20261023-r9`), 23 October 2026
+
+Sign in (header, mobile menu, contact page) goes to the customer portal `https://my.jakh.net/portal/`;
+the footer gets small "OPS sign in" (`https://ops.jakh.net/`, JAKH CRM) and "DEMO sign in"
+(`https://demo.jakh.net/web/login`) links, in English and Arabic. Request a demo is unchanged.
+R8's main JS is now retained. Build list `deploy/release/website-r9.json` (127 files, 58 pages,
+route map `cef2ed23…`, which only adds R9's main JS/CSS). `website_release.py` now accepts
+jakh.net's sign-in page or, after `tenant.py --tenant demo website-only`, its 302 to
+`https://demo.jakh.net/web/login`, so R9 can go live before or after that switch. Built and
+checked locally only (website, gateway and release tests; English/Arabic and phone width in a
+browser).
+
 ## Current website release: R8 (`jakh-website-20261023-r8`), 23 October 2026
 
 ERP r5 is live, so the roles page drops its "Next release" badges

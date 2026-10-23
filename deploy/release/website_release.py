@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Website-only release controller (R8: the "Next release" badges removed now that ERP r5 is live;
-R7 added the trust strip, the For every role page and the founder-led About page).
+"""Website-only release controller (R9: Sign in goes to the customer portal my.jakh.net, and the
+footer has small "OPS sign in" (JAKH CRM) and "DEMO sign in" (demo ERP) links; R8 removed the "Next
+release" badges; R7 added the trust strip, the For every role page and the founder-led About page).
 
 The ERP, its database and the gateway's nginx.conf are not touched. The new website
 image is built FROM the observed live website image, so every file the live site
@@ -42,11 +43,11 @@ import urllib.error
 import urllib.request
 
 # ---------------------------------------------------------------- release identity
-RELEASE = 'jakh-website-20261023-r8'
-RELEASE_FOLDER = 'website-20261023-r8'
-WEBSITE_TAG = 'jakh-website:20261023-r8'
-PARENT_TAG = 'jakh-website:live-parent-r8'
-MANIFEST = 'deploy/release/website-r8.json'
+RELEASE = 'jakh-website-20261023-r9'
+RELEASE_FOLDER = 'website-20261023-r9'
+WEBSITE_TAG = 'jakh-website:20261023-r9'
+PARENT_TAG = 'jakh-website:live-parent-r9'
+MANIFEST = 'deploy/release/website-r9.json'
 NODE_IMAGE = 'node:24.22.0-bookworm-slim'      # the website Dockerfile's pinned Node
 # ---------------------------------------------------------------- end of release identity
 
@@ -138,9 +139,13 @@ def make_manifest(checkout):
             'pages': [page['path'] for page in routes['pages']], 'redirects': len(routes['redirects']),
             'expect_text': {'/en/roles/': 'Everyone on your team works from the same records.',
                             '/ar/roles/': 'كل شخص في فريقك يعمل على السجلات نفسها.',
-                            '/en/about/': 'Why we built JAKH.'},
-            # R8: ERP r5 is live, so its capabilities carry no "Next release" badge.
-            'expect_absent': {'/en/roles/': 'release-badge', '/ar/roles/': 'release-badge'}}
+                            '/en/about/': 'Why we built JAKH.',
+                            # R9: Sign in is the customer portal; the footer links JAKH CRM and the demo ERP.
+                            '/en/': 'href="https://my.jakh.net/portal/"', '/ar/': 'تسجيل دخول OPS',
+                            '/en/contact/': 'OPS sign in', '/ar/contact/': 'تسجيل دخول DEMO'},
+            # R8: ERP r5 is live, so its capabilities carry no "Next release" badge. R9: no old ERP sign-in link.
+            'expect_absent': {'/en/roles/': 'release-badge', '/ar/roles/': 'release-badge',
+                              '/en/': 'login_version=20261016-csrf2', '/ar/': 'login_version=20261016-csrf2'}}
 
 
 def verify_build(checkout, manifest):
@@ -264,6 +269,30 @@ def live_assets(port):
     return sorted(found)
 
 
+DEMO_SIGN_IN = 'https://demo.jakh.net/web/login'
+
+
+def erp_sign_in(port):
+    """jakh.net's ERP sign-in through the gateway: (status, Location)."""
+    request = urllib.request.Request('http://127.0.0.1:%s/web/login' % port, headers={'Host': 'jakh.net'})
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+    try:
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
+            return response.status, response.headers.get('Location')
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers.get('Location')
+
+
+def erp_answers(port):
+    """The sign-in page itself, or, once jakh.net serves the website only (tenant.py --tenant demo
+    website-only), its redirect to the demo ERP's own address."""
+    status, location = erp_sign_in(port)
+    return status == 200 or (status == 302 and location == DEMO_SIGN_IN)
+
+
 def site_checks(get, manifest, assets):
     """Every canonical page, two aliases, the expected new text and the assets: all through `get`."""
     results, failures = {}, []
@@ -344,12 +373,12 @@ def stage_facts(_args):
     base = Path(labels['com.docker.compose.project.working_dir'])
     config_files = (labels.get('com.docker.compose.project.config_files') or '').split(',')
     require(len(config_files) == 1 and Path(config_files[0]).parent == base, 'Unexpected website Compose files')
-    status, _ = http(port, '/web/login')
+    status, _location = erp_sign_in(port)
     data = {'website_image': website['Image'], 'website_container': website['Id'],
             'gateway_image': gateway['Image'], 'gateway_container': gateway['Id'], 'gateway_port': port,
             'compose_project': labels['com.docker.compose.project'], 'compose_dir': str(base),
             'compose_file': Path(config_files[0]).name, 'map_path': str(mounted), 'map_sha256': file_sha(mounted),
-            'live_assets': live_assets(port), 'erp_login': status,
+            'live_assets': live_assets(port), 'erp_login': status, 'erp_answers': erp_answers(port),
             'disk_free_gb': round(shutil.disk_usage('/').free / 2**30, 1)}
     report(receipt('facts', data))
 
@@ -432,7 +461,7 @@ def stage_cutover(_args):
         write_in_place(mounted, previous.read_bytes())
         require(reload_gateway(), 'nginx -t failed for the new map AND the restored map; check the gateway now')
         raise Stop('nginx -t rejected the new route map; the previous map is back and the website was not changed')
-    require(http(port, '/web/login')[0] == 200 and http(port, '/en/')[0] == 200,
+    require(erp_answers(port) and http(port, '/en/')[0] == 200,
             'After the route map reload the ERP or website did not answer; run: sudo python3 website_release.py rollback')
     # 2. The new website from the copied folder (only this service is recreated).
     compose(project, new_dir, config_file, 'up', '-d', '--no-deps', 'website')
@@ -444,8 +473,8 @@ def stage_cutover(_args):
         if http(port, asset)[0] != 200:
             results['failures'].append('%s not served' % asset)
     results['new_assets'] = new_assets
-    results['erp_login'] = http(port, '/web/login')[0]
-    if results['erp_login'] != 200:
+    results['erp_login'] = erp_sign_in(port)[0]
+    if not erp_answers(port):
         results['failures'].append('ERP login %s' % results['erp_login'])
     report(receipt('cutover', {'image': build['image'], 'results': results}))
     require(not results['failures'], 'Checks failed after cut-over (see above); run: sudo python3 website_release.py rollback')
@@ -463,7 +492,7 @@ def stage_rollback(_args):
     reloaded = reload_gateway()
     data = {'website_healthy': healthy, 'website_image': inspect(WEBSITE)['Image'], 'gateway_reloaded': reloaded,
             'map_restored': file_sha(Path(intent['map_path'])) == intent['previous_map_sha256'],
-            'home': http(port, '/en/')[0], 'erp_login': http(port, '/web/login')[0]}
+            'home': http(port, '/en/')[0], 'erp_login': erp_sign_in(port)[0]}
     report(receipt('rollback', data))
     require(healthy and reloaded and data['website_image'] == facts['website_image'] and data['home'] == 200,
             'Rollback did not fully complete; see the results above')

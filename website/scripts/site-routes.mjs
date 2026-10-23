@@ -2,7 +2,12 @@
 import routeData from './content/route-data.json' with { type: 'json' };
 
 export const ORIGIN = 'https://jakh.net';
-export const NATIVE_SIGN_IN_HREF = 'https://jakh.net/web/login?login_version=20261016-csrf2';
+// Sign-in links (owner, 23 October 2026): customers sign in to the JAKH customer portal; the footer
+// keeps two small links, to JAKH's own CRM and to the demo ERP for leads given a demo account.
+// jakh.net/web/login itself forwards to demo.jakh.net, so old bookmarks keep working.
+export const SIGN_IN_HREFS = Object.freeze({
+  portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login',
+});
 export const LOCALES = Object.freeze(['en', 'ar']);
 export const ROUTES = Object.freeze(routeData.map(route => Object.freeze({ ...route })));
 const byPath = new Map(ROUTES.map(route => [route.path, route]));
@@ -38,7 +43,7 @@ export function isMarketingNamespace(pathname) { return /^\/(?:en|ar)(?:\/|$)/.t
 // Build consumers (Node serving, gateway mapping and sitemap) derive from this registry.
 export function publicRouteManifest() {
   return {
-    schema: 1, origin: ORIGIN, nativeSignInHref: NATIVE_SIGN_IN_HREF,
+    schema: 1, origin: ORIGIN, signInHrefs: { ...SIGN_IN_HREFS },
     pages: ROUTES.map(route => ({ id: route.id, path: route.path, locale: route.locale, file: pageFile(route) })),
     redirects: REDIRECTS.map(route => ({ ...route })),
     marketingNamespaces: ['/en/', '/ar/'], unknownMarketingStatus: 404,

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6 and R7 main assets before future code changes. These intentionally retained files are not dead source code.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6, R7 and R8 main assets before future code changes. These intentionally retained files are not dead source code.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -223,6 +223,21 @@
       "bytes": 112595,
       "sha256": "06d5afeb1acb011d678d0f334ec4e8fa1ca146f823191953beacbdab031ae659",
       "source_release": "R5 retained by published R6"
+    },
+    {
+      "path": "assets/index-DqmqCCtB.js",
+      "bytes": 466192,
+      "sha256": "32f8edab7cec4656c3bb823a2f68bb4d86d268f6533848b83d142d2d2cc24b1f"
+    },
+    {
+      "path": "assets/index-DqmqCCtB.js.br",
+      "bytes": 109667,
+      "sha256": "5958a8e5a9bb614601e654c45b6c419922a703ccb16ff6c2932a4a1a30c0db47"
+    },
+    {
+      "path": "assets/index-DqmqCCtB.js.gz",
+      "bytes": 133068,
+      "sha256": "0d682a42f8e28d52a2cd04b53ef53875fa14fd18265cfcd3a98b245a5f640fe5"
     },
     {
       "path": "assets/index-DqtZ6RxZ.js",

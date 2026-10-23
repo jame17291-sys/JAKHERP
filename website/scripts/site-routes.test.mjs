@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
-import { ROUTES, REDIRECTS, NATIVE_SIGN_IN_HREF, resolvePage, redirectFor, pageFile, alternateFor, publicRouteManifest } from './site-routes.mjs';
+import { ROUTES, REDIRECTS, SIGN_IN_HREFS, resolvePage, redirectFor, pageFile, alternateFor, publicRouteManifest } from './site-routes.mjs';
 import { SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT } from './commercial-offer.mjs';
 import { loadPage } from './page-content.mjs';
 import { pageHead, sitemapXml, structuredData, escapeHtml } from './page-seo.mjs';
@@ -35,7 +35,7 @@ test('58 real paired routes, only equivalent aliases and exact native login', ()
     assert.equal(resolvePage(path), null);
     assert.equal(REDIRECTS.find(alias => alias.from === path), undefined);
   }
-  assert.equal(NATIVE_SIGN_IN_HREF, 'https://jakh.net/web/login?login_version=20261016-csrf2');
+  assert.deepEqual({ ...SIGN_IN_HREFS }, { portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login' });
   const manifest = publicRouteManifest();
   assert.equal(manifest.pages.length, 58);
   assert.equal(manifest.redirects.length, 118);

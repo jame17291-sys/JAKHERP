@@ -104,3 +104,4 @@ html[dir=rtl]{font-family:'Noto Sans Arabic',Inter,Arial,sans-serif}html[dir=rtl
 @media(max-width:1100px){.trust-strip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.trust-strip{padding-block:24px}.trust-strip ul{grid-template-columns:1fr 1fr;gap:20px}.roles-access,.role-group,.founder-note{grid-template-columns:1fr;gap:28px;padding-block:38px}.role-outside-grid,.about-promises ul{grid-template-columns:1fr}.founder-person img,.founder-photo-placeholder{max-width:200px}.role-copy>p,.founder-story p:not(.eyebrow){font-size:16px}}
 @media(max-width:420px){.trust-strip ul{grid-template-columns:1fr}}
+.footer-sign-in{display:flex;flex-wrap:wrap;gap:6px 18px;margin-inline-start:auto}.footer-sign-in a{font-size:12px;line-height:1.7}@media(max-width:420px){.footer-sign-in{margin-inline-start:0}}

@@ -76,6 +76,31 @@ class WebsiteRelease(unittest.TestCase):
         new['environment'] = {'A': '2'}
         self.assertFalse(release.same_except_image(old, new, Path('/r/old/web'), Path('/r/new/web')))
 
+    def test_the_erp_sign_in_check_accepts_the_website_only_redirect_to_the_demo(self):
+        import http.server
+        import threading
+        answers = {}
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                status, location = answers['now']
+                self.send_response(status)
+                if location:
+                    self.send_header('Location', location)
+                self.end_headers()
+
+            def log_message(self, *args):
+                pass
+        server = http.server.HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.shutdown)
+        port = server.server_address[1]
+        for answer, expected in (((200, None), True), ((302, 'https://demo.jakh.net/web/login'), True),
+                                 ((302, 'https://elsewhere.example/web/login'), False), ((502, None), False)):
+            answers['now'] = answer
+            with self.subTest(answer=answer):
+                self.assertEqual(release.erp_answers(port), expected)
+
     def test_site_checks_report_every_failure(self):
         manifest = {'pages': ['/en/', '/en/roles/'], 'expect_text': {'/en/roles/': 'Everyone'}}
         responses = {'/en/': (200, ''), '/en/roles/': (200, 'nothing new'), '/assets/old.js': (404, ''),
