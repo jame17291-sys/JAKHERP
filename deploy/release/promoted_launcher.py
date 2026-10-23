@@ -28,9 +28,11 @@ import sys
 
 KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha256',
  'runtime_root','python_executable','import_aliases','data_destination','marker_sha256',
- 'config_sha256','database','db_role','db_ip','owner_uid','company_id','company_name',
+ 'config_sha256','database','db_role','db_ip','owner_uid','owner_login','company_id','company_name',
  'currency','addons_paths','launcher_sha256','required_modules',
  'source_manifest_sha256','runtime_manifest_sha256','module_versions'}
+# The owner's login comes from the customer record (jakh.net: 'admin'; a fresh install: an email).
+OWNER_LOGIN=re.compile(r'[^\s\x00-\x1f\x7f]{1,254}')
 SHA=re.compile(r'[0-9a-f]{64}')
 # ---- reviewed release identity (the only block that changes per release; keep in step with release.py)
 EXPECTED_RELEASE='jakh-maintenance-20261023-r6'
@@ -117,6 +119,8 @@ def validate_facts(facts):
         raise Hold('Canonical same-object compatibility contract missing')
     if set(facts['required_modules'])!=REQUIRED_MODULES:
         raise Hold('Complete expected connected/Designer module set required')
+    if not isinstance(facts['owner_login'],str) or not OWNER_LOGIN.fullmatch(facts['owner_login']):
+        raise Hold('Owner login fact required')
     if (facts['release']!=EXPECTED_RELEASE or facts['candidate_image_id']==EXPECTED_PARENT_IMAGE
             or facts['module_versions']!=EXPECTED_MODULE_VERSIONS):
         raise Hold('Exact reviewed maintenance image/version facts required')
@@ -140,13 +144,13 @@ def parse_config(data,facts):
 
 
 def owner_membership_ok(row,facts):
-    """The retained owner: active internal 'admin', member of the retained legal entity and of
+    """The retained owner: active internal user with the reviewed login, member of the retained legal entity and of
     the company it works in. Other companies of this customer's database (e.g. the sales
     demonstration company, r3 onwards) may be added; requiring exactly one made every restart
     after a demo load refuse to start (23 October 2026)."""
     if not row or len(row)!=6:return False
     active,login,company,share,companies,admin_uid=row
-    return (active is True and login=='admin' and share is False and admin_uid==facts['owner_uid']
+    return (active is True and login==facts['owner_login'] and share is False and admin_uid==facts['owner_uid']
       and isinstance(companies,list) and facts['company_id'] in companies and company in companies)
 
 

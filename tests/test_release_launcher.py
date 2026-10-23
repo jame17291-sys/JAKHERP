@@ -14,7 +14,7 @@ FACTS = {
     'overlay_sha256': 'c' * 64, 'base_receipt_sha256': 'd' * 64, 'runtime_root': '/opt/jakh-runtime',
     'python_executable': '/usr/local/bin/python', 'import_aliases': [['jakh_erp', 'odoo']],
     'data_destination': '/var/lib/jakh-odoo', 'marker_sha256': 'e' * 64, 'config_sha256': 'f' * 64,
-    'database': 'jakh_prod', 'db_role': 'jakh_app', 'db_ip': '10.64.0.66', 'owner_uid': 2, 'company_id': 1,
+    'database': 'jakh_prod', 'db_role': 'jakh_app', 'db_ip': '10.64.0.66', 'owner_uid': 2, 'owner_login': 'admin', 'company_id': 1,
     'company_name': 'My Company', 'currency': 'USD',
     'addons_paths': ['/opt/jakh-runtime/vendor/jakh_erp/addons', '/opt/jakh-runtime/addons'],
     # The eight JAKH addons first, then the modules later releases installed (cumulative).
@@ -34,7 +34,8 @@ class ReleaseLauncher(unittest.TestCase):
         for change in ({'candidate_image_id': launcher.EXPECTED_PARENT_IMAGE},
                        {'release': 'jakh-maintenance-20261021-r1'},
                        {'module_versions': {**FACTS['module_versions'], 'jakh_branding': '20.0.1.9.0'}},
-                       {'db_ip': '127.0.0.1'}, {'workers': 2}):
+                       {'db_ip': '127.0.0.1'}, {'workers': 2}, {'owner_login': ''}, {'owner_login': 'two words'},
+                       {'owner_login': None}):
             facts = {**copy.deepcopy(FACTS), **change}
             with self.subTest(change=change), self.assertRaises(launcher.Hold):
                 launcher.validate_facts(facts)
@@ -75,7 +76,7 @@ class ReleaseLauncher(unittest.TestCase):
         self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532')
 
     def test_owner_may_also_belong_to_other_companies_but_keeps_the_retained_one(self):
-        facts = {'owner_uid': 2, 'company_id': 1}
+        facts = {'owner_uid': 2, 'company_id': 1, 'owner_login': 'admin'}
         ok = launcher.owner_membership_ok
         self.assertTrue(ok((True, 'admin', 1, False, [1], 2), facts))
         self.assertTrue(ok((True, 'admin', 12, False, [1, 12], 2), facts), 'after the demo load: retained + demo company')
@@ -87,6 +88,10 @@ class ReleaseLauncher(unittest.TestCase):
                     (True, 'admin', 1, False, [1], 9), None):     # not the native admin record
             with self.subTest(row=row):
                 self.assertFalse(ok(row, facts))
+        # A fresh customer install: the owner's login is their email, taken from the customer record.
+        email = {**facts, 'owner_login': 'owner@customer.example'}
+        self.assertTrue(ok((True, 'owner@customer.example', 1, False, [1], 2), email))
+        self.assertFalse(ok((True, 'admin', 1, False, [1], 2), email))
 
     def test_entry_text_is_what_the_framework_fork_writes_into_the_runtime(self):
         spec = importlib.util.spec_from_file_location('jakh_fork_entry', ROOT / 'scripts/build_framework_fork.py')

@@ -5,8 +5,9 @@ gateway hardening: secure cookies, HSTS, no database manager; parent: the live r
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
-Run on the VM as root from the reviewed checkout:
-    sudo python3 deploy/release/release.py <stage>
+Run on the VM as root from the reviewed checkout, naming the customer system
+(deploy/tenants/<name>.json; jakh.net is "demo"):
+    sudo python3 deploy/release/release.py --tenant demo <stage>
 
 Stages (each refuses to run unless its preconditions hold, and stops at the
 first problem without guessing or retrying):
@@ -68,6 +69,7 @@ import urllib.request
 # ---------------------------------------------------------------- release identity
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
+TENANT = 'demo'   # the customer system (deploy/tenants/demo.json) this release identity belongs to
 RELEASE = 'jakh-maintenance-20261023-r6'
 RELEASE_FOLDER = 'maintenance-20261023-r6'        # receipts: ~/.jakh-releases/<folder>/
 RELEASE_DIR = '/opt/jakh-maintenance-r6-release'  # this release's receipts inside the image
@@ -111,8 +113,6 @@ PDF_APP = 'jakh-pdf-r6'
 # The parent's PDF service: stopped at cut-over (both would answer as "pdf" with different
 # tokens), started again by rollback.
 PARENT_PDF_APP = 'jakh-pdf-r5'
-PDF_NET, PDF_SUBNET = 'jakh-pdf-net', '10.67.0.0/24'
-REHEARSAL_PDF_SUBNET = '10.68.0.0/24'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; this one profile
 # (deploy/pdf/apparmor-jakh-pdf.txt) allows them to the PDF container only.
@@ -125,19 +125,27 @@ RELEASE_ROOT = RELEASES / RELEASE_FOLDER
 SOURCE = RELEASE_ROOT / 'source'
 # Reviewed upstream addons (vendor_new), shipped beside the checkout by fetch_upstream.py.
 UPSTREAM = RELEASE_ROOT / 'upstream'
-LIVE_DB = 'jakh-access-presets-r1-a4-working-db'
-DB_NET = 'jakh-access-presets-r1-a4-working-net'
-PRIVATE_NET = 'deploy_private'
-DATA_VOLUME = 'jakh-access-presets-r1-a4-working-data'
-OLD_RUNTIME = RELEASES / 'login-option1-20261020-r4-final-runtime'
 # The parent's facts are the base; only the reviewed release values change.
 PARENT_FACTS = RELEASES / PARENT_FOLDER / 'launcher-facts.private.json'
+# ---- the customer system: main() applies its record (deploy/tenants/<name>.json) over these
+# defaults, which are the demo record's values (a test keeps them equal).
+HOSTNAME = 'jakh.net'
 DATABASE = 'jakh_prod'
-WEBSITE = 'jakh-public-website-1'
+OWNER_LOGIN = 'admin'
+LIVE_DB = 'jakh-access-presets-r1-a4-working-db'
+DB_NET = 'jakh-access-presets-r1-a4-working-net'
+DATA_VOLUME = 'jakh-access-presets-r1-a4-working-data'
+PRIVATE_NET = 'deploy_private'
+APP_ALIAS = 'app'
 GATEWAY = 'jakh-public-gateway-1'
-REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
+WEBSITE = 'jakh-public-website-1'
+OLD_RUNTIME = RELEASES / 'login-option1-20261020-r4-final-runtime'
 # Docker's automatic address pools are exhausted on this host; use fixed ranges.
+REHEARSAL_SUBNET, REHEARSAL_DB_IP = '10.65.0.0/24', '10.65.0.66'
 REHEARSAL_PORT_SUBNET = '10.66.0.0/24'
+PDF_NET, PDF_SUBNET = 'jakh-pdf-net', '10.67.0.0/24'
+REHEARSAL_PDF_SUBNET = '10.68.0.0/24'
+# ---- end of the customer system's defaults
 CONTROL = '/run/control'
 # Same hardening as the live ERP container (observed by the facts stage).
 APP_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,nosuid,size=128m',
@@ -156,6 +164,43 @@ BUSINESS_PREFIXES = ('ir_', 'orm_', 'mail_', 'bus_', 'base_', 'web_', 'res_users
 
 class Stop(RuntimeError):
     pass
+
+
+def tenant_records():
+    """deploy/release/tenant_records.py, loaded by path (this file also runs from a test or a copy)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('jakh_tenant_records', Path(__file__).resolve().with_name('tenant_records.py'))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def apply_tenant(record):
+    """Point every stage at one customer system's names (a validated tenant record)."""
+    global HOSTNAME, DATABASE, OWNER_LOGIN, LIVE_DB, DB_NET, DATA_VOLUME, PRIVATE_NET, APP_ALIAS, GATEWAY, WEBSITE
+    global OLD_RUNTIME, REHEARSAL_SUBNET, REHEARSAL_DB_IP, REHEARSAL_PORT_SUBNET, PDF_NET, PDF_SUBNET, REHEARSAL_PDF_SUBNET
+    HOSTNAME, DATABASE, OWNER_LOGIN = record['hostname'], record['database'], record['owner_login']
+    LIVE_DB, DB_NET, DATA_VOLUME = record['db_container'], record['db_network'], record['data_volume']
+    PRIVATE_NET, APP_ALIAS = record['app_network'], record['app_alias']
+    GATEWAY, WEBSITE = record['gateway_container'], record['website_container']
+    OLD_RUNTIME = RELEASES / record['serving_config_folder']
+    PDF_NET, PDF_SUBNET = record['pdf_network'], record['pdf_subnet']
+    rehearsal = record['rehearsal']
+    REHEARSAL_SUBNET, REHEARSAL_DB_IP = rehearsal['subnet'], rehearsal['db_ip']
+    REHEARSAL_PORT_SUBNET, REHEARSAL_PDF_SUBNET = rehearsal['port_subnet'], rehearsal['pdf_subnet']
+
+
+def select_tenant(name):
+    """The named, validated record; every record must also agree with the others on its host."""
+    records = tenant_records()
+    try:
+        records.load_all()
+        record = records.load(name)
+    except records.RecordError as error:
+        raise Stop('Tenant records: %s' % error)
+    require(record['name'] == TENANT, 'This release identity belongs to tenant %r, not %r' % (TENANT, name))
+    apply_tenant(record)
+    return record
 
 
 def require(condition, message):
@@ -242,9 +287,9 @@ def http_status(port, path, method='GET', headers=None, data=None):
 
 
 def http_full(port, path, method='GET', headers=None, data=None):
-    """Status, response header pairs and body of one request as jakh.net, without following redirects."""
+    """Status, response header pairs and body of one request as the tenant's address, without following redirects."""
     request = urllib.request.Request('http://127.0.0.1:%s%s' % (port, path), method=method, data=data,
-                                     headers={'Host': 'jakh.net', **(headers or {})})
+                                     headers={'Host': HOSTNAME, **(headers or {})})
 
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
@@ -257,9 +302,10 @@ def http_full(port, path, method='GET', headers=None, data=None):
         return error.code, list(error.headers.items()), error.read().decode(errors='replace')
 
 
-# A browser's websocket opening request for /websocket on jakh.net (live notifications).
-WEBSOCKET_REQUEST = ('GET /websocket HTTP/1.1\r\nHost: jakh.net\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n'
-                     'Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\nOrigin: https://jakh.net\r\n\r\n')
+def websocket_request():
+    """A browser's websocket opening request for /websocket on the tenant's address; %s is the key."""
+    return ('GET /websocket HTTP/1.1\r\nHost: {host}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n'
+            'Sec-WebSocket-Key: %s\r\nSec-WebSocket-Version: 13\r\nOrigin: https://{host}\r\n\r\n').format(host=HOSTNAME)
 
 
 def websocket_status(port, host='127.0.0.1'):
@@ -268,7 +314,7 @@ def websocket_status(port, host='127.0.0.1'):
     import socket
     try:
         with socket.create_connection((host, port), timeout=15) as connection:
-            connection.sendall((WEBSOCKET_REQUEST % base64.b64encode(os.urandom(16)).decode()).encode())
+            connection.sendall((websocket_request() % base64.b64encode(os.urandom(16)).decode()).encode())
             line = connection.recv(1024).split(b'\r\n', 1)[0].decode(errors='replace').split()
     except OSError:
         return None
@@ -291,7 +337,7 @@ def evented_port_status(container):
     script = ('import base64, os, socket\n'
               'c = socket.create_connection(("127.0.0.1", 8072), timeout=15)\n'
               'c.sendall((%r %% base64.b64encode(os.urandom(16)).decode()).encode())\n'
-              'print("STATUS", c.recv(1024).split(b"\\r\\n", 1)[0].decode().split()[1])\n' % WEBSOCKET_REQUEST)
+              'print("STATUS", c.recv(1024).split(b"\\r\\n", 1)[0].decode().split()[1])\n' % websocket_request())
     result = run('docker', 'exec', '-i', '--user', '101:101', container, 'python', '-B', '-', input=script.encode(),
                  check=False, timeout=60)
     match = re.search(r'STATUS (\d{3})', (result.stdout or b'').decode(errors='replace'))
@@ -392,7 +438,7 @@ def upstream_args(expected):
 
 def stage_facts(_args):
     app, db = inspect(LIVE_APP), inspect(LIVE_DB)
-    website, gateway = inspect(WEBSITE), inspect(GATEWAY)
+    website, gateway = (inspect(WEBSITE) if WEBSITE else {}), inspect(GATEWAY)
 
     def summary(container):
         host, config = container.get('HostConfig') or {}, container.get('Config') or {}
@@ -590,7 +636,8 @@ def stage_build(_args):
     facts = json.loads(PARENT_FACTS.read_text())
     facts.update(release=RELEASE, candidate_image_id=image, source_manifest_sha256=overlay['manifest_sha256'],
                  runtime_manifest_sha256=overlay['runtime_manifest_sha256'], launcher_sha256=file_sha(launcher),
-                 module_versions=dict(MODULE_VERSIONS), required_modules=sorted(set(facts['required_modules']) | set(NEW_MODULES)))
+                 module_versions=dict(MODULE_VERSIONS), required_modules=sorted(set(facts['required_modules']) | set(NEW_MODULES)),
+                 owner_login=OWNER_LOGIN)
     write_private_facts(RELEASE_ROOT / 'launcher-facts.private.json', facts)
     # Website: the running image plus the changed server files, if any.
     website_image = None
@@ -1058,7 +1105,7 @@ def stage_cutover(_args):
             inspect(LIVE_DB)['NetworkSettings']['Networks'][DB_NET]['IPAddress'])
     start_pdf(PDF_APP, image, PDF_NET)
     run_app(NEW_APP, image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'launcher-facts.private.json',
-            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET, PDF_NET], aliases=['app', None], pdf=True,
+            RELEASE_ROOT / 'promoted_launcher.py', extra_networks=[PRIVATE_NET, PDF_NET], aliases=[APP_ALIAS, None], pdf=True,
             workers=WORKERS)
     require(wait_http(port, attempts=120), 'New ERP did not answer through the gateway; run the rollback stage')
     results, versions = checks(port, LIVE_DB, user, details['counts'])
@@ -1495,10 +1542,12 @@ STAGES = {'facts': stage_facts, 'webfacts': stage_webfacts, 'build': stage_build
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
+    parser.add_argument('--tenant', required=True, help='the customer system, deploy/tenants/<name>.json (jakh.net: demo)')
     args = parser.parse_args()
     if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
         sys.exit('Run with sudo from the operator account')
     try:
+        select_tenant(args.tenant)
         STAGES[args.stage](args)
     except Stop as error:
         print('STOPPED: ' + str(error), file=sys.stderr)

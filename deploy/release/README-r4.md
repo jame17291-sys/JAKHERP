@@ -200,6 +200,18 @@ gateway. No new modules, no demo stages.
   packs the source alone (no upstream apps) and prints the `gcloud compute ssh … <`
   command that creates the new release folder.
 
+**From r7: customer records (23 October 2026, `deploy/CUSTOMER-SETUP-PLAN.md`).**
+Every `release.py` command names the customer system: `sudo python3
+deploy/release/release.py --tenant demo <stage>` (jakh.net is `demo`). The tool
+loads `deploy/tenants/<name>.json`, checks every record (formats, ranges, no
+collisions on a host) and refuses a release whose identity block (`TENANT`) is for
+another system. Hostname, database, containers, volumes, networks, the serving
+configuration folder, PDF and rehearsal ranges and the owner login come from the
+record; the build writes the owner login into the launcher facts
+(`owner_login`), which the launcher's owner check now uses instead of `admin`.
+Per-tenant release identities (parent image, folders) still live in the identity
+block; step 2 of the plan moves them to receipts.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

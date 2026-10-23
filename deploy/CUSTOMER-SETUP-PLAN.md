@@ -1,0 +1,70 @@
+# Customer set-up plan
+
+Agreed 23 October 2026. The owner asked for a reviewed, rehearsed way to give a
+customer their own database, files, backups and address, and to move the demo off
+the live database, and delegated the decisions below ("best practices").
+
+## Decisions
+
+1. **One deployment per customer.** Each paying customer gets their own Google
+   Cloud project (their billing account, JAKH granted admin access) and one VM in
+   the region agreed with them, running the same hardened stack as jakh.net:
+   PostgreSQL, the ERP with workers, the sandboxed PDF service, the gateway behind
+   Cloudflare, off-VM backups to a bucket in their project with a monthly restore
+   test, and an uptime check. This matches the website ("Google Cloud hosting is
+   sized per project and paid directly to Google"; location, backups and residency
+   "agreed for each customer deployment"), isolates data and outages, and makes the
+   hosting cost the customer's own. Trade-off: releases repeat per VM (automate
+   later).
+2. **Address:** `<customer>.jakh.net` by default; a customer's own domain later.
+3. **Support access:** each customer system has its own owner (invited by email)
+   and a separate, audited JAKH support user that the customer can deactivate. No
+   shared passwords; never in chat or source.
+4. **Demo split:** the current jakh.net database becomes the demo at
+   `demo.jakh.net` (fictional data, resettable, "View as"); JAKH's own business
+   (website enquiries first) moves to a fresh internal system created with the new
+   tooling. Until then, do not reset the demo database: it still holds the real
+   enquiries.
+
+Decided per customer, outside the code: hosting region (check what Google Cloud
+offers for each customer's requirements) and the legal terms / data-processing
+agreement.
+
+## Starting point (23 October 2026)
+
+- jakh.net runs one stack and one database (`jakh_prod`) with the fictional "My
+  Company" scenario, the "JAKH Demo Contracting LLC" demo and the real website
+  enquiries.
+- The release tool, backups, the launcher guard and the gateway were written for
+  that one stack: names were literal, the guard expected the login `admin`, and
+  the gateway answers only `jakh.net`.
+- `deploy/compose.yaml` (one Compose project per customer, empty-database `init`
+  with an owner email) exists but was never accepted on a host.
+- The jakh.net VM: 2 vCPU, 8 GB, about 12 GB free disk.
+
+## Steps
+
+| Step | Work | Owner involvement |
+|---|---|---|
+| 1 | **Customer records** (`deploy/tenants/<name>.json`): every name of a customer system in one reviewed file. The release tool requires `--tenant` and reads the record; the launcher takes the owner login from its facts. jakh.net becomes the record `demo` with its current names (nothing live renamed). | Next ERP release only |
+| 2 | **Set-up tool** `tenant.py` (staged, receipts): `plan`, `create`, `init` (empty database only, owner email), `serve`, `route`, `backup`, `monitor`, `retire`. Gateway entries per address; backups per tenant; release identities per tenant from receipts instead of code. | No |
+| 3 | **Demo split**: `demo.jakh.net` for the current database; JAKH's own system created with the tool; website enquiries moved there. | Cloud Shell, Cloudflare |
+| 4 | **Customer zero**: a fictional customer in a fresh Google Cloud project through the whole life cycle (set up, owner invitation, workbook import, users per designation, backup and restore test, a release with rollback, restart check, uptime alert, retire). | Yes |
+| 5 | **First-customer runbook** and go/no-go checklist (onboarding, training, go-live, offboarding and export). | Review |
+
+## Progress
+
+- **Step 1 (23 October 2026, in source, ships with the next ERP release):** records
+  in `deploy/tenants/` (`demo.json` = today's jakh.net names), validator
+  `deploy/release/tenant_records.py`, `release.py --tenant` required, owner login in
+  the launcher facts. Not yet: backups per tenant (`jakh_backup.py` still has the
+  demo names as defaults), release identities per tenant, `tenant.py`.
+
+## Customer records
+
+A record holds names and network ranges only, never secrets. One file per
+customer system in `deploy/tenants/`; `deploy/release/tenant_records.py` validates
+it (name formats, valid and non-overlapping ranges, the rehearsal database address
+inside its range) and checks that systems on the same host share no container,
+volume, network, database container, address or range. Shared on a host: the
+gateway, the website and the gateway's private network.

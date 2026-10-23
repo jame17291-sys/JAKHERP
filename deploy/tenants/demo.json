@@ -1,0 +1,25 @@
+{
+ "schema": 1,
+ "name": "demo",
+ "host": "instance-20261015-185136 (project-ac4b53c4-ae4e-44ca-a52, us-central1-a)",
+ "purpose": "Today's jakh.net ERP: the fictional My Company scenario, the JAKH Demo Contracting LLC sales demo and, until the demo split, the real website enquiries. Becomes demo.jakh.net (deploy/CUSTOMER-SETUP-PLAN.md).",
+ "hostname": "jakh.net",
+ "database": "jakh_prod",
+ "owner_login": "admin",
+ "db_container": "jakh-access-presets-r1-a4-working-db",
+ "db_network": "jakh-access-presets-r1-a4-working-net",
+ "data_volume": "jakh-access-presets-r1-a4-working-data",
+ "app_network": "deploy_private",
+ "app_alias": "app",
+ "gateway_container": "jakh-public-gateway-1",
+ "website_container": "jakh-public-website-1",
+ "serving_config_folder": "login-option1-20261020-r4-final-runtime",
+ "pdf_network": "jakh-pdf-net",
+ "pdf_subnet": "10.67.0.0/24",
+ "rehearsal": {
+  "subnet": "10.65.0.0/24",
+  "db_ip": "10.65.0.66",
+  "port_subnet": "10.66.0.0/24",
+  "pdf_subnet": "10.68.0.0/24"
+ }
+}
