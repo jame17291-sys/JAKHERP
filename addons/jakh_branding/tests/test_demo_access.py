@@ -39,7 +39,10 @@ class TestDemoAccess(HttpCase):
 
     def call(self, payload=None, key=KEY, raw=None):
         headers = {'Content-Type': 'application/json', **({'Authorization': 'Bearer ' + key} if key else {})}
-        return self.url_open('/jakh/demo-access', data=raw if raw is not None else json.dumps(payload), headers=headers)
+        self.env.flush_all()
+        response = self.url_open('/jakh/demo-access', data=raw if raw is not None else json.dumps(payload), headers=headers)
+        self.env.invalidate_all()   # read what the request wrote, not this test's cache
+        return response
 
     def grant(self, email=EMAIL, name='Qa Lead Person', days=3):
         response = self.call({'action': 'grant', 'email': email, 'name': name, 'days': days})
@@ -51,6 +54,7 @@ class TestDemoAccess(HttpCase):
             [('jakh_demo_lead', '=', True), ('jakh_demo_email_sha256', '=', email_digest(email))])
 
     def session_info(self):
+        self.env.flush_all()
         return self.make_jsonrpc_request('/web/session/get_session_info')
 
     def sign_in(self, login, password):
