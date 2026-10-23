@@ -1,4 +1,5 @@
 """tenant.py: a new customer system, stage by stage, with Docker simulated (no containers are touched)."""
+import contextlib
 from contextlib import redirect_stdout
 import copy
 import http.server
@@ -932,6 +933,65 @@ class TenantTool(unittest.TestCase):
         self.assertTrue(kept.name.startswith('ops-discarded-'))
         self.assertEqual(sorted(path.name for path in kept.iterdir()), ['create.receipt.json', 'discard.receipt.json', 'plan.receipt.json'])
         self.assertEqual(json.loads((kept / 'discard.receipt.json').read_text())['stages_before'], ['create', 'plan'])
+
+    def mail(self, env, erp_result, asked=None):
+        """Run the mail stage on a served ops; returns (commands, inputs, printed)."""
+        self.served()
+        commands, inputs = [], []
+
+        def fake_run(*args, input=None, **kwargs):
+            commands.append(list(args))
+            inputs.append(input or b'')
+            return SimpleNamespace(returncode=0, stderr=b'', stdout=('JAKH_MAIL_RESULT ' + json.dumps(erp_result) + '\n').encode())
+        patches = [mock.patch.multiple(release, running=lambda name: True, inspect=lambda name: {'Config': {'Env': env}}),
+                   mock.patch.object(tenant, 'run', fake_run)]
+        if asked:
+            patches += [mock.patch('builtins.input', return_value=asked[0]), mock.patch('getpass.getpass', return_value=asked[1])]
+        printed = io.StringIO()
+        with contextlib.ExitStack() as stack:
+            for patcher in patches:
+                stack.enter_context(patcher)
+            stack.enter_context(redirect_stdout(printed))
+            try:
+                tenant.stage_mail(None)
+            finally:
+                self.printed = printed.getvalue()
+        return commands, inputs
+
+    def test_mail_uses_the_websites_brevo_key_without_it_ever_leaving_the_server(self):
+        key = 'xkeysib-' + 'a1' * 30
+        env = ['BREVO_API_KEY=' + key, 'SMTP_FROM=notifications@jakh.net', 'ENQUIRY_RECIPIENT=owner.private@jakh-mail.example']
+        sent = {'brevo_key_accepted': True, 'test_email_state': 'sent', 'companies_linked': [1],
+                'brevo_error': 'echo of ' + key}
+        commands, inputs = self.mail(env, sent)
+        self.assertEqual(commands[0][:4], ['docker', 'exec', '-i', '--user'])
+        self.assertIn('jakh-ops-live', commands[0])
+        self.assertNotIn(key, ' '.join(commands[0]), 'never in a command line')
+        script = inputs[0].decode()
+        self.assertIn(repr(key), script, 'the key reaches the ERP with the script on standard input')
+        self.assertIn("'Brevo (jakh.net)'", script)
+        self.assertIn("'notifications@jakh.net'", script)
+        self.assertIn('browse(2)', script, "the owner from this system's facts gets the test email")
+        done = (self.home / '.jakh-tenants/ops/mail.receipt.json').read_text()
+        for text in (done, self.printed):
+            self.assertNotIn(key, text)
+            self.assertNotIn('owner.private@jakh-mail.example', text)
+        self.assertEqual(json.loads(done)['results']['brevo_error'], 'echo of [key]')
+
+    def test_mail_refuses_a_missing_key_and_reports_a_refused_one(self):
+        with self.assertRaisesRegex(release.Stop, 'no Brevo key or sender; nothing was changed'):
+            self.mail(['SMTP_FROM=notifications@jakh.net'], {})
+        with self.assertRaisesRegex(release.Stop, 'Brevo did not accept the key'):
+            self.mail(['BREVO_API_KEY=' + 'k' * 40, 'SMTP_FROM=notifications@jakh.net'],
+                      {'brevo_key_accepted': False, 'brevo_error': 'Key not found', 'test_email_state': 'not attempted'})
+
+    def test_mail_on_a_server_without_the_website_asks_for_the_sender_and_a_hidden_key(self):
+        here = dict(ops_record(), website_container=None, website_enquiries=False)
+        (self.tenants / 'ops.json').write_text(json.dumps(here))
+        commands, inputs = self.mail([], {'brevo_key_accepted': True, 'test_email_state': 'sent'},
+                                     asked=('erp@customer.example', 'h' * 40))
+        self.assertIn("'Brevo (customer.example)'", inputs[0].decode())
+        self.assertIn(repr('h' * 40), inputs[0].decode())
 
     def test_the_scripts_run_inside_the_image_compile(self):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):

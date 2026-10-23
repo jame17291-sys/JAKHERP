@@ -46,6 +46,10 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           folder; the receipts are kept in ~/.jakh-tenants/retired/), so set-up can
           start again from plan
   restart-check  read-only, any time: would the ERP start again (restart, crash, reboot)?
+  mail    after serve: outgoing mail through Brevo as on jakh.net (server, sender alias
+          domain, one test email to the owner); on a host with the website, its own key
+          and sender are read there, otherwise asked for (hidden); the key is never
+          printed, in a command line or a receipt
 
 A release of a served system (receipts in ~/.jakh-tenants/NAME/releases/<release folder>/).
 The release is the one this checkout's launcher belongs to, with its image and image-level
@@ -648,6 +652,47 @@ def stage_status(_args):
                     'receipts': sorted(str(path.relative_to(ROOT)) for path in ROOT.rglob('*.receipt.json')) if ROOT.exists() else []})
 
 
+def website_setting(name):
+    """One value of the host website's configuration (its container environment), never printed."""
+    variables = release.inspect(RECORD['website_container'])['Config']['Env'] or []
+    values = [item.split('=', 1)[1].strip() for item in variables if item.startswith(name + '=')]
+    return values[0] if len(values) == 1 else None
+
+
+def stage_mail(_args):
+    """Outgoing mail through Brevo, as jakh.net's ERP has it (release.py MAIL_SCRIPT): the server, the
+    sender's alias domain, and one test email to the owner. On a host with the website, its own Brevo
+    key and sender are used, read here from its configuration; otherwise both are asked for on the
+    terminal (hidden key). The key reaches the ERP with the script on standard input only; it is
+    never printed, in a command line or in a receipt."""
+    import getpass
+    new_system()
+    current = state()
+    require(release.running(current['app']), '%s is not running' % current['app'])
+    if RECORD['website_container']:
+        key, sender = website_setting('BREVO_API_KEY'), website_setting('SMTP_FROM')
+        require(key and sender, 'The website %s has no Brevo key or sender; nothing was changed' % RECORD['website_container'])
+    else:
+        sender = input('Sender address (for example notifications@customer-domain): ').strip()
+        key = getpass.getpass('Brevo API key (input hidden): ').strip()
+    require(len(key) >= 32 and not any(c.isspace() for c in key), 'That does not look like a Brevo API key; nothing was changed')
+    require(records.EMAIL.fullmatch(sender), 'The sender is not an email address; nothing was changed')
+    domain = sender.split('@', 1)[1]
+    owner_uid = json.loads(Path(current['facts']).read_text())['owner_uid']
+    script = release.MAIL_SCRIPT % (key, 'Brevo (%s)' % domain, domain, domain, domain, owner_uid, sender)
+    result = run('docker', 'exec', '-i', '--user', '101:101', current['app'], 'python', '-B', '-m', 'jakh_erp', 'shell',
+                 '-c', release.CONTROL + '/clone.conf', '-d', RECORD['database'], '--no-http', input=script.encode(),
+                 check=False, timeout=600)
+    text = (result.stdout or b'').decode(errors='replace')
+    line = next((row for row in text.splitlines() if row.startswith('JAKH_MAIL_RESULT ')), None)
+    require(line, 'The ERP did not report the mail result (exit %s); see: docker logs %s' % (result.returncode, current['app']))
+    erp = json.loads(line.split(' ', 1)[1])
+    erp = {name: (value.replace(key, '[key]') if isinstance(value, str) else value) for name, value in erp.items()}
+    release.report(receipt('mail', {'sender': sender, 'results': erp}))
+    require(erp.get('brevo_key_accepted') and erp.get('test_email_state') == 'sent',
+            'Brevo did not accept the key or the test email; see the results above')
+
+
 def stage_restart_check(_args):
     """Read-only, any time: would this system's ERP start again after a restart, a crash or a reboot?"""
     new_system()
@@ -1203,7 +1248,7 @@ STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts
           'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status, 'restart-check': stage_restart_check,
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
-          'retire-remove': stage_retire_remove, 'discard': stage_discard}
+          'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail}
 
 
 def main():
