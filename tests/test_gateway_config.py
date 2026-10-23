@@ -12,14 +12,16 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('jakh_gateway_config', ROOT / 'deploy/release/gateway_config.py')
 gateway = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gateway)
-DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
+# jakh.net's record as a new system's neighbour; tests of its own alias (demo.jakh.net) use DEMO_RECORD.
+DEMO_RECORD = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
+DEMO = dict(DEMO_RECORD, aliases=[])
 COMMITTED = (ROOT / 'gateway/nginx.conf').read_text()
 BASE = gateway.strip(COMMITTED)   # jakh.net's own configuration, without generated entries
 
 
 def ops():
     record = copy.deepcopy(DEMO)
-    record.update(name='ops', adopted=False, hostname='ops.jakh.net', app_alias='app-ops', purpose="JAKH's own business system",
+    record.update(name='ops', adopted=False, hostname='ops.jakh.net', aliases=[], app_alias='app-ops', purpose="JAKH's own business system",
                   owner_login='owner@jakh.example', db_role='jakh_ops_app', company_name='JAKH Business Test',
                   country='AE', currency='AED')
     return record
@@ -90,6 +92,25 @@ class GatewayConfig(unittest.TestCase):
             gateway.render(BASE.replace('proxy_pass http://jakh_erp;\n        }\n        location / {\n            return 404;',
                                         'proxy_pass http://jakh_erp;\n            proxy_pass http://jakh_erp;\n        }\n'
                                         '        location / {\n            return 404;'), [DEMO, receiver])
+
+    def test_an_alias_of_jakh_nets_erp_gets_its_own_hardened_server_and_jakh_net_is_unchanged(self):
+        self.assertEqual(DEMO_RECORD['aliases'], ['demo.jakh.net'])
+        text = gateway.render(BASE, [DEMO_RECORD, ops()])
+        self.assertTrue(text.startswith(BASE[:-2]), "jakh.net's own part is kept as it is")
+        region = text[text.index(gateway.BEGIN):text.index(gateway.END)]
+        demo = region[region.index('upstream jakh_erp_demo {'):region.index('upstream jakh_erp_ops {')]
+        for line in ('server app:8069 resolve;', 'server app:8072 resolve;', 'server app:8069 resolve backup;',
+                     'server_name demo.jakh.net;', 'add_header Strict-Transport-Security "max-age=31536000" always;',
+                     'proxy_cookie_flags ~ secure samesite=lax;', 'location ^~ /web/database/ {', 'location ^~ /jakh-intake/ {',
+                     'proxy_pass http://jakh_erp_demo_websocket;', 'proxy_pass http://jakh_erp_demo;'):
+            self.assertIn(line, demo)
+        self.assertEqual(text.count('server_name jakh.net;'), 1)
+        self.assertNotIn('server_name jakh.net demo.jakh.net', text, "jakh.net's address stays in its own server")
+        self.assertEqual(gateway.render(text, [DEMO, ops()]), gateway.render(BASE, [DEMO, ops()]), 'removing the alias removes only it')
+        self.assertEqual(gateway.render(BASE, [DEMO_RECORD]).count('server {'), BASE.count('server {') + 1)
+        self.assertEqual(gateway.served_names(DEMO_RECORD), ['demo.jakh.net'])
+        self.assertEqual(gateway.served_names(dict(ops(), aliases=['erp.customer.example'])), ['ops.jakh.net', 'erp.customer.example'])
+        self.assertIn('server_name ops.jakh.net erp.customer.example;', gateway.render(BASE, [DEMO, dict(ops(), aliases=['erp.customer.example'])]))
 
     def test_systems_on_another_host_are_not_added(self):
         folder = tempfile.TemporaryDirectory()

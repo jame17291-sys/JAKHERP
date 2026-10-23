@@ -37,7 +37,8 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           the server, such as jakh.net, still answers); any failure puts the previous file
           back. route-rollback puts it back on purpose. On a customer's own server the
           reviewed file is gateway/customer-host.nginx.conf plus its systems' entries.
-          Add and route one system at a time.
+          A record's aliases (extra addresses, such as a customer's own domain) are
+          served and checked the same way. Add and route one system at a time.
           The address also needs its Cloudflare hostname (the owner adds it).
   status  read-only: this system's containers and receipts
   discard  irreversible, --confirm NAME: only for a system never served (set-up stopped
@@ -87,7 +88,8 @@ Retiring a system, after the customer confirmed the exit and export in writing
                  the record (regenerating gateway/nginx.conf on jakh.net's server)
 
 Adopted systems (records with "adopted": true, such as demo = jakh.net) are never
-created, initialised, served, routed, released or retired from here (jakh.net: release.py).
+created, initialised, served, released or retired from here (jakh.net: release.py); route
+and route-rollback only add or remove their aliases (demo.jakh.net), never their own address.
 Backups: deploy/offsite/jakh_backup.py --tenant NAME install.
 """
 import argparse
@@ -550,9 +552,12 @@ def stage_serve(_args):
 
 
 def others_answer(port):
-    """Through the gateway: every other system on this server (jakh.net's too) still shows its login."""
-    return {'still_answers:' + record['hostname']: release.http_full(port, '/web/login', headers={'Host': record['hostname']})[0] == 200
-            for record in on_host() if record['name'] != RECORD['name']}
+    """Through the gateway: every other address on this server still shows its login: the other
+    systems' addresses and aliases, and an adopted system's own address (route adds only its aliases)."""
+    names = [name for record in on_host() if record['name'] != RECORD['name'] for name in [record['hostname'], *record['aliases']]]
+    if RECORD['adopted']:
+        names.insert(0, RECORD['hostname'])
+    return {'still_answers:' + name: release.http_full(port, '/web/login', headers={'Host': name})[0] == 200 for name in names}
 
 
 # Inside the website container, to the URL the website itself sends enquiries to (its
@@ -579,35 +584,53 @@ def enquiry_listener_answer():
 
 
 def route_checks(port):
-    """Through the gateway: this system's address is served, hardened, and the others still answer."""
+    """Through the gateway: every address route adds is served and hardened (an alias's checks are
+    named key:alias), and every other address still answers."""
     def values(headers, name):
         return [value for key, value in headers if key.lower() == name]
-    status, headers, body = release.http_full(port, '/web/login')
-    cookies = values(headers, 'set-cookie')
-    results = {'login': status == 200 and 'jakh-login-shell' in body,
-               'cookies_secure_samesite': bool(cookies) and all('; secure' in c.lower() and 'samesite=lax' in c.lower() for c in cookies),
-               'hsts': values(headers, 'strict-transport-security') == ['max-age=31536000'],
-               'database_manager_hidden': release.http_status(port, '/web/database/manager')[0] == 404,
-               'websocket': release.websocket_accepted(lambda: release.websocket_status(port))}
+    results = {}
+    for address in gateway_config.served_names(RECORD):
+        suffix = '' if address == RECORD['hostname'] else ':' + address
+        release.HOSTNAME = address   # the Host the release helpers send, websocket included
+        try:
+            status, headers, body = release.http_full(port, '/web/login')
+            cookies = values(headers, 'set-cookie')
+            results.update({
+                'login' + suffix: status == 200 and 'jakh-login-shell' in body,
+                'cookies_secure_samesite' + suffix: bool(cookies) and all('; secure' in c.lower() and 'samesite=lax' in c.lower()
+                                                                          for c in cookies),
+                'hsts' + suffix: values(headers, 'strict-transport-security') == ['max-age=31536000'],
+                'database_manager_hidden' + suffix: release.http_status(port, '/web/database/manager')[0] == 404,
+                'websocket' + suffix: release.websocket_accepted(lambda: release.websocket_status(port))})
+        finally:
+            release.HOSTNAME = RECORD['hostname']
     if RECORD['website_enquiries']:
         results['enquiry_listener'] = enquiry_listener_answer()
     results.update(others_answer(port))
     return results
 
 
+def routable():
+    """A new system once served, or an adopted one (jakh.net) for its aliases only."""
+    if RECORD['adopted']:
+        require(RECORD['aliases'], '%s is an adopted system; route only adds its aliases, and it has none' % RECORD['name'])
+    else:
+        read_receipt('serve')
+
+
 def stage_route(_args):
-    new_system()
-    read_receipt('serve')
+    routable()
     here = gateway_config.host_records(RECORD['name'])
     try:
         reviewed = gateway_config.reviewed(here, SOURCE)
     except ValueError:
         reviewed = ''
-    require(f'server_name {RECORD["hostname"]};' in reviewed,
+    require('server_name %s;' % ' '.join(gateway_config.served_names(RECORD)) in reviewed,
             "This checkout's gateway/nginx.conf does not hold this system's reviewed entry; regenerate and review it")
     without = gateway_config.render(reviewed, [record for record in here if record['name'] != RECORD['name']])
     live = release.gateway_conf_path()
     current = live.read_text()
+    ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)   # an adopted system has no folder before its first route
     previous = ROOT / 'previous-nginx.conf'
     if current != reviewed:
         require(current == without, 'The live gateway configuration is not the reviewed one without this system; inspect it first')
@@ -629,11 +652,12 @@ def stage_route(_args):
         raise Stop('Gateway checks failed (%s); the previous configuration is %s' % (
             ', '.join('%s: %s' % (key, results[key]) for key in failed),
             'back in place' if restored else 'written but nginx -t failed; check the gateway now'))
-    release.report(receipt('route', {'hostname': RECORD['hostname'], 'sha256': release.sha(reviewed.encode()), 'results': results}))
+    release.report(receipt('route', {'hostname': RECORD['hostname'], 'names': gateway_config.served_names(RECORD),
+                                     'sha256': release.sha(reviewed.encode()), 'results': results}))
 
 
 def stage_route_rollback(_args):
-    new_system()
+    routable()
     previous = ROOT / 'previous-nginx.conf'
     require(previous.is_file(), 'No saved previous gateway configuration')
     live = release.gateway_conf_path()

@@ -5,7 +5,9 @@ render(base, records) returns the gateway nginx.conf with one server block per n
 (not adopted) system on the host: its own address; the same security headers, Secure
 SameSite cookies, HSTS and proxy settings as jakh.net; Odoo's database manager and the
 website intake hidden; /websocket to the system's evented port with 8069 as backup;
-everything else to its ERP. The one new system whose record has "website_enquiries"
+everything else to its ERP. Extra addresses of a system ("aliases", a customer's own domain
+or demo.jakh.net for jakh.net's ERP) are served the same way; an adopted system such as
+jakh.net gets only its aliases here. The one new system whose record has "website_enquiries"
 also gets the website's internal enquiry listener (a copy of the base's, made the
 default server of port 8081, which the website calls by address); without it the base
 listener sends them to jakh.net's ERP again. jakh.net's own server is never changed, and
@@ -50,7 +52,7 @@ SERVER = """    upstream {upstream} {{
     # {name}: {purpose_line}
     server {{
         listen 8080;
-        server_name {hostname};
+        server_name {server_names};
         client_max_body_size 100m;
         client_body_timeout 15s;
         add_header Strict-Transport-Security "max-age=31536000" always;
@@ -106,10 +108,17 @@ def strip(text):
     return text[:start] + text[end:]
 
 
+def served_names(record):
+    """The addresses the generated configuration serves for a system: a new system's own address
+    and every alias ("aliases"); an adopted system (jakh.net) keeps its address in the base file
+    and gets only its aliases here, with the same hardening as a new system."""
+    return ([] if record['adopted'] else [record['hostname']]) + list(record['aliases'])
+
+
 def server_block(record):
     upstream = 'jakh_erp_' + record['name'].replace('-', '_')
-    purpose = ' '.join(record['purpose'].split())[:100]
-    return SERVER.format(upstream=upstream, alias=record['app_alias'], hostname=record['hostname'],
+    purpose = ' '.join(record['purpose'].split()).split('. ')[0][:100]   # its first sentence
+    return SERVER.format(upstream=upstream, alias=record['app_alias'], server_names=' '.join(served_names(record)),
                          name=record['name'], purpose_line=purpose)
 
 
@@ -142,7 +151,7 @@ def enquiry_listener(base, record):
 
 def render(base, records):
     text = strip(base)
-    new = sorted((record for record in records if not record['adopted']), key=lambda record: record['name'])
+    new = sorted((record for record in records if served_names(record)), key=lambda record: record['name'])
     if not new:
         return text
     if not text.endswith('}\n'):

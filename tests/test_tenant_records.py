@@ -21,7 +21,7 @@ DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
 def second(**changes):
     """A second system on the demo host with its own names and ranges."""
     record = copy.deepcopy(DEMO)
-    record.update(name='ops', purpose='JAKH own business', hostname='ops.jakh.net', database='jakh_ops',
+    record.update(name='ops', purpose='JAKH own business', hostname='ops.jakh.net', aliases=[], database='jakh_ops',
                   owner_login='owner@jakh.net', db_container='jakh-ops-db', db_network='jakh-ops-db-net',
                   data_volume='jakh-ops-data', pg_volume='jakh-ops-pg', db_subnet='10.74.0.64/28', db_ip='10.74.0.66',
                   app_alias='app-ops', pdf_network='jakh-ops-pdf-net',
@@ -155,6 +155,16 @@ class TenantRecords(unittest.TestCase):
         records.check_host([copy.deepcopy(DEMO), receiver, dict(other, website_enquiries=False)])
         with self.assertRaisesRegex(records.RecordError, 'Only one system'):
             records.check_host([copy.deepcopy(DEMO), receiver, other])
+
+    def test_aliases_are_extra_addresses_unique_on_their_host(self):
+        self.assertEqual(records.validate(copy.deepcopy(DEMO))['aliases'], ['demo.jakh.net'])
+        for aliases in ('demo.jakh.net', ['demo..jakh.net'], ['demo.jakh.net', 'demo.jakh.net'], ['jakh.net'], [7]):
+            with self.subTest(aliases=aliases), self.assertRaisesRegex(records.RecordError, 'Invalid aliases'):
+                records.validate(dict(copy.deepcopy(DEMO), aliases=aliases))
+        for change in ({'aliases': ['demo.jakh.net']}, {'hostname': 'demo.jakh.net'}):
+            with self.subTest(change=change), self.assertRaisesRegex(records.RecordError, 'hostname'):
+                records.check_host([copy.deepcopy(DEMO), second(**change)])
+        records.check_host([copy.deepcopy(DEMO), second(aliases=['erp.customer.example'])])
 
     def test_the_file_name_must_match_and_names_cannot_escape_the_folder(self):
         folder = tempfile.TemporaryDirectory()

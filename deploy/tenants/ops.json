@@ -5,6 +5,7 @@
  "purpose": "JAKH's own business system: website enquiries, prospects and proposals.",
  "adopted": false,
  "hostname": "ops.jakh.net",
+ "aliases": [],
  "database": "jakh_ops",
  "owner_login": "website:enquiry-recipient",
  "db_role": "jakh_ops_app",

@@ -121,5 +121,24 @@ unchanged; and records the result in `deploy/CURRENT-RELEASE.md`.
 
 - The demo database no longer receives enquiries; resetting it (`restore-demo-base`)
   stops being a risk to real leads.
-- `demo.jakh.net` as the demo's own address, and the jakh.net sign-in link moving to
-  `ops.jakh.net` for the owner, are a later, small gateway change.
+- `demo.jakh.net` as the demo's own address: step 6 below. Moving jakh.net's own sign-in
+  link and ERP pages (so jakh.net is only the website) is a later change with the website.
+
+## 6. `demo.jakh.net` for the demo ERP (additive; jakh.net unchanged)
+
+The demo record lists `"aliases": ["demo.jakh.net"]`; the gateway file's generated part
+serves it with the same hardening as `ops.jakh.net`, to the same demo ERP that jakh.net
+serves. jakh.net's own part of the file does not change. Ship the reviewed checkout as in
+step 1, then on the VM:
+
+```bash
+sudo python3 deploy/release/tenant.py --tenant demo route
+```
+
+It installs the reviewed file only if the live one is exactly the reviewed file without
+`demo.jakh.net`, checks `demo.jakh.net` through the gateway (login, Secure SameSite cookie,
+HSTS, database manager hidden, websocket) and that jakh.net and `ops.jakh.net` still
+answer, and puts the previous file back on any failure. Then Cloudflare: route
+`demo.jakh.net` → `http://localhost:8810` on the `jakh-erp` tunnel, like jakh.net's.
+Undo: `tenant.py --tenant demo route-rollback` (removes only the alias) and the Cloudflare
+route.

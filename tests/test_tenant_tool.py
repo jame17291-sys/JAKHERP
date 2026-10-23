@@ -25,7 +25,9 @@ spec = importlib.util.spec_from_file_location('jakh_launcher_for_tenant_test', R
 launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 release, records = tenant.release, tenant.records
-DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
+# jakh.net's record as a new system's neighbour; tests of its own alias (demo.jakh.net) use DEMO_RECORD.
+DEMO_RECORD = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
+DEMO = dict(DEMO_RECORD, aliases=[])
 # jakh.net's own gateway configuration: the committed file without its generated entries.
 JAKH_NET_BASE = tenant.gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text())
 OK = SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
@@ -34,7 +36,7 @@ OLD = 'sha256:' + 'b' * 64   # the release a served system runs before a new one
 
 def ops_record():
     record = copy.deepcopy(DEMO)
-    record.update(name='ops', purpose="JAKH's own business system", adopted=False, hostname='ops.jakh.net',
+    record.update(name='ops', purpose="JAKH's own business system", adopted=False, hostname='ops.jakh.net', aliases=[],
                   database='jakh_ops', owner_login='owner@jakh.example', db_role='jakh_ops_app',
                   company_name='JAKH Business Test', country='AE', currency='AED', localization='l10n_ae',
                   support_login='support@jakh.example', db_container='jakh-ops-db', db_network='jakh-ops-db-net',
@@ -465,6 +467,61 @@ class TenantTool(unittest.TestCase):
             self.assertEqual(tenant.enquiry_listener_answer(), 'no connection from the website')
         self.assertEqual(answers, [('/jakh-intake/enquiry', None)] * 2, 'never the intake key')
         self.assertEqual(len(calls[0]), 6, 'no address is passed: the website knows its own')
+
+    def test_route_adds_jakh_nets_alias_only_and_leaves_its_own_address_alone(self):
+        # demo.jakh.net (23 October 2026): the demo ERP's extra address, beside ops on the live server.
+        (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
+        live_now = tenant.gateway_config.render(JAKH_NET_BASE, [DEMO, ops_record()])
+        reviewed = tenant.gateway_config.render(JAKH_NET_BASE, [DEMO_RECORD, ops_record()])
+        self.assertNotEqual(live_now, reviewed)
+        self.select('demo')
+        source = self.home / 'source'
+        (source / 'gateway').mkdir(parents=True)
+        (source / 'gateway/nginx.conf').write_text(reviewed)
+        live = self.home / 'live-nginx.conf'
+        live.write_text(live_now)
+        checks = {'login:demo.jakh.net': True, 'still_answers:jakh.net': True, 'still_answers:ops.jakh.net': True}
+        with mock.patch.object(tenant, 'SOURCE', source), \
+                mock.patch.object(tenant.gateway_config, 'host_records', lambda name: [DEMO_RECORD, ops_record()]), \
+                mock.patch.object(tenant, 'route_checks', lambda port: dict(checks)), \
+                mock.patch.object(tenant, 'others_answer', lambda port: {'still_answers:jakh.net': True}), \
+                mock.patch.multiple(release, gateway_conf_path=lambda: live, gateway_port=lambda: 8810, reload_gateway=lambda: True), \
+                redirect_stdout(io.StringIO()):
+            tenant.stage_route(None)
+            self.assertEqual(live.read_text(), reviewed)
+            self.assertEqual(release.read_receipt('route')['names'], ['demo.jakh.net'])
+            tenant.stage_route_rollback(None)
+        self.assertEqual(live.read_text(), live_now, 'route-rollback removes only the alias')
+        (self.tenants / 'demo.json').write_text(json.dumps(DEMO))
+        self.select('demo')
+        for stage in (tenant.stage_route, tenant.stage_route_rollback):
+            with self.subTest(stage=stage.__name__), self.assertRaisesRegex(release.Stop, 'route only adds its aliases, and it has none'):
+                stage(None)
+
+    def test_route_checks_every_alias_and_that_jakh_net_itself_still_answers(self):
+        (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
+        self.select('demo')
+        hsts = ('Strict-Transport-Security', 'max-age=31536000')
+        cookie = ('Set-Cookie', 'session_id=x; HttpOnly; Path=/; Secure; SameSite=Lax')
+        seen, upgrades = [], []
+
+        def fake_full(port, path, method='GET', headers=None, data=None):
+            seen.append((headers or {}).get('Host', release.HOSTNAME))
+            return 200, [hsts, cookie], '<div class="jakh-login-shell">'
+
+        def fake_websocket(port):
+            upgrades.append(release.HOSTNAME)
+            return 101
+        with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
+                                 websocket_status=fake_websocket):
+            results = tenant.route_checks(8810)
+        self.assertEqual(sorted(results), ['cookies_secure_samesite:demo.jakh.net', 'database_manager_hidden:demo.jakh.net',
+                                           'hsts:demo.jakh.net', 'login:demo.jakh.net', 'still_answers:jakh.net',
+                                           'still_answers:ops.jakh.net', 'websocket:demo.jakh.net'])
+        self.assertTrue(all(value is True for value in results.values()), results)
+        self.assertEqual(seen, ['demo.jakh.net', 'jakh.net', 'ops.jakh.net'])
+        self.assertEqual(upgrades, ['demo.jakh.net'], 'the websocket check asks for the alias')
+        self.assertEqual(release.HOSTNAME, 'jakh.net', 'the record address is restored afterwards')
 
     def test_on_a_customer_server_plan_needs_the_shipped_image_not_jakh_nets_release(self):
         self.select()

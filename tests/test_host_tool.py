@@ -26,7 +26,7 @@ def acme():
     """A customer system on its own server (no jakh.net there)."""
     record = copy.deepcopy(DEMO)
     record.update(name='acme', host='acme-vm (project acme-erp, me-central1-a)', purpose='Customer zero rehearsal',
-                  adopted=False, hostname='acme.jakh.net', database='jakh_acme', owner_login='owner@acme.example',
+                  adopted=False, hostname='acme.jakh.net', aliases=[], database='jakh_acme', owner_login='owner@acme.example',
                   db_role='jakh_acme_app', company_name='Acme Contracting Test', country='AE', currency='AED',
                   localization='l10n_ae', support_login=None, website_container=None,
                   db_container='jakh-acme-db', db_network='jakh-acme-db-net', db_subnet='10.74.0.64/28', db_ip='10.74.0.66',

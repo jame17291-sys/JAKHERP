@@ -128,6 +128,11 @@ agreement.
   found and fixed three tool faults (init's module check, route's enquiry-listener check,
   and no way to restart an unserved set-up: `discard`) and added `tenant.py mail`. Next for
   the demo: its own address `demo.jakh.net` and, once nothing real is left in it, a reset.
+- **Aliases (23 October 2026):** a record's `aliases` are extra addresses of the same system,
+  served by the generated gateway configuration with the same hardening and checked by
+  `route` (a customer's own domain later; `demo.jakh.net` now). For an adopted system
+  (jakh.net) `route` adds only its aliases and never touches its own address. Runbook:
+  `deploy/DEMO-SPLIT-RUNBOOK.md` step 6.
 - **Step 5 prepared:** `deploy/CUSTOMER-ONBOARDING.md` (go/no-go checklist).
 
 ## Customer records

@@ -23,7 +23,7 @@ DOCKER_FIELDS = ('db_container', 'db_network', 'data_volume', 'pg_volume', 'app_
                  'gateway_container', 'pdf_network', 'serving_config_folder')
 # Set when tenant.py creates the system; an adopted (pre-existing) system may leave them null.
 SETUP_FIELDS = ('db_role', 'company_name', 'support_login')
-FIELDS = {'schema', 'name', 'host', 'purpose', 'adopted', 'hostname', 'database', 'owner_login', 'website_container',
+FIELDS = {'schema', 'name', 'host', 'purpose', 'adopted', 'hostname', 'aliases', 'database', 'owner_login', 'website_container',
           'website_enquiries', 'db_subnet', 'db_ip', 'country', 'currency', 'localization', 'pdf_subnet', 'rehearsal', *DOCKER_FIELDS, *SETUP_FIELDS}
 CURRENCY = re.compile(r'[A-Z]{3}')
 COUNTRY = re.compile(r'[A-Z]{2}')
@@ -82,6 +82,10 @@ def validate(record, expected_name=None):
     check(record['localization'] is None or (isinstance(record['localization'], str) and MODULE.fullmatch(record['localization'])),
           'Invalid localization module')
     check(isinstance(record['hostname'], str) and HOSTNAME.fullmatch(record['hostname']), 'Invalid hostname')
+    # Extra addresses of the same system (gateway_config.py serves them like its own address).
+    aliases = record['aliases']
+    check(isinstance(aliases, list) and all(isinstance(alias, str) and HOSTNAME.fullmatch(alias) for alias in aliases)
+          and len(set(aliases)) == len(aliases) and record['hostname'] not in aliases, 'Invalid aliases')
     check(isinstance(record['database'], str) and DATABASE.fullmatch(record['database']), 'Invalid database name')
     check(isinstance(record['owner_login'], str) and LOGIN.fullmatch(record['owner_login']), 'Invalid owner login')
     for key in DOCKER_FIELDS:
@@ -122,7 +126,7 @@ def check_host(records):
     for host, group in by_host.items():
         seen = {}
         for record in group:
-            values = [('hostname', record['hostname'])]
+            values = [('hostname', name) for name in [record['hostname'], *record['aliases']]]
             values += [(key, record[key]) for key in DOCKER_FIELDS if key not in SHARED_ON_HOST]
             for key, value in values:
                 check((key, value) not in seen, '%s %r is used by both %s and %s on %s'
