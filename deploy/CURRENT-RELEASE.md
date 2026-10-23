@@ -41,6 +41,7 @@ added Cloudflare route 3 on the `jakh-erp` tunnel, `demo.jakh.net` → `http://l
 `demo.jakh.net`, `ops.jakh.net` and jakh.net alike: login 200 (EN/AR RTL, no sign-up link),
 HSTS, `HttpOnly; Secure; SameSite=Lax` session cookie, database manager and selector 404,
 public intake 404, websocket 101. jakh.net still serves the website and the same demo ERP.
+The owner then signed in at `demo.jakh.net` and sees the demo companies.
 Undo: `tenant.py --tenant demo route-rollback` and Cloudflare route 3. Later, with the
 website: jakh.net's own sign-in link and ERP pages move to `demo.jakh.net`/`ops.jakh.net`.
 
