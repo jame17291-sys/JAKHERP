@@ -1,5 +1,7 @@
 """View as: on a demonstration database, an administrator switches into a
-demonstration user for one designation and back.
+demonstration user for one designation and back. A lead with a demo account
+(models/demo_access.py) may too, but only into demonstration users an
+administrator has already prepared; a lead never creates or changes one.
 
 Demonstration users are ordinary internal accounts created and updated only
 through the reviewed Manage Employee Access path (same permissions, record
@@ -38,14 +40,32 @@ class ViewAs(models.AbstractModel):
 
     @api.model
     def _allowed(self):
-        return (self.env.user.has_group('base.group_system')
-                and self.env['ir.config_parameter'].sudo().get_bool(DEMONSTRATION_PARAMETER))
+        if not self.env['ir.config_parameter'].sudo().get_bool(DEMONSTRATION_PARAMETER):
+            return False
+        return self.env.user.has_group('base.group_system') or self._lead()
+
+    @api.model
+    def _lead(self):
+        """The current user is a lead whose demo account is valid (prepared designations only)."""
+        user = self.env.user
+        return bool(user.jakh_demo_lead and user._jakh_demo_valid())
+
+    @api.model
+    def _prepared_user(self, preset):
+        """The demonstration user already prepared for this preset's current version, if any."""
+        user = self.env['res.users'].sudo().search([('login', '=', LOGIN_PREFIX + preset.code)], limit=1)
+        if (user.jakh_view_as_demo and user.jakh_access_preset_id == preset
+                and user.jakh_access_preset_version == preset.version):
+            return user
+        return self.env['res.users']
 
     @api.model
     def get_options(self):
         if not self._allowed():
             return {'enabled': False, 'presets': []}
-        presets = self.env['jakh.access.preset'].search([('available', '=', True)])
+        presets = self.env['jakh.access.preset'].sudo().search([('available', '=', True)])
+        if not self.env.user.has_group('base.group_system'):
+            presets = presets.filtered(lambda preset: self._prepared_user(preset))
         options = [{'code': preset.code, 'name': preset.name} for preset in presets]
         labels = self._portal_labels()
         for code, (login, _path) in PORTAL_PERSONAS.items():
@@ -97,6 +117,11 @@ class ViewAs(models.AbstractModel):
         """The demonstration user for a preset, created or refreshed through the access review."""
         if not self._allowed():
             raise AccessError(self.env._('View as is available to administrators on demonstration databases only.'))
+        if not self.env.user.has_group('base.group_system'):
+            user = self._prepared_user(preset)
+            if not user:
+                raise UserError(self.env._('This designation is not prepared for demo visitors yet.'))
+            return user
         login = LOGIN_PREFIX + preset.code
         user = self.env['res.users'].with_context(active_test=False).search([('login', '=', login)], limit=1)
         if user and not user.jakh_view_as_demo:

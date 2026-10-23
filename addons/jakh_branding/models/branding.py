@@ -38,7 +38,10 @@ class Http(models.AbstractModel):
             # The designation name follows the language of the person being viewed.
             'active': bool(viewing), 'preset': viewing and (preset.name if preset else viewing.get('preset')),
             'enabled': bool(not viewing and self.env.user._is_internal() and self.env['jakh.view.as']._allowed()),
+            'lead': bool(viewing and viewing.get('lead')),   # the way back says "my account", not "admin"
         }
+        # Demo accounts for leads: the sample-data notice on every page (static/src/demo_banner.js).
+        result['jakh_demo_notice'] = self.env['jakh.demo.access']._notice()
         return result
 
     def webclient_rendering_context(self):

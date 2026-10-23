@@ -34,17 +34,18 @@ class ViewAsController(http.Controller):
             env['jakh.audit.event']._append(env.company, 'view_as.start', demo, {'portal': code})
             origin = env.user
             _switch(demo)
-            request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id,
+            request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'lead': origin.jakh_demo_lead,
                                             'preset': env['jakh.view.as']._portal_labels()[code], 'preset_id': False}
             return {'ok': True, 'redirect': PORTAL_PERSONAS[code][1]}
-        preset = env['jakh.access.preset'].search([('code', '=', code), ('available', '=', True)], limit=1)
+        preset = env['jakh.access.preset'].sudo().search([('code', '=', code), ('available', '=', True)], limit=1)
         if not preset:
             raise UserError(env._('That designation is not available.'))
         demo = env['jakh.view.as']._demonstration_user(preset)
         env['jakh.audit.event']._append(env.company, 'view_as.start', demo, {'preset': preset.code})
         origin = env.user
         _switch(demo)
-        request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'preset': preset.name, 'preset_id': preset.id}
+        request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'lead': origin.jakh_demo_lead,
+                                        'preset': preset.name, 'preset_id': preset.id}
         return {'ok': True}
 
     @http.route('/jakh/view_as/return', type='jsonrpc', auth='user', readonly=False)
@@ -63,8 +64,10 @@ class ViewAsController(http.Controller):
             raise AccessError(request.env._('You are not viewing as another designation.'))
         request.session.pop(SESSION_KEY)
         origin = request.env['res.users'].sudo().browse(data['origin_uid']).exists()
-        if not origin or not origin.active or not origin.has_group('base.group_system'):
-            # Never hand a session back to an account that lost administration.
+        allowed = origin and origin.active and (origin.has_group('base.group_system')
+                                                or (origin.jakh_demo_lead and origin._jakh_demo_valid()))
+        if not allowed:
+            # Never hand a session back to an account that lost administration or whose demo access ended.
             logout(request.session, keep_db=True)
             return {'ok': False, 'logged_out': True}
         demo = request.env.user

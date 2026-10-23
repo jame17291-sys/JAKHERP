@@ -104,6 +104,10 @@ class JakhHome(Home):
                 links.append({'code': code, 'label': label, 'current': code == current,
                               'href': '/web/login?' + urlencode(query)})
             qcontext['jakh_login_languages'] = links
+        if qcontext is not None and request.env['jakh.demo.access'].sudo()._notice():
+            # Demo accounts are given out by JAKH; the line points to the website's demo request.
+            arabic = (request.env.context.get('lang') or '').startswith('ar')
+            qcontext['jakh_demo_request_url'] = 'https://jakh.net/%s/demo/' % ('ar' if arabic else 'en')
         if requested and requested == lang:
             response.set_cookie(LOGIN_LANGUAGE_COOKIE, lang, max_age=365 * 24 * 3600, samesite='Lax',
                                 secure=request.httprequest.scheme == 'https')

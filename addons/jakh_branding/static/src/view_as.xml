@@ -3,7 +3,7 @@
     <t t-name="jakh_branding.ViewAs">
         <div t-if="this.info.active" class="jakh_view_as jakh_view_as_active d-flex align-items-center" role="status">
             <span class="jakh_view_as_label">Viewing as <strong t-out="this.info.preset"/></span>
-            <button type="button" class="btn btn-sm btn-light ms-2" t-on-click="() => this.back()" t-att-disabled="this.state.busy">Return to admin</button>
+            <button type="button" class="btn btn-sm btn-light ms-2" t-on-click="() => this.back()" t-att-disabled="this.state.busy"><t t-if="this.info.lead">Return to my account</t><t t-else="">Return to admin</t></button>
         </div>
         <div t-elif="this.info.enabled" class="jakh_view_as d-flex align-items-center">
             <Dropdown onOpened="() => this.loadPresets()">

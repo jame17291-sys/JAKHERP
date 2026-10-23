@@ -54,6 +54,12 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
   usage-key  the key JAKH CRM shows under "Automatic user counts" for this customer,
           pasted into a hidden prompt; only its SHA-256 reaches the ERP, which then
           answers /jakh/usage (two counts, no names) for that key only
+  demo-access-key  --tenant demo only: the key JAKH CRM uses for leads' demo accounts, typed
+          into a hidden prompt or piped in (one line); only its SHA-256 reaches the ERP. Turns
+          on demo accounts (sample-data notice, outgoing email off), prepares every
+          designation's demonstration user for View as, and lists the real accounts whose
+          contact has an email (a lead could read those). Needs Demonstration database and
+          an ERP release with demo accounts
   website-only  --tenant demo only, no downtime: jakh.net serves the website only, and every
           other path (the Sign in link, /odoo, /websocket) answers a redirect to the same
           path at demo.jakh.net (gateway_config.WEBSITE_ONLY). The live file must be this
@@ -850,6 +856,55 @@ def stage_usage_key(_args):
     release.report(receipt('usage-key', json.loads(line.split(' ', 1)[1])))
 
 
+# Runs in jakh.net's ERP shell (the demonstration database): the CRM's key as its SHA-256 only,
+# demo accounts on (which also turns outgoing email off), every designation's demonstration user
+# prepared by the owner account for View as, and the real accounts whose contact has an email.
+DEMO_ACCESS_SCRIPT = '''
+import json
+Parameters = env['ir.config_parameter'].sudo()
+result = {'demonstration_database': Parameters.get_bool('jakh_branding.demonstration_database'),
+          'release_has_demo_accounts': 'jakh.demo.access' in env}
+if all(result.values()):
+    Parameters.set_str('jakh.demo_access_key_sha256', %r)
+    Parameters.set_bool('jakh_branding.demo_accounts', True)
+    ViewAs = env['jakh.view.as'].with_user(env.ref('base.user_admin'))
+    personas = [ViewAs._demonstration_user(preset).login
+                for preset in env['jakh.access.preset'].sudo().search([('available', '=', True)])]
+    Users = env['res.users'].sudo()
+    real = Users.search([('share', '=', False), ('jakh_demo_lead', '=', False), ('jakh_view_as_demo', '=', False)])
+    result.update(key_sha256_prefix=%r, demo_accounts=True, outgoing_email='off', designations_prepared=len(personas),
+                  portal_personas=Users.search_count([('share', '=', True), ('jakh_view_as_demo', '=', True)]),
+                  real_accounts_with_contact_email=[{'id': user.id, 'name': user.name} for user in real if user.partner_id.email])
+    env.cr.commit()
+print('JAKH_DEMO_ACCESS_RESULT ' + json.dumps(result))
+'''
+
+
+def secret_input(prompt):
+    """A key typed into a hidden prompt, or piped in (one line) so one command can give it to the CRM too."""
+    import getpass
+    if sys.stdin.isatty():
+        return getpass.getpass(prompt).strip()
+    return sys.stdin.readline().strip()
+
+
+def stage_demo_access_key(_args):
+    """The key JAKH CRM uses to give leads demo accounts, on jakh.net's demonstration database."""
+    require(RECORD['adopted'] and RECORD['website_container'], 'demo-access-key is for the demo ERP (--tenant demo)')
+    require(release.running(release.NEW_APP), '%s is not running' % release.NEW_APP)
+    key = secret_input('Demo access key from JAKH CRM (input hidden): ')
+    require(32 <= len(key) <= 512 and not any(c.isspace() for c in key), 'That does not look like the key JAKH CRM uses; nothing was changed')
+    digest = hashlib.sha256(key.encode()).hexdigest()
+    result = release.erp_shell(DEMO_ACCESS_SCRIPT % (digest, digest[:8]))
+    text = (result.stdout or b'').decode(errors='replace')
+    line = next((row for row in text.splitlines() if row.startswith('JAKH_DEMO_ACCESS_RESULT ')), None)
+    require(line, 'The ERP did not confirm the demo access key; see: docker logs %s' % release.NEW_APP)
+    answer = json.loads(line.split(' ', 1)[1])
+    release.report(receipt('demo-access-key', answer))
+    require(answer['demonstration_database'], 'Turn on Settings -> Demonstration database first; nothing was changed')
+    require(answer['release_has_demo_accounts'], 'The running ERP release has no demo accounts yet; nothing was changed')
+
+
 def stage_restart_check(_args):
     """Read-only, any time: would this system's ERP start again after a restart, a crash or a reboot?"""
     new_system()
@@ -1406,7 +1461,8 @@ STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
           'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail, 'usage-key': stage_usage_key,
-          'website-only': stage_website_only, 'website-only-rollback': stage_website_only_rollback}
+          'website-only': stage_website_only, 'website-only-rollback': stage_website_only_rollback,
+          'demo-access-key': stage_demo_access_key}
 
 
 def main():

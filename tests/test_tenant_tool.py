@@ -1165,6 +1165,42 @@ class TenantTool(unittest.TestCase):
             with self.assertRaisesRegex(release.Stop, 'nothing was changed'):
                 tenant.stage_usage_key(None)
 
+    def test_demo_access_key_reaches_the_demo_erp_as_its_hash_only(self):
+        (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
+        self.select('demo')
+        key = 'd' * 64
+        commands, inputs = [], []
+        answer = {'demonstration_database': True, 'release_has_demo_accounts': True, 'key_sha256_prefix': 'abcd1234',
+                  'demo_accounts': True, 'outgoing_email': 'off', 'designations_prepared': 17, 'portal_personas': 2,
+                  'real_accounts_with_contact_email': []}
+
+        def fake_run(*args, input=None, **kwargs):
+            commands.append(list(args))
+            inputs.append(input or b'')
+            return SimpleNamespace(returncode=0, stderr=b'', stdout=('JAKH_DEMO_ACCESS_RESULT ' + json.dumps(answer) + '\n').encode())
+        printed = io.StringIO()
+        with mock.patch.multiple(release, running=lambda name: True, run=fake_run), \
+                mock.patch.object(tenant.sys, 'stdin', io.StringIO(key + '\n')), redirect_stdout(printed):
+            tenant.stage_demo_access_key(None)
+        script = inputs[0].decode()
+        self.assertIn(repr(hashlib.sha256(key.encode()).hexdigest()), script)
+        compile(script, 'demo-access', 'exec')
+        self.assertEqual(commands[0][:6], ['docker', 'exec', '-i', '--user', '101:101', release.NEW_APP])
+        done = (self.home / '.jakh-tenants/demo/demo-access-key.receipt.json').read_text()
+        for text in (script, ' '.join(commands[0]), done, printed.getvalue()):
+            self.assertNotIn(key, text, 'the key itself is only piped in')
+        answer.update(demonstration_database=False)
+        with mock.patch.multiple(release, running=lambda name: True, run=fake_run), \
+                mock.patch.object(tenant.sys, 'stdin', io.StringIO(key)), redirect_stdout(io.StringIO()), \
+                self.assertRaisesRegex(release.Stop, 'Demonstration database first'):
+            tenant.stage_demo_access_key(None)
+        with mock.patch.multiple(release, running=lambda name: True), mock.patch.object(tenant.sys, 'stdin', io.StringIO('short')), \
+                self.assertRaisesRegex(release.Stop, 'nothing was changed'):
+            tenant.stage_demo_access_key(None)
+        self.select('atlas')
+        with self.assertRaisesRegex(release.Stop, 'for the demo ERP'):
+            tenant.stage_demo_access_key(None)
+
     def test_the_scripts_run_inside_the_image_compile(self):
         for name in ('COMPANY_SCRIPT', 'OWNER_SCRIPT', 'LOGIN_CHECK'):
             compile(getattr(tenant, name), name, 'exec')

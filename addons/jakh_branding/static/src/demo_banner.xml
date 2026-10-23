@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_branding.WebClientDemoNotice" t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//NavBar" position="after">
+            <JakhDemoNotice/>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.DemoNotice">
+        <div t-if="this.shown" class="jakh_demo_notice" role="note">Sample data for a JAKH ERP demonstration. Changes are erased every night at 02:00 UAE time. Other demo visitors can see what you enter; do not enter real business information.</div>
+    </t>
+</templates>

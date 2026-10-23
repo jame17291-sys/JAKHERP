@@ -243,3 +243,13 @@ body.jakh-enquiries-body { background: $jakh-login-canvas; }
     .jakh-enquiry-row__state { grid-column: 2; grid-row: 1; }
     .jakh-enquiry { grid-template-columns: minmax(0, 1fr); }
 }
+
+// Demo accounts for leads: the sign-in page says how to get one.
+.jakh-login-demo-note {
+    margin: 1rem 0 0;
+    color: #52606d;
+    font-size: .875rem;
+    line-height: 1.5;
+    text-align: center;
+    a { font-weight: 600; white-space: nowrap; }
+}

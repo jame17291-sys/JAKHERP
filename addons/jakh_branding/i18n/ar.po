@@ -3189,3 +3189,65 @@ msgstr "التصدير إلى Excel لكل مستخدم"
 #: model_terms:ir.ui.view,arch_db:jakh_branding.settings_export
 msgid "Every internal user can export the records and columns they can already see to Excel or CSV. Each export is recorded in Business Audit with the user, the model, the number of records and the columns."
 msgstr "يمكن لكل مستخدم داخلي تصدير السجلات والأعمدة التي يمكنه رؤيتها أصلًا إلى Excel أو CSV. يُسجَّل كل تصدير في تدقيق الأعمال مع المستخدم والنموذج وعدد السجلات والأعمدة."
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_res_config_settings__jakh_demo_accounts
+#: model_terms:ir.ui.view,arch_db:jakh_branding.settings_view_as
+msgid "Demo accounts for leads"
+msgstr "حسابات تجريبية للعملاء المحتملين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,help:jakh_branding.field_res_config_settings__jakh_demo_accounts
+#: model_terms:ir.ui.view,arch_db:jakh_branding.settings_view_as
+msgid "JAKH CRM gives a lead a demo account for a few days after the qualification meeting. Every page then says the data is a sample, erased every night, and outgoing email is off."
+msgstr "يمنح JAKH CRM العميل المحتمل حسابًا تجريبيًا لبضعة أيام بعد اجتماع التأهيل. تذكر كل صفحة عندئذٍ أن البيانات نموذجية تُمحى كل ليلة، ويتوقف إرسال البريد الإلكتروني."
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_res_users__jakh_demo_lead
+msgid "Demo account for a lead"
+msgstr "حساب تجريبي لعميل محتمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_res_users__jakh_demo_expires_at
+msgid "Demo access until"
+msgstr "الوصول التجريبي حتى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:jakh_branding.field_res_users__jakh_demo_email_sha256
+msgid "Demo sign-in email (SHA-256)"
+msgstr "بريد تسجيل الدخول التجريبي (SHA-256)"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
+msgid "This designation is not prepared for demo visitors yet."
+msgstr "هذه الوظيفة غير مهيأة لزوار العرض التجريبي بعد."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/demo_banner.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_branding.portal_demo_notice
+msgid "Sample data for a JAKH ERP demonstration. Changes are erased every night at 02:00 UAE time. Other demo visitors can see what you enter; do not enter real business information."
+msgstr "بيانات نموذجية لعرض تجريبي لنظام JAKH ERP. تُمحى التغييرات كل ليلة الساعة 02:00 بتوقيت الإمارات. يمكن لزوار العرض التجريبي الآخرين رؤية ما تُدخله؛ لا تُدخل معلومات أعمال حقيقية."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_metadata
+msgid "Demo accounts are given after a qualification meeting."
+msgstr "تُمنح الحسابات التجريبية بعد اجتماع التأهيل."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.login_metadata
+msgid "Request a demo"
+msgstr "اطلب عرضًا تجريبيًا"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/view_as.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_branding.portal_view_as_banner
+msgid "Return to my account"
+msgstr "العودة إلى حسابي"
+
+#. module: jakh_branding
+#: model:ir.actions.server,name:jakh_branding.cron_demo_access_expire_ir_actions_server
+msgid "JAKH demo accounts: end expired access"
+msgstr "حسابات JAKH التجريبية: إنهاء الوصول المنتهي"

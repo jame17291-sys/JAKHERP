@@ -7,3 +7,4 @@ from . import test_website_enquiries
 from . import test_brevo_mail
 from . import test_view_as
 from . import test_usage
+from . import test_demo_access

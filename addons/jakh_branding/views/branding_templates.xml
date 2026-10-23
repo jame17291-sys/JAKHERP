@@ -58,6 +58,11 @@
   try { users = JSON.parse(window.localStorage.getItem('web.lastConnectedUser') || '[]'); } catch (error) { users = []; }
   if (!Array.isArray(users) || [0, 1].indexOf(users.length) !== -1) { form.classList.remove('d-none'); }
 })();</script>
+      <!-- Demo accounts for leads (models/demo_access.py): after the script, which needs the form just before it. -->
+      <p t-if="jakh_demo_request_url" class="jakh-login-demo-note">
+        <span>Demo accounts are given after a qualification meeting.</span>
+        <a t-att-href="jakh_demo_request_url">Request a demo</a>
+      </p>
     </xpath>
     <xpath expr="//meta[@property='og:site_name']" position="attributes"><attribute name="content">JAKH ERP</attribute></xpath>
     <xpath expr="//meta[@name='twitter:site']" position="replace"/>

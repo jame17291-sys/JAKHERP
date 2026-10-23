@@ -9,3 +9,4 @@ from . import access_invitation
 from . import website_enquiry
 from . import brevo_mail
 from . import view_as
+from . import demo_access

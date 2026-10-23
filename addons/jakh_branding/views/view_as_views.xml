@@ -10,10 +10,20 @@
                    help="Lets administrators use View as (top right) to switch into a demonstration user for any designation and back. Every switch is recorded in the audit log. Keep this off for databases with real customer data.">
             <field name="jakh_demonstration_database"/>
           </setting>
+          <setting id="jakh_demo_accounts" string="Demo accounts for leads" invisible="not jakh_demonstration_database"
+                   help="JAKH CRM gives a lead a demo account for a few days after the qualification meeting. Every page then says the data is a sample, erased every night, and outgoing email is off.">
+            <field name="jakh_demo_accounts"/>
+          </setting>
         </block>
       </xpath>
     </field>
   </record>
+  <!-- Demo accounts for leads: portal pages carry the same sample-data notice as the web client. -->
+  <template id="portal_demo_notice" inherit_id="portal.portal_layout" name="JAKH demo notice">
+    <xpath expr="//div[@id='wrap']" position="before">
+      <div t-if="request and request.env['jakh.demo.access'].sudo()._notice()" class="alert alert-warning rounded-0 mb-0 py-2 text-center small" role="note">Sample data for a JAKH ERP demonstration. Changes are erased every night at 02:00 UAE time. Other demo visitors can see what you enter; do not enter real business information.</div>
+    </xpath>
+  </template>
   <!-- Portal personas: the portal has no web client, so the way back is a small form. -->
   <template id="portal_view_as_banner" inherit_id="portal.portal_layout" name="JAKH View as banner">
     <xpath expr="//div[@id='wrap']" position="before">
@@ -22,7 +32,7 @@
         <form method="post" action="/jakh/view_as/return/portal" class="container d-flex flex-wrap align-items-center gap-2">
           <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
           <span>Viewing as <strong t-out="jakh_viewing.get('preset')"/></span>
-          <button type="submit" class="btn btn-sm btn-light">Return to admin</button>
+          <button type="submit" class="btn btn-sm btn-light"><t t-if="jakh_viewing.get('lead')">Return to my account</t><t t-else="">Return to admin</t></button>
         </form>
       </div>
     </xpath>
