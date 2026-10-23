@@ -20,7 +20,9 @@ unchanged; only the gateway file changed (below).
 | `route` (10:41:52 UTC) | `ops.jakh.net` through the gateway: login, Secure SameSite cookies, HSTS, database manager hidden, websocket, enquiry listener answered by `ops`, jakh.net still answers: all true. A first attempt stopped on a wrong check (gateway address on the ERP network) and put the previous file back |
 | Enquiries | key check copied (hash only); 2 exported from the demo database, 2 created in `ops`, `missing` 0; the demo database keeps its copy; new website enquiries go to `ops` |
 | Backups | `jakh-backup@ops` daily (~02:56 UTC) and monthly restore test to `gs://jakh-erp-backups-312916931539/ops/`; first backup `2026-10-23T104333Z` restored as a test (4 users, 1 company, 141 modules, 159 attachments); jakh.net's backups still listed |
-| Still open | Cloudflare hostname `ops.jakh.net`, first owner sign-in and password change, Brevo mail server in `ops`, one test enquiry, outside checks |
+| Cloudflare | route 2 on the dashboard-managed tunnel `jakh-erp` (`dff91275-…`): `ops.jakh.net` → `http://localhost:8810` (the same service as jakh.net's route 1, defaults), DNS CNAME created by Cloudflare; added by the agent in the owner's signed-in dashboard at the owner's request |
+| Outside checks (10:53 UTC, through Cloudflare) | `ops.jakh.net`: login 200 (EN/AR RTL, no sign-up link), HSTS `max-age=31536000`, session cookie `HttpOnly; Path=/; Secure; SameSite=Lax`, `/web/database/manager` and `/selector` 404, public `/jakh-intake/enquiry` 404, `/websocket` 101. jakh.net unchanged: the same results |
+| Still open | first owner sign-in and password change, Brevo mail server in `ops`, one test enquiry through the website |
 
 Rollback: `tenant.py --tenant ops route-rollback` (enquiries go to the demo database
 again). Nothing here removed data.
