@@ -4,15 +4,24 @@ Updated 20 October 2026 for the consolidated Claude Code handover. The current
 deployment facts below were recorded during the completed 20 October release;
 they are not a fresh server observation made during local cleanup.
 
-## Prepared, not live: JAKH CRM at `ops.jakh.net` in place of the ops ERP (23 October 2026)
+## Live: JAKH CRM at `ops.jakh.net` in place of the ops ERP (23 October 2026)
 
 The owner decided not to use a JAKH ERP system for JAKH's own business: `ops.jakh.net`
-is to show JAKH CRM 3 (`crm/`, redesigned for JAKH's own sales), fed by the website's
-forms. Steps, checks and undo: `deploy/CRM-RUNBOOK.md` (`crm_release.py` install, owner;
-`tenant.py --tenant ops retire-export`; `crm_release.py` route, import, backup-install;
-owner checks; then `retire-remove`). Built and tested locally only (CRM tests, the release
-tool's and gateway entry's Python tests, a browser run on fictional data); **nothing has
-run on the VM yet**, and the ops ERP below is still what serves `ops.jakh.net`.
+shows JAKH CRM 3 (`crm/`), fed by the website's forms. Run by the owner on the VM from
+`deploy/CRM-RUNBOOK.md` steps 1–4, receipts private in `/var/lib/jakh-crm/` and
+`~/.jakh-tenants/ops/`.
+
+| Item | State |
+|---|---|
+| Shipped | GitHub `c7e52df` (plan, install, owner, route); `0d36dd1` (import, backup-install: `c7e52df`'s import stopped on a path bug before reading anything) |
+| CRM (16:27 UTC) | `jakh-crm-live`, image `sha256:829491842aa8…` (`jakh-crm:8b187be57077`), `jakh-crm-net` 10.79.0.10, volume `jakh-crm-data`, schema 10, integrity ok; its PDF renderer `jakh-pdf-crm` runs jakh.net's reviewed renderer image `sha256:90d92f9e…`; intake key hash copied (prefix `a3784dc6`); Brevo with the website's key and sender (not printed) |
+| Owner (16:28 UTC) | one account, signing in with the website's private enquiry address; display name set to the owner's name afterwards |
+| ops ERP retired (16:31 UTC) | `tenant.py --tenant ops retire-export`: final backup `gs://jakh-erp-backups-312916931539/ops/daily/2026-10-23T163059Z/` restored as a test (4 users, 1 company, 170 attachments, 595 filestore entries, 141 modules), app and PDF stopped, daily backups off, database container kept. The owner decides by about 6 November whether to remove it (the bucket keeps the backup until about 27 November) |
+| Route (16:32 UTC) | live gateway `nginx.conf` `72cfff7e37f919c0a5602ec9affa4483695a07b675365f1860d7eda5c2882d9c` (the reviewed file without ops plus `gateway/crm.nginx.conf`; reproduced from the checkout); all 14 checks true, including the portal at my.jakh.net, the website's enquiry listener answered by the CRM, jakh.net and demo.jakh.net |
+| Import (16:40 UTC) | ops ERP: 2 exported, 2 created; demo ERP: 2 exported (the kept copies), already here, 0 left out; none missing |
+| Backups (16:41 UTC) | `jakh-crm-backup.timer` (daily 03:10 UTC) and `jakh-crm-restore-test.timer` (Sundays 04:20 UTC); first backup `gs://…/crm/daily/2026-10-23T164044Z/` restored as a test (integrity ok, no foreign-key problems, JSON restore with the same records) |
+| Outside checks (about 16:45 UTC, through Cloudflare) | `ops.jakh.net` 200 "JAKH CRM", HSTS, CSP, `X-Frame-Options: DENY`, public `/jakh-intake/enquiry` 404, `/portal/` 404; jakh.net 200; demo.jakh.net login 200. `my.jakh.net` has no DNS record yet (Cloudflare step 3b) |
+| Not yet | Cloudflare `my.jakh.net`; the owner's checks (step 5). The committed `gateway/nginx.conf` is still the file with ops: the ERP review session commits the routed file with its jakh.net redirect (removing `deploy/tenants/ops.json`, the r6 base pin, reserving `ops`, demo.json's wording). Until then `tenant.py route` for another system refuses, and `retire-remove` runs from a checkout that still has `deploy/tenants/ops.json` (for example `~/jakh-tools/0d36dd1…/jakherp-r6`) |
 
 Since then (same day, also local only): quotations with English/Arabic order forms
 (`6275d31`); phase 1 `1970f2a` (standard terms, a draft JAKH Subscription Agreement for

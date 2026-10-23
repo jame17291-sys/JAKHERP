@@ -41,6 +41,12 @@ class CrmStagesDryRun(unittest.TestCase):
         (self.state / 'install.receipt.json').write_text('{}')
         (self.tmp / 'backup.json').write_text(json.dumps({'bucket': BUCKET}))
         (self.tmp / 'systemd').mkdir()
+        # The two records the import reads (it only needs their names here); they do not depend on
+        # deploy/tenants/ops.json, which is removed once the ops ERP is retired for good.
+        records = self.tmp / 'source' / 'deploy' / 'tenants'
+        records.mkdir(parents=True)
+        for name in ('ops', 'demo'):
+            (records / ('%s.json' % name)).write_text(json.dumps({'name': name}))
         self.exports = {
             'ops': [enquiry('00000000-0000-4000-8000-000000000001', '2026-10-21 09:00:00', 'contacted'),
                     enquiry('00000000-0000-4000-8000-000000000002', '2026-10-22 10:00:00')],
@@ -50,6 +56,7 @@ class CrmStagesDryRun(unittest.TestCase):
         }
         patches = [mock.patch.multiple(crm, STATE=self.state, LOCAL_BACKUPS=self.tmp / 'local', BACKUP_CONFIG=self.tmp / 'backup.json',
                                        INSTALL_DIR=self.tmp / 'opt', RESTORE_SCRATCH=self.state / 'restore-test', SYSTEMD=self.tmp / 'systemd',
+                                       SOURCE=self.tmp / 'source',
                                        operator_home=lambda: self.tmp / 'home', export_enquiries=lambda record: self.exports[record['name']],
                                        run=self.fake_run),
                    mock.patch.object(crm.os, 'chown')]

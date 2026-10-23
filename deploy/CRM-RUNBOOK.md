@@ -7,7 +7,7 @@ for JAKH's own sales (see `crm/README.md`); the earlier JAKH CRM for Oracle chan
 work (GitHub `jame17291-sys/JAKHCRM`, the Mac app) and its records are not touched or
 copied.
 
-**Prepared, not yet run.** Nothing below has been run on the VM. Each stage checks
+**Steps 1–4 ran on 23 October 2026** (facts in `CURRENT-RELEASE.md`). Each stage checks
 itself and stops on any problem; paste the output of each one.
 
 What changes on the VM:
@@ -224,13 +224,14 @@ containers, volumes, networks and configuration and keeps its receipts in
 `~/.jakh-tenants/retired/`. **Do not remove the `ops.jakh.net` Cloudflare hostname**
 (tenant.py's general note says to; here the CRM uses it).
 
-Then, on the Mac, Claude removes `deploy/tenants/ops.json`, adds `ops` to
-`RESERVED_NAMES` in `deploy/release/tenant_records.py` (so no customer system can take
-`ops.jakh.net` again), rewords the `purpose` of `deploy/tenants/demo.json` (the website
-enquiries go to JAKH CRM, not to `ops`), commits `gateway/nginx.conf` as routed (it must equal the live file)
-and records the release in `CURRENT-RELEASE.md`. Until that commit, the live gateway file
-differs from the committed one, so `tenant.py route` for another system refuses to run:
-route no new system on this VM in between.
+Run it from a checkout that still has `deploy/tenants/ops.json` (the one used for steps
+1–4 is kept in `~/jakh-tools/`). The commit that removes that record, commits
+`gateway/nginx.conf` as routed (it must equal the live file, `72cfff7e…`), moves the r6
+base pin, reserves `ops` in `deploy/release/tenant_records.py` (with the release tests'
+sample names) and rewords `deploy/tenants/demo.json` belongs to the ERP release work and
+comes with the jakh.net redirect; it may land before or after this step. Until it does, the
+live gateway file differs from the committed one, so `tenant.py route` for another system
+refuses to run: route no new system on this VM in between.
 
 ## Undo
 
