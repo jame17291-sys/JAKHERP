@@ -103,5 +103,8 @@ test('tenant names are short, lowercase and drop legal words', () => {
   assert.equal(tenantName('Example Projects Contracting LLC'), 'example-projects');
   assert.equal(tenantName('Al-Futtaim Engineering & Contracting Co.'), 'al-futtaim');
   assert.equal(tenantName('شركة'), 'customer');
+  assert.equal(tenantName('My Contracting LLC'), 'my-erp', "never the portal's address");
+  assert.equal(tenantName('CRM Group'), 'crm-erp');
+  assert.equal(tenantName('Ops'), 'ops-erp');
   assert.match(tenantName('123 Builders'), /^[a-z][a-z0-9-]*$/);
 });

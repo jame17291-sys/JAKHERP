@@ -128,6 +128,17 @@ describe('the JAKH team: invitations, roles, assignment', () => {
     assert.match(thread.messages.at(-1).body, /Assigned to support person/);
   });
 
+  test('history notes can be removed only by their author or an admin', async () => {
+    const company = (await crm.request('POST', '/api/companies', { name: 'Notes Co LLC' })).data.id;
+    await crm.request('POST', '/api/activities', { kind: 'note', body: 'Admin note', company_id: company });
+    const note = crm.db.prepare("SELECT id FROM activities WHERE body = 'Admin note'").get().id;
+    assert.equal((await people.sales.request('DELETE', `/api/activities/${note}`)).status, 403);
+    await people.sales.request('POST', '/api/activities', { kind: 'call', body: 'Sales call', company_id: company });
+    const own = crm.db.prepare("SELECT id FROM activities WHERE body = 'Sales call'").get().id;
+    assert.equal((await people.sales.request('DELETE', `/api/activities/${own}`)).status, 200);
+    assert.equal((await crm.request('DELETE', `/api/activities/${note}`)).status, 200);
+  });
+
   test('admins cannot lock themselves out; removing access signs the person out at once', async () => {
     const me = (await crm.request('GET', '/api/session')).data.user;
     assert.equal((await crm.request('PATCH', `/api/users/${me.id}`, { role: 'sales' })).status, 400);

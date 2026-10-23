@@ -118,6 +118,12 @@ class TenantRecords(unittest.TestCase):
             with self.subTest(new_system=change), self.assertRaises(records.RecordError):
                 records.validate({**copy.deepcopy(new), **change})
 
+    def test_jakh_crm_names_and_addresses_are_never_a_customer_systems(self):
+        for change in ({'name': 'crm'}, {'name': 'my'}, {'name': 'reply'}, {'hostname': 'my.jakh.net'},
+                       {'aliases': ['crm.jakh.net']}, {'aliases': ['reply.jakh.net']}):
+            with self.subTest(change=change), self.assertRaises(records.RecordError):
+                records.validate({**copy.deepcopy(DEMO), **change})
+
     def test_systems_on_one_host_share_only_the_gateway_website_and_its_network(self):
         records.check_host([copy.deepcopy(DEMO), second()])
         for change in ({'db_container': DEMO['db_container']}, {'data_volume': DEMO['data_volume']},

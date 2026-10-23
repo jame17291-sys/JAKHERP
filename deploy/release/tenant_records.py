@@ -34,6 +34,11 @@ REHEARSAL_FIELDS = {'subnet', 'db_ip', 'port_subnet', 'pdf_subnet'}
 # to (ENQUIRY_RECIPIENT in the website's private configuration). tenant.py reads it on the
 # server, so it is never in Git, receipts or output.
 WEBSITE_RECIPIENT = 'website:enquiry-recipient'
+# Names and addresses JAKH itself uses: JAKH CRM (its backups are under crm/ in the bucket), the
+# customer portal my.jakh.net and the email-reply domain. ops.jakh.net joins them once the ops
+# record is removed (deploy/CRM-RUNBOOK.md step 6).
+RESERVED_NAMES = {'crm', 'my', 'reply', 'www', 'api', 'mail'}
+RESERVED_HOSTNAMES = {'%s.jakh.net' % name for name in RESERVED_NAMES}
 # Shared by the systems on one host: its gateway, its website and the gateway's network.
 SHARED_ON_HOST = {'gateway_container', 'website_container', 'app_network'}
 
@@ -58,6 +63,7 @@ def validate(record, expected_name=None):
     check(isinstance(record, dict) and set(record) == FIELDS, 'A record needs exactly the fields %s' % sorted(FIELDS))
     check(record['schema'] == SCHEMA, 'Unsupported record schema')
     check(isinstance(record['name'], str) and NAME.fullmatch(record['name']), 'Invalid tenant name')
+    check(record['name'] not in RESERVED_NAMES, 'The name %s is one JAKH itself uses' % record['name'])
     check(expected_name is None or record['name'] == expected_name, 'The record name differs from its file name')
     for key in ('host', 'purpose'):
         check(isinstance(record[key], str) and record[key].strip(), 'The record needs a %s' % key)
@@ -86,6 +92,7 @@ def validate(record, expected_name=None):
     aliases = record['aliases']
     check(isinstance(aliases, list) and all(isinstance(alias, str) and HOSTNAME.fullmatch(alias) for alias in aliases)
           and len(set(aliases)) == len(aliases) and record['hostname'] not in aliases, 'Invalid aliases')
+    check(not ({record['hostname'], *aliases} & RESERVED_HOSTNAMES), 'That address is one JAKH itself uses')
     check(isinstance(record['database'], str) and DATABASE.fullmatch(record['database']), 'Invalid database name')
     check(isinstance(record['owner_login'], str) and LOGIN.fullmatch(record['owner_login']), 'Invalid owner login')
     for key in DOCKER_FIELDS:

@@ -78,7 +78,9 @@ HSTS, `HttpOnly; Secure; SameSite=Lax` session cookie, database manager and sele
 public intake 404, websocket 101. jakh.net still serves the website and the same demo ERP.
 The owner then signed in at `demo.jakh.net` and sees the demo companies.
 Undo: `tenant.py --tenant demo route-rollback` and Cloudflare route 3. Later, with the
-website: jakh.net's own sign-in link and ERP pages move to `demo.jakh.net`/`ops.jakh.net`.
+website: jakh.net's own sign-in link and ERP pages move to `demo.jakh.net`. Not to
+`ops.jakh.net`: once JAKH CRM is deployed it serves that address and has no `/web/login`
+(the owner signs in to it at `https://ops.jakh.net/`).
 
 ## Current hosted release: 22 October 2026 (`jakh-maintenance-20261023-r6`)
 

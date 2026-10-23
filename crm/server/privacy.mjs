@@ -4,7 +4,7 @@
 // law requires keeping, and they name the company, not the person. A log keeps
 // only a SHA-256 of the address, so a request can be shown as handled.
 import { createHash } from 'node:crypto';
-import { all, get, insert, run, transaction } from './db.mjs';
+import { all, insert, run, transaction } from './db.mjs';
 import { businessSettings, iso } from './common.mjs';
 import { isEmail } from './mailer.mjs';
 import { FieldError, HttpError } from './validate.mjs';

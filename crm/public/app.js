@@ -1457,7 +1457,7 @@ function columnChart(id, months, series, { label } = {}) {
         return html`<g>${series.map((item, s) => html`<path d="${column(x0 + s * (bar + 2), bar, y(0), y(item.values[index]))}" class="key-${item.key}"></path>`)}
           <rect class="viz-hit" x="${left + slot * index}" y="${top}" width="${slot}" height="${H - top - bottom}" data-i="${index}" tabindex="0"
             aria-label="${monthLabel(month, true)}: ${series.map(item => `${item.label} ${compactUsd(item.values[index])}`).join(', ')}"></rect>
-          <text class="viz-tick" x="${left + slot * index + slot / 2}" y="${H - 8}" text-anchor="middle">${monthLabel(month, month.endsWith('-01') || index === 0)}</text></g>`;
+          <text class="viz-tick viz-x ${(months.length - 1 - index) % 2 ? 'alt' : ''}" x="${left + slot * index + slot / 2}" y="${H - 8}" text-anchor="middle">${monthLabel(month, month.endsWith('-01') || index === 0)}</text></g>`;
       })}
       ${last ? html`<text class="viz-value" x="${left + slot * (months.length - 1) + slot / 2}" y="${y(last) - 6}" text-anchor="middle">${compactUsd(last)}</text>` : ''}
     </svg>

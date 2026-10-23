@@ -2,10 +2,10 @@
 // in the activity timeline; edits carry the version the user saw (409 if stale).
 import { all, get, insert, run, settings, setSetting, touch, transaction, update } from './db.mjs';
 import {
-  ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS, DEFAULT_SETTINGS,
-  EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, INVOICE_STATUSES, LANGUAGES, LINE_FREQUENCIES, LINE_TEMPLATES,
+  ACTIVITY_KINDS, BILLED_SUBSCRIPTION_STATUSES, BILLING_CYCLES, COMPANY_SIZES, CURRENCIES, CYCLE_MONTHS,
+  EMIRATES, ENQUIRY_KINDS, ENQUIRY_STATUSES, IMPLEMENTATION_STAGES, LANGUAGES, LINE_FREQUENCIES, LINE_TEMPLATES,
   LOGGED_ACTIVITY_KINDS, LOST_REASONS, OPEN_ENQUIRY_STATUSES, OPEN_QUOTE_STATUSES, OPEN_STAGES, QUOTE_INTRO, QUOTE_STATUSES, ROLES,
-  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, AUTO_INVOICE, SCOPE_SECTIONS, addDays, dubaiDate, monthlyCents, quoteTotals, replyDueAt,
+  SEGMENTS, SOURCE_BY_KIND, SOURCES, STAGE_IDS, SUBSCRIPTION_STATUSES, VAT_TREATMENTS, AUTO_INVOICE, SCOPE_SECTIONS, addDays, monthlyCents, quoteTotals, replyDueAt,
   toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
@@ -798,8 +798,9 @@ export function addActivity(ctx, input) {
 }
 
 export function deleteActivity(ctx, id) {
-  const activity = need(get(ctx.db, 'SELECT kind FROM activities WHERE id = ?', id), 'activity');
+  const activity = need(get(ctx.db, 'SELECT kind, user_id FROM activities WHERE id = ?', id), 'activity');
   if (!LOGGED_ACTIVITY_KINDS.includes(activity.kind)) throw new HttpError(400, 'Automatic history lines cannot be removed.');
+  if (ctx.user?.role !== 'admin' && activity.user_id !== ctx.user?.id) throw new HttpError(403, 'Only the person who wrote it, or an admin, can remove it.');
   run(ctx.db, 'DELETE FROM activities WHERE id = ?', id);
   return { id };
 }

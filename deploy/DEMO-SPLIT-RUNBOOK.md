@@ -1,5 +1,9 @@
 # Demo split runbook (customer set-up plan, step 3)
 
+> Done on 23 October 2026 (see `CURRENT-RELEASE.md`). The owner then decided that
+> `ops.jakh.net` shows JAKH CRM instead of this ERP system: `deploy/CRM-RUNBOOK.md`
+> retires `ops` and moves its enquiries into the CRM. Kept as the record of what ran.
+
 Goal: JAKH's own business system (working name `ops`, address `ops.jakh.net`)
 created with `deploy/release/tenant.py` on the jakh.net VM, and the real website
 enquiries moved into it, so the demo database can be reset without losing leads.

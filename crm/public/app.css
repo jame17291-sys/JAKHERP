@@ -513,6 +513,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .viz-tip i { width: 10px; height: 2px; border-radius: 1px; background: var(--key); flex: none; }
 .viz-tip i.none { background: transparent; }
 @media (max-width: 860px) { .report-grid { grid-template-columns: minmax(0, 1fr); } }
+/* On a phone the chart is drawn at about half size: larger text, every other month named (the latest always). */
+@media (max-width: 600px) { .viz-tick, .viz-value { font-size: 20px; } .viz-x.alt { display: none; } }
 .static { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
 .static code { font-size: 12px; }
 .toolbar .push-end { margin-inline-start: auto; }

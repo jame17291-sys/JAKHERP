@@ -222,8 +222,12 @@ containers, volumes, networks and configuration and keeps its receipts in
 `~/.jakh-tenants/retired/`. **Do not remove the `ops.jakh.net` Cloudflare hostname**
 (tenant.py's general note says to; here the CRM uses it).
 
-Then, on the Mac, Claude removes `deploy/tenants/ops.json`, commits `gateway/nginx.conf`
-as routed (it must equal the live file) and records the release in `CURRENT-RELEASE.md`.
+Then, on the Mac, Claude removes `deploy/tenants/ops.json`, adds `ops` to
+`RESERVED_NAMES` in `deploy/release/tenant_records.py` (so no customer system can take
+`ops.jakh.net` again), commits `gateway/nginx.conf` as routed (it must equal the live file)
+and records the release in `CURRENT-RELEASE.md`. Until that commit, the live gateway file
+differs from the committed one, so `tenant.py route` for another system refuses to run:
+route no new system on this VM in between.
 
 ## Undo
 

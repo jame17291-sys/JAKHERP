@@ -36,6 +36,8 @@ export const ONBOARDING = [
   step('backups', 'Server', "Daily backups to a bucket in the customer's project; first backup and a restore test", cmd('sudo python3 deploy/offsite/jakh_backup.py --tenant {name} install --bucket gs://<bucket in their project>')),
   step('monitoring', 'Server', 'Uptime check and alert for https://{name}.jakh.net/web/login'),
   step('mail', 'Server', 'Outgoing mail tested with one password-reset email', cmd('sudo python3 deploy/release/tenant.py --tenant {name} mail')),
+  step('usage_counts', 'Server', 'Automatic user counts answered (Users → Connect automatic counts; the key goes in on the server)', { auto: 'usage',
+    ...cmd('sudo python3 deploy/release/tenant.py --tenant {name} usage-key') }),
   step('owner_access', 'Their system', 'Owner signed in with the initial password and changed it', { help: 'The initial password stays on the server; hand it over privately, never by email or chat.' }),
   step('company_setup', 'Their system', 'Legal entity details, logo, fiscal year and taxes checked with their adviser'),
   step('users', 'Their system', 'Users invited with their designations; the JAKH support user reviewed with the customer'),
@@ -58,12 +60,17 @@ export const OFFBOARDING = [
 const PHASES = { onboarding: ONBOARDING, offboarding: OFFBOARDING };
 
 /** A tenant name such as "example-projects", from the company name. */
+// JAKH's own names and addresses (this CRM, the portal my.jakh.net, the email-reply domain,
+// ops.jakh.net, the demo): a customer system never gets one (deploy/release/tenant_records.py).
+const RESERVED = new Set(['crm', 'my', 'reply', 'www', 'api', 'mail', 'ops', 'demo', 'jakh']);
+
 export function tenantName(companyName) {
   const words = String(companyName).toLowerCase().normalize('NFKD').replace(/[^a-z0-9\s-]/g, ' ').split(/[\s-]+/)
     .filter(word => word && !['llc', 'l.l.c', 'co', 'company', 'fze', 'fzco', 'fz', 'est', 'the', 'and', 'contracting', 'contractors', 'group', 'ltd'].includes(word));
   let name = (words.slice(0, 2).join('-') || 'customer').replace(/^[^a-z]+/, '');
   if (!name) name = 'customer';
-  return name.slice(0, 24).replace(/-+$/, '');
+  name = name.slice(0, 24).replace(/-+$/, '');
+  return RESERVED.has(name) ? `${name}-erp` : name;
 }
 
 /** The draft deploy/tenants/<name>.json for the customer's own server (as deploy/CUSTOMER-SERVER-RUNBOOK.md). */
@@ -87,7 +94,8 @@ function checks(ctx, sub) {
   const order = Boolean(get(ctx.db, `SELECT id FROM quotes WHERE status = 'accepted' AND company_id = ? AND (id = ? OR deal_id = ? OR ? IS NULL)`,
     sub.company_id, sub.quote_id, sub.deal_id, sub.deal_id));
   const payment = Boolean(get(ctx.db, "SELECT id FROM invoices WHERE kind = 'invoice' AND status = 'paid' AND company_id = ? AND (subscription_id = ? OR subscription_id IS NULL)", sub.company_id, sub.id));
-  return { order, payment, notice: Boolean(sub.non_renewal_at) };
+  const usage = Boolean((sub.usage_connected ?? sub.usage_key) && sub.usage_checked_at && !sub.usage_error);
+  return { order, payment, notice: Boolean(sub.non_renewal_at), usage };
 }
 
 export function lifecycle(ctx, sub) {
