@@ -180,8 +180,21 @@ function withoutRegions(text) {
   return text;
 }
 
-test('the reviewed main nginx config and its native security/cache/proxy boundaries are unchanged', async () => {
+// jakh.net serves the website only: its ERP paths redirect to demo.jakh.net (deploy/release/gateway_config.py
+// WEBSITE_ONLY, installed by tenant.py website-only) where r6 served them (R6_ERP_PATHS).
+const R6_ERP_PATHS = "        location = /websocket {\n            proxy_read_timeout 3600s;\n            proxy_pass http://jakh_erp_websocket;\n        }\n        location / {\n            proxy_pass http://$jakh_backend;\n        }\n    }\n";
+const WEBSITE_ONLY = "        # jakh.net is the website: every path the website does not serve (the ERP's sign-in,\n        # /odoo, /websocket) goes to the demo ERP's own address with the same path and query.\n        location / {\n            if ($jakh_backend = jakh_erp) {\n                return 302 https://demo.jakh.net$request_uri;\n            }\n            proxy_pass http://$jakh_backend;\n        }\n    }\n";
+
+test('jakh.net serves the website only and sends every other path to demo.jakh.net', async () => {
   const text = withoutRegions(await readFile(join(here, 'nginx.conf'), 'utf8'));
+  assert.equal(text.split(WEBSITE_ONLY).length, 2, 'the redirect is there once');
+  assert.ok(!text.includes(R6_ERP_PATHS));
+  assert.ok(WEBSITE_ONLY.includes('return 302 https://demo.jakh.net$request_uri;'));
+});
+
+test('the reviewed main nginx config and its native security/cache/proxy boundaries are unchanged', async () => {
+  // r6's file: the regions left out and jakh.net's ERP paths as r6 served them.
+  const text = withoutRegions(await readFile(join(here, 'nginx.conf'), 'utf8')).replace(WEBSITE_ONLY, R6_ERP_PATHS);
   // r6 hardening (deploy/release/release.py gateway): HSTS, Secure/SameSite cookies, no database manager,
   // /websocket to the evented port with the single-process port as backup.
   assert.equal(createHash('sha256').update(text).digest('hex'), '66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53');

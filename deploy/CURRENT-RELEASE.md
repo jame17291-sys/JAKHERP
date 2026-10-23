@@ -19,6 +19,44 @@ Designer report and implementation-workbook exports each append a Business Audit
 reports gain "Export Excel". Checked locally only (portable, frontend and native tests);
 needs the usual backup-then-upgrade release.
 
+## Prepared, not yet run: jakh.net serves the website only (23 October 2026)
+
+The owner asked that jakh.net be the website only and that its Sign in go to the demo ERP's
+sign-in page at `demo.jakh.net`. In the committed `gateway/nginx.conf` (SHA256
+`ebe35bca907a4eefffcd617e36e2f207a3ba4862a760a4c613934f25d67936ec`) jakh.net's server sends
+every path the website does not serve to the same path and query at
+`https://demo.jakh.net` (302): the website's Sign in link
+`/web/login?login_version=20261016-csrf2`, `/odoo`, `/websocket` and the rest. The website
+pages, `/api/enquiries`, `/robots.txt` and `/sitemap.xml` stay; `/web/database/*` and the
+public `/jakh-intake/*` still answer 404; the internal enquiry listener (JAKH CRM) and the
+other addresses are untouched. Nothing else in the file changes (`gateway_config.WEBSITE_ONLY`
+in place of `R6_ERP_PATHS`).
+
+Owner steps (no downtime; nothing is run until the owner runs it):
+
+1. **Google Cloud console:** Monitoring → Uptime checks → `jakh-erp-login` → Edit: host
+   `demo.jakh.net` (same path `/web/login` and expected text). Otherwise it alerts, because
+   jakh.net then answers a redirect.
+2. **Cloud Shell (`jame17291@cloudshell`), then the VM:** ship the commit as in
+   `deploy/CRM-RUNBOOK.md` step 1, then on the VM (`jame17291@instance-20261015-185136`), in
+   `~/jakh-tools/<commit>/jakherp-r6`:
+   ```bash
+   sudo python3 deploy/release/tenant.py --tenant demo website-only
+   ```
+   It refuses unless the live file is this commit's file with jakh.net's ERP paths as before
+   (`72cfff7e…` today), then nginx -t, reload and checks through the gateway: the redirects
+   (with HSTS), the website pages, the hidden paths, the sign-in at `demo.jakh.net`, and the
+   website's enquiries still answered by JAKH CRM; any failure puts the previous file back.
+   Undo: `sudo python3 deploy/release/tenant.py --tenant demo website-only-rollback`.
+3. **Check:** on `https://jakh.net/en/`, Sign in opens the demo sign-in page at
+   `demo.jakh.net`.
+
+Until step 2 runs, the live file differs from the committed one, so `tenant.py route` for
+another system refuses. Not yet adapted: `release.py` (jakh.net's ERP releases) still checks
+the ERP through the gateway as jakh.net, so the next jakh.net ERP release must check
+`demo.jakh.net` instead. `tenant.py` and `crm_release.py` accept the redirect as jakh.net
+still answering. The website's own links are changed in a website release (JAKH CRM chat).
+
 ## Live: JAKH CRM at `ops.jakh.net` in place of the ops ERP (23 October 2026)
 
 The owner decided not to use a JAKH ERP system for JAKH's own business: `ops.jakh.net`

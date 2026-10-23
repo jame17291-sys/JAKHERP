@@ -27,9 +27,10 @@ spec.loader.exec_module(crm_release)
 
 
 def r6_gateway_base():
-    """The committed gateway/nginx.conf without its generated customer entries and JAKH CRM's entry:
-    what r6 installed."""
-    return crm_release.without_crm(gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text()))
+    """The committed gateway/nginx.conf without its generated customer entries and JAKH CRM's entry,
+    and with jakh.net's ERP paths served as before website-only: what r6 installed."""
+    text = crm_release.without_crm(gateway_config.strip((ROOT / 'gateway/nginx.conf').read_text()))
+    return gateway_config.with_erp_paths(text)
 
 
 class ReleaseController(unittest.TestCase):

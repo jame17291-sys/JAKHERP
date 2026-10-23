@@ -499,6 +499,97 @@ class TenantTool(unittest.TestCase):
             with self.subTest(stage=stage.__name__), self.assertRaisesRegex(release.Stop, 'route only adds its aliases, and it has none'):
                 stage(None)
 
+    def website_only_fixture(self):
+        (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
+        self.select('demo')
+        reviewed = tenant.gateway_config.render(JAKH_NET_BASE, [DEMO_RECORD, atlas_record()])
+        before = tenant.gateway_config.with_erp_paths(reviewed)
+        source = self.home / 'source'
+        (source / 'gateway').mkdir(parents=True)
+        (source / 'gateway/nginx.conf').write_text(reviewed)
+        live = self.home / 'live-nginx.conf'
+        live.write_text(before)
+        patches = [mock.patch.object(tenant, 'SOURCE', source),
+                   mock.patch.object(tenant.gateway_config, 'host_records', lambda name: [DEMO_RECORD, atlas_record()]),
+                   mock.patch.object(tenant, 'enquiry_answer', lambda: ('401', 'crm')),
+                   mock.patch.multiple(release, gateway_conf_path=lambda: live, gateway_port=lambda: 8810, reload_gateway=lambda: True)]
+        for patcher in patches:
+            patcher.start()
+            self.addCleanup(patcher.stop)
+        return live, reviewed, before
+
+    def test_website_only_swaps_jakh_nets_erp_paths_for_the_redirect_and_back(self):
+        live, reviewed, before = self.website_only_fixture()
+        self.assertEqual(before.count('proxy_pass http://jakh_erp_websocket;'), 1)
+        self.assertEqual(reviewed.replace(tenant.gateway_config.WEBSITE_ONLY, tenant.gateway_config.R6_ERP_PATHS), before,
+                         'nothing else changes')
+        good = {'sign_in_to_demo': True, 'still_answers:jakh.net': True, 'enquiries_unchanged': True}
+        with mock.patch.object(tenant, 'website_only_checks', lambda port, enquiries: dict(good)), redirect_stdout(io.StringIO()):
+            tenant.stage_website_only(None)
+            self.assertEqual(live.read_text(), reviewed)
+            self.assertEqual(release.read_receipt('website-only-intent')['enquiries'], ['401', 'crm'])
+            self.assertEqual(release.read_receipt('website-only')['results'], good)
+            with self.assertRaisesRegex(release.Stop, 'already serves the website only'):
+                tenant.stage_website_only(None)
+        with mock.patch.object(release, 'http_full', lambda port, path, **kw: (200, [], '<div class="jakh-login-shell">')), \
+                redirect_stdout(io.StringIO()):
+            tenant.stage_website_only_rollback(None)
+        self.assertEqual(live.read_text(), before)
+        self.assertEqual(release.read_receipt('website-only-rollback')['results'], {'jakh_net_sign_in': True, 'website': True})
+        with self.assertRaisesRegex(release.Stop, 'not the reviewed website-only one'):
+            tenant.stage_website_only_rollback(None)
+
+    def test_website_only_refuses_another_live_file_or_system_and_restores_on_a_failed_check(self):
+        live, reviewed, before = self.website_only_fixture()
+        bad = {'sign_in_to_demo': False, 'enquiries_unchanged': 'HTTP 401 from demo'}
+        with mock.patch.object(tenant, 'website_only_checks', lambda port, enquiries: dict(bad)), \
+                self.assertRaisesRegex(release.Stop, 'sign_in_to_demo: False.*the previous configuration is back in place'):
+            tenant.stage_website_only(None)
+        self.assertEqual(live.read_text(), before)
+        reloads = iter([False, True])   # the new file is refused, the restored one accepted
+        with mock.patch.object(release, 'reload_gateway', lambda: next(reloads)), \
+                self.assertRaisesRegex(release.Stop, 'nginx -t refused the new configuration'):
+            tenant.stage_website_only(None)
+        self.assertEqual(live.read_text(), before)
+        live.write_text(before + '# edited by hand\n')
+        with self.assertRaisesRegex(release.Stop, 'not the reviewed one with jakh.net serving the ERP'):
+            tenant.stage_website_only(None)
+        live.write_text(before)
+        with mock.patch.object(tenant, 'enquiry_answer', lambda: ('0', '-')), \
+                self.assertRaisesRegex(release.Stop, "enquiry path does not answer as expected"):
+            tenant.stage_website_only(None)
+        self.assertEqual(live.read_text(), before)
+        self.select('atlas')
+        with self.assertRaisesRegex(release.Stop, 'website-only is for jakh.net'):
+            tenant.stage_website_only(None)
+
+    def test_website_only_checks_the_redirects_the_website_the_demo_and_the_enquiries(self):
+        self.website_only_fixture()
+        hsts = ('Strict-Transport-Security', 'max-age=31536000')
+        target = tenant.gateway_config.WEBSITE_ONLY_TARGET
+        sign_in = '/web/login?login_version=20261016-csrf2'
+        answers = {('jakh.net', sign_in): (302, [hsts, ('Location', target + sign_in)], ''),
+                   ('jakh.net', '/odoo'): (302, [hsts, ('Location', target + '/odoo')], ''),
+                   ('jakh.net', '/web/login'): (302, [hsts, ('Location', target + '/web/login')], ''),
+                   ('jakh.net', '/en/'): (200, [hsts], ''), ('jakh.net', '/ar/'): (200, [hsts], ''),
+                   ('jakh.net', '/robots.txt'): (200, [], ''),
+                   ('jakh.net', '/web/database/manager'): (404, [], ''), ('jakh.net', '/jakh-intake/enquiry'): (404, [], ''),
+                   ('demo.jakh.net', '/web/login'): (200, [hsts], '<div class="jakh-login-shell">'),
+                   ('atlas.jakh.net', '/web/login'): (200, [hsts], '<div class="jakh-login-shell">')}
+        full = lambda port, path, method='GET', headers=None, data=None: answers[((headers or {})['Host'], path)]
+        with mock.patch.object(release, 'http_full', full):
+            results = tenant.website_only_checks(8810, ('401', 'crm'))
+            self.assertTrue(all(value is True for value in results.values()), results)
+            self.assertEqual(sorted(results), ['database_manager_hidden', 'enquiries_unchanged', 'erp_paths_to_demo', 'hsts',
+                                               'intake_hidden', 'login:demo.jakh.net', 'sign_in_to_demo',
+                                               'still_answers:atlas.jakh.net', 'still_answers:jakh.net',
+                                               'website:/ar/', 'website:/en/', 'website:/robots.txt'])
+            answers[('jakh.net', sign_in)] = (200, [hsts], '<div class="jakh-login-shell">')
+            answers[('jakh.net', '/web/login')] = (302, [hsts, ('Location', 'https://elsewhere.example/web/login')], '')
+            results = tenant.website_only_checks(8810, ('401', 'demo'))
+        self.assertEqual((results['sign_in_to_demo'], results['still_answers:jakh.net'], results['enquiries_unchanged']),
+                         (False, False, 'HTTP 401 from crm'))
+
     def test_route_checks_every_alias_and_that_jakh_net_itself_still_answers(self):
         (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
         self.select('demo')

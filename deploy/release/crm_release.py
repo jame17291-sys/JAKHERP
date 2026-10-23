@@ -301,8 +301,9 @@ def through_gateway(release, port):
     match = re.search(r'STATUS (\S+) (\S+)', (answer.stdout or b'').decode(errors='replace'))
     results['enquiry_listener'] = True if match and match.groups() == ('401', 'crm') else (
         'HTTP %s from %s' % match.groups() if match else 'no answer from the website container')
-    for name in ('jakh.net', 'demo.jakh.net'):
-        results['still_answers:' + name] = get('/web/login', host=name)[0] == 200
+    gateway_config = load('jakh_gateway_for_crm', HERE / 'gateway_config.py')
+    for name in ('jakh.net', 'demo.jakh.net'):   # jakh.net: its sign-in page, or the redirect to demo.jakh.net
+        results['still_answers:' + name] = gateway_config.still_answers(release.http_full, port, name)
     results['website'] = get('/en/', host='jakh.net')[0] == 200
     return results
 

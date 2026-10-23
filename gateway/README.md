@@ -3,8 +3,11 @@
 The route map routes 58 canonical English/Arabic pages (R8),
 118 declared redirects and explicit public assets/downloads to the separate Node
 website. The website serves genuine 404 responses for unknown locale/download
-paths. Every other path remains with the native ERP, including `/web/login`,
-`/jakh`, `/web/assets`, module static resources, RPC, reports and `/websocket`.
+paths. Every other path on jakh.net (`/web/login`, `/odoo`, `/jakh`, `/web/assets`, RPC,
+reports, `/websocket`) answers a 302 to the same path and query at `demo.jakh.net`, the demo
+ERP's own address: jakh.net serves the website only (`WEBSITE_ONLY` in
+`deploy/release/gateway_config.py`, installed with `tenant.py --tenant demo website-only`).
+`/web/database/*` and `/jakh-intake/*` still answer 404 there.
 
 ## Preserved production references
 
@@ -17,7 +20,10 @@ paths. Every other path remains with the native ERP, including `/web/login`,
   8072 with 8069 as backup (works with a single- or multi-process ERP). SHA256
   `66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c53`. It goes live
   with `deploy/release/release.py gateway` (nginx -t, reload, checks, and the
-  previous file put back on any failure).
+  previous file put back on any failure). Since then the file also holds the generated
+  customer-systems region (`gateway_config.py`, installed by `tenant.py route`), JAKH CRM's
+  region (`crm.nginx.conf`, `crm_release.py route`) and jakh.net's website-only redirect in
+  place of r6's ERP paths; the tests check that taking those three out gives r6's file again.
 - `marketing-routes.conf`: the R8 map, SHA256
   `5ebf2a3b4ae7450e43cb3daec053a2933ef13000c279abbfe6e4cc79bd0f270d`. It adds R8's
   main JS to the live R7 map (SHA256

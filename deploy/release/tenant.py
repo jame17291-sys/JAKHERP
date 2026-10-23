@@ -54,6 +54,14 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
   usage-key  the key JAKH CRM shows under "Automatic user counts" for this customer,
           pasted into a hidden prompt; only its SHA-256 reaches the ERP, which then
           answers /jakh/usage (two counts, no names) for that key only
+  website-only  --tenant demo only, no downtime: jakh.net serves the website only, and every
+          other path (the Sign in link, /odoo, /websocket) answers a redirect to the same
+          path at demo.jakh.net (gateway_config.WEBSITE_ONLY). The live file must be this
+          checkout's gateway/nginx.conf with jakh.net's ERP paths as in r6; nginx -t, reload
+          and checks (website pages, the redirects with HSTS, hidden paths, demo.jakh.net's
+          sign-in, every other address, the website's enquiries reaching the same system as
+          before); any failure puts the previous file back. website-only-rollback swaps
+          exactly those paths back.
 
 A release of a served system (receipts in ~/.jakh-tenants/NAME/releases/<release folder>/).
 The release is the one this checkout's launcher belongs to, with its image and image-level
@@ -556,11 +564,12 @@ def stage_serve(_args):
 
 def others_answer(port):
     """Through the gateway: every other address on this server still shows its login: the other
-    systems' addresses and aliases, and an adopted system's own address (route adds only its aliases)."""
+    systems' addresses and aliases, and an adopted system's own address (route adds only its aliases).
+    jakh.net, which serves the website only, answers with its redirect to demo.jakh.net instead."""
     names = [name for record in on_host() if record['name'] != RECORD['name'] for name in [record['hostname'], *record['aliases']]]
     if RECORD['adopted']:
         names.insert(0, RECORD['hostname'])
-    return {'still_answers:' + name: release.http_full(port, '/web/login', headers={'Host': name})[0] == 200 for name in names}
+    return {'still_answers:' + name: gateway_config.still_answers(release.http_full, port, name) for name in names}
 
 
 # Inside the website container, to the URL the website itself sends enquiries to (its
@@ -573,17 +582,23 @@ ENQUIRY_CHECK = ("const url = process.env.ENQUIRY_INTAKE_URL; if (!url) { consol
                  " () => console.log('STATUS 0 -'))")
 
 
-def enquiry_listener_answer():
-    """True when this system answered the website's enquiry path as expected, else what happened."""
+def enquiry_answer():
+    """(status, system) of the website's enquiry path as the website container sees it, or None."""
     result = run('docker', 'exec', RECORD['website_container'], 'node', '-e', ENQUIRY_CHECK, check=False, timeout=60)
     match = re.search(r'STATUS (\S+) (\S+)', (result.stdout or b'').decode(errors='replace'))
-    if not match:
+    return match.groups() if match else None
+
+
+def enquiry_listener_answer():
+    """True when this system answered the website's enquiry path as expected, else what happened."""
+    answer = enquiry_answer()
+    if not answer:
         return 'no answer from the website container'
-    if match.groups() == ('401', RECORD['name']):
+    if answer == ('401', RECORD['name']):
         return True
-    if match.group(1) in ('none', '0'):
-        return {'none': 'the website has no ENQUIRY_INTAKE_URL', '0': 'no connection from the website'}[match.group(1)]
-    return 'HTTP %s from %s' % (match.group(1), 'jakh.net' if match.group(2) == '-' else match.group(2))
+    if answer[0] in ('none', '0'):
+        return {'none': 'the website has no ENQUIRY_INTAKE_URL', '0': 'no connection from the website'}[answer[0]]
+    return 'HTTP %s from %s' % (answer[0], 'jakh.net' if answer[1] == '-' else answer[1])
 
 
 def route_checks(port):
@@ -667,6 +682,95 @@ def stage_route_rollback(_args):
     release.write_in_place(live, previous.read_bytes())
     require(release.reload_gateway(), 'nginx -t refused the previous configuration; check the gateway now')
     release.report(receipt('route-rollback', {'sha256': release.file_sha(live), **others_answer(release.gateway_port())}))
+
+
+# ---------------------------------------------------------------- jakh.net serves the website only
+
+WEBSITE_PAGES = ('/en/', '/ar/', '/robots.txt')
+SIGN_IN = '/web/login?login_version=20261016-csrf2'   # the website's Sign in link (website/server/index.mjs)
+
+
+def website_only_files():
+    """(reviewed, before): this checkout's gateway file, where jakh.net sends its ERP paths to
+    demo.jakh.net, and the same file with those paths served as in r6 (gateway_config.WEBSITE_ONLY)."""
+    require(RECORD['adopted'] and RECORD['website_container'] and gateway_config.WEBSITE_ONLY_TARGET == 'https://' + RECORD['aliases'][0],
+            'website-only is for jakh.net: the adopted system with the website and demo.jakh.net as its alias')
+    try:
+        reviewed = gateway_config.reviewed(gateway_config.host_records(RECORD['name']), SOURCE)
+        return reviewed, gateway_config.with_erp_paths(reviewed)
+    except ValueError as error:
+        raise Stop("This checkout's gateway configuration: %s" % error) from None
+
+
+def website_only_checks(port, enquiries):
+    """Through the gateway as jakh.net: the website pages answer; the sign-in link and the other ERP
+    paths go to demo.jakh.net with the same path and query (HSTS kept); the database manager and
+    the intake stay hidden; the demo ERP signs in at its own address; every other address still
+    answers; and the website's enquiries reach the same system as before."""
+    def values(headers, name):
+        return [value for key, value in headers if key.lower() == name]
+    def get(path, host=RECORD['hostname']):
+        return release.http_full(port, path, headers={'Host': host})
+    status, headers, _body = get(SIGN_IN)
+    results = {'sign_in_to_demo': status == 302 and values(headers, 'location') == [gateway_config.WEBSITE_ONLY_TARGET + SIGN_IN],
+               'hsts': values(headers, 'strict-transport-security') == ['max-age=31536000']}
+    status, headers, _body = get('/odoo')
+    results['erp_paths_to_demo'] = status == 302 and values(headers, 'location') == [gateway_config.WEBSITE_ONLY_TARGET + '/odoo']
+    for path in WEBSITE_PAGES:
+        results['website:' + path] = get(path)[0] == 200
+    results['database_manager_hidden'] = get('/web/database/manager')[0] == 404
+    results['intake_hidden'] = get('/jakh-intake/enquiry')[0] == 404
+    for name in RECORD['aliases']:
+        status, _headers, body = get('/web/login', name)
+        results['login:' + name] = status == 200 and 'jakh-login-shell' in body
+    results.update(others_answer(port))
+    answer = enquiry_answer()
+    results['enquiries_unchanged'] = True if answer == enquiries else 'HTTP %s from %s' % answer if answer else 'no answer'
+    return results
+
+
+def stage_website_only(_args):
+    """No downtime: jakh.net serves the website only; its ERP paths go to demo.jakh.net."""
+    reviewed, before = website_only_files()
+    live, port = release.gateway_conf_path(), release.gateway_port()
+    current = live.read_text()
+    require(current != reviewed, 'jakh.net already serves the website only; see website-only.receipt.json')
+    require(current == before, 'The live gateway configuration is not the reviewed one with jakh.net serving the ERP; inspect it first')
+    enquiries = enquiry_answer()
+    require(enquiries and enquiries[0] == '401', "The website's enquiry path does not answer as expected now (%s); inspect it first" % (enquiries,))
+    receipt('website-only-intent', {'path': str(live), 'from_sha256': release.sha(current.encode()),
+                                    'to_sha256': release.sha(reviewed.encode()), 'enquiries': list(enquiries)})
+    release.write_in_place(live, reviewed.encode())
+    if not release.reload_gateway():
+        release.write_in_place(live, current.encode())
+        require(release.reload_gateway(), 'nginx -t refused the new AND the restored configuration; check the gateway now')
+        raise Stop('nginx -t refused the new configuration; the previous one is back in place')
+    results = website_only_checks(port, enquiries)
+    failed = sorted(key for key, value in results.items() if value is not True)
+    if failed:
+        release.write_in_place(live, current.encode())
+        restored = release.reload_gateway()
+        raise Stop('Checks failed (%s); the previous configuration is %s' % (
+            ', '.join('%s: %s' % (key, results[key]) for key in failed),
+            'back in place' if restored else 'written but nginx -t failed; check the gateway now'))
+    release.report(receipt('website-only', {'sha256': release.sha(reviewed.encode()), 'results': results}))
+
+
+def stage_website_only_rollback(_args):
+    """jakh.net serves its ERP paths again as in r6 (the exact swap back, nothing else changes)."""
+    reviewed, before = website_only_files()
+    live, port = release.gateway_conf_path(), release.gateway_port()
+    current = live.read_text()
+    require(current == reviewed, 'The live gateway configuration is not the reviewed website-only one; inspect it first')
+    release.write_in_place(live, before.encode())
+    if not release.reload_gateway():
+        release.write_in_place(live, current.encode())
+        require(release.reload_gateway(), 'nginx -t refused the previous AND the restored configuration; check the gateway now')
+        raise Stop('nginx -t refused the configuration with the ERP paths; jakh.net stays website-only')
+    status, _headers, body = release.http_full(port, '/web/login')
+    results = {'jakh_net_sign_in': status == 200 and 'jakh-login-shell' in body, 'website': release.http_full(port, '/en/')[0] == 200}
+    release.report(receipt('website-only-rollback', {'sha256': release.sha(before.encode()), 'results': results}))
+    require(all(value is True for value in results.values()), 'The ERP paths are back but a check failed; inspect the gateway')
 
 
 def stage_status(_args):
@@ -1301,7 +1405,8 @@ STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts
           'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status, 'restart-check': stage_restart_check,
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
-          'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail, 'usage-key': stage_usage_key}
+          'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail, 'usage-key': stage_usage_key,
+          'website-only': stage_website_only, 'website-only-rollback': stage_website_only_rollback}
 
 
 def main():

@@ -11,7 +11,8 @@ jakh.net gets only its aliases here. The one new system whose record has "websit
 also gets the website's internal enquiry listener (a copy of the base's, made the
 default server of port 8081, which the website calls by address); without it the base
 listener sends them to jakh.net's ERP again. jakh.net's own server is never changed, and
-with no new systems the output is the base file byte for byte. The generated region sits between
+with no new systems the output is the base file byte for byte (jakh.net's server is the website
+only: WEBSITE_ONLY sends its ERP paths to demo.jakh.net). The generated region sits between
 marker lines and is replaced, never edited by hand.
 
     python3 deploy/release/gateway_config.py --host-of demo --check   gateway/nginx.conf is current
@@ -123,6 +124,46 @@ def server_block(record):
 
 
 LISTENER = '        listen 8081;\n'   # the base's internal enquiry listener (jakh.net's server)
+
+# jakh.net serves the website only: its ERP paths, the sign-in included, answer a redirect to the
+# demo ERP's own address with the same path and query (the owner's request of 23 October 2026).
+# The base file holds WEBSITE_ONLY where r6 had R6_ERP_PATHS; nothing else in jakh.net's server
+# changed, and tenant.py website-only installs or takes back exactly this swap.
+WEBSITE_ONLY_TARGET = 'https://demo.jakh.net'
+R6_ERP_PATHS = """        location = /websocket {
+            proxy_read_timeout 3600s;
+            proxy_pass http://jakh_erp_websocket;
+        }
+        location / {
+            proxy_pass http://$jakh_backend;
+        }
+    }
+"""
+WEBSITE_ONLY = """        # jakh.net is the website: every path the website does not serve (the ERP's sign-in,
+        # /odoo, /websocket) goes to the demo ERP's own address with the same path and query.
+        location / {
+            if ($jakh_backend = jakh_erp) {
+                return 302 %s$request_uri;
+            }
+            proxy_pass http://$jakh_backend;
+        }
+    }
+""" % WEBSITE_ONLY_TARGET
+
+
+def with_erp_paths(text):
+    """The same configuration with jakh.net's ERP paths served as in r6 (the file before website-only)."""
+    if text.count(WEBSITE_ONLY) != 1 or R6_ERP_PATHS in text:
+        raise ValueError("jakh.net's server is not the reviewed website-only one")
+    return text.replace(WEBSITE_ONLY, R6_ERP_PATHS)
+
+
+def still_answers(http_full, port, name):
+    """Through the gateway: an ERP address on this server still answers its sign-in page, or, for
+    jakh.net, sends it to the demo ERP's own address (WEBSITE_ONLY)."""
+    status, headers, _body = http_full(port, '/web/login', headers={'Host': name})
+    location = [value for key, value in headers if key.lower() == 'location']
+    return status == 200 or (name == 'jakh.net' and status == 302 and location == [WEBSITE_ONLY_TARGET + '/web/login'])
 
 
 def enquiry_listener(base, record):

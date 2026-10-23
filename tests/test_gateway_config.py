@@ -112,6 +112,33 @@ class GatewayConfig(unittest.TestCase):
         self.assertEqual(gateway.served_names(dict(atlas(), aliases=['erp.customer.example'])), ['atlas.jakh.net', 'erp.customer.example'])
         self.assertIn('server_name atlas.jakh.net erp.customer.example;', gateway.render(BASE, [DEMO, dict(atlas(), aliases=['erp.customer.example'])]))
 
+    def test_jakh_net_serves_the_website_only_and_its_erp_paths_go_to_demo_jakh_net(self):
+        self.assertEqual(BASE.count(gateway.WEBSITE_ONLY), 1)
+        self.assertNotIn(gateway.R6_ERP_PATHS, BASE)
+        self.assertIn('return 302 https://demo.jakh.net$request_uri;', gateway.WEBSITE_ONLY)
+        jakh_net = BASE[BASE.index('        server_name jakh.net;'):]
+        self.assertTrue(jakh_net.startswith('        server_name jakh.net;') and gateway.WEBSITE_ONLY in jakh_net[:jakh_net.index('\n    }\n') + 7],
+                        "the redirect is in jakh.net's own server")
+        for kept in ('location = /api/enquiries {', 'location ^~ /web/database/ {', 'location ^~ /jakh-intake/ {',
+                     'include /etc/nginx/marketing-routes.conf;'):
+            self.assertIn(kept, BASE)
+        before = gateway.with_erp_paths(COMMITTED)
+        self.assertEqual(before.replace(gateway.R6_ERP_PATHS, gateway.WEBSITE_ONLY), COMMITTED)
+        self.assertEqual(gateway.render(before, gateway.host_records('demo')), before, 'the generator keeps either form')
+        with self.assertRaisesRegex(ValueError, 'not the reviewed website-only one'):
+            gateway.with_erp_paths(before)
+
+    def test_still_answers_means_the_sign_in_page_or_jakh_nets_redirect_to_the_demo(self):
+        def full(status, location=None):
+            return lambda port, path, headers=None: (status, [('Location', location)] if location else [], '')
+        demo = gateway.WEBSITE_ONLY_TARGET + '/web/login'
+        self.assertTrue(gateway.still_answers(full(200), 8810, 'atlas.jakh.net'))
+        self.assertTrue(gateway.still_answers(full(200), 8810, 'jakh.net'))
+        self.assertTrue(gateway.still_answers(full(302, demo), 8810, 'jakh.net'))
+        self.assertFalse(gateway.still_answers(full(302, demo), 8810, 'atlas.jakh.net'), 'only jakh.net redirects')
+        self.assertFalse(gateway.still_answers(full(302, 'https://elsewhere.example/web/login'), 8810, 'jakh.net'))
+        self.assertFalse(gateway.still_answers(full(502), 8810, 'jakh.net'))
+
     def test_systems_on_another_host_are_not_added(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
