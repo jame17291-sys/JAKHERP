@@ -98,7 +98,7 @@ function editable(ctx, id) {
   return invoice;
 }
 
-function balanceOf(ctx, invoice) {
+export function balanceOf(ctx, invoice) {
   if (invoice.kind !== 'invoice' || invoice.status === 'draft') return { paid_cents: 0, credited_cents: 0, balance_cents: invoice.kind === 'invoice' ? invoice.amount_cents : 0 };
   const done = settled(ctx, invoice.id);
   return { ...done, balance_cents: Math.max(0, invoice.amount_cents - done.paid_cents - done.credited_cents) };

@@ -483,3 +483,35 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .msg .files a { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); font-size: 13px; text-decoration: none; }
 .msg .files .icon { width: 14px; height: 14px; }
 .composer-foot input[type=file] { max-width: 240px; font-size: 13px; }
+/* Reports */
+.report-note { margin: 0; flex: 1 1 320px; }
+.report-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.report-grid .wide { grid-column: 1 / -1; }
+.subhead { margin: 18px 0 8px; font-size: 13px; font-weight: 650; color: var(--ink-2); }
+.table.numbers td:not(:first-child), .table.numbers th:not(:first-child) { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table tr.late td:first-child { color: var(--red); font-weight: 600; }
+.table-view { margin-top: 10px; }
+.table-view summary { cursor: pointer; font-size: 13px; font-weight: 550; color: var(--teal); padding: 4px 0; }
+.table-view[open] summary { margin-bottom: 8px; }
+.viz { position: relative; margin: 0; }
+.viz svg { display: block; width: 100%; height: auto; overflow: visible; }
+.viz-grid { stroke: #e9eded; stroke-width: 1; }
+/* Validated categorical slots 1 and 2 (light surface): marks and keys only, never text. */
+.key-blue { --key: #2a78d6; fill: #2a78d6; } .key-orange { --key: #eb6834; fill: #eb6834; }
+.viz-tick { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.viz-value { fill: var(--ink); font-size: 12px; font-weight: 650; }
+.viz-hit { fill: transparent; cursor: default; outline: none; }
+.viz-hit.on, .viz-hit:focus-visible { fill: rgba(20, 36, 47, .05); }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 0; font-size: 12.5px; color: var(--ink-2); }
+.viz-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.viz-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--key); }
+.viz-tip { position: absolute; top: 0; left: 0; z-index: 5; min-width: 150px; padding: 8px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: var(--shadow-lg); font-size: 12.5px; pointer-events: none; }
+.viz-tip p { margin: 0; display: flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap; }
+.viz-tip .viz-tip-head { color: var(--ink-2); font-weight: 600; margin-bottom: 4px; }
+.viz-tip strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.viz-tip i { width: 10px; height: 2px; border-radius: 1px; background: var(--key); flex: none; }
+.viz-tip i.none { background: transparent; }
+@media (max-width: 860px) { .report-grid { grid-template-columns: minmax(0, 1fr); } }
+.static { margin: 6px 0 0; font-size: 13.5px; color: var(--ink-2); }
+.static code { font-size: 12px; }

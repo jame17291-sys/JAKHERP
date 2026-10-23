@@ -8,8 +8,8 @@ export const FORMAT = 'jakh-crm-backup';
 // Parents before children, so foreign keys hold during a restore.
 export const TABLES = ['companies', 'contacts', 'deals', 'enquiries', 'quotes', 'quote_lines', 'subscriptions', 'invoices', 'invoice_lines', 'payments',
   'payment_allocations', 'legal_documents', 'emails', 'portal_users', 'tickets', 'ticket_messages', 'files', 'ticket_files', 'subscription_tasks', 'usage_records',
-  'activities'];
-const PRIVATE_SETTINGS = new Set(['intake_key_sha256']);
+  'inbound_emails', 'mrr_events', 'activities'];
+const PRIVATE_SETTINGS = new Set(['intake_key_sha256', 'inbound_key_sha256']);
 
 export function exportAll(db, now) {
   // File contents stay in the database copy; the JSON lists them without their bytes.

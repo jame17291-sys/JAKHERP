@@ -26,6 +26,7 @@ const SUB_TONE = { onboarding: 'amber', active: 'green', paused: 'grey', cancell
 const INVOICE_TONE = { draft: 'grey', sent: 'blue', paid: 'green', void: 'grey' };
 const QUOTE_TONE = { draft: 'grey', sent: 'blue', accepted: 'green', declined: 'grey' };
 const stageBadge = stage => badge(stageLabel(stage), STAGE_TONE[stage]);
+const enquiryKind = item => (item.origin === 'email' ? 'Email' : label('enquiryKinds', item.kind));
 const enquiryBadge = status => badge(label('enquiryStatuses', status), ENQUIRY_TONE[status]);
 const subBadge = status => badge(label('subscriptionStatuses', status), SUB_TONE[status]);
 const quoteBadge = quote => (quote.expired ? badge('Expired', 'red') : badge(label('quoteStatuses', quote.status), QUOTE_TONE[quote.status]));
@@ -86,7 +87,7 @@ function composer(link, id, placeholder = 'What happened? Call notes, an email s
 // ---- Shell ------------------------------------------------------------------------------
 const NAV = [
   ['today', 'Today', 'today'], ['enquiries', 'Enquiries', 'inbox'], ['pipeline', 'Pipeline', 'pipeline'], ['quotes', 'Quotations', 'quote'], ['companies', 'Companies', 'companies'],
-  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['support', 'Support', 'chat'], ['settings', 'Settings', 'settings'],
+  ['customers', 'Customers', 'customers'], ['billing', 'Billing', 'billing'], ['support', 'Support', 'chat'], ['reports', 'Reports', 'chart'], ['settings', 'Settings', 'settings'],
 ];
 const TABS = ['today', 'enquiries', 'pipeline', 'customers'];
 
@@ -213,6 +214,7 @@ const ROUTES = [
   [/^\/payments\/(\d+)$/, 'billing', viewPayment],
   [/^\/support$/, 'support', viewSupport],
   [/^\/support\/(\d+)$/, 'support', viewTicket],
+  [/^\/reports$/, 'reports', viewReports],
   [/^\/settings$/, 'settings', viewSettings],
 ];
 async function route() {
@@ -288,7 +290,7 @@ async function viewToday() {
       <section class="card">
         <header class="card-head"><h3>Reply to these enquiries</h3><a href="#/enquiries">All enquiries</a></header>
         ${s.enquiries.new.length ? html`<div class="items">${s.enquiries.new.map(item => html`<a class="item" href="#/enquiries/${item.id}">
-          <span class="item-main"><strong dir="auto">${item.name}</strong><span class="muted" dir="auto">${item.company || item.email} · ${label('enquiryKinds', item.kind)}</span></span>
+          <span class="item-main"><strong dir="auto">${item.name}</strong><span class="muted" dir="auto">${item.company || item.email} · ${enquiryKind(item)}</span></span>
           ${replyChip({ ...item, status: 'new' })}</a>`)}</div>`
           : empty('No new enquiries', 'Demo requests, contact messages and checklist requests from jakh.net arrive here.')}
       </section>
@@ -386,7 +388,7 @@ async function viewEnquiries({ id, params }) {
         <span class="row-top"><strong dir="auto">${item.name}</strong><time datetime="${item.received_at}">${ago(item.received_at)}</time></span>
         <span class="row-sub" dir="auto">${item.company || item.email}</span>
         <span class="row-preview" dir="auto">${item.preview}</span>
-        <span class="row-tags">${badge(label('enquiryKinds', item.kind), item.kind === 'demo' ? 'teal' : '')}${item.status === 'new' ? replyChip(item) : enquiryBadge(item.status)}</span>
+        <span class="row-tags">${badge(enquiryKind(item), item.kind === 'demo' ? 'teal' : '')}${item.status === 'new' ? replyChip(item) : enquiryBadge(item.status)}</span>
       </a>`)}</div>` : empty(status === 'open' ? 'No open enquiries' : 'Nothing here', status === 'open' ? 'New website enquiries will appear here as soon as a visitor sends a form.' : 'Try another filter.')}
     </section>
     <section class="detail-pane">${detail ? enquiryDetail(detail, keep) : html`<div class="placeholder">${raw(icon('inbox', 'icon icon-xl'))}<p>Choose an enquiry to read it and reply.</p></div>`}</section>
@@ -399,7 +401,9 @@ function replyMail(enquiry) {
   const arabic = enquiry.language === 'ar';
   const subject = arabic ? 'رسالتك إلى JAKH' : enquiry.kind === 'demo' ? 'Your JAKH ERP demo' : enquiry.kind === 'resource' ? 'Your JAKH checklist' : 'Your message to JAKH';
   const text = arabic ? `مرحباً ${name}،\n\nشكراً لتواصلك مع JAKH.\n\n` : enquiry.kind === 'demo'
-    ? `Hello ${name},\n\nThank you for asking for a JAKH ERP demo. The demo takes about 30 minutes. Which of these times suits you?\n\n- \n- \n\n`
+    ? `Hello ${name},\n\nThank you for asking for a JAKH ERP demo. The demo takes about ${state.settings.demo_minutes || 45} minutes. ${state.settings.booking_url
+      ? `You can pick a time that suits you here: ${state.settings.booking_url}\n\nOr reply with a time that works for you.\n\n`
+      : 'Which of these times suits you?\n\n- \n- \n\n'}`
     : `Hello ${name},\n\nThank you for contacting JAKH.\n\n`;
   return `mailto:${enquiry.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
 }
@@ -411,7 +415,7 @@ function enquiryDetail(detail, keep) {
     <a class="back only-mobile" href="#/enquiries${keep}">${raw(icon('back'))} Enquiries</a>
     <header class="record-head">
       <div><h2 dir="auto">${e.name}</h2><p class="muted" dir="auto">${e.company || 'No company given'}</p></div>
-      <div class="tags">${badge(label('enquiryKinds', e.kind), e.kind === 'demo' ? 'teal' : '')}${enquiryBadge(e.status)}${replyChip(e)}</div>
+      <div class="tags">${badge(enquiryKind(e), e.kind === 'demo' ? 'teal' : '')}${enquiryBadge(e.status)}${replyChip(e)}</div>
     </header>
     <div class="actions">
       <a class="button button-primary" href="${replyMail(e)}">${raw(icon('mail'))}<span>Reply by email</span></a>
@@ -612,6 +616,12 @@ async function viewDeal({ id }) {
           ['Demo', deal.demo_at ? fmtDateTime(deal.demo_at) : null], ['Expected close', deal.expected_close ? fmtDate(deal.expected_close) : null],
           ['Source', label('sources', deal.source)], ['In this stage since', fmtDate(deal.stage_changed_at.slice(0, 10))], ['Created', fmtDate(deal.created_at.slice(0, 10))],
         ])}<p class="footnote">Google Cloud hosting is billed by Google directly and is not part of this price.</p></section>
+        ${deal.demo_at && isOpen ? html`<section class="card"><header class="card-head"><h3>Demo</h3>${Date.parse(deal.demo_at) < Date.now() ? badge('Past', 'grey') : ''}</header>
+          <p><strong>${fmtDateTime(deal.demo_at)}</strong>${deal.demo_minutes ? html`<span class="muted"> · ${deal.demo_minutes} min</span>` : ''}</p>
+          ${deal.demo_invited_for ? (deal.demo_invited_for === deal.demo_at ? html`<p class="muted small">Calendar invitation sent ${ago(deal.demo_invited_at)}.</p>`
+            : html`<p class="notice">The time changed after the invitation was sent. Send the update so their calendar moves too.</p>`) : ''}
+          <div class="row-actions">${Date.parse(deal.demo_at) > Date.now() ? html`<button class="button ${deal.demo_invited_for === deal.demo_at ? '' : 'button-primary'}" data-action="demo-invite">${raw(icon('calendar'))}<span>${deal.demo_invited_for ? 'Send updated invitation' : 'Send calendar invitation'}</span></button>` : ''}
+            <a class="button button-quiet" href="/api/deals/${deal.id}/demo.ics" download>Add to my calendar</a></div></section>` : ''}
         <section class="card"><header class="card-head"><h3>Contact</h3>${d.contact ? '' : html`<a href="#/companies/${d.company.id}">Add on company</a>`}</header>
           ${d.contact ? html`<p><strong dir="auto">${d.contact.name}</strong>${d.contact.title ? html`<br><span class="muted" dir="auto">${d.contact.title}</span>` : ''}</p>${contactLinks(d.contact)}` : html`<p class="muted small">No main contact.</p>`}
         </section>
@@ -1355,9 +1365,174 @@ async function viewTicket({ id }) {
   return { title: ticket.number, body };
 }
 
+// ---- Reports -------------------------------------------------------------------------------------
+// Charts follow one spec: columns at most 24px wide with a 4px rounded end, square at the
+// baseline, hairline grid, compact ticks, a tooltip per column and the same numbers in a table.
+const compactUsd = cents => {
+  const dollars = cents / 100;
+  const size = Math.abs(dollars);
+  if (size >= 1_000_000) return `$${(dollars / 1_000_000).toFixed(size >= 10_000_000 ? 0 : 1)}M`;
+  if (size >= 1000) return `$${(dollars / 1000).toFixed(size >= 10_000 ? 0 : 1)}K`;
+  return `$${Math.round(dollars)}`;
+};
+const monthLabel = (month, withYear = false) => new Intl.DateTimeFormat('en-GB', { month: 'short', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'UTC' })
+  .format(new Date(`${month}-01T00:00:00Z`));
+const percent = value => (value === null || value === undefined ? '—' : `${Math.round(value * 100)}%`);
+/** Four equal steps of a round size (1, 2, 2.5 or 5 times a power of ten) that reach the largest value. */
+function niceScale(value) {
+  const rough = Math.max(value, 100) / 4;
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 2.5, 5, 10].map(factor => factor * power).find(candidate => candidate >= rough);
+  return { max: step * 4, ticks: [0, 1, 2, 3, 4].map(index => index * step) };
+}
+function column(x, width, base, top) {
+  const height = base - top;
+  if (height <= 0) return '';
+  const r = Math.min(4, height, width / 2);
+  return `M${x},${base}V${top + r}Q${x},${top} ${x + r},${top}H${x + width - r}Q${x + width},${top} ${x + width},${top + r}V${base}Z`;
+}
+
+/** A column chart for one or two series over months; `id` keys the tooltip data. */
+function columnChart(id, months, series, { label } = {}) {
+  const W = 720; const H = 240; const left = 48; const right = 8; const top = 16; const bottom = 28;
+  const { max, ticks } = niceScale(Math.max(0, ...series.flatMap(item => item.values)));
+  const y = value => top + (H - top - bottom) * (1 - Math.max(0, value) / max);
+  const slot = (W - left - right) / months.length;
+  const bar = Math.min(24, (slot - 12) / series.length - 2);
+  const group = bar * series.length + 2 * (series.length - 1);
+  chartData.set(id, { months, series });
+  const last = series.length === 1 ? series[0].values.at(-1) : null;
+  return html`<figure class="viz" data-chart="${id}">
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">
+      ${ticks.map(value => html`<line class="viz-grid" x1="${left}" x2="${W - right}" y1="${y(value)}" y2="${y(value)}"></line>
+        <text class="viz-tick" x="${left - 8}" y="${y(value) + 4}" text-anchor="end">${compactUsd(value)}</text>`)}
+      ${months.map((month, index) => {
+        const x0 = left + slot * index + (slot - group) / 2;
+        return html`<g>${series.map((item, s) => html`<path d="${column(x0 + s * (bar + 2), bar, y(0), y(item.values[index]))}" class="key-${item.key}"></path>`)}
+          <rect class="viz-hit" x="${left + slot * index}" y="${top}" width="${slot}" height="${H - top - bottom}" data-i="${index}" tabindex="0"
+            aria-label="${monthLabel(month, true)}: ${series.map(item => `${item.label} ${compactUsd(item.values[index])}`).join(', ')}"></rect>
+          <text class="viz-tick" x="${left + slot * index + slot / 2}" y="${H - 8}" text-anchor="middle">${monthLabel(month, month.endsWith('-01') || index === 0)}</text></g>`;
+      })}
+      ${last ? html`<text class="viz-value" x="${left + slot * (months.length - 1) + slot / 2}" y="${y(last) - 6}" text-anchor="middle">${compactUsd(last)}</text>` : ''}
+    </svg>
+    ${series.length > 1 ? html`<figcaption class="viz-legend">${series.map(item => html`<span><i class="key-${item.key}"></i>${item.label}</span>`)}</figcaption>` : ''}
+    <div class="viz-tip" role="tooltip" hidden></div>
+  </figure>`;
+}
+const chartData = new Map();
+
+/** Hover and keyboard focus show every series for that month; text goes in with textContent. */
+function wireCharts(root, extra = {}) {
+  for (const figure of root.querySelectorAll('[data-chart]')) {
+    const data = chartData.get(figure.dataset.chart);
+    const tip = figure.querySelector('.viz-tip');
+    const show = target => {
+      const index = Number(target.dataset.i);
+      tip.replaceChildren();
+      const head = document.createElement('p');
+      head.className = 'viz-tip-head';
+      head.textContent = monthLabel(data.months[index], true);
+      tip.append(head);
+      const rows = [...data.series.map(item => [item.label, compactUsd(item.values[index]), item.key]), ...(extra[figure.dataset.chart]?.(index) || [])];
+      for (const [name, value, key] of rows) {
+        const row = document.createElement('p');
+        const strong = document.createElement('strong');
+        strong.textContent = value;
+        const swatch = document.createElement('i');
+        swatch.className = key ? `key-${key}` : 'none';
+        row.append(swatch, strong, ` ${name}`);
+        tip.append(row);
+      }
+      const box = target.getBoundingClientRect();
+      const frame = figure.getBoundingClientRect();
+      tip.hidden = false;
+      // Beside the column, on the side with more room, so the tooltip never hides what it describes.
+      const centre = box.left - frame.left + box.width / 2;
+      const x = Math.min(Math.max(centre > frame.width / 2 ? centre - tip.offsetWidth - 18 : centre + 18, 0), frame.width - tip.offsetWidth);
+      tip.style.transform = `translate(${x}px, 0)`;
+      figure.querySelectorAll('.viz-hit.on').forEach(item => item.classList.remove('on'));
+      target.classList.add('on');
+    };
+    const hide = () => { tip.hidden = true; figure.querySelectorAll('.viz-hit.on').forEach(item => item.classList.remove('on')); };
+    figure.addEventListener('pointerover', event => { if (event.target.matches('.viz-hit')) show(event.target); });
+    figure.addEventListener('focusin', event => { if (event.target.matches('.viz-hit')) show(event.target); });
+    figure.addEventListener('pointerleave', hide);
+    figure.addEventListener('focusout', hide);
+  }
+}
+
+async function viewReports() {
+  const r = await api('GET', '/api/reports');
+  const months = r.movement.map(row => row.month);
+  const rec = r.recurring;
+  const signed = cents => (cents > 0 ? `+${usd(cents)}` : cents < 0 ? `−${usd(-cents)}` : '—');
+  const body = html`<div class="toolbar"><p class="muted report-note">The last 12 months, in US dollars (AED at 3.6725). Recurring revenue counts customers in onboarding and active.</p>
+      <a class="button" href="/api/reports/mrr.csv" download>${raw(icon('download'))}<span>Revenue movement (CSV)</span></a></div>
+    <section class="kpis">
+      ${kpi('#/customers', 'Monthly recurring revenue', usd(rec.mrr_cents), `${usd(rec.arr_cents)} a year`)}
+      ${kpi('#/customers', 'Customers', String(rec.customers), `${plural(rec.users, 'user')}${rec.average_per_customer_cents ? ` · ${usd(rec.average_per_customer_cents)} each a month` : ''}`)}
+      ${kpi('#/reports', 'Growth in 12 months', rec.growth === null ? '—' : `${rec.growth >= 0 ? '+' : '−'}${Math.abs(Math.round(rec.growth * 100))}%`, rec.twelve_months_ago_cents ? `from ${usd(rec.twelve_months_ago_cents)} a month` : 'no revenue 12 months ago')}
+      ${kpi('#/reports', 'Net revenue retention', percent(rec.net_revenue_retention), 'what last year’s customers pay now')}
+    </section>
+    <div class="report-grid">
+      <section class="card wide">
+        <header class="card-head"><h3>Monthly recurring revenue</h3></header>
+        ${columnChart('mrr', months, [{ label: 'Recurring revenue', key: 'blue', values: r.movement.map(row => row.mrr_cents) }], { label: 'Monthly recurring revenue by month' })}
+        <details class="table-view"><summary>How it moved, month by month</summary>
+          <div class="table-wrap"><table class="table numbers"><thead><tr><th>Month</th><th>New</th><th>More</th><th>Less</th><th>Ended</th><th>Net</th><th>End of month</th></tr></thead>
+          <tbody>${[...r.movement].reverse().map(row => html`<tr><td>${monthLabel(row.month, true)}</td><td>${signed(row.new_cents)}</td><td>${signed(row.expansion_cents)}</td>
+            <td>${signed(row.contraction_cents)}</td><td>${signed(row.churn_cents)}</td><td><strong>${signed(row.net_cents)}</strong></td><td>${usd(row.mrr_cents)}</td></tr>`)}</tbody></table></div>
+          <p class="muted small">More and less: users added or removed, price changes and pauses. Ended: subscriptions that ended.</p></details>
+      </section>
+      <section class="card">
+        <header class="card-head"><h3>Pipeline forecast</h3><a href="#/pipeline">Pipeline</a></header>
+        <div class="table-wrap"><table class="table numbers"><thead><tr><th>Expected close</th><th>Deals</th><th>Monthly value</th><th>Weighted</th></tr></thead>
+          <tbody>${r.forecast.map((row, index) => html`<tr><td>${monthLabel(row.month, true)}${index === 0 ? html`<span class="muted small"> (and late)</span>` : ''}</td><td>${row.deals || '—'}</td>
+            <td>${row.mrr_cents ? usd(row.mrr_cents) : '—'}</td><td><strong>${row.weighted_cents ? usd(row.weighted_cents) : '—'}</strong></td></tr>`)}</tbody></table></div>
+        <p class="muted small">Weighted by stage: ${r.by_stage.map(row => `${row.label} ${Math.round(row.probability * 100)}%`).join(', ')}.${r.undated_open ? ` ${plural(r.undated_open, 'open deal')} without an expected close date ${r.undated_open === 1 ? 'is' : 'are'} not counted.` : ''}</p>
+      </section>
+      <section class="card">
+        <header class="card-head"><h3>Selling, last 12 months</h3></header>
+        ${details([['Win rate', `${percent(r.sales.win_rate)}${r.sales.won + r.sales.lost ? ` (${r.sales.won} won, ${r.sales.lost} lost)` : ''}`],
+          ['Typical time to win', r.sales.median_days_to_close === null ? '—' : plural(r.sales.median_days_to_close, 'day')],
+          ['Average new customer', r.sales.average_won_mrr_cents ? html`${usd(r.sales.average_won_mrr_cents)}<span class="per">/mo</span>` : '—'],
+          ['Why deals were lost', r.sales.lost_reasons.length ? r.sales.lost_reasons.map(row => `${row.label} ${row.count}`).join(', ') : '—']])}
+        <h4 class="subhead">Website and email enquiries</h4>
+        ${r.enquiries.total ? html`<div class="table-wrap"><table class="table numbers"><thead><tr><th>Form</th><th>Received</th><th>Became deals</th></tr></thead>
+          <tbody>${r.enquiries.by_kind.map(row => html`<tr><td>${row.kind === 'email' ? 'Email' : label('enquiryKinds', row.kind)}</td><td>${row.total}</td><td>${row.converted} (${percent(row.converted / row.total)})</td></tr>`)}</tbody></table></div>`
+          : html`<p class="muted">No enquiries in the last 12 months.</p>`}
+      </section>
+      <section class="card wide">
+        <header class="card-head"><h3>Where customers come from</h3></header>
+        ${r.sources.length ? html`<div class="table-wrap"><table class="table numbers"><thead><tr><th>Source</th><th>Deals</th><th>Open</th><th>Won</th><th>Win rate</th><th>Won, monthly</th></tr></thead>
+          <tbody>${r.sources.map(row => html`<tr><td>${row.label}</td><td>${row.deals}</td><td>${row.open}</td><td>${row.won}</td><td>${percent(row.win_rate)}</td><td>${row.won_mrr_cents ? usd(row.won_mrr_cents) : '—'}</td></tr>`)}</tbody></table></div>
+          <p class="muted small">Deals created in the last 12 months, by the source set on each deal.</p>` : html`<p class="muted">No deals in the last 12 months.</p>`}
+      </section>
+      <section class="card wide">
+        <header class="card-head"><h3>Money in</h3><a href="#/billing">Billing</a></header>
+        ${columnChart('cash', months, [{ label: 'Invoiced', key: 'blue', values: r.cash.map(row => row.invoiced_cents) },
+          { label: 'Received', key: 'orange', values: r.cash.map(row => row.received_cents) }], { label: 'Invoiced and received by month' })}
+        <details class="table-view"><summary>Month by month</summary>
+          <div class="table-wrap"><table class="table numbers"><thead><tr><th>Month</th><th>Invoiced</th><th>Received</th></tr></thead>
+          <tbody>${[...r.cash].reverse().map(row => html`<tr><td>${monthLabel(row.month, true)}</td><td>${usd(row.invoiced_cents)}</td><td>${usd(row.received_cents)}</td></tr>`)}</tbody></table></div>
+          <p class="muted small">Invoiced: issued invoices less credit notes, by issue date. Received: payments recorded, by payment date.</p></details>
+        <h4 class="subhead">Owed to you, by how late</h4>
+        <div class="table-wrap"><table class="table numbers"><thead><tr><th>Due</th><th>Invoices</th><th>Balance</th></tr></thead>
+          <tbody>${r.aging.map(row => html`<tr class="${row.key !== 'current' && row.cents ? 'late' : ''}"><td>${row.label}</td><td>${row.invoices || '—'}</td><td>${row.cents ? usd(row.cents) : '—'}</td></tr>`)}</tbody></table></div>
+      </section>
+    </div>`;
+  const byMonth = r.movement;
+  return {
+    title: 'Reports', body,
+    after: main => wireCharts(main, { mrr: index => [['new', signed(byMonth[index].new_cents)], ['more', signed(byMonth[index].expansion_cents)],
+      ['less', signed(byMonth[index].contraction_cents)], ['ended', signed(byMonth[index].churn_cents)]] }),
+  };
+}
+
 // ---- Settings ------------------------------------------------------------------------------------
 async function viewSettings() {
-  const [settings, account, legal, automation] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal'), api('GET', '/api/automation')]);
+  const [settings, account, legal, automation, inbound] = await Promise.all([api('GET', '/api/settings'), api('GET', '/api/account'), api('GET', '/api/legal'), api('GET', '/api/automation'),
+    api('GET', '/api/inbound')]);
   state.settings = settings;
   const body = html`<div class="settings">
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
@@ -1412,6 +1587,25 @@ async function viewSettings() {
       ${automation.runs.length ? html`<div class="wide items">${automation.runs.slice(0, 5).map(run => html`<div class="item"><span class="item-main"><strong>${fmtDate(run.day)}</strong>
         <span class="muted">${run.result.invoices_drafted} drafted · ${run.result.invoices_sent} emailed · ${run.result.reminders} reminders · ${run.result.suspension_notices} suspension notices${run.result.needs_you.length ? ` · ${run.result.needs_you.length} need you` : ''}</span></span></div>`)}</div>` : html`<p class="muted small wide">Not run yet.</p>`}
       <div class="wide"><button class="button button-primary" type="submit">Save automation</button></div>
+    </form>
+    <form class="card form-grid" data-form="inbound-settings">
+      <header class="card-head wide"><h3>Replies by email</h3>${settings.inbound_configured && settings.inbound_address ? badge('On', 'green') : badge('Not set up', 'amber')}</header>
+      <p class="help wide">Customers can answer a support reply straight from their email. Mail to the support address goes to Brevo, which passes it to JAKH CRM: with the ticket number in the subject it is added to that ticket; from a portal user it opens a new ticket; from another contact it goes into the company's history; from anyone else it becomes an enquiry. Setting it up (DNS and Brevo) is in the runbook.</p>
+      <div class="field"><label for="in-address">Support address</label><input id="in-address" type="email" name="inbound_address" value="${settings.inbound_address}" maxlength="254" placeholder="support@reply.jakh.net"></div>
+      <div class="field"><label>Webhook key</label><p class="static">${settings.inbound_configured ? 'Set on the server' : html`Not set: <code>node bin/crm.mjs set-inbound-key</code> on the server`}</p></div>
+      ${inbound.emails.length ? html`<div class="wide items">${inbound.emails.slice(0, 6).map(row => html`<div class="item"><span class="item-main"><strong dir="auto">${row.subject}</strong>
+        <span class="muted">${row.from_address} · ${fmtDateTime(row.received_at)} · ${{ ticket_reply: 'added to the ticket', ticket_note: 'internal note on the ticket', new_ticket: 'new ticket', history: 'company history', enquiry: 'new enquiry', ignored: 'ignored (automatic or no sender)' }[row.outcome] || row.outcome}</span></span>
+        ${row.ticket_id ? html`<a href="#/support/${row.ticket_id}">Open</a>` : row.enquiry_id ? html`<a href="#/enquiries/${row.enquiry_id}">Open</a>` : row.company_id ? html`<a href="#/companies/${row.company_id}">Open</a>` : ''}</div>`)}</div>`
+        : html`<p class="muted small wide">No email received yet.</p>`}
+      <div class="wide"><button class="button button-primary" type="submit">Save</button></div>
+    </form>
+    <form class="card form-grid" data-form="demo-settings">
+      <header class="card-head wide"><h3>Demos</h3></header>
+      <p class="help wide">Used when you send a calendar invitation from a deal, and in replies to website demo requests.</p>
+      <div class="field wide"><label for="dm-link">Video meeting link</label><input id="dm-link" type="url" name="meeting_link" value="${settings.meeting_link}" maxlength="500" placeholder="https://meet.google.com/…"><p class="help">Your usual Google Meet, Teams or Zoom room. You can change it per invitation.</p></div>
+      <div class="field"><label for="dm-minutes">Demo length (minutes)</label><input id="dm-minutes" type="number" name="demo_minutes" min="15" max="240" step="15" value="${settings.demo_minutes}" required></div>
+      <div class="field wide"><label for="dm-booking">Booking page</label><input id="dm-booking" type="url" name="booking_url" value="${settings.booking_url}" maxlength="500" placeholder="https://calendar.app.google/…"><p class="help">Optional: a page where people pick a time themselves (Google Calendar appointment schedule, Microsoft Bookings, Calendly). Replies to demo requests offer it.</p></div>
+      <div class="wide"><button class="button button-primary" type="submit">Save</button></div>
     </form>
     <form class="card form-grid" data-form="agreement-settings">
       <header class="card-head wide"><h3>Agreement</h3></header>
@@ -1733,6 +1927,55 @@ const actions = {
     onSubmit: async values => { await api('PATCH', `/api/deals/${current.deal.id}`, { ...values, version: current.deal.version }); toast('Deal saved.'); rerender(); },
   }),
   'deal-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.deal, method: 'POST', path: `/api/deals/${current.deal.id}/step` }),
+  'demo-invite': () => {
+    const deal = current.deal;
+    const people = current.contacts.filter(item => item.email);
+    const person = people.find(item => item.id === deal.contact_id) || people[0];
+    const when = fmtDateTime(deal.demo_at);
+    const text = (language, name) => (language === 'ar'
+      ? { subject: `دعوة: عرض JAKH ERP، ${when}`, message: `مرحباً ${name}،
+
+يسعدنا تأكيد موعد عرض JAKH ERP في ${when} (بتوقيت الإمارات). ستجدون الدعوة مرفقة لإضافتها إلى التقويم.${state.settings.meeting_link ? `
+
+رابط الاجتماع: ${state.settings.meeting_link}` : ''}
+
+مع خالص التحية،
+${state.settings.legal_name}` }
+      : { subject: `Invitation: JAKH ERP demo, ${when}`, message: `Hello ${name},
+
+This confirms your JAKH ERP demo on ${when} (UAE time). The calendar invitation is attached; accepting it adds the demo to your calendar.${state.settings.meeting_link ? `
+
+Join here: ${state.settings.meeting_link}` : ''}
+
+Kind regards,
+${state.settings.legal_name}` });
+    const start = text(person?.language, firstName(person?.name) || '');
+    openForm({
+      title: deal.demo_invited_for ? 'Send the updated invitation' : 'Send a calendar invitation',
+      intro: deal.demo_invited_for ? 'Their calendar moves the demo to the new time; no second meeting is added.' : 'An email with a calendar invitation (.ics) they can accept in Outlook, Google or Apple Calendar.',
+      fields: [
+        people.length ? { name: 'to', label: 'To', type: 'select', required: true, options: people.map(item => [item.email, `${item.name} <${item.email}>`]) } : { name: 'to', label: 'To', type: 'email', required: true },
+        { name: 'minutes', label: 'Length (minutes)', type: 'number', required: true, min: 15, max: 240, step: 15 },
+        { name: 'location', label: 'Where', help: 'A video link (https://…) or an address.', max: 300 },
+        { name: 'subject', label: 'Subject', required: true, max: 200, wide: true },
+        { name: 'message', label: 'Message', type: 'textarea', required: true, rows: 8, max: 5000 },
+      ],
+      values: { to: person?.email || '', minutes: deal.demo_minutes || state.settings.demo_minutes || 45, location: state.settings.meeting_link || '', ...start },
+      submitLabel: 'Send',
+      onChange: (name, data, form) => {
+        if (name !== 'to') return;
+        const chosen = people.find(item => item.email === data.to);
+        const next = text(chosen?.language, firstName(chosen?.name) || '');
+        form.elements.subject.value = next.subject;
+        form.elements.message.value = next.message;
+      },
+      onSubmit: async data => {
+        await api('POST', `/api/deals/${deal.id}/invite`, data);
+        toast('Invitation sent.');
+        rerender();
+      },
+    });
+  },
   'deal-step-edit': () => stepForm({ title: 'Next step', done: false, record: current.deal, method: 'PATCH', path: `/api/deals/${current.deal.id}` }),
   'deal-won': () => wonForm(current.deal),
   'quote-win': async () => {
@@ -2006,6 +2249,16 @@ const forms = {
       quote_terms_en: text('quote_terms_en'), quote_terms_ar: text('quote_terms_ar'),
     });
     toast('Letterhead and quotation details saved.');
+  },
+  'inbound-settings': async form => {
+    state.settings = await api('PATCH', '/api/settings', { inbound_address: form.elements.inbound_address.value.trim() || null });
+    toast('Saved.');
+    rerender();
+  },
+  'demo-settings': async form => {
+    state.settings = await api('PATCH', '/api/settings', { meeting_link: form.elements.meeting_link.value.trim() || null, demo_minutes: Number(form.elements.demo_minutes.value),
+      booking_url: form.elements.booking_url.value.trim() || null });
+    toast('Saved.');
   },
   'automation-settings': async form => {
     state.settings = await api('PATCH', '/api/settings', { auto_invoice: form.elements.auto_invoice.value, auto_invoice_days: Number(form.elements.auto_invoice_days.value),

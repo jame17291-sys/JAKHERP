@@ -12,6 +12,7 @@ import { FieldError, HttpError, requireVersion, rules as r, validate } from './v
 import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today } from './common.mjs';
 import { defaultTaxBp, letterhead, receivables } from './billing.mjs';
 import { lifecycle, renewalsAndUsage } from './lifecycle.mjs';
+import { syncMrr } from './mrr.mjs';
 import { AGREEMENT_KEY, AGREEMENT_TITLE, AGREEMENT_V1, fill } from './legal.mjs';
 
 export { businessSettings };
@@ -102,6 +103,10 @@ const SETTINGS = {
   reminders_enabled: ['Payment reminders', r.choice({ 1: 'On', 0: 'Off' }, { required: true })],
   quote_terms_en: ['Terms (English)', r.text(4000)],
   quote_terms_ar: ['Terms (Arabic)', r.text(4000)],
+  inbound_address: ['Support address for replies', r.email()],
+  meeting_link: ['Video meeting link', r.httpsUrl()],
+  demo_minutes: ['Demo length (minutes)', r.integer(15, 240, { required: true })],
+  booking_url: ['Booking page', r.httpsUrl()],
 };
 const QUOTE = {
   contact_id: ['Contact', r.id()],
@@ -143,7 +148,7 @@ export function listEnquiries(ctx, { status = 'open', kind = '', q = '' } = {}) 
   if (Object.hasOwn(ENQUIRY_KINDS, kind)) where.push('kind = ?'), params.push(kind);
   const search = query(q);
   if (search) where.push("(name LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR company LIKE ? ESCAPE '\\')"), params.push(like(search), like(search), like(search));
-  const rows = all(ctx.db, `SELECT id, kind, name, email, company, phone, status, received_at, replied_at, follow_up_date, deal_id, language, substr(message, 1, 160) AS preview
+  const rows = all(ctx.db, `SELECT id, kind, origin, name, email, company, phone, status, received_at, replied_at, follow_up_date, deal_id, language, substr(message, 1, 160) AS preview
     FROM enquiries ${where.length ? `WHERE ${where.join(' AND ')}` : ''} ORDER BY received_at DESC, id DESC LIMIT 300`, ...params);
   const counts = Object.fromEntries(all(ctx.db, 'SELECT status, count(*) AS n FROM enquiries GROUP BY status').map(row => [row.status, row.n]));
   return { enquiries: rows.map(withDue), counts };
@@ -355,7 +360,7 @@ export function getDeal(ctx, id) {
     deal,
     company: get(ctx.db, 'SELECT id, name, segment, size, emirate, website, phone FROM companies WHERE id = ?', deal.company_id),
     contact: deal.contact_id ? get(ctx.db, 'SELECT * FROM contacts WHERE id = ?', deal.contact_id) : null,
-    contacts: all(ctx.db, 'SELECT id, name, title, email, phone FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', deal.company_id),
+    contacts: all(ctx.db, 'SELECT id, name, title, email, phone, language FROM contacts WHERE company_id = ? ORDER BY name COLLATE NOCASE', deal.company_id),
     enquiries: all(ctx.db, 'SELECT id, kind, received_at, message FROM enquiries WHERE deal_id = ? ORDER BY received_at', id),
     subscription: get(ctx.db, 'SELECT id, status, implementation_stage FROM subscriptions WHERE deal_id = ?', id) || null,
     quotes: quoteSummaries(ctx, 'WHERE quotes.deal_id = ?', [id]),
@@ -432,6 +437,7 @@ export function winDeal(ctx, id, input) {
     const subscriptionId = insert(ctx.db, 'subscriptions', { ...values, company_id: deal.company_id, deal_id: id, quote_id: quote?.id ?? null, term_months: quote?.term_months ?? 12,
       created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     log(ctx, 'system', `Won: ${values.users} users at ${(values.price_cents / 100).toFixed(2)} ${values.currency} per user per month.`, { company_id: deal.company_id, deal_id: id, subscription_id: subscriptionId });
+    syncMrr(ctx, subscriptionId);
     return { id, subscriptionId };
   });
 }
@@ -493,6 +499,7 @@ export function createSubscription(ctx, input) {
     need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', companyId), 'company');
     const id = insert(ctx.db, 'subscriptions', { ...values, company_id: companyId, created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     log(ctx, 'system', `Customer subscription added: ${values.users} users.`, { company_id: companyId, subscription_id: id });
+    syncMrr(ctx, id);
     return { id };
   });
 }
@@ -510,6 +517,7 @@ export function updateSubscription(ctx, id, input) {
     }
     if (values.users && values.users !== before.users) log(ctx, 'system', `Users: ${before.users} → ${values.users}.`, links);
     if (values.price_cents !== undefined && values.price_cents !== before.price_cents) log(ctx, 'system', 'Price per user changed.', links);
+    syncMrr(ctx, id);
     return { id };
   });
 }
@@ -788,7 +796,7 @@ function sumUsd(rows, centsOf) {
 export function summary(ctx) {
   const day = today(ctx);
   const week = addDays(day, 7);
-  const newEnquiries = all(ctx.db, "SELECT id, kind, name, company, email, received_at FROM enquiries WHERE status = 'new' ORDER BY received_at LIMIT 50").map(withDue);
+  const newEnquiries = all(ctx.db, "SELECT id, kind, origin, name, company, email, received_at FROM enquiries WHERE status = 'new' ORDER BY received_at LIMIT 50").map(withDue);
   const followUps = [
     ...all(ctx.db, `SELECT 'deal' AS type, deals.id, deals.title AS title, companies.name AS company, deals.next_step AS step, deals.next_step_date AS date
       FROM deals JOIN companies ON companies.id = deals.company_id WHERE deals.stage IN (${OPEN_STAGES.map(() => '?').join(', ')}) AND deals.next_step_date <= ?`, ...OPEN_STAGES, week),
@@ -879,6 +887,9 @@ export function publicSettings(ctx) {
     jurisdiction: values.jurisdiction, courts: values.courts, bank_name: values.bank_name, bank_account_name: values.bank_account_name,
     bank_iban: values.bank_iban, bank_swift: values.bank_swift, auto_invoice: values.auto_invoice, auto_invoice_days: Number(values.auto_invoice_days),
     reminders_enabled: values.reminders_enabled !== '0',
+    inbound_address: values.inbound_address, meeting_link: values.meeting_link, demo_minutes: Number(values.demo_minutes) || 45, booking_url: values.booking_url,
+    inbound_configured: /^[0-9a-f]{64}$/.test(values.inbound_key_sha256 || ''),
+    last_inbound_at: get(ctx.db, 'SELECT max(received_at) AS at FROM inbound_emails').at,
     intake_configured: /^[0-9a-f]{64}$/.test(values.intake_key_sha256 || ''),
     last_enquiry_at: get(ctx.db, "SELECT max(received_at) AS at FROM enquiries WHERE origin = 'website'").at,
   };

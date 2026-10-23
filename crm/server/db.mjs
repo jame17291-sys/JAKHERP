@@ -432,6 +432,45 @@ const MIGRATIONS = [
   );
   CREATE INDEX ticket_files_ticket ON ticket_files(ticket_id);
   `,
+  `
+  CREATE TABLE inbound_emails (
+    id INTEGER PRIMARY KEY,
+    message_id TEXT NOT NULL UNIQUE,
+    from_address TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    outcome TEXT NOT NULL,
+    ticket_id INTEGER REFERENCES tickets(id) ON DELETE SET NULL,
+    enquiry_id INTEGER REFERENCES enquiries(id) ON DELETE SET NULL,
+    company_id INTEGER REFERENCES companies(id) ON DELETE SET NULL,
+    received_at TEXT NOT NULL
+  );
+  ALTER TABLE deals ADD COLUMN demo_minutes INTEGER;
+  ALTER TABLE deals ADD COLUMN demo_invite_uid TEXT;
+  ALTER TABLE deals ADD COLUMN demo_invite_sequence INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE deals ADD COLUMN demo_invited_at TEXT;
+  ALTER TABLE deals ADD COLUMN demo_invited_for TEXT;
+  -- Monthly recurring revenue, in US cents (AED at the peg), each time a subscription's changes.
+  CREATE TABLE mrr_events (
+    id INTEGER PRIMARY KEY,
+    subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+    company_id INTEGER NOT NULL REFERENCES companies(id) ON DELETE CASCADE,
+    day TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    usd_before_cents INTEGER NOT NULL,
+    usd_after_cents INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+  );
+  CREATE INDEX mrr_events_day ON mrr_events(day);
+  CREATE INDEX mrr_events_subscription ON mrr_events(subscription_id);
+  INSERT INTO mrr_events (subscription_id, company_id, day, kind, usd_before_cents, usd_after_cents, created_at)
+    SELECT id, company_id, coalesce(start_date, substr(created_at, 1, 10)), 'new', 0,
+      CASE currency WHEN 'AED' THEN CAST(round(users * price_cents / 3.6725) AS INTEGER) ELSE users * price_cents END, created_at
+    FROM subscriptions WHERE status IN ('onboarding', 'active') OR (status = 'cancelled' AND ended_at IS NOT NULL);
+  INSERT INTO mrr_events (subscription_id, company_id, day, kind, usd_before_cents, usd_after_cents, created_at)
+    SELECT id, company_id, substr(ended_at, 1, 10), 'churn',
+      CASE currency WHEN 'AED' THEN CAST(round(users * price_cents / 3.6725) AS INTEGER) ELSE users * price_cents END, 0, ended_at
+    FROM subscriptions WHERE status = 'cancelled' AND ended_at IS NOT NULL;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

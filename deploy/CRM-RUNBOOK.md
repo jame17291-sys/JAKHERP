@@ -142,6 +142,35 @@ Every 5 minutes, from at least three regions. Alert: add both checks to the
 channel). Test it once: `sudo docker stop jakh-crm-live` on the VM, wait for the
 email (about 10 minutes), then `sudo docker start jakh-crm-live`.
 
+## 4c. Optional: customers reply to support emails by email
+
+Until this is done, support replies ask customers to answer in the portal, and replies
+to the email reach the business email address as before.
+
+1. **Cloudflare DNS (owner):** a subdomain only for this, e.g. `reply.jakh.net`, with
+   the MX records Brevo's *Inbound parsing* page lists (DNS only, not proxied). Mail for
+   `jakh.net` itself is not touched.
+2. **VM:** a new random key, stored in the CRM as its SHA-256; it is shown once in the
+   owner's own terminal for the next step (never paste it into chat):
+   ```bash
+   K=$(openssl rand -hex 32); printf %s "$K" | sudo docker exec -i jakh-crm-live node bin/crm.mjs set-inbound-key; echo "$K"; unset K
+   ```
+3. **Brevo (owner):** an inbound webhook for the domain `reply.jakh.net` to
+   `https://ops.jakh.net/jakh-inbound/brevo`, authenticated with the key as a bearer
+   token. If the form offers no bearer option, use Basic authentication with any user
+   name and the key as the password; the CRM accepts both and refuses anything else (401).
+4. **CRM:** Settings → Replies by email → Support address, e.g. `support@reply.jakh.net`.
+   Support replies then use it as Reply-To; the ticket number is in their subject.
+5. **Check:** reply to a support email from a portal user's mailbox; within a minute the
+   reply is on the ticket and Settings → Replies by email lists it. If nothing arrives,
+   look at Cloudflare → Security → Events for a blocked POST to `/jakh-inbound/brevo`.
+
+What happens to each message: with a ticket number, from someone at that company → on
+the ticket (a closed ticket or an unknown sender → an internal note); without a number,
+from a portal user → a new ticket; from another contact → the company's history; from
+anyone else → an enquiry. Automatic replies are ignored. Attachments are fetched from
+Brevo with the same limits as the portal (3 files, 5 MB, checked types).
+
 ## 5. The owner checks
 
 1. Sign in at `https://ops.jakh.net` (website enquiry address, the new password).

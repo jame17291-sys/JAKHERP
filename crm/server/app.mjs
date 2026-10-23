@@ -13,6 +13,9 @@ import * as outbox from './outbox.mjs';
 import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
 import * as automation from './automation.mjs';
 import * as attachments from './files.mjs';
+import * as calendar from './calendar.mjs';
+import { createInbound } from './inbound.mjs';
+import * as reports from './reports.mjs';
 import * as lifecycle from './lifecycle.mjs';
 import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
@@ -123,7 +126,7 @@ function compile(pattern) {
 
 const DOCUMENT_CSP = "default-src 'none'; style-src 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
 
-export function createApp({ db, env = process.env, now = Date.now, notify = null, mailer = null, renderPdf = null, publicDir }) {
+export function createApp({ db, env = process.env, now = Date.now, notify = null, mailer = null, renderPdf = null, publicDir, fetchImpl = fetch }) {
   const origin = env.PUBLIC_ORIGIN || '';
   if (origin && !/^https?:\/\/[a-z0-9.-]+(?::\d+)?$/.test(origin)) throw new Error('PUBLIC_ORIGIN must be an origin such as https://ops.jakh.net');
   const secure = origin.startsWith('https://');
@@ -158,6 +161,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   }
   const portal = createPortal({ db, env, now, mailer, renderPdf, files,
     helpers: { send, readBody, cookies, clientIp, sameOrigin: portalSameOrigin } });
+  const inbound = createInbound({ db, env, now, mailer, fetchImpl });
 
   function cookie(value, maxAgeSeconds) {
     return `${cookieName}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeSeconds}${secure ? '; Secure' : ''}`;
@@ -292,9 +296,11 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       const arabic = ticket.raised_by_language === 'ar';
       const link = portal.issueLink(ticket.portal_user_id, `/portal/support/${ticket.id}`, { days: 7 });
       const settings = store.businessSettings(db);
-      Promise.resolve(mailer({ to: ticket.raised_by_email, fromName: settings.legal_name, replyTo: settings.business_email || undefined,
+      // With a support address (Brevo inbound), replying to this email adds to the ticket: its number is in the subject.
+      const replies = settings.inbound_address && settings.inbound_key_sha256;
+      Promise.resolve(mailer({ to: ticket.raised_by_email, fromName: settings.legal_name, replyTo: (replies ? settings.inbound_address : settings.business_email) || undefined,
         subject: arabic ? `رد على طلبكم ${ticket.number}` : `Reply on your request ${ticket.number}`,
-        text: `${body.body}\n\n${arabic ? 'للرد أو المتابعة' : 'To reply or follow it'}: ${link}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_ticket_mail_failure' })));
+        text: `${body.body}\n\n${replies ? (arabic ? 'يمكنكم الرد على هذه الرسالة مباشرة، أو المتابعة عبر' : 'Reply to this email, or follow it at') : (arabic ? 'للرد أو المتابعة' : 'To reply or follow it')}: ${link}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_ticket_mail_failure' })));
     }
     return tickets.getTicket(ctx, id(params));
   }, { limit: 24 * 1024 * 1024 });
@@ -305,6 +311,18 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('GET', '/api/documents/:type/:id/pdf', async ({ ctx, params, res }) => {
     const { pdf, filename } = await outbox.pdfFor(ctx, params.type, id(params), renderPdf);
     res.raw = { body: pdf, type: 'application/pdf', name: filename, inline: true };
+  });
+  route('GET', '/api/reports', ({ ctx }) => reports.businessReport(ctx));
+  route('GET', '/api/reports/mrr.csv', ({ ctx, res }) => {
+    res.raw = { body: reports.movementCsv(ctx), type: 'text/csv; charset=utf-8', name: `jakh-mrr-${new Date(now()).toISOString().slice(0, 10)}.csv` };
+  });
+  route('GET', '/api/inbound', () => ({ emails: inbound.recent() }));
+  route('POST', '/api/deals/:id/invite', async ({ ctx, params, body }) => {
+    await calendar.sendDemoInvite(ctx, id(params), body, { mailer });
+    return store.getDeal(ctx, id(params));
+  });
+  route('GET', '/api/deals/:id/demo.ics', ({ ctx, params, res }) => {
+    res.raw = { body: calendar.demoFile(ctx, id(params)), type: 'text/calendar; charset=utf-8', name: `jakh-demo-${id(params)}.ics` };
   });
   route('GET', '/api/reports/vat', ({ ctx, url }) => billing.vatReport(ctx, Object.fromEntries(url.searchParams)));
   route('GET', '/api/reports/vat.csv', ({ ctx, url, res }) => {
@@ -344,6 +362,22 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     if (!CSV_TABLES.includes(table)) throw new HttpError(404, 'There is no such export.');
     res.raw = { body: csv(db, table), type: 'text/csv; charset=utf-8', name: `jakh-crm-${table}-${new Date(now()).toISOString().slice(0, 10)}.csv` };
   });
+
+  /** Brevo inbound parsing: the key as a bearer token or as the Basic password. */
+  async function inboundMail(req, res) {
+    if (req.method !== 'POST') return json(res, 405, { ok: false }, { Allow: 'POST' });
+    const authorization = req.headers.authorization || '';
+    const presented = authorization.startsWith('Bearer ') ? authorization.slice(7)
+      : authorization.startsWith('Basic ') ? Buffer.from(authorization.slice(6), 'base64').toString('utf8').split(':').slice(1).join(':') : '';
+    if (!auth.intakeKeyMatches(settings(db).inbound_key_sha256 || '', presented)) return json(res, 401, { ok: false });
+    let payload;
+    try {
+      payload = parseJson(await readBody(req, 4 * 1024 * 1024));
+    } catch (error) {
+      return json(res, error.status === 413 ? 413 : 400, { ok: false });
+    }
+    return json(res, 200, { ok: true, ...(await inbound.receive(payload)) });
+  }
 
   async function intake(req, res) {
     if (req.method !== 'POST') return json(res, 405, { ok: false }, { Allow: 'POST' });
@@ -428,6 +462,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
       }
       if (portalHost && url.pathname.startsWith('/portal')) return send(res, 404, 'Not found', { 'Content-Type': 'text/plain; charset=utf-8' });
       if (url.pathname === '/jakh-intake/enquiry') return await intake(req, res);
+      if (url.pathname === '/jakh-inbound/brevo') return await inboundMail(req, res);
       if (url.pathname === '/healthz') {
         db.prepare('SELECT 1').get();   // the database answers, or this is a 500 and the container is unhealthy
         return send(res, 200, 'ok', { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });

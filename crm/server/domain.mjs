@@ -141,6 +141,10 @@ export const DEFAULT_SETTINGS = {
   auto_invoice: 'draft',
   auto_invoice_days: '7',
   reminders_enabled: '1',
+  inbound_address: '',
+  meeting_link: '',
+  demo_minutes: '45',
+  booking_url: '',
 };
 export const AUTO_INVOICE = { off: 'Off', draft: 'Draft them for me to check and send', send: 'Issue and email them automatically' };
 

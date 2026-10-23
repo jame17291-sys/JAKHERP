@@ -50,6 +50,18 @@ class CrmGatewayEntry(unittest.TestCase):
         portal = entry[entry.index('server_name my.jakh.net;'):]
         self.assertIn('location ^~ /api/ {\n            return 404;', portal[:portal.index('# JAKH CRM receives')], 'the staff API is refused on the portal address')
 
+    def test_only_attachment_uploads_and_inbound_mail_get_larger_bodies(self):
+        entry = crm.region()
+        staff = entry[entry.index('server_name ops.jakh.net;'):entry.index('server_name my.jakh.net;')]
+        portal = entry[entry.index('server_name my.jakh.net;'):entry.index('# JAKH CRM receives')]
+        for block in (staff, portal):
+            self.assertIn('client_max_body_size 1m;', block, 'everything else keeps the 1 MB limit')
+            self.assertEqual(block.count('client_max_body_size 24m;'), 1)
+        self.assertIn('location ~ ^/api/tickets/[0-9]+/reply$ {\n            client_max_body_size 24m;', staff)
+        self.assertIn('location ~ ^/portal/support(/[0-9]+)?$ {\n            client_max_body_size 24m;', portal)
+        self.assertIn('location = /jakh-inbound/brevo {\n            client_max_body_size 4m;', staff)
+        self.assertIn('location ^~ /jakh-inbound/ {\n            return 404;', portal, 'inbound mail only on the staff address')
+
     def test_jakh_net_and_its_aliases_are_untouched(self):
         self.assertEqual(crm.without_crm(self.wanted), self.without)
         self.assertEqual(crm.without_crm(gateway.strip(self.wanted)), crm.without_crm(gateway.strip(COMMITTED)), "jakh.net's own part is unchanged")

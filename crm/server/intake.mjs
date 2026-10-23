@@ -46,7 +46,7 @@ export function storeEnquiry(db, values, now, { origin = 'website', receivedAt, 
     contact_id: known?.id ?? null, origin, updated_at: iso, version: 1,
   });
   insert(db, 'activities', {
-    kind: 'system', body: `${ENQUIRY_KINDS[values.kind]} received from the ${origin === 'website' ? 'website' : origin}.`,
+    kind: 'system', body: origin === 'email' ? 'Email received at the support address.' : `${ENQUIRY_KINDS[values.kind]} received from the ${origin === 'website' ? 'website' : origin}.`,
     occurred_at: received, enquiry_id: id, company_id: known?.company_id ?? null, contact_id: known?.id ?? null, created_at: iso,
   });
   return { id, created: true };

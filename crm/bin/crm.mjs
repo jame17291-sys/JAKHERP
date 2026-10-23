@@ -6,6 +6,7 @@
 //   node bin/crm.mjs reset-2fa --email you@example.com                     two-step sign-in off (a lost phone)
 //   node bin/crm.mjs set-intake-key  < key      the website's ENQUIRY_INTAKE_KEY; only its SHA-256 is kept
 //   node bin/crm.mjs set-intake-hash < sha256   the same, when only the SHA-256 is at hand
+//   node bin/crm.mjs set-inbound-key < key      the key Brevo's inbound webhook presents; only its SHA-256 is kept
 //   node bin/crm.mjs import-erp-enquiries FILE  enquiries exported from JAKH ERP (move_enquiries.py export format)
 //   node bin/crm.mjs backup DIR                 consistent copy of the database plus a JSON export
 //   node bin/crm.mjs export FILE | restore FILE complete JSON backup / restore into an empty CRM
@@ -106,6 +107,12 @@ const commands = {
     if (key.length < 32) fail('The key must be at least 32 characters.');
     setSetting(db, 'intake_key_sha256', sha256(key));
     return { intake_key: 'set', sha256_prefix: sha256(key).slice(0, 8) };
+  },
+  async 'set-inbound-key'(db) {
+    const key = (await readSecret('Inbound email webhook key: ')).trim();
+    if (key.length < 32 || key.length > 512 || /[\s:]/.test(key)) fail('The key must be 32 to 512 characters, without spaces or colons.');
+    setSetting(db, 'inbound_key_sha256', sha256(key));
+    return { inbound_key: 'set', sha256_prefix: sha256(key).slice(0, 8) };
   },
   async 'set-intake-hash'(db) {
     const hash = (await readSecret('SHA-256 of the website intake key: ')).trim().toLowerCase();

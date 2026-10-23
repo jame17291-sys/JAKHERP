@@ -11,12 +11,12 @@ import { openDatabase, setSetting } from '../server/db.mjs';
 export const PASSWORD = 'synthetic-test-password';
 export const INTAKE_KEY = 'synthetic-intake-key-for-tests-only-0123456789';
 
-export async function startCrm({ env = {}, notify = null, mailer = null, renderPdf = null, now } = {}) {
+export async function startCrm({ env = {}, notify = null, mailer = null, renderPdf = null, now, fetchImpl } = {}) {
   const folder = mkdtempSync(join(tmpdir(), 'jakh-crm-test-'));
   const db = openDatabase(join(folder, 'crm.sqlite'));
   createUser(db, { email: 'owner@example.com', name: 'Test Owner', password: PASSWORD }, Date.now());
   setSetting(db, 'intake_key_sha256', sha256(INTAKE_KEY));
-  const server = createServer(createApp({ db, env, notify, mailer, renderPdf, now, publicDir: fileURLToPath(new URL('../public', import.meta.url)) }));
+  const server = createServer(createApp({ db, env, notify, mailer, renderPdf, now, fetchImpl, publicDir: fileURLToPath(new URL('../public', import.meta.url)) }));
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   const base = `http://127.0.0.1:${server.address().port}`;
   const jar = { cookie: '', csrf: '' };

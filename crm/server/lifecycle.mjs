@@ -7,6 +7,7 @@ import { all, get, insert, run, touch, transaction, update } from './db.mjs';
 import { businessSettings, iso, log, need, today } from './common.mjs';
 import * as billing from './billing.mjs';
 import { CYCLE_MONTHS, addDays } from './domain.mjs';
+import { syncMrr } from './mrr.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 
 function monthsLater(start, months) {
@@ -124,6 +125,7 @@ export function activate(ctx, id, input) {
     update(ctx.db, 'subscriptions', id, version, { status: 'active', start_date: values.start_date, term_months: values.term_months, term_end: termEnd,
       activated_at: sub.activated_at || iso(ctx) }, iso(ctx));
     log(ctx, 'system', `Subscription active from ${values.start_date}; the first term ends ${termEnd}.`, { company_id: sub.company_id, subscription_id: id });
+    syncMrr(ctx, id, values.start_date);
     return { id };
   });
 }
@@ -163,6 +165,7 @@ export function end(ctx, id, input) {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
     update(ctx.db, 'subscriptions', id, version, { status: 'cancelled', ended_at: iso(ctx), auto_renew: 0, next_step: null, next_step_date: null }, iso(ctx));
     log(ctx, 'system', 'Subscription ended.', { company_id: sub.company_id, subscription_id: id });
+    syncMrr(ctx, id);
     return { id };
   });
 }
@@ -177,6 +180,7 @@ export function changeUsers(ctx, id, input) {
     if (values.users === sub.users) throw new FieldError('users', 'That is the current number of users.');
     update(ctx.db, 'subscriptions', id, version, { users: values.users }, iso(ctx));
     log(ctx, 'system', `Users: ${sub.users} → ${values.users} from ${values.effective_date}.`, { company_id: sub.company_id, subscription_id: id });
+    syncMrr(ctx, id, values.effective_date);
     let invoiceId = null;
     const added = values.users - sub.users;
     if (added > 0 && sub.billed_until && values.effective_date <= sub.billed_until) {

@@ -68,6 +68,16 @@ export const rules = {
       return value.trim();
     };
   },
+  httpsUrl() {
+    return (value, field, label) => {
+      if (blank(value)) return null;
+      const clean = typeof value === 'string' ? value.trim() : '';
+      let parsed = null;
+      try { parsed = new URL(clean); } catch { /* checked below */ }
+      if (!parsed || parsed.protocol !== 'https:' || clean.length > 500 || /[\s<>"]/.test(clean)) throw new FieldError(field, `${label} must be a full https:// address.`);
+      return clean;
+    };
+  },
   host() {
     return (value, field, label) => {
       if (blank(value)) return null;
