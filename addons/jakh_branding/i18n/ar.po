@@ -3251,3 +3251,9 @@ msgstr "العودة إلى حسابي"
 #: model:ir.actions.server,name:jakh_branding.cron_demo_access_expire_ir_actions_server
 msgid "JAKH demo accounts: end expired access"
 msgstr "حسابات JAKH التجريبية: إنهاء الوصول المنتهي"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/demo_reset.py:0
+msgid "This account export is not for this database."
+msgstr "تصدير الحسابات هذا ليس لقاعدة البيانات هذه."
