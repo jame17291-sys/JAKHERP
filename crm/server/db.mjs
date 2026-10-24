@@ -539,6 +539,15 @@ const MIGRATIONS = [
   );
   CREATE INDEX demo_access_deal ON demo_access(deal_id);
   `,
+  `
+  -- The subscription state last reported to the customer's system for its AI connections
+  -- (POST /jakh/subscription, the usage key), the system's answer and the last attempt.
+  ALTER TABLE subscriptions ADD COLUMN mcp_status TEXT;
+  ALTER TABLE subscriptions ADD COLUMN mcp_valid_until TEXT;
+  ALTER TABLE subscriptions ADD COLUMN mcp_state TEXT;
+  ALTER TABLE subscriptions ADD COLUMN mcp_checked_at TEXT;
+  ALTER TABLE subscriptions ADD COLUMN mcp_error TEXT;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

@@ -272,6 +272,21 @@ public email for documents; the Cloudflare hostname `my.jakh.net` is added at de
 Optional owner set-up after deployment (runbook 4b–4e): uptime checks, the reply subdomain's
 MX records and Brevo inbound webhook, Stripe keys (test mode first), team invitations.
 
+Prepared on main after the 31ef683 update (24 October, not live; CRM schema 12): the
+subscription report for AI connections (MCP). With the same per-system key as the user counts,
+the CRM tells each connected customer system (`POST /jakh/subscription`) whether its AI
+connections may work: `active` only while the subscription is Active, `valid_until` the last day
+the agreement still owes the service without a newer payment (the earliest unpaid invoice's due
+date plus the overdue days before suspension plus 10 days' notice; with none unpaid, the next
+period as if due its payment terms after it starts; at most the term end once notice is given,
+and 399 days ahead). It is sent within ten minutes of a change (activation, renewal, pause, end,
+an invoice issued or paid) and in the daily round, which lists failures and an active
+subscription whose system has closed. A system without the ERP side answers 404, shown as "not
+in their system yet". The ERP side is `jakh_mcp` (`docs/MCP.md`; merged as `f28ac6a`, not
+released). No customer system is connected yet, so nothing is sent until one is. It ships with
+the next `crm_release.py update`; schema 12 means going back is restoring that update's backup,
+not `update-rollback`.
+
 ## Demo split done: JAKH's own system `ops` (23 October 2026)
 
 `deploy/DEMO-SPLIT-RUNBOOK.md`, run by the owner on the jakh.net VM with tools from

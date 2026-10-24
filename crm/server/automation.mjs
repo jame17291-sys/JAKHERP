@@ -9,7 +9,7 @@ import * as docs from './documents.mjs';
 import { addDays, CYCLE_MONTHS } from './domain.mjs';
 import { isEmail } from './mailer.mjs';
 import * as outbox from './outbox.mjs';
-import { checkUsage } from './usage.mjs';
+import { checkUsage, reportSubscription, reportedSubscriptions } from './usage.mjs';
 import { retentionCleanUp } from './privacy.mjs';
 import { syncDemo } from './demo.mjs';
 
@@ -69,7 +69,7 @@ export function reminderKind(dueDate, day, suspensionDays) {
 export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl = fetch }) {
   const settings = businessSettings(ctx.db);
   const day = today(ctx);
-  const result = { day, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, cleaned: {}, needs_you: [] };
+  const result = { day, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, subscriptions_reported: 0, cleaned: {}, needs_you: [] };
   const canEmail = Boolean(mailer && isEmail(settings.business_email));
 
   // 1. Next-period invoices for active subscriptions, a few days before the period starts.
@@ -143,6 +143,18 @@ export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetch
     }
   }
 
+  // 3b. The subscription state each connected system's AI connections follow (404: not in that system yet).
+  for (const sub of reportedSubscriptions(ctx)) {
+    const reported = await reportSubscription(ctx, sub.id, fetchImpl).catch(error => ({ ok: false, problem: error.message }));
+    if (!reported.ok) result.needs_you.push(`${sub.name}: the subscription report for AI connections failed. ${reported.problem}`);
+    else {
+      if (reported.mcp !== 'unavailable') result.subscriptions_reported += 1;
+      if (reported.status === 'active' && reported.mcp === 'closed') {
+        result.needs_you.push(`${sub.name}: AI connections are closed in their system (the report's last day, ${reported.valid_until}, has passed). Check for an unpaid or missing invoice.`);
+      }
+    }
+  }
+
   // 4. Leads' demo accounts: who signed in, which ended.
   try {
     const demo = await syncDemo(ctx, fetchImpl);
@@ -160,7 +172,7 @@ export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetch
   const happened = result.invoices_drafted + result.invoices_sent + result.reminders + result.suspension_notices;
   if (mailer && isEmail(alertTo || '') && (happened || result.needs_you.length)) {
     const lines = [`Invoices drafted: ${result.invoices_drafted}`, `Invoices issued and emailed: ${result.invoices_sent}`, `Payment reminders: ${result.reminders}`,
-      `Notices before suspension: ${result.suspension_notices}`, `Customer systems counted: ${result.usage_checked}`, ...(result.needs_you.length ? ['', 'Needs you:', ...result.needs_you.map(item => `- ${item}`)] : [])];
+      `Notices before suspension: ${result.suspension_notices}`, `Customer systems counted: ${result.usage_checked}`, `Subscription reports for AI connections: ${result.subscriptions_reported}`, ...(result.needs_you.length ? ['', 'Needs you:', ...result.needs_you.map(item => `- ${item}`)] : [])];
     await Promise.resolve(mailer({ to: alertTo, subject: `JAKH CRM daily round, ${day}`, text: lines.join('\n'), fromName: 'JAKH CRM' })).catch(() => {});
   }
   return result;

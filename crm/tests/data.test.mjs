@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
 import { createTicket } from '../server/tickets.mjs';
+import * as usage from '../server/usage.mjs';
 import { startCrm, submission } from './helpers.mjs';
 
 describe('importing from a spreadsheet', () => {
@@ -147,5 +148,115 @@ describe('automatic user counts', () => {
     const round = (await crm.request('POST', '/api/automation/run', {})).data;
     assert.ok(round.needs_you.some(item => /Counted Customer LLC: user count failed\. The system does not offer user counts yet/.test(item)));
     assert.match((await crm.request('GET', `/api/customers/${sub}`)).data.subscription.usage_error, /does not offer user counts/);
+  });
+});
+
+describe('the subscription report for AI connections', () => {
+  let crm;
+  let sub;
+  let clock = Date.parse('2026-11-10T06:00:00Z');
+  const sent = [];
+  // Answers as the ERP's /jakh/subscription does (open while active and on or before the last day).
+  let refuse = null;
+  const fetchImpl = async (url, options) => {
+    if (!url.endsWith('/jakh/subscription')) return new Response(JSON.stringify({ ok: true, internal_users: 3 }), { status: 200 });
+    sent.push({ url, method: options.method, auth: options.headers.Authorization, type: options.headers['Content-Type'], body: JSON.parse(options.body) });
+    if (refuse) return new Response(JSON.stringify(refuse.body), { status: refuse.status });
+    const { status, valid_until: until = null } = sent.at(-1).body;
+    const open = status === 'active' && until >= new Date(clock).toISOString().slice(0, 10);
+    return new Response(JSON.stringify({ ok: true, mcp: open ? 'open' : 'closed', valid_until: until }), { status: 200 });
+  };
+  const ctx = () => ({ db: crm.db, now: clock, user: null });
+  const record = async () => (await crm.request('GET', `/api/customers/${sub}`)).data.subscription;
+  const tick = () => usage.reportChangedSubscriptions(ctx(), fetchImpl);
+  before(async () => {
+    crm = await startCrm({ fetchImpl, now: () => clock });
+    await crm.login();
+    const deal = (await crm.request('POST', '/api/deals', { company: { name: 'Connected Customer LLC' }, title: 'Connected', stage: 'proposal', source: 'referral', users: 5 })).data.id;
+    const d = (await crm.request('GET', `/api/deals/${deal}`)).data.deal;
+    sub = (await crm.request('POST', `/api/deals/${deal}/won`, { version: d.version, users: 5 })).data.subscriptionId;
+    const s = await record();
+    await crm.request('PATCH', `/api/customers/${sub}`, { version: s.version, system_address: 'connected.example.com' });
+  });
+  after(() => crm.stop());
+
+  test('nothing is sent until automatic counts are connected; then onboarding is reported as inactive', async () => {
+    assert.equal((await crm.request('POST', `/api/customers/${sub}/usage/report`, {})).status, 400);
+    assert.deepEqual(await tick(), { sent: 0 });
+    const key = (await crm.request('POST', `/api/customers/${sub}/usage/connect`, {})).data.key;
+    assert.deepEqual(await tick(), { sent: 1 });
+    assert.deepEqual(sent.at(-1), { url: 'https://connected.example.com/jakh/subscription', method: 'POST', auth: `Bearer ${key}`, type: 'application/json', body: { status: 'inactive' } });
+    const s = await record();
+    assert.deepEqual([s.mcp_status, s.mcp_valid_until, s.mcp_state, s.mcp_error], ['inactive', null, 'closed', null]);
+    assert.deepEqual(await tick(), { sent: 0 }, 'an unchanged state is not sent again');
+  });
+
+  test('active and paid: open until the agreement would allow a suspension; each change is sent', async () => {
+    let s = await record();
+    await crm.request('POST', `/api/customers/${sub}/activate`, { version: s.version, start_date: '2026-11-01', term_months: 12 });
+    await tick();
+    // Nothing invoiced yet: the first period's invoice as if due 14 days after 1 November, 30 overdue days, 10 days' notice.
+    assert.deepEqual(sent.at(-1).body, { status: 'active', valid_until: '2026-12-25' });
+    assert.equal((await record()).mcp_state, 'open');
+    const opened = crm.db.prepare("SELECT body FROM activities WHERE subscription_id = ? AND body LIKE 'AI connections%' ORDER BY id").all(sub).map(row => row.body);
+    assert.deepEqual(opened, ['AI connections open in their system until 2026-12-25.']);
+    // November invoiced on 10 November (due 24 November): that invoice now sets the last day.
+    const invoice = (await crm.request('POST', `/api/customers/${sub}/invoice`, {})).data.id;
+    const draft = (await crm.request('GET', `/api/invoices/${invoice}`)).data.invoice;
+    await crm.request('POST', `/api/invoices/${invoice}/issue`, { version: draft.version });
+    await tick();
+    assert.deepEqual(sent.at(-1).body, { status: 'active', valid_until: '2027-01-03' });
+    // Paid: the next period (from 1 December) takes over.
+    const issued = (await crm.request('GET', `/api/invoices/${invoice}`)).data.invoice;
+    await crm.request('POST', '/api/payments', { company_id: issued.company_id, amount_cents: issued.amount_cents, currency: 'USD' });
+    await tick();
+    assert.deepEqual(sent.at(-1).body, { status: 'active', valid_until: '2027-01-24' });
+    // Paused (suspended): inactive within the next ten minutes, and the history says so.
+    s = await record();
+    await crm.request('PATCH', `/api/customers/${sub}`, { version: s.version, status: 'paused' });
+    await tick();
+    assert.deepEqual(sent.at(-1).body, { status: 'inactive' });
+    assert.equal((await record()).mcp_state, 'closed');
+    assert.ok(crm.db.prepare("SELECT 1 FROM activities WHERE subscription_id = ? AND body = 'AI connections closed in their system.'").get(sub));
+    s = await record();
+    await crm.request('POST', `/api/customers/${sub}/activate`, { version: s.version, start_date: '2026-11-01', term_months: 12 });
+    await tick();
+    assert.equal((await record()).mcp_state, 'open');
+  });
+
+  test('the last day caps at the term end after notice, and at 399 days ahead', async () => {
+    const row = crm.db.prepare('SELECT * FROM subscriptions WHERE id = ?').get(sub);
+    assert.equal(usage.subscriptionReport(ctx(), { ...row, non_renewal_at: '2026-11-05T00:00:00Z', term_end: '2026-12-31' }).valid_until, '2026-12-31');
+    assert.equal(usage.subscriptionReport(ctx(), { ...row, billed_until: '2029-10-31' }).valid_until, '2027-12-14');
+  });
+
+  test('an older system, a refused key and a closed system: the daily round says what needs the owner', async () => {
+    refuse = { status: 404, body: {} };
+    let round = (await crm.request('POST', '/api/automation/run', {})).data;
+    assert.equal((await record()).mcp_state, 'unavailable');
+    assert.equal(round.subscriptions_reported, 0);
+    assert.ok(!round.needs_you.some(item => /AI connections/.test(item)), 'a system without AI connections yet is not a failure');
+    refuse = { status: 401, body: { ok: false } };
+    crm.db.prepare('UPDATE subscriptions SET mcp_status = NULL WHERE id = ?').run(sub);
+    round = (await crm.request('POST', '/api/automation/run', {})).data;
+    assert.ok(round.needs_you.includes('Connected Customer LLC: the subscription report for AI connections failed. The system refused the key: run the usage-key command on the server again.'));
+    const before = sent.length;
+    assert.deepEqual(await tick(), { sent: 0 }, 'a failed report waits an hour before the next try');
+    clock += 61 * 60 * 1000;
+    await tick();
+    assert.equal(sent.length, before + 1);
+    refuse = null;
+    clock = Date.parse('2026-11-24T06:00:00Z');   // December invoiced (due 8 December) and never paid
+    await crm.login();   // the session does not outlast the clock's jumps
+    const december = (await crm.request('POST', `/api/customers/${sub}/invoice`, {})).data.id;
+    const draft = (await crm.request('GET', `/api/invoices/${december}`)).data.invoice;
+    await crm.request('POST', `/api/invoices/${december}/issue`, { version: draft.version });
+    clock = Date.parse('2027-02-01T06:00:00Z');
+    await crm.login();
+    round = (await crm.request('POST', '/api/automation/run', {})).data;
+    assert.deepEqual(sent.at(-1).body, { status: 'active', valid_until: '2027-01-17' });
+    assert.ok(round.needs_you.includes("Connected Customer LLC: AI connections are closed in their system (the report's last day, 2027-01-17, has passed). Check for an unpaid or missing invoice."),
+      JSON.stringify(round.needs_you));
+    assert.equal((await record()).mcp_state, 'closed');
   });
 });

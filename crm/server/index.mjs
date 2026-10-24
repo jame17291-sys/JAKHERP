@@ -18,17 +18,24 @@ server.keepAliveTimeout = 65_000;
 const host = env.HOST || '127.0.0.1';
 const port = Number(env.PORT || 8090);
 
-// The daily round (automatic invoices, reminders) after 07:00 UAE time, once a day.
+// Every ten minutes: changed subscription states to the customer systems' AI connections; and the
+// daily round (automatic invoices, reminders) after 07:00 UAE time, once a day.
 const UAE = 4 * 3600 * 1000;
+let busy = false;
 setInterval(async () => {
-  const local = new Date(Date.now() + UAE);
-  const day = local.toISOString().slice(0, 10);
-  if (local.getUTCHours() < 7 || db.prepare('SELECT 1 FROM automation_runs WHERE day = ?').get(day)) return;
+  if (busy) return;
+  busy = true;
   try {
+    await handler.reportSubscriptions().catch(error => console.warn(JSON.stringify({ event: 'crm_subscription_report_failure', message: String(error?.message || '').slice(0, 200) })));
+    const local = new Date(Date.now() + UAE);
+    const day = local.toISOString().slice(0, 10);
+    if (local.getUTCHours() < 7 || db.prepare('SELECT 1 FROM automation_runs WHERE day = ?').get(day)) return;
     const result = await handler.runDaily();
     console.log(JSON.stringify({ event: 'crm_daily_round', day, drafted: result.invoices_drafted, sent: result.invoices_sent, reminders: result.reminders }));
   } catch (error) {
     console.warn(JSON.stringify({ event: 'crm_daily_round_failure', message: String(error?.message || '').slice(0, 200) }));
+  } finally {
+    busy = false;
   }
 }, 10 * 60 * 1000).unref();
 

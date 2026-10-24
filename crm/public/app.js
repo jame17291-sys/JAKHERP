@@ -831,6 +831,16 @@ async function viewCustomers({ params }) {
   return { title: 'Customers', body };
 }
 
+// What the customer's system last answered to the subscription report (its AI connections follow it).
+function aiConnections(sub) {
+  if (!sub.usage_connected) return 'Needs automatic counts (the same key)';
+  if (sub.mcp_error) return html`<span class="danger-text">${sub.mcp_error}</span>`;
+  if (!sub.mcp_state) return 'Reported within ten minutes';
+  if (sub.mcp_state === 'unavailable') return 'Not in their system yet (it needs the JAKH release with AI connections)';
+  if (sub.mcp_state === 'open') return `Open until ${fmtDate(sub.mcp_valid_until)}`;
+  return sub.mcp_status === 'active' ? `Closed: the last day, ${fmtDate(sub.mcp_valid_until)}, has passed` : 'Closed (the subscription is not active)';
+}
+
 function lifecycleCards(c) {
   const sub = c.subscription;
   const life = c.lifecycle;
@@ -868,12 +878,14 @@ function lifecycleCards(c) {
       </div></section>
     <section class="card"><header class="card-head"><h3>Users</h3>${life.over_contract ? badge('Over contract', 'red') : ''}</header>${details([
       ['Contracted', sub.users], ['Last count', life.latest_usage ? `${life.latest_usage.active_users} active on ${fmtDate(life.latest_usage.date)}${life.latest_usage.source === 'automatic' ? ' (automatic)' : ''}` : 'Not recorded yet'],
-      ['Automatic count', sub.usage_connected ? (sub.usage_error ? html`<span class="danger-text">${sub.usage_error}</span>` : sub.usage_checked_at ? `Daily; last checked ${ago(sub.usage_checked_at)}` : 'Connected; not checked yet') : 'Not connected']])}
+      ['Automatic count', sub.usage_connected ? (sub.usage_error ? html`<span class="danger-text">${sub.usage_error}</span>` : sub.usage_checked_at ? `Daily; last checked ${ago(sub.usage_checked_at)}` : 'Connected; not checked yet') : 'Not connected'],
+      ['AI connections', aiConnections(sub)]])}
       ${life.over_contract ? html`<p class="notice">${life.latest_usage.active_users - sub.users} more active users than contracted. Change the users to invoice them pro rata, or agree it with the customer.</p>` : ''}
       <div class="row-actions"><button class="button" data-action="customer-usage">Record the user count</button><button class="button button-primary" data-action="customer-users">Change users</button></div>
       <div class="row-actions">${sub.usage_connected ? html`<button class="button button-quiet" data-action="usage-check">Check now</button><button class="button button-quiet" data-action="usage-connect">New key</button>
         <button class="button button-quiet" data-action="usage-disconnect">Disconnect</button>` : html`<button class="button button-quiet" data-action="usage-connect">Connect automatic counts</button>`}</div>
-      <p class="muted small">Automatic counts ask the customer's JAKH ERP once a day how many people can sign in (no names). Or count them yourself in their system (Settings → Users).</p></section>
+      <p class="muted small">Automatic counts ask the customer's JAKH ERP once a day how many people can sign in (no names). Or count them yourself in their system (Settings → Users).
+        With the same key, their system's AI connections are told the subscription state: open while it is Active and paid, closed when it is paused or ended (within ten minutes of a change, and daily).</p></section>
     ${checklist('onboarding', life.tasks.onboarding)}
     ${sub.non_renewal_at || sub.status === 'cancelled' ? checklist('offboarding', life.tasks.offboarding) : ''}`;
 }
@@ -2309,11 +2321,12 @@ ${state.settings.legal_name}` });
   },
   'usage-check': async () => {
     const result = await api('POST', `/api/customers/${current.subscription.id}/usage/check`, {});
+    await api('POST', `/api/customers/${current.subscription.id}/usage/report`, {}).catch(() => null);
     toast(result.ok ? `${plural(result.users, 'user')} can sign in (contract: ${result.contracted}).` : result.problem, result.ok ? 'ok' : 'error');
     rerender();
   },
   'usage-disconnect': async () => {
-    if (!(await confirmDialog({ title: 'Disconnect automatic counts?', message: 'Daily counts stop. Counts already recorded stay.', confirmLabel: 'Disconnect' }))) return;
+    if (!(await confirmDialog({ title: 'Disconnect automatic counts?', message: 'Daily counts and subscription reports stop. Counts already recorded stay; AI connections in their system close after the last reported day.', confirmLabel: 'Disconnect' }))) return;
     await api('POST', `/api/customers/${current.subscription.id}/usage/disconnect`, {});
     rerender();
   },

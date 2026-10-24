@@ -269,6 +269,7 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
   route('POST', '/api/customers/:id/usage/connect', ({ ctx, params }) => usage.connectUsage(ctx, id(params)));
   route('POST', '/api/customers/:id/usage/disconnect', ({ ctx, params }) => usage.disconnectUsage(ctx, id(params)));
   route('POST', '/api/customers/:id/usage/check', ({ ctx, params }) => usage.checkUsage(ctx, id(params), fetchImpl));
+  route('POST', '/api/customers/:id/usage/report', ({ ctx, params }) => usage.reportSubscription(ctx, id(params), fetchImpl));
   route('POST', '/api/import/preview', ({ ctx, body }) => importer.runImport(ctx, { kind: body.kind, csv: body.csv, dryRun: true }), { limit: 3 * 1024 * 1024 });
   route('POST', '/api/import', ({ ctx, body }) => importer.runImport(ctx, { kind: body.kind, csv: body.csv, dryRun: false }), { limit: 3 * 1024 * 1024 });
   route('GET', '/api/import/template/:table.csv', ({ params, res }) => {
@@ -553,5 +554,6 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     }
   }
   handle.runDaily = () => automation.runDaily({ db, now: now(), user: null }, { mailer, renderPdf, portal, env, fetchImpl });
+  handle.reportSubscriptions = () => usage.reportChangedSubscriptions({ db, now: now(), user: null }, fetchImpl);
   return handle;
 }
