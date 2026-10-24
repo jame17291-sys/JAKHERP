@@ -9,7 +9,8 @@ Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`; what it does, client set-up 
 CRM's subscription report in `docs/MCP.md`. Owner decisions of 23–24 October: any
 MCP-capable AI platform, read-only, on customer systems while the subscription is active,
 on the demo for leads while their demo access is valid. Merged into `main` as `f28ac6a`
-(pull request #2; CI on `74fc689` all five jobs green). JAKH CRM's half (`a687eeb`) ships
+(pull request #2; CI on `74fc689` all five jobs green). Release commit `47953e9` (CI all five
+jobs green, native regression included). JAKH CRM's half (`a687eeb`) ships
 with the next `crm_release.py` update; the demo needs no report.
 
 Parent: the live r7 (`jakh-maintenance-r7-live`, image `sha256:898397928bd4…aef63`, source
@@ -37,7 +38,7 @@ the Claude app's terminal; paste each output as text). ERP downtime: about a min
 1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit (source only, nothing
    downloaded):
    ```bash
-   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q R8_COMMIT && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r8-ship
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 47953e9 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r8-ship
    ```
    then run the `gcloud compute ssh … < ~/jakh-r8-ship/ship.tar.gz` line it prints. It creates
    `~/.jakh-releases/maintenance-20261024-r8/` on the VM.
