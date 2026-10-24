@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { createLandingServer, DOWNLOAD_POLICY, PAGE_POLICY } from '../server/index.mjs';
+import { CLOUDFLARE_ANALYTICS, createLandingServer, DOWNLOAD_POLICY, PAGE_POLICY } from '../server/index.mjs';
 
 // Inspection of 24 October 2026: the website had no content security policy and no framing
 // protection, and sent nosniff and the referrer policy twice (once here, once by the gateway).
@@ -92,6 +92,25 @@ test('pages, assets, downloads and the 404 carry the policy and framing headers;
   }
   assert.match(PAGE_POLICY, /frame-ancestors 'none'/);
   assert.match(DOWNLOAD_POLICY, /default-src 'none'/);
-  assert.doesNotMatch(PAGE_POLICY, /unsafe|https?:|\*/, 'only its own files');
-  assert.doesNotMatch(DOWNLOAD_POLICY, /script-src|https?:|\*/, 'no script at all');
+  assert.doesNotMatch(PAGE_POLICY, /unsafe|\*/, 'no inline script or style, no wildcard');
+  assert.doesNotMatch(DOWNLOAD_POLICY, /\*/, 'no wildcard');
+});
+
+function directives(policy) {
+  return Object.fromEntries(policy.split(';').map(part => part.trim().split(/\s+/)).map(([name, ...values]) => [name, values]));
+}
+
+test("Cloudflare Web Analytics' beacon is the only script from elsewhere, and it may report", () => {
+  // 24 October 2026: R10 blocked the beacon Cloudflare adds to HTML on its way to a browser
+  // (static.cloudflareinsights.com), which stopped the visitor statistics.
+  const page = directives(PAGE_POLICY), download = directives(DOWNLOAD_POLICY);
+  assert.deepEqual(page['script-src'], ["'self'", CLOUDFLARE_ANALYTICS.script]);
+  assert.deepEqual(download['script-src'], [CLOUDFLARE_ANALYTICS.script]);
+  for (const policy of [page, download]) {
+    assert.deepEqual(policy['connect-src'], ["'self'", CLOUDFLARE_ANALYTICS.report], "/cdn-cgi/rum is 'self'");
+    const elsewhere = Object.values(policy).flat().filter(value => /^https?:/.test(value));
+    assert.deepEqual([...new Set(elsewhere)].sort(), [CLOUDFLARE_ANALYTICS.report, CLOUDFLARE_ANALYTICS.script].sort());
+  }
+  assert.equal(CLOUDFLARE_ANALYTICS.script, 'https://static.cloudflareinsights.com');
+  assert.equal(CLOUDFLARE_ANALYTICS.report, 'https://cloudflareinsights.com');
 });

@@ -24,12 +24,17 @@ const PUBLIC_DOWNLOADS = new Set([
 ]);
 // The site loads only its own files and calls only /api/enquiries: no inline script, style or
 // event handler (tests/security-headers.test.mjs checks every built page). The HTML downloads
-// are printable documents with inline styles and no script. The gateway adds HSTS, nosniff and
-// the referrer policy to every jakh.net answer, so they are not repeated here.
-export const PAGE_POLICY = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
-  + "connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
-export const DOWNLOAD_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; "
-  + "frame-ancestors 'none'; base-uri 'none'";
+// are printable documents with inline styles and no script of their own. The one script from
+// elsewhere is Cloudflare Web Analytics' beacon, which Cloudflare adds to every HTML answer on
+// its way to a browser. It loads from static.cloudflareinsights.com and reports to /cdn-cgi/rum,
+// or to cloudflareinsights.com. R10 blocked it, which stopped the visitor statistics. The gateway
+// adds HSTS, nosniff and the referrer policy to every jakh.net answer, so they are not repeated here.
+export const CLOUDFLARE_ANALYTICS = { script: 'https://static.cloudflareinsights.com', report: 'https://cloudflareinsights.com' };
+export const PAGE_POLICY = `default-src 'self'; script-src 'self' ${CLOUDFLARE_ANALYTICS.script}; style-src 'self'; img-src 'self'; `
+  + `font-src 'self'; connect-src 'self' ${CLOUDFLARE_ANALYTICS.report}; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; `
+  + "object-src 'none'";
+export const DOWNLOAD_POLICY = `default-src 'none'; script-src ${CLOUDFLARE_ANALYTICS.script}; connect-src 'self' ${CLOUDFLARE_ANALYTICS.report}; `
+  + "style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'";
 function securityHeaders(download) {
   return {
     'Content-Security-Policy': download ? DOWNLOAD_POLICY : PAGE_POLICY,

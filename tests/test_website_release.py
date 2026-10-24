@@ -3,7 +3,6 @@ import gzip
 import importlib.util
 import json
 from pathlib import Path
-import re
 import shutil
 import subprocess
 import tempfile
@@ -159,14 +158,14 @@ class WebsiteRelease(unittest.TestCase):
             self.assertIn(('x-host', 'jakh.net'), headers)
         self.assertEqual(release.http(server.server_address[1], '/en/'), (200, 'body'))
 
+    @unittest.skipUnless(shutil.which('node'), 'Node reads the policies from website/server/index.mjs')
     def test_the_expected_headers_are_the_ones_the_website_sends(self):
         source = (ROOT / 'website/server/index.mjs').read_text()
-
-        def constant(name):
-            match = re.search(r'export const %s = ((?:"[^"]*"\s*\+?\s*)+);' % name, source)
-            return ''.join(re.findall(r'"([^"]*)"', match.group(1)))
-        self.assertEqual(constant('PAGE_POLICY'), release.PAGE_POLICY)
-        self.assertEqual(constant('DOWNLOAD_POLICY'), release.DOWNLOAD_POLICY)
+        result = subprocess.run(['node', '--input-type=module', '-e',
+                                 'const m = await import(process.argv[1]); console.log(JSON.stringify([m.PAGE_POLICY, m.DOWNLOAD_POLICY]))',
+                                 (ROOT / 'website/server/index.mjs').as_uri()], capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [release.PAGE_POLICY, release.DOWNLOAD_POLICY])
         for name, value in release.security_headers('').items():
             if name != 'content-security-policy':
                 header = '-'.join(part.capitalize() for part in name.split('-'))

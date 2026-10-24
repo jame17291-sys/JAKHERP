@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Website-only release controller (R10: the website's own security headers, a content security
-policy, framing protection and a permissions policy, with nosniff and the referrer policy left to
-the gateway; R9: Sign in goes to the customer portal my.jakh.net, and the footer has small "OPS
+"""Website-only release controller (R11: the content security policy lets Cloudflare Web Analytics'
+beacon load and report again, which R10 blocked; R10: the website's own security headers, a
+content security policy, framing protection and a permissions policy, with nosniff and the
+referrer policy left to the gateway; R9: Sign in goes to the customer portal my.jakh.net, and the footer has small "OPS
 sign in" (JAKH CRM) and "DEMO sign in" (demo ERP) links; R8 removed the "Next release" badges;
 R7 added the trust strip, the For every role page and the founder-led About page).
 
@@ -47,11 +48,11 @@ import urllib.error
 import urllib.request
 
 # ---------------------------------------------------------------- release identity
-RELEASE = 'jakh-website-20261024-r10'
-RELEASE_FOLDER = 'website-20261024-r10'
-WEBSITE_TAG = 'jakh-website:20261024-r10'
-PARENT_TAG = 'jakh-website:live-parent-r10'
-MANIFEST = 'deploy/release/website-r10.json'
+RELEASE = 'jakh-website-20261024-r11'
+RELEASE_FOLDER = 'website-20261024-r11'
+WEBSITE_TAG = 'jakh-website:20261024-r11'
+PARENT_TAG = 'jakh-website:live-parent-r11'
+MANIFEST = 'deploy/release/website-r11.json'
 NODE_IMAGE = 'node:24.22.0-bookworm-slim'      # the website Dockerfile's pinned Node
 # ---------------------------------------------------------------- end of release identity
 
@@ -137,9 +138,12 @@ def plain_files(dist):
 # R10: the headers website/server/index.mjs sends (PAGE_POLICY, DOWNLOAD_POLICY and the others there;
 # tests/test_website_release.py checks they are the same). Through the gateway, its own security
 # headers must arrive once each: the website no longer repeats nosniff and the referrer policy.
-PAGE_POLICY = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
-               "connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
-DOWNLOAD_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+# R11: both policies allow Cloudflare Web Analytics' beacon, which Cloudflare adds to HTML.
+PAGE_POLICY = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; "
+               "font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; frame-ancestors 'none'; "
+               "base-uri 'none'; object-src 'none'")
+DOWNLOAD_POLICY = ("default-src 'none'; script-src https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; "
+                   "style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'")
 GATEWAY_HEADERS = ('strict-transport-security', 'x-content-type-options', 'referrer-policy')
 
 

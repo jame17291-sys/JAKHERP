@@ -57,7 +57,10 @@ both exact public URLs after any landing HTML deployment. Stable assets retain
 
 Pages, assets and the 404 send `PAGE_POLICY` as their content security policy: the site's
 own files only, no inline script or style, and no framing. The four printable HTML downloads
-send `DOWNLOAD_POLICY` instead: inline styles, no script and no network. Every answer also
+send `DOWNLOAD_POLICY` instead: inline styles and no script of their own. Both allow one script
+from elsewhere: Cloudflare Web Analytics' beacon (`CLOUDFLARE_ANALYTICS`), which Cloudflare adds
+to HTML on its way to a browser and which reports to `/cdn-cgi/rum` or `cloudflareinsights.com`.
+It is not in the build, so only a browser on the live site shows it. Every answer also
 sends `X-Frame-Options: DENY`, a `Permissions-Policy` and
 `Cross-Origin-Opener-Policy: same-origin`. The gateway adds HSTS, nosniff and the referrer
 policy to every jakh.net answer, so the server does not repeat them.

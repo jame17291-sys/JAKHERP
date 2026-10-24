@@ -68,7 +68,21 @@ a few minutes at `cutover`):
 Rollback before new live writes: `release.py --tenant demo rollback` restores the final backup
 and starts `jakh-pdf-r6` and r6 again.
 
-## Prepared, not live: the ERP's external API hidden; website security headers (24 October 2026)
+## Live: the ERP's external API hidden at demo.jakh.net (24 October 2026, 05:01 UTC); website security headers (R10, then R11)
+
+**Gateway, live.** At 05:01:06 UTC the owner ran `tenant.py --tenant demo route` from tools
+`~/jakh-tools/370df5d/`, through `gcloud compute ssh --command`.
+- All eight checks were true: login, Secure SameSite cookie, HSTS, database manager hidden,
+  `external_api_hidden`, `web_client_rpc`, websocket, and jakh.net still answering.
+- Live `nginx.conf` is now `826012a2…`. The earlier file is kept as
+  `~/.jakh-tenants/demo/previous-nginx.conf`, which `route-rollback` puts back.
+- Outside checks (about 05:10 UTC, through Cloudflare): anonymous POSTs to `/xmlrpc/2/common`,
+  `/jsonrpc`, `/json/2/…`, `/web/session/authenticate`, `/doc` and `/web/version` all answer 404.
+  `/web/webclient/version_info` answers 200, `/web/login` 200 and `/odoo` 303 to sign-in;
+  `jakh.net/xmlrpc/2/common` answers 302 to demo.jakh.net.
+
+**Website:** R10 went live at 05:05 UTC (below). It blocked Cloudflare Web Analytics, and R11
+(prepared) lets it through again.
 
 From the inspection of 24 October 2026. `demo.jakh.net` answered anonymous calls to the ERP's
 external API (`/xmlrpc`, `/jsonrpc`) with full Python error traces, and they took password
@@ -371,7 +385,56 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
-## Prepared, not live: website release R10 (`jakh-website-20261024-r10`), 24 October 2026
+## Prepared, not live: website release R11 (`jakh-website-20261024-r11`), 24 October 2026
+
+R10's content security policy blocked Cloudflare Web Analytics, so the visitor statistics
+stopped when R10 went live at 05:05 UTC.
+- **What happened:** Cloudflare adds its analytics script to every HTML answer on its way to a
+  browser. The script comes from `static.cloudflareinsights.com`; this page version reports to
+  `/cdn-cgi/rum` on jakh.net, otherwise to `cloudflareinsights.com`.
+- **Why the checks missed it:** the script is not in the build or the origin's answers, and
+  Cloudflare adds it only for browsers, not for `curl`. A browser on the live site showed it.
+  Chrome reported "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/…'
+  violates … script-src 'self'".
+- **The fix:** R11 adds exactly those two origins: the script to `script-src` and the report
+  address to `connect-src`, on pages and printable downloads. Downloads still run no script of
+  their own.
+- **Unchanged:** the build is R10's (and R9's) byte for byte: `website-r11.json` has the same
+  127 files, 58 pages and route map `cef2ed23…`. Only `website/server/index.mjs` and the expected
+  policies differ.
+
+Checked locally:
+- In a browser, against the R11 server, Cloudflare's beacon script added as Cloudflare adds it
+  (with a test token): it loaded and ran on a page and on a download, and its report to
+  `/cdn-cgi/rum` was allowed. An inline script was still refused on the download.
+- Python 470 (34 skipped), website 60 and gateway 15 (1 Docker test skipped) pass.
+
+Owner steps: the same as R10's below, with `r11` in place of `r10`:
+- Ship from the commit that added `deploy/release/website-r11.json`, with `--work ~/jakh-website-r11`.
+- On the VM, `R=~/.jakh-releases/website-20261024-r11/source/deploy/release/website_release.py`.
+- `rollback` puts back R10's container (`website-20261024-r10/web/`).
+
+## Current website release: R10 (`jakh-website-20261024-r10`), live 24 October 2026, 05:05 UTC
+
+The owner ran `ship` in Cloud Shell from `ff2c25c`:
+- The build equalled the list: 127 files; `ship.tar.gz` `80df7fdb0486f7ff2bbed1e458090731df0b26020703d7ec625965ca0eb13794`.
+- On the VM, through `gcloud compute ssh --command`, `facts`, `build` and `cutover` ran with no
+  failures.
+- **`build`:** image `sha256:936bbdcf56de57d638a929d8203f68fbf661d3ab0f2c62f49a21a5a86fdc7b2d`,
+  FROM R9's `sha256:cfa0cd87…3eb8c`. The no-network test run passed on 58 pages and R9's main
+  JS/CSS, with the headers; 0 routes added.
+- **`cutover`:** at 05:05:00 UTC, no failures, headers once each through the gateway.
+- **Website container:** `jakh-public-website-1`, from `~/.jakh-releases/website-20261024-r10/web/`.
+  R9's `website-20261023-r9/web/` is the rollback.
+- Outside checks (about 05:10 UTC, through Cloudflare):
+  - `/en/`, `/ar/contact/`, a download and a missing page each carry their policy,
+    `X-Frame-Options`, `Permissions-Policy` and `Cross-Origin-Opener-Policy`, and HSTS, nosniff
+    and the referrer policy once each.
+  - The Arabic home page renders in a browser: styles, fonts, images and its script.
+  - It also showed the Cloudflare Web Analytics problem that R11 fixes.
+
+How R10 was prepared:
+
 
 R10 is the website's security headers (see "the ERP's external API hidden; website security
 headers" above). Only `website/server/index.mjs` changes. The build is R9's, byte for byte:
@@ -414,7 +477,7 @@ touched). Do not run them while an r7 stage is running.
 Cloudflare keeps pages for up to five minutes (`s-maxage=300`). The new headers show from outside
 within that time, or at once after purging `/en/` and `/ar/`.
 
-## Current website release: R9 (`jakh-website-20261023-r9`), 23 October 2026
+## Previous website release: R9 (`jakh-website-20261023-r9`), 23 October 2026
 
 Sign in (header, mobile menu, contact page) goes to the customer portal `https://my.jakh.net/portal/`;
 the footer gets small "OPS sign in" (`https://ops.jakh.net/`, JAKH CRM) and "DEMO sign in"
