@@ -3,7 +3,31 @@
 Updated 24 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP release r7 for demo.jakh.net (`jakh-maintenance-20261023-r7`)
+## Current hosted release: ERP r7 at demo.jakh.net (`jakh-maintenance-20261023-r7`), live 24 October 2026
+
+The owner ran every VM stage. `backup` ran on 23 October. `rehearse`, `cutover`, `restart-check`,
+then the demo key and the nightly reset ran on 24 October, finishing by about 04:50 UTC. The
+exact times are in the private receipts. No stage stopped.
+
+| Item | State |
+|---|---|
+| Rehearse | On a copy of the live database: every check true; no business table changed rows; module versions as guarded (`jakh_branding` 20.0.1.11.0, `jakh_operations` 20.0.5.1.0, `jakh_designer` 20.0.1.0.0) |
+| Cut-over | Fresh final backup first (`final-backup/`), then the upgrade. Every check true except `intake_rejects_without_key`, which is false through the gateway as since r1. Websocket on the evented port and through the gateway; 3 workers |
+| ERP container | `jakh-maintenance-r7-live` (`restart-check`: restarts cleanly); r6's `jakh-maintenance-r6-live` kept stopped |
+| ERP image | `sha256:898397928bd4…`, the `build` receipt's candidate; full ID in the private receipts under `~/.jakh-releases/maintenance-20261023-r7/` |
+| PDF service | `jakh-pdf-r7` (PDF through the service: true) |
+| Gateway | untouched: live `nginx.conf` still `ebe35bca…`, which the cut-over required |
+| Demo accounts (04:47 UTC) | `tenant.py --tenant demo demo-access-key` from r7's checkout, with the key piped to JAKH CRM in the same line. Demo accounts on, outgoing email off, 26 designations and 2 portal personas prepared. The CRM's check answered `200 {"ok": true, "users": []}` |
+| Accounts a lead could read | The receipt lists the real accounts whose contact has an email: Administrator (id 2) and the seven "DEMO ONLY [JD2]" designation users (ids 12–18). The owner should check that none of those addresses is private |
+| Nightly reset (04:48 UTC) | `demo_reset.py golden --confirm demo`: step C deleted the 2 website enquiries still in the demo database (JAKH CRM held both; 0 not in the CRM). Golden copy `2026-10-24T044802Z` (database 10.5 MB, files 27.5 MB), kept on the VM and in the backup bucket under `demo-golden/2026-10-24T044802Z/`. `install`: `jakh-demo-reset.timer` active, daily at 22:00 UTC (02:00 UAE) |
+| Outside checks (about 05:00 UTC, from the Mac) | `demo.jakh.net/web/login` 200 with the JAKH login and "Demo accounts are given after a qualification meeting." with Request a demo; `jakh.net/web/login` 302 to it; `jakh.net/en/`, `ops.jakh.net` and `my.jakh.net/portal/` 200 |
+
+Rollback: `release.py --tenant demo rollback` restores the final backup and starts r6 again. It
+is only for before new live writes. The demo key, step C and the golden copy are such writes, so
+going back now means rerunning those steps afterwards.
+
+The text below is how r7 was prepared.
+
 
 Parent: the live r6 (`jakh-maintenance-r6-live`, image `sha256:90d92f9e…1b9f87`). Carries the
 two sections below (demo accounts for leads with the nightly reset's account handling; Excel
@@ -20,8 +44,8 @@ Checked locally (23 October 2026): a new synthetic database installed with r6's 
 no ERROR lines, every JAKH module installed at the guarded versions, no business table changed
 rows and no tables added, the demo-account models and their job present, the Excel export
 default applied once. Portable 462 tests and the frontend suites green; CI on `368b98e` all
-five jobs green (native regression included). Not yet done: the VM's own `rehearse` on a
-copy of the live database.
+five jobs green (native regression included). The VM's own `rehearse` on a copy of the live
+database passed on 24 October (above).
 
 Owner steps (nothing runs until the owner runs it; ERP downtime: about a minute at `backup`,
 a few minutes at `cutover`):
@@ -107,7 +131,7 @@ Owner steps (no downtime; nothing runs until the owner runs it):
 The website headers go live with website release R10 (section below), independently of the
 gateway step.
 
-## Prepared, not live: demo accounts for leads, ERP side (23 October 2026)
+## Live with r7 (24 October 2026): demo accounts for leads, ERP side (prepared 23 October)
 
 JAKH CRM gives a lead a time-limited account on the demo ERP after the qualification meeting
 (the owner's decision of 23 October; contract and details in `docs/DEMO-ACCESS.md`; CRM side
@@ -128,9 +152,10 @@ copy restored, the accounts applied and compared, and any failure puts the safet
 and emails the alert address; the account handling is tested natively and the tool with Docker simulated,
 CI on `70015a5` all five jobs green; not run against a copy of the demo database yet). Owner steps in
 `docs/DEMO-ACCESS.md`, after the ERP release
-with demo accounts and the `demo-access-key` stage. Nothing is deployed.
+with demo accounts and the `demo-access-key` stage. Live since 24 October: see r7 above
+(key set, golden copy taken, nightly timer active; the first nightly reset runs at 22:00 UTC).
 
-## Prepared, not live: Excel export for every user (23 October 2026)
+## Live with r7 (24 October 2026): Excel export for every user (prepared 23 October)
 
 Step 1 of the AI/Excel/Studio plan in `ROADMAP.md`. Upgrades `jakh_core`, `jakh_branding`,
 `jakh_designer` and `jakh_migration` (no version changes, no new modules). Settings →
@@ -258,7 +283,7 @@ website: jakh.net's own sign-in link and ERP pages move to `demo.jakh.net`. Not 
 `ops.jakh.net`: once JAKH CRM is deployed it serves that address and has no `/web/login`
 (the owner signs in to it at `https://ops.jakh.net/`).
 
-## Current hosted release: 22 October 2026 (`jakh-maintenance-20261023-r6`)
+## Previous hosted release: 22 October 2026 (`jakh-maintenance-20261023-r6`)
 
 Faster dashboards, several Odoo processes instead of one, and gateway hardening.
 Parent: r5. Upgrades `jakh_core` and `jakh_operations` (6 changed files, no
