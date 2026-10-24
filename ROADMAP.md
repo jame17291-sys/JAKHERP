@@ -94,10 +94,10 @@ Steps, in order:
    server when off, and every list, CSV, pivot, Designer report and
    implementation-workbook export recorded in Business Audit; Designer reports
    gain XLSX. **Prepared 23 Oct (local, not live).**
-2. MCP read-only, including the subscription check. **Prepared 24 Oct on branch
-   `mcp-readonly` (local, not live):** addon `jakh_mcp`, `docs/MCP.md`. The owner decided
-   on 24 October that the demo admits leads while their demo access is valid. The CRM side
-   (sending the subscription report) is still to do.
+2. MCP read-only, including the subscription check. **Merged 24 Oct (`f28ac6a`), release
+   r8 prepared for demo.jakh.net, not live:** addon `jakh_mcp`, `docs/MCP.md`. The owner
+   decided on 24 October that the demo admits leads while their demo access is valid. JAKH
+   CRM's subscription report: `a687eeb`, not live.
 3. Excel template and import (preview first, drafts only) for every data-entry
    screen, with a coverage test that fails when a data-entry model has none.
 4. MCP implementation tools on the step 3 engine (workbook, Excel import,

@@ -3,6 +3,94 @@
 Updated 24 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
+## Prepared, not live: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`): AI connections (MCP)
+
+Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`; what it does, client set-up and JAKH
+CRM's subscription report in `docs/MCP.md`. Owner decisions of 23–24 October: any
+MCP-capable AI platform, read-only, on customer systems while the subscription is active,
+on the demo for leads while their demo access is valid. Merged into `main` as `f28ac6a`
+(pull request #2; CI on `74fc689` all five jobs green). JAKH CRM's half (`a687eeb`) ships
+with the next `crm_release.py` update; the demo needs no report.
+
+Parent: the live r7 (`jakh-maintenance-r7-live`, image `sha256:898397928bd4…aef63`, source
+manifest `c28c1062…7072`, runtime manifest `211f0972…ef3e`, from r7's build receipt).
+Installs the new addon `jakh_mcp` (`-i`, 20.0.1.0.0) and upgrades `jakh_branding` (the demo
+reset keeps AI connections); 21 addon files (1 changed, 20 new) since r7's `368b98e`; no
+version changes of existing addons, no upstream apps, gateway unchanged (the checkout's
+`gateway/nginx.conf` is the live `826012a2…`); the live data stays as it is.
+
+Checked locally (24 October 2026): a new synthetic database installed with r7's addons
+(`368b98e`) and then `-i jakh_mcp -u jakh_branding` with r8's, as the cut-over does: exit 0,
+no ERROR lines, `jakh_mcp` 20.0.1.0.0 installed, other versions as guarded, no business
+table changed rows, one table added (`jakh_mcp_grant`). Portable 471 tests and the frontend
+suites green; native 379 tests (11 addons) green on a new synthetic database.
+
+**Why the golden copy must be retaken:** the nightly reset restores the demo's golden copy,
+taken on 24 October before `jakh_mcp` existed. r8's guard requires `jakh_mcp`, so restoring
+that copy would make every night's reset fail and put its safety copy back. The steps below
+pause the nightly reset, release r8, retake the golden copy from r8 and start the reset again.
+
+Owner steps (nothing runs until you run it; these run in Cloud Shell or on the VM, never in
+the Claude app's terminal; paste each output as text). ERP downtime: about a minute at
+`backup`, a few minutes at `cutover`, a minute or two at `golden`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit (source only, nothing
+   downloaded):
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q R8_COMMIT && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r8-ship
+   ```
+   then run the `gcloud compute ssh … < ~/jakh-r8-ship/ship.tar.gz` line it prints. It creates
+   `~/.jakh-releases/maintenance-20261024-r8/` on the VM.
+2. **VM (`jame17291@instance-20261015-185136`),** after
+   `gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52`
+   from Cloud Shell. Pause the nightly reset (must print `inactive`) and name the tools:
+   ```bash
+   sudo systemctl stop jakh-demo-reset.timer; systemctl is-active jakh-demo-reset.timer
+   R=~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/release.py
+   D=~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
+   ```
+3. **VM:** `facts` (read-only; `jakh-maintenance-r7-live` running, `source_head` the reviewed
+   commit), then `build` (no downtime; `"overlay"` with `"changed": 1, "new": 20, "ok": true`):
+   ```bash
+   sudo python3 $R --tenant demo facts
+   sudo nohup setsid python3 $R --tenant demo build > ~/r8-build.out 2>&1 &
+   sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r8-build.out
+   ```
+4. **VM:** `backup` (about a minute of downtime), then `rehearse` on a copy (every check true,
+   including `new_modules_installed`; `business_counts_changed_after_review` empty):
+   ```bash
+   sudo python3 $R --tenant demo backup
+   sudo nohup setsid python3 $R --tenant demo rehearse > ~/r8-rehearse.out 2>&1 &
+   sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; tail -60 ~/r8-rehearse.out
+   ```
+5. **VM:** `cutover` (a few minutes of downtime; every check true except
+   `intake_rejects_without_key`, false through the gateway as since r1), then `restart-check`:
+   ```bash
+   sudo nohup setsid python3 $R --tenant demo cutover > ~/r8-cutover.out 2>&1 &
+   sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; tail -60 ~/r8-cutover.out
+   sudo python3 $R --tenant demo restart-check
+   ```
+6. **VM, the same day:** retake the golden copy from r8 and start the nightly reset again.
+   `plan` must name `jakh-maintenance-r8-live`; `golden` stops the ERP for a minute or two
+   (step C should find no enquiries; one the CRM does not hold stops it before anything is
+   deleted); `install` puts r8's copy of the tool in place and must end with `active`:
+   ```bash
+   sudo python3 $D plan
+   sudo python3 $D golden --confirm demo
+   sudo python3 $D install; systemctl is-active jakh-demo-reset.timer
+   ```
+
+Then the agent checks from outside: the discovery addresses answer, `/jakh/mcp` asks for
+sign-in, sign-in and the external-API block unchanged. The first real connection: in the
+CRM, give demo access to a test address that has no demo.jakh.net account yet; in Claude,
+Settings, Connectors, Add custom connector, `https://demo.jakh.net/jakh/mcp`; sign in with
+that demo account, allow, and ask who you are in JAKH ERP.
+
+Rollback, only before new live writes: `sudo python3 $R --tenant demo rollback` restores the
+final backup and starts r7 and `jakh-pdf-r7` again. If step 6 already ran, retake the golden
+copy from r7's tools (`~/.jakh-releases/maintenance-20261023-r7/source/deploy/release/demo_reset.py
+golden --confirm demo`) and check the timer is active.
+
 ## Current hosted release: ERP r7 at demo.jakh.net (`jakh-maintenance-20261023-r7`), live 24 October 2026
 
 The owner ran every VM stage. `backup` ran on 23 October. `rehearse`, `cutover`, `restart-check`,
@@ -183,22 +271,6 @@ Designer report and implementation-workbook exports each append a Business Audit
 (`export.xlsx` / `export.csv`: user, model, record count, columns; no values). Designer
 reports gain "Export Excel". Checked locally only (portable, frontend and native tests);
 needs the usual backup-then-upgrade release.
-
-## Prepared on branch `mcp-readonly`, not live: AI connections (MCP), read-only (24 October 2026)
-
-Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`; details, client set-up and the CRM
-contract in `docs/MCP.md`. New addon `jakh_mcp` (20.0.1.0.0, depends on `jakh_core` and
-`jakh_branding`) and a small `jakh_branding` change (the demo reset keeps AI connections and
-their registration secret). Owner decisions of 23–24 October: any MCP-capable AI platform,
-drafts only (here: read-only), on customer systems while the subscription is active, on the
-demo for leads while their demo access is valid. Not merged into `main`, not released.
-
-Release notes for when it ships: `NEW_MODULES = ('jakh_mcp',)` with its guarded version;
-`runtime-modules.json` gains `jakh_mcp`; on the demo, retake the golden copy after the
-cut-over (the current one predates the addon and would uninstall it nightly); JAKH CRM must
-send `POST /jakh/subscription` for customer systems (the demo needs none). Then connect a
-real Claude or ChatGPT client to `https://demo.jakh.net/jakh/mcp` with a demo account and
-check Cloudflare lets the providers' servers reach the discovery and token addresses.
 
 ## Live: jakh.net serves the website only (23 October 2026, 17:29 UTC)
 

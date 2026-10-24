@@ -232,6 +232,24 @@ changes, no new modules, no upstream apps, the live data kept as it is.
   (`e93aba9e…b6c2`), `EXPECTED_FILE_COUNT = 44` (28 changed + 16 new).
 - `expected-delta.json`: every addon file changed since r6's addons (`8fed592`).
 
+**r8 (prepared 24 October 2026; parent: live r7).** AI connections (MCP), read-only: the
+new addon `jakh_mcp` (docs/MCP.md) and `jakh_branding`'s demo reset keeping AI connections;
+no version changes of existing addons, no upstream apps, the live data kept as it is.
+
+- `release.py`: r7's values as parent (image `sha256:898397928bd4…aef63` from r7's build
+  receipt, folder `maintenance-20261023-r7`, `jakh-maintenance-r7-live`, `jakh-pdf-r7`).
+  `MODULES = ('jakh_branding',)`, `NEW_MODULES = ('jakh_mcp',)` (the first new JAKH addon
+  since `jakh_portal`), `jakh_mcp` guarded at `20.0.1.0.0`. `GATEWAY_CHANGES` stays `False`:
+  the checkout's `gateway/nginx.conf` is the live `826012a2…`.
+- `promoted_launcher.py`: r7 appended to `PARENTS` (source manifest `c28c1062…7072`),
+  `EXPECTED_PARENT_RUNTIME` = r7's runtime manifest (`211f0972…ef3e`),
+  `EXPECTED_FILE_COUNT = 21` (1 changed + 20 new), `jakh_mcp` in `ADDED_REQUIRED_MODULES`.
+- `expected-delta.json`: every addon file changed since r7's addons (`368b98e`, the same as
+  `6cdf7af`); `source_commit` is the merge `f28ac6a`.
+- `runtime-modules.json` lists `jakh_mcp`.
+- After the cut-over on the demo, retake the golden copy (`demo_reset.py golden`): r8's guard
+  requires `jakh_mcp`, which the r7-era golden copy does not have.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

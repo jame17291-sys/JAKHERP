@@ -104,14 +104,12 @@ ERP). JSON body of at most 2 KiB:
 
 ## Releasing
 
-A new addon: `release.py` lists it in `NEW_MODULES` with its guarded version
-(`20.0.1.0.0`) in `MODULE_VERSIONS` and `promoted_launcher.EXPECTED_MODULE_VERSIONS`, and
-`deploy/runtime-modules.json` gains it after the release. It upgrades `jakh_branding` too
-(the demo reset keeps AI connections and the registration secret).
-
-**Demo:** after the cut-over, retake the golden copy (`demo_reset.py golden --confirm demo`).
-The current golden copy predates `jakh_mcp`; restoring it would uninstall the addon every
-night.
+Ships with ERP r8 (`jakh-maintenance-20261024-r8`): `jakh_mcp` in `NEW_MODULES`, guarded at
+`20.0.1.0.0`, and `jakh_branding` upgraded (the demo reset keeps AI connections and the
+registration secret). Owner steps in `deploy/CURRENT-RELEASE.md`. On the demo the golden copy
+is retaken right after the cut-over: the earlier copy predates `jakh_mcp`, and r8's guard
+requires it. Customer systems get the addon with their own release; JAKH CRM then reports
+their subscription (CRM side `a687eeb`).
 
 ## Not checked yet
 
