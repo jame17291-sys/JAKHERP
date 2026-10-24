@@ -40,15 +40,20 @@ the Claude app's terminal; paste each output as text). ERP downtime: about a min
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 47953e9 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r8-ship
    ```
-   then run the `gcloud compute ssh … < ~/jakh-r8-ship/ship.tar.gz` line it prints. It creates
-   `~/.jakh-releases/maintenance-20261024-r8/` on the VM.
+   then send it to the VM (still in Cloud Shell; it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261024-r8 && tar -C ~/.jakh-releases/maintenance-20261024-r8 -xzf - && ls ~/.jakh-releases/maintenance-20261024-r8' < /home/jame17291/jakh-r8-ship/ship.tar.gz
+   ```
+   It creates `~/.jakh-releases/maintenance-20261024-r8/` on the VM. (24 October: a first attempt
+   skipped this send, so every VM command answered "No such file"; nothing changed but the
+   paused timer.)
 2. **VM (`jame17291@instance-20261015-185136`),** after
    `gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52`
-   from Cloud Shell. Pause the nightly reset (must print `inactive`) and name the tools:
+   from Cloud Shell. Name the tools and check they arrived (must print `47953e9 Release r8…`;
+   anything else: stop), then pause the nightly reset (must print `inactive`):
    ```bash
+   R=~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/release.py; D=~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py; test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261024-r8/source log --oneline -1
    sudo systemctl stop jakh-demo-reset.timer; systemctl is-active jakh-demo-reset.timer
-   R=~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/release.py
-   D=~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
    ```
 3. **VM:** `facts` (read-only; `jakh-maintenance-r7-live` running, `source_head` the reviewed
    commit), then `build` (no downtime; `"overlay"` with `"changed": 1, "new": 20, "ok": true`):
