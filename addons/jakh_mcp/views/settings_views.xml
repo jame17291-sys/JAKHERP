@@ -1,0 +1,26 @@
+<odoo>
+  <record id="settings_mcp" model="ir.ui.view">
+    <field name="name">JAKH AI connections setting</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='general_settings']" position="inside">
+        <block title="AI connections" name="jakh_mcp">
+          <setting id="jakh_mcp_allowed" string="AI connections (MCP)"
+                   help="People can connect AI apps such as Claude or ChatGPT to read JAKH ERP as themselves: only what their role can see, read-only. Every call is recorded in Business Audit. Customer systems need an active JAKH subscription; the demo needs valid demo access.">
+            <field name="jakh_mcp_allowed"/>
+            <div class="mt-2">
+              <field name="jakh_mcp_state" readonly="1"/>
+            </div>
+            <div class="mt-1">
+              <field name="jakh_mcp_address" readonly="1" widget="CopyClipboardChar"/>
+            </div>
+            <div class="mt-1">
+              <button name="%(jakh_mcp.action_grants)d" type="action" string="AI connections" icon="oi-arrow-right" class="btn-link"/>
+            </div>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

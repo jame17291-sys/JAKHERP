@@ -1,0 +1,122 @@
+# AI connections (MCP), read-only
+
+Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`. Addon `jakh_mcp`. Any AI app that
+supports remote MCP connectors (Claude, ChatGPT, Claude Code and others) can read JAKH ERP
+as the signed-in person. It sees exactly what that person's role can see and cannot
+create, change, approve, post, pay or delete anything.
+
+## Who may connect
+
+| System | Rule |
+|---|---|
+| Customer systems | Only while the subscription JAKH CRM last reported is `active` and today is on or before its `valid_until` (see the CRM contract below). Nothing reported means closed. |
+| `demo.jakh.net` (Demonstration database and Demo accounts for leads both on) | Only leads whose demo access is valid. Staff and the owner are refused there; to try it, give a test address demo access from the CRM. |
+| Any system | Internal users only. An administrator can switch it off: Settings, General, AI connections. |
+
+When the rule says no, the consent page says why and offers no Allow button, refreshing a
+token fails with that reason, and every tool call answers with the reason as a tool error.
+The app can still list its tools.
+
+## Connecting (for a person)
+
+The address is the system's own: `https://<system>/jakh/mcp`, for example
+`https://demo.jakh.net/jakh/mcp`. Preferences, AI connections shows it with a copy button.
+
+- **Claude (claude.ai and the desktop app):** Settings, Connectors, Add custom connector,
+  paste the address. Claude opens the JAKH sign-in, then the consent page.
+- **ChatGPT:** add a custom connector (MCP) with the address where the plan offers it; the
+  same sign-in follows.
+- **Claude Code:** `claude mcp add --transport http jakh https://<system>/jakh/mcp`, then
+  `/mcp` in a session to sign in.
+- **Apps that send a header instead of signing in:** create an API key in Preferences,
+  Security, with the scope "AI connections (MCP)", and send `Authorization: Bearer <key>`.
+  Such a key works only at `/jakh/mcp`; an "RPC" key does not work there.
+
+The consent page shows the name the app gave itself and where the browser returns to.
+Preferences, AI connections lists each connection with Disconnect; administrators see all
+of them under Administration, AI connections.
+
+## Tools
+
+All annotated read-only. Records come through the normal ORM as the person: record rules,
+company scope, field groups (finance, HR) and designations apply.
+
+| Tool | What it does |
+|---|---|
+| `get_context` | The person, designation, companies, language, today. |
+| `list_models` | The business record types this person can read (49 offered: CRM leads, tender studies and estimate lines, sales orders, projects, tasks, WBS, cost codes, contracts and BOQ lines, variations, budget revisions, forecasts, bank guarantees, final accounts, purchase requests and orders, material requests and returns, site receipts and diaries, resources, subcontract applications, certificates, amendments and service entries, owner certificates and lines, invoices and journal items, payments, documents and revisions, quality/HSE cases, partners, products, transfers, stock, equipment, public employee directory, timesheets). |
+| `describe_model` | Fields: name, label, type, status options, links. |
+| `search_records` | Filters (=, !=, <, <=, >, >=, ilike, not ilike, in, not in), name search, fields, order, up to 200 records per call with offset. |
+| `read_records` | Up to 50 records by id. |
+| `summarize_records` | Counts and sums grouped by one or two fields (dates by day to year); amounts are grouped by currency, never added across currencies. |
+| `get_role_centre` | The person's role centre: KPIs with the previous period and trend, reminders. |
+
+Never offered: technical, binary, chatter, token- or password-like fields; models outside
+the list (users, settings, security, audit, integrations, website enquiries). Text is cut at
+4,000 characters, link lists at 100 ids, an answer at 400 KB.
+
+## Audit
+
+Business Audit records `mcp.connected`, `mcp.disconnected`, `mcp.<tool>` (client, model,
+record count, and `refused` when the tool refused), `mcp.subscription` (each change of the
+reported state) and `mcp.switched_on` / `mcp.switched_off`. No record values are stored.
+
+## Protocol and endpoints
+
+MCP Streamable HTTP, stateless, JSON answers only (no event stream, no sessions; `GET`
+answers 405). Protocol versions 2025-11-25, 2025-06-18 and 2025-03-26. OAuth 2.1 as the MCP
+authorization specification asks:
+
+| Address | Purpose |
+|---|---|
+| `POST /jakh/mcp` | The MCP endpoint. Without a valid token: 401 with `WWW-Authenticate: Bearer resource_metadata=…` |
+| `GET /.well-known/oauth-protected-resource[/jakh/mcp]` | RFC 9728 resource metadata |
+| `GET /.well-known/oauth-authorization-server` | RFC 8414 server metadata (issuer is the system's own address) |
+| `POST /jakh/oauth/register` | RFC 7591 registration. Client IDs are signed with a per-database secret, not stored, so they survive the demo's nightly reset. Redirects: https, loopback http, or a reverse-domain private scheme |
+| `GET/POST /jakh/oauth/authorize` | Consent after the normal JAKH sign-in; PKCE S256 required; `resource` must be this `/jakh/mcp` |
+| `POST /jakh/oauth/token` | Code (once, ten minutes) and refresh grants. Access tokens last one hour; refresh tokens 30 days and are replaced at every use |
+| `POST /jakh/oauth/revoke` | RFC 7009 |
+| `POST /jakh/subscription` | JAKH CRM's report (below) |
+
+Only SHA-256 hashes of codes and tokens are stored, in `jakh.mcp.grant` (one row per
+person and app). The gateway's external-API block (`/xmlrpc`, `/jsonrpc`, `/json/*`,
+`/doc*`) does not cover these addresses; `tests/test_gateway_config.py` checks that.
+
+## JAKH CRM contract: the subscription report
+
+`POST https://<system>/jakh/subscription` with `Authorization: Bearer <key>`, the same
+per-system key as `GET /jakh/usage` (`tenant.py usage-key`; only its SHA-256 is on the
+ERP). JSON body of at most 2 KiB:
+
+```json
+{"status": "active", "valid_until": "2026-12-31"}
+```
+
+- `status`: `active` or `inactive`. `valid_until` (YYYY-MM-DD) is required when active and
+  at most 400 days ahead: the last day AI connections may work without a newer report. Send
+  the paid-through date plus any grace the agreement allows, so a CRM outage does not cut
+  access early and an unpaid subscription closes on its own.
+- Answer: `200 {"ok": true, "mcp": "open" | "closed", "valid_until": "YYYY-MM-DD" | null}`;
+  `401 {"ok": false}` without the right key; `400 {"ok": false, "error": "invalid_json" |
+  "invalid_request" | "invalid_valid_until" | "valid_until_required"}`.
+- Send it with the daily usage round and whenever a subscription is activated, renewed,
+  suspended or ended. The demo needs no report.
+
+## Releasing
+
+A new addon: `release.py` lists it in `NEW_MODULES` with its guarded version
+(`20.0.1.0.0`) in `MODULE_VERSIONS` and `promoted_launcher.EXPECTED_MODULE_VERSIONS`, and
+`deploy/runtime-modules.json` gains it after the release. It upgrades `jakh_branding` too
+(the demo reset keeps AI connections and the registration secret).
+
+**Demo:** after the cut-over, retake the golden copy (`demo_reset.py golden --confirm demo`).
+The current golden copy predates `jakh_mcp`; restoring it would uninstall the addon every
+night.
+
+## Not checked yet
+
+- A real Claude, ChatGPT or Claude Code connection against a live system (the native tests
+  play the clients' requests over HTTP).
+- Cloudflare in front of `demo.jakh.net`: its bot rules must let the AI providers' servers
+  fetch the discovery and token addresses.
+- No request rate limit beyond the answer sizes above; add one at the gateway if needed.

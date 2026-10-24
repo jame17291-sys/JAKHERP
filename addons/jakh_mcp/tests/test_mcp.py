@@ -1,0 +1,312 @@
+"""AI connections over HTTP: discovery, registration, consent, PKCE, tools, refusals and audit.
+
+Fresh synthetic database only. Every tool call runs as an ordinary designation user; the
+test administrator only sets parameters a real system receives from JAKH CRM or Settings.
+"""
+import base64
+from datetime import timedelta
+import hashlib
+import json
+import secrets
+from urllib.parse import parse_qs, urlsplit
+
+from odoo import Command, fields
+from odoo.tests import HttpCase, tagged
+from odoo.tests.common import new_test_user
+
+from odoo.addons.jakh_branding.controllers.usage import USAGE_KEY_PARAMETER
+from odoo.addons.jakh_branding.models.demo_access import DEMO_ACCOUNTS_PARAMETER
+from odoo.addons.jakh_branding.models.view_as import DEMONSTRATION_PARAMETER
+
+from ..access import DISABLED_PARAMETER, SUBSCRIPTION_STATUS, SUBSCRIPTION_VALID_UNTIL
+
+USAGE_KEY = 'synthetic-usage-' + 'u' * 40
+CALLBACK = 'https://claude.ai/api/mcp/auth_callback'
+
+
+def challenge_for(verifier):
+    return base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).rstrip(b'=').decode()
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestMcp(HttpCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
+        cls.company = cls.env.company
+        cls.other_company = cls.env['res.company'].create({'name': 'QA MCP Other Company'})
+        cls.engineer = new_test_user(cls.env, login='qa.mcp.engineer', password='qa.mcp.engineer.pass',
+                                     groups='jakh_core.group_technical', context=context,
+                                     company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
+        cls.codes = cls.env['jakh.cost.code'].create([
+            {'code': 'QA-MCP-1', 'name': 'QA MCP concrete', 'company_id': cls.company.id},
+            {'code': 'QA-MCP-2', 'name': 'QA MCP steel', 'company_id': cls.company.id}])
+        cls.foreign = cls.env['jakh.cost.code'].create(
+            {'code': 'QA-MCP-9', 'name': 'QA MCP other company', 'company_id': cls.other_company.id})
+
+    def setUp(self):
+        super().setUp()
+        self.parameters = self.env['ir.config_parameter'].sudo()
+        self.parameters.set_str(USAGE_KEY_PARAMETER, hashlib.sha256(USAGE_KEY.encode()).hexdigest())
+        self.parameters.set_bool(DEMONSTRATION_PARAMETER, False)
+        self.parameters.set_bool(DEMO_ACCOUNTS_PARAMETER, False)
+        self.parameters.set_bool(DISABLED_PARAMETER, False)
+        self.report_subscription('active', fields.Date.to_string(fields.Date.today() + timedelta(days=30)))
+
+    # ------------------------------------------------------------------ helpers
+
+    def http(self, path, **kwargs):
+        self.env.flush_all()
+        response = self.url_open(path, **kwargs)
+        self.env.invalidate_all()
+        return response
+
+    def report_subscription(self, status, valid_until=None, key=USAGE_KEY):
+        body = {'status': status, **({'valid_until': valid_until} if valid_until else {})}
+        return self.http('/jakh/subscription', data=json.dumps(body),
+                         headers={'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key})
+
+    def register(self, **values):
+        body = {'client_name': 'QA Assistant', 'redirect_uris': [CALLBACK], 'token_endpoint_auth_method': 'none', **values}
+        return self.http('/jakh/oauth/register', data=json.dumps(body), headers={'Content-Type': 'application/json'})
+
+    def authorize_params(self, client_id, verifier, state='qa-state'):
+        return {'response_type': 'code', 'client_id': client_id, 'redirect_uri': CALLBACK, 'state': state,
+                'code_challenge': challenge_for(verifier), 'code_challenge_method': 'S256',
+                'resource': self.base_url() + '/jakh/mcp', 'scope': 'jakh.read'}
+
+    def connect(self, user=None, password=None):
+        """The whole OAuth flow as Claude does it; returns (client_id, tokens)."""
+        user = user or self.engineer
+        client_id = self.register().json()['client_id']
+        verifier = secrets.token_urlsafe(48)
+        params = self.authorize_params(client_id, verifier)
+        self.authenticate(user.login, password or 'qa.mcp.engineer.pass')
+        page = self.http('/jakh/oauth/authorize', params=params)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('Allow read-only access', page.text)
+        decision = self.http('/jakh/oauth/authorize', data=dict(params, decision='allow', csrf_token=self.csrf_token()),
+                             allow_redirects=False)
+        self.assertEqual(decision.status_code, 303)
+        location = urlsplit(decision.headers['Location'])
+        self.assertEqual(location._replace(query='').geturl(), CALLBACK)
+        query = parse_qs(location.query)
+        self.assertEqual(query['state'], ['qa-state'])
+        self.assertEqual(query['iss'], [self.base_url()])
+        self.authenticate(None, None)
+        token = self.http('/jakh/oauth/token', data={
+            'grant_type': 'authorization_code', 'code': query['code'][0], 'redirect_uri': CALLBACK,
+            'client_id': client_id, 'code_verifier': verifier, 'resource': self.base_url() + '/jakh/mcp'})
+        self.assertEqual(token.status_code, 200, token.text)
+        self.assertEqual(token.headers['Cache-Control'], 'no-store')
+        return client_id, token.json(), query['code'][0], verifier
+
+    def rpc(self, token, method, params=None, message_id=1):
+        message = {'jsonrpc': '2.0', 'method': method, **({'id': message_id} if message_id is not None else {}),
+                   **({'params': params} if params is not None else {})}
+        return self.http('/jakh/mcp', data=json.dumps(message),
+                         headers={'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream',
+                                  'Authorization': 'Bearer ' + token})
+
+    def tool(self, token, name, **arguments):
+        response = self.rpc(token, 'tools/call', {'name': name, 'arguments': arguments})
+        self.assertEqual(response.status_code, 200, response.text)
+        result = response.json()['result']
+        return result, (json.loads(result['content'][0]['text']) if not result['isError'] else result['content'][0]['text'])
+
+    # ------------------------------------------------------------------ tests
+
+    def test_discovery_and_unauthenticated_challenge(self):
+        resource = self.http('/.well-known/oauth-protected-resource/jakh/mcp').json()
+        self.assertEqual(resource['resource'], self.base_url() + '/jakh/mcp')
+        self.assertEqual(resource['authorization_servers'], [self.base_url()])
+        server = self.http('/.well-known/oauth-authorization-server').json()
+        self.assertEqual(server['issuer'], self.base_url())
+        self.assertEqual(server['code_challenge_methods_supported'], ['S256'])
+        self.assertEqual(server['registration_endpoint'], self.base_url() + '/jakh/oauth/register')
+        for path in ('/jakh/mcp', '/jakh/oauth/token', '/jakh/oauth/register'):
+            with self.subTest(preflight=path):
+                preflight = self.http(path, method='OPTIONS', headers={
+                    'Origin': 'https://inspector.example', 'Access-Control-Request-Method': 'POST',
+                    'Access-Control-Request-Headers': 'authorization, content-type, mcp-protocol-version'})
+                self.assertEqual(preflight.status_code, 204)
+                self.assertEqual(preflight.headers['Access-Control-Allow-Origin'], '*')
+        self.assertIn('MCP-Protocol-Version', self.http('/jakh/mcp', method='OPTIONS').headers['Access-Control-Allow-Headers'])
+        response = self.http('/jakh/mcp', data='{}', headers={'Content-Type': 'application/json'})
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(self.http('/jakh/mcp', method='GET').status_code, 401)
+        self.assertIn('resource_metadata="%s/.well-known/oauth-protected-resource/jakh/mcp"' % self.base_url(),
+                      response.headers['WWW-Authenticate'])
+        response = self.http('/jakh/mcp', data='{}', headers={'Authorization': 'Bearer jakhmcp_at_unknown'})
+        self.assertEqual(response.status_code, 401)
+        self.assertIn('error="invalid_token"', response.headers['WWW-Authenticate'])
+
+    def test_registration_accepts_only_safe_redirects(self):
+        answer = self.register()
+        self.assertEqual(answer.status_code, 201)
+        self.assertTrue(answer.json()['client_id'].startswith('jakhmcp.'))
+        self.assertNotIn('client_secret', answer.json())
+        for uri in ('http://evil.example/callback', 'javascript:alert(1)', 'https://user:pw@claude.ai/x', 'https://claude.ai/#x'):
+            with self.subTest(uri=uri):
+                self.assertEqual(self.register(redirect_uris=[uri]).status_code, 400)
+        loopback = self.register(redirect_uris=['http://localhost:33418/callback'])
+        self.assertEqual(loopback.status_code, 201)
+        confidential = self.register(token_endpoint_auth_method='client_secret_post').json()
+        self.assertTrue(confidential['client_secret'])
+        tampered = answer.json()['client_id'][:-2] + 'xx'
+        self.authenticate(self.engineer.login, 'qa.mcp.engineer.pass')
+        page = self.http('/jakh/oauth/authorize', params=self.authorize_params(tampered, secrets.token_urlsafe(48)))
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('not registered with this system', page.text)
+        self.assertNotIn('Allow read-only access', page.text)
+
+    def test_full_flow_tools_respect_access_and_are_audited(self):
+        client_id, tokens, code, verifier = self.connect()
+        self.assertTrue(tokens['access_token'].startswith('jakhmcp_at_'))
+        # The code works once.
+        again = self.http('/jakh/oauth/token', data={'grant_type': 'authorization_code', 'code': code, 'redirect_uri': CALLBACK,
+                                                      'client_id': client_id, 'code_verifier': verifier})
+        self.assertEqual(again.json()['error'], 'invalid_grant')
+        access = tokens['access_token']
+        init = self.rpc(access, 'initialize', {'protocolVersion': '2025-06-18', 'capabilities': {},
+                                              'clientInfo': {'name': 'qa', 'version': '1'}}).json()['result']
+        self.assertEqual(init['protocolVersion'], '2025-06-18')
+        self.assertIn('tools', init['capabilities'])
+        self.assertEqual(self.rpc(access, 'notifications/initialized', message_id=None).status_code, 202)
+        tools = {tool['name']: tool for tool in self.rpc(access, 'tools/list').json()['result']['tools']}
+        self.assertTrue(all(tool['annotations']['readOnlyHint'] for tool in tools.values()))
+        _result, context = self.tool(access, 'get_context')
+        self.assertEqual(context['user']['id'], self.engineer.id)
+        _result, described = self.tool(access, 'describe_model', model='jakh.cost.code')
+        self.assertIn('code', [field['name'] for field in described['fields']])
+        self.assertNotIn('message_ids', [field['name'] for field in described['fields']])
+        self.assertFalse(self.tool(access, 'get_role_centre')[0]['isError'])
+        _result, models = self.tool(access, 'list_models')
+        self.assertIn('jakh.cost.code', [entry['model'] for entry in models['models']])
+        _result, found = self.tool(access, 'search_records', model='jakh.cost.code', search='QA MCP', fields=['code', 'name'])
+        self.assertEqual(sorted(row['code'] for row in found['records']), ['QA-MCP-1', 'QA-MCP-2'])   # not the other company
+        self.assertEqual(found['total'], 2)
+        _result, filtered = self.tool(access, 'search_records', model='jakh.cost.code',
+                                      filters=[{'field': 'code', 'operator': 'in', 'value': ['QA-MCP-2', 'QA-MCP-9']}])
+        self.assertEqual([row['code'] for row in filtered['records']], ['QA-MCP-2'])
+        result, text = self.tool(access, 'read_records', model='jakh.cost.code', ids=[self.foreign.id])
+        self.assertTrue(result['isError'] or text['records'] == [], text)
+        _result, summary = self.tool(access, 'summarize_records', model='jakh.cost.code', group_by=['company_id'],
+                                     search='QA MCP')
+        self.assertEqual([group['count'] for group in summary['groups']], [2])
+        result, text = self.tool(access, 'search_records', model='res.users')
+        self.assertTrue(result['isError'])
+        self.assertIn('list_models', text)
+        result, text = self.tool(access, 'search_records', model='jakh.cost.code', fields=['message_ids'])
+        self.assertTrue(result['isError'])
+        events = self.env['jakh.audit.event'].search([('actor_id', '=', self.engineer.id), ('operation', 'like', 'mcp.')])
+        operations = events.mapped('operation')
+        self.assertIn('mcp.connected', operations)
+        self.assertEqual(operations.count('mcp.search_records'), 4)
+        search = events.filtered(lambda event: event.operation == 'mcp.search_records')[-1]
+        self.assertEqual(json.loads(search.details), {'client': 'QA Assistant', 'model': 'jakh.cost.code', 'records': 2})
+        self.assertNotIn('QA MCP concrete', ''.join(events.mapped('details')))
+        self.assertEqual(self.rpc(access, 'resources/list').json()['error']['code'], -32601)
+
+    def test_wrong_verifier_refresh_rotation_and_disconnect(self):
+        client_id = self.register().json()['client_id']
+        verifier = secrets.token_urlsafe(48)
+        params = self.authorize_params(client_id, verifier)
+        self.authenticate(self.engineer.login, 'qa.mcp.engineer.pass')
+        decision = self.http('/jakh/oauth/authorize', data=dict(params, decision='allow', csrf_token=self.csrf_token()),
+                             allow_redirects=False)
+        code = parse_qs(urlsplit(decision.headers['Location']).query)['code'][0]
+        wrong = self.http('/jakh/oauth/token', data={'grant_type': 'authorization_code', 'code': code, 'redirect_uri': CALLBACK,
+                                                      'client_id': client_id, 'code_verifier': secrets.token_urlsafe(48)})
+        self.assertEqual(wrong.json()['error'], 'invalid_grant')
+        client_id, tokens, _code, _verifier = self.connect()
+        refreshed = self.http('/jakh/oauth/token', data={'grant_type': 'refresh_token', 'client_id': client_id,
+                                                          'refresh_token': tokens['refresh_token']}).json()
+        self.assertNotEqual(refreshed['access_token'], tokens['access_token'])
+        reused = self.http('/jakh/oauth/token', data={'grant_type': 'refresh_token', 'client_id': client_id,
+                                                       'refresh_token': tokens['refresh_token']})
+        self.assertEqual(reused.json()['error'], 'invalid_grant')
+        self.assertEqual(self.rpc(tokens['access_token'], 'ping').status_code, 401)
+        self.assertEqual(self.rpc(refreshed['access_token'], 'ping').status_code, 200)
+        grant = self.env['jakh.mcp.grant'].with_user(self.engineer).search([('state', '=', 'active')])
+        self.assertEqual(len(grant), 1)
+        grant.action_disconnect()
+        self.assertEqual(self.rpc(refreshed['access_token'], 'ping').status_code, 401)
+        other = new_test_user(self.env, login='qa.mcp.other', groups='base.group_user', context={'no_reset_password': True})
+        self.assertFalse(self.env['jakh.mcp.grant'].with_user(other).search([]))
+
+    def test_subscription_and_switch_close_tool_calls(self):
+        _client, tokens, _code, _verifier = self.connect()
+        access = tokens['access_token']
+        self.assertEqual(self.report_subscription('active', '2026-01-01', key='synthetic-wrong-' + 'w' * 40).status_code, 401)
+        self.assertEqual(self.report_subscription('active').status_code, 400)
+        closed = self.report_subscription('inactive')
+        self.assertEqual(closed.json(), {'ok': True, 'mcp': 'closed', 'valid_until': None})
+        result, text = self.tool(access, 'get_context')
+        self.assertTrue(result['isError'])
+        self.assertIn('active JAKH subscription', text)
+        self.assertEqual(self.rpc(access, 'tools/list').status_code, 200)   # the app can still show its tools
+        expired = fields.Date.to_string(fields.Date.today() - timedelta(days=1))
+        self.assertEqual(self.report_subscription('active', expired).json()['mcp'], 'closed')
+        self.assertEqual(self.report_subscription('active', fields.Date.to_string(fields.Date.today())).json()['mcp'], 'open')
+        self.assertFalse(self.tool(access, 'get_context')[0]['isError'])
+        self.parameters.set_bool(DISABLED_PARAMETER, True)
+        result, text = self.tool(access, 'get_context')
+        self.assertIn('switched off', text)
+        self.assertEqual(self.parameters.get_str(SUBSCRIPTION_STATUS), 'active')
+        self.assertEqual(self.parameters.get_str(SUBSCRIPTION_VALID_UNTIL), fields.Date.to_string(fields.Date.today()))
+
+    def test_demo_database_admits_only_leads_with_valid_demo_access(self):
+        self.parameters.set_bool(DEMONSTRATION_PARAMETER, True)
+        self.parameters.set_bool(DEMO_ACCOUNTS_PARAMETER, True)
+        self.authenticate(self.engineer.login, 'qa.mcp.engineer.pass')
+        client_id = self.register().json()['client_id']
+        page = self.http('/jakh/oauth/authorize', params=self.authorize_params(client_id, secrets.token_urlsafe(48)))
+        self.assertIn('valid demo access', page.text)
+        self.assertNotIn('Allow read-only access', page.text)
+        lead = new_test_user(self.env, login='qa.mcp.lead', password='qa.mcp.lead.pass', groups='jakh_core.group_technical',
+                             context={'no_reset_password': True}, company_id=self.company.id,
+                             company_ids=[Command.set(self.company.ids)])
+        lead.sudo().write({'jakh_demo_lead': True, 'jakh_demo_expires_at': fields.Datetime.now() + timedelta(days=3)})
+        _client, tokens, _code, _verifier = self.connect(lead, 'qa.mcp.lead.pass')
+        self.assertFalse(self.tool(tokens['access_token'], 'get_context')[0]['isError'])
+        lead.sudo().write({'jakh_demo_expires_at': fields.Datetime.now() - timedelta(minutes=1)})
+        result, text = self.tool(tokens['access_token'], 'get_context')
+        self.assertTrue(result['isError'])
+        self.assertIn('valid demo access', text)
+
+    def test_personal_api_key_with_mcp_scope(self):
+        self.assertIn('mcp', dict(self.env['res.users.apikeys.description']._fields['scope'].selection))
+        key = self.env['res.users.apikeys'].with_user(self.engineer).sudo()._generate(
+            'mcp', 'QA assistant', fields.Datetime.now() + timedelta(days=5))
+        result, context = self.tool(key, 'get_context')
+        self.assertFalse(result['isError'])
+        self.assertEqual(context['user']['id'], self.engineer.id)
+        rpc_only = self.env['res.users.apikeys'].with_user(self.engineer).sudo()._generate(
+            'rpc', 'QA rpc', fields.Datetime.now() + timedelta(days=5))
+        self.assertEqual(self.rpc(rpc_only, 'ping').status_code, 401)
+        event = self.env['jakh.audit.event'].search([('operation', '=', 'mcp.get_context'), ('actor_id', '=', self.engineer.id)])
+        self.assertEqual(json.loads(event.details)['client'], 'API key')
+
+    def test_connection_survives_the_nightly_demo_reset(self):
+        self.parameters.set_bool(DEMONSTRATION_PARAMETER, True)
+        self.parameters.set_bool(DEMO_ACCOUNTS_PARAMETER, True)
+        lead = new_test_user(self.env, login='qa.mcp.reset.lead', password='qa.mcp.lead.pass', groups='jakh_core.group_technical',
+                             context={'no_reset_password': True}, company_id=self.company.id,
+                             company_ids=[Command.set(self.company.ids)])
+        lead.sudo().write({'jakh_demo_lead': True, 'jakh_demo_expires_at': fields.Datetime.now() + timedelta(days=3)})
+        client_id, tokens, _code, _verifier = self.connect(lead, 'qa.mcp.lead.pass')
+        Reset = self.env['jakh.demo.reset']
+        state = json.loads(json.dumps(Reset._export_state()))   # as the reset tool stores it
+        # What the golden copy looks like: no connection and a different registration secret.
+        self.env['jakh.mcp.grant'].sudo().search([('user_id', '=', lead.id)]).unlink()
+        secret = self.parameters.get_str('jakh_mcp.registration_secret')
+        self.parameters.set_str('jakh_mcp.registration_secret', 'f' * 64)
+        result = Reset._apply_state(state)
+        self.assertEqual(result['unmatched'], [])
+        self.assertEqual(self.parameters.get_str('jakh_mcp.registration_secret'), secret)
+        self.assertFalse(self.tool(tokens['access_token'], 'get_context')[0]['isError'])
+        refreshed = self.http('/jakh/oauth/token', data={'grant_type': 'refresh_token', 'client_id': client_id,
+                                                          'refresh_token': tokens['refresh_token']})
+        self.assertEqual(refreshed.status_code, 200, refreshed.text)

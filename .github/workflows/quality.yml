@@ -222,8 +222,8 @@ jobs:
           assert any(shutil.which(name) for name in ('google-chrome', 'chromium', 'chromium-browser')), 'Native PDF regression needs a sandboxed browser; do not silently skip it'
           PY
           python -B scripts/native_staging.py prepare --root work/ci --source "$JAKH_NATIVE_SOURCE" --postgres /usr/lib/postgresql/16 --python "$(command -v python)" --pg-port 17918 --http-base-port 8934
-          python -B scripts/native_staging.py install --root work/ci --customer a --modules base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal
-          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal
+          python -B scripts/native_staging.py install --root work/ci --customer a --modules base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp
+          python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp
       - name: Show failing native tests (error records only, synthetic secrets redacted)
         if: failure()
         run: |

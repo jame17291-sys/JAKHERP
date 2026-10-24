@@ -1,0 +1,74 @@
+<odoo>
+  <record id="view_grant_list" model="ir.ui.view">
+    <field name="name">jakh.mcp.grant.list</field>
+    <field name="model">jakh.mcp.grant</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" import="0" export_xlsx="0">
+        <field name="user_id"/>
+        <field name="client_name"/>
+        <field name="redirect_host"/>
+        <field name="state"/>
+        <field name="connected_at"/>
+        <field name="last_used_at"/>
+        <field name="ended_at" optional="hide"/>
+        <button name="action_disconnect" type="object" string="Disconnect" icon="fa-unlink" invisible="state != 'active'"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_grant_search" model="ir.ui.view">
+    <field name="name">jakh.mcp.grant.search</field>
+    <field name="model">jakh.mcp.grant</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="user_id"/>
+        <field name="client_name"/>
+        <filter name="connected" string="Connected" domain="[('state', '=', 'active')]"/>
+        <filter name="ended" string="Disconnected" domain="[('state', '=', 'ended')]"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_grants" model="ir.actions.act_window">
+    <field name="name">AI connections</field>
+    <field name="res_model">jakh.mcp.grant</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'search_default_connected': 1}</field>
+    <field name="help" type="html"><p>People connect AI apps from the app itself, signing in to JAKH ERP and allowing read-only access. Each connection is listed here and can be disconnected.</p></field>
+  </record>
+  <menuitem id="menu_grants" name="AI connections" parent="jakh_core.menu_administration" action="action_grants"
+            sequence="45" groups="base.group_system"/>
+
+  <record id="view_users_preferences_ai" model="ir.ui.view">
+    <field name="name">JAKH AI connections in preferences</field>
+    <field name="model">res.users</field>
+    <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='page_security']" position="after">
+        <page name="jakh_ai_connections" string="AI connections" invisible="share">
+          <p>Connect an AI app (Claude, ChatGPT or any app that supports MCP) to read JAKH ERP as you. It sees only what your role can see and cannot change anything. In the app, add a custom connector with this address, then sign in here when asked:</p>
+          <field name="jakh_mcp_address" readonly="1" widget="CopyClipboardChar"/>
+          <field name="jakh_mcp_grant_ids" nolabel="1" readonly="0">
+            <list create="0" edit="0" delete="0">
+              <field name="client_name"/>
+              <field name="redirect_host"/>
+              <field name="connected_at"/>
+              <field name="last_used_at"/>
+              <field name="state" column_invisible="1"/>
+              <button name="action_disconnect" type="object" string="Disconnect" icon="fa-unlink"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <data noupdate="1">
+    <record id="cron_cleanup" model="ir.cron">
+      <field name="name">AI connections: remove expired sign-ins</field>
+      <field name="model_id" ref="model_jakh_mcp_grant"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_cleanup()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">days</field>
+    </record>
+  </data>
+</odoo>

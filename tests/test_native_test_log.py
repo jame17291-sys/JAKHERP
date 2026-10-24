@@ -20,8 +20,8 @@ class NativeLogTests(unittest.TestCase):
     def test_complete_run_records_scope_without_log_contents(self):
         result = checker.check_log(fixture())
         self.assertEqual((result['tests'], result['failures'], result['errors']), (210, 0, 0))
-        self.assertEqual(len(result['loaded_addons']), 10)
-        self.assertEqual(len(result['started_test_packages']), 10)
+        self.assertEqual(len(result['loaded_addons']), 11)
+        self.assertEqual(len(result['started_test_packages']), 11)
 
     def test_missing_or_multiple_completion_summaries_fail(self):
         for text in ['process exited zero', fixture() + '\n' + fixture()]:

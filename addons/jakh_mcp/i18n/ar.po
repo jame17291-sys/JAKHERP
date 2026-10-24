@@ -1,0 +1,340 @@
+# Arabic translation of JAKH ERP AI connections (MCP).
+# Common framework terminology follows the bundled upstream Arabic catalogs.
+# Original component license and copyright notices remain in the source distribution.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__client_name
+msgid "AI app"
+msgstr "تطبيق الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.model,name:jakh_mcp.model_jakh_mcp_grant
+msgid "AI connection"
+msgstr "اتصال ذكاء اصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__jakh_mcp_address model:ir.model.fields,field_description:jakh_mcp.field_res_users__jakh_mcp_address
+msgid "AI connection address"
+msgstr "عنوان اتصال الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__jakh_mcp_state
+msgid "AI connection status"
+msgstr "حالة اتصالات الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.actions.act_window,name:jakh_mcp.action_grants model:ir.model.fields,field_description:jakh_mcp.field_res_users__jakh_mcp_grant_ids model:ir.ui.menu,name:jakh_mcp.menu_grants model_terms:ir.ui.view,arch_db:jakh_mcp.settings_mcp model_terms:ir.ui.view,arch_db:jakh_mcp.view_users_preferences_ai
+msgid "AI connections"
+msgstr "اتصالات الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__jakh_mcp_allowed model:ir.model.fields.selection,name:jakh_mcp.selection__res_users_apikeys_description__scope__mcp model_terms:ir.ui.view,arch_db:jakh_mcp.settings_mcp
+msgid "AI connections (MCP)"
+msgstr "اتصالات الذكاء الاصطناعي (MCP)"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/access.py:0
+msgid "AI connections are for internal users of this system."
+msgstr "اتصالات الذكاء الاصطناعي متاحة للمستخدمين الداخليين لهذا النظام فقط."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/grant.py:0
+msgid "AI connections are made by signing in from the AI app."
+msgstr "تُنشأ اتصالات الذكاء الاصطناعي بتسجيل الدخول من تطبيق الذكاء الاصطناعي."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/access.py:0
+msgid "AI connections are not available."
+msgstr "اتصالات الذكاء الاصطناعي غير متاحة."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/access.py:0
+msgid "AI connections are switched off for this system. An administrator can switch them on in Settings."
+msgstr "اتصالات الذكاء الاصطناعي متوقفة في هذا النظام. يمكن للمسؤول تشغيلها من الإعدادات."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/grant.py:0
+msgid "AI connections cannot be edited. Disconnect it and connect again."
+msgstr "لا يمكن تعديل اتصالات الذكاء الاصطناعي. اقطع الاتصال ثم اتصل من جديد."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/access.py:0
+msgid "AI connections need an active JAKH subscription for this system. Contact JAKH."
+msgstr "تتطلب اتصالات الذكاء الاصطناعي اشتراكًا فعّالًا في JAKH لهذا النظام. تواصل مع JAKH."
+
+#. module: jakh_mcp
+#: model:ir.actions.server,name:jakh_mcp.cron_cleanup_ir_actions_server
+msgid "AI connections: remove expired sign-ins"
+msgstr "اتصالات الذكاء الاصطناعي: إزالة عمليات الدخول المنتهية"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__access_expires_at
+msgid "Access Expires At"
+msgstr "انتهاء رمز الوصول"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__access_hash
+msgid "Access Hash"
+msgstr "بصمة رمز الوصول"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "Allow read-only access"
+msgstr "السماح بالقراءة فقط"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__client_ref
+msgid "Client Ref"
+msgstr "مرجع التطبيق"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__code_challenge
+msgid "Code Challenge"
+msgstr "تحدي الرمز"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__code_expires_at
+msgid "Code Expires At"
+msgstr "انتهاء رمز التفويض"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__code_hash
+msgid "Code Hash"
+msgstr "بصمة رمز التفويض"
+
+#. module: jakh_mcp
+#: model:ir.model,name:jakh_mcp.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/oauth.py:0 model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "Connect an AI app"
+msgstr "ربط تطبيق ذكاء اصطناعي"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_users_preferences_ai
+msgid "Connect an AI app (Claude, ChatGPT or any app that supports MCP) to read JAKH ERP as you. It sees only what your role can see and cannot change anything. In the app, add a custom connector with this address, then sign in here when asked:"
+msgstr "اربط تطبيق ذكاء اصطناعي (Claude أو ChatGPT أو أي تطبيق يدعم MCP) ليقرأ JAKH ERP باسمك. لا يرى إلا ما يتيحه دورك ولا يستطيع تغيير أي شيء. في التطبيق، أضف موصلًا مخصصًا بهذا العنوان، ثم سجّل الدخول هنا عند الطلب:"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_grant__state__active model_terms:ir.ui.view,arch_db:jakh_mcp.view_grant_search
+msgid "Connected"
+msgstr "متصل"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__connected_at
+msgid "Connected At"
+msgstr "تاريخ الاتصال"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/settings.py:0
+msgid "Demonstration database: leads with valid demo access can connect."
+msgstr "قاعدة بيانات تجريبية: يمكن للعملاء المحتملين الذين لديهم وصول تجريبي ساري الاتصال."
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_grant_list model_terms:ir.ui.view,arch_db:jakh_mcp.view_users_preferences_ai
+msgid "Disconnect"
+msgstr "قطع الاتصال"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_grant__state__ended model_terms:ir.ui.view,arch_db:jakh_mcp.view_grant_search
+msgid "Disconnected"
+msgstr "مقطوع"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__ended_at
+msgid "Disconnected on"
+msgstr "تاريخ قطع الاتصال"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__display_name model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_tools__display_name model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__display_name model:ir.model.fields,field_description:jakh_mcp.field_res_users__display_name model:ir.model.fields,field_description:jakh_mcp.field_res_users_apikeys_description__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "Every request it makes is recorded. You can disconnect it at any time in Preferences, AI connections."
+msgstr "يُسجَّل كل طلب يقدمه. يمكنك قطع اتصاله في أي وقت من التفضيلات، اتصالات الذكاء الاصطناعي."
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__id model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_tools__id model:ir.model.fields,field_description:jakh_mcp.field_res_config_settings__id model:ir.model.fields,field_description:jakh_mcp.field_res_users__id model:ir.model.fields,field_description:jakh_mcp.field_res_users_apikeys_description__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "It can read the records and figures your role can already see."
+msgstr "يمكنه قراءة السجلات والأرقام التي يتيحها لك دورك أصلًا."
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "It cannot create, change, approve, post, pay or delete anything."
+msgstr "لا يستطيع إنشاء أي شيء أو تغييره أو اعتماده أو ترحيله أو دفعه أو حذفه."
+
+#. module: jakh_mcp
+#: model:ir.module.module,shortdesc:base.module_jakh_mcp
+msgid "JAKH AI Connections (MCP)"
+msgstr "اتصالات الذكاء الاصطناعي من JAKH (MCP)"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "JAKH ERP could not complete this request."
+msgstr "تعذّر على JAKH ERP إكمال هذا الطلب."
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__last_used_at
+msgid "Last used"
+msgstr "آخر استخدام"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/settings.py:0
+msgid "No active subscription reported by JAKH CRM: AI connections are closed."
+msgstr "لم يُبلغ JAKH CRM عن اشتراك فعّال: اتصالات الذكاء الاصطناعي مغلقة."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/access.py:0
+msgid "On the demo, AI connections are for leads with valid demo access. Ask JAKH for a demo account."
+msgstr "في النسخة التجريبية، اتصالات الذكاء الاصطناعي متاحة للعملاء المحتملين الذين لديهم وصول تجريبي ساري. اطلب من JAKH حسابًا تجريبيًا."
+
+#. module: jakh_mcp
+#: model:ir.model.fields,help:jakh_mcp.field_res_config_settings__jakh_mcp_allowed
+msgid "People can connect AI apps such as Claude or ChatGPT to read JAKH ERP as themselves, read-only."
+msgstr "يمكن للأشخاص ربط تطبيقات ذكاء اصطناعي مثل Claude أو ChatGPT لقراءة JAKH ERP باسمهم، للقراءة فقط."
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.settings_mcp
+msgid "People can connect AI apps such as Claude or ChatGPT to read JAKH ERP as themselves: only what their role can see, read-only. Every call is recorded in Business Audit. Customer systems need an active JAKH subscription; the demo needs valid demo access."
+msgstr "يمكن للأشخاص ربط تطبيقات ذكاء اصطناعي مثل Claude أو ChatGPT لقراءة JAKH ERP باسمهم: ما يتيحه دورهم فقط، وللقراءة فقط. يُسجَّل كل طلب في تدقيق الأعمال. تحتاج أنظمة العملاء إلى اشتراك فعّال في JAKH، وتحتاج النسخة التجريبية إلى وصول تجريبي ساري."
+
+#. module: jakh_mcp
+#: model_terms:ir.actions.act_window,help:jakh_mcp.action_grants
+msgid "People connect AI apps from the app itself, signing in to JAKH ERP and allowing read-only access. Each connection is listed here and can be disconnected."
+msgstr "يربط الأشخاص تطبيقات الذكاء الاصطناعي من التطبيق نفسه، بتسجيل الدخول إلى JAKH ERP والسماح بالقراءة فقط. يظهر كل اتصال هنا ويمكن قطعه."
+
+#. module: jakh_mcp
+#: model:ir.module.module,summary:base.module_jakh_mcp
+msgid "Read-only Model Context Protocol endpoint with OAuth sign-in: AI apps read JAKH ERP as the signed-in person"
+msgstr "نقطة اتصال Model Context Protocol للقراءة فقط مع تسجيل دخول OAuth: تقرأ تطبيقات الذكاء الاصطناعي JAKH ERP باسم الشخص المسجّل دخوله"
+
+#. module: jakh_mcp
+#: model:ir.model,name:jakh_mcp.model_jakh_mcp_tools
+msgid "Read-only tools for AI connections"
+msgstr "أدوات القراءة فقط لاتصالات الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__redirect_uri
+msgid "Redirect Uri"
+msgstr "عنوان العودة"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__refresh_expires_at
+msgid "Refresh Expires At"
+msgstr "انتهاء رمز التجديد"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__refresh_hash
+msgid "Refresh Hash"
+msgstr "بصمة رمز التجديد"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__resource
+msgid "Resource"
+msgstr "المورد"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__redirect_host
+msgid "Returns to"
+msgstr "يعود إلى"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/settings.py:0
+msgid "Subscription active until %(date)s (reported by JAKH CRM on %(reported)s)."
+msgstr "الاشتراك فعّال حتى %(date)s (أبلغ عنه JAKH CRM في %(reported)s)."
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "The name above is the one the app gave itself. After you allow it, you return to"
+msgstr "الاسم أعلاه هو الاسم الذي أعطاه التطبيق لنفسه. بعد السماح، تعود إلى"
+
+#. module: jakh_mcp
+#: model:ir.model.fields,help:jakh_mcp.field_jakh_mcp_grant__client_name
+msgid "The name the app gave itself when it registered."
+msgstr "الاسم الذي أعطاه التطبيق لنفسه عند التسجيل."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/oauth.py:0
+msgid "This AI app is not registered with this system, or its return address does not match. Connect again from the app."
+msgstr "تطبيق الذكاء الاصطناعي هذا غير مسجّل في هذا النظام، أو أن عنوان العودة لا يطابق. اتصل من جديد من التطبيق."
+
+#. module: jakh_mcp
+#: model:ir.model,name:jakh_mcp.model_res_users model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: jakh_mcp
+#: model:ir.model.fields.selection,name:jakh_mcp.selection__jakh_mcp_grant__state__pending
+msgid "Waiting for the app"
+msgstr "بانتظار التطبيق"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/grant.py:0
+msgid "You can disconnect only your own AI connections."
+msgstr "يمكنك قطع اتصالات الذكاء الاصطناعي الخاصة بك فقط."
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
+msgid "asks to read JAKH ERP as you,"
+msgstr "يطلب قراءة JAKH ERP باسمك،"

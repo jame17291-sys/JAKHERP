@@ -9,8 +9,8 @@ callable over RPC.
 Kept for every account (except the hidden system and public users), matched by login: name,
 password hash and authenticator secret, active, language, time zone, companies, groups (by XML
 ID, or by name when a group has none), the contact's name and email, the demo-account fields,
-the last sign-in, API keys and passkeys. Also kept: the integration keys and switches below,
-so a key set after the golden copy survives. An account the golden copy does not have (a lead,
+the last sign-in, API keys, passkeys and AI connections (jakh_mcp). Also kept: the integration
+keys and switches below, so a key set after the golden copy survives. An account the golden copy does not have (a lead,
 a new staff member) is created again; its user ID, and so any open session, changes.
 
 Access policies set through Users & Access (designation, project and finance scope) are not
@@ -28,9 +28,9 @@ SCHEMA = 1
 SKIPPED = ('base.user_root', 'base.public_user')
 SECRET_COLUMNS = ('password', 'totp_secret')
 # Per-account rows: table -> the column naming the account.
-ACCOUNT_ROWS = {'res_users_apikeys': 'user_id', 'auth_passkey_key': 'create_uid'}
+ACCOUNT_ROWS = {'res_users_apikeys': 'user_id', 'auth_passkey_key': 'create_uid', 'jakh_mcp_grant': 'user_id'}
 PARAMETERS = ('jakh.demo_access_key_sha256', 'jakh.usage_key_sha256', 'jakh_branding.demo_accounts',
-              'jakh_branding.demonstration_database')
+              'jakh_branding.demonstration_database', 'jakh_mcp.registration_secret', 'jakh_mcp.disabled')
 
 
 class DemoReset(models.AbstractModel):
