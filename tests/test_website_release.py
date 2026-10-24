@@ -3,6 +3,9 @@ import gzip
 import importlib.util
 import json
 from pathlib import Path
+import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -111,6 +114,92 @@ class WebsiteRelease(unittest.TestCase):
         responses['/en/'] = (200, '<span class="release-badge">Next release</span>')
         results = release.site_checks(lambda path: responses[path], manifest, [])
         self.assertIn('/en/ still shows release-badge', results['failures'])
+
+    def test_header_checks_need_each_header_once_with_its_value(self):
+        # R10 (inspection of 24 October 2026): nosniff and the referrer policy were sent twice.
+        wanted = release.security_headers(release.PAGE_POLICY)
+        manifest = {'expect_headers': {'/en/': wanted}}
+        website = sorted(wanted.items())
+        gateway = [('strict-transport-security', 'max-age=31536000'), ('x-content-type-options', 'nosniff'),
+                   ('referrer-policy', 'strict-origin-when-cross-origin')]
+        self.assertEqual(release.header_checks(lambda path: website, manifest, gateway=False), [])
+        self.assertEqual(release.header_checks(lambda path: website + gateway, manifest, gateway=True), [])
+        twice = website + gateway + [('x-content-type-options', 'nosniff')]
+        self.assertEqual(release.header_checks(lambda path: twice, manifest, gateway=True), ['/en/ x-content-type-options sent 2 times'])
+        self.assertEqual(release.header_checks(lambda path: website, manifest, gateway=True),
+                         ['/en/ %s sent 0 times' % name for name in release.GATEWAY_HEADERS])
+        other = [(k, 'SAMEORIGIN' if k == 'x-frame-options' else v) for k, v in website if k != 'permissions-policy']
+        self.assertEqual(release.header_checks(lambda path: other, manifest, gateway=False),
+                         ['/en/ x-frame-options: SAMEORIGIN', '/en/ permissions-policy: missing'])
+        self.assertEqual(release.header_checks(lambda path: [], {}, gateway=True), [], 'no expectations, nothing asked')
+
+    def test_requests_through_the_gateway_keep_repeated_headers(self):
+        import http.server
+        import threading
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(404 if self.path == '/missing' else 200)
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header('X-Content-Type-Options', 'nosniff')
+                self.send_header('X-Host', self.headers.get('Host'))
+                self.end_headers()
+                self.wfile.write(b'body')
+
+            def log_message(self, *args):
+                pass
+        server = http.server.HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        for path, status in (('/en/', 200), ('/missing', 404)):
+            got, headers, body = release.http_full(server.server_address[1], path)
+            self.assertEqual((got, body), (status, 'body'))
+            self.assertEqual([v for k, v in headers if k == 'x-content-type-options'], ['nosniff', 'nosniff'])
+            self.assertIn(('x-host', 'jakh.net'), headers)
+        self.assertEqual(release.http(server.server_address[1], '/en/'), (200, 'body'))
+
+    def test_the_expected_headers_are_the_ones_the_website_sends(self):
+        source = (ROOT / 'website/server/index.mjs').read_text()
+
+        def constant(name):
+            match = re.search(r'export const %s = ((?:"[^"]*"\s*\+?\s*)+);' % name, source)
+            return ''.join(re.findall(r'"([^"]*)"', match.group(1)))
+        self.assertEqual(constant('PAGE_POLICY'), release.PAGE_POLICY)
+        self.assertEqual(constant('DOWNLOAD_POLICY'), release.DOWNLOAD_POLICY)
+        for name, value in release.security_headers('').items():
+            if name != 'content-security-policy':
+                header = '-'.join(part.capitalize() for part in name.split('-'))
+                self.assertIn("'%s': '%s'" % (header, value), source)
+        manifest = json.loads((ROOT / release.MANIFEST).read_text())
+        self.assertEqual(manifest['expect_headers']['/en/'], release.security_headers(release.PAGE_POLICY))
+        self.assertEqual(manifest['expect_headers']['/downloads/jakh-cost-report-en.html'],
+                         release.security_headers(release.DOWNLOAD_POLICY))
+
+    @unittest.skipUnless(shutil.which('node'), 'Node runs the rehearsal script inside the website image')
+    def test_the_rehearsal_script_returns_pages_and_header_pairs(self):
+        import http.server
+        import threading
+
+        class Handler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200 if self.path == '/en/' else 404)
+                self.send_header('Content-Security-Policy', release.PAGE_POLICY)
+                self.end_headers()
+                self.wfile.write(b'page ' + self.path.encode())
+
+            def log_message(self, *args):
+                pass
+        server = http.server.HTTPServer(('127.0.0.1', 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        script = release.rehearsal_script(['/en/', '/x'], ['/en/']).replace('127.0.0.1:4173', '127.0.0.1:%d' % server.server_address[1])
+        result = subprocess.run(['node', '--input-type=module', '-'], input=script.encode(), capture_output=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stderr.decode())
+        fetched = json.loads(result.stdout)
+        self.assertEqual(fetched['pages'], {'/en/': [200, 'page /en/'], '/x': [404, 'page /x']})
+        self.assertIn(['content-security-policy', release.PAGE_POLICY], fetched['headers']['/en/'])
 
     def test_reviewed_manifest_matches_the_route_registry(self):
         manifest = json.loads((ROOT / release.MANIFEST).read_text())

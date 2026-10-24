@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Website-only release controller (R9: Sign in goes to the customer portal my.jakh.net, and the
-footer has small "OPS sign in" (JAKH CRM) and "DEMO sign in" (demo ERP) links; R8 removed the "Next
-release" badges; R7 added the trust strip, the For every role page and the founder-led About page).
+"""Website-only release controller (R10: the website's own security headers, a content security
+policy, framing protection and a permissions policy, with nosniff and the referrer policy left to
+the gateway; R9: Sign in goes to the customer portal my.jakh.net, and the footer has small "OPS
+sign in" (JAKH CRM) and "DEMO sign in" (demo ERP) links; R8 removed the "Next release" badges;
+R7 added the trust strip, the For every role page and the founder-led About page).
 
 The ERP, its database and the gateway's nginx.conf are not touched. The new website
 image is built FROM the observed live website image, so every file the live site
@@ -18,10 +20,12 @@ On the VM, each stage in turn (each refuses unless its preconditions hold):
     sudo python3 ~/.jakh-releases/<RELEASE_FOLDER>/source/deploy/release/website_release.py <stage>
   facts     read-only: website/gateway identities, mounted route map, gateway port
   build     no downtime: verify the shipped build, build the image FROM the live one,
-            run it on no network and request every page and the retained assets
+            run it on no network and request every page, the retained assets and
+            the expected headers
   cutover   seconds of website restart: install the route map (nginx -t, reload),
             then start the new website from a copied Compose folder and check
-            every page, the old and new assets and the ERP login through the gateway
+            every page, the old and new assets, the headers (the gateway's once each)
+            and the ERP login through the gateway
   rollback  old website from its own Compose folder, then the previous route map
 
 It never prints environment values. Receipts stay private under RELEASE_ROOT.
@@ -43,11 +47,11 @@ import urllib.error
 import urllib.request
 
 # ---------------------------------------------------------------- release identity
-RELEASE = 'jakh-website-20261023-r9'
-RELEASE_FOLDER = 'website-20261023-r9'
-WEBSITE_TAG = 'jakh-website:20261023-r9'
-PARENT_TAG = 'jakh-website:live-parent-r9'
-MANIFEST = 'deploy/release/website-r9.json'
+RELEASE = 'jakh-website-20261024-r10'
+RELEASE_FOLDER = 'website-20261024-r10'
+WEBSITE_TAG = 'jakh-website:20261024-r10'
+PARENT_TAG = 'jakh-website:live-parent-r10'
+MANIFEST = 'deploy/release/website-r10.json'
 NODE_IMAGE = 'node:24.22.0-bookworm-slim'      # the website Dockerfile's pinned Node
 # ---------------------------------------------------------------- end of release identity
 
@@ -130,6 +134,21 @@ def plain_files(dist):
             if path.is_file() and not path.name.endswith(SIDECARS)}
 
 
+# R10: the headers website/server/index.mjs sends (PAGE_POLICY, DOWNLOAD_POLICY and the others there;
+# tests/test_website_release.py checks they are the same). Through the gateway, its own security
+# headers must arrive once each: the website no longer repeats nosniff and the referrer policy.
+PAGE_POLICY = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
+               "connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'")
+DOWNLOAD_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'"
+GATEWAY_HEADERS = ('strict-transport-security', 'x-content-type-options', 'referrer-policy')
+
+
+def security_headers(policy):
+    return {'content-security-policy': policy, 'x-frame-options': 'DENY',
+            'permissions-policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+            'cross-origin-opener-policy': 'same-origin'}
+
+
 def make_manifest(checkout):
     dist, gateway_map = checkout / 'website/dist/client', checkout / 'gateway/marketing-routes.candidate.conf'
     require(dist.is_dir() and gateway_map.is_file(), 'Build the website and the candidate route map first')
@@ -145,7 +164,11 @@ def make_manifest(checkout):
                             '/en/contact/': 'OPS sign in', '/ar/contact/': 'تسجيل دخول DEMO'},
             # R8: ERP r5 is live, so its capabilities carry no "Next release" badge. R9: no old ERP sign-in link.
             'expect_absent': {'/en/roles/': 'release-badge', '/ar/roles/': 'release-badge',
-                              '/en/': 'login_version=20261016-csrf2', '/ar/': 'login_version=20261016-csrf2'}}
+                              '/en/': 'login_version=20261016-csrf2', '/ar/': 'login_version=20261016-csrf2'},
+            # R10: the website's security headers on pages, a printable download and the 404.
+            'expect_headers': {'/en/': security_headers(PAGE_POLICY), '/ar/contact/': security_headers(PAGE_POLICY),
+                               '/downloads/jakh-cost-report-en.html': security_headers(DOWNLOAD_POLICY),
+                               '/en/no-such-page/': security_headers(PAGE_POLICY)}}
 
 
 def verify_build(checkout, manifest):
@@ -247,6 +270,12 @@ def gateway_port():
 
 
 def http(port, path):
+    status, _headers, body = http_full(port, path)
+    return status, body
+
+
+def http_full(port, path):
+    """Status, header pairs (lower-case names, repeats kept) and body of one request as jakh.net."""
     request = urllib.request.Request('http://127.0.0.1:%s%s' % (port, path), headers={'Host': 'jakh.net'})
 
     class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -254,9 +283,9 @@ def http(port, path):
             return None
     try:
         with urllib.request.build_opener(NoRedirect).open(request, timeout=30) as response:
-            return response.status, response.read().decode(errors='replace')
+            return response.status, [(k.lower(), v) for k, v in response.headers.items()], response.read().decode(errors='replace')
     except urllib.error.HTTPError as error:
-        return error.code, error.read().decode(errors='replace')
+        return error.code, [(k.lower(), v) for k, v in error.headers.items()], error.read().decode(errors='replace')
 
 
 def live_assets(port):
@@ -316,6 +345,23 @@ def site_checks(get, manifest, assets):
     results['assets_ok'] = assets
     results['failures'] = failures
     return results
+
+
+def header_checks(headers_of, manifest, gateway):
+    """Failures: each expected header exactly once with its value; through the gateway also its own
+    security headers once each (not repeated by the website)."""
+    failures = []
+    for path, wanted in manifest.get('expect_headers', {}).items():
+        headers = headers_of(path)
+        for name, value in wanted.items():
+            values = [found for key, found in headers if key == name]
+            if values != [value]:
+                failures.append('%s %s: %s' % (path, name, ' | '.join(values) or 'missing'))
+        for name in GATEWAY_HEADERS if gateway else ():
+            count = sum(1 for key, _found in headers if key == name)
+            if count != 1:
+                failures.append('%s %s sent %d times' % (path, name, count))
+    return failures
 
 
 def write_in_place(path, data):
@@ -383,6 +429,16 @@ def stage_facts(_args):
     report(receipt('facts', data))
 
 
+def rehearsal_script(paths, header_paths):
+    """Node, inside the new image on no network: status and body of each path, header pairs of the others."""
+    return ('const paths=%s,headerPaths=%s;const pages={},headers={};'
+            'for(const p of paths){try{const r=await fetch("http://127.0.0.1:4173"+p,{redirect:"manual"});'
+            'pages[p]=[r.status,await r.text()];}catch(e){pages[p]=[0,String(e)];}}'
+            'for(const p of headerPaths){try{const r=await fetch("http://127.0.0.1:4173"+p,{redirect:"manual"});'
+            'headers[p]=[...r.headers];await r.arrayBuffer();}catch(e){headers[p]=[];}}'
+            'console.log(JSON.stringify({pages,headers}));' % (json.dumps(paths), json.dumps(header_paths)))
+
+
 def stage_build(_args):
     facts = read_receipt('facts')
     require(inspect(WEBSITE)['Image'] == facts['website_image'], 'The live website image changed since facts; rerun facts')
@@ -410,11 +466,10 @@ def stage_build(_args):
     try:
         time.sleep(3)
         paths = manifest['pages'] + facts['live_assets'] + ['/en/roles', '/ar/roles'] + list(manifest['expect_text'])
-        script = ('const paths=%s;const out={};for(const p of paths){try{const r=await fetch("http://127.0.0.1:4173"+p,'
-                  '{redirect:"manual"});out[p]=[r.status,await r.text()];}catch(e){out[p]=[0,String(e)];}}'
-                  'console.log(JSON.stringify(out));' % json.dumps(paths))
-        fetched = json.loads(out('docker', 'exec', '-i', REHEARSAL, 'node', '--input-type=module', '-', input=script.encode()))
-        results = site_checks(lambda path: tuple(fetched[path]), manifest, facts['live_assets'])
+        fetched = json.loads(out('docker', 'exec', '-i', REHEARSAL, 'node', '--input-type=module', '-',
+                                 input=rehearsal_script(paths, list(manifest.get('expect_headers', {}))).encode()))
+        results = site_checks(lambda path: tuple(fetched['pages'][path]), manifest, facts['live_assets'])
+        results['failures'] += header_checks(lambda path: fetched['headers'][path], manifest, gateway=False)
     finally:
         run('docker', 'rm', '-f', REHEARSAL, check=False)
     require(not results['failures'], 'The new image failed its checks: ' + '; '.join(results['failures'][:10]))
@@ -473,6 +528,7 @@ def stage_cutover(_args):
         if http(port, asset)[0] != 200:
             results['failures'].append('%s not served' % asset)
     results['new_assets'] = new_assets
+    results['failures'] += header_checks(lambda path: http_full(port, path)[1], manifest, gateway=True)
     results['erp_login'] = erp_sign_in(port)[0]
     if not erp_answers(port):
         results['failures'].append('ERP login %s' % results['erp_login'])

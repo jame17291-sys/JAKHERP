@@ -78,4 +78,9 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - The footer keeps two small links next to each other: **OPS sign in** → `https://ops.jakh.net/` (JAKH CRM, for the owner's convenience) and **DEMO sign in** → `https://demo.jakh.net/web/login` (for leads given a demo account after a qualification meeting). Arabic: "تسجيل دخول OPS" and "تسجيل دخول DEMO".
 - The links live in `SIGN_IN_HREFS` (`scripts/site-routes.mjs`); `server/index.mjs` refuses a build whose route manifest carries other values. The old `/web/login?login_version=20261016-csrf2` link is gone from the pages; the path itself keeps forwarding to the demo for old bookmarks.
 - R8's main JS (`index-DqmqCCtB.js` and sidecars) is now a retained asset. Before the next website release, retain R9's main JS/CSS the same way.
+
+## Security headers (inspection of 24 October 2026; prepared as website release R10)
+- `server/index.mjs` sends a content security policy for the site's own files (`PAGE_POLICY`), a no-script one for the printable downloads (`DOWNLOAD_POLICY`), `X-Frame-Options: DENY`, a `Permissions-Policy` and `Cross-Origin-Opener-Policy`. The gateway sends HSTS, nosniff and the referrer policy; the server does not repeat them.
+- Keep pages free of inline scripts, inline styles, event-handler attributes and files from other sites: `tests/security-headers.test.mjs` fails otherwise. A new external font, script, image or analytics service needs a reviewed policy change in `server/index.mjs` and `deploy/release/website_release.py` together.
+- R10 changes only the server: its client build is R9's byte for byte. Retain R9's main JS/CSS (`index-CbCjLe-N.js`, `index-i5DtSepX.css` and sidecars) before the next release that changes the client.
 - R9 went live at 18:38 UTC on 23 October 2026 (22:38 UAE). Its main JS/CSS to retain next are `index-CbCjLe-N.js` and `index-i5DtSepX.css` (with their sidecars).

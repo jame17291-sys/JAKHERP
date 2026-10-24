@@ -68,7 +68,7 @@ call still reaches the ERP). Any failure puts the previous file back. The live `
 goes from `ebe35bca…67936ec` to
 `826012a2244cbf09179bd7a21ed976a3e7fc95a98220655fe4c2ff7577b59cba`.
 
-**Website** (`website/server/index.mjs`, for the next website release R10; not yet prepared):
+**Website** (`website/server/index.mjs`, prepared as website release R10, below):
 - Pages, assets and the 404 send a content security policy for the site's own files only
   (`frame-ancestors 'none'`).
 - The four printable HTML downloads get their own policy: inline styles, no script, no network.
@@ -104,8 +104,8 @@ Owner steps (no downtime; nothing runs until the owner runs it):
 5. **Later CRM routes:** after this, JAKH CRM's `crm_release.py route` must come from a
    checkout at or after this commit.
 
-The website headers go live with R10 (`website_release.py`, R9's main JS/CSS retained). That
-release is not prepared yet.
+The website headers go live with website release R10 (section below), independently of the
+gateway step.
 
 ## Prepared, not live: demo accounts for leads, ERP side (23 October 2026)
 
@@ -343,6 +343,49 @@ refuses, remove the row again (no outage). The incident's backup has no receipt
 Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 as
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
+
+## Prepared, not live: website release R10 (`jakh-website-20261024-r10`), 24 October 2026
+
+R10 is the website's security headers (see "the ERP's external API hidden; website security
+headers" above). Only `website/server/index.mjs` changes. The build is R9's, byte for byte:
+- Build list `deploy/release/website-r10.json`: the same 127 files, 58 pages and 118 redirects as
+  `website-r9.json`.
+- Route map `cef2ed23…`, equal to the live one, so no routes are added and none removed.
+- Main JS/CSS still `index-CbCjLe-N.js` and `index-i5DtSepX.css`, so nothing new needs retaining.
+
+`website_release.py` is R10 and checks the headers twice:
+- **`build`:** the test run of the new image, on no network, gets `/en/`, `/ar/contact/`, a
+  printable download and a missing page. Each must carry its content security policy,
+  `X-Frame-Options: DENY`, the permissions policy and `Cross-Origin-Opener-Policy`.
+- **`cutover`:** the same answers through the gateway, plus HSTS, nosniff and the referrer
+  policy exactly once each. A repeat fails the cut-over; then run `rollback`.
+
+`tests/test_website_release.py` checks that the expected values are the ones `index.mjs` sends.
+
+Checked locally:
+- The build and `manifest` produced the list above. The test-run checks passed against the
+  built site served by the new server: 58 pages, R9's and R8's main assets, aliases, text and
+  headers.
+- Python 470 (34 skipped as before), website 59 and gateway 15 (1 Docker test skipped) pass.
+
+Not yet done: `ship` in Cloud Shell (the Docker build there must equal the list) and the VM
+stages.
+
+Owner steps (website down for a few seconds at `cutover`; the ERP, CRM and `nginx.conf` are not
+touched). Do not run them while an r7 stage is running.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** check out the commit that added
+   `deploy/release/website-r10.json`, then run
+   `python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r10`
+   and the `gcloud compute ssh … < ~/jakh-website-r10/ship.tar.gz` line it prints. That line
+   creates `~/.jakh-releases/website-20261024-r10/` on the VM.
+2. **VM (`jame17291@instance-20261015-185136`):**
+   `R=~/.jakh-releases/website-20261024-r10/source/deploy/release/website_release.py; sudo python3 $R facts && sudo python3 $R build && sudo python3 $R cutover`
+3. **Rollback:** `sudo python3 $R rollback` puts back R9's container (`website-20261023-r9/web/`)
+   and the previous route map.
+
+Cloudflare keeps pages for up to five minutes (`s-maxage=300`). The new headers show from outside
+within that time, or at once after purging `/en/` and `/ar/`.
 
 ## Current website release: R9 (`jakh-website-20261023-r9`), 23 October 2026
 
