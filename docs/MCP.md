@@ -114,7 +114,9 @@ their subscription (CRM side `a687eeb`).
 ## Not checked yet
 
 - A real Claude, ChatGPT or Claude Code connection against a live system (the native tests
-  play the clients' requests over HTTP).
-- Cloudflare in front of `demo.jakh.net`: its bot rules must let the AI providers' servers
-  fetch the discovery and token addresses.
+  play the clients' requests over HTTP). Live on demo.jakh.net since r8 (24 October 2026):
+  discovery, registration, the token endpoint and the sign-in challenge answer through
+  Cloudflare from outside (`deploy/CURRENT-RELEASE.md`).
+- Whether Cloudflare's bot rules let every AI provider's servers through: checked only from
+  a Mac, not from the providers' own servers.
 - No request rate limit beyond the answer sizes above; add one at the gateway if needed.

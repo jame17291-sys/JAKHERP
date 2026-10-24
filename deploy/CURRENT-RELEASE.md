@@ -3,7 +3,30 @@
 Updated 24 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`): AI connections (MCP)
+## Current hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24 October 2026: AI connections (MCP)
+
+The owner ran every VM stage on 24 October from the reviewed commit `47953e9` (a first attempt
+skipped sending the release, so nothing ran but the reset timer pause). No stage stopped. The
+exact times are in the private receipts under `~/.jakh-releases/maintenance-20261024-r8/`.
+
+| Item | State |
+|---|---|
+| Facts | `jakh-maintenance-r7-live` running r7's image; the live gateway file is this checkout's (`826012a2…`); 9.4 GB free |
+| Build (06:51 UTC) | candidate image `sha256:287af14d7443f62f7b41afda6de8da166c8783c8c93275a228ad75e5668d1e57`; overlay 1 changed + 20 new, ok; source manifest `7249f394…6413`, runtime manifest `e021047d…16e9`, launcher `c46a2324…bfb6` (facts `507bd559…1336`) |
+| Backup (06:52 UTC) | ERP paused 25 s; database dump 10.5 MB (`376348c8…87fa`), filestore 28.1 MB |
+| Rehearse (06:56 UTC) | passed, nothing blocking, no business table changed (`jakh_mcp_grant` added); `new_modules_installed`, PDF through the service, `restarts_cleanly`, websocket on the evented port all true; disposable stack removed |
+| Cut-over | every check true except `intake_rejects_without_key`, false through the gateway as since r1; `jakh_mcp` 20.0.1.0.0 installed, other versions as guarded; 3 workers; `websocket_through_gateway` true |
+| ERP container | `jakh-maintenance-r8-live` (`restart-check`: restarts cleanly); r7's `jakh-maintenance-r7-live` and `jakh-pdf-r7` kept stopped; PDF service `jakh-pdf-r8` |
+| Golden copy (07:02 UTC) | retaken from r8: `2026-10-24T070200Z` (database 10.5 MB, files 27.5 MB), on the VM and in `gs://…/demo-golden/2026-10-24T070200Z/`; step C found 0 enquiries; 26 of 26 designations prepared. The 04:48 copy is kept as the previous one |
+| Nightly reset | paused for the release, then `install` from r8: tool `/opt/jakh-demo-reset/demo_reset.py` (`09dc23e3…c813`), `jakh-demo-reset.timer` active (22:00 UTC, 02:00 UAE) |
+| Outside checks (about 07:04 UTC, from the Mac through Cloudflare) | `/.well-known/oauth-protected-resource/jakh/mcp` and `/.well-known/oauth-authorization-server` 200 with `https://demo.jakh.net` addresses; `POST /jakh/mcp` without a token 401 with `WWW-Authenticate: Bearer resource_metadata=…`; the preflight 204; `/jakh/oauth/register` 201 (a check client; this created the registration secret) and 400 for an http redirect; `/jakh/oauth/token` without a client 401; `/jakh/subscription` without the key 401; `/jakh/oauth/authorize` signed out 303 to the sign-in page. Unchanged: login 200 (JAKH, the demo-accounts line, Arabic RTL), `/jsonrpc`, `/xmlrpc/2/common`, `/json/2/…`, `/doc`, database manager 404, `/jakh/demo-access` 401, `/websocket` 101 over HTTP/1.1; jakh.net, ops.jakh.net and my.jakh.net 200 |
+| Not yet | a real AI app connected with a lead's demo account (the owner's test below) |
+
+Rollback: `release.py --tenant demo rollback` restores the final backup and starts r7 again; it is
+only for before new live writes, and the golden copy then has to be retaken from r7's tools.
+
+The text below is how r8 was prepared.
+
 
 Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`; what it does, client set-up and JAKH
 CRM's subscription report in `docs/MCP.md`. Owner decisions of 23–24 October: any
@@ -97,7 +120,7 @@ final backup and starts r7 and `jakh-pdf-r7` again. If step 6 already ran, retak
 copy from r7's tools (`~/.jakh-releases/maintenance-20261023-r7/source/deploy/release/demo_reset.py
 golden --confirm demo`) and check the timer is active.
 
-## Current hosted release: ERP r7 at demo.jakh.net (`jakh-maintenance-20261023-r7`), live 24 October 2026
+## Previous hosted release: ERP r7 at demo.jakh.net (`jakh-maintenance-20261023-r7`), live 24 October 2026
 
 The owner ran every VM stage. `backup` ran on 23 October. `rehearse`, `cutover`, `restart-check`,
 then the demo key and the nightly reset ran on 24 October, finishing by about 04:50 UTC. The

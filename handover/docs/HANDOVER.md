@@ -12,11 +12,12 @@ workflow handover, CRM migration, branding and Designer. The connected fictional
 scenario lives in the existing My Company on the server. Designation presets
 and guided access setup were released on 19 October. The Project Command Centre
 login was released on 20 October using the same live database and filestore.
-The latest ERP release is r7 (`jakh-maintenance-20261023-r7`, live on 24 October 2026 at
-`demo.jakh.net`; jakh.net is the website only). It has ten addons including the
+The latest ERP release is r8 (`jakh-maintenance-20261024-r8`, live on 24 October 2026 at
+`demo.jakh.net`; jakh.net is the website only). It has eleven addons including the
 client/subcontractor portal, governed PDFs through the sandboxed PDF service and 3 worker
-processes. r7 adds time-limited demo accounts for leads, given out by JAKH CRM, with a nightly
-02:00 UAE reset, and Excel export for every user. `deploy/CURRENT-RELEASE.md` is the
+processes. r7 added time-limited demo accounts for leads, given out by JAKH CRM, with a nightly
+02:00 UAE reset, and Excel export for every user; r8 adds read-only AI connections (MCP,
+`jakh_mcp`, `docs/MCP.md`) for leads with valid demo access. `deploy/CURRENT-RELEASE.md` is the
 authority for current container, image and volume identities; the checkpoint
 table below is historical.
 
