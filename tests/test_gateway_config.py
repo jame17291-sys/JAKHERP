@@ -138,7 +138,10 @@ class GatewayConfig(unittest.TestCase):
                      '/web/webclient/version_info', '/web/session/get_session_info', '/web/session/logout', '/websocket',
                      '/jakh/demo-access', '/jakh/usage', '/jakh/view_as/start', '/web/assets/1/web.assets_web.min.js',
                      '/web/image/res.partner/1/avatar_128', '/report/pdf/jakh.certificate/1', '/web/reset_password',
-                     '/documents', '/jsonx', '/doctor', '/web/versions'):
+                     '/documents', '/jsonx', '/doctor', '/web/versions',
+                     # AI connections (jakh_mcp): the MCP endpoint and its OAuth discovery and sign-in.
+                     '/jakh/mcp', '/jakh/subscription', '/jakh/oauth/register', '/jakh/oauth/authorize', '/jakh/oauth/token',
+                     '/.well-known/oauth-protected-resource/jakh/mcp', '/.well-known/oauth-authorization-server'):
             self.assertFalse(hidden(path), path)
 
     def test_jakh_net_adds_the_headers_the_website_leaves_to_it(self):

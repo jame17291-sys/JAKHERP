@@ -184,6 +184,22 @@ Designer report and implementation-workbook exports each append a Business Audit
 reports gain "Export Excel". Checked locally only (portable, frontend and native tests);
 needs the usual backup-then-upgrade release.
 
+## Prepared on branch `mcp-readonly`, not live: AI connections (MCP), read-only (24 October 2026)
+
+Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`; details, client set-up and the CRM
+contract in `docs/MCP.md`. New addon `jakh_mcp` (20.0.1.0.0, depends on `jakh_core` and
+`jakh_branding`) and a small `jakh_branding` change (the demo reset keeps AI connections and
+their registration secret). Owner decisions of 23–24 October: any MCP-capable AI platform,
+drafts only (here: read-only), on customer systems while the subscription is active, on the
+demo for leads while their demo access is valid. Not merged into `main`, not released.
+
+Release notes for when it ships: `NEW_MODULES = ('jakh_mcp',)` with its guarded version;
+`runtime-modules.json` gains `jakh_mcp`; on the demo, retake the golden copy after the
+cut-over (the current one predates the addon and would uninstall it nightly); JAKH CRM must
+send `POST /jakh/subscription` for customer systems (the demo needs none). Then connect a
+real Claude or ChatGPT client to `https://demo.jakh.net/jakh/mcp` with a demo account and
+check Cloudflare lets the providers' servers reach the discovery and token addresses.
+
 ## Live: jakh.net serves the website only (23 October 2026, 17:29 UTC)
 
 The owner asked that jakh.net be the website only and that its Sign in go to the demo ERP's
