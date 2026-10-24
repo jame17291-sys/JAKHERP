@@ -55,6 +55,16 @@ the canonical English/Arabic pages, declared aliases, sitemap and robots paths f
 both exact public URLs after any landing HTML deployment. Stable assets retain
 `no-cache`, hashed JS/CSS/fonts remain immutable, and enquiries stay `no-store`.
 
+Pages, assets and the 404 send `PAGE_POLICY` as their content security policy: the site's
+own files only, no inline script or style, and no framing. The four printable HTML downloads
+send `DOWNLOAD_POLICY` instead: inline styles, no script and no network. Every answer also
+sends `X-Frame-Options: DENY`, a `Permissions-Policy` and
+`Cross-Origin-Opener-Policy: same-origin`. The gateway adds HSTS, nosniff and the referrer
+policy to every jakh.net answer, so the server does not repeat them.
+`tests/security-headers.test.mjs` fails when a built page needs something the policy refuses.
+A new external font, script, image or analytics service therefore needs a reviewed policy
+change too.
+
 ## Vite development integration
 
 Import `createEnquiryMiddleware` from `./server/enquiries.mjs` in `vite.config.mjs`,

@@ -24,6 +24,9 @@ ERP's own address: jakh.net serves the website only (`WEBSITE_ONLY` in
   customer-systems region (`gateway_config.py`, installed by `tenant.py route`), JAKH CRM's
   region (`crm.nginx.conf`, `crm_release.py route`) and jakh.net's website-only redirect in
   place of r6's ERP paths; the tests check that taking those three out gives r6's file again.
+  Since 24 October 2026 every generated system address also answers 404 for the ERP's external
+  API (`gateway_config.EXTERNAL_API_HIDDEN`: XML-RPC, JSON-RPC, JSON-2, `/json`, `/doc`, sign-in
+  by API, `/web/version`); the web client's own calls are not affected.
 - `marketing-routes.conf`: the R8 map, SHA256
   `5ebf2a3b4ae7450e43cb3daec053a2933ef13000c279abbfe6e4cc79bd0f270d`. It adds R8's
   main JS to the live R7 map (SHA256

@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -111,6 +112,45 @@ class GatewayConfig(unittest.TestCase):
         self.assertEqual(gateway.served_names(DEMO_RECORD), ['demo.jakh.net'])
         self.assertEqual(gateway.served_names(dict(atlas(), aliases=['erp.customer.example'])), ['atlas.jakh.net', 'erp.customer.example'])
         self.assertIn('server_name atlas.jakh.net erp.customer.example;', gateway.render(BASE, [DEMO, dict(atlas(), aliases=['erp.customer.example'])]))
+
+    def test_every_systems_address_hides_the_erps_external_api(self):
+        # Inspection of 24 October 2026: demo.jakh.net's /xmlrpc and /jsonrpc answered anonymous calls with full error traces.
+        here = [DEMO_RECORD, atlas()]
+        text = gateway.render(BASE, here)
+        region = text[text.index(gateway.BEGIN):text.index(gateway.END)]
+        self.assertEqual(region.count(gateway.EXTERNAL_API_HIDDEN), 2, 'demo.jakh.net and atlas.jakh.net')
+        self.assertNotIn(gateway.EXTERNAL_API_HIDDEN, BASE, "jakh.net's own server sends every ERP path to demo.jakh.net")
+        self.assertEqual(gateway.before_api_hidden(text, here), text.replace(gateway.EXTERNAL_API_HIDDEN, ''))
+        demo = gateway.host_records('demo')
+        self.assertEqual(gateway.render(gateway.before_api_hidden(COMMITTED, demo), demo), COMMITTED)
+        patterns = [re.compile(line.split('~ ', 1)[1].rsplit(' {', 1)[0])
+                    for line in gateway.EXTERNAL_API_HIDDEN.splitlines() if 'location ~ ' in line]
+        self.assertEqual(len(patterns), 2)
+
+        def hidden(path):
+            return any(pattern.search(path) for pattern in patterns)
+        for path in ('/xmlrpc/2/common', '/xmlrpc/2/object', '/xmlrpc/common', '/jsonrpc', '/jsonrpc/',
+                     '/json/2/res.partner/search_read', '/json/1/odoo/action-contacts', '/json/version', '/doc', '/doc/index.html',
+                     '/doc/res.partner.json', '/doc-bearer/index.json', '/web/session/authenticate', '/web/session/authenticate/',
+                     '/web/version'):
+            self.assertTrue(hidden(path), path)
+        for path in ('/web/login', '/odoo', '/odoo/action-contacts', '/web/dataset/call_kw/res.partner/web_search_read',
+                     '/web/webclient/version_info', '/web/session/get_session_info', '/web/session/logout', '/websocket',
+                     '/jakh/demo-access', '/jakh/usage', '/jakh/view_as/start', '/web/assets/1/web.assets_web.min.js',
+                     '/web/image/res.partner/1/avatar_128', '/report/pdf/jakh.certificate/1', '/web/reset_password',
+                     '/documents', '/jsonx', '/doctor', '/web/versions'):
+            self.assertFalse(hidden(path), path)
+
+    def test_jakh_net_adds_the_headers_the_website_leaves_to_it(self):
+        # website/server/index.mjs no longer repeats these (they were sent twice); its pages rely on the gateway.
+        jakh_net = BASE[BASE.index('        server_name jakh.net;'):]
+        jakh_net = jakh_net[:jakh_net.index('\n    }\n')]
+        server_level = jakh_net[:jakh_net.index('        location ')]
+        for line in ('add_header Strict-Transport-Security "max-age=31536000" always;', 'add_header X-Content-Type-Options nosniff always;',
+                     'add_header Referrer-Policy strict-origin-when-cross-origin always;'):
+            self.assertIn(line, server_level)
+        self.assertNotIn('add_header', jakh_net[jakh_net.index('        location / {'):], 'the website location inherits them')
+        self.assertNotIn('Content-Security-Policy', jakh_net, 'the website sends its own, which fits its pages')
 
     def test_jakh_net_serves_the_website_only_and_its_erp_paths_go_to_demo_jakh_net(self):
         self.assertEqual(BASE.count(gateway.WEBSITE_ONLY), 1)

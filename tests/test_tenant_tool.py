@@ -35,6 +35,11 @@ OK = SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
 OLD = 'sha256:' + 'b' * 64   # the release a served system runs before a new one
 
 
+def gateway_answers(port, path, **kwargs):
+    """A hardened system's address: hidden paths 404, the web client's own JSON-RPC call reaches the ERP."""
+    return (200 if path == '/web/webclient/version_info' else 404), ''
+
+
 def atlas_record():
     record = copy.deepcopy(DEMO)
     record.update(name='atlas', purpose="JAKH's own business system", adopted=False, hostname='atlas.jakh.net', aliases=[],
@@ -404,14 +409,14 @@ class TenantTool(unittest.TestCase):
         def fake_full(port, path, method='GET', headers=None, data=None):
             seen.append((headers or {}).get('Host', release.HOSTNAME))
             return 200, [hsts, cookie], '<div class="jakh-login-shell">'
-        with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
+        with mock.patch.multiple(release, http_full=fake_full, http_status=gateway_answers,
                                  websocket_status=lambda port: 101), \
                 mock.patch.object(tenant, 'enquiry_listener_answer', return_value=True):
             results = tenant.route_checks(8810)
         self.assertTrue(all(value is True for value in results.values()), results)
         self.assertEqual(seen, ['atlas.jakh.net', 'jakh.net'])
         self.assertIn('still_answers:jakh.net', results)
-        with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
+        with mock.patch.multiple(release, http_full=fake_full, http_status=gateway_answers,
                                  websocket_status=lambda port: 101), \
                 mock.patch.object(tenant, 'enquiry_listener_answer', return_value='HTTP 401 from jakh.net'):
             self.assertEqual(tenant.route_checks(8810)['enquiry_listener'], 'HTTP 401 from jakh.net')
@@ -590,6 +595,53 @@ class TenantTool(unittest.TestCase):
         self.assertEqual((results['sign_in_to_demo'], results['still_answers:jakh.net'], results['enquiries_unchanged']),
                          (False, False, 'HTTP 401 from crm'))
 
+    def test_route_replaces_a_routed_systems_entry_from_before_the_api_was_hidden(self):
+        # 24 October 2026: demo.jakh.net was routed with the ERP's external API reachable.
+        (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
+        here = [DEMO_RECORD, atlas_record()]
+        reviewed = tenant.gateway_config.render(JAKH_NET_BASE, here)
+        earlier = tenant.gateway_config.before_api_hidden(reviewed, here)
+        self.assertNotEqual(earlier, reviewed)
+        self.select('demo')
+        source = self.home / 'source'
+        (source / 'gateway').mkdir(parents=True)
+        (source / 'gateway/nginx.conf').write_text(reviewed)
+        live = self.home / 'live-nginx.conf'
+        live.write_text(earlier)
+        previous = self.home / '.jakh-tenants/demo/previous-nginx.conf'
+        previous.parent.mkdir(parents=True, exist_ok=True)
+        previous.write_text(tenant.gateway_config.render(JAKH_NET_BASE, [DEMO, atlas_record()]))   # its first route's
+        checks = {'login:demo.jakh.net': True, 'external_api_hidden:demo.jakh.net': True, 'still_answers:jakh.net': True}
+        with mock.patch.object(tenant, 'SOURCE', source), \
+                mock.patch.object(tenant.gateway_config, 'host_records', lambda name: here), \
+                mock.patch.object(tenant, 'route_checks', lambda port: dict(checks)), \
+                mock.patch.object(tenant, 'others_answer', lambda port: {'still_answers:jakh.net': True}), \
+                mock.patch.multiple(release, gateway_conf_path=lambda: live, gateway_port=lambda: 8810, reload_gateway=lambda: True), \
+                redirect_stdout(io.StringIO()):
+            tenant.stage_route(None)
+            self.assertEqual(live.read_text(), reviewed)
+            self.assertEqual(previous.read_text(), earlier, 'rolling back keeps demo.jakh.net served')
+            tenant.stage_route(None)   # again: nothing to change
+            self.assertEqual(live.read_text(), reviewed)
+            tenant.stage_route_rollback(None)
+            self.assertEqual(live.read_text(), earlier)
+            live.write_text(earlier.replace('server_tokens off;', 'server_tokens on;'))
+            with self.assertRaisesRegex(release.Stop, 'or with its earlier entry'):
+                tenant.stage_route(None)
+
+    def test_route_checks_call_the_hidden_api_without_any_password_or_key(self):
+        self.select()
+        calls = []
+
+        def fake_status(port, path, method='GET', headers=None, data=None):
+            calls.append((path, method, data))
+            return gateway_answers(port, path)
+        with mock.patch.object(release, 'http_status', fake_status):
+            self.assertEqual([tenant.rpc(8810, path) for path in tenant.EXTERNAL_API], [404] * len(tenant.EXTERNAL_API))
+            self.assertEqual(tenant.rpc(8810, '/web/webclient/version_info'), 200)
+        self.assertEqual({method for _path, method, _data in calls}, {'POST'})
+        self.assertTrue(all(json.loads(data)['params'] == {} for _path, _method, data in calls), 'no login, password or key')
+
     def test_route_checks_every_alias_and_that_jakh_net_itself_still_answers(self):
         (self.tenants / 'demo.json').write_text(json.dumps(DEMO_RECORD))
         self.select('demo')
@@ -604,12 +656,13 @@ class TenantTool(unittest.TestCase):
         def fake_websocket(port):
             upgrades.append(release.HOSTNAME)
             return 101
-        with mock.patch.multiple(release, http_full=fake_full, http_status=lambda port, path, **kw: (404, ''),
+        with mock.patch.multiple(release, http_full=fake_full, http_status=gateway_answers,
                                  websocket_status=fake_websocket):
             results = tenant.route_checks(8810)
         self.assertEqual(sorted(results), ['cookies_secure_samesite:demo.jakh.net', 'database_manager_hidden:demo.jakh.net',
-                                           'hsts:demo.jakh.net', 'login:demo.jakh.net', 'still_answers:atlas.jakh.net',
-                                           'still_answers:jakh.net', 'websocket:demo.jakh.net'])
+                                           'external_api_hidden:demo.jakh.net', 'hsts:demo.jakh.net', 'login:demo.jakh.net',
+                                           'still_answers:atlas.jakh.net', 'still_answers:jakh.net', 'web_client_rpc:demo.jakh.net',
+                                           'websocket:demo.jakh.net'])
         self.assertTrue(all(value is True for value in results.values()), results)
         self.assertEqual(seen, ['demo.jakh.net', 'jakh.net', 'atlas.jakh.net'])
         self.assertEqual(upgrades, ['demo.jakh.net'], 'the websocket check asks for the alias')

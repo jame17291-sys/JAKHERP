@@ -22,6 +22,22 @@ const PUBLIC_DOWNLOADS = new Set([
   '/downloads/jakh-cost-report-en.csv', '/downloads/jakh-cost-report-ar.csv',
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
+// The site loads only its own files and calls only /api/enquiries: no inline script, style or
+// event handler (tests/security-headers.test.mjs checks every built page). The HTML downloads
+// are printable documents with inline styles and no script. The gateway adds HSTS, nosniff and
+// the referrer policy to every jakh.net answer, so they are not repeated here.
+export const PAGE_POLICY = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
+  + "connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'";
+export const DOWNLOAD_POLICY = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; form-action 'none'; "
+  + "frame-ancestors 'none'; base-uri 'none'";
+function securityHeaders(download) {
+  return {
+    'Content-Security-Policy': download ? DOWNLOAD_POLICY : PAGE_POLICY,
+    'X-Frame-Options': 'DENY',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
+    'Cross-Origin-Opener-Policy': 'same-origin',
+  };
+}
 
 function routeRegistry(root) {
   // Built from scripts/site-routes.mjs; runtime ships no build tooling/content DB.
@@ -125,8 +141,7 @@ export function createLandingServer({ env = process.env, transport, intake, dist
         const headers = {
           'Content-Type': MIME[extname(target)] || 'application/octet-stream',
           'Content-Length': info.size,
-          'X-Content-Type-Options': 'nosniff',
-          'Referrer-Policy': 'strict-origin-when-cross-origin',
+          ...securityHeaders(download),
           'Cache-Control': routes.pages.has(path)
             ? 'public, max-age=0, s-maxage=300, must-revalidate'
             : FINGERPRINTED_BUNDLE.test(path) ? 'public, max-age=31536000, immutable' : 'no-cache',
@@ -146,7 +161,7 @@ export function createLandingServer({ env = process.env, transport, intake, dist
         stream.on('error', () => res.destroy());
         stream.pipe(res);
       } catch {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...securityHeaders(false), 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
         res.end(req.method === 'HEAD' ? undefined : 'Page not found.');
       }
     };

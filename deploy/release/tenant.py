@@ -35,7 +35,10 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           cookie, HSTS, database manager hidden, websocket; for the system that receives
           the website enquiries, the internal listener reaches it; every other system on
           the server, such as jakh.net, still answers); any failure puts the previous file
-          back. route-rollback puts it back on purpose. On a customer's own server the
+          back. route-rollback puts it back on purpose. On a system already routed, route
+          replaces the entry generated before the external API was hidden (24 October
+          2026); the checks then see /xmlrpc, /jsonrpc, /json/2 and sign-in by API answer 404
+          while the web client's own calls still reach the ERP. On a customer's own server the
           reviewed file is gateway/customer-host.nginx.conf plus its systems' entries.
           A record's aliases (extra addresses, such as a customer's own domain) are
           served and checked the same way. Add and route one system at a time.
@@ -607,6 +610,16 @@ def enquiry_listener_answer():
     return 'HTTP %s from %s' % (answer[0], 'jakh.net' if answer[1] == '-' else answer[1])
 
 
+# Anonymous calls the gateway refuses at a system's address (gateway_config.EXTERNAL_API_HIDDEN).
+EXTERNAL_API = ('/xmlrpc/2/common', '/jsonrpc', '/json/2/res.users/search', '/web/session/authenticate', '/doc')
+
+
+def rpc(port, path):
+    """The status of an anonymous JSON-RPC call (no password, no key) through the gateway."""
+    return release.http_status(port, path, method='POST', headers={'Content-Type': 'application/json'},
+                               data=b'{"jsonrpc": "2.0", "method": "call", "params": {}}')[0]
+
+
 def route_checks(port):
     """Through the gateway: every address route adds is served and hardened (an alias's checks are
     named key:alias), and every other address still answers."""
@@ -625,6 +638,8 @@ def route_checks(port):
                                                                           for c in cookies),
                 'hsts' + suffix: values(headers, 'strict-transport-security') == ['max-age=31536000'],
                 'database_manager_hidden' + suffix: release.http_status(port, '/web/database/manager')[0] == 404,
+                'external_api_hidden' + suffix: all(rpc(port, path) == 404 for path in EXTERNAL_API),
+                'web_client_rpc' + suffix: rpc(port, '/web/webclient/version_info') == 200,
                 'websocket' + suffix: release.websocket_accepted(lambda: release.websocket_status(port))})
         finally:
             release.HOSTNAME = RECORD['hostname']
@@ -652,15 +667,17 @@ def stage_route(_args):
     require('server_name %s;' % ' '.join(gateway_config.served_names(RECORD)) in reviewed,
             "This checkout's gateway/nginx.conf does not hold this system's reviewed entry; regenerate and review it")
     without = gateway_config.render(reviewed, [record for record in here if record['name'] != RECORD['name']])
+    earlier = gateway_config.before_api_hidden(reviewed, here)   # this system already routed, its API reachable
     live = release.gateway_conf_path()
     current = live.read_text()
     ROOT.mkdir(mode=0o700, parents=True, exist_ok=True)   # an adopted system has no folder before its first route
     previous = ROOT / 'previous-nginx.conf'
     if current != reviewed:
-        require(current == without, 'The live gateway configuration is not the reviewed one without this system; inspect it first')
+        require(current in (without, earlier),
+                'The live gateway configuration is not the reviewed one without this system, or with its earlier entry; inspect it first')
         previous.write_text(current)
         os.chmod(previous, 0o600)
-    require(previous.is_file() and previous.read_text() == without, 'The saved previous gateway configuration is missing')
+    require(previous.is_file() and previous.read_text() in (without, earlier), 'The saved previous gateway configuration is missing')
     port = release.gateway_port()
     receipt('route-intent', {'path': str(live), 'from_sha256': release.sha(current.encode()), 'to_sha256': release.sha(reviewed.encode())})
     release.write_in_place(live, reviewed.encode())

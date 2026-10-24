@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Gateway entries for customer systems on one host (deploy/CUSTOMER-SETUP-PLAN.md, step 2).
 
-render(base, records) returns the gateway nginx.conf with one server block per new
-(not adopted) system on the host: its own address; the same security headers, Secure
-SameSite cookies, HSTS and proxy settings as jakh.net; Odoo's database manager and the
-website intake hidden; /websocket to the system's evented port with 8069 as backup;
-everything else to its ERP. Extra addresses of a system ("aliases", a customer's own domain
-or demo.jakh.net for jakh.net's ERP) are served the same way; an adopted system such as
-jakh.net gets only its aliases here. The one new system whose record has "website_enquiries"
-also gets the website's internal enquiry listener (a copy of the base's, made the
-default server of port 8081, which the website calls by address); without it the base
-listener sends them to jakh.net's ERP again. jakh.net's own server is never changed, and
-with no new systems the output is the base file byte for byte (jakh.net's server is the website
-only: WEBSITE_ONLY sends its ERP paths to demo.jakh.net). The generated region sits between
-marker lines and is replaced, never edited by hand.
+render(base, records) returns the gateway nginx.conf with one server block per new (not
+adopted) system on the host: its own address; the same security headers, Secure SameSite
+cookies, HSTS and proxy settings as jakh.net; Odoo's database manager, the website intake
+and the external API (EXTERNAL_API_HIDDEN) hidden; /websocket to the system's evented port
+with 8069 as backup; everything else to its ERP. Extra addresses of a system ("aliases", a
+customer's own domain or demo.jakh.net for jakh.net's ERP) are served the same way; an
+adopted system such as jakh.net gets only its aliases here. The one new system whose record
+has "website_enquiries" also gets the website's internal enquiry listener (a copy of the
+base's, made the default server of port 8081, which the website calls by address); without
+it the base listener sends them to jakh.net's ERP again. jakh.net's own server is never
+changed, and with no new systems the output is the base file byte for byte (jakh.net's
+server is the website only: WEBSITE_ONLY sends its ERP paths to demo.jakh.net). The
+generated region sits between marker lines and is replaced, never edited by hand.
 
     python3 deploy/release/gateway_config.py --host-of demo --check   gateway/nginx.conf is current
     python3 deploy/release/gateway_config.py --host-of demo --write   regenerate it
@@ -39,6 +39,18 @@ CACHE_MAP = """    map $uri $jakh_tenant_cache {
         ~^/web/assets/ '';
         ~^/[^/]+/static/ '';
     }
+"""
+# The ERP's external API is not offered at a system's address: XML-RPC, JSON-RPC, JSON-2, /json
+# and their documentation pages, sign-in by API and the version page. The web client uses none of
+# them, and they took password and key attempts outside the sign-in page and answered anonymous
+# calls with full error traces (inspection of 24 October 2026). The web client's own calls
+# (/web/dataset, /web/webclient/version_info) and /jakh routes are not affected.
+EXTERNAL_API_HIDDEN = """        location ~ ^/(xmlrpc|jsonrpc|json|doc|doc-bearer)(/|$) {
+            return 404;
+        }
+        location ~ ^/web/(session/authenticate|version)/?$ {
+            return 404;
+        }
 """
 SERVER = """    upstream {upstream} {{
         zone {upstream} 64k;
@@ -87,7 +99,7 @@ SERVER = """    upstream {upstream} {{
         location ^~ /jakh-intake/ {{
             return 404;
         }}
-        location = /websocket {{
+{external_api}        location = /websocket {{
             proxy_read_timeout 3600s;
             proxy_pass http://{upstream}_websocket;
         }}
@@ -116,11 +128,11 @@ def served_names(record):
     return ([] if record['adopted'] else [record['hostname']]) + list(record['aliases'])
 
 
-def server_block(record):
+def server_block(record, api_open=False):
     upstream = 'jakh_erp_' + record['name'].replace('-', '_')
     purpose = ' '.join(record['purpose'].split()).split('. ')[0][:100]   # its first sentence
     return SERVER.format(upstream=upstream, alias=record['app_alias'], server_names=' '.join(served_names(record)),
-                         name=record['name'], purpose_line=purpose)
+                         name=record['name'], purpose_line=purpose, external_api='' if api_open else EXTERNAL_API_HIDDEN)
 
 
 LISTENER = '        listen 8081;\n'   # the base's internal enquiry listener (jakh.net's server)
@@ -190,7 +202,9 @@ def enquiry_listener(base, record):
     return '    # %s receives the website enquiries: this copy is the default server of the internal listener\n' % record['name'] + block
 
 
-def render(base, records):
+def render(base, records, api_open=False):
+    """The base with the generated region for these records. api_open=True gives the entries as
+    generated before 24 October 2026, with the external API reachable (before_api_hidden)."""
     text = strip(base)
     new = sorted((record for record in records if served_names(record)), key=lambda record: record['name'])
     if not new:
@@ -200,9 +214,15 @@ def render(base, records):
     receivers = [record for record in new if record['website_enquiries']]
     if len(receivers) > 1:
         raise ValueError('Only one system on a server can receive the website enquiries')
-    region = (BEGIN + CACHE_MAP + ''.join(server_block(record) for record in new)
+    region = (BEGIN + CACHE_MAP + ''.join(server_block(record, api_open) for record in new)
               + ''.join(enquiry_listener(text, record) for record in receivers) + END)
     return text[:-2] + region + '}\n'
+
+
+def before_api_hidden(reviewed_text, on_host):
+    """The same server's configuration as generated before the external API was hidden (the live
+    file until tenant.py route installs the reviewed one, which keeps it as the previous file)."""
+    return render(reviewed_text, on_host, api_open=True)
 
 
 def reviewed(on_host, root=HERE.parents[1]):

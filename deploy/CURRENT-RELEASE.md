@@ -1,8 +1,7 @@
 # Current source and hosted-release handover
 
-Updated 20 October 2026 for the consolidated Claude Code handover. The current
-deployment facts below were recorded during the completed 20 October release;
-they are not a fresh server observation made during local cleanup.
+Updated 24 October 2026. Each section is dated and says whether it is live or only
+prepared; its facts were recorded at that time and are not a fresh server observation.
 
 ## Prepared, not live: ERP release r7 for demo.jakh.net (`jakh-maintenance-20261023-r7`)
 
@@ -44,6 +43,69 @@ a few minutes at `cutover`):
 
 Rollback before new live writes: `release.py --tenant demo rollback` restores the final backup
 and starts `jakh-pdf-r6` and r6 again.
+
+## Prepared, not live: the ERP's external API hidden; website security headers (24 October 2026)
+
+From the inspection of 24 October 2026. `demo.jakh.net` answered anonymous calls to the ERP's
+external API (`/xmlrpc`, `/jsonrpc`) with full Python error traces, and they took password
+attempts outside the sign-in page. The website sent no content security policy, framing
+protection or permissions policy, and sent nosniff and the referrer policy twice (once from
+the website, once from the gateway).
+
+**Gateway** (`gateway_config.EXTERNAL_API_HIDDEN`, in every system address the gateway
+generates, `demo.jakh.net` and later customer systems): `/xmlrpc/*`, `/jsonrpc`, `/json/*`
+(JSON-2 included), `/doc`, `/doc-bearer/*`, `/web/session/authenticate` and `/web/version`
+answer 404. The web client uses none of them. Its own calls (`/web/dataset/*`,
+`/web/webclient/version_info`), `/jakh/*` (JAKH CRM's demo-access and usage calls included),
+`/websocket`, sign-in, password reset and passkeys are not affected. jakh.net's own server is
+unchanged: it already sends every ERP path to `demo.jakh.net`.
+
+`tenant.py --tenant demo route` installs the change. On a system that is already routed it
+replaces the entry generated before (`gateway_config.before_api_hidden`), keeps that file as the
+previous one, runs `nginx -t`, reloads and checks. The checks add `external_api_hidden`
+(anonymous POSTs with no password or key get 404) and `web_client_rpc` (the web client's own
+call still reaches the ERP). Any failure puts the previous file back. The live `nginx.conf`
+goes from `ebe35bca…67936ec` to
+`826012a2244cbf09179bd7a21ed976a3e7fc95a98220655fe4c2ff7577b59cba`.
+
+**Website** (`website/server/index.mjs`, for the next website release R10; not yet prepared):
+- Pages, assets and the 404 send a content security policy for the site's own files only
+  (`frame-ancestors 'none'`).
+- The four printable HTML downloads get their own policy: inline styles, no script, no network.
+- Every answer also sends `X-Frame-Options: DENY`, a `Permissions-Policy` (camera, microphone,
+  location, payment, USB off) and `Cross-Origin-Opener-Policy: same-origin`.
+- nosniff and the referrer policy are left to the gateway. `tests/test_gateway_config.py`
+  checks that jakh.net's server sends them on every answer.
+- `website/tests/security-headers.test.mjs` checks that every built page needs nothing the
+  policy refuses. A page with an inline style, script or event handler, or a file from
+  elsewhere, fails CI.
+- The client build is unchanged: the main JS is R9's `index-CbCjLe-N.js`, byte for byte.
+
+Checked locally:
+- The portable Python tests (466, 34 skipped as before), the website tests (59), the gateway
+  map tests (15, the Docker nginx syntax test skipped) and the frontend suites all pass.
+- The built site was served with the new headers and used in a browser: English and Arabic
+  pages, the menu, the product tour, a printable download and the contact form. Styles, fonts,
+  images and scripts loaded with no policy violation. No enquiry was sent.
+
+Not checked here: `nginx -t` on the new file (no nginx or Docker on the Mac). The `route` stage
+runs it and puts the previous file back if it fails.
+
+Owner steps (no downtime; nothing runs until the owner runs it):
+
+1. **Order:** only after r7's `cutover` and `restart-check` have passed. r7's cut-over requires
+   the live gateway to be its checkout's file (`ebe35bca…`), so this goes after it.
+2. **Cloud Shell (`jame17291@cloudshell`):** ship this commit's tools as in
+   `deploy/CRM-RUNBOOK.md` step 1 (the `~/jakh-tools/<commit>` folder).
+3. **VM (`jame17291@instance-20261015-185136`):** from `~/jakh-tools/<commit>/jakherp-r6`, run
+   `sudo python3 deploy/release/tenant.py --tenant demo route` and paste the output.
+4. **Undo:** `sudo python3 deploy/release/tenant.py --tenant demo route-rollback` puts back
+   exactly the previous file. `demo.jakh.net` stays served, with the API reachable again.
+5. **Later CRM routes:** after this, JAKH CRM's `crm_release.py route` must come from a
+   checkout at or after this commit.
+
+The website headers go live with R10 (`website_release.py`, R9's main JS/CSS retained). That
+release is not prepared yet.
 
 ## Prepared, not live: demo accounts for leads, ERP side (23 October 2026)
 
