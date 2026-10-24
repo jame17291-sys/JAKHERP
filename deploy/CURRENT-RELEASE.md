@@ -81,8 +81,8 @@ and starts `jakh-pdf-r6` and r6 again.
   `/web/webclient/version_info` answers 200, `/web/login` 200 and `/odoo` 303 to sign-in;
   `jakh.net/xmlrpc/2/common` answers 302 to demo.jakh.net.
 
-**Website:** R10 went live at 05:05 UTC (below). It blocked Cloudflare Web Analytics, and R11
-(prepared) lets it through again.
+**Website:** R10 went live at 05:05 UTC (below). It blocked Cloudflare Web Analytics until R11
+went live at 05:19:40 UTC.
 
 From the inspection of 24 October 2026. `demo.jakh.net` answered anonymous calls to the ERP's
 external API (`/xmlrpc`, `/jsonrpc`) with full Python error traces, and they took password
@@ -385,7 +385,28 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
-## Prepared, not live: website release R11 (`jakh-website-20261024-r11`), 24 October 2026
+## Current website release: R11 (`jakh-website-20261024-r11`), live 24 October 2026, 05:19 UTC
+
+The owner ran `ship` in Cloud Shell from `528229d`:
+- The build equalled the list: 127 files; `ship.tar.gz` `e912df9be90148912c2490c9ccb4803bc85232bcae8e5b44d9185b8f22428acf`.
+- On the VM, through `gcloud compute ssh --command`, `facts`, `build` and `cutover` ran with no
+  failures.
+- **`build`:** image `sha256:330d09b2690e7694a25721cb5836728b08ac8b39cdfea3fd7f10cff049baf39b`,
+  FROM R10's `sha256:936bbdcf…7b2d`. The test run passed on 58 pages and the main JS/CSS; 0 routes
+  added.
+- **`cutover`:** at 05:19:40 UTC, no failures, headers once each through the gateway.
+- **Website container:** `jakh-public-website-1`, from `~/.jakh-releases/website-20261024-r11/web/`.
+  R10's `website-20261024-r10/web/` is the rollback.
+
+Verified from outside (05:20–05:25 UTC):
+- Through Cloudflare, `/en/`, `/ar/` and a download send R11's policies.
+- In a fresh browser tab on `jakh.net/ar/` and an Arabic download, Cloudflare's beacon loads and
+  runs (`window.__cfBeacon` set) and the console is empty. Styles, fonts, images and the page
+  script work.
+- Visitor statistics were not recorded from 05:05 to about 05:20 UTC on 24 October (R10).
+
+How R11 was prepared:
+
 
 R10's content security policy blocked Cloudflare Web Analytics, so the visitor statistics
 stopped when R10 went live at 05:05 UTC.
@@ -414,7 +435,7 @@ Owner steps: the same as R10's below, with `r11` in place of `r10`:
 - On the VM, `R=~/.jakh-releases/website-20261024-r11/source/deploy/release/website_release.py`.
 - `rollback` puts back R10's container (`website-20261024-r10/web/`).
 
-## Current website release: R10 (`jakh-website-20261024-r10`), live 24 October 2026, 05:05 UTC
+## Previous website release: R10 (`jakh-website-20261024-r10`), live 24 October 2026, 05:05–05:19 UTC
 
 The owner ran `ship` in Cloud Shell from `ff2c25c`:
 - The build equalled the list: 127 files; `ship.tar.gz` `80df7fdb0486f7ff2bbed1e458090731df0b26020703d7ec625965ca0eb13794`.
