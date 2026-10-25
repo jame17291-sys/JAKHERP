@@ -142,6 +142,47 @@ class TestMcp(HttpCase):
         self.assertEqual(response.status_code, 401)
         self.assertIn('error="invalid_token"', response.headers['WWW-Authenticate'])
 
+    def test_a_browser_gets_a_page_and_apps_keep_the_same_challenge(self):
+        """26 October 2026: the owner opened the address in a browser and saw only {"error": "unauthorized"}.
+        A browser now gets the same 401 and challenge with a page saying how to add the address to an AI app."""
+        browser = {'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8'}
+        page = self.http('/jakh/mcp', headers={**browser, 'Accept-Language': 'en-GB,en;q=0.9'})
+        self.assertEqual(page.status_code, 401)
+        self.assertIn('resource_metadata="%s/.well-known/oauth-protected-resource/jakh/mcp"' % self.base_url(),
+                      page.headers['WWW-Authenticate'])
+        self.assertTrue(page.headers['Content-Type'].startswith('text/html'))
+        self.assertEqual(page.headers['Cache-Control'], 'no-store')
+        self.assertIn('<html lang="en" dir="ltr">', page.text)
+        self.assertIn('This address is for AI apps', page.text)
+        self.assertIn('<code>%s/jakh/mcp</code>' % self.base_url(), page.text)
+        self.assertIn('Add custom connector', page.text)
+        self.assertIn('sign in with your own JAKH ERP account', page.text)
+        self.assertIn('href="?lang=ar_001"', page.text)
+        # Arabic only once it is active; until then the page stays English and left to right.
+        self.assertIn('dir="ltr"', self.http('/jakh/mcp', headers={**browser, 'Accept-Language': 'ar-AE,ar;q=0.9'}).text)
+        self.env['res.lang']._activate_lang('ar_001')
+        arabic = self.http('/jakh/mcp', headers={**browser, 'Accept-Language': 'ar-AE,ar;q=0.9,en;q=0.5'})
+        self.assertEqual(arabic.status_code, 401)
+        self.assertIn('<html lang="ar" dir="rtl">', arabic.text)
+        self.assertIn('هذا العنوان مخصص لتطبيقات الذكاء الاصطناعي', arabic.text)
+        self.assertIn('href="?lang=en_US"', arabic.text)
+        self.assertIn('dir="ltr"', self.http('/jakh/mcp?lang=en_US', headers={**browser, 'Accept-Language': 'ar'}).text)
+        self.parameters.set_bool(DEMONSTRATION_PARAMETER, True)
+        self.parameters.set_bool(DEMO_ACCOUNTS_PARAMETER, True)
+        self.assertIn('leads with valid demo access', self.http('/jakh/mcp', headers=browser).text)
+        self.parameters.set_bool(DISABLED_PARAMETER, True)
+        self.assertIn('switched off', self.http('/jakh/mcp', headers=browser).text)
+        # Apps are unchanged: a token, a JSON or event-stream Accept, or a POST always gets the JSON challenge.
+        for method, headers, error in (('GET', {'Accept': 'text/event-stream'}, 'unauthorized'),
+                                       ('GET', {}, 'unauthorized'),
+                                       ('GET', {**browser, 'Authorization': 'Bearer jakhmcp_at_unknown'}, 'invalid_token'),
+                                       ('POST', browser, 'unauthorized')):
+            with self.subTest(method=method, headers=headers):
+                response = self.http('/jakh/mcp', method=method, headers=headers, **({'data': '{}'} if method == 'POST' else {}))
+                self.assertEqual(response.status_code, 401)
+                self.assertEqual(response.json(), {'error': error})
+                self.assertIn('resource_metadata=', response.headers['WWW-Authenticate'])
+
     def test_registration_accepts_only_safe_redirects(self):
         answer = self.register()
         self.assertEqual(answer.status_code, 201)

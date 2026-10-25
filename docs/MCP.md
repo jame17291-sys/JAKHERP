@@ -21,6 +21,11 @@ The app can still list its tools.
 
 The address is the system's own: `https://<system>/jakh/mcp`, for example
 `https://demo.jakh.net/jakh/mcp`. Preferences, AI connections shows it with a copy button.
+It is for AI apps, not a web page: opened in a browser, it answers with a short English or
+Arabic page (the browser's language, or `?lang=ar_001` / `?lang=en_US`) saying how to add it
+to Claude or another app, and who may sign in on that system. Apps get the same 401 and
+`WWW-Authenticate` challenge as before, with the JSON body; only a browser request (GET,
+no token, `Accept` with `text/html`) gets the page.
 
 - **Claude (claude.ai and the desktop app):** Settings, Connectors, Add custom connector,
   paste the address. Claude opens the JAKH sign-in, then the consent page.

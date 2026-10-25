@@ -153,6 +153,20 @@ final backup and starts r8 and `jakh-pdf-r8` again; if step 6 already ran, retak
 copy from r8's tools (`~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
 golden --confirm demo`) and check the timer is active.
 
+## Prepared, not live: the AI connection address explains itself in a browser (26 October 2026)
+
+The owner opened `https://demo.jakh.net/jakh/mcp` in a browser and saw only
+`{"error": "unauthorized"}`, which is correct for an address meant for AI apps but reads as
+broken. `jakh_mcp` (`controllers/mcp.py`) now answers a browser (GET, no token, `Accept` with
+`text/html`) with the same 401 and `WWW-Authenticate` challenge and a short English or Arabic
+page: what the address is for, the steps to add it in Claude, other MCP apps, read-only, and
+who may sign in on that system (demo: leads with valid demo access; switched off; otherwise
+your own account). AI apps get exactly the JSON challenge as before. Code and Arabic catalog
+only: no data file, view or version change, so a release ships the file and needs no module
+upgrade for it. Details in `docs/MCP.md`, "Connecting".
+
+Ships with the next ERP release for demo.jakh.net (not live until then).
+
 ## Live (25 October 2026, 21:49 UTC): the nightly demo reset gives the accounts to the ERP on the shell's input; first completed reset
 
 The owner ran the steps below from `7bcfced` (ship `3a77b83b…35e4`, sent to

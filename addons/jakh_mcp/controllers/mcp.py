@@ -6,7 +6,11 @@ never accepted here. Every tool call runs as that person (see models/tools.py) i
 savepoint, and is recorded in Business Audit with the tool, model and record count. Tool
 calls are refused with a readable message while access_state() says no: no active
 subscription, demo access ended, or AI connections switched off.
+
+A person who opens the address in a browser gets the same 401 and challenge, with a short
+English or Arabic page saying how to add it to an AI app instead of the JSON body.
 """
+from html import escape
 import json
 import logging
 
@@ -15,7 +19,9 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.http import request
 from odoo.modules.module import get_manifest
 
-from ..access import access_state, public_base, refusal
+from odoo.addons.jakh_branding.models.demo_access import demo_accounts_on
+
+from ..access import DISABLED_PARAMETER, access_state, mcp_url, public_base, refusal
 from ..models.tools import TOOLS, ToolInputError
 
 _logger = logging.getLogger(__name__)
@@ -46,10 +52,72 @@ def _rpc_error(message_id, code, message, status=200):
     return _respond({'jsonrpc': '2.0', 'id': message_id, 'error': {'code': code, 'message': message}}, status=status)
 
 
-def _challenge(error=None):
+def _challenge_header(error=None):
     metadata = public_base(request.httprequest) + '/.well-known/oauth-protected-resource/jakh/mcp'
-    value = 'Bearer resource_metadata="%s"' % metadata + (', error="%s"' % error if error else '')
-    return _respond({'error': error or 'unauthorized'}, status=401, headers=[('WWW-Authenticate', value)])
+    return ('WWW-Authenticate', 'Bearer resource_metadata="%s"' % metadata + (', error="%s"' % error if error else ''))
+
+
+def _challenge(error=None):
+    return _respond({'error': error or 'unauthorized'}, status=401, headers=[_challenge_header(error)])
+
+
+def _opened_in_browser():
+    """A person's browser, not an AI app: apps send a token, or ask for JSON or an event stream."""
+    headers = request.httprequest.headers
+    return request.httprequest.method == 'GET' and not headers.get('Authorization') and 'text/html' in headers.get('Accept', '')
+
+
+PAGE_STYLE = (
+    'body{margin:0;background:#f4f5f7;color:#1f2933;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}'
+    'main{box-sizing:border-box;max-width:40rem;margin:2.5rem auto;padding:1.75rem 1.5rem;background:#fff;border-radius:12px;'
+    'box-shadow:0 1px 3px rgba(0,0,0,.08)}'
+    '@media (max-width:42rem){main{margin:0;border-radius:0;min-height:100vh}}'
+    '.brand{margin:0 0 .5rem;font-weight:700;letter-spacing:.04em;color:#52606d}'
+    'h1{margin:0 0 .75rem;font-size:1.4rem}h2{margin:1.5rem 0 .5rem;font-size:1.1rem}'
+    '.address{margin:1rem 0;padding:.75rem;background:#f4f5f7;border-radius:8px;overflow-wrap:anywhere}'
+    'code{font:15px ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed}'
+    'ol{padding-inline-start:1.4rem}li{margin:.3rem 0}.note{color:#52606d}.links{margin-top:1.5rem}'
+    'a{color:#0b5cad}'
+)
+
+
+def _browser_page():
+    """The 401 and challenge every client gets, with a page for the person instead of JSON."""
+    chosen = request.httprequest.args.get('lang')
+    if chosen not in ('en_US', 'ar_001'):
+        chosen = 'ar_001' if request.httprequest.accept_languages.best_match(['en', 'ar'], default='en') == 'ar' else 'en_US'
+    if chosen == 'ar_001' and not request.env(user=SUPERUSER_ID)['res.lang']._lang_get('ar_001'):
+        chosen = 'en_US'   # a language that is not active cannot be used at all
+    env = request.env(user=SUPERUSER_ID, context={'lang': chosen})
+    if env['ir.config_parameter'].sudo().get_bool(DISABLED_PARAMETER):
+        note = refusal(env, 'disabled')
+    elif demo_accounts_on(env):
+        note = refusal(env, 'demo_access_required')
+    else:
+        note = env._('When the app asks, sign in with your own JAKH ERP account.')
+    arabic = chosen == 'ar_001'
+    switch = ('?lang=en_US', 'en', 'English') if arabic else ('?lang=ar_001', 'ar', 'العربية')
+    page = ''.join((
+        '<!DOCTYPE html><html lang="%s" dir="%s"><head><meta charset="utf-8">' % ('ar' if arabic else 'en', 'rtl' if arabic else 'ltr'),
+        '<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">',
+        '<title>%s</title><style>%s</style></head><body><main>' % (escape(env._('AI connection address - JAKH ERP')), PAGE_STYLE),
+        '<p class="brand">JAKH ERP</p><h1>%s</h1>' % escape(env._('This address is for AI apps')),
+        '<p>%s</p>' % escape(env._('It connects an AI app such as Claude or ChatGPT to JAKH ERP. A browser cannot open it, '
+                                   'so you see this page instead.')),
+        '<p class="address"><code>%s</code></p>' % escape(mcp_url(request.httprequest)),
+        '<h2>%s</h2><ol>' % escape(env._('Connect Claude')),
+        '<li>%s</li>' % escape(env._('In Claude, open Settings, then Connectors, then Add custom connector.')),
+        '<li>%s</li>' % escape(env._('Paste the address above and press Connect.')),
+        '<li>%s</li></ol>' % escape(env._('Sign in to JAKH ERP when Claude asks, and allow read-only access.')),
+        '<p>%s</p>' % escape(env._('In ChatGPT or another app that supports MCP, add a custom connector with the same address.')),
+        '<p>%s</p>' % escape(env._('The app sees only what your role can see and cannot create, change or delete anything. '
+                                   'You can disconnect it at any time in Preferences, AI connections.')),
+        '<p class="note">%s</p>' % escape(note),
+        '<p class="links"><a href="/web/login">%s</a> · <a href="%s" lang="%s">%s</a></p>' % (
+            escape(env._('Go to the JAKH ERP sign-in')), switch[0], switch[1], switch[2]),
+        '</main></body></html>'))
+    return request.make_response(page, status=401, headers=HEADERS + [
+        _challenge_header(), ('Content-Type', 'text/html; charset=utf-8'), ('Content-Language', 'ar' if arabic else 'en')])
 
 
 class JakhMcp(http.Controller):
@@ -76,6 +144,8 @@ class JakhMcp(http.Controller):
             return _respond(None, status=204)
         user, grant = self._caller()
         if not user:
+            if _opened_in_browser():
+                return _browser_page()
             return _challenge('invalid_token' if request.httprequest.headers.get('Authorization') else None)
         if method != 'POST':
             # No server-initiated event stream and no sessions: everything is one request, one answer.

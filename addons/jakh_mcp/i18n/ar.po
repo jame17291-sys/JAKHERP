@@ -338,3 +338,69 @@ msgstr "يمكنك قطع اتصالات الذكاء الاصطناعي الخ�
 #: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
 msgid "asks to read JAKH ERP as you,"
 msgstr "يطلب قراءة JAKH ERP باسمك،"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "AI connection address - JAKH ERP"
+msgstr "عنوان اتصال الذكاء الاصطناعي - JAKH ERP"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "This address is for AI apps"
+msgstr "هذا العنوان مخصص لتطبيقات الذكاء الاصطناعي"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "It connects an AI app such as Claude or ChatGPT to JAKH ERP. A browser cannot open it, so you see this page instead."
+msgstr "يربط هذا العنوان تطبيق ذكاء اصطناعي مثل Claude أو ChatGPT بنظام JAKH ERP. لا يمكن فتحه في المتصفح، لذلك تظهر لك هذه الصفحة بدلًا منه."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "Connect Claude"
+msgstr "ربط Claude"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "In Claude, open Settings, then Connectors, then Add custom connector."
+msgstr "في Claude، افتح الإعدادات (Settings)، ثم الموصلات (Connectors)، ثم إضافة موصل مخصص (Add custom connector)."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "Paste the address above and press Connect."
+msgstr "الصق العنوان أعلاه واضغط اتصال (Connect)."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "Sign in to JAKH ERP when Claude asks, and allow read-only access."
+msgstr "سجّل الدخول إلى JAKH ERP عندما يطلب Claude ذلك، واختر السماح بالقراءة فقط."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "In ChatGPT or another app that supports MCP, add a custom connector with the same address."
+msgstr "في ChatGPT أو أي تطبيق آخر يدعم MCP، أضف موصلًا مخصصًا بالعنوان نفسه."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "The app sees only what your role can see and cannot create, change or delete anything. You can disconnect it at any time in Preferences, AI connections."
+msgstr "لا يرى التطبيق إلا ما يتيحه دورك، ولا يستطيع إنشاء أي شيء أو تغييره أو حذفه. يمكنك قطع اتصاله في أي وقت من التفضيلات، اتصالات الذكاء الاصطناعي."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "When the app asks, sign in with your own JAKH ERP account."
+msgstr "عندما يطلب التطبيق ذلك، سجّل الدخول بحسابك في JAKH ERP."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:0
+msgid "Go to the JAKH ERP sign-in"
+msgstr "الانتقال إلى تسجيل الدخول في JAKH ERP"
