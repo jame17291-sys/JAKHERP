@@ -18,7 +18,7 @@ receipts under `~/.jakh-releases/maintenance-20261025-r9/`.
 | Cut-over (receipt 20:48 UTC) | every check true except `intake_rejects_without_key`, false through the gateway as since r1; no business table changed (`business_counts_changed` only `jakh_excel_transfer` `[null, 0]`); versions as guarded (`jakh_core` and `jakh_estimate` 20.0.2.1.0, `jakh_operations` 20.0.5.1.0, `jakh_mcp` 20.0.1.0.0, all unchanged); 3 workers; `websocket_through_gateway` true; `old_app_kept_stopped` and `parent_pdf_kept_stopped` true |
 | ERP container | `jakh-maintenance-r9-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r9`; r8's `jakh-maintenance-r8-live` and `jakh-pdf-r8` stopped by the cut-over with restart policy `no` |
 | Golden copy (20:49 UTC) | retaken from r9 (`"app": "jakh-maintenance-r9-live"`): `2026-10-25T204943Z` (database 10.6 MB, files 27.5 MB), in `gs://…/demo-golden/2026-10-25T204943Z/`; step C: 0 enquiries, 0 deleted, demo accounts kept, 26 of 26 designations prepared. It replaces `2026-10-25T194703Z` (taken from r8) as the copy the reset restores |
-| Nightly reset | `plan` named `jakh-maintenance-r9-live`; `install` from r9's tools: `/opt/jakh-demo-reset/demo_reset.py` (`09dc23e3…c813`, the same tool as r8's), `jakh-demo-reset.timer` active (22:00 UTC, 02:00 UAE). The golden-copy identity check below (`298fbce`) is not on the VM yet |
+| Nightly reset | `plan` named `jakh-maintenance-r9-live`; `install` from r9's tools: `/opt/jakh-demo-reset/demo_reset.py` (`09dc23e3…c813`, the same tool as r8's), `jakh-demo-reset.timer` active (22:00 UTC, 02:00 UAE). Then the golden-copy identity check (`298fbce`) installed from `d1b5718` (below) |
 | Outside checks (20:53 UTC, from the Mac through Cloudflare) | login 200 (JAKH, the demo-accounts line), Arabic login `dir="rtl"`; `/.well-known/oauth-protected-resource/jakh/mcp` and `/.well-known/oauth-authorization-server` 200 with `https://demo.jakh.net` addresses; `POST /jakh/mcp` without a token 401 with `WWW-Authenticate: Bearer resource_metadata=…`; the preflight 204; `/jakh/oauth/token` without a client 401; `/jakh/subscription` without the key 401; `/jakh/oauth/authorize` signed out 303; `/jsonrpc`, `/xmlrpc/2/common`, `/json/2/…`, `/doc`, the database manager and `/web/signup` 404; `/jakh/demo-access` 401; `/websocket` 101 over HTTP/1.1; jakh.net, ops.jakh.net and my.jakh.net 200 |
 | Not yet | the Excel button and a workbook download seen signed in on demo.jakh.net (nothing of it is visible signed out) |
 
@@ -153,7 +153,22 @@ final backup and starts r8 and `jakh-pdf-r8` again; if step 6 already ran, retak
 copy from r8's tools (`~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
 golden --confirm demo`) and check the timer is active.
 
-## Prepared, not live: the nightly demo reset refuses a golden copy from another release (25 October 2026)
+## Live (installed 25 October 2026, after r9): the nightly demo reset refuses a golden copy from another release
+
+The owner ran the steps below on 25 October from `d1b5718` (ship `0bbab9d7…653d`, sent to
+`~/.jakh-releases/demo-reset-check`). `install`: `/opt/jakh-demo-reset/demo_reset.py`
+`d683985a…dcd66`; golden copy `2026-10-25T204943Z` identity "recorded by install (the golden
+copy was taken from this container)": `jakh-maintenance-r9-live`, release
+`jakh-maintenance-20261025-r9`, image `sha256:11a5b804…a31ea`;
+`golden_matches_running_erp` true; timer active. `status`: `"match": true`, the same ERP on
+both sides.
+
+**Found before the install, not yet explained:** `systemctl is-active jakh-demo-reset.service`
+read `failed`, so an earlier reset failed (the only scheduled one so far ran at 22:00 UTC on
+24 October, with r8 and r8's golden copy). Its `reset-failed` receipt and journal are not read
+yet; the owner was asked to pause the timer and paste them before the next reset.
+
+What follows is how it was prepared.
 
 `deploy/release/demo_reset.py` on `main` after r9's tools (not in `0e4252c` or `535c8b7`;
 r9's steps above are unchanged and use r9's own tools). `golden` now records the
