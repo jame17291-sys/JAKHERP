@@ -15,7 +15,7 @@ receipts under `~/.jakh-releases/maintenance-20261025-r9/`.
 | Facts, build, backup (first attempt) | r8 running r8's image, the live gateway the checkout's; candidate image `sha256:11a5b804…a31ea`, overlay 11 changed + 9 new, ok; ERP paused 43 s, dump 10.6 MB |
 | Resume (from `535c8b7`) | packed in Cloud Shell (ship `9fb3ad68…a92c`), sent to `~/.jakh-releases/r9-fix`; the r9 checkout moved to `535c8b7` with a clean tree; nightly reset paused (`inactive`) |
 | Rehearsal | accepted from the recorded results: passed, nothing blocking, nothing left after review (`jakh_excel_transfer` `[null, 0]`, added and empty); login, Arabic RTL, module versions, PDF through the service (healthy, token required), `restarts_cleanly`, websocket on the evented port, invitation-only sign-up all true. Its receipt still read `"disposable_stack_removed": false`, copied from the failed rehearsal's receipt although the stage removes the stack; `b11b84e` measures it instead |
-| Cut-over | every check in the pasted part true except `intake_rejects_without_key`, false through the gateway as since r1; versions as guarded (`jakh_core` and `jakh_estimate` 20.0.2.1.0, `jakh_operations` 20.0.5.1.0, `jakh_mcp` 20.0.1.0.0, all unchanged); 3 workers; `websocket_through_gateway` true. The pasted tail began at `enquiry_form_view`; the first lines (`arabic_login_rtl`, `brevo_mail_option`, `business_counts_changed`) are in `~/r9-cutover.out` and the receipt, not pasted |
+| Cut-over (receipt 20:48 UTC) | every check true except `intake_rejects_without_key`, false through the gateway as since r1; no business table changed (`business_counts_changed` only `jakh_excel_transfer` `[null, 0]`); versions as guarded (`jakh_core` and `jakh_estimate` 20.0.2.1.0, `jakh_operations` 20.0.5.1.0, `jakh_mcp` 20.0.1.0.0, all unchanged); 3 workers; `websocket_through_gateway` true; `old_app_kept_stopped` and `parent_pdf_kept_stopped` true |
 | ERP container | `jakh-maintenance-r9-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r9`; r8's `jakh-maintenance-r8-live` and `jakh-pdf-r8` stopped by the cut-over with restart policy `no` |
 | Golden copy (20:49 UTC) | retaken from r9 (`"app": "jakh-maintenance-r9-live"`): `2026-10-25T204943Z` (database 10.6 MB, files 27.5 MB), in `gs://…/demo-golden/2026-10-25T204943Z/`; step C: 0 enquiries, 0 deleted, demo accounts kept, 26 of 26 designations prepared. It replaces `2026-10-25T194703Z` (taken from r8) as the copy the reset restores |
 | Nightly reset | `plan` named `jakh-maintenance-r9-live`; `install` from r9's tools: `/opt/jakh-demo-reset/demo_reset.py` (`09dc23e3…c813`, the same tool as r8's), `jakh-demo-reset.timer` active (22:00 UTC, 02:00 UAE). The golden-copy identity check below (`298fbce`) is not on the VM yet |
@@ -174,7 +174,47 @@ r9's own tools, so the VM has the reset without the check, golden copy `2026-10-
 
 Checked locally: portable tests with Docker simulated (match, another image, no recorded
 image, `install` recording or refusing to record an older copy's identity, `status`). Nothing
-ran on the VM.
+ran on the VM. CI on `d1b5718` (which has it): all five jobs green.
+
+**Owner steps to install it now (25 October, after r9),** from `d1b5718`. No downtime: only the
+reset tool and its timer are replaced; the golden copy stays. Not between 22:00 UTC and the
+end of that night's reset (02:00 UAE). Paste each output as text; stop at any line starting
+with `STOPPED`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack `d1b5718`:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q d1b5718 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-reset-check-ship
+   ```
+   then send it to a new folder (not the line it prints, which names r9's folder; this one must
+   print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/demo-reset-check && tar -C ~/.jakh-releases/demo-reset-check -xzf - && ls ~/.jakh-releases/demo-reset-check' < /home/jame17291/jakh-reset-check-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tool and check it arrived (must print
+   `d1b5718 CURRENT-RELEASE: ERP r9 live …`), and that no reset is running (must print
+   `inactive`, or `failed` after a failed night; `activating` means one is running, so wait):
+   ```bash
+   D=~/.jakh-releases/demo-reset-check/source/deploy/release/demo_reset.py; test -f "$D" && git -C ~/.jakh-releases/demo-reset-check/source log --oneline -1
+   systemctl is-active jakh-demo-reset.service
+   ```
+4. **VM:** install it, then show the comparison the nightly reset makes first:
+   ```bash
+   sudo python3 $D install; systemctl is-active jakh-demo-reset.timer
+   sudo python3 $D status | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["erp"], indent=1))'
+   ```
+   `install` must show `"sha256": "d683985a…dcd66"`, `"golden_matches_running_erp": true` and
+   `"identity": "recorded by install (the golden copy was taken from this container)"`, and the
+   timer `active`; `status` `"match": true` with `jakh-maintenance-r9-live` and release
+   `jakh-maintenance-20261025-r9` on both sides.
+
+If `install` ends with `STOPPED: Installed, but the nightly reset will refuse`, paste it: the
+new tool is installed and would refuse tonight's reset (and email) rather than restore a wrong
+copy. The fix is `sudo python3 $D golden --confirm demo` and then `install` again from the same
+tool (a minute or two of downtime).
 
 ## Previous hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24–25 October 2026: AI connections (MCP)
 
