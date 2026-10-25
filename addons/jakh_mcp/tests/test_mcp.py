@@ -18,7 +18,7 @@ from odoo.addons.jakh_branding.controllers.usage import USAGE_KEY_PARAMETER
 from odoo.addons.jakh_branding.models.demo_access import DEMO_ACCOUNTS_PARAMETER
 from odoo.addons.jakh_branding.models.view_as import DEMONSTRATION_PARAMETER
 
-from ..access import DISABLED_PARAMETER, SUBSCRIPTION_STATUS, SUBSCRIPTION_VALID_UNTIL
+from ..access import DISABLED_PARAMETER, DRAFTS_DISABLED_PARAMETER, SUBSCRIPTION_STATUS, SUBSCRIPTION_VALID_UNTIL
 
 USAGE_KEY = 'synthetic-usage-' + 'u' * 40
 CALLBACK = 'https://claude.ai/api/mcp/auth_callback'
@@ -39,6 +39,9 @@ class TestMcp(HttpCase):
         cls.engineer = new_test_user(cls.env, login='qa.mcp.engineer', password='qa.mcp.engineer.pass',
                                      groups='jakh_core.group_technical', context=context,
                                      company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
+        cls.manager = new_test_user(cls.env, login='qa.mcp.manager', password='qa.mcp.manager.pass',
+                                    groups='jakh_core.group_manager', context=context,
+                                    company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
         cls.codes = cls.env['jakh.cost.code'].create([
             {'code': 'QA-MCP-1', 'name': 'QA MCP concrete', 'company_id': cls.company.id},
             {'code': 'QA-MCP-2', 'name': 'QA MCP steel', 'company_id': cls.company.id}])
@@ -52,6 +55,7 @@ class TestMcp(HttpCase):
         self.parameters.set_bool(DEMONSTRATION_PARAMETER, False)
         self.parameters.set_bool(DEMO_ACCOUNTS_PARAMETER, False)
         self.parameters.set_bool(DISABLED_PARAMETER, False)
+        self.parameters.set_bool(DRAFTS_DISABLED_PARAMETER, False)
         self.report_subscription('active', fields.Date.to_string(fields.Date.today() + timedelta(days=30)))
 
     # ------------------------------------------------------------------ helpers
@@ -71,22 +75,25 @@ class TestMcp(HttpCase):
         body = {'client_name': 'QA Assistant', 'redirect_uris': [CALLBACK], 'token_endpoint_auth_method': 'none', **values}
         return self.http('/jakh/oauth/register', data=json.dumps(body), headers={'Content-Type': 'application/json'})
 
-    def authorize_params(self, client_id, verifier, state='qa-state'):
+    def authorize_params(self, client_id, verifier, state='qa-state', scope='jakh.read'):
         return {'response_type': 'code', 'client_id': client_id, 'redirect_uri': CALLBACK, 'state': state,
                 'code_challenge': challenge_for(verifier), 'code_challenge_method': 'S256',
-                'resource': self.base_url() + '/jakh/mcp', 'scope': 'jakh.read'}
+                'resource': self.base_url() + '/jakh/mcp', 'scope': scope}
 
-    def connect(self, user=None, password=None):
-        """The whole OAuth flow as Claude does it; returns (client_id, tokens)."""
+    def connect(self, user=None, password=None, scope='jakh.read', drafts=False):
+        """The whole OAuth flow as Claude does it; returns (client_id, tokens). drafts: the person leaves
+        "Also let it prepare drafts" ticked (only offered when the app asks for jakh.drafts)."""
         user = user or self.engineer
         client_id = self.register().json()['client_id']
         verifier = secrets.token_urlsafe(48)
-        params = self.authorize_params(client_id, verifier)
+        params = self.authorize_params(client_id, verifier, scope=scope)
         self.authenticate(user.login, password or 'qa.mcp.engineer.pass')
         page = self.http('/jakh/oauth/authorize', params=params)
         self.assertEqual(page.status_code, 200)
-        self.assertIn('Allow read-only access', page.text)
-        decision = self.http('/jakh/oauth/authorize', data=dict(params, decision='allow', csrf_token=self.csrf_token()),
+        offered = 'name="drafts"' in page.text
+        self.assertIn('Allow access' if offered else 'Allow read-only access', page.text)
+        decision = self.http('/jakh/oauth/authorize', data=dict(params, decision='allow', csrf_token=self.csrf_token(),
+                                                                **({'drafts': '1'} if drafts and offered else {})),
                              allow_redirects=False)
         self.assertEqual(decision.status_code, 303)
         location = urlsplit(decision.headers['Location'])
@@ -351,3 +358,119 @@ class TestMcp(HttpCase):
         refreshed = self.http('/jakh/oauth/token', data={'grant_type': 'refresh_token', 'client_id': client_id,
                                                           'refresh_token': tokens['refresh_token']})
         self.assertEqual(refreshed.status_code, 200, refreshed.text)
+
+    # ------------------------------------------------------------------ drafts through the Excel import
+
+    def tool_names(self, token):
+        return [tool['name'] for tool in self.rpc(token, 'tools/list').json()['result']['tools']]
+
+    def test_drafts_need_the_app_to_ask_the_person_to_allow_and_settings_to_allow(self):
+        self.assertEqual(self.http('/.well-known/oauth-authorization-server').json()['scopes_supported'], ['jakh.read', 'jakh.drafts'])
+        self.assertEqual(self.register().json()['scope'], 'jakh.read jakh.drafts')
+        _client, read, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass')
+        self.assertEqual(read['scope'], 'jakh.read')
+        self.assertNotIn('preview_import', self.tool_names(read['access_token']))
+        result, text = self.tool(read['access_token'], 'list_import_screens')
+        self.assertTrue(result['isError'])
+        self.assertIn('can only read', text)
+        _client, unticked, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass',
+                                                           scope='jakh.read jakh.drafts', drafts=False)
+        self.assertEqual(unticked['scope'], 'jakh.read', 'the person left drafts unticked')
+        _client, drafts, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass',
+                                                         scope='jakh.read jakh.drafts', drafts=True)
+        self.assertEqual(drafts['scope'], 'jakh.read jakh.drafts')
+        self.assertEqual(self.tool_names(drafts['access_token'])[-3:], ['list_import_screens', 'preview_import', 'import_drafts'])
+        init = self.rpc(drafts['access_token'], 'initialize', {'protocolVersion': '2025-06-18'}).json()['result']
+        self.assertIn('prepare drafts through the Excel import', init['instructions'])
+        self.assertEqual(self.env['jakh.mcp.grant'].sudo().search([('user_id', '=', self.manager.id)], order='id desc', limit=1).access,
+                         'drafts')
+        result, context = self.tool(drafts['access_token'], 'get_context')
+        self.assertIn('prepare drafts', context['access'])
+        # An administrator keeps AI apps read-only: the draft tools go away on every connection.
+        self.parameters.set_bool(DRAFTS_DISABLED_PARAMETER, True)
+        self.assertNotIn('import_drafts', self.tool_names(drafts['access_token']))
+        result, text = self.tool(drafts['access_token'], 'list_import_screens')
+        self.assertTrue(result['isError'])
+        client_id = self.register().json()['client_id']
+        self.authenticate(self.manager.login, 'qa.mcp.manager.pass')
+        page = self.http('/jakh/oauth/authorize', params=self.authorize_params(client_id, 'v' * 50, scope='jakh.read jakh.drafts'))
+        self.assertNotIn('name="drafts"', page.text)
+        self.assertIn('Allow read-only access', page.text)
+
+    def test_an_ai_app_previews_then_imports_drafts_through_the_excel_engine(self):
+        _client, tokens, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass',
+                                                         scope='jakh.read jakh.drafts', drafts=True)
+        token = tokens['access_token']
+        result, screens = self.tool(token, 'list_import_screens')
+        self.assertFalse(result['isError'], screens)
+        cost = next(screen for screen in screens['screens'] if screen['screen'] == 'cost_codes')
+        self.assertEqual([column['column'] for column in cost['sheets'][0]['columns']][:3], ['JAKH ID', 'Code', 'Name'])
+        rows = {'Cost codes': [{'Code': 'QA-AI-1', 'Name': 'AI concrete'},
+                               {'code': 'QA-AI-2', 'name': 'AI steel', 'Parent code': 'QA-AI-1', 'Colour': 'red'}]}
+        result, preview = self.tool(token, 'preview_import', screen='cost_codes', rows=rows)
+        self.assertFalse(result['isError'], preview)
+        self.assertTrue(preview['can_import'], preview)
+        self.assertEqual(preview['sheets'], {'Cost codes': {'created': 2, 'updated': 0, 'unchanged': 0}})
+        self.assertTrue(any('Colour' in note for note in preview['notes']), preview['notes'])
+        Codes = self.env['jakh.cost.code'].with_context(active_test=False)
+        self.assertFalse(Codes.search([('code', 'like', 'QA-AI-')]), 'a preview saves nothing')
+        result, done = self.tool(token, 'import_drafts', preview_id=preview['preview_id'])
+        self.assertFalse(result['isError'], done)
+        self.assertEqual(done['sheets'], {'Cost codes': {'created': 2, 'updated': 0, 'unchanged': 0}})
+        imported = Codes.search([('code', 'like', 'QA-AI-')], order='code')
+        self.assertEqual(imported.mapped('code'), ['QA-AI-1', 'QA-AI-2'])
+        self.assertEqual(imported[1].parent_id, imported[0])
+        self.assertEqual(imported.create_uid, self.manager, 'imported with the person\'s own rights')
+        result, text = self.tool(token, 'import_drafts', preview_id=preview['preview_id'])
+        self.assertTrue(result['isError'])
+        self.assertIn('already imported', text)
+        events = self.env['jakh.audit.event'].sudo().search([('actor_id', '=', self.manager.id)], order='id')
+        self.assertEqual([event.operation for event in events if event.operation.startswith(('mcp.', 'import.'))][-5:],
+                         ['mcp.list_import_screens', 'mcp.preview_import', 'import.xlsx', 'mcp.import_drafts', 'mcp.import_drafts'])
+        import_event = events.filtered(lambda event: event.operation == 'import.xlsx')
+        self.assertIn('AI connection', import_event.details)
+        self.assertIn('QA Assistant', import_event.details)
+
+    def test_invalid_rows_block_the_import_and_only_drafts_change(self):
+        project = self.env['project.project'].create({'name': 'QA AI Tower', 'company_id': self.company.id})
+        Wbs = self.env['jakh.wbs']
+        Wbs.create({'project_id': project.id, 'code': 'W1', 'name': 'Draft structure'})
+        released = Wbs.create({'project_id': project.id, 'code': 'W2', 'name': 'Released finishes'})
+        released.with_user(self.manager).action_release()
+        _client, tokens, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass',
+                                                         scope='jakh.read jakh.drafts', drafts=True)
+        token = tokens['access_token']
+        rows = {'WBS': [{'Project': 'QA AI Tower', 'Code': 'W1', 'Name': 'Structure'},
+                        {'Project': 'QA AI Tower', 'Code': 'W2', 'Name': 'Finishes renamed'},
+                        {'Project': 'QA AI Tower', 'Code': 'W3', 'Name': 'Services', 'Parent code': 'W9'}]}
+        result, preview = self.tool(token, 'preview_import', screen='wbs', rows=rows)
+        self.assertFalse(result['isError'], preview)
+        self.assertFalse(preview['can_import'])
+        self.assertIsNone(preview['preview_id'])
+        self.assertEqual(len(preview['errors']), 2, preview['errors'])
+        self.assertIn('row 2', preview['errors'][0])
+        self.assertIn('no longer a draft', preview['errors'][0])
+        self.assertIn('row 3', preview['errors'][1])
+        self.assertEqual(Wbs.search([('project_id', '=', project.id)], order='code').mapped('name'),
+                         ['Draft structure', 'Released finishes'], 'nothing changed')
+        for arguments, message in (({'preview_id': 999999}, 'No preview'),
+                                   ({'preview_id': 'x'}, 'preview_id is the number')):
+            result, text = self.tool(token, 'import_drafts', **arguments)
+            self.assertTrue(result['isError'])
+            self.assertIn(message, text)
+        for arguments, message in (({'screen': 'payroll', 'rows': rows}, 'Unknown screen'),
+                                   ({'screen': 'wbs', 'rows': {'Invoices': [{'Code': 'X'}]}}, 'Unknown sheet'),
+                                   ({'screen': 'wbs', 'rows': {'WBS': [{'Code': {'nested': 1}}]}}, 'values are text')):
+            result, text = self.tool(token, 'preview_import', **arguments)
+            self.assertTrue(result['isError'])
+            self.assertIn(message, text)
+        # Another person's valid preview cannot be imported on this connection.
+        result, preview = self.tool(token, 'preview_import', screen='wbs', rows={'WBS': rows['WBS'][:1]})
+        self.assertTrue(preview['can_import'], preview)
+        other = new_test_user(self.env, login='qa.mcp.manager2', password='qa.mcp.manager2.pass', groups='jakh_core.group_manager',
+                              company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        _client, theirs, _code, _verifier = self.connect(user=other, password='qa.mcp.manager2.pass',
+                                                         scope='jakh.read jakh.drafts', drafts=True)
+        result, text = self.tool(theirs['access_token'], 'import_drafts', preview_id=preview['preview_id'])
+        self.assertTrue(result['isError'])
+        self.assertEqual(Wbs.search([('code', '=', 'W1')]).name, 'Draft structure')

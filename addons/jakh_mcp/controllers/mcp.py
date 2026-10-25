@@ -5,7 +5,9 @@ or the person's own API key (Preferences, scope "AI connections (MCP)"). Browser
 never accepted here. Every tool call runs as that person (see models/tools.py) inside a
 savepoint, and is recorded in Business Audit with the tool, model and record count. Tool
 calls are refused with a readable message while access_state() says no: no active
-subscription, demo access ended, or AI connections switched off.
+subscription, demo access ended, or AI connections switched off. The draft tools are listed
+and run only on an OAuth connection the person allowed to prepare drafts, while Settings
+allows AI drafts; API keys and every other connection only read.
 
 A person who opens the address in a browser gets the same 401 and challenge, with a short
 English or Arabic page saying how to add it to an AI app instead of the JSON body.
@@ -21,8 +23,8 @@ from odoo.modules.module import get_manifest
 
 from odoo.addons.jakh_branding.models.demo_access import demo_accounts_on
 
-from ..access import DISABLED_PARAMETER, access_state, mcp_url, public_base, refusal
-from ..models.tools import TOOLS, ToolInputError
+from ..access import DISABLED_PARAMETER, DRAFTS_DISABLED_PARAMETER, access_state, mcp_url, public_base, refusal
+from ..models.tools import DRAFT_TOOLS, TOOLS, ToolInputError
 
 _logger = logging.getLogger(__name__)
 
@@ -40,6 +42,10 @@ INSTRUCTIONS = (
     'and fields their role can see. Everything is read-only. Start with get_context, then list_models and '
     'describe_model before searching. Prefer summarize_records for totals. Amounts carry their currency. '
     'Answer in the person\'s language (Arabic or English).')
+INSTRUCTIONS_DRAFTS = INSTRUCTIONS.replace('Everything is read-only.', (
+    'You may also prepare drafts through the Excel import: list_import_screens, then preview_import, then '
+    'import_drafts with the preview_id once every row is valid. Show the person the preview before importing. '
+    'Drafts only: people submit, approve, post and pay on their screens.'))
 
 
 def _respond(payload, status=200, headers=()):
@@ -166,6 +172,9 @@ class JakhMcp(http.Controller):
             return _rpc_error(message_id, -32602, 'params must be an object')
         context = dict(lang=user.lang or 'en_US', tz=user.tz or 'UTC',
                        allowed_company_ids=[user.company_id.id] + [company for company in user.company_ids.ids if company != user.company_id.id])
+        can_draft = bool(grant) and grant._jakh_can_draft() and not request.env(user=SUPERUSER_ID)[
+            'ir.config_parameter'].get_bool(DRAFTS_DISABLED_PARAMETER)
+        context.update(jakh_mcp_drafts=can_draft, jakh_mcp_client=grant.client_name if grant else 'API key')
         request.update_env(user=user.id, context=context)
         env = request.env
         if name == 'initialize':
@@ -174,11 +183,12 @@ class JakhMcp(http.Controller):
                 'protocolVersion': requested if requested in PROTOCOL_VERSIONS else PROTOCOL_VERSIONS[0],
                 'capabilities': {'tools': {'listChanged': False}},
                 'serverInfo': {'name': 'jakh-erp', 'title': 'JAKH ERP', 'version': get_manifest('jakh_mcp')['version']},
-                'instructions': INSTRUCTIONS}})
+                'instructions': INSTRUCTIONS_DRAFTS if can_draft else INSTRUCTIONS}})
         if name == 'ping':
             return _respond({'jsonrpc': '2.0', 'id': message_id, 'result': {}})
         if name == 'tools/list':
-            return _respond({'jsonrpc': '2.0', 'id': message_id, 'result': {'tools': list(TOOLS.values())}})
+            return _respond({'jsonrpc': '2.0', 'id': message_id, 'result': {
+                'tools': [tool for tool in TOOLS.values() if can_draft or tool['name'] not in DRAFT_TOOLS]}})
         if name != 'tools/call':
             return _rpc_error(message_id, -32601, 'Method not found')
         tool, arguments = params.get('name'), params.get('arguments') or {}
@@ -189,6 +199,10 @@ class JakhMcp(http.Controller):
         allowed, reason = access_state(env, user)
         if not allowed:
             return self._tool_result(message_id, refusal(env, reason), error=True)
+        if tool in DRAFT_TOOLS and not can_draft:
+            return self._tool_result(message_id, 'This connection can only read. To prepare drafts, the person connects the app '
+                                                 'again and leaves "Also let it prepare drafts" ticked (if Settings allows AI drafts).',
+                                     error=True)
         try:
             with env.cr.savepoint():
                 result = env['jakh.mcp.tools']._run_tool(tool, arguments)
@@ -211,11 +225,15 @@ class JakhMcp(http.Controller):
                          'result': {'content': [{'type': 'text', 'text': text}], 'isError': error}})
 
     def _record(self, env, grant, user, tool, arguments, result, error=None):
-        details = {'client': grant.client_name if grant else 'API key', 'model': arguments.get('model')}
+        details = {'client': grant.client_name if grant else 'API key', 'model': arguments.get('model'),
+                   'screen': arguments.get('screen'), 'preview_id': arguments.get('preview_id')}
         if isinstance(result, dict):
-            rows = result.get('records', result.get('groups', result.get('models')))
+            rows = result.get('records', result.get('groups', result.get('models', result.get('screens'))))
             if isinstance(rows, list):
                 details['records'] = len(rows)
+            if isinstance(result.get('sheets'), dict):
+                details['sheets'] = result['sheets']
+                details['errors'] = len(result.get('errors') or [])
         if error:
             details['refused'] = error
         resource = grant or user

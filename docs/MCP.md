@@ -1,9 +1,10 @@
-# AI connections (MCP), read-only
+# AI connections (MCP)
 
-Step 2 of the AI/Excel/Studio plan in `ROADMAP.md`. Addon `jakh_mcp`. Any AI app that
+Steps 2 and 4 of the AI/Excel/Studio plan in `ROADMAP.md`. Addon `jakh_mcp`. Any AI app that
 supports remote MCP connectors (Claude, ChatGPT, Claude Code and others) can read JAKH ERP
-as the signed-in person. It sees exactly what that person's role can see and cannot
-create, change, approve, post, pay or delete anything.
+as the signed-in person. It sees exactly what that person's role can see. It changes nothing,
+unless the person also allows it to prepare drafts (below): then it can add and change drafts
+through the reviewed Excel import, and still never approve, post, pay or delete.
 
 ## Who may connect
 
@@ -43,7 +44,7 @@ of them under Administration, AI connections.
 
 ## Tools
 
-All annotated read-only. Records come through the normal ORM as the person: record rules,
+The read tools, all annotated read-only. Records come through the normal ORM as the person: record rules,
 company scope, field groups (finance, HR) and designations apply.
 
 | Tool | What it does |
@@ -60,11 +61,37 @@ Never offered: technical, binary, chatter, token- or password-like fields; model
 the list (users, settings, security, audit, integrations, website enquiries). Text is cut at
 4,000 characters, link lists at 100 ids, an answer at 400 KB.
 
+## Drafts through the Excel import (step 4)
+
+The owner's rule: AI may make drafts only. A connection may prepare drafts when all three hold:
+
+1. the app asks for the scope `jakh.drafts` besides `jakh.read` (MCP clients ask for every scope
+   in `scopes_supported`);
+2. Settings, General, AI connections, **AI apps may prepare drafts** is on (the default; off keeps
+   every AI connection read-only, at once);
+3. the person leaves **Also let it prepare drafts** ticked on the consent page. Unticked, the
+   connection only reads. The connection list shows each connection's access.
+
+API keys always only read. Such a connection gets three more tools, which go through
+jakh_core's Excel engine (`docs/EXCEL.md`) as a filled workbook would; the rows travel as JSON
+(`models/excel_rows.py`):
+
+| Tool | What it does |
+|---|---|
+| `list_import_screens` | The screens this person can create records on (tender studies, contracts and BOQ, WBS, cost codes, locations, disciplines, purchase requests…) with each sheet's columns: required ones, choices, how to type links. |
+| `preview_import` | One screen's rows, `{"<sheet>": [{"<column>": value}]}`, checked by the engine and always rolled back: new, updated and unchanged per sheet, every row that cannot be imported (row numbers count the rows sent), notes on ignored columns. A `preview_id` when every row is valid. At most 500 rows per sheet. |
+| `import_drafts` | Imports exactly the rows of that preview, all or none, as the Import button does: new records are drafts with the screen's defaults; only drafts change; workflow fields are never columns; the person's own rights. A preview is the person's own, used once, and lasts about an hour. |
+
+The instructions the server sends ask the app to show the person the preview before importing.
+
 ## Audit
 
-Business Audit records `mcp.connected`, `mcp.disconnected`, `mcp.<tool>` (client, model,
-record count, and `refused` when the tool refused), `mcp.subscription` (each change of the
-reported state) and `mcp.switched_on` / `mcp.switched_off`. No record values are stored.
+Business Audit records `mcp.connected`, `mcp.disconnected`, `mcp.<tool>` (client, model or
+screen, record count, the preview's counts and error count, and `refused` when the tool
+refused), `mcp.subscription` (each change of the reported state), `mcp.switched_on` /
+`mcp.switched_off` and `mcp.drafts_switched_on` / `mcp.drafts_switched_off`. An AI import is
+also recorded as `import.xlsx` with source `AI connection` and the app's name. No record
+values are stored.
 
 ## Protocol and endpoints
 
@@ -78,7 +105,7 @@ authorization specification asks:
 | `GET /.well-known/oauth-protected-resource[/jakh/mcp]` | RFC 9728 resource metadata |
 | `GET /.well-known/oauth-authorization-server` | RFC 8414 server metadata (issuer is the system's own address) |
 | `POST /jakh/oauth/register` | RFC 7591 registration. Client IDs are signed with a per-database secret, not stored, so they survive the demo's nightly reset. Redirects: https, loopback http, or a reverse-domain private scheme |
-| `GET/POST /jakh/oauth/authorize` | Consent after the normal JAKH sign-in; PKCE S256 required; `resource` must be this `/jakh/mcp` |
+| `GET/POST /jakh/oauth/authorize` | Consent after the normal JAKH sign-in; PKCE S256 required; `resource` must be this `/jakh/mcp`; scopes `jakh.read` and `jakh.drafts` |
 | `POST /jakh/oauth/token` | Code (once, ten minutes) and refresh grants. Access tokens last one hour; refresh tokens 30 days and are replaced at every use |
 | `POST /jakh/oauth/revoke` | RFC 7009 |
 | `POST /jakh/subscription` | JAKH CRM's report (below) |

@@ -5,6 +5,9 @@ Discovery: protected resource metadata (RFC 9728) and authorization server metad
 the person to the consent page, which needs a normal JAKH ERP sign-in, and exchange the
 code with PKCE (S256 only). Tokens are bound to this system's /jakh/mcp address. Every
 answer is no-store; nothing here logs a request body or a token.
+
+Scopes: jakh.read always; jakh.drafts (prepare drafts through the reviewed Excel import) only
+when the app asks for it, the system allows it and the person leaves it ticked on the consent page.
 """
 import base64
 import binascii
@@ -14,7 +17,8 @@ from urllib.parse import unquote, urlencode, urlsplit
 from odoo import SUPERUSER_ID, fields, http
 from odoo.http import request
 
-from ..access import (AUTH_METHODS, MAX_NAME_LENGTH, MAX_REDIRECTS, SCOPE, access_state, client_secret,
+from ..access import (AUTH_METHODS, DRAFTS_DISABLED_PARAMETER, DRAFTS_SCOPE, MAX_NAME_LENGTH, MAX_REDIRECTS, SCOPES,
+                      access_state, client_secret,
                       mcp_url, pkce_matches, public_base, read_client, redirect_matches, refusal,
                       sign_client, valid_redirect)
 from ..models.grant import OAuthError
@@ -36,6 +40,12 @@ def _error(code, description='', status=400):
 
 def _sudo_env():
     return request.env(user=SUPERUSER_ID)
+
+
+def _drafts_offered(env, params):
+    """The app asked to prepare drafts and this system allows AI apps to."""
+    return (DRAFTS_SCOPE in (params.get('scope') or '').split()
+            and not env['ir.config_parameter'].sudo().get_bool(DRAFTS_DISABLED_PARAMETER))
 
 
 def _resource_ok(resource):
@@ -70,7 +80,7 @@ class JakhMcpOAuth(http.Controller):
                 type='http', auth='none', methods=['GET'], csrf=False, save_session=False, cors='*', readonly=True)
     def protected_resource(self, **_kwargs):
         base = public_base(request.httprequest)
-        return _json({'resource': base + '/jakh/mcp', 'authorization_servers': [base], 'scopes_supported': [SCOPE],
+        return _json({'resource': base + '/jakh/mcp', 'authorization_servers': [base], 'scopes_supported': list(SCOPES),
                       'bearer_methods_supported': ['header'], 'resource_name': 'JAKH ERP',
                       'resource_documentation': 'https://jakh.net/en/'})
 
@@ -81,7 +91,7 @@ class JakhMcpOAuth(http.Controller):
         return _json({
             'issuer': base, 'authorization_endpoint': base + '/jakh/oauth/authorize',
             'token_endpoint': base + '/jakh/oauth/token', 'registration_endpoint': base + '/jakh/oauth/register',
-            'revocation_endpoint': base + '/jakh/oauth/revoke', 'scopes_supported': [SCOPE],
+            'revocation_endpoint': base + '/jakh/oauth/revoke', 'scopes_supported': list(SCOPES),
             'response_types_supported': ['code'], 'response_modes_supported': ['query'],
             'grant_types_supported': ['authorization_code', 'refresh_token'],
             'code_challenge_methods_supported': ['S256'],
@@ -120,7 +130,7 @@ class JakhMcpOAuth(http.Controller):
         client_id = sign_client(env, name, uris, method)
         answer = {'client_id': client_id, 'client_id_issued_at': int(fields.Datetime.now().timestamp()), 'client_name': name,
                   'redirect_uris': uris, 'grant_types': grant_types, 'response_types': ['code'],
-                  'token_endpoint_auth_method': method, 'scope': SCOPE}
+                  'token_endpoint_auth_method': method, 'scope': ' '.join(SCOPES)}
         if method != 'none':
             answer.update(client_secret=client_secret(env, client_id), client_secret_expires_at=0)
         return _json(answer, status=201)
@@ -140,7 +150,7 @@ class JakhMcpOAuth(http.Controller):
             return client, 'invalid_request'
         if not _resource_ok(params.get('resource')):
             return client, 'invalid_target'
-        if params.get('scope') and set(params['scope'].split()) - {SCOPE}:
+        if params.get('scope') and set(params['scope'].split()) - set(SCOPES):
             return client, 'invalid_scope'
         return client, None
 
@@ -168,6 +178,7 @@ class JakhMcpOAuth(http.Controller):
         fields_ = {key: params.get(key) or '' for key in (
             'client_id', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'resource', 'scope', 'response_type')}
         return self._page(client_name=client['name'], user_name=request.env.user.name, blocked=None if allowed else refusal(request.env, reason),
+                          drafts_offered=_drafts_offered(request.env, params),
                           redirect_host=urlsplit(params['redirect_uri']).netloc or urlsplit(params['redirect_uri']).scheme,
                           params=fields_)
 
@@ -181,9 +192,10 @@ class JakhMcpOAuth(http.Controller):
         allowed, reason = access_state(request.env, request.env.user)
         if params.get('decision') != 'allow' or not allowed:
             return self._back_to_app(params, error='access_denied', error_description=None if allowed else reason)
+        access = 'drafts' if _drafts_offered(request.env, params) and params.get('drafts') == '1' else 'read'
         _grant, code = request.env['jakh.mcp.grant']._jakh_authorize(
             request.env.user, params['client_id'], client, params['redirect_uri'], params['code_challenge'],
-            mcp_url(request.httprequest))
+            mcp_url(request.httprequest), access=access)
         return self._back_to_app(params, code=code)
 
     # ------------------------------------------------------------------ tokens

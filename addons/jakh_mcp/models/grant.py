@@ -1,4 +1,5 @@
-"""One AI connection: a person allowed an AI app to read JAKH ERP as them.
+"""One AI connection: a person allowed an AI app to read JAKH ERP as them (and, if they
+allowed that too, to prepare drafts through the reviewed Excel import).
 
 A row starts pending with a ten-minute authorization code, becomes connected when the app
 exchanges the code (PKCE), and holds only SHA-256 hashes of its current access token (one
@@ -12,7 +13,7 @@ from urllib.parse import urlsplit
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError
 
-from ..access import ACCESS_PREFIX, REFRESH_PREFIX, SCOPE, access_state, digest, new_token
+from ..access import ACCESS_PREFIX, DRAFTS_SCOPE, REFRESH_PREFIX, SCOPE, access_state, digest, new_token
 
 CODE_LIFETIME = timedelta(minutes=10)
 ACCESS_LIFETIME = timedelta(hours=1)
@@ -38,6 +39,8 @@ class McpGrant(models.Model):
     client_name = fields.Char(string='AI app', required=True, readonly=True,
                               help='The name the app gave itself when it registered.')
     redirect_host = fields.Char(string='Returns to', readonly=True)
+    access = fields.Selection([('read', 'Read only'), ('drafts', 'Read and prepare drafts')], string='Access',
+                              required=True, readonly=True, default='read')
     state = fields.Selection([('pending', 'Waiting for the app'), ('active', 'Connected'), ('ended', 'Disconnected')],
                              required=True, readonly=True, default='pending')
     connected_at = fields.Datetime(readonly=True)
@@ -64,14 +67,15 @@ class McpGrant(models.Model):
     # ------------------------------------------------------------------ OAuth steps (superuser)
 
     @api.model
-    def _jakh_authorize(self, user, client_id, client, redirect_uri, challenge, resource):
+    def _jakh_authorize(self, user, client_id, client, redirect_uri, challenge, resource, access='read'):
         """Record the person's consent; return the one-time authorization code."""
         code = new_token()
         grant = super(McpGrant, self.sudo()).create({
             'user_id': user.id, 'client_name': client['name'], 'client_ref': client_id,
             'redirect_host': urlsplit(redirect_uri).netloc or urlsplit(redirect_uri).scheme,
             'redirect_uri': redirect_uri, 'resource': resource, 'code_hash': digest(code),
-            'code_challenge': challenge, 'code_expires_at': fields.Datetime.now() + CODE_LIFETIME})
+            'code_challenge': challenge, 'code_expires_at': fields.Datetime.now() + CODE_LIFETIME,
+            'access': 'drafts' if access == 'drafts' else 'read'})
         return grant, code
 
     def _jakh_tokens(self):
@@ -84,7 +88,14 @@ class McpGrant(models.Model):
             'access_hash': digest(access), 'access_expires_at': now + ACCESS_LIFETIME,
             'refresh_hash': digest(refresh), 'refresh_expires_at': now + REFRESH_LIFETIME})
         return {'access_token': access, 'token_type': 'Bearer', 'expires_in': int(ACCESS_LIFETIME.total_seconds()),
-                'refresh_token': refresh, 'scope': SCOPE}
+                'refresh_token': refresh, 'scope': self._jakh_scope()}
+
+    def _jakh_scope(self):
+        self.ensure_one()
+        return SCOPE + (' ' + DRAFTS_SCOPE if self.sudo().access == 'drafts' else '')
+
+    def _jakh_can_draft(self):
+        return bool(self) and self.sudo().access == 'drafts'
 
     def _jakh_check_user(self):
         allowed, reason = access_state(self.env, self.user_id)

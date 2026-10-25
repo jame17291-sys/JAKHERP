@@ -26,8 +26,13 @@ SUBSCRIPTION_STATUS = 'jakh_mcp.subscription_status'
 SUBSCRIPTION_VALID_UNTIL = 'jakh_mcp.subscription_valid_until'
 SUBSCRIPTION_REPORTED_AT = 'jakh_mcp.subscription_reported_at'
 REGISTRATION_SECRET = 'jakh_mcp.registration_secret'
+# Set when an administrator keeps AI apps read-only on this system (Settings).
+DRAFTS_DISABLED_PARAMETER = 'jakh_mcp.drafts_disabled'
 
 SCOPE = 'jakh.read'
+# Preparing drafts through the reviewed Excel import; only when the person allowed it.
+DRAFTS_SCOPE = 'jakh.drafts'
+SCOPES = (SCOPE, DRAFTS_SCOPE)
 CLIENT_PREFIX = 'jakhmcp.'
 ACCESS_PREFIX = 'jakhmcp_at_'
 REFRESH_PREFIX = 'jakhmcp_rt_'

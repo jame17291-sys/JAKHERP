@@ -1,9 +1,14 @@
-"""Read-only tools for AI apps. Each runs as the signed-in person through the normal ORM.
+"""Tools for AI apps. Each runs as the signed-in person through the normal ORM.
 
 Record rules, company scope, field groups (finance, HR) and designation access apply as
 they do on screen; nothing here uses sudo for business data. Only the listed business
 models are offered, only scalar, link and list fields, and never technical, binary or
-secret-looking fields. No tool creates, changes, approves, posts, pays or deletes.
+secret-looking fields. The read tools create, change, approve, post, pay or delete nothing.
+
+The draft tools (DRAFT_TOOLS) are offered only on a connection the person allowed to prepare
+drafts (controllers/mcp.py). They go through jakh_core's Excel engine like a filled workbook:
+a preview that is always rolled back, then an import of exactly the previewed rows, all or
+none, drafts only, recorded in Business Audit. They never approve, post, pay or delete.
 """
 import re
 from datetime import date, datetime
@@ -11,6 +16,8 @@ from datetime import date, datetime
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 from odoo.tools import html2plaintext
+
+from odoo.addons.jakh_core.excel_registry import GROUPS, SHEETS
 
 # The business records an assistant may read, in the order the contracting flow uses them.
 MODELS = (
@@ -44,6 +51,8 @@ MAX_IDS = 100
 MAX_LIMIT = 200
 MAX_READ = 50
 DEFAULT_FIELDS = 20
+MAX_IMPORT_ROWS = 500   # per sheet and call; a workbook may hold 10,000
+MAX_CELL = 2000
 
 
 class ToolInputError(ValueError):
@@ -198,7 +207,10 @@ class McpTools(models.AbstractModel):
                           for company in user.company_ids],
             'default_company_id': user.company_id.id,
             'today': fields.Date.context_today(self).isoformat(),
-            'access': 'read-only: the records and fields your role can see; nothing can be created, changed, approved, posted, paid or deleted',
+            'access': ('read the records and fields your role can see, and prepare drafts through the Excel import '
+                       '(list_import_screens, preview_import, import_drafts); nothing can be approved, posted, paid or deleted'
+                       if self.env.context.get('jakh_mcp_drafts') else
+                       'read-only: the records and fields your role can see; nothing can be created, changed, approved, posted, paid or deleted'),
         }
 
     def _tool_list_models(self):
@@ -300,6 +312,117 @@ class McpTools(models.AbstractModel):
         except AccessError as error:
             raise ToolInputError(str(error)) from error
 
+    # ------------------------------------------------------------------ drafts through the Excel import
+
+    def _import_screen(self, screen):
+        group = GROUPS.get(screen) if isinstance(screen, str) else None
+        if not group or not all(model in self.env for model in group['sheets']):
+            raise ToolInputError('Unknown screen. Call list_import_screens for the screens you can import.')
+        return group
+
+    def _tool_list_import_screens(self):
+        Transfer = self.env['jakh.excel.transfer']
+        screens = []
+        for key, group in GROUPS.items():
+            if not all(model in self.env for model in group['sheets']) or not self.env[group['sheets'][0]].has_access('create'):
+                continue
+            try:
+                sheets = Transfer.new({'group_key': key})._sheets()
+            except AccessError:
+                continue
+            entry = {'screen': key, 'title': group['title'][0], 'sheets': []}
+            if group.get('note') == 'boq_intake':
+                entry['note'] = "A tender study's BOQ lines are not imported here: the study's Import BOQ (reviewed intake) is for them."
+            for model, spec, columns in sheets:
+                described = []
+                defaults = self.env[model].default_get([column.name for column in columns])
+                for column in columns:
+                    item = {'column': column.label, 'field': column.name, 'type': column.kind}
+                    if column.required and column.name not in defaults:
+                        item['required'] = True
+                    if column.key:
+                        item['identifies'] = 'With JAKH ID blank, a row with an existing code updates that record.'
+                    if column.info:
+                        item['reference_only'] = True
+                    if column.selection:
+                        item['choices'] = [label for _value, label in column.selection]
+                    if column.kind == 'many2one':
+                        item['type'] = 'link'
+                        item['links_to'] = self.env['ir.model']._get(column.relation).name
+                        item['type_it_as'] = ' or '.join(column.match) + ', exactly as in JAKH ERP, or #123 for JAKH ID 123'
+                        if column.within:
+                            item['looked_up_within'] = 'the same row\'s %s' % column.within[1].split('.')[0]
+                    if column.kind == 'date':
+                        item['format'] = 'YYYY-MM-DD'
+                    described.append(item)
+                entry['sheets'].append({'sheet': spec['title'][0], 'model': model,
+                                        'columns': [{'column': 'JAKH ID', 'field': 'id', 'type': 'integer',
+                                                     'note': 'Blank for a new record; the id of a record to change.'}] + described})
+            screens.append(entry)
+        return {'screens': screens, 'rules': (
+            'Rows become drafts with the screen\'s defaults; only drafts can be changed; workflow fields are not columns. '
+            'Send rows to preview_import first, fix every reported row, then import_drafts with the preview_id.')}
+
+    def _checked_rows(self, group, rows):
+        if not isinstance(rows, dict) or not rows:
+            raise ToolInputError('rows is an object: {"<sheet>": [{"<column>": value, ...}, ...]}.')
+        names = {}
+        for model in group['sheets']:
+            for name in (model, *SHEETS[model]['title']):
+                names[name.strip().lower()] = model
+        checked, seen = {}, set()
+        for sheet, items in rows.items():
+            model = names.get(sheet.strip().lower()) if isinstance(sheet, str) else None
+            if not model:
+                raise ToolInputError('Unknown sheet %r for this screen; use a sheet from list_import_screens.' % sheet)
+            if model in seen:
+                raise ToolInputError('Sheet %r is given twice.' % sheet)
+            seen.add(model)
+            if not isinstance(items, list) or not 1 <= len(items) <= MAX_IMPORT_ROWS:
+                raise ToolInputError('Each sheet is a list of 1 to %d rows.' % MAX_IMPORT_ROWS)
+            for number, item in enumerate(items, 1):
+                if not isinstance(item, dict) or len(item) > 60:
+                    raise ToolInputError('%s row %d must be an object of column: value.' % (sheet, number))
+                for key, value in item.items():
+                    if not isinstance(key, str) or not (value is None or isinstance(value, (str, int, float, bool))):
+                        raise ToolInputError('%s row %d: values are text, numbers, true/false or null.' % (sheet, number))
+                    if isinstance(value, str) and len(value) > MAX_CELL:
+                        raise ToolInputError('%s row %d: a value is longer than %d characters.' % (sheet, number, MAX_CELL))
+            checked[sheet] = items
+        return checked
+
+    def _preview_result(self, transfer, summary, errors, notes, can_import):
+        title = transfer._title
+        return {'preview_id': transfer.id if can_import else None, 'can_import': can_import,
+                'sheets': {title(SHEETS[model]['title']): counts for model, counts in summary.items()},
+                'errors': errors[:200], 'notes': notes,
+                'next': ('Nothing was saved. Call import_drafts with this preview_id to keep exactly these rows.' if can_import else
+                         'Nothing was saved. Fix the rows listed in errors (row numbers count the rows you sent, from 1) and preview again.'
+                         if errors else 'Nothing was saved and nothing would change.')}
+
+    def _tool_preview_import(self, screen, rows, company_id=None):
+        tools = self._company_env(company_id)
+        group = tools._import_screen(screen)
+        checked = tools._checked_rows(group, rows)
+        company = tools.env.company
+        transfer = tools.env['jakh.excel.transfer'].create({
+            'group_key': screen, 'company_id': company.id, 'mcp_rows': checked,
+            'filename': 'AI connection: %s' % (tools.env.context.get('jakh_mcp_client') or 'API key')})
+        summary, errors, notes, can_import = transfer._mcp_preview()
+        return tools._preview_result(transfer, summary, errors, notes, can_import)
+
+    def _tool_import_drafts(self, preview_id):
+        if type(preview_id) is not int:
+            raise ToolInputError('preview_id is the number preview_import returned.')
+        transfer = self.env['jakh.excel.transfer'].browse(preview_id).exists()
+        if not transfer or transfer.create_uid != self.env.user or not transfer.mcp_rows:
+            raise ToolInputError('No preview with this preview_id; call preview_import again.')
+        if transfer.state == 'done':
+            raise ToolInputError('These rows were already imported.')
+        summary, notes = transfer._mcp_import(self.env.context.get('jakh_mcp_client'))
+        return {'imported': True, 'sheets': {transfer._title(SHEETS[model]['title']): counts for model, counts in summary.items()},
+                'notes': notes, 'next': 'The records are drafts. People review, submit and approve them on their screens.'}
+
     @api.model
     def _run_tool(self, name, arguments):
         method = getattr(self, '_tool_' + name, None) if name in TOOLS else None
@@ -324,14 +447,20 @@ _FIELDS = {'type': 'array', 'items': {'type': 'string'}, 'maxItems': 40,
 _SEARCH = {'type': 'string', 'maxLength': 200, 'description': 'Text the record name contains.'}
 _COMPANY = {'type': 'integer', 'description': 'Only this company (an id from get_context). Omit for all your companies.'}
 _READ = {'readOnlyHint': True, 'destructiveHint': False, 'idempotentHint': True, 'openWorldHint': False}
+_DRAFTS = {'readOnlyHint': False, 'destructiveHint': False, 'idempotentHint': False, 'openWorldHint': False}
+_ROWS = {'type': 'object', 'description': (
+    'The rows per sheet: {"<sheet>": [{"<column>": value, ...}, ...]}. Sheets and columns as list_import_screens names '
+    'them (the column heading or its field). JAKH ID blank or left out for a new record. Values are text, numbers, '
+    'true/false or null; links as their code or name, or #123; dates YYYY-MM-DD. At most 500 rows per sheet.'),
+    'additionalProperties': {'type': 'array', 'items': {'type': 'object'}}}
 
 
-def _tool(name, title, description, properties=None, required=()):
+def _tool(name, title, description, properties=None, required=(), annotations=_READ):
     schema = {'type': 'object', 'properties': properties or {}, 'additionalProperties': False}
     if required:
         schema['required'] = list(required)
     return name, {'name': name, 'title': title, 'description': description, 'inputSchema': schema,
-                  'annotations': dict(_READ, title=title)}
+                  'annotations': dict(annotations, title=title)}
 
 
 TOOLS = dict([
@@ -362,4 +491,19 @@ TOOLS = dict([
     _tool('get_role_centre', 'Role centre', 'The person\'s role centre: key figures with the previous period and trend, '
           'and reminders of what waits for them (certificates, unbilled work, overdue invoices and more).',
           {'period': {'type': 'string', 'enum': ['month', 'quarter', 'year'], 'default': 'month'}}),
+    _tool('list_import_screens', 'List import screens', 'The data-entry screens this person can prepare drafts on '
+          '(tender studies, contracts with their BOQ, WBS, cost codes, locations, disciplines, purchase requests and more), '
+          'with each sheet\'s columns: required ones, choices, and how to type links. Call this before preview_import.'),
+    _tool('preview_import', 'Preview drafts', 'Check rows for one screen exactly as the Excel import would, and save nothing: '
+          'per sheet how many records would be new, updated or unchanged, and every row that cannot be imported with the '
+          'reason. Returns a preview_id when every row is valid. A preview is kept for about an hour.',
+          {'screen': {'type': 'string', 'description': 'A screen from list_import_screens, for example "cost_codes".'},
+           'rows': _ROWS, 'company_id': _COMPANY}, ['screen', 'rows']),
+    _tool('import_drafts', 'Import the previewed drafts', 'Import exactly the rows of one valid preview, all of them or none: '
+          'new records are drafts, and only drafts change. Nothing is submitted, approved, posted, paid or deleted; people do '
+          'that on their screens. Recorded in Business Audit.',
+          {'preview_id': {'type': 'integer', 'description': 'The preview_id preview_import returned.'}}, ['preview_id'],
+          annotations=_DRAFTS),
 ])
+# Offered only on a connection the person allowed to prepare drafts (controllers/mcp.py).
+DRAFT_TOOLS = ('list_import_screens', 'preview_import', 'import_drafts')

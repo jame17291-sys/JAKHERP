@@ -10,18 +10,27 @@
           <t t-else="">
             <ul class="small ps-3">
               <li>It can read the records and figures your role can already see.</li>
-              <li>It cannot create, change, approve, post, pay or delete anything.</li>
+              <li t-if="not drafts_offered">It cannot create, change, approve, post, pay or delete anything.</li>
+              <li t-else="">It cannot approve, post, pay or delete anything, or change a record that is no longer a draft.</li>
               <li>Every request it makes is recorded. You can disconnect it at any time in Preferences, AI connections.</li>
             </ul>
             <p class="small text-muted">The name above is the one the app gave itself. After you allow it, you return to <code t-out="redirect_host"/>.</p>
           </t>
-          <form method="post" action="/jakh/oauth/authorize" class="d-flex gap-2 mt-3">
+          <form method="post" action="/jakh/oauth/authorize" class="mt-3">
             <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
             <t t-foreach="params" t-as="key">
               <input type="hidden" t-att-name="key" t-att-value="params[key]"/>
             </t>
-            <button t-if="not blocked" type="submit" name="decision" value="allow" class="btn btn-primary">Allow read-only access</button>
-            <button type="submit" name="decision" value="deny" class="btn btn-secondary">Cancel</button>
+            <div t-if="drafts_offered and not blocked" class="form-check small mb-3">
+              <input type="checkbox" class="form-check-input" name="drafts" value="1" id="jakh_mcp_drafts" checked="checked"/>
+              <label class="form-check-label" for="jakh_mcp_drafts">Also let it prepare drafts: new records, and changes to drafts, on the screens that have an Excel import. Each import is previewed first and keeps all rows or none.</label>
+            </div>
+            <div class="d-flex gap-2">
+              <button t-if="not blocked" type="submit" name="decision" value="allow" class="btn btn-primary">
+                <t t-if="drafts_offered">Allow access</t><t t-else="">Allow read-only access</t>
+              </button>
+              <button type="submit" name="decision" value="deny" class="btn btn-secondary">Cancel</button>
+            </div>
           </form>
         </t>
       </div>

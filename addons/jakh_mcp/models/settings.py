@@ -1,6 +1,7 @@
 from odoo import api, fields, models
 
-from ..access import DISABLED_PARAMETER, SUBSCRIPTION_REPORTED_AT, SUBSCRIPTION_STATUS, subscription_valid_until
+from ..access import (DISABLED_PARAMETER, DRAFTS_DISABLED_PARAMETER, SUBSCRIPTION_REPORTED_AT, SUBSCRIPTION_STATUS,
+                      subscription_valid_until)
 from odoo.addons.jakh_branding.models.demo_access import demo_accounts_on
 
 
@@ -27,13 +28,18 @@ class Settings(models.TransientModel):
     jakh_mcp_allowed = fields.Boolean(
         string='AI connections (MCP)',
         help='People can connect AI apps such as Claude or ChatGPT to read JAKH ERP as themselves, read-only.')
+    jakh_mcp_drafts_allowed = fields.Boolean(
+        string='AI apps may prepare drafts',
+        help='When the person allows it, a connected AI app may prepare drafts through the reviewed Excel import.')
     jakh_mcp_state = fields.Char(string='AI connection status', compute='_compute_jakh_mcp_state')
     jakh_mcp_address = fields.Char(string='AI connection address', compute='_compute_jakh_mcp_state')
 
     @api.model
     def get_values(self):
         values = super().get_values()
-        values['jakh_mcp_allowed'] = not self.env['ir.config_parameter'].sudo().get_bool(DISABLED_PARAMETER)
+        parameters = self.env['ir.config_parameter'].sudo()
+        values['jakh_mcp_allowed'] = not parameters.get_bool(DISABLED_PARAMETER)
+        values['jakh_mcp_drafts_allowed'] = not parameters.get_bool(DRAFTS_DISABLED_PARAMETER)
         return values
 
     def set_values(self):
@@ -43,6 +49,11 @@ class Settings(models.TransientModel):
             parameters.set_bool(DISABLED_PARAMETER, not self.jakh_mcp_allowed)
             self.env['jakh.audit.event']._append(self.env.company, 'mcp.switched_on' if self.jakh_mcp_allowed else 'mcp.switched_off',
                                                  self.env['ir.model']._get('jakh.mcp.grant'), {})
+        if parameters.get_bool(DRAFTS_DISABLED_PARAMETER) != (not self.jakh_mcp_drafts_allowed):
+            parameters.set_bool(DRAFTS_DISABLED_PARAMETER, not self.jakh_mcp_drafts_allowed)
+            self.env['jakh.audit.event']._append(
+                self.env.company, 'mcp.drafts_switched_on' if self.jakh_mcp_drafts_allowed else 'mcp.drafts_switched_off',
+                self.env['ir.model']._get('jakh.mcp.grant'), {})
 
     @api.depends('jakh_mcp_allowed')
     def _compute_jakh_mcp_state(self):
