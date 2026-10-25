@@ -276,6 +276,23 @@ upstream apps, the live data kept as it is.
 - `accept-rehearsal` copied the failed receipt's `"disposable_stack_removed": false`;
   `b11b84e` checks after the clean-up whether any rehearsal object is left.
 
+**r10 (prepared 26 October 2026; parent: live r9).** The AI connection address explains itself in
+a browser (`jakh_mcp`, `docs/MCP.md`); code and Arabic catalog only, no version changes, no new
+modules, no upstream apps, the live data kept as it is.
+
+- `release.py`: r9's values as parent (image `sha256:11a5b804…a31ea` from r9's build receipt,
+  folder `maintenance-20261025-r9`, `jakh-maintenance-r9-live`, `jakh-pdf-r9`).
+  `MODULES = ('jakh_mcp',)` (upgraded so the release compiles and checks it; nothing in the
+  database depends on it), `NEW_MODULES = ()`. `GATEWAY_CHANGES` stays `False`.
+- `promoted_launcher.py`: r9 appended to `PARENTS` (source manifest `7d891074…5f20`),
+  `EXPECTED_PARENT_RUNTIME` = r9's runtime manifest (`1a5fb6a4…5e48`),
+  `EXPECTED_FILE_COUNT = 3` (3 changed). r9's build ran from `0e4252c` in its first attempt;
+  its addons are `4d9b31e`'s.
+- `expected-delta.json`: the 3 `jakh_mcp` files changed since r9's addons; `source_commit` is
+  `17b9f4c`.
+- Retake the demo's golden copy after the cut-over: since `298fbce` the nightly reset refuses a
+  golden copy taken from another image (and emails), and every release builds a new one.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

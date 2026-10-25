@@ -1,30 +1,12 @@
 {
- "release": "jakh-maintenance-20261025-r9",
- "source_commit": "4d9b31e1a77baa50ceaa53037c097b54846c1357",
- "basis": "Live r8 runtime (addons from 47953e9, the same as f28ac6a) compared with the reviewed commit; no new addons; no new upstream apps",
+ "release": "jakh-maintenance-20261026-r10",
+ "source_commit": "17b9f4c6743c5ed1cd813f81b995a7a36cb2e7bc",
+ "basis": "Live r9 runtime (addons from 0e4252c, the same as 4d9b31e) compared with the reviewed commit; no new addons; no new upstream apps",
  "changed": [
-  "addons/jakh_core/__manifest__.py",
-  "addons/jakh_core/i18n/ar.po",
-  "addons/jakh_core/models/__init__.py",
-  "addons/jakh_core/security/ir.access.csv",
-  "addons/jakh_core/tests/__init__.py",
-  "addons/jakh_estimate/__manifest__.py",
-  "addons/jakh_estimate/i18n/ar.po",
-  "addons/jakh_estimate/tests/__init__.py",
-  "addons/jakh_operations/__manifest__.py",
-  "addons/jakh_operations/i18n/ar.po",
-  "addons/jakh_operations/tests/__init__.py"
+  "addons/jakh_mcp/controllers/mcp.py",
+  "addons/jakh_mcp/i18n/ar.po",
+  "addons/jakh_mcp/tests/test_mcp.py"
  ],
- "new": [
-  "addons/jakh_core/excel_registry.py",
-  "addons/jakh_core/models/excel_transfer.py",
-  "addons/jakh_core/tests/excel_helpers.py",
-  "addons/jakh_core/tests/test_excel.py",
-  "addons/jakh_core/views/excel_views.xml",
-  "addons/jakh_estimate/tests/test_excel_estimate.py",
-  "addons/jakh_estimate/views/excel_views.xml",
-  "addons/jakh_operations/tests/test_excel_operations.py",
-  "addons/jakh_operations/views/excel_views.xml"
- ],
+ "new": [],
  "removed": []
 }
