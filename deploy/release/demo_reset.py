@@ -24,6 +24,13 @@ filestore as they are; the ERP stopped; the golden copy restored; the ERP starte
 at demo.jakh.net; every account applied again and compared. Any failure puts the safety copy
 back, starts the ERP and emails the backups' alert address. Nothing secret is printed; the
 account export stays in a root-only folder and is deleted with the run's other files.
+
+golden records which ERP it copied (the app container's image ID and its release name). The
+reset restores nothing when the running ERP is another image, or the golden copy has no
+recorded image: a release that upgrades modules adds tables and screens an older copy lacks
+(r8, r9), so it records reset-refused and emails the alert address instead. install records
+the identity for a golden copy taken before this check, if it was taken from the running
+container itself.
 """
 import argparse
 import datetime
@@ -33,6 +40,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -49,6 +57,11 @@ CRM_STATE = Path('/var/lib/jakh-crm')
 TENANT = 'demo'
 KEEP_GOLDEN, KEEP_RUNS = 2, 3
 ERP_UID = '101:101'
+SYSTEMD = Path('/etc/systemd/system')
+# Where release.py's run_app binds the launcher facts (their SHA-256 pinned in the command).
+FACTS_IN_CONTAINER = '/run/control/facts.json'
+RELEASE_NAME = re.compile(r'[a-z0-9][a-z0-9.-]{0,79}')
+NEXT_STEP = "retake the golden copy (demo_reset.py golden --confirm demo) from the running release's checkout"
 SERVICE = 'jakh-demo-reset.service'
 UNITS = {
     SERVICE: '[Unit]\nDescription=JAKH demo ERP nightly reset\nAfter=docker.service\n\n[Service]\nType=oneshot\n'
@@ -90,6 +103,13 @@ print('JAKH_STEP_C ' + json.dumps(result))
 
 class Stop(RuntimeError):
     pass
+
+
+class Refused(Stop):
+    """The reset restored nothing: the golden copy is not from the running ERP's image."""
+    def __init__(self, message, details):
+        super().__init__(message)
+        self.details = details
 
 
 def require(condition, message):
@@ -189,6 +209,53 @@ def demo_app(cfg):
     return found[0]
 
 
+def erp_identity(app):
+    """Which ERP this is: the container's image ID (a container never changes image, and every
+    release builds a new one) and, when its launcher facts say so, the release name."""
+    info = inspect(app) or {}
+    require(re.fullmatch(r'sha256:[0-9a-f]{64}', info.get('Image') or ''), 'No image ID for %s' % app)
+    return {'app': app, 'image': info['Image'], 'release': launcher_release(info)}
+
+
+def launcher_release(info):
+    """The 'release' of the launcher facts the container binds and its command pins by SHA-256;
+    None when there are none (nothing else of the private facts is read out)."""
+    args = list((info.get('Config') or {}).get('Cmd') or [])
+    pinned = args[args.index('--facts-sha256') + 1] if '--facts-sha256' in args[:-1] else None
+    for mount in info.get('Mounts') or []:
+        if pinned and mount.get('Type') == 'bind' and mount.get('Destination') == FACTS_IN_CONTAINER:
+            try:
+                if file_sha(mount['Source']) != pinned:
+                    return None
+                release = json.loads(Path(mount['Source']).read_text()).get('release')
+            except (OSError, ValueError, KeyError, AttributeError):
+                return None
+            return release if isinstance(release, str) and RELEASE_NAME.fullmatch(release) else None
+    return None
+
+
+def described(identity):
+    return '%s (release %s, image %s)' % (identity.get('app'), identity.get('release') or 'unknown', (identity.get('image') or '')[:19])
+
+
+def golden_mismatch(golden, running):
+    """Why the golden copy must not be restored under the running ERP, or None."""
+    recorded = golden.get('erp') or {}
+    if not recorded.get('image'):
+        return 'the golden copy %s has no recorded ERP image' % golden['stamp']
+    if recorded['image'] != running['image']:
+        return 'the golden copy %s was taken from %s; the running ERP is %s' % (golden['stamp'], described(recorded), described(running))
+    return None
+
+
+def docker_time(value):
+    """Docker's UTC timestamp ('2026-10-25T07:01:02.123456789Z'), to the second; None if unreadable."""
+    try:
+        return datetime.datetime.strptime((value or '')[:19], '%Y-%m-%dT%H:%M:%S').replace(tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+
+
 def db_user_and_image(cfg):
     info = inspect(cfg['db_container'])
     require(info and info['State']['Running'], 'The database container %s is not running' % cfg['db_container'])
@@ -277,10 +344,36 @@ def put_back(cfg, folder, manifest):
         'chown -R %s "/data/filestore/%s"' % (cfg['database'], ERP_UID, cfg['database']))
 
 
-def golden_folder():
+def golden_pointer():
     pointer = STATE / 'golden.json'
     require(pointer.is_file(), 'No golden copy yet: run demo_reset.py golden --confirm demo')
-    return STATE / 'golden' / json.loads(pointer.read_text())['stamp']
+    return json.loads(pointer.read_text())
+
+
+def golden_folder():
+    return STATE / 'golden' / golden_pointer()['stamp']
+
+
+def adopt_identity(golden, running):
+    """A golden copy taken before golden recorded the ERP's identity: record the running ERP's
+    for it only when it was copied from this very container (golden's receipt names it, and
+    the container already existed then; its image cannot have changed since). Returns the
+    golden pointer and how its identity is known."""
+    if (golden.get('erp') or {}).get('image'):
+        return golden, 'recorded by golden'
+    done_path = STATE / 'golden.receipt.json'
+    done = json.loads(done_path.read_text()) if done_path.is_file() else {}
+    created = docker_time((inspect(running['app']) or {}).get('Created'))
+    taken = datetime.datetime.strptime(golden['stamp'], '%Y-%m-%dT%H%M%SZ').replace(tzinfo=datetime.timezone.utc)
+    if done.get('stamp') != golden['stamp']:
+        return golden, 'unknown: no golden receipt for %s' % golden['stamp']
+    if done.get('app') != running['app']:
+        return golden, 'unknown: the golden copy was taken from %s, the running ERP is %s' % (done.get('app'), running['app'])
+    if not created or created >= taken:
+        return golden, 'unknown: %s was created after the golden copy' % running['app']
+    golden = {**golden, 'erp': {**running, 'recorded_by': 'install'}}
+    private_write(STATE / 'golden.json', json.dumps(golden) + '\n')
+    return golden, 'recorded by install (the golden copy was taken from this container)'
 
 
 def prune(parent, keep):
@@ -323,7 +416,7 @@ def stage_plan(_args):
     app = demo_app(cfg)
     pointer = STATE / 'golden.json'
     timer = run('systemctl', 'is-active', 'jakh-demo-reset.timer', check=False)
-    report({'app': app, 'database': cfg['database'], 'hostname': cfg['hostname'],
+    report({'app': app, 'erp': erp_identity(app), 'database': cfg['database'], 'hostname': cfg['hostname'],
             'enquiries_in_demo_database': int(psql(cfg, 'select count(*) from jakh_website_enquiry')),
             'crm_import_receipt': (CRM_STATE / 'import.receipt.json').is_file(),
             'golden': json.loads(pointer.read_text()) if pointer.is_file() else None,
@@ -335,6 +428,7 @@ def stage_golden(args):
     cfg = config_from_record()
     release = release_module()
     app = demo_app(cfg)
+    erp = erp_identity(app)
     held = crm_held_enquiries()
     step_c = erp_shell(cfg, app, STEP_C_SCRIPT % (held,), 'JAKH_STEP_C')
     receipt('step-c', {'enquiries_before': step_c['enquiries'], 'deleted': step_c['deleted'], 'not_in_crm': step_c['not_in_crm']})
@@ -356,31 +450,44 @@ def stage_golden(args):
     for name, details in manifest['files'].items():
         require(any(line.split()[:1] == [str(details['bytes'])] and line.endswith('/' + name) for line in listed.splitlines()),
                 'The bucket copy of %s does not match its size' % name)
-    private_write(STATE / 'golden.json', json.dumps({'stamp': folder.name, 'bucket': destination}) + '\n')
+    private_write(STATE / 'golden.json', json.dumps({'stamp': folder.name, 'bucket': destination, 'erp': erp}) + '\n')
     private_write(CONFIG, json.dumps(cfg, indent=1, sort_keys=True) + '\n')
     prune(STATE / 'golden', KEEP_GOLDEN)
-    report(receipt('golden', {'stamp': folder.name, 'bucket': destination, 'app': app, 'step_c': step_c,
+    report(receipt('golden', {'stamp': folder.name, 'bucket': destination, 'app': app, 'erp': erp, 'step_c': step_c,
                               'bytes': {name: details['bytes'] for name, details in manifest['files'].items()}}))
 
 
 def stage_install(_args):
     golden_folder()
     require(CONFIG.is_file(), 'Run golden first (it writes %s)' % CONFIG)
+    running = erp_identity(demo_app(config()))
+    golden, known = adopt_identity(golden_pointer(), running)
+    mismatch = golden_mismatch(golden, running)
+    # Installed either way: this tool refuses a wrong golden copy, an older installed one does not.
     INSTALL_DIR.mkdir(mode=0o755, parents=True, exist_ok=True)
     for name in ('demo_reset.py', 'release.py', 'tenant_records.py'):
         shutil.copy2(HERE / name, INSTALL_DIR / name)
     for name, text in UNITS.items():
-        Path('/etc/systemd/system', name).write_text(text)
+        (SYSTEMD / name).write_text(text)
     run('systemctl', 'daemon-reload')
     run('systemctl', 'enable', '--now', 'jakh-demo-reset.timer')
     report(receipt('install', {'installed': str(INSTALL_DIR / 'demo_reset.py'), 'sha256': file_sha(INSTALL_DIR / 'demo_reset.py'),
-                               'timer': out('systemctl', 'is-active', 'jakh-demo-reset.timer'), 'at': '22:00 UTC (02:00 UAE)'}))
+                               'timer': out('systemctl', 'is-active', 'jakh-demo-reset.timer'), 'at': '22:00 UTC (02:00 UAE)',
+                               'golden': {'stamp': golden['stamp'], 'erp': golden.get('erp'), 'identity': known},
+                               'running_erp': running, 'golden_matches_running_erp': not mismatch}))
+    require(not mismatch, 'Installed, but the nightly reset will refuse: %s; %s' % (mismatch, NEXT_STEP))
 
 
 def reset(cfg, release, run_folder):
-    golden = golden_folder()
-    golden_manifest = checked_copy(golden)
+    pointer = golden_pointer()
     app = demo_app(cfg)
+    running = erp_identity(app)
+    mismatch = golden_mismatch(pointer, running)
+    if mismatch:
+        raise Refused('%s; nothing was restored: %s' % (mismatch, NEXT_STEP),
+                      {'golden': {'stamp': pointer['stamp'], 'erp': pointer.get('erp')}, 'running_erp': running})
+    golden = STATE / 'golden' / pointer['stamp']
+    golden_manifest = checked_copy(golden)
     ok, reason = release.restart_check(app)
     require(ok, '%s would refuse to start again (%s); nothing was changed' % (app, reason))
     state = erp_shell(cfg, app, EXPORT_SCRIPT, 'JAKH_RESET_EXPORT')
@@ -412,7 +519,7 @@ def reset(cfg, release, run_folder):
         put_back(cfg, run_folder / 'before', safety)
         start_app(cfg, app, release)
         raise Stop('%s; the database as it was before the reset is back' % error) from None
-    return {'app': app, 'golden': golden.name, 'users': len(state['users']), 'created': applied['created'],
+    return {'app': app, 'erp': running, 'golden': golden.name, 'users': len(state['users']), 'created': applied['created'],
             'updated': applied['updated']}
 
 
@@ -434,6 +541,12 @@ def stage_reset(_args):
         run_folder = STATE / 'runs' / stamp()
         try:
             result = reset(cfg, release_module(), run_folder)
+        except Refused as error:
+            receipt('reset-refused', {'error': str(error)[:1000], 'next': NEXT_STEP, **error.details})
+            alert(cfg, 'JAKH demo reset refused', 'The nightly reset of the demo ERP restored nothing; the demo keeps '
+                  "today's data and accounts: %s.\n\nOn the VM: sudo python3 <checkout>/deploy/release/demo_reset.py golden "
+                  '--confirm demo, then install. See %s.' % (str(error)[:1000], STATE / 'reset-refused.receipt.json'))
+            raise
         except Exception as error:
             receipt('reset-failed', {'error': str(error)[:1000], 'run': run_folder.name})
             alert(cfg, 'JAKH demo reset failed', 'The nightly reset of the demo ERP failed: %s\n\nSee %s on the VM.'
@@ -446,9 +559,23 @@ def stage_reset(_args):
         report(receipt('reset', {**result, 'run': run_folder.name}))
 
 
+def identity_status():
+    """The golden copy's ERP beside the running one: the reset's first check."""
+    pointer = STATE / 'golden.json'
+    golden = json.loads(pointer.read_text()) if pointer.is_file() else None
+    try:
+        running = erp_identity(demo_app(config()))
+    except (Stop, OSError) as error:
+        return {'golden': golden and golden.get('erp'), 'running': None, 'match': None, 'error': str(error)[:500]}
+    mismatch = golden_mismatch(golden, running) if golden else 'no golden copy yet'
+    return {'golden': golden and golden.get('erp'), 'running': running, 'match': not mismatch,
+            **({'why_not': mismatch, 'next': NEXT_STEP} if mismatch else {})}
+
+
 def stage_status(_args):
-    report({name: json.loads((STATE / ('%s.receipt.json' % name)).read_text()) if (STATE / ('%s.receipt.json' % name)).is_file() else None
-            for name in ('golden', 'install', 'reset', 'reset-failed')})
+    report({**{name: json.loads((STATE / ('%s.receipt.json' % name)).read_text()) if (STATE / ('%s.receipt.json' % name)).is_file() else None
+               for name in ('golden', 'install', 'reset', 'reset-refused', 'reset-failed')},
+            'erp': identity_status()})
 
 
 STAGES = {'plan': stage_plan, 'golden': stage_golden, 'install': stage_install, 'reset': stage_reset, 'status': stage_status}

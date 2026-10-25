@@ -130,6 +130,28 @@ final backup and starts r8 and `jakh-pdf-r8` again; if step 6 already ran, retak
 copy from r8's tools (`~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
 golden --confirm demo`) and check the timer is active.
 
+## Prepared, not live: the nightly demo reset refuses a golden copy from another release (25 October 2026)
+
+`deploy/release/demo_reset.py` on `main` after r9's tools (not in `0e4252c` or `535c8b7`;
+r9's steps above are unchanged and use r9's own tools). `golden` now records the
+ERP it copied (the app container's image ID and its release name), and the nightly reset
+restores nothing when the running ERP is another image or the golden copy has no recorded
+image: it records `reset-refused` ("retake the golden copy (demo_reset.py golden --confirm
+demo)") and emails the backups' alert address instead of quietly removing a release's new
+tables and screens. `status` shows the comparison. How it works: `docs/DEMO-ACCESS.md`, "The
+golden copy must come from the running release".
+
+Not on the VM yet: it arrives the next time the owner runs `demo_reset.py install` from a
+checkout at or after this commit, normally in the next release's golden-copy step. Run there
+after r9's step 6, `install` records r9's identity for the golden copy r9 took (taken from
+`jakh-maintenance-r9-live` itself), so the first reset after it restores as usual; `status`
+then shows `"match": true`. Running r9's or older tools' `install` later puts back the
+tool without the check until the next newer `install`.
+
+Checked locally: portable tests with Docker simulated (match, another image, no recorded
+image, `install` recording or refusing to record an older copy's identity, `status`). Nothing
+ran on the VM.
+
 ## Current hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24 October 2026: AI connections (MCP)
 
 The owner ran every VM stage on 24 October from the reviewed commit `47953e9` (a first attempt

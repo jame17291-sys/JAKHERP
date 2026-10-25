@@ -83,12 +83,14 @@ Every night at 22:00 UTC the demo database goes back to its **golden copy**, and
 changes because of it (`deploy/release/demo_reset.py`, account handling in
 `addons/jakh_branding/models/demo_reset.py`):
 
-1. Every account is exported from the running ERP, by login: password hash and authenticator
+1. The ERP image the golden copy was taken from is compared with the running ERP's; a
+   different or missing one stops the reset here, nothing touched (see below).
+2. Every account is exported from the running ERP, by login: password hash and authenticator
    secret, active, expiry, groups, companies, language, time zone, contact name and email,
    last sign-in, API keys and passkeys, plus the CRM's keys and the demo switches.
-2. A safety copy of the database and its filestore is taken (the ERP stopped).
-3. The golden copy is restored, the ERP started and checked at `demo.jakh.net`.
-4. Every account is applied again and compared with the export (login, password hash, active,
+3. A safety copy of the database and its filestore is taken (the ERP stopped).
+4. The golden copy is restored, the ERP started and checked at `demo.jakh.net`.
+5. Every account is applied again and compared with the export (login, password hash, active,
    expiry, groups, last sign-in must all match).
 
 Any failure puts the safety copy back, starts the ERP and emails the backups' alert address.
@@ -96,6 +98,35 @@ The ERP is down for about a minute. A lead whose account the golden copy does no
 it back with a new user ID, so they sign in again with the same password. Designations
 (Users & Access policies) come from the golden copy itself, so it is taken after they are
 prepared. The account export is root-only on the VM and deleted after each run.
+
+### The golden copy must come from the running release
+
+Every release builds a new ERP image, and one that upgrades modules adds tables, screens and
+data an older golden copy lacks (r8, r9). The launcher's guard notices only changed module
+versions or required modules, so restoring an older copy used to remove the release's new
+features every night without a word. Now `golden` records which ERP it copied: the app
+container's image ID and the release name from its launcher facts (in `golden.json` and the
+golden receipt). Before exporting or stopping anything, the reset compares that image with
+the running ERP's. If they differ, or the golden copy has no recorded image, it restores
+nothing (the demo keeps the day's data and accounts), records a `reset-refused` receipt
+and emails the backups' alert address, every night until the golden copy is retaken from
+the running release's checkout:
+
+```bash
+sudo python3 deploy/release/demo_reset.py golden --confirm demo
+```
+
+then `install`. Only the image decides; the container name and release name are there for
+people. `demo_reset.py status` shows the golden copy's ERP beside the running one
+(`erp.match`), and `plan` shows the running one. A release that upgrades modules on the demo
+still retakes the golden copy right after its cut-over; forgetting it now means a refused
+reset and an email instead of a quietly broken demo.
+
+A golden copy taken before this check (r9's and earlier) has no recorded image. `install`
+records the running ERP's for it only when it was taken from that very container: the golden
+receipt names the running container, and that container already existed when the copy was
+taken (a container never changes image). Otherwise `install` still installs the tool and the
+timer, then stops with "Installed, but the nightly reset will refuse": retake the golden copy.
 
 ### Step C and the golden copy (owner, once, after the ERP release with demo accounts)
 
@@ -126,6 +157,7 @@ two) and in the backup bucket (`demo-golden/<stamp>/`).
 sudo python3 deploy/release/demo_reset.py install
 ```
 installs the tool in `/opt/jakh-demo-reset` and the daily `jakh-demo-reset.timer`
-(22:00 UTC). `demo_reset.py status` shows the last golden copy, reset or failure. To change
+(22:00 UTC). `demo_reset.py status` shows the last golden copy, reset, refusal or failure,
+and whether the golden copy matches the running ERP. To change
 the demo's settings or sample data for good, change them in the ERP and run `golden` again;
 step C has nothing left to delete then.

@@ -5,6 +5,7 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import shutil
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -18,6 +19,11 @@ spec.loader.exec_module(tool)
 CFG = {'db_container': 'jakh-db', 'database': 'jakh_prod', 'data_volume': 'jakh-data', 'app_network': 'deploy_private',
        'app_alias': 'app', 'hostname': 'demo.jakh.net', 'gateway': 'jakh-gateway', 'bucket': 'gs://bucket',
        'alert_to': 'alerts@example.com', 'sender': 'notifications@example.com'}
+RUNNING, R9, R8 = 'jakh-erp-live', 'jakh-maintenance-20261025-r9', 'jakh-maintenance-20261024-r8'
+IMAGE_R9, IMAGE_R8 = 'sha256:' + '9' * 64, 'sha256:' + '8' * 64
+# The running ERP's identity; the golden copy below is taken from it unless a test says otherwise.
+MATCH = {'app': RUNNING, 'image': IMAGE_R9, 'release': R9}
+STAMP = '2026-10-24T000000Z'
 
 
 def account(login, password='hash-1', expires=False, active=True):
@@ -38,16 +44,28 @@ class DemoReset(unittest.TestCase):
             self.addCleanup(patcher.stop)
         self.calls = []
 
-    def golden(self, data=b'golden'):
-        folder = tool.STATE / 'golden' / '2026-10-24T000000Z'
+    def golden(self, data=b'golden', erp=MATCH):
+        folder = tool.STATE / 'golden' / STAMP
         folder.mkdir(parents=True)
         for name in ('database.dump', 'filestore.tar'):
             (folder / name).write_bytes(data + name.encode())
         manifest = {'database': 'jakh_prod', 'owner': 'jakh_app',
                     'files': {name: {'sha256': tool.file_sha(folder / name), 'bytes': 1} for name in ('database.dump', 'filestore.tar')}}
         (folder / 'manifest.json').write_text(json.dumps(manifest))
-        (tool.STATE / 'golden.json').write_text(json.dumps({'stamp': folder.name}))
+        (tool.STATE / 'golden.json').write_text(json.dumps({'stamp': folder.name, **({'erp': erp} if erp else {})}))
         return folder
+
+    def container(self, image=IMAGE_R9, release=R9, created='2026-10-23T09:00:00.123456789Z', pinned=True):
+        """docker inspect of a launcher-started ERP: its facts bound read-only, their SHA-256 in the command."""
+        facts = self.root / 'releases' / 'launcher-facts.private.json'
+        facts.parent.mkdir(exist_ok=True)
+        facts.write_text(json.dumps({'schema': 2, 'release': release, 'owner_login': 'owner-private@example.com'}))
+        pin = tool.file_sha(facts) if pinned else '0' * 64
+        return {'Image': image, 'Created': created, 'State': {'Running': True},
+                'Config': {'Cmd': ['-B', '/run/control/promoted_launcher.py', 'serve', '--facts', '/run/control/facts.json',
+                                   '--facts-sha256', pin, '--config', '/run/control/clone.conf']},
+                'Mounts': [{'Type': 'bind', 'Source': str(facts), 'Destination': '/run/control/facts.json'},
+                           {'Type': 'volume', 'Name': 'jakh-data', 'Destination': '/var/lib/jakh-odoo'}]}
 
     def crm_import(self, ids=('s-1', 's-2'), exported=None):
         exports = tool.CRM_STATE / 'exports'
@@ -94,7 +112,8 @@ class DemoReset(unittest.TestCase):
             folder.mkdir(parents=True)
             return {'files': {'database.dump': {'bytes': 1}, 'filestore.tar': {'bytes': 1}}}
         with mock.patch.multiple(tool, config_from_record=lambda: dict(CFG), release_module=lambda: release,
-                                 demo_app=lambda cfg: 'jakh-erp-live', erp_shell=self.fake('step-c', step_c),
+                                 demo_app=lambda cfg: RUNNING, inspect=lambda name: self.container(),
+                                 erp_shell=self.fake('step-c', step_c),
                                  stop_app=self.fake('stop'), start_app=self.fake('start'), take_copy=self.fake('copy', fake_copy),
                                  run=fake_run, out=fake_out), redirect_stdout(io.StringIO()):
             tool.stage_golden(SimpleNamespace(confirm='demo'))
@@ -109,6 +128,9 @@ class DemoReset(unittest.TestCase):
         done = json.loads((tool.STATE / 'step-c.receipt.json').read_text())
         self.assertEqual((done['deleted'], done['not_in_crm']), (2, 0))
         self.assertNotIn('private@example.com', (tool.STATE / 'golden.receipt.json').read_text())
+        # The ERP it copied: the reset compares it with the running one.
+        self.assertEqual(json.loads((tool.STATE / 'golden.json').read_text())['erp'], MATCH)
+        self.assertEqual(json.loads((tool.STATE / 'golden.receipt.json').read_text())['erp'], MATCH)
 
     def test_golden_refuses_unknown_enquiries_unprepared_designations_or_an_erp_that_would_not_start(self):
         with self.assertRaisesRegex(tool.Stop, 'confirm with --confirm demo'):
@@ -130,10 +152,10 @@ class DemoReset(unittest.TestCase):
                     self.golden_run(step_c, restart)
                 self.assertNotIn('stop', self.calls, 'the ERP is never stopped')
 
-    def reset_run(self, applied, after=None, golden_data=b'golden'):
-        self.golden()
+    def reset_run(self, applied, after=None, golden_data=b'golden', golden_erp=MATCH):
+        self.golden(erp=golden_erp)
         if golden_data != b'golden':
-            (tool.STATE / 'golden/2026-10-24T000000Z/database.dump').write_bytes(golden_data)
+            (tool.STATE / 'golden' / STAMP / 'database.dump').write_bytes(golden_data)
         before = {'users': [account('admin'), account('demo.abc', 'hash-lead', '2026-10-27 10:00:00')]}
         answers = {'JAKH_RESET_EXPORT': [before, after or before], 'JAKH_RESET_APPLY': [applied]}
         release = SimpleNamespace(restart_check=lambda app: (True, ''))
@@ -145,25 +167,65 @@ class DemoReset(unittest.TestCase):
 
         def put_back(cfg, folder, manifest):
             self.calls.append('put_back:' + folder.name)
-        with mock.patch.multiple(tool, config=lambda: dict(CFG), release_module=lambda: release, demo_app=lambda cfg: 'jakh-erp-live',
+        with mock.patch.multiple(tool, config=lambda: dict(CFG), release_module=lambda: release, demo_app=lambda cfg: RUNNING,
                                  erp_shell=shell, stop_app=self.fake('stop'), start_app=self.fake('start'),
                                  take_copy=self.fake('copy', lambda cfg, folder: folder.mkdir(parents=True) or {'owner': 'x'}),
                                  put_back=put_back, run=self.fake('docker', SimpleNamespace(returncode=0, stdout=b'', stderr=b'')),
-                                 inspect=lambda name: {'State': {'Running': True}},
-                                 alert=lambda cfg, subject, text: alerts.append(subject)), redirect_stdout(io.StringIO()):
+                                 inspect=lambda name: self.container(),
+                                 alert=lambda cfg, subject, text: alerts.append((subject, text))), redirect_stdout(io.StringIO()):
             try:
                 tool.stage_reset(None)
             finally:
-                self.alerts = alerts
+                self.alerts = [subject for subject, _text in alerts]
+                self.alert_texts = [text for _subject, text in alerts]
 
     def test_reset_restores_the_golden_copy_and_puts_every_account_back(self):
         self.reset_run({'users': 2, 'created': 1, 'updated': 1, 'unmatched': []})
-        self.assertEqual(self.calls, ['JAKH_RESET_EXPORT', 'stop', 'copy', 'put_back:2026-10-24T000000Z', 'start', 'docker',
+        self.assertEqual(self.calls, ['JAKH_RESET_EXPORT', 'stop', 'copy', 'put_back:' + STAMP, 'start', 'docker',
                                       'JAKH_RESET_APPLY', 'docker', 'JAKH_RESET_EXPORT'])
         done = json.loads((tool.STATE / 'reset.receipt.json').read_text())
         self.assertEqual((done['users'], done['created'], done['updated']), (2, 1, 1))
+        self.assertEqual(done['erp'], MATCH, 'the golden copy was taken from the running image')
         self.assertFalse(list((tool.STATE / 'runs').glob('*/accounts.private.json')), 'the account export is deleted')
         self.assertEqual(self.alerts, [])
+
+    def assert_refused(self, message):
+        """Nothing exported, stopped or restored; a reset-refused receipt and the alert email say what to do."""
+        self.assertEqual(self.calls, [], 'the ERP is not touched')
+        refused = json.loads((tool.STATE / 'reset-refused.receipt.json').read_text())
+        self.assertIn(message, refused['error'])
+        self.assertIn('retake the golden copy (demo_reset.py golden --confirm demo)', refused['error'])
+        self.assertIn('retake the golden copy (demo_reset.py golden --confirm demo)', refused['next'])
+        self.assertEqual(refused['running_erp'], MATCH)
+        self.assertEqual(self.alerts, ['JAKH demo reset refused'])
+        self.assertIn('golden --confirm demo', self.alert_texts[0])
+        self.assertFalse((tool.STATE / 'reset-failed.receipt.json').exists())
+        self.assertFalse((tool.STATE / 'reset.receipt.json').exists())
+        return refused
+
+    def test_a_golden_copy_from_another_release_is_never_restored(self):
+        """r9 adds a table and screens r8's golden copy lacks, with unchanged versions: restoring
+        it would quietly remove them every night."""
+        older = {'app': 'jakh-maintenance-r8-live', 'image': IMAGE_R8, 'release': R8}
+        with self.assertRaisesRegex(tool.Refused, 'was taken from jakh-maintenance-r8-live .release %s' % R8):
+            self.reset_run({}, golden_erp=older)
+        refused = self.assert_refused('the running ERP is %s (release %s' % (RUNNING, R9))
+        self.assertEqual(refused['golden'], {'stamp': STAMP, 'erp': older})
+
+    def test_a_golden_copy_without_a_recorded_erp_is_never_restored(self):
+        with self.assertRaisesRegex(tool.Refused, 'has no recorded ERP image'):
+            self.reset_run({}, golden_erp=None)
+        self.assertEqual(self.assert_refused('the golden copy %s has no recorded ERP image' % STAMP)['golden'],
+                         {'stamp': STAMP, 'erp': None})
+
+    def test_only_the_image_decides_not_the_container_name_or_release_label(self):
+        """A container recreated from the same image (another name) still matches; the same name on
+        another image does not."""
+        self.reset_run({'users': 2, 'created': 1, 'updated': 1, 'unmatched': []},
+                       golden_erp={'app': 'jakh-maintenance-r9-live', 'image': IMAGE_R9, 'release': None})
+        self.assertTrue((tool.STATE / 'reset.receipt.json').is_file())
+        golden = {'stamp': STAMP, 'erp': {**MATCH, 'image': IMAGE_R8}}
+        self.assertIn('was taken from', tool.golden_mismatch(golden, MATCH))
 
     def test_a_failed_apply_or_a_changed_account_puts_the_database_back_as_it_was(self):
         with self.assertRaisesRegex(tool.Stop, 'Accounts not kept.*as it was before the reset is back'):
@@ -182,6 +244,94 @@ class DemoReset(unittest.TestCase):
         changed = {'users': [account('admin'), account('demo.abc', 'other-hash', '2026-10-27 10:00:00')]}
         self.assertEqual(tool.account_keys(same), tool.account_keys(json.loads(json.dumps(same))))
         self.assertNotEqual(sorted(tool.account_keys(same)), sorted(tool.account_keys(changed)))
+
+    def test_the_identity_is_the_image_and_the_release_of_the_pinned_facts_only(self):
+        with mock.patch.object(tool, 'inspect', lambda name: self.container()):
+            identity = tool.erp_identity(RUNNING)
+        self.assertEqual(identity, MATCH)
+        self.assertNotIn('owner-private', json.dumps(identity), 'nothing else of the private facts is read out')
+        changed = self.container(pinned=False)   # the facts file is not the one the command pins
+        no_facts = {**self.container(), 'Mounts': []}
+        odd_release = self.container(release='r9; rm -rf /')
+        for info in (changed, no_facts, odd_release):
+            with mock.patch.object(tool, 'inspect', lambda name, info=info: info):
+                self.assertEqual(tool.erp_identity(RUNNING), {**MATCH, 'release': None})
+        with mock.patch.object(tool, 'inspect', lambda name: {'Image': 'jakh-erp:latest'}), \
+                self.assertRaisesRegex(tool.Stop, 'No image ID'):
+            tool.erp_identity(RUNNING)
+
+    def install_run(self, golden_erp=None, golden_app=RUNNING, created='2026-10-23T09:00:00.123456789Z', image=IMAGE_R9):
+        """install against a golden copy whose receipt names golden_app, the running container
+        created at `created` from `image`."""
+        self.golden(erp=golden_erp)
+        (tool.STATE / 'golden.receipt.json').write_text(json.dumps({'stamp': STAMP, 'app': golden_app}))
+        tool.CONFIG.parent.mkdir(parents=True)
+        tool.CONFIG.write_text(json.dumps(CFG))
+        self.systemd, self.opt = self.root / 'systemd', self.root / 'opt'
+        self.systemd.mkdir()
+        printed = io.StringIO()
+        with mock.patch.multiple(tool, INSTALL_DIR=self.opt, SYSTEMD=self.systemd, demo_app=lambda cfg: RUNNING,
+                                 inspect=lambda name: self.container(image=image, created=created),
+                                 run=self.fake('systemctl', SimpleNamespace(returncode=0, stdout=b'', stderr=b'')),
+                                 out=lambda *args, **kwargs: 'active'), redirect_stdout(printed):
+            try:
+                tool.stage_install(None)
+            finally:
+                self.assertEqual(sorted(path.name for path in self.systemd.iterdir()), sorted(tool.UNITS), 'installed either way')
+                self.assertTrue((self.opt / 'demo_reset.py').is_file())
+        return json.loads((tool.STATE / 'install.receipt.json').read_text())
+
+    def test_install_records_the_running_erp_for_a_golden_copy_taken_from_that_container(self):
+        """The first install after this change: r9's golden copy predates the check, so the first
+        nightly reset must not refuse it."""
+        done = self.install_run()
+        self.assertTrue(done['golden_matches_running_erp'])
+        self.assertIn('recorded by install', done['golden']['identity'])
+        self.assertEqual(json.loads((tool.STATE / 'golden.json').read_text())['erp'], {**MATCH, 'recorded_by': 'install'})
+        self.assertIsNone(tool.golden_mismatch(tool.golden_pointer(), MATCH), 'the next reset restores it')
+
+    def test_install_never_records_an_erp_the_golden_copy_was_not_taken_from(self):
+        cases = [({'golden_app': 'jakh-maintenance-r8-live'}, 'taken from jakh-maintenance-r8-live, the running ERP is'),
+                 ({'created': '2026-10-24T05:00:00.000000001Z'}, 'was created after the golden copy')]
+        for kwargs, why in cases:
+            with self.subTest(why=why):
+                shutil.rmtree(tool.STATE, ignore_errors=True)
+                shutil.rmtree(self.root / 'etc', ignore_errors=True)
+                shutil.rmtree(self.root / 'systemd', ignore_errors=True)
+                with self.assertRaisesRegex(tool.Stop, 'Installed, but the nightly reset will refuse: the golden copy %s has no '
+                                            'recorded ERP image; retake the golden copy' % STAMP):
+                    self.install_run(**kwargs)
+                done = json.loads((tool.STATE / 'install.receipt.json').read_text())
+                self.assertFalse(done['golden_matches_running_erp'])
+                self.assertIn(why, done['golden']['identity'])
+                self.assertNotIn('erp', json.loads((tool.STATE / 'golden.json').read_text()))
+
+    def test_install_after_golden_keeps_its_identity_and_warns_on_another_image(self):
+        self.assertTrue(self.install_run(golden_erp=MATCH)['golden_matches_running_erp'])
+        for path in (tool.STATE, self.root / 'etc', self.root / 'systemd'):
+            shutil.rmtree(path)
+        with self.assertRaisesRegex(tool.Stop, 'nightly reset will refuse: the golden copy %s was taken from' % STAMP):
+            self.install_run(golden_erp=MATCH, image=IMAGE_R8)
+
+    def test_status_shows_the_golden_copys_erp_beside_the_running_one(self):
+        self.golden(erp={'app': 'jakh-maintenance-r8-live', 'image': IMAGE_R8, 'release': R8})
+        printed = io.StringIO()
+        with mock.patch.multiple(tool, config=lambda: dict(CFG), demo_app=lambda cfg: RUNNING,
+                                 inspect=lambda name: self.container()), redirect_stdout(printed):
+            tool.stage_status(None)
+        shown = json.loads(printed.getvalue())
+        self.assertIn('reset-refused', shown)
+        self.assertEqual((shown['erp']['golden']['image'], shown['erp']['running']['image'], shown['erp']['match']),
+                         (IMAGE_R8, IMAGE_R9, False))
+        self.assertIn('golden --confirm demo', shown['erp']['next'])
+        (tool.STATE / 'golden.json').write_text(json.dumps({'stamp': STAMP, 'erp': MATCH}))
+        with mock.patch.multiple(tool, config=lambda: dict(CFG), demo_app=lambda cfg: RUNNING, inspect=lambda name: self.container()):
+            self.assertEqual(tool.identity_status(), {'golden': MATCH, 'running': MATCH, 'match': True})
+
+        def no_erp(cfg):
+            raise tool.Stop('Expected one running ERP')
+        with mock.patch.multiple(tool, config=lambda: dict(CFG), demo_app=no_erp):
+            self.assertEqual(tool.identity_status()['error'], 'Expected one running ERP')
 
     def test_scripts_compile_and_the_timer_runs_at_two_in_the_uae(self):
         for script in (tool.EXPORT_SCRIPT, tool.APPLY_SCRIPT, tool.STEP_C_SCRIPT % (['s-1'],)):
