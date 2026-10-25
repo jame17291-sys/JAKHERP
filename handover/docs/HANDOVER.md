@@ -16,7 +16,8 @@ The latest ERP release is r9 (`jakh-maintenance-20261025-r9`, live on 25 October
 `demo.jakh.net`; jakh.net is the website only). It has eleven addons including the
 client/subcontractor portal, governed PDFs through the sandboxed PDF service and 3 worker
 processes. r7 added time-limited demo accounts for leads, given out by JAKH CRM, with a nightly
-02:00 UAE reset, and Excel export for every user; r8 added read-only AI connections (MCP,
+02:00 UAE reset (it first completed on 25 October after `7bcfced`; the 24 October run failed
+safely), and Excel export for every user; r8 added read-only AI connections (MCP,
 `jakh_mcp`, `docs/MCP.md`) for leads with valid demo access; r9 adds Excel templates and
 imports (preview first, drafts only) for the first data-entry screens (`docs/EXCEL.md`).
 `deploy/CURRENT-RELEASE.md` is the
