@@ -3,6 +3,81 @@
 Updated 25 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
+## Prepared, not live: ERP r10 at demo.jakh.net (`jakh-maintenance-20261026-r10`): the AI connection address explains itself in a browser
+
+What it changes: the section "Prepared, not live: the AI connection address explains itself in
+a browser" below (`17b9f4c`). Release commit `29ca986`.
+
+Parent: the live r9 (`jakh-maintenance-r9-live`, image `sha256:11a5b804…a31ea`, source manifest
+`7d891074…5f20`, runtime manifest `1a5fb6a4…5e48`, from r9's build receipt; r9 was built from
+`0e4252c`). Upgrades `jakh_mcp` only; 3 addon files changed since r9's addons, none new; no
+version changes, no new modules, no upstream apps, gateway unchanged (the checkout's
+`gateway/nginx.conf` is the live `826012a2…`); the live data stays as it is.
+
+Checked locally (26 October 2026): a new synthetic database installed with r9's addons
+(`0e4252c`) and then `-u jakh_mcp` with r10's, as the cut-over does: exit 0, no ERROR lines,
+815 tables before and after, no business table changed, versions unchanged. Portable 485 tests
+green; native `jakh_mcp` 9 tests green on a new synthetic database (`17b9f4c`).
+
+**The golden copy is retaken again.** Every release builds a new image, and since `298fbce` the
+nightly reset refuses a golden copy taken from another image (it restores nothing and emails).
+The steps pause the reset, release r10, retake the golden copy from r10 and start the reset
+again; the reset tool `install` puts in is the same as now (`b9612704…1d80`).
+
+Owner steps (nothing runs until you run it; in Cloud Shell or on the VM, never in the Claude
+app's terminal; paste each output as text; stop at any output that starts with `STOPPED` or
+prints nothing where a line is expected). ERP downtime: about a minute at `backup`, a few
+minutes at `cutover`, a minute or two at `golden`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 29ca986 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r10-ship
+   ```
+   then send it to the VM (still in Cloud Shell; it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r10 && tar -C ~/.jakh-releases/maintenance-20261026-r10 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r10' < /home/jame17291/jakh-r10-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+   print `29ca986 Release r10 …`), then pause the nightly reset (must print `inactive`):
+   ```bash
+   R=~/.jakh-releases/maintenance-20261026-r10/source/deploy/release/release.py; D=~/.jakh-releases/maintenance-20261026-r10/source/deploy/release/demo_reset.py; test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r10/source log --oneline -1
+   sudo systemctl stop jakh-demo-reset.timer; systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** `facts` (`jakh-maintenance-r9-live` running r9's image), `build` (no downtime),
+   `backup`, `rehearse` (on a copy):
+   ```bash
+   sudo python3 $R --tenant demo facts
+   sudo nohup setsid python3 $R --tenant demo build > ~/r10-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r10-build.out
+   sudo python3 $R --tenant demo backup
+   sudo nohup setsid python3 $R --tenant demo rehearse > ~/r10-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r10-rehearse.out
+   ```
+   `build` must show `"changed": 3, "new": 0, "ok": true`; the rehearsal's top lines
+   `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
+5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
+   gateway as since r1), then `restart-check`:
+   ```bash
+   sudo nohup setsid python3 $R --tenant demo cutover > ~/r10-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r10-cutover.out
+   sudo python3 $R --tenant demo restart-check
+   ```
+6. **VM, right after:** retake the golden copy and start the nightly reset again (`plan` names
+   `jakh-maintenance-r10-live`; `install` shows `"golden_matches_running_erp": true` and ends
+   with `active`):
+   ```bash
+   sudo python3 $D plan
+   sudo python3 $D golden --confirm demo
+   sudo python3 $D install; systemctl is-active jakh-demo-reset.timer
+   ```
+
+Rollback, only before new live writes: `sudo python3 $R --tenant demo rollback` restores the
+final backup and starts r9 and `jakh-pdf-r9` again; then retake the golden copy and `install`
+with the same `$D` (the reset tool works under any release: `golden` records whichever ERP is
+running). Do not use r9's own folder's `demo_reset.py`: it is the version from before the
+24 October fix.
+
 ## Current hosted release: ERP r9 at demo.jakh.net (`jakh-maintenance-20261025-r9`), live 25 October 2026: Excel templates and imports
 
 The owner ran every VM stage on 25 October. The first attempt from `0e4252c` stopped at the
@@ -165,7 +240,7 @@ your own account). AI apps get exactly the JSON challenge as before. Code and Ar
 only: no data file, view or version change, so a release ships the file and needs no module
 upgrade for it. Details in `docs/MCP.md`, "Connecting".
 
-Ships with the next ERP release for demo.jakh.net (not live until then).
+Ships with ERP r10 (prepared above, release commit `29ca986`; not live until then).
 
 ## Live (25 October 2026, 21:49 UTC): the nightly demo reset gives the accounts to the ERP on the shell's input; first completed reset
 
