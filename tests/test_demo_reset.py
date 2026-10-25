@@ -26,6 +26,16 @@ MATCH = {'app': RUNNING, 'image': IMAGE_R9, 'release': R9}
 STAMP = '2026-10-24T000000Z'
 
 
+class ShellEnv:
+    """env as the ERP shell gives a script: env['jakh.demo.reset'] and env.cr."""
+    def __init__(self, model, cursor):
+        self.model, self.cr = model, cursor
+
+    def __getitem__(self, name):
+        assert name == 'jakh.demo.reset', name
+        return self.model
+
+
 def account(login, password='hash-1', expires=False, active=True):
     return {'id': 7, 'login': login, 'active': active, 'secrets': {'password': password}, 'groups': ['base.group_user'],
             'demo': {'lead': bool(expires), 'expires_at': expires, 'email_sha256': False}, 'last_login': False}
@@ -160,17 +170,24 @@ class DemoReset(unittest.TestCase):
         answers = {'JAKH_RESET_EXPORT': [before, after or before], 'JAKH_RESET_APPLY': [applied]}
         release = SimpleNamespace(restart_check=lambda app: (True, ''))
         alerts = []
+        self.before, self.scripts, self.commands = before, {}, []
 
         def shell(cfg, app, script, marker):
             self.calls.append(marker)
+            self.scripts[marker] = script
             return answers[marker].pop(0)
 
         def put_back(cfg, folder, manifest):
             self.calls.append('put_back:' + folder.name)
+
+        def docker(*args, **kwargs):
+            self.calls.append('docker')
+            self.commands.append(args)
+            return SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
         with mock.patch.multiple(tool, config=lambda: dict(CFG), release_module=lambda: release, demo_app=lambda cfg: RUNNING,
                                  erp_shell=shell, stop_app=self.fake('stop'), start_app=self.fake('start'),
                                  take_copy=self.fake('copy', lambda cfg, folder: folder.mkdir(parents=True) or {'owner': 'x'}),
-                                 put_back=put_back, run=self.fake('docker', SimpleNamespace(returncode=0, stdout=b'', stderr=b'')),
+                                 put_back=put_back, run=docker,
                                  inspect=lambda name: self.container(),
                                  alert=lambda cfg, subject, text: alerts.append((subject, text))), redirect_stdout(io.StringIO()):
             try:
@@ -181,13 +198,58 @@ class DemoReset(unittest.TestCase):
 
     def test_reset_restores_the_golden_copy_and_puts_every_account_back(self):
         self.reset_run({'users': 2, 'created': 1, 'updated': 1, 'unmatched': []})
-        self.assertEqual(self.calls, ['JAKH_RESET_EXPORT', 'stop', 'copy', 'put_back:' + STAMP, 'start', 'docker',
-                                      'JAKH_RESET_APPLY', 'docker', 'JAKH_RESET_EXPORT'])
+        self.assertEqual(self.calls, ['JAKH_RESET_EXPORT', 'stop', 'copy', 'put_back:' + STAMP, 'start',
+                                      'JAKH_RESET_APPLY', 'JAKH_RESET_EXPORT'])
         done = json.loads((tool.STATE / 'reset.receipt.json').read_text())
         self.assertEqual((done['users'], done['created'], done['updated']), (2, 1, 1))
         self.assertEqual(done['erp'], MATCH, 'the golden copy was taken from the running image')
-        self.assertFalse(list((tool.STATE / 'runs').glob('*/accounts.private.json')), 'the account export is deleted')
         self.assertEqual(self.alerts, [])
+
+    def test_the_accounts_reach_the_read_only_erp_with_the_apply_script_only(self):
+        """24 October 2026: docker cp into the ERP container failed ("container rootfs is marked
+        read-only"). The accounts now travel inside the apply script, nothing is copied into the
+        container and no account file is left on the VM."""
+        self.reset_run({'users': 2, 'created': 1, 'updated': 1, 'unmatched': []})
+        self.assertEqual(self.commands, [], 'no docker cp, no docker exec rm: the reset runs no command of its own here')
+        self.assertIn('hash-lead', self.scripts['JAKH_RESET_APPLY'])
+        self.assertEqual(self.applied_state(self.scripts['JAKH_RESET_APPLY']), self.before)
+        self.assertFalse([path for path in tool.STATE.rglob('*') if path.is_file() and 'hash-lead' in path.read_text(errors='replace')],
+                         'no file on the VM holds the account export')
+
+    def applied_state(self, script):
+        """Run the apply script as the ERP shell does (exec of its input) with a stand-in model."""
+        seen = []
+        model = SimpleNamespace(_apply_state=lambda state: seen.append(state) or {'unmatched': []})
+        cursor = SimpleNamespace(commit=lambda: None)
+        with redirect_stdout(io.StringIO()) as printed:
+            exec(compile(script, 'erp-shell', 'exec'), {'env': ShellEnv(model, cursor)})
+        self.assertTrue(printed.getvalue().startswith('JAKH_RESET_APPLY '))
+        return seen[0]
+
+    def test_the_apply_script_carries_any_account_text_unchanged(self):
+        """Quotes, backslashes, new lines, Arabic and a script-ending triple quote survive the trip."""
+        state = {'users': [{**account('o\'brien"x'), 'name': 'سارة \\ line\nnext \'\'\' """ %s %(x)s'}]}
+        self.assertEqual(self.applied_state(tool.APPLY_SCRIPT % (json.dumps(state),)), state)
+
+    def test_erp_shell_sends_the_script_on_input_not_on_the_command_line(self):
+        calls = []
+
+        def fake_run(*args, input=None, **kwargs):
+            calls.append((args, input))
+            return SimpleNamespace(returncode=0, stdout=b'noise\nJAKH_RESET_APPLY {"unmatched": []}\n', stderr=b'')
+        script = tool.APPLY_SCRIPT % (json.dumps({'users': [account('demo.abc', 'hash-lead')]}),)
+        with mock.patch.object(tool, 'run', fake_run):
+            self.assertEqual(tool.erp_shell(CFG, RUNNING, script, 'JAKH_RESET_APPLY'), {'unmatched': []})
+        (args, sent), = calls
+        self.assertEqual(args[:6], ('docker', 'exec', '-i', '--user', tool.ERP_UID, RUNNING))
+        self.assertNotIn('hash-lead', ' '.join(map(str, args)))
+        self.assertEqual(sent, script.encode())
+
+    def test_any_failure_once_the_golden_copy_is_back_puts_the_days_data_back(self):
+        with self.assertRaisesRegex(tool.Stop, "KeyError: 'unmatched'; the database as it was before the reset is back"):
+            self.reset_run({'users': 2})   # an answer without its fields: not one of the reset's own errors
+        self.assertEqual(self.calls[-3:], ['stop', 'put_back:before', 'start'])
+        self.assertEqual(self.alerts, ['JAKH demo reset failed'])
 
     def assert_refused(self, message):
         """Nothing exported, stopped or restored; a reset-refused receipt and the alert email say what to do."""
@@ -334,7 +396,7 @@ class DemoReset(unittest.TestCase):
             self.assertEqual(tool.identity_status()['error'], 'Expected one running ERP')
 
     def test_scripts_compile_and_the_timer_runs_at_two_in_the_uae(self):
-        for script in (tool.EXPORT_SCRIPT, tool.APPLY_SCRIPT, tool.STEP_C_SCRIPT % (['s-1'],)):
+        for script in (tool.EXPORT_SCRIPT, tool.APPLY_SCRIPT % (json.dumps({'users': []}),), tool.STEP_C_SCRIPT % (['s-1'],)):
             compile(script, 'erp-shell', 'exec')
         self.assertIn('OnCalendar=*-*-* 22:00:00 UTC', tool.UNITS['jakh-demo-reset.timer'])
         self.assertIn('/opt/jakh-demo-reset/demo_reset.py reset', tool.UNITS['jakh-demo-reset.service'])

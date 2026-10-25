@@ -73,9 +73,12 @@ EXPORT_SCRIPT = '''
 import json
 print('JAKH_RESET_EXPORT ' + json.dumps(env['jakh.demo.reset']._export_state()))
 '''
+# %r: the exported accounts as JSON. They reach the ERP with the script on the shell's input:
+# its container's file system is read-only, so docker cp cannot put a file there (24 October
+# 2026), and the command line would show them to every process on the VM.
 APPLY_SCRIPT = '''
-import json, sys
-state = json.loads(open('/tmp/jakh-reset-accounts.json').read())
+import json
+state = json.loads(%r)
 result = env['jakh.demo.reset']._apply_state(state)
 env.cr.commit()
 print('JAKH_RESET_APPLY ' + json.dumps(result))
@@ -492,8 +495,6 @@ def reset(cfg, release, run_folder):
     require(ok, '%s would refuse to start again (%s); nothing was changed' % (app, reason))
     state = erp_shell(cfg, app, EXPORT_SCRIPT, 'JAKH_RESET_EXPORT')
     require(state.get('users'), 'The account export is empty; nothing was changed')
-    accounts = run_folder / 'accounts.private.json'
-    private_write(accounts, json.dumps(state))
     stop_app(app)
     try:
         safety = take_copy(cfg, run_folder / 'before')
@@ -503,22 +504,19 @@ def reset(cfg, release, run_folder):
     try:
         put_back(cfg, golden, golden_manifest)
         start_app(cfg, app, release)
-        run('docker', 'cp', accounts, '%s:/tmp/jakh-reset-accounts.json' % app)
-        try:
-            applied = erp_shell(cfg, app, APPLY_SCRIPT, 'JAKH_RESET_APPLY')
-        finally:
-            run('docker', 'exec', app, 'rm', '-f', '/tmp/jakh-reset-accounts.json', check=False)
+        applied = erp_shell(cfg, app, APPLY_SCRIPT % (json.dumps(state),), 'JAKH_RESET_APPLY')
         require(not applied['unmatched'] and applied['created'] + applied['updated'] == len(state['users']),
                 'Accounts not kept: %s' % json.dumps(applied['unmatched'])[:500])
         after = erp_shell(cfg, app, EXPORT_SCRIPT, 'JAKH_RESET_EXPORT')
         differ = sorted(set(account_keys(state)) ^ set(account_keys(after)))
         require(not differ, 'Accounts differ after the reset: %d' % len(differ))
-    except Stop as error:
+    except Exception as error:  # noqa: BLE001 - whatever fails once the golden copy is back, the day's data goes back
         if (inspect(app) or {}).get('State', {}).get('Running'):
             stop_app(app)
         put_back(cfg, run_folder / 'before', safety)
         start_app(cfg, app, release)
-        raise Stop('%s; the database as it was before the reset is back' % error) from None
+        reason = error if isinstance(error, Stop) else '%s: %s' % (type(error).__name__, error)
+        raise Stop('%s; the database as it was before the reset is back' % reason) from None
     return {'app': app, 'erp': running, 'golden': golden.name, 'users': len(state['users']), 'created': applied['created'],
             'updated': applied['updated']}
 
@@ -553,7 +551,6 @@ def stage_reset(_args):
                   % (str(error)[:1000], STATE / 'reset-failed.receipt.json'))
             raise
         finally:
-            (run_folder / 'accounts.private.json').unlink(missing_ok=True)
             if (STATE / 'runs').is_dir():
                 prune(STATE / 'runs', KEEP_RUNS)
         report(receipt('reset', {**result, 'run': run_folder.name}))

@@ -97,7 +97,10 @@ Any failure puts the safety copy back, starts the ERP and emails the backups' al
 The ERP is down for about a minute. A lead whose account the golden copy does not hold gets
 it back with a new user ID, so they sign in again with the same password. Designations
 (Users & Access policies) come from the golden copy itself, so it is taken after they are
-prepared. The account export is root-only on the VM and deleted after each run.
+prepared. The account export stays in the reset's memory: it goes back to the ERP with the
+apply script on the ERP shell's input, never in a file, an argument or the environment. (Until
+25 October it went through a file copied into the container, which the ERP's read-only file
+system refuses, so the first nightly reset on 24 October failed and put the safety copy back.)
 
 ### The golden copy must come from the running release
 
