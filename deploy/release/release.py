@@ -1103,6 +1103,10 @@ def stage_cutover(_args):
     require(running(LIVE_APP) and inspect(LIVE_APP)['Image'] == PARENT_IMAGE, 'Live ERP is not the observed parent image')
     require(not exists(NEW_APP), NEW_APP + ' already exists')
     require(not exists(PDF_APP), PDF_APP + ' already exists')
+    final = RELEASE_ROOT / 'final-backup'
+    # Checked before anything stops: after a rollback the earlier cut-over's backup is still there,
+    # and writing the new one into it would fail with the live ERP already stopped (r10, 25 October).
+    require(not final.exists(), '%s is from an earlier cut-over (rolled back?); move it aside before cutting over again' % final)
     if WORKERS and GATEWAY_CHANGES:
         read_receipt('gateway')  # /websocket must already reach the evented port (with its 8069 backup)
     elif not GATEWAY_CHANGES:
@@ -1126,7 +1130,6 @@ def stage_cutover(_args):
         # Only one service may answer as "pdf"; the parent's holds a different token.
         run('docker', 'update', '--restart', 'no', PARENT_PDF_APP)
         run('docker', 'stop', '--time', '15', PARENT_PDF_APP)
-    final = RELEASE_ROOT / 'final-backup'
     details = backup_into(final)
     receipt('final-backup', {k: v for k, v in details.items() if k != 'counts'} | {'counts': details['counts']})
     upgrade(image, DB_NET, DATA_VOLUME, RELEASE_ROOT / 'cutover-upgrade.log',

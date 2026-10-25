@@ -277,6 +277,17 @@ class ReleaseController(unittest.TestCase):
         self.assertIn('gateway', str(stopped.exception))
         steps.stop_app.assert_not_called()
 
+    def test_a_second_cutover_after_a_rollback_stops_nothing_while_the_first_backup_is_there(self):
+        """r10, 25 October 2026: rolled back after a passed cut-over. Cutting over again would have
+        stopped the live ERP and then failed creating final-backup, which already existed."""
+        steps, patches = self.cutover_steps(gateway=False)
+        (release.RELEASE_ROOT / 'final-backup').mkdir()
+        with mock.patch.multiple(release, **patches), self.assertRaisesRegex(release.Stop, 'earlier cut-over'):
+            release.stage_cutover(None)
+        steps.stop_app.assert_not_called()
+        steps.run.assert_not_called()
+        steps.backup_into.assert_not_called()
+
     def test_a_release_that_keeps_the_gateway_needs_the_live_file_to_be_the_reviewed_one(self):
         self.assertFalse(release.GATEWAY_CHANGES, 'r10 keeps the gateway')
         steps, patches = self.cutover_steps(gateway=False)
