@@ -35,10 +35,53 @@ copy lacks. The guard would not notice (no version changes), but each nightly re
 quietly remove the Excel screen. The steps pause the reset, release r9, retake the golden copy
 from r9 and start the reset again.
 
-Owner steps (nothing runs until you run it; in Cloud Shell or on the VM, never in the Claude
-app's terminal; paste each output as text). ERP downtime: about a minute at `backup`, a few
-minutes at `cutover`, a minute or two at `golden`. Stop at any output that starts with
-`STOPPED`, `can't open file` or prints nothing where a line is expected, and paste it.
+**First attempt (25 October, 19:41–19:48 UTC), from `0e4252c`:** `facts` (r8 running, gateway
+the checkout's), `build` (image `sha256:11a5b804f8909116426388e4e9f2c3ceb8a8b2e8786c5713a54c8ecbc21a31ea`,
+overlay 11 changed + 9 new, ok; source manifest `7d891074…5f20`, runtime manifest
+`1a5fb6a4…5e48`) and `backup` (ERP paused 43 s; dump 10.6 MB) passed. `rehearse` stopped with
+`"blocking": []` and one change for review, `jakh_excel_transfer` `[null, 0]`: the review excused
+tables a release creates only when it installs new modules (fixed in `535c8b7`, below). Its
+disposable stack was kept for inspection. `cutover` then refused (`Rehearsal did not pass`), so
+r8 stayed live and unchanged. `golden` and `install` ran on r8: golden copy
+`2026-10-25T194703Z` (taken from r8, so the nightly reset stays safe on r8), timer active.
+
+**To resume** from that attempt: put `535c8b7`'s tools into the r9 folder, accept the recorded
+rehearsal (no new measurements; it also removes the kept stack), then cut over and retake the
+golden copy from r9. Stop at any output that starts with `STOPPED` or prints nothing where a
+line is expected, and paste it.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack `535c8b7`:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 535c8b7 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r9-fix-ship
+   ```
+   then send it to a new folder beside the release (not the line it prints, which would make
+   the existing r9 folder again; this one must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/r9-fix && tar -C ~/.jakh-releases/r9-fix -xzf - && ls ~/.jakh-releases/r9-fix' < /home/jame17291/jakh-r9-fix-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** move the r9 checkout to `535c8b7` (must print
+   `535c8b7 Release review: …`) and name the tools:
+   ```bash
+   S=~/.jakh-releases/maintenance-20261025-r9/source; git -C $S fetch -q ~/.jakh-releases/r9-fix/source HEAD && git -C $S checkout -q FETCH_HEAD && test -z "$(git -C $S status --porcelain)" && git -C $S log --oneline -1
+   R=$S/deploy/release/release.py; D=$S/deploy/release/demo_reset.py
+   ```
+4. **VM:** pause the nightly reset (must print `inactive`), then accept the recorded rehearsal
+   (must show `"passed": true` and `"accepted_from_recorded_results": true`):
+   ```bash
+   sudo systemctl stop jakh-demo-reset.timer; systemctl is-active jakh-demo-reset.timer
+   sudo python3 $R --tenant demo accept-rehearsal
+   ```
+5. **VM:** steps 5 and 6 of the original steps below (cut-over, restart check, golden copy, the
+   reset installed again).
+
+The original owner steps (steps 1 to 4 ran in the first attempt; nothing runs until you run
+it; in Cloud Shell or on the VM, never in the Claude app's terminal; paste each output as
+text). ERP downtime: about a minute at `backup`, a few minutes at `cutover`, a minute or two at
+`golden`.
 
 1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit:
    ```bash

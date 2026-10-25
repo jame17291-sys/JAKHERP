@@ -268,6 +268,10 @@ upstream apps, the live data kept as it is.
   (no version changes), but restoring it would remove r9's new table and screens every night.
 - Rule for later releases: any release that upgrades modules on the demo retakes the golden
   copy right after the cut-over.
+- First attempt (25 October): the rehearsal passed every check but stopped on the new, empty
+  `jakh_excel_transfer` table, because the review excused new tables only for new modules.
+  `535c8b7` excuses a table an upgrade creates while it stays empty; the recorded rehearsal
+  is then accepted with `accept-rehearsal` from that commit's tools.
 
 ## Points to know
 
