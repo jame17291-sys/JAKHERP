@@ -271,7 +271,10 @@ upstream apps, the live data kept as it is.
 - First attempt (25 October): the rehearsal passed every check but stopped on the new, empty
   `jakh_excel_transfer` table, because the review excused new tables only for new modules.
   `535c8b7` excuses a table an upgrade creates while it stays empty; the recorded rehearsal
-  is then accepted with `accept-rehearsal` from that commit's tools.
+  is then accepted with `accept-rehearsal` from that commit's tools. Live the same evening
+  from `535c8b7` (record in `deploy/CURRENT-RELEASE.md`).
+- `accept-rehearsal` copied the failed receipt's `"disposable_stack_removed": false`;
+  `b11b84e` checks after the clean-up whether any rehearsal object is left.
 
 ## Points to know
 

@@ -1,9 +1,32 @@
 # Current source and hosted-release handover
 
-Updated 24 October 2026. Each section is dated and says whether it is live or only
+Updated 25 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r9 at demo.jakh.net (`jakh-maintenance-20261025-r9`): Excel templates and imports
+## Current hosted release: ERP r9 at demo.jakh.net (`jakh-maintenance-20261025-r9`), live 25 October 2026: Excel templates and imports
+
+The owner ran every VM stage on 25 October. The first attempt from `0e4252c` stopped at the
+rehearsal's review and changed nothing live (below); the owner resumed from `535c8b7`, which
+accepted the recorded rehearsal, and no later stage stopped. The exact times are in the private
+receipts under `~/.jakh-releases/maintenance-20261025-r9/`.
+
+| Item | State |
+|---|---|
+| Facts, build, backup (first attempt) | r8 running r8's image, the live gateway the checkout's; candidate image `sha256:11a5b804…a31ea`, overlay 11 changed + 9 new, ok; ERP paused 43 s, dump 10.6 MB |
+| Resume (from `535c8b7`) | packed in Cloud Shell (ship `9fb3ad68…a92c`), sent to `~/.jakh-releases/r9-fix`; the r9 checkout moved to `535c8b7` with a clean tree; nightly reset paused (`inactive`) |
+| Rehearsal | accepted from the recorded results: passed, nothing blocking, nothing left after review (`jakh_excel_transfer` `[null, 0]`, added and empty); login, Arabic RTL, module versions, PDF through the service (healthy, token required), `restarts_cleanly`, websocket on the evented port, invitation-only sign-up all true. Its receipt still read `"disposable_stack_removed": false`, copied from the failed rehearsal's receipt although the stage removes the stack; `b11b84e` measures it instead |
+| Cut-over | every check in the pasted part true except `intake_rejects_without_key`, false through the gateway as since r1; versions as guarded (`jakh_core` and `jakh_estimate` 20.0.2.1.0, `jakh_operations` 20.0.5.1.0, `jakh_mcp` 20.0.1.0.0, all unchanged); 3 workers; `websocket_through_gateway` true. The pasted tail began at `enquiry_form_view`; the first lines (`arabic_login_rtl`, `brevo_mail_option`, `business_counts_changed`) are in `~/r9-cutover.out` and the receipt, not pasted |
+| ERP container | `jakh-maintenance-r9-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r9`; r8's `jakh-maintenance-r8-live` and `jakh-pdf-r8` stopped by the cut-over with restart policy `no` |
+| Golden copy (20:49 UTC) | retaken from r9 (`"app": "jakh-maintenance-r9-live"`): `2026-10-25T204943Z` (database 10.6 MB, files 27.5 MB), in `gs://…/demo-golden/2026-10-25T204943Z/`; step C: 0 enquiries, 0 deleted, demo accounts kept, 26 of 26 designations prepared. It replaces `2026-10-25T194703Z` (taken from r8) as the copy the reset restores |
+| Nightly reset | `plan` named `jakh-maintenance-r9-live`; `install` from r9's tools: `/opt/jakh-demo-reset/demo_reset.py` (`09dc23e3…c813`, the same tool as r8's), `jakh-demo-reset.timer` active (22:00 UTC, 02:00 UAE). The golden-copy identity check below (`298fbce`) is not on the VM yet |
+| Outside checks (20:53 UTC, from the Mac through Cloudflare) | login 200 (JAKH, the demo-accounts line), Arabic login `dir="rtl"`; `/.well-known/oauth-protected-resource/jakh/mcp` and `/.well-known/oauth-authorization-server` 200 with `https://demo.jakh.net` addresses; `POST /jakh/mcp` without a token 401 with `WWW-Authenticate: Bearer resource_metadata=…`; the preflight 204; `/jakh/oauth/token` without a client 401; `/jakh/subscription` without the key 401; `/jakh/oauth/authorize` signed out 303; `/jsonrpc`, `/xmlrpc/2/common`, `/json/2/…`, `/doc`, the database manager and `/web/signup` 404; `/jakh/demo-access` 401; `/websocket` 101 over HTTP/1.1; jakh.net, ops.jakh.net and my.jakh.net 200 |
+| Not yet | the Excel button and a workbook download seen signed in on demo.jakh.net (nothing of it is visible signed out) |
+
+Rollback: `release.py --tenant demo rollback` restores the final backup and starts r8 and
+`jakh-pdf-r8` again; it is only for before new live writes, and the golden copy then has to be
+retaken from r8's tools.
+
+The text below is how r9 was prepared and the first attempt.
 
 Step 3 of the AI/Excel/Studio plan in `ROADMAP.md`, first slice; how it works in
 `docs/EXCEL.md`. An **Excel** button on the lists of tender studies, contracts, WBS, cost
@@ -146,13 +169,14 @@ checkout at or after this commit, normally in the next release's golden-copy ste
 after r9's step 6, `install` records r9's identity for the golden copy r9 took (taken from
 `jakh-maintenance-r9-live` itself), so the first reset after it restores as usual; `status`
 then shows `"match": true`. Running r9's or older tools' `install` later puts back the
-tool without the check until the next newer `install`.
+tool without the check until the next newer `install`. (r9's step 6 ran on 25 October with
+r9's own tools, so the VM has the reset without the check, golden copy `2026-10-25T204943Z`.)
 
 Checked locally: portable tests with Docker simulated (match, another image, no recorded
 image, `install` recording or refusing to record an older copy's identity, `status`). Nothing
 ran on the VM.
 
-## Current hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24 October 2026: AI connections (MCP)
+## Previous hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24–25 October 2026: AI connections (MCP)
 
 The owner ran every VM stage on 24 October from the reviewed commit `47953e9` (a first attempt
 skipped sending the release, so nothing ran but the reset timer pause). No stage stopped. The
