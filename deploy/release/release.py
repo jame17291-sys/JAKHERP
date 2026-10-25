@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261024-r8 release
-(AI connections: the new read-only MCP addon jakh_mcp with OAuth sign-in, and the demo
-reset keeping AI connections; parent: the live r7 ERP at demo.jakh.net).
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261025-r9 release
+(Excel templates and imports for data-entry screens, first slice; parent: the live r8 ERP
+at demo.jakh.net, with AI connections).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -70,21 +70,21 @@ import urllib.request
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
 TENANT = 'demo'   # the customer system (deploy/tenants/demo.json) this release identity belongs to
-RELEASE = 'jakh-maintenance-20261024-r8'
-RELEASE_FOLDER = 'maintenance-20261024-r8'        # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r8-release'  # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:898397928bd4d96ee8e2ae07b321c4b38a87371a0f9c6aa2dc7a4fafdf5aef63'
-PARENT_TAG = 'jakh-erp:live-parent-r7'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261023-r7'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r7-live'
-NEW_APP = 'jakh-maintenance-r8-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261024-r8'
-REHEARSAL = 'jakh-maint-r8-rehearsal'
-# r8: AI connections (MCP), read-only: the new addon jakh_mcp (/jakh/mcp, OAuth sign-in, the
-# subscription report from JAKH CRM, Business Audit) and jakh_branding's demo reset keeping AI
-# connections and their registration secret. No version changes of existing addons.
-MODULES = ('jakh_branding',)   # upgraded with -u
-NEW_MODULES = ('jakh_mcp',)    # installed with -i in the same run
+RELEASE = 'jakh-maintenance-20261025-r9'
+RELEASE_FOLDER = 'maintenance-20261025-r9'        # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r9-release'  # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:287af14d7443f62f7b41afda6de8da166c8783c8c93275a228ad75e5668d1e57'
+PARENT_TAG = 'jakh-erp:live-parent-r8'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261024-r8'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r8-live'
+NEW_APP = 'jakh-maintenance-r9-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261025-r9'
+REHEARSAL = 'jakh-maint-r9-rehearsal'
+# r9: Excel templates and imports for data-entry screens, first slice (jakh_core's engine and
+# registry; the Excel buttons of tender studies in jakh_estimate and of contracts and purchase
+# requests in jakh_operations). No version changes, no new modules.
+MODULES = ('jakh_core', 'jakh_estimate', 'jakh_operations')   # upgraded with -u
+NEW_MODULES = ()          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
@@ -97,7 +97,7 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'ja
 INSTALL_MAY_CHANGE = ()
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
-# r8 keeps the live data as it is: no demo restore and no demo reload.
+# r9 keeps the live data as it is: no demo restore and no demo reload.
 RESTORE_PARENT_DEMO_BACKUP = False
 DEMO_SEED = None   # scripts/<module> whose run(env, commit) the demo stage calls
 # Odoo HTTP worker processes (promoted_launcher.WORKER_CHOICES); with workers the ERP also
@@ -115,10 +115,10 @@ GATEWAY_SHA256 = '66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c
 GATEWAY_CHANGES = False
 # The sandboxed PDF service (deploy/pdf/README.md): same image, its own container and an
 # internal network shared only with the ERP. Fixed subnets: Docker's pools are exhausted here.
-PDF_APP = 'jakh-pdf-r8'
+PDF_APP = 'jakh-pdf-r9'
 # The parent's PDF service: stopped at cut-over (both would answer as "pdf" with different
 # tokens), started again by rollback.
-PARENT_PDF_APP = 'jakh-pdf-r7'
+PARENT_PDF_APP = 'jakh-pdf-r8'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; this one profile
 # (deploy/pdf/apparmor-jakh-pdf.txt) allows them to the PDF container only.

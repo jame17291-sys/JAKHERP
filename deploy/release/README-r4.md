@@ -250,6 +250,25 @@ no version changes of existing addons, no upstream apps, the live data kept as i
 - After the cut-over on the demo, retake the golden copy (`demo_reset.py golden`): r8's guard
   requires `jakh_mcp`, which the r7-era golden copy does not have.
 
+**r9 (prepared 25 October 2026; parent: live r8).** Excel templates and imports for
+data-entry screens, first slice (`docs/EXCEL.md`); no version changes, no new modules, no
+upstream apps, the live data kept as it is.
+
+- `release.py`: r8's values as parent (image `sha256:287af14d…1e57` from r8's build receipt,
+  folder `maintenance-20261024-r8`, `jakh-maintenance-r8-live`, `jakh-pdf-r8`).
+  `MODULES = ('jakh_core', 'jakh_estimate', 'jakh_operations')`, `NEW_MODULES = ()`.
+  `GATEWAY_CHANGES` stays `False` (the checkout's `gateway/nginx.conf` is still the live
+  `826012a2…`).
+- `promoted_launcher.py`: r8 appended to `PARENTS` (source manifest `7249f394…6413`),
+  `EXPECTED_PARENT_RUNTIME` = r8's runtime manifest (`e021047d…16e9`),
+  `EXPECTED_FILE_COUNT = 20` (11 changed + 9 new).
+- `expected-delta.json`: every addon file changed since r8's addons (`47953e9`, the same as
+  `f28ac6a`); `source_commit` is `4d9b31e`.
+- Retake the demo's golden copy after the cut-over. The guard would not notice an older copy
+  (no version changes), but restoring it would remove r9's new table and screens every night.
+- Rule for later releases: any release that upgrades modules on the demo retakes the golden
+  copy right after the cut-over.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

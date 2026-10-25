@@ -100,7 +100,7 @@ Steps, in order:
    CRM's subscription report: `a687eeb`, not live.
 3. Excel template and import (preview first, drafts only) for every data-entry
    screen, with a coverage test that fails when a data-entry model has none. **First slice
-   prepared 24 Oct on branch `excel-import` (local, not live):** the engine, the coverage
+   merged 25 Oct, release r9 prepared for demo.jakh.net, not live:** the engine, the coverage
    registry and test, tender studies, contracts with their BOQ, WBS, cost codes, locations,
    disciplines and purchase requests with lines (`docs/EXCEL.md`). Next slices follow its
    `PLANNED` list.

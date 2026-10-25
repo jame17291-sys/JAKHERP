@@ -3,18 +3,87 @@
 Updated 24 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared on branch `excel-import`, not live: Excel templates and imports, first slice (24 October 2026)
+## Prepared, not live: ERP r9 at demo.jakh.net (`jakh-maintenance-20261025-r9`): Excel templates and imports
 
-Step 3 of the AI/Excel/Studio plan in `ROADMAP.md`; how it works in `docs/EXCEL.md`. An
-**Excel** button on the lists of tender studies, contracts, WBS, cost codes, locations,
-disciplines and purchase requests: download a bilingual workbook (blank or with the current
-records and their JAKH IDs), upload it, preview (always rolled back), import (all or nothing).
-New records are drafts; only drafts change; workflow fields are never columns; everything runs
-with the person's own rights; downloads and imports are recorded in Business Audit. Tender
-BOQ lines keep using the reviewed BOQ intake. `excel_registry.py` classifies every `jakh.*`
-model and ten native screens, and `TestExcelCoverage` fails for a model in no list.
-Upgrades `jakh_core`, `jakh_estimate` and `jakh_operations` (no new modules, no version
-changes). Not merged, not released.
+Step 3 of the AI/Excel/Studio plan in `ROADMAP.md`, first slice; how it works in
+`docs/EXCEL.md`. An **Excel** button on the lists of tender studies, contracts, WBS, cost
+codes, locations, disciplines and purchase requests: download a bilingual workbook (blank or
+with the current records and their JAKH IDs), upload it, preview (always rolled back), import
+(all or nothing). New records are drafts; only drafts change; workflow fields are never
+columns; everything runs with the person's own rights; downloads and imports are recorded in
+Business Audit. Tender BOQ lines keep using the reviewed BOQ intake. `excel_registry.py`
+classifies every `jakh.*` model and ten native screens, and `TestExcelCoverage` fails for a
+model in no list. Merged into `main` from branch `excel-import` (`4d9b31e`).
+
+Parent: the live r8 (`jakh-maintenance-r8-live`, image `sha256:287af14d…1e57`, source manifest
+`7249f394…6413`, runtime manifest `e021047d…16e9`, from r8's build receipt). Upgrades
+`jakh_core`, `jakh_estimate` and `jakh_operations`; 20 addon files (11 changed, 9 new) since
+r8's `47953e9`; no version changes, no new modules, no upstream apps, gateway unchanged (the
+checkout's `gateway/nginx.conf` is the live `826012a2…`); the live data stays as it is.
+
+Checked locally (25 October 2026): a new synthetic database installed with r8's addons
+(`47953e9`) and then `-u jakh_core,jakh_estimate,jakh_operations` with r9's, as the cut-over
+does: exit 0, no ERROR lines, every module version as guarded and unchanged, no business table
+changed rows, one table added (`jakh_excel_transfer`, the Excel dialog's own records). Portable
+471 tests and the frontend suites green; native 396 tests (11 addons) green on a new synthetic
+database.
+
+**The golden copy is retaken again.** r9 adds a table and screens that the 24 October golden
+copy lacks. The guard would not notice (no version changes), but each nightly reset would
+quietly remove the Excel screen. The steps pause the reset, release r9, retake the golden copy
+from r9 and start the reset again.
+
+Owner steps (nothing runs until you run it; in Cloud Shell or on the VM, never in the Claude
+app's terminal; paste each output as text). ERP downtime: about a minute at `backup`, a few
+minutes at `cutover`, a minute or two at `golden`. Stop at any output that starts with
+`STOPPED`, `can't open file` or prints nothing where a line is expected, and paste it.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q R9_COMMIT && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r9-ship
+   ```
+   then send it to the VM (still in Cloud Shell; it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261025-r9 && tar -C ~/.jakh-releases/maintenance-20261025-r9 -xzf - && ls ~/.jakh-releases/maintenance-20261025-r9' < /home/jame17291/jakh-r9-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+   print `R9_COMMIT Release r9 …`), then pause the nightly reset (must print `inactive`):
+   ```bash
+   R=~/.jakh-releases/maintenance-20261025-r9/source/deploy/release/release.py; D=~/.jakh-releases/maintenance-20261025-r9/source/deploy/release/demo_reset.py; test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261025-r9/source log --oneline -1
+   sudo systemctl stop jakh-demo-reset.timer; systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** `facts` (`jakh-maintenance-r8-live` running r8's image), `build` (no downtime),
+   `backup`, `rehearse` (on a copy):
+   ```bash
+   sudo python3 $R --tenant demo facts
+   sudo nohup setsid python3 $R --tenant demo build > ~/r9-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r9-build.out
+   sudo python3 $R --tenant demo backup
+   sudo nohup setsid python3 $R --tenant demo rehearse > ~/r9-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r9-rehearse.out
+   ```
+   `build` must show `"changed": 11, "new": 9, "ok": true`; the rehearsal's top lines
+   `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
+5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
+   gateway as since r1), then `restart-check`:
+   ```bash
+   sudo nohup setsid python3 $R --tenant demo cutover > ~/r9-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; tail -60 ~/r9-cutover.out
+   sudo python3 $R --tenant demo restart-check
+   ```
+6. **VM, the same day:** retake the golden copy and start the nightly reset again (`plan`
+   names `jakh-maintenance-r9-live`; `install` ends with `active`):
+   ```bash
+   sudo python3 $D plan
+   sudo python3 $D golden --confirm demo
+   sudo python3 $D install; systemctl is-active jakh-demo-reset.timer
+   ```
+
+Rollback, only before new live writes: `sudo python3 $R --tenant demo rollback` restores the
+final backup and starts r8 and `jakh-pdf-r8` again; if step 6 already ran, retake the golden
+copy from r8's tools (`~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
+golden --confirm demo`) and check the timer is active.
 
 ## Current hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24 October 2026: AI connections (MCP)
 
