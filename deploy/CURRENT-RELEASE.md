@@ -19,6 +19,29 @@ Checked locally (26 October 2026): a new synthetic database installed with r9's 
 815 tables before and after, no business table changed, versions unchanged. Portable 485 tests
 green; native `jakh_mcp` 9 tests green on a new synthetic database (`17b9f4c`).
 
+**First attempt (25 October, 22:3x–22:47 UTC), rolled back after it had passed.** `facts` (r9
+running r9's image, the live gateway the checkout's, 8.8 GB free), `build` (image
+`sha256:b39bad8f483d6280031b79427b547ca36ece7bf413087189f7f2b8dea825db70`, overlay 3 changed,
+0 new, ok; source manifest `ba9e512c…1d77`, runtime manifest `b37d27d9…bef3`), `backup` (ERP
+paused 33 s, dump 10.6 MB), `rehearse` (passed, nothing blocking, no business table changed,
+stack removed), `cutover` (receipt 22:42 UTC: every check true except
+`intake_rejects_without_key`, no business table changed, r9 and `jakh-pdf-r9` kept stopped),
+`restart-check` (`jakh-maintenance-r10-live` restarts cleanly), `plan`, `golden` (copy
+`2026-10-25T224445Z` from r10's image, step C 0 enquiries, 26 of 26 designations) and
+`install` (`golden_matches_running_erp` true, timer active) all passed. Then the rollback line
+below was run as if it were a step: it stopped `jakh-maintenance-r10-live` (kept, restart policy
+`no`), removed `jakh-pdf-r10`, restored the final backup (22:42) and started r9 and
+`jakh-pdf-r9` (22:47, `old_app_running` true). demo.jakh.net served r9 again (login 200, the
+address still the JSON challenge in a browser, 22:49 UTC). The golden copy and the installed
+reset stayed r10's.
+
+Cutting over again with `29ca986`'s tools needs two leftovers cleared first: the stopped
+`jakh-maintenance-r10-live` (the cut-over refuses while it exists, before anything stops) and
+`final-backup` (the cut-over stops r9 before it creates that folder, and would then fail on the
+existing one, leaving the ERP down). Main after `29ca986` checks `final-backup` before anything
+stops. The golden copy `2026-10-25T224445Z` was taken from r10's image, so a second cut-over from
+the same image needs no new golden copy: `status` shows `"match": true` again.
+
 **The golden copy is retaken again.** Every release builds a new image, and since `298fbce` the
 nightly reset refuses a golden copy taken from another image (it restores nothing and emails).
 The steps pause the reset, release r10, retake the golden copy from r10 and start the reset
