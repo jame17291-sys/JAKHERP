@@ -153,6 +153,59 @@ final backup and starts r8 and `jakh-pdf-r8` again; if step 6 already ran, retak
 copy from r8's tools (`~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
 golden --confirm demo`) and check the timer is active.
 
+## Prepared, not live: the nightly demo reset gives the accounts to the ERP on the shell's input (25 October 2026)
+
+`7bcfced` fixes why the first nightly reset failed (next section): the account export now goes
+to the ERP inside the apply script on the ERP shell's input, as every other script does, instead
+of a file `docker cp` puts into the read-only container. No account file is written on the VM
+any more, and any failure once the golden copy is back puts the day's data back (before, only
+the reset's own errors did). How it works: `docs/DEMO-ACCESS.md`.
+
+Checked locally (25 October): portable 485 tests green (no Docker command of the reset's own
+around the apply, any account text arrives unchanged, the script goes on the input). Native, on
+a new synthetic database with the eleven addons (`work/nr-reset`): the real `reset` stage, its
+real export and apply scripts through the ERP shell on its input, a real `pg_dump`/`pg_restore`
+golden copy; only Docker, stopping/starting the ERP and the filestore stood in. A demo lead
+created after the golden copy and the owner's changed password came back, both signed in before
+and after, the accounts compared equal, no account file left, no alert. Not tested here: a
+read-only container (no Docker on the Mac); on the VM, the 24 October run already used the same
+`docker exec -i` input path in the read-only r8 container before it failed at `docker cp`.
+
+**Owner steps (25 October),** from `7bcfced`. `install` turns the paused timer back on; step 4
+runs one reset at once so you can see it work (demo.jakh.net down for a minute or two). Paste
+each output as text; stop at any line starting with `STOPPED`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack `7bcfced`:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 7bcfced && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-reset-fix-ship
+   ```
+   then send it to a new folder (not the line it prints; this one must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/demo-reset-fix && tar -C ~/.jakh-releases/demo-reset-fix -xzf - && ls ~/.jakh-releases/demo-reset-fix' < /home/jame17291/jakh-reset-fix-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tool and check it arrived (must print
+   `7bcfced Demo reset: give the accounts …`), then install it (must show `"sha256":
+   "b9612704…1d80"` and `"golden_matches_running_erp": true`, then `active`):
+   ```bash
+   D=~/.jakh-releases/demo-reset-fix/source/deploy/release/demo_reset.py; test -f "$D" && git -C ~/.jakh-releases/demo-reset-fix/source log --oneline -1
+   sudo python3 $D install; systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** run one reset now as the timer would (it waits until the reset is done, a few minutes;
+   then must print `inactive`, which for this one-off service means it succeeded; `failed`
+   means it did not), then show its result:
+   ```bash
+   sudo systemctl start jakh-demo-reset.service; systemctl is-active jakh-demo-reset.service
+   sudo python3 $D status | python3 -c 'import json,sys; s=json.load(sys.stdin); r=s["reset"] or {}; print(json.dumps({"reset": {k: r.get(k) for k in ("at", "golden", "users", "created", "updated")}, "last_failure_at": (s["reset-failed"] or {}).get("at"), "refused": s["reset-refused"], "erp_match": s["erp"]["match"]}, indent=1))'
+   ```
+   It must show a `reset` from now with golden `2026-10-25T204943Z` and `created` + `updated`
+   equal to `users`, `last_failure_at` still `2026-10-24T22:03…`, `refused` null and
+   `erp_match` true. If it failed, paste `sudo journalctl -u jakh-demo-reset.service --no-pager -n 20`
+   too: the reset then put the day's data back, as on 24 October.
+
 ## Live (installed 25 October 2026, after r9): the nightly demo reset refuses a golden copy from another release
 
 The owner ran the steps below on 25 October from `d1b5718` (ship `0bbab9d7…653d`, sent to
@@ -173,7 +226,7 @@ container; the portable tests simulate Docker, so they never met it. The golden 
 put back and the ERP started when it failed, so the safety copy was restored: the demo kept
 24 October's data and accounts, with about three minutes of downtime. The owner paused the
 timer on 25 October (21:3x UTC, `inactive`) until the reset hands the accounts to the ERP on
-the shell's input instead of `docker cp`.
+the shell's input instead of `docker cp` (`7bcfced`, previous section).
 
 What follows is how it was prepared.
 
