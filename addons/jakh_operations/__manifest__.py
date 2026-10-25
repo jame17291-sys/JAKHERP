@@ -21,6 +21,7 @@
         'data/construction_reporting_cron.xml',
         'views/process_navigation_views.xml',
         'views/forecast_reconciliation_views.xml',
+        'views/excel_views.xml',
     ],
     'application': False,
     'installable': True,

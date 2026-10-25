@@ -177,6 +177,7 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -259,6 +260,7 @@ msgstr "أنشئ مسودة لهيكل تقسيم العمل ثم اعتمدها
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -268,6 +270,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -307,6 +310,7 @@ msgstr "التفاصيل"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_company__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -319,6 +323,7 @@ msgstr "المستندات بانتظار الاعتماد"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__draft
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__draft
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_excel_transfer__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -390,6 +395,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_company__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -490,6 +496,7 @@ msgstr "العمالة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -499,6 +506,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -897,6 +905,7 @@ msgstr "تسلسل"
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__state
 msgid "State"
 msgstr "الحالة"
 
@@ -1496,6 +1505,7 @@ msgstr "إلغاء"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
 msgid "Close"
 msgstr "إغلاق"
 
@@ -3036,3 +3046,370 @@ msgstr "التصدير إلى Excel لكل مستخدم"
 #: model:ir.model.fields,help:jakh_core.field_res_config_settings__group_jakh_export_for_everyone
 msgid "Every internal user can export the records and columns they can already see to Excel or CSV. Each export is recorded in Business Audit."
 msgstr "يمكن لكل مستخدم داخلي تصدير السجلات والأعمدة التي يمكنه رؤيتها أصلًا إلى Excel أو CSV. يُسجَّل كل تصدير في تدقيق الأعمال."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(column)s: more than one record matches “%(value)s”; use its code or #JAKH ID."
+msgstr "%(column)s: يطابق أكثر من سجل «%(value)s»؛ استخدم رمزه أو معرّف JAKH بالصيغة ‎#123."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(column)s: no record with JAKH ID %(value)s."
+msgstr "%(column)s: لا يوجد سجل بمعرّف JAKH رقم %(value)s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(column)s: “%(value)s” is not one of the choices."
+msgstr "%(column)s: «%(value)s» ليست من الخيارات المتاحة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(column)s: “%(value)s” was not found."
+msgstr "%(column)s: لم يُعثر على «%(value)s»."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(sheet)s row %(row)s: %(error)s"
+msgstr "%(sheet)s، الصف %(row)s: %(error)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(sheet)s: %(created)s new, %(updated)s updated, %(unchanged)s unchanged"
+msgstr "%(sheet)s: %(created)s جديد، %(updated)s محدَّث، %(unchanged)s دون تغيير"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%(sheet)s: the column %(column)s was ignored; your role cannot change it."
+msgstr "%(sheet)s: تم تجاهل العمود %(column)s؛ لا يسمح دورك بتغييره."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s cannot be imported."
+msgstr "لا يمكن استيراد %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s is required."
+msgstr "%s مطلوب."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s must be Yes or No."
+msgstr "يجب أن تكون قيمة %s نعم أو لا."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s must be a date (YYYY-MM-DD)."
+msgstr "يجب أن تكون قيمة %s تاريخًا (YYYY-MM-DD)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s must be a number."
+msgstr "يجب أن تكون قيمة %s رقمًا."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s must be a whole number."
+msgstr "يجب أن تكون قيمة %s عددًا صحيحًا."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s needs its parent first (the column it belongs to is empty)."
+msgstr "يحتاج %s إلى السجل الأصل أولًا (العمود الذي يتبعه فارغ)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "BOQ lines of a tender study: open the study and use Import BOQ (the reviewed BOQ intake)."
+msgstr "بنود جدول الكميات لدراسة المناقصة: افتح الدراسة واستخدم «استيراد جدول الكميات» (الاستيراد المراجَع لجدول الكميات)."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__can_import
+msgid "Can Import"
+msgstr "يمكن الاستيراد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Choose one of your allowed companies."
+msgstr "اختر إحدى الشركات المسموح لك بها."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Current records: the %s you selected."
+msgstr "السجلات الحالية: الـ %s التي حددتها."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
+msgid "Download the workbook, fill it in or change it in Excel, then upload it here. Preview shows exactly what the import would do. Nothing changes until you press Import, and then only drafts change."
+msgstr "نزّل المصنف، واملأه أو عدّله في Excel، ثم ارفعه هنا. تعرض المعاينة بالضبط ما سيفعله الاستيراد. لا يتغير شيء حتى تضغط «استيراد»، وعندها تتغير المسودات فقط."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
+msgid "Download workbook"
+msgstr "تنزيل المصنف"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+#: model:ir.actions.act_window,name:jakh_core.action_excel_transfer
+#: model_terms:ir.ui.view,arch_db:jakh_core.discipline_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_core.location_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_cost_code_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_list_excel
+msgid "Excel"
+msgstr "Excel"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_excel_transfer
+msgid "Excel template and import for a data-entry screen"
+msgstr "قالب Excel واستيراده لشاشة إدخال بيانات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_excel_transfer__include_existing
+msgid "Fill the workbook with the records you can see, to change them and import them again."
+msgstr "املأ المصنف بالسجلات التي يمكنك رؤيتها لتعدّلها وتستوردها من جديد."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__upload
+msgid "Filled workbook"
+msgstr "المصنف المعبأ"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__reviewed
+msgid "I reviewed the preview"
+msgstr "راجعت المعاينة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
+msgid "Import"
+msgstr "استيراد"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_excel_transfer__state__done
+msgid "Imported"
+msgstr "تم الاستيراد"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__include_existing
+msgid "Include current records"
+msgstr "تضمين السجلات الحالية"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Instructions"
+msgstr "التعليمات"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "JAKH ERP Excel workbook: %s"
+msgstr "مصنف Excel من JAKH ERP: %s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "JAKH ID must be a number; leave it blank for a new record."
+msgstr "يجب أن يكون معرّف JAKH رقمًا؛ اتركه فارغًا للسجل الجديد."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "JAKH ID: leave it blank for a new record. A row with an ID, or with the code of an existing record, updates that record instead of adding a duplicate."
+msgstr "معرّف JAKH: اتركه فارغًا للسجل الجديد. الصف الذي يحمل معرّفًا، أو رمز سجل موجود، يحدّث ذلك السجل بدل إضافة نسخة مكررة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Links: type the code or the name exactly as in JAKH ERP; the drop-down lists show the choices. #123 means the record with JAKH ID 123."
+msgstr "الروابط: اكتب الرمز أو الاسم كما هو في JAKH ERP تمامًا؛ تعرض القوائم المنسدلة الخيارات. ‎#123 تعني السجل ذا معرّف JAKH رقم 123."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "More than one record has this code; use its JAKH ID."
+msgstr "يحمل أكثر من سجل هذا الرمز؛ استخدم معرّف JAKH الخاص به."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "No errors."
+msgstr "لا توجد أخطاء."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "No record with JAKH ID %s in this company."
+msgstr "لا يوجد سجل بمعرّف JAKH رقم %s في هذه الشركة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "No record with this reference; leave the reference blank for a new record."
+msgstr "لا يوجد سجل بهذا المرجع؛ اترك المرجع فارغًا للسجل الجديد."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Nothing was imported. Fix these rows and preview again:\n%s"
+msgstr "لم يُستورد شيء. صحّح هذه الصفوف ثم عاين مرة أخرى:\n%s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Only drafts change. A row that would change a submitted, approved or active record is refused; change those on their screen."
+msgstr "تتغير المسودات فقط. يُرفض الصف الذي يغيّر سجلًا مقدَّمًا أو معتمدًا أو نشطًا؛ غيّر تلك السجلات من شاشتها."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Preview the workbook, fix every row it reports and confirm that you reviewed the result first."
+msgstr "عاين المصنف أولًا، وصحّح كل صف تُبلغ عنه المعاينة، وأكّد أنك راجعت النتيجة."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_excel_transfer__state__previewed
+msgid "Previewed"
+msgstr "تمت المعاينة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__record_ids
+msgid "Record"
+msgstr "السجلات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Row 1 holds the column names (* = required) and row 2 the Arabic names. Enter data from row 3."
+msgstr "يحمل الصف 1 أسماء الأعمدة (* = مطلوب) والصف 2 أسماءها بالعربية. أدخل البيانات من الصف 3."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Rows that need attention: %s. Nothing will be imported until they are fixed."
+msgstr "الصفوف التي تحتاج إلى انتباه: %s. لن يُستورد شيء حتى تُصحَّح."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__group_key
+msgid "Screen"
+msgstr "الشاشة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Sheet %(sheet)s is missing the columns: %(columns)s"
+msgstr "تنقص الورقة %(sheet)s الأعمدة: %(columns)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Sheet %(sheet)s row %(row)s contains a formula. Paste values only."
+msgstr "الورقة %(sheet)s، الصف %(row)s تحتوي على صيغة. الصق القيم فقط."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Sheet %s has more than 10,000 rows."
+msgstr "تحتوي الورقة %s على أكثر من 10,000 صف."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Sheets: %s"
+msgstr "الأوراق: %s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "The expanded workbook is too large."
+msgstr "المصنف بعد فك ضغطه كبير جدًا."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "The file is not a readable XLSX workbook."
+msgstr "الملف ليس مصنف XLSX قابلًا للقراءة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "The workbook has no rows to import."
+msgstr "لا يحتوي المصنف على صفوف للاستيراد."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "This record is no longer a draft; change it on its screen."
+msgstr "لم يعد هذا السجل مسودة؛ غيّره من شاشته."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "This row conflicts with an existing record (a duplicate code?)."
+msgstr "يتعارض هذا الصف مع سجل موجود (رمز مكرر؟)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Upload the filled workbook first."
+msgstr "ارفع المصنف المعبأ أولًا."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Upload the workbook, press Preview, check the result, tick \"I reviewed the preview\" and press Import. Nothing changes before Import, and Import keeps nothing unless every row is valid."
+msgstr "ارفع المصنف، واضغط «معاينة»، وراجع النتيجة، وحدد «راجعت المعاينة» ثم اضغط «استيراد». لا يتغير شيء قبل الاستيراد، ولا يحفظ الاستيراد شيئًا ما لم تكن كل الصفوف صحيحة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Use the XLSX workbook, no larger than 20 MiB."
+msgstr "استخدم مصنف XLSX لا يتجاوز 20 ميغابايت."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "You import with your own rights. Columns your role cannot see are not in this workbook. Formulas are refused: paste values only."
+msgstr "تستورد بصلاحياتك أنت. الأعمدة التي لا يراها دورك ليست في هذا المصنف. تُرفض الصيغ: الصق القيم فقط."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Your role cannot read %s."
+msgstr "لا يسمح دورك بقراءة %s."

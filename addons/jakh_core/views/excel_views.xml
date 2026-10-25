@@ -1,0 +1,80 @@
+<odoo>
+  <record id="view_excel_transfer_form" model="ir.ui.view">
+    <field name="name">jakh.excel.transfer.form</field>
+    <field name="model">jakh.excel.transfer</field>
+    <field name="arch" type="xml">
+      <form string="Excel">
+        <field name="state" invisible="1"/>
+        <field name="can_import" invisible="1"/>
+        <div class="alert alert-info" role="status">Download the workbook, fill it in or change it in Excel, then upload it here. Preview shows exactly what the import would do. Nothing changes until you press Import, and then only drafts change.</div>
+        <group>
+          <field name="group_key" readonly="state != 'draft' or result"/>
+          <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft' or result"/>
+          <field name="include_existing"/>
+          <field name="note" readonly="1" colspan="2" nolabel="1"/>
+        </group>
+        <group string="Import">
+          <field name="upload" filename="filename"/>
+          <field name="filename" invisible="1"/>
+        </group>
+        <field name="result" readonly="1" invisible="not result" nolabel="1"/>
+        <group invisible="not can_import">
+          <field name="reviewed"/>
+        </group>
+        <footer>
+          <button name="action_download" type="object" string="Download workbook" icon="fa-download" class="btn-primary"/>
+          <button name="action_preview" type="object" string="Preview" class="btn-secondary" invisible="not upload"/>
+          <button name="action_import" type="object" string="Import" class="btn-primary" invisible="not can_import or not reviewed"/>
+          <button special="cancel" string="Close"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_excel_transfer" model="ir.actions.act_window">
+    <field name="name">Excel</field>
+    <field name="res_model">jakh.excel.transfer</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <record id="view_wbs_list_excel" model="ir.ui.view">
+    <field name="name">jakh.wbs.list.excel</field>
+    <field name="model">jakh.wbs</field>
+    <field name="inherit_id" ref="jakh_core.view_wbs_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'wbs'}"/></header>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_cost_code_list_excel" model="ir.ui.view">
+    <field name="name">jakh.cost.code.list.excel</field>
+    <field name="model">jakh.cost.code</field>
+    <field name="inherit_id" ref="jakh_core.view_cost_code_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'cost_codes'}"/></header>
+      </xpath>
+    </field>
+  </record>
+  <record id="location_list_excel" model="ir.ui.view">
+    <field name="name">jakh.project.location.list.excel</field>
+    <field name="model">jakh.project.location</field>
+    <field name="inherit_id" ref="jakh_core.location_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'locations'}"/></header>
+      </xpath>
+    </field>
+  </record>
+  <record id="discipline_list_excel" model="ir.ui.view">
+    <field name="name">jakh.discipline.list.excel</field>
+    <field name="model">jakh.discipline</field>
+    <field name="inherit_id" ref="jakh_core.discipline_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'disciplines'}"/></header>
+      </xpath>
+    </field>
+  </record>
+</odoo>

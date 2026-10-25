@@ -99,7 +99,11 @@ Steps, in order:
    decided on 24 October that the demo admits leads while their demo access is valid. JAKH
    CRM's subscription report: `a687eeb`, not live.
 3. Excel template and import (preview first, drafts only) for every data-entry
-   screen, with a coverage test that fails when a data-entry model has none.
+   screen, with a coverage test that fails when a data-entry model has none. **First slice
+   prepared 24 Oct on branch `excel-import` (local, not live):** the engine, the coverage
+   registry and test, tender studies, contracts with their BOQ, WBS, cost codes, locations,
+   disciplines and purchase requests with lines (`docs/EXCEL.md`). Next slices follow its
+   `PLANNED` list.
 4. MCP implementation tools on the step 3 engine (workbook, Excel import,
    Designer drafts).
 5. Studio zero code: dropdown/link/amount fields, any data-entry form, custom

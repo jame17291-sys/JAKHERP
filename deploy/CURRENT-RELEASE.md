@@ -3,6 +3,19 @@
 Updated 24 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
+## Prepared on branch `excel-import`, not live: Excel templates and imports, first slice (24 October 2026)
+
+Step 3 of the AI/Excel/Studio plan in `ROADMAP.md`; how it works in `docs/EXCEL.md`. An
+**Excel** button on the lists of tender studies, contracts, WBS, cost codes, locations,
+disciplines and purchase requests: download a bilingual workbook (blank or with the current
+records and their JAKH IDs), upload it, preview (always rolled back), import (all or nothing).
+New records are drafts; only drafts change; workflow fields are never columns; everything runs
+with the person's own rights; downloads and imports are recorded in Business Audit. Tender
+BOQ lines keep using the reviewed BOQ intake. `excel_registry.py` classifies every `jakh.*`
+model and ten native screens, and `TestExcelCoverage` fails for a model in no list.
+Upgrades `jakh_core`, `jakh_estimate` and `jakh_operations` (no new modules, no version
+changes). Not merged, not released.
+
 ## Current hosted release: ERP r8 at demo.jakh.net (`jakh-maintenance-20261024-r8`), live 24 October 2026: AI connections (MCP)
 
 The owner ran every VM stage on 24 October from the reviewed commit `47953e9` (a first attempt

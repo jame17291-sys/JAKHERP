@@ -6,7 +6,7 @@
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': ['web', 'mail', 'crm', 'sale_management', 'project', 'purchase_stock', 'account', 'auth_totp'],
-    'data': ['security/groups.xml', 'security/access_roles.xml', 'security/ir.access.csv', 'views/core_views.xml', 'views/construction_setup_views.xml', 'data/access_presets.xml', 'data/export_defaults.xml', 'views/access_setup_views.xml'],
+    'data': ['security/groups.xml', 'security/access_roles.xml', 'security/ir.access.csv', 'views/core_views.xml', 'views/construction_setup_views.xml', 'data/access_presets.xml', 'data/export_defaults.xml', 'views/access_setup_views.xml', 'views/excel_views.xml'],
     'assets': {'web.assets_backend': [
         'jakh_core/static/src/navigation.js',
         'jakh_core/static/src/dashboard.js',

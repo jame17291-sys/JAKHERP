@@ -1,0 +1,22 @@
+<odoo>
+  <record id="contract_list_excel" model="ir.ui.view">
+    <field name="name">jakh.project.contract.list.excel</field>
+    <field name="model">jakh.project.contract</field>
+    <field name="inherit_id" ref="jakh_operations.contract_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'contracts'}"/></header>
+      </xpath>
+    </field>
+  </record>
+  <record id="request_list_excel" model="ir.ui.view">
+    <field name="name">jakh.purchase.request.list.excel</field>
+    <field name="model">jakh.purchase.request</field>
+    <field name="inherit_id" ref="jakh_operations.request_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'purchase_requests'}"/></header>
+      </xpath>
+    </field>
+  </record>
+</odoo>

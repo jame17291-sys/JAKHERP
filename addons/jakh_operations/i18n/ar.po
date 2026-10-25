@@ -15656,3 +15656,9 @@ msgstr "يجب أن تتبع بنود جدول الكميات الموسومة �
 #: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_kanban
 msgid "h lost"
 msgstr "ساعة ضائعة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_list_excel
+msgid "Excel"
+msgstr "Excel"

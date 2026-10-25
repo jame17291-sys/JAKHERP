@@ -25,3 +25,4 @@ from . import test_access_roles
 from . import test_role_centre
 from . import test_site_controls
 from . import test_site_entry
+from . import test_excel_operations

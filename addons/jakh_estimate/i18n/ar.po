@@ -3346,3 +3346,8 @@ msgid ""
 msgstr ""
 "صف لكل بند في جدول الكميات بدءًا من الصف 2. الإلزامي: الرمز والوصف والكمية "
 "والوحدة (وحدة موجودة)."
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_list_excel
+msgid "Excel"
+msgstr "Excel"

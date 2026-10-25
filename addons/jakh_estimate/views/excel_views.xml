@@ -1,0 +1,12 @@
+<odoo>
+  <record id="view_estimate_list_excel" model="ir.ui.view">
+    <field name="name">jakh.estimate.list.excel</field>
+    <field name="model">jakh.estimate</field>
+    <field name="inherit_id" ref="jakh_estimate.view_estimate_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'tender_studies'}"/></header>
+      </xpath>
+    </field>
+  </record>
+</odoo>

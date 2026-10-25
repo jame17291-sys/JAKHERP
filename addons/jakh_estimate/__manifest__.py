@@ -14,6 +14,7 @@
         'views/estimate_views.xml',
         'views/crm_views.xml',
         'views/boq_intake_views.xml',
+        'views/excel_views.xml',
     ],
     'application': False,
     'installable': True,
