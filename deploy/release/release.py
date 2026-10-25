@@ -807,6 +807,12 @@ def clean_rehearsal():
         run('docker', 'volume', 'rm', name, check=False)
 
 
+def rehearsal_left():
+    """This release's disposable rehearsal objects that still exist (docker inspect finds every kind)."""
+    return [REHEARSAL + suffix for suffix in ('-app', '-db', '-pdf', '-net', '-port', '-pdf-net', '-pg', '-data')
+            if exists(REHEARSAL + suffix)]
+
+
 EARLIER_REHEARSAL_NETWORK = re.compile(r'jakh-maint-r\d+-rehearsal-(?:net|port|pdf-net)')
 
 
@@ -1079,8 +1085,11 @@ def stage_accept_rehearsal(_args):
     blocking, real_changes = review_rehearsal(results)
     passed = not blocking and not real_changes
     clean_rehearsal()
+    # Measured now: the recorded receipt still says what the failed rehearsal left up (r9).
+    removed = not rehearsal_left()
     report(receipt('rehearse', {**rehearsal, 'passed': passed, 'blocking': blocking,
                                 'business_counts_changed_after_review': real_changes,
+                                'disposable_stack_removed': removed,
                                 'known_limitations': {k: KNOWN_LIMITATIONS[k] for k in KNOWN_LIMITATIONS
                                                       if results.get(k) is not True},
                                 'accepted_from_recorded_results': True}))

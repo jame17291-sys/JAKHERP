@@ -74,14 +74,28 @@ class ReleaseController(unittest.TestCase):
         known.start()
         self.addCleanup(known.stop)
         release.receipt('rehearse', {'passed': False, 'results': good})
-        with mock.patch.object(release, 'clean_rehearsal'):
+        with mock.patch.object(release, 'clean_rehearsal'), mock.patch.object(release, 'exists', return_value=False):
             release.stage_accept_rehearsal(None)
         self.assertTrue(release.read_receipt('rehearse')['passed'])
         for bad in ({**good, 'login': False}, {**good, 'pdf_through_service': False},
                     {**good, 'business_counts_changed': {'account_move': [30, 31]}}):
             release.receipt('rehearse', {'passed': False, 'results': bad})
-            with self.subTest(bad=bad), mock.patch.object(release, 'clean_rehearsal'), self.assertRaises(release.Stop):
+            with self.subTest(bad=bad), mock.patch.object(release, 'clean_rehearsal'), \
+                    mock.patch.object(release, 'exists', return_value=False), self.assertRaises(release.Stop):
                 release.stage_accept_rehearsal(None)
+
+    def test_accepting_a_rehearsal_reports_whether_its_kept_stack_is_gone(self):
+        # r9: the failed rehearsal's receipt said false; accepting it removes the stack and measures again.
+        release.receipt('rehearse', {'passed': False, 'disposable_stack_removed': False, 'results': {'login': True}})
+        with mock.patch.object(release, 'clean_rehearsal') as clean, mock.patch.object(release, 'exists', return_value=False):
+            release.stage_accept_rehearsal(None)
+        clean.assert_called_once()
+        self.assertIs(release.read_receipt('rehearse')['disposable_stack_removed'], True)
+        left = release.REHEARSAL + '-db'
+        with mock.patch.object(release, 'clean_rehearsal'), \
+                mock.patch.object(release, 'exists', side_effect=lambda name: name == left):
+            release.stage_accept_rehearsal(None)
+        self.assertIs(release.read_receipt('rehearse')['disposable_stack_removed'], False)
 
     def test_pdf_checks_block_since_r5(self):
         self.assertEqual(release.KNOWN_LIMITATIONS, {})
