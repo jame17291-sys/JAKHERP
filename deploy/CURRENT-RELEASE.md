@@ -160,13 +160,20 @@ The owner ran the steps below on 25 October from `d1b5718` (ship `0bbab9d7…653
 `d683985a…dcd66`; golden copy `2026-10-25T204943Z` identity "recorded by install (the golden
 copy was taken from this container)": `jakh-maintenance-r9-live`, release
 `jakh-maintenance-20261025-r9`, image `sha256:11a5b804…a31ea`;
-`golden_matches_running_erp` true; timer active. `status`: `"match": true`, the same ERP on
-both sides.
+`golden_matches_running_erp` true; timer active (then paused, below). `status`: `"match":
+true`, the same ERP on both sides.
 
-**Found before the install, not yet explained:** `systemctl is-active jakh-demo-reset.service`
-read `failed`, so an earlier reset failed (the only scheduled one so far ran at 22:00 UTC on
-24 October, with r8 and r8's golden copy). Its `reset-failed` receipt and journal are not read
-yet; the owner was asked to pause the timer and paste them before the next reset.
+**Found before the install: the nightly reset has never completed.** `systemctl is-active
+jakh-demo-reset.service` read `failed`. The `reset-failed` receipt (24 October 22:03 UTC, run
+`2026-10-24T220006Z`, the only scheduled run so far, with r8): `docker cp …/accounts.private.json
+jakh-maintenance-r8-live:/tmp/jakh-reset-accounts.json` failed with "container rootfs is marked
+read-only"; "the database as it was before the reset is back". The ERP containers run
+`--read-only` (with a `/tmp` tmpfs) since r6, and `docker cp` refuses to write into such a
+container; the portable tests simulate Docker, so they never met it. The golden copy had been
+put back and the ERP started when it failed, so the safety copy was restored: the demo kept
+24 October's data and accounts, with about three minutes of downtime. The owner paused the
+timer on 25 October (21:3x UTC, `inactive`) until the reset hands the accounts to the ERP on
+the shell's input instead of `docker cp`.
 
 What follows is how it was prepared.
 
