@@ -1,12 +1,32 @@
 # Current source and hosted-release handover
 
-Updated 25 October 2026. Each section is dated and says whether it is live or only
+Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r10 at demo.jakh.net (`jakh-maintenance-20261026-r10`): the AI connection address explains itself in a browser
+## Current hosted release: ERP r10 at demo.jakh.net (`jakh-maintenance-20261026-r10`), live 25 October 2026, 22:54 UTC: the AI connection address explains itself in a browser
 
-What it changes: the section "Prepared, not live: the AI connection address explains itself in
-a browser" below (`17b9f4c`). Release commit `29ca986`.
+The owner ran every VM stage from `29ca986` on 25 October (26 October in the UAE). The first
+cut-over passed and was then rolled back by running the rollback line as a step (below); the
+second cut-over, after clearing its two leftovers, is the live one. The exact times are in the
+private receipts under `~/.jakh-releases/maintenance-20261026-r10/`.
+
+| Item | State |
+|---|---|
+| Facts, build, backup, rehearse | as in the first attempt below: image `sha256:b39bad8f…db70`, overlay 3 changed, 0 new, ok; rehearsal passed, no business table changed |
+| Leftovers cleared | the stopped `jakh-maintenance-r10-live` removed (`docker rm`), the first cut-over's `final-backup` moved to `final-backup-first-cutover`; r9 and `jakh-pdf-r9` were running |
+| Cut-over (receipt 22:54 UTC) | fresh final backup, then `-u jakh_mcp`; every check true except `intake_rejects_without_key`, false through the gateway as since r1; no business table changed; versions as guarded; 3 workers; `websocket_through_gateway` true; r9 and `jakh-pdf-r9` kept stopped |
+| ERP container | `jakh-maintenance-r10-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r10` |
+| Golden copy and nightly reset | golden copy `2026-10-25T224445Z`, taken in the first attempt from r10's image; `status`: `"match": true` with the new `jakh-maintenance-r10-live` (same image); reset tool `b9612704…1d80`, `jakh-demo-reset.timer` active (22:00 UTC, 02:00 UAE) |
+| Outside checks (22:55 UTC, from the Mac through Cloudflare) | `/jakh/mcp` in a browser: 401 with the `WWW-Authenticate` challenge and the page, English (`lang="en" dir="ltr"`, the address, the demo line) and Arabic (`dir="rtl"`), seen rendered in a browser too; apps (event-stream GET, POST `initialize`) still get the JSON challenge 401. Unchanged: login 200 and Arabic RTL, OAuth discovery 200, authorize signed out 303, `/jsonrpc` and the database manager 404, `/jakh/demo-access` 401; jakh.net, ops.jakh.net and my.jakh.net 200 |
+| CI | release commit `29ca986` and `17b9f4c`: four jobs green; the native job could not download the Odoo source from nightly.odoo.com (refusing connections, 25 October evening), so it has not run on these commits yet. Locally: portable 485, native `jakh_mcp` 9, upgrade rehearsal from r9 |
+
+Rollback, only before new live writes: `release.py --tenant demo rollback` (it needs the final
+backup of the live cut-over, `final-backup`); then retake the golden copy and `install` with
+r10's `demo_reset.py`.
+
+The text below is how r10 was prepared and its first attempt. What it changes: the section
+"Live with r10: the AI connection address explains itself in a browser" below (`17b9f4c`).
+Release commit `29ca986`.
 
 Parent: the live r9 (`jakh-maintenance-r9-live`, image `sha256:11a5b804…a31ea`, source manifest
 `7d891074…5f20`, runtime manifest `1a5fb6a4…5e48`, from r9's build receipt; r9 was built from
@@ -101,7 +121,7 @@ with the same `$D` (the reset tool works under any release: `golden` records whi
 running). Do not use r9's own folder's `demo_reset.py`: it is the version from before the
 24 October fix.
 
-## Current hosted release: ERP r9 at demo.jakh.net (`jakh-maintenance-20261025-r9`), live 25 October 2026: Excel templates and imports
+## Previous hosted release: ERP r9 at demo.jakh.net (`jakh-maintenance-20261025-r9`), live 25 October 2026: Excel templates and imports
 
 The owner ran every VM stage on 25 October. The first attempt from `0e4252c` stopped at the
 rehearsal's review and changed nothing live (below); the owner resumed from `535c8b7`, which
@@ -251,7 +271,7 @@ final backup and starts r8 and `jakh-pdf-r8` again; if step 6 already ran, retak
 copy from r8's tools (`~/.jakh-releases/maintenance-20261024-r8/source/deploy/release/demo_reset.py
 golden --confirm demo`) and check the timer is active.
 
-## Prepared, not live: the AI connection address explains itself in a browser (26 October 2026)
+## Live with r10 (25 October 2026, 22:54 UTC): the AI connection address explains itself in a browser
 
 The owner opened `https://demo.jakh.net/jakh/mcp` in a browser and saw only
 `{"error": "unauthorized"}`, which is correct for an address meant for AI apps but reads as
@@ -263,7 +283,7 @@ your own account). AI apps get exactly the JSON challenge as before. Code and Ar
 only: no data file, view or version change, so a release ships the file and needs no module
 upgrade for it. Details in `docs/MCP.md`, "Connecting".
 
-Ships with ERP r10 (prepared above, release commit `29ca986`; not live until then).
+Live with ERP r10 (above, release commit `29ca986`).
 
 ## Live (25 October 2026, 21:49 UTC): the nightly demo reset gives the accounts to the ERP on the shell's input; first completed reset
 

@@ -292,6 +292,11 @@ modules, no upstream apps, the live data kept as it is.
   `17b9f4c`.
 - Retake the demo's golden copy after the cut-over: since `298fbce` the nightly reset refuses a
   golden copy taken from another image (and emails), and every release builds a new one.
+- Live 25 October, 22:54 UTC, on the second cut-over: the first passed and was then rolled back
+  by running the rollback line as a step. Before cutting over again, remove the stopped new
+  container and move `final-backup` aside; since `776d9af` the cut-over refuses an existing
+  `final-backup` before it stops anything. Owner steps: keep the rollback line out of the
+  numbered steps' code blocks.
 
 ## Points to know
 
