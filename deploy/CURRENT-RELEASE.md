@@ -13,7 +13,9 @@ with the current records and their JAKH IDs), upload it, preview (always rolled 
 columns; everything runs with the person's own rights; downloads and imports are recorded in
 Business Audit. Tender BOQ lines keep using the reviewed BOQ intake. `excel_registry.py`
 classifies every `jakh.*` model and ten native screens, and `TestExcelCoverage` fails for a
-model in no list. Merged into `main` from branch `excel-import` (`4d9b31e`).
+model in no list. Merged into `main` from branch `excel-import` (`4d9b31e`; CI all five jobs
+green, the native job on its second attempt after a download timeout). Release commit `0e4252c` (CI all
+five jobs green, native regression included).
 
 Parent: the live r8 (`jakh-maintenance-r8-live`, image `sha256:287af14d…1e57`, source manifest
 `7249f394…6413`, runtime manifest `e021047d…16e9`, from r8's build receipt). Upgrades
@@ -40,7 +42,7 @@ minutes at `cutover`, a minute or two at `golden`. Stop at any output that start
 
 1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit:
    ```bash
-   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q R9_COMMIT && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r9-ship
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 0e4252c && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r9-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
@@ -51,7 +53,7 @@ minutes at `cutover`, a minute or two at `golden`. Stop at any output that start
    gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
    ```
 3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
-   print `R9_COMMIT Release r9 …`), then pause the nightly reset (must print `inactive`):
+   print `0e4252c Release r9 …`), then pause the nightly reset (must print `inactive`):
    ```bash
    R=~/.jakh-releases/maintenance-20261025-r9/source/deploy/release/release.py; D=~/.jakh-releases/maintenance-20261025-r9/source/deploy/release/demo_reset.py; test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261025-r9/source log --oneline -1
    sudo systemctl stop jakh-demo-reset.timer; systemctl is-active jakh-demo-reset.timer
