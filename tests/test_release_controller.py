@@ -636,6 +636,14 @@ class ReleaseController(unittest.TestCase):
                 self.assertEqual(release.review_rehearsal(results), ([], {}))
             self.assertEqual(release.review_rehearsal({**results, 'new_modules_installed': False})[0], ['new_modules_installed'])
 
+    def test_rehearsal_review_lets_an_upgrade_add_an_empty_table(self):
+        # r9's first rehearsal (25 October 2026): jakh_core's new Excel dialog table, [None, 0], was flagged.
+        empty = {'login': True, 'business_counts_changed': {'jakh_excel_transfer': [None, 0]}}
+        filled = {'login': True, 'business_counts_changed': {'jakh_new_table': [None, 2], 'jakh_wbs': [5, 5 + 1]}}
+        with mock.patch.object(release, 'NEW_MODULES', ()):
+            self.assertEqual(release.review_rehearsal(empty), ([], {}))
+            self.assertEqual(release.review_rehearsal(filled)[1], filled['business_counts_changed'])
+
     def test_vendor_new_needs_the_shipped_reviewed_upstream_tree(self):
         base = Path(self.temporary.name)
         source, upstream = base / 'source', base / 'upstream'

@@ -1061,12 +1061,14 @@ def review_rehearsal(results):
     Known limitations and framework bookkeeping tables do not block. When this
     release installs modules, the tables that install creates (absent before)
     do not block either, nor existing tables in the reviewed INSTALL_MAY_CHANGE.
+    A table an upgrade creates (absent before) that is still empty changed no
+    business data either (r9: the Excel dialog's own table in jakh_core).
     """
     blocking = sorted(key for key, value in results.items()
                       if key not in KNOWN_LIMITATIONS and key != 'business_counts_changed' and value is not True)
     real_changes = {table: values for table, values in (results.get('business_counts_changed') or {}).items()
                     if not table.startswith(BUSINESS_PREFIXES) and table not in INSTALL_MAY_CHANGE
-                    and not (NEW_MODULES and values[0] is None)}
+                    and not (values[0] is None and (NEW_MODULES or values[1] == 0))}
     return blocking, real_changes
 
 
