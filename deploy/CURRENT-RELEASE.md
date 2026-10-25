@@ -164,8 +164,10 @@ nightly reset that ever did: golden `2026-10-25T204943Z`, 38 accounts, 0 created
 (all put back and compared equal), `erp.match` true, no refusal; the 24 October failure is
 still the last one. Outside checks afterwards (21:50 UTC, from the Mac): login 200 with the
 demo-accounts line, Arabic `dir="rtl"`, MCP discovery 200 and `POST /jakh/mcp` 401,
-`/jakh/demo-access` 401, `/jsonrpc` and the database manager 404, `/websocket` 101. The timer
-runs the next reset at 22:00 UTC (02:00 UAE) the same night; not observed here.
+`/jakh/demo-access` 401, `/jsonrpc` and the database manager 404, `/websocket` 101. The timer's
+own run the same night (22:00 UTC, 02:00 UAE) completed too: `jakh-demo-reset.service`
+`inactive`, `reset` receipt 22:02:26 UTC, the 24 October failure still the last, no refusal;
+login 200 and `POST /jakh/mcp` 401 from outside at 22:03 UTC.
 
 `7bcfced` fixes why the first nightly reset failed (next section): the account export now goes
 to the ERP inside the apply script on the ERP shell's input, as every other script does, instead
