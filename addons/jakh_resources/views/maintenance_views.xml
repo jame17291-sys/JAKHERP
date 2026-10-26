@@ -6,4 +6,29 @@
             <xpath expr="//field[@name='maintenance_type']" position="after"><field name="jakh_reported_on"/></xpath>
         </field>
     </record>
+    <record id="view_site_resource_form_jakh_equipment" model="ir.ui.view">
+        <field name="name">jakh.site.resource.form.equipment</field><field name="model">jakh.site.resource</field><field name="inherit_id" ref="jakh_operations.site_resource_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='kind']" position="after"><field name="equipment_id" invisible="kind != 'plant'" options="{'no_create': True}"/></xpath>
+        </field>
+    </record>
+    <record id="view_site_resource_list_jakh_equipment" model="ir.ui.view">
+        <field name="name">jakh.site.resource.list.equipment</field><field name="model">jakh.site.resource</field><field name="inherit_id" ref="jakh_operations.site_resource_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='kind']" position="after"><field name="equipment_id" optional="show"/></xpath>
+        </field>
+    </record>
+    <record id="view_equipment_form_jakh_bookings" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.jakh.bookings</field><field name="model">maintenance.equipment</field><field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_jakh_bookings" type="object" class="oe_stat_button" icon="fa-calendar" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_plant,jakh_core.group_planner,jakh_core.group_auditor">
+                    <field string="Project bookings" name="jakh_booking_count" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='service_info_group']//field[@name='technician_user_id']" position="after">
+                <field name="jakh_resource_id" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_plant,jakh_core.group_planner,jakh_core.group_auditor"/>
+            </xpath>
+        </field>
+    </record>
 </odoo>

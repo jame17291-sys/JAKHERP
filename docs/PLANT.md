@@ -1,0 +1,82 @@
+# Plant and equipment: closing the gaps
+
+Plan agreed with the owner on 26 October 2026, after comparing JAKH with SAP's enterprise asset
+management. Four gaps, built as four slices in this order. Each slice ships with Arabic, native
+tests on a new synthetic database and an upgrade path; none changes who may post, approve or pay.
+
+Today (ERP r13 plus the access review on main): an equipment register and maintenance requests
+(native Maintenance), vehicles (native Fleet), and a separate plant register (`jakh.site.resource`)
+used to book machines to a project and WBS item, with a 100% capacity check and actual hours and
+cost posted only after a manager or finance user accepts them.
+
+## Principles
+
+- **One record per machine.** The Maintenance equipment record is the machine. Its plant register
+  entry (for project bookings), meter readings, repair parts and fixed asset all point to it.
+- **Costs land on the machine first.** Repairs and depreciation are costs of the machine. Projects
+  pay for plant through bookings; an internal hire rate (slice 4b) can later carry those costs to
+  the projects that used the machine.
+- **Same controls as the rest of JAKH.** Drafts by the people who know; posting by finance roles;
+  lock dates respected; every change that matters audited; no new rights outside the reviewed
+  designations.
+
+## Slice 1 — The maintenance register behind plant bookings (built 26 October, on main)
+
+- A plant register entry can name its equipment; one entry per machine. The name and reference
+  are taken from the equipment when it is chosen. Once a machine has been booked, its entry keeps
+  that equipment (an entry without one can still be linked, which is how existing data is joined).
+- A booking cannot be allocated while its machine has an open breakdown request, or after the
+  machine is archived or scrapped. The project manager sees why without needing Maintenance rights.
+- Reporting a breakdown on a booked machine puts a to-do on each of its current and future
+  allocated bookings for the person who allocated it.
+- The equipment form shows its plant register entry and a count of its project bookings, for the
+  roles that may see bookings. The plant workspace reminds the Plant & Equipment Manager of booked
+  machines with an open breakdown.
+
+## Slice 2 — Hour meters and servicing by usage
+
+- Meter readings per machine (date, cumulative hours, who entered it, source). Entered by the Plant
+  & Equipment Manager, Workshop Supervisor and technicians on their machines; added automatically
+  when a completed booking's actual hours are prepared. Readings never go backwards without a
+  reason and a correction record.
+- Each machine (default from its category) has a service interval in hours. JAKH shows hours since
+  the last service and the next service due, and opens one preventive request when it falls due
+  (never a second while one is open). Closing that request records the service at the current
+  hours.
+- Fleet keeps its own odometer; vehicles that are also equipment can use either.
+- Plant workspace: "Services due by hours" reminder and a gauge for services done on time.
+
+## Slice 3 — Spare parts on repairs
+
+- A maintenance request lists the parts it needs (product, quantity, unit). The Storekeeper or
+  Inventory Manager issues them from a warehouse in one step to a "Plant repairs" consumption
+  location, valued by the normal stock valuation; unused parts come back by a return.
+- Technicians list parts; they never move stock or buy. A shortage goes through the normal
+  purchase requisition, not from the request.
+- Parts cost per request and per machine on the equipment form and in the plant workspace.
+
+## Slice 4 — Fixed assets and depreciation
+
+Community Odoo has no asset module, so JAKH adds a fixed asset register.
+
+- An asset (usually from a supplier bill line) names its machine, acquisition date and cost,
+  salvage value, useful life in months, method (straight line first; declining balance later if
+  the owner asks), and its asset, accumulated depreciation and expense accounts and journal.
+- Confirming it builds the monthly schedule. Each month's entry is prepared as a draft journal
+  entry; finance posts it (CFO or Accountant), so lock dates and posting controls apply.
+- Disposal (sale or scrap) posts the gain or loss and closes the schedule. Net book value and
+  depreciation to date show on the machine.
+- 4b, later: an internal hire rate per hour from depreciation plus repairs, used as a booking's
+  actual cost.
+
+## Decisions taken by default (the owner may change them)
+
+1. A machine with an open breakdown cannot be allocated (refuse, not warn).
+2. A service due by hours opens its preventive request automatically.
+3. Repair parts cost stays with the machine, not the project using it at the time.
+4. Depreciation is straight line, starting the month after acquisition, with no componentisation.
+
+## Not in scope
+
+IoT or telematics feeds, predictive failure models, hired-in plant off-hire (a later slice if
+wanted), insurance and third-party inspection certificates (Phase 3's permit and expiry register).

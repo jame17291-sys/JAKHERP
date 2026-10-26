@@ -562,3 +562,57 @@ class TestJakhResources(TransactionCase):
         self.assertEqual([(preset.version, preset.group_ids, preset.required_module) for preset in (plant, hr_manager)], before)
         self.assertEqual(plant.with_context(lang='ar_001').name, expected['name'])
         self.assertEqual(hr_manager.with_context(lang='ar_001').description, expected['hr'])
+
+    def test_plant_register_names_one_machine_and_refuses_booking_it_while_broken_down(self):
+        from odoo.tools import mute_logger
+        plant = self.apply(self.wizard('plant_manager', 'qa.resources.plant.machine'))
+        crane, spare, loader = self.env['maintenance.equipment'].create([
+            {'name': 'QA Crawler crane 80 t', 'serial_no': 'QA-CC80'}, {'name': 'QA Spare crane'}, {'name': 'QA Skid loader'}])
+        Register = self.env['jakh.site.resource'].with_user(plant)
+        entry = Register.create({'name': crane.name, 'source_reference': crane.serial_no, 'equipment_id': crane.id})
+        self.assertEqual(crane.with_user(plant).jakh_resource_id, entry)
+        with self.assertRaises(Exception), self.cr.savepoint(), mute_logger('odoo.sql_db'):
+            self.env['jakh.site.resource'].create({'name': 'QA second entry', 'source_reference': 'QA-CC80-B', 'equipment_id': crane.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['jakh.site.resource'].create({'name': 'QA crew', 'kind': 'labour', 'source_reference': 'QA-CREW-9',
+                                                   'equipment_id': loader.id})
+        start = fields.Datetime.now().replace(microsecond=0)
+        Bookings = self.env['jakh.resource.assignment'].with_user(self.manager)
+
+        def booking(resource, days):
+            return Bookings.create({
+                'name': 'QA lift %s' % days, 'resource_id': resource.id, 'project_id': self.projects[0].id,
+                'wbs_id': self.wbs[0].id, 'start_at': start + relativedelta(days=days),
+                'end_at': start + relativedelta(days=days + 2), 'site_reference': 'QA villa plot', 'capacity_percent': 100})
+        breakdown = self.env['maintenance.request'].create({'name': 'QA slew ring noise', 'equipment_id': crane.id,
+                                                            'maintenance_type': 'corrective'})
+        first = booking(entry, 1)
+        with self.assertRaisesRegex(UserError, 'open breakdown'):
+            first.action_approve()
+        self.assertEqual(first.state, 'draft')
+        breakdown.write({'state': 'done'})
+        first.action_approve()
+        self.assertEqual(first.state, 'approved')
+        # A breakdown reported on a booked machine flags its bookings for whoever allocated them.
+        technician = self.apply(self.wizard('maintenance_technician', 'qa.resources.crane.mechanic'))
+        self.env['hr.employee'].create({'name': 'QA Crane mechanic', 'company_id': self.company.id, 'user_id': technician.id})
+        self.env['maintenance.request'].with_user(technician).create({
+            'name': 'QA hydraulic hose burst', 'equipment_id': crane.id, 'maintenance_type': 'corrective'})
+        activity = self.env['mail.activity'].search([('res_model', '=', 'jakh.resource.assignment'), ('res_id', '=', first.id)])
+        self.assertEqual(activity.user_id, self.manager)
+        self.assertIn('QA hydraulic hose burst', str(activity.note))
+        self.assertEqual(crane.with_user(plant).jakh_booking_count, 1)
+        reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
+        self.assertEqual(reminders['Booked plant with an open breakdown'], 1)
+        # A booked entry keeps its machine; an unlinked one can be joined to its machine.
+        with self.assertRaises(UserError), self.cr.savepoint():
+            entry.write({'equipment_id': spare.id})
+        older = Register.create({'name': 'QA Older crane', 'source_reference': 'QA-OLD-CRANE'})
+        older.write({'equipment_id': spare.id})
+        # A scrapped or archived machine cannot be allocated.
+        spare.write({'scrap_date': fields.Date.today()})
+        with self.assertRaisesRegex(UserError, 'archived or scrapped'):
+            booking(older, 10).action_approve()
+        # People who may not see bookings never see the link.
+        self.assertNotIn('jakh_resource_id', self.env['maintenance.equipment'].with_user(technician).fields_get())
+        self.assertIn('jakh_resource_id', self.env['maintenance.equipment'].with_user(plant).fields_get())

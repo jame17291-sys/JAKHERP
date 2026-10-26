@@ -429,3 +429,80 @@ msgstr ""
 "مدير المعدات في تطبيق الصيانة لصيانة المركبات كمعدات. سجلات خدمات الأسطول "
 "للاطلاع فقط، ويبقى تسجيل تكاليف الخدمات وإعدادات الأسطول وتقرير التكاليف لدى"
 " مدير الآليات والمعدات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_resource__equipment_id
+msgid "Equipment"
+msgstr "المعدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_resource__equipment_id
+msgid ""
+"The machine in the maintenance register. One plant register entry per "
+"machine."
+msgstr "الآلة في سجل الصيانة. قيد واحد في سجل الآليات لكل آلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_resource_ids
+msgid "Plant register entries"
+msgstr "قيود سجل الآليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_resource_id
+msgid "Plant register entry"
+msgstr "قيد سجل الآليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_booking_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_bookings
+msgid "Project bookings"
+msgstr "حجوزات المشاريع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant.py:0
+msgid ""
+"Only a plant register entry can name a machine from the maintenance "
+"register."
+msgstr "لا يمكن ربط آلة من سجل الصيانة إلا بقيد من نوع الآليات في سجل الآليات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant.py:0
+msgid ""
+"A booked plant register entry keeps its machine. Create a new entry for "
+"another machine."
+msgstr "يحتفظ قيد سجل الآليات المحجوز بآلته. أنشئ قيداً جديداً لآلة أخرى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant.py:0
+msgid "%(machine)s is archived or scrapped in the maintenance register."
+msgstr "%(machine)s مؤرشفة أو مُخرجة من الخدمة في سجل الصيانة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant.py:0
+msgid ""
+"%(machine)s has an open breakdown request. Close it in Maintenance before "
+"allocating the machine."
+msgstr "على %(machine)s طلب عطل مفتوح. أغلقه في تطبيق الصيانة قبل تخصيص الآلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant.py:0
+msgid "Plant broken down"
+msgstr "تعطّل آلية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant.py:0
+msgid ""
+"%(machine)s has a breakdown request: %(request)s. Check this allocation."
+msgstr "على %(machine)s طلب عطل: %(request)s. راجع هذا التخصيص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Booked plant with an open breakdown"
+msgstr "آليات محجوزة عليها عطل مفتوح"

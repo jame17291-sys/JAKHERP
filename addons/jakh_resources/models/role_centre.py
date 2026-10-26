@@ -165,6 +165,10 @@ class Dashboard(models.AbstractModel):
             'reminders': self._jakh_reminders([
                 (self.env._('Overdue maintenance'), 'maintenance.request', OPEN_REQUEST + [('schedule_date', '<', now)], REQUESTS),
                 (self.env._('Open breakdowns'), 'maintenance.request', OPEN_REQUEST + [('maintenance_type', '=', 'corrective')], REQUESTS),
+                (self.env._('Booked plant with an open breakdown'), 'jakh.resource.assignment',
+                 [('state', '=', 'approved'), ('end_at', '>=', now),
+                  ('resource_id.equipment_id.maintenance_ids', 'any', OPEN_REQUEST + [('maintenance_type', '=', 'corrective')])],
+                 'jakh_operations.action_resource_assignments'),
                 (self.env._('Vehicle services to complete'), 'fleet.vehicle.log.services', [('state', 'in', ['new', 'running'])],
                  'fleet.fleet_vehicle_log_services_action'),
                 (self.env._('Vehicle contracts expired or due within 30 days'), 'fleet.vehicle.log.contract',

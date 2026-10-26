@@ -53,6 +53,19 @@ register and corrects the HR Manager and Plant & Equipment Manager descriptions)
 - After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 29), add the three plant
   titles to the roles page and remove "Financial Controller" from its leadership titles.
 
+## Plant and equipment gaps (agreed 26 October 2026)
+
+Owner asked to plan and start these before the next release, after comparing JAKH with SAP's
+asset management. Plan and default decisions: `docs/PLANT.md`.
+
+1. **The maintenance register behind plant bookings.** On main since 26 Oct, not live: a plant
+   register entry names its equipment (one per machine); a machine with an open breakdown, or
+   archived or scrapped, cannot be allocated; a breakdown on a booked machine flags its bookings;
+   the equipment shows its bookings.
+2. Hour meters and servicing by usage.
+3. Spare parts on repairs, issued from stores.
+4. Fixed assets and depreciation (Community has no asset module); later an internal hire rate.
+
 ## Phase 0 — Foundations
 
 - ~~Working outgoing email~~ **Done 21 Oct (r2):** Brevo API from
