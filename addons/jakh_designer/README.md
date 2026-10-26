@@ -23,6 +23,19 @@ integer, decimal, date and date-time fields are supported, and three more:
 - **Amount:** a monetary field in the form's own currency field (`currency_id` or
   `company_currency_id`); offered only on forms that have one.
 
+Any added field can be shown only when a condition holds (**Show: Only when…**) and made
+required always or only when a condition holds (**Required**). A condition looks at one other
+added field of the same design, or at the form's status where the form shows one:
+
+- dropdowns, text and dates: is, is not, is filled in, is empty;
+- links: is filled in, is empty; checkboxes: is Yes or No;
+- numbers and amounts: is, is not; status: is or is not one of the form's own steps.
+
+A field cannot depend on itself, and an internal field cannot depend on a financial one.
+Conditions become the native view's `invisible` and `required` expressions; no free-form
+expression is accepted, and they can change in later drafts. As in Odoo, a condition applies
+in the form: imports and other programs are not checked against it.
+
 New fields can be restricted to the existing financial-data role. Published types,
 access groups, dropdown choices and link targets are immutable. There is no arbitrary XML, Python, method, security or approval
 editor and no removal/reordering of original business controls.

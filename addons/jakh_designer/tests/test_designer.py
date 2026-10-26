@@ -292,3 +292,46 @@ class TestDesigner(TransactionCase):
         with self.assertRaises(ValidationError):
             api.save_draft(second['id'], second['version'], layout)
         self.assertIn({'model': 'res.partner', 'label': self.env['ir.model']._get('res.partner').name}, api.get_catalog()['link_targets'])
+
+    def test_show_and_require_conditions_publish_as_view_expressions(self):
+        api = self.env['jakh.designer.design']
+        design = api.create_design('jakh.estimate')
+        prefix = 'x_jakh_d%d_' % design['id']
+        steps = [step['value'] for step in api._states('jakh.estimate')]
+        data = design['layout']
+        fields_ = [
+            {'id': 'field_risk', 'label': 'Risk', 'type': 'selection', 'visibility': 'internal',
+             'options': [{'value': 'low', 'label': 'Low'}, {'value': 'high', 'label': 'High'}]},
+            {'id': 'field_reason', 'label': 'Why high', 'type': 'char', 'visibility': 'internal',
+             'show_if': {'field': 'field_risk', 'operator': '=', 'value': 'high'},
+             'require_if': {'field': 'field_risk', 'operator': '=', 'value': 'high'}}]
+        if steps:
+            fields_.append({'id': 'field_review', 'label': 'Review note', 'type': 'text', 'visibility': 'internal',
+                            'show_if': {'field': 'state', 'operator': '!=', 'value': steps[0]}, 'require_if': 'always'})
+        data['tabs'][0]['sections'][0]['fields'] = fields_
+        draft = api.save_draft(design['id'], design['version'], data)
+        api.publish_design(design['id'], draft['version'], True)
+        arch = self.env.ref(TARGETS['jakh.estimate'][1])._get_combined_arch()
+        reason = arch.xpath(f'//field[@name="{prefix}field_reason"]')[0]
+        self.assertEqual(reason.get('invisible'), f"not ({prefix}field_risk == 'high')")
+        self.assertEqual(reason.get('required'), f"{prefix}field_risk == 'high'")
+        if steps:
+            review = arch.xpath(f'//field[@name="{prefix}field_review"]')[0]
+            self.assertEqual((review.get('invisible'), review.get('required')), (f"not (state != '{steps[0]}')", 'True'))
+            self.assertIn(steps[0], [step['value'] for step in next(model for model in api.get_catalog()['models']
+                                                                     if model['model'] == 'jakh.estimate')['states']])
+        # The form view still loads with the expressions (native view validation ran at publish).
+        self.assertIn(prefix + 'field_reason', self.env['jakh.estimate'].get_views([(False, 'form')])['models']['jakh.estimate']['fields'])
+        bad_step = json.loads(json.dumps(data))
+        bad_step['tabs'][0]['sections'][0]['fields'][1]['show_if'] = {'field': 'state', 'operator': '=', 'value': 'no_such_step'}
+        with self.assertRaises(ValidationError):
+            api.save_draft(design['id'], api.browse(design['id']).version, bad_step)
+        stateless = next((model for model in TARGETS if not api._states(model)), None)
+        if stateless:
+            other = api.create_design(stateless)
+            layout = other['layout']
+            layout['tabs'][0]['sections'][0]['fields'] = [
+                {'id': 'field_a', 'label': 'A', 'type': 'char', 'visibility': 'internal',
+                 'show_if': {'field': 'state', 'operator': '=', 'value': 'draft'}}]
+            with self.assertRaises(ValidationError):
+                api.save_draft(other['id'], other['version'], layout)

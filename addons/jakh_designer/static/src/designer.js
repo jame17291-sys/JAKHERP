@@ -5,6 +5,12 @@ import { _t } from '@web/core/l10n/translation';
 import { standardActionServiceProps } from '@web/webclient/actions/action_plugin';
 import { freshId, moveWithin, moveField } from '@jakh_designer/layout';
 
+// Show and require conditions are chosen from these lists, never typed (schema.py OPERATORS).
+const CONDITION_OPERATORS = {selection: ['=', '!=', 'set', 'not_set'], char: ['=', '!=', 'set', 'not_set'],
+    date: ['=', '!=', 'set', 'not_set'], many2one: ['set', 'not_set'], boolean: ['='],
+    integer: ['=', '!='], float: ['=', '!='], monetary: ['=', '!='], state: ['=', '!=']};
+const NUMBERS = ['integer', 'float', 'monetary'];
+
 export class JakhFormDesigner extends Component {
     static template = 'jakh_designer.FormDesigner';
     props = useProps(standardActionServiceProps);
@@ -32,6 +38,67 @@ export class JakhFormDesigner extends Component {
             && (item.type !== 'monetary' || model?.amounts));
     }
     get linkTargets() { return this.state.catalog.link_targets || []; }
+    get currentModel() { return this.state.catalog.models.find(item => item.model === this.state.design?.model); }
+    // A condition refers to another suitable field of this layout or to the form's status; a field
+    // everyone sees never depends on a financial-only one.
+    conditionFields(field) {
+        const result = this.state.design.layout.tabs.flatMap(tab => tab.sections.flatMap(section => section.fields))
+            .filter(item => item.id !== field.id && CONDITION_OPERATORS[item.type]
+                && (item.visibility === 'internal' || field.visibility === 'financial'))
+            .map(item => ({key: item.id, label: item.label, type: item.type, options: item.options || []}));
+        const states = this.currentModel?.states || [];
+        if (states.length) { result.push({key: 'state', label: _t('Status'), type: 'state', options: states}); }
+        return result;
+    }
+    conditionTarget(field, condition) { return this.conditionFields(field).find(item => item.key === condition?.field); }
+    operatorsFor(type) { return CONDITION_OPERATORS[type] || []; }
+    operatorLabel(operator) {
+        return {'=': _t('is'), '!=': _t('is not'), set: _t('is filled in'), not_set: _t('is empty')}[operator] || operator;
+    }
+    defaultValue(target) {
+        if (['selection', 'state'].includes(target.type)) { return target.options[0]?.value; }
+        if (target.type === 'boolean') { return true; }
+        if (NUMBERS.includes(target.type)) { return 0; }
+        if (target.type === 'date') { return new Date().toISOString().slice(0, 10); }
+        return '';
+    }
+    conditionFor(target) {
+        const operator = this.operatorsFor(target.type)[0];
+        const condition = {field: target.key, operator};
+        if (['=', '!='].includes(operator)) { condition.value = this.defaultValue(target); }
+        return condition;
+    }
+    setShowMode(field, mode) {
+        if (mode === 'always') { delete field.show_if; }
+        else if (this.conditionFields(field).length) { field.show_if = this.conditionFor(this.conditionFields(field)[0]); }
+        this.markDirty();
+    }
+    setRequireMode(field, mode) {
+        if (mode === 'never') { delete field.require_if; }
+        else if (mode === 'always') { field.require_if = 'always'; }
+        else if (this.conditionFields(field).length) { field.require_if = this.conditionFor(this.conditionFields(field)[0]); }
+        this.markDirty();
+    }
+    setConditionField(field, key, name) {
+        const target = this.conditionFields(field).find(item => item.key === name);
+        if (target) { field[key] = this.conditionFor(target); this.markDirty(); }
+    }
+    setConditionOperator(field, key, operator) {
+        const condition = field[key];
+        const target = this.conditionTarget(field, condition);
+        if (!target || !this.operatorsFor(target.type).includes(operator)) { return; }
+        condition.operator = operator;
+        if (['set', 'not_set'].includes(operator)) { delete condition.value; }
+        else if (!('value' in condition)) { condition.value = this.defaultValue(target); }
+        this.markDirty();
+    }
+    setConditionValue(field, key, raw) {
+        const condition = field[key];
+        const target = this.conditionTarget(field, condition);
+        if (!target) { return; }
+        condition.value = target.type === 'boolean' ? raw === 'true' : NUMBERS.includes(target.type) ? Number(raw) : raw;
+        this.markDirty();
+    }
     typeLabel(type) { return this.fieldTypes.find(item => item.type === type)?.label || type; }
     linkLabel(model) { return this.linkTargets.find(item => item.model === model)?.label || model; }
     get activeTab() { return this.state.design?.layout.tabs[this.state.tab]; }

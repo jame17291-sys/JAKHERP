@@ -442,6 +442,7 @@ class McpTools(models.AbstractModel):
                           'version': design['version'] if design else None,
                           'published': bool(design and design['published_revision_id']),
                           'amounts': entry.get('amounts', False),
+                          'status_steps': [step['value'] for step in entry.get('states', [])],
                           'draft_layout': design['layout'] if design else None,
                           'published_field_types': {key: spec['type'] for key, spec in (design['registered_fields'] if design else {}).items()}})
         reports = Report.search([('company_id', 'in', self.env.companies.ids)])
@@ -454,7 +455,12 @@ class McpTools(models.AbstractModel):
                            'selection (a dropdown: add "options": [1-30 {"value": a lowercase id, "label"}]), many2one (a link: '
                            'add "target": one of link_targets) or monetary (an amount in the form\'s own currency, only on '
                            'forms whose amounts is true); visibility is internal or financial. The fields are added to the '
-                           'form; the original form stays. Published choices and links cannot change either. '
+                           'form; the original form stays. Published choices and links cannot change either. A field may '
+                           'also have "show_if" and "require_if" ("always", or a condition): a condition is {"field": another '
+                           'field id of the layout or "state" (only forms with status_steps), "operator": "=", "!=", "set" or '
+                           '"not_set", "value" for = and != only}; dropdowns, text and dates take all four, links set/not_set, '
+                           'checkboxes = true/false, numbers = and !=, the status = and != a step; text values have no quotes '
+                           'or backslashes; a field for everyone cannot depend on a financial field. '
                            'A field type that was published cannot change. Pass the design\'s version as expected_version.'),
             'reports': [{'id': row.id, 'name': row.name, 'model': row.target_model, 'company_id': row.company_id.id,
                          'version': row.version, 'spec': row.spec} for row in reports],

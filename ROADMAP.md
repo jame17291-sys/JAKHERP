@@ -113,9 +113,11 @@ Steps, in order:
    with a preview (`docs/MCP.md`, "Designer drafts").
 5. Studio zero code: dropdown/link/amount fields, any data-entry form, custom
    screens with list, form and menu, conditional show/require, richer
-   automations. **First slice prepared 26 Oct on branch `studio-fields`, not live:**
-   dropdown, link and amount fields in the Form Designer (`addons/jakh_designer/README.md`); AI
-   Designer drafts can use them too. Next: conditional show/require, custom screens, automations.
+   automations. **First slice on main since 26 Oct, not live:** dropdown, link and amount fields
+   in the Form Designer (`addons/jakh_designer/README.md`); AI Designer drafts can use them too.
+   **Second slice prepared 26 Oct on branch `studio-conditions`, not live:** show a field only
+   when a condition holds, and require it always or conditionally, from another added field or
+   the form's status. Next: custom screens, automations.
 6. Formulas (spreadsheet style, own parser, compiled to stored computed fields).
 7. Python for the Developer role, as above.
 

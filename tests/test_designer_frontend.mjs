@@ -82,4 +82,39 @@ assert.ok(form.availableTypes.some(item=>item.type==='monetary'));
 form.state.catalog.link_targets=[];
 assert.ok(!form.availableTypes.some(item=>item.type==='many2one'),'No link without an available target.');
 assert.ok(xml.includes('Add choice') && xml.includes('Links to') && xml.includes('this.availableTypes'));
-console.log('Designer frontend: 69 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values, activity isolation, dropdown/link/amount fields).');
+// Show and require conditions: chosen from suitable fields, never typed.
+const conditional = new context.FormDesigner();
+const fieldsC = [
+    {id:'field_risk', label:'Risk', type:'selection', visibility:'internal', options:[{value:'low',label:'Low'},{value:'high',label:'High'}]},
+    {id:'field_reason', label:'Reason', type:'char', visibility:'internal'},
+    {id:'field_note', label:'Note', type:'text', visibility:'internal'},
+    {id:'field_cost', label:'Cost', type:'float', visibility:'financial'},
+    {id:'field_ok', label:'Checked', type:'boolean', visibility:'internal'}];
+Object.assign(conditional.state, {catalog:{designs:[], link_targets:[], models:[{model:'jakh.estimate', label:'Tender studies', amounts:true,
+    states:[{value:'draft',label:'Draft'},{value:'approved',label:'Approved'}]}]},
+    design:{id:2, model:'jakh.estimate', version:1, registered_fields:{}, layout:{schema:1, tabs:[{id:'tab_c', label:'C', sections:[{id:'section_c', label:'C', fields:fieldsC}]}]}}});
+const reason = fieldsC[1];
+assert.equal(conditional.conditionFields(reason).map(item=>item.key).join(), 'field_risk,field_ok,state',
+    'Not itself, not long text, not a financial-only field, and the status when the form shows it.');
+assert.ok(conditional.conditionFields(fieldsC[3]).some(item=>item.key==='field_reason'), 'A financial field may depend on any field.');
+conditional.setShowMode(reason, 'when');
+assert.equal(JSON.stringify(reason.show_if), JSON.stringify({field:'field_risk', operator:'=', value:'low'}));
+conditional.setConditionValue(reason, 'show_if', 'high');
+assert.equal(reason.show_if.value, 'high');
+conditional.setConditionOperator(reason, 'show_if', 'set');
+assert.ok(!('value' in reason.show_if), '"is filled in" takes no value.');
+conditional.setConditionOperator(reason, 'show_if', '>');
+assert.equal(reason.show_if.operator, 'set', 'Only the operators that suit the field.');
+conditional.setRequireMode(reason, 'always');
+assert.equal(reason.require_if, 'always');
+conditional.setRequireMode(reason, 'when'); conditional.setConditionField(reason, 'require_if', 'field_ok');
+assert.equal(JSON.stringify(reason.require_if), JSON.stringify({field:'field_ok', operator:'=', value:true}));
+conditional.setConditionValue(reason, 'require_if', 'false');
+assert.equal(reason.require_if.value, false);
+conditional.setConditionField(reason, 'require_if', 'state');
+assert.equal(reason.require_if.value, 'draft');
+conditional.setRequireMode(reason, 'never'); conditional.setShowMode(reason, 'always');
+assert.ok(!('require_if' in reason) && !('show_if' in reason));
+assert.equal(conditional.operatorsFor('many2one').join(), 'set,not_set');
+assert.ok(xml.includes('jakh_designer.Condition') && xml.includes('Only when'));
+console.log('Designer frontend: 85 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values, activity isolation, dropdown/link/amount fields, show/require conditions).');

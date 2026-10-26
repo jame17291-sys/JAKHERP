@@ -92,9 +92,9 @@ system with `jakh_designer`, four more tools go through the Designer's controlle
 
 | Tool | What it does |
 |---|---|
-| `list_designer_items` | The twelve forms the Form Designer can extend, with each one's draft layout, version, whether it is published and the field types that can no longer change; the layout rules; your saved report definitions; the record types reports can use. |
+| `list_designer_items` | The twelve forms the Form Designer can extend, with each one's draft layout, version, whether it is published, the field types that can no longer change and the status steps a condition can use; the layout rules; your saved report definitions; the record types reports can use. |
 | `describe_report_fields` | The fields a report on one record type can show, group or filter on, and the rules for a report definition. |
-| `save_form_draft` | Saves a whole layout (extra tabs, sections and optional fields, dropdowns, links and amounts included; the original form stays) as the form's draft, version-checked so it never overwrites an administrator's newer change. The form people use does not change: no field or view exists until a Settings administrator previews and publishes it in Administration, Form Designer. |
+| `save_form_draft` | Saves a whole layout (extra tabs, sections and optional fields, dropdowns, links and amounts included, each optionally shown or required only when a condition holds; the original form stays) as the form's draft, version-checked so it never overwrites an administrator's newer change. The form people use does not change: no field or view exists until a Settings administrator previews and publishes it in Administration, Form Designer. |
 | `save_report` | Saves a report definition private to the person (up to 12 columns, grouping, up to 8 filters, order) for one company and previews its first 20 records with the person's own rights. Exporting and printing stay in Administration, Report Builder. |
 
 Other people, read-only connections and API keys do not see these tools. Automations are not

@@ -1550,3 +1550,88 @@ msgstr "يشير حقل الرابط هذا إلى نوع سجل غير متاح
 #: code:addons/jakh_designer/models/designer.py:0
 msgid "Amount fields need a form with its own currency."
 msgstr "تحتاج حقول المبالغ إلى نموذج له عملته الخاصة."
+
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "is"
+msgstr "يساوي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "is not"
+msgstr "لا يساوي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "is filled in"
+msgstr "معبّأ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "is empty"
+msgstr "فارغ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Has conditions"
+msgstr "له شروط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Show"
+msgstr "الإظهار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Always"
+msgstr "دائمًا"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Only when…"
+msgstr "فقط عندما…"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Required"
+msgstr "إلزامي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Condition field"
+msgstr "حقل الشرط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Condition"
+msgstr "الشرط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Condition value"
+msgstr "قيمة الشرط"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "This form does not show a status with that step."
+msgstr "لا يعرض هذا النموذج حالة بهذه الخطوة."

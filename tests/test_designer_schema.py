@@ -113,4 +113,68 @@ class TestDesignerSchema(unittest.TestCase):
                 schema.validate_layout(with_field(extra))
 
 
+    def conditional(self):
+        value = layout()
+        value['tabs'][0]['sections'][0]['fields'] = [
+            {'id': 'field_risk', 'label': 'Risk', 'type': 'selection', 'visibility': 'internal',
+             'options': [{'value': 'low', 'label': 'Low'}, {'value': 'high', 'label': 'High'}]},
+            {'id': 'field_reason', 'label': "Why it's high", 'type': 'char', 'visibility': 'internal',
+             'show_if': {'field': 'field_risk', 'operator': '=', 'value': 'high'},
+             'require_if': {'field': 'field_risk', 'operator': '=', 'value': 'high'}},
+            {'id': 'field_note', 'label': 'Note', 'type': 'text', 'visibility': 'internal',
+             'show_if': {'field': 'state', 'operator': '!=', 'value': 'draft'}, 'require_if': 'always'},
+            {'id': 'field_owner', 'label': 'Owner', 'type': 'many2one', 'visibility': 'internal', 'target': 'res.users',
+             'show_if': {'field': 'field_reason', 'operator': 'set'}},
+            {'id': 'field_cost', 'label': 'Cost', 'type': 'float', 'visibility': 'financial',
+             'require_if': {'field': 'field_cost_flag', 'operator': '=', 'value': True}},
+            {'id': 'field_cost_flag', 'label': "Costed", 'type': 'boolean', 'visibility': 'financial'}]
+        return value
+
+    def test_show_and_require_conditions_become_view_expressions(self):
+        value = self.conditional()
+        self.assertEqual(schema.validate_layout(value), value)
+        tree = ET.fromstring(schema.inherited_arch(9, value))
+        node = {item.get('name'): item for item in tree.findall('.//field')}
+        self.assertEqual(node['x_jakh_d9_field_reason'].get('invisible'), "not (x_jakh_d9_field_risk == 'high')")
+        self.assertEqual(node['x_jakh_d9_field_reason'].get('required'), "x_jakh_d9_field_risk == 'high'")
+        self.assertEqual(node['x_jakh_d9_field_note'].get('invisible'), "not (state != 'draft')")
+        self.assertEqual(node['x_jakh_d9_field_note'].get('required'), 'True')
+        self.assertEqual(node['x_jakh_d9_field_owner'].get('invisible'), 'not (x_jakh_d9_field_reason)')
+        self.assertEqual(node['x_jakh_d9_field_cost'].get('required'), 'x_jakh_d9_field_cost_flag == True')
+        self.assertIsNone(node['x_jakh_d9_field_risk'].get('invisible'))
+        for text in ("it's", 'say "x"', 'back\\slash'):
+            quoted = self.conditional()
+            quoted['tabs'][0]['sections'][0]['fields'][3]['show_if'] = {'field': 'field_reason', 'operator': '=', 'value': text}
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                schema.validate_layout(quoted)
+        plain = self.conditional()
+        plain['tabs'][0]['sections'][0]['fields'][3]['show_if'] = {'field': 'field_reason', 'operator': '=', 'value': 'Late delivery'}
+        expression = ET.fromstring(schema.inherited_arch(9, plain)).find(".//field[@name='x_jakh_d9_field_owner']").get('invisible')
+        self.assertEqual(expression, "not (x_jakh_d9_field_reason == 'Late delivery')")
+
+    def test_conditions_are_bounded_to_suitable_fields_and_values(self):
+        bad = [
+            (1, 'show_if', {'field': 'field_reason', 'operator': 'set'}),                    # itself
+            (1, 'show_if', {'field': 'field_missing', 'operator': 'set'}),                   # unknown
+            (1, 'show_if', {'field': 'field_cost', 'operator': '=', 'value': 3}),            # internal on financial
+            (1, 'show_if', {'field': 'field_risk', 'operator': '=', 'value': 'medium'}),     # not a choice
+            (1, 'show_if', {'field': 'field_risk', 'operator': '>', 'value': 'high'}),       # no such operator
+            (1, 'show_if', {'field': 'field_risk', 'operator': 'set', 'value': 'high'}),     # set takes no value
+            (1, 'show_if', {'field': 'field_risk', 'operator': '='}),                        # = needs a value
+            (1, 'show_if', {'field': 'field_note', 'operator': 'set'}),                      # long text
+            (1, 'show_if', {'field': 'field_owner', 'operator': '=', 'value': 5}),           # link: set / empty only
+            (4, 'require_if', {'field': 'field_cost_flag', 'operator': 'set'}),              # checkbox: = only
+            (4, 'require_if', {'field': 'field_cost_flag', 'operator': '=', 'value': 'yes'}),
+            (1, 'show_if', {'field': 'state', 'operator': '=', 'value': 'Draft; drop'}),
+            (1, 'show_if', {'field': 'field_risk', 'operator': '=', 'value': 'high', 'colour': 'red'}),
+            (1, 'show_if', 'field_risk == "high"'),
+            (1, 'require_if', 'sometimes'),
+        ]
+        for index, key, condition in bad:
+            value = self.conditional()
+            value['tabs'][0]['sections'][0]['fields'][index][key] = condition
+            with self.subTest(key=key, condition=condition), self.assertRaises(ValueError):
+                schema.validate_layout(value)
+
+
 if __name__ == '__main__': unittest.main()

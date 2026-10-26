@@ -103,7 +103,7 @@ class JakhDesign(models.Model):
             except AccessError:
                 continue
             models_.append({'model': model, 'label': self.env._(label), 'base_xmlid': xmlid,
-                            'amounts': bool(self._currency_field(model))})
+                            'amounts': bool(self._currency_field(model)), 'states': self._states(model)})
         return {'models': models_, 'designs': [self._payload(row) for row in self.search([('target_model', 'in', [entry['model'] for entry in models_])])],
                 'link_targets': self._link_targets(),
                 'scope': 'customer_database', 'company': self.env.company.display_name}
@@ -122,6 +122,15 @@ class JakhDesign(models.Model):
                 return name
         return None
 
+    def _states(self, model):
+        """The status steps a condition may use: only when the supported form shows the status."""
+        described = self.env[model].fields_get(['state'], attributes=['type', 'selection']).get('state')
+        if not described or described['type'] != 'selection':
+            return []
+        if not self.env.ref(TARGETS[model][1])._get_combined_arch().xpath('//field[@name="state"]'):
+            return []
+        return [{'value': value, 'label': label} for value, label in described['selection']]
+
     def _check_targets(self, design, layout):
         """Links point at installed, readable record types; amounts need the form's currency."""
         available = {entry['model'] for entry in self._link_targets()}
@@ -130,6 +139,12 @@ class JakhDesign(models.Model):
                 raise ValidationError(self.env._('This link field points at a record type that is not available here.'))
             if item['type'] == 'monetary' and not self._currency_field(design.target_model):
                 raise ValidationError(self.env._('Amount fields need a form with its own currency.'))
+            for key in ('show_if', 'require_if'):
+                condition = item.get(key)
+                if isinstance(condition, dict) and condition['field'] == 'state':
+                    steps = {step['value'] for step in self._states(design.target_model)}
+                    if condition['value'] not in steps:
+                        raise ValidationError(self.env._('This form does not show a status with that step.'))
 
     def _payload(self, design):
         return {'id': design.id, 'name': design.name, 'model': design.target_model,
