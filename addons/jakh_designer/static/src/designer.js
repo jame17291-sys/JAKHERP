@@ -22,8 +22,18 @@ export class JakhFormDesigner extends Component {
         return [{type: 'char', label: _t('Text')}, {type: 'text', label: _t('Long text')},
             {type: 'boolean', label: _t('Checkbox')}, {type: 'integer', label: _t('Whole number')},
             {type: 'float', label: _t('Decimal number')}, {type: 'date', label: _t('Date')},
-            {type: 'datetime', label: _t('Date and time')}];
+            {type: 'datetime', label: _t('Date and time')}, {type: 'selection', label: _t('Dropdown')},
+            {type: 'many2one', label: _t('Link')}, {type: 'monetary', label: _t('Amount')}];
     }
+    // Links need a supported record type installed here; amounts need the form's own currency.
+    get availableTypes() {
+        const model = this.state.catalog.models.find(item => item.model === this.state.design?.model);
+        return this.fieldTypes.filter(item => (item.type !== 'many2one' || this.linkTargets.length)
+            && (item.type !== 'monetary' || model?.amounts));
+    }
+    get linkTargets() { return this.state.catalog.link_targets || []; }
+    typeLabel(type) { return this.fieldTypes.find(item => item.type === type)?.label || type; }
+    linkLabel(model) { return this.linkTargets.find(item => item.model === model)?.label || model; }
     get activeTab() { return this.state.design?.layout.tabs[this.state.tab]; }
     get sections() { return this.state.design?.layout.tabs.flatMap(tab => tab.sections.map(section => ({...section, title: `${tab.label} / ${section.label}`}))) || []; }
     isPublished(item) { return Boolean(this.state.design.registered_fields[item.id]); }
@@ -97,8 +107,21 @@ export class JakhFormDesigner extends Component {
     }
     addSection() { this.activeTab.sections.push({id: freshId('section'), label: _t('New section'), fields: []}); this.markDirty(); }
     addField(type, section = this.activeTab.sections[0]) {
-        if (!this.fieldTypes.some(item => item.type === type)) { return; }
-        section.fields.push({id: freshId('field'), label: _t('New field'), type, visibility: 'internal'}); this.markDirty();
+        if (!this.availableTypes.some(item => item.type === type)) { return; }
+        const field = {id: freshId('field'), label: _t('New field'), type, visibility: 'internal'};
+        if (type === 'selection') { field.options = [{value: 'choice_1', label: _t('Choice 1')}]; }
+        if (type === 'many2one') { field.target = this.linkTargets[0].model; }
+        section.fields.push(field); this.markDirty();
+    }
+    addChoice(field) {
+        if (this.isPublished(field) || field.options.length >= 30) { return; }
+        let number = field.options.length + 1;
+        while (field.options.some(option => option.value === `choice_${number}`)) { number += 1; }
+        field.options.push({value: `choice_${number}`, label: _t('New choice')}); this.markDirty();
+    }
+    removeChoice(field, index) {
+        if (this.isPublished(field) || field.options.length <= 1) { return; }
+        field.options.splice(index, 1); this.markDirty();
     }
     move(items, id, delta) { if (moveWithin(items, id, delta)) { this.markDirty(); } }
     remove(items, id) {

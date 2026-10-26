@@ -796,12 +796,8 @@ msgstr "يمكن تعديل الحقول المتاحة التي أنشأها ا
 #. module: jakh_designer
 #. odoo-javascript
 #: code:addons/jakh_designer/static/src/designer.xml:0
-msgid ""
-"Only optional fields are created. Published field types and access groups "
-"cannot be changed. Removing a field from a layout retains its stored values."
-msgstr ""
-"تُنشأ الحقول الاختيارية فقط. لا يمكن تغيير أنواع الحقول المنشورة ومجموعات "
-"الوصول إليها. تُحفظ القيم المخزنة عند إزالة حقل من التخطيط."
+msgid "Only optional fields are created. Published field types, access groups, dropdown choices and links cannot be changed. Removing a field from a layout retains its stored values."
+msgstr "تُنشأ الحقول الاختيارية فقط. لا يمكن تغيير أنواع الحقول المنشورة ومجموعات الوصول إليها وخيارات القوائم المنسدلة والروابط. تُحفظ القيم المخزنة عند إزالة حقل من التخطيط."
 
 #. module: jakh_designer
 #. odoo-javascript
@@ -928,11 +924,8 @@ msgstr "نشر المسودة المحفوظة"
 #. module: jakh_designer
 #. odoo-python
 #: code:addons/jakh_designer/models/designer.py:0
-msgid ""
-"Published field types and access groups are immutable. Add a new field "
-"instead."
-msgstr ""
-"لا يمكن تغيير أنواع الحقول المنشورة ومجموعات الوصول إليها. أضف حقلاً جديداً."
+msgid "Published field types, access groups, choices and links are immutable. Add a new field instead."
+msgstr "لا يمكن تغيير أنواع الحقول المنشورة ومجموعات الوصول إليها وخياراتها وروابطها. أضف حقلاً جديداً."
 
 #. module: jakh_designer
 #. odoo-javascript
@@ -1479,3 +1472,81 @@ msgstr "يتضمن الملف أول 1,000 سجل فقط. ضيّق عوامل ا
 #: code:addons/jakh_designer/models/reporting.py:0
 msgid "All matching records are included."
 msgstr "يتضمن الملف جميع السجلات المطابقة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Dropdown"
+msgstr "قائمة منسدلة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Link"
+msgstr "رابط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Amount"
+msgstr "مبلغ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Choice 1"
+msgstr "الخيار 1"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "New choice"
+msgstr "خيار جديد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Links to"
+msgstr "يرتبط بـ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "In the form's own currency"
+msgstr "بعملة النموذج نفسه"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Choices"
+msgstr "الخيارات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Choice label"
+msgstr "اسم الخيار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Remove choice"
+msgstr "إزالة الخيار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Add choice"
+msgstr "إضافة خيار"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "This link field points at a record type that is not available here."
+msgstr "يشير حقل الرابط هذا إلى نوع سجل غير متاح هنا."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Amount fields need a form with its own currency."
+msgstr "تحتاج حقول المبالغ إلى نموذج له عملته الخاصة."

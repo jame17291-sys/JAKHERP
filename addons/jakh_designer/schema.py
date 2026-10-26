@@ -7,9 +7,18 @@ import json
 import re
 from xml.etree import ElementTree as ET
 
-FIELD_TYPES = frozenset({'char', 'text', 'boolean', 'integer', 'float', 'date', 'datetime'})
+FIELD_TYPES = frozenset({'char', 'text', 'boolean', 'integer', 'float', 'date', 'datetime',
+                         'selection', 'many2one', 'monetary'})
 VISIBILITY = {'internal': 'base.group_user', 'financial': 'jakh_core.group_financial'}
 IDENTIFIER = re.compile(r'^[a-z][a-z0-9_]{0,23}$')
+# A dropdown carries its choices, a link the record type it points at; nothing else is extra.
+EXTRA_KEYS = {'selection': {'options'}, 'many2one': {'target'}}
+CHOICE = re.compile(r'^[a-z][a-z0-9_]{0,29}$')
+MAX_CHOICES = 30
+# The only record types a link field may point at (the Designer also checks each is installed
+# and readable). An amount uses the form's own currency field.
+LINK_TARGETS = ('res.partner', 'res.users', 'project.project', 'product.product', 'jakh.wbs',
+                'jakh.cost.code', 'jakh.project.location')
 
 
 def _keys(value, expected):
@@ -23,6 +32,20 @@ def _text(value):
     if any(ord(char) < 32 for char in value):
         raise ValueError('Labels cannot contain control characters.')
     return value.strip()
+
+
+def _options(value):
+    if not isinstance(value, list) or not 1 <= len(value) <= MAX_CHOICES:
+        raise ValueError('A dropdown needs between 1 and 30 choices.')
+    seen, result = set(), []
+    for option in value:
+        _keys(option, {'value', 'label'})
+        key = option['value']
+        if not isinstance(key, str) or not CHOICE.fullmatch(key) or key in seen:
+            raise ValueError('Every choice needs a unique, valid value.')
+        seen.add(key)
+        result.append({'value': key, 'label': _text(option['label'])})
+    return result
 
 
 def validate_layout(value):
@@ -60,12 +83,20 @@ def validate_layout(value):
             if not isinstance(section['fields'], list):
                 raise ValueError('Section fields must be a list.')
             for field in section['fields']:
-                _keys(field, {'id', 'label', 'type', 'visibility'})
+                kind = field.get('type') if isinstance(field, dict) else None
+                _keys(field, {'id', 'label', 'type', 'visibility'} | EXTRA_KEYS.get(kind if isinstance(kind, str) else '', set()))
                 field_count += 1
                 if field['type'] not in FIELD_TYPES or field['visibility'] not in VISIBILITY:
                     raise ValueError('Unsupported field type or visibility.')
-                target['fields'].append({'id': identity(field), 'label': _text(field['label']),
-                                         'type': field['type'], 'visibility': field['visibility']})
+                item = {'id': identity(field), 'label': _text(field['label']),
+                        'type': field['type'], 'visibility': field['visibility']}
+                if kind == 'selection':
+                    item['options'] = _options(field['options'])
+                elif kind == 'many2one':
+                    if field['target'] not in LINK_TARGETS:
+                        raise ValueError('A link field can point only at a supported record type.')
+                    item['target'] = field['target']
+                target['fields'].append(item)
             result['sections'].append(target)
         tabs.append(result)
     if section_count > 30 or field_count > 80:
@@ -98,8 +129,11 @@ def inherited_arch(design_id, layout):
         for section in tab['sections']:
             group = ET.SubElement(page, 'group', {'name': f'jakh_designer_{design_id}_{section["id"]}', 'string': section['label']})
             for item in section['fields']:
-                ET.SubElement(group, 'field', {'name': field_name(design_id, item['id']),
-                    'string': item['label'], 'groups': VISIBILITY[item['visibility']]})
+                attributes = {'name': field_name(design_id, item['id']), 'string': item['label'],
+                              'groups': VISIBILITY[item['visibility']]}
+                if item['type'] == 'many2one':
+                    attributes['options'] = "{'no_create': True}"   # choose existing records only
+                ET.SubElement(group, 'field', attributes)
     return ET.tostring(root, encoding='unicode')
 
 
@@ -114,6 +148,12 @@ def export_xml(design_id, name, model, base_xmlid, layout, registered_fields):
         record = ET.SubElement(data, 'record', {'id': f'field_{design_id}_{key}', 'model': 'ir.model.fields'})
         values = {'name': field_name(design_id, key), 'model': model, 'field_description': spec['label'],
                   'ttype': spec['type'], 'state': 'manual'}
+        if spec['type'] == 'selection':
+            values['selection'] = repr([(option['value'], option['label']) for option in spec['options']])
+        elif spec['type'] == 'many2one':
+            values.update(relation=spec['target'], on_delete='set null')
+        elif spec['type'] == 'monetary':
+            values['currency_field'] = spec['currency_field']
         for key_, value in values.items():
             ET.SubElement(record, 'field', {'name': key_}).text = value
         ET.SubElement(record, 'field', {'name': 'copied', 'eval': 'False'})

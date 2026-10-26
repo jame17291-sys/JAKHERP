@@ -243,3 +243,52 @@ class TestDesigner(TransactionCase):
                 self.assertTrue(required <= {(node.get('name'), node.get('required')) for node in after.xpath('//field[@required]')})
                 self.assertTrue(after.xpath(f'//field[@name="x_jakh_d{design["id"]}_field_reference"]'))
                 self.assertTrue(after.xpath('//sheet'))
+
+    def test_dropdown_link_and_amount_fields_publish_as_native_fields(self):
+        api = self.env['jakh.designer.design']
+        currency_field = api._currency_field('jakh.estimate')
+        self.assertTrue(currency_field, 'tender studies have their own currency')
+        design = api.create_design('jakh.estimate')
+        data = design['layout']
+        data['tabs'][0]['sections'][0]['fields'] = [
+            {'id': 'field_risk', 'label': 'Risk', 'type': 'selection', 'visibility': 'internal',
+             'options': [{'value': 'low', 'label': 'Low'}, {'value': 'high', 'label': 'High'}]},
+            {'id': 'field_consultant', 'label': 'Consultant', 'type': 'many2one', 'visibility': 'internal',
+             'target': 'res.partner'},
+            {'id': 'field_bond', 'label': 'Bid bond', 'type': 'monetary', 'visibility': 'financial'}]
+        draft = api.save_draft(design['id'], design['version'], data)
+        published = api.publish_design(design['id'], draft['version'], True)
+        prefix = 'x_jakh_d%d_' % design['id']
+        Fields = self.env['ir.model.fields']
+
+        def field(name):
+            return Fields.search([('model', '=', 'jakh.estimate'), ('name', '=', prefix + name)])
+        self.assertEqual((field('field_risk').ttype, field('field_risk').selection_ids.mapped('value')), ('selection', ['low', 'high']))
+        self.assertEqual((field('field_consultant').ttype, field('field_consultant').relation, field('field_consultant').on_delete),
+                         ('many2one', 'res.partner', 'set null'))
+        self.assertEqual((field('field_bond').ttype, field('field_bond').currency_field), ('monetary', currency_field))
+        self.assertEqual(field('field_bond').groups, self.env.ref('jakh_core.group_financial'))
+        Estimate = self.env['jakh.estimate']
+        self.assertEqual(Estimate._fields[prefix + 'field_bond'].currency_field, currency_field)
+        arch = self.env.ref(TARGETS['jakh.estimate'][1])._get_combined_arch()
+        self.assertEqual(arch.xpath(f'//field[@name="{prefix}field_consultant"]')[0].get('options'), "{'no_create': True}")
+        self.assertTrue(arch.xpath(f'//field[@name="{prefix}field_risk"]'))
+        # Published choices and links do not change; a new field is the way.
+        for change in ({'options': [{'value': 'low', 'label': 'Low'}]}, {'target': 'res.users'}):
+            layout = json.loads(json.dumps(published['layout']))
+            item = next(entry for entry in layout['tabs'][0]['sections'][0]['fields'] if set(change) <= set(entry))
+            item.update(change)
+            with self.subTest(change=change), self.assertRaises(ValidationError):
+                api.save_draft(design['id'], published['version'], layout)
+        # An amount needs the form's own currency; a link only a supported record type.
+        other = next(model for model in TARGETS if not api._currency_field(model))
+        second = api.create_design(other)
+        layout = second['layout']
+        layout['tabs'][0]['sections'][0]['fields'] = [{'id': 'field_fee', 'label': 'Fee', 'type': 'monetary', 'visibility': 'internal'}]
+        with self.assertRaises(ValidationError):
+            api.save_draft(second['id'], second['version'], layout)
+        layout['tabs'][0]['sections'][0]['fields'] = [{'id': 'field_group', 'label': 'Group', 'type': 'many2one',
+                                                       'visibility': 'internal', 'target': 'res.groups'}]
+        with self.assertRaises(ValidationError):
+            api.save_draft(second['id'], second['version'], layout)
+        self.assertIn({'model': 'res.partner', 'label': self.env['ir.model']._get('res.partner').name}, api.get_catalog()['link_targets'])

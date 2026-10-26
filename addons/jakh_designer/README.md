@@ -14,9 +14,17 @@ certificates, WBS, controlled documents, quality/HSE—plus native sales orders,
 and invoices/journal entries. The original form stays
 intact. Drag fields, sections and tabs into additional form space; keyboard users
 have move arrows and section selectors. Optional text, long text, checkbox,
-integer, decimal, date and date-time fields are supported. New fields can be
-restricted to the existing financial-data role. Published types and access groups
-are immutable. There is no arbitrary XML, Python, method, security or approval
+integer, decimal, date and date-time fields are supported, and three more:
+
+- **Dropdown:** 1 to 30 choices, each with a stable lowercase value and a label.
+- **Link:** a choice of one existing record of a reviewed type (contacts, users,
+  projects, products, WBS items, cost codes, locations) that is installed and
+  readable; no quick-create from the form.
+- **Amount:** a monetary field in the form's own currency field (`currency_id` or
+  `company_currency_id`); offered only on forms that have one.
+
+New fields can be restricted to the existing financial-data role. Published types,
+access groups, dropdown choices and link targets are immutable. There is no arbitrary XML, Python, method, security or approval
 editor and no removal/reordering of original business controls.
 
 Save a draft, inspect its blank layout preview, then explicitly confirm the

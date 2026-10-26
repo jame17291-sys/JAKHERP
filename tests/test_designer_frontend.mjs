@@ -55,4 +55,31 @@ calls=[]; Object.assign(builder.state,{actionKind:'activity',value:'',name:'To-d
 await builder.save();
 assert.equal(calls[0].method,'save_rule','An activity must not validate an unused stale custom-field input.');
 assert.equal(calls[0].args[3].action,'activity');
-console.log('Designer frontend: 57 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values and activity isolation).');
+// Dropdown, link and amount fields: offered only where they can work, with safe defaults.
+const designerSource = fs.readFileSync(new URL('designer.js', root),'utf8');
+vm.runInContext(designerSource.replace(/^import .*;\n/gm,'').replaceAll('export class','class') + '\nglobalThis.FormDesigner=JakhFormDesigner;',context);
+const form = new context.FormDesigner();
+const section = {id:'section_a', label:'A', fields:[]};
+Object.assign(form.state, {catalog:{designs:[], models:[{model:'jakh.wbs',label:'WBS',amounts:false},{model:'jakh.estimate',label:'Tender studies',amounts:true}],
+    link_targets:[{model:'res.partner',label:'Contact'}]},
+    design:{id:1, model:'jakh.wbs', version:1, registered_fields:{}, layout:{schema:1, tabs:[{id:'tab_a', label:'A', sections:[section]}]}}});
+assert.ok(!form.availableTypes.some(item=>item.type==='monetary'), 'No amount on a form without its own currency.');
+form.addField('monetary', section);
+assert.equal(section.fields.length,0);
+form.addField('selection', section); form.addField('many2one', section);
+assert.equal(JSON.stringify(section.fields[0].options),JSON.stringify([{value:'choice_1',label:'Choice 1'}]));
+assert.equal(section.fields[1].target,'res.partner');
+assert.equal(form.typeLabel('many2one'),'Link');
+form.addChoice(section.fields[0]);
+assert.equal(section.fields[0].options.map(option=>option.value).join(),'choice_1,choice_2');
+form.removeChoice(section.fields[0],0); form.removeChoice(section.fields[0],0);
+assert.equal(section.fields[0].options.map(option=>option.value).join(),'choice_2','A dropdown keeps at least one choice.');
+form.state.design.registered_fields[section.fields[0].id] = {...section.fields[0]};
+form.addChoice(section.fields[0]);
+assert.equal(section.fields[0].options.length,1,'Published choices do not change.');
+form.state.design.model='jakh.estimate';
+assert.ok(form.availableTypes.some(item=>item.type==='monetary'));
+form.state.catalog.link_targets=[];
+assert.ok(!form.availableTypes.some(item=>item.type==='many2one'),'No link without an available target.');
+assert.ok(xml.includes('Add choice') && xml.includes('Links to') && xml.includes('this.availableTypes'));
+console.log('Designer frontend: 69 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values, activity isolation, dropdown/link/amount fields).');

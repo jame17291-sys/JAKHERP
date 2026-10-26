@@ -441,6 +441,7 @@ class McpTools(models.AbstractModel):
                           'design_id': design['id'] if design else None,
                           'version': design['version'] if design else None,
                           'published': bool(design and design['published_revision_id']),
+                          'amounts': entry.get('amounts', False),
                           'draft_layout': design['layout'] if design else None,
                           'published_field_types': {key: spec['type'] for key, spec in (design['registered_fields'] if design else {}).items()}})
         reports = Report.search([('company_id', 'in', self.env.companies.ids)])
@@ -449,12 +450,16 @@ class McpTools(models.AbstractModel):
             'form_rules': ('A layout is {"schema": 1, "tabs": [{"id", "label", "sections": [{"id", "label", "fields": '
                            '[{"id", "label", "type", "visibility"}]}]}]}: 1-10 tabs, 1-20 sections per tab, at most 30 '
                            'sections and 80 fields; ids are unique, lowercase, start with a letter, at most 24 letters, digits '
-                           'or _; labels 1-100 characters; type is char, text, boolean, integer, float, date or datetime; '
-                           'visibility is internal or financial. The fields are added to the form; the original form stays. '
+                           'or _; labels 1-100 characters; type is char, text, boolean, integer, float, date, datetime, '
+                           'selection (a dropdown: add "options": [1-30 {"value": a lowercase id, "label"}]), many2one (a link: '
+                           'add "target": one of link_targets) or monetary (an amount in the form\'s own currency, only on '
+                           'forms whose amounts is true); visibility is internal or financial. The fields are added to the '
+                           'form; the original form stays. Published choices and links cannot change either. '
                            'A field type that was published cannot change. Pass the design\'s version as expected_version.'),
             'reports': [{'id': row.id, 'name': row.name, 'model': row.target_model, 'company_id': row.company_id.id,
                          'version': row.version, 'spec': row.spec} for row in reports],
             'report_models': [{'model': entry['model'], 'label': entry['label']} for entry in catalog['models']],
+            'link_targets': catalog.get('link_targets', []),
             'next': 'Forms are only saved as drafts: a Settings administrator previews and publishes them in Administration, '
                     'Form Designer. Report definitions are private to you; call describe_report_fields before save_report.'}
 

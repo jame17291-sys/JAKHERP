@@ -40,7 +40,8 @@ class TestDesignerSchema(unittest.TestCase):
             value['tabs'][0]['sections'][0]['fields'][0][key] = '__import__("os")'
             with self.subTest(key=key), self.assertRaises(ValueError):
                 schema.validate_layout(value)
-        for field_type in ['many2one', 'binary', 'html', 'monetary', 'selection', 'python']:
+        # A dropdown without choices or a link without a target is incomplete; the rest are unsupported.
+        for field_type in ['many2one', 'binary', 'html', 'selection', 'python', 'one2many', 'many2many']:
             value = layout(); value['tabs'][0]['sections'][0]['fields'][0]['type'] = field_type
             with self.subTest(field_type=field_type), self.assertRaises(ValueError):
                 schema.validate_layout(value)
@@ -71,6 +72,45 @@ class TestDesignerSchema(unittest.TestCase):
         self.assertEqual(records[-1].find("field[@name='inherit_id']").get('ref'), 'jakh_core.view_wbs_form')
         self.assertNotIn('<function', xml)
         self.assertNotIn('ir.access', xml)
+
+
+    def test_dropdown_link_and_amount_fields(self):
+        value = layout()
+        value['tabs'][0]['sections'][0]['fields'] += [
+            {'id': 'field_risk', 'label': 'Risk', 'type': 'selection', 'visibility': 'internal',
+             'options': [{'value': 'low', 'label': 'Low'}, {'value': 'high', 'label': 'High <!>'}]},
+            {'id': 'field_engineer', 'label': 'Site engineer', 'type': 'many2one', 'visibility': 'internal',
+             'target': 'res.users'},
+            {'id': 'field_bond', 'label': 'Bond', 'type': 'monetary', 'visibility': 'financial'}]
+        self.assertEqual(schema.validate_layout(value), value)
+        tree = ET.fromstring(schema.inherited_arch(7, value))
+        link = tree.find(".//field[@name='x_jakh_d7_field_engineer']")
+        self.assertEqual(link.get('options'), "{'no_create': True}")
+        exported = schema.export_xml(7, 'Contracts', 'jakh.project.contract', 'jakh_operations.contract_form', value, {
+            'field_risk': value['tabs'][0]['sections'][0]['fields'][2],
+            'field_engineer': value['tabs'][0]['sections'][0]['fields'][3],
+            'field_bond': dict(value['tabs'][0]['sections'][0]['fields'][4], currency_field='currency_id')})
+        self.assertIn("[('low', 'Low'), ('high', 'High &lt;!&gt;')]", exported)
+        self.assertIn('<field name="relation">res.users</field>', exported)
+        self.assertIn('<field name="currency_field">currency_id</field>', exported)
+
+    def test_choices_and_link_targets_are_bounded(self):
+        def with_field(extra):
+            value = layout()
+            value['tabs'][0]['sections'][0]['fields'][0] = {'id': 'field_x', 'label': 'X', 'visibility': 'internal', **extra}
+            return value
+        for options in ([], [{'value': 'Low', 'label': 'Low'}], [{'value': 'a', 'label': 'A'}, {'value': 'a', 'label': 'B'}],
+                        [{'value': 'a', 'label': ''}], [{'value': 'a', 'label': 'A', 'colour': 'red'}],
+                        [{'value': 'c%d' % index, 'label': 'C'} for index in range(31)], 'low,high'):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                schema.validate_layout(with_field({'type': 'selection', 'options': options}))
+        for target in ('res.groups', 'ir.config_parameter', 'account.move', 'res.users.apikeys', ['res.partner']):
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                schema.validate_layout(with_field({'type': 'many2one', 'target': target}))
+        for extra in ({'type': 'char', 'options': [{'value': 'a', 'label': 'A'}]}, {'type': 'monetary', 'target': 'res.partner'},
+                      {'type': 'selection', 'options': [{'value': 'a', 'label': 'A'}], 'target': 'res.partner'}):
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                schema.validate_layout(with_field(extra))
 
 
 if __name__ == '__main__': unittest.main()

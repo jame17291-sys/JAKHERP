@@ -3,7 +3,7 @@ import copy
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-from ..schema import VISIBILITY, export_xml, field_name, inherited_arch, iter_fields, validate_layout
+from ..schema import LINK_TARGETS, VISIBILITY, export_xml, field_name, inherited_arch, iter_fields, validate_layout
 
 
 # Additive customization only: never replace headers, existing fields, smart
@@ -102,9 +102,34 @@ class JakhDesign(models.Model):
                 self._target(model)
             except AccessError:
                 continue
-            models_.append({'model': model, 'label': self.env._(label), 'base_xmlid': xmlid})
+            models_.append({'model': model, 'label': self.env._(label), 'base_xmlid': xmlid,
+                            'amounts': bool(self._currency_field(model))})
         return {'models': models_, 'designs': [self._payload(row) for row in self.search([('target_model', 'in', [entry['model'] for entry in models_])])],
+                'link_targets': self._link_targets(),
                 'scope': 'customer_database', 'company': self.env.company.display_name}
+
+    def _link_targets(self):
+        """The supported link targets installed here that this administrator can read."""
+        IrModel = self.env['ir.model']
+        return [{'model': model, 'label': IrModel._get(model).name} for model in LINK_TARGETS
+                if model in self.env and self.env[model].has_access('read')]
+
+    def _currency_field(self, model):
+        """The form's own currency field an amount uses, or None when the form has none."""
+        for name in ('currency_id', 'company_currency_id'):
+            field = self.env[model]._fields.get(name)
+            if field and field.type == 'many2one' and field.comodel_name == 'res.currency':
+                return name
+        return None
+
+    def _check_targets(self, design, layout):
+        """Links point at installed, readable record types; amounts need the form's currency."""
+        available = {entry['model'] for entry in self._link_targets()}
+        for item in iter_fields(layout):
+            if item['type'] == 'many2one' and item['target'] not in available:
+                raise ValidationError(self.env._('This link field points at a record type that is not available here.'))
+            if item['type'] == 'monetary' and not self._currency_field(design.target_model):
+                raise ValidationError(self.env._('Amount fields need a form with its own currency.'))
 
     def _payload(self, design):
         return {'id': design.id, 'name': design.name, 'model': design.target_model,
@@ -133,6 +158,7 @@ class JakhDesign(models.Model):
         design = self._locked(design_id, expected_version)
         canonical = self._validate(layout)
         self._check_field_identities(design, canonical)
+        self._check_targets(design, canonical)
         design._internal_write({'draft_layout': canonical, 'version': design.version + 1})
         return self._payload(design)
 
@@ -140,18 +166,20 @@ class JakhDesign(models.Model):
         registered = design.registered_fields or {}
         for item in iter_fields(layout):
             previous = registered.get(item['id'])
-            if previous and any(previous[key] != item[key] for key in ('type', 'visibility')):
-                raise ValidationError(self.env._('Published field types and access groups are immutable. Add a new field instead.'))
+            if previous and any(previous.get(key) != item.get(key) for key in ('type', 'visibility', 'options', 'target')):
+                raise ValidationError(self.env._('Published field types, access groups, choices and links are immutable. Add a new field instead.'))
 
     def _ensure_fields(self, design, layout):
         self._check_field_identities(design, layout)
+        self._check_targets(design, layout)
         registered = copy.deepcopy(design.registered_fields or {})
         metadata = self.env['ir.model.fields'].sudo()
         for item in iter_fields(layout):
             name = field_name(design.id, item['id'])
             existing = metadata.search([('model', '=', design.target_model), ('name', '=', name)], limit=1)
             if item['id'] in registered:
-                if not existing or existing.state != 'manual' or existing.ttype != item['type']:
+                if (not existing or existing.state != 'manual' or existing.ttype != item['type']
+                        or (item['type'] == 'many2one' and existing.relation != item['target'])):
                     raise ValidationError(self.env._('A published custom field was changed outside Form Designer.'))
                 expected_group = self.env.ref(VISIBILITY[item['visibility']])
                 if set(existing.groups.ids) != {expected_group.id}:
@@ -159,11 +187,20 @@ class JakhDesign(models.Model):
                 continue
             if existing or name in self.env[design.target_model]._fields:
                 raise ValidationError(self.env._('A custom field name conflicts with another customization.'))
-            metadata.create({'name': name, 'model_id': self.env['ir.model']._get_id(design.target_model),
+            values = {'name': name, 'model_id': self.env['ir.model']._get_id(design.target_model),
                 'field_description': item['label'], 'ttype': item['type'], 'state': 'manual',
                 'required': False, 'readonly': False, 'copied': False,
-                'groups': [(6, 0, [self.env.ref(VISIBILITY[item['visibility']]).id])]})
-            registered[item['id']] = copy.deepcopy(item)
+                'groups': [(6, 0, [self.env.ref(VISIBILITY[item['visibility']]).id])]}
+            spec = copy.deepcopy(item)
+            if item['type'] == 'selection':
+                values['selection_ids'] = [(0, 0, {'value': option['value'], 'name': option['label'], 'sequence': index})
+                                           for index, option in enumerate(item['options'])]
+            elif item['type'] == 'many2one':
+                values.update(relation=item['target'], on_delete='set null')
+            elif item['type'] == 'monetary':
+                spec['currency_field'] = values['currency_field'] = self._currency_field(design.target_model)
+            metadata.create(values)
+            registered[item['id']] = spec
         return registered
 
     def _revision(self, design, operation, layout, view):
