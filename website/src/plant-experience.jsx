@@ -46,12 +46,12 @@ export const PLANT_SECTION_ID = 'plant';
 export function PlantSection({ locale }) {
   const ar = locale === 'ar';
   return <section className="container plant-section" id={PLANT_SECTION_ID}>
-    <div className="plant-heading"><p className="eyebrow">{word(locale, 'PLANT, EQUIPMENT AND FLEET', 'المعدات والآليات والأسطول')}</p>
+    <div className="plant-heading"><p className="eyebrow">{word(locale, 'PLANT, EQUIPMENT AND FLEET', 'الآليات والمعدات والأسطول')}</p>
       <h2>{word(locale, 'Book plant to the job, keep it working and see what it costs.', 'احجز المعدات للمشروع، وحافظ على جاهزيتها، واعرف تكلفتها.')}</h2>
       <p>{word(locale, 'Machines, crews and vehicles sit in the same system as your projects and budgets. Plant time reaches project cost only after review, and the plant team follows breakdowns, servicing and vehicle contracts in one place.', 'تُدار المعدات وفرق العمل والمركبات في النظام نفسه الذي يضم مشاريعك وميزانياتك. لا يدخل وقت المعدات في تكلفة المشروع إلا بعد المراجعة، ويتابع فريق المعدات الأعطال والصيانة وعقود المركبات في مكان واحد.')}</p></div>
     <div className="plant-grid">{PLANT_AREAS.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{title[ar ? 1 : 0]}</h3><p>{body[ar ? 1 : 0]}</p>
       <ul className="plant-points">{points.map(([en, arabic]) => <li key={en}>{ar ? arabic : en}</li>)}</ul></article>)}</div>
-    <div className="plant-workspace"><div><GaugeIcon size={28} aria-hidden="true"/><h3>{word(locale, 'The Plant & Equipment Manager’s workspace', 'مساحة عمل مدير المعدات والآليات')}</h3>
+    <div className="plant-workspace"><div><GaugeIcon size={28} aria-hidden="true"/><h3>{word(locale, 'The Plant & Equipment Manager’s workspace', 'مساحة عمل مدير الآليات والمعدات')}</h3>
       <p>{word(locale, 'This job title gives access to plant, maintenance and fleet without purchasing, stores or finance approvals. Its workspace shows:', 'يمنح هذا المسمى الوظيفي صلاحية المعدات والصيانة والأسطول دون اعتمادات المشتريات أو المخازن أو المالية. وتعرض مساحة عمله:')}</p>
       <a className="text-link" href={`${url(locale, 'roles')}#supply`}>{word(locale, 'See job titles and access', 'اطّلع على المسميات الوظيفية والصلاحيات')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
       <ul className="plant-points">{WORKSPACE.map(([en, arabic]) => <li key={en}>{ar ? arabic : en}</li>)}</ul></div>

@@ -128,7 +128,12 @@ class SubcontractFinanceAgreement(models.Model):
 
     def _compute_balances(self):
         for row in self:
-            retention, advance = row._account_balances() if row.id else (0, 0)
+            # Anyone who may read the agreement sees its two balances, as commercial reviewers
+            # without ledger access do. Only the totals leave the superuser, never the lines.
+            retention, advance = (0, 0)
+            if row.id:
+                row.check_access('read')
+                retention, advance = row.sudo()._account_balances()
             row.retention_balance = float(retention); row.advance_balance = float(advance)
 
     def _advance_limit(self):

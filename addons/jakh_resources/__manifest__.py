@@ -1,6 +1,6 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.2.0',
+    'version': '20.0.1.3.0',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',
@@ -9,7 +9,7 @@
         'jakh_core', 'jakh_operations', 'hr', 'hr_holidays', 'hr_attendance', 'hr_timesheet',
         'maintenance', 'fleet', 'purchase_requisition',
     ],
-    'data': ['security/ir.access.csv', 'views/timesheet_views.xml', 'views/maintenance_views.xml', 'data/access_presets.xml', 'data/menus.xml'],
+    'data': ['security/groups.xml', 'security/ir.access.csv', 'views/timesheet_views.xml', 'views/maintenance_views.xml', 'data/access_presets.xml', 'data/menus.xml'],
     'uninstall_hook': 'uninstall_hook',
     'application': False,
     'installable': True,

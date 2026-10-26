@@ -223,10 +223,14 @@ integration_project,Integration project scope,jakh.integration.event,,crud,"[('p
 site_resource_manager,Manager site resources,jakh.site.resource,jakh_core.group_manager,crud,
 site_resource_pm,PM site resources,jakh.site.resource,jakh_core.group_project_manager,cru,
 site_resource_finance,Finance site resources,jakh.site.resource,jakh_core.group_finance,ru,
+site_resource_plant,Plant coordination keeps the plant register,jakh.site.resource,jakh_core.group_plant,cru,"[('kind', '=', 'plant')]"
+site_resource_planner,Planner reads site resources,jakh.site.resource,jakh_core.group_planner,r,
 site_resource_company,Site resource company scope,jakh.site.resource,,crud,"[('company_id', 'in', company_ids)]"
 allocation_manager,Manager resource allocations,jakh.resource.assignment,jakh_core.group_manager,crud,
 allocation_pm,PM resource allocations,jakh.resource.assignment,jakh_core.group_project_manager,cru,
 allocation_finance,Finance resource allocations,jakh.resource.assignment,jakh_core.group_finance,r,
+allocation_plant,Plant coordination reads plant bookings,jakh.resource.assignment,jakh_core.group_plant,r,"[('resource_id.kind', '=', 'plant')]"
+allocation_planner,Planner reads resource allocations,jakh.resource.assignment,jakh_core.group_planner,r,
 allocation_company,Resource allocation company scope,jakh.resource.assignment,,crud,"[('company_id', 'in', company_ids)]"
 allocation_project,Resource allocation project scope,jakh.resource.assignment,,crud,"[('project_id', 'access', 'read')]"
 ses_reversal_manager,Manager service corrections,jakh.subcontract.service.reversal,jakh_core.group_manager,crud,
@@ -305,6 +309,7 @@ managed_readonly_jakh_project_control_entry,managed readonly jakh project contro
 auditor_read_jakh_project_control_entry,auditor read jakh project control entry,jakh.project.control.entry,jakh_core.group_auditor,r,
 managed_readonly_jakh_project_final_account,managed readonly jakh project final account,jakh.project.final.account,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_project_final_account,auditor read jakh project final account,jakh.project.final.account,jakh_core.group_auditor,r,
+final_account_review,Commercial review reads final accounts,jakh.project.final.account,jakh_core.group_commercial_reviewer,r,
 managed_readonly_jakh_project_forecast,managed readonly jakh project forecast,jakh.project.forecast,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_project_forecast,auditor read jakh project forecast,jakh.project.forecast,jakh_core.group_auditor,r,
 managed_readonly_jakh_project_schedule_progress,managed readonly jakh project schedule progress,jakh.project.schedule.progress,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
@@ -331,16 +336,22 @@ managed_readonly_jakh_site_resource,managed readonly jakh site resource,jakh.sit
 auditor_read_jakh_site_resource,auditor read jakh site resource,jakh.site.resource,jakh_core.group_auditor,r,
 managed_readonly_jakh_subcontract_amendment,managed readonly jakh subcontract amendment,jakh.subcontract.amendment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_subcontract_amendment,auditor read jakh subcontract amendment,jakh.subcontract.amendment,jakh_core.group_auditor,r,
+sub_amendment_review,Commercial review reads subcontract amendments,jakh.subcontract.amendment,jakh_core.group_commercial_reviewer,r,
 managed_readonly_jakh_subcontract_cash_document,managed readonly jakh subcontract cash document,jakh.subcontract.cash.document,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_subcontract_cash_document,auditor read jakh subcontract cash document,jakh.subcontract.cash.document,jakh_core.group_auditor,r,
+subcontract_cash_review,Commercial review reads supplier advances and releases,jakh.subcontract.cash.document,jakh_core.group_commercial_reviewer,r,
 managed_readonly_jakh_subcontract_finance_agreement,managed readonly jakh subcontract finance agreement,jakh.subcontract.finance.agreement,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_subcontract_finance_agreement,auditor read jakh subcontract finance agreement,jakh.subcontract.finance.agreement,jakh_core.group_auditor,r,
+subcontract_agreement_review,Commercial review reads subcontract finance agreements,jakh.subcontract.finance.agreement,jakh_core.group_commercial_reviewer,r,
 managed_readonly_jakh_subcontract_payment_certificate,managed readonly jakh subcontract payment certificate,jakh.subcontract.payment.certificate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_subcontract_payment_certificate,auditor read jakh subcontract payment certificate,jakh.subcontract.payment.certificate,jakh_core.group_auditor,r,
+subcontract_certificate_review,Commercial review reads supplier certificates,jakh.subcontract.payment.certificate,jakh_core.group_commercial_reviewer,r,
 managed_readonly_jakh_subcontract_service_entry,managed readonly jakh subcontract service entry,jakh.subcontract.service.entry,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_subcontract_service_entry,auditor read jakh subcontract service entry,jakh.subcontract.service.entry,jakh_core.group_auditor,r,
+ses_review,Commercial review reads subcontract service entries,jakh.subcontract.service.entry,jakh_core.group_commercial_reviewer,r,
 managed_readonly_jakh_subcontract_service_reversal,managed readonly jakh subcontract service reversal,jakh.subcontract.service.reversal,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_subcontract_service_reversal,auditor read jakh subcontract service reversal,jakh.subcontract.service.reversal,jakh_core.group_auditor,r,
+ses_reversal_review,Commercial review reads subcontract work corrections,jakh.subcontract.service.reversal,jakh_core.group_commercial_reviewer,r,
 managed_finance_document_type,managed finance document type,account.move,,crud,"[('id', '=', 0)] if (user.has_group('jakh_core.group_ap_clerk')) and (user.has_group('jakh_core.group_ar_clerk')) else [('move_type', 'in', ['in_invoice', 'in_refund', 'in_receipt'])] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'payable')) else [('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])] if ((user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'receivable')) else []"
 clerk_invoice_analysis_type,clerk invoice analysis type,account.invoice.report,,r,"[('id', '=', 0)] if (user.has_group('jakh_core.group_ap_clerk')) and (user.has_group('jakh_core.group_ar_clerk')) else [('move_type', 'in', ['in_invoice', 'in_refund', 'in_receipt'])] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'payable')) else [('move_type', 'in', ['out_invoice', 'out_refund', 'out_receipt'])] if ((user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'receivable')) else []"
 clerk_payment_read_scope,clerk payment read scope,account.payment,,r,"[('id', '=', 0)] if (user.has_group('jakh_core.group_ap_clerk')) and (user.has_group('jakh_core.group_ar_clerk')) else [('partner_type', '=', 'supplier')] if ((user.has_group('jakh_core.group_ap_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'payable')) else [('partner_type', '=', 'customer')] if ((user.has_group('jakh_core.group_ar_clerk')) or (user.jakh_access_managed and user.jakh_finance_scope == 'receivable')) else []"

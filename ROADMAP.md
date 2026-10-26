@@ -13,6 +13,38 @@ invitations, website enquiries at jakh.net/enquiries with ERP notifications,
 4bb0fe6 review fixes. Known limitation: PDF reports need a separate sandboxed
 PDF service (follow-up).
 
+## Access review and plant designations — on main since 26 October 2026, not live
+
+Owner asked for best-practice plant designations and a review of every designation's access.
+Not in r13 (`2180c94`, live on demo.jakh.net since 26 October); it ships with the next ERP release
+(jakh_resources 20.0.1.3.0, whose migration gives the existing Plant & Equipment Manager the plant
+register and corrects the HR Manager and Plant & Equipment Manager descriptions).
+
+- **New designations (30 in all, 29 selectable):** Workshop Supervisor (Maintenance equipment
+  manager), Maintenance Technician (new `jakh_resources.group_maintenance_technician`: sees every
+  request, works only its own or assigned ones; needs an employee record to raise one), Fleet
+  Coordinator (Fleet officer: vehicles, contracts, odometers; services read-only). All company-wide
+  with employee self-service.
+- **Upstream links now stated in the descriptions:** Odoo's auto-installed `fleet_maintenance` makes
+  every Fleet officer, and `hr_maintenance` every HR officer (so the HR Manager), a Maintenance
+  Equipment Manager. They are not removed: upstream re-adds them on every update.
+- **Plant & Equipment Manager** gains `jakh_core.group_plant`: keeps the plant register (plant
+  only, no cost accounts, no delete) and reads every plant booking. Booking stays with project
+  managers.
+- **Review fixes:** every workspace now lists only menus its designation can open (new native
+  test). Planner sees P6 schedule progress (it always had the rights) and reads labour/plant
+  bookings. Commercial Manager and Subcontract Manager read subcontract agreements, supplier
+  certificates, advances/releases, amendments, service entries, corrections and final accounts;
+  approval, billing and payment stay with finance; an agreement's retention and advance balances are
+  computed for anyone who may read it (totals only, never ledger lines). AP/AR clerks' workspaces are Accounting only
+  (they deliberately hold no JAKH cost data); Inventory Manager's no longer lists Purchase.
+- **Financial Controller** (owner decision, 26 October) now has the CFO's native Accounting
+  Administrator rights: journals, chart of accounts, taxes, fiscal positions and lock-date
+  exceptions (jakh_core 20.0.2.2.0 migration for existing databases). Company lock dates sit on
+  the company record, which only the system administrator edits (Settings), for the CFO too.
+- After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 30) and the roles page
+  titles.
+
 ## Phase 0 — Foundations
 
 - ~~Working outgoing email~~ **Done 21 Oct (r2):** Brevo API from

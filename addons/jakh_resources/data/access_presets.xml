@@ -3,7 +3,7 @@
        keep an administrator's reviewed changes. -->
   <data noupdate="1">
     <record id="jakh_core.access_preset_hr_manager" model="jakh.access.preset">
-      <field name="description">Manages employee records, time off, attendance and all timesheets with native Employees, Time Off and Attendance administrator rights. Payroll, WPS and Settings administration are not included.</field>
+      <field name="description">Manages employee records, time off, attendance and all timesheets with native Employees, Time Off and Attendance administrator rights. Upstream Odoo also makes HR officers Maintenance equipment managers, for equipment issued to employees. Payroll, WPS and Settings administration are not included.</field>
       <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_manager'), ref('hr_holidays.group_hr_holidays_manager'), ref('hr_attendance.group_hr_attendance_manager'), ref('hr_timesheet.group_hr_timesheet_approver')])]"/>
       <field name="required_module" eval="False"/>
     </record>
@@ -17,10 +17,39 @@
     <record id="access_preset_plant_manager" model="jakh.access.preset">
       <field name="name">Plant &amp; Equipment Manager</field>
       <field name="code">plant_manager</field>
-      <field name="description">Manages plant and equipment, maintenance requests, and the vehicle fleet with its contracts, services and costs. Includes native Maintenance equipment manager and Fleet administrator rights; purchasing, stores and finance approvals remain separate.</field>
+      <field name="description">Manages plant and equipment, maintenance requests, and the vehicle fleet with its contracts, services and costs. Keeps the plant register used for project bookings and sees every plant booking, without cost accounts. Includes native Maintenance equipment manager and Fleet administrator rights; booking plant to projects, purchasing, stores and finance approvals remain separate.</field>
       <field name="scope_default">company</field>
       <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('maintenance.group_equipment_manager'), ref('fleet.fleet_group_manager')])]"/>
+      <field name="group_ids" eval="[(6, 0, [ref('maintenance.group_equipment_manager'), ref('fleet.fleet_group_manager'), ref('jakh_core.group_plant')])]"/>
+      <field name="readonly_business" eval="False"/>
+    </record>
+    <!-- Plant designations below the manager. Self-service is listed here because the
+         _jakh_add_self_service call below runs at installation only, not on upgrade. -->
+    <record id="access_preset_workshop_supervisor" model="jakh.access.preset">
+      <field name="name">Workshop Supervisor</field>
+      <field name="code">workshop_supervisor</field>
+      <field name="description">Runs the workshop: keeps the equipment register, schedules preventive maintenance, assigns technicians and closes maintenance requests, with native Maintenance equipment manager rights. Fleet, plant bookings, purchasing and finance remain with their own roles.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('maintenance.group_equipment_manager'), ref('hr_holidays.group_hr_holidays_employee'), ref('hr_attendance.group_hr_attendance_own')])]"/>
+      <field name="readonly_business" eval="False"/>
+    </record>
+    <record id="access_preset_maintenance_technician" model="jakh.access.preset">
+      <field name="name">Maintenance Technician</field>
+      <field name="code">maintenance_technician</field>
+      <field name="description">Sees the equipment register and every maintenance request, and updates and closes the requests assigned to them or that they raised. Does not grant equipment administration, fleet, purchasing or finance.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('group_maintenance_technician'), ref('hr_holidays.group_hr_holidays_employee'), ref('hr_attendance.group_hr_attendance_own')])]"/>
+      <field name="readonly_business" eval="False"/>
+    </record>
+    <record id="access_preset_fleet_coordinator" model="jakh.access.preset">
+      <field name="name">Fleet Coordinator</field>
+      <field name="code">fleet_coordinator</field>
+      <field name="description">Keeps vehicle records, registration, insurance and lease contracts, odometer readings and driver assignments with native Fleet officer rights, which upstream Odoo pairs with Maintenance equipment manager rights so vehicles can be serviced as equipment. Fleet service records are read-only; recording service costs, fleet settings and the cost report remain with the Plant &amp; Equipment Manager.</field>
+      <field name="scope_default">company</field>
+      <field name="finance_scope">all</field>
+      <field name="group_ids" eval="[(6, 0, [ref('fleet.fleet_group_user'), ref('hr_holidays.group_hr_holidays_employee'), ref('hr_attendance.group_hr_attendance_own')])]"/>
       <field name="readonly_business" eval="False"/>
     </record>
     <!-- Every designation with business capabilities also lets its people

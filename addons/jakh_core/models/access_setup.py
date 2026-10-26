@@ -27,7 +27,7 @@ _BUSINESS_GROUPS = (
     'jakh_core.group_procurement', 'jakh_core.group_finance',
     'jakh_core.group_manager', 'jakh_core.group_commercial',
     'jakh_core.group_commercial_reviewer', 'jakh_core.group_planner',
-    'jakh_core.group_storekeeper', 'jakh_core.group_document_controller',
+    'jakh_core.group_storekeeper', 'jakh_core.group_document_controller', 'jakh_core.group_plant',
     'jakh_core.group_auditor', 'jakh_core.group_ap_clerk',
     'jakh_core.group_ar_clerk', 'purchase.group_purchase_manager',
     'stock.group_stock_manager', 'account.group_account_manager',

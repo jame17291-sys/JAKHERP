@@ -22,8 +22,14 @@ PRESET_GROUPS = {
     'hr_manager': ('hr.group_hr_manager', 'hr_holidays.group_hr_holidays_manager',
                    'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
     'timekeeper': ('hr_attendance.group_hr_attendance_user', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
-    'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager') + SELF_SERVICE,
+    'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager', 'jakh_core.group_plant') + SELF_SERVICE,
+    'workshop_supervisor': ('maintenance.group_equipment_manager',) + SELF_SERVICE,
+    'maintenance_technician': ('jakh_resources.group_maintenance_technician',) + SELF_SERVICE,
+    'fleet_coordinator': ('fleet.fleet_group_user',) + SELF_SERVICE,
 }
+# The native and addon groups this addon reviews; jakh_core's list never contains them.
+RESOURCE_ONLY = ('maintenance.group_equipment_manager', 'jakh_resources.group_maintenance_technician',
+                 'fleet.fleet_group_user', 'fleet.fleet_group_manager')
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -95,7 +101,8 @@ class TestJakhResources(TransactionCase):
                 preset._check_capabilities()
         self.assertEqual(self.preset('hr_manager').scope_default, 'company')
         self.assertEqual(self.preset('timekeeper').scope_default, 'assigned')
-        self.assertEqual(self.preset('plant_manager').scope_default, 'company')
+        for code in ('plant_manager', 'workshop_supervisor', 'maintenance_technician', 'fleet_coordinator'):
+            self.assertEqual(self.preset(code).scope_default, 'company')
         payroll = self.preset('payroll_officer')
         self.assertFalse(payroll.available)
         self.assertEqual(payroll.required_module, 'hr_payroll')
@@ -105,7 +112,8 @@ class TestJakhResources(TransactionCase):
         core = access_setup._allowed_groups.jakh_core_original(self.env)
         resource = self.env['jakh.access.preset']._jakh_resource_groups()
         self.assertEqual(allowed, core | resource)
-        self.assertFalse(core & self.groups(PRESET_GROUPS['plant_manager']))
+        self.assertFalse(core & self.groups(RESOURCE_ONLY))
+        self.assertIn(self.env.ref('jakh_core.group_plant'), core)
         self.assertTrue(self.groups(xmlid for xmlids in PRESET_GROUPS.values() for xmlid in xmlids) <= allowed)
         Presets = self.env['jakh.access.preset'].with_user(self.administrator)
         unreviewed = self.env.ref('hr_holidays.group_hr_holidays_responsible')
@@ -189,6 +197,144 @@ class TestJakhResources(TransactionCase):
             self.env[model].with_user(user).check_access('create')
         equipment = self.env['maintenance.equipment'].with_user(user).create({'name': 'QA Excavator 20 t'})
         self.assertEqual(equipment.company_id, self.company)
+
+    def bookings(self):
+        """A plant and a labour crew, each booked by the director to the released villa WBS."""
+        Resources = self.env['jakh.site.resource'].with_user(self.manager)
+        excavator, crew = Resources.create([
+            {'name': 'QA Excavator booking', 'kind': 'plant', 'source_reference': 'QA-PLANT-01'},
+            {'name': 'QA Steel fixing crew', 'kind': 'labour', 'source_reference': 'QA-CREW-01'}])
+        start = fields.Datetime.now().replace(microsecond=0)
+        Bookings = self.env['jakh.resource.assignment'].with_user(self.manager)
+        bookings = Bookings.create([{
+            'name': 'QA booking ' + resource.name, 'resource_id': resource.id, 'project_id': self.projects[0].id,
+            'wbs_id': self.wbs[0].id, 'start_at': start, 'end_at': start + relativedelta(days=5),
+            'site_reference': 'QA villa plot', 'capacity_percent': 100} for resource in (excavator, crew)])
+        return excavator, crew, bookings
+
+    def test_plant_manager_keeps_the_plant_register_and_sees_plant_bookings_only(self):
+        excavator, crew, bookings = self.bookings()
+        plant = self.apply(self.wizard('plant_manager', 'qa.resources.plant.register'))
+        self.assertIn(self.env.ref('jakh_core.group_plant'), plant.all_group_ids)
+        self.assertNotIn(self.env.ref('jakh_core.group_financial'), plant.all_group_ids)
+        Resources = self.env['jakh.site.resource'].with_user(plant)
+        self.assertEqual(Resources.search([('id', 'in', (excavator | crew).ids)]), excavator)
+        roller = Resources.create({'name': 'QA Vibratory roller', 'source_reference': 'QA-PLANT-02'})
+        self.assertEqual(roller.kind, 'plant')
+        roller.write({'name': 'QA Vibratory roller 10 t'})
+        # Cost accounts stay with finance; labour crews stay with project managers.
+        self.assertFalse({'cost_journal_id', 'expense_account_id', 'clearing_account_id'} & set(Resources.fields_get()))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Resources.create({'name': 'QA crew', 'kind': 'labour', 'source_reference': 'QA-CREW-02'})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            roller.unlink()
+        # Every plant booking is visible, read-only; labour bookings are not.
+        Bookings = self.env['jakh.resource.assignment'].with_user(plant)
+        self.assertEqual(Bookings.search([('id', 'in', bookings.ids)]), bookings.filtered(lambda row: row.resource_id == excavator))
+        self.assertFalse(Bookings.has_access('create'))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            bookings.filtered(lambda row: row.resource_id == excavator).with_user(plant).write({'site_reference': 'Changed'})
+        visible = {menu['xmlid'] for key, menu in self.env['ir.ui.menu'].with_user(plant).load_menus(False).items()
+                   if isinstance(key, int)}
+        self.assertTrue({'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_plant_register'} <= visible)
+
+    def test_planner_reads_resource_bookings_without_changing_them(self):
+        excavator, crew, bookings = self.bookings()
+        planner = self.apply(self.wizard('planner', 'qa.resources.planner'))
+        self.assertEqual(self.env['jakh.resource.assignment'].with_user(planner).search([('id', 'in', bookings.ids)]), bookings)
+        self.assertEqual(self.env['jakh.site.resource'].with_user(planner).search([('id', 'in', (excavator | crew).ids)]),
+                         excavator | crew)
+        for model in ('jakh.resource.assignment', 'jakh.site.resource'):
+            with self.subTest(model=model):
+                self.assertFalse(self.env[model].with_user(planner).has_access('create'))
+                self.assertFalse(self.env[model].with_user(planner).has_access('write'))
+
+    def test_workshop_supervisor_runs_maintenance_without_fleet_or_bookings(self):
+        user = self.apply(self.wizard('workshop_supervisor', 'qa.resources.workshop'))
+        self.assertEqual(user.jakh_preset_group_ids, self.groups(PRESET_GROUPS['workshop_supervisor']))
+        loader = self.env['maintenance.equipment'].with_user(user).create({'name': 'QA Wheel loader'})
+        request = self.env['maintenance.request'].create({'name': 'QA loader service', 'equipment_id': loader.id,
+                                                          'maintenance_type': 'preventive'})
+        request.with_user(user).write({'user_ids': [Command.set(user.ids)], 'schedule_date': fields.Datetime.now()})
+        for group in ('fleet.fleet_group_user', 'jakh_core.group_plant', 'jakh_core.group_financial'):
+            self.assertNotIn(self.env.ref(group), user.all_group_ids)
+        for model in ('fleet.vehicle', 'jakh.resource.assignment'):
+            with self.subTest(model=model):
+                self.assertFalse(self.env[model].with_user(user).has_access('read'))
+
+    def test_maintenance_technician_sees_the_queue_and_works_own_requests(self):
+        user = self.apply(self.wizard('maintenance_technician', 'qa.resources.technician'))
+        self.assertTrue(user.has_group('base.group_user_regular'), 'technicians are regular users of Maintenance')
+        dozer = self.env['maintenance.equipment'].create({'name': 'QA Dozer D6'})
+        assigned, other = self.env['maintenance.request'].create([
+            {'name': 'QA track tension', 'equipment_id': dozer.id, 'maintenance_type': 'corrective', 'user_ids': [Command.set(user.ids)]},
+            {'name': 'QA blade wear', 'equipment_id': dozer.id, 'maintenance_type': 'corrective', 'user_ids': [Command.clear()]}])
+        Requests = self.env['maintenance.request'].with_user(user)
+        self.assertEqual(Requests.search([('id', 'in', (assigned | other).ids)]), assigned | other)
+        assigned.with_user(user).write({'description': 'Adjusted and tested'})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            other.with_user(user).write({'description': 'Not mine'})
+        # Raising a request needs the person's employee record, as for every employee (hr_maintenance).
+        self.env['hr.employee'].create({'name': 'QA Mechanic', 'company_id': self.company.id, 'user_id': user.id})
+        own = Requests.create({'name': 'QA hose split on site', 'equipment_id': dozer.id, 'maintenance_type': 'corrective'})
+        own.write({'description': 'Reported from site'})
+        self.assertTrue(self.env['maintenance.equipment'].with_user(user).has_access('read'))
+        self.assertNotIn(self.env.ref('maintenance.group_equipment_manager'), user.all_group_ids)
+        self.assertFalse(self.env['fleet.vehicle'].with_user(user).has_access('read'))
+        self.assertEqual(self.centre(user)['family'], 'plant')
+
+    def test_fleet_coordinator_keeps_vehicles_and_contracts_but_not_service_costs(self):
+        user = self.apply(self.wizard('fleet_coordinator', 'qa.resources.fleet'))
+        brand = self.env['fleet.vehicle.model.brand'].create({'name': 'QA Pickups'})
+        model = self.env['fleet.vehicle.model'].create({'name': 'QA Double cab', 'brand_id': brand.id})
+        vehicle = self.env['fleet.vehicle'].with_user(user).create({'model_id': model.id, 'license_plate': 'QA-5678'})
+        self.env['fleet.vehicle.log.contract'].with_user(user).create({
+            'vehicle_id': vehicle.id, 'expiration_date': fields.Date.today() + relativedelta(days=20)})
+        self.env['fleet.vehicle.odometer'].with_user(user).create({'vehicle_id': vehicle.id, 'value': 1250})
+        service_type = self.env['fleet.service.type'].create({'name': 'QA oil change', 'category': 'service'})
+        self.env['fleet.vehicle.log.services'].create({'vehicle_id': vehicle.id, 'service_type_id': service_type.id, 'amount': 300})
+        self.assertTrue(self.env['fleet.vehicle.log.services'].with_user(user).search([('vehicle_id', '=', vehicle.id)]))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['fleet.vehicle.log.services'].with_user(user).create({
+                'vehicle_id': vehicle.id, 'service_type_id': service_type.id, 'amount': 100})
+        self.assertFalse(self.env['fleet.vehicle.model'].with_user(user).has_access('create'))
+        for group in ('fleet.fleet_group_manager', 'jakh_core.group_plant'):
+            self.assertNotIn(self.env.ref(group), user.all_group_ids)
+        # Upstream fleet_maintenance makes every Fleet officer an Equipment Manager, so vehicles
+        # can be serviced as equipment; the designation's description says so.
+        self.assertIn(self.env.ref('maintenance.group_equipment_manager'), user.all_group_ids)
+        self.assertIn('Maintenance equipment manager', self.preset('fleet_coordinator').with_context(lang='en_US').description)
+        centre = self.centre(user)
+        self.assertEqual(centre['family'], 'plant')
+        self.assertEqual({kpi['key']: kpi['value'] for kpi in centre['kpis']}['vehicles'], 1)
+
+    def test_upgrade_gives_the_plant_manager_the_plant_register_once(self):
+        import importlib.util
+        from odoo.modules.module import get_module_path
+        path = get_module_path('jakh_resources') + '/migrations/20.0.1.3.0/post-migrate.py'
+        spec = importlib.util.spec_from_file_location('jakh_resources_plant_register_migration', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        plant, group = self.preset('plant_manager'), self.env.ref('jakh_core.group_plant')
+        # The record as an earlier version left it.
+        plant.write({'group_ids': [Command.unlink(group.id)]})
+        plant.with_context(lang='en_US').write({'description': migration.PREVIOUS_DESCRIPTION})
+        version = plant.version
+        migration.migrate(self.env.cr, '20.0.1.2.0')
+        self.assertIn(group, plant.group_ids)
+        self.assertEqual(plant.with_context(lang='en_US').description, migration.DESCRIPTION)
+        self.assertEqual(plant.version, version + 1, 'people holding it see the change when re-applied')
+        # The HR Manager now states the equipment rights upstream hr_maintenance gives HR officers.
+        hr_manager = self.preset('hr_manager')
+        hr_manager.with_context(lang='en_US').write({'description': migration.HR_PREVIOUS_DESCRIPTION})
+        migration.migrate(self.env.cr, '20.0.1.2.0')
+        self.assertEqual(hr_manager.with_context(lang='en_US').description, migration.HR_DESCRIPTION)
+        self.assertIn(self.env.ref('maintenance.group_equipment_manager'), self.env.ref('hr.group_hr_user').all_implied_ids)
+        # An administrator's own wording is kept.
+        plant.with_context(lang='en_US').write({'description': 'QA company wording'})
+        migration.migrate(self.env.cr, '20.0.1.2.0')
+        self.assertEqual(plant.with_context(lang='en_US').description, 'QA company wording')
+        self.assertEqual(plant.group_ids, self.groups(PRESET_GROUPS['plant_manager']))
 
     def test_hr_manager_preset_applies_through_access_setup(self):
         user = self.apply(self.wizard('hr_manager', 'qa.resources.hr'))

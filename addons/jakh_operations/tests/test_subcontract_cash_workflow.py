@@ -79,6 +79,35 @@ class TestSubcontractCashWorkflow(TransactionCase):
         certificate.action_submit(); certificate.action_approve()
         return certificate
 
+    def test_subcontract_manager_reviews_subcontract_records_without_changing_them(self):
+        order = self._order(); agreement = self._agreement(order)
+        advance = self._cash_document(agreement, 'advance', 40)
+        certificate = self._certificate(agreement, order.order_line)
+        ses = certificate.service_entry_id
+        administrator = new_test_user(self.env, login='subcontract.cash.administrator', groups='base.group_system',
+                                      company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        setup = self.env['jakh.access.setup'].with_user(administrator).create({
+            'preset_id': self.env.ref('jakh_core.access_preset_subcontractor_manager').id,
+            'company_ids': [Command.set(self.company.ids)], 'company_id': self.company.id,
+            'project_scope': 'assigned', 'project_ids': [Command.set(self.project.ids)],
+            'name': 'Subcontract reviewer', 'login': 'subcontract.cash.reviewer', 'lang': 'en_US'})
+        setup.action_preview(); setup.action_apply()
+        reviewer = setup.target_user_id
+        for record in (agreement, advance, certificate, ses):
+            with self.subTest(model=record._name):
+                values = record.with_user(reviewer).read()[0]
+                self.assertEqual(values['id'], record.id)
+                with self.assertRaises(AccessError):
+                    record.with_user(reviewer).check_access('write')
+        self.assertEqual(agreement.with_user(reviewer).certificate_ids, certificate)
+        for model in ('jakh.subcontract.amendment', 'jakh.subcontract.service.reversal', 'jakh.project.final.account'):
+            with self.subTest(model=model):
+                self.assertTrue(self.env[model].with_user(reviewer).has_access('read'))
+                self.assertFalse(self.env[model].with_user(reviewer).has_access('create'))
+        # Approval, billing and payment stay with finance.
+        with self.assertRaises(AccessError):
+            advance.with_user(reviewer).action_approve()
+
     def test_paid_advance_ses_certificate_retention_release_reconciles_native_ap(self):
         order = self._order(); agreement = self._agreement(order)
         advance = self._cash_document(agreement, 'advance', 40)
