@@ -3,16 +3,21 @@
 Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`): AI apps prepare drafts through the Excel import
+## Prepared, not live: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`): AI apps prepare drafts (Excel import and Designer)
 
-Step 4 of the AI/Excel/Studio plan in `ROADMAP.md`, first slice; how it works in `docs/MCP.md`,
-"Drafts through the Excel import". A connection may prepare drafts when the app asks for the
+Step 4 of the AI/Excel/Studio plan in `ROADMAP.md`, both slices; how it works in `docs/MCP.md`,
+"Drafts through the Excel import" and "Designer drafts". A connection may prepare drafts when the app asks for the
 scope `jakh.drafts`, Settings allows AI drafts (new switch, on by default) and the person leaves
 "Also let it prepare drafts" ticked on the consent page; it then gets `list_import_screens`,
 `preview_import` and `import_drafts` over jakh_core's Excel engine: preview always rolled back,
 then exactly the previewed rows, all or none, drafts only, the person's own rights, recorded in
-Business Audit. Existing connections and API keys stay read-only. Merged into `main` as
-`f97d839` (branch `mcp-drafts`). Release commit `c20698f`.
+Business Audit. A Settings administrator's drafts connection also gets the Designer tools:
+`list_designer_items`, `describe_report_fields`, `save_form_draft` (a form layout draft, version-
+checked; no field or view exists until a person publishes it in Form Designer, and there is no
+publish tool) and `save_report` (a report definition private to the person, with a preview of
+its first 20 records). Existing connections and API keys stay read-only. Merged into `main` as
+`f97d839` (branch `mcp-drafts`) and `e3d3242` (branch `designer-drafts`). Release commit
+`cd9fd63` (the first one, `c20698f`, never ran on the VM).
 
 Parent: the live r10 (`jakh-maintenance-r10-live`, image `sha256:b39bad8f…db70`, source manifest
 `ba9e512c…1d77`, runtime manifest `b37d27d9…bef3`, from r10's build receipt). Upgrades
@@ -20,10 +25,11 @@ Parent: the live r10 (`jakh-maintenance-r10-live`, image `sha256:b39bad8f…db70
 `jakh_mcp_grant.access` (existing connections `read`); no version changes, no new modules, no
 upstream apps, gateway unchanged; the live data stays as it is.
 
-Checked locally (26 October 2026): a new synthetic database installed with r10's addons
-(`29ca986`) and then `-u jakh_mcp` with r11's, as the cut-over does: exit 0, no ERROR lines, 815
-tables before and after, no business table changed, versions unchanged, the column and the
-consent tick-box present. Portable 486 tests green; native 400 tests (11 addons) green on a new
+Checked locally (26 October 2026), for `f97d839` and again for `e3d3242`: a new synthetic database
+installed with r10's addons (`29ca986`) and then `-u jakh_mcp` with r11's, as the cut-over does:
+exit 0, no ERROR lines, 815 tables before and after, no business table changed, versions
+unchanged, the column and the consent page present. Native `jakh_designer` and `jakh_mcp` 23
+tests green on `e3d3242`; CI on `e3d3242` all five jobs green. Portable 486 tests green; native 400 tests (11 addons) green on a new
 synthetic database (`f97d839`). CI: four jobs green on `f97d839`; its native job again could
 not download the Odoo source from nightly.odoo.com. On `c20698f` and later GitHub started no job:
 "recent account payments have failed or your spending limit needs to be increased" (the private
@@ -43,7 +49,7 @@ minute at `backup`, a few minutes at `cutover`, a minute or two at `golden`.
 
 1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
    ```bash
-   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q c20698f && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r11-ship
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q cd9fd63 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r11-ship
    ```
    then send it to the VM (it must print `source`):
    ```bash
@@ -54,7 +60,8 @@ minute at `backup`, a few minutes at `cutover`, a minute or two at `golden`.
    gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
    ```
 3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
-   print `c20698f Release r11 …`), then pause the nightly reset (must print `inactive`):
+   print `cd9fd63 Release r11 ships Designer drafts too …`), then pause the nightly reset (must
+   print `inactive`):
    ```bash
    [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r11/source log --oneline -1
    [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
