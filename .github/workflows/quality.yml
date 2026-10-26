@@ -1,8 +1,22 @@
 name: Source handover checks
 
 on:
+  # A push or pull request that changes only these documents starts no job;
+  # any other changed file runs every job. Keep both lists identical.
   push:
+    paths-ignore:
+      - 'deploy/**/*.md'
+      - 'handover/**/*.md'
+      - 'ROADMAP.md'
+      - 'README.md'
+      - 'docs/**'
   pull_request:
+    paths-ignore:
+      - 'deploy/**/*.md'
+      - 'handover/**/*.md'
+      - 'ROADMAP.md'
+      - 'README.md'
+      - 'docs/**'
   workflow_dispatch:
 
 permissions:
@@ -177,28 +191,74 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-16 libpq-dev libldap2-dev libsasl2-dev fonts-noto-core ruby
+      - name: Read the pinned vendor archive digest
+        id: vendor
+        run: |
+          python -B - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          import re
+          from pathlib import Path
+          digest = json.loads(Path('vendor.lock.json').read_text())['odoo']['sha256']
+          assert re.fullmatch('[0-9a-f]{64}', digest), 'Pinned vendor digest must be a lowercase SHA-256'
+          print('sha256=' + digest)
+          PY
+      # The archive is only downloaded when the pin changes. A cached copy is
+      # verified against the lock file exactly like a fresh download.
+      - name: Restore the vendor archive cached for this pin
+        id: vendor-cache
+        timeout-minutes: 5
+        continue-on-error: true
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0, verified official tag
+        with:
+          path: work/ci-vendor.tar.gz
+          key: odoo-vendor-${{ steps.vendor.outputs.sha256 }}
       - name: Obtain and verify the exact vendor source
+        timeout-minutes: 15
+        env:
+          VENDOR_CACHE_HIT: ${{ steps.vendor-cache.outputs.cache-hit }}
         run: |
           python -B - <<'PY'
           from hashlib import sha256
           import json
+          import os
+          import subprocess
           from pathlib import Path
           from urllib.parse import urlsplit
-          from urllib.request import urlopen
           spec = json.loads(Path('vendor.lock.json').read_text())['odoo']
           url = urlsplit(spec['url'])
           assert url.scheme == 'https' and url.netloc == 'nightly.odoo.com'
-          Path('work').mkdir(exist_ok=True)
+          archive = Path('work/ci-vendor.tar.gz')
+          cached = os.environ.get('VENDOR_CACHE_HIT') == 'true'
+          if cached:
+              print('Verifying the archive restored from cache for this pin')
+          else:
+              Path('work').mkdir(exist_ok=True)
+              archive.unlink(missing_ok=True)
+              # A refused, stalled or crawling mirror fails within minutes:
+              # each attempt connects within 20 s, keeps above 100 kB/s for
+              # every minute and finishes within 4 minutes; two retries.
+              subprocess.run(['curl', '--fail', '--silent', '--show-error', '--proto', '=https',
+                              '--connect-timeout', '20', '--speed-limit', '102400', '--speed-time', '60',
+                              '--max-time', '240', '--retry', '2', '--retry-delay', '15', '--retry-all-errors',
+                              '--max-filesize', str(spec['bytes']), '--output', str(archive), spec['url']], check=True)
           digest, size = sha256(), 0
-          with urlopen(spec['url'], timeout=60) as response, Path('work/ci-vendor.tar.gz').open('xb') as archive:
-              while chunk := response.read(1024 * 1024):
+          with archive.open('rb') as data:
+              while chunk := data.read(1024 * 1024):
                   size += len(chunk)
-                  assert size <= spec['bytes'], 'Vendor response exceeds pinned size'
+                  assert size <= spec['bytes'], 'Vendor archive exceeds pinned size'
                   digest.update(chunk)
-                  archive.write(chunk)
-          assert size == spec['bytes'] and digest.hexdigest() == spec['sha256'], 'Vendor integrity mismatch'
+          assert size == spec['bytes'] and digest.hexdigest() == spec['sha256'], (
+              'Vendor integrity mismatch' + (' in the cached archive; delete Actions cache odoo-vendor-' + spec['sha256'] if cached else ''))
           PY
           python -B scripts/prepare_source.py --archive work/ci-vendor.tar.gz --destination work/ci-source
+      - name: Cache the verified vendor archive for later runs of this pin
+        if: steps.vendor-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 5
+        continue-on-error: true
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0, verified official tag
+        with:
+          path: work/ci-vendor.tar.gz
+          key: odoo-vendor-${{ steps.vendor.outputs.sha256 }}
       - name: Install reviewed runtime and offline RTL compiler
         run: |
           python -m pip install -r "$JAKH_NATIVE_SOURCE/requirements.txt"
