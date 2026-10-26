@@ -33,12 +33,12 @@ class TestViewAs(HttpCase):
         self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass')
         self.assertFalse(self.session_info()['jakh_view_as']['enabled'])
         with self.assertRaises(JsonRpcException):
-            self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'financial_controller'})
+            self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'cfo'})
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
         self.authenticate('qa.viewas.staff', 'qa.viewas.staff.pass')
         self.assertFalse(self.session_info()['jakh_view_as']['enabled'])
         with self.assertRaises(JsonRpcException):
-            self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'financial_controller'})
+            self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'cfo'})
         with self.assertRaises(JsonRpcException):
             self.make_jsonrpc_request('/jakh/view_as/return')
 
@@ -47,15 +47,15 @@ class TestViewAs(HttpCase):
         self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass')
         self.assertTrue(self.session_info()['jakh_view_as']['enabled'])
         started = self.events('view_as.start')
-        self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'financial_controller'})
-        demo = self.env['res.users'].search([('login', '=', 'view-as.financial_controller')])
+        self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'cfo'})
+        demo = self.env['res.users'].search([('login', '=', 'view-as.cfo')])
         self.assertTrue(demo.jakh_view_as_demo)
-        self.assertEqual(demo.jakh_access_preset_id, self.env.ref('jakh_core.access_preset_financial_controller'))
+        self.assertEqual(demo.jakh_access_preset_id, self.env.ref('jakh_core.access_preset_cfo'))
         self.assertTrue(demo.has_group('jakh_core.group_finance'))
         self.assertFalse(demo.has_group('base.group_system'))
         info = self.session_info()
         self.assertEqual(info['uid'], demo.id)
-        self.assertEqual((info['jakh_view_as']['active'], info['jakh_view_as']['preset']), (True, 'Financial Controller'))
+        self.assertEqual((info['jakh_view_as']['active'], info['jakh_view_as']['preset']), (True, 'Chief Financial Officer (CFO)'))
         self.assertEqual(self.events('view_as.start'), started + 1)
         with self.assertRaises(JsonRpcException, msg='A demonstration user cannot switch again'):
             self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'director'})
@@ -66,8 +66,8 @@ class TestViewAs(HttpCase):
         self.assertEqual(self.env['jakh.audit.event'].sudo().search(
             [('operation', '=', 'view_as.return')], order='id desc', limit=1).actor_id, self.admin_user)
         # The same demonstration user is reused, never duplicated.
-        self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'financial_controller'})
-        self.assertEqual(self.env['res.users'].search_count([('login', '=', 'view-as.financial_controller')]), 1)
+        self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'cfo'})
+        self.assertEqual(self.env['res.users'].search_count([('login', '=', 'view-as.cfo')]), 1)
 
     def test_a_real_account_with_the_reserved_login_is_never_used(self):
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)

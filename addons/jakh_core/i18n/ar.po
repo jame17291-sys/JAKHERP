@@ -178,6 +178,7 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1500,6 +1501,7 @@ msgstr "العودة للتعديل"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_lock_dates_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -1803,25 +1805,6 @@ msgstr ""
 "الدور لا يقتصر على المسودات."
 
 #. module: jakh_core
-#: model:jakh.access.preset,name:jakh_core.access_preset_financial_controller
-msgid "Financial Controller"
-msgstr "المراقب المالي"
-
-#. module: jakh_core
-#: model:jakh.access.preset,description:jakh_core.access_preset_financial_controller
-msgid ""
-"Reviews project budgets, forecasts, variations and certificates, with native"
-" accounting posting and reconciliation, and administers accounting: "
-"journals, chart of accounts, taxes, fiscal positions and lock-date "
-"exceptions. Company lock dates and other Settings stay with the system "
-"administrator; purchasing management is not included."
-msgstr ""
-"يراجع موازنات المشاريع وتوقعاتها وأوامرها التغييرية ومستخلصاتها، مع الترحيل "
-"المحاسبي والتسوية في النظام، ويدير المحاسبة: اليوميات ودليل الحسابات "
-"والضرائب والأوضاع الضريبية واستثناءات تواريخ الإقفال. تبقى تواريخ إقفال "
-"الشركة وسائر الإعدادات لدى مسؤول النظام، ولا يشمل إدارة المشتريات."
-
-#. module: jakh_core
 #: model:jakh.access.preset,name:jakh_core.access_preset_quality_hse
 msgid "Quality & HSE Officer"
 msgstr "مسؤول الجودة والصحة والسلامة والبيئة"
@@ -1876,12 +1859,12 @@ msgstr "المدير المالي"
 #: model:jakh.access.preset,description:jakh_core.access_preset_cfo
 msgid ""
 "Oversees company finance and JAKH finance approvals, with native accounting "
-"management, posting and reconciliation. Does not grant Platform Owner, "
-"Settings or procurement-manager rights."
+"management, posting and reconciliation, and sets the company lock dates. "
+"Does not grant Platform Owner, Settings or procurement-manager rights."
 msgstr ""
 "يشرف على مالية الشركة واعتمادات جاخ المالية، مع إدارة المحاسبة والترحيل "
-"والتسوية في النظام. لا يمنح صلاحيات مسؤول النظام أو الإعدادات أو مدير "
-"المشتريات."
+"والتسوية في النظام وتحديد تواريخ إقفال الشركة. لا يمنح صلاحيات مسؤول النظام "
+"أو الإعدادات أو مدير المشتريات."
 
 #. module: jakh_core
 #: model:jakh.access.preset,name:jakh_core.access_preset_project_accountant
@@ -3422,3 +3405,111 @@ msgstr "لا يسمح دورك بقراءة %s."
 #: model:res.groups,name:jakh_core.group_plant
 msgid "Plant and equipment coordination"
 msgstr "تنسيق الآليات والمعدات"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_lock_dates
+msgid "Company Lock Dates"
+msgstr "تواريخ إقفال الشركة"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_lock_dates
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_lock_dates_form
+msgid "Company lock dates"
+msgstr "تواريخ إقفال الشركة"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_lock_dates
+msgid "Lock dates"
+msgstr "تواريخ الإقفال"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__sale_lock_date
+msgid "Sales lock date"
+msgstr "تاريخ إقفال المبيعات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__purchase_lock_date
+msgid "Purchases lock date"
+msgstr "تاريخ إقفال المشتريات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__tax_lock_date
+msgid "Tax return lock date"
+msgstr "تاريخ إقفال الإقرار الضريبي"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__fiscalyear_lock_date
+msgid "Global lock date"
+msgstr "تاريخ الإقفال العام"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__hard_lock_date
+msgid "Hard lock date"
+msgstr "تاريخ الإقفال النهائي"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__confirm_hard_lock
+msgid "I understand a hard lock date can never be removed or moved back"
+msgstr "أدرك أن تاريخ الإقفال النهائي لا يمكن حذفه أو إرجاعه أبداً"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__reason
+msgid "Reason for the change"
+msgstr "سبب التغيير"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_lock_dates_form
+msgid ""
+"Entries dated on or before a lock date are moved to a later date, following "
+"their journal's sequence. Lock-date exceptions can allow specific changes, "
+"except before the hard lock date. Every change is recorded with its reason."
+msgstr ""
+"تُنقل القيود المؤرخة في تاريخ الإقفال أو قبله إلى تاريخ لاحق وفق تسلسل "
+"يوميتها. يمكن لاستثناءات تواريخ الإقفال السماح بتغييرات محددة، إلا قبل تاريخ"
+" الإقفال النهائي. ويُسجَّل كل تغيير مع سببه."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_lock_dates_form
+msgid "For example: Q3 closed and reviewed"
+msgstr "مثال: أُقفل الربع الثالث وروجع"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_lock_dates_form
+msgid "Save lock dates"
+msgstr "حفظ تواريخ الإقفال"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/lock_dates.py:0
+msgid "Only an accounting administrator can change the company lock dates."
+msgstr "لا يغيّر تواريخ إقفال الشركة إلا مسؤول المحاسبة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/lock_dates.py:0
+msgid "You can change the lock dates of your own companies only."
+msgstr "يمكنك تغيير تواريخ الإقفال لشركاتك فقط."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/lock_dates.py:0
+msgid "No lock date was changed."
+msgstr "لم يتغير أي تاريخ إقفال."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/lock_dates.py:0
+msgid "Give a reason for changing the lock dates."
+msgstr "اذكر سبب تغيير تواريخ الإقفال."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/lock_dates.py:0
+msgid "Confirm that a hard lock date can never be removed or moved back."
+msgstr "أكّد أن تاريخ الإقفال النهائي لا يمكن حذفه أو إرجاعه أبداً."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/lock_dates.py:0
+msgid "Lock dates saved"
+msgstr "حُفظت تواريخ الإقفال"

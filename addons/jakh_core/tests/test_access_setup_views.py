@@ -90,9 +90,9 @@ class TestJakhAccessSetupViews(TransactionCase):
         # Timekeeper available; payroll never is.
         resources = bool(self.env['ir.module.module'].search_count([('name', '=', 'jakh_resources'), ('state', '=', 'installed')]))
         all_presets = Presets.search([('code', 'not like', 'custom_%')])
-        self.assertEqual(len(all_presets), 30 if resources else 26)
+        self.assertEqual(len(all_presets), 29 if resources else 25)
         selectable = Presets.search([('active', '=', True), ('available', '=', True)])
-        self.assertEqual(len(selectable), 29 if resources else 23)
+        self.assertEqual(len(selectable), 28 if resources else 22)
         unavailable = ('payroll_officer',) if resources else ('hr_manager', 'payroll_officer', 'timekeeper')
         self.assertFalse(selectable.filtered(lambda p: p.code in unavailable))
         for preset in all_presets:

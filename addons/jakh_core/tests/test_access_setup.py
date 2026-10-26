@@ -421,55 +421,96 @@ class TestJakhAccessSetup(TransactionCase):
         for record in documents[:2] | documents[4:]:
             with self.subTest(kind=record.move_type), self.assertRaises(AccessError):record.with_user(user).read(['move_type'])
 
-    def test_financial_controller_administers_accounting_like_the_cfo(self):
-        manager = self.env.ref('account.group_account_manager')
-        controller, cfo = self.preset('financial_controller'), self.preset('cfo')
-        self.assertIn(manager, controller.group_ids)
-        self.assertEqual(controller.group_ids & (self.env.ref('jakh_core.group_finance') | manager),
-                         cfo.group_ids & (self.env.ref('jakh_core.group_finance') | manager))
-        user = self.apply(self.wizard(code='financial_controller', login='qa.access.controller',
-                                      designation='QA Financial Controller'))
-        self.assertIn(manager, user.all_group_ids)
+    def lock_screen(self, user, **values):
+        return self.env['jakh.lock.dates'].with_user(user).create({'reason': 'QA period closed and reviewed', **values})
+
+    def test_cfo_administers_accounting_and_sets_company_lock_dates_on_the_audited_screen(self):
+        from datetime import date
+        cfo = self.apply(self.wizard(code='cfo', login='qa.access.cfo', designation='QA Chief Financial Officer'))
+        self.assertIn(self.env.ref('account.group_account_manager'), cfo.all_group_ids)
         for model in ('account.journal', 'account.account', 'account.tax', 'account.fiscal.position', 'account.lock_exception'):
             with self.subTest(model=model):
-                self.assertTrue(self.env[model].with_user(user).has_access('create'))
-        journal = self.env['account.journal'].with_user(user).create({
-            'name': 'QA Controller retention', 'code': 'QAFC', 'type': 'general', 'company_id': self.company.id})
-        journal.write({'name': 'QA Controller retention journal'})
-        # Company lock dates and Settings stay with the system administrator; purchasing too.
+                self.assertTrue(self.env[model].with_user(cfo).has_access('create'))
+        # The company record itself stays with the system administrator; the screen writes only lock dates.
         with self.assertRaises(AccessError):
-            self.company.with_user(user).write({'fiscalyear_lock_date': '2020-12-31'})
-        for group in ('base.group_system', 'base.group_erp_manager', 'purchase.group_purchase_manager'):
-            with self.subTest(group=group):
-                self.assertNotIn(self.env.ref(group), user.all_group_ids)
-        self.assertFalse(self.env['res.config.settings'].with_user(user).has_access('create'))
-        self.assertIn('lock-date exceptions', controller.with_context(lang='en_US').description)
+            self.company.with_user(cfo).write({'fiscalyear_lock_date': date(2020, 12, 31)})
+        self.assertFalse(self.env['res.config.settings'].with_user(cfo).has_access('create'))
+        closed = date(date.today().year - 1, 12, 31)
+        screen = self.lock_screen(cfo, fiscalyear_lock_date=closed, sale_lock_date=closed)
+        self.assertEqual(screen.company_id, self.company)
+        screen.action_apply()
+        self.assertEqual((self.company.fiscalyear_lock_date, self.company.sale_lock_date), (closed, closed))
+        event = self.env['jakh.audit.event'].sudo().search([('operation', '=', 'accounting.lock_dates')], limit=1)
+        self.assertEqual((event.actor_id, event.resource_model, event.resource_id), (cfo, 'res.company', self.company.id))
+        self.assertIn('QA period closed and reviewed', event.details)
+        self.assertIn(str(closed), event.details)
+        # Nothing changed, no reason, an unconfirmed hard lock, or someone else's company: refused.
+        with self.assertRaises(UserError):
+            self.lock_screen(cfo).action_apply()
+        with self.assertRaises(UserError):
+            self.lock_screen(cfo, tax_lock_date=closed, reason=' ').action_apply()
+        with self.assertRaises(UserError):
+            self.lock_screen(cfo, hard_lock_date=date(2000, 12, 31)).action_apply()
+        with self.assertRaises(AccessError):
+            self.lock_screen(cfo, company_id=self.other_company.id, tax_lock_date=closed).action_apply()
+        # Upstream's own validation still runs: a hard lock date never moves back.
+        self.lock_screen(cfo, hard_lock_date=date(2000, 12, 31), confirm_hard_lock=True).action_apply()
+        self.assertEqual(self.company.hard_lock_date, date(2000, 12, 31))
+        with self.assertRaises(UserError):
+            self.lock_screen(cfo, hard_lock_date=date(1999, 12, 31), confirm_hard_lock=True).action_apply()
+        self.assertEqual(self.company.hard_lock_date, date(2000, 12, 31))
+        # Without accounting administration there is no lock-date screen.
+        accountant = self.apply(self.wizard(code='accountant', login='qa.access.accountant', designation='QA Accountant'))
+        with self.assertRaises(AccessError):
+            self.lock_screen(accountant, tax_lock_date=closed)
+        def visible(user):
+            menus = self.env['ir.ui.menu'].with_user(user).load_menus(False)
+            return 'jakh_core.menu_lock_dates' in {menu['xmlid'] for key, menu in menus.items() if isinstance(key, int)}
+        self.assertTrue(visible(cfo))
+        self.assertFalse(visible(accountant))
 
-    def test_upgrade_gives_the_financial_controller_accounting_administration_once(self):
+    def test_upgrade_retires_the_financial_controller_and_moves_holders_to_the_cfo(self):
         import importlib.util
         from odoo.modules.module import get_module_path
         path = get_module_path('jakh_core') + '/migrations/20.0.2.2.0/post-migrate.py'
-        spec = importlib.util.spec_from_file_location('jakh_core_controller_migration', path)
+        spec = importlib.util.spec_from_file_location('jakh_core_retire_controller', path)
         migration = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(migration)
-        controller, manager = self.preset('financial_controller'), self.env.ref('account.group_account_manager')
-        # The record as an earlier version left it.
-        controller.write({'group_ids': [Command.unlink(manager.id)]})
-        controller.with_context(lang='en_US').write({'description': migration.PREVIOUS_DESCRIPTION})
+        self.assertFalse(self.env['jakh.access.preset'].search([('code', '=', 'financial_controller')]),
+                         'a new database never has the retired designation')
+        # The designation as an earlier version left it, held by an employee.
+        cfo = self.preset('cfo')
+        retired = self.env['jakh.access.preset'].create({
+            'name': 'Financial Controller', 'code': 'financial_controller', 'description': 'QA retired designation',
+            'scope_default': 'company', 'group_ids': [Command.set((cfo.group_ids - self.env.ref('account.group_account_manager')).ids)]})
+        self.env['ir.model.data'].create({'module': 'jakh_core', 'name': 'access_preset_financial_controller',
+                                          'model': retired._name, 'res_id': retired.id, 'noupdate': True})
         holder = self.apply(self.wizard(code='financial_controller', login='qa.access.controller.holder',
                                         designation='QA Financial Controller'))
-        self.assertNotIn(manager, holder.all_group_ids)
-        version, groups = controller.version, controller.group_ids
+        groups = holder.group_ids
+        demo = self.env['res.users']
+        if 'jakh_view_as_demo' in demo._fields:
+            demo = self.apply(self.wizard(code='financial_controller', login='qa.access.controller.demo', designation='Demo'))
+            demo.sudo().jakh_view_as_demo = True
+        cfo.with_context(lang='en_US').write({'description': migration.CFO_PREVIOUS_DESCRIPTION})
         migration.migrate(self.env.cr, '20.0.2.1.0')
-        self.assertEqual(controller.group_ids, groups | manager)
-        self.assertEqual(controller.with_context(lang='en_US').description, migration.DESCRIPTION)
-        self.assertEqual(controller.version, version + 1, 'people holding it see the change when re-applied')
-        # People who already hold it keep their applied access until an administrator re-applies it.
-        self.assertNotIn(manager, holder.all_group_ids)
-        self.assertNotEqual(holder.jakh_access_preset_version, controller.version)
-        self.assertIn(manager, self.apply(self.wizard(user=holder, code='financial_controller')).all_group_ids)
-        # An administrator's own wording is kept, and a second run changes nothing.
-        controller.with_context(lang='en_US').write({'description': 'QA company wording'})
+        self.env.invalidate_all()
+        self.assertFalse(retired.exists())
+        self.assertFalse(self.env.ref('jakh_core.access_preset_financial_controller', raise_if_not_found=False))
+        # The person keeps exactly their access, under the CFO, until an administrator re-applies it.
+        self.assertEqual(holder.jakh_access_preset_id, cfo)
+        self.assertEqual(holder.group_ids, groups)
+        self.assertEqual(holder.jakh_access_preset_version, 0)
+        self.assertNotIn(self.env.ref('account.group_account_manager'), holder.all_group_ids)
+        events = self.env['jakh.audit.event'].sudo().search([('operation', '=', 'access.preset_retired'),
+                                                              ('resource_id', 'in', (holder | demo).ids)])
+        self.assertEqual(len(events), len(holder | demo))
+        if demo:
+            self.assertFalse(demo.with_context(active_test=False).active)
+        self.assertEqual(cfo.with_context(lang='en_US').description, migration.CFO_DESCRIPTION)
+        self.assertIn(self.env.ref('account.group_account_manager'),
+                      self.apply(self.wizard(user=holder, code='cfo')).all_group_ids)
+        # A second run, or a database without the designation, changes nothing.
+        version = cfo.version
         migration.migrate(self.env.cr, '20.0.2.1.0')
-        self.assertEqual(controller.with_context(lang='en_US').description, 'QA company wording')
-        self.assertEqual(controller.version, version + 1)
+        self.assertEqual(cfo.version, version)

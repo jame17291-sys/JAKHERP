@@ -14,9 +14,9 @@ class TestRoleCentre(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         company = cls.env.company
-        preset = cls.env.ref('jakh_core.access_preset_financial_controller')
+        preset = cls.env.ref('jakh_core.access_preset_cfo')
         setup = cls.env['jakh.access.setup'].create({
-            'name': 'Role Centre Controller', 'login': 'role.centre.controller', 'preset_id': preset.id,
+            'name': 'Role Centre CFO', 'login': 'role.centre.cfo', 'preset_id': preset.id,
             'project_scope': 'company', 'company_ids': [Command.set(company.ids)], 'company_id': company.id})
         setup.action_preview()
         setup.action_apply()
@@ -59,7 +59,7 @@ class TestRoleCentre(TransactionCase):
 
     def test_controller_sees_month_to_date_comparison_balances_and_reminders(self):
         before = self.centre(self.controller)
-        self.assertEqual((before['family'], before['title']), ('finance_ops', 'Financial Controller'))
+        self.assertEqual((before['family'], before['title']), ('finance_exec', 'Chief Financial Officer (CFO)'))
         self.assertFalse([kpi['key'] for kpi in before['kpis'] if str(kpi['value']) == '-0.0'], 'No negative zero amounts')
         today = fields.Date.context_today(self.env['jakh.dashboard'])
         previous_start = today.replace(day=1) - relativedelta(months=1)
@@ -99,7 +99,7 @@ class TestRoleCentre(TransactionCase):
         presets = self.env['jakh.access.preset'].search([('available', '=', True), ('code', 'in', list(ROLE_FAMILIES))])
         self.assertGreaterEqual(len(presets), 20)
         for preset in presets:
-            user = self.controller if preset.code == 'financial_controller' else self.designated(preset)
+            user = self.controller if preset.code == 'cfo' else self.designated(preset)
             for period in ('month', 'quarter', 'year'):
                 with self.subTest(designation=preset.code, period=period):
                     centre = self.centre(user, period)
@@ -171,11 +171,11 @@ class TestRoleCentre(TransactionCase):
 
     def test_users_save_only_known_layouts_for_themselves(self):
         Dashboard = self.env['jakh.dashboard'].with_user(self.controller)
-        Dashboard.set_role_centre_layout('finance_ops', {'order': ['reminders', 'kpis'], 'hidden': ['chart']})
+        Dashboard.set_role_centre_layout('finance_exec', {'order': ['reminders', 'kpis'], 'hidden': ['chart']})
         layout = self.centre(self.controller)['layout']
         self.assertEqual(layout, {'order': ['reminders', 'kpis'], 'hidden': ['chart']})
         self.assertFalse(self.staff.jakh_role_centre_layout)
-        for family, value in (('unknown', {}), ('finance_ops', {'order': ['<script>']}), ('finance_ops', {'hidden': 'chart'}),
-                              ('finance_ops', {'order': ['kpis'] * 100})):
+        for family, value in (('unknown', {}), ('finance_exec', {'order': ['<script>']}), ('finance_exec', {'hidden': 'chart'}),
+                              ('finance_exec', {'order': ['kpis'] * 100})):
             with self.subTest(family=family, value=value), self.assertRaises(ValidationError):
                 Dashboard.set_role_centre_layout(family, value)
