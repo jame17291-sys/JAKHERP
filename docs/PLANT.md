@@ -33,18 +33,27 @@ cost posted only after a manager or finance user accepts them.
   roles that may see bookings. The plant workspace reminds the Plant & Equipment Manager of booked
   machines with an open breakdown.
 
-## Slice 2 — Hour meters and servicing by usage
+## Slice 2 — Hour meters and servicing by usage (built 26 October, on main)
 
-- Meter readings per machine (date, cumulative hours, who entered it, source). Entered by the Plant
-  & Equipment Manager, Workshop Supervisor and technicians on their machines; added automatically
-  when a completed booking's actual hours are prepared. Readings never go backwards without a
-  reason and a correction record.
-- Each machine (default from its category) has a service interval in hours. JAKH shows hours since
-  the last service and the next service due, and opens one preventive request when it falls due
-  (never a second while one is open). Closing that request records the service at the current
-  hours.
+- **Readings** (`jakh.equipment.meter.reading`; Plant & Equipment → Meter readings, and the
+  equipment's "Hour meter and servicing" tab): date, cumulative hours, source and who recorded it.
+  Equipment managers (Plant & Equipment Manager, Workshop Supervisor, and Fleet officers through
+  upstream) record them; technicians record them on machines they look after (the machine's
+  technician, or assigned to one of its requests). Everyone may read them.
+- Readings run forward: never below an earlier one, never above a later one, never in the future,
+  never edited or deleted. A replaced or wrong meter gets a **correction** with its reason, from an
+  equipment manager only.
+- A completed booking adds its actual hours to the meter once, when its actual cost is prepared,
+  unless the meter was read during or after the booking (that reading already counts the hours).
+- **Servicing by hours:** each machine has a service interval (default from its category), the
+  last service hours (entered once when starting, then set by JAKH) and optional notice hours.
+  When the meter reaches the next service less the notice, JAKH opens one preventive request
+  ("250-hour service", with the hours it is due at); never a second while one is open. Closing it
+  records the service at the hours then on the meter. A daily scheduled run catches machines left
+  due, for example after a cancelled request; changing an interval checks at once.
+- Plant workspace: a "Services due by hours" reminder. A gauge for services done on time comes
+  later, once there is history to measure.
 - Fleet keeps its own odometer; vehicles that are also equipment can use either.
-- Plant workspace: "Services due by hours" reminder and a gauge for services done on time.
 
 ## Slice 3 — Spare parts on repairs
 

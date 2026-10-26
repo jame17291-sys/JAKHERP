@@ -1,3 +1,7 @@
 id,name,model_id,group_id/id,operation,domain
 managed_scope_timesheet,Managed project scope for timesheets,account.analytic.line,,crud,"['|', ('project_id', '=', False), ('project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
 maintenance_request_technician,Technicians see every maintenance request,maintenance.request,jakh_resources.group_maintenance_technician,r,
+meter_reading_reader,Employees read hour-meter readings,jakh.equipment.meter.reading,base.group_user,r,
+meter_reading_manager,Equipment managers record and correct hour-meter readings,jakh.equipment.meter.reading,maintenance.group_equipment_manager,c,
+meter_reading_technician,Technicians record readings on their machines,jakh.equipment.meter.reading,jakh_resources.group_maintenance_technician,c,"['|', ('equipment_id.technician_user_id', '=', user.id), ('equipment_id.maintenance_ids.user_ids', 'in', user.id)]"
+meter_reading_company,Hour-meter readings company scope,jakh.equipment.meter.reading,,crud,"[('company_id', 'in', company_ids + [False])]"

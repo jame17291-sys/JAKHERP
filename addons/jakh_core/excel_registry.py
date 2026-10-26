@@ -233,6 +233,7 @@ PLANNED = {
     'jakh.site.diary.manpower': 'Site: site diary manpower',
     'jakh.site.resource': 'Site: labour and plant resources',
     'jakh.resource.assignment': 'Site: resource allocations',
+    'jakh.equipment.meter.reading': 'Plant: hour-meter readings',
     'jakh.project.schedule.progress': 'Site: schedule progress',
     'jakh.payment.certificate': 'Measurements: client certificates',
     'jakh.payment.certificate.line': 'Measurements: certificate measurements',

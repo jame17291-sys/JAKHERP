@@ -62,7 +62,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    register entry names its equipment (one per machine); a machine with an open breakdown, or
    archived or scrapped, cannot be allocated; a breakdown on a booked machine flags its bookings;
    the equipment shows its bookings.
-2. Hour meters and servicing by usage.
+2. **Hour meters and servicing by usage.** On main since 26 Oct, not live: readings that only run
+   forward (corrections with a reason), hours added by completed bookings, a service interval
+   per machine that opens one preventive request when due and records the service when closed,
+   a daily check and a "Services due by hours" reminder.
 3. Spare parts on repairs, issued from stores.
 4. Fixed assets and depreciation (Community has no asset module); later an internal hire rate.
 

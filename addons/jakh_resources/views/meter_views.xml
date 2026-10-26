@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_meter_reading_list" model="ir.ui.view">
+        <field name="name">jakh.equipment.meter.reading.list</field><field name="model">jakh.equipment.meter.reading</field>
+        <field name="arch" type="xml">
+            <list string="Meter readings" edit="0" delete="0">
+                <field name="date"/><field name="equipment_id"/><field name="hours"/><field name="source"/>
+                <field name="booking_id" optional="hide"/><field name="note" optional="show"/><field name="create_uid" string="Recorded by" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_meter_reading_form" model="ir.ui.view">
+        <field name="name">jakh.equipment.meter.reading.form</field><field name="model">jakh.equipment.meter.reading</field>
+        <field name="arch" type="xml">
+            <form string="Meter reading" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="equipment_id" options="{'no_create': True}"/>
+                            <field name="date"/>
+                            <field name="hours"/>
+                        </group>
+                        <group>
+                            <field name="source" readonly="id"/>
+                            <field name="note" required="source == 'correction'" placeholder="For example: meter replaced"/>
+                            <field name="booking_id" invisible="not booking_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_meter_reading_search" model="ir.ui.view">
+        <field name="name">jakh.equipment.meter.reading.search</field><field name="model">jakh.equipment.meter.reading</field>
+        <field name="arch" type="xml">
+            <search string="Meter readings">
+                <field name="equipment_id"/>
+                <filter name="corrections" string="Corrections" domain="[('source', '=', 'correction')]"/>
+                <filter name="from_bookings" string="From project bookings" domain="[('source', '=', 'booking')]"/>
+                <group><filter name="by_equipment" string="Equipment" context="{'group_by': 'equipment_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_meter_readings" model="ir.actions.act_window">
+        <field name="name">Meter readings</field>
+        <field name="res_model">jakh.equipment.meter.reading</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_meter_readings" name="Meter readings" parent="maintenance.menu_maintenance_title" action="action_meter_readings"
+              sequence="15" groups="maintenance.group_equipment_manager,jakh_resources.group_maintenance_technician"/>
+
+    <record id="view_equipment_form_jakh_meter" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.jakh.meter</field><field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Hour meter and servicing" name="jakh_meter">
+                    <group>
+                        <group string="Meter">
+                            <field name="jakh_meter_hours"/>
+                            <field name="jakh_meter_date"/>
+                            <button name="action_jakh_record_reading" type="object" string="Record a reading" class="btn-secondary"
+                                    groups="maintenance.group_equipment_manager,jakh_resources.group_maintenance_technician"/>
+                        </group>
+                        <group string="Servicing by hours">
+                            <field name="jakh_service_interval_hours"/>
+                            <field name="jakh_service_notice_hours" invisible="not jakh_service_interval_hours"/>
+                            <field name="jakh_last_service_hours" invisible="not jakh_service_interval_hours"/>
+                            <field name="jakh_next_service_hours" invisible="not jakh_service_interval_hours"/>
+                            <field name="jakh_hours_to_service" invisible="not jakh_service_interval_hours"/>
+                            <field name="jakh_service_due" invisible="not jakh_service_interval_hours"/>
+                        </group>
+                    </group>
+                    <field name="jakh_reading_ids" readonly="1">
+                        <list limit="10"><field name="date"/><field name="hours"/><field name="source"/><field name="note"/></list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_equipment_category_form_jakh_meter" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.form.jakh.meter</field><field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='technician_user_id']" position="after"><field name="jakh_service_interval_hours"/></xpath>
+        </field>
+    </record>
+    <record id="view_maintenance_request_jakh_due_hours" model="ir.ui.view">
+        <field name="name">maintenance.request.jakh.due.hours</field><field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='maintenance_type']" position="after"><field name="jakh_due_hours" invisible="not jakh_due_hours"/></xpath>
+        </field>
+    </record>
+</odoo>

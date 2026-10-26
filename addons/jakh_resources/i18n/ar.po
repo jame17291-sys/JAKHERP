@@ -432,6 +432,8 @@ msgstr ""
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_resource__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__equipment_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
 msgid "Equipment"
 msgstr "المعدة"
 
@@ -506,3 +508,274 @@ msgstr "على %(machine)s طلب عطل: %(request)s. راجع هذا التخ�
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Booked plant with an open breakdown"
 msgstr "آليات محجوزة عليها عطل مفتوح"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_meter_reading
+msgid "Equipment hour-meter reading"
+msgstr "قراءة عداد ساعات المعدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__date
+msgid "Reading date"
+msgstr "تاريخ القراءة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__hours
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_meter_hours
+msgid "Hours on the meter"
+msgstr "الساعات على العداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__booking_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_meter_reading__source__booking
+msgid "Project booking"
+msgstr "حجز المشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__note
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_meter_reading__source__manual
+msgid "Read on the machine"
+msgstr "قراءة من الآلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_meter_reading__source__correction
+msgid "Correction"
+msgstr "تصحيح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_service_interval_hours
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_service_interval_hours
+msgid "Service every (hours)"
+msgstr "الصيانة كل (ساعة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_service_interval_hours
+msgid ""
+"Default for the machines in this category; 0 means no servicing by hours."
+msgstr "القيمة الافتراضية لآلات هذه الفئة؛ 0 يعني بلا صيانة حسب الساعات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_service_interval_hours
+msgid "Taken from the category; 0 means no servicing by hours."
+msgstr "مأخوذة من الفئة؛ 0 يعني بلا صيانة حسب الساعات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_reading_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
+#: model:ir.actions.act_window,name:jakh_resources.action_meter_readings
+#: model:ir.ui.menu,name:jakh_resources.menu_meter_readings
+msgid "Meter readings"
+msgstr "قراءات العداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_meter_date
+msgid "Last read on"
+msgstr "آخر قراءة في"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_service_notice_hours
+msgid "Open the service request early by (hours)"
+msgstr "فتح طلب الصيانة مبكراً بمقدار (ساعة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_last_service_hours
+msgid "Last service at (hours)"
+msgstr "آخر صيانة عند (ساعة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_last_service_hours
+msgid ""
+"Set when an hours-based service request is closed; enter it once when "
+"starting."
+msgstr "تُحدَّث عند إغلاق طلب صيانة حسب الساعات؛ أدخلها مرة واحدة عند البدء."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_next_service_hours
+msgid "Next service at (hours)"
+msgstr "الصيانة التالية عند (ساعة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_hours_to_service
+msgid "Hours to the next service"
+msgstr "الساعات المتبقية للصيانة التالية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_service_due
+msgid "Service due by hours"
+msgstr "صيانة مستحقة حسب الساعات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_due_hours
+msgid "Due at (hours)"
+msgstr "مستحقة عند (ساعة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_request__jakh_due_hours
+msgid "Opened by JAKH when the hour meter reached this service."
+msgstr "فتحته JAKH عندما بلغ عداد الساعات هذه الصيانة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_list
+msgid "Recorded by"
+msgstr "سجّلها"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_form
+msgid "Meter reading"
+msgstr "قراءة العداد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_form
+msgid "For example: meter replaced"
+msgstr "مثال: استُبدل العداد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
+msgid "Corrections"
+msgstr "التصحيحات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
+msgid "From project bookings"
+msgstr "من حجوزات المشاريع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_meter
+msgid "Hour meter and servicing"
+msgstr "عداد الساعات والصيانة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_meter
+msgid "Meter"
+msgstr "العداد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_meter
+msgid "Servicing by hours"
+msgstr "الصيانة حسب الساعات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_meter
+msgid "Record a reading"
+msgstr "تسجيل قراءة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"Readings from project bookings are recorded by JAKH when their actual hours "
+"are prepared."
+msgstr "تُسجّل JAKH قراءات حجوزات المشاريع عند إعداد ساعاتها الفعلية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "Only an equipment manager can correct a meter reading."
+msgstr "لا يصحّح قراءة العداد إلا مدير المعدات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"Meter readings are not changed. Record a correction with its reason instead."
+msgstr "لا تُعدَّل قراءات العداد. سجّل تصحيحاً مع سببه بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"Meter readings are not deleted. Record a correction with its reason instead."
+msgstr "لا تُحذف قراءات العداد. سجّل تصحيحاً مع سببه بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "Enter the hours shown on the meter, zero or more."
+msgstr "أدخل الساعات الظاهرة على العداد، صفراً أو أكثر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "A meter reading cannot be dated in the future."
+msgstr "لا يمكن أن يكون تاريخ قراءة العداد في المستقبل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "Give the reason for a meter correction."
+msgstr "اذكر سبب تصحيح العداد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"The meter cannot go back from %(previous)s hours on %(date)s. Ask an "
+"equipment manager to record a correction with its reason."
+msgstr ""
+"لا يمكن أن يعود العداد عن %(previous)s ساعة في %(date)s. اطلب من مدير "
+"المعدات تسجيل تصحيح مع سببه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"A later reading shows fewer hours. Enter the readings in date order, or "
+"record a correction."
+msgstr ""
+"قراءة لاحقة تُظهر ساعات أقل. أدخل القراءات بترتيب التاريخ، أو سجّل تصحيحاً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "Service hours must be zero or more."
+msgstr "يجب أن تكون ساعات الصيانة صفراً أو أكثر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "%(hours)s-hour service"
+msgstr "صيانة كل %(hours)s ساعة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"Opened by JAKH: the meter reads %(meter)s hours; service every %(interval)s "
+"hours, last at %(last)s hours."
+msgstr ""
+"فتحته JAKH: يقرأ العداد %(meter)s ساعة؛ الصيانة كل %(interval)s ساعة، وآخرها"
+" عند %(last)s ساعة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "Record a meter reading"
+msgstr "تسجيل قراءة عداد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid ""
+"Hours-based service %(request)s closed at %(hours)s hours on the meter."
+msgstr "أُغلقت صيانة الساعات %(request)s عند %(hours)s ساعة على العداد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Services due by hours"
+msgstr "صيانات مستحقة حسب الساعات"

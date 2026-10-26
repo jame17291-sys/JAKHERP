@@ -616,3 +616,109 @@ class TestJakhResources(TransactionCase):
         # People who may not see bookings never see the link.
         self.assertNotIn('jakh_resource_id', self.env['maintenance.equipment'].with_user(technician).fields_get())
         self.assertIn('jakh_resource_id', self.env['maintenance.equipment'].with_user(plant).fields_get())
+
+    def test_meter_readings_run_forward_and_are_only_corrected_with_a_reason(self):
+        supervisor = self.apply(self.wizard('workshop_supervisor', 'qa.resources.meter.supervisor'))
+        technician = self.apply(self.wizard('maintenance_technician', 'qa.resources.meter.mechanic'))
+        excavator, roller = self.env['maintenance.equipment'].create([
+            {'name': 'QA Excavator meter', 'technician_user_id': technician.id}, {'name': 'QA Roller meter'}])
+        Readings = self.env['jakh.equipment.meter.reading']
+        today = fields.Date.today()
+        Readings.with_user(supervisor).create({'equipment_id': excavator.id, 'hours': 1200, 'date': today - relativedelta(days=7)})
+        Readings.with_user(technician).create({'equipment_id': excavator.id, 'hours': 1236.5})
+        self.assertEqual(excavator.jakh_meter_hours, 1236.5)
+        self.assertEqual(excavator.jakh_meter_date, today)
+        # Only machines the technician looks after.
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Readings.with_user(technician).create({'equipment_id': roller.id, 'hours': 10})
+        # Never backwards, never in the future, never changed or deleted.
+        for values in ({'hours': 1100}, {'hours': 1300, 'date': today + relativedelta(days=1)}, {'hours': -1},
+                       {'hours': 1210, 'date': today - relativedelta(days=8)}):
+            with self.subTest(values=values), self.assertRaises(ValidationError), self.cr.savepoint():
+                Readings.with_user(supervisor).create({'equipment_id': excavator.id, **values})
+        reading = excavator.jakh_reading_ids[:1]
+        for operation in (lambda: reading.with_user(supervisor).write({'hours': 1}), lambda: reading.with_user(supervisor).unlink()):
+            with self.assertRaises((AccessError, UserError)), self.cr.savepoint():
+                operation()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Readings.with_user(supervisor).create({'equipment_id': excavator.id, 'hours': 1240, 'source': 'booking'})
+        # A replaced meter: an equipment manager records a correction with its reason.
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Readings.with_user(technician).create({'equipment_id': excavator.id, 'hours': 0, 'source': 'correction', 'note': 'New meter'})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            Readings.with_user(supervisor).create({'equipment_id': excavator.id, 'hours': 0, 'source': 'correction'})
+        Readings.with_user(supervisor).create({'equipment_id': excavator.id, 'hours': 0, 'source': 'correction', 'note': 'Meter replaced'})
+        self.assertEqual(excavator.jakh_meter_hours, 0)
+        self.assertTrue(Readings.with_user(self.manager).search([('equipment_id', '=', excavator.id)]), 'everyone may read readings')
+
+    def test_servicing_by_hours_opens_one_request_and_records_the_service(self):
+        category = self.env['maintenance.equipment.category'].create({'name': 'QA Excavators', 'jakh_service_interval_hours': 250})
+        excavator = self.env['maintenance.equipment'].create({'name': 'QA Excavator service', 'category_id': category.id,
+                                                              'jakh_service_notice_hours': 20})
+        self.assertEqual(excavator.jakh_service_interval_hours, 250, 'the category gives the default')
+        supervisor = self.apply(self.wizard('workshop_supervisor', 'qa.resources.service.supervisor'))
+        Readings = self.env['jakh.equipment.meter.reading'].with_user(supervisor)
+        Requests = self.env['maintenance.request']
+        services = lambda: Requests.search([('equipment_id', '=', excavator.id), ('jakh_due_hours', '>', 0)])
+        Readings.create({'equipment_id': excavator.id, 'hours': 200})
+        self.assertFalse(services())
+        self.assertEqual((excavator.jakh_next_service_hours, excavator.jakh_hours_to_service), (250, 50))
+        Readings.create({'equipment_id': excavator.id, 'hours': 235})
+        self.assertTrue(excavator.jakh_service_due)
+        first = services()
+        self.assertEqual(len(first), 1)
+        self.assertEqual((first.maintenance_type, first.jakh_due_hours), ('preventive', 250))
+        Readings.create({'equipment_id': excavator.id, 'hours': 248})
+        self.assertEqual(services(), first, 'never a second request while one is open')
+        plant = self.apply(self.wizard('plant_manager', 'qa.resources.service.plant'))
+        reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
+        self.assertEqual(reminders['Services due by hours'], 1)
+        # Closing it records the service at the hours on the meter; the next one counts from there.
+        first.with_user(supervisor).write({'state': 'done'})
+        self.assertEqual(excavator.jakh_last_service_hours, 248)
+        self.assertEqual(excavator.jakh_next_service_hours, 498)
+        self.assertFalse(excavator.jakh_service_due)
+        Readings.create({'equipment_id': excavator.id, 'hours': 480})
+        second = services() - first
+        self.assertEqual((len(second), second.jakh_due_hours), (1, 498))
+        # A cancelled service leaves the machine due: the daily run opens it again.
+        second.write({'state': 'cancelled'})
+        self.env['maintenance.equipment']._cron_jakh_open_due_services()
+        third = services() - first - second
+        self.assertEqual((len(third), third.jakh_due_hours), (1, 498))
+        # Setting an interval that is already reached opens the service at once.
+        loader = self.env['maintenance.equipment'].create({'name': 'QA Loader service'})
+        Readings.create({'equipment_id': loader.id, 'hours': 900})
+        self.assertFalse(Requests.search([('equipment_id', '=', loader.id)]))
+        loader.with_user(supervisor).write({'jakh_service_interval_hours': 1000})
+        self.assertFalse(Requests.search([('equipment_id', '=', loader.id)]))
+        loader.with_user(supervisor).write({'jakh_service_interval_hours': 500})
+        self.assertEqual(Requests.search([('equipment_id', '=', loader.id)]).jakh_due_hours, 500)
+
+    def test_completed_booking_adds_its_hours_to_the_meter_once(self):
+        crane = self.env['maintenance.equipment'].create({'name': 'QA Tower crane meter', 'serial_no': 'QA-TC-M'})
+        entry = self.env['jakh.site.resource'].create({'name': crane.name, 'source_reference': 'QA-TC-M', 'equipment_id': crane.id})
+        self.env['jakh.equipment.meter.reading'].create({'equipment_id': crane.id, 'hours': 5000,
+                                                         'date': fields.Date.today() - relativedelta(days=10)})
+        start = fields.Datetime.now().replace(microsecond=0) - relativedelta(days=5)
+        Bookings = self.env['jakh.resource.assignment'].with_user(self.manager)
+
+        def booking(name, begin):
+            row = Bookings.create({'name': name, 'resource_id': entry.id, 'project_id': self.projects[0].id,
+                                   'wbs_id': self.wbs[0].id, 'start_at': start + relativedelta(days=begin),
+                                   'end_at': start + relativedelta(days=begin + 1), 'site_reference': 'QA tower', 'capacity_percent': 100})
+            row.action_approve()
+            row.write({'actual_hours': 9, 'actual_cost': 900, 'completion_reference': 'QA crane log ' + name})
+            return row
+        lift = booking('QA lift A', 0)
+        lift.action_prepare_actual()
+        lift.action_prepare_actual()
+        reading = self.env['jakh.equipment.meter.reading'].search([('booking_id', '=', lift.id)])
+        self.assertEqual((len(reading), reading.hours, reading.source), (1, 5009, 'booking'))
+        self.assertEqual(crane.jakh_meter_hours, 5009)
+        # When the meter was read during or after the booking, that reading already counts its hours.
+        later = booking('QA lift B', 2)
+        self.env['jakh.equipment.meter.reading'].create({'equipment_id': crane.id, 'hours': 5020})
+        later.action_prepare_actual()
+        self.assertFalse(self.env['jakh.equipment.meter.reading'].search([('booking_id', '=', later.id)]))
+        self.assertEqual(crane.jakh_meter_hours, 5020)
