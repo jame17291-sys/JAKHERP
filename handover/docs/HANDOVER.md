@@ -24,7 +24,8 @@ makes the AI connection address show a how-to page (English/Arabic) when opened 
 r11 lets AI apps prepare drafts when the person allows it: through the Excel import, and Designer
 form drafts and private reports for Settings administrators (`docs/MCP.md`). r12 adds Studio
 fields and conditions to the Form Designer: dropdown, link and amount fields, and showing or
-requiring a field only when a condition holds (`addons/jakh_designer/README.md`).
+requiring a field only when a condition holds (`addons/jakh_designer/README.md`). r13
+(prepared, not live) adds Screen Builder: custom screens with their own list, form and menu.
 `deploy/CURRENT-RELEASE.md` is the
 authority for current container, image and volume identities; the checkpoint
 table below is historical.
