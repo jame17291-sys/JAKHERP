@@ -153,7 +153,8 @@ Steps, in order:
    menu, role access, company scope, archive instead of delete); their fields come from Form
    Designer. **Slice 4 on `main`, not live:** Report Builder and Automation Builder (and AI report
    drafts) cover custom screens; screens gain native to-dos, and a rule on a screen needs an owner
-   who holds one of its editing roles. Next: richer automations.
+   who holds one of its editing roles. Screen Builder also offers the new Plant and equipment
+   coordination role. Next: richer automations.
 6. Formulas (spreadsheet style, own parser, compiled to stored computed fields).
 7. Python for the Developer role, as above.
 

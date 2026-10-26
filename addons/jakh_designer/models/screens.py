@@ -20,7 +20,8 @@ ACCESS_GROUPS = {'everyone': 'base.group_user', 'manager': 'jakh_core.group_mana
                  'quality': 'jakh_core.group_quality', 'estimator': 'jakh_core.group_estimator',
                  'commercial': 'jakh_core.group_commercial', 'commercial_reviewer': 'jakh_core.group_commercial_reviewer',
                  'planner': 'jakh_core.group_planner', 'procurement': 'jakh_core.group_procurement',
-                 'storekeeper': 'jakh_core.group_storekeeper', 'document_controller': 'jakh_core.group_document_controller',
+                 'storekeeper': 'jakh_core.group_storekeeper', 'plant': 'jakh_core.group_plant',
+                 'document_controller': 'jakh_core.group_document_controller',
                  'finance': 'jakh_core.group_finance', 'auditor': 'jakh_core.group_auditor'}
 assert set(MENU_PARENTS) == set(SCREEN_MENUS) and set(ACCESS_GROUPS) == set(SCREEN_GROUPS)
 

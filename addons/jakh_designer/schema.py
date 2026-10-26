@@ -264,7 +264,7 @@ def export_xml(design_id, name, model, base_xmlid, layout, registered_fields):
 # Menus that open no screen of their own, so a child never hides a direct link.
 SCREEN_MENUS = ('custom', 'assurance', 'estimates', 'reports')
 SCREEN_GROUPS = ('everyone', 'manager', 'project_manager', 'technical', 'quality', 'estimator',
-                 'commercial', 'commercial_reviewer', 'planner', 'procurement', 'storekeeper',
+                 'commercial', 'commercial_reviewer', 'planner', 'procurement', 'storekeeper', 'plant',
                  'document_controller', 'finance', 'auditor')
 READ_ONLY_GROUPS = frozenset({'auditor'})
 MAX_COLUMNS = 8

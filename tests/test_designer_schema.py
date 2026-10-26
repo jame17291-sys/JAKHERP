@@ -182,6 +182,8 @@ class TestDesignerSchema(unittest.TestCase):
                   'readers': ['auditor', 'quality'], 'editors': ['quality'], 'columns': ['field_reason']}
         cleaned = schema.validate_screen(screen, ['field_reason', 'field_fee'])
         self.assertEqual(cleaned['readers'], ['quality', 'auditor'], 'roles keep the reviewed order')
+        plant = schema.validate_screen(dict(screen, readers=['plant', 'storekeeper'], editors=['plant']), ['field_reason'])
+        self.assertEqual((plant['readers'], plant['editors']), (['storekeeper', 'plant'], ['plant']))
         self.assertEqual(schema.screen_model(4), 'x_jakh_s4')
         for change in ({'menu': 'administration'}, {'menu': 'projects'}, {'readers': []}, {'editors': []},
                        {'readers': ['quality'], 'editors': ['planner']}, {'readers': ['auditor'], 'editors': ['auditor']},

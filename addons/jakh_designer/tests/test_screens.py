@@ -24,6 +24,7 @@ class TestScreens(TransactionCase):
         # The auditor role is assigned only through Users & Access; planning reads here instead.
         cls.reader = user('screens-reader', 'jakh_core.group_planner')
         cls.outsider = user('screens-outsider', 'jakh_core.group_storekeeper')
+        cls.plant = user('screens-plant', 'jakh_core.group_plant')
 
     def _api(self, who=None):
         return self.env['jakh.designer.screen'].with_user(who or self.admin).with_context(
@@ -198,6 +199,23 @@ class TestScreens(TransactionCase):
         shown = api.hide_screen(screen['id'], hidden['version'], False, True)
         self.assertTrue(row.menu_id.active)
         self.assertEqual([entry['operation'] for entry in shown['history']], ['show', 'hide', 'publish', 'publish'])
+
+    def test_plant_coordination_can_keep_a_screen(self):
+        groups = {item['key']: item['label'] for item in self._api().get_screen_catalog()['groups']}
+        self.assertEqual(groups['plant'], 'Plant and equipment coordination')
+        api, screen = self._published(readers=('plant', 'storekeeper'), editors=('plant',))
+        model = screen['model']
+        row = api.browse(screen['id'])
+        self.assertIn(self.env.ref('jakh_core.group_plant'), row.menu_id.group_ids)
+        Records = self.env[model].with_user(self.plant).with_context(allowed_company_ids=[self.env.company.id])
+        inspection = Records.create({'x_name': 'Crane 25 t: weekly check', 'x_company_id': self.env.company.id})
+        inspection.write({'x_name': 'Crane 25 t: weekly check passed'})
+        # Stores read the checks; quality (not chosen here) sees nothing.
+        self.assertEqual(self.env[model].with_user(self.outsider).search([]).ids, [inspection.id])
+        with self.assertRaises(AccessError):
+            inspection.with_user(self.outsider).write({'x_name': 'Changed by stores'})
+        with self.assertRaises(AccessError):
+            self.env[model].with_user(self.editor).search([])
 
     def test_only_settings_administrators_and_bounded_definitions(self):
         for who in (self.editor, self.reader):
