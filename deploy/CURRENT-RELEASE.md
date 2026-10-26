@@ -26,7 +26,8 @@ r12's, as the cut-over does: exit 0, no ERROR lines, 815 tables before and after
 table changed, versions unchanged; the published form keeps its fields, the catalog offers 7
 link targets and the tender study's 5 status steps, the compiled backend bundle carries the
 condition editor. Portable 498 tests green; native `jakh_designer` 14 and `jakh_mcp` 15 tests
-green on a new synthetic database (`34ef76e`); CI on `10b6ec4` and `34ef76e`: all five jobs green.
+green on a new synthetic database (`34ef76e`); CI on `10b6ec4`, `34ef76e` and the release commit
+`66ff89c`: all five jobs green.
 
 **The golden copy is retaken**, as after every release (a new image; the reset refuses a copy
 from another one). The reset tool is unchanged (`install` shows the same `b9612704…1d80`).
