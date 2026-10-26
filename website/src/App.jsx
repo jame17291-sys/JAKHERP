@@ -108,7 +108,7 @@ function WorkflowPage({ page, t }) {
   const locale = page.locale, story = workflowDetails[page.workflowId][locale], workflow = page.workflow;
   const plant = page.workflowId === 'procurement-site-operations';
   return <><PageIntro page={page} t={t} label={t.workflowLabel} intro={story.intro}>{plant
-    ? <div className="hero-actions"><ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink><TextLink href={`#${PLANT_SECTION_ID}`}>{locale === 'ar' ? 'المعدات والآليات والأسطول' : 'Plant, equipment and fleet'}</TextLink></div>
+    ? <div className="hero-actions"><ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink><TextLink href={`#${PLANT_SECTION_ID}`}>{locale === 'ar' ? 'الآليات والمعدات والأسطول' : 'Plant, equipment and fleet'}</TextLink></div>
     : <ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink>}</PageIntro>
     <section className="container workflow-story"><div><p className="eyebrow">{t.connected}</p><h2>{story.heading}</h2></div><div className="story-paragraphs">{story.paragraphs.map(text => <p key={text}>{text}</p>)}</div></section>
     <section className="process-section"><div className="container"><h2>{t.connectedSteps}</h2><ol className="process-steps">{story.steps.map((step, index) => <li key={step}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{step}</h3>{index < story.steps.length - 1 && <Arrow/>}</li>)}</ol></div></section>
