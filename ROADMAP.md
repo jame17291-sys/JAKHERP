@@ -113,8 +113,8 @@ Steps, in order:
    with a preview (`docs/MCP.md`, "Designer drafts").
 5. Studio zero code: dropdown/link/amount fields, any data-entry form, custom
    screens with list, form and menu, conditional show/require, richer
-   automations. **Slices 1 and 2 on main since 26 Oct (`34ef76e`), release r12 prepared for
-   demo.jakh.net, not live:** dropdown, link and amount fields in the Form Designer
+   automations. **Slices 1 and 2 live on demo.jakh.net since 26 Oct (ERP r12, `34ef76e`):**
+   dropdown, link and amount fields in the Form Designer
    (`addons/jakh_designer/README.md`), and showing a field only when a condition holds and
    requiring it always or conditionally, from another added field or the form's status; AI
    Designer drafts can use both. Next: custom screens, automations.

@@ -3,7 +3,26 @@
 Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r12 at demo.jakh.net (`jakh-maintenance-20261026-r12`): Studio fields and conditions in the Form Designer
+## Current hosted release: ERP r12 at demo.jakh.net (`jakh-maintenance-20261026-r12`), live 26 October 2026, 10:35 UTC: Studio fields and conditions in the Form Designer
+
+The owner ran every VM stage from `66ff89c` on 26 October; no stage stopped. Every VM line
+started with the hostname check. The exact times are in the private receipts under
+`~/.jakh-releases/maintenance-20261026-r12/`.
+
+| Item | State |
+|---|---|
+| Facts | `jakh-maintenance-r11-live` running r11's image; the live gateway file is this checkout's (`826012a2…`); 8.3 GB free |
+| Build (10:27 UTC) | candidate image `sha256:5162a00f6eee20bccc23ea99808f2769be4f57825de043457964f37980dfab0e`; overlay 8 changed, 0 new, ok; source manifest `9b33ce539afa701c537f25e5d65732b99a12df6a86cb74009b51fed11dca1c55`, runtime manifest `374cf626d104586968133c7ed33cf971d912489f52f026f65f4749f2a4b1f616` |
+| Backup (10:28 UTC) | ERP paused 45 s; database dump 10.6 MB, data 27.6 MB (r11's backup: 38.6 MB; no business table changed at the rehearsal or the cut-over) |
+| Rehearse (10:31 UTC) | passed, nothing blocking, no business table changed, disposable stack removed |
+| Cut-over (receipt 10:35 UTC) | every check true except `intake_rejects_without_key`, false through the gateway as since r1; no business table changed; versions as guarded; `websocket_through_gateway` true; r11 and `jakh-pdf-r11` kept stopped |
+| ERP container | `jakh-maintenance-r12-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r12` |
+| Golden copy (10:37 UTC) | retaken from r12: `2026-10-26T103645Z` (database 10.6 MB, files 27.5 MB), in `gs://…/demo-golden/2026-10-26T103645Z/`; step C 0 enquiries, 26 of 26 designations; `install`: identity recorded by golden, `golden_matches_running_erp` true, tool `b9612704…1d80`, timer active (22:00 UTC, 02:00 UAE) |
+| Outside checks (10:40 UTC, from the Mac through Cloudflare) | the backend bundle served signed out (`/web/assets/…/web.assets_backend.min.js`, 8.4 MB) carries the new editor (choices, links, Show/Required conditions); OAuth metadata 200 with `jakh.read jakh.drafts`; `/jakh/mcp` in a browser shows the page, apps get the JSON 401; login 200 and Arabic RTL, authorize signed out 303, `/jsonrpc` and the database manager 404, `/jakh/demo-access` 401; jakh.net (to `/en/`), ops.jakh.net and my.jakh.net (to `/portal/`) 200 |
+| CI | `10b6ec4`, `34ef76e` and the release commit `66ff89c`: all five jobs green on `JameelKhab/JAKH` |
+| Not yet | signed in on the live demo: a Settings administrator adding a dropdown, link or amount field and a condition (covered by the local upgrade rehearsal and the native tests on synthetic databases) |
+
+The text below is how r12 was prepared.
 
 Step 5 of the AI/Excel/Studio plan in `ROADMAP.md`, slices 1 and 2; how they work in
 `addons/jakh_designer/README.md`, "Forms". A Settings administrator can add dropdown (1 to 30
@@ -86,7 +105,7 @@ That is the whole release. Only if a stage fails after the cut-over and before n
 ask before doing anything: the release tool's rollback stage restores the final backup and
 starts r11 again, and the golden copy then has to be retaken with this `$D`.
 
-## Current hosted release: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`), live 26 October 2026, 08:54 UTC: AI apps prepare drafts (Excel import and Designer)
+## Previous hosted release: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`), live 26 October 2026, 08:54 to 10:35 UTC: AI apps prepare drafts (Excel import and Designer)
 
 The owner ran every VM stage from `cd9fd63` on 26 October; no stage stopped. Every VM line
 started with the hostname check. The exact times are in the private receipts under

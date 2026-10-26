@@ -318,7 +318,7 @@ upstream apps, the live data kept as it is.
 - Owner steps: every VM line starts with a hostname check, so a line pasted into Cloud Shell
   stops before doing anything; the rollback stays out of the code blocks.
 
-**r12 (prepared 26 October 2026; parent: live r11).** Studio slices 1 and 2 in the Form Designer
+**r12 (live 26 October 2026; parent: live r11).** Studio slices 1 and 2 in the Form Designer
 (`jakh_designer`, `ROADMAP.md` step 5): dropdown, link and amount fields, and conditional show
 and require; AI Designer drafts get the same rules (`jakh_mcp`). No new tables or columns
 (published designs keep their fields and views), no version changes, no new modules, no
@@ -331,7 +331,8 @@ upstream apps, the live data kept as it is.
   `EXPECTED_PARENT_RUNTIME` = r11's runtime manifest (`e738bcb0…c4ba`),
   `EXPECTED_FILE_COUNT = 8` (8 changed, none new).
 - `expected-delta.json`: the 8 files (7 `jakh_designer`, 1 `jakh_mcp`) since r11's addons
-  (`cd9fd63`, the same as `e3d3242`); `source_commit` is `34ef76e`.
+  (`cd9fd63`, the same as `e3d3242`); `source_commit` is `34ef76e`. Live 26 October, 10:35 UTC,
+  from `66ff89c`; no stage stopped.
 - Retake the demo's golden copy after the cut-over (a new image).
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
