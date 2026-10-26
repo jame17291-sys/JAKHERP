@@ -79,19 +79,33 @@ cost posted only after a manager or finance user accepts them.
   technicians do not see it. Plant workspace: "Repair parts waiting for stores". A parts-cost figure
   per period comes later, with the gauge from slice 2.
 
-## Slice 4 — Fixed assets and depreciation
+## Slice 4 — Fixed assets and depreciation (built 26 October, on main)
 
-Community Odoo has no asset module, so JAKH adds a fixed asset register.
+Community Odoo has no asset module, so JAKH adds a fixed asset register (Accounting → Accounting →
+Fixed assets).
 
-- An asset (usually from a supplier bill line) names its machine, acquisition date and cost,
-  salvage value, useful life in months, method (straight line first; declining balance later if
-  the owner asks), and its asset, accumulated depreciation and expense accounts and journal.
-- Confirming it builds the monthly schedule. Each month's entry is prepared as a draft journal
-  entry; finance posts it (CFO or Accountant), so lock dates and posting controls apply.
-- Disposal (sale or scrap) posts the gain or loss and closes the schedule. Net book value and
-  depreciation to date show on the machine.
-- 4b, later: an internal hire rate per hour from depreciation plus repairs, used as a booking's
-  actual cost.
+- **Who:** finance (Accountant, Project Accountant, CFO; the Construction Director's role includes
+  it) records and runs assets. Equipment managers read them to see book values; auditors read them;
+  nobody else.
+- An asset names its machine (one asset per machine), optionally the posted supplier bill line it
+  was bought on (filling cost, date and asset account), acquisition date and cost, salvage value,
+  useful life in months, and its asset, accumulated depreciation and depreciation expense accounts
+  and general journal. JAKH checks the account types and company.
+- **Confirm** builds the straight-line schedule: monthly to the salvage value, at each month end
+  starting the month after acquisition, the rounding difference in the last month. A confirmed
+  asset keeps its cost, dates, life and accounts; it can return to draft only while no entry exists.
+- **Entries:** "Prepare due entries", and a daily run, prepare each month that has ended as a draft
+  journal entry (depreciation expense to accumulated depreciation), once. Finance posts them in
+  Accounting, where lock dates and posting controls apply. An entry changed after it was prepared
+  will not post; deleted, it is prepared again. Only posted months count as depreciation.
+- **Disposal** (sale or scrap): once every month up to the disposal date is posted, finance prepares
+  one draft entry that removes the cost and the accumulated depreciation, records any proceeds and
+  puts the difference to a gain (income) or loss (expense) account. Posting it closes the asset
+  (book value 0), removes the later months and marks the machine scrapped, so slice 1 stops it
+  being booked to projects. Months are whole: no part-month depreciation in the disposal month.
+- **On the machine:** a "Net book value" button for equipment managers and finance.
+- Later (4b): an internal hire rate per hour from depreciation plus repair parts, used as a
+  booking's actual cost. Declining balance only if the owner asks.
 
 ## Decisions taken by default (the owner may change them)
 

@@ -69,7 +69,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
 3. **Spare parts on repairs.** On main since 26 Oct, not live: parts listed on a maintenance request,
    issued and taken back by stores in one step at perpetual stock value, parts cost per request and
    per machine for equipment managers and finance, and a "Repair parts waiting for stores" reminder.
-4. Fixed assets and depreciation (Community has no asset module); later an internal hire rate.
+4. **Fixed assets and depreciation.** On main since 26 Oct, not live: a fixed asset register for
+   finance (Community has no asset module), straight-line monthly schedules prepared as draft entries
+   that finance posts, disposal with gain or loss that retires the machine, net book value on the
+   machine. Later: an internal hire rate per hour.
 
 ## Phase 0 — Foundations
 

@@ -518,6 +518,9 @@ msgstr "قراءة عداد ساعات المعدة"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -545,6 +548,7 @@ msgstr "حجز المشروع"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -815,6 +819,9 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -870,6 +877,7 @@ msgstr "الكمية غير المستخدمة التي تستردها المخ�
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__cost
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__acquisition_value
 msgid "Cost"
 msgstr "التكلفة"
 
@@ -928,6 +936,7 @@ msgstr "قطع الإصلاح"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -1108,3 +1117,474 @@ msgstr "قطع غير مستخدمة أُرجعت إلى المخازن: %(picki
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Repair parts waiting for stores"
 msgstr "قطع إصلاح بانتظار المخازن"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fixed_asset
+#: model:ir.model.fields,field_description:jakh_resources.field_account_move__jakh_asset_id
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_asset_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Fixed asset"
+msgstr "أصل ثابت"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fixed_asset_line
+msgid "Fixed asset depreciation month"
+msgstr "شهر إهلاك الأصل الثابت"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fixed_asset_disposal
+msgid "Dispose of a fixed asset"
+msgstr "استبعاد أصل ثابت"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__equipment_id
+msgid "Machine"
+msgstr "الآلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__bill_line_id
+msgid "Bought on"
+msgstr "اشتُري على"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__bill_line_id
+msgid "The posted supplier bill line the asset was bought on."
+msgstr "سطر فاتورة المورد المرحّلة الذي اشتُري عليه الأصل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__acquisition_date
+msgid "Acquisition date"
+msgstr "تاريخ الاقتناء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__salvage_value
+msgid "Salvage value"
+msgstr "القيمة المتبقية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fixed_asset__salvage_value
+msgid "What it is expected to be worth at the end of its life."
+msgstr "القيمة المتوقعة في نهاية عمره."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__useful_life_months
+msgid "Useful life (months)"
+msgstr "العمر الإنتاجي (شهر)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__first_depreciation_date
+msgid "First depreciation"
+msgstr "أول إهلاك"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__asset_account_id
+msgid "Asset account"
+msgstr "حساب الأصل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__accumulated_account_id
+msgid "Accumulated depreciation account"
+msgstr "حساب مجمع الإهلاك"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__expense_account_id
+msgid "Depreciation expense account"
+msgstr "حساب مصروف الإهلاك"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__journal_id
+msgid "Journal"
+msgstr "اليومية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__running
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
+msgid "Depreciating"
+msgstr "قيد الإهلاك"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__disposed
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
+msgid "Disposed"
+msgstr "مُستبعَد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Depreciation schedule"
+msgstr "جدول الإهلاك"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__move_ids
+msgid "Journal entries"
+msgstr "القيود اليومية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__disposal_move_id
+msgid "Disposal entry"
+msgstr "قيد الاستبعاد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__disposal_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__date
+msgid "Disposal date"
+msgstr "تاريخ الاستبعاد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__depreciated_value
+msgid "Depreciation posted"
+msgstr "الإهلاك المرحّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__book_value
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_book_value
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_asset
+msgid "Net book value"
+msgstr "صافي القيمة الدفترية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__fully_depreciated
+msgid "Fully depreciated"
+msgstr "مُهلك بالكامل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__asset_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__asset_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Asset"
+msgstr "الأصل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__sequence
+msgid "Month"
+msgstr "الشهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__amount
+msgid "Depreciation"
+msgstr "الإهلاك"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__cumulative
+msgid "Accumulated"
+msgstr "المجمع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__remaining_value
+msgid "Book value after"
+msgstr "القيمة الدفترية بعده"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__move_id
+msgid "Journal entry"
+msgstr "القيد اليومي"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset_line__state__planned
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset_line__state__draft
+msgid "Draft entry"
+msgstr "قيد مسودة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset_line__state__posted
+msgid "Posted"
+msgstr "مُرحّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__proceeds
+msgid "Sale proceeds"
+msgstr "عائد البيع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__proceeds_account_id
+msgid "Proceeds account"
+msgstr "حساب العائد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__gain_account_id
+msgid "Gain account"
+msgstr "حساب الربح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__loss_account_id
+msgid "Loss account"
+msgstr "حساب الخسارة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_asset_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
+#: model:ir.actions.act_window,name:jakh_resources.action_fixed_assets
+#: model:ir.ui.menu,name:jakh_resources.menu_fixed_assets
+msgid "Fixed assets"
+msgstr "الأصول الثابتة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Confirm and build the schedule"
+msgstr "تأكيد وبناء الجدول"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Prepare due entries"
+msgstr "إعداد القيود المستحقة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Dispose"
+msgstr "استبعاد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Reset to draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "For example: Excavator CAT 320, 2026"
+msgstr "مثال: حفارة CAT 320، 2026"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_form
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Dispose of an asset"
+msgstr "استبعاد أصل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
+msgid ""
+"This prepares one draft journal entry that removes the cost and the "
+"accumulated depreciation, records the proceeds and puts the difference to "
+"gain or loss. Posting it closes the asset and marks its machine scrapped."
+msgstr ""
+"يُعدّ هذا قيداً يومياً واحداً كمسودة يزيل التكلفة ومجمع الإهلاك، ويسجل "
+"العائد، ويحمّل الفرق على الربح أو الخسارة. وترحيله يغلق الأصل ويضع آلته في "
+"حالة الإخراج من الخدمة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
+msgid "For example: sold to a dealer after an engine failure"
+msgstr "مثال: بيعت لتاجر بعد عطل في المحرك"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
+msgid "Prepare the disposal entry"
+msgstr "إعداد قيد الاستبعاد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid ""
+"Enter a cost above zero, a salvage value from zero to below the cost, and a "
+"life of at least one month."
+msgstr ""
+"أدخل تكلفة أكبر من صفر، وقيمة متبقية من صفر إلى أقل من التكلفة، وعمراً لا "
+"يقل عن شهر واحد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Link a posted supplier bill line booked to the asset account."
+msgstr "اربط سطر فاتورة مورد مرحّلة مسجلاً على حساب الأصل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "The asset's accounts and journal must belong to its company."
+msgstr "يجب أن تتبع حسابات الأصل ويوميته شركته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Depreciation is entered in a general journal."
+msgstr "يُسجل الإهلاك في يومية عامة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid ""
+"Choose a fixed asset account, a separate accumulated depreciation account "
+"and a depreciation expense account."
+msgstr "اختر حساب أصل ثابت، وحساب مجمع إهلاك منفصلاً، وحساب مصروف إهلاك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid ""
+"A confirmed asset keeps its cost, dates, life and accounts. Reset it to "
+"draft first, while no entry has been prepared."
+msgstr ""
+"يحتفظ الأصل المؤكد بتكلفته وتواريخه وعمره وحساباته. أعده إلى مسودة أولاً ما "
+"دام لم يُعدّ أي قيد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Only a draft asset with no journal entries can be deleted."
+msgstr "لا يُحذف إلا أصل مسودة ليس له قيود يومية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Only a draft asset can be confirmed."
+msgstr "لا يُؤكد إلا أصل في حالة مسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "An asset with journal entries stays confirmed."
+msgstr "يبقى الأصل الذي له قيود يومية مؤكداً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Depreciation %(asset)s, %(month)s of %(months)s"
+msgstr "إهلاك %(asset)s، %(month)s من %(months)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid ""
+"%(count)s draft depreciation entries prepared. Post them in Accounting."
+msgstr "أُعدّ %(count)s من قيود الإهلاك كمسودات. رحّلها في المحاسبة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "No depreciation is due yet."
+msgstr "لا يوجد إهلاك مستحق بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid ""
+"Depreciation entry %(entry)s was changed after it was prepared. Delete it "
+"and prepare it again."
+msgstr "تغيّر قيد الإهلاك %(entry)s بعد إعداده. احذفه وأعدّه من جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Disposal entry %(entry)s posted; the asset is closed."
+msgstr "رُحّل قيد الاستبعاد %(entry)s؛ وأُغلق الأصل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Only an asset being depreciated can be disposed of."
+msgstr "لا يُستبعد إلا أصل قيد الإهلاك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid ""
+"A disposal entry is already prepared. Post it, or delete it to start again."
+msgstr "أُعدّ قيد استبعاد بالفعل. رحّله، أو احذفه للبدء من جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Dispose of the asset between its acquisition date and today."
+msgstr "استبعد الأصل بين تاريخ اقتنائه واليوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Post the depreciation up to the disposal date first."
+msgstr "رحّل الإهلاك حتى تاريخ الاستبعاد أولاً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Proceeds cannot be negative."
+msgstr "لا يمكن أن يكون العائد سالباً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Choose the account that receives the sale proceeds."
+msgstr "اختر الحساب الذي يستلم عائد البيع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Choose an expense account for the loss on disposal."
+msgstr "اختر حساب مصروف لخسارة الاستبعاد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Choose an income account for the gain on disposal."
+msgstr "اختر حساب إيراد لربح الاستبعاد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Disposal of %(asset)s"
+msgstr "استبعاد %(asset)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Disposal entry %(entry)s prepared: %(reason)s"
+msgstr "أُعدّ قيد الاستبعاد %(entry)s: %(reason)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Depreciation schedules are built when an asset is confirmed."
+msgstr "تُبنى جداول الإهلاك عند تأكيد الأصل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "A month whose depreciation is posted stays in the schedule."
+msgstr "يبقى في الجدول الشهر الذي رُحّل إهلاكه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "Asset entries are prepared from the fixed asset register."
+msgstr "تُعدّ قيود الأصول من سجل الأصول الثابتة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/assets.py:0
+msgid "A journal entry keeps the fixed asset it was prepared for."
+msgstr "يحتفظ القيد اليومي بالأصل الثابت الذي أُعدّ له."

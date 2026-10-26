@@ -1,4 +1,5 @@
 from . import access
+from . import assets
 from . import maintenance
 from . import menus
 from . import meters

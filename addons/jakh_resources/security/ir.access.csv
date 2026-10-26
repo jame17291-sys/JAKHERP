@@ -11,3 +11,14 @@ maintenance_part_technician,Technicians list parts on their requests,jakh.mainte
 maintenance_part_stores,Stores record returned quantities,jakh.maintenance.part,stock.group_stock_user,ru,
 maintenance_part_company,Repair parts company scope,jakh.maintenance.part,,crud,"[('company_id', 'in', company_ids + [False])]"
 maintenance_request_stores,Stores read maintenance requests to issue parts,maintenance.request,stock.group_stock_user,r,
+fixed_asset_finance,Finance keeps the fixed asset register,jakh.fixed.asset,jakh_core.group_finance,crud,
+fixed_asset_equipment,Equipment managers read assets for book values,jakh.fixed.asset,maintenance.group_equipment_manager,r,
+fixed_asset_auditor,Auditors read fixed assets,jakh.fixed.asset,jakh_core.group_auditor,r,
+fixed_asset_company,Fixed asset company scope,jakh.fixed.asset,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_fixed_asset,managed readonly jakh fixed asset,jakh.fixed.asset,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+fixed_asset_line_finance,Finance reads and rebuilds depreciation schedules,jakh.fixed.asset.line,jakh_core.group_finance,crud,
+fixed_asset_line_equipment,Equipment managers read depreciation schedules,jakh.fixed.asset.line,maintenance.group_equipment_manager,r,
+fixed_asset_line_auditor,Auditors read depreciation schedules,jakh.fixed.asset.line,jakh_core.group_auditor,r,
+fixed_asset_line_company,Depreciation schedule company scope,jakh.fixed.asset.line,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_fixed_asset_line,managed readonly jakh fixed asset line,jakh.fixed.asset.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+fixed_asset_disposal_finance,Finance prepares disposals,jakh.fixed.asset.disposal,jakh_core.group_finance,crud,

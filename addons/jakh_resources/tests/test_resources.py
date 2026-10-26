@@ -798,3 +798,116 @@ class TestJakhResources(TransactionCase):
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self.env['stock.location'].create({'name': 'QA second repairs', 'usage': 'inventory', 'company_id': self.company.id,
                                                'jakh_plant_repairs': True})
+
+    def asset_setup(self):
+        def account(code, kind):
+            return self.env['account.account'].create({'name': 'QA asset ' + code, 'code': code, 'account_type': kind,
+                                                       'company_ids': [Command.set(self.company.ids)]})
+        accounts = {key: account(code, kind) for key, code, kind in (
+            ('asset', 'QAF100', 'asset_fixed'), ('accumulated', 'QAF101', 'asset_fixed'),
+            ('expense', 'QAF600', 'expense_depreciation'), ('proceeds', 'QAF120', 'asset_current'),
+            ('gain', 'QAF700', 'income_other'), ('loss', 'QAF610', 'expense'))}
+        journal = self.env['account.journal'].create({'name': 'QA depreciation', 'code': 'QADP', 'type': 'general',
+                                                      'company_id': self.company.id})
+        accountant = self.apply(self.wizard('accountant', 'qa.resources.asset.accountant'))
+        return accounts, journal, accountant
+
+    def new_asset(self, user, accounts, journal, **values):
+        # Bought mid-month four months ago: at least three month-ends are due today.
+        start = fields.Date.start_of(fields.Date.subtract(fields.Date.today(), months=4), 'month')
+        return self.env['jakh.fixed.asset'].with_user(user).create({
+            'name': 'QA Excavator CAT 320', 'acquisition_date': start + relativedelta(days=14), 'acquisition_value': 50000,
+            'useful_life_months': 36, 'asset_account_id': accounts['asset'].id, 'accumulated_account_id': accounts['accumulated'].id,
+            'expense_account_id': accounts['expense'].id, 'journal_id': journal.id, **values}).with_env(self.env)
+
+    def test_finance_depreciates_a_machine_with_draft_entries_it_posts(self):
+        accounts, journal, accountant = self.asset_setup()
+        plant = self.apply(self.wizard('plant_manager', 'qa.resources.asset.plant'))
+        storekeeper = self.apply(self.wizard('storekeeper', 'qa.resources.asset.stores'))
+        excavator = self.env['maintenance.equipment'].create({'name': 'QA Excavator asset'})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.new_asset(plant, accounts, journal)
+        self.assertFalse(self.env['jakh.fixed.asset'].with_user(storekeeper).has_access('read'))
+        asset = self.new_asset(accountant, accounts, journal, equipment_id=excavator.id)
+        asset.with_user(accountant).action_confirm()
+        lines = asset.line_ids
+        self.assertEqual(len(lines), 36)
+        self.assertEqual(lines[0].date, fields.Date.end_of(fields.Date.add(asset.acquisition_date, months=1), 'month'))
+        self.assertEqual((lines[0].amount, lines[-1].amount, lines[-1].remaining_value), (1388.89, 1388.85, 0))
+        self.assertAlmostEqual(sum(lines.mapped('amount')), 50000, places=2)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            asset.with_user(accountant).write({'acquisition_value': 60000})
+        # Months that have ended become draft entries, once; nothing counts until finance posts.
+        due = lines.filtered(lambda line: line.date <= fields.Date.today())
+        self.assertGreaterEqual(len(due), 3)
+        moves = asset.with_user(accountant).action_prepare_entries()
+        self.assertEqual(len(moves), len(due))
+        self.assertEqual(set(due.mapped('state')), {'draft'})
+        first = due[0].move_id
+        self.assertEqual(first.line_ids.filtered(lambda item: item.account_id == accounts['expense']).balance, due[0].amount)
+        self.assertEqual(first.line_ids.filtered(lambda item: item.account_id == accounts['accumulated']).balance, -due[0].amount)
+        self.assertFalse(asset.with_user(accountant).action_prepare_entries(), 'never prepared twice')
+        self.env['jakh.fixed.asset']._cron_jakh_prepare_depreciation()
+        self.assertEqual(len(asset.move_ids), len(due))
+        self.assertEqual(asset.depreciated_value, 0)
+        due[:2].move_id.with_user(accountant).action_post()
+        self.assertAlmostEqual(asset.depreciated_value, due[0].amount + due[1].amount, places=2)
+        self.assertAlmostEqual(excavator.with_user(plant).jakh_book_value, 50000 - asset.depreciated_value, places=2)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            asset.with_user(accountant).action_reset_draft()
+        # An entry changed after it was prepared does not post; deleted, it is prepared again.
+        changed = due[2].move_id.with_user(accountant)
+        expense_line = changed.line_ids.filtered(lambda item: item.account_id == accounts['expense'])
+        changed.write({'line_ids': [Command.update(expense_line.id, {'debit': 100}),
+                                    Command.update((changed.line_ids - expense_line).id, {'credit': 100})]})
+        with self.assertRaisesRegex(UserError, 'changed after it was prepared'), self.cr.savepoint():
+            changed.action_post()
+        changed.unlink()
+        self.assertEqual(due[2].state, 'planned')
+        self.assertEqual(asset.with_user(accountant).action_prepare_entries(), due[2].move_id)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['account.move'].create({'move_type': 'entry', 'journal_id': journal.id, 'jakh_asset_id': asset.id})
+
+    def test_disposal_puts_the_difference_to_gain_or_loss_and_retires_the_machine(self):
+        accounts, journal, accountant = self.asset_setup()
+        crane = self.env['maintenance.equipment'].create({'name': 'QA Mobile crane asset'})
+        entry = self.env['jakh.site.resource'].create({'name': crane.name, 'source_reference': 'QA-CRANE-ASSET', 'equipment_id': crane.id})
+        asset = self.new_asset(accountant, accounts, journal, equipment_id=crane.id, name='QA Mobile crane 50 t')
+        asset.with_user(accountant).action_confirm()
+        Disposal = self.env['jakh.fixed.asset.disposal'].with_user(accountant)
+
+        def dispose(target, **values):
+            return Disposal.create({'asset_id': target.id, 'reason': 'QA sold to a dealer', **values}).action_prepare()
+        sale = {'proceeds_account_id': accounts['proceeds'].id}
+        with self.assertRaisesRegex(UserError, 'Post the depreciation'), self.cr.savepoint():
+            dispose(asset, proceeds=40000, gain_account_id=accounts['gain'].id, **sale)
+        asset.with_user(accountant).action_prepare_entries().with_user(accountant).action_post()
+        posted = asset.depreciated_value
+        book = 50000 - posted
+        with self.assertRaisesRegex(UserError, 'income account'), self.cr.savepoint():
+            dispose(asset, proceeds=book + 1000, **sale)
+        move = self.env['account.move'].browse(dispose(asset, proceeds=book + 1000, gain_account_id=accounts['gain'].id, **sale)['res_id'])
+        balances = {line.account_id: line.balance for line in move.line_ids}
+        self.assertAlmostEqual(balances[accounts['accumulated']], posted, places=2)
+        self.assertAlmostEqual(balances[accounts['proceeds']], book + 1000, places=2)
+        self.assertAlmostEqual(balances[accounts['asset']], -50000, places=2)
+        self.assertAlmostEqual(balances[accounts['gain']], -1000, places=2)
+        self.assertEqual((move.state, asset.state, crane.scrap_date), ('draft', 'running', False), 'nothing closes until finance posts')
+        with self.assertRaises(UserError), self.cr.savepoint():
+            dispose(asset, proceeds=0)
+        move.with_user(accountant).action_post()
+        self.assertEqual((asset.state, asset.book_value, crane.scrap_date), ('disposed', 0, move.date))
+        self.assertFalse(asset.line_ids.filtered(lambda line: line.date > move.date))
+        # The retired machine can no longer be booked to projects.
+        start = fields.Datetime.now().replace(microsecond=0)
+        booking = self.env['jakh.resource.assignment'].with_user(self.manager).create({
+            'name': 'QA lift after sale', 'resource_id': entry.id, 'project_id': self.projects[0].id, 'wbs_id': self.wbs[0].id,
+            'start_at': start + relativedelta(days=1), 'end_at': start + relativedelta(days=2), 'site_reference': 'QA', 'capacity_percent': 100})
+        with self.assertRaisesRegex(UserError, 'archived or scrapped'):
+            booking.action_approve()
+        # Scrapped for nothing: the book value is a loss.
+        scrap = self.new_asset(accountant, accounts, journal, name='QA Compactor')
+        scrap.with_user(accountant).action_confirm()
+        scrap.with_user(accountant).action_prepare_entries().with_user(accountant).action_post()
+        loss = self.env['account.move'].browse(dispose(scrap, proceeds=0, loss_account_id=accounts['loss'].id)['res_id'])
+        self.assertAlmostEqual({line.account_id: line.balance for line in loss.line_ids}[accounts['loss']], scrap.book_value, places=2)
