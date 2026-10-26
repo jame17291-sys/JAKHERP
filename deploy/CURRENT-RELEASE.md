@@ -3,7 +3,26 @@
 Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`): AI apps prepare drafts (Excel import and Designer)
+## Current hosted release: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`), live 26 October 2026, 08:54 UTC: AI apps prepare drafts (Excel import and Designer)
+
+The owner ran every VM stage from `cd9fd63` on 26 October; no stage stopped. Every VM line
+started with the hostname check. The exact times are in the private receipts under
+`~/.jakh-releases/maintenance-20261026-r11/`.
+
+| Item | State |
+|---|---|
+| Facts | `jakh-maintenance-r10-live` running r10's image; the live gateway file is this checkout's (`826012a2…`); 8.4 GB free |
+| Build (08:48 UTC) | candidate image `sha256:ba7aa9e6c2c9e48e2c374d833f9b2a01b5d69b09c02553e539e63b35294936fc`; overlay 12 changed + 1 new, ok; source manifest `8ef04e88…8dce4`, runtime manifest `e738bcb0…c4ba` |
+| Backup (08:50 UTC) | ERP paused 34 s; database dump 10.6 MB, filestore 38.6 MB |
+| Rehearse (08:52 UTC) | passed, nothing blocking, no business table changed, disposable stack removed |
+| Cut-over (receipt 08:54 UTC) | every check true except `intake_rejects_without_key`, false through the gateway as since r1; no business table changed; versions as guarded; 3 workers; `websocket_through_gateway` true; r10 and `jakh-pdf-r10` kept stopped |
+| ERP container | `jakh-maintenance-r11-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r11` |
+| Golden copy (08:55 UTC) | retaken from r11: `2026-10-26T085510Z` (database 10.6 MB, files 38.5 MB), in `gs://…/demo-golden/2026-10-26T085510Z/`; step C 0 enquiries, 26 of 26 designations; `install`: identity recorded by golden, `golden_matches_running_erp` true, tool `b9612704…1d80`, timer active (22:00 UTC, 02:00 UAE) |
+| Outside checks (08:58 UTC, from the Mac through Cloudflare) | OAuth metadata and registration offer `jakh.read jakh.drafts`; `/jakh/mcp` in a browser shows the page, apps get the JSON 401; login 200 and Arabic RTL, authorize signed out 303, `/jsonrpc` and the database manager 404, `/jakh/demo-access` 401; jakh.net, ops.jakh.net and my.jakh.net 200 |
+| CI | `cd9fd63` and `e3d3242`: all five jobs green on `JameelKhab/JAKH` |
+| Not yet | a real AI app connected with drafts allowed (a lead's demo account for Excel drafts; Designer drafts need a Settings administrator, which demo leads are not) |
+
+The text below is how r11 was prepared.
 
 Step 4 of the AI/Excel/Studio plan in `ROADMAP.md`, both slices; how it works in `docs/MCP.md`,
 "Drafts through the Excel import" and "Designer drafts". A connection may prepare drafts when the app asks for the
@@ -95,7 +114,7 @@ That is the whole release. Only if a stage fails after the cut-over and before n
 ask before doing anything: the release tool's rollback stage restores the final backup and
 starts r10 again, and the golden copy then has to be retaken with this `$D`.
 
-## Current hosted release: ERP r10 at demo.jakh.net (`jakh-maintenance-20261026-r10`), live 25 October 2026, 22:54 UTC: the AI connection address explains itself in a browser
+## Previous hosted release: ERP r10 at demo.jakh.net (`jakh-maintenance-20261026-r10`), live 25 October 2026, 22:54 UTC to 26 October, 08:54 UTC: the AI connection address explains itself in a browser
 
 The owner ran every VM stage from `29ca986` on 25 October (26 October in the UAE). The first
 cut-over passed and was then rolled back by running the rollback line as a step (below); the

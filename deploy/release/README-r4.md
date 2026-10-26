@@ -312,7 +312,8 @@ upstream apps, the live data kept as it is.
   `EXPECTED_FILE_COUNT = 13` (12 changed + 1 new).
 - `expected-delta.json`: the 13 `jakh_mcp` files since r10's addons (`29ca986`, the same as
   `17b9f4c`); `source_commit` was `f97d839` (Excel drafts), then `e3d3242` (Designer drafts
-  too, the same 13 files) before anything ran on the VM.
+  too, the same 13 files) before anything ran on the VM. Live 26 October, 08:54 UTC, from
+  `cd9fd63`; no stage stopped.
 - Retake the demo's golden copy after the cut-over (a new image, and the new column).
 - Owner steps: every VM line starts with a hostname check, so a line pasted into Cloud Shell
   stops before doing anything; the rollback stays out of the code blocks.

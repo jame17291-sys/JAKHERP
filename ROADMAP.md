@@ -105,10 +105,10 @@ Steps, in order:
    disciplines and purchase requests with lines (`docs/EXCEL.md`). Next slices follow its
    `PLANNED` list.
 4. MCP implementation tools on the step 3 engine (workbook, Excel import,
-   Designer drafts). **First slice merged into `main` 26 Oct (`f97d839`), release r11 prepared for demo.jakh.net, not live:** a connection
+   Designer drafts). **First slice live on demo.jakh.net since 26 Oct (ERP r11):** a connection
    the person allows to prepare drafts (scope `jakh.drafts`, a consent tick-box, a Settings switch)
    gets `list_import_screens`, `preview_import` and `import_drafts` over the Excel engine
-   (`docs/MCP.md`). **Designer drafts merged into `main` 26 Oct (`e3d3242`), shipping with r11, not live:** for Settings
+   (`docs/MCP.md`). **Designer drafts live with r11 (26 Oct):** for Settings
    administrators, Form Designer layout drafts (published only by a person) and private report definitions
    with a preview (`docs/MCP.md`, "Designer drafts").
 5. Studio zero code: dropdown/link/amount fields, any data-entry form, custom
