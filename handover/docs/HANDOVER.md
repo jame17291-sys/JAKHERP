@@ -26,7 +26,8 @@ authority for current container, image and volume identities; the checkpoint
 table below is historical.
 
 The ERP working tree preserves all later uncommitted/untracked files. The
-retained Git remote is https://github.com/jame17291-sys/JAKHERP.git; its local
+retained Git remote is https://github.com/JameelKhab/JAKH.git (moved on 26 October 2026 from
+https://github.com/jame17291-sys/JAKHERP.git, now an archive); its local
 baseline is 437b1ea. Nothing was pushed as part of consolidation. A complete older
 Git history bundle is retained privately, as is the separate review-controls
 bundle. Current release details and exact image/source pins are in

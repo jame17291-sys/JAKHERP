@@ -8,8 +8,8 @@ certificate.
 ## Start here on another laptop
 
 ```sh
-git clone https://github.com/jame17291-sys/JAKHERP.git
-cd JAKHERP
+git clone https://github.com/JameelKhab/JAKH.git
+cd JAKH
 ```
 
 Read [the relocation guide](deploy/RELOCATION.md) for the complete installation

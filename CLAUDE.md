@@ -1,6 +1,8 @@
 # JAKH ERP — continuation instructions
 
-GitHub (`jame17291-sys/JAKHERP`, **private**) is the source of truth. The owner
+GitHub (`JameelKhab/JAKH`, **private**) is the source of truth. It moved there on 26 October
+2026 with its full history from `jame17291-sys/JAKHERP`, which is kept only as an archive;
+`jame17291-sys` pushes as a collaborator. The owner
 works from several devices: commit and push finished, verified work as part of
 each task so the next device starts from it. Read this file, `AGENTS.md`,
 `handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
@@ -10,7 +12,7 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 - Start every session with `git pull --ff-only`. Never reset, force-push or
   rewrite pushed history.
 - Before every push, confirm the repo is still private: an unauthenticated
-  `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/jame17291-sys/JAKHERP`
+  `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/JameelKhab/JAKH`
   must print `404`. Handover docs contain the origin server IP and host
   identities; if it prints `200`, stop and tell the owner.
 - Before committing, stage and run
