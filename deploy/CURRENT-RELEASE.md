@@ -25,7 +25,10 @@ Checked locally (26 October 2026): a new synthetic database installed with r10's
 tables before and after, no business table changed, versions unchanged, the column and the
 consent tick-box present. Portable 486 tests green; native 400 tests (11 addons) green on a new
 synthetic database (`f97d839`). CI: four jobs green on `f97d839`; its native job again could
-not download the Odoo source from nightly.odoo.com.
+not download the Odoo source from nightly.odoo.com. On `c20698f` and later GitHub started no job:
+"recent account payments have failed or your spending limit needs to be increased" (the private
+repository's Actions minutes; several native runs had hung 45 minutes on that download). The
+owner settles it under GitHub Settings, Billing & plans; CI runs again on the next push.
 
 **The golden copy is retaken**, as after every release (a new image; the reset refuses a copy
 from another one).
