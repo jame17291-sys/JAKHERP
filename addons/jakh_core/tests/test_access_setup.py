@@ -420,3 +420,56 @@ class TestJakhAccessSetup(TransactionCase):
         self.assertEqual(set(visible.mapped('move_type')), {'out_invoice', 'out_refund'})
         for record in documents[:2] | documents[4:]:
             with self.subTest(kind=record.move_type), self.assertRaises(AccessError):record.with_user(user).read(['move_type'])
+
+    def test_financial_controller_administers_accounting_like_the_cfo(self):
+        manager = self.env.ref('account.group_account_manager')
+        controller, cfo = self.preset('financial_controller'), self.preset('cfo')
+        self.assertIn(manager, controller.group_ids)
+        self.assertEqual(controller.group_ids & (self.env.ref('jakh_core.group_finance') | manager),
+                         cfo.group_ids & (self.env.ref('jakh_core.group_finance') | manager))
+        user = self.apply(self.wizard(code='financial_controller', login='qa.access.controller',
+                                      designation='QA Financial Controller'))
+        self.assertIn(manager, user.all_group_ids)
+        for model in ('account.journal', 'account.account', 'account.tax', 'account.fiscal.position', 'account.lock_exception'):
+            with self.subTest(model=model):
+                self.assertTrue(self.env[model].with_user(user).has_access('create'))
+        journal = self.env['account.journal'].with_user(user).create({
+            'name': 'QA Controller retention', 'code': 'QAFC', 'type': 'general', 'company_id': self.company.id})
+        journal.write({'name': 'QA Controller retention journal'})
+        # Company lock dates and Settings stay with the system administrator; purchasing too.
+        with self.assertRaises(AccessError):
+            self.company.with_user(user).write({'fiscalyear_lock_date': '2020-12-31'})
+        for group in ('base.group_system', 'base.group_erp_manager', 'purchase.group_purchase_manager'):
+            with self.subTest(group=group):
+                self.assertNotIn(self.env.ref(group), user.all_group_ids)
+        self.assertFalse(self.env['res.config.settings'].with_user(user).has_access('create'))
+        self.assertIn('lock-date exceptions', controller.with_context(lang='en_US').description)
+
+    def test_upgrade_gives_the_financial_controller_accounting_administration_once(self):
+        import importlib.util
+        from odoo.modules.module import get_module_path
+        path = get_module_path('jakh_core') + '/migrations/20.0.2.2.0/post-migrate.py'
+        spec = importlib.util.spec_from_file_location('jakh_core_controller_migration', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        controller, manager = self.preset('financial_controller'), self.env.ref('account.group_account_manager')
+        # The record as an earlier version left it.
+        controller.write({'group_ids': [Command.unlink(manager.id)]})
+        controller.with_context(lang='en_US').write({'description': migration.PREVIOUS_DESCRIPTION})
+        holder = self.apply(self.wizard(code='financial_controller', login='qa.access.controller.holder',
+                                        designation='QA Financial Controller'))
+        self.assertNotIn(manager, holder.all_group_ids)
+        version, groups = controller.version, controller.group_ids
+        migration.migrate(self.env.cr, '20.0.2.1.0')
+        self.assertEqual(controller.group_ids, groups | manager)
+        self.assertEqual(controller.with_context(lang='en_US').description, migration.DESCRIPTION)
+        self.assertEqual(controller.version, version + 1, 'people holding it see the change when re-applied')
+        # People who already hold it keep their applied access until an administrator re-applies it.
+        self.assertNotIn(manager, holder.all_group_ids)
+        self.assertNotEqual(holder.jakh_access_preset_version, controller.version)
+        self.assertIn(manager, self.apply(self.wizard(user=holder, code='financial_controller')).all_group_ids)
+        # An administrator's own wording is kept, and a second run changes nothing.
+        controller.with_context(lang='en_US').write({'description': 'QA company wording'})
+        migration.migrate(self.env.cr, '20.0.2.1.0')
+        self.assertEqual(controller.with_context(lang='en_US').description, 'QA company wording')
+        self.assertEqual(controller.version, version + 1)

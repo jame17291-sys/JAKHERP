@@ -1811,11 +1811,15 @@ msgstr "المراقب المالي"
 #: model:jakh.access.preset,description:jakh_core.access_preset_financial_controller
 msgid ""
 "Reviews project budgets, forecasts, variations and certificates, with native"
-" accounting posting and reconciliation. Does not grant Settings "
-"administration or purchasing management."
+" accounting posting and reconciliation, and administers accounting: "
+"journals, chart of accounts, taxes, fiscal positions and lock-date "
+"exceptions. Company lock dates and other Settings stay with the system "
+"administrator; purchasing management is not included."
 msgstr ""
 "يراجع موازنات المشاريع وتوقعاتها وأوامرها التغييرية ومستخلصاتها، مع الترحيل "
-"المحاسبي والتسوية في النظام. لا يمنح إدارة الإعدادات أو إدارة المشتريات."
+"المحاسبي والتسوية في النظام، ويدير المحاسبة: اليوميات ودليل الحسابات "
+"والضرائب والأوضاع الضريبية واستثناءات تواريخ الإقفال. تبقى تواريخ إقفال "
+"الشركة وسائر الإعدادات لدى مسؤول النظام، ولا يشمل إدارة المشتريات."
 
 #. module: jakh_core
 #: model:jakh.access.preset,name:jakh_core.access_preset_quality_hse

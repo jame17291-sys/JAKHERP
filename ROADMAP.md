@@ -38,9 +38,12 @@ register and corrects the HR Manager and Plant & Equipment Manager descriptions)
   approval, billing and payment stay with finance; an agreement's retention and advance balances are
   computed for anyone who may read it (totals only, never ledger lines). AP/AR clerks' workspaces are Accounting only
   (they deliberately hold no JAKH cost data); Inventory Manager's no longer lists Purchase.
+- **Financial Controller** (owner decision, 26 October) now has the CFO's native Accounting
+  Administrator rights: journals, chart of accounts, taxes, fiscal positions and lock-date
+  exceptions (jakh_core 20.0.2.2.0 migration for existing databases). Company lock dates sit on
+  the company record, which only the system administrator edits (Settings), for the CFO too.
 - After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 30) and the roles page
-  titles. Not changed: Financial Controller keeps the same rights as Accountant (no accounting
-  administration such as lock dates); the owner may decide to add it.
+  titles.
 
 ## Phase 0 — Foundations
 

@@ -56,7 +56,7 @@ PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a87
  ('jakh-maintenance-20261026-r10','/opt/jakh-maintenance-r10-release','ba9e512ceb84382cd257dc4c9205c277c4206fac6375ac88f000d421f6671d77'),
  ('jakh-maintenance-20261026-r11','/opt/jakh-maintenance-r11-release','8ef04e880bc79fd0fcb15f8741d1f8dab232fe498f56612621830c668668dce4'),
  ('jakh-maintenance-20261026-r12','/opt/jakh-maintenance-r12-release','9b33ce539afa701c537f25e5d65732b99a12df6a86cb74009b51fed11dca1c55'))
-EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
+EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.2.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
  'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
  'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.3.0', 'jakh_portal': '20.0.1.0.0',
  'jakh_designer': '20.0.1.0.0', 'jakh_mcp': '20.0.1.0.0'}
