@@ -28,7 +28,10 @@ synthetic database (`f97d839`). CI: four jobs green on `f97d839`; its native job
 not download the Odoo source from nightly.odoo.com. On `c20698f` and later GitHub started no job:
 "recent account payments have failed or your spending limit needs to be increased" (the private
 repository's Actions minutes; several native runs had hung 45 minutes on that download). The
-owner settles it under GitHub Settings, Billing & plans; CI runs again on the next push.
+owner settles it under GitHub Settings, Billing & plans; CI runs again on the next push. The
+repository then moved to `JameelKhab/JAKH` (26 October) and CI's download became cached with
+timeouts (`b76c548`): its first runs there, on `b76c548` (which contains `c20698f` and the drafts
+code), passed all five jobs, the native suite included.
 
 **The golden copy is retaken**, as after every release (a new image; the reset refuses a copy
 from another one).
