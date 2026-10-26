@@ -298,6 +298,23 @@ modules, no upstream apps, the live data kept as it is.
   `final-backup` before it stops anything. Owner steps: keep the rollback line out of the
   numbered steps' code blocks.
 
+**r11 (prepared 26 October 2026; parent: live r10).** AI apps prepare drafts through the Excel
+import when the person allows it (`jakh_mcp`, step 4's first slice, `docs/MCP.md`); a new column
+on `jakh_mcp_grant` (`access`, existing rows `read`), no version changes, no new modules, no
+upstream apps, the live data kept as it is.
+
+- `release.py`: r10's values as parent (image `sha256:b39bad8f…db70` from r10's build receipt,
+  folder `maintenance-20261026-r10`, `jakh-maintenance-r10-live`, `jakh-pdf-r10`).
+  `MODULES = ('jakh_mcp',)`, `NEW_MODULES = ()`. `GATEWAY_CHANGES` stays `False`.
+- `promoted_launcher.py`: r10 appended to `PARENTS` (source manifest `ba9e512c…1d77`),
+  `EXPECTED_PARENT_RUNTIME` = r10's runtime manifest (`b37d27d9…bef3`),
+  `EXPECTED_FILE_COUNT = 13` (12 changed + 1 new).
+- `expected-delta.json`: the 13 `jakh_mcp` files since r10's addons (`29ca986`, the same as
+  `17b9f4c`); `source_commit` is `f97d839`.
+- Retake the demo's golden copy after the cut-over (a new image, and the new column).
+- Owner steps: every VM line starts with a hostname check, so a line pasted into Cloud Shell
+  stops before doing anything; the rollback stays out of the code blocks.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

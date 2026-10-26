@@ -141,7 +141,9 @@ Ships with ERP r8 (`jakh-maintenance-20261024-r8`): `jakh_mcp` in `NEW_MODULES`,
 registration secret). Owner steps in `deploy/CURRENT-RELEASE.md`. On the demo the golden copy
 is retaken right after the cut-over: the earlier copy predates `jakh_mcp`, and r8's guard
 requires it. Customer systems get the addon with their own release; JAKH CRM then reports
-their subscription (CRM side `a687eeb`).
+their subscription (CRM side `a687eeb`). The browser page shipped with r10; drafts through the
+Excel import ship with r11 (`jakh_mcp` upgraded: the new column `jakh_mcp_grant.access`, existing
+connections `read`, the consent and Settings views).
 
 ## Not checked yet
 

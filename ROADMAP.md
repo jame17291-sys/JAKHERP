@@ -105,7 +105,7 @@ Steps, in order:
    disciplines and purchase requests with lines (`docs/EXCEL.md`). Next slices follow its
    `PLANNED` list.
 4. MCP implementation tools on the step 3 engine (workbook, Excel import,
-   Designer drafts). **First slice prepared 26 Oct on branch `mcp-drafts`, not live:** a connection
+   Designer drafts). **First slice merged into `main` 26 Oct (`f97d839`), release r11 prepared for demo.jakh.net, not live:** a connection
    the person allows to prepare drafts (scope `jakh.drafts`, a consent tick-box, a Settings switch)
    gets `list_import_screens`, `preview_import` and `import_drafts` over the Excel engine
    (`docs/MCP.md`). Designer drafts follow.

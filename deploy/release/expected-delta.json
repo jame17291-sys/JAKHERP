@@ -1,12 +1,23 @@
 {
- "release": "jakh-maintenance-20261026-r10",
- "source_commit": "17b9f4c6743c5ed1cd813f81b995a7a36cb2e7bc",
- "basis": "Live r9 runtime (addons from 0e4252c, the same as 4d9b31e) compared with the reviewed commit; no new addons; no new upstream apps",
+ "release": "jakh-maintenance-20261026-r11",
+ "source_commit": "f97d839ad68c71cae2c2c9d4ce56292d0e0a4a9a",
+ "basis": "Live r10 runtime (addons from 29ca986, the same as 17b9f4c) compared with the reviewed commit; no new addons; no new upstream apps",
  "changed": [
+  "addons/jakh_mcp/access.py",
   "addons/jakh_mcp/controllers/mcp.py",
+  "addons/jakh_mcp/controllers/oauth.py",
   "addons/jakh_mcp/i18n/ar.po",
-  "addons/jakh_mcp/tests/test_mcp.py"
+  "addons/jakh_mcp/models/__init__.py",
+  "addons/jakh_mcp/models/grant.py",
+  "addons/jakh_mcp/models/settings.py",
+  "addons/jakh_mcp/models/tools.py",
+  "addons/jakh_mcp/tests/test_mcp.py",
+  "addons/jakh_mcp/views/consent_templates.xml",
+  "addons/jakh_mcp/views/grant_views.xml",
+  "addons/jakh_mcp/views/settings_views.xml"
  ],
- "new": [],
+ "new": [
+  "addons/jakh_mcp/models/excel_rows.py"
+ ],
  "removed": []
 }

@@ -5,9 +5,9 @@ Runs as UID101, reads only its existing private clone config, performs readonly
 DB identity/company/role checks, then execs jakh_erp. Never initializes, upgrades,
 seeds, grants roles, resets passwords or copies secrets into new files.
 
-Derived from the 20 October login launcher. This release (r10: the AI connection address
-explains itself in a browser; multi-process serving since r6) binds the
-access-presets, login and r1-r9 maintenance receipts as unchanged parents, then requires exactly one new reviewed source
+Derived from the 20 October login launcher. This release (r11: AI apps prepare drafts through
+the Excel import; multi-process serving since r6) binds the
+access-presets, login and r1-r10 maintenance receipts as unchanged parents, then requires exactly one new reviewed source
 overlay and the installed module versions. Candidate
 image, overlay and runtime hashes come from the facts file, which the container
 command pins by SHA-256. The reviewed release identity is one block below
@@ -35,12 +35,12 @@ KEYS={'schema','release','candidate_image_id','overlay_sha256','base_receipt_sha
 OWNER_LOGIN=re.compile(r'[^\s\x00-\x1f\x7f]{1,254}')
 SHA=re.compile(r'[0-9a-f]{64}')
 # ---- reviewed release identity (the only block that changes per release; keep in step with release.py)
-EXPECTED_RELEASE='jakh-maintenance-20261026-r10'
-RELEASE_DIR='/opt/jakh-maintenance-r10-release'
+EXPECTED_RELEASE='jakh-maintenance-20261026-r11'
+RELEASE_DIR='/opt/jakh-maintenance-r11-release'
 # Payload files of this release's source overlay, upstream vendor_new files included.
-EXPECTED_FILE_COUNT=3
-EXPECTED_PARENT_IMAGE='sha256:11a5b804f8909116426388e4e9f2c3ceb8a8b2e8786c5713a54c8ecbc21a31ea'
-EXPECTED_PARENT_RUNTIME='1a5fb6a432f286e3dff02aff0f488d3b1141b2576ae3a56cdf015b7737e25e48'
+EXPECTED_FILE_COUNT=13
+EXPECTED_PARENT_IMAGE='sha256:b39bad8f483d6280031b79427b547ca36ece7bf413087189f7f2b8dea825db70'
+EXPECTED_PARENT_RUNTIME='b37d27d9d24e251d86335e9e2bdd6ec70c5da8fb1ed2bc3427518c41c284bef3'
 # Unchanged parent source overlays, oldest first: release, receipt folder in the image, source manifest SHA-256.
 PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a870a66e73f3ec4b3df9286f05149fcdb18d87950c9814e82c0f1d4e415'),
  ('jakh-login-option1-20261020-r4','/opt/jakh-login-release','5be24ed484271bd6a94b5a1846201295d2d825033d56be814a8eff97fe24831a'),
@@ -52,7 +52,8 @@ PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a87
  ('jakh-maintenance-20261023-r6','/opt/jakh-maintenance-r6-release','d3abb6cb3e4895e85a71d70df375e96310aa2366738fca2f2b0858a42431e569'),
  ('jakh-maintenance-20261023-r7','/opt/jakh-maintenance-r7-release','c28c1062aaf93a0406ed6cfb213335d0d14573987f21776bd62f092749147072'),
  ('jakh-maintenance-20261024-r8','/opt/jakh-maintenance-r8-release','7249f3943324fead2737825ad131b70fd98c0bf563c47377bc04bd5a92156413'),
- ('jakh-maintenance-20261025-r9','/opt/jakh-maintenance-r9-release','7d891074290a16e162764d5dd51493df1a72d5f314f89a7533318fb013605f20'))
+ ('jakh-maintenance-20261025-r9','/opt/jakh-maintenance-r9-release','7d891074290a16e162764d5dd51493df1a72d5f314f89a7533318fb013605f20'),
+ ('jakh-maintenance-20261026-r10','/opt/jakh-maintenance-r10-release','ba9e512ceb84382cd257dc4c9205c277c4206fac6375ac88f000d421f6671d77'))
 EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.1.0', 'jakh_estimate': '20.0.2.1.0', 'jakh_operations': '20.0.5.1.0',
  'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.1.0', 'jakh_migration': '20.0.1.1.0',
  'jakh_branding': '20.0.1.11.0', 'jakh_resources': '20.0.1.2.0', 'jakh_portal': '20.0.1.0.0',
