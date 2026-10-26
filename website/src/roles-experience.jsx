@@ -54,7 +54,7 @@ const ROLE_GROUPS = [
     titles: ['Procurement Officer', 'Purchasing Manager', 'Storekeeper', 'Inventory Manager', 'Plant & Equipment Manager'], titlesAr: ['مسؤول المشتريات', 'مدير المشتريات', 'أمين المخزن', 'مدير المخزون', 'مدير المعدات والآليات'],
     heading: ['Procurement, stores and plant', 'المشتريات والمخازن والمعدات'],
     body: ['Follow material from approved demand to purchase order, partial receipt, site issue and return, with every movement allocated to its project.', 'تابع المواد من الطلب المعتمد إلى أمر الشراء والاستلام الجزئي والصرف للموقع والإرجاع، مع تخصيص كل حركة لمشروعها.'],
-    tasks: [['Raise and approve requisitions against budget', 'رفع طلبات الشراء واعتمادها مقابل الميزانية'], ['Record receipts, issues and returns', 'تسجيل الاستلامات والصرف والإرجاع'], ['Match supplier bills to linked receipts', 'مطابقة فواتير الموردين مع الاستلامات المرتبطة']] },
+    tasks: [['Raise and approve requisitions against budget', 'رفع طلبات الشراء واعتمادها مقابل الميزانية'], ['Record receipts, issues and returns', 'تسجيل الاستلامات والصرف والإرجاع'], ['Match supplier bills to linked receipts', 'مطابقة فواتير الموردين مع الاستلامات المرتبطة'], ['Book plant to projects and follow maintenance and vehicles', 'حجز المعدات للمشاريع ومتابعة الصيانة والمركبات']] },
   { id: 'finance', icon: ChartLineUpIcon, image: shot('product-report.webp', 1600, 856), workflow: 'cost-control-finance-reporting',
     titles: ['Accountant', 'Project Accountant', 'Accounts Payable Clerk', 'Accounts Receivable Clerk'], titlesAr: ['المحاسب', 'محاسب المشروع', 'موظف الحسابات الدائنة', 'موظف الحسابات المدينة'],
     heading: ['Finance and accounts', 'المالية والحسابات'],

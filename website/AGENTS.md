@@ -85,3 +85,9 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Cloudflare adds its Web Analytics beacon (`static.cloudflareinsights.com`) to every HTML answer for browsers. It is not in the build and `curl` does not get it. R10 blocked it and the visitor statistics stopped; R11 allows exactly that script and its report address (`CLOUDFLARE_ANALYTICS`). After any header change, load the live site in a real browser and read the console.
 - R10 changes only the server: its client build is R9's byte for byte. Retain R9's main JS/CSS (`index-CbCjLe-N.js`, `index-i5DtSepX.css` and sidecars) before the next release that changes the client.
 - R9 went live at 18:38 UTC on 23 October 2026 (22:38 UAE). Its main JS/CSS to retain next are `index-CbCjLe-N.js` and `index-i5DtSepX.css` (with their sidecars).
+
+## Plant, equipment and fleet section (owner request, 26 October 2026; committed, not deployed)
+- A "Plant, equipment and fleet" section (`src/plant-experience.jsx`, id `plant`) sits on the Procurement & site workflow page after the worked example, with a jump link under the intro's demo button. It is a section, not a new route: still 58 pages and 118 redirects, no gateway change.
+- Every claim matches ERP r12: plant booking to project/WBS with the 100% capacity check, actual cost accepted before posting, native Maintenance and Fleet, and the Plant & Equipment Manager role centre. No figures and no screenshot yet; a real plant workspace screenshot from the demo would strengthen it.
+- The closing "not in the standard set-up" line (depreciation, spare parts on repairs, hour-meter servicing, hired-in plant off-hire) is deliberate honesty; the owner may remove it.
+- The roles page "Procurement, stores and plant" group gained the task "Book plant to projects and follow maintenance and vehicles".

@@ -10,6 +10,7 @@ import { OutcomeExample, ExploreBeforeDemo, ProductTour, RegionalContent, Practi
 import { safeArticleLink } from './enquiry-client.mjs';
 import { AboutContent, HeroOffer, PricingContent, SoftwarePrice, SubscriptionSummary } from './commercial-experience.jsx';
 import { RolesContent, TrustStrip } from './roles-experience.jsx';
+import { PLANT_SECTION_ID, PlantSection } from './plant-experience.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
 const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
@@ -105,12 +106,15 @@ function PageIntro({ page, t, label, title = page.title, intro = page.descriptio
 
 function WorkflowPage({ page, t }) {
   const locale = page.locale, story = workflowDetails[page.workflowId][locale], workflow = page.workflow;
-  return <><PageIntro page={page} t={t} label={t.workflowLabel} intro={story.intro}><ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink></PageIntro>
+  const plant = page.workflowId === 'procurement-site-operations';
+  return <><PageIntro page={page} t={t} label={t.workflowLabel} intro={story.intro}>{plant
+    ? <div className="hero-actions"><ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink><TextLink href={`#${PLANT_SECTION_ID}`}>{locale === 'ar' ? 'المعدات والآليات والأسطول' : 'Plant, equipment and fleet'}</TextLink></div>
+    : <ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink>}</PageIntro>
     <section className="container workflow-story"><div><p className="eyebrow">{t.connected}</p><h2>{story.heading}</h2></div><div className="story-paragraphs">{story.paragraphs.map(text => <p key={text}>{text}</p>)}</div></section>
     <section className="process-section"><div className="container"><h2>{t.connectedSteps}</h2><ol className="process-steps">{story.steps.map((step, index) => <li key={step}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{step}</h3>{index < story.steps.length - 1 && <Arrow/>}</li>)}</ol></div></section>
     <section className="container capability-section"><div><p className="eyebrow">{t.capabilities}</p><h2>{workflow.value}</h2><p>{workflow.buyer}</p></div><ul className="capability-list">{workflow.capabilities.map(text => <li key={text}><CheckCircleIcon size={24}/><span>{text}</span></li>)}</ul></section>
     <section className="evidence-section" id="product-evidence"><div className="container"><div className="section-heading"><div><p className="eyebrow">{t.platform}</p><h2>{t.evidence}</h2><p>{t.evidenceIntro}</p></div></div><div className="workflow-snapshots">{evidence[page.workflowId].map(([file, en, ar]) => <div className="snapshot" key={file}><h3>{locale === 'ar' ? ar : en}</h3><ProductFigure file={file} label={locale === 'ar' ? ar : en} locale={locale}/></div>)}</div></div></section>
-    <OutcomeExample locale={locale} id={page.workflowId}/><section className="container related-section"><div className="section-heading"><h2>{t.relatedGuides}</h2><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={workflow.articleSlugs}/></section>
+    <OutcomeExample locale={locale} id={page.workflowId}/>{plant && <PlantSection locale={locale}/>}<section className="container related-section"><div className="section-heading"><h2>{t.relatedGuides}</h2><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={workflow.articleSlugs}/></section>
     <section className="container connected-pages"><h2>{t.relatedWorkflows}</h2><div>{workflow.secondaryWorkflows.map(id => <TextLink key={id} href={pathFor(locale, `workflow.${id}`)}>{workflowDetails[id][locale].short}</TextLink>)}</div></section><Cta locale={locale} workflow={page.workflowId}/></>;
 }
 

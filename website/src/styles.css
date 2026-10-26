@@ -104,4 +104,21 @@ html[dir=rtl]{font-family:'Noto Sans Arabic',Inter,Arial,sans-serif}html[dir=rtl
 @media(max-width:1100px){.trust-strip ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.trust-strip{padding-block:24px}.trust-strip ul{grid-template-columns:1fr 1fr;gap:20px}.roles-access,.role-group,.founder-note{grid-template-columns:1fr;gap:28px;padding-block:38px}.role-outside-grid,.about-promises ul{grid-template-columns:1fr}.founder-person img,.founder-photo-placeholder{max-width:200px}.role-copy>p,.founder-story p:not(.eyebrow){font-size:16px}}
 @media(max-width:420px){.trust-strip ul{grid-template-columns:1fr}}
+.plant-section{padding-block:60px 70px;border-top:1px solid var(--line);scroll-margin-top:24px}
+.plant-heading{max-width:820px}
+.plant-heading h2{font-size:clamp(26px,2.6vw,36px);line-height:1.25;margin-bottom:16px}
+.plant-heading>p:last-child{font-size:17px;line-height:1.8}
+.plant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.plant-grid article{padding:28px;border:1px solid var(--line);border-radius:4px}
+.plant-grid article>svg,.plant-workspace>div>svg{color:var(--teal);margin-bottom:16px}
+.plant-grid h3,.plant-workspace h3{font-size:22px;margin-bottom:12px}
+.plant-grid article>p,.plant-workspace p{font-size:16px;line-height:1.75;margin-bottom:18px}
+.plant-points{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.plant-points li{position:relative;padding-inline-start:22px;font-size:15px;line-height:1.6;color:#33474f}
+.plant-points li::before{content:'';position:absolute;inset-inline-start:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.plant-workspace{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6%;align-items:center;margin-top:28px;padding:32px;border-radius:4px;background:var(--pale)}
+.plant-workspace .plant-points{gap:14px}
+.plant-note{max-width:820px;margin-top:24px;font-size:14px;line-height:1.7}
+@media(max-width:1000px){.plant-grid{grid-template-columns:1fr;gap:20px}}
+@media(max-width:800px){.plant-section{padding-block:40px 50px}.plant-heading>p:last-child{font-size:16px}.plant-grid article,.plant-workspace{padding:22px}.plant-workspace{grid-template-columns:1fr;gap:22px}}
 .footer-sign-in{display:flex;flex-wrap:wrap;gap:6px 18px;margin-inline-start:auto}.footer-sign-in a{font-size:12px;line-height:1.7}@media(max-width:420px){.footer-sign-in{margin-inline-start:0}}
