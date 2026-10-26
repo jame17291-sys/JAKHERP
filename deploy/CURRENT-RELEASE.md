@@ -3,7 +3,28 @@
 Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r13 at demo.jakh.net (`jakh-maintenance-20261026-r13`): custom screens made in Screen Builder
+## Current hosted release: ERP r13 at demo.jakh.net (`jakh-maintenance-20261026-r13`), live 26 October 2026, 11:59 UTC: custom screens made in Screen Builder
+
+The owner ran every VM stage from `2180c94` on 26 October; no stage stopped. Every VM line
+started with the hostname check. A first attempt the same hour pasted the VM lines into Cloud
+Shell: each stopped at the hostname check and nothing ran (Cloud Shell's gcloud then asked for a
+fresh sign-in). The exact times are in the private receipts under
+`~/.jakh-releases/maintenance-20261026-r13/`.
+
+| Item | State |
+|---|---|
+| Facts | `jakh-maintenance-r12-live` running r12's image; the live gateway file is this checkout's (`826012a2…`); 8.1 GB free |
+| Build (11:52 UTC) | candidate image `sha256:f5043a675715549b079ebee8de6c85f6cf889e227bec8bcd08237a161f2e1356`; overlay 14 changed, 4 new, ok; source manifest `ddcaff386f121a89b730aa03c43db33ea5384260126dc3ed35671b2fdd98138d`, runtime manifest `13d4fe4fa95bec05f690b368ab17052b232e7dfb9dc2f053e151bb86af58241a` |
+| Backup (11:54 UTC) | ERP paused 26 s; database dump 10.6 MB, data 36.1 MB |
+| Rehearse (11:57 UTC) | passed, nothing blocking, nothing changed after review (the new `jakh_designer_screen` tables appear as new, empty), disposable stack removed |
+| Cut-over (receipt 11:59 UTC) | every check true except `intake_rejects_without_key`, false through the gateway as since r1; existing business tables unchanged; versions as guarded; `websocket_through_gateway` true; r12 and `jakh-pdf-r12` kept stopped |
+| ERP container | `jakh-maintenance-r13-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r13` |
+| Golden copy (12:21 UTC) | retaken from r13: `2026-10-26T122041Z` (database 10.6 MB, files 35.9 MB), in `gs://…/demo-golden/2026-10-26T122041Z/`; step C 0 enquiries, 26 of 26 designations; `install`: identity recorded by golden, `golden_matches_running_erp` true, tool `b9612704…1d80`, timer active (22:00 UTC, 02:00 UAE) |
+| Outside checks (12:23 UTC, from the Mac through Cloudflare) | the backend bundle served signed out (`/web/assets/…/web.assets_backend.min.js`, 8.4 MB) carries Screen Builder and Form Designer's link to it; OAuth metadata 200 with `jakh.read jakh.drafts`; `/jakh/mcp` in a browser and from apps 401 as before; login 200 and Arabic RTL, authorize signed out 303, `/jsonrpc` and the database manager 404, `/jakh/demo-access` 401; jakh.net (to `/en/`), ops.jakh.net and my.jakh.net (to `/portal/`) 200 |
+| CI | `23c9cc3` and the release commit `2180c94`: all five jobs green on `JameelKhab/JAKH` |
+| Not yet | signed in on the live demo: a Settings administrator publishing a custom screen (covered by the local upgrade rehearsal, the native tests and a browser run on a synthetic database) |
+
+The text below is how r13 was prepared.
 
 Step 5 of the AI/Excel/Studio plan in `ROADMAP.md`, slice 3; how it works in
 `addons/jakh_designer/README.md`, "Custom screens". A Settings administrator makes a new kind of
@@ -89,7 +110,7 @@ That is the whole release. Only if a stage fails after the cut-over and before n
 ask before doing anything: the release tool's rollback stage restores the final backup and
 starts r12 again, and the golden copy then has to be retaken with this `$D`.
 
-## Current hosted release: ERP r12 at demo.jakh.net (`jakh-maintenance-20261026-r12`), live 26 October 2026, 10:35 UTC: Studio fields and conditions in the Form Designer
+## Previous hosted release: ERP r12 at demo.jakh.net (`jakh-maintenance-20261026-r12`), live 26 October 2026, 10:35 to 11:59 UTC: Studio fields and conditions in the Form Designer
 
 The owner ran every VM stage from `66ff89c` on 26 October; no stage stopped. Every VM line
 started with the hostname check. The exact times are in the private receipts under

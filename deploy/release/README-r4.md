@@ -337,7 +337,7 @@ upstream apps, the live data kept as it is.
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
 
-**r13 (prepared 26 October 2026; parent: live r12).** Studio slice 3: Screen Builder makes custom
+**r13 (live 26 October 2026; parent: live r12).** Studio slice 3: Screen Builder makes custom
 screens, each a new record type with its own list, form and menu (`jakh_designer`,
 `ROADMAP.md` step 5); AI Designer drafts list a screen's form (`jakh_mcp`). Two new tables
 (`jakh_designer_screen` and its history); custom record types appear only when an
@@ -352,7 +352,7 @@ live data kept as it is.
   `EXPECTED_PARENT_RUNTIME` = r12's runtime manifest (`374cf626…f616`),
   `EXPECTED_FILE_COUNT = 18` (14 changed, 4 new).
 - `expected-delta.json`: the 18 files since r12's addons (`66ff89c`, the same as `34ef76e`);
-  `source_commit` is `23c9cc3`.
+  `source_commit` is `23c9cc3`. Live 26 October, 11:59 UTC, from `2180c94`; no stage stopped.
 - Retake the demo's golden copy after the cut-over (a new image).
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
