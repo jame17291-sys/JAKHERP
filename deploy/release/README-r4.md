@@ -318,6 +318,24 @@ upstream apps, the live data kept as it is.
 - Owner steps: every VM line starts with a hostname check, so a line pasted into Cloud Shell
   stops before doing anything; the rollback stays out of the code blocks.
 
+**r12 (prepared 26 October 2026; parent: live r11).** Studio slices 1 and 2 in the Form Designer
+(`jakh_designer`, `ROADMAP.md` step 5): dropdown, link and amount fields, and conditional show
+and require; AI Designer drafts get the same rules (`jakh_mcp`). No new tables or columns
+(published designs keep their fields and views), no version changes, no new modules, no
+upstream apps, the live data kept as it is.
+
+- `release.py`: r11's values as parent (image `sha256:ba7aa9e6…936fc` from r11's build receipt,
+  folder `maintenance-20261026-r11`, `jakh-maintenance-r11-live`, `jakh-pdf-r11`).
+  `MODULES = ('jakh_designer', 'jakh_mcp')`, `NEW_MODULES = ()`. `GATEWAY_CHANGES` stays `False`.
+- `promoted_launcher.py`: r11 appended to `PARENTS` (source manifest `8ef04e88…8dce4`),
+  `EXPECTED_PARENT_RUNTIME` = r11's runtime manifest (`e738bcb0…c4ba`),
+  `EXPECTED_FILE_COUNT = 8` (8 changed, none new).
+- `expected-delta.json`: the 8 files (7 `jakh_designer`, 1 `jakh_mcp`) since r11's addons
+  (`cd9fd63`, the same as `e3d3242`); `source_commit` is `34ef76e`.
+- Retake the demo's golden copy after the cut-over (a new image).
+- Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
+  blocks.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

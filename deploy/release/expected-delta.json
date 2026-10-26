@@ -1,23 +1,17 @@
 {
- "release": "jakh-maintenance-20261026-r11",
- "source_commit": "e3d3242bf25a41ecf9b5576633049f842eb787bd",
- "basis": "Live r10 runtime (addons from 29ca986, the same as 17b9f4c) compared with the reviewed commit; no new addons; no new upstream apps",
+ "release": "jakh-maintenance-20261026-r12",
+ "source_commit": "34ef76e06afded8f27759c91e2949b2322571b34",
+ "basis": "Live r11 runtime (addons from cd9fd63, the same as e3d3242) compared with the reviewed commit; no new addons; no new upstream apps",
  "changed": [
-  "addons/jakh_mcp/access.py",
-  "addons/jakh_mcp/controllers/mcp.py",
-  "addons/jakh_mcp/controllers/oauth.py",
-  "addons/jakh_mcp/i18n/ar.po",
-  "addons/jakh_mcp/models/__init__.py",
-  "addons/jakh_mcp/models/grant.py",
-  "addons/jakh_mcp/models/settings.py",
-  "addons/jakh_mcp/models/tools.py",
-  "addons/jakh_mcp/tests/test_mcp.py",
-  "addons/jakh_mcp/views/consent_templates.xml",
-  "addons/jakh_mcp/views/grant_views.xml",
-  "addons/jakh_mcp/views/settings_views.xml"
+  "addons/jakh_designer/README.md",
+  "addons/jakh_designer/i18n/ar.po",
+  "addons/jakh_designer/models/designer.py",
+  "addons/jakh_designer/schema.py",
+  "addons/jakh_designer/static/src/designer.js",
+  "addons/jakh_designer/static/src/designer.xml",
+  "addons/jakh_designer/tests/test_designer.py",
+  "addons/jakh_mcp/models/tools.py"
  ],
- "new": [
-  "addons/jakh_mcp/models/excel_rows.py"
- ],
+ "new": [],
  "removed": []
 }
