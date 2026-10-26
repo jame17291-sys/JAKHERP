@@ -337,6 +337,26 @@ upstream apps, the live data kept as it is.
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
 
+**r13 (prepared 26 October 2026; parent: live r12).** Studio slice 3: Screen Builder makes custom
+screens, each a new record type with its own list, form and menu (`jakh_designer`,
+`ROADMAP.md` step 5); AI Designer drafts list a screen's form (`jakh_mcp`). Two new tables
+(`jakh_designer_screen` and its history); custom record types appear only when an
+administrator publishes a screen. No version changes, no new modules, no upstream apps, the
+live data kept as it is.
+
+- `release.py`: r12's values as parent (image `sha256:5162a00f…ab0e` from r12's build receipt,
+  folder `maintenance-20261026-r12`, `jakh-maintenance-r12-live`, `jakh-pdf-r12`).
+  `MODULES = ('jakh_designer', 'jakh_mcp')`, `NEW_MODULES = ()`. `GATEWAY_CHANGES` stays `False`.
+  `jakh_core` ships `excel_registry.py` (two entries its tests read) and is not upgraded.
+- `promoted_launcher.py`: r12 appended to `PARENTS` (source manifest `9b33ce53…1c55`),
+  `EXPECTED_PARENT_RUNTIME` = r12's runtime manifest (`374cf626…f616`),
+  `EXPECTED_FILE_COUNT = 18` (14 changed, 4 new).
+- `expected-delta.json`: the 18 files since r12's addons (`66ff89c`, the same as `34ef76e`);
+  `source_commit` is `23c9cc3`.
+- Retake the demo's golden copy after the cut-over (a new image).
+- Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
+  blocks.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every

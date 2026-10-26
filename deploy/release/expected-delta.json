@@ -1,17 +1,28 @@
 {
- "release": "jakh-maintenance-20261026-r12",
- "source_commit": "34ef76e06afded8f27759c91e2949b2322571b34",
- "basis": "Live r11 runtime (addons from cd9fd63, the same as e3d3242) compared with the reviewed commit; no new addons; no new upstream apps",
+ "release": "jakh-maintenance-20261026-r13",
+ "source_commit": "23c9cc336c8d08a07813933fb799e4a070135e2d",
+ "basis": "Live r12 runtime (addons from 66ff89c, the same as 34ef76e) compared with the reviewed commit; no new addons; no new upstream apps",
  "changed": [
+  "addons/jakh_core/excel_registry.py",
   "addons/jakh_designer/README.md",
+  "addons/jakh_designer/__manifest__.py",
   "addons/jakh_designer/i18n/ar.po",
+  "addons/jakh_designer/models/__init__.py",
   "addons/jakh_designer/models/designer.py",
+  "addons/jakh_designer/models/reporting.py",
   "addons/jakh_designer/schema.py",
+  "addons/jakh_designer/security/ir.access.csv",
   "addons/jakh_designer/static/src/designer.js",
   "addons/jakh_designer/static/src/designer.xml",
-  "addons/jakh_designer/tests/test_designer.py",
+  "addons/jakh_designer/tests/__init__.py",
+  "addons/jakh_designer/views/designer_views.xml",
   "addons/jakh_mcp/models/tools.py"
  ],
- "new": [],
+ "new": [
+  "addons/jakh_designer/models/screens.py",
+  "addons/jakh_designer/static/src/screens.js",
+  "addons/jakh_designer/static/src/screens.xml",
+  "addons/jakh_designer/tests/test_screens.py"
+ ],
  "removed": []
 }
