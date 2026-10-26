@@ -46,7 +46,7 @@ USER_JOBS = {
     'document_controller': ('projects', 'Document Controller'), 'site_engineer': ('site', 'Site Engineer'),
     'commercial_manager': ('commercial', 'Commercial Manager'), 'quantity_surveyor': ('commercial', 'Quantity Surveyor'),
     'tendering_manager': ('commercial', 'Tendering Manager'), 'estimator': ('commercial', 'Estimator'),
-    'cfo': ('finance', 'Chief Financial Officer'), 'financial_controller': ('finance', 'Financial Controller'),
+    'cfo': ('finance', 'Chief Financial Officer'),
     'accountant': ('finance', 'Accountant'), 'project_accountant': ('finance', 'Project Accountant'),
     'ap_clerk': ('finance', 'Accounts Payable Clerk'), 'ar_clerk': ('finance', 'Accounts Receivable Clerk'),
     'auditor': ('finance', 'Internal Auditor'), 'purchase_manager': ('procurement', 'Purchasing Manager'),

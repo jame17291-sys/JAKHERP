@@ -21,7 +21,7 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
            'jakh_operations.menu_material_returns')
 
 # Reviewed default workspace per designation code (a menu brings its sub-menus). Designations not
-# listed (director, CFO, financial controller, accountant, auditor) keep every menu their rights
+# listed (director, CFO, accountant, auditor) keep every menu their rights
 # allow. Menus of modules that are not installed are skipped. List only menus the designation's
 # own rights open: AP/AR clerks hold no JAKH cost data and Inventory Managers do not purchase.
 DEFAULT_WORKSPACES = {

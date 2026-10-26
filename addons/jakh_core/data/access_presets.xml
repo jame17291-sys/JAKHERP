@@ -99,15 +99,6 @@
       <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance')])]" />
       <field name="readonly_business" eval="False" />
     </record>
-    <record id="access_preset_financial_controller" model="jakh.access.preset">
-      <field name="name">Financial Controller</field>
-      <field name="code">financial_controller</field>
-      <field name="description">Reviews project budgets, forecasts, variations and certificates, with native accounting posting and reconciliation, and administers accounting: journals, chart of accounts, taxes, fiscal positions and lock-date exceptions. Company lock dates and other Settings stay with the system administrator; purchasing management is not included.</field>
-      <field name="scope_default">company</field>
-      <field name="finance_scope">all</field>
-      <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance'), ref('account.group_account_manager')])]" />
-      <field name="readonly_business" eval="False" />
-    </record>
     <record id="access_preset_quality_hse" model="jakh.access.preset">
       <field name="name">Quality &amp; HSE Officer</field>
       <field name="code">quality_hse</field>
@@ -138,7 +129,7 @@
     <record id="access_preset_cfo" model="jakh.access.preset">
       <field name="name">Chief Financial Officer (CFO)</field>
       <field name="code">cfo</field>
-      <field name="description">Oversees company finance and JAKH finance approvals, with native accounting management, posting and reconciliation. Does not grant Platform Owner, Settings or procurement-manager rights.</field>
+      <field name="description">Oversees company finance and JAKH finance approvals, with native accounting management, posting and reconciliation, and sets the company lock dates. Does not grant Platform Owner, Settings or procurement-manager rights.</field>
       <field name="scope_default">company</field>
       <field name="finance_scope">all</field>
       <field name="group_ids" eval="[(6, 0, [ref('jakh_core.group_finance'), ref('account.group_account_manager')])]" />

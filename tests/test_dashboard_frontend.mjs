@@ -215,7 +215,7 @@ assert.equal(line.lines[0].split(' ')[2].split(',')[0], '320.0');
 assert.deepEqual(data(dashboard.chartRows({ series: [{ label: 'A', points: [{ label: 'x', value: 1 }] }, { label: 'B', points: [{ label: 'x', value: 2 }] }] })),
     [{ label: 'x', values: [1, 2] }]);
 // Personalise: order, hide, move, reset and save through the server method only.
-const rc = { family: 'finance_ops', layout: { order: ['reminders'], hidden: ['chart'] } };
+const rc = { family: 'finance_exec', layout: { order: ['reminders'], hidden: ['chart'] } };
 assert.deepEqual(data(dashboard.sectionOrder(rc)), ['reminders', 'kpis', 'gauges', 'chart', 'reports']);
 assert.equal(dashboard.isHidden(rc, 'chart'), true);
 dashboard.startPersonalise(rc);
@@ -226,7 +226,7 @@ assert.deepEqual(data(dashboard.state.draft), { order: ['kpis', 'reminders', 'ga
 let saved;
 dashboard.orm = { call: async (model, method, args) => { saved = [model, method, args]; return true; } };
 await dashboard.savePersonalise(rc);
-assert.deepEqual(data(saved), ['jakh.dashboard', 'set_role_centre_layout', ['finance_ops', { order: ['kpis', 'reminders', 'gauges', 'chart', 'reports'], hidden: ['reports'] }]]);
+assert.deepEqual(data(saved), ['jakh.dashboard', 'set_role_centre_layout', ['finance_exec', { order: ['kpis', 'reminders', 'gauges', 'chart', 'reports'], hidden: ['reports'] }]]);
 assert.equal(dashboard.state.editing, false);
 dashboard.startPersonalise(rc);
 dashboard.resetPersonalise();

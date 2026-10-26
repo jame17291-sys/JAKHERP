@@ -45,7 +45,7 @@ REQUIRED_MODULES = {'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assur
 
 # Demonstration people: designation preset code -> fictional name.
 PEOPLE = {
-    'director': 'Khalid Al Mansoori', 'cfo': 'Sara Haddad', 'financial_controller': 'Rajesh Menon',
+    'director': 'Khalid Al Mansoori', 'cfo': 'Sara Haddad',
     'project_manager': 'Omar Farouk', 'planner': 'Lina Kassem', 'commercial_manager': 'David Morgan',
     'quantity_surveyor': 'Priya Nair', 'tendering_manager': 'Yousef Hamdan', 'estimator': 'Anil Varghese',
     'procurement': 'Fatima Zahra', 'purchase_manager': 'Mohammed Saleh', 'subcontractor_manager': 'Tariq Aziz',
@@ -58,7 +58,7 @@ PEOPLE = {
 }
 # The workflow roles the scenario acts as.
 ACTORS = {'director': 'director', 'estimator': 'estimator', 'technical': 'site_engineer',
-          'project_manager': 'project_manager', 'procurement': 'procurement', 'finance': 'financial_controller',
+          'project_manager': 'project_manager', 'procurement': 'procurement', 'finance': 'cfo',
           'quality': 'quality_hse', 'planner': 'planner', 'commercial': 'quantity_surveyor', 'documents': 'document_controller'}
 
 CLIENTS = ['Crescent Bay Developments (Demo)', 'Sand Dune Properties (Demo)', 'Marina Gate Holdings (Demo)',
@@ -459,7 +459,7 @@ class SalesDemo(Demo):
             'name': self.next_ref('BG'), 'kind': kind, 'direction': direction, 'partner_id': partner.id,
             'bank_id': self.banks[self.counter % len(self.banks)].id, 'contract_id': contract.id if contract else False,
             'agreement_id': agreement.id if agreement else False, 'lead_id': lead.id if lead else False,
-            'amount': amount, 'issue_date': issue, 'expiry_date': expiry, 'responsible_id': self.people['financial_controller'].id})
+            'amount': amount, 'issue_date': issue, 'expiry_date': expiry, 'responsible_id': self.people['cfo'].id})
         guarantee.action_activate()
         return guarantee
 

@@ -1,4 +1,4 @@
-"""Role centres, finance families: Financial Controller, CFO and accounting staff.
+"""Role centres, finance families: CFO and accounting staff.
 
 Shared contracting helpers live here too. Every figure is read with the user's
 own permissions (no sudo), for the active company only and in its currency.
@@ -279,40 +279,6 @@ class Dashboard(models.AbstractModel):
         domain, total = self._jakh_open_moves(types, sign)
         overdue = self._jakh_total('account.move', domain + [('invoice_date_due', '<', self._jakh_today())], 'amount_residual_signed', sign)
         return self._jakh_gauge(key, label, self._jakh_ratio(overdue * 100, total), 20, 100, 'percent', 'low', action, domain)
-
-    @api.model
-    def _jakh_role_centre_finance_ops(self, period):
-        if not self.env.user.has_group(FINANCIAL):
-            return False
-        kpis = [self._jakh_certified_kpi(period), *self._jakh_invoicing_kpis(period)]
-        if self._jakh_readable('account.move', 'amount_residual_signed'):
-            kpis += [self._jakh_open_balance_kpi('receivable', self.env._('Customers owe'), CUSTOMER, 1, 'account.action_move_out_invoice_type'),
-                     self._jakh_open_balance_kpi('payable', self.env._('Owed to suppliers'), SUPPLIER, -1, 'account.action_move_in_invoice_type')]
-        kpis += [self._jakh_retention_kpi(), self._jakh_guarantee_kpi()]
-        if self._jakh_readable('account.move.line', 'balance'):
-            kpis.append(self._jakh_cash_kpi())
-        kpis = [kpi for kpi in kpis if kpi]
-        values = {kpi['key']: kpi['value'] for kpi in kpis}
-        gauges = [self._jakh_overdue_gauge('overdue_receivables', self.env._('Overdue share of receivables'), CUSTOMER, 1,
-                                           'account.action_move_out_invoice_type')]
-        if 'certified' in values and 'invoiced' in values:
-            gauges.append(self._jakh_gauge('certified_invoiced', self.env._('Certified work invoiced'),
-                                           self._jakh_ratio(values['invoiced'] * 100, values['certified']), 95, 120, 'percent', 'high',
-                                           'jakh_operations.action_payment_certificates', self._jakh_scope() + [('state', '=', 'approved')]))
-        return {
-            'kpis': kpis, 'gauges': [gauge for gauge in gauges if gauge], 'chart': self._jakh_cash_projection(),
-            'reminders': self._jakh_reminders(self._jakh_pick([
-                'certificates_submitted', 'certificates_approved', 'invoices_draft', 'bills_draft', 'entries_draft',
-                'invoices_overdue', 'bills_overdue', 'retention_releases', 'guarantees_expiring', 'cost_alerts']), self._jakh_scope()),
-            'reports': self._jakh_reports([
-                (self.env._('Cash flow forecast'), 'jakh_operations.action_cashflow_report'),
-                (self.env._('Company cash flow'), 'jakh_operations.action_company_cashflow'),
-                (self.env._('Construction control report'), 'jakh_operations.action_construction_reports'),
-                (self.env._('Unbilled work'), 'jakh_operations.action_unbilled_reports'),
-                (self.env._('Final accounts'), 'jakh_operations.action_project_final_accounts'),
-                (self.env._('Journal entries'), 'account.action_move_journal_line')]),
-            'notice': self.env._('Active company only, in its currency. Period-to-date figures are compared with the same span of the previous period. Balances are as of today and include only posted documents.'),
-        }
 
     @api.model
     def _jakh_role_centre_finance_exec(self, period):

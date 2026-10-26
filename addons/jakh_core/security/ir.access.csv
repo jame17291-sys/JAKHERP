@@ -69,3 +69,4 @@ managed_readonly_utm_campaign,managed readonly utm campaign,utm.campaign,,cud,"[
 managed_readonly_utm_medium,managed readonly utm medium,utm.medium,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_utm_source,managed readonly utm source,utm.source,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 excel_transfer_user,Excel templates and imports,jakh.excel.transfer,base.group_user,crud,
+jakh_lock_dates_manager,Accounting administrators set company lock dates,jakh.lock.dates,account.group_account_manager,crud,

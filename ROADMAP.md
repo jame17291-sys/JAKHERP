@@ -20,7 +20,7 @@ Not in r13 (`2180c94`, live on demo.jakh.net since 26 October); it ships with th
 (jakh_resources 20.0.1.3.0, whose migration gives the existing Plant & Equipment Manager the plant
 register and corrects the HR Manager and Plant & Equipment Manager descriptions).
 
-- **New designations (30 in all, 29 selectable):** Workshop Supervisor (Maintenance equipment
+- **New designations:** Workshop Supervisor (Maintenance equipment
   manager), Maintenance Technician (new `jakh_resources.group_maintenance_technician`: sees every
   request, works only its own or assigned ones; needs an employee record to raise one), Fleet
   Coordinator (Fleet officer: vehicles, contracts, odometers; services read-only). All company-wide
@@ -38,12 +38,20 @@ register and corrects the HR Manager and Plant & Equipment Manager descriptions)
   approval, billing and payment stay with finance; an agreement's retention and advance balances are
   computed for anyone who may read it (totals only, never ledger lines). AP/AR clerks' workspaces are Accounting only
   (they deliberately hold no JAKH cost data); Inventory Manager's no longer lists Purchase.
-- **Financial Controller** (owner decision, 26 October) now has the CFO's native Accounting
-  Administrator rights: journals, chart of accounts, taxes, fiscal positions and lock-date
-  exceptions (jakh_core 20.0.2.2.0 migration for existing databases). Company lock dates sit on
-  the company record, which only the system administrator edits (Settings), for the CFO too.
-- After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 30) and the roles page
-  titles.
+- **Financial Controller retired; the CFO remains** (owner decision, 26 October). jakh_core
+  20.0.2.2.0's migration moves anyone holding it to the CFO designation with exactly their groups
+  (applied version 0, so the next Manage Employee Access review applies the CFO's rights),
+  archives its View as demonstration user, audits each move and deletes the designation. Its
+  finance_ops role centre is removed. Demo seeds act as the CFO for finance; their fictional
+  Financial Controller is gone. 29 designations in all, 28 selectable.
+- **Company lock dates** (Accounting → Configuration → Lock dates, `jakh.lock.dates`): any
+  Accounting Administrator (the CFO; the Construction Director's role includes it) sets the sales,
+  purchase, tax, global and hard lock dates of their own companies without Settings or
+  company-record rights. Only those fields are written, upstream's checks still run (a hard lock
+  date never moves back and needs an explicit confirmation), a reason is required and each change
+  is audited before/after.
+- After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 29), add the three plant
+  titles to the roles page and remove "Financial Controller" from its leadership titles.
 
 ## Phase 0 — Foundations
 

@@ -1,0 +1,40 @@
+<odoo>
+  <record id="view_lock_dates_form" model="ir.ui.view">
+    <field name="name">jakh.lock.dates.form</field>
+    <field name="model">jakh.lock.dates</field>
+    <field name="arch" type="xml">
+      <form string="Company lock dates" create="0" delete="0">
+        <div class="alert alert-info" role="note">
+          Entries dated on or before a lock date are moved to a later date, following their journal's sequence. Lock-date exceptions can allow specific changes, except before the hard lock date. Every change is recorded with its reason.
+        </div>
+        <group>
+          <group>
+            <field name="company_id" options="{'no_create': True, 'no_create_edit': True}"/>
+            <field name="sale_lock_date"/>
+            <field name="purchase_lock_date"/>
+            <field name="tax_lock_date"/>
+            <field name="fiscalyear_lock_date"/>
+          </group>
+          <group>
+            <field name="hard_lock_date"/>
+            <field name="confirm_hard_lock"/>
+          </group>
+        </group>
+        <field name="reason" required="1" placeholder="For example: Q3 closed and reviewed"/>
+        <footer>
+          <button name="action_apply" type="object" string="Save lock dates" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_lock_dates" model="ir.actions.act_window">
+    <field name="name">Company lock dates</field>
+    <field name="res_model">jakh.lock.dates</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="group_ids" eval="[(4, ref('account.group_account_manager'))]"/>
+  </record>
+  <menuitem id="menu_lock_dates" name="Lock dates" parent="account.menu_finance_configuration" action="action_lock_dates"
+            sequence="1" groups="account.group_account_manager"/>
+</odoo>

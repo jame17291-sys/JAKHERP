@@ -6,7 +6,7 @@ from odoo.exceptions import AccessError, ValidationError
 # Designation preset -> role centre family. A family without an installed
 # provider falls back to the shared overview.
 ROLE_FAMILIES = {
-    'financial_controller': 'finance_ops', 'cfo': 'finance_exec', 'director': 'leadership',
+    'cfo': 'finance_exec', 'director': 'leadership',
     'project_manager': 'projects', 'planner': 'projects',
     'commercial_manager': 'commercial', 'quantity_surveyor': 'commercial',
     'tendering_manager': 'tendering', 'estimator': 'tendering',
