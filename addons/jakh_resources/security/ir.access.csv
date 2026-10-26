@@ -5,3 +5,9 @@ meter_reading_reader,Employees read hour-meter readings,jakh.equipment.meter.rea
 meter_reading_manager,Equipment managers record and correct hour-meter readings,jakh.equipment.meter.reading,maintenance.group_equipment_manager,c,
 meter_reading_technician,Technicians record readings on their machines,jakh.equipment.meter.reading,jakh_resources.group_maintenance_technician,c,"['|', ('equipment_id.technician_user_id', '=', user.id), ('equipment_id.maintenance_ids.user_ids', 'in', user.id)]"
 meter_reading_company,Hour-meter readings company scope,jakh.equipment.meter.reading,,crud,"[('company_id', 'in', company_ids + [False])]"
+maintenance_part_reader,Employees read repair parts,jakh.maintenance.part,base.group_user,r,
+maintenance_part_manager,Equipment managers list repair parts,jakh.maintenance.part,maintenance.group_equipment_manager,crud,
+maintenance_part_technician,Technicians list parts on their requests,jakh.maintenance.part,jakh_resources.group_maintenance_technician,crud,"['|', '|', ('request_id.owner_user_id', '=', user.id), ('request_id.message_partner_ids', 'in', [user.partner_id.id]), ('request_id.user_ids', 'in', user.id)]"
+maintenance_part_stores,Stores record returned quantities,jakh.maintenance.part,stock.group_stock_user,ru,
+maintenance_part_company,Repair parts company scope,jakh.maintenance.part,,crud,"[('company_id', 'in', company_ids + [False])]"
+maintenance_request_stores,Stores read maintenance requests to issue parts,maintenance.request,stock.group_stock_user,r,

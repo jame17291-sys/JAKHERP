@@ -171,6 +171,8 @@ class Dashboard(models.AbstractModel):
                  'jakh_operations.action_resource_assignments'),
                 (self.env._('Services due by hours'), 'maintenance.equipment', [('jakh_service_due', '=', True)],
                  'maintenance.hr_equipment_action'),
+                (self.env._('Repair parts waiting for stores'), 'maintenance.request',
+                 OPEN_REQUEST + [('jakh_parts_to_issue', '=', True)], REQUESTS),
                 (self.env._('Vehicle services to complete'), 'fleet.vehicle.log.services', [('state', 'in', ['new', 'running'])],
                  'fleet.fleet_vehicle_log_services_action'),
                 (self.env._('Vehicle contracts expired or due within 30 days'), 'fleet.vehicle.log.contract',

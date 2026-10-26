@@ -55,14 +55,29 @@ cost posted only after a manager or finance user accepts them.
   later, once there is history to measure.
 - Fleet keeps its own odometer; vehicles that are also equipment can use either.
 
-## Slice 3 — Spare parts on repairs
+## Slice 3 — Spare parts on repairs (built 26 October, on main)
 
-- A maintenance request lists the parts it needs (product, quantity, unit). The Storekeeper or
-  Inventory Manager issues them from a warehouse in one step to a "Plant repairs" consumption
-  location, valued by the normal stock valuation; unused parts come back by a return.
-- Technicians list parts; they never move stock or buy. A shortage goes through the normal
-  purchase requisition, not from the request.
-- Parts cost per request and per machine on the equipment form and in the plant workspace.
+- A maintenance request has a **Spare parts** tab: the stocked part, quantity needed and unit, with
+  the quantities issued, returned and still to issue. Equipment managers and the request's
+  technicians list parts; everyone may read them.
+- **Stores issue** (any stock user: Storekeeper, Inventory Manager, Procurement): "Issue parts" makes
+  one internal transfer, reserved and validated at once, from the request's store (default: the
+  company's main warehouse stock) to the company's plant repairs consumption location, valued by the
+  normal perpetual stock valuation. Stores find waiting requests under Inventory → Operations →
+  Repair parts to issue, and may read maintenance requests for that.
+- **Unused parts:** stores enter "Return now" on a line and press "Return unused parts"; the return
+  is valued at the issue's cost. Returned parts do not wait to be issued again.
+- **Set-up** (finance with the Inventory Manager): one consumption location per company ticked
+  "Plant repairs consumption", with an expense account; perpetual valuation on the parts' category;
+  the stock journal; the warehouse's internal transfer operation active. Until then the issue
+  stops with a message saying so.
+- **Controls:** technicians never move stock or buy; a shortage stops the issue and goes through a
+  purchase requisition; stock moves keep their part; issued lines and their request are never
+  deleted, and the quantity needed cannot fall below what is issued and not returned.
+- **Cost** is the value of the issues less the returns: per line, per request ("Parts cost") and per
+  machine ("Repair parts" button), for equipment managers and finance only; storekeepers and
+  technicians do not see it. Plant workspace: "Repair parts waiting for stores". A parts-cost figure
+  per period comes later, with the gauge from slice 2.
 
 ## Slice 4 — Fixed assets and depreciation
 

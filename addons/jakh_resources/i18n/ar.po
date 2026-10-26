@@ -434,6 +434,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_resource__equipment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__equipment_id
 msgid "Equipment"
 msgstr "المعدة"
 
@@ -516,6 +517,7 @@ msgstr "قراءة عداد ساعات المعدة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -779,3 +781,330 @@ msgstr "أُغلقت صيانة الساعات %(request)s عند %(hours)s سا
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Services due by hours"
 msgstr "صيانات مستحقة حسب الساعات"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_maintenance_part
+msgid "Spare part on a maintenance request"
+msgstr "قطعة غيار على طلب صيانة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_location__jakh_plant_repairs
+msgid "Plant repairs consumption"
+msgstr "استهلاك إصلاح الآليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_stock_location__jakh_plant_repairs
+msgid ""
+"Where repair parts go when stores issue them. One per company; finance sets "
+"its expense account."
+msgstr ""
+"وجهة قطع الإصلاح عند صرفها من المخازن. موقع واحد لكل شركة؛ وتحدد المالية "
+"حساب مصروفه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_move__jakh_maintenance_part_id
+msgid "Repair part"
+msgstr "قطعة الإصلاح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__request_id
+msgid "Maintenance request"
+msgstr "طلب الصيانة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__product_id
+msgid "Part"
+msgstr "القطعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__quantity
+msgid "Quantity needed"
+msgstr "الكمية المطلوبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__move_ids
+msgid "Stock moves"
+msgstr "حركات المخزون"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__is_moved
+msgid "Moved by stores"
+msgstr "حرّكتها المخازن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__issued_quantity
+msgid "Issued"
+msgstr "المصروف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__returned_quantity
+msgid "Returned"
+msgstr "المُرجَع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__remaining_quantity
+msgid "Still to issue"
+msgstr "المتبقي للصرف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__return_quantity
+msgid "Return now"
+msgstr "إرجاع الآن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_maintenance_part__return_quantity
+msgid "Unused quantity for stores to take back."
+msgstr "الكمية غير المستخدمة التي تستردها المخازن."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__cost
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_maintenance_part__cost
+msgid "Stock value of the parts issued, less the parts returned."
+msgstr "قيمة مخزون القطع المصروفة، مطروحاً منها القطع المُرجعة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_part_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_request_jakh_parts
+msgid "Spare parts"
+msgstr "قطع الغيار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_parts_location_id
+msgid "Issue parts from"
+msgstr "صرف القطع من"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_request__jakh_parts_location_id
+msgid "Empty: the company's main warehouse stock."
+msgstr "فارغ: مخزون المستودع الرئيسي للشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_parts_to_issue
+msgid "Parts waiting for stores"
+msgstr "قطع بانتظار المخازن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_parts_cost
+msgid "Parts cost"
+msgstr "تكلفة القطع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_parts_cost
+msgid "Repair parts cost"
+msgstr "تكلفة قطع الإصلاح"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_request_jakh_parts
+msgid "Issue parts"
+msgstr "صرف القطع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_request_jakh_parts
+msgid "Return unused parts"
+msgstr "إرجاع القطع غير المستخدمة"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_equipment_parts
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_parts
+msgid "Repair parts"
+msgstr "قطع الإصلاح"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_requests_parts_to_issue
+#: model:ir.ui.menu,name:jakh_resources.menu_requests_parts_to_issue
+msgid "Repair parts to issue"
+msgstr "قطع إصلاح للصرف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"The plant repairs location must be a consumption location of one company."
+msgstr "يجب أن يكون موقع إصلاح الآليات موقع استهلاك لشركة واحدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "A company has one plant repairs location."
+msgstr "للشركة موقع واحد لإصلاح الآليات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"Repair parts move only through the issue and return actions on their "
+"maintenance request."
+msgstr ""
+"لا تتحرك قطع الإصلاح إلا عبر إجراءي الصرف والإرجاع في طلب الصيانة الخاص بها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "A stock move keeps the repair part it was issued for."
+msgstr "تحتفظ حركة المخزون بقطعة الإصلاح التي صُرفت لها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Enter a quantity above zero, and a return quantity of zero or more."
+msgstr "أدخل كمية أكبر من صفر، وكمية إرجاع صفراً أو أكثر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"List stocked parts only; services and consumables are not issued from "
+"stores."
+msgstr "أدرج القطع المخزنة فقط؛ لا تُصرف الخدمات والمستهلكات من المخازن."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"A part already issued keeps its product. Add another line for a different "
+"part."
+msgstr "تحتفظ القطعة المصروفة بصنفها. أضف سطراً آخر لقطعة مختلفة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"The quantity needed cannot fall below what has been issued and not returned."
+msgstr "لا يمكن أن تقل الكمية المطلوبة عما صُرف ولم يُرجع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"A part with stock moves stays on its request. Return the unused quantity "
+"instead."
+msgstr ""
+"تبقى القطعة التي لها حركات مخزون على طلبها. أرجع الكمية غير المستخدمة بدلاً "
+"من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "A request whose parts were issued stays as the record of that repair."
+msgstr "يبقى الطلب الذي صُرفت قطعه سجلاً لذلك الإصلاح."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Stores issue and take back repair parts."
+msgstr "المخازن هي التي تصرف قطع الإصلاح وتستردها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"Finance must set up the plant repairs consumption location with an expense "
+"account, and the stock journal."
+msgstr ""
+"يجب أن تُعدّ المالية موقع استهلاك إصلاح الآليات مع حساب مصروف، ويومية "
+"المخزون."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"Activate the warehouse's internal transfer operation to move repair parts."
+msgstr "فعّل عملية التحويل الداخلي في المستودع لنقل قطع الإصلاح."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "The parts could not be reserved. Refresh availability and try again."
+msgstr "تعذّر حجز القطع. حدّث التوفر وحاول مرة أخرى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "The parts move could not be completed."
+msgstr "تعذّر إكمال حركة القطع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Issue parts to an open maintenance request."
+msgstr "اصرف القطع لطلب صيانة مفتوح."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "No parts are waiting to be issued."
+msgstr "لا توجد قطع بانتظار الصرف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "%(part)s needs perpetual stock valuation with an inventory account."
+msgstr "تحتاج %(part)s إلى تقييم مخزون مستمر مع حساب مخزون."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid ""
+"Not enough %(part)s in %(location)s: %(available)s available, %(needed)s "
+"needed. Raise a purchase requisition for the shortage."
+msgstr ""
+"لا يكفي %(part)s في %(location)s: المتوفر %(available)s والمطلوب %(needed)s."
+" ارفع طلب شراء للنقص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Parts issued by stores: %(picking)s."
+msgstr "قطع صرفتها المخازن: %(picking)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Enter the unused quantity to return on the parts first."
+msgstr "أدخل أولاً الكمية غير المستخدمة المراد إرجاعها على القطع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Return no more %(part)s than was issued and not yet returned."
+msgstr "لا ترجع من %(part)s أكثر مما صُرف ولم يُرجع بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Return parts issued from different stores separately."
+msgstr "أرجع القطع المصروفة من مخازن مختلفة كلاً على حدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/parts.py:0
+msgid "Unused parts returned to stores: %(picking)s."
+msgstr "قطع غير مستخدمة أُرجعت إلى المخازن: %(picking)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Repair parts waiting for stores"
+msgstr "قطع إصلاح بانتظار المخازن"

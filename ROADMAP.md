@@ -66,7 +66,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    forward (corrections with a reason), hours added by completed bookings, a service interval
    per machine that opens one preventive request when due and records the service when closed,
    a daily check and a "Services due by hours" reminder.
-3. Spare parts on repairs, issued from stores.
+3. **Spare parts on repairs.** On main since 26 Oct, not live: parts listed on a maintenance request,
+   issued and taken back by stores in one step at perpetual stock value, parts cost per request and
+   per machine for equipment managers and finance, and a "Repair parts waiting for stores" reminder.
 4. Fixed assets and depreciation (Community has no asset module); later an internal hire rate.
 
 ## Phase 0 — Foundations

@@ -722,3 +722,79 @@ class TestJakhResources(TransactionCase):
         later.action_prepare_actual()
         self.assertFalse(self.env['jakh.equipment.meter.reading'].search([('booking_id', '=', later.id)]))
         self.assertEqual(crane.jakh_meter_hours, 5020)
+
+    def stores_setup(self):
+        """Perpetual valuation, a stocked part and a consumption location, as finance would set them."""
+        def account(code, kind):
+            return self.env['account.account'].create({'name': 'QA parts ' + kind, 'code': code, 'account_type': kind,
+                                                       'company_ids': [Command.set(self.company.ids)]})
+        inventory, expense = account('QAP901', 'asset_current'), account('QAP902', 'expense')
+        journal = self.env['account.journal'].create({'name': 'QA parts stock', 'code': 'QAPS', 'type': 'general',
+                                                      'company_id': self.company.id})
+        self.company.write({'account_stock_journal_id': journal.id, 'account_stock_valuation_id': inventory.id})
+        category = self.env['product.category'].create({
+            'name': 'QA spare parts', 'property_valuation': 'real_time', 'property_cost_method': 'standard',
+            'property_stock_valuation_account_id': inventory.id, 'property_account_expense_categ_id': expense.id})
+        part = self.env['product.product'].create({'name': 'QA hydraulic filter', 'type': 'consu', 'is_storable': True,
+                                                   'standard_price': 25, 'categ_id': category.id})
+        warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.company.id)], limit=1)
+        warehouse.int_type_id.write({'active': True})
+        repairs = self.env['stock.location'].create({'name': 'QA plant repairs', 'usage': 'inventory',
+                                                     'company_id': self.company.id, 'valuation_account_id': expense.id})
+        self.env['stock.quant']._update_available_quantity(part, warehouse.lot_stock_id, 10)
+        return part, warehouse, repairs
+
+    def test_stores_issue_repair_parts_at_stock_value_and_take_back_unused_ones(self):
+        part, warehouse, repairs = self.stores_setup()
+        technician = self.apply(self.wizard('maintenance_technician', 'qa.resources.parts.mechanic'))
+        storekeeper = self.apply(self.wizard('storekeeper', 'qa.resources.parts.stores'))
+        plant = self.apply(self.wizard('plant_manager', 'qa.resources.parts.plant'))
+        dozer = self.env['maintenance.equipment'].create({'name': 'QA Dozer parts'})
+        request = self.env['maintenance.request'].create({'name': 'QA hydraulic leak repair', 'equipment_id': dozer.id,
+                                                          'maintenance_type': 'corrective', 'user_ids': [Command.set(technician.ids)]})
+        Parts = self.env['jakh.maintenance.part']
+        # Listed by the technician; checked below with full rights.
+        line = Parts.with_user(technician).create({'request_id': request.id, 'product_id': part.id, 'quantity': 4}).with_env(self.env)
+        self.assertTrue(request.jakh_parts_to_issue)
+        for user in (technician, storekeeper):
+            self.assertNotIn('cost', Parts.with_user(user).fields_get(), 'costs stay with equipment managers and finance')
+        with self.assertRaises(AccessError):
+            request.with_user(technician).action_jakh_issue_parts()
+        with self.assertRaisesRegex(UserError, 'plant repairs consumption location'):
+            request.with_user(storekeeper).action_jakh_issue_parts()
+        repairs.write({'jakh_plant_repairs': True})
+        request.with_user(storekeeper).action_jakh_issue_parts()
+        self.assertEqual((line.issued_quantity, line.remaining_quantity, line.cost), (4, 0, 100))
+        self.assertFalse(request.jakh_parts_to_issue)
+        Quants = self.env['stock.quant']
+        self.assertEqual(Quants._get_available_quantity(part, warehouse.lot_stock_id), 6)
+        self.assertEqual(request.with_user(plant).jakh_parts_cost, 100)
+        self.assertEqual(dozer.with_user(plant).jakh_parts_cost, 100)
+        # One unused filter goes back to stores at the value it left with, and is not issued again.
+        line.with_user(storekeeper).write({'return_quantity': 1})
+        request.with_user(storekeeper).action_jakh_return_parts()
+        self.assertEqual((line.returned_quantity, line.return_quantity, line.remaining_quantity, line.cost), (1, 0, 0, 75))
+        self.assertEqual(Quants._get_available_quantity(part, warehouse.lot_stock_id), 7)
+        line.with_user(storekeeper).write({'return_quantity': 4})
+        with self.assertRaises(UserError), self.cr.savepoint():
+            request.with_user(storekeeper).action_jakh_return_parts()
+        line.with_user(storekeeper).write({'return_quantity': 0})
+        # A shortage goes through purchasing, never from the request.
+        short = Parts.with_user(technician).create({'request_id': request.id, 'product_id': part.id, 'quantity': 50})
+        with self.assertRaisesRegex(UserError, 'Not enough'):
+            request.with_user(storekeeper).action_jakh_issue_parts()
+        reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
+        self.assertEqual(reminders['Repair parts waiting for stores'], 1)
+        short.with_user(technician).unlink()
+        # Issued lines and their request stay as the record of the repair; moves keep their part.
+        for action in (lambda: line.with_user(technician).unlink(), lambda: line.with_user(technician).write({'quantity': 2}),
+                       lambda: request.unlink()):
+            with self.assertRaises(UserError), self.cr.savepoint():
+                action()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['stock.move'].create({
+                'product_id': part.id, 'product_uom_qty': 1, 'uom_id': part.uom_id.id, 'location_id': warehouse.lot_stock_id.id,
+                'location_dest_id': repairs.id, 'jakh_maintenance_part_id': line.id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['stock.location'].create({'name': 'QA second repairs', 'usage': 'inventory', 'company_id': self.company.id,
+                                               'jakh_plant_repairs': True})
