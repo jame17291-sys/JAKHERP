@@ -22,7 +22,8 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
 
 # Reviewed default workspace per designation code (a menu brings its sub-menus). Designations not
 # listed (director, CFO, financial controller, accountant, auditor) keep every menu their rights
-# allow. Menus of modules that are not installed are skipped.
+# allow. Menus of modules that are not installed are skipped. List only menus the designation's
+# own rights open: AP/AR clerks hold no JAKH cost data and Inventory Managers do not purchase.
 DEFAULT_WORKSPACES = {
     'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
                           'jakh_operations.menu_payment_certificates', 'jakh_portal.menu_applications',
@@ -33,10 +34,10 @@ DEFAULT_WORKSPACES = {
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
                            'jakh_operations.menu_purchase_requests'),
     'storekeeper': _STORES,
-    'inventory_manager': _STORES + ('purchase.menu_purchase_root', REPORTS),
+    'inventory_manager': _STORES + (REPORTS,),
     'procurement': _PROCUREMENT,
     'purchase_manager': _PROCUREMENT + (REPORTS,),
-    'subcontractor_manager': ('purchase.menu_purchase_root', 'jakh_operations.menu_subcontract_finance',
+    'subcontractor_manager': ('jakh_operations.menu_subcontract_finance',
                               'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses',
                               'jakh_operations.menu_service_reversals', 'jakh_operations.menu_project_contracts',
                               'jakh_portal.menu_applications', 'contacts.menu_contacts'),
@@ -57,11 +58,15 @@ DEFAULT_WORKSPACES = {
     'document_controller': ('jakh_core.menu_assurance', REPORTS),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds', REPORTS),
-    'ap_clerk': ('account.menu_finance', 'purchase.menu_purchase_root', 'jakh_operations.menu_subcontract_finance'),
-    'ar_clerk': ('account.menu_finance', 'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_contract_cash_documents'),
+    'ap_clerk': ('account.menu_finance',),
+    'ar_clerk': ('account.menu_finance',),
     'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', REPORTS),
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
-    'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments'),
+    'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
+                      'jakh_operations.menu_plant_register'),
+    'workshop_supervisor': ('maintenance.menu_maintenance_title',),
+    'maintenance_technician': ('maintenance.menu_maintenance_title',),
+    'fleet_coordinator': ('fleet.menu_root',),
 }
 
 

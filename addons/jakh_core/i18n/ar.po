@@ -3413,3 +3413,8 @@ msgstr "تستورد بصلاحياتك أنت. الأعمدة التي لا ي�
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Your role cannot read %s."
 msgstr "لا يسمح دورك بقراءة %s."
+
+#. module: jakh_core
+#: model:res.groups,name:jakh_core.group_plant
+msgid "Plant and equipment coordination"
+msgstr "تنسيق الآليات والمعدات"

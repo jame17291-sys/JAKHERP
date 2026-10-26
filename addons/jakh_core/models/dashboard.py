@@ -16,6 +16,7 @@ ROLE_FAMILIES = {
     'quality_hse': 'quality_docs', 'document_controller': 'quality_docs',
     'accountant': 'accounting', 'project_accountant': 'accounting', 'ap_clerk': 'accounting', 'ar_clerk': 'accounting',
     'auditor': 'audit', 'hr_manager': 'hr', 'timekeeper': 'hr', 'plant_manager': 'plant',
+    'workshop_supervisor': 'plant', 'maintenance_technician': 'plant', 'fleet_coordinator': 'plant',
 }
 PERIODS = ('month', 'quarter', 'year')
 SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports')

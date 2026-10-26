@@ -4,6 +4,8 @@ from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
+from odoo.addons.jakh_core.models.workspace import DEFAULT_WORKSPACES
+
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestJakhWorkspace(TransactionCase):
@@ -70,3 +72,18 @@ class TestJakhWorkspace(TransactionCase):
         self.assertFalse(self.preset('director').workspace_effective_ids)
         self.assertIsNone(director._jakh_workspace_menus())
         self.assertIn('jakh_core.menu_wbs', self.visible(director))
+
+    def test_every_default_workspace_menu_opens_for_its_designation(self):
+        """A workspace may only list menus the designation's own rights can open."""
+        checked = 0
+        for code, xmlids in DEFAULT_WORKSPACES.items():
+            preset = self.preset(code)
+            if not preset.available:
+                continue
+            visible = self.visible(self.person(code, 'qa.workspace.all.' + code))
+            for xmlid in xmlids:
+                if self.env.ref(xmlid, raise_if_not_found=False):
+                    checked += 1
+                    with self.subTest(designation=code, menu=xmlid):
+                        self.assertIn(xmlid, visible, 'a workspace menu its designation cannot open')
+        self.assertTrue(checked)

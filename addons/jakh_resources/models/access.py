@@ -1,8 +1,9 @@
 """Reviewed resource-app capabilities for designation access presets.
 
 jakh_core validates presets against its own reviewed group list. This addon
-adds the native HR, attendance, timesheet, maintenance and fleet groups to that
-list, only in databases where it is installed. jakh_core's closure check still
+adds the native HR, attendance, timesheet, maintenance and fleet groups, and its
+own maintenance technician group, to that list, only in databases where it is
+installed. jakh_core's closure check still
 rejects any preset that grants system administration, ownership or external
 users.
 """
@@ -19,7 +20,7 @@ RESOURCE_GROUPS = (
     'hr_holidays.group_hr_holidays_user', 'hr_holidays.group_hr_holidays_manager',
     'hr_attendance.group_hr_attendance_user', 'hr_attendance.group_hr_attendance_manager',
     'hr_timesheet.group_hr_timesheet_user', 'hr_timesheet.group_hr_timesheet_approver',
-    'maintenance.group_equipment_manager',
+    'maintenance.group_equipment_manager', 'jakh_resources.group_maintenance_technician',
     'fleet.fleet_group_user', 'fleet.fleet_group_manager',
 ) + SELF_SERVICE_GROUPS
 

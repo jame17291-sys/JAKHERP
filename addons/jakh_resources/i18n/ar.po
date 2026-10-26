@@ -138,24 +138,31 @@ msgstr "طلبات الصيانة"
 #: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
 msgid ""
 "Manages employee records, time off, attendance and all timesheets with "
-"native Employees, Time Off and Attendance administrator rights. Payroll, WPS"
-" and Settings administration are not included."
+"native Employees, Time Off and Attendance administrator rights. Upstream "
+"Odoo also makes HR officers Maintenance equipment managers, for equipment "
+"issued to employees. Payroll, WPS and Settings administration are not "
+"included."
 msgstr ""
 "يدير سجلات الموظفين والإجازات والحضور وجميع الجداول الزمنية بصلاحيات المسؤول"
-" الأصلية في تطبيقات الموظفين والإجازات والحضور. لا يشمل الرواتب أو نظام "
-"حماية الأجور أو إدارة الإعدادات."
+" الأصلية في تطبيقات الموظفين والإجازات والحضور. ويمنح Odoo الأصلي مسؤولي "
+"الموارد البشرية أيضاً صلاحيات مدير المعدات في تطبيق الصيانة، للمعدات "
+"المسلّمة للموظفين. لا يشمل الرواتب أو نظام حماية الأجور أو إدارة الإعدادات."
 
 #. module: jakh_resources
 #: model:jakh.access.preset,description:jakh_resources.access_preset_plant_manager
 msgid ""
 "Manages plant and equipment, maintenance requests, and the vehicle fleet "
-"with its contracts, services and costs. Includes native Maintenance "
-"equipment manager and Fleet administrator rights; purchasing, stores and "
-"finance approvals remain separate."
+"with its contracts, services and costs. Keeps the plant register used for "
+"project bookings and sees every plant booking, without cost accounts. "
+"Includes native Maintenance equipment manager and Fleet administrator "
+"rights; booking plant to projects, purchasing, stores and finance approvals "
+"remain separate."
 msgstr ""
 "يدير الآليات والمعدات وطلبات الصيانة وأسطول المركبات بعقودها وخدماتها "
-"وتكاليفها. يشمل صلاحيات مدير المعدات الأصلية في تطبيق الصيانة وصلاحيات مسؤول"
-" الأسطول؛ وتبقى اعتمادات المشتريات والمخازن والمالية منفصلة."
+"وتكاليفها. يحتفظ بسجل الآليات المستخدم في حجزها للمشاريع ويطّلع على جميع "
+"حجوزات الآليات، دون حسابات التكلفة. يشمل صلاحيات مدير المعدات الأصلية في "
+"تطبيق الصيانة وصلاحيات مسؤول الأسطول؛ ويبقى حجز الآليات للمشاريع واعتمادات "
+"المشتريات والمخازن والمالية منفصلة."
 
 #. module: jakh_resources
 #. odoo-python
@@ -363,3 +370,62 @@ msgstr "دون هيكل تقسيم العمل"
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_reported_on
 msgid "Reported on"
 msgstr "تاريخ البلاغ"
+
+#. module: jakh_resources
+#: model:res.groups,name:jakh_resources.group_maintenance_technician
+msgid "Maintenance technician"
+msgstr "فني صيانة"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,name:jakh_resources.access_preset_workshop_supervisor
+msgid "Workshop Supervisor"
+msgstr "مشرف الورشة"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,description:jakh_resources.access_preset_workshop_supervisor
+msgid ""
+"Runs the workshop: keeps the equipment register, schedules preventive "
+"maintenance, assigns technicians and closes maintenance requests, with "
+"native Maintenance equipment manager rights. Fleet, plant bookings, "
+"purchasing and finance remain with their own roles."
+msgstr ""
+"يدير الورشة: يحتفظ بسجل المعدات، ويجدول الصيانة الوقائية، ويكلّف الفنيين، "
+"ويغلق طلبات الصيانة، بصلاحيات مدير المعدات الأصلية في تطبيق الصيانة. ويبقى "
+"الأسطول وحجز الآليات للمشاريع والمشتريات والمالية لأدوارها الخاصة."
+
+#. module: jakh_resources
+#: model:jakh.access.preset,name:jakh_resources.access_preset_maintenance_technician
+msgid "Maintenance Technician"
+msgstr "فني صيانة"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,description:jakh_resources.access_preset_maintenance_technician
+msgid ""
+"Sees the equipment register and every maintenance request, and updates and "
+"closes the requests assigned to them or that they raised. Does not grant "
+"equipment administration, fleet, purchasing or finance."
+msgstr ""
+"يطّلع على سجل المعدات وجميع طلبات الصيانة، ويحدّث الطلبات المسندة إليه أو "
+"التي رفعها ويغلقها. لا يمنح إدارة المعدات أو الأسطول أو المشتريات أو "
+"المالية."
+
+#. module: jakh_resources
+#: model:jakh.access.preset,name:jakh_resources.access_preset_fleet_coordinator
+msgid "Fleet Coordinator"
+msgstr "منسق الأسطول"
+
+#. module: jakh_resources
+#: model:jakh.access.preset,description:jakh_resources.access_preset_fleet_coordinator
+msgid ""
+"Keeps vehicle records, registration, insurance and lease contracts, odometer"
+" readings and driver assignments with native Fleet officer rights, which "
+"upstream Odoo pairs with Maintenance equipment manager rights so vehicles "
+"can be serviced as equipment. Fleet service records are read-only; recording"
+" service costs, fleet settings and the cost report remain with the Plant & "
+"Equipment Manager."
+msgstr ""
+"يحتفظ بسجلات المركبات وعقود التسجيل والتأمين والإيجار وقراءات العداد وتعيين "
+"السائقين، بصلاحيات موظف الأسطول الأصلية التي يقرنها Odoo الأصلي بصلاحيات "
+"مدير المعدات في تطبيق الصيانة لصيانة المركبات كمعدات. سجلات خدمات الأسطول "
+"للاطلاع فقط، ويبقى تسجيل تكاليف الخدمات وإعدادات الأسطول وتقرير التكاليف لدى"
+" مدير الآليات والمعدات."

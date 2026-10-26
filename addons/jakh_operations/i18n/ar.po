@@ -15662,3 +15662,8 @@ msgstr "ساعة ضائعة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.request_list_excel
 msgid "Excel"
 msgstr "Excel"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_plant_register
+msgid "Plant register"
+msgstr "سجل الآليات"

@@ -85,13 +85,14 @@ class TestJakhAccessSetupViews(TransactionCase):
 
     def test_preset_search_and_arabic_data_follow_native_catalogs(self):
         Presets = self.env['jakh.access.preset'].with_user(self.administrator)
-        # jakh_resources (HR, plant and fleet) adds the Plant & Equipment Manager
-        # and makes HR Manager and Timekeeper available; payroll never is.
+        # jakh_resources (HR, plant and fleet) adds the Plant & Equipment Manager, Workshop
+        # Supervisor, Maintenance Technician and Fleet Coordinator, and makes HR Manager and
+        # Timekeeper available; payroll never is.
         resources = bool(self.env['ir.module.module'].search_count([('name', '=', 'jakh_resources'), ('state', '=', 'installed')]))
         all_presets = Presets.search([('code', 'not like', 'custom_%')])
-        self.assertEqual(len(all_presets), 27 if resources else 26)
+        self.assertEqual(len(all_presets), 30 if resources else 26)
         selectable = Presets.search([('active', '=', True), ('available', '=', True)])
-        self.assertEqual(len(selectable), 26 if resources else 23)
+        self.assertEqual(len(selectable), 29 if resources else 23)
         unavailable = ('payroll_officer',) if resources else ('hr_manager', 'payroll_officer', 'timekeeper')
         self.assertFalse(selectable.filtered(lambda p: p.code in unavailable))
         for preset in all_presets:

@@ -1,0 +1,9 @@
+<odoo>
+  <!-- Upstream Maintenance has one group (Equipment Manager); every employee may already work on
+       requests they raised or are assigned to. Technicians also see the whole workshop queue. -->
+  <record id="group_maintenance_technician" model="res.groups">
+    <field name="name">Maintenance technician</field>
+    <field name="privilege_id" ref="jakh_core.privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+</odoo>
