@@ -18,6 +18,8 @@ class TestScreens(TransactionCase):
                 'company_id': cls.env.company.id, 'company_ids': [Command.set(companies.ids)]})
         # TransactionCase's uid1 is the inactive system identity; real calls run as enrolled people.
         cls.admin = user('screens-admin', 'jakh_core.group_platform_owner')
+        # A Settings administrator with no business role: reads every custom screen, edits none.
+        cls.settings_admin = user('screens-settings', 'base.group_system')
         cls.editor = user('screens-editor', 'jakh_core.group_quality')
         # The auditor role is assigned only through Users & Access; planning reads here instead.
         cls.reader = user('screens-reader', 'jakh_core.group_planner')
@@ -142,21 +144,23 @@ class TestScreens(TransactionCase):
         self.assertEqual([row['x_name'] for row in data['rows']], ['Inspector A', 'Driver B'])
         self.assertEqual([group['name'] for group in data['groups']], ['Inspection', 'Delivery'])
         self.assertTrue(Reports.export_xlsx(report['id'])['xlsx'])
-        # Automations act with the owner's rights: Settings administrators only read this screen.
-        Rules = self.env['jakh.designer.automation'].with_user(self.admin).with_context(allowed_company_ids=companies)
+        # Automations act with the owner's rights; a Settings administrator only reads this screen.
+        # (The platform owner could act: Construction Director includes Quality / HSE, an editor here.)
+        owner = self.settings_admin
+        Rules = self.env['jakh.designer.automation'].with_user(owner).with_context(allowed_company_ids=companies)
         self.assertFalse(next(item for item in Rules.get_automation_catalog()['models'] if item['model'] == model)['can_act'])
         todo = {'trigger': 'created', 'watch_field': '', 'action': 'activity', 'field': '', 'value': '', 'summary': 'Brief the visitor'}
         with self.assertRaises(AccessError):
             Rules.save_rule('Brief new visitors', model, self.env.company.id, todo)
         quality = self.env.ref('jakh_core.group_quality')
-        self.admin.write({'group_ids': [Command.link(quality.id)]})   # now holds an editing role
+        owner.write({'group_ids': [Command.link(quality.id)]})   # now holds an editing role
         self.assertTrue(next(item for item in Rules.get_automation_catalog()['models'] if item['model'] == model)['can_act'])
         rule = Rules.save_rule('Brief new visitors', model, self.env.company.id, todo)
         Rules.set_enabled(rule['id'], True)   # the records already there are the baseline
         newcomer = Records.create({'x_name': 'Surveyor C', 'x_company_id': self.env.company.id})
         Rules.run_rule_now(rule['id'])
         self.assertEqual(newcomer.activity_ids.mapped('summary'), ['Brief the visitor'])
-        self.assertEqual(newcomer.activity_ids.user_id, self.admin)
+        self.assertEqual(newcomer.activity_ids.user_id, owner)
         self.assertFalse(first.activity_ids)
         changed = Rules.save_rule('Note inspections', model, self.env.company.id, {
             'trigger': 'changed', 'watch_field': reason, 'action': 'custom_field', 'field': note,
@@ -167,7 +171,7 @@ class TestScreens(TransactionCase):
         self.assertEqual(newcomer[note], 'Check the inspection badge')
         self.assertFalse(first[note])
         # Taking the editing role away pauses the rule instead of failing every five minutes.
-        self.admin.write({'group_ids': [Command.unlink(quality.id)]})
+        owner.write({'group_ids': [Command.unlink(quality.id)]})
         result = Rules.run_rule_now(rule['id'])
         self.assertEqual(result['last_error'], 'The rule no longer passes its checks; rule paused.')
         self.assertFalse(Rules.browse(rule['id']).enabled)
