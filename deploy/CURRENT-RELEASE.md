@@ -3,6 +3,85 @@
 Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
+## Prepared, not live: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`): AI apps prepare drafts through the Excel import
+
+Step 4 of the AI/Excel/Studio plan in `ROADMAP.md`, first slice; how it works in `docs/MCP.md`,
+"Drafts through the Excel import". A connection may prepare drafts when the app asks for the
+scope `jakh.drafts`, Settings allows AI drafts (new switch, on by default) and the person leaves
+"Also let it prepare drafts" ticked on the consent page; it then gets `list_import_screens`,
+`preview_import` and `import_drafts` over jakh_core's Excel engine: preview always rolled back,
+then exactly the previewed rows, all or none, drafts only, the person's own rights, recorded in
+Business Audit. Existing connections and API keys stay read-only. Merged into `main` as
+`f97d839` (branch `mcp-drafts`). Release commit `c20698f`.
+
+Parent: the live r10 (`jakh-maintenance-r10-live`, image `sha256:b39bad8f…db70`, source manifest
+`ba9e512c…1d77`, runtime manifest `b37d27d9…bef3`, from r10's build receipt). Upgrades
+`jakh_mcp`; 13 addon files (12 changed, 1 new) since r10's `29ca986`; a new column
+`jakh_mcp_grant.access` (existing connections `read`); no version changes, no new modules, no
+upstream apps, gateway unchanged; the live data stays as it is.
+
+Checked locally (26 October 2026): a new synthetic database installed with r10's addons
+(`29ca986`) and then `-u jakh_mcp` with r11's, as the cut-over does: exit 0, no ERROR lines, 815
+tables before and after, no business table changed, versions unchanged, the column and the
+consent tick-box present. Portable 486 tests green; native 400 tests (11 addons) green on a new
+synthetic database (`f97d839`). CI: four jobs green on `f97d839`; its native job again could
+not download the Odoo source from nightly.odoo.com.
+
+**The golden copy is retaken**, as after every release (a new image; the reset refuses a copy
+from another one).
+
+Owner steps (nothing runs until you run it; paste each output as text; stop at any output that
+starts with `STOPPED` or prints nothing where a line is expected). Every VM line starts with a
+check that it is on the VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a
+minute at `backup`, a few minutes at `cutover`, a minute or two at `golden`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q c20698f && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r11-ship
+   ```
+   then send it to the VM (it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r11 && tar -C ~/.jakh-releases/maintenance-20261026-r11 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r11' < /home/jame17291/jakh-r11-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+   print `c20698f Release r11 …`), then pause the nightly reset (must print `inactive`):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r11/source log --oneline -1
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** `facts` (`jakh-maintenance-r10-live` running r10's image), `build` (no downtime),
+   `backup`, `rehearse` (on a copy):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r11-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r11-build.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r11-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r11-rehearse.out; }
+   ```
+   `build` must show `"changed": 12, "new": 1, "ok": true`; the rehearsal's top lines
+   `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
+5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
+   gateway as since r1), then `restart-check`:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r11-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r11-cutover.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   ```
+6. **VM, right after:** retake the golden copy and start the nightly reset again (`plan` names
+   `jakh-maintenance-r11-live`; `install` shows `"golden_matches_running_erp": true` and ends
+   with `active`):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   ```
+
+That is the whole release. Only if a stage fails after the cut-over and before new live writes,
+ask before doing anything: the release tool's rollback stage restores the final backup and
+starts r10 again, and the golden copy then has to be retaken with this `$D`.
+
 ## Current hosted release: ERP r10 at demo.jakh.net (`jakh-maintenance-20261026-r10`), live 25 October 2026, 22:54 UTC: the AI connection address explains itself in a browser
 
 The owner ran every VM stage from `29ca986` on 25 October (26 October in the UAE). The first
