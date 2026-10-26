@@ -29,7 +29,8 @@ business table changed, versions unchanged; the r12 form keeps its fields; a scr
 there takes a record, lists in Form Designer and sits under Custom screens; the compiled backend
 bundle carries Screen Builder (that check rolled back). Portable 500 tests green; native 407
 tests (11 addons) green on a new synthetic database (`23c9cc3`), and the whole Screen Builder
-flow was run in a browser on it; CI on `23c9cc3`: all five jobs green.
+flow was run in a browser on it; CI on `23c9cc3` and the release commit `2180c94`: all five
+jobs green.
 
 **The golden copy is retaken**, as after every release (a new image; the reset refuses a copy
 from another one). The reset tool is unchanged (`install` shows the same `b9612704…1d80`).
