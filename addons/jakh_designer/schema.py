@@ -256,3 +256,79 @@ def export_xml(design_id, name, model, base_xmlid, layout, registered_fields):
     arch.append(ET.fromstring(inherited_arch(design_id, layout)))
     ET.indent(root)
     return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(root, encoding='unicode')
+
+
+# Custom screens: a new record type with its own list, form and menu. Its form fields are added
+# in Form Designer like any supported form; a screen definition holds only the rest, chosen
+# from these lists (the Designer maps each key to a reviewed menu or access group).
+# Menus that open no screen of their own, so a child never hides a direct link.
+SCREEN_MENUS = ('custom', 'assurance', 'estimates', 'reports')
+SCREEN_GROUPS = ('everyone', 'manager', 'project_manager', 'technical', 'quality', 'estimator',
+                 'commercial', 'commercial_reviewer', 'planner', 'procurement', 'storekeeper',
+                 'document_controller', 'finance', 'auditor')
+READ_ONLY_GROUPS = frozenset({'auditor'})
+MAX_COLUMNS = 8
+
+
+def _group_keys(value, minimum):
+    if not isinstance(value, list) or not minimum <= len(value) <= len(SCREEN_GROUPS) or len(set(value)) != len(value):
+        raise ValueError('Choose the access groups from the list, each once.')
+    if any(not isinstance(key, str) or key not in SCREEN_GROUPS for key in value):
+        raise ValueError('Choose the access groups from the list, each once.')
+    return [key for key in SCREEN_GROUPS if key in value]
+
+
+def validate_screen(value, columns_available=None):
+    """Return a detached canonical screen definition. `columns_available` are the published
+    form field ids a list may show (None: not checked yet, before the first publication)."""
+    _keys(value, {'schema', 'label', 'title_label', 'menu', 'readers', 'editors', 'columns'})
+    if type(value['schema']) is not int or value['schema'] != 1:
+        raise ValueError('Unsupported screen schema.')
+    if value['menu'] not in SCREEN_MENUS:
+        raise ValueError('Choose a menu from the list.')
+    readers, editors = _group_keys(value['readers'], 1), _group_keys(value['editors'], 1)
+    if not set(editors) <= set(readers):
+        raise ValueError('Everyone who can add and change records must also be able to open the screen.')
+    if set(editors) & READ_ONLY_GROUPS:
+        raise ValueError('The read-only auditor role cannot add or change records.')
+    columns = value['columns']
+    if (not isinstance(columns, list) or len(columns) > MAX_COLUMNS or len(set(columns)) != len(columns)
+            or any(not isinstance(key, str) or not IDENTIFIER.fullmatch(key) for key in columns)):
+        raise ValueError('Choose up to 8 different list columns.')
+    if columns_available is not None and not set(columns) <= set(columns_available):
+        raise ValueError('A list column must be a published field of this screen\'s form.')
+    return {'schema': 1, 'label': _text(value['label']), 'title_label': _text(value['title_label']),
+            'menu': value['menu'], 'readers': readers, 'editors': editors, 'columns': list(columns)}
+
+
+def screen_model(screen_id):
+    if type(screen_id) is not int or screen_id < 1:
+        raise ValueError('Invalid screen identity.')
+    return f'x_jakh_s{screen_id}'
+
+
+def screen_arches(screen_id, definition, design_id=None, registered_fields=None, archived_label='Archived'):
+    """The screen's own form, list and search views. The form has a sheet for Form Designer to
+    extend; list columns are published Form Designer fields with their access groups."""
+    definition = validate_screen(definition, list(registered_fields or {}) if design_id else [])
+    form = ET.Element('form', {'string': definition['label']})
+    sheet = ET.SubElement(form, 'sheet')
+    title = ET.SubElement(sheet, 'div', {'class': 'oe_title'})
+    ET.SubElement(title, 'label', {'for': 'x_name'})
+    ET.SubElement(ET.SubElement(title, 'h1'), 'field', {'name': 'x_name'})
+    main = ET.SubElement(sheet, 'group', {'name': f'jakh_screen_{screen_id}_main'})
+    ET.SubElement(main, 'field', {'name': 'x_company_id', 'groups': 'base.group_multi_company',
+                                  'options': "{'no_create': True}"})
+    ET.SubElement(main, 'field', {'name': 'x_active', 'invisible': 'True'})
+    ET.SubElement(form, 'chatter')
+    listing = ET.Element('list', {'string': definition['label']})
+    ET.SubElement(listing, 'field', {'name': 'x_name'})
+    for key in definition['columns']:
+        ET.SubElement(listing, 'field', {'name': field_name(design_id, key),
+                                         'groups': VISIBILITY[registered_fields[key]['visibility']]})
+    ET.SubElement(listing, 'field', {'name': 'x_company_id', 'groups': 'base.group_multi_company'})
+    search = ET.Element('search', {'string': definition['label']})
+    ET.SubElement(search, 'field', {'name': 'x_name'})
+    ET.SubElement(search, 'filter', {'name': 'archived', 'string': archived_label, 'domain': "[('x_active', '=', False)]"})
+    return {name: ET.tostring(node, encoding='unicode') for name, node in
+            (('form', form), ('list', listing), ('search', search))}

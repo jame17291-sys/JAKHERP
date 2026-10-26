@@ -117,7 +117,10 @@ Steps, in order:
    dropdown, link and amount fields in the Form Designer
    (`addons/jakh_designer/README.md`), and showing a field only when a condition holds and
    requiring it always or conditionally, from another added field or the form's status; AI
-   Designer drafts can use both. Next: custom screens, automations.
+   Designer drafts can use both. **Slice 3 prepared 26 Oct on branch `studio-screens`, not
+   live:** Screen Builder makes custom screens (a new record type with its own list, form and
+   menu, role access, company scope, archive instead of delete); their fields come from Form
+   Designer. Next: custom screens in reports and automations, richer automations.
 6. Formulas (spreadsheet style, own parser, compiled to stored computed fields).
 7. Python for the Developer role, as above.
 

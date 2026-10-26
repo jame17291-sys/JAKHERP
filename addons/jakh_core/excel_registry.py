@@ -178,6 +178,8 @@ EXCLUDED = {
     'jakh.designer.design': 'Designer configuration, made in Form Designer',
     'jakh.designer.report': 'Designer configuration, made in Report Builder',
     'jakh.designer.revision': 'Designer publication audit',
+    'jakh.designer.screen': 'Designer configuration, made in Screen Builder',
+    'jakh.designer.screen.revision': 'Designer publication audit',
     'jakh.estimate.version': 'Immutable tender study snapshots',
     'jakh.implementation.import': 'The implementation workbook itself',
     'jakh.integration.binding': 'Approved P6 / Jisr / plant source mappings, set by the integration owner',

@@ -45,12 +45,24 @@ class JakhDesign(models.Model):
         if not self.env.user.has_group('base.group_system'):
             raise AccessError(self.env._('Only Settings administrators can use Form Designer.'))
 
+    def _screen(self, model):
+        """The published custom screen whose record type is `model`, if any."""
+        if not isinstance(model, str) or not model.startswith('x_jakh_s'):
+            return self.env['jakh.designer.screen']
+        return self.env['jakh.designer.screen'].sudo().search([('model_id.model', '=', model)], limit=1)
+
+    def _base_view(self, model):
+        """The form a design extends: a supported business form or a custom screen's own form."""
+        if isinstance(model, str) and model in TARGETS:
+            return self.env.ref(TARGETS[model][1])
+        return self._screen(model).form_view_id or None
+
     def _target(self, model):
         self._guard()
-        if not isinstance(model, str) or model not in TARGETS:
+        view = self._base_view(model)
+        if not view:
             raise ValidationError(self.env._('This model is outside the supported designer scope.'))
         self.env[model].check_access('read')
-        view = self.env.ref(TARGETS[model][1])
         if view.model != model or view.type != 'form' or view.inherit_id:
             raise ValidationError(self.env._('The supported base form is not available.'))
         if not view._get_combined_arch().xpath('/form/sheet'):
@@ -97,12 +109,16 @@ class JakhDesign(models.Model):
     def get_catalog(self):
         self._guard()
         models_ = []
-        for model, (label, xmlid) in TARGETS.items():
+        # The supported business forms, then the published custom screens (Screen Builder).
+        entries = [(model, self.env._(label), xmlid, False) for model, (label, xmlid) in TARGETS.items()]
+        entries += [(screen.model_id.model, screen.name, False, True) for screen in
+                    self.env['jakh.designer.screen'].sudo().search([('model_id', '!=', False)])]
+        for model, label, xmlid, is_screen in entries:
             try:
                 self._target(model)
             except AccessError:
                 continue
-            models_.append({'model': model, 'label': self.env._(label), 'base_xmlid': xmlid,
+            models_.append({'model': model, 'label': label, 'base_xmlid': xmlid, 'screen': is_screen,
                             'amounts': bool(self._currency_field(model)), 'states': self._states(model)})
         return {'models': models_, 'designs': [self._payload(row) for row in self.search([('target_model', 'in', [entry['model'] for entry in models_])])],
                 'link_targets': self._link_targets(),
@@ -127,7 +143,7 @@ class JakhDesign(models.Model):
         described = self.env[model].fields_get(['state'], attributes=['type', 'selection']).get('state')
         if not described or described['type'] != 'selection':
             return []
-        if not self.env.ref(TARGETS[model][1])._get_combined_arch().xpath('//field[@name="state"]'):
+        if not self._base_view(model)._get_combined_arch().xpath('//field[@name="state"]'):
             return []
         return [{'value': value, 'label': label} for value, label in described['selection']]
 
@@ -164,7 +180,8 @@ class JakhDesign(models.Model):
             return self._payload(existing)
         layout = {'schema': 1, 'tabs': [{'id': 'tab_details', 'label': self.env._('Additional details'),
             'sections': [{'id': 'section_details', 'label': self.env._('Custom information'), 'fields': []}]}]}
-        design = super(JakhDesign, self.sudo()).create({'name': TARGETS[model][0], 'target_model': model,
+        name = TARGETS[model][0] if model in TARGETS else self._screen(model).name
+        design = super(JakhDesign, self.sudo()).create({'name': name, 'target_model': model,
             'base_view_id': view.id, 'draft_layout': layout, 'company_id': self.env.company.id})
         return self._payload(design)
 
@@ -276,6 +293,8 @@ class JakhDesign(models.Model):
         design = self._locked(design_id)
         if not design.published_revision_id:
             raise UserError(self.env._('Publish a design before exporting it.'))
+        if design.target_model not in TARGETS:
+            raise UserError(self.env._('XML export covers the supported business forms; a custom screen is not exported yet.'))
         layout = design.published_revision_id.layout
         xml = export_xml(design.id, design.name, design.target_model, TARGETS[design.target_model][1],
                          layout, design.registered_fields or {})

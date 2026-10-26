@@ -1,10 +1,10 @@
-# JAKH Form, Report and Automation Builders
+# JAKH Form, Screen, Report and Automation Builders
 
 Independent LGPL-3 Community addon. No Enterprise Studio code or assets are used.
 This is a deliberately bounded customization tool, not full Studio equivalence.
 
 Settings administrators open **Administration → Form Designer / Report Builder /
-Automation Builder**. Native model, record, field and company permissions remain
+Automation Builder / Screen Builder**. Native model, record, field and company permissions remain
 authoritative. Being a Settings administrator does not grant financial access.
 
 ## Forms
@@ -51,6 +51,32 @@ access groups and copy behavior. It contains no business records. An administrat
 must review and package an export before applying it to another installation;
 there is no arbitrary XML import button. Use the same metadata identity when
 maintaining an exported addon, and test upgrades in isolation.
+
+## Custom screens
+
+**Screen Builder** makes a new kind of record (for example site visitors or toolbox talks) with
+its own list, form and menu. A screen is a native custom record type (`x_jakh_s<id>`) with a
+title, a company and an archive flag, and the chatter for notes and attachments. Its fields are
+added in Form Designer like any supported form ("Design its form"): every field type there and
+show/require conditions apply; amounts are not offered (a screen has no currency of its own).
+
+- **Menu:** Custom screens (a new JAKH menu, shown only when someone can open a screen in it),
+  Quality, HSE & Specifications, Tender & BOQ or Reports: menus that open no screen of their
+  own, so a new child never hides a direct link. People also need access to that menu.
+- **Access:** for each reviewed JAKH role (or all internal users), whether it can open the
+  screen and whether it can add and change records; editing implies opening, at least one role
+  adds records, and the read-only auditor only reads. Settings administrators can always open
+  it. Nobody deletes: records are archived. One restriction keeps every record inside the
+  person's companies; each record belongs to one company, set from the current company.
+- **List:** the record title, then up to 8 published fields of its form, in the chosen order;
+  financial-only fields show only to the financial data role.
+
+Save a draft, confirm the customer-database scope and publish; publishing again applies a new
+name, title label, menu, access or columns. Hiding a screen removes its menu only: records,
+access and history stay. History is immutable. A screen is never deleted here, and its record
+type never changes. Reports, automations and XML export cover the supported business forms;
+custom screens are not offered there yet, and Excel import does not cover them (list export
+does, like every list).
 
 ## Reports
 

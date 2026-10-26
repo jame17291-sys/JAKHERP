@@ -8,4 +8,8 @@
   <record id="action_automation_builder" model="ir.actions.client"><field name="name">Automation Builder</field><field name="tag">jakh_automation_builder</field></record>
   <menuitem id="menu_report_builder" name="Report Builder" parent="jakh_core.menu_administration" action="action_report_builder" sequence="41" groups="base.group_system"/>
   <menuitem id="menu_automation_builder" name="Automation Builder" parent="jakh_core.menu_administration" action="action_automation_builder" sequence="42" groups="base.group_system"/>
+  <record id="action_screen_builder" model="ir.actions.client"><field name="name">Screen Builder</field><field name="tag">jakh_screen_builder</field></record>
+  <menuitem id="menu_screen_builder" name="Screen Builder" parent="jakh_core.menu_administration" action="action_screen_builder" sequence="43" groups="base.group_system"/>
+  <!-- Published custom screens go here by default; it shows only when someone can open one of them. -->
+  <menuitem id="menu_custom_screens" name="Custom screens" parent="jakh_core.menu_construction" sequence="85"/>
 </odoo>

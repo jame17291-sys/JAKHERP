@@ -21,8 +21,16 @@ export class JakhFormDesigner extends Component {
     setup() {
         this.orm = useService('orm');
         this.action = useService('action');
-        onWillStart(() => this.load());
+        // Screen Builder's "Design its form" opens a custom screen's form directly.
+        onWillStart(async () => {
+            await this.load();
+            if (this.state.selectedModel && this.state.selectedModel === this.props.action?.context?.jakh_designer_model) {
+                await this.openDesign();
+            }
+        });
     }
+    get businessForms() { return this.state.catalog.models.filter(item => !item.screen); }
+    get screenForms() { return this.state.catalog.models.filter(item => item.screen); }
 
     get fieldTypes() {
         return [{type: 'char', label: _t('Text')}, {type: 'text', label: _t('Long text')},
@@ -117,7 +125,9 @@ export class JakhFormDesigner extends Component {
     async load() {
         return this.run(async () => {
             this.state.catalog = await this.orm.call('jakh.designer.design', 'get_catalog', []);
-            this.state.selectedModel = this.state.catalog.models[0]?.model || '';
+            const wanted = this.props.action?.context?.jakh_designer_model;
+            this.state.selectedModel = this.state.catalog.models.some(item => item.model === wanted)
+                ? wanted : this.state.catalog.models[0]?.model || '';
         });
     }
     accept(design) {

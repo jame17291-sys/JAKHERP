@@ -177,4 +177,38 @@ class TestDesignerSchema(unittest.TestCase):
                 schema.validate_layout(value)
 
 
+    def test_screen_definitions_are_bounded_to_reviewed_menus_roles_and_published_columns(self):
+        screen = {'schema': 1, 'label': 'Site visitors', 'title_label': 'Visitor', 'menu': 'custom',
+                  'readers': ['auditor', 'quality'], 'editors': ['quality'], 'columns': ['field_reason']}
+        cleaned = schema.validate_screen(screen, ['field_reason', 'field_fee'])
+        self.assertEqual(cleaned['readers'], ['quality', 'auditor'], 'roles keep the reviewed order')
+        self.assertEqual(schema.screen_model(4), 'x_jakh_s4')
+        for change in ({'menu': 'administration'}, {'menu': 'projects'}, {'readers': []}, {'editors': []},
+                       {'readers': ['quality'], 'editors': ['planner']}, {'readers': ['auditor'], 'editors': ['auditor']},
+                       {'readers': ['quality', 'quality']}, {'readers': ['base.group_system']}, {'columns': ['field_other']},
+                       {'columns': ['f%d' % index for index in range(9)]}, {'label': ''}, {'title_label': 'x' * 101},
+                       {'schema': 2}, {'domain': "[(1, '=', 1)]"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                schema.validate_screen(dict(screen, **change), ['field_reason'] + ['f%d' % index for index in range(9)])
+        with self.assertRaises(ValueError):
+            schema.validate_screen(screen, [])   # before publication a list shows only the title
+
+    def test_screen_views_have_a_title_company_archive_and_chatter(self):
+        screen = {'schema': 1, 'label': 'Site <visitors>', 'title_label': 'Visitor', 'menu': 'custom',
+                  'readers': ['everyone'], 'editors': ['everyone'], 'columns': ['field_fee', 'field_reason']}
+        registered = {'field_reason': {'visibility': 'internal'}, 'field_fee': {'visibility': 'financial'}}
+        arches = schema.screen_arches(3, screen, 7, registered, 'مؤرشف')
+        form, listing, search = (ET.fromstring(arches[kind]) for kind in ('form', 'list', 'search'))
+        self.assertEqual(form.get('string'), 'Site <visitors>')
+        self.assertTrue(form.findall('./sheet'), 'Form Designer extends /form/sheet')
+        self.assertEqual([node.get('name') for node in form.iter('field')], ['x_name', 'x_company_id', 'x_active'])
+        self.assertIsNotNone(form.find('./chatter'))
+        self.assertEqual([(node.get('name'), node.get('groups')) for node in listing.iter('field')], [
+            ('x_name', None), ('x_jakh_d7_field_fee', 'jakh_core.group_financial'),
+            ('x_jakh_d7_field_reason', 'base.group_user'), ('x_company_id', 'base.group_multi_company')])
+        self.assertEqual(search.find('filter').get('string'), 'مؤرشف')
+        self.assertEqual(form.findall('.//button'), [])
+        with self.assertRaises(ValueError):
+            schema.screen_arches(3, screen)   # no columns before its form has published fields
+
 if __name__ == '__main__': unittest.main()

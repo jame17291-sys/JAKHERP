@@ -4,6 +4,8 @@ designer_revision_admin_read,Form Designer publication history,jakh.designer.rev
 designer_report_admin_read,Report builder administrators,jakh.designer.report,base.group_system,r,
 designer_automation_admin_read,Automation builder administrators,jakh.designer.automation,base.group_system,r,
 designer_automation_receipt_admin_read,Automation audit administrators,jakh.designer.automation.receipt,base.group_system,r,
+designer_screen_admin_read,Screen Builder administrators,jakh.designer.screen,base.group_system,r,
+designer_screen_revision_admin_read,Screen Builder publication history,jakh.designer.screen.revision,base.group_system,r,
 designer_report_company,Report company scope,jakh.designer.report,,r,"[('company_id', 'in', company_ids)]"
 designer_rule_company,Automation company scope,jakh.designer.automation,,r,"[('company_id', 'in', company_ids)]"
 designer_receipt_company,Automation audit company scope,jakh.designer.automation.receipt,,r,"[('company_id', 'in', company_ids)]"
