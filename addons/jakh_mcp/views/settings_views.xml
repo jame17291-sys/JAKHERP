@@ -20,7 +20,7 @@
             </div>
           </setting>
           <setting id="jakh_mcp_drafts_allowed" string="AI apps may prepare drafts" invisible="not jakh_mcp_allowed"
-                   help="A connected AI app may also prepare drafts through the reviewed Excel import of the screens that have one, when the person allows it on the consent page: previewed first, all rows or none, only drafts, with the person's own rights. Nothing is approved, posted, paid or deleted. Off: every AI connection only reads.">
+                   help="A connected AI app may also prepare drafts through the reviewed Excel import of the screens that have one, when the person allows it on the consent page: previewed first, all rows or none, only drafts, with the person's own rights. A Settings administrator's app may also save Designer form drafts and private report definitions; a person publishes them. Nothing is approved, posted, paid or deleted. Off: every AI connection only reads.">
             <field name="jakh_mcp_drafts_allowed"/>
           </setting>
         </block>

@@ -116,8 +116,8 @@ class TestMcp(HttpCase):
                          headers={'Content-Type': 'application/json', 'Accept': 'application/json, text/event-stream',
                                   'Authorization': 'Bearer ' + token})
 
-    def tool(self, token, name, **arguments):
-        response = self.rpc(token, 'tools/call', {'name': name, 'arguments': arguments})
+    def tool(self, token, tool_name, /, **arguments):
+        response = self.rpc(token, 'tools/call', {'name': tool_name, 'arguments': arguments})
         self.assertEqual(response.status_code, 200, response.text)
         result = response.json()['result']
         return result, (json.loads(result['content'][0]['text']) if not result['isError'] else result['content'][0]['text'])
@@ -474,3 +474,67 @@ class TestMcp(HttpCase):
         result, text = self.tool(theirs['access_token'], 'import_drafts', preview_id=preview['preview_id'])
         self.assertTrue(result['isError'])
         self.assertEqual(Wbs.search([('code', '=', 'W1')]).name, 'Draft structure')
+
+    # ------------------------------------------------------------------ Designer drafts (Settings administrators)
+
+    def test_a_settings_administrator_prepares_designer_drafts_and_nothing_is_published(self):
+        if 'jakh.designer.design' not in self.env:
+            self.skipTest('jakh_designer is not installed')
+        admin = new_test_user(self.env, login='qa.mcp.admin', password='qa.mcp.admin.pass',
+                              groups='base.group_system,jakh_core.group_manager',
+                              company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        # Drafts allowed, but no Settings rights: no Designer tools.
+        _client, manager, _code, _verifier = self.connect(user=self.manager, password='qa.mcp.manager.pass',
+                                                          scope='jakh.read jakh.drafts', drafts=True)
+        self.assertNotIn('save_form_draft', self.tool_names(manager['access_token']))
+        result, text = self.tool(manager['access_token'], 'save_form_draft', model='jakh.wbs', layout={})
+        self.assertTrue(result['isError'])
+        self.assertIn('Settings administrator', text)
+        # A Settings administrator on a read-only connection: none either.
+        _client, read, _code, _verifier = self.connect(user=admin, password='qa.mcp.admin.pass')
+        self.assertNotIn('list_designer_items', self.tool_names(read['access_token']))
+        _client, tokens, _code, _verifier = self.connect(user=admin, password='qa.mcp.admin.pass',
+                                                         scope='jakh.read jakh.drafts', drafts=True)
+        token = tokens['access_token']
+        names = self.tool_names(token)
+        self.assertEqual(names[-4:], ['list_designer_items', 'describe_report_fields', 'save_form_draft', 'save_report'])
+        self.assertFalse([name for name in names if 'publish' in name], 'publishing stays with a person')
+        init = self.rpc(token, 'initialize', {'protocolVersion': '2025-06-18'}).json()['result']
+        self.assertIn('Designer drafts', init['instructions'])
+        result, items = self.tool(token, 'list_designer_items')
+        self.assertFalse(result['isError'], items)
+        wbs_form = next(form for form in items['forms'] if form['model'] == 'jakh.wbs')
+        self.assertFalse(wbs_form['published'])
+        layout = {'schema': 1, 'tabs': [{'id': 'tab_site', 'label': 'Site details', 'sections': [
+            {'id': 'section_site', 'label': 'Site', 'fields': [
+                {'id': 'field_crew', 'label': 'Crew size', 'type': 'integer', 'visibility': 'internal'}]}]}]}
+        result, saved = self.tool(token, 'save_form_draft', model='jakh.wbs', layout=layout,
+                                  **({'expected_version': wbs_form['version']} if wbs_form['design_id'] else {}))
+        self.assertFalse(result['isError'], saved)
+        self.assertFalse(saved['published'])
+        design = self.env['jakh.designer.design'].sudo().browse(saved['design_id'])
+        self.assertEqual(design.draft_layout['tabs'][0]['label'], 'Site details')
+        self.assertFalse(design.published_revision_id)
+        self.assertFalse(self.env['ir.model.fields'].sudo().search([('model', '=', 'jakh.wbs'), ('name', '=like', 'x_jakh_d%')]),
+                         'no field exists until a person publishes')
+        result, text = self.tool(token, 'save_form_draft', model='jakh.wbs', layout=layout, expected_version=saved['version'] - 1)
+        self.assertTrue(result['isError'])
+        self.assertIn('changed this design', text)
+        result, text = self.tool(token, 'save_form_draft', model='jakh.wbs', layout=layout)
+        self.assertTrue(result['isError'])
+        self.assertIn('expected_version', text)
+        project = self.env['project.project'].create({'name': 'QA Designer Tower', 'company_id': self.company.id})
+        self.env['jakh.wbs'].create({'project_id': project.id, 'code': 'QA-R1', 'name': 'Report row'})
+        result, described = self.tool(token, 'describe_report_fields', model='jakh.wbs')
+        self.assertIn('code', [field['name'] for field in described['fields']])
+        spec = {'columns': ['code', 'name'], 'group_by': '', 'order': 'id asc',
+                'filters': [{'field': 'code', 'operator': '=', 'value': 'QA-R1'}]}
+        result, report = self.tool(token, 'save_report', name='QA WBS list', model='jakh.wbs', spec=spec)
+        self.assertFalse(result['isError'], report)
+        self.assertEqual((report['total_records'], report['preview']), (1, [{'code': 'QA-R1', 'name': 'Report row'}]))
+        self.assertEqual(self.env['jakh.designer.report'].sudo().browse(report['report_id']).owner_id, admin)
+        result, text = self.tool(token, 'save_report', name='QA WBS list', model='jakh.wbs', spec={'columns': ['code']})
+        self.assertTrue(result['isError'])
+        operations = self.env['jakh.audit.event'].sudo().search([('actor_id', '=', admin.id), ('operation', '=like', 'mcp.%')]).mapped('operation')
+        for operation in ('mcp.list_designer_items', 'mcp.save_form_draft', 'mcp.describe_report_fields', 'mcp.save_report'):
+            self.assertIn(operation, operations)

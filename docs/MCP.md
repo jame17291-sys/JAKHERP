@@ -84,6 +84,22 @@ jakh_core's Excel engine (`docs/EXCEL.md`) as a filled workbook would; the rows 
 
 The instructions the server sends ask the app to show the person the preview before importing.
 
+### Designer drafts (Settings administrators)
+
+On a drafts connection used by a Settings administrator (the Designer's own rule), on a
+system with `jakh_designer`, four more tools go through the Designer's controlled API
+(`addons/jakh_designer/README.md`). Nothing is ever published by an AI app:
+
+| Tool | What it does |
+|---|---|
+| `list_designer_items` | The twelve forms the Form Designer can extend, with each one's draft layout, version, whether it is published and the field types that can no longer change; the layout rules; your saved report definitions; the record types reports can use. |
+| `describe_report_fields` | The fields a report on one record type can show, group or filter on, and the rules for a report definition. |
+| `save_form_draft` | Saves a whole layout (extra tabs, sections and optional fields; the original form stays) as the form's draft, version-checked so it never overwrites an administrator's newer change. The form people use does not change: no field or view exists until a Settings administrator previews and publishes it in Administration, Form Designer. |
+| `save_report` | Saves a report definition private to the person (up to 12 columns, grouping, up to 8 filters, order) for one company and previews its first 20 records with the person's own rights. Exporting and printing stay in Administration, Report Builder. |
+
+Other people, read-only connections and API keys do not see these tools. Automations are not
+offered: enabling one acts on records, which is not a draft.
+
 ## Audit
 
 Business Audit records `mcp.connected`, `mcp.disconnected`, `mcp.<tool>` (client, model or

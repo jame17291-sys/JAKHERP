@@ -108,7 +108,9 @@ Steps, in order:
    Designer drafts). **First slice merged into `main` 26 Oct (`f97d839`), release r11 prepared for demo.jakh.net, not live:** a connection
    the person allows to prepare drafts (scope `jakh.drafts`, a consent tick-box, a Settings switch)
    gets `list_import_screens`, `preview_import` and `import_drafts` over the Excel engine
-   (`docs/MCP.md`). Designer drafts follow.
+   (`docs/MCP.md`). **Designer drafts prepared 26 Oct on branch `designer-drafts`, not live:** for Settings
+   administrators, Form Designer layout drafts (published only by a person) and private report definitions
+   with a preview (`docs/MCP.md`, "Designer drafts").
 5. Studio zero code: dropdown/link/amount fields, any data-entry form, custom
    screens with list, form and menu, conditional show/require, richer
    automations.

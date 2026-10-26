@@ -9,6 +9,11 @@ The draft tools (DRAFT_TOOLS) are offered only on a connection the person allowe
 drafts (controllers/mcp.py). They go through jakh_core's Excel engine like a filled workbook:
 a preview that is always rolled back, then an import of exactly the previewed rows, all or
 none, drafts only, recorded in Business Audit. They never approve, post, pay or delete.
+
+The Designer tools (DESIGNER_TOOLS) are offered on such a connection to a Settings
+administrator when jakh_designer is installed. They use the Designer's own controlled API:
+form layouts are saved as drafts (save_draft, version-checked) and never published here;
+report definitions are saved private to their owner and previewed with the person's rights.
 """
 import re
 from datetime import date, datetime
@@ -423,6 +428,75 @@ class McpTools(models.AbstractModel):
         return {'imported': True, 'sheets': {transfer._title(SHEETS[model]['title']): counts for model, counts in summary.items()},
                 'notes': notes, 'next': 'The records are drafts. People review, submit and approve them on their screens.'}
 
+    # ------------------------------------------------------------------ Designer drafts (Settings administrators)
+
+    def _tool_list_designer_items(self):
+        Design, Report = self.env['jakh.designer.design'], self.env['jakh.designer.report']
+        catalog = Design.get_catalog()
+        designs = {design['model']: design for design in catalog['designs']}
+        forms = []
+        for entry in catalog['models']:
+            design = designs.get(entry['model'])
+            forms.append({'model': entry['model'], 'label': entry['label'],
+                          'design_id': design['id'] if design else None,
+                          'version': design['version'] if design else None,
+                          'published': bool(design and design['published_revision_id']),
+                          'draft_layout': design['layout'] if design else None,
+                          'published_field_types': {key: spec['type'] for key, spec in (design['registered_fields'] if design else {}).items()}})
+        reports = Report.search([('company_id', 'in', self.env.companies.ids)])
+        return {
+            'forms': forms,
+            'form_rules': ('A layout is {"schema": 1, "tabs": [{"id", "label", "sections": [{"id", "label", "fields": '
+                           '[{"id", "label", "type", "visibility"}]}]}]}: 1-10 tabs, 1-20 sections per tab, at most 30 '
+                           'sections and 80 fields; ids are unique, lowercase, start with a letter, at most 24 letters, digits '
+                           'or _; labels 1-100 characters; type is char, text, boolean, integer, float, date or datetime; '
+                           'visibility is internal or financial. The fields are added to the form; the original form stays. '
+                           'A field type that was published cannot change. Pass the design\'s version as expected_version.'),
+            'reports': [{'id': row.id, 'name': row.name, 'model': row.target_model, 'company_id': row.company_id.id,
+                         'version': row.version, 'spec': row.spec} for row in reports],
+            'report_models': [{'model': entry['model'], 'label': entry['label']} for entry in catalog['models']],
+            'next': 'Forms are only saved as drafts: a Settings administrator previews and publishes them in Administration, '
+                    'Form Designer. Report definitions are private to you; call describe_report_fields before save_report.'}
+
+    def _tool_describe_report_fields(self, model):
+        if not isinstance(model, str):
+            raise ToolInputError('model is one of report_models from list_designer_items.')
+        fields_ = self.env['jakh.designer.report']._field_catalog(model)
+        return {'model': model, 'fields': [
+            {'name': name, 'label': item['string'], 'type': item['type'],
+             **({'options': [label for _value, label in item['selection']]} if item.get('selection') else {})}
+            for name, item in sorted(fields_.items())],
+            'spec_rules': ('spec is {"columns": [1-12 distinct field names], "group_by": "" or one selected column that is '
+                           'not text, float or monetary, "filters": [at most 8 {"field", "operator", "value"}; operators '
+                           '= != ilike > >= < <=; ilike only for text], "order": "id asc", "id desc", "create_date asc" or '
+                           '"create_date desc"}.')}
+
+    def _tool_save_form_draft(self, model, layout, expected_version=None):
+        Design = self.env['jakh.designer.design']
+        if not isinstance(model, str):
+            raise ToolInputError('model is one of forms from list_designer_items.')
+        existing = Design.search([('target_model', '=', model)], limit=1)
+        if existing and expected_version is None:
+            raise ToolInputError('This form already has a design: pass its version from list_designer_items as expected_version.')
+        design = Design.create_design(model) if not existing else {'id': existing.id, 'version': existing.version}
+        saved = Design.save_draft(design['id'], expected_version if existing else design['version'], layout)
+        return {'design_id': saved['id'], 'version': saved['version'], 'published': bool(saved['published_revision_id']),
+                'next': 'Saved as a draft only: the form people use has not changed. A Settings administrator previews '
+                        'the draft and publishes it in Administration, Form Designer.'}
+
+    def _tool_save_report(self, name, model, spec, company_id=None, report_id=None, expected_version=None):
+        Report = self.env['jakh.designer.report']
+        company = company_id if company_id is not None else self.env.company.id
+        saved = Report.save_report(name, model, company, spec, report_id=report_id or False,
+                                   expected_version=expected_version if expected_version is not None else False)
+        data = Report.get_report_data(saved['id'], limit=20)
+        columns = [column['key'] for column in data['columns']]
+        return {'report_id': saved['id'], 'version': saved['version'], 'total_records': data['total'],
+                'columns': [{'field': column['key'], 'label': column['label']} for column in data['columns']],
+                'preview': [{key: row['_display'].get(key, '') for key in columns} for row in data['rows']],
+                'next': 'Saved as your private report definition (preview: the first 20 records). Open it in '
+                        'Administration, Report Builder to export it to Excel or CSV, or to print it.'}
+
     @api.model
     def _run_tool(self, name, arguments):
         method = getattr(self, '_tool_' + name, None) if name in TOOLS else None
@@ -505,5 +579,29 @@ TOOLS = dict([
           {'preview_id': {'type': 'integer', 'description': 'The preview_id preview_import returned.'}}, ['preview_id'],
           annotations=_DRAFTS),
 ])
-# Offered only on a connection the person allowed to prepare drafts (controllers/mcp.py).
+_LAYOUT = {'type': 'object', 'description': 'The whole form layout, as form_rules in list_designer_items describes it.'}
+_SPEC = {'type': 'object', 'description': 'The report definition, as spec_rules in describe_report_fields describes it.'}
+TOOLS.update([
+    _tool('list_designer_items', 'List Designer forms and reports', 'The forms the Form Designer can extend (with each '
+          'one\'s draft layout, version and whether it is published), the layout rules, your saved report definitions and '
+          'the record types reports can use. Settings administrators only.'),
+    _tool('describe_report_fields', 'Report fields', 'The fields a report on one record type can show, group or filter on, '
+          'and the rules for a report definition.', {'model': _MODEL}, ['model']),
+    _tool('save_form_draft', 'Save a form draft', 'Save extra fields, sections and tabs for one supported form as the '
+          'Form Designer\'s draft. Nothing changes on the form people use: a Settings administrator previews and publishes '
+          'the draft. Replaces the whole draft layout.',
+          {'model': _MODEL, 'layout': _LAYOUT,
+           'expected_version': {'type': 'integer', 'description': 'The design\'s version from list_designer_items (omit only '
+                                                                  'when the form has no design yet).'}},
+          ['model', 'layout'], annotations=_DRAFTS),
+    _tool('save_report', 'Save a report definition', 'Save a private report definition (columns, grouping, filters, order) '
+          'for one company and preview its first 20 records with your own rights. Pass report_id and expected_version to '
+          'change one of your saved reports.',
+          {'name': {'type': 'string', 'maxLength': 100}, 'model': _MODEL, 'spec': _SPEC, 'company_id': _COMPANY,
+           'report_id': {'type': 'integer'}, 'expected_version': {'type': 'integer'}},
+          ['name', 'model', 'spec'], annotations=_DRAFTS),
+])
+# Offered only on a connection the person allowed to prepare drafts (controllers/mcp.py); the
+# Designer tools also need a Settings administrator and jakh_designer.
 DRAFT_TOOLS = ('list_import_screens', 'preview_import', 'import_drafts')
+DESIGNER_TOOLS = ('list_designer_items', 'describe_report_fields', 'save_form_draft', 'save_report')
