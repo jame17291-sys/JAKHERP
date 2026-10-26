@@ -299,7 +299,8 @@ modules, no upstream apps, the live data kept as it is.
   numbered steps' code blocks.
 
 **r11 (prepared 26 October 2026; parent: live r10).** AI apps prepare drafts through the Excel
-import when the person allows it (`jakh_mcp`, step 4's first slice, `docs/MCP.md`); a new column
+import when the person allows it, and Designer drafts for Settings administrators (`jakh_mcp`,
+step 4's two slices, `docs/MCP.md`); a new column
 on `jakh_mcp_grant` (`access`, existing rows `read`), no version changes, no new modules, no
 upstream apps, the live data kept as it is.
 
@@ -310,7 +311,8 @@ upstream apps, the live data kept as it is.
   `EXPECTED_PARENT_RUNTIME` = r10's runtime manifest (`b37d27d9…bef3`),
   `EXPECTED_FILE_COUNT = 13` (12 changed + 1 new).
 - `expected-delta.json`: the 13 `jakh_mcp` files since r10's addons (`29ca986`, the same as
-  `17b9f4c`); `source_commit` is `f97d839`.
+  `17b9f4c`); `source_commit` was `f97d839` (Excel drafts), then `e3d3242` (Designer drafts
+  too, the same 13 files) before anything ran on the VM.
 - Retake the demo's golden copy after the cut-over (a new image, and the new column).
 - Owner steps: every VM line starts with a hostname check, so a line pasted into Cloud Shell
   stops before doing anything; the rollback stays out of the code blocks.

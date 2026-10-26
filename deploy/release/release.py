@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Staged, receipt-keeping controller for the jakh-maintenance-20261026-r11 release
-(AI apps prepare drafts through the Excel import when the person allows it; parent: the
-live r10 ERP at demo.jakh.net).
+(AI apps prepare drafts through the Excel import, and Designer drafts for Settings
+administrators, when the person allows it; parent: the live r10 ERP at demo.jakh.net).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -82,7 +82,8 @@ CANDIDATE_TAG = 'jakh-erp:maintenance-20261026-r11'
 REHEARSAL = 'jakh-maint-r11-rehearsal'
 # r11: jakh_mcp lets AI apps prepare drafts through the Excel import when the person allows it
 # (scope jakh.drafts, consent tick-box, Settings switch, three tools; a new column on
-# jakh_mcp_grant). No version changes, no new modules.
+# jakh_mcp_grant), and Designer drafts for Settings administrators (four tools over the
+# Designer's own API; nothing is published). No version changes, no new modules.
 MODULES = ('jakh_mcp',)   # upgraded with -u
 NEW_MODULES = ()          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with

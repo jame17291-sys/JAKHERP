@@ -1,6 +1,6 @@
 {
  "release": "jakh-maintenance-20261026-r11",
- "source_commit": "f97d839ad68c71cae2c2c9d4ce56292d0e0a4a9a",
+ "source_commit": "e3d3242bf25a41ecf9b5576633049f842eb787bd",
  "basis": "Live r10 runtime (addons from 29ca986, the same as 17b9f4c) compared with the reviewed commit; no new addons; no new upstream apps",
  "changed": [
   "addons/jakh_mcp/access.py",
