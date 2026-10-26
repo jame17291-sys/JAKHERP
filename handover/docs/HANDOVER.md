@@ -22,7 +22,8 @@ safely), and Excel export for every user; r8 added read-only AI connections (MCP
 imports (preview first, drafts only) for the first data-entry screens (`docs/EXCEL.md`); r10
 makes the AI connection address show a how-to page (English/Arabic) when opened in a browser;
 r11 lets AI apps prepare drafts when the person allows it: through the Excel import, and Designer
-form drafts and private reports for Settings administrators (`docs/MCP.md`).
+form drafts and private reports for Settings administrators (`docs/MCP.md`). r12 (prepared,
+not live) adds Studio fields and conditions to the Form Designer.
 `deploy/CURRENT-RELEASE.md` is the
 authority for current container, image and volume identities; the checkpoint
 table below is historical.

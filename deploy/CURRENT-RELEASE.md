@@ -3,6 +3,88 @@
 Updated 26 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
+## Prepared, not live: ERP r12 at demo.jakh.net (`jakh-maintenance-20261026-r12`): Studio fields and conditions in the Form Designer
+
+Step 5 of the AI/Excel/Studio plan in `ROADMAP.md`, slices 1 and 2; how they work in
+`addons/jakh_designer/README.md`, "Forms". A Settings administrator can add dropdown (1 to 30
+choices), link (one record of a reviewed type, no quick-create) and amount fields (in the form's
+own currency), and show any added field only when a condition holds and require it always or
+only when a condition holds, from another added field or the form's status. Conditions become
+the native view's `invisible`/`required` expressions; no free-form expression is accepted. AI
+Designer drafts get the same rules and each form's status steps. Merged into `main` as `10b6ec4`
+(branch `studio-fields`) and `34ef76e` (branch `studio-conditions`). Release commit `66ff89c`.
+
+Parent: the live r11 (`jakh-maintenance-r11-live`, image `sha256:ba7aa9e6…936fc`, source manifest
+`8ef04e88…8dce4`, runtime manifest `e738bcb0…c4ba`, from r11's build receipt). Upgrades
+`jakh_designer` and `jakh_mcp`; 8 addon files changed (7 `jakh_designer`, 1 `jakh_mcp`), none
+new, since r11's `cd9fd63`; no new tables or columns, no version changes, no new modules, no
+upstream apps, gateway unchanged; the live data stays as it is, published designs included.
+
+Checked locally (26 October 2026): a new synthetic database installed with r11's addons
+(`cd9fd63`), a Designer form published with r11's code, then `-u jakh_designer,jakh_mcp` with
+r12's, as the cut-over does: exit 0, no ERROR lines, 815 tables before and after, no business
+table changed, versions unchanged; the published form keeps its fields, the catalog offers 7
+link targets and the tender study's 5 status steps, the compiled backend bundle carries the
+condition editor. Portable 498 tests green; native `jakh_designer` 14 and `jakh_mcp` 15 tests
+green on a new synthetic database (`34ef76e`); CI on `10b6ec4` and `34ef76e`: all five jobs green.
+
+**The golden copy is retaken**, as after every release (a new image; the reset refuses a copy
+from another one). The reset tool is unchanged (`install` shows the same `b9612704…1d80`).
+
+Owner steps (nothing runs until you run it; in Cloud Shell or on the VM, never in the Claude
+app's terminal; paste each output as text; stop at any output that starts with `STOPPED` or
+prints nothing where a line is expected). Every VM line starts with a check that it is on the
+VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a minute at `backup`, a few
+minutes at `cutover`, a minute or two at `golden`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 66ff89c && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r12-ship
+   ```
+   then send it to the VM (still in Cloud Shell; it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r12 && tar -C ~/.jakh-releases/maintenance-20261026-r12 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r12' < /home/jame17291/jakh-r12-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+   print `66ff89c Release r12 for demo.jakh.net: …`), then pause the nightly reset (must print
+   `inactive`):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261026-r12/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r12/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r12/source log --oneline -1
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** `facts` (`jakh-maintenance-r11-live` running r11's image), `build` (no downtime),
+   `backup`, `rehearse` (on a copy):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r12-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r12-build.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r12-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r12-rehearse.out; }
+   ```
+   `build` must show `"changed": 8, "new": 0, "ok": true`; the rehearsal's top lines
+   `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
+5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
+   gateway as since r1), then `restart-check`:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r12-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r12-cutover.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   ```
+6. **VM, right after:** retake the golden copy and start the nightly reset again (`plan` names
+   `jakh-maintenance-r12-live`; `install` shows `"golden_matches_running_erp": true` and ends
+   with `active`):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   ```
+
+That is the whole release. Only if a stage fails after the cut-over and before new live writes,
+ask before doing anything: the release tool's rollback stage restores the final backup and
+starts r11 again, and the golden copy then has to be retaken with this `$D`.
+
 ## Current hosted release: ERP r11 at demo.jakh.net (`jakh-maintenance-20261026-r11`), live 26 October 2026, 08:54 UTC: AI apps prepare drafts (Excel import and Designer)
 
 The owner ran every VM stage from `cd9fd63` on 26 October; no stage stopped. Every VM line
