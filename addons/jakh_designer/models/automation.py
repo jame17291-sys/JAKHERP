@@ -50,6 +50,11 @@ class JakhDesignerAutomation(models.Model):
             raise ValidationError(self.env._('Unsupported automation definition.'))
         if spec['trigger'] not in {'created', 'changed', 'date'} or spec['action'] not in {'activity', 'custom_field'}:
             raise ValidationError(self.env._('Unsupported trigger or action.'))
+        # Both actions write to the record (a to-do needs edit rights on it). Settings administrators
+        # only read a custom screen, so its rules need an owner who holds one of its editing roles.
+        if self.env['jakh.designer.design']._screen(model) and not self.env[model].has_access('write'):
+            raise AccessError(self.env._('Rules act with your own rights, and you can only read this custom screen. '
+                                         'In Screen Builder, let one of your roles add and change its records.'))
         if spec['trigger'] != 'created' and spec['watch_field'] not in catalog:
             raise AccessError(self.env._('The watched field is unavailable to your role.'))
         if spec['trigger'] == 'date' and catalog[spec['watch_field']]['type'] not in {'date', 'datetime'}:
@@ -101,6 +106,8 @@ class JakhDesignerAutomation(models.Model):
         for entry in catalog['models']:
             entry['custom_fields'] = self._custom_fields(entry['model'])
             entry['activities'] = 'activity_ids' in self.env[entry['model']]._fields
+            # Custom screens: whether this administrator holds one of the screen's editing roles.
+            entry['can_act'] = not entry['screen'] or self.env[entry['model']].has_access('write')
         rows = self.search([('owner_id', '=', self.env.uid), ('company_id', 'in', self.env.companies.ids)])
         return {'models': catalog['models'], 'companies': catalog['companies'], 'rules': [
             {'id': row.id, 'name': row.name, 'model': row.target_model, 'spec': row.spec,
@@ -123,6 +130,10 @@ class JakhDesignerAutomation(models.Model):
         self.ensure_one()
         return self.env[self.target_model].with_company(self.company_id).with_context(allowed_company_ids=[self.company_id.id])
 
+    def _company_domain(self):
+        self.ensure_one()
+        return [(self.env['jakh.designer.design']._company_field(self.target_model), '=', self.company_id.id)]
+
     @api.model
     def set_enabled(self, rule_id, enabled):
         row = self._rule(rule_id)
@@ -135,7 +146,7 @@ class JakhDesignerAutomation(models.Model):
             if self.sudo().search_count([('owner_id', '=', self.env.uid), ('enabled', '=', True)]) >= 25:
                 raise UserError(self.env._('This initial version supports 25 enabled rules per administrator.'))
             target = row._target_records()
-            records = target.search([('company_id', '=', row.company_id.id)], limit=1001)
+            records = target.search(row._company_domain(), limit=1001)
             if len(records) > 1000:
                 raise UserError(self.env._('This initial automation version supports up to 1,000 accessible records per model and company.'))
             if row.spec['trigger'] in {'created', 'changed'}:
@@ -181,10 +192,15 @@ class JakhDesignerAutomation(models.Model):
         if not self.enabled or not self.owner_id.active: return
         runner = self.with_user(self.owner_id).with_company(self.company_id).with_context(allowed_company_ids=[self.company_id.id])
         runner._guard()
-        runner._validate(self.target_model, self.spec)
+        try:
+            runner._validate(self.target_model, self.spec)
+        except (AccessError, ValidationError):
+            # For example a watched field or an editing role was taken away after enabling.
+            self._update({'enabled': False, 'last_error': 'The rule no longer passes its checks; rule paused.'})
+            return
         target = runner._target_records()
         spec = self.spec
-        domain = [('company_id', '=', self.company_id.id)]
+        domain = self._company_domain()
         # Native write_date precision and multiple edits within one second make
         # timestamp/id cursors unsuitable for changes. Scan the explicitly
         # bounded population and compare receipt signatures instead. Created

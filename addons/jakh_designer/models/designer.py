@@ -51,6 +51,10 @@ class JakhDesign(models.Model):
             return self.env['jakh.designer.screen']
         return self.env['jakh.designer.screen'].sudo().search([('model_id.model', '=', model)], limit=1)
 
+    def _company_field(self, model):
+        """The field holding a record's company: a custom screen keeps it in x_company_id."""
+        return 'x_company_id' if self._screen(model) else 'company_id'
+
     def _base_view(self, model):
         """The form a design extends: a supported business form or a custom screen's own form."""
         if isinstance(model, str) and model in TARGETS:

@@ -105,13 +105,72 @@ class TestScreens(TransactionCase):
         # A column must be a published field of this screen's form.
         with self.assertRaises(ValidationError):
             api.save_screen(screen['id'], published['version'], dict(definition, columns=['field_other']))
-        # Reports and automations do not offer custom screens yet; XML export neither.
-        report_models = [item['model'] for item in self.env['jakh.designer.report'].with_user(self.admin).get_report_catalog()['models']]
-        self.assertNotIn(model, report_models)
-        with self.assertRaises(ValidationError):
-            self.env['jakh.designer.report'].with_user(self.admin)._field_catalog(model)
+        # XML export covers the supported business forms only.
         with self.assertRaises(UserError):
             designs.export_design(design['id'])
+
+    def test_reports_and_automations_cover_custom_screens(self):
+        api, screen = self._published()
+        model = screen['model']
+        self.assertTrue(self.env['ir.model']._get(model).is_mail_activity)
+        designs = self.env['jakh.designer.design'].with_user(self.admin)
+        design = designs.create_design(model)
+        layout = design['layout']
+        layout['tabs'][0]['sections'][0]['fields'] = [
+            {'id': 'reason', 'label': 'Reason for visit', 'type': 'selection', 'visibility': 'internal',
+             'options': [{'value': 'inspection', 'label': 'Inspection'}, {'value': 'delivery', 'label': 'Delivery'}]},
+            {'id': 'note', 'label': 'Gate note', 'type': 'char', 'visibility': 'internal'}]
+        saved = designs.save_draft(design['id'], design['version'], layout)
+        designs.publish_design(design['id'], saved['version'], True)
+        reason, note = 'x_jakh_d%d_reason' % design['id'], 'x_jakh_d%d_note' % design['id']
+        Records = self.env[model].with_user(self.editor).with_context(allowed_company_ids=[self.env.company.id])
+        first = Records.create({'x_name': 'Inspector A', 'x_company_id': self.env.company.id, reason: 'inspection'})
+        Records.create({'x_name': 'Driver B', 'x_company_id': self.env.company.id, reason: 'delivery'})
+        self.env[model].with_user(self.editor).with_context(allowed_company_ids=[self.other_company.id]).create(
+            {'x_name': 'Other site', 'x_company_id': self.other_company.id, reason: 'delivery'})
+        # Report Builder: the screen's title and published fields, one company's records.
+        companies = (self.env.company | self.other_company).ids
+        Reports = self.env['jakh.designer.report'].with_user(self.admin).with_context(allowed_company_ids=companies)
+        entry = next(item for item in Reports.get_report_catalog()['models'] if item['model'] == model)
+        self.assertTrue(entry['screen'])
+        self.assertTrue({'x_name', reason, note} <= set(entry['fields']))
+        self.assertNotIn('x_company_id', entry['fields'])
+        report = Reports.save_report('Visitors by reason', model, self.env.company.id, {
+            'columns': ['x_name', reason], 'group_by': reason, 'filters': [], 'order': 'id asc'})
+        data = Reports.get_report_data(report['id'])
+        self.assertEqual(data['total'], 2)
+        self.assertEqual([row['x_name'] for row in data['rows']], ['Inspector A', 'Driver B'])
+        self.assertEqual([group['name'] for group in data['groups']], ['Inspection', 'Delivery'])
+        self.assertTrue(Reports.export_xlsx(report['id'])['xlsx'])
+        # Automations act with the owner's rights: Settings administrators only read this screen.
+        Rules = self.env['jakh.designer.automation'].with_user(self.admin).with_context(allowed_company_ids=companies)
+        self.assertFalse(next(item for item in Rules.get_automation_catalog()['models'] if item['model'] == model)['can_act'])
+        todo = {'trigger': 'created', 'watch_field': '', 'action': 'activity', 'field': '', 'value': '', 'summary': 'Brief the visitor'}
+        with self.assertRaises(AccessError):
+            Rules.save_rule('Brief new visitors', model, self.env.company.id, todo)
+        quality = self.env.ref('jakh_core.group_quality')
+        self.admin.write({'group_ids': [Command.link(quality.id)]})   # now holds an editing role
+        self.assertTrue(next(item for item in Rules.get_automation_catalog()['models'] if item['model'] == model)['can_act'])
+        rule = Rules.save_rule('Brief new visitors', model, self.env.company.id, todo)
+        Rules.set_enabled(rule['id'], True)   # the records already there are the baseline
+        newcomer = Records.create({'x_name': 'Surveyor C', 'x_company_id': self.env.company.id})
+        Rules.run_rule_now(rule['id'])
+        self.assertEqual(newcomer.activity_ids.mapped('summary'), ['Brief the visitor'])
+        self.assertEqual(newcomer.activity_ids.user_id, self.admin)
+        self.assertFalse(first.activity_ids)
+        changed = Rules.save_rule('Note inspections', model, self.env.company.id, {
+            'trigger': 'changed', 'watch_field': reason, 'action': 'custom_field', 'field': note,
+            'value': 'Check the inspection badge', 'summary': ''})
+        Rules.set_enabled(changed['id'], True)
+        newcomer.write({reason: 'inspection'})
+        Rules.run_rule_now(changed['id'])
+        self.assertEqual(newcomer[note], 'Check the inspection badge')
+        self.assertFalse(first[note])
+        # Taking the editing role away pauses the rule instead of failing every five minutes.
+        self.admin.write({'group_ids': [Command.unlink(quality.id)]})
+        result = Rules.run_rule_now(rule['id'])
+        self.assertEqual(result['last_error'], 'The rule no longer passes its checks; rule paused.')
+        self.assertFalse(Rules.browse(rule['id']).enabled)
 
     def test_republish_changes_access_menu_and_labels_and_hide_keeps_records(self):
         api, screen = self._published(readers=('quality',), editors=('quality',))

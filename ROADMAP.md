@@ -119,7 +119,9 @@ Steps, in order:
    requiring it always or conditionally, from another added field or the form's status; AI
    Designer drafts can use both. **Slice 3 live on demo.jakh.net since 26 Oct (ERP r13, `23c9cc3`):** Screen Builder makes custom screens (a new record type with its own list, form and
    menu, role access, company scope, archive instead of delete); their fields come from Form
-   Designer. Next: custom screens in reports and automations, richer automations.
+   Designer. **Slice 4 on `main`, not live:** Report Builder and Automation Builder (and AI report
+   drafts) cover custom screens; screens gain native to-dos, and a rule on a screen needs an owner
+   who holds one of its editing roles. Next: richer automations.
 6. Formulas (spreadsheet style, own parser, compiled to stored computed fields).
 7. Python for the Developer role, as above.
 

@@ -464,8 +464,8 @@ class McpTools(models.AbstractModel):
                            'A field type that was published cannot change. Pass the design\'s version as expected_version.'),
             'reports': [{'id': row.id, 'name': row.name, 'model': row.target_model, 'company_id': row.company_id.id,
                          'version': row.version, 'spec': row.spec} for row in reports],
-            'report_models': [{'model': entry['model'], 'label': entry['label']} for entry in catalog['models']
-                              if not entry.get('screen')],
+            'report_models': [{'model': entry['model'], 'label': entry['label'], 'custom_screen': entry.get('screen', False)}
+                              for entry in catalog['models']],
             'link_targets': catalog.get('link_targets', []),
             'next': 'Forms are only saved as drafts: a Settings administrator previews and publishes them in Administration, '
                     'Form Designer. Report definitions are private to you; call describe_report_fields before save_report.'}

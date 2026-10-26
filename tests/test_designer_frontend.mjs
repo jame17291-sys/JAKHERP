@@ -30,7 +30,7 @@ for (const input of ['', ' ', 'yes', '0', 'falsey', undefined, null, 0, 1, {}]) 
     assert.throws(()=>parseBooleanInput(input));
 }
 const builders = fs.readFileSync(new URL('builders.js', root),'utf8');
-vm.runInContext(builders.replace(/^import .*;\n/gm,'').replaceAll('export class','class') + '\nglobalThis.AutomationBuilder=JakhAutomationBuilder;',context);
+vm.runInContext(builders.replace(/^import .*;\n/gm,'').replaceAll('export class','class') + '\nglobalThis.AutomationBuilder=JakhAutomationBuilder;globalThis.ReportBuilder=JakhReportBuilder;',context);
 const builder = new context.AutomationBuilder();
 const catalog = {models:[{model:'jakh.document',label:'Documents',fields:{flag:{type:'boolean',string:'Flag'}},custom_fields:{flag:{type:'boolean',string:'Flag'}}}],companies:[{id:1,name:'Test'}],rules:[]};
 let calls = [];
@@ -55,6 +55,24 @@ calls=[]; Object.assign(builder.state,{actionKind:'activity',value:'',name:'To-d
 await builder.save();
 assert.equal(calls[0].method,'save_rule','An activity must not validate an unused stale custom-field input.');
 assert.equal(calls[0].args[3].action,'activity');
+// Custom screens in Report Builder and Automation Builder: grouped apart, titled by x_name, and
+// a rule is offered only to an owner who can change the screen's records.
+const screenCatalog = {models:[catalog.models[0],{model:'x_jakh_s4',label:'Site visitors',screen:true,can_act:false,
+    fields:{x_name:{type:'char',string:'Visitor'},x_active:{type:'boolean',string:'Active'}},custom_fields:{}}],companies:[{id:1,name:'Test'}],rules:[],reports:[]};
+builder.state.catalog = screenCatalog;
+assert.deepEqual(builder.businessModels.map(item=>item.model),['jakh.document']);
+assert.deepEqual(builder.screenModels.map(item=>item.model),['x_jakh_s4']);
+builder.state.model = 'x_jakh_s4';
+assert.equal(builder.readOnlyScreen,true);
+screenCatalog.models[1].can_act = true;
+assert.equal(builder.readOnlyScreen,false);
+builder.state.model = 'jakh.document';
+assert.equal(builder.readOnlyScreen,false,'Business forms keep their native checks.');
+const reports = new context.ReportBuilder();
+reports.state.catalog = screenCatalog; reports.state.model = 'x_jakh_s4'; reports.newReport();
+assert.deepEqual([...reports.state.columns],['x_name'],'A custom screen report starts from its title.');
+reports.state.model = 'jakh.document'; reports.newReport();
+assert.deepEqual([...reports.state.columns],[],'No title column when the form has none.');
 // Dropdown, link and amount fields: offered only where they can work, with safe defaults.
 const designerSource = fs.readFileSync(new URL('designer.js', root),'utf8');
 vm.runInContext(designerSource.replace(/^import .*;\n/gm,'').replaceAll('export class','class') + '\nglobalThis.FormDesigner=JakhFormDesigner;',context);
@@ -160,4 +178,4 @@ assert.equal(screenCalls[1].args[2], true);
 const screensXml = fs.readFileSync(new URL('screens.xml', root),'utf8');
 assert.ok(!screensXml.includes('t-raw') && screensXml.includes('Can add and change records') && screensXml.includes('Design its form'));
 assert.ok(xml.includes('Custom screens') && designerSource.includes('jakh_designer_model'), 'Form Designer lists screens and opens one directly.');
-console.log('Designer frontend: 103 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values, activity isolation, dropdown/link/amount fields, show/require conditions, Screen Builder access and columns).');
+console.log('Designer frontend: 110 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values, activity isolation, dropdown/link/amount fields, show/require conditions, Screen Builder access and columns, custom screens in reports and automations).');

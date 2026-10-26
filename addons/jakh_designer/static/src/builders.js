@@ -23,6 +23,8 @@ class BuilderBase extends Component {
         finally { this.state.busy = false; }
     }
     get modelInfo() { return this.state.catalog.models.find(item => item.model === this.state.model); }
+    get businessModels() { return this.state.catalog.models.filter(item => !item.screen); }
+    get screenModels() { return this.state.catalog.models.filter(item => item.screen); }
     get fields() { return Object.entries(this.modelInfo?.fields || {}).map(([key,item])=>({key,...item})).sort((a,b)=>a.string.localeCompare(b.string)); }
     get customFields() { return Object.entries(this.modelInfo?.custom_fields || {}).map(([key,item])=>({key,...item})); }
     fieldLabel(key) { return this.modelInfo?.fields[key]?.string || key; }
@@ -44,7 +46,9 @@ export class JakhReportBuilder extends BuilderBase {
     }
     newReport() {
         this.state.reportId = false; this.state.version = false; this.state.selectedId = '';
-        this.state.name = ''; this.state.filters = []; this.state.columns = this.fields.some(item=>item.key === 'name') ? ['name'] : [];
+        // Start from the record's title: name on business forms, x_name on custom screens.
+        const title = ['name', 'x_name'].find(key => this.fields.some(item => item.key === key));
+        this.state.name = ''; this.state.filters = []; this.state.columns = title ? [title] : [];
         this.state.groupBy = ''; this.state.result = null; this.state.dirty = true;
     }
     chooseReport() {
@@ -125,6 +129,7 @@ export class JakhAutomationBuilder extends BuilderBase {
             this.state.name=''; this.state.message=_t('Rule saved disabled. Review it, then enable it explicitly.');
         });
     }
+    get readOnlyScreen() { return Boolean(this.modelInfo?.screen && !this.modelInfo.can_act); }
     ruleModel(rule) { return this.state.catalog.models.find(item => item.model === rule.model)?.label || rule.model; }
     ruleCompany(rule) { return this.state.catalog.companies.find(item => item.id === rule.company_id)?.name || _t('Company unavailable'); }
     ruleField(rule, key) { return this.state.catalog.models.find(item => item.model === rule.model)?.fields[key]?.string || key; }

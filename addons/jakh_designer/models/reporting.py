@@ -11,7 +11,6 @@ from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import format_date, format_datetime, formatLang
 
-from .designer import TARGETS
 
 SCALAR_TYPES = {'char', 'text', 'boolean', 'integer', 'float', 'monetary', 'date', 'datetime', 'selection'}
 OPERATORS = {'=', '!=', 'ilike', '>', '>=', '<', '<='}
@@ -37,9 +36,8 @@ class JakhDesignerReport(models.Model):
         self.env['jakh.designer.design']._guard()
 
     def _field_catalog(self, model):
+        # A supported business form or a published custom screen, readable by this administrator.
         self.env['jakh.designer.design']._target(model)
-        if model not in TARGETS:   # custom screens keep their company elsewhere (x_company_id)
-            raise ValidationError(self.env._('Reports and automations cover the supported business forms; custom screens are not offered yet.'))
         # fields_get honors field groups. Do not sudo this call or data reads.
         available = self.env[model].fields_get(attributes=['string', 'type', 'selection', 'currency_field', 'digits'])
         return {key: item for key, item in available.items()
@@ -108,8 +106,7 @@ class JakhDesignerReport(models.Model):
     def get_report_catalog(self):
         self._guard()
         catalog = self.env['jakh.designer.design'].get_catalog()
-        return {'models': [{**entry, 'fields': self._field_catalog(entry['model'])} for entry in catalog['models']
-                           if not entry['screen']],
+        return {'models': [{**entry, 'fields': self._field_catalog(entry['model'])} for entry in catalog['models']],
             'companies': [{'id': company.id, 'name': company.display_name} for company in self.env.companies],
             'reports': [{'id': row.id, 'name': row.name, 'model': row.target_model, 'spec': row.spec,
                 'company_id': row.company_id.id, 'version': row.version} for row in self.search([('company_id', 'in', self.env.companies.ids)])],
@@ -155,7 +152,8 @@ class JakhDesignerReport(models.Model):
             raise ValidationError(self.env._('Report previews allow up to 1,000 records.'))
         catalog, domain = self._validated_spec(row.target_model, row.spec)
         target = self.env[row.target_model].with_company(row.company_id).with_context(allowed_company_ids=[row.company_id.id])
-        domain = [('company_id', '=', row.company_id.id)] + domain
+        company_field = self.env['jakh.designer.design']._company_field(row.target_model)
+        domain = [(company_field, '=', row.company_id.id)] + domain
         records = target.search(domain, limit=limit, order=row.spec['order'])
         currency_fields = {catalog[key]['currency_field'] for key in row.spec['columns'] if catalog[key]['type'] == 'monetary'}
         # Read each actual native currency dependency under the caller's ACLs.

@@ -176,7 +176,7 @@ class JakhDesignerScreen(models.Model):
             raise ValidationError(self.env._('A record type with this screen\'s name already exists.'))
         model = self.env['ir.model'].sudo().create({
             'name': definition['label'], 'model': model_name, 'state': 'manual', 'order': 'id desc',
-            'is_mail_thread': True,
+            'is_mail_thread': True, 'is_mail_activity': True,   # notes, attachments and to-dos
             'field_id': [
                 (0, 0, {'name': 'x_name', 'field_description': definition['title_label'], 'ttype': 'char',
                         'required': True, 'copied': True, 'state': 'manual'}),

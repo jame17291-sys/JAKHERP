@@ -1646,6 +1646,7 @@ msgstr "منشئ الشاشات"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 #: model:ir.ui.menu,name:jakh_designer.menu_custom_screens
 msgid "Custom screens"
@@ -1653,6 +1654,7 @@ msgstr "الشاشات المخصصة"
 
 #. module: jakh_designer
 #. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Business forms"
 msgstr "نماذج الأعمال"
@@ -1960,7 +1962,9 @@ msgid "XML export covers the supported business forms; a custom screen is not ex
 msgstr "يشمل تصدير XML نماذج الأعمال المدعومة؛ لا تُصدَّر الشاشة المخصصة بعد."
 
 #. module: jakh_designer
+#. odoo-javascript
 #. odoo-python
-#: code:addons/jakh_designer/models/reporting.py:0
-msgid "Reports and automations cover the supported business forms; custom screens are not offered yet."
-msgstr "تشمل التقارير والأتمتة نماذج الأعمال المدعومة؛ لا تتوفر الشاشات المخصصة بعد."
+#: code:addons/jakh_designer/models/automation.py:0
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Rules act with your own rights, and you can only read this custom screen. In Screen Builder, let one of your roles add and change its records."
+msgstr "تعمل القواعد بصلاحياتك أنت، ولا يمكنك سوى قراءة هذه الشاشة المخصصة. في منشئ الشاشات، اسمح لأحد أدوارك بإضافة سجلاتها وتغييرها."

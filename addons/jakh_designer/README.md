@@ -56,7 +56,7 @@ maintaining an exported addon, and test upgrades in isolation.
 
 **Screen Builder** makes a new kind of record (for example site visitors or toolbox talks) with
 its own list, form and menu. A screen is a native custom record type (`x_jakh_s<id>`) with a
-title, a company and an archive flag, and the chatter for notes and attachments. Its fields are
+title, a company and an archive flag, and the chatter for notes, attachments and to-dos. Its fields are
 added in Form Designer like any supported form ("Design its form"): every field type there and
 show/require conditions apply; amounts are not offered (a screen has no currency of its own).
 
@@ -74,13 +74,13 @@ show/require conditions apply; amounts are not offered (a screen has no currency
 Save a draft, confirm the customer-database scope and publish; publishing again applies a new
 name, title label, menu, access or columns. Hiding a screen removes its menu only: records,
 access and history stay. History is immutable. A screen is never deleted here, and its record
-type never changes. Reports, automations and XML export cover the supported business forms;
-custom screens are not offered there yet, and Excel import does not cover them (list export
-does, like every list).
+type never changes. Report Builder and Automation Builder list custom screens under their own
+heading (see below). XML export covers the supported business forms only, and Excel import
+does not cover custom screens (list export does, like every list).
 
 ## Reports
 
-Select a supported model, one permitted company, up to 12 accessible scalar
+Select a supported business form or a published custom screen, one permitted company, up to 12 accessible scalar
 columns, their order, a grouping column and up to eight AND filters. Saved report
 definitions are owner-private and company-scoped. Live preview reads at most 200
 permitted records; Excel, CSV and printable HTML read at most 1,000 and disclose
@@ -120,7 +120,11 @@ existing due records after enable. Receipts prevent duplicate processing. Blocke
 receipts are retained rather than retried automatically.
 
 Actions: schedule a native to-do for the rule owner, or update one accessible,
-designer-created optional field through native write controls. Accounting record
+designer-created optional field through native write controls. On a custom screen both actions
+change the record, and Settings administrators only read a screen: a rule there is saved and
+enabled only by an owner who also holds one of the screen's editing roles. A rule whose checks
+no longer pass when it runs (for example a field or that editing role was taken away) pauses
+itself and shows why; enable it again after the cause is fixed. Accounting record
 updates are excluded; accounting forms/reports retain native access controls. No mail transport,
 posting, payment, approval, arbitrary method, deletion or permission actions.
 There are no arbitrary conditions or multi-step flows. First-version bounds are
