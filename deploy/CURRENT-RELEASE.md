@@ -1,7 +1,121 @@
 # Current source and hosted-release handover
 
-Updated 26 October 2026. Each section is dated and says whether it is live or only
+Updated 30 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
+
+## Prepared, not live: ERP r14 for demo.jakh.net (`jakh-maintenance-20261030-r14`), release commit `f671a4e`
+
+Prepared 30 October 2026 from `2af6c4a`. Nothing has run on the VM.
+
+What it ships (details in `ROADMAP.md`, `docs/PLANT.md` and `deploy/release/README-r4.md`):
+
+- **Access review:** three plant designations (Workshop Supervisor, Maintenance Technician,
+  Fleet Coordinator); the Plant & Equipment Manager keeps the plant register and sees plant
+  bookings; every designation's workspace lists only menus it can open; planners and commercial
+  reviewers gain read access where their job needs it.
+- **Financial Controller retired; the CFO remains**, with a Lock dates screen (Accounting →
+  Configuration) for the company lock dates.
+- **Plant slices 1 to 4:** equipment behind plant bookings, hour meters and servicing by hours,
+  spare parts on repairs issued by stores, and a fixed asset register with straight-line
+  depreciation and disposal.
+- **Studio slice 4** from the other session: custom screens in reports and automations.
+
+Parent: the live r13 (`jakh-maintenance-r13-live`, image `sha256:f5043a67…1356`, source manifest
+`ddcaff38…138d`, runtime manifest `13d4fe4f…241a`, from r13's build receipt). Upgrades
+`jakh_core` (20.0.2.2.0), `jakh_operations`, `jakh_resources` (20.0.1.3.0), `jakh_branding`,
+`jakh_designer` (20.0.1.1.0) and `jakh_mcp`: 59 addon files (45 changed, 14 new) since r13's
+`2180c94`. Six new tables, empty until used. No new modules, no upstream apps, gateway
+unchanged; the live data stays as it is.
+
+What changes for people on the demo at the cut-over:
+
+- Anyone holding the Financial Controller moves to the CFO with exactly the rights they had,
+  until an administrator re-applies the CFO in Manage Employee Access. The demo's Financial
+  Controller "View as" user is archived instead. Each move is in the audit log.
+- Existing Plant & Equipment Managers keep their applied access until it is re-applied (the
+  View as user is refreshed by step 6).
+- Step 6 gives JAKH CRM and the ERP a new demo-access key in one command; leads' existing demo
+  accounts keep working.
+
+Checked locally (26 and 30 October 2026): a new synthetic database installed with r13's addons
+and loaded with r13's demo seed, then `-u jakh_core,jakh_operations,jakh_resources,jakh_branding,jakh_designer,jakh_mcp`
+from `2af6c4a`, as the cut-over does: exit 0, no ERROR lines, 817 tables before and 823 after,
+business changes only `jakh_access_preset` (27 to 29), `jakh_access_preset_group_rel` (85 to 92)
+and `jakh_audit_event` (+1), the reviewed `INSTALL_MAY_CHANGE`; versions as guarded. View as users
+then prepared for all 28 designations, as step 6 does. Native tests on `2af6c4a`: 426, 0 failures,
+errors or skips, on a fresh install and on an upgrade. Portable 500 tests and 9 frontend suites
+green on `f671a4e`. CI not checked from the laptop: look at `2af6c4a` and `f671a4e` on GitHub
+before step 1.
+
+**The golden copy is retaken**, as after every release; its step C must show 28 of 28
+designations. The reset tool is unchanged.
+
+Owner steps (nothing runs until you run it; in Cloud Shell or on the VM, never in the Claude
+app's terminal; paste each output as text; stop at any output that starts with `STOPPED` or
+prints nothing where a line is expected). Every VM line starts with a check that it is on the
+VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a minute at `backup`, a few
+minutes at `cutover`, a minute or two at `golden`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q f671a4e && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r14-ship
+   ```
+   then send it to the VM (still in Cloud Shell; it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261030-r14 && tar -C ~/.jakh-releases/maintenance-20261030-r14 -xzf - && ls ~/.jakh-releases/maintenance-20261030-r14' < /home/jame17291/jakh-r14-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+   print `f671a4e Release r14 for demo.jakh.net: …`), then pause the nightly reset (must print
+   `inactive`):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r14/source log --oneline -1
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** `facts` (`jakh-maintenance-r13-live` running r13's image), `build` (no downtime),
+   `backup`, `rehearse` (on a copy):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r14-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r14-build.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r14-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r14-rehearse.out; }
+   ```
+   `build` must show `"changed": 45, "new": 14, "ok": true`; the rehearsal's top lines
+   `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`. Its raw
+   count list naming `jakh_access_preset`, `jakh_access_preset_group_rel` and `jakh_audit_event`
+   is expected.
+5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
+   gateway as since r1), then `restart-check`:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r14-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r14-cutover.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   ```
+6. **VM, right after:** a new demo-access key for the ERP and JAKH CRM together, which also
+   prepares View as users for every designation (no downtime; the key is never shown). Its
+   receipt must show `"designations_prepared": 28`, then the CRM confirms the key:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && { K=$(openssl rand -hex 32); printf %s "$K" | sudo python3 $T --tenant demo demo-access-key && printf %s "$K" | sudo docker exec -i jakh-crm-live node bin/crm.mjs set-demo-key; unset K; }
+   ```
+7. **VM:** retake the golden copy and start the nightly reset again (`plan` names
+   `jakh-maintenance-r14-live`; `golden` shows 28 of 28 designations; `install` shows
+   `"golden_matches_running_erp": true` and ends with `active`):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   ```
+
+That is the whole release. If `golden` stops with "Prepare every designation for View as
+first", step 6 did not finish: nothing was changed, run step 6 again and then step 7. Only if a
+stage fails after the cut-over and before new live writes, ask before doing anything: the release
+tool's rollback stage restores the final backup and starts r13 again, and the golden copy then
+has to be retaken with this `$D`.
+
+After r14 is live, the website can follow: the designation count becomes 29, the roles page gains
+the three plant titles and loses "Financial Controller" (`website/AGENTS.md`).
 
 ## Current hosted release: ERP r13 at demo.jakh.net (`jakh-maintenance-20261026-r13`), live 26 October 2026, 11:59 UTC: custom screens made in Screen Builder
 
