@@ -69,19 +69,15 @@
     <record id="view_fixed_asset_search" model="ir.ui.view">
         <field name="name">jakh.fixed.asset.search</field><field name="model">jakh.fixed.asset</field>
         <field name="arch" type="xml">
-            <search string="Fixed assets">
-                <field name="name"/><field name="equipment_id"/>
-                <filter name="running" string="Depreciating" domain="[('state', '=', 'running')]"/>
-                <filter name="disposed" string="Disposed" domain="[('state', '=', 'disposed')]"/>
-            </search>
+            <search><field name="name"/><field name="equipment_id"/><field name="journal_id"/><separator/><filter name="state_draft" string="Draft" domain="[('state', '=', 'draft')]"/><filter name="state_running" string="Running" domain="[('state', '=', 'running')]"/><filter name="state_disposed" string="Disposed" domain="[('state', '=', 'disposed')]"/><separator/><filter name="acquisition_date_period" string="Acquired" date="acquisition_date"/><group><filter name="group_equipment_id" string="Machine" context="{'group_by': 'equipment_id'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/><filter name="group_acquisition_date_month" string="Acquired (month)" context="{'group_by': 'acquisition_date:month'}"/></group><searchpanel><field name="state" enable_counters="1" select="multi"/></searchpanel></search>
         </field>
     </record>
     <record id="action_fixed_assets" model="ir.actions.act_window">
         <field name="name">Fixed assets</field>
         <field name="res_model">jakh.fixed.asset</field>
         <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_running': 1}</field>
-    </record>
+        <field name="context">{'search_default_state_running': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No fixed assets yet</p><p>Register a machine as a fixed asset to depreciate it monthly; finance posts the prepared entries.</p></field></record>
     <menuitem id="menu_fixed_assets" name="Fixed assets" parent="account.menu_finance_entries" action="action_fixed_assets"
               sequence="40" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
 

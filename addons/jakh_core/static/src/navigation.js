@@ -1,22 +1,84 @@
 /** @odoo-module **/
 
-/** One module list shared by the dashboard and sidebar, from native ACL-filtered menus. */
+/**
+ * Navigation helpers shared by the home screen, area pages, sidebar and dashboard. They read
+ * the native, permission-filtered menu tree only: no synthetic menus, actions or access.
+ * Since 30 October 2026 each area (JAKH or native app) is a root menu of its own.
+ */
+
+// Icons from the native Material Symbols subset, by root or section menu XML ID.
+export const MENU_ICONS = Object.freeze({
+    "jakh_core.menu_construction": "home",
+    "jakh_core.menu_dashboard": "speed",
+    "jakh_core.menu_activities": "inbox",
+    "jakh_core.menu_guides": "lightbulb",
+    "jakh_estimate.menu_estimates": "calculate",
+    "crm.crm_menu_root": "handshake",
+    "sale.sale_menu_root": "sell",
+    "jakh_core.menu_area_projects": "account_tree",
+    "project.menu_main_pm": "assignment",
+    "jakh_core.menu_wbs": "account_tree",
+    "jakh_operations.menu_area_commercial": "contract",
+    "jakh_core.menu_area_procurement": "shopping_cart",
+    "purchase.menu_purchase_root": "receipt_long",
+    "jakh_operations.menu_area_subcontracts": "group",
+    "jakh_core.menu_area_stores": "inventory_2",
+    "stock.menu_stock_root": "package_2",
+    "jakh_operations.menu_area_plant": "manufacturing",
+    "maintenance.menu_maintenance_title": "build",
+    "fleet.menu_root": "local_shipping",
+    "jakh_core.menu_assurance": "checklist",
+    "account.menu_finance": "account_balance",
+    "hr.menu_hr_root": "badge",
+    "hr_holidays.menu_hr_holidays_root": "event_busy",
+    "hr_attendance.menu_hr_attendance_root": "schedule",
+    "hr_timesheet.timesheet_menu_root": "timer",
+    "contacts.menu_contacts": "contact_page",
+    "mail.menu_root_discuss": "forum",
+    "calendar.mail_menu_calendar": "calendar_today",
+    "project_todo.menu_todo_todos": "task",
+    "jakh_core.menu_reports": "bar_chart",
+    "jakh_designer.menu_area_studio": "design_services",
+    "jakh_designer.menu_custom_screens": "widgets",
+    "jakh_core.menu_administration": "settings",
+    "jakh_core.menu_users_access": "security",
+    "spreadsheet_dashboard.spreadsheet_dashboard_menu_root": "pie_chart",
+});
+const PREFIX_ICONS = [
+    ["crm.", "handshake"], ["sale.", "sell"], ["project.", "assignment"], ["purchase.", "shopping_cart"],
+    ["stock.", "inventory_2"], ["account.", "account_balance"], ["jakh_estimate.", "calculate"],
+    ["jakh_assurance.", "checklist"], ["maintenance.", "build"], ["fleet.", "local_shipping"], ["hr", "badge"],
+];
+
+/** Icon name for a menu: by XML ID, then by module, then folder/page. */
+export function iconForMenu(menu) {
+    const xmlid = menu?.xmlid || "";
+    if (MENU_ICONS[xmlid]) return MENU_ICONS[xmlid];
+    for (const [prefix, icon] of PREFIX_ICONS) {
+        if (xmlid.startsWith(prefix)) return icon;
+    }
+    return menu?.childrenTree?.length ? "folder" : "description";
+}
+
+/** Every app (root menu) the user can open, as native trees, in home-screen order. */
 export function getModuleEntries(menuService) {
     const entries = [];
     const seen = new Set();
     for (const app of menuService.getApps()) {
+        if (seen.has(app.id)) continue;
+        seen.add(app.id);
         const tree = menuService.getMenuAsTree(app.id);
-        // Only the product shell is flattened. Other installed application roots
-        // remain reachable, including modules installed after initial setup.
-        const modules = app.xmlid === "jakh_core.menu_construction" ? tree.childrenTree : [tree];
-        for (const menu of modules || []) {
-            if (!seen.has(menu.id)) {
-                seen.add(menu.id);
-                entries.push(menu);
-            }
+        if (tree.actionID || getFirstActionMenu(tree)) {
+            entries.push(tree);
         }
     }
     return entries;
+}
+
+/** The sections of one app (its children), or every app when none is given. */
+export function getSectionEntries(menuService, appId) {
+    if (!appId) return getModuleEntries(menuService);
+    return menuService.getMenuAsTree(appId)?.childrenTree || [];
 }
 
 export function getFirstActionMenu(menu) {
@@ -48,4 +110,39 @@ export function hasUniqueBranchAction(menu, entries = [menu]) {
             entry.actionID && String(entry.actionID) === actionID
     );
     return !containsAction(menu.childrenTree) && !containsLeafAction(entries);
+}
+
+const ARABIC_FOLD = [[/[ً-ْـ]/g, ""], [/[أإآٱ]/g, "ا"], [/ة/g, "ه"], [/ى/g, "ي"], [/ؤ/g, "و"], [/ئ/g, "ي"]];
+
+/** Fold case, Arabic letter variants, diacritics and Arabic-Indic digits for matching. */
+export function normalizeSearch(text) {
+    let value = String(text || "").toLowerCase();
+    for (const [pattern, replacement] of ARABIC_FOLD) value = value.replace(pattern, replacement);
+    value = value.replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
+    return value.replace(/\s+/g, " ").trim();
+}
+
+/** Every openable menu with its full path ("Purchasing / Orders / Purchase Orders"). */
+export function getMenuPaths(menuService) {
+    const items = [];
+    const walk = (menu, parents) => {
+        const path = [...parents, menu.name];
+        if (menu.actionID) items.push({ menu, path: path.join(" / "), app: parents[0] || menu.name });
+        for (const child of menu.childrenTree || []) walk(child, path);
+    };
+    for (const app of getModuleEntries(menuService)) walk(app, []);
+    return items;
+}
+
+/** Menus whose path contains every word of the query, best (shortest, earliest) first. */
+export function searchMenus(menuService, query, limit = 8) {
+    const words = normalizeSearch(query).split(" ").filter(Boolean);
+    if (!words.length) return [];
+    return getMenuPaths(menuService)
+        .map((item) => ({ ...item, key: normalizeSearch(item.path), leaf: normalizeSearch(item.menu.name) }))
+        .filter((item) => words.every((word) => item.key.includes(word)))
+        .sort((a, b) => Number(!words.every((w) => a.leaf.includes(w))) - Number(!words.every((w) => b.leaf.includes(w)))
+            || a.key.length - b.key.length)
+        .slice(0, limit);
 }

@@ -750,3 +750,23 @@ msgstr "نوع النشاط الاستثنائي في السجل."
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "A construction director creates the project and its cost centre."
 msgstr "ينشئ مدير الإنشاءات المشروع ومركز تكلفته."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
+msgid "Created by me"
+msgstr "أنشأتها أنا"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
+msgid "Direct award"
+msgstr "ترسية مباشرة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
+msgid "From a tender"
+msgstr "من مناقصة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
+msgid "Route"
+msgstr "المسار"

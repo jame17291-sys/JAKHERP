@@ -827,6 +827,7 @@ msgstr "العملة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__product_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
 msgid "Part"
 msgstr "القطعة"
 
@@ -852,6 +853,7 @@ msgstr "حرّكتها المخازن"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__issued_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
 msgid "Issued"
 msgstr "المصروف"
 
@@ -1143,6 +1145,8 @@ msgstr "الاسم"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__equipment_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1204,11 +1208,13 @@ msgstr "اليومية"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Status"
 msgstr "الحالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1221,6 +1227,7 @@ msgstr "قيد الإهلاك"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__disposed
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 msgid "Disposed"
 msgstr "مُستبعَد"
 
@@ -1588,3 +1595,58 @@ msgstr "تُعدّ قيود الأصول من سجل الأصول الثابتة
 #: code:addons/jakh_resources/models/assets.py:0
 msgid "A journal entry keeps the fixed asset it was prepared for."
 msgstr "يحتفظ القيد اليومي بالأصل الثابت الذي أُعدّ له."
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:maintenance.menu_maintenance_title
+msgid "Maintenance"
+msgstr "الصيانة"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:fleet.menu_root
+msgid "Fleet & Vehicles"
+msgstr "الأسطول والمركبات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+msgid "Acquired"
+msgstr "تاريخ الاقتناء"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+msgid "Acquired (month)"
+msgstr "تاريخ الاقتناء (شهرياً)"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
+msgid "Request"
+msgstr "الطلب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+msgid "Running"
+msgstr "قيد الإهلاك"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
+msgid "Waiting for stores"
+msgstr "بانتظار المخازن"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_fixed_assets
+msgid "No fixed assets yet"
+msgstr "لا توجد أصول ثابتة بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_fixed_assets
+msgid "Register a machine as a fixed asset to depreciate it monthly; finance posts the prepared entries."
+msgstr "سجّل المعدة كأصل ثابت لإهلاكها شهرياً؛ وترحّل المالية القيود المُعدّة."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_meter_readings
+msgid "No meter readings yet"
+msgstr "لا توجد قراءات عدادات بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_meter_readings
+msgid "Record hour-meter readings for your machines, or let completed bookings add their hours. Servicing by hours is planned from them."
+msgstr "سجّل قراءات عدادات الساعات لمعداتك، أو دع الحجوزات المكتملة تضيف ساعاتها. تُخطط الصيانة حسب الساعات منها."

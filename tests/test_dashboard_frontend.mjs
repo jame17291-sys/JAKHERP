@@ -70,7 +70,7 @@ serviceMap = {
     } },
     action: {},
     menu: { entries: [
-        { id: 1, xmlid: 'jakh_core.menu_dashboard', name: 'Dashboard', childrenTree: [{ id: 11 }] },
+        { id: 1, xmlid: 'jakh_core.menu_construction', name: 'My Work', childrenTree: [{ id: 11 }] },
         { id: 2, xmlid: 'jakh_core.menu_crm', name: 'CRM', childrenTree: [child] },
     ], selectMenu(destination) { selectedModule = destination; } },
 };

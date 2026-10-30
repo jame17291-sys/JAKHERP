@@ -1234,3 +1234,23 @@ msgstr "عرض المخطط"
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_snag_kanban
 msgid "Due"
 msgstr "الاستحقاق"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_cases
+msgid "No quality or HSE actions yet"
+msgstr "لا توجد إجراءات جودة أو سلامة بعد"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_cases
+msgid "Record a non-conformance, observation or safety action, assign it and track it to closure with evidence."
+msgstr "سجّل حالة عدم مطابقة أو ملاحظة أو إجراء سلامة، وأسنده وتابعه حتى الإغلاق بالأدلة."
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_documents
+msgid "No controlled documents yet"
+msgstr "لا توجد مستندات مضبوطة بعد"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_documents
+msgid "Register drawings, specifications and method statements, and keep their revisions and approvals in one place."
+msgstr "سجّل المخططات والمواصفات وبيانات الطرق، واحتفظ بمراجعاتها واعتماداتها في مكان واحد."

@@ -22,6 +22,11 @@ class BuilderBase extends Component {
         catch(error) { this.state.error = error.data?.message || error.message || _t('The operation could not be completed.'); }
         finally { this.state.busy = false; }
     }
+    /** The model asked for from a list or form (Studio shortcuts), else the first one offered. */
+    wantedModel() {
+        const wanted = this.props.action?.context?.jakh_designer_model;
+        return this.state.catalog.models.some(item => item.model === wanted) ? wanted : this.state.catalog.models[0]?.model || '';
+    }
     get modelInfo() { return this.state.catalog.models.find(item => item.model === this.state.model); }
     get businessModels() { return this.state.catalog.models.filter(item => !item.screen); }
     get screenModels() { return this.state.catalog.models.filter(item => item.screen); }
@@ -40,7 +45,7 @@ export class JakhReportBuilder extends BuilderBase {
     async load() {
         return this.run(async()=>{
             this.state.catalog = await this.orm.call('jakh.designer.report','get_report_catalog',[]);
-            this.state.model = this.state.catalog.models[0]?.model || '';
+            this.state.model = this.wantedModel();
             this.state.company = String(this.state.catalog.companies[0]?.id || ''); this.newReport();
         });
     }
@@ -111,7 +116,7 @@ export class JakhAutomationBuilder extends BuilderBase {
     async load() {
         return this.run(async()=>{
             this.state.catalog=await this.orm.call('jakh.designer.automation','get_automation_catalog',[]);
-            this.state.model=this.state.catalog.models[0]?.model || '';
+            this.state.model=this.wantedModel();
             this.state.company=String(this.state.catalog.companies[0]?.id || '');
         });
     }

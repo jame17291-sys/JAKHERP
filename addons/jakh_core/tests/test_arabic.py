@@ -36,10 +36,10 @@ class TestJakhArabic(TransactionCase):
         expected = {
             'jakh_core.menu_dashboard': 'لوحة',
             'jakh_core.menu_assurance': 'الجودة',
-            'stock.menu_stock_root': 'المخازن والاستلام',
+            'stock.menu_stock_root': 'المخزون',
             'purchase.menu_purchase_root': 'المشتريات',
             'sale.sale_menu_root': 'المبيعات وعروض الأسعار',
-            'contacts.menu_contacts': 'جهات الاتصال والبيانات الأساسية',
+            'contacts.menu_contacts': 'جهات الاتصال',
             'spreadsheet_dashboard.spreadsheet_dashboard_menu_root': 'لوحات المعلومات المحفوظة',
         }
         for xmlid, fragment in expected.items():

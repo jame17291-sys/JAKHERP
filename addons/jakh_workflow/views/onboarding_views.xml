@@ -80,7 +80,7 @@
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Set up a project in five steps</p>
       <p>Project, BOQ, budget, team, then review and activate. Each step shows who does it and opens the right screen.</p></field>
   </record>
-  <menuitem id="menu_project_onboarding" name="Project set-up" parent="jakh_core.menu_construction" action="action_project_onboarding" sequence="31"
+  <menuitem id="menu_project_onboarding" name="Project set-up" parent="jakh_core.menu_area_projects" action="action_project_onboarding" sequence="5"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_estimator,jakh_core.group_commercial,jakh_core.group_finance"/>
   <record id="project_onboarding_button" model="ir.ui.view">
     <field name="name">project.project.jakh.onboarding</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/>

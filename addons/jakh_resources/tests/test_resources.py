@@ -384,24 +384,27 @@ class TestJakhResources(TransactionCase):
                 self.assertIn('jakh_wbs_id', arch)
 
     def test_resource_apps_are_placed_in_jakh_navigation_with_native_groups(self):
-        construction = self.env.ref('jakh_core.menu_construction')
+        # People apps are apps of their own; Maintenance and Fleet sit in the Plant & Equipment area.
+        plant = self.env.ref('jakh_operations.menu_area_plant')
+        empty = self.env['ir.ui.menu']
         expected = {
-            'hr.menu_hr_root': ('People & HR', ('hr.group_hr_manager', 'hr.group_hr_user', 'base.group_user')),
-            'hr_holidays.menu_hr_holidays_root': ('Time Off', ('base.group_user',)),
-            'hr_attendance.menu_hr_attendance_root': ('Attendance', (
+            'hr.menu_hr_root': ('People & HR', empty, ('hr.group_hr_manager', 'hr.group_hr_user', 'base.group_user')),
+            'hr_holidays.menu_hr_holidays_root': ('Time Off', empty, ('base.group_user',)),
+            'hr_attendance.menu_hr_attendance_root': ('Attendance', empty, (
                 'hr_attendance.group_hr_attendance_own', 'hr_attendance.group_hr_attendance_officer')),
-            'hr_timesheet.timesheet_menu_root': ('Timesheets', ('hr_timesheet.group_hr_timesheet_user',)),
-            'maintenance.menu_maintenance_title': ('Plant & Equipment', ('base.group_user_regular',)),
-            'fleet.menu_root': ('Fleet', ('fleet.fleet_group_user',)),
+            'hr_timesheet.timesheet_menu_root': ('Timesheets', empty, ('hr_timesheet.group_hr_timesheet_user',)),
+            'maintenance.menu_maintenance_title': ('Maintenance', plant, ('base.group_user_regular',)),
+            'fleet.menu_root': ('Fleet & Vehicles', plant, ('fleet.fleet_group_user',)),
         }
-        for xmlid, (name, groups) in expected.items():
+        for xmlid, (name, parent, groups) in expected.items():
             with self.subTest(menu=xmlid):
                 menu = self.env.ref(xmlid).with_context(lang='en_US')
-                self.assertEqual(menu.parent_id, construction)
+                self.assertEqual(menu.parent_id, parent)
                 self.assertEqual(menu.name, name)
                 self.assertTrue(self.groups(groups) <= menu.group_ids, 'Upstream menu groups are never removed')
+        purchasing = self.env.ref('purchase.menu_purchase_root')
         agreements = self.env.ref('purchase_requisition.menu_purchase_requisition_pro_mgt')
-        self.assertTrue(agreements.parent_path.startswith('%d/' % construction.id))
+        self.assertIn(str(purchasing.id), agreements.parent_path.split('/'))
         self.assertEqual(agreements.action, self.env.ref('purchase_requisition.action_purchase_requisition'))
 
     def test_arabic_contracting_names_replace_upstream_translations(self):
@@ -416,13 +419,13 @@ class TestJakhResources(TransactionCase):
         self.env['jakh.access.preset']._jakh_reset_translations(hr_manager.ids, 'description')
         # Native loading without overwrite, as during installation.
         self.env.ref('base.module_jakh_resources')._update_translations(['ar_001'])
-        self.assertEqual(menu.parent_id, self.env.ref('jakh_core.menu_construction'))
+        self.assertFalse(menu.parent_id, 'People & HR is an app of its own')
         self.assertEqual(menu.with_context(lang='ar_001').name, 'الأفراد والموارد البشرية')
         self.assertIn('الموظفين', hr_manager.with_context(lang='ar_001').description)
         self.assertNotIn('غير متاح', hr_manager.with_context(lang='ar_001').description)
         expected = {
-            'maintenance.menu_maintenance_title': 'الآليات والمعدات',
-            'fleet.menu_root': 'الأسطول',
+            'maintenance.menu_maintenance_title': 'الصيانة',
+            'fleet.menu_root': 'الأسطول والمركبات',
             'hr_timesheet.timesheet_menu_root': 'الجداول الزمنية',
         }
         self.env['ir.module.module'].search([('name', 'in', ('maintenance', 'fleet', 'hr_timesheet', 'jakh_resources'))]

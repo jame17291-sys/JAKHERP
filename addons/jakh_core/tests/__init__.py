@@ -6,3 +6,4 @@ from . import test_access_setup_views
 from . import test_workspace
 from . import test_export
 from . import test_excel
+from . import test_navigation

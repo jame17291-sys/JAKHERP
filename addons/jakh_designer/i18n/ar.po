@@ -1968,3 +1968,26 @@ msgstr "يشمل تصدير XML نماذج الأعمال المدعومة؛ ل�
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "Rules act with your own rights, and you can only read this custom screen. In Screen Builder, let one of your roles add and change its records."
 msgstr "تعمل القواعد بصلاحياتك أنت، ولا يمكنك سوى قراءة هذه الشاشة المخصصة. في منشئ الشاشات، اسمح لأحد أدوارك بإضافة سجلاتها وتغييرها."
+
+#. module: jakh_designer
+#: model:ir.ui.menu,name:jakh_designer.menu_area_studio
+#: model:ir.actions.client,name:jakh_designer.action_area_studio
+msgid "Studio"
+msgstr "الاستوديو"
+
+#. module: jakh_designer
+#: model:ir.ui.menu,name:jakh_designer.menu_custom_screens
+msgid "Custom Screens"
+msgstr "الشاشات المخصصة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_entry.xml:0
+msgid "Customise this form in Studio"
+msgstr "خصّص هذا النموذج في الاستوديو"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_entry.xml:0
+msgid "Build a report from this list"
+msgstr "أنشئ تقريراً من هذه القائمة"

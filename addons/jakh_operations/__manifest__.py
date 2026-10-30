@@ -7,7 +7,7 @@
     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account'],
     'external_dependencies': {'python': ['websocket']},
     'data': [
-        'security/ir.access.csv', 'views/operations_views.xml',
+        'security/ir.access.csv', 'views/areas_views.xml', 'views/operations_views.xml',
         'views/project_control_views.xml', 'views/execution_control_views.xml',
         'views/financial_report_views.xml', 'views/actual_integration_views.xml',
         'views/resource_workflow_views.xml', 'views/subcontract_workflow_views.xml',
@@ -21,7 +21,7 @@
         'data/construction_reporting_cron.xml',
         'views/process_navigation_views.xml',
         'views/forecast_reconciliation_views.xml',
-        'views/excel_views.xml',
+        'views/excel_views.xml', 'views/search_views.xml',
     ],
     'application': False,
     'installable': True,

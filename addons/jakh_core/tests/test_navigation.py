@@ -1,0 +1,125 @@
+"""Navigation areas and the global search (30 October 2026); fresh synthetic DB only."""
+from odoo import Command
+from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import new_test_user
+
+from odoo.addons.jakh_core.models.foundation import ADMINISTRATION_APPS, NATIVE_APPS
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestJakhNavigation(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
+        cls.administrator = new_test_user(cls.env, login='qa.navigation.administrator', groups='base.group_system',
+                                          context=context, company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
+
+    def ref(self, xmlid):
+        return self.env.ref(xmlid, raise_if_not_found=False)
+
+    def person(self, code, login):
+        preset = self.env['jakh.access.preset'].search([('code', '=', code)], limit=1)
+        wizard = self.env['jakh.access.setup'].with_user(self.administrator).create({
+            'preset_id': preset.id, 'company_ids': [Command.set(self.company.ids)],
+            'company_id': self.company.id, 'project_scope': 'company', 'name': login, 'login': login,
+            'designation': code, 'lang': 'en_US', 'reason': 'Synthetic navigation acceptance'})
+        wizard.action_preview()
+        wizard.action_apply()
+        return wizard.target_user_id or self.env['res.users'].search([('login', '=', login)], limit=1)
+
+    def visible(self, user):
+        menus = self.env['ir.ui.menu'].with_user(user).load_menus(False)
+        return {menu['xmlid'] for key, menu in menus.items() if isinstance(key, int)}
+
+    def roots(self, user):
+        menus = self.env['ir.ui.menu'].with_user(user).load_menus(False)
+        return {menus[menu_id]['xmlid'] for menu_id in menus['root']['children']}
+
+    def test_native_apps_are_apps_of_their_own_with_jakh_documents_inside(self):
+        for xmlid, name, _sequence, area in NATIVE_APPS:
+            menu = self.ref(xmlid)
+            if menu:
+                with self.subTest(app=xmlid):
+                    self.assertEqual(menu.parent_id, self.ref(area) if area else self.env['ir.ui.menu'])
+                    self.assertEqual(menu.with_context(lang='en_US').name, name)
+        placed = {
+            'jakh_operations.menu_purchase_requests': 'jakh_core.menu_area_procurement',
+            'jakh_operations.menu_material_requests': 'jakh_core.menu_area_stores',
+            'jakh_operations.menu_site_receipts': 'jakh_core.menu_area_stores',
+            'jakh_core.menu_wbs': 'jakh_core.menu_area_projects',
+            'jakh_workflow.menu_project_onboarding': 'jakh_core.menu_area_projects',
+            'jakh_operations.menu_payment_certificates': 'jakh_operations.menu_area_commercial',
+            'jakh_operations.menu_ses': 'jakh_operations.menu_area_subcontracts',
+            'jakh_operations.menu_plant_register': 'jakh_operations.menu_area_plant',
+            'jakh_operations.menu_site_diaries': 'jakh_core.menu_assurance',
+            'jakh_designer.menu_designer': 'jakh_designer.menu_area_studio',
+            'jakh_core.menu_users_access': 'jakh_core.menu_administration',
+        }
+        for xmlid, parent in placed.items():
+            menu, area = self.ref(xmlid), self.ref(parent)
+            if menu and area:
+                with self.subTest(menu=xmlid):
+                    self.assertEqual(menu.parent_id, area)
+
+    def test_nothing_installed_stays_folded_into_administration(self):
+        administration = self.env.ref('jakh_core.menu_administration')
+        # Simulate a database configured before 30 October 2026: a native app folded away.
+        calendar = self.ref('calendar.mail_menu_calendar')
+        calendar.write({'parent_id': administration.id})
+        self.env['ir.ui.menu']._jakh_configure_module_menus()
+        self.assertFalse(calendar.parent_id, 'The folded native app is back on the home screen')
+        allowed = {self.ref(xmlid) for xmlid, _sequence in ADMINISTRATION_APPS} - {None}
+        for child in administration.child_id:
+            xmlid = child.get_external_id().get(child.id, '')
+            if not xmlid.startswith('jakh_'):
+                self.assertIn(child, allowed, xmlid)
+
+    def test_administrators_see_every_area(self):
+        owner = new_test_user(self.env, login='qa.navigation.owner', groups='jakh_core.group_platform_owner',
+                              company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        roots = self.roots(owner)
+        for xmlid in ('jakh_core.menu_construction', 'jakh_estimate.menu_estimates', 'jakh_core.menu_area_projects',
+                      'jakh_operations.menu_area_commercial', 'jakh_core.menu_area_procurement',
+                      'jakh_operations.menu_area_subcontracts', 'jakh_core.menu_area_stores', 'jakh_operations.menu_area_plant',
+                      'jakh_core.menu_assurance', 'account.menu_finance', 'jakh_core.menu_reports',
+                      'jakh_designer.menu_area_studio', 'jakh_core.menu_administration'):
+            if self.ref(xmlid):
+                self.assertIn(xmlid, roots)
+
+    def test_areas_without_an_open_section_are_hidden(self):
+        storekeeper = self.person('storekeeper', 'qa.navigation.storekeeper')
+        roots = self.roots(storekeeper)
+        self.assertIn('jakh_core.menu_area_stores', roots)
+        self.assertIn('jakh_core.menu_construction', roots)
+        for xmlid in ('jakh_operations.menu_area_commercial', 'jakh_operations.menu_area_subcontracts',
+                      'jakh_designer.menu_area_studio', 'jakh_core.menu_administration', 'account.menu_finance'):
+            self.assertNotIn(xmlid, roots, xmlid)
+        visible = self.visible(storekeeper)
+        for xmlid in ('jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_requests'):
+            if self.ref(xmlid):
+                self.assertIn(xmlid, visible)
+        surveyor = self.person('quantity_surveyor', 'qa.navigation.qs')
+        roots = self.roots(surveyor)
+        self.assertIn('jakh_operations.menu_area_commercial', roots, 'A commercial designation sees its area')
+        self.assertIn('calendar.mail_menu_calendar', roots, 'Calendar is in every workspace')
+
+    def test_global_search_finds_documents_by_name_and_number_with_user_rights(self):
+        project = self.env['project.project'].create({'name': 'Synthetic Marina Tower 7731'})
+        Search = self.env['jakh.global.search'].with_user(self.administrator)
+        found = Search.jakh_search('Marina Tower')
+        self.assertIn(('project.project', project.id), {(row['model'], row['id']) for row in found})
+        row = next(row for row in found if row['id'] == project.id and row['model'] == 'project.project')
+        self.assertEqual((row['type'], row['prefix'], row['icon']), ('Project', 'prj', 'assignment'))
+        self.assertIn(project.id, [row['id'] for row in Search.jakh_search('٧٧٣١') if row['model'] == 'project.project'],
+                      'Arabic-Indic digits find the same document')
+        scoped = Search.jakh_search('prj: 7731')
+        self.assertTrue(scoped and {row['model'] for row in scoped} == {'project.project'}, 'A prefix narrows the type')
+        self.assertEqual(Search.jakh_search('7'), [], 'At least two characters')
+        self.assertEqual(Search.jakh_search('prj:'), [])
+        storekeeper = self.person('storekeeper', 'qa.navigation.search.store')
+        models = {row['model'] for row in self.env['jakh.global.search'].with_user(storekeeper).jakh_search('Synthetic')}
+        for model in models:
+            self.assertTrue(self.env[model].with_user(storekeeper).has_access('read'), model)
+        self.assertNotIn('account.move', models)

@@ -1,0 +1,68 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.Home">
+    <main class="jakh-home o_action" tabindex="-1">
+      <div class="jakh-home-search" role="search">
+        <i class="oi" data-icon="search" aria-hidden="true"/>
+        <input t-ref="this.input" type="search" class="form-control" placeholder="Search apps, menus and documents"
+          aria-label="Search apps, menus and documents" t-att-value="this.state.query"
+          t-on-input="this.onInput" t-on-keydown="this.onKeydown"/>
+        <small class="jakh-home-hint">Type a menu name or a document number. Press Ctrl+K then / to search from anywhere; po:, inv: or prj: narrow the type.</small>
+        <a href="#" class="jakh-home-guides" t-on-click.prevent="() => this.openGuides()">New to JAKH? Follow the guides.</a>
+      </div>
+      <t t-if="this.state.query">
+        <section class="jakh-home-results" aria-live="polite">
+          <h2 t-if="this.menuResults.length">Menus</h2>
+          <ul t-if="this.menuResults.length" class="jakh-home-list">
+            <li t-foreach="this.menuResults" t-as="item" t-key="item.menu.id">
+              <button type="button" t-on-click="() => this.openMenu(item)"><i class="oi" t-att-data-icon="this.iconFor(item.menu)" aria-hidden="true"/><span t-out="item.path"/></button>
+            </li>
+          </ul>
+          <h2 t-if="this.state.records.length">Documents</h2>
+          <ul t-if="this.state.records.length" class="jakh-home-list">
+            <li t-foreach="this.state.records" t-as="record" t-key="record.model + '-' + record.id">
+              <button type="button" t-on-click="() => this.openRecord(record)"><i class="oi" t-att-data-icon="record.icon" aria-hidden="true"/><span t-out="record.name"/><small t-out="record.type"/></button>
+            </li>
+          </ul>
+          <p t-if="this.state.searching" role="status">Searching documents…</p>
+          <p t-elif="!this.menuResults.length and !this.state.records.length" class="text-muted">Nothing found. Try a shorter word or a document number.</p>
+        </section>
+      </t>
+      <nav t-else="" class="jakh-home-grid" aria-label="Apps">
+        <button t-foreach="this.apps" t-as="entry" t-key="entry.app.id" type="button" class="jakh-home-app"
+          t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
+          <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
+          <span class="jakh-home-label" t-out="entry.app.name"/>
+        </button>
+      </nav>
+    </main>
+  </t>
+
+  <t t-name="jakh_core.Area">
+    <main class="jakh-area o_action" tabindex="-1">
+      <header t-if="this.area" class="jakh-area-heading">
+        <span class="jakh-home-icon"><i class="oi" t-att-data-icon="this.iconFor(this.area)" aria-hidden="true"/></span>
+        <h1 t-out="this.area.name"/>
+      </header>
+      <p t-if="!this.area or !this.sections.length" class="text-muted">Nothing in this area is open to you yet. Your administrator decides what each job title sees.</p>
+      <div class="jakh-area-grid">
+        <section t-foreach="this.sections" t-as="entry" t-key="entry.section.id" class="jakh-area-card">
+          <button t-if="!entry.links.length" type="button" class="jakh-area-title" t-on-click="() => this.open(entry.section)">
+            <i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/><i class="oi jakh-area-go" data-icon="arrow_forward" aria-hidden="true"/>
+          </button>
+          <t t-else="">
+            <h2 class="jakh-area-title"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/></h2>
+            <ul>
+              <li t-foreach="entry.links" t-as="link" t-key="link.id"><button type="button" t-on-click="() => this.open(link)" t-out="link.name"/></li>
+            </ul>
+          </t>
+        </section>
+      </div>
+    </main>
+  </t>
+
+  <t t-name="jakh_core.SearchButton">
+    <button type="button" class="jakh-search-button" t-on-click="() => this.open()" title="Search menus and documents" aria-label="Search menus and documents">
+      <i class="oi" data-icon="search" aria-hidden="true"/><span class="jakh-search-label">Search</span><kbd t-out="this.shortcut"/>
+    </button>
+  </t>
+</templates>

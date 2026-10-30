@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_designer.StudioEntry">
+        <DropdownItem class="'jakh_studio_entry'" onSelected.bind="this.open">
+            <i class="oi oi-fw me-1" data-icon="design_services"/>
+            <t t-if="this.isForm">Customise this form in Studio</t>
+            <t t-else="">Build a report from this list</t>
+        </DropdownItem>
+    </t>
+</templates>

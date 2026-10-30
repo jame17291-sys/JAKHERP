@@ -46,6 +46,7 @@ msgstr "قبول وإنشاء إدخالات الخدمة"
 
 #. module: jakh_portal
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_subcontract_application__state__accepted
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
 msgid "Accepted"
 msgstr "مقبول"
 
@@ -549,6 +550,7 @@ msgstr "المعتمد سابقًا"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_projects
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -571,6 +573,7 @@ msgstr "رفض"
 #. module: jakh_portal
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__rejected
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_subcontract_application__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -640,6 +643,7 @@ msgstr "الحالة"
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -727,6 +731,7 @@ msgstr "هذه الشهادة"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
 msgid "To review"
 msgstr "للمراجعة"
 
@@ -810,3 +815,18 @@ msgstr "مدفوعة"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
 msgid "Billed, awaiting payment"
 msgstr "صدرت الفاتورة، بانتظار الدفع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
+msgid "Period end"
+msgstr "نهاية الفترة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
+msgid "Period end (month)"
+msgstr "نهاية الفترة (شهرياً)"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.view_application_search
+msgid "Subcontractor"
+msgstr "مقاول الباطن"

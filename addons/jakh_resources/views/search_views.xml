@@ -1,0 +1,4 @@
+<odoo>
+  <!-- Search filters, groupings and a filter panel for the main lists (30 October 2026). -->
+  <record id="search_jakh_maintenance_part" model="ir.ui.view"><field name="name">jakh.maintenance.part.search.jakh</field><field name="model">jakh.maintenance.part</field><field name="priority">10</field><field name="arch" type="xml"><search><field name="product_id"/><field name="request_id"/><field name="equipment_id"/><separator/><filter name="waiting" string="Waiting for stores" domain="[('remaining_quantity', '&gt;', 0)]"/><separator/><filter name="issued" string="Issued" domain="[('issued_quantity', '&gt;', 0)]"/><group><filter name="group_equipment_id" string="Machine" context="{'group_by': 'equipment_id'}"/><filter name="group_product_id" string="Part" context="{'group_by': 'product_id'}"/><filter name="group_request_id" string="Request" context="{'group_by': 'request_id'}"/></group></search></field></record>
+</odoo>

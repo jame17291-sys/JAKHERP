@@ -11,7 +11,7 @@
         'jakh_core/static/src/navigation.js',
         'jakh_core/static/src/dashboard.js',
         'jakh_core/static/src/dashboard.xml',
-        'jakh_core/static/src/theme.scss',
+        'jakh_core/static/src/theme.scss', 'jakh_core/static/src/home.js', 'jakh_core/static/src/home.xml', 'jakh_core/static/src/home.scss', 'jakh_core/static/src/guides.js', 'jakh_core/static/src/guides.xml',
     ]},
     'application': True,
     'installable': True,

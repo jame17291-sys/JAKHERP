@@ -3,6 +3,23 @@ import json
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
+# Native apps on the JAKH home screen or inside a JAKH area, with contracting names.
+# (menu, name, sequence, area): an area of None makes the app a home-screen app of its own.
+NATIVE_APPS = (
+    ('crm.crm_menu_root', 'CRM & Opportunities', 15, None), ('sale.sale_menu_root', 'Sales & Quotations', 25, None),
+    ('project.menu_main_pm', 'Projects', 10, 'jakh_core.menu_area_projects'),
+    ('purchase.menu_purchase_root', 'Purchasing', 20, 'jakh_core.menu_area_procurement'),
+    ('stock.menu_stock_root', 'Inventory', 20, 'jakh_core.menu_area_stores'),
+    ('account.menu_finance', 'Finance & Accounting', 75, None),
+    ('contacts.menu_contacts', 'Contacts', 85, None), ('mail.menu_root_discuss', 'Team Discussions', 86, None),
+    ('calendar.mail_menu_calendar', 'Calendar', 87, None), ('project_todo.menu_todo_todos', 'My Tasks', 88, None),
+)
+# Technical native tools kept inside Settings & Administration.
+ADMINISTRATION_APPS = (
+    ('base.menu_administration', 80), ('base.menu_management', 81), ('utm.menu_link_tracker_root', 82),
+    ('base.menu_tests', 83),
+)
+
 
 class CostCode(models.Model):
     _name = 'jakh.cost.code'
@@ -152,31 +169,33 @@ class ModuleMenu(models.Model):
     def _jakh_configure_module_menus(self):
         if not self.env.is_system():
             raise AccessError(self.env._('Module menu configuration requires system administration.'))
-        construction = self.env.ref('jakh_core.menu_construction')
         administration = self.env.ref('jakh_core.menu_administration')
         reports = self.env.ref('jakh_core.menu_reports')
+        # Native apps are apps of their own on the JAKH home screen, with contracting names.
         # Configure upstream menus, never patch upstream code or weaken their groups.
-        mapping = [
-            ('crm.crm_menu_root', 'CRM', 10), ('sale.sale_menu_root', 'Sales & Quotations', 25),
-            ('project.menu_main_pm', 'Projects', 30), ('purchase.menu_purchase_root', 'Purchasing', 50),
-            ('stock.menu_stock_root', 'Stores & Receipts', 60), ('account.menu_finance', 'Finance', 65),
-            ('contacts.menu_contacts', 'Contacts & Masters', 80), ('mail.menu_root_discuss', 'Team Discussions', 86),
-            ('project_todo.menu_todo_todos', 'My Tasks', 87),
-        ]
-        for xmlid, name, sequence in mapping:
+        for xmlid, name, sequence, area in NATIVE_APPS:
             menu = self.env.ref(xmlid, raise_if_not_found=False)
             if menu:
                 # Always update the source term, not the administrator's chosen
                 # language. Native ar.po entries supply translated menu names.
-                menu.with_context(lang='en_US').write({'parent_id': construction.id, 'name': name, 'sequence': sequence})
+                parent = self.env.ref(area).id if area else False
+                menu.with_context(lang='en_US').write({'parent_id': parent, 'name': name, 'sequence': sequence})
         for xmlid in ('jakh_core.menu_crm', 'jakh_core.menu_projects', 'jakh_core.menu_purchase', 'jakh_core.menu_stores'):
             self.env.ref(xmlid).write({'active': False})
-        # Keep saved analytical dashboards as reports, not a competing home page.
+        # Saved analytical dashboards are reports.
         saved_reports = self.env.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', raise_if_not_found=False)
         if saved_reports:
             saved_reports.with_context(lang='en_US').write({'parent_id': reports.id, 'name': 'Saved Dashboards', 'sequence': 60})
-        # Other native apps/settings stay available under Administration. No
-        # module, native action or permission is removed by consolidation.
-        for menu in self.search([('parent_id', '=', False), ('id', '!=', construction.id)]):
-            menu.write({'parent_id': administration.id})
+        # Technical native tools sit in Settings & Administration.
+        for xmlid, sequence in ADMINISTRATION_APPS:
+            menu = self.env.ref(xmlid, raise_if_not_found=False)
+            if menu:
+                menu.write({'parent_id': administration.id, 'sequence': sequence})
+        # Before 30 October 2026 every other native app root was folded into Administration.
+        # Give those back their own place on the home screen: nothing installed is hidden.
+        admin_xmlids = {xmlid for xmlid, _sequence in ADMINISTRATION_APPS}
+        for menu in administration.child_id:
+            xmlid = menu.get_external_id().get(menu.id, '')
+            if xmlid and not xmlid.startswith('jakh_') and xmlid not in admin_xmlids:
+                menu.write({'parent_id': False})
         return True

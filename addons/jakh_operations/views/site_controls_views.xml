@@ -67,7 +67,7 @@
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Register a bank guarantee or bond</p>
       <p>Track bid bonds, performance bonds, advance payment and retention guarantees issued for you or received from subcontractors, with expiry reminders.</p></field>
   </record>
-  <menuitem id="menu_bank_guarantees" name="Guarantees &amp; bonds" parent="jakh_core.menu_construction" action="action_bank_guarantees" sequence="52"
+  <menuitem id="menu_bank_guarantees" name="Guarantees &amp; bonds" parent="menu_area_commercial" action="action_bank_guarantees" sequence="40"
             groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
 
   <!-- Daily site diary -->
@@ -150,7 +150,7 @@
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record today's site diary</p>
       <p>Manpower, equipment, weather, work carried out, delays and photos for each project day, approved by the project manager.</p></field>
   </record>
-  <menuitem id="menu_site_diaries" name="Site diaries" parent="jakh_core.menu_construction" action="action_site_diaries" sequence="38"
+  <menuitem id="menu_site_diaries" name="Site diaries" parent="jakh_core.menu_assurance" action="action_site_diaries" sequence="1"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_planner,jakh_core.group_quality,jakh_core.group_auditor"/>
 
   <record id="ir_cron_guarantee_expiry" model="ir.cron">

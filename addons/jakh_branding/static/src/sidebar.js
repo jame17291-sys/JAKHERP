@@ -7,7 +7,7 @@ import { useBus, useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { WebClient } from "@web/webclient/webclient";
 import { _t } from "@web/core/l10n/translation";
-import { getModuleEntries, hasUniqueBranchAction } from "@jakh_core/navigation";
+import { getSectionEntries, hasUniqueBranchAction, iconForMenu } from "@jakh_core/navigation";
 const COLLAPSED_STORAGE_KEY = "jakh.sidebar.collapsed.v1";
 
 /** A native-menu presentation: no additional actions, routing or access grants. */
@@ -73,9 +73,30 @@ export class JakhSidebar extends Component {
         });
     }
 
-    get entries() {
+    /** The home screen lists every app; elsewhere the sidebar shows the current app's sections. */
+    get onHome() {
         this.state.revision;
-        return getModuleEntries(this.menuService);
+        return this.actionService.currentController?.action?.tag === "jakh_home";
+    }
+
+    get currentApp() {
+        this.state.revision;
+        return this.onHome ? null : this.menuService.getCurrentApp();
+    }
+
+    get entries() {
+        return getSectionEntries(this.menuService, this.currentApp?.id);
+    }
+
+    get sectionLabel() {
+        return this.currentApp?.name || _t("Apps");
+    }
+
+    goHome() {
+        if (this.state.isMobile) {
+            this.closeMobile(false);
+        }
+        return this.actionService.doAction("jakh_core.action_home", { clearBreadcrumbs: true });
     }
 
     get toggleLabel() {
@@ -143,20 +164,7 @@ export class JakhSidebar extends Component {
     }
 
     iconFor(menu) {
-        const xmlid = menu.xmlid || "";
-        if (xmlid === "jakh_core.menu_dashboard") return "apps";
-        if (xmlid === "jakh_core.menu_reports") return "bar_chart";
-        if (xmlid === "jakh_core.menu_activities") return "task_alt";
-        if (xmlid === "jakh_core.menu_administration") return "settings";
-        if (xmlid === "jakh_core.menu_assurance") return "fact_check";
-        if (xmlid.startsWith("crm.")) return "handshake";
-        if (xmlid.startsWith("project.")) return "assignment";
-        if (xmlid.startsWith("purchase.")) return "shopping_cart";
-        if (xmlid.startsWith("stock.")) return "inventory_2";
-        if (xmlid.startsWith("account.")) return "account_balance";
-        if (xmlid.startsWith("jakh_estimate.")) return "calculate";
-        if (xmlid.startsWith("jakh_assurance.")) return "fact_check";
-        return menu.childrenTree?.length ? "folder" : "description";
+        return iconForMenu(menu);
     }
 
     toggleBranch(menu) {

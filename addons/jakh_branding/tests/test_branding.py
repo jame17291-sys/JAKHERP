@@ -16,17 +16,17 @@ class BrandingModelTests(TransactionCase):
     def test_unified_modules_retain_quality_finance_and_one_dashboard(self):
         owner = new_test_user(self.env, 'jakh_unified_menu_owner', groups='jakh_core.group_platform_owner')
         menus = self.env['ir.ui.menu'].with_user(owner).load_menus(False)
-        root = self.env.ref('jakh_core.menu_construction')
         assurance = self.env.ref('jakh_core.menu_assurance')
-        self.assertEqual(assurance.parent_id, root)
-        self.assertFalse(assurance.action)
+        # Since 30 October 2026 each area is an app of its own with a landing page.
+        self.assertFalse(assurance.parent_id)
+        self.assertEqual(assurance.action, self.env.ref('jakh_core.action_area_assurance'))
         for xmlid in ('jakh_core.menu_dashboard', 'jakh_core.menu_reports',
                       'account.menu_finance', 'jakh_assurance.menu_cases',
                       'jakh_assurance.menu_documents', 'jakh_assurance.menu_revisions'):
             menu = self.env.ref(xmlid, raise_if_not_found=False)
             if menu:
                 self.assertIn(menu.id, menus)
-        self.assertEqual(self.env.ref('account.menu_finance').parent_id, root)
+        self.assertFalse(self.env.ref('account.menu_finance').parent_id, 'Finance & Accounting is an app of its own')
         documents = self.env.ref('jakh_assurance.menu_documents', raise_if_not_found=False)
         if documents:
             self.assertEqual(documents.parent_id, assurance)

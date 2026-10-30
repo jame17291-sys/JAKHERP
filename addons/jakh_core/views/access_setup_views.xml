@@ -195,7 +195,7 @@
     <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
   </record>
 
-  <menuitem id="menu_users_access" name="Users &amp; Access" parent="menu_construction" action="action_access_users" sequence="89" groups="base.group_system"/>
+  <menuitem id="menu_users_access" name="Users &amp; Access" parent="menu_administration" action="action_access_users" sequence="1" groups="base.group_system"/>
   <menuitem id="menu_access_add_user" name="Add User" parent="menu_users_access" action="action_access_setup" sequence="10" groups="base.group_system"/>
   <menuitem id="menu_access_manage_users" name="Manage Users" parent="menu_users_access" action="action_access_users" sequence="20" groups="base.group_system"/>
   <menuitem id="menu_access_presets" name="Access Presets" parent="menu_users_access" action="action_access_presets" sequence="30" groups="base.group_system"/>

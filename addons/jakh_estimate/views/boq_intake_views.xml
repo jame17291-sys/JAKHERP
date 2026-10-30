@@ -18,6 +18,6 @@
     <group invisible="state == 'draft'"><field name="preview_text" nolabel="1"/><field name="confirmed" readonly="state != 'preview'"/><field name="reviewed_by"/><field name="reviewed_at"/><field name="committed_at"/></group>
     <field name="row_ids"><list create="false" edit="false" delete="false"><field name="file_id"/><field name="source_sheet"/><field name="source_row"/><field name="code"/><field name="line_uuid" optional="hide"/></list></field>
   </sheet><chatter/></form></field></record>
-  <record id="action_boq_intake" model="ir.actions.act_window"><field name="name">Reviewed BOQ intake</field><field name="res_model">jakh.boq.import.batch</field><field name="view_mode">list,form</field></record>
+  <record id="action_boq_intake" model="ir.actions.act_window"><field name="name">Reviewed BOQ intake</field><field name="res_model">jakh.boq.import.batch</field><field name="view_mode">list,form</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">Load a BOQ workbook</p><p>Upload the client's BOQ in Excel, preview the rows JAKH reads, review them and commit them to a tender study.</p></field></record>
   <menuitem id="menu_boq_intake" name="BOQ workbook intake" parent="menu_estimates" action="action_boq_intake" sequence="5" groups="jakh_core.group_manager,jakh_core.group_estimator,jakh_core.group_commercial"/>
 </odoo>

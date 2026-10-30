@@ -10,8 +10,14 @@ from odoo import api, fields, models
 
 # Shown in every workspace: home, approvals, messages, own tasks and employee self-service.
 ESSENTIAL_MENUS = (
-    'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'mail.menu_root_discuss',
+    'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_guides', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
+)
+# JAKH areas whose root opens a landing page: shown only when one of their sections is.
+AREA_ROOTS = (
+    'jakh_core.menu_area_projects', 'jakh_core.menu_area_procurement', 'jakh_core.menu_area_stores', 'jakh_core.menu_reports', 'jakh_core.menu_administration', 'jakh_core.menu_assurance', 'jakh_estimate.menu_estimates',
+    'jakh_operations.menu_area_commercial', 'jakh_operations.menu_area_subcontracts', 'jakh_operations.menu_area_plant',
+    'jakh_designer.menu_area_studio',
 )
 REPORTS = 'jakh_core.menu_reports'
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
@@ -129,14 +135,19 @@ class Menu(models.Model):
     _inherit = 'ir.ui.menu'
 
     def _load_menus_blacklist(self):
-        """Within the JAKH navigation, hide what the user's workspace does not include."""
+        """Hide what the user's workspace does not include, and JAKH areas with nothing visible."""
         hidden = set(super()._load_menus_blacklist())
         workspace = self.env.user._jakh_workspace_menus()
-        root = self.env.ref('jakh_core.menu_construction', raise_if_not_found=False)
-        if workspace and root:
-            # Read-only sudo resolves menu IDs; it grants no menu, action or model access.
-            Menu = self.sudo().with_context(active_test=False)
+        # Read-only sudo resolves menu IDs; it grants no menu, action or model access.
+        Menu = self.sudo().with_context(active_test=False)
+        if workspace:
             keep = workspace | _menus(self.env, ESSENTIAL_MENUS)
             keep_ids = set(Menu.search([('id', 'child_of', keep.ids)]).ids) | set(Menu.search([('id', 'parent_of', keep.ids)]).ids)
-            hidden.update(set(Menu.search([('id', 'child_of', root.id)]).ids) - keep_ids)
+            hidden.update(set(Menu.search([]).ids) - keep_ids)
+        # An area's landing action is always allowed, so its root would show with no
+        # section the user can open. Hide such an area.
+        visible = set(self._visible_menu_ids()) - hidden
+        for area in _menus(self.env, AREA_ROOTS):
+            if area.id not in hidden and not (set(Menu.search([('id', 'child_of', area.id), ('id', '!=', area.id)]).ids) & visible):
+                hidden.add(area.id)
         return sorted(hidden)

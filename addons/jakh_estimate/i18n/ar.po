@@ -3351,3 +3351,194 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_list_excel
 msgid "Excel"
 msgstr "Excel"
+
+#. module: jakh_estimate
+#: model:ir.ui.menu,name:jakh_estimate.menu_estimates
+#: model:ir.actions.client,name:jakh_estimate.action_area_tender
+msgid "Tender & Estimating"
+msgstr "المناقصات والتقدير"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_boq_intake
+msgid "Load a BOQ workbook"
+msgstr "حمّل ملف جدول كميات"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_boq_intake
+msgid "Upload the client's BOQ in Excel, preview the rows JAKH reads, review them and commit them to a tender study."
+msgstr "ارفع جدول كميات العميل بصيغة Excel، واستعرض الصفوف التي يقرأها JAKH، وراجعها ثم أضفها إلى دراسة المناقصة."
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_estimate_versions
+msgid "No study versions yet"
+msgstr "لا توجد نسخ للدراسة بعد"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_estimate_versions
+msgid "A version is saved each time a tender study is submitted, so you can compare what changed between rounds."
+msgstr "تُحفظ نسخة في كل مرة تُقدَّم فيها دراسة المناقصة، لتقارن ما تغيّر بين الجولات."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__opportunity_id
+msgid "The CRM opportunity this tender study prices."
+msgstr "فرصة إدارة العملاء التي تسعّرها دراسة المناقصة هذه."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__estimator_id
+msgid "The estimator responsible for this study."
+msgstr "المقدّر المسؤول عن هذه الدراسة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__unit_count
+msgid "How many identical buildings this study prices. Each line's quantity per building is multiplied by this number, except for buildings with their own quantity override."
+msgstr "عدد المباني المتطابقة التي تسعّرها هذه الدراسة. تُضرب كمية كل بند لكل مبنى في هذا العدد، باستثناء المباني التي لها كمية خاصة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__header_markup_percent
+msgid "A markup applied to every line's selling rate, after overhead, profit and the line's own markup."
+msgstr "نسبة إضافة تُطبَّق على سعر بيع كل بند، بعد المصاريف العامة والربح ونسبة إضافة البند نفسه."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__indirect_amount
+msgid "Site indirect costs (preliminaries) for the whole study. They are spread over the BOQ lines in proportion to each line's direct cost, and become part of each line's budget and selling rate."
+msgstr "التكاليف غير المباشرة للموقع (الأعمال التمهيدية) للدراسة كلها. تُوزَّع على بنود جدول الكميات بنسبة التكلفة المباشرة لكل بند، وتصبح جزءاً من ميزانية البند وسعر بيعه."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__overhead_percent
+msgid "Head-office overhead added to every line's cost to reach the selling rate."
+msgstr "المصاريف العامة للمكتب الرئيسي التي تُضاف إلى تكلفة كل بند للوصول إلى سعر البيع."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__profit_percent
+msgid "Profit added to every line after overhead to reach the selling rate."
+msgstr "الربح المضاف إلى كل بند بعد المصاريف العامة للوصول إلى سعر البيع."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__cost_amount
+msgid "The sum of all lines' direct cost (quantity × direct unit cost), without indirect cost."
+msgstr "مجموع التكلفة المباشرة لكل البنود (الكمية × التكلفة المباشرة للوحدة)، دون التكاليف غير المباشرة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__sell_amount
+msgid "The tender price excluding tax: every line's quantity × selling rate."
+msgstr "سعر المناقصة دون الضريبة: كمية كل بند × سعر بيعه."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__margin_amount
+msgid "Selling amount minus direct cost and allocated indirect cost."
+msgstr "مبلغ البيع ناقص التكلفة المباشرة والتكاليف غير المباشرة الموزعة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__budget_amount
+msgid "The cost budget handed to the project: direct cost plus the indirect cost spread over the lines."
+msgstr "ميزانية التكلفة التي تُسلَّم للمشروع: التكلفة المباشرة زائد التكاليف غير المباشرة الموزعة على البنود."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__unallocated_indirect_amount
+msgid "Indirect cost that could not be spread because no line has a positive direct cost."
+msgstr "التكاليف غير المباشرة التي تعذّر توزيعها لعدم وجود بند بتكلفة مباشرة موجبة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__version_label
+msgid "A short label for the next saved study version, for example \"Round 2 after clarifications\"."
+msgstr "تسمية قصيرة لنسخة الدراسة التالية التي ستُحفظ، مثل \"الجولة الثانية بعد الاستيضاحات\"."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__is_group
+msgid "A heading or summary line that groups the lines under it. Its value caps the total of its children."
+msgstr "بند عنوان أو ملخص يجمع البنود التي تحته. قيمته حدّ أعلى لمجموع البنود التابعة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__allocation_percent
+msgid "Price this line as a percentage of its parent group's value instead of quantity × rate."
+msgstr "تسعير هذا البند كنسبة من قيمة المجموعة الأعلى بدلاً من الكمية × السعر."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__code
+msgid "The BOQ item number, as in the client's bill of quantities."
+msgstr "رقم البند في جدول الكميات كما في جدول العميل."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__cost_code_id
+msgid "The cost code this line's budget and costs are reported under after award."
+msgstr "رمز التكلفة الذي تُعرض تحته ميزانية هذا البند وتكاليفه بعد الترسية."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__product_id
+msgid "The product used when the line becomes a quotation and contract line."
+msgstr "المنتج المستخدم عندما يصبح البند بنداً في عرض السعر والعقد."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__uom_id
+msgid "The unit the BOQ quantity is measured in (m², m³, nr...)."
+msgstr "الوحدة التي تُقاس بها كمية جدول الكميات (م²، م³، عدد...)."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__quantity
+msgid "Quantity for one building. The study multiplies it by the number of repeated buildings."
+msgstr "الكمية لمبنى واحد. تضربها الدراسة في عدد المباني المتكررة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__unit_cost
+msgid "Direct cost of one unit. When resources are listed below, it is their total and cannot be typed."
+msgstr "التكلفة المباشرة لوحدة واحدة. عند إدراج الموارد أدناه تكون مجموعها ولا يمكن كتابتها يدوياً."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__item_markup_percent
+msgid "An extra markup for this line only, on top of overhead and profit."
+msgstr "نسبة إضافة خاصة بهذا البند فقط، فوق المصاريف العامة والربح."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__resource_ids
+msgid "Material, labour, equipment, subcontract and other resources needed for one unit. Their total is the direct unit cost."
+msgstr "المواد والعمالة والمعدات ومقاولو الباطن والموارد الأخرى اللازمة لوحدة واحدة. مجموعها هو التكلفة المباشرة للوحدة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__secondary_uom_id
+msgid "An optional second unit, for example tonnes for reinforcement measured in kilograms."
+msgstr "وحدة ثانية اختيارية، مثل الطن لحديد التسليح المقاس بالكيلوغرام."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__conversion_factor
+msgid "How many secondary units make one primary unit."
+msgstr "عدد الوحدات الثانوية التي تساوي وحدة رئيسية واحدة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__total_quantity
+msgid "Quantity for all buildings, after building overrides."
+msgstr "الكمية لكل المباني بعد الكميات الخاصة بالمباني."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__effective_unit_cost
+msgid "The direct unit cost used in the calculation, from the resources or the typed rate."
+msgstr "التكلفة المباشرة للوحدة المستخدمة في الحساب، من الموارد أو السعر المكتوب."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__selling_unit_rate
+msgid "Selling rate per unit: (direct unit cost + indirect share) × overhead × profit × item markup × header markup."
+msgstr "سعر البيع للوحدة: (التكلفة المباشرة للوحدة + حصة غير المباشرة) × المصاريف العامة × الربح × إضافة البند × إضافة الدراسة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__indirect_allocated
+msgid "This line's share of the study's indirect cost, in proportion to its direct cost."
+msgstr "حصة هذا البند من التكاليف غير المباشرة للدراسة، بنسبة تكلفته المباشرة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__budget_total
+msgid "The cost budget this line hands to the project: direct cost plus its indirect share."
+msgstr "ميزانية التكلفة التي يسلّمها هذا البند للمشروع: التكلفة المباشرة زائد حصته من غير المباشرة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__resource_type
+msgid "Material, labour, equipment, subcontract or other. Used to break the cost down after award."
+msgstr "مواد أو عمالة أو معدات أو مقاول باطن أو غير ذلك. يُستخدم لتفصيل التكلفة بعد الترسية."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__quantity
+msgid "How much of this resource one unit of the BOQ line needs (for example 0.12 m³ of concrete per m²)."
+msgstr "الكمية التي تحتاجها وحدة واحدة من بند جدول الكميات من هذا المورد (مثلاً 0.12 م³ خرسانة لكل م²)."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__unit_cost
+msgid "Cost of one unit of this resource."
+msgstr "تكلفة وحدة واحدة من هذا المورد."

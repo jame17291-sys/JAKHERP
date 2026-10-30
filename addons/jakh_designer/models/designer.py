@@ -110,6 +110,15 @@ class JakhDesign(models.Model):
         raise AccessError(self.env._('Design history and custom field data cannot be deleted here.'))
 
     @api.model
+    def studio_models(self):
+        """Forms Form Designer can change and models Report Builder can report on, for the
+        Studio shortcuts on forms and lists. Settings administrators only."""
+        self._guard()
+        # Report Builder offers the same models as Form Designer (its catalog builds on this one).
+        models_ = sorted({entry['model'] for entry in self.get_catalog()['models']})
+        return {'forms': models_, 'reports': models_}
+
+    @api.model
     def get_catalog(self):
         self._guard()
         models_ = []

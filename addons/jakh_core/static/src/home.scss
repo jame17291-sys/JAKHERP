@@ -1,0 +1,215 @@
+// JAKH home screen, area pages and top-bar search (30 October 2026).
+.jakh-home, .jakh-area {
+    --jakh-home-ink: #20333b;
+    --jakh-home-teal: #146e65;
+    --jakh-home-line: #e0e7e6;
+    --jakh-home-tile: #eef5f3;
+    min-height: 100%;
+    overflow: auto;
+    padding: 40px clamp(16px, 4vw, 56px) 56px;
+    background: #f6f8f7;
+    color: var(--jakh-home-ink);
+}
+.jakh-home-search {
+    position: relative;
+    max-width: 720px;
+    margin: 0 auto 36px;
+    > .oi { position: absolute; inset-inline-start: 16px; top: 15px; font-size: 22px; color: var(--jakh-home-teal); }
+    input {
+        height: 52px;
+        padding-inline-start: 50px;
+        border-radius: 10px;
+        border: 1px solid var(--jakh-home-line);
+        font-size: 17px;
+        box-shadow: 0 1px 2px rgba(23, 46, 57, .06);
+    }
+    .jakh-home-hint { display: block; margin-top: 8px; color: #5b6d73; font-size: 12.5px; text-align: center; }
+    kbd { font-size: 11px; }
+}
+.jakh-home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+    gap: 26px 18px;
+    max-width: 980px;
+    margin: 0 auto;
+}
+.jakh-home-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    border-radius: 12px;
+    &:hover .jakh-home-icon, &:focus-visible .jakh-home-icon { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(20, 110, 101, .2); }
+    &:focus-visible { outline: 2px solid var(--jakh-home-teal); outline-offset: 2px; }
+}
+.jakh-home-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #1d7d72, #146e65 55%, #0f5952);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(23, 46, 57, .14);
+    transition: transform .12s ease, box-shadow .12s ease;
+    .oi { font-size: 32px; }
+}
+.jakh-home-label { font-size: 13.5px; font-weight: 600; line-height: 1.3; text-align: center; }
+.jakh-home-results {
+    max-width: 720px;
+    margin: 0 auto;
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #5b6d73; margin: 18px 0 8px; }
+}
+.jakh-home-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--jakh-home-line);
+    border-radius: 10px;
+    background: #fff;
+    li + li { border-top: 1px solid var(--jakh-home-line); }
+    button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 11px 16px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: start;
+        &:hover, &:focus-visible { background: var(--jakh-home-tile); }
+        .oi { color: var(--jakh-home-teal); font-size: 20px; }
+        small { margin-inline-start: auto; color: #5b6d73; white-space: nowrap; }
+    }
+}
+.jakh-area-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto 28px;
+    h1 { margin: 0; font-size: 26px; }
+    .jakh-home-icon { width: 52px; height: 52px; border-radius: 14px; .oi { font-size: 28px; } }
+}
+.jakh-area-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.jakh-area-card {
+    padding: 16px 18px;
+    border: 1px solid var(--jakh-home-line);
+    border-radius: 12px;
+    background: #fff;
+    ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    li button {
+        width: 100%;
+        padding: 6px 0;
+        border: 0;
+        background: transparent;
+        color: var(--jakh-home-teal);
+        text-align: start;
+        &:hover { text-decoration: underline; }
+    }
+}
+.jakh-area-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: start;
+    .oi { color: var(--jakh-home-teal); font-size: 22px; }
+    .jakh-area-go { margin-inline-start: auto; font-size: 18px; }
+}
+.jakh-search-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    margin-inline-end: 8px;
+    padding: 0 10px 0 12px;
+    border: 1px solid #d5dfdd;
+    border-radius: 8px;
+    background: #f6f8f7;
+    color: #20333b;
+    min-width: 200px;
+    .oi { font-size: 19px; color: #146e65; }
+    .jakh-search-label { flex: 1; text-align: start; color: #5b6d73; }
+    kbd { padding: 1px 6px; border: 1px solid #d5dfdd; border-radius: 4px; background: #fff; color: #5b6d73; font-size: 11px; box-shadow: none; }
+    &:hover { border-color: #146e65; }
+}
+@media (max-width: 767px) {
+    .jakh-search-button { min-width: 0; .jakh-search-label, kbd { display: none; } }
+    .jakh-home-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 20px 10px; }
+    .jakh-home-icon { width: 54px; height: 54px; .oi { font-size: 28px; } }
+}
+
+// Guides: journeys on the left, their steps on the right.
+.jakh-guides-layout {
+    display: grid;
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.jakh-guides-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    button {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: inherit;
+        font-weight: 600;
+        text-align: start;
+        .oi { color: var(--jakh-home-teal); font-size: 20px; }
+        &.is-active, &:hover { background: #fff; border-color: var(--jakh-home-line); }
+    }
+}
+.jakh-guides-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: jakh-step;
+    li {
+        counter-increment: jakh-step;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        border: 1px solid var(--jakh-home-line);
+        border-radius: 12px;
+        background: #fff;
+        > div { flex: 1; }
+        > div::before { content: counter(jakh-step); display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: 6px; border-radius: 50%; background: var(--jakh-home-tile); color: var(--jakh-home-teal); font-weight: 700; }
+        h2 { font-size: 16px; margin: 0 0 4px; }
+        p { margin: 0; color: #43555b; }
+    }
+}
+.jakh-home-guides { display: block; margin-top: 10px; text-align: center; font-size: 13px; }
+@media (max-width: 767px) {
+    .jakh-guides-layout { grid-template-columns: 1fr; }
+    .jakh-guides-steps li { flex-direction: column; align-items: stretch; }
+}
+

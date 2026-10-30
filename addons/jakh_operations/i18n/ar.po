@@ -139,6 +139,7 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_report_schedule__state__active
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_finance_agreement__state__active
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_finance_agreement_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
 msgid "Active"
 msgstr "سارية"
 
@@ -383,6 +384,17 @@ msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشرا
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_reversal__state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Approved"
 msgstr "معتمد"
 
@@ -541,6 +553,11 @@ msgstr "ألغِ طلب الشراء المعتمد بدلاً من حذف بن�
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_amendment__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_cash_document__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_payment_certificate__state__cancelled
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -589,6 +606,8 @@ msgstr "امسح نتائج دفتر الأستاذ بإعادة إنشاء ال
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract__state__closed
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_final_account__state__closed
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_finance_agreement__state__closed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
 msgid "Closed"
 msgstr "مقفلة"
 
@@ -695,6 +714,10 @@ msgstr "هيّئ حساب مراقبة المحتجزات وحدّها الأق�
 #: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.final_account_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
 msgid "Contract"
 msgstr "العقد"
 
@@ -1006,6 +1029,10 @@ msgstr "العملة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__date
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1164,6 +1191,19 @@ msgstr "خصم موثّق"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_payment_certificate__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_entry__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_reversal__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Draft"
 msgstr "مسودة"
 
@@ -2486,6 +2526,8 @@ msgstr "يجب على إدارة المشتريات اختيار مورد وتس
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__product_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__product_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__product_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
 msgid "Product"
 msgstr "الصنف"
 
@@ -2542,6 +2584,14 @@ msgstr "الصنف"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_finance_agreement_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.threshold_alert_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Project"
 msgstr "المشروع"
 
@@ -3006,6 +3056,17 @@ msgstr "تقديم الكميات"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_entry__state__submitted
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_reversal__state__submitted
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Submitted"
 msgstr "مقدّم للاعتماد"
 
@@ -3019,6 +3080,7 @@ msgstr "لا يمكن تعديل القياسات المقدّمة أو المع
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__supplier_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_finance_agreement_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 msgid "Supplier"
 msgstr "المورد"
 
@@ -4033,6 +4095,11 @@ msgstr "أساس الاحتساب"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__wbs_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_cost_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 msgid "WBS"
 msgstr "هيكل تقسيم العمل"
 
@@ -5423,6 +5490,7 @@ msgstr "الدفعات المقدمة والإفراج عن المحتجزات"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__agreement_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__agreement_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Agreement"
 msgstr "الاتفاقية المالية"
 
@@ -7093,12 +7161,15 @@ msgstr "عنصر اليومية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__kind
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_event__kind
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__kind
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
 msgid "Kind"
 msgstr "نوع المصدر"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__actual_type__labour
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
 msgid "Labour"
 msgstr "العمالة"
 
@@ -7450,6 +7521,7 @@ msgstr "القيمة المخططة"
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_integration_binding__kind__plant
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
 msgid "Plant"
 msgstr "المعدات والآليات"
 
@@ -7895,6 +7967,11 @@ msgstr "رفض"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_amendment__state__rejected
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_entry__state__rejected
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_service_reversal__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -7958,6 +8035,7 @@ msgstr "أعد فتح الحساب الختامي بسبب معتمد قبل ع�
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_final_account__state__reopened
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
 msgid "Reopened"
 msgstr "أعيد فتحه"
 
@@ -8023,6 +8101,7 @@ msgstr "عالج فواتير العقود المعكوسة والحصر الت�
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__resource_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 msgid "Resource"
 msgstr "المورد"
 
@@ -8377,6 +8456,19 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_amendment_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Status"
 msgstr "الحالة"
 
@@ -11581,6 +11673,7 @@ msgstr "تُحدد بيانات منشأ الإرجاع واعتماده من د
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__state__done
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
 msgid "Returned"
 msgstr "تم الإرجاع"
 
@@ -15585,6 +15678,17 @@ msgstr "اعتمده"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.site_diary_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 msgid "Waiting for approval"
 msgstr "بانتظار الموافقة"
 
@@ -15667,3 +15771,327 @@ msgstr "Excel"
 #: model:ir.ui.menu,name:jakh_operations.menu_plant_register
 msgid "Plant register"
 msgstr "سجل الآليات"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_area_commercial
+#: model:ir.actions.client,name:jakh_operations.action_area_commercial
+msgid "Commercial"
+msgstr "الشؤون التجارية"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_area_subcontracts
+#: model:ir.actions.client,name:jakh_operations.action_area_subcontracts
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_area_plant
+#: model:ir.actions.client,name:jakh_operations.action_area_plant
+msgid "Plant & Equipment"
+msgstr "الآليات والمعدات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+msgid "Advances"
+msgstr "الدفعات المقدمة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
+msgid "Archived"
+msgstr "مؤرشفة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+msgid "As of"
+msgstr "حتى تاريخ"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+msgid "As of (month)"
+msgstr "حتى تاريخ (شهرياً)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+msgid "Billed"
+msgstr "مفوترة للمورد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+msgid "Certificate date"
+msgstr "تاريخ المستخلص"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+msgid "Certificate date (month)"
+msgstr "تاريخ المستخلص (شهرياً)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+msgid "Client"
+msgstr "العميل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+msgid "Completed"
+msgstr "مكتملة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+msgid "Created by me"
+msgstr "أنشأتها أنا"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.boq_location_budget_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+msgid "Date (month)"
+msgstr "التاريخ (شهرياً)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+msgid "Invoiced"
+msgstr "مفوترة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+msgid "Issued"
+msgstr "مصروفة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+msgid "Released to purchase order"
+msgstr "محوّلة إلى أمر شراء"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+msgid "Required date"
+msgstr "التاريخ المطلوب"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+msgid "Required date (month)"
+msgstr "التاريخ المطلوب (شهرياً)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
+msgid "Retention releases"
+msgstr "الإفراج عن المحتجزات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+msgid "Start"
+msgstr "البداية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+msgid "Start (month)"
+msgstr "البداية (شهرياً)"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_contracts
+msgid "No contracts yet"
+msgstr "لا توجد عقود بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_contracts
+msgid "A contract with its measured BOQ is created when an awarded estimate is handed over. Finance approves its retention, advance and accounts before certificates can be issued."
+msgstr "يُنشأ العقد بجدول كمياته المقاس عند تسليم تقدير تمت ترسيته. تعتمد المالية المحتجزات والدفعة المقدمة والحسابات قبل إصدار المستخلصات."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_payment_certificates
+msgid "No payment certificates yet"
+msgstr "لا توجد شهادات دفع بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_payment_certificates
+msgid "Create an interim certificate from a contract: measure cumulative progress per BOQ line, then submit it for review and approval. Invoicing follows approval."
+msgstr "أنشئ مستخلصاً مرحلياً من العقد: قِس التقدم التراكمي لكل بند في جدول الكميات، ثم قدّمه للمراجعة والاعتماد. تتبع الفوترة الاعتماد."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_variations
+msgid "No variations yet"
+msgstr "لا توجد تغييرات بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_variations
+msgid "Record a change to the contract scope with its type, quantity and rate, then price and approve it. Approved owner variations can be certified."
+msgstr "سجّل التغيير في نطاق العقد بنوعه وكميته وسعره، ثم سعّره واعتمده. يمكن إدراج تغييرات المالك المعتمدة في المستخلصات."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_boq_revisions
+msgid "No BOQ revisions yet"
+msgstr "لا توجد مراجعات لجدول الكميات بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_boq_revisions
+msgid "Revise the contract BOQ after award. Approval updates the BOQ and creates the matching budget revisions and owner variations."
+msgstr "راجع جدول كميات العقد بعد الترسية. يحدّث الاعتماد جدول الكميات وينشئ مراجعات الميزانية وتغييرات المالك المقابلة."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_budget_revisions
+msgid "No budget revisions yet"
+msgstr "لا توجد مراجعات ميزانية بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_budget_revisions
+msgid "Propose a new budget for a released WBS line with a reason. Approval changes the effective budget and is kept in the history."
+msgstr "اقترح ميزانية جديدة لبند معتمد في هيكل تجزئة العمل مع ذكر السبب. يغيّر الاعتماد الميزانية الفعلية ويُحفظ في السجل."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_forecasts
+msgid "No cost forecasts yet"
+msgstr "لا توجد توقعات تكلفة بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_forecasts
+msgid "Forecast the final cost of a WBS line from committed and uncommitted remaining cost and risk. Approved forecasts feed the cost report."
+msgstr "توقّع التكلفة النهائية لبند في هيكل تجزئة العمل من التكلفة المتبقية الملتزم بها وغير الملتزم بها والمخاطر. تغذي التوقعات المعتمدة تقرير التكلفة."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_purchase_requests
+msgid "No requisitions yet"
+msgstr "لا توجد طلبات شراء بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_purchase_requests
+msgid "Raise a requisition against a released WBS line. Approval checks the budget, and a buyer then releases it to a purchase order."
+msgstr "ارفع طلب شراء على بند معتمد في هيكل تجزئة العمل. يتحقق الاعتماد من الميزانية، ثم يحوّله المشتري إلى أمر شراء."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_requests
+msgid "No material requests yet"
+msgstr "لا توجد طلبات مواد بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_requests
+msgid "Request material from a store for a WBS line and BOQ item. Stores issue it at stock value to the project; shortages become a requisition."
+msgstr "اطلب مواد من المخزن لبند في هيكل تجزئة العمل وبند في جدول الكميات. يصرفها المخزن للمشروع بقيمة المخزون، ويتحول النقص إلى طلب شراء."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_returns
+msgid "No material returns yet"
+msgstr "لا توجد مرتجعات مواد بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_returns
+msgid "Return unused material from a project to the store with evidence. Approval reverses its cost on the project."
+msgstr "أعد المواد غير المستخدمة من المشروع إلى المخزن مع الدليل. يعكس الاعتماد تكلفتها على المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_contract_cash_documents
+msgid "No advances or retention releases yet"
+msgstr "لا توجد دفعات مقدمة أو إفراجات عن محتجزات بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_contract_cash_documents
+msgid "Request the client advance or the release of retention under a contract. Approval prepares the invoice for finance."
+msgstr "اطلب الدفعة المقدمة من العميل أو الإفراج عن المحتجزات بموجب العقد. يُعدّ الاعتماد الفاتورة للمالية."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_final_accounts
+msgid "No final accounts yet"
+msgstr "لا توجد حسابات ختامية بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_project_final_accounts
+msgid "Agree the final account of a contract: certified value, recovered advance and released retention, then close the project."
+msgstr "اتفق على الحساب الختامي للعقد: القيمة المعتمدة والدفعة المقدمة المستردة والمحتجزات المفرج عنها، ثم أغلق المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_ses
+msgid "No subcontract service entries yet"
+msgstr "لا توجد إدخالات خدمات مقاولي الباطن بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_ses
+msgid "Record work a subcontractor has done against their order. Approved entries are what the subcontractor can be certified and paid for."
+msgstr "سجّل الأعمال التي أنجزها مقاول الباطن مقابل أمره. الإدخالات المعتمدة هي ما يمكن اعتماده ودفعه لمقاول الباطن."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_subcontract_amendments
+msgid "No subcontract amendments yet"
+msgstr "لا توجد تعديلات على عقود الباطن بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_subcontract_amendments
+msgid "Change a subcontract order's quantities or rates with a reason. Approval updates the commitment on the project."
+msgstr "غيّر كميات أو أسعار أمر مقاول الباطن مع ذكر السبب. يحدّث الاعتماد الالتزام على المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_subcontract_finance_agreements
+msgid "No subcontract finance terms yet"
+msgstr "لا توجد شروط مالية لعقود الباطن بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_subcontract_finance_agreements
+msgid "Set the retention, advance and accounts for a subcontract order before supplier certificates are issued."
+msgstr "حدّد المحتجزات والدفعة المقدمة والحسابات لأمر مقاول الباطن قبل إصدار مستخلصات المورد."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_resource_assignments
+msgid "No plant or labour bookings yet"
+msgstr "لا توجد حجوزات للآليات أو العمالة بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_resource_assignments
+msgid "Book a machine or crew to a project and WBS line for set dates and a share of its time. Approval checks capacity and breakdowns."
+msgstr "احجز معدة أو فريق عمل لمشروع وبند في هيكل تجزئة العمل لفترة محددة وبنسبة من وقته. يتحقق الاعتماد من السعة والأعطال."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_site_resources
+msgid "Your plant register is empty"
+msgstr "سجل الآليات فارغ"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_site_resources
+msgid "List the machines and crews you book to projects, with the accounts their cost posts to."
+msgstr "أدرج المعدات وفرق العمل التي تحجزها للمشاريع، مع الحسابات التي تُرحَّل إليها تكلفتها."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_actual_feeds
+msgid "No labour or plant costs yet"
+msgstr "لا توجد تكاليف عمالة أو آليات بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_actual_feeds
+msgid "Actual labour and plant costs arrive here from completed bookings or imports. A manager or finance accepts them before they post to the project."
+msgstr "تصل تكاليف العمالة والآليات الفعلية هنا من الحجوزات المكتملة أو الاستيراد. يقبلها المدير أو المالية قبل ترحيلها إلى المشروع."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_schedule_progress
+msgid "No schedule progress yet"
+msgstr "لا يوجد تقدم في الجدول الزمني بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_schedule_progress
+msgid "Planned and earned value from the programme arrive here per WBS line and feed earned-value reporting."
+msgstr "تصل القيمة المخططة والمكتسبة من البرنامج الزمني هنا لكل بند في هيكل تجزئة العمل وتغذي تقارير القيمة المكتسبة."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cash_forecasts
+msgid "No cash forecasts yet"
+msgstr "لا توجد توقعات نقدية بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cash_forecasts
+msgid "Forecast expected cash in and out of a project by date. Approved forecasts feed the project and company cash flow."
+msgstr "توقّع التدفقات النقدية الداخلة والخارجة للمشروع حسب التاريخ. تغذي التوقعات المعتمدة التدفق النقدي للمشروع والشركة."

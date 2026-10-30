@@ -1,0 +1,4 @@
+<odoo>
+  <!-- Search filters, groupings and a filter panel for the main lists (30 October 2026). -->
+  <record id="search_jakh_project_onboarding" model="ir.ui.view"><field name="name">jakh.project.onboarding.search.jakh</field><field name="model">jakh.project.onboarding</field><field name="priority">10</field><field name="arch" type="xml"><search><field name="name"/><field name="project_id"/><field name="estimate_id"/><field name="client_id"/><filter name="mine" string="Created by me" domain="[('create_uid', '=', uid)]"/><separator/><filter name="tender" string="From a tender" domain="[('path', '=', 'tender')]"/><separator/><filter name="direct" string="Direct award" domain="[('path', '=', 'direct')]"/><group><filter name="group_path" string="Route" context="{'group_by': 'path'}"/></group></search></field></record>
+</odoo>

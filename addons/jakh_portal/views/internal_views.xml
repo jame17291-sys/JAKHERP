@@ -68,14 +68,14 @@
   </record>
   <record id="action_applications" model="ir.actions.act_window">
     <field name="name">Subcontractor payment applications</field><field name="res_model">jakh.subcontract.application</field><field name="view_mode">list,form</field>
-    <field name="context">{'search_default_submitted': 1}</field>
+    <field name="context">{'search_default_state_submitted': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No payment applications yet</p>
       <p>Subcontractors submit their monthly claims from the portal; accept one to create its draft service entries.</p></field>
   </record>
   <record id="application_search" model="ir.ui.view">
     <field name="name">jakh.subcontract.application.search</field><field name="model">jakh.subcontract.application</field>
-    <field name="arch" type="xml"><search><field name="partner_id"/><field name="project_id"/><filter name="submitted" string="To review" domain="[('state', '=', 'submitted')]"/></search></field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="partner_id"/><field name="project_id"/><field name="agreement_id"/><separator/><filter name="state_submitted" string="To review" domain="[('state', '=', 'submitted')]"/><filter name="state_accepted" string="Accepted" domain="[('state', '=', 'accepted')]"/><filter name="state_rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/><separator/><filter name="period_end_period" string="Period end" date="period_end"/><group><filter name="group_project_id" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_partner_id" string="Subcontractor" context="{'group_by': 'partner_id'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/><filter name="group_period_end_month" string="Period end (month)" context="{'group_by': 'period_end:month'}"/></group><searchpanel><field name="project_id" enable_counters="1"/><field name="state" enable_counters="1" select="multi"/></searchpanel></search></field>
   </record>
-  <menuitem id="menu_applications" name="Subcontractor applications" parent="jakh_core.menu_construction" action="action_applications" sequence="57"
+  <menuitem id="menu_applications" name="Subcontractor applications" parent="jakh_operations.menu_area_subcontracts" action="action_applications" sequence="10"
             groups="jakh_core.group_manager,jakh_core.group_commercial,jakh_core.group_project_manager,jakh_core.group_finance"/>
 </odoo>

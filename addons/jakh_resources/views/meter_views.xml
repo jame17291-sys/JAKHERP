@@ -45,7 +45,7 @@
         <field name="name">Meter readings</field>
         <field name="res_model">jakh.equipment.meter.reading</field>
         <field name="view_mode">list,form</field>
-    </record>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No meter readings yet</p><p>Record hour-meter readings for your machines, or let completed bookings add their hours. Servicing by hours is planned from them.</p></field></record>
     <menuitem id="menu_meter_readings" name="Meter readings" parent="maintenance.menu_maintenance_title" action="action_meter_readings"
               sequence="15" groups="maintenance.group_equipment_manager,jakh_resources.group_maintenance_technician"/>
 

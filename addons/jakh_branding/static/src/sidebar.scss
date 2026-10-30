@@ -241,3 +241,6 @@ body.o_web_client.jakh-sidebar-collapsed { padding-inline-start: var(--jakh-side
     body.o_web_client.jakh-sidebar-enabled { padding: 0; }
     .jakh_sidebar_shell, .jakh_sidebar, .jakh_sidebar_mobile_toggle, .jakh_sidebar_backdrop { display: none !important; }
 }
+
+// "All apps" opens the JAKH home screen (30 October 2026).
+.jakh_sidebar .jakh_sidebar_home { margin-bottom: 8px; }

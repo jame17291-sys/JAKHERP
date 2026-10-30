@@ -3257,3 +3257,15 @@ msgstr "حسابات JAKH التجريبية: إنهاء الوصول المنت
 #: code:addons/jakh_branding/models/demo_reset.py:0
 msgid "This account export is not for this database."
 msgstr "تصدير الحسابات هذا ليس لقاعدة البيانات هذه."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/sidebar.xml:0
+msgid "All apps"
+msgstr "كل التطبيقات"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/sidebar.js:0
+msgid "Apps"
+msgstr "التطبيقات"

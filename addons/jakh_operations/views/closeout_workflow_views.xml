@@ -17,8 +17,8 @@
       <group><field name="project_id"/><field name="company_id"/><field name="partner_id"/><field name="approved_by"/><field name="approved_at"/><field name="invoice_id"/><field name="invoice_state"/><field name="payment_state"/><field name="settled"/></group></group>
     </sheet><chatter/></form></field>
   </record>
-  <record id="action_contract_cash_documents" model="ir.actions.act_window"><field name="name">Advances and retention releases</field><field name="res_model">jakh.contract.cash.document</field><field name="view_mode">list,form</field></record>
-  <menuitem id="menu_contract_cash_documents" name="Advances &amp; retention releases" parent="jakh_core.menu_construction" action="action_contract_cash_documents" sequence="51" groups="jakh_core.group_financial"/>
+  <record id="action_contract_cash_documents" model="ir.actions.act_window"><field name="name">Advances and retention releases</field><field name="res_model">jakh.contract.cash.document</field><field name="view_mode">list,form</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">No advances or retention releases yet</p><p>Request the client advance or the release of retention under a contract. Approval prepares the invoice for finance.</p></field></record>
+  <menuitem id="menu_contract_cash_documents" name="Advances &amp; retention releases" parent="menu_area_commercial" action="action_contract_cash_documents" sequence="30" groups="jakh_core.group_financial"/>
 
   <record id="final_account_list" model="ir.ui.view"><field name="name">jakh.project.final.account.list</field><field name="model">jakh.project.final.account</field><field name="arch" type="xml"><list><field name="name"/><field name="contract_id"/><field name="project_id"/><field name="state"/><field name="certified_gross"/><field name="recovered_advance"/><field name="released_retention"/><field name="currency_id" column_invisible="True"/><field name="closed_at"/></list></field></record>
   <record id="final_account_form" model="ir.ui.view">
@@ -35,8 +35,8 @@
       <group><field name="certified_gross"/><field name="recovered_advance"/><field name="released_retention"/><field name="approved_by"/><field name="approved_at"/><field name="closed_by"/><field name="closed_at"/></group></group>
     </sheet><chatter/></form></field>
   </record>
-  <record id="action_project_final_accounts" model="ir.actions.act_window"><field name="name">Final accounts and closeout</field><field name="res_model">jakh.project.final.account</field><field name="view_mode">list,form</field></record>
-  <menuitem id="menu_project_final_accounts" name="Final accounts &amp; closeout" parent="jakh_core.menu_construction" action="action_project_final_accounts" sequence="52" groups="jakh_core.group_financial"/>
+  <record id="action_project_final_accounts" model="ir.actions.act_window"><field name="name">Final accounts and closeout</field><field name="res_model">jakh.project.final.account</field><field name="view_mode">list,form</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">No final accounts yet</p><p>Agree the final account of a contract: certified value, recovered advance and released retention, then close the project.</p></field></record>
+  <menuitem id="menu_project_final_accounts" name="Final accounts &amp; closeout" parent="menu_area_commercial" action="action_project_final_accounts" sequence="50" groups="jakh_core.group_financial"/>
 
   <record id="contract_cash_navigation" model="ir.ui.view"><field name="name">jakh.project.contract.cash.navigation</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="jakh_operations.contract_form"/><field name="arch" type="xml">
     <xpath expr="//sheet/group" position="before"><div class="oe_button_box" name="button_box" groups="jakh_core.group_financial">

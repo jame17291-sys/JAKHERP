@@ -1,0 +1,33 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.Guides">
+    <main class="jakh-area jakh-guides o_action" tabindex="-1">
+      <header class="jakh-area-heading">
+        <span class="jakh-home-icon"><i class="oi" data-icon="lightbulb" aria-hidden="true"/></span>
+        <div><h1>Guides</h1><p class="text-muted mb-0">The main journeys through JAKH, step by step. Each button opens the screen for that step.</p></div>
+      </header>
+      <div class="jakh-guides-layout">
+        <nav class="jakh-guides-list" aria-label="Guides">
+          <button t-foreach="this.journeys" t-as="journey" t-key="journey.key" type="button"
+            t-att-class="{ 'is-active': this.state.open === journey.key }" t-att-aria-pressed="this.state.open === journey.key ? 'true' : 'false'"
+            t-on-click="() => this.state.open = journey.key">
+            <i class="oi" t-att-data-icon="journey.icon" aria-hidden="true"/><span t-out="journey.title"/>
+          </button>
+        </nav>
+        <t t-foreach="this.journeys" t-as="journey" t-key="journey.key">
+          <ol t-if="this.state.open === journey.key" class="jakh-guides-steps">
+            <li t-foreach="journey.steps" t-as="step" t-key="step_index">
+              <div>
+                <h2 t-out="step[0]"/>
+                <p t-out="step[1]"/>
+              </div>
+              <button t-if="this.target(step[2])" type="button" class="btn btn-outline-primary" t-on-click="() => this.go(step[2])">
+                <i class="oi me-1" t-att-data-icon="this.iconFor(step[2])" aria-hidden="true"/>Open
+              </button>
+              <span t-else="" class="text-muted small">Not in your access</span>
+            </li>
+          </ol>
+        </t>
+      </div>
+    </main>
+  </t>
+</templates>

@@ -98,6 +98,6 @@
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Confirm a delivery on site</p>
       <p>Choose the requisition, check the quantities, photograph the delivery note and send it to stores to receive into stock.</p></field>
   </record>
-  <menuitem id="menu_site_receipts" name="Site receipts" parent="jakh_core.menu_construction" action="action_site_receipts" sequence="37"
+  <menuitem id="menu_site_receipts" name="Site receipts" parent="jakh_core.menu_area_stores" action="action_site_receipts" sequence="14"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_storekeeper,jakh_core.group_procurement,jakh_core.group_auditor"/>
 </odoo>

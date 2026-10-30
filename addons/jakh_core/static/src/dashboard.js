@@ -31,7 +31,7 @@ export class JakhDashboard extends Component {
 
     get modules() {
         return getModuleEntries(this.menu)
-            .filter((entry) => entry.xmlid !== "jakh_core.menu_dashboard")
+            .filter((entry) => entry.xmlid !== "jakh_core.menu_construction")
             .map((entry) => ({
                 ...entry,
                 destination: getFirstActionMenu(entry),
