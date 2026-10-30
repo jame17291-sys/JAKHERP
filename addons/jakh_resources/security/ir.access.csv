@@ -22,3 +22,6 @@ fixed_asset_line_auditor,Auditors read depreciation schedules,jakh.fixed.asset.l
 fixed_asset_line_company,Depreciation schedule company scope,jakh.fixed.asset.line,,crud,"[('company_id', 'in', company_ids)]"
 managed_readonly_jakh_fixed_asset_line,managed readonly jakh fixed asset line,jakh.fixed.asset.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 fixed_asset_disposal_finance,Finance prepares disposals,jakh.fixed.asset.disposal,jakh_core.group_finance,crud,
+labour_charge_manager,Managers charge timesheet labour,jakh.labour.charge,jakh_core.group_manager,crud,
+labour_charge_pm,Project managers charge timesheet labour,jakh.labour.charge,jakh_core.group_project_manager,crud,
+labour_charge_finance,Finance charges timesheet labour,jakh.labour.charge,jakh_core.group_finance,crud,

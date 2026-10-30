@@ -21,6 +21,9 @@ class SiteResource(models.Model):
     cost_journal_id = fields.Many2one('account.journal', check_company=True, groups=FINANCIAL, domain="[('type','=','general')]")
     expense_account_id = fields.Many2one('account.account', check_company=True, groups=FINANCIAL)
     clearing_account_id = fields.Many2one('account.account', check_company=True, groups=FINANCIAL)
+    currency_id = fields.Many2one(related='company_id.currency_id')
+    hourly_rate = fields.Monetary(string='Internal hourly rate', groups=FINANCIAL,
+                                  help='Cost of one working hour charged to projects. Fills the actual cost of completed allocations.')
 
     _source_once = models.Constraint('UNIQUE(company_id,source_reference)', 'A site resource reference must be unique within its legal entity.')
 
@@ -39,7 +42,7 @@ class ResourceAssignment(models.Model):
 
     name = fields.Char(required=True)
     resource_id = fields.Many2one('jakh.site.resource', required=True, check_company=True, ondelete='restrict')
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict')
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
@@ -75,6 +78,12 @@ class ResourceAssignment(models.Model):
         if self.filtered(lambda row: row.state == 'approved') and set(values) - {'actual_hours', 'actual_cost', 'completion_reference'}:
             raise UserError(_('Cancel and replace an approved allocation before changing its resource, timing or scope.'))
         return super().write(values)
+
+    @api.onchange('actual_hours', 'resource_id')
+    def _onchange_jakh_hourly_rate(self):
+        rate = self.resource_id.sudo().hourly_rate
+        if rate and self.actual_hours > 0:
+            self.actual_cost = (self.currency_id or self.env.company.currency_id).round(self.actual_hours * rate)
 
     def unlink(self):
         if self.filtered(lambda row: row.state != 'draft'):
@@ -129,6 +138,9 @@ class ResourceAssignment(models.Model):
         if self.state != 'approved' or self.actual_hours <= 0 or not self.completion_reference:
             raise UserError(_('Complete an approved allocation with actual hours, cost and source evidence.'))
         resource = self.resource_id
+        rate = resource.sudo().hourly_rate
+        if not self.actual_cost and rate:
+            self.write({'actual_cost': self.currency_id.round(self.actual_hours * rate)})
         feed = self.env['jakh.project.actual.feed'].create({
             'name': self.name, 'source_system': 'plant' if resource.kind == 'plant' else 'verified',
             'actual_type': resource.kind, 'external_id': 'allocation:%s' % self.id,

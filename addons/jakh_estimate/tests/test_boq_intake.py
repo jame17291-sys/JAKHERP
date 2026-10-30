@@ -194,3 +194,28 @@ class TestReviewedBoqIntake(TransactionCase):
         attachment = self.env['ir.attachment'].browse(int(template['url'].split('/')[3].split('?')[0]))
         from openpyxl import load_workbook
         self.assertEqual(load_workbook(io.BytesIO(attachment.raw))['BOQ']['A1'].value, 'Code *')
+
+    def test_a_candy_csv_export_is_read_like_a_workbook(self):
+        """CANDY and other estimating tools export CSV: their headings, thousands separators and codes kept as written."""
+        unit = self.product.uom_id.with_context(lang='en_US').name
+        text = '\n'.join([
+            'Bill Ref;Description;Bill Qty;Unit;Net Rate;Amount',
+            'D.010;Excavation to reduce levels;"1,250.50";%s;12.00;15006.00' % unit,
+            'D.020;"Blinding concrete; 50 mm";80;%s;35;2800' % unit,
+        ])
+        batch = self._batch()
+        self.env['jakh.boq.import.file'].with_user(self.manager).create({
+            'batch_id': batch.id, 'filename': 'candy-export.csv', 'upload': BinaryBytes(text.encode('utf-8-sig')),
+            'default_product_id': self.product.id, 'default_cost_code_id': self.code.id})
+        batch.action_preview()
+        self.assertEqual(batch.error_count, 0, batch.preview_json)
+        rows = {row.code: row for row in batch.row_ids}
+        self.assertEqual(sorted(rows), ['D.010', 'D.020'])
+        self.assertEqual(rows['D.010'].sudo().values_json['quantity'], 1250.5)
+        self.assertEqual(rows['D.020'].sudo().payload_json['description'], 'Blinding concrete; 50 mm')
+        bad = self._batch()
+        self.env['jakh.boq.import.file'].with_user(self.manager).create({
+            'batch_id': bad.id, 'filename': 'candy-export.csv', 'default_product_id': self.product.id, 'default_cost_code_id': self.code.id,
+            'upload': BinaryBytes(('Bill Ref,Description,Bill Qty,Unit,Net Rate\nD.030,Formwork,=1+1,%s,10\nD.040,Rebar,lots,%s,10' % (unit, unit)).encode())})
+        bad.action_preview()
+        self.assertEqual(bad.error_count, 2)

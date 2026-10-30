@@ -117,6 +117,7 @@ class TestJakhNavigation(TransactionCase):
         scoped = Search.jakh_search('prj: 7731')
         self.assertTrue(scoped and {row['model'] for row in scoped} == {'project.project'}, 'A prefix narrows the type')
         self.assertEqual(Search.jakh_search('7'), [], 'At least two characters')
+        self.assertEqual(Search.jakh_search('zz-no-such-document-zz'), [], 'Types without a name field never match everything')
         self.assertEqual(Search.jakh_search('prj:'), [])
         storekeeper = self.person('storekeeper', 'qa.navigation.search.store')
         models = {row['model'] for row in self.env['jakh.global.search'].with_user(storekeeper).jakh_search('Synthetic')}

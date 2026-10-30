@@ -52,7 +52,7 @@ class MaterialRequest(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin', 'jakh.audit.mixin']
     _check_company_auto = True
     name = fields.Char(required=True, tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict')
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
     contract_line_id = fields.Many2one('jakh.project.contract.line', required=True, check_company=True, ondelete='restrict')

@@ -521,6 +521,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -880,6 +881,7 @@ msgstr "الكمية غير المستخدمة التي تستردها المخ�
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__cost
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__acquisition_value
+#: model_terms:ir.ui.view,arch_db:jakh_resources.actual_feed_timesheets
 msgid "Cost"
 msgstr "التكلفة"
 
@@ -1202,6 +1204,7 @@ msgstr "حساب مصروف الإهلاك"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__journal_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__journal_id
 msgid "Journal"
 msgstr "اليومية"
 
@@ -1411,6 +1414,7 @@ msgstr "إعداد قيد الاستبعاد"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charge_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -1650,3 +1654,151 @@ msgstr "لا توجد قراءات عدادات بعد"
 #: model_terms:ir.actions.act_window,help:jakh_resources.action_meter_readings
 msgid "Record hour-meter readings for your machines, or let completed bookings add their hours. Servicing by hours is planned from them."
 msgstr "سجّل قراءات عدادات الساعات لمعداتك، أو دع الحجوزات المكتملة تضيف ساعاتها. تُخطط الصيانة حسب الساعات منها."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "Time is linked to project cost by the labour charge."
+msgstr "يُربط الوقت بتكلفة المشروع من خلال تحميل العمالة."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "This time is already charged to project cost. Record a correcting timesheet line instead."
+msgstr "هذا الوقت محمَّل بالفعل على تكلفة المشروع. سجّل بند جدول زمني تصحيحياً بدلاً من ذلك."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "%(hours)s hours on %(lines)s WBS lines are ready to charge."
+msgstr "%(hours)s ساعة على %(lines)s بنود من هيكل تجزئة العمل جاهزة للتحميل."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "%s hours have no WBS line and stay uncharged."
+msgstr "%s ساعة بلا بند هيكل تجزئة عمل وتبقى غير محمَّلة."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "%s hours have no cost: set the hourly cost of %s."
+msgstr "%s ساعة بلا تكلفة: حدّد تكلفة الساعة لـ %s."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "Finance must choose the labour cost journal, labour cost account and payroll clearing account first."
+msgstr "يجب أن تختار المالية أولاً يومية تكلفة العمالة وحساب تكلفة العمالة وحساب مقاصة الرواتب."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "There is no uncharged time with a WBS line and a cost up to %s."
+msgstr "لا يوجد وقت غير محمَّل له بند هيكل تجزئة عمل وتكلفة حتى %s."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "Timesheet labour %(wbs)s to %(date)s"
+msgstr "عمالة الجداول الزمنية %(wbs)s حتى %(date)s"
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "%s timesheet lines"
+msgstr "%s بنود جداول زمنية"
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "Labour charged"
+msgstr "العمالة المحمَّلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_labour_journal_id
+msgid "Labour cost journal"
+msgstr "يومية تكلفة العمالة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_labour_expense_account_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__expense_account_id
+msgid "Labour cost account"
+msgstr "حساب تكلفة العمالة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_labour_clearing_account_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__clearing_account_id
+msgid "Payroll clearing account"
+msgstr "حساب مقاصة الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_project_actual_feed__source_system__timesheet
+msgid "Project timesheets"
+msgstr "الجداول الزمنية للمشاريع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_actual_feed__timesheet_ids
+msgid "Timesheet lines"
+msgstr "بنود الجداول الزمنية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__jakh_actual_feed_id
+msgid "Charged in"
+msgstr "محمَّل في"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_labour_charge
+msgid "Charge timesheet labour to project cost"
+msgstr "تحميل عمالة الجداول الزمنية على تكلفة المشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__date_to
+msgid "Time up to"
+msgstr "الوقت حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_labour_charge__project_ids
+msgid "Empty: every project with uncharged time."
+msgstr "فارغ: كل مشروع لديه وقت غير محمَّل."
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_labour_charge
+#: model:ir.ui.menu,name:jakh_resources.menu_labour_charge
+msgid "Charge timesheet labour"
+msgstr "تحميل عمالة الجداول الزمنية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charge_form
+msgid "Charge labour"
+msgstr "تحميل العمالة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charge_form
+msgid "Uncharged timesheet hours with a released WBS line become one labour cost per WBS line, at each employee's hourly cost. Finance then accepts them, which posts the labour cost journal and the project cost. Charged time is locked; correct it with a new timesheet line."
+msgstr "تتحول ساعات الجداول الزمنية غير المحمَّلة التي لها بند معتمد من هيكل تجزئة العمل إلى تكلفة عمالة واحدة لكل بند، بتكلفة ساعة كل موظف. ثم تعتمدها المالية، فيُرحَّل قيد تكلفة العمالة وتكلفة المشروع. يُقفل الوقت المحمَّل؛ صحّحه ببند جدول زمني جديد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.actual_feed_timesheets
+msgid "Hours"
+msgstr "الساعات"
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "%s is not released."
+msgstr "%s غير معتمد للتنفيذ."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "%s has no net time or cost to charge (corrections exceed the time)."
+msgstr "لا يوجد لـ %s وقت أو تكلفة صافية للتحميل (التصحيحات تتجاوز الوقت)."
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid "Some time was not charged"
+msgstr "لم يُحمَّل جزء من الوقت"
+
+#. module: jakh_resources
+#: code:addons/jakh_resources/models/labour_costing.py:0
+msgid " and %s more"
+msgstr " و%s آخرين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__project_ids
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__summary
+msgid "Summary"
+msgstr "الملخص"

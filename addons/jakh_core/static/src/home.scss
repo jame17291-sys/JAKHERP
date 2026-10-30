@@ -218,7 +218,9 @@
 .jakh-approvals .jakh-area-heading { flex-wrap: wrap; }
 .jakh-approvals-table { background: #fff; border: 1px solid var(--jakh-home-line); border-radius: 12px; overflow: hidden; }
 
-// Journey bar on tenders and projects.
+// Journey bar on tenders and projects. Forms put it in the title row: it takes a line of its own.
+.d-flex:has(> .o_field_jakh_journey) { flex-wrap: wrap; }
+.o_field_jakh_journey { flex: 1 0 100%; width: 100%; }
 .jakh-journey {
     display: flex;
     flex-wrap: wrap;
@@ -248,3 +250,14 @@
     .is-done button { background: #eef5f3; .oi { color: #146e65; } }
     .is-current button { border-color: #146e65; box-shadow: inset 0 0 0 1px #146e65; .oi { color: #146e65; } }
 }
+
+// Inside .o_action (a column flexbox) centred blocks must stretch to the page, not to their own maximum.
+.jakh-home, .jakh-area { min-width: 0; }
+.jakh-home-search, .jakh-home-grid, .jakh-home-results, .jakh-area-heading, .jakh-area-grid, .jakh-guides-layout, .jakh-approvals-body {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.jakh-approvals-table { font-size: 13px; th { white-space: nowrap; } td { vertical-align: top; } }
+.jakh-approvals-table .jakh-approvals-project { max-width: 180px; }
+.jakh-approvals .jakh-area-heading p { font-size: 13px; }

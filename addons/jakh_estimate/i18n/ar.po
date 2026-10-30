@@ -1815,8 +1815,8 @@ msgstr "يتطلب التوزيع النسبي بنداً رئيسياً في ج
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_list
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
-msgid "Add XLSX files to a draft intake before previewing."
-msgstr "أضف ملفات إكسل إلى دفعة استيراد مسودة قبل المعاينة."
+msgid "Add XLSX or CSV files to a draft intake before previewing."
+msgstr "أضف ملفات إكسل أو CSV إلى دفعة استيراد مسودة قبل المعاينة."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -2658,8 +2658,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_list
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
-msgid "Use an XLSX file no larger than 20 MiB."
-msgstr "استخدم ملف إكسل بحجم لا يتجاوز 20 ميغابايت."
+msgid "Use an XLSX or CSV file no larger than 20 MiB."
+msgstr "استخدم ملف إكسل أو CSV بحجم لا يتجاوز 20 ميغابايت."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -3306,14 +3306,16 @@ msgstr ""
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 msgid ""
-"Common English and Arabic headings are recognised automatically, wherever "
+"Upload XLSX workbooks or CSV exports (for example from CANDY). Common "
+"English, Arabic and CANDY headings are recognised automatically, wherever "
 "the heading row is in the first 20 rows; map a column only if its heading "
 "differs. Every leaf must resolve an existing unit, product reference and "
 "company cost code. Parent groups cap child values and are not counted twice."
 " Formula cells are rejected; supply reviewed values. All files commit "
 "together only after a clean reconciliation."
 msgstr ""
-"تُتعرَّف العناوين الشائعة بالإنجليزية والعربية تلقائيًا أينما كان صف "
+"ارفع ملفات إكسل أو ملفات CSV المصدَّرة (مثلاً من CANDY). تُتعرَّف العناوين "
+"الشائعة بالإنجليزية والعربية وعناوين CANDY تلقائيًا أينما كان صف "
 "العناوين ضمن أول 20 صفًا؛ اربط العمود يدويًا فقط إذا اختلف عنوانه. يجب أن "
 "يرتبط كل بند فرعي بوحدة ومنتج ورمز تكلفة موجودة. تحدد المجموعات الأب قيم "
 "الأبناء ولا تُحتسب مرتين. تُرفض خلايا المعادلات؛ أدخل قيمًا مراجعة. تُعتمد "
@@ -3352,6 +3354,7 @@ msgstr ""
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_clarification_list
 msgid "Excel"
 msgstr "Excel"
 
@@ -3608,6 +3611,7 @@ msgstr "%s بنود"
 #: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_is_tender
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__lead_id
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_clarification_search
 msgid "Tender"
 msgstr "المناقصة"
 
@@ -3802,11 +3806,13 @@ msgstr "رقم الملحق عندما يغيّر الرد مستندات الم
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_tender_clarification__state__open
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_clarification_search
 msgid "Waiting for answer"
 msgstr "بانتظار الرد"
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_tender_clarification__state__answered
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_clarification_search
 msgid "Answered"
 msgstr "تم الرد"
 
@@ -3880,3 +3886,34 @@ msgstr "سجّل دعوة مناقصة"
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_register
 msgid "Record each invitation with its deadline, decide to bid or not with reasons, track the bid bond and clarifications, then prepare the BOQ estimate from it."
 msgstr "سجّل كل دعوة بموعدها النهائي، وقرّر التقدم أو عدمه مع الأسباب، وتابع ضمان العطاء والاستيضاحات، ثم أعدّ منها تقدير جدول الكميات."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid "The CSV file must be UTF-8 or Windows-encoded text."
+msgstr "يجب أن يكون ملف CSV نصاً بترميز UTF-8 أو ترميز ويندوز."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid "%s is not a number."
+msgstr "%s ليس رقماً."
+
+#. module: jakh_estimate
+#: model:ir.actions.act_window,name:jakh_estimate.action_tender_clarifications
+#: model:ir.ui.menu,name:jakh_estimate.menu_tender_clarifications
+msgid "Tender clarifications"
+msgstr "استيضاحات المناقصات"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_clarifications
+msgid "No clarifications yet"
+msgstr "لا توجد استيضاحات بعد"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_clarifications
+msgid "Questions to the client and their notices during tendering, with the answers and addenda that changed the tender documents."
+msgstr "الأسئلة الموجهة إلى العميل وإشعاراته أثناء المناقصة، مع الردود والملاحق التي غيّرت مستندات المناقصة."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/boq_intake.py:0
+msgid "The CSV file cannot be read: %s"
+msgstr "تعذّرت قراءة ملف CSV: %s"

@@ -8,3 +8,4 @@ from . import parts
 from . import plant
 from . import role_centre
 from . import timesheet
+from . import labour_costing

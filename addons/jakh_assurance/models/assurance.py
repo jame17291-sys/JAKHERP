@@ -18,7 +18,7 @@ class AssuranceCase(models.Model):
         ('permit', 'Permit to Work'), ('incident', 'Incident'),
         ('risk', 'Risk Assessment'), ('corrective', 'Corrective Action'), ('snag', 'Snag / defect'),
     ], required=True, default='inspection', tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict', index=True)
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict', index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
     wbs_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
     responsible_id = fields.Many2one('res.users', required=True, default=lambda s: s.env.user, tracking=True)

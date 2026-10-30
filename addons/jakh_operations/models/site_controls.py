@@ -172,7 +172,7 @@ class SiteDiary(models.Model):
     _check_company_auto = True
     _order = 'date desc, id desc'
 
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict', index=True, tracking=True)
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict', index=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     date = fields.Date(required=True, default=fields.Date.context_today, index=True, tracking=True)
     weather = fields.Selection([('clear', 'Clear'), ('hot', 'Very hot (heat-stress controls)'), ('windy', 'Windy'),

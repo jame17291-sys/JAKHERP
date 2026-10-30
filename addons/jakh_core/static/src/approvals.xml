@@ -24,7 +24,7 @@
             <button type="button" class="btn btn-primary btn-sm" t-att-disabled="!this.selectedRows.length or this.state.busy" t-on-click="() => this.approveSelected()">Approve selected (<t t-out="this.selectedRows.length"/>)</button>
           </div>
           <div class="table-responsive">
-            <table class="table table-hover align-middle jakh-approvals-table">
+            <table class="table table-hover table-sm align-middle jakh-approvals-table">
               <thead><tr>
                 <th t-if="this.state.tab === 'waiting'"><span class="visually-hidden">Select</span></th>
                 <th>Document</th><th>Type</th><th>Project</th><th class="text-end">Amount</th><th>Step</th>
@@ -36,7 +36,7 @@
                   <td t-if="this.state.tab === 'waiting'"><input type="checkbox" t-att-aria-label="row.name" t-att-checked="this.state.selected[this.key(row)]" t-on-change="() => this.toggle(row)"/></td>
                   <td><a href="#" t-on-click.prevent="() => this.open(row)" t-out="row.name"/><div t-if="this.state.messages[this.key(row)]" class="text-danger small" t-out="this.state.messages[this.key(row)]"/></td>
                   <td t-out="row.type"/>
-                  <td t-out="row.project"/>
+                  <td class="jakh-approvals-project" t-out="row.project"/>
                   <td class="text-end text-nowrap"><bdi t-out="this.formatAmount(row)"/></td>
                   <td><span t-out="row.step"/><small t-if="row.rule" class="d-block text-muted" t-out="row.rule"/><small t-if="row.on_behalf_of" class="d-block text-muted">For <t t-out="row.on_behalf_of"/></small></td>
                   <td t-if="this.state.tab === 'waiting'" t-out="row.submitted_by"/><td t-else="" t-out="row.waiting_for"/>

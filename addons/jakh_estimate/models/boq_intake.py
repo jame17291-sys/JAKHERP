@@ -1,11 +1,15 @@
-"""Reviewed, atomic XLSX intake. Files are evidence, never executable input."""
+"""Reviewed, atomic XLSX or CSV intake (CSV: CANDY and other estimating exports). Files are
+evidence, never executable input."""
+import csv
 import hashlib
 import io
 import json
+import re
 import zipfile
 from uuid import uuid4
 
-from openpyxl import load_workbook
+from openpyxl import Workbook, load_workbook
+from openpyxl.utils.exceptions import IllegalCharacterError
 import xlsxwriter
 
 from odoo import api, fields, models, _
@@ -24,11 +28,13 @@ DEFAULT_MAPPING = {'code': 'Code', 'description': 'Description', 'quantity': 'Qu
 # without spaces around and a trailing '*'). Used when the mapped headers are not found.
 HEADER_SYNONYMS = {
     'code': ('code', 'item', 'item no', 'item no.', 'item code', 'ref', 'ref.', 'boq ref', 'boq code', 'no.',
+             'item ref', 'item number', 'bill ref', 'bill item', 'reference',
              'البند', 'رقم البند', 'الرمز', 'رمز البند'),
     'description': ('description', 'item description', 'description of work', 'works', 'الوصف', 'البيان', 'وصف البند'),
-    'quantity': ('quantity', 'qty', 'qty.', 'الكمية'),
-    'uom': ('unit', 'uom', 'unit of measure', 'units', 'الوحدة', 'وحدة القياس'),
-    'unit_cost': ('unit cost', 'rate', 'unit rate', 'direct unit cost', 'cost', 'سعر الوحدة', 'الفئة', 'تكلفة الوحدة'),
+    'quantity': ('quantity', 'qty', 'qty.', 'bill qty', 'billed qty', 'bill quantity', 'net qty', 'الكمية'),
+    'uom': ('unit', 'uom', 'unit of measure', 'units', 'unit code', 'الوحدة', 'وحدة القياس'),
+    'unit_cost': ('unit cost', 'rate', 'unit rate', 'direct unit cost', 'cost', 'net rate', 'nett rate', 'cost rate', 'direct rate',
+                  'unit price', 'bill rate', 'total rate', 'سعر الوحدة', 'الفئة', 'تكلفة الوحدة'),
     'cost_code': ('cost code', 'cost-code', 'رمز التكلفة'),
     'product': ('product', 'product code', 'resource', 'material code', 'المنتج', 'رمز المنتج'),
     'parent_code': ('parent code', 'parent', 'section', 'البند الأب', 'القسم'),
@@ -36,6 +42,58 @@ HEADER_SYNONYMS = {
     'is_group': ('group', 'heading', 'is group', 'مجموعة', 'عنوان'),
 }
 REQUIRED_COLUMNS = {'code', 'description', 'quantity', 'uom'}
+NUMERIC_COLUMNS = ('quantity', 'unit_cost', 'allocation_percent')
+_NUMBER = re.compile(r'^[-+]?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$')
+
+
+def csv_workbook(data):
+    """A CSV export (CANDY, spreadsheets) as a one-sheet workbook of text cells. Text starting with '='
+    stays a formula cell, which the intake rejects like any formula."""
+    for encoding in ('utf-8-sig', 'cp1256', 'cp1252'):
+        try:
+            text = data.decode(encoding)
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        raise ValueError(_('The CSV file must be UTF-8 or Windows-encoded text.'))
+    try:
+        dialect = csv.Sniffer().sniff(text[:4096], delimiters=',;\t|')
+    except csv.Error:
+        dialect = csv.excel
+    book = Workbook()
+    sheet = book.active
+    sheet.title = 'CSV'
+    # Spreadsheets in decimal-comma languages export with semicolons: 12,5 is twelve and a half there.
+    book.jakh_decimal_comma = dialect.delimiter == ';'
+    try:
+        for number, row in enumerate(csv.reader(io.StringIO(text), dialect), 1):
+            if number > 10001 or len(row) > 200:
+                raise ValueError(_('Workbook dimensions or header row exceed the supported limits.'))
+            sheet.append([value.strip() or None for value in row])
+    except (csv.Error, IllegalCharacterError) as error:
+        raise ValueError(_('The CSV file cannot be read: %s', error)) from error
+    return book
+
+
+def numeric(value, decimal_comma=False):
+    """Numbers written as text (CSV, text cells): '1,250.50' is 1250.5; with decimal_comma, '1.250,5' and '12,5'
+    are 1250.5 and 12.5. When both separators appear, the last one is the decimal point."""
+    if not isinstance(value, str):
+        return value
+    text = value.strip().replace(' ', '')
+    if not text:
+        return None
+    if ',' in text and '.' in text:
+        thousands = ',' if text.rindex('.') > text.rindex(',') else '.'
+        text = text.replace(thousands, '').replace(',', '.')
+    elif ',' in text:
+        text = text.replace(',', '.') if decimal_comma else (text.replace(',', '') if _NUMBER.match(text) else text)
+    elif '.' in text and decimal_comma and _NUMBER.match(text.replace('.', ',')):
+        text = text.replace('.', '')
+    if not re.fullmatch(r'[-+]?\d+(\.\d+)?', text):
+        raise ValueError(_('%s is not a number.', value.strip()))
+    return float(text)
 
 
 def _heading(value):
@@ -186,7 +244,7 @@ class BoqImportBatch(models.Model):
     def action_preview(self):
         self._locked()
         if self.state != 'draft' or not self.file_ids:
-            raise UserError(_('Add XLSX files to a draft intake before previewing.'))
+            raise UserError(_('Add XLSX or CSV files to a draft intake before previewing.'))
         if len(self.file_ids) > 20 or sum(source.upload.size for source in self.file_ids) > 50 * 1024 * 1024:
             raise UserError(_('A reviewed intake supports up to 20 files and 50 MiB in total.'))
         parsed, errors, summaries = [], [], []
@@ -322,16 +380,21 @@ class BoqImportFile(models.Model):
     def _parse_rows(self):
         self.ensure_one()
         data = self.upload.content
-        if len(data) > 20 * 1024 * 1024 or not self.filename.lower().endswith('.xlsx'):
-            return [], [{'file': self.filename, 'sheet': '', 'row': 0, 'error': _('Use an XLSX file no larger than 20 MiB.')}]
+        name = (self.filename or '').lower()
+        if len(data) > 20 * 1024 * 1024 or not name.endswith(('.xlsx', '.csv')):
+            return [], [{'file': self.filename, 'sheet': '', 'row': 0, 'error': _('Use an XLSX or CSV file no larger than 20 MiB.')}]
         failures, rows = [], []
         book = None
         try:
-            with zipfile.ZipFile(io.BytesIO(data)) as archive:
-                if len(archive.infolist()) > 5000 or sum(entry.file_size for entry in archive.infolist()) > 100 * 1024 * 1024:
-                    raise ValueError(_('Expanded workbook exceeds the safe intake limit.'))
-            book = load_workbook(io.BytesIO(data), read_only=True, data_only=False, keep_links=False)
-            sheet = book[self.sheet_name] if self.sheet_name else book.worksheets[0]
+            if name.endswith('.csv'):
+                book = csv_workbook(data)
+                sheet = book.worksheets[0]
+            else:
+                with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                    if len(archive.infolist()) > 5000 or sum(entry.file_size for entry in archive.infolist()) > 100 * 1024 * 1024:
+                        raise ValueError(_('Expanded workbook exceeds the safe intake limit.'))
+                book = load_workbook(io.BytesIO(data), read_only=True, data_only=False, keep_links=False)
+                sheet = book[self.sheet_name] if self.sheet_name else book.worksheets[0]
             if not 1 <= self.header_row <= 100 or sheet.max_row > 10000 or sheet.max_column > 200:
                 raise ValueError(_('Workbook dimensions or header row exceed the supported limits.'))
             mapping = self._mapping()
@@ -355,6 +418,7 @@ class BoqImportFile(models.Model):
                     if any(cells[index].data_type == 'f' for index in positions.values()):
                         raise ValueError(_('Formula cells must be reviewed and supplied as values; formulas are never executed.'))
                     raw = {key: cells[index].value for key, index in positions.items()}
+                    raw.update({key: numeric(raw[key], getattr(book, 'jakh_decimal_comma', False)) for key in NUMERIC_COLUMNS if key in raw})
                     code = str(raw.get('code') or '').strip()
                     description = str(raw.get('description') or '').strip()
                     unit = str(raw.get('uom') or '').strip()

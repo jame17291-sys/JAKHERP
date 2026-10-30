@@ -21,7 +21,7 @@
         'data/construction_reporting_cron.xml',
         'views/process_navigation_views.xml',
         'views/forecast_reconciliation_views.xml',
-        'views/excel_views.xml', 'views/search_views.xml', 'views/cost_control_views.xml', 'data/change_control_data.xml', 'views/change_control_views.xml', 'views/cost_snapshot_views.xml',
+        'views/excel_views.xml', 'views/search_views.xml', 'views/cost_control_views.xml', 'data/change_control_data.xml', 'views/change_control_views.xml', 'views/cost_snapshot_views.xml', 'data/stores_data.xml', 'views/stores_views.xml', 'views/cost_allocation_views.xml', 'views/landed_cost_views.xml', 'views/schedule_views.xml',
     ],
     'application': False,
     'installable': True,

@@ -6,6 +6,7 @@ from odoo.tools import SQL
 
 class Document(models.Model):
     _name = 'jakh.document'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'Controlled Project Document'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _check_company_auto = True
@@ -13,7 +14,7 @@ class Document(models.Model):
 
     name = fields.Char(required=True, translate=True)
     code = fields.Char(required=True, index=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict')
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
     wbs_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
     kind = fields.Selection([

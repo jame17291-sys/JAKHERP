@@ -83,6 +83,8 @@ approval_decision_manager,Approval decision readers,jakh.approval.decision,jakh_
 approval_decision_auditor,Approval decision auditors,jakh.approval.decision,jakh_core.group_auditor,r,
 wbs_budget_line_reader,WBS budget line readers,jakh.wbs.budget.line,base.group_user,r,
 wbs_budget_line_manager,WBS budget line management,jakh.wbs.budget.line,jakh_core.group_manager,crud,
+wbs_budget_line_pm_products,Project managers link budget line products,jakh.wbs.budget.line,jakh_core.group_project_manager,ru,
+wbs_budget_line_buyer_products,Buyers link budget line products,jakh.wbs.budget.line,jakh_core.group_procurement,ru,
 wbs_budget_line_company,WBS budget line company restriction,jakh.wbs.budget.line,,crud,"[('company_id', 'in', company_ids)]"
 wbs_budget_line_project,WBS budget line project visibility,jakh.wbs.budget.line,,crud,"[('project_id', 'access', 'read')]"
 managed_readonly_jakh_wbs_budget_line,managed readonly jakh wbs budget line,jakh.wbs.budget.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

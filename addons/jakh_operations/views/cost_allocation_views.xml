@@ -1,0 +1,62 @@
+<odoo>
+  <!-- Overhead allocation to projects (30 October 2026). -->
+  <record id="cost_allocation_list" model="ir.ui.view"><field name="name">jakh.cost.allocation.list</field><field name="model">jakh.cost.allocation</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="description"/><field name="date_from"/><field name="date_to"/><field name="basis"/><field name="currency_id" column_invisible="1"/>
+      <field name="amount" sum="Total"/><field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-muted="state == 'reversed'"/></list>
+  </field></record>
+  <record id="cost_allocation_form" model="ir.ui.view"><field name="name">jakh.cost.allocation.form</field><field name="model">jakh.cost.allocation</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_compute" string="Calculate shares" type="object" class="btn-secondary" invisible="state != 'draft'"/>
+        <button name="action_post" string="Post allocation" type="object" class="btn-primary" invisible="state != 'draft' or not line_ids"
+                confirm="Post the overhead journal and charge each project's WBS line?"/>
+        <button name="action_reverse" string="Reverse" type="object" invisible="state != 'posted'" confirm="Reverse the journal and the project costs?"/>
+        <field name="state" widget="statusbar"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="name"/></h1><field name="description" placeholder="e.g. Head office overhead, October" readonly="state != 'draft'"/></div>
+        <group>
+          <group string="What">
+            <field name="currency_id" invisible="1"/>
+            <field name="amount" readonly="state != 'draft'"/>
+            <field name="date_from" readonly="state != 'draft'"/>
+            <field name="date_to" readonly="state != 'draft'"/>
+            <field name="basis" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+          </group>
+          <group string="Posting">
+            <field name="journal_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="expense_account_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="recovery_account_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="move_id" invisible="not move_id"/>
+            <field name="reversal_move_id" invisible="not reversal_move_id"/>
+          </group>
+        </group>
+        <p class="text-muted" invisible="state != 'draft'">Calculate shares fills the projects from the project-cost ledger of the period. With fixed percentages or equal shares, add the projects first. Each project is charged to a released WBS line: one budgeted for overhead or preliminaries when there is one.</p>
+        <field name="line_ids" readonly="state != 'draft'">
+          <list editable="bottom" create="1">
+            <field name="project_id" options="{'no_create': True}"/>
+            <field name="wbs_id" options="{'no_create': True}"/>
+            <field name="basis_value" column_invisible="parent.basis not in ('direct_cost', 'labour_hours')"/>
+            <field name="percent" readonly="parent.basis != 'fixed'" sum="Total"/>
+            <field name="currency_id" column_invisible="1"/>
+            <field name="amount" sum="Total"/>
+          </list>
+        </field>
+      </sheet>
+      <chatter/>
+    </form>
+  </field></record>
+  <record id="cost_allocation_search" model="ir.ui.view"><field name="name">jakh.cost.allocation.search</field><field name="model">jakh.cost.allocation</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="description"/><field name="line_ids" string="Project" filter_domain="[('line_ids.project_id', 'ilike', self)]"/>
+      <filter name="state_draft" string="Draft" domain="[('state', '=', 'draft')]"/><filter name="state_posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+      <separator/><filter name="period" string="Period" date="date_to"/>
+      <group><filter name="group_basis" string="Basis" context="{'group_by': 'basis'}"/><filter name="group_period" string="Period" context="{'group_by': 'date_to:month'}"/></group>
+    </search>
+  </field></record>
+  <record id="action_cost_allocations" model="ir.actions.act_window"><field name="name">Overhead allocation</field><field name="res_model">jakh.cost.allocation</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No overhead allocations yet</p><p>Spread head-office or shared costs of a period over the projects, in proportion to their direct cost or labour hours, equally or by fixed percentages. Posting creates the journal and charges each project's WBS line.</p></field></record>
+  <menuitem id="menu_cost_allocations" name="Overhead allocation" parent="jakh_core.menu_area_projects" action="action_cost_allocations" sequence="27"
+            groups="jakh_core.group_manager,jakh_core.group_finance"/>
+</odoo>

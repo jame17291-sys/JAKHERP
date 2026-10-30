@@ -159,3 +159,17 @@ class BrandingHttpTests(HttpCase):
         self.assertEqual(worker.status_code, 200)
         self.assertIn('jakh-sw-cache-v2', worker.text)
         self.assertIn('user_logout', worker.text)
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class OnboardingTourTests(TransactionCase):
+    def test_odoo_onboarding_tours_stay_off_for_jakh_users(self):
+        """Odoo's tours point at screens JAKH replaces; JAKH's guides take their place."""
+        owner = new_test_user(self.env, login='jakh.tour.owner', groups='base.group_system', context={'no_reset_password': True})
+        self.assertFalse(owner.tour_enabled)
+        owner.tour_enabled = True
+        owner._compute_tour_enabled()
+        self.assertFalse(owner.tour_enabled)
+        self.assertFalse(self.env['web_tour.tour'].with_user(owner).get_current_tour())
+        # Still available on request from the debug menu.
+        self.assertTrue(self.env['res.users'].with_user(owner).switch_tour_enabled(True))

@@ -423,7 +423,7 @@ class ConstructionReport(models.TransientModel):
 
     name = fields.Char(compute='_compute_name', string='Report', readonly=True)
     report_type = fields.Selection([('cost', 'BOQ and building cost'), ('unbilled', 'Approved unbilled certificates')], required=True, default='cost')
-    project_id = fields.Many2one('project.project', required=True, check_company=True)
+    project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     as_of_date = fields.Date(required=True, default=fields.Date.context_today)
@@ -1015,7 +1015,7 @@ class ProjectThresholdPolicy(models.Model):
     _check_company_auto = True
 
     name = fields.Char(required=True, tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True)
+    project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     owner_id = fields.Many2one('res.users', required=True, default=lambda self: self.env.user)

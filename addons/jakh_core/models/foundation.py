@@ -23,6 +23,7 @@ ADMINISTRATION_APPS = (
 
 class CostCode(models.Model):
     _name = 'jakh.cost.code'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'Construction Cost Code'
     _inherit = ['mail.thread']
     _check_company_auto = True
@@ -54,6 +55,7 @@ class CostCode(models.Model):
 
 class Wbs(models.Model):
     _name = 'jakh.wbs'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'Project Work Breakdown Structure'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _check_company_auto = True
@@ -62,7 +64,7 @@ class Wbs(models.Model):
     name = fields.Char(required=True, translate=True)
     code = fields.Char(required=True, index=True)
     sequence = fields.Integer(default=10)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict', index=True)
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict', index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     parent_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')

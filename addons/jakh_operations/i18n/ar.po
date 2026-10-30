@@ -140,6 +140,7 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_finance_agreement__state__active
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_finance_agreement_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__active
 msgid "Active"
 msgstr "سارية"
 
@@ -176,6 +177,8 @@ msgstr "لا يمكن تعديل كميات العقد النشط وسياسته
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__activity_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__activity_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__activity_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_import_form
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_activity_count
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -317,6 +320,8 @@ msgstr "استرداد الدفعة المقدمة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_entry__amount
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__amount
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -562,6 +567,8 @@ msgstr "ألغِ طلب الشراء المعتمد بدلاً من حذف بن�
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -679,6 +686,8 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1040,6 +1049,7 @@ msgstr "العملة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__date
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1214,6 +1224,11 @@ msgstr "خصم موثّق"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1718,6 +1733,8 @@ msgstr "بند طلب JAKH"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__journal_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__journal_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.financial_control_document
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__journal_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__journal_id
 msgid "Journal"
 msgstr "دفتر اليومية"
 
@@ -2080,6 +2097,7 @@ msgstr "الموعد النهائي لنشاطاتي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -2538,6 +2556,8 @@ msgstr "يجب على إدارة المشتريات اختيار مورد وتس
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__product_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__product_id
 msgid "Product"
 msgstr "الصنف"
 
@@ -2604,6 +2624,11 @@ msgstr "الصنف"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__project_id
 msgid "Project"
 msgstr "المشروع"
 
@@ -2668,6 +2693,7 @@ msgstr "يجب ألا تكون الكميات وأسعار الوحدات سال
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__quantity
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__quantity
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -2783,6 +2809,7 @@ msgstr "الكميات المطلوبة"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__required_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__required_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__required_date
 msgid "Required Date"
 msgstr "تاريخ الحاجة"
 
@@ -2985,6 +3012,10 @@ msgstr "الرصيد بإشارته"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__state
 msgid "State"
 msgstr "الحالة"
 
@@ -3079,6 +3110,8 @@ msgstr "تقديم الكميات"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__submitted
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
 msgid "Submitted"
 msgstr "مقدّم للاعتماد"
 
@@ -5534,6 +5567,7 @@ msgstr "تخصيص المورد"
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_construction_report_line__allocation_status__allocated
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__state__approved
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__allocated
 msgid "Allocated"
 msgstr "موزع"
 
@@ -5884,6 +5918,9 @@ msgstr "بانتظار القبول"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report__basis
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cash_forecast__basis
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__basis_value
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__basis
 msgid "Basis"
 msgstr "الأساس"
 
@@ -6719,6 +6756,8 @@ msgstr "التوصيل"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__description
 #: model_terms:ir.ui.view,arch_db:jakh_operations.financial_control_document
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__description
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__description
 msgid "Description"
 msgstr "الوصف"
 
@@ -7893,6 +7932,7 @@ msgstr "جاهز لاعتماد العملية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_amendment__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -7917,6 +7957,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_received
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__date
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__quantity
 msgid "Received"
 msgstr "مستلم"
 
@@ -8331,6 +8372,8 @@ msgstr "المملكة العربية السعودية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_delivery__schedule_id
+#: model:ir.ui.menu,name:jakh_operations.menu_schedule
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_schedule
 msgid "Schedule"
 msgstr "جدولة"
 
@@ -8503,6 +8546,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__status
 msgid "Status"
 msgstr "الحالة"
 
@@ -9616,6 +9661,9 @@ msgstr "الكمية الموزعة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget_line__allocation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__allocation_id
 msgid "Allocation"
 msgstr "خطة التوزيع"
 
@@ -10031,6 +10079,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report_line__contract_line_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_cost_line_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__contract_line_id
 msgid "BOQ item"
 msgstr "بند جدول الكميات"
 
@@ -10531,6 +10580,7 @@ msgstr "التكلفة المباشرة للوحدة"
 #: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_discipline_id
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_discipline_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__discipline_id
 msgid "Discipline"
 msgstr "التخصص"
 
@@ -10647,6 +10697,8 @@ msgstr ""
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request__state__done
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__done
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
 msgid "Fully issued"
 msgstr "تم الصرف بالكامل"
 
@@ -10759,6 +10811,7 @@ msgstr "اصرف من المخازن الداخلية إلى موقع استهل
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__issued_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__issued_quantity
 msgid "Issued Quantity"
 msgstr "الكمية المصروفة"
 
@@ -11026,6 +11079,7 @@ msgstr "لم تُنشأ فاتورة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_certificate_review__note
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__note
 msgid "Note"
 msgstr "الملاحظة"
 
@@ -11510,6 +11564,7 @@ msgstr "أعد إنشاء جدول الكميات الحالي بدلاً من �
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__remaining_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__remaining_quantity
 msgid "Remaining Quantity"
 msgstr "الكمية المتبقية"
 
@@ -12856,6 +12911,7 @@ msgstr "أمر البيع"
 #: code:addons/jakh_operations/models/process_navigation.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.request_process_navigation
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__order_ids
 msgid "Purchase orders"
 msgstr "أوامر الشراء"
 
@@ -12889,6 +12945,7 @@ msgstr "الاتفاقيات المالية"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.agreement_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__order_id
 msgid "Purchase order"
 msgstr "أمر الشراء"
 
@@ -14501,6 +14558,7 @@ msgstr "الاستلام والصرف شهريًا"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__move_ids
 msgid "Receipts"
 msgstr "الاستلامات"
 
@@ -14525,12 +14583,15 @@ msgstr "حركات المخزون"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__request_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
 msgid "Material requests"
 msgstr "طلبات المواد"
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
 msgid "Stores"
 msgstr "المخازن"
 
@@ -15804,6 +15865,8 @@ msgstr "ساعة ضائعة"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_list_excel
 #: model_terms:ir.ui.view,arch_db:jakh_operations.request_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_list_excel
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_list_excel
 msgid "Excel"
 msgstr "Excel"
 
@@ -15892,6 +15955,7 @@ msgstr "مكتملة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
 msgid "Created by me"
 msgstr "أنشأتها أنا"
 
@@ -15911,6 +15975,7 @@ msgstr "مفوترة"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_use_list
 msgid "Issued"
 msgstr "مصروفة"
 
@@ -15922,6 +15987,7 @@ msgstr "محوّلة إلى أمر شراء"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_request_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
 msgid "Required date"
 msgstr "التاريخ المطلوب"
 
@@ -15938,6 +16004,7 @@ msgstr "الإفراج عن المحتجزات"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__start
 msgid "Start"
 msgstr "البداية"
 
@@ -16178,6 +16245,7 @@ msgstr "الفعلي"
 
 #. module: jakh_operations
 #: code:addons/jakh_operations/models/cost_control.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_use_list
 msgid "Remaining"
 msgstr "المتبقي"
 
@@ -16248,6 +16316,10 @@ msgstr "اختياري: نوع التكلفة الذي تغيّره هذه ال�
 #: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_wbs_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__wbs_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__wbs_id
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
@@ -16406,6 +16478,8 @@ msgstr "تغييرات %s"
 
 #. module: jakh_operations
 #: code:addons/jakh_operations/models/change_control.py:0
+#: code:addons/jakh_operations/models/stores.py:0
+#: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "New"
 msgstr "جديد"
 
@@ -16472,6 +16546,10 @@ msgstr "سجل التغييرات"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__name
 msgid "Number"
 msgstr "الرقم"
 
@@ -17079,6 +17157,7 @@ msgstr "اعتماد اللقطة"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_search
 msgid "Period"
 msgstr "الفترة"
 
@@ -17136,3 +17215,1133 @@ msgstr "لا توجد التزامات بعد"
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_commitments_by_supplier
 msgid "What each supplier and subcontractor has been committed, has delivered and has been paid for through bills, per project."
 msgstr "ما التُزم به لكل مورد ومقاول باطن، وما سلّمه، وما فُوتر له، لكل مشروع."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Create the site store first."
+msgstr "أنشئ مخزن الموقع أولاً."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Stock in %s"
+msgstr "المخزون في %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "%s store"
+msgstr "مخزن %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Site store %(store)s created (code %(code)s)."
+msgstr "تم إنشاء مخزن الموقع %(store)s (الرمز %(code)s)."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Material requests are linked to a site request when it is submitted."
+msgstr "تُربط طلبات المواد بطلب الموقع عند تقديمه."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "A submitted material request is changed through its individual requests."
+msgstr "يُعدَّل طلب المواد المقدَّم من خلال طلباته المنفردة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Add at least one material to %s."
+msgstr "أضف مادة واحدة على الأقل إلى %s."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "%s material requests submitted."
+msgstr "تم تقديم %s طلبات مواد."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Material requests of %s"
+msgstr "طلبات مواد %s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_warehouse_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_site_store
+msgid "Site store"
+msgstr "مخزن الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_project_project__jakh_warehouse_id
+msgid "The project's own store. Requisitioned goods are received into it and site materials are issued from it."
+msgstr "المخزن الخاص بالمشروع. تُستلم فيه البضائع المطلوبة وتُصرف منه مواد الموقع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_warehouse__jakh_project_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__line_ids
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__batch_id
+msgid "Site request"
+msgstr "طلب الموقع"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_material_request_batch
+msgid "Site material request (several products)"
+msgstr "طلب مواد الموقع (عدة منتجات)"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_material_request_batch_line
+msgid "Material on a site material request"
+msgstr "مادة في طلب مواد الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__location_id
+msgid "Building / zone"
+msgstr "المبنى / المنطقة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__source_location_id
+msgid "Issue from"
+msgstr "الصرف من"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__consumption_location_id
+msgid "Consumed at"
+msgstr "الاستهلاك في"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_request_batch__reason
+msgid "What the material is for."
+msgstr "الغرض من المادة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
+msgid "What the material is for"
+msgstr "الغرض من المادة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
+msgid "Materials"
+msgstr "المواد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs_budget_line__issued_quantity
+msgid "Issued to this WBS line, net of returns."
+msgstr "المصروف لبند هيكل تجزئة العمل هذا، بعد خصم المرتجعات."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__usage_percent
+msgid "% used"
+msgstr "% مستخدم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__over_budget
+msgid "Over Budget"
+msgstr "تجاوز الميزانية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs_budget_line__over_budget
+msgid "More issued than budgeted, beyond the wastage allowance."
+msgstr "المصروف أكثر من الموازَن، بما يتجاوز سماح الهدر."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__wastage_percent
+msgid "Wastage allowance (%)"
+msgstr "سماح الهدر (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs_budget_line__wastage_percent
+msgid "How far issues may exceed the budgeted quantity before the line is flagged."
+msgstr "المقدار الذي يجوز أن يتجاوز به الصرفُ الكميةَ الموازَنة قبل تمييز البند."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
+msgid "Submit for approval"
+msgstr "تقديم للاعتماد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
+msgid "Where"
+msgstr "الموقع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
+msgid "Requests and issues"
+msgstr "الطلبات والصرف"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_batches
+#: model:ir.ui.menu,name:jakh_operations.menu_material_batches
+msgid "Material requests (several items)"
+msgstr "طلبات المواد (عدة بنود)"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_batches
+msgid "No multi-item material requests yet"
+msgstr "لا توجد طلبات مواد متعددة البنود بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_batches
+msgid "Ask the store for several materials at once for one WBS line and BOQ item. Submitting it creates one material request per product, which stores approve, issue and track."
+msgstr "اطلب من المخزن عدة مواد دفعة واحدة لبند واحد من هيكل تجزئة العمل وبند جدول الكميات. يُنشئ التقديم طلب مواد لكل منتج، تعتمده المخازن وتصرفه وتتابعه."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_use
+#: model:ir.ui.menu,name:jakh_operations.menu_material_use
+msgid "Material budget against issues"
+msgstr "ميزانية المواد مقابل الصرف"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_use_list
+msgid "Budgeted"
+msgstr "الموازَن"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_use
+msgid "No material budget lines with a product"
+msgstr "لا توجد بنود ميزانية مواد مرتبطة بمنتج"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_use
+msgid "Material budget lines come from the approved estimate's resources. Give a line its product to compare the budgeted quantity with what stores issued to that WBS line, net of returns."
+msgstr "تأتي بنود ميزانية المواد من موارد التقدير المعتمد. اربط البند بمنتجه لمقارنة الكمية الموازَنة بما صرفته المخازن لبند هيكل تجزئة العمل، بعد خصم المرتجعات."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_site_store
+msgid "Store stock"
+msgstr "مخزون المخزن"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_site_store
+msgid "Create the site store"
+msgstr "إنشاء مخزن الموقع"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Allocation status and journals are assigned by its actions."
+msgstr "تُحدَّد حالة التوزيع وقيوده من خلال إجراءاته."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Use the allocation actions."
+msgstr "استخدم إجراءات التوزيع."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "A posted allocation is reversed, never changed."
+msgstr "التوزيع المرحَّل يُعكس ولا يُعدَّل."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Only draft allocations can be deleted."
+msgstr "لا يمكن حذف إلا التوزيعات المسودة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "The allocation period ends before it starts."
+msgstr "تنتهي فترة التوزيع قبل أن تبدأ."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Allocate a positive amount."
+msgstr "وزّع مبلغاً موجباً."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Only a draft allocation can be recalculated."
+msgstr "لا يمكن إعادة احتساب إلا التوزيع المسودة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "No project has %s recorded between %s and %s."
+msgstr "لا يوجد مشروع مسجَّل له %s بين %s و%s."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "labour hours"
+msgstr "ساعات عمالة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "direct cost"
+msgstr "تكلفة مباشرة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Add the projects to share the overhead between."
+msgstr "أضف المشاريع التي ستُوزَّع عليها التكاليف العامة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Calculate the allocation before posting it."
+msgstr "احسب التوزيع قبل ترحيله."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "The project shares must add up to 100%."
+msgstr "يجب أن يكون مجموع حصص المشاريع 100%."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "The project amounts must add up to the amount to allocate. Recalculate the allocation."
+msgstr "يجب أن يساوي مجموع مبالغ المشاريع المبلغ المراد توزيعه. أعد احتساب التوزيع."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Select the journal, the project overhead account and a different overhead recovered account."
+msgstr "اختر اليومية وحساب التكاليف العامة للمشروع وحساباً مختلفاً للتكاليف العامة المستردة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Charge %s to one of its released WBS lines."
+msgstr "حمّل %s على أحد بنود هيكل تجزئة العمل المعتمدة له."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_allocations
+#: model:ir.ui.menu,name:jakh_operations.menu_cost_allocations
+msgid "Overhead allocation"
+msgstr "توزيع التكاليف العامة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Posted as %s."
+msgstr "رُحّل بالقيد %s."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Only a posted allocation can be reversed."
+msgstr "لا يمكن عكس إلا التوزيع المرحَّل."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Reversal of %s"
+msgstr "عكس %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Overhead allocation reversed"
+msgstr "تم عكس توزيع التكاليف العامة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_allocation.py:0
+msgid "Reversed by %s."
+msgstr "عُكس بالقيد %s."
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_cost_allocation
+msgid "Overhead allocation to projects"
+msgstr "توزيع التكاليف العامة على المشاريع"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_cost_allocation_line
+msgid "Project share of an overhead allocation"
+msgstr "حصة المشروع من توزيع التكاليف العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__basis__direct_cost
+msgid "Direct cost in the period"
+msgstr "التكلفة المباشرة في الفترة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__basis__labour_hours
+msgid "Labour hours in the period"
+msgstr "ساعات العمالة في الفترة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__basis__equal
+msgid "Equal shares"
+msgstr "حصص متساوية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__basis__fixed
+msgid "Fixed percentages"
+msgstr "نسب ثابتة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__state__posted
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__done
+msgid "Posted"
+msgstr "مرحَّل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__state__reversed
+msgid "Reversed"
+msgstr "معكوس"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__amount
+msgid "Amount to allocate"
+msgstr "المبلغ المراد توزيعه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation__description
+msgid "What is allocated, for example head office overhead for October."
+msgstr "ما يتم توزيعه، مثل التكاليف العامة للمكتب الرئيسي لشهر أكتوبر."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation__date_to
+msgid "The period end. The journal and project costs are dated on it."
+msgstr "نهاية الفترة. يؤرَّخ بها القيد وتكاليف المشاريع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__expense_account_id
+msgid "Project overhead account"
+msgstr "حساب التكاليف العامة للمشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation__expense_account_id
+msgid "Debited per project, with the project analytic account."
+msgstr "يُقيَّد مديناً لكل مشروع، مع الحساب التحليلي للمشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__recovery_account_id
+msgid "Overhead recovered account"
+msgstr "حساب التكاليف العامة المستردة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation__recovery_account_id
+msgid "Credited with the total: the overhead taken out of head-office cost."
+msgstr "يُقيَّد دائناً بالإجمالي: التكاليف العامة المُخرَجة من تكلفة المكتب الرئيسي."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__move_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__move_id
+msgid "Journal entry"
+msgstr "قيد اليومية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__reversal_move_id
+msgid "Reversal entry"
+msgstr "قيد العكس"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__wbs_id
+msgid "Charged to WBS line"
+msgstr "محمَّل على بند هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_allocation_line__basis_value
+msgid "Direct cost or labour hours of the project in the period."
+msgstr "التكلفة المباشرة أو ساعات العمالة للمشروع في الفترة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__percent
+msgid "Share (%)"
+msgstr "الحصة (%)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Calculate shares"
+msgstr "احتساب الحصص"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Post allocation"
+msgstr "ترحيل التوزيع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Reverse"
+msgstr "عكس"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "What"
+msgstr "البيان"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Posting"
+msgstr "الترحيل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Post the overhead journal and charge each project's WBS line?"
+msgstr "ترحيل قيد التكاليف العامة وتحميل بند هيكل تجزئة العمل لكل مشروع؟"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Reverse the journal and the project costs?"
+msgstr "عكس القيد وتكاليف المشاريع؟"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "e.g. Head office overhead, October"
+msgstr "مثال: التكاليف العامة للمكتب الرئيسي، أكتوبر"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_form
+msgid "Calculate shares fills the projects from the project-cost ledger of the period. With fixed percentages or equal shares, add the projects first. Each project is charged to a released WBS line: one budgeted for overhead or preliminaries when there is one."
+msgstr "يملأ «احتساب الحصص» المشاريع من سجل تكاليف المشاريع للفترة. مع النسب الثابتة أو الحصص المتساوية، أضف المشاريع أولاً. يُحمَّل كل مشروع على بند معتمد من هيكل تجزئة العمل: بند موازَن للتكاليف العامة أو التمهيدية إن وُجد."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_allocations
+msgid "No overhead allocations yet"
+msgstr "لا توجد توزيعات للتكاليف العامة بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_allocations
+msgid "Spread head-office or shared costs of a period over the projects, in proportion to their direct cost or labour hours, equally or by fixed percentages. Posting creates the journal and charges each project's WBS line."
+msgstr "وزّع تكاليف المكتب الرئيسي أو التكاليف المشتركة لفترة ما على المشاريع، بنسبة تكلفتها المباشرة أو ساعات عمالتها، أو بالتساوي، أو بنسب ثابتة. يُنشئ الترحيل القيد ويحمّل بند هيكل تجزئة العمل لكل مشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__hourly_rate
+msgid "Internal hourly rate"
+msgstr "سعر الساعة الداخلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_site_resource__hourly_rate
+msgid "Cost of one working hour charged to projects. Fills the actual cost of completed allocations."
+msgstr "تكلفة ساعة العمل المحمَّلة على المشاريع. تملأ التكلفة الفعلية للتخصيصات المكتملة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Landed cost status and journals are assigned by its actions."
+msgstr "تُحدَّد حالة التكاليف الإضافية وقيودها من خلال إجراءاتها."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Use the landed cost actions."
+msgstr "استخدم إجراءات التكاليف الإضافية."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "A posted landed cost cannot change."
+msgstr "لا يمكن تعديل تكاليف إضافية مرحَّلة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "A posted landed cost cannot be deleted."
+msgstr "لا يمكن حذف تكاليف إضافية مرحَّلة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Only a draft landed cost can be recalculated."
+msgstr "لا يمكن إعادة احتساب إلا التكاليف الإضافية المسودة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "The selected purchase orders have no received goods."
+msgstr "لا توجد بضائع مستلمة في أوامر الشراء المختارة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "The received goods have no value or quantity to split by."
+msgstr "لا توجد قيمة أو كمية للبضائع المستلمة للتوزيع على أساسها."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Select the vendor bill lines of the charges."
+msgstr "اختر بنود فواتير المورد الخاصة بالتكاليف."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "The charges changed after the allocation was calculated. Recalculate it."
+msgstr "تغيّرت التكاليف بعد احتساب التوزيع. أعد احتسابه."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Select the journal for the landed cost entry."
+msgstr "اختر يومية قيد التكاليف الإضافية."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Some charges are already allocated by %s."
+msgstr "بعض التكاليف موزَّعة بالفعل في %s."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "%s has no WBS line. Set it on the purchase order line so the charge reaches a project."
+msgstr "لا يوجد بند هيكل تجزئة عمل لـ %s. حدّده في بند أمر الشراء لتصل التكلفة إلى المشروع."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Goods of %s left the store after the allocation was calculated. Recalculate it."
+msgstr "خرجت بضائع %s من المخزن بعد احتساب التوزيع. أعد احتسابه."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Configure the stock valuation and expense accounts of %s."
+msgstr "اضبط حسابي تقييم المخزون والمصروف لـ %s."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Landed cost"
+msgstr "تكاليف إضافية"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "A posted landed cost cannot be cancelled. Allocate a vendor credit note to correct it."
+msgstr "لا يمكن إلغاء تكاليف إضافية مرحَّلة. وزّع إشعاراً دائناً من المورد لتصحيحها."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Landed cost shares are calculated, not entered."
+msgstr "حصص التكاليف الإضافية تُحتسب ولا تُدخَل."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "Landed costs %s"
+msgstr "التكاليف الإضافية %s"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_landed_cost
+msgid "Landed cost allocation"
+msgstr "توزيع التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_landed_cost_line
+msgid "Purchase line share of a landed cost"
+msgstr "حصة بند الشراء من التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_landed_cost__description
+msgid "For example: sea freight and customs, shipment 14."
+msgstr "مثال: شحن بحري وجمارك، الشحنة 14."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__charge_line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
+msgid "Charges"
+msgstr "التكاليف"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_landed_cost__charge_line_ids
+msgid "Lines of posted vendor bills for freight, customs, insurance or handling."
+msgstr "بنود فواتير الموردين المرحَّلة للشحن أو الجمارك أو التأمين أو المناولة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__split_method
+msgid "Split"
+msgstr "التوزيع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__split_method__by_value
+msgid "By purchase value"
+msgstr "حسب قيمة الشراء"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__split_method__by_quantity
+msgid "By quantity"
+msgstr "حسب الكمية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__split_method__equal
+msgid "Equally"
+msgstr "بالتساوي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__purchase_line_id
+msgid "Purchase line"
+msgstr "بند الشراء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__base_value
+msgid "Received value"
+msgstr "القيمة المستلمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__amount
+msgid "Share"
+msgstr "الحصة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost_line__treatment__stock
+msgid "Added to stock value"
+msgstr "مضافة إلى قيمة المخزون"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost_line__treatment__cost
+msgid "Charged to project cost"
+msgstr "محمَّلة على تكلفة المشروع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
+msgid "Post landed cost"
+msgstr "ترحيل التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
+msgid "Post the landed cost journal, add the stocked shares to stock value and charge the rest to the projects?"
+msgstr "ترحيل قيد التكاليف الإضافية وإضافة حصص المخزون إلى قيمته وتحميل الباقي على المشاريع؟"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
+msgid "e.g. Sea freight and customs, shipment 14"
+msgstr "مثال: شحن بحري وجمارك، الشحنة 14"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.landed_cost_form
+msgid "Goods still fully in stock at an average or FIFO cost take their share into stock value; everything else is charged to the purchase line's WBS line as project cost."
+msgstr "تأخذ البضائع التي ما زالت كاملة في المخزن بتكلفة متوسطة أو وارد أولاً حصتها في قيمة المخزون؛ ويُحمَّل الباقي على بند هيكل تجزئة العمل لبند الشراء كتكلفة مشروع."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_landed_costs
+#: model:ir.ui.menu,name:jakh_operations.menu_landed_costs
+msgid "Landed costs"
+msgstr "التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_landed_costs
+msgid "No landed costs yet"
+msgstr "لا توجد تكاليف إضافية بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_landed_costs
+msgid "Spread freight, customs, insurance and handling bills over the received goods of their purchase orders: into stock value for stocked goods, or straight to the project cost of each WBS line."
+msgstr "وزّع فواتير الشحن والجمارك والتأمين والمناولة على البضائع المستلمة في أوامر الشراء: إلى قيمة المخزون للبضائع المخزّنة، أو مباشرة إلى تكلفة المشروع لكل بند من هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "This is not a P6 XER export with a project and its WBS."
+msgstr "هذا ليس ملف XER مصدَّراً من P6 يحتوي مشروعاً وهيكل تجزئة عمله."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Schedule files with document type or entity declarations are not accepted."
+msgstr "لا تُقبل ملفات الجداول الزمنية التي تحتوي تعريفات نوع مستند أو كيانات."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "The schedule file is not valid XML: %s"
+msgstr "ملف الجدول الزمني ليس XML صالحاً: %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "This is not a P6 XML export with a project."
+msgstr "هذا ليس ملف XML مصدَّراً من P6 يحتوي مشروعاً."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "This is not an MS Project XML file."
+msgstr "هذا ليس ملف XML من MS Project."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Upload a P6 XER, P6 XML or MS Project XML file."
+msgstr "ارفع ملف XER أو XML من P6 أو ملف XML من MS Project."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Upload a schedule file no larger than 20 MiB."
+msgstr "ارفع ملف جدول زمني لا يتجاوز 20 ميغابايت."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "The schedule has more than %s activities."
+msgstr "يحتوي الجدول الزمني أكثر من %s نشاط."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "%(format)s schedule %(name)s: %(nodes)s WBS nodes, %(activities)s activities, %(critical)s critical."
+msgstr "جدول %(format)s %(name)s: %(nodes)s عقد هيكل تجزئة عمل، و%(activities)s نشاط، و%(critical)s حرجة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "%(matched)s WBS nodes match WBS lines of the project; %(missing)s do not."
+msgstr "%(matched)s عقد تطابق بنود هيكل تجزئة العمل للمشروع؛ و%(missing)s لا تطابق."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Not matched: %s"
+msgstr "غير مطابقة: %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "The file has no data date: enter it to prepare progress updates."
+msgstr "لا يحتوي الملف تاريخ بيانات: أدخله لإعداد تحديثات التقدم."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Only project managers create WBS lines. Clear \"Create missing WBS lines\" or ask them to apply the import."
+msgstr "ينشئ مديرو المشاريع فقط بنود هيكل تجزئة العمل. ألغِ تحديد «إنشاء بنود هيكل تجزئة العمل الناقصة» أو اطلب منهم تطبيق الاستيراد."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "An applied schedule import cannot change. Import the next schedule update instead."
+msgstr "لا يمكن تعديل استيراد جدول زمني مطبَّق. استورد تحديث الجدول التالي بدلاً من ذلك."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "%(activities)s activities in the schedule register; %(progress)s progress updates prepared."
+msgstr "%(activities)s نشاط في سجل الجدول الزمني؛ وأُعدّ %(progress)s تحديث تقدم."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "%(source)s %(date)s · %(wbs)s"
+msgstr "%(source)s %(date)s · %(wbs)s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_schedule_activities
+#: model:ir.ui.menu,name:jakh_operations.menu_schedule_activities
+msgid "Schedule activities"
+msgstr "أنشطة الجدول الزمني"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Schedule of %s"
+msgstr "الجدول الزمني لـ %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Import schedule"
+msgstr "استيراد الجدول الزمني"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__file_format__xer
+msgid "Primavera P6 XER"
+msgstr "Primavera P6 XER"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__file_format__p6xml
+msgid "Primavera P6 XML"
+msgstr "Primavera P6 XML"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__file_format__msp
+msgid "MS Project XML"
+msgstr "MS Project XML"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_schedule_activity
+msgid "Schedule activity"
+msgstr "نشاط الجدول الزمني"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_schedule_import
+msgid "Schedule import from P6 or MS Project"
+msgstr "استيراد جدول زمني من P6 أو MS Project"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__schedule_wbs
+msgid "Schedule WBS"
+msgstr "هيكل تجزئة العمل في الجدول"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__code
+msgid "Activity ID"
+msgstr "رقم النشاط"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__planned_start
+msgid "Planned Start"
+msgstr "البداية المخططة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__planned_finish
+msgid "Planned Finish"
+msgstr "النهاية المخططة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__actual_start
+msgid "Actual Start"
+msgstr "البداية الفعلية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__actual_finish
+msgid "Actual Finish"
+msgstr "النهاية الفعلية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__duration
+msgid "Duration (days)"
+msgstr "المدة (أيام)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__percent_complete
+msgid "% complete"
+msgstr "% الإنجاز"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__total_float
+msgid "Total float (days)"
+msgstr "الفائض الكلي (أيام)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__critical
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+msgid "Critical"
+msgstr "حرج"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__milestone
+msgid "Milestone"
+msgstr "معلم رئيسي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__predecessors
+msgid "Predecessors"
+msgstr "الأنشطة السابقة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_activity__status__not_started
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+msgid "Not started"
+msgstr "لم يبدأ"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_activity__status__in_progress
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_activity__status__complete
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+msgid "Complete"
+msgstr "مكتمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__finish_variance
+msgid "Finish variance (days)"
+msgstr "انحراف النهاية (أيام)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_schedule_activity__finish_variance
+msgid "Current finish minus planned finish: positive is late."
+msgstr "النهاية الحالية ناقص النهاية المخططة: القيمة الموجبة تعني تأخراً."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__import_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_import_list
+msgid "Imported by"
+msgstr "مستورد بواسطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__file
+msgid "Schedule file"
+msgstr "ملف الجدول الزمني"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__file_format
+msgid "Format"
+msgstr "الصيغة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__data_date
+msgid "Data date"
+msgstr "تاريخ البيانات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_schedule_import__data_date
+msgid "The schedule status date. Progress is measured at this date."
+msgstr "تاريخ حالة الجدول الزمني. يُقاس التقدم في هذا التاريخ."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__create_missing_wbs
+msgid "Create missing WBS lines"
+msgstr "إنشاء بنود هيكل تجزئة العمل الناقصة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_schedule_import__create_missing_wbs
+msgid "Schedule WBS nodes without a matching WBS code become draft WBS lines of the project."
+msgstr "تصبح عقد هيكل تجزئة العمل في الجدول التي لا يطابقها رمز بنوداً مسودة في هيكل تجزئة عمل المشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__create_progress
+msgid "Prepare progress updates"
+msgstr "إعداد تحديثات التقدم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_schedule_import__create_progress
+msgid "One draft progress update per released WBS line, for validation and acceptance."
+msgstr "تحديث تقدم مسودة لكل بند معتمد من هيكل تجزئة العمل، للتحقق والقبول."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__state__checked
+msgid "Checked"
+msgstr "تم الفحص"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__state__applied
+msgid "Applied"
+msgstr "مطبَّق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__progress_ids
+#: model:ir.ui.menu,name:jakh_operations.menu_schedule_progress
+msgid "Progress updates"
+msgstr "تحديثات التقدم"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_schedule_progress__source_system__msp
+msgid "MS Project schedule"
+msgstr "جدول MS Project"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__schedule_import_id
+msgid "Schedule import"
+msgstr "استيراد الجدول الزمني"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_import_form
+msgid "Check file"
+msgstr "فحص الملف"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_import_form
+msgid "Apply to the project"
+msgstr "تطبيق على المشروع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_import_form
+msgid "Export the schedule from P6 (File, Export: XER, or Primavera PM XML) or from MS Project (Save as XML). Check file shows what will happen; nothing changes until you apply it."
+msgstr "صدّر الجدول الزمني من P6 (ملف، تصدير: XER أو Primavera PM XML) أو من MS Project (حفظ بصيغة XML). يعرض «فحص الملف» ما سيحدث؛ ولا يتغير شيء حتى تطبّقه."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+msgid "Finishing late"
+msgstr "متأخر الإنجاز"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+msgid "Milestones"
+msgstr "المعالم الرئيسية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__finish
+msgid "Finish"
+msgstr "النهاية"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_schedule_activities
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_schedule_imports
+msgid "No schedule imported yet"
+msgstr "لم يُستورد جدول زمني بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_schedule_activities
+msgid "Import the project schedule from Primavera P6 (XER or XML) or MS Project (XML) to see its activities, critical path and progress against the WBS."
+msgstr "استورد الجدول الزمني للمشروع من Primavera P6 (XER أو XML) أو MS Project (XML) لعرض أنشطته ومساره الحرج وتقدمه مقابل هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_schedule_imports
+#: model:ir.ui.menu,name:jakh_operations.menu_schedule_imports
+msgid "Schedule imports (P6 / MS Project)"
+msgstr "استيراد الجداول الزمنية (P6 / MS Project)"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_schedule_imports
+msgid "Upload a Primavera P6 XER or XML export, or an MS Project XML file. JAKH matches its WBS to the project's WBS lines, keeps its activities and prepares progress updates for earned value."
+msgstr "ارفع ملف XER أو XML مصدَّراً من Primavera P6، أو ملف XML من MS Project. يطابق JAKH هيكل تجزئة العمل فيه مع بنود المشروع، ويحفظ أنشطته، ويُعدّ تحديثات التقدم للقيمة المكتسبة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_schedule
+msgid "Import schedule (P6 / MS Project)"
+msgstr "استيراد الجدول الزمني (P6 / MS Project)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_schedule
+msgid "Export WBS for P6 / MS Project"
+msgstr "تصدير هيكل تجزئة العمل إلى P6 / MS Project"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_use_search
+msgid "Linked to a product"
+msgstr "مرتبطة بمنتج"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_use_search
+msgid "No product yet"
+msgstr "بلا منتج بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_use
+msgid "No material budget lines yet"
+msgstr "لا توجد بنود موازنة مواد بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_material_use
+msgid "Material budget lines come from the approved estimate's resources. Give a line its product here to compare the budgeted quantity with what stores issued to that WBS line, net of returns."
+msgstr "تأتي بنود موازنة المواد من موارد التقدير المعتمد. اربط البند بمنتجه هنا لمقارنة الكمية الموازَنة بما صرفته المخازن لبند هيكل تجزئة العمل، بعد خصم المرتجعات."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "%s is not a line of a posted vendor bill of this company."
+msgstr "%s ليس بنداً في فاتورة مورد مرحَّلة لهذه الشركة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "%s is already project cost. Bill freight and customs without a WBS line to spread them as landed costs."
+msgstr "%s محمَّل بالفعل كتكلفة مشروع. افصل فواتير الشحن والجمارك عن بنود هيكل تجزئة العمل لتوزيعها كتكاليف إضافية."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "The shares of a posted landed cost stay with its journal."
+msgstr "تبقى حصص التكاليف الإضافية المرحَّلة مع قيدها."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/landed_costs.py:0
+msgid "This journal belongs to an overhead allocation or a landed cost. Reverse the allocation, or allocate a vendor credit note, instead."
+msgstr "ينتمي هذا القيد إلى توزيع تكاليف عامة أو تكاليف إضافية. اعكس التوزيع، أو وزّع إشعاراً دائناً من المورد، بدلاً من ذلك."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/schedule_import.py:0
+msgid "Check the file before applying it."
+msgstr "افحص الملف قبل تطبيقه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__batch_id
+msgid "Batch"
+msgstr "الطلب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__landed_cost_id
+msgid "Landed Cost"
+msgstr "التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__treatment
+msgid "Treatment"
+msgstr "المعالجة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__weight
+msgid "Weight"
+msgstr "الوزن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_allocation_line_id
+msgid "Jakh Allocation Line"
+msgstr "بند توزيع التكاليف العامة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_landed_line_id
+msgid "Jakh Landed Line"
+msgstr "بند التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__date_from
+msgid "From"
+msgstr "من"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__date_to
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__activity_count
+msgid "Activity Count"
+msgstr "عدد الأنشطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__summary
+msgid "Summary"
+msgstr "الملخص"

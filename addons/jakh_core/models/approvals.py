@@ -305,7 +305,19 @@ class ApprovalMixin(models.AbstractModel):
     _jakh_approval = None
 
     def _jakh_approval_label(self):
-        return self.env['ir.model']._get(self._name).name
+        _ = self.env._
+        labels = {
+            'jakh.purchase.request': _('Requisition'), 'jakh.project.variation': _('Variation'),
+            'jakh.project.budget.revision': _('Budget revision'), 'jakh.project.forecast': _('Cost forecast'),
+            'jakh.project.cash.forecast': _('Cash forecast'), 'jakh.material.request': _('Material request'),
+            'jakh.material.return': _('Material return'), 'jakh.contract.boq.revision': _('BOQ revision'),
+            'jakh.boq.location.budget': _('Building budget'), 'jakh.payment.certificate': _('Payment certificate'),
+            'jakh.contract.cash.document': _('Advance or retention release'), 'jakh.project.final.account': _('Final account'),
+            'jakh.subcontract.service.entry': _('Subcontract work entry'), 'jakh.subcontract.amendment': _('Subcontract amendment'),
+            'jakh.subcontract.service.reversal': _('Subcontract correction'), 'jakh.subcontract.payment.certificate': _('Supplier certificate'),
+            'jakh.subcontract.cash.document': _('Supplier advance or release'), 'jakh.estimate': _('Tender study'),
+        }
+        return labels.get(self._name) or self.env['ir.model']._get(self._name).name
 
     def _jakh_approval_amount(self):
         """The amount rules compare with, in company currency. Bindings whose ``amount`` is True

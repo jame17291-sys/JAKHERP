@@ -1,0 +1,8 @@
+<odoo>
+  <data noupdate="1">
+    <record id="seq_material_batch" model="ir.sequence"><field name="name">Material request (several items)</field><field name="code">jakh.material.request.batch</field><field name="prefix">SMR-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="seq_cost_allocation" model="ir.sequence"><field name="name">Overhead allocation</field><field name="code">jakh.cost.allocation</field><field name="prefix">OHA-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="seq_landed_cost" model="ir.sequence"><field name="name">Landed cost</field><field name="code">jakh.landed.cost</field><field name="prefix">LC-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="seq_schedule_import" model="ir.sequence"><field name="name">Schedule import</field><field name="code">jakh.schedule.import</field><field name="prefix">SCH-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+  </data>
+</odoo>

@@ -222,7 +222,7 @@ class ProjectActualFeed(models.Model):
     external_id = fields.Char(required=True, copy=False, index=True, tracking=True)
     source_reference = fields.Char(required=True, copy=False, tracking=True)
     payload_digest = fields.Char(copy=False, readonly=True, help='Checksum or immutable source payload reference; raw payroll data is not stored here.')
-    project_id = fields.Many2one('project.project', required=True, check_company=True, tracking=True)
+    project_id = fields.Many2one('project.project', required=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
@@ -333,7 +333,7 @@ class ProjectScheduleProgress(models.Model):
     source_system = fields.Selection([('p6', 'P6 schedule master'), ('verified', 'Verified manual update')], required=True, default='p6', tracking=True)
     external_id = fields.Char(required=True, copy=False, index=True, tracking=True)
     source_reference = fields.Char(required=True, copy=False, tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, tracking=True)
+    project_id = fields.Many2one('project.project', required=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
@@ -445,7 +445,7 @@ class ProjectCashForecast(models.Model):
     _order = 'expected_date, id'
 
     name = fields.Char(required=True, default=lambda self: self.env._('New project cash forecast'), tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, tracking=True)
+    project_id = fields.Many2one('project.project', required=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
@@ -647,7 +647,7 @@ class ReportSchedule(models.Model):
 
     name = fields.Char(required=True, default=lambda self: self.env._('New report schedule'))
     report_type = fields.Selection([('cvr', 'CVR control snapshot'), ('cash_flow', 'Cash forecast snapshot')], required=True, default='cvr')
-    project_id = fields.Many2one('project.project', required=True, check_company=True)
+    project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     owner_id = fields.Many2one('res.users', required=True, default=lambda self: self.env.user)
     frequency = fields.Selection([('daily', 'Daily'), ('weekly', 'Weekly'), ('monthly', 'Monthly')], required=True, default='weekly')

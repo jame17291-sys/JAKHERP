@@ -1,0 +1,96 @@
+<odoo>
+  <!-- Schedules from P6 and MS Project (30 October 2026). -->
+  <record id="schedule_activity_list" model="ir.ui.view"><field name="name">jakh.schedule.activity.list</field><field name="model">jakh.schedule.activity</field><field name="arch" type="xml">
+    <list create="0" decoration-danger="critical" decoration-muted="status == 'complete'">
+      <field name="code"/><field name="name"/><field name="wbs_id" optional="show"/><field name="schedule_wbs" optional="hide"/>
+      <field name="planned_start" optional="hide"/><field name="planned_finish" optional="show"/><field name="start"/><field name="finish"/>
+      <field name="finish_variance" optional="show" decoration-danger="finish_variance &gt; 0"/><field name="duration" optional="hide"/>
+      <field name="percent_complete" widget="progressbar"/><field name="total_float" optional="show"/><field name="critical" optional="hide"/>
+      <field name="predecessors" optional="hide"/><field name="status" widget="badge" decoration-info="status == 'in_progress'" decoration-success="status == 'complete'"/>
+    </list>
+  </field></record>
+  <record id="schedule_activity_form" model="ir.ui.view"><field name="name">jakh.schedule.activity.form</field><field name="model">jakh.schedule.activity</field><field name="arch" type="xml">
+    <form create="0" edit="0">
+      <sheet>
+        <div class="oe_title"><h1><field name="code"/> · <field name="name"/></h1></div>
+        <group>
+          <group><field name="project_id"/><field name="wbs_id"/><field name="schedule_wbs"/><field name="status"/><field name="percent_complete" widget="progressbar"/></group>
+          <group><field name="planned_start"/><field name="planned_finish"/><field name="start"/><field name="finish"/><field name="finish_variance"/></group>
+          <group><field name="actual_start"/><field name="actual_finish"/><field name="duration"/><field name="total_float"/><field name="critical"/><field name="milestone"/></group>
+          <group><field name="predecessors"/><field name="import_id"/></group>
+        </group>
+      </sheet>
+    </form>
+  </field></record>
+  <record id="schedule_activity_search" model="ir.ui.view"><field name="name">jakh.schedule.activity.search</field><field name="model">jakh.schedule.activity</field><field name="arch" type="xml">
+    <search><field name="code"/><field name="name"/><field name="project_id"/><field name="wbs_id"/>
+      <filter name="critical" string="Critical" domain="[('critical', '=', True)]"/><filter name="late" string="Finishing late" domain="[('finish_variance', '&gt;', 0)]"/>
+      <filter name="milestones" string="Milestones" domain="[('milestone', '=', True)]"/><separator/>
+      <filter name="not_started" string="Not started" domain="[('status', '=', 'not_started')]"/><filter name="in_progress" string="In progress" domain="[('status', '=', 'in_progress')]"/>
+      <filter name="complete" string="Complete" domain="[('status', '=', 'complete')]"/><separator/>
+      <filter name="finish_period" string="Finish" date="finish"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/>
+        <filter name="group_status" string="Status" context="{'group_by': 'status'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="status" enable_counters="1" select="multi"/></searchpanel>
+    </search>
+  </field></record>
+  <record id="action_schedule_activities" model="ir.actions.act_window"><field name="name">Schedule activities</field><field name="res_model">jakh.schedule.activity</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No schedule imported yet</p><p>Import the project schedule from Primavera P6 (XER or XML) or MS Project (XML) to see its activities, critical path and progress against the WBS.</p></field></record>
+
+  <record id="schedule_import_list" model="ir.ui.view"><field name="name">jakh.schedule.import.list</field><field name="model">jakh.schedule.import</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="project_id"/><field name="filename"/><field name="file_format"/><field name="data_date"/><field name="create_uid" string="Imported by"/>
+      <field name="state" widget="badge" decoration-success="state == 'applied'" decoration-info="state == 'checked'"/></list>
+  </field></record>
+  <record id="schedule_import_form" model="ir.ui.view"><field name="name">jakh.schedule.import.form</field><field name="model">jakh.schedule.import</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_check" string="Check file" type="object" class="btn-secondary" invisible="state == 'applied'"/>
+        <button name="action_apply" string="Apply to the project" type="object" class="btn-primary" invisible="state != 'checked'"/>
+        <field name="state" widget="statusbar"/>
+      </header>
+      <sheet>
+        <div name="button_box" class="oe_button_box">
+          <button name="action_open_activities" type="object" class="oe_stat_button" icon="view_timeline" invisible="state != 'applied'"><field name="activity_count" widget="statinfo" string="Activities"/></button>
+        </div>
+        <div class="oe_title"><h1><field name="name"/></h1></div>
+        <group>
+          <group><field name="project_id" readonly="state == 'applied'" options="{'no_create': True}"/><field name="company_id" invisible="1"/>
+            <field name="file" filename="filename" readonly="state == 'applied'"/><field name="filename" invisible="1"/><field name="file_format"/></group>
+          <group><field name="data_date" readonly="state == 'applied'"/><field name="create_missing_wbs" readonly="state == 'applied'"/><field name="create_progress" readonly="state == 'applied'"/></group>
+        </group>
+        <p class="text-muted" invisible="state != 'draft'">Export the schedule from P6 (File, Export: XER, or Primavera PM XML) or from MS Project (Save as XML). Check file shows what will happen; nothing changes until you apply it.</p>
+        <field name="summary" nolabel="1" invisible="not summary"/>
+        <field name="progress_ids" invisible="not progress_ids" readonly="1">
+          <list><field name="wbs_id"/><field name="as_of_date"/><field name="progress_percent"/><field name="planned_value" groups="jakh_core.group_financial"/>
+            <field name="earned_value" groups="jakh_core.group_financial"/><field name="currency_id" column_invisible="1"/><field name="forecast_finish"/><field name="state" widget="badge"/></list>
+        </field>
+      </sheet>
+      <chatter/>
+    </form>
+  </field></record>
+  <record id="action_schedule_imports" model="ir.actions.act_window"><field name="name">Schedule imports (P6 / MS Project)</field><field name="res_model">jakh.schedule.import</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No schedule imported yet</p><p>Upload a Primavera P6 XER or XML export, or an MS Project XML file. JAKH matches its WBS to the project's WBS lines, keeps its activities and prepares progress updates for earned value.</p></field></record>
+  <menuitem id="menu_schedule" name="Schedule" parent="jakh_core.menu_area_projects" sequence="22"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_technical,jakh_core.group_finance"/>
+  <menuitem id="menu_schedule_activities" name="Schedule activities" parent="menu_schedule" action="action_schedule_activities" sequence="1"/>
+  <menuitem id="menu_schedule_imports" name="Schedule imports (P6 / MS Project)" parent="menu_schedule" action="action_schedule_imports" sequence="2"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+  <!-- Progress from P6 or MS Project now sits with the schedule. -->
+  <menuitem id="menu_schedule_progress" name="Progress updates" parent="menu_schedule" action="action_schedule_progress" sequence="3"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner"/>
+
+  <record id="project_schedule" model="ir.ui.view"><field name="name">project.project.jakh.schedule</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/><field name="arch" type="xml">
+    <xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_jakh_schedule" type="object" class="oe_stat_button" icon="view_timeline"
+              groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_technical,jakh_core.group_finance"><field name="jakh_activity_count" widget="statinfo" string="Schedule"/></button>
+    </xpath>
+    <xpath expr="//sheet" position="inside">
+      <group string="Schedule" name="jakh_schedule" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner">
+        <div colspan="2">
+          <button name="action_jakh_import_schedule" type="object" string="Import schedule (P6 / MS Project)" class="btn-secondary me-2"/>
+          <button name="action_jakh_export_wbs" type="object" string="Export WBS for P6 / MS Project" class="btn-secondary"/>
+        </div>
+      </group>
+    </xpath>
+  </field></record>
+</odoo>

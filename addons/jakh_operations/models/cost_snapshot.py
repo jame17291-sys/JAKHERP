@@ -27,7 +27,7 @@ class CostSnapshot(models.Model):
     _order = 'period desc, project_id'
 
     name = fields.Char(compute='_compute_name', store=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, index=True, readonly=True)
+    project_id = fields.Many2one('project.project', required=True, index=True, readonly=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     period = fields.Date(string='Period end', required=True, readonly=True, index=True)

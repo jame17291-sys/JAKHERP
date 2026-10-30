@@ -82,3 +82,13 @@ class TestChangeControl(TransactionCase):
         late = self.env['jakh.claim'].with_user(self.manager).create({
             'title': 'Unforeseen rock', 'project_id': self.project.id, 'awareness_date': fields.Date.today() - timedelta(days=40)})
         self.assertEqual(late.deadline_status, 'late')
+
+    def test_project_pickers_offer_company_projects(self):
+        """A record whose company follows its project must not filter the project list by its own (still empty) company."""
+        circular = []
+        for name, model in self.env.items():
+            project, company = model._fields.get('project_id'), model._fields.get('company_id')
+            if name.startswith('jakh.') and project and company and project.type == 'many2one' and project.comodel_name == 'project.project' \
+                    and (company.related or '').startswith('project_id') and project.check_company:
+                circular.append(name)
+        self.assertEqual(circular, [])

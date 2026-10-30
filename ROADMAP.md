@@ -7,7 +7,9 @@ role centre and "View as".
 
 **30 October 2026:** the owner found the product hard to use and incomplete after r14.
 `docs/PRODUCT-REVIEW.md` checks each point against the code and proposes phases A to G
-(navigation and search first). The owner chooses the order before work starts.
+(navigation and search first). The owner asked for all of A to G in that order. All seven are
+on main, tested and browser-checked on synthetic data, for release r15 (not deployed yet);
+"Delivered" in `docs/PRODUCT-REVIEW.md` maps each step to the code and lists its limits.
 
 ## Released 21 October 2026
 
@@ -195,8 +197,8 @@ Steps, in order:
 
 - Mobile daily site log: manpower, equipment, weather, progress, photos linked
   to WBS/location; tolerant of weak connections.
-- Schedule view: WBS Gantt with baseline vs actual, P6/MS Project import,
-  progress feeding earned value.
+- Schedule view: WBS Gantt with baseline vs actual. (P6/MS Project import with progress
+  feeding earned value is done for r15: phase G of the product review.)
 
 ## Phase 3 — Subcontractors and compliance
 

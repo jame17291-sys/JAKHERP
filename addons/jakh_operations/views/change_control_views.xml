@@ -18,7 +18,7 @@
         <div class="oe_button_box" name="button_box"><button name="action_open_variations" type="object" class="oe_stat_button" icon="fa-exchange"><field name="variation_count" widget="statinfo" string="Variations"/></button></div>
         <div class="oe_title"><label for="title"/><h1><field name="name" readonly="1" class="me-2"/><field name="title" placeholder="e.g. Additional basement waterproofing"/></h1></div>
         <group>
-          <group string="Source"><field name="project_id"/><field name="contract_id"/><field name="origin"/><field name="reference"/><field name="date"/></group>
+          <group string="Source"><field name="project_id" options="{'no_create': True}"/><field name="contract_id" options="{'no_create': True}"/><field name="origin"/><field name="reference"/><field name="date"/></group>
           <group string="Contract"><field name="basis"/><field name="scope"/><field name="currency_id" invisible="1"/></group>
         </group>
         <group>
@@ -47,7 +47,7 @@
   <record id="variation_form_change" model="ir.ui.view"><field name="name">jakh.project.variation.form.change</field><field name="model">jakh.project.variation</field><field name="inherit_id" ref="variation_form"/><field name="arch" type="xml">
     <xpath expr="//sheet/group[last()]" position="before">
       <group>
-        <group string="Change"><field name="change_event_id" readonly="state != 'draft'"/><field name="basis" readonly="state != 'draft'"/><field name="reference" readonly="state != 'draft'"/><field name="time_requested_days" readonly="state != 'draft'"/></group>
+        <group string="Change"><field name="change_event_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="basis" readonly="state != 'draft'"/><field name="reference" readonly="state != 'draft'"/><field name="time_requested_days" readonly="state != 'draft'"/></group>
         <group string="Budget" groups="jakh_core.group_financial"><field name="cost_type" readonly="state != 'draft'"/><field name="estimated_cost" readonly="state != 'draft'" invisible="variation_type != 'owner'"/><field name="margin" invisible="variation_type != 'owner'"/><field name="adjust_budget" readonly="state != 'draft'" invisible="variation_type != 'owner'"/></group>
       </group>
     </xpath>
@@ -67,7 +67,7 @@
     <form><header><field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="draft,notified,submitted,agreed"/></header>
       <sheet><widget name="web_ribbon" title="Time bar passed" bg_color="text-bg-danger" invisible="deadline_status != 'late'"/>
         <div class="oe_title"><label for="title"/><h1><field name="name" readonly="1" class="me-2"/><field name="title"/></h1></div>
-        <group><group><field name="project_id"/><field name="contract_id"/><field name="change_event_id"/><field name="party"/><field name="user_id"/></group>
+        <group><group><field name="project_id" options="{'no_create': True}"/><field name="contract_id" options="{'no_create': True}"/><field name="change_event_id" options="{'no_create': True}"/><field name="party"/><field name="user_id" options="{'no_create': True}"/></group>
           <group string="Time bars (FIDIC 20.2)"><field name="awareness_date"/><field name="notice_due"/><field name="notice_date"/><field name="detailed_due"/><field name="detailed_date"/><field name="continuing"/><field name="deadline_status"/></group></group>
         <group><group string="Time"><field name="eot_claimed_days"/><field name="eot_granted_days"/></group>
           <group string="Money" groups="jakh_core.group_financial"><field name="amount_claimed"/><field name="amount_agreed"/><field name="determination_date"/><field name="currency_id" invisible="1"/></group></group>

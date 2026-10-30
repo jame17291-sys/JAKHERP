@@ -448,7 +448,7 @@ class ProjectVariation(models.Model):
     name = fields.Char(required=True, default=lambda self: self.env._('New variation'), tracking=True)
     variation_type = fields.Selection([('owner', 'Owner variation'), ('subcontract', 'Subcontract variation')], required=True, default='owner')
     effect = fields.Selection([('addition', 'Addition'), ('omission', 'Omission / credit')], required=True, default='addition')
-    project_id = fields.Many2one('project.project', required=True, check_company=True)
+    project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)

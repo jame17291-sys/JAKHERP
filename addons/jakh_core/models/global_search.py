@@ -1,7 +1,8 @@
 """One search box for the whole ERP: find a document by its number or name.
 
-Each document type uses its model's own name search (so purchase orders also match their
-vendor reference, partners their reference, and so on) with the user's own rights: types the
+Each document type is searched on the fields its model names itself by (so purchase orders
+also match their vendor reference, partners their reference, and so on) with the user's own
+rights: types the
 user cannot read are skipped, and record rules decide which rows come back. Nothing is
 created or changed.
 """
@@ -24,6 +25,10 @@ SEARCH_TYPES = (
     ('maintenance.equipment', 'eq', 'build'), ('fleet.vehicle', 'veh', 'directions_car'),
     ('hr.employee', 'emp', 'badge'), ('res.partner', 'ct', 'contact_page'),
 )
+
+
+# Types without a name of their own: the fields their number or name is found in.
+SEARCH_FIELDS = {'jakh.site.diary': ['project_id.name']}
 
 
 class GlobalSearch(models.AbstractModel):
@@ -63,10 +68,14 @@ class GlobalSearch(models.AbstractModel):
             Model = self.env[model]
             if not Model.has_access('read'):
                 continue
+            names = SEARCH_FIELDS.get(model) or list(Model._rec_names_search or ([Model._rec_name] if Model._rec_name in Model._fields else []))
+            if not names:
+                continue
+            domain = ['|'] * (len(names) - 1) + [(name, 'ilike', query) for name in names]
             try:
-                found = Model.name_search(query, limit=limit)
+                found = Model.search_fetch(domain, ['display_name'], limit=limit)
             except AccessError:
                 continue
-            results.extend({'model': model, 'id': record_id, 'name': name, 'type': label, 'prefix': prefix, 'icon': icon}
-                           for record_id, name in found)
+            results.extend({'model': model, 'id': record.id, 'name': record.display_name, 'type': label, 'prefix': prefix, 'icon': icon}
+                           for record in found)
         return results

@@ -151,10 +151,34 @@ hire rate into WBS cost.
 **G. Integrations (M each).** P6 XER/XML import (WBS, activities, progress) and WBS export;
 MS Project XML import; CANDY import once a sample export is available; the remaining Excel slices.
 
-## What users can do today
+## Delivered (30 October 2026, for r15)
 
-- Cmd/Ctrl+K searches every menu now.
-- The CVR (Reports) already has EAC, margin, earned value and cash; BOQ & building cost control
-  exports XLSX/PDF.
-- The project "Set-up checklist" walks through tender to budget.
-- Studio is at JAKH ERP › Administration for Settings administrators.
+Each step is in the tree with native tests on a fresh synthetic database (478 tests, 0 failures,
+0 errors), the portable suite (500 tests) and the frontend suites, and was checked in the browser
+on the seeded demo database, in English and Arabic and at phone width. An independent code review
+of phases F and G found 12 problems (double-counted landed cost, deletable posted shares,
+unprotected journals and others); all were fixed with regression tests. Nothing is deployed yet.
+
+| Phase | What is now in JAKH ERP | Where |
+|---|---|---|
+| A | Home of labelled app icons by area; areas open a landing page; the sidebar shows the current app with "All apps"; a search box (top bar and home) opens Cmd/Ctrl+K with menu paths and record search by number across 24 document types (`prefix:` narrows it, Arabic digits work); filters, group-bys and a search panel on the core lists; pickers and search find WBS lines, BOQ items, locations, cost codes and documents by code as well as name; project pickers on new documents list the company's projects; empty-list help; Studio as an app plus "Customise this form" and "Build a report from this list" in every cog menu; seven guided journeys; Odoo's own onboarding tours are off (they pointed at Odoo screens JAKH replaces) | `jakh_core` home, search, guides; `jakh_designer`; `jakh_branding/models/onboarding.py` |
+| B | One approval engine: rules by document type, amount band and project, ordered steps (group, named people or the project manager, all or any), submitter ≠ approver, delegation, reminders, history on the document and a "My approvals" inbox, on 19 document types | `jakh_core/models/approvals.py`, `jakh_operations/models/approval_bindings.py` |
+| C | Budget lines per WBS by cost type (from the estimate's resources at handover, or entered), budget check at order as well as requisition, cost type and WBS on every purchase line, cost control by cost type on the WBS | `jakh_core/models/budget_lines.py`, `jakh_operations/models/cost_control.py` |
+| D | Change events (instruction, RFI, drawing, letter) with contract basis, scope and time, owner and subcontract variations with cost, margin and budget adjustment on approval; claims register with the 28/84-day time bars | `jakh_operations/models/change_control.py` |
+| E | Tender register (deadline, estimator, bid/no-bid with reasons, bid bond against validity, clarifications); journey bar on tenders and projects; month-end cost snapshots with period movement and forecast change; commitments by supplier; building and location budgets | `jakh_estimate/models/tender.py`, `jakh_workflow/journey.py`, `jakh_operations/models/cost_snapshot.py` |
+| F | A site store per project (a native warehouse) that requisitioned goods are received into and site materials are issued from; multi-item material requests; material budget against issues per WBS line with a wastage allowance (project managers and buyers link the products after release; amounts still change only by budget revision); landed costs (freight, customs) into stock value or straight to the WBS; overhead allocation by direct cost, labour hours, equal or fixed shares with one journal and project cost per project; timesheet labour charged to WBS lines as verified labour feeds; internal hourly rates for plant and crews | `jakh_operations/models/stores.py`, `landed_costs.py`, `cost_allocation.py`; `jakh_resources/models/labour_costing.py` |
+| G | Schedule import from Primavera P6 (XER and XML) and MS Project (XML): WBS matched by code or created as drafts, activities with float, critical flag and finish variance, and draft progress updates for earned value; WBS export as MS Project XML (P6 and MS Project both import it); BOQ intake accepts CSV and CANDY headings; Excel import/export for WBS budget lines, change events, claims and tender clarifications | `jakh_operations/models/schedule_import.py`, `jakh_estimate/models/boq_intake.py`, `jakh_core/excel_registry.py` |
+
+Limits to know:
+
+- P6 and MS Project files were tested with synthetic exports written to their published formats,
+  not yet with a customer's own schedule. The WBS export has not been opened in P6 or MS Project
+  here. CANDY headings were added from its usual export layout; no CANDY sample was available.
+- Landed costs join stock value only while all received goods are still in store at an average or
+  FIFO cost; otherwise the share is charged to the WBS line as project cost.
+- Odoo 20 Community has no landed-costs app; this one is JAKH's, on the engine's own valuation hook.
+  A bill line already charged to a WBS line cannot be spread again, and its journal changes only
+  through a vendor credit note allocation.
+- P6 XML stores percentages as fractions; a file whose activities are all at or below 1% is read as
+  fractions. Estimates handed over before r15 have lump-sum material budget lines (quantity 1), so
+  their "material budget against issues" figures need real quantities first.

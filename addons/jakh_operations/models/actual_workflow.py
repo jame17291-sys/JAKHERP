@@ -81,7 +81,9 @@ class ActualFeed(models.Model):
                 'date': row.work_date, 'ref': row.source_reference, 'jakh_actual_feed_id': row.id,
                 'line_ids': [
                     Command.create({'name': row.name, 'account_id': row.expense_account_id.id,
-                                    'analytic_distribution': {str(row.project_id.account_id.id): 100} if row.project_id.account_id else False,
+                                    # Timesheets already carry their cost on the project's analytic account.
+                                    'analytic_distribution': {str(row.project_id.account_id.id): 100}
+                                    if row.project_id.account_id and row.source_system != 'timesheet' else False,
                                     'debit': max(signed, 0), 'credit': max(-signed, 0)}),
                     Command.create({'name': row.name, 'account_id': row.offset_account_id.id,
                                     'debit': max(-signed, 0), 'credit': max(signed, 0)}),

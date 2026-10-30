@@ -12,7 +12,7 @@ from odoo.exceptions import AccessError, ValidationError
 
 COST_TYPES = [
     ('material', 'Material'), ('labour', 'Labour'), ('equipment', 'Equipment'), ('subcontract', 'Subcontract'),
-    ('preliminaries', 'Preliminaries & site overheads'), ('other', 'Other'),
+    ('preliminaries', 'Preliminaries & site overheads'), ('overhead', 'Head office overhead'), ('other', 'Other'),
 ]
 
 
@@ -62,8 +62,17 @@ class WbsBudgetLine(models.Model):
         self._check_editable(self.env['jakh.wbs'].browse([vals['wbs_id'] for vals in vals_list if vals.get('wbs_id')]))
         return super().create(vals_list)
 
+    def _jakh_mapping_fields(self):
+        """Fields that only map a line to the products it is bought and issued as. They change no amount,
+        so they stay open after release and to project managers and buyers."""
+        return {'product_id', 'sequence'}
+
     def write(self, vals):
-        self._check_editable()
+        mapping_only = not set(vals) - self._jakh_mapping_fields()
+        if not mapping_only:
+            if not (self.env.su or self.env.context.get('jakh_budget_line_system') or self.env.user.has_group('jakh_core.group_manager')):
+                raise AccessError(self.env._('Only directors change budget lines; project managers and buyers may link their products.'))
+            self._check_editable()
         if 'wbs_id' in vals:
             self._check_editable(self.env['jakh.wbs'].browse(vals['wbs_id']))
         return super().write(vals)

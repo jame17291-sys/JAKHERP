@@ -11,7 +11,7 @@ class ProjectContract(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _check_company_auto = True
     name = fields.Char(required=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True)
+    project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     partner_id = fields.Many2one('res.partner', required=True, check_company=True)
@@ -98,6 +98,7 @@ class ProjectContract(models.Model):
 
 class ContractLine(models.Model):
     _name = 'jakh.project.contract.line'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'Contract BOQ measurement item'
     _check_company_auto = True
     contract_id = fields.Many2one('jakh.project.contract', required=True, ondelete='cascade', check_company=True)

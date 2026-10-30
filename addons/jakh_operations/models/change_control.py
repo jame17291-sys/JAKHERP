@@ -38,7 +38,8 @@ class ChangeEvent(models.Model):
 
     name = fields.Char(string='Number', required=True, copy=False, readonly=True, default=lambda self: _('New'), index=True)
     title = fields.Char(required=True, tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, index=True, tracking=True)
+    project_id = fields.Many2one('project.project', required=True, index=True, tracking=True,
+                                 help='The project decides the company.')
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     contract_id = fields.Many2one('jakh.project.contract', check_company=True, domain="[('project_id', '=', project_id)]")
@@ -131,6 +132,7 @@ class ChangeEvent(models.Model):
         context = {'default_change_event_id': self.id, 'default_project_id': self.project_id.id, 'default_variation_type': variation_type,
                    'default_contract_id': self.contract_id.id if variation_type == 'owner' else False,
                    'default_basis': self.basis, 'default_reference': self.reference, 'default_description': self.description,
+                   'default_time_requested_days': self.time_requested_days if variation_type == 'owner' else 0,
                    'default_adjust_budget': variation_type == 'owner' and self.scope == 'out'}
         return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.variation', 'view_mode': 'form', 'target': 'current',
                 'name': _('New variation'), 'context': context}
@@ -216,7 +218,7 @@ class Claim(models.Model):
 
     name = fields.Char(string='Number', required=True, copy=False, readonly=True, default=lambda self: _('New'), index=True)
     title = fields.Char(required=True, tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, index=True)
+    project_id = fields.Many2one('project.project', required=True, index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     contract_id = fields.Many2one('jakh.project.contract', check_company=True, domain="[('project_id', '=', project_id)]")

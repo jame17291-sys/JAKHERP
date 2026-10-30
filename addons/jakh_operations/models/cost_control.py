@@ -20,8 +20,11 @@ COST_FACTS = ('commitment', 'receipt', 'actual_cost')
 
 
 def product_cost_type(product):
-    """Default cost type for a product: goods are material, services other."""
-    return 'material' if product and product.type == 'consu' else 'other'
+    """Default cost type for a product: goods are material; purchased services are mostly
+    subcontracted work. People change it per line (equipment hire, other services)."""
+    if not product:
+        return 'other'
+    return 'material' if product.type == 'consu' else 'subcontract'
 
 
 class ResCompany(models.Model):

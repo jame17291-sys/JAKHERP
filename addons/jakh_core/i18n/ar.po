@@ -3681,6 +3681,7 @@ msgstr "عرض سعر / أمر بيع"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Requisition"
 msgstr "طلب شراء"
 
@@ -3691,11 +3692,13 @@ msgstr "أمر شراء"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Payment certificate"
 msgstr "شهادة دفع"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Variation"
 msgstr "تغيير"
 
@@ -3706,11 +3709,13 @@ msgstr "إدخال خدمة مقاول فرعي"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Supplier certificate"
 msgstr "مستخلص مورد"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Material request"
 msgstr "طلب مواد"
 
@@ -3736,6 +3741,7 @@ msgstr "ضمان أو كفالة"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Final account"
 msgstr "حساب ختامي"
 
@@ -4938,3 +4944,223 @@ msgstr "الخطوة التالية"
 #: code:addons/jakh_core/static/src/journey.js:0
 msgid "Later"
 msgstr "لاحقاً"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Budget revision"
+msgstr "مراجعة ميزانية"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Cost forecast"
+msgstr "توقع تكلفة"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Cash forecast"
+msgstr "توقع نقدي"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Material return"
+msgstr "إرجاع مواد"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "BOQ revision"
+msgstr "مراجعة جدول كميات"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Building budget"
+msgstr "ميزانية مبنى"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Advance or retention release"
+msgstr "دفعة مقدمة أو إفراج عن محتجزات"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Subcontract work entry"
+msgstr "إدخال أعمال مقاول باطن"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Subcontract amendment"
+msgstr "تعديل عقد باطن"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Subcontract correction"
+msgstr "تصحيح أعمال مقاول باطن"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Supplier advance or release"
+msgstr "دفعة مقدمة أو إفراج لمورد"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Tender study"
+msgstr "دراسة مناقصة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__overhead
+msgid "Head office overhead"
+msgstr "تكاليف عامة للمكتب الرئيسي"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Register the tender"
+msgstr "سجّل المناقصة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Record the invitation with its deadline, decide to bid or not with your reasons, and track the bid bond and clarifications."
+msgstr "سجّل الدعوة وموعدها النهائي، وقرّر التقدم أو عدمه مع أسبابك، وتابع ضمان العطاء والاستيضاحات."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Upload the BOQ workbook or a CSV export (CANDY and similar), preview the rows JAKH reads, review and commit them to a tender study."
+msgstr "ارفع ملف جدول الكميات أو ملف CSV مصدَّراً (من CANDY وما يشبهه)، وعاين الصفوف التي يقرؤها JAKH، ثم راجعها واعتمدها في دراسة المناقصة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Import the schedule"
+msgstr "استورد الجدول الزمني"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Upload the P6 (XER or XML) or MS Project schedule: JAKH matches its WBS, keeps the activities and prepares progress for earned value."
+msgstr "ارفع الجدول الزمني من P6 (XER أو XML) أو من MS Project: يطابق JAKH هيكل تجزئة العمل فيه، ويحفظ الأنشطة، ويُعدّ التقدم للقيمة المكتسبة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Add freight and customs"
+msgstr "أضف الشحن والجمارك"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Spread freight, customs and handling bills over the received goods: into stock value, or straight to the WBS line."
+msgstr "وزّع فواتير الشحن والجمارك والمناولة على البضائع المستلمة: إلى قيمة المخزون، أو مباشرة إلى بند هيكل تجزئة العمل."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Request materials from the store"
+msgstr "اطلب المواد من المخزن"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Ask the project's store for several materials at once for a WBS line and BOQ item."
+msgstr "اطلب من مخزن المشروع عدة مواد دفعة واحدة لبند من هيكل تجزئة العمل وبند من جدول الكميات."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Compare with the budget"
+msgstr "قارن بالموازنة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "See the budgeted quantity of each material against what was issued, with a wastage allowance."
+msgstr "اعرض الكمية الموازَنة لكل مادة مقابل ما صُرف، مع سماح للهدر."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Log changes as they happen"
+msgstr "سجّل التغييرات فور حدوثها"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Record each instruction, RFI answer or drawing revision as a change event, with its contract basis and time."
+msgstr "سجّل كل تعليمات أو رد على استفسار أو تعديل مخطط كحدث تغيير، مع أساسه التعاقدي والمدة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Price each change for the client and the subcontractors and approve it; approval moves the budget and the revenue."
+msgstr "سعّر كل تغيير للعميل ولمقاولي الباطن واعتمده؛ يحرّك الاعتماد الموازنة والإيراد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Keep claims on time"
+msgstr "قدّم المطالبات في وقتها"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "The claims register warns before the 28-day notice and 84-day detailed claim time bars."
+msgstr "ينبّه سجل المطالبات قبل انقضاء مهلة الإشعار البالغة 28 يوماً ومهلة المطالبة المفصلة البالغة 84 يوماً."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Distribute costs"
+msgstr "توزيع التكاليف"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Charge timesheet labour"
+msgstr "حمّل عمالة الجداول الزمنية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Turn the period's timesheet hours on WBS lines into labour cost at each employee's hourly cost; finance accepts it."
+msgstr "حوّل ساعات الجداول الزمنية للفترة على بنود هيكل تجزئة العمل إلى تكلفة عمالة بتكلفة ساعة كل موظف؛ وتعتمدها المالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Price plant by the hour"
+msgstr "سعّر المعدات بالساعة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Give each machine or crew an internal hourly rate; completed bookings take their cost from it."
+msgstr "حدّد لكل آلة أو طاقم سعر ساعة داخلياً؛ وتأخذ الحجوزات المكتملة تكلفتها منه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Allocate overheads"
+msgstr "وزّع التكاليف العامة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Spread head-office cost over the projects by direct cost, labour hours, equally or by fixed shares."
+msgstr "وزّع تكلفة المكتب الرئيسي على المشاريع حسب التكلفة المباشرة أو ساعات العمالة أو بالتساوي أو بحصص ثابتة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Close the month"
+msgstr "أقفل الشهر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Approve each project's month-end cost snapshot to see the month's movement and forecast change."
+msgstr "اعتمد لقطة تكلفة نهاية الشهر لكل مشروع لعرض حركة الشهر وتغيّر التوقعات."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/budget_lines.py:0
+msgid "Only directors change budget lines; project managers and buyers may link their products."
+msgstr "يغيّر المديرون فقط بنود الموازنة؛ ويجوز لمديري المشاريع والمشترين ربط منتجاتها."

@@ -398,6 +398,7 @@ class JakhEstimate(models.Model):
 
 class JakhEstimateLine(models.Model):
     _name = 'jakh.estimate.line'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'BOQ Estimate Line'
     _inherit = ['jakh.audit.mixin']
     _jakh_audit_fields = ('code', 'name', 'quantity', 'unit_cost', 'item_markup_percent', 'parent_uuid', 'is_group', 'allocation_percent')

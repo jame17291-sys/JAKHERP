@@ -515,3 +515,56 @@ cost_snapshot_line_reader,Cost snapshot line readers,jakh.cost.snapshot.line,jak
 auditor_read_cost_snapshot_line,Auditor cost snapshot line read,jakh.cost.snapshot.line,jakh_core.group_auditor,r,
 cost_snapshot_line_company,Cost snapshot line company restriction,jakh.cost.snapshot.line,,crud,"[('company_id', 'in', company_ids)]"
 cost_snapshot_line_project,Cost snapshot line project restriction,jakh.cost.snapshot.line,,crud,"[('project_id', 'access', 'read')]"
+material_batch_manager,Manager material batches,jakh.material.request.batch,jakh_core.group_manager,crud,
+material_batch_pm,PM material batches,jakh.material.request.batch,jakh_core.group_project_manager,crud,
+material_batch_procurement,Procurement material batches,jakh.material.request.batch,jakh_core.group_procurement,cru,
+material_batch_store,Storekeeper material batches,jakh.material.request.batch,jakh_core.group_storekeeper,r,
+auditor_read_material_batch,Auditor material batch read,jakh.material.request.batch,jakh_core.group_auditor,r,
+material_batch_company,Material batch company restriction,jakh.material.request.batch,,crud,"[('company_id', 'in', company_ids)]"
+material_batch_project,Material batch project restriction,jakh.material.request.batch,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_material_batch,managed readonly material batch,jakh.material.request.batch,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+material_batch_line_manager,Manager material batch lines,jakh.material.request.batch.line,jakh_core.group_manager,crud,
+material_batch_line_pm,PM material batch lines,jakh.material.request.batch.line,jakh_core.group_project_manager,crud,
+material_batch_line_procurement,Procurement material batch lines,jakh.material.request.batch.line,jakh_core.group_procurement,crud,
+material_batch_line_store,Storekeeper material batch lines,jakh.material.request.batch.line,jakh_core.group_storekeeper,r,
+auditor_read_material_batch_line,Auditor material batch line read,jakh.material.request.batch.line,jakh_core.group_auditor,r,
+material_batch_line_company,Material batch line company restriction,jakh.material.request.batch.line,,crud,"[('company_id', 'in', company_ids)]"
+material_batch_line_parent,Material batch line parent restriction,jakh.material.request.batch.line,,crud,"[('batch_id', 'access', 'read')]"
+managed_readonly_material_batch_line,managed readonly material batch line,jakh.material.request.batch.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cost_allocation_manager,Manager overhead allocations,jakh.cost.allocation,jakh_core.group_manager,crud,
+cost_allocation_finance,Finance overhead allocations,jakh.cost.allocation,jakh_core.group_finance,crud,
+auditor_read_cost_allocation,Auditor overhead allocation read,jakh.cost.allocation,jakh_core.group_auditor,r,
+cost_allocation_company,Overhead allocation company restriction,jakh.cost.allocation,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_cost_allocation,managed readonly cost allocation,jakh.cost.allocation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cost_allocation_line_manager,Manager overhead allocation lines,jakh.cost.allocation.line,jakh_core.group_manager,crud,
+cost_allocation_line_finance,Finance overhead allocation lines,jakh.cost.allocation.line,jakh_core.group_finance,crud,
+cost_allocation_line_reader,Overhead allocation line readers,jakh.cost.allocation.line,jakh_core.group_financial,r,
+auditor_read_cost_allocation_line,Auditor overhead allocation line read,jakh.cost.allocation.line,jakh_core.group_auditor,r,
+cost_allocation_line_company,Overhead allocation line company restriction,jakh.cost.allocation.line,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_cost_allocation_line,managed readonly cost allocation line,jakh.cost.allocation.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+landed_cost_manager,Manager landed costs,jakh.landed.cost,jakh_core.group_manager,crud,
+landed_cost_finance,Finance landed costs,jakh.landed.cost,jakh_core.group_finance,crud,
+landed_cost_procurement_read,Procurement landed cost read,jakh.landed.cost,jakh_core.group_procurement,r,
+auditor_read_landed_cost,Auditor landed cost read,jakh.landed.cost,jakh_core.group_auditor,r,
+landed_cost_company,Landed cost company restriction,jakh.landed.cost,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_landed_cost,managed readonly landed cost,jakh.landed.cost,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+landed_cost_line_manager,Manager landed cost lines,jakh.landed.cost.line,jakh_core.group_manager,crud,
+landed_cost_line_finance,Finance landed cost lines,jakh.landed.cost.line,jakh_core.group_finance,crud,
+landed_cost_line_reader,Landed cost line readers,jakh.landed.cost.line,jakh_core.group_financial,r,
+auditor_read_landed_cost_line,Auditor landed cost line read,jakh.landed.cost.line,jakh_core.group_auditor,r,
+landed_cost_line_company,Landed cost line company restriction,jakh.landed.cost.line,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_landed_cost_line,managed readonly landed cost line,jakh.landed.cost.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+schedule_activity_reader,Schedule activity readers,jakh.schedule.activity,base.group_user,r,
+schedule_activity_manager,Manager schedule activities,jakh.schedule.activity,jakh_core.group_manager,crud,
+schedule_activity_company,Schedule activity company restriction,jakh.schedule.activity,,crud,"[('company_id', 'in', company_ids)]"
+schedule_activity_project,Schedule activity project restriction,jakh.schedule.activity,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_schedule_activity,managed readonly schedule activity,jakh.schedule.activity,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_schedule_activity,Auditor schedule activity read,jakh.schedule.activity,jakh_core.group_auditor,r,
+schedule_import_manager,Manager schedule imports,jakh.schedule.import,jakh_core.group_manager,crud,
+schedule_import_pm,Project manager schedule imports,jakh.schedule.import,jakh_core.group_project_manager,cru,
+schedule_import_planner,Planner schedule imports,jakh.schedule.import,jakh_core.group_planner,cru,
+schedule_import_reader,Schedule import readers,jakh.schedule.import,jakh_core.group_technical,r,
+auditor_read_schedule_import,Auditor schedule import read,jakh.schedule.import,jakh_core.group_auditor,r,
+schedule_import_company,Schedule import company restriction,jakh.schedule.import,,crud,"[('company_id', 'in', company_ids)]"
+schedule_import_project,Schedule import project restriction,jakh.schedule.import,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_schedule_import,managed readonly schedule import,jakh.schedule.import,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

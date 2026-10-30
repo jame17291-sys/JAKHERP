@@ -6,6 +6,7 @@ from odoo.addons.jakh_core.workflow import has_server_defaults
 
 class ProjectLocation(models.Model):
     _name = 'jakh.project.location'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'Project building / floor / zone'
     _inherit = ['mail.thread']
     _check_company_auto = True
@@ -13,7 +14,7 @@ class ProjectLocation(models.Model):
 
     name = fields.Char(required=True, translate=True, tracking=True)
     code = fields.Char(required=True, index=True, tracking=True)
-    project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict')
+    project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     parent_id = fields.Many2one('jakh.project.location', check_company=True, ondelete='restrict')
     kind = fields.Selection([('building', 'Building'), ('floor', 'Floor'), ('zone', 'Zone')], required=True, default='building')
@@ -47,6 +48,7 @@ class ProjectLocation(models.Model):
 
 class Discipline(models.Model):
     _name = 'jakh.discipline'
+    _rec_names_search = ['code', 'name']  # people type codes in pickers and search
     _description = 'Construction discipline'
     _check_company_auto = True
     _order = 'code, id'

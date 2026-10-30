@@ -1,0 +1,31 @@
+<odoo>
+  <!-- Labour cost from timesheets (30 October 2026). -->
+  <record id="labour_charge_form" model="ir.ui.view"><field name="name">jakh.labour.charge.form</field><field name="model">jakh.labour.charge</field><field name="arch" type="xml">
+    <form>
+      <p>Uncharged timesheet hours with a released WBS line become one labour cost per WBS line, at each employee's hourly cost. Finance then accepts them, which posts the labour cost journal and the project cost. Charged time is locked; correct it with a new timesheet line.</p>
+      <group>
+        <group><field name="company_id" invisible="1"/><field name="date_to"/><field name="project_ids" widget="many2many_tags" options="{'no_create': True}"/></group>
+        <group groups="jakh_core.group_financial"><field name="journal_id" options="{'no_create': True}"/><field name="expense_account_id" options="{'no_create': True}"/><field name="clearing_account_id" options="{'no_create': True}"/></group>
+      </group>
+      <field name="summary" nolabel="1" class="text-muted"/>
+      <footer>
+        <button name="action_charge" string="Charge labour" type="object" class="btn-primary"/>
+        <button string="Cancel" class="btn-secondary" special="cancel"/>
+      </footer>
+    </form>
+  </field></record>
+  <record id="action_labour_charge" model="ir.actions.act_window"><field name="name">Charge timesheet labour</field><field name="res_model">jakh.labour.charge</field><field name="view_mode">form</field><field name="target">new</field></record>
+  <menuitem id="menu_labour_charge" name="Charge timesheet labour" parent="jakh_core.menu_area_projects" action="action_labour_charge" sequence="26"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+
+  <record id="timesheet_list_charged" model="ir.ui.view"><field name="name">account.analytic.line.list.jakh.charged</field><field name="model">account.analytic.line</field><field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='jakh_wbs_id']" position="after"><field name="jakh_actual_feed_id" optional="hide" groups="jakh_core.group_financial"/></xpath>
+  </field></record>
+  <record id="actual_feed_timesheets" model="ir.ui.view"><field name="name">jakh.actual.feed.timesheets</field><field name="model">jakh.project.actual.feed</field><field name="inherit_id" ref="jakh_operations.actual_feed_form"/><field name="arch" type="xml">
+    <xpath expr="//sheet" position="inside">
+      <field name="timesheet_ids" invisible="source_system != 'timesheet'" readonly="1">
+        <list><field name="date"/><field name="employee_id"/><field name="name"/><field name="unit_amount" sum="Hours"/><field name="amount" sum="Cost"/></list>
+      </field>
+    </xpath>
+  </field></record>
+</odoo>

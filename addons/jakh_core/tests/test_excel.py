@@ -120,6 +120,27 @@ class TestExcelTransfer(TransactionCase):
         self.assertIn('0 new, 2 updated', preview_and_import(third))
         self.assertEqual((parent.name, child.budget_amount, len(self.wbs())), ('Substructure works', 450, 2))
 
+    def test_budget_lines_import_with_their_wbs_line(self):
+        wbs = self.env['jakh.wbs'].create({'code': 'QA-XL-BL', 'name': 'Budgeted', 'project_id': self.project.id, 'budget_amount': 1000})
+        transfer = self.transfer(self.director, 'wbs')
+        book = download(transfer)
+        sheet = book['WBS budget lines']
+        sheet.append([None, 'QA-XL-BL', 'Ready-mix concrete', 'Material', 'QA-XL-CON', None, None, 20, 30])
+        upload(transfer, book)
+        self.assertIn('1 new', preview_and_import(transfer))
+        line = wbs.budget_line_ids
+        self.assertEqual((line.cost_type, line.cost_code_id, line.amount), ('material', self.cost_code, 600))
+        wbs.with_user(self.director).action_release()
+        again = self.transfer(self.director, 'wbs')
+        book = download(again)
+        for row in book['WBS budget lines'].iter_rows(min_row=3):
+            if row[0].value == line.id:
+                row[7].value = 25
+        upload(again, book)
+        again.action_preview()
+        self.assertFalse(again.can_import)
+        self.assertIn('no longer a draft', again.result)
+
     def test_preview_keeps_nothing_and_one_bad_row_blocks_the_import(self):
         transfer = self.transfer(self.director, 'wbs', include_existing=False)
         book = download(transfer)

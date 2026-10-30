@@ -1,0 +1,115 @@
+<odoo>
+  <!-- Site stores and material quantities (30 October 2026). -->
+  <record id="material_batch_list" model="ir.ui.view"><field name="name">jakh.material.request.batch.list</field><field name="model">jakh.material.request.batch</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="location_id"/><field name="required_date"/><field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'done'"/></list>
+  </field></record>
+  <record id="material_batch_form" model="ir.ui.view"><field name="name">jakh.material.request.batch.form</field><field name="model">jakh.material.request.batch</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_submit" string="Submit for approval" type="object" class="btn-primary" invisible="state != 'draft'"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,done"/>
+      </header>
+      <sheet>
+        <div name="button_box" class="oe_button_box">
+          <button name="action_open_requests" type="object" class="oe_stat_button" icon="inventory_2" string="Material requests" invisible="not request_ids"/>
+        </div>
+        <div class="oe_title"><h1><field name="name"/></h1></div>
+        <group>
+          <group string="Where">
+            <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="company_id" invisible="1"/>
+            <field name="wbs_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="contract_line_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="location_id" domain="[('project_id', '=', project_id)]" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="discipline_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+          </group>
+          <group string="Stores">
+            <field name="required_date" readonly="state != 'draft'"/>
+            <field name="source_location_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="consumption_location_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+          </group>
+        </group>
+        <field name="reason" placeholder="What the material is for" readonly="state != 'draft'"/>
+        <notebook>
+          <page string="Materials" name="materials">
+            <field name="line_ids" readonly="state != 'draft'">
+              <list editable="bottom"><field name="sequence" widget="handle"/><field name="product_id" options="{'no_create': True}"/><field name="quantity"/><field name="uom_id"/><field name="note"/></list>
+            </field>
+          </page>
+          <page string="Requests and issues" name="requests" invisible="not request_ids">
+            <field name="request_ids">
+              <list><field name="name"/><field name="product_id"/><field name="quantity" digits="[16, 2]"/><field name="issued_quantity" digits="[16, 2]"/><field name="shortage_quantity" digits="[16, 2]"/><field name="state" widget="badge"/></list>
+            </field>
+          </page>
+        </notebook>
+      </sheet>
+      <chatter/>
+    </form>
+  </field></record>
+  <record id="material_batch_search" model="ir.ui.view"><field name="name">jakh.material.request.batch.search</field><field name="model">jakh.material.request.batch</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="line_ids" string="Product" filter_domain="[('line_ids.product_id', 'ilike', self)]"/>
+      <filter name="mine" string="Created by me" domain="[('create_uid', '=', uid)]"/><separator/>
+      <filter name="state_draft" string="Draft" domain="[('state', '=', 'draft')]"/><filter name="state_submitted" string="Submitted" domain="[('state', '=', 'submitted')]"/><filter name="state_done" string="Fully issued" domain="[('state', '=', 'done')]"/>
+      <separator/><filter name="required_date_period" string="Required date" date="required_date"/>
+      <group><filter name="group_project_id" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="state" enable_counters="1" select="multi"/></searchpanel>
+    </search>
+  </field></record>
+  <record id="action_material_batches" model="ir.actions.act_window"><field name="name">Material requests (several items)</field><field name="res_model">jakh.material.request.batch</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No multi-item material requests yet</p><p>Ask the store for several materials at once for one WBS line and BOQ item. Submitting it creates one material request per product, which stores approve, issue and track.</p></field></record>
+  <menuitem id="menu_material_batches" name="Material requests (several items)" parent="jakh_core.menu_area_stores" action="action_material_batches" sequence="9"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+
+  <record id="material_request_form_batch" model="ir.ui.view"><field name="name">jakh.material.request.form.batch</field><field name="model">jakh.material.request</field><field name="inherit_id" ref="material_request_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='project_id']" position="after"><field name="batch_id" invisible="not batch_id"/></xpath>
+  </field></record>
+
+  <!-- Budgeted against issued material quantities, per WBS budget line. -->
+  <record id="wbs_form_material_use" model="ir.ui.view"><field name="name">jakh.wbs.form.material.use</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="jakh_core.view_wbs_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='budget_line_ids']/list/field[@name='amount']" position="after">
+      <field name="issued_quantity" optional="show" invisible="cost_type != 'material' or not product_id"/>
+      <field name="usage_percent" optional="show" widget="progressbar" invisible="cost_type != 'material' or not product_id"/>
+      <field name="over_budget" column_invisible="1"/>
+      <field name="wastage_percent" optional="hide"/>
+    </xpath>
+    <xpath expr="//field[@name='budget_line_ids']/list" position="attributes"><attribute name="decoration-danger">over_budget</attribute></xpath>
+  </field></record>
+  <record id="material_use_list" model="ir.ui.view"><field name="name">jakh.wbs.budget.line.material.use</field><field name="model">jakh.wbs.budget.line</field><field name="arch" type="xml">
+    <list create="0" delete="0" editable="bottom" decoration-danger="over_budget" decoration-muted="not product_id">
+      <field name="project_id" readonly="1"/><field name="wbs_id" readonly="1"/><field name="name" readonly="1"/>
+      <field name="product_id" options="{'no_create': True}" domain="[('is_storable', '=', True)]"/>
+      <field name="quantity" string="Budgeted" readonly="1" digits="[16, 2]"/><field name="uom_id" readonly="1"/><field name="issued_quantity" string="Issued"/><field name="remaining_quantity" string="Remaining"/>
+      <field name="usage_percent" widget="progressbar"/><field name="wastage_percent" optional="show"/><field name="over_budget" column_invisible="1"/>
+    </list>
+  </field></record>
+  <record id="material_use_search" model="ir.ui.view"><field name="name">jakh.wbs.budget.line.material.use.search</field><field name="model">jakh.wbs.budget.line</field><field name="arch" type="xml">
+    <search><field name="project_id"/><field name="wbs_id"/><field name="product_id"/>
+      <filter name="linked" string="Linked to a product" domain="[('product_id', '!=', False)]"/><filter name="unlinked" string="No product yet" domain="[('product_id', '=', False)]"/>
+      <group><filter name="group_project_id" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_product_id" string="Product" context="{'group_by': 'product_id'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/></searchpanel>
+    </search>
+  </field></record>
+  <record id="action_material_use" model="ir.actions.act_window"><field name="name">Material budget against issues</field><field name="res_model">jakh.wbs.budget.line</field><field name="view_mode">list</field>
+    <field name="view_id" ref="material_use_list"/><field name="search_view_id" ref="material_use_search"/>
+    <field name="domain">[('cost_type', '=', 'material')]</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No material budget lines yet</p><p>Material budget lines come from the approved estimate's resources. Give a line its product here to compare the budgeted quantity with what stores issued to that WBS line, net of returns.</p></field></record>
+  <menuitem id="menu_material_use" name="Material budget against issues" parent="jakh_core.menu_area_stores" action="action_material_use" sequence="13"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+
+  <!-- The project's own store. -->
+  <record id="project_site_store" model="ir.ui.view"><field name="name">project.project.jakh.site.store</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/><field name="arch" type="xml">
+    <xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_jakh_store_stock" type="object" class="oe_stat_button" icon="storefront" string="Store stock" invisible="not jakh_warehouse_id"
+              groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+    </xpath>
+    <xpath expr="//sheet" position="inside">
+      <group string="Site store" name="jakh_site_store" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_storekeeper">
+        <field name="jakh_warehouse_id" options="{'no_create': True}"/>
+        <button name="action_jakh_create_store" type="object" string="Create the site store" class="btn-secondary" invisible="jakh_warehouse_id" colspan="2"/>
+      </group>
+    </xpath>
+  </field></record>
+  <record id="warehouse_projects" model="ir.ui.view"><field name="name">stock.warehouse.jakh.projects</field><field name="model">stock.warehouse</field><field name="inherit_id" ref="stock.view_warehouse"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='code']" position="after"><field name="jakh_project_ids" widget="many2many_tags" readonly="1" invisible="not jakh_project_ids"/></xpath>
+  </field></record>
+</odoo>
