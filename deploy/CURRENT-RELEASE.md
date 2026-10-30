@@ -3,6 +3,60 @@
 Updated 30 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
+## Prepared, not live: website R12 (`jakh-website-20261030-r12`), release commit `ae66074`
+
+Prepared 30 October 2026, after ERP r14 went live. Nothing has run on the VM.
+
+What changes on jakh.net (English and Arabic):
+
+- **Roles page:** 29 designations; "Procurement, stores and plant" lists Workshop Supervisor,
+  Maintenance Technician and Fleet Coordinator, with a workshop task; leadership lists the CFO
+  (with a lock-dates task) and no longer the Financial Controller.
+- **Plant section** on the Procurement & site page: bookings refused for a broken-down or
+  scrapped machine, hour meters and servicing by hours, repair parts issued by stores, and a new
+  "Asset value" card (fixed asset register, straight-line depreciation, disposal). The "not in
+  the standard set-up" line now names only off-hire dates for hired-in plant.
+
+The build (`website-r12.json`) has 129 files and the same 58 pages and 118 redirects as R11;
+`server/index.mjs` is unchanged, so the security headers are R11's. New main JS/CSS
+`index-DF0QcrTV.js` and `index-se5vPspt.css`. R9's main JS/CSS, which R9 to R11 served, are kept
+as retained assets (rebuilt from `528229d`, byte-identical to what jakh.net serves), so the
+route map keeps every live route and adds only the two new files. The new image is built FROM
+the live one, so every file it serves stays. ERP, CRM, gateway `nginx.conf` untouched.
+
+Checked locally: website 60, gateway 15 and Python 500 tests (7 skipped) pass; in a browser, the
+roles page (29, the plant titles, no Financial Controller) and the plant section in English and
+Arabic, desktop and phone width (no sideways scroll), console empty.
+
+Owner steps (website down for a few seconds at `cutover`; paste each output as text; stop at
+anything starting with `STOPPED`):
+
+1. **Cloud Shell (`jame17291@cloudshell`):** check out the release commit and ship it (Docker
+   builds the site with the pinned Node image and compares it with the manifest; it must print
+   `"build_matches_manifest": true` and 129 files):
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q ae66074 && python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r12
+   ```
+   then, still in Cloud Shell, run the `gcloud compute ssh … < /home/jame17291/jakh-website-r12/ship.tar.gz`
+   line it prints (it creates `~/.jakh-releases/website-20261030-r12/` on the VM and must print
+   `source`).
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** `facts`, `build` (no downtime; it must show
+   `"routes_added": 2` and no failures), then `cutover`:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && W=~/.jakh-releases/website-20261030-r12/source/deploy/release/website_release.py && test -f "$W" && git -C ~/.jakh-releases/website-20261030-r12/source log --oneline -1
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $W facts
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $W build
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $W cutover
+   ```
+
+Only if `cutover` stops, ask before doing anything: the tool's `rollback` stage puts back R11's
+container (`website-20261024-r11/web/`) and the previous route map. Cloudflare keeps pages for up
+to five minutes (`s-maxage=300`); the new pages show from outside within that time.
+
 ## Current hosted release: ERP r14 at demo.jakh.net (`jakh-maintenance-20261030-r14`), live 30 October 2026, 14:58 UTC: access review, plant slices 1 to 4, Studio slice 4
 
 The owner ran every Cloud Shell and VM step from `f671a4e` on 30 October; no stage stopped. Every
