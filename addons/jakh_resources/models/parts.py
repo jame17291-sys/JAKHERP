@@ -113,7 +113,9 @@ class MaintenanceRequest(models.Model):
     _inherit = 'maintenance.request'
 
     jakh_part_ids = fields.One2many('jakh.maintenance.part', 'request_id', string='Spare parts')
-    jakh_parts_location_id = fields.Many2one('stock.location', string='Issue parts from', check_company=True,
+    # Not copied: closing a recurring request copies it for the next service, and the people
+    # closing it (workshop, technicians) may not read this stores-only field.
+    jakh_parts_location_id = fields.Many2one('stock.location', string='Issue parts from', check_company=True, copy=False,
                                              domain=[('usage', '=', 'internal')], groups=STORES,
                                              help="Empty: the company's main warehouse stock.")
     jakh_parts_to_issue = fields.Boolean(string='Parts waiting for stores', compute='_compute_jakh_parts_to_issue', store=True)

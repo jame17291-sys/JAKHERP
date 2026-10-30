@@ -258,6 +258,15 @@ class TestJakhResources(TransactionCase):
         request.with_user(user).write({'user_ids': [Command.set(user.ids)], 'schedule_date': fields.Datetime.now()})
         for group in ('fleet.fleet_group_user', 'jakh_core.group_plant', 'jakh_core.group_financial'):
             self.assertNotIn(self.env.ref(group), user.all_group_ids)
+        # Closing a recurring service schedules the next one by copying the request; the workshop
+        # supervisor holds no stores rights and must still be able to close it (found 30 October 2026).
+        recurring = self.env['maintenance.request'].create({
+            'name': 'QA monthly loader service', 'equipment_id': loader.id, 'maintenance_type': 'preventive',
+            'schedule_date': fields.Datetime.now(), 'recurring_maintenance': True, 'repeat_interval': 1, 'repeat_unit': 'month',
+            'repeat_type': 'forever'})
+        recurring.with_user(user).write({'stage_id': self.env.ref('maintenance.stage_3').id, 'state': 'done'})
+        following = self.env['maintenance.request'].search([('equipment_id', '=', loader.id), ('name', '=', recurring.name), ('id', '!=', recurring.id)])
+        self.assertEqual(len(following), 1, 'The next service is scheduled')
         for model in ('fleet.vehicle', 'jakh.resource.assignment'):
             with self.subTest(model=model):
                 self.assertFalse(self.env[model].with_user(user).has_access('read'))
