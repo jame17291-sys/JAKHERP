@@ -1,7 +1,157 @@
 # Current source and hosted-release handover
 
-Updated 30 October 2026. Each section is dated and says whether it is live or only
+Updated 31 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
+
+## Prepared, not live: ERP r15 for demo.jakh.net (`jakh-maintenance-20261030-r15`), release commit `b534c7e`
+
+Prepared 31 October 2026 from `5ce5971`. Nothing has run on the VM.
+
+What it ships (details in `docs/PRODUCT-REVIEW.md` under "Delivered", and in
+`deploy/release/README-r4.md`):
+
+- **Find everything:** a home screen of app icons by area, a visible search box (menus, and
+  documents by number), filters and side panels on the lists, Studio in every cog menu, guided
+  journeys.
+- **Approvals:** one engine for 19 document types, with amount bands, steps, delegation and a
+  "My approvals" inbox. Documents approve as before until an administrator loads approval rules.
+- **Budgets and cost control:** budget lines per WBS line by cost type, from the estimate; cost
+  type on every purchase line; a budget check at the order.
+- **Change control:** change events, claims with their time bars, variations that move the budget.
+- **Tender journey and reports:** a tender register, journey bars on tenders and projects,
+  month-end cost snapshots and movement, commitments by supplier.
+- **Stores and cost distribution:** a store per project, multi-item material requests, material
+  budget against issues, landed costs, overhead allocation, timesheet labour costing, plant hourly
+  rates.
+- **Integrations:** P6 (XER and XML) and MS Project schedule import, a WBS export, CSV (CANDY) BOQ
+  intake, and four more Excel sheets.
+
+Parent: the live r14 (`jakh-maintenance-r14-live`, image `sha256:c27f8cbb…1452`, source manifest
+`06a60a55…ce60`, runtime manifest `5b0a8eed…cd0f`, all from r14's build receipt). Upgrades
+`jakh_core` (20.0.2.3.0), `jakh_estimate` (20.0.2.2.0), `jakh_operations` (20.0.6.0.0),
+`jakh_assurance`, `jakh_workflow` (20.0.2.2.0), `jakh_branding` (20.0.1.12.0), `jakh_designer`,
+`jakh_resources` (20.0.1.4.0) and `jakh_portal`: 147 addon files (88 changed, 59 new) since r14's
+`2af6c4a`. 28 new tables. No new modules, no upstream apps, gateway unchanged. The live data stays.
+
+What changes for people on the demo at the cut-over:
+
+- Everyone lands on the new home screen. Odoo's own onboarding tours are switched off for every
+  user, because they pointed at screens JAKH replaces.
+- Each budgeted WBS line gets its budget lines: the approved estimate's build-up by cost type
+  where it still adds up to the line's budget, otherwise one line for the whole budget. Existing
+  cost facts get their cost type.
+- Approval rules start empty, so documents approve exactly as before until rules are loaded.
+- The month-end cost snapshot job first runs on 1 November. After each nightly reset it drafts
+  last month's snapshots once.
+- Designations, View as users and the demo-access key are unchanged.
+
+Checked locally (30–31 October 2026), along the live demo's own history:
+
+- **Rehearsal:** a new synthetic database with r13's addons and r13's demo seed, upgraded to r14
+  as r14's cut-over did, then `-u` `release.MODULES` from `5ce5971`.
+  - Exit 0, no ERROR lines, and no warning r14's own upgrade did not have.
+  - 823 tables before, 851 after.
+  - The 27 other new business tables are empty. `jakh_wbs_budget_line` has 68 rows: 17 WBS lines by
+    material, labour, equipment and subcontract, each adding up to its budget. This is the
+    reviewed `INSTALL_MAY_CHANGE`.
+  - Every cost fact is typed, no user has tours on, and the versions are as guarded.
+- **What the rehearsal found:**
+  - The first attempt stopped on a data-file load-order error. Older test databases had hidden it;
+    it is fixed in `427a8cc` and a portable test now catches it.
+  - An independent review found that every demo budget would have been typed "Material"; this is
+    fixed in `5ce5971`.
+- **Tests:**
+  - A fresh install of `5ce5971` passes 480 native tests: 0 failures, errors or skips.
+  - 501 portable tests and 9 frontend suites pass.
+- **Browser:** checked on the seeded demo database in English, in Arabic and at phone width.
+- **CI:** not checked from the laptop. Look at `5ce5971` and `b534c7e` on GitHub before step 1.
+
+**The golden copy is retaken**, as after every release; its step C must show 28 of 28
+designations. The reset tool is unchanged.
+
+Owner steps:
+
+- Nothing runs until you run it, in Cloud Shell, on the VM or on the Mac where a step says so,
+  never in the Claude app's terminal.
+- Paste each output as text.
+- Stop at any output that starts with `STOPPED`, or that prints nothing where a line is expected.
+- Every VM line starts with a check that it is on the VM, so pasted into Cloud Shell it does
+  nothing.
+- ERP downtime: about a minute at `backup`, a few minutes at `cutover` (r15's upgrade is larger
+  than r14's), and a minute or two at `golden`.
+
+1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+   ```bash
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q b534c7e && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r15-ship
+   ```
+   Then send it to the VM (still in Cloud Shell; it must print `source`):
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261030-r15 && tar -C ~/.jakh-releases/maintenance-20261030-r15 -xzf - && ls ~/.jakh-releases/maintenance-20261030-r15' < /home/jame17291/jakh-r15-ship/ship.tar.gz
+   ```
+2. **Cloud Shell:** connect to the VM:
+   ```bash
+   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   ```
+3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived. This must
+   print `b534c7e Release r15 for demo.jakh.net: …`. Then pause the nightly reset; this must print
+   `inactive`:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r15/source log --oneline -1
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   ```
+4. **VM:** run `facts` (it must show `jakh-maintenance-r14-live` running r14's image
+   `sha256:c27f8cbb…1452`), then `build` (no downtime), `backup`, and `rehearse` (on a copy):
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r15-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r15-build.out; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r15-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r15-rehearse.out; }
+   ```
+   - `build` must show `"changed": 88, "new": 59, "ok": true`.
+   - The rehearsal's top lines must show `"blocking": []`,
+     `"business_counts_changed_after_review": {}` and `"passed": true`.
+5. **VM:** `cutover`. The waiter prints a summary of the receipt: every check, the number of new
+   empty tables, and any other count change. Then `restart-check`:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r15-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; grep STOPPED ~/r15-cutover.out; sudo python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));r=d["results"];c=r.pop("business_counts_changed",{});print(json.dumps({k:d.get(k) for k in ("at","old_app_kept_stopped","parent_pdf_kept_stopped")},sort_keys=True));print(json.dumps(r,indent=1,sort_keys=True));print("new and empty tables:",sum(v==[None,0] for v in c.values()));print(json.dumps({t:v for t,v in c.items() if v!=[None,0]},indent=1,sort_keys=True))' ~/.jakh-releases/maintenance-20261030-r15/cutover.receipt.json; }
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   ```
+   Expected:
+   - Every check is true except `intake_rejects_without_key`, which is false through the
+     gateway, as it has been since r1.
+   - About 27 new and empty tables.
+   - Only one other count change: `jakh_wbs_budget_line` from `null` to the number of budget lines.
+   
+   Anything else listed: stop and ask before step 6.
+6. **Before the golden copy, check the signed-in ERP.** The nightly reset is still paused.
+   - **Mac:** check that the new screens' code is served. The first line must show a new hash; the
+     second must print all three names; both stylesheets must show `200` and a final `0`:
+     ```bash
+     U=$(curl -s -o /dev/null -w '%{redirect_url}' https://demo.jakh.net/web/assets/0/web.assets_web.min.js); echo "$U"
+     curl -s "$U" | grep -o -e '@jakh_core/home' -e 'jakh_core.Home' -e '@jakh_designer/studio_entry' | sort -u
+     for f in web.assets_web.min.css web.assets_web.rtl.min.css; do curl -sL -o /tmp/c.css -w "$f %{http_code} %{size_download} " "https://demo.jakh.net/web/assets/0/$f"; grep -c 'A css error occurred' /tmp/c.css; done
+     ```
+   - **Signed in on demo.jakh.net:**
+     - The home screen opens by default.
+     - Projects & Budgets opens its area page.
+     - Search (Ctrl+K, then "/") finds a document by number.
+     - View as one designation, then return.
+     - In Arabic: the layout is right-to-left and there is no red "css error" bar.
+7. **VM:** retake the golden copy and start the nightly reset again:
+   ```bash
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   ```
+   - `plan` must name `jakh-maintenance-r15-live`.
+   - `golden` must show 28 of 28 designations.
+   - `install` must show `"golden_matches_running_erp": true` and end with `active`.
+
+That is the whole release. If `golden` stops with "Prepare every designation for View as first",
+run r14's step 6 (the new demo-access key) and then step 7 again; nothing was changed. If step 5
+or 6 shows a problem, ask before doing anything. The release tool's rollback stage restores the
+final backup and starts r14 again, before any new live writes. The golden copy would then have
+to be retaken with this `$D`.
 
 ## Current website release: R12 (`jakh-website-20261030-r12`), live 30 October 2026, 15:59 UTC: roles and plant section follow ERP r14
 
