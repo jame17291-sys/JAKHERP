@@ -13,7 +13,7 @@ invitations, website enquiries at jakh.net/enquiries with ERP notifications,
 4bb0fe6 review fixes. Known limitation: PDF reports need a separate sandboxed
 PDF service (follow-up).
 
-## Access review and plant designations — on main since 26 October 2026, not live
+## Access review and plant designations — on main since 26 October 2026, prepared in r14 (30 October), not live
 
 Owner asked for best-practice plant designations and a review of every designation's access.
 Not in r13 (`2180c94`, live on demo.jakh.net since 26 October); it ships with the next ERP release
@@ -53,7 +53,7 @@ register and corrects the HR Manager and Plant & Equipment Manager descriptions)
 - After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 29), add the three plant
   titles to the roles page and remove "Financial Controller" from its leadership titles.
 
-## Plant and equipment gaps (agreed 26 October 2026)
+## Plant and equipment gaps (agreed 26 October 2026; slices 1 to 4 prepared in r14, 30 October)
 
 Owner asked to plan and start these before the next release, after comparing JAKH with SAP's
 asset management. Plan and default decisions: `docs/PLANT.md`.

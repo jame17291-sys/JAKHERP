@@ -357,6 +357,33 @@ live data kept as it is.
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
 
+**r14 (prepared 30 October 2026; parent: live r13).** The designation access review, plant
+slices 1 to 4 (`docs/PLANT.md`) and Studio slice 4 (custom screens in reports and automations).
+`jakh_core` 20.0.2.2.0 (the Financial Controller retired into the CFO, the CFO's lock-dates
+screen, the plant group, workspaces), `jakh_operations` (review access, menus),
+`jakh_resources` 20.0.1.3.0 (three plant designations; equipment behind bookings, hour meters,
+spare parts, fixed assets; six new tables, empty until used), `jakh_designer` 20.0.1.1.0 and
+`jakh_mcp`; `jakh_branding` only a test. No new modules, no upstream apps, the live data kept.
+
+- `release.py`: r13's values as parent (image `sha256:f5043a67…1356` from r13's build receipt,
+  folder `maintenance-20261026-r13`, `jakh-maintenance-r13-live`, `jakh-pdf-r13`).
+  `MODULES = ('jakh_core', 'jakh_operations', 'jakh_resources', 'jakh_branding', 'jakh_designer',
+  'jakh_mcp')`, `NEW_MODULES = ()`. `GATEWAY_CHANGES` stays `False`.
+  `INSTALL_MAY_CHANGE = ('jakh_access_preset', 'jakh_access_preset_group_rel', 'jakh_audit_event')`:
+  the local rehearsal on r13 with its demo seed changed exactly these (27 to 29 designations,
+  85 to 92 group links, one audit event for the moved Financial Controller).
+- `promoted_launcher.py`: r13 appended to `PARENTS` (source manifest `ddcaff38…138d`),
+  `EXPECTED_PARENT_RUNTIME` = r13's runtime manifest (`13d4fe4f…241a`),
+  `EXPECTED_FILE_COUNT = 59` (45 changed, 14 new).
+- `expected-delta.json`: the 59 files since r13's addons (`2180c94`, the same as `23c9cc3`);
+  `source_commit` is `2af6c4a`.
+- After the cut-over, before the golden copy: `tenant.py --tenant demo demo-access-key` (with a
+  new key piped to JAKH CRM too) prepares View as users for the three new designations and the
+  Plant & Equipment Manager's new version; the golden step refuses until every designation has
+  one. Then retake the golden copy (a new image).
+- Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
+  blocks.
+
 ## Points to know
 
 - The lean runtime keeps an inert `bootstrap_addons/<name>` descriptor for every
