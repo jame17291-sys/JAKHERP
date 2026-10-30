@@ -3,9 +3,30 @@
 Updated 30 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r14 for demo.jakh.net (`jakh-maintenance-20261030-r14`), release commit `f671a4e`
+## Current hosted release: ERP r14 at demo.jakh.net (`jakh-maintenance-20261030-r14`), live 30 October 2026, 14:58 UTC: access review, plant slices 1 to 4, Studio slice 4
 
-Prepared 30 October 2026 from `2af6c4a`. Nothing has run on the VM.
+The owner ran every Cloud Shell and VM step from `f671a4e` on 30 October; no stage stopped. Every
+VM line started with the hostname check. The exact times are in the private receipts under
+`~/.jakh-releases/maintenance-20261030-r14/`.
+
+| Item | State |
+|---|---|
+| Pack | `fetch_upstream.py` at `f671a4e`, no new vendor files; ship `da69e8bf…fb57`; the VM printed `source` and `f671a4e Release r14 …` |
+| Facts | `jakh-maintenance-r13-live` running r13's image `sha256:f5043a67…1356`; the live gateway file is this checkout's (`826012a2…`); PDF AppArmor ready; 6.2 GB free |
+| Build (14:49 UTC) | candidate image `sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452`; overlay 45 changed, 14 new, 0 removed, ok; manifest `06a60a55…ce60`, runtime manifest `5b0a8eed…d0f` |
+| Backup (14:52 UTC) | ERP paused 32 s; database dump 14.8 MB, data 77.8 MB; versions before: `jakh_core` 20.0.2.1.0, `jakh_resources` 20.0.1.2.0, `jakh_designer` 20.0.1.0.0 |
+| Rehearse (14:55 UTC) | passed, nothing blocking, nothing changed after review; raw counts `jakh_access_preset` 27 to 29 and the reviewed group and audit tables, as expected |
+| Cut-over (receipt 14:58 UTC) | `jakh_access_preset` 27 to 29, `jakh_access_preset_group_rel` 85 to 92, `jakh_audit_event` 4017 to 4018 (one retired Financial Controller holder, the archived View as user); the new meter, fixed asset and lock-date tables appear as new and empty; Arabic login RTL and the Brevo mail option true; r13 and `jakh-pdf-r13` kept stopped. Only the receipt's first 40 lines were pasted |
+| ERP container | `jakh-maintenance-r14-live` (`restart-check`: restarts cleanly); PDF service `jakh-pdf-r14` |
+| Demo-access key (15:03 UTC) | new key set in the ERP and JAKH CRM (both `ebfdcb63…`); 28 designations prepared for View as; outgoing email off; 2 portal personas; accounts with a contact email unchanged since r7 (Administrator and the seven `DEMO ONLY [JD2]` users) |
+| Golden copy (15:04 UTC) | retaken from r14: `2026-10-30T150418Z` (database 14.9 MB, files 77.7 MB), in `gs://…/demo-golden/2026-10-30T150418Z/`; step C 0 enquiries, 0 deleted, 28 of 28 designations; `install`: `golden_matches_running_erp` true, tool `b9612704…1d80` (unchanged), timer active (22:00 UTC, 02:00 UAE) |
+| Outside checks (15:07 UTC, from the Mac through Cloudflare) | login 200 and Arabic `dir="rtl"`; `/jsonrpc` and the database manager 404; `/jakh/demo-access` POST without a key 401 (GET redirects to login, the route is POST only); `/jakh/mcp` 401; OAuth metadata 200 with `jakh.read jakh.drafts`; jakh.net, ops.jakh.net and my.jakh.net 200 |
+| CI | not checked from the laptop (no `gh`); look at `2af6c4a` and `f671a4e` on `JameelKhab/JAKH` |
+| Not yet | signed in on the live demo: the CFO's Lock dates screen, the plant designations' menus, a meter reading, a parts issue and a depreciation run (covered by the local upgrade rehearsal and 426 native tests); the website follow-up below |
+
+The text below is how r14 was prepared.
+
+Prepared 30 October 2026 from `2af6c4a`.
 
 What it ships (details in `ROADMAP.md`, `docs/PLANT.md` and `deploy/release/README-r4.md`):
 
@@ -114,10 +135,10 @@ stage fails after the cut-over and before new live writes, ask before doing anyt
 tool's rollback stage restores the final backup and starts r13 again, and the golden copy then
 has to be retaken with this `$D`.
 
-After r14 is live, the website can follow: the designation count becomes 29, the roles page gains
+Now that r14 is live, the website can follow: the designation count becomes 29, the roles page gains
 the three plant titles and loses "Financial Controller" (`website/AGENTS.md`).
 
-## Current hosted release: ERP r13 at demo.jakh.net (`jakh-maintenance-20261026-r13`), live 26 October 2026, 11:59 UTC: custom screens made in Screen Builder
+## Previous hosted release: ERP r13 at demo.jakh.net (`jakh-maintenance-20261026-r13`), live 26 October 2026, 11:59 UTC to 30 October, 14:58 UTC: custom screens made in Screen Builder
 
 The owner ran every VM stage from `2180c94` on 26 October; no stage stopped. Every VM line
 started with the hostname check. A first attempt the same hour pasted the VM lines into Cloud

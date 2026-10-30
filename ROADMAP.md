@@ -13,7 +13,7 @@ invitations, website enquiries at jakh.net/enquiries with ERP notifications,
 4bb0fe6 review fixes. Known limitation: PDF reports need a separate sandboxed
 PDF service (follow-up).
 
-## Access review and plant designations — on main since 26 October 2026, prepared in r14 (30 October), not live
+## Access review and plant designations — on main since 26 October 2026, live in r14 (30 October 2026)
 
 Owner asked for best-practice plant designations and a review of every designation's access.
 Not in r13 (`2180c94`, live on demo.jakh.net since 26 October); it ships with the next ERP release
@@ -53,23 +53,23 @@ register and corrects the HR Manager and Plant & Equipment Manager descriptions)
 - After release: update the website's `DESIGNATION_PRESET_COUNT` (27 → 29), add the three plant
   titles to the roles page and remove "Financial Controller" from its leadership titles.
 
-## Plant and equipment gaps (agreed 26 October 2026; slices 1 to 4 prepared in r14, 30 October)
+## Plant and equipment gaps (agreed 26 October 2026; slices 1 to 4 live in r14, 30 October 2026)
 
 Owner asked to plan and start these before the next release, after comparing JAKH with SAP's
 asset management. Plan and default decisions: `docs/PLANT.md`.
 
-1. **The maintenance register behind plant bookings.** On main since 26 Oct, not live: a plant
+1. **The maintenance register behind plant bookings.** Live in r14 (30 Oct): a plant
    register entry names its equipment (one per machine); a machine with an open breakdown, or
    archived or scrapped, cannot be allocated; a breakdown on a booked machine flags its bookings;
    the equipment shows its bookings.
-2. **Hour meters and servicing by usage.** On main since 26 Oct, not live: readings that only run
+2. **Hour meters and servicing by usage.** Live in r14 (30 Oct): readings that only run
    forward (corrections with a reason), hours added by completed bookings, a service interval
    per machine that opens one preventive request when due and records the service when closed,
    a daily check and a "Services due by hours" reminder.
-3. **Spare parts on repairs.** On main since 26 Oct, not live: parts listed on a maintenance request,
+3. **Spare parts on repairs.** Live in r14 (30 Oct): parts listed on a maintenance request,
    issued and taken back by stores in one step at perpetual stock value, parts cost per request and
    per machine for equipment managers and finance, and a "Repair parts waiting for stores" reminder.
-4. **Fixed assets and depreciation.** On main since 26 Oct, not live: a fixed asset register for
+4. **Fixed assets and depreciation.** Live in r14 (30 Oct): a fixed asset register for
    finance (Community has no asset module), straight-line monthly schedules prepared as draft entries
    that finance posts, disposal with gain or loss that retires the machine, net book value on the
    machine. Later: an internal hire rate per hour.
@@ -180,7 +180,7 @@ Steps, in order:
    requiring it always or conditionally, from another added field or the form's status; AI
    Designer drafts can use both. **Slice 3 live on demo.jakh.net since 26 Oct (ERP r13, `23c9cc3`):** Screen Builder makes custom screens (a new record type with its own list, form and
    menu, role access, company scope, archive instead of delete); their fields come from Form
-   Designer. **Slice 4 on `main`, not live:** Report Builder and Automation Builder (and AI report
+   Designer. **Slice 4 live in r14 (30 Oct):** Report Builder and Automation Builder (and AI report
    drafts) cover custom screens; screens gain native to-dos, and a rule on a screen needs an owner
    who holds one of its editing roles. Screen Builder also offers the new Plant and equipment
    coordination role. Next: richer automations.

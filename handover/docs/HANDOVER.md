@@ -12,7 +12,7 @@ workflow handover, CRM migration, branding and Designer. The connected fictional
 scenario lives in the existing My Company on the server. Designation presets
 and guided access setup were released on 19 October. The Project Command Centre
 login was released on 20 October using the same live database and filestore.
-The latest ERP release is r13 (`jakh-maintenance-20261026-r13`, live on 26 October 2026, 11:59
+The latest ERP release is r14 (`jakh-maintenance-20261030-r14`, live on 30 October 2026, 14:58
 UTC, at `demo.jakh.net`; jakh.net is the website only). It has eleven addons including the
 client/subcontractor portal, governed PDFs through the sandboxed PDF service and 3 worker
 processes. r7 added time-limited demo accounts for leads, given out by JAKH CRM, with a nightly
@@ -26,6 +26,11 @@ form drafts and private reports for Settings administrators (`docs/MCP.md`). r12
 fields and conditions to the Form Designer: dropdown, link and amount fields, and showing or
 requiring a field only when a condition holds (`addons/jakh_designer/README.md`). r13
 adds Screen Builder: custom screens with their own list, form and menu.
+r14 reviews every designation's access, retires the Financial Controller in favour of the CFO
+(with a Lock dates screen), adds three plant designations, and adds plant slices 1 to 4
+(`docs/PLANT.md`): equipment behind plant bookings, hour-meter servicing, spare parts on repairs
+and a fixed asset register with straight-line depreciation; Studio slice 4 adds custom screens
+to reports and automations.
 `deploy/CURRENT-RELEASE.md` is the
 authority for current container, image and volume identities; the checkpoint
 table below is historical.
