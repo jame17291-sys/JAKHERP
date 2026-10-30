@@ -1,0 +1,94 @@
+<odoo>
+  <!-- Change control (30 October 2026): change events, variation basis and cost, claims. -->
+  <record id="change_event_list" model="ir.ui.view"><field name="name">jakh.change.event.list</field><field name="model">jakh.change.event</field><field name="arch" type="xml">
+    <list><field name="name"/><field name="title"/><field name="project_id"/><field name="origin" optional="show"/><field name="reference" optional="show"/><field name="basis" optional="show"/><field name="date"/>
+      <field name="client_value" groups="jakh_core.group_financial" sum="Client value"/><field name="cost_estimate" groups="jakh_core.group_financial" sum="Cost" optional="show"/><field name="margin" groups="jakh_core.group_financial" sum="Margin" optional="show"/>
+      <field name="time_requested_days" optional="show"/><field name="time_granted_days" optional="hide"/><field name="currency_id" column_invisible="1"/>
+      <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-info="state == 'submitted'"/></list></field></record>
+  <record id="change_event_form" model="ir.ui.view"><field name="name">jakh.change.event.form</field><field name="model">jakh.change.event</field><field name="arch" type="xml">
+    <form><header>
+      <button name="action_priced" type="object" string="Mark priced" invisible="state != 'open'"/>
+      <button name="action_submit_to_client" type="object" string="Submit to client" class="btn-primary" invisible="state not in ('open', 'priced')"/>
+      <button name="action_client_approved" type="object" string="Client approved" class="btn-primary" invisible="state != 'submitted'"/>
+      <button name="action_client_rejected" type="object" string="Client rejected" invisible="state != 'submitted'"/>
+      <button name="action_close" type="object" string="Close" invisible="state in ('closed', 'submitted')"/>
+      <button name="action_reopen" type="object" string="Reopen" invisible="state not in ('closed', 'rejected')"/>
+      <field name="state" widget="statusbar" statusbar_visible="open,priced,submitted,approved,closed"/></header>
+      <sheet>
+        <div class="oe_button_box" name="button_box"><button name="action_open_variations" type="object" class="oe_stat_button" icon="fa-exchange"><field name="variation_count" widget="statinfo" string="Variations"/></button></div>
+        <div class="oe_title"><label for="title"/><h1><field name="name" readonly="1" class="me-2"/><field name="title" placeholder="e.g. Additional basement waterproofing"/></h1></div>
+        <group>
+          <group string="Source"><field name="project_id"/><field name="contract_id"/><field name="origin"/><field name="reference"/><field name="date"/></group>
+          <group string="Contract"><field name="basis"/><field name="scope"/><field name="currency_id" invisible="1"/></group>
+        </group>
+        <group>
+          <group string="Money" groups="jakh_core.group_financial"><field name="rom_revenue"/><field name="rom_cost"/><field name="client_value"/><field name="client_value_approved"/><field name="cost_estimate"/><field name="margin" decoration-danger="margin &lt; 0"/></group>
+          <group string="Time"><field name="time_requested_days"/><field name="time_granted_days"/><field name="completion_date"/><field name="revised_completion_date"/></group>
+        </group>
+        <field name="description" placeholder="What changed, who instructed it and why."/>
+        <notebook>
+          <page string="Variations" name="variations">
+            <div class="d-flex gap-2 mb-2"><button name="action_new_owner_variation" type="object" string="New owner variation" class="btn-secondary"/><button name="action_new_subcontract_variation" type="object" string="New subcontract variation" class="btn-secondary"/></div>
+            <field name="variation_ids" readonly="1"><list><field name="name"/><field name="variation_type"/><field name="effect"/><field name="wbs_id"/><field name="amount" groups="jakh_core.group_financial"/><field name="estimated_cost" groups="jakh_core.group_financial"/><field name="currency_id" column_invisible="1"/><field name="state" widget="badge"/></list></field>
+          </page>
+          <page string="Documents" name="documents"><field name="document_ids"/></page>
+          <page string="Claims" name="claims"><field name="claim_ids" readonly="1"><list><field name="name"/><field name="title"/><field name="notice_due"/><field name="detailed_due"/><field name="state"/></list></field></page>
+        </notebook>
+      </sheet><chatter/></form></field></record>
+  <record id="change_event_search" model="ir.ui.view"><field name="name">jakh.change.event.search</field><field name="model">jakh.change.event</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="title"/><field name="reference"/><field name="project_id"/>
+      <filter name="open" string="Open" domain="[('state', 'in', ('open', 'priced', 'submitted'))]"/><filter name="with_client" string="With the client" domain="[('state', '=', 'submitted')]"/><filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+      <separator/><filter name="date" string="Received" date="date"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_basis" string="Contract basis" context="{'group_by': 'basis'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="state" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="action_change_events" model="ir.actions.act_window"><field name="name">Change events</field><field name="res_model">jakh.change.event</field><field name="view_mode">list,form,pivot</field><field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record a change when it arrives</p><p>Log each site instruction, RFI answer, drawing revision or client letter as a change event, then price it as owner and subcontract variations with their time impact.</p></field></record>
+
+  <record id="variation_form_change" model="ir.ui.view"><field name="name">jakh.project.variation.form.change</field><field name="model">jakh.project.variation</field><field name="inherit_id" ref="variation_form"/><field name="arch" type="xml">
+    <xpath expr="//sheet/group[last()]" position="before">
+      <group>
+        <group string="Change"><field name="change_event_id" readonly="state != 'draft'"/><field name="basis" readonly="state != 'draft'"/><field name="reference" readonly="state != 'draft'"/><field name="time_requested_days" readonly="state != 'draft'"/></group>
+        <group string="Budget" groups="jakh_core.group_financial"><field name="cost_type" readonly="state != 'draft'"/><field name="estimated_cost" readonly="state != 'draft'" invisible="variation_type != 'owner'"/><field name="margin" invisible="variation_type != 'owner'"/><field name="adjust_budget" readonly="state != 'draft'" invisible="variation_type != 'owner'"/></group>
+      </group>
+    </xpath>
+  </field></record>
+  <record id="variation_list_change" model="ir.ui.view"><field name="name">jakh.project.variation.list.change</field><field name="model">jakh.project.variation</field><field name="inherit_id" ref="variation_list"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='name']" position="after"><field name="change_event_id" optional="show"/><field name="basis" optional="show"/></xpath>
+    <xpath expr="//field[@name='amount']" position="after"><field name="estimated_cost" groups="jakh_core.group_financial" optional="show" sum="Estimated cost"/><field name="margin" groups="jakh_core.group_financial" optional="hide" sum="Margin"/><field name="time_requested_days" optional="hide"/></xpath>
+  </field></record>
+  <record id="action_variation_register" model="ir.actions.act_window"><field name="name">Variation register</field><field name="res_model">jakh.project.variation</field><field name="view_mode">list,pivot,graph,form</field>
+    <field name="context">{'group_by': ['project_id', 'state']}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No variations yet</p><p>Every owner and subcontract variation by project and status, with value, estimated cost, margin and time asked.</p></field></record>
+
+  <record id="claim_list" model="ir.ui.view"><field name="name">jakh.claim.list</field><field name="model">jakh.claim</field><field name="arch" type="xml">
+    <list decoration-danger="deadline_status == 'late'" decoration-warning="deadline_status == 'soon'"><field name="name"/><field name="title"/><field name="project_id"/><field name="party"/><field name="awareness_date"/><field name="notice_due"/><field name="notice_date" optional="show"/><field name="detailed_due"/><field name="detailed_date" optional="show"/>
+      <field name="eot_claimed_days" optional="show"/><field name="amount_claimed" groups="jakh_core.group_financial" sum="Claimed"/><field name="amount_agreed" groups="jakh_core.group_financial" sum="Agreed" optional="show"/><field name="currency_id" column_invisible="1"/><field name="deadline_status" widget="badge"/><field name="state" widget="badge"/></list></field></record>
+  <record id="claim_form" model="ir.ui.view"><field name="name">jakh.claim.form</field><field name="model">jakh.claim</field><field name="arch" type="xml">
+    <form><header><field name="state" widget="statusbar" options="{'clickable': '1'}" statusbar_visible="draft,notified,submitted,agreed"/></header>
+      <sheet><widget name="web_ribbon" title="Time bar passed" bg_color="text-bg-danger" invisible="deadline_status != 'late'"/>
+        <div class="oe_title"><label for="title"/><h1><field name="name" readonly="1" class="me-2"/><field name="title"/></h1></div>
+        <group><group><field name="project_id"/><field name="contract_id"/><field name="change_event_id"/><field name="party"/><field name="user_id"/></group>
+          <group string="Time bars (FIDIC 20.2)"><field name="awareness_date"/><field name="notice_due"/><field name="notice_date"/><field name="detailed_due"/><field name="detailed_date"/><field name="continuing"/><field name="deadline_status"/></group></group>
+        <group><group string="Time"><field name="eot_claimed_days"/><field name="eot_granted_days"/></group>
+          <group string="Money" groups="jakh_core.group_financial"><field name="amount_claimed"/><field name="amount_agreed"/><field name="determination_date"/><field name="currency_id" invisible="1"/></group></group>
+        <field name="note" placeholder="Event, entitlement and the contemporary records kept."/>
+      </sheet><chatter/></form></field></record>
+  <record id="claim_search" model="ir.ui.view"><field name="name">jakh.claim.search</field><field name="model">jakh.claim</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="title"/><field name="project_id"/>
+      <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'notified', 'submitted'))]"/><filter name="ours" string="Our claims" domain="[('party', '=', 'contractor')]"/><filter name="employer" string="Employer's claims" domain="[('party', '=', 'employer')]"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="state" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="action_claims" model="ir.actions.act_window"><field name="name">Claims</field><field name="res_model">jakh.claim</field><field name="view_mode">list,form</field><field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No claims</p><p>Register a claim when you become aware of the event: JAKH shows the 28-day notice and 84-day detailed-claim time bars and reminds the responsible person.</p></field></record>
+
+  <record id="wbs_form_pending_changes" model="ir.ui.view"><field name="name">jakh.wbs.form.pending.changes</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="wbs_form_cost_control"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='control_forecast']" position="before"><field name="control_pending_changes"/></xpath>
+  </field></record>
+
+  <menuitem id="menu_change_events" name="Change events" parent="menu_area_commercial" action="action_change_events" sequence="12"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_technical,jakh_core.group_auditor"/>
+  <menuitem id="menu_claims" name="Claims" parent="menu_area_commercial" action="action_claims" sequence="16"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+  <menuitem id="menu_variation_register" name="Variation register" parent="jakh_core.menu_reports" action="action_variation_register" sequence="18"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+</odoo>

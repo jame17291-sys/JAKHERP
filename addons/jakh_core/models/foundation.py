@@ -35,7 +35,8 @@ class CostCode(models.Model):
     active = fields.Boolean(default=True)
     resource_type = fields.Selection([
         ('material', 'Material'), ('labour', 'Labour'), ('equipment', 'Equipment'),
-        ('subcontract', 'Subcontract'), ('other', 'Other')], required=True, default='material')
+        ('subcontract', 'Subcontract'), ('preliminaries', 'Preliminaries & site overheads'), ('other', 'Other')],
+        required=True, default='material')
 
     _code_unique = models.Constraint('UNIQUE(company_id, code)', 'Cost code must be unique within its company.')
 

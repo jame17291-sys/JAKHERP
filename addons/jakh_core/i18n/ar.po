@@ -118,6 +118,7 @@ msgstr "لا يمكن حذف أحداث سجل التدقيق."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_list
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__amount
 msgid "Budget"
 msgstr "الميزانية"
 
@@ -332,6 +333,7 @@ msgstr "مسودة"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__equipment
 #: code:addons/jakh_core/models/global_search.py:0
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -490,6 +492,7 @@ msgstr "مرجع المصدر في JAKH"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__labour
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
@@ -515,6 +518,7 @@ msgstr "آخر تحديث في"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__material
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__material
 msgid "Material"
 msgstr "المواد"
 
@@ -686,6 +690,7 @@ msgstr "العملية"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__other
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__other
 msgid "Other"
 msgstr "غير ذلك"
 
@@ -756,6 +761,7 @@ msgstr "الشراء"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 #: code:addons/jakh_core/models/global_search.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -829,6 +835,7 @@ msgstr ""
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
+#: code:addons/jakh_core/static/src/approvals.xml:0
 msgid "Refresh"
 msgstr "تحديث"
 
@@ -938,6 +945,7 @@ msgstr "المخازن والاستلام"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
@@ -2496,6 +2504,7 @@ msgstr "قالب صلاحيات المستخدم"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__description
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__name
 msgid "Description"
 msgstr "الوصف"
 
@@ -2697,6 +2706,7 @@ msgstr "إعداد الأعمال التجارية"
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_commercial_reviewer
+#: code:addons/jakh_core/models/approvals.py:0
 msgid "Commercial review"
 msgstr "المراجعة التجارية"
 
@@ -3741,6 +3751,7 @@ msgstr "إجراء جودة / سلامة"
 
 #. module: jakh_core
 #: code:addons/jakh_core/models/global_search.py:0
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__document_model
 msgid "Document"
 msgstr "مستند"
 
@@ -3766,6 +3777,7 @@ msgstr "رمز التكلفة"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -4161,6 +4173,7 @@ msgstr "الرحلات الرئيسية في JAKH خطوة بخطوة. يفتح 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.xml:0
+#: code:addons/jakh_core/static/src/approvals.xml:0
 msgid "Open"
 msgstr "فتح"
 
@@ -4175,3 +4188,753 @@ msgstr "خارج صلاحياتك"
 #: code:addons/jakh_core/static/src/home.xml:0
 msgid "New to JAKH? Follow the guides."
 msgstr "جديد في JAKH؟ اتبع الأدلة."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+#: model:ir.actions.act_window,name:jakh_core.action_approval_rules
+#: model:ir.ui.menu,name:jakh_core.menu_approval_rules
+msgid "Approval rules"
+msgstr "قواعد الاعتماد"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(decision)s at step “%(step)s” by %(user)s"
+msgstr "%(decision)s في الخطوة «%(step)s» بواسطة %(user)s"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Only managers can set up approval rules."
+msgstr "يمكن للمديرين فقط إعداد قواعد الاعتماد."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "nobody yet"
+msgstr "لا أحد بعد"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Step “%(step)s” of %(document)s is decided by %(people)s."
+msgstr "يقرر الخطوة «%(step)s» من %(document)s كلٌّ من: %(people)s."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%s cannot be rejected here; cancel it or return it for revision."
+msgstr "لا يمكن رفض %s هنا؛ ألغِه أو أعده للتعديل."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%s cannot be returned for revision; reject it instead."
+msgstr "لا يمكن إعادة %s للتعديل؛ ارفضه بدلاً من ذلك."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The amount band of an approval rule must run from a lower to a higher amount."
+msgstr "يجب أن يبدأ نطاق المبلغ في قاعدة الاعتماد من مبلغ أقل إلى مبلغ أعلى."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "An approval rule needs at least one step."
+msgstr "تحتاج قاعدة الاعتماد إلى خطوة واحدة على الأقل."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Requisitions up to 50,000"
+msgstr "طلبات الشراء حتى 50,000"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Requisitions over 50,000"
+msgstr "طلبات الشراء فوق 50,000"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Variations"
+msgstr "التغييرات"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Budget revisions"
+msgstr "مراجعات الميزانية"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Cost forecasts"
+msgstr "توقعات التكلفة"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Supplier certificates"
+msgstr "مستخلصات الموردين"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Advances and retention releases"
+msgstr "الدفعات المقدمة والإفراج عن المحتجزات"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Final accounts"
+msgstr "الحسابات الختامية"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Choose the group that approves step “%s”."
+msgstr "اختر المجموعة التي تعتمد الخطوة «%s»."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Choose the people who approve step “%s”."
+msgstr "اختر الأشخاص الذين يعتمدون الخطوة «%s»."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Delegate approvals to someone else."
+msgstr "فوّض الاعتمادات إلى شخص آخر."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "A delegation must end on or after its first day."
+msgstr "يجب أن ينتهي التفويض في يومه الأول أو بعده."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "You submitted %s, so someone else must decide it."
+msgstr "أنت من قدّم %s، لذا يجب أن يقرره شخص آخر."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "(on behalf of %s)"
+msgstr "(نيابةً عن %s)"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The last step of “%s” must be approved by a group that may approve this document: %s."
+msgstr "يجب أن تعتمد الخطوة الأخيرة من «%s» مجموعةٌ يحق لها اعتماد هذا المستند: %s."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "The last step of “%s” must name a group or people, not the project manager."
+msgstr "يجب أن تحدد الخطوة الأخيرة من «%s» مجموعة أو أشخاصاً، وليس مدير المشروع."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approve: %s"
+msgstr "للاعتماد: %s"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(document)s waits for your decision (%(step)s). Open My Approvals to approve, return or reject it."
+msgstr "%(document)s بانتظار قرارك (%(step)s). افتح اعتماداتي لاعتماده أو إعادته أو رفضه."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Reminder: “%(step)s” has waited since %(date)s for %(people)s."
+msgstr "تذكير: الخطوة «%(step)s» بانتظار %(people)s منذ %(date)s."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Submitted for approval under “%(rule)s”: %(route)s."
+msgstr "قُدّم للاعتماد وفق «%(rule)s»: %(route)s."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Project manager"
+msgstr "مدير المشروع"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Project manager review"
+msgstr "مراجعة مدير المشروع"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Finance approval"
+msgstr "اعتماد المالية"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Management approval"
+msgstr "اعتماد الإدارة"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%s cannot be in the last step of “%s”: they may not approve this document."
+msgstr "لا يمكن أن يكون %s في الخطوة الأخيرة من «%s»: لا يحق له اعتماد هذا المستند."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__sequence
+msgid "Rules are tried in this order; the first rule that matches a document applies."
+msgstr "تُجرَّب القواعد بهذا الترتيب؛ وتُطبَّق أول قاعدة تنطبق على المستند."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__project_ids
+msgid "Only for projects"
+msgstr "لمشاريع محددة فقط"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__project_ids
+msgid "Empty: every project."
+msgstr "فارغ: كل المشاريع."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__amount_min
+msgid "From amount"
+msgstr "من مبلغ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__amount_min
+msgid "Applies to documents of at least this amount (company currency). Zero: no lower limit."
+msgstr "تنطبق على المستندات التي لا يقل مبلغها عن هذا (بعملة الشركة). صفر: بلا حد أدنى."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__amount_max
+msgid "Up to amount"
+msgstr "حتى مبلغ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__amount_max
+msgid "Applies to documents up to this amount. Zero: no upper limit."
+msgstr "تنطبق على المستندات حتى هذا المبلغ. صفر: بلا حد أعلى."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__separate_submitter
+msgid "Submitter cannot approve"
+msgstr "لا يعتمد مقدّم المستند"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__separate_submitter
+msgid "The person who submitted a document cannot approve any of its steps, and nobody approves two steps of the same document."
+msgstr "لا يعتمد مقدّم المستند أي خطوة منه، ولا يعتمد أي شخص خطوتين من المستند نفسه."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__step_ids
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_list
+msgid "Steps"
+msgstr "الخطوات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__approver_kind
+msgid "Approved by"
+msgstr "يعتمدها"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_step__approver_kind__group
+msgid "Anyone in a group"
+msgstr "أي شخص في مجموعة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_step__approver_kind__users
+msgid "Named people"
+msgstr "أشخاص محددون"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_step__approver_kind__project_manager
+msgid "The project's manager"
+msgstr "مدير المشروع المعني"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__group_id
+msgid "Group"
+msgstr "المجموعة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__user_ids
+msgid "People"
+msgstr "الأشخاص"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__require_all
+msgid "Everyone must approve"
+msgstr "يجب أن يعتمد الجميع"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_step__require_all
+msgid "Named people only: every person listed must approve. Otherwise one approval is enough."
+msgstr "للأشخاص المحددين فقط: يجب أن يعتمد كل شخص مدرج. وإلا يكفي اعتماد واحد."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__due_days
+msgid "Days to decide"
+msgstr "أيام اتخاذ القرار"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_step__due_days
+msgid "Reminders go to the approvers when a step waits longer than this."
+msgstr "تُرسل التذكيرات إلى المعتمدين عندما تنتظر الخطوة أكثر من ذلك."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__user_id
+msgid "Away"
+msgstr "الغائب"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__delegate_id
+msgid "Approves instead"
+msgstr "يعتمد بدلاً منه"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__step_id
+msgid "Current step"
+msgstr "الخطوة الحالية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__pending
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+msgid "Waiting"
+msgstr "بانتظار القرار"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__approved
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__approved
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__rejected
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__returned
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__returned
+msgid "Returned for revision"
+msgstr "أُعيد للتعديل"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__cancelled
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__activity_ids
+msgid "Approver activities"
+msgstr "أنشطة المعتمدين"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__user_id
+msgid "Decided by"
+msgstr "قرّره"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__acting_for_id
+msgid "Counts as"
+msgstr "يُحتسب لـ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_decision__acting_for_id
+msgid "The approver the decision counts for; differs from the person when they acted as a delegate."
+msgstr "المعتمد الذي يُحتسب له القرار؛ ويختلف عن الشخص عندما يتصرف بالتفويض."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__rule_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+msgid "Rule"
+msgstr "القاعدة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__submitted_by_id
+msgid "Submitted By"
+msgstr "قدّمه"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__submitted_at
+msgid "Submitted At"
+msgstr "تاريخ التقديم"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__step_deadline
+msgid "Step Deadline"
+msgstr "موعد الخطوة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__decided_at
+msgid "Decided At"
+msgstr "تاريخ القرار"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__step_name
+msgid "Step Name"
+msgstr "اسم الخطوة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__comment
+msgid "Comment"
+msgstr "تعليق"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_to
+msgid "Date To"
+msgstr "إلى تاريخ"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_rule
+msgid "Approval rule"
+msgstr "قاعدة اعتماد"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_step
+msgid "Approval step"
+msgstr "خطوة اعتماد"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_delegation
+msgid "Approval delegation"
+msgstr "تفويض اعتماد"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_request
+msgid "Approval request"
+msgstr "طلب اعتماد"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_decision
+msgid "Approval decision"
+msgstr "قرار اعتماد"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+msgid "Applies to"
+msgstr "ينطبق على"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+msgid "Controls"
+msgstr "الضوابط"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+msgid "e.g. Requisitions over 50,000"
+msgstr "مثال: طلبات الشراء فوق 50,000"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+msgid "Steps run in order. The last step runs the document's own approval, so its approvers must be allowed to approve the document. Documents that match no rule keep their own approval."
+msgstr "تُنفَّذ الخطوات بالترتيب. تُشغّل الخطوة الأخيرة اعتماد المستند نفسه، لذا يجب أن يحق لمعتمديها اعتماد المستند. وتحتفظ المستندات التي لا تنطبق عليها أي قاعدة باعتمادها المعتاد."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+msgid "Why this rule exists, for the people who maintain it."
+msgstr "سبب وجود هذه القاعدة، لمن يتولى صيانتها."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_search
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+msgid "Submitted"
+msgstr "تاريخ التقديم"
+
+#. module: jakh_core
+#: model_terms:ir.actions.act_window,help:jakh_core.action_approval_rules
+msgid "Decide who approves what"
+msgstr "حدّد من يعتمد ماذا"
+
+#. module: jakh_core
+#: model_terms:ir.actions.act_window,help:jakh_core.action_approval_rules
+msgid "Route documents by type, amount band and project through ordered steps, with separation of duties. Use Load recommended rules to start from best practice."
+msgstr "وجّه المستندات حسب النوع ونطاق المبلغ والمشروع عبر خطوات مرتبة مع فصل المهام. استخدم تحميل القواعد الموصى بها للبدء من أفضل الممارسات."
+
+#. module: jakh_core
+#: model_terms:ir.actions.act_window,help:jakh_core.action_approval_delegations
+msgid "Going away?"
+msgstr "ستغيب؟"
+
+#. module: jakh_core
+#: model_terms:ir.actions.act_window,help:jakh_core.action_approval_delegations
+msgid "Name who approves instead of you, and for which days. They approve on your behalf, and the history says so."
+msgstr "حدّد من يعتمد بدلاً منك وفي أي أيام. يعتمد نيابةً عنك، ويُذكر ذلك في السجل."
+
+#. module: jakh_core
+#: model:ir.actions.server,name:jakh_core.action_approval_load_recommended
+msgid "Load recommended rules"
+msgstr "تحميل القواعد الموصى بها"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_approval_delegations
+#: model:ir.ui.menu,name:jakh_core.menu_approval_delegations
+msgid "Delegations"
+msgstr "التفويضات"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_approval_requests
+#: model:ir.ui.menu,name:jakh_core.menu_approval_requests
+msgid "Approval history"
+msgstr "سجل الاعتمادات"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_approvals_setup
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: model:ir.actions.client,name:jakh_core.action_approvals
+#: model:ir.ui.menu,name:jakh_core.menu_activities
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "My Approvals"
+msgstr "اعتماداتي"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_my_activities
+msgid "My Activities"
+msgstr "أنشطتي"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.js:0
+msgid "Approvals could not be loaded."
+msgstr "تعذّر تحميل الاعتمادات."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.js:0
+msgid "This decision could not be recorded."
+msgstr "تعذّر تسجيل هذا القرار."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Documents waiting for your decision, from every part of JAKH. Each decision runs the document's own checks."
+msgstr "المستندات التي تنتظر قرارك من كل أجزاء JAKH. يُشغّل كل قرار فحوصات المستند نفسه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Delegate while away"
+msgstr "فوّض أثناء الغياب"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Waiting for me ("
+msgstr "بانتظاري ("
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Submitted by me ("
+msgstr "قدّمتها ("
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Loading approvals…"
+msgstr "جارٍ تحميل الاعتمادات…"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Nothing waits for you. New requests also appear in your activities."
+msgstr "لا شيء بانتظارك. تظهر الطلبات الجديدة أيضاً في أنشطتك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "None of your documents is waiting under an approval rule."
+msgstr "لا ينتظر أي من مستنداتك وفق قاعدة اعتماد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Select all"
+msgstr "تحديد الكل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Approve selected ("
+msgstr "اعتماد المحدد ("
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Select"
+msgstr "تحديد"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Type"
+msgstr "النوع"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Step"
+msgstr "الخطوة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Submitted by"
+msgstr "قدّمه"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Waiting for"
+msgstr "بانتظار"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Days"
+msgstr "الأيام"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Actions"
+msgstr "الإجراءات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "For"
+msgstr "نيابةً عن"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Return"
+msgstr "إعادة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
+msgid "Reject"
+msgstr "رفض"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/budget_lines.py:0
+msgid "WBS line %s is released: change its budget through an approved budget revision."
+msgstr "بند هيكل تجزئة العمل %s معتمد للتنفيذ: غيّر ميزانيته عبر مراجعة ميزانية معتمدة."
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/budget_lines.py:0
+msgid "The budget lines of %s add up to more than its budget."
+msgstr "مجموع بنود ميزانية %s يتجاوز ميزانيته."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__wbs_id
+msgid "WBS line"
+msgstr "بند هيكل تجزئة العمل"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs_budget_line__product_id
+msgid "For material: the product this quantity budget is for. Stores compare issues with it."
+msgstr "للمواد: المنتج الذي تخصّه ميزانية الكمية هذه. تقارن المخازن الصرف بها."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs_budget_line__amount
+msgid "Quantity × rate, or a lump sum when no quantity is given."
+msgstr "الكمية × السعر، أو مبلغ إجمالي عند عدم تحديد كمية."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__source__estimate
+msgid "Approved estimate"
+msgstr "التقدير المعتمد"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__source__manual
+msgid "Entered here"
+msgstr "مُدخل هنا"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__source__upgrade
+msgid "WBS budget before budget lines"
+msgstr "ميزانية البند قبل بنود الميزانية"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__budget_line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
+msgid "Budget breakdown"
+msgstr "تفصيل الميزانية"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__breakdown_amount
+msgid "Broken down"
+msgstr "المفصّل"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__breakdown_difference
+msgid "Not broken down"
+msgstr "غير المفصّل"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs__breakdown_difference
+msgid "Budget not yet assigned to a cost type."
+msgstr "ميزانية لم تُخصص بعد لنوع تكلفة."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
+msgid "The budget by cost type, from the approved estimate's resources or entered here. Released lines change only through approved budget revisions."
+msgstr "الميزانية حسب نوع التكلفة، من موارد التقدير المعتمد أو المُدخلة هنا. لا تتغير البنود المعتمدة للتنفيذ إلا عبر مراجعات ميزانية معتمدة."
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_wbs_budget_line
+msgid "WBS budget line"
+msgstr "بند ميزانية هيكل تجزئة العمل"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__preliminaries
+msgid "Preliminaries & site overheads"
+msgstr "الأعمال التمهيدية ومصاريف الموقع"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/journey.js:0
+msgid "Done"
+msgstr "تم"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/journey.js:0
+msgid "Next step"
+msgstr "الخطوة التالية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/journey.js:0
+msgid "Later"
+msgstr "لاحقاً"

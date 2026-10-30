@@ -12,6 +12,8 @@ from ..services.costing import calculate_estimate, compare_versions, json_value,
 FINANCIAL = 'jakh_core.group_financial'
 EDITORS = ('jakh_core.group_manager', 'jakh_core.group_estimator', 'jakh_core.group_platform_owner', 'jakh_core.group_commercial')
 MANAGERS = ('jakh_core.group_manager', 'jakh_core.group_platform_owner')
+# Estimate resource types and the budget cost types they become at handover.
+RESOURCE_COST_TYPES = {'material': 'material', 'labour': 'labour', 'equipment': 'equipment', 'subcontract': 'subcontract'}
 INPUT_DEPENDS = (
     'unit_count', 'header_markup_percent', 'indirect_amount', 'overhead_percent', 'profit_percent', 'currency_id',
     'line_ids.code', 'line_ids.name', 'line_ids.quantity', 'line_ids.unit_cost',
@@ -295,6 +297,34 @@ class JakhEstimate(models.Model):
         revision.message_post(body=_('New draft revision of %s. The original remains locked.', self.name))
         return _window('jakh.estimate', revision.id, _('Estimate revision'))
 
+    def _jakh_budget_lines(self, item, wbs):
+        """Budget lines for one handed-over BOQ line: one per resource, else one lump sum of the
+        cost code's type, plus its share of site indirects. They add up to the line's budget."""
+        currency = wbs.currency_id
+        base = {'wbs_id': wbs.id, 'cost_code_id': wbs.cost_code_id.id, 'source': 'estimate', 'estimate_line_ref': item['id']}
+        total_quantity = float(item.get('total_quantity') or 0)
+        cost_total = currency.round(float(item.get('cost_total') or 0))
+        rows = []
+        resources = item.get('resources') or []
+        if resources and total_quantity:
+            for index, resource in enumerate(resources):
+                quantity = float(resource['quantity']) * total_quantity
+                rate = float(resource['unit_cost'])
+                rows.append({**base, 'sequence': 10 + index, 'cost_type': RESOURCE_COST_TYPES.get(resource.get('type'), 'other'),
+                             'name': resource.get('description') or item['description'], 'quantity': quantity, 'unit_rate': rate,
+                             'amount': currency.round(quantity * rate)})
+            difference = currency.round(cost_total - sum(row['amount'] for row in rows))
+            if difference and rows[-1]['amount'] + difference >= 0:
+                rows[-1]['amount'] = currency.round(rows[-1]['amount'] + difference)
+        elif cost_total:
+            line = wbs.jakh_estimate_line_id
+            rows.append({**base, 'sequence': 10, 'cost_type': wbs._jakh_cost_type_of(wbs.cost_code_id), 'name': item['description'],
+                         'uom_id': line.uom_id.id, 'quantity': total_quantity, 'unit_rate': float(item.get('unit_cost') or 0), 'amount': cost_total})
+        indirect = currency.round(float(item.get('indirect_allocated') or 0))
+        if indirect:
+            rows.append({**base, 'sequence': 90, 'cost_type': 'preliminaries', 'name': _('Allocated site indirects'), 'amount': indirect})
+        return rows
+
     def action_handover(self):
         self.ensure_one()
         self._check_manager()
@@ -326,7 +356,11 @@ class JakhEstimate(models.Model):
                 continue
             line = line_map[item['id']]
             wbs_values.append({'name': item['description'], 'code': item['code'], 'project_id': project.id, 'cost_code_id': line.cost_code_id.id, 'budget_amount': float(item.get('budget_total', item['cost_total'])), 'state': 'draft', 'jakh_estimate_line_id': line.id, 'jakh_sale_line_id': sale_lines[line.id].id})
-        self.env['jakh.wbs'].create(wbs_values)
+        wbs_rows = self.env['jakh.wbs'].create(wbs_values)
+        # The estimator's resource build-up becomes the budget breakdown by cost type.
+        items = {item['id']: item for item in snapshot['lines']}
+        self.env['jakh.wbs.budget.line'].with_context(jakh_budget_line_system=True).create([
+            values for wbs in wbs_rows for values in self._jakh_budget_lines(items[wbs.jakh_estimate_line_id.line_uuid], wbs)])
         super(JakhEstimate, self).write({'state': 'handed_over', 'sale_order_id': sale_order.id, 'project_id': project.id})
         self.env['jakh.audit.event']._append(self.company_id, 'estimate.handed_over', self, {'version_id': self.approved_version_id.id, 'sale_order_id': sale_order.id, 'project_id': project.id})
         self.message_post(body=_('Approved study handed over to draft quotation %s and project %s. WBS budgets remain draft.', sale_order.name, project.name))
@@ -745,3 +779,12 @@ class JakhWbs(models.Model):
         if {'jakh_estimate_line_id', 'jakh_sale_line_id'}.intersection(values):
             raise AccessError(_('The WBS source handover references cannot be reassigned.'))
         return super().write(values)
+
+
+class EstimateApproval(models.Model):
+    """Tender studies follow JAKH approval rules (30 October 2026); without a rule a manager
+    approves them as before. Returning sends the study back to draft."""
+    _name = 'jakh.estimate'
+    _inherit = ['jakh.approval.mixin', 'jakh.estimate']
+    _jakh_approval = {'groups': ('jakh_core.group_manager',), 'waiting': ('review',), 'amount': 'sell_amount', 'project': None,
+                      'reject': False, 'return': 'action_return_to_draft', 'sequence': 5}

@@ -10,7 +10,8 @@ from odoo import api, fields, models
 
 # Shown in every workspace: home, approvals, messages, own tasks and employee self-service.
 ESSENTIAL_MENUS = (
-    'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_guides', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
+    'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_my_activities', 'jakh_core.menu_guides',
+    'jakh_core.menu_approval_delegations', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
@@ -31,7 +32,8 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
 # allow. Menus of modules that are not installed are skipped. List only menus the designation's
 # own rights open: AP/AR clerks hold no JAKH cost data and Inventory Managers do not purchase.
 DEFAULT_WORKSPACES = {
-    'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
+    'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts', 'jakh_operations.menu_variations',
+                          'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                           'jakh_operations.menu_payment_certificates', 'jakh_portal.menu_applications',
                           'jakh_operations.menu_construction_reports'),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
@@ -48,12 +50,14 @@ DEFAULT_WORKSPACES = {
                               'jakh_operations.menu_service_reversals', 'jakh_operations.menu_project_contracts',
                               'jakh_portal.menu_applications', 'contacts.menu_contacts'),
     'commercial_manager': ('jakh_workflow.menu_project_onboarding', 'jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
+                           'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                            'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
                            'jakh_operations.menu_project_final_accounts', REPORTS),
     'tendering_manager': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates', 'sale.sale_menu_root',
                           'jakh_operations.menu_bank_guarantees', REPORTS),
     'estimator': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates'),
     'project_manager': ('jakh_workflow.menu_project_onboarding', 'project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_project_contracts',
+                        'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
                         'jakh_operations.menu_material_requests', 'jakh_operations.menu_site_diaries',
                         'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',

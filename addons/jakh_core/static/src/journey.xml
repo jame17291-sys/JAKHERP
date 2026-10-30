@@ -1,0 +1,14 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.Journey">
+    <ol class="jakh-journey" aria-label="Journey">
+      <li t-foreach="this.steps" t-as="step" t-key="step.key" t-att-class="'is-' + step.state">
+        <button type="button" t-on-click="() => this.open(step)" t-att-aria-current="step.state === 'current' ? 'step' : undefined">
+          <i class="oi" t-att-data-icon="step.state === 'done' ? 'check_circle' : step.state === 'current' ? 'radio_button_checked' : 'radio_button_unchecked'" aria-hidden="true"/>
+          <span class="jakh-journey-label" t-out="step.label"/>
+          <small t-if="step.detail" class="jakh-journey-detail" t-out="step.detail"/>
+          <span class="visually-hidden" t-out="this.stateLabel(step)"/>
+        </button>
+      </li>
+    </ol>
+  </t>
+</templates>

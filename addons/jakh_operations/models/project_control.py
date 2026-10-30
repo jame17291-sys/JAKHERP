@@ -13,6 +13,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 
+from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
 from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
 
 
@@ -49,6 +50,8 @@ class ProjectControlEntry(models.Model):
     contract_id = fields.Many2one('jakh.project.contract', readonly=True, check_company=True)
     contract_line_id = fields.Many2one('jakh.project.contract.line', readonly=True, check_company=True)
     entry_type = fields.Selection(CONTROL_TYPES, required=True, readonly=True, index=True)
+    cost_type = fields.Selection(COST_TYPES, readonly=True, index=True,
+                                 help='Material, labour, equipment, subcontract, preliminaries or other, from the source document.')
     amount = fields.Monetary(required=True, readonly=True, groups='jakh_core.group_financial', help='Signed company-currency amount. Reversals are separate entries.')
     quantity = fields.Float(readonly=True, digits=(16, 6))
     date = fields.Date(required=True, readonly=True, index=True)
@@ -87,7 +90,7 @@ class ProjectControlEntry(models.Model):
     def _record(self, *, name, company, project, wbs, entry_type, amount, source_model,
                 source_id, source_key, entry_date=None, quantity=0, partner=False,
                 contract=False, contract_line=False, provenance='native', notes=False,
-                location=None, discipline=None):
+                location=None, discipline=None, cost_type=None):
         """Create an idempotent fact from an authorized server action only."""
         if not all(math.isfinite(float(value)) for value in (amount, quantity)):
             raise ValidationError(self.env._('%(label)s must be a finite decimal.', label=self.env._('Signed amount')))
@@ -135,6 +138,8 @@ class ProjectControlEntry(models.Model):
                 discipline = contract_line.discipline_id
         from .construction_dimensions import check_dimensions
         check_dimensions(self, project, wbs, contract_line, location, discipline)
+        if cost_type is None:
+            cost_type = self._jakh_infer_cost_type(entry_type, source_model, source)
         # Existing workflow actions acquire their WBS/source lock first. This
         # company lock then freezes the currency basis against first-fact and
         # currency-change races without locking unrelated project history.
@@ -183,6 +188,7 @@ class ProjectControlEntry(models.Model):
             'location_id': location.id if location else False,
             'discipline_id': discipline.id if discipline else False,
             'entry_type': entry_type,
+            'cost_type': cost_type or False,
             'amount': normalized_amount,
             'quantity': normalized_quantity,
             'date': effective_date,
@@ -199,6 +205,30 @@ class ProjectControlEntry(models.Model):
             'type': entry_type, 'source': source_key, 'amount': normalized_amount,
         })
         return entry
+
+    @api.model
+    def _jakh_infer_cost_type(self, entry_type, source_model, source):
+        """The cost type of a cost fact, from its source document. Revenue, forecasts and
+        cash facts have none."""
+        if entry_type not in ('commitment', 'receipt', 'actual_cost', 'budget_revision', 'variation_cost') or not source:
+            return False
+        source = source.sudo()
+        if source_model == 'jakh.project.variation':
+            return source.cost_type or 'subcontract'
+        if source_model.startswith('jakh.subcontract.'):
+            return 'subcontract'
+        if source_model == 'jakh.project.actual.feed':
+            return {'labour': 'labour', 'plant': 'equipment'}.get(source.actual_type, 'other')
+        if source_model == 'jakh.purchase.request.cost':
+            return source.line_id.cost_type or False
+        if source_model == 'jakh.project.budget.revision':
+            return source.cost_type or False
+        line = source if source_model == 'purchase.order.line' else source.purchase_line_id if 'purchase_line_id' in source._fields else False
+        if line:
+            return line.jakh_cost_type or False
+        if source_model == 'stock.move':
+            return 'material'
+        return False
 
     @api.model
     def _sum(self, wbs, entry_types, date_to=False):

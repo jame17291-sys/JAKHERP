@@ -26,3 +26,7 @@ from . import test_role_centre
 from . import test_site_controls
 from . import test_site_entry
 from . import test_excel_operations
+from . import test_approvals
+from . import test_cost_control
+from . import test_change_control
+from . import test_cost_snapshot

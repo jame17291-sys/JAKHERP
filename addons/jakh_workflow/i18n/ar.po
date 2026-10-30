@@ -142,6 +142,7 @@ msgstr "المشروع"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.estimate_process_navigation
+#: code:addons/jakh_workflow/journey.py:0
 msgid "Contract"
 msgstr "العقد"
 
@@ -158,6 +159,7 @@ msgstr "ملفات جدول الكميات"
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.intake_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.sale_estimate_process_navigation
+#: code:addons/jakh_workflow/journey.py:0
 msgid "Estimate"
 msgstr "التقدير"
 
@@ -758,6 +760,7 @@ msgstr "أنشأتها أنا"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
+#: code:addons/jakh_workflow/journey.py:0
 msgid "Direct award"
 msgstr "ترسية مباشرة"
 
@@ -770,3 +773,58 @@ msgstr "من مناقصة"
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
 msgid "Route"
 msgstr "المسار"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "Tender"
+msgstr "المناقصة"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "Budget released"
+msgstr "اعتماد الميزانية للتنفيذ"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "Procurement"
+msgstr "المشتريات"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "Certified progress"
+msgstr "التقدم المعتمد"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "Cost report"
+msgstr "تقرير التكلفة"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "None"
+msgstr "لا يوجد"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "%s active"
+msgstr "%s نشط"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "%(released)s of %(total)s WBS lines"
+msgstr "%(released)s من %(total)s بنود هيكل تجزئة العمل"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "%s requisitions approved"
+msgstr "%s طلبات شراء معتمدة"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "%s certificates"
+msgstr "%s مستخلصات"
+
+#. module: jakh_workflow
+#: code:addons/jakh_workflow/journey.py:0
+msgid "%s cost entries"
+msgstr "%s قيود تكلفة"

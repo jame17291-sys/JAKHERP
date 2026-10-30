@@ -395,6 +395,10 @@ msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشرا
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__approved
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot__state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -608,6 +612,7 @@ msgstr "امسح نتائج دفتر الأستاذ بإعادة إنشاء ال
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_subcontract_finance_agreement__state__closed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_final_account
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__closed
 msgid "Closed"
 msgstr "مقفلة"
 
@@ -718,6 +723,7 @@ msgstr "هيّئ حساب مراقبة المحتجزات وحدّها الأق�
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_boq_revision
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
 msgid "Contract"
 msgstr "العقد"
 
@@ -776,6 +782,7 @@ msgstr "العقود وجداول الكميات المقاسة"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__cost_ids
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__effect__debit
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__cost_estimate
 msgid "Cost"
 msgstr "تكلفة"
 
@@ -1204,6 +1211,9 @@ msgstr "خصم موثّق"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -2592,6 +2602,8 @@ msgstr "الصنف"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3563,6 +3575,7 @@ msgstr "لا يمكن رفض إلا التوقعات المقدمة."
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
+#: code:addons/jakh_operations/models/change_control.py:0
 msgid "New variation"
 msgstr "تغيير جديد"
 
@@ -3788,6 +3801,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__variation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
 msgid "Variations"
 msgstr "التغييرات"
 
@@ -3833,6 +3848,7 @@ msgstr "حذف / إشعار دائن"
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__state__priced
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__priced
 msgid "Priced"
 msgstr "مُسعَّر"
 
@@ -3859,6 +3875,7 @@ msgstr "اعتماد تعديل الميزانية"
 #. odoo-xml
 #: model:ir.actions.act_window,name:jakh_operations.action_budget_revisions
 #: model:ir.ui.menu,name:jakh_operations.menu_budget_revisions
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Budget revisions"
 msgstr "تعديلات الميزانية"
 
@@ -3996,6 +4013,7 @@ msgstr "الميزانية المعدلة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Commitments"
 msgstr "الالتزامات"
 
@@ -4111,6 +4129,7 @@ msgstr "هيكل تقسيم العمل"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__original
 msgid "Original budget"
 msgstr "الميزانية الأصلية"
 
@@ -4122,6 +4141,8 @@ msgstr "الميزانية الأصلية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_budget
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_budget
 msgid "Revised budget"
 msgstr "الميزانية المعدلة"
 
@@ -4138,6 +4159,8 @@ msgstr "تعرّض تكلفة الاستلام"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_actual
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_actual
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -7170,6 +7193,7 @@ msgstr "نوع المصدر"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__actual_type__labour
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
 msgid "Labour"
 msgstr "العمالة"
 
@@ -7219,6 +7243,7 @@ msgstr "مدة الاستعادة المقاسة (دقائق)"
 #: code:addons/jakh_operations/models/construction_reporting.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cashflow_report_line__period
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_cash_forecast_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Month"
 msgstr "الشهر"
 
@@ -7888,6 +7913,10 @@ msgstr ""
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_integration_event__state__received
+#: code:addons/jakh_operations/models/cost_control.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_received
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__date
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
 msgid "Received"
 msgstr "مستلم"
 
@@ -7972,6 +8001,8 @@ msgstr "رفض"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__rejected
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -8405,6 +8436,7 @@ msgstr "نسخة محفوظة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_entry__source_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.integration_event_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
 msgid "Source"
 msgstr "المصدر"
 
@@ -8469,6 +8501,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_resource_assignment
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -8479,6 +8513,7 @@ msgstr "حركة المخزون"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
@@ -11065,6 +11100,9 @@ msgstr "يمكن تعديل كمية دفعة الصرف الجزئي التال
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_threshold_alert__state__open
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__open
 msgid "Open"
 msgstr "مفتوح"
 
@@ -15092,6 +15130,7 @@ msgstr "الحرفة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__equipment_line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -15177,6 +15216,7 @@ msgstr "ساعات التوقف لكل وحدة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__responsible_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__user_id
 msgid "Responsible"
 msgstr "المسؤول"
 
@@ -15928,6 +15968,7 @@ msgstr "أنشئ مستخلصاً مرحلياً من العقد: قِس الت�
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_variations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_variation_register
 msgid "No variations yet"
 msgstr "لا توجد تغييرات بعد"
 
@@ -16095,3 +16136,1003 @@ msgstr "لا توجد توقعات نقدية بعد"
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_cash_forecasts
 msgid "Forecast expected cash in and out of a project by date. Approved forecasts feed the project and company cash flow."
 msgstr "توقّع التدفقات النقدية الداخلة والخارجة للمشروع حسب التاريخ. تغذي التوقعات المعتمدة التدفق النقدي للمشروع والشركة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s."
+msgstr "%(line)s: إضافة %(amount)s على %(wbs)s تتجاوز ميزانيته المتبقية البالغة %(available)s."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Orders charged to a WBS line must be in company currency until an approved FX workflow is enabled."
+msgstr "يجب أن تكون الأوامر المحمّلة على بند هيكل تجزئة العمل بعملة الشركة حتى تفعيل سير عمل معتمد لأسعار الصرف."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Not by cost type"
+msgstr "غير مصنّف حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_cost_type
+msgid "Cost type"
+msgstr "نوع التكلفة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.variation_form_change
+msgid "Budget"
+msgstr "الميزانية"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_committed
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_committed
+msgid "Committed"
+msgstr "الملتزم به"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Actual"
+msgstr "الفعلي"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Remaining"
+msgstr "المتبقي"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "%s already has a commitment on its WBS line. Cancel the order and place it again to charge another line."
+msgstr "لدى %s التزام على بند هيكل تجزئة العمل. ألغِ الأمر وأعد إصداره لتحميله على بند آخر."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Revise the budget or reduce the order."
+msgstr "راجع الميزانية أو خفّض الأمر."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Charge every line of %(order)s to a WBS line before confirming it: %(lines)s."
+msgstr "حمّل كل بند في %(order)s على بند في هيكل تجزئة العمل قبل تأكيده: %(lines)s."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_budget_check
+#: model:ir.model.fields,field_description:jakh_operations.field_res_config_settings__jakh_budget_check
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "Budget check on purchase orders"
+msgstr "فحص الميزانية في أوامر الشراء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_budget_check
+msgid "Applies when a purchase-order line is charged to a WBS line without a requisition."
+msgstr "يُطبَّق عندما يُحمَّل بند أمر شراء على بند في هيكل تجزئة العمل دون طلب شراء."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__block
+msgid "Block over-budget orders"
+msgstr "منع الأوامر المتجاوزة للميزانية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__warn
+msgid "Warn in the order history"
+msgstr "التنبيه في سجل الأمر"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__none
+msgid "Off"
+msgstr "متوقف"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_require_wbs_on_purchases
+#: model:ir.model.fields,field_description:jakh_operations.field_res_config_settings__jakh_require_wbs_on_purchases
+msgid "Every purchase-order line needs a WBS line"
+msgstr "يحتاج كل بند في أمر الشراء إلى بند في هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_require_wbs_on_purchases
+msgid "Confirming an order is refused while a line has no requisition and no WBS line."
+msgstr "يُرفض تأكيد الأمر ما دام فيه بند بلا طلب شراء وبلا بند في هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__cost_type
+msgid "Where this cost is reported in the budget: material, labour, equipment, subcontract, preliminaries or other."
+msgstr "موضع إدراج هذه التكلفة في الميزانية: مواد أو عمالة أو معدات أو مقاول باطن أو أعمال تمهيدية أو أخرى."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_budget_revision__cost_type
+msgid "Optional: the cost type this revision changes. Empty: the WBS line as a whole."
+msgstr "اختياري: نوع التكلفة الذي تغيّره هذه المراجعة. فارغ: البند كاملاً."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_wbs_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+msgid "WBS line"
+msgstr "بند هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_purchase_order_line__jakh_wbs_id
+msgid "The WBS line this cost is charged to. Lines from a requisition take the requisition’s."
+msgstr "بند هيكل تجزئة العمل الذي تُحمَّل عليه هذه التكلفة. تأخذ البنود الآتية من طلب شراء بند الطلب."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_budget
+msgid "Budget plus approved budget revisions."
+msgstr "الميزانية زائد مراجعات الميزانية المعتمدة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_committed
+msgid "Approved requisitions, purchase orders and subcontract orders charged to this line."
+msgstr "طلبات الشراء وأوامر الشراء وأوامر مقاولي الباطن المعتمدة المحمّلة على هذا البند."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_received
+msgid "Goods and services received but not necessarily billed."
+msgstr "البضائع والخدمات المستلمة وإن لم تُفوتر بعد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_actual
+msgid "Posted cost: material issued, bills, labour and plant."
+msgstr "التكلفة المرحّلة: المواد المصروفة والفواتير والعمالة والآليات."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_forecast
+msgid "Forecast at completion"
+msgstr "التكلفة المتوقعة عند الإنجاز"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_forecast
+msgid "The latest approved forecast; without one, the greater of the revised budget and the cost committed or incurred."
+msgstr "آخر توقع معتمد؛ وبدونه الأكبر بين الميزانية المعدلة والتكلفة الملتزم بها أو المتكبدة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_variance
+msgid "Variance"
+msgstr "الانحراف"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_variance
+msgid "Revised budget minus forecast at completion. Negative: expected overrun."
+msgstr "الميزانية المعدلة ناقص التكلفة المتوقعة عند الإنجاز. السالب: تجاوز متوقع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_remaining
+msgid "Remaining to commit"
+msgstr "المتبقي للالتزام"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_remaining
+msgid "Revised budget minus committed cost."
+msgstr "الميزانية المعدلة ناقص التكلفة الملتزم بها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_spent_percent
+msgid "% spent"
+msgstr "نسبة الصرف"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__cost_breakdown_html
+msgid "By cost type"
+msgstr "حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__boq_committed
+msgid "Commitments charged to this BOQ item."
+msgstr "الالتزامات المحمّلة على بند جدول الكميات هذا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__boq_actual
+msgid "Posted cost charged to this BOQ item."
+msgstr "التكلفة المرحّلة المحمّلة على بند جدول الكميات هذا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__boq_budget
+msgid "Revised budget of the WBS line behind this BOQ item."
+msgstr "الميزانية المعدلة لبند هيكل تجزئة العمل خلف بند جدول الكميات هذا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_control_entry__cost_type
+msgid "Material, labour, equipment, subcontract, preliminaries or other, from the source document."
+msgstr "مواد أو عمالة أو معدات أو مقاول باطن أو أعمال تمهيدية أو أخرى، من المستند المصدر."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_form_cost_control
+msgid "Cost control"
+msgstr "ضبط التكلفة"
+
+#. module: jakh_operations
+#: model:ir.actions.server,name:jakh_operations.action_wbs_release_selected
+msgid "Release selected WBS lines"
+msgstr "اعتماد بنود هيكل تجزئة العمل المحددة للتنفيذ"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "Project budget control"
+msgstr "ضبط ميزانية المشروع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "When a purchase-order line is charged to a WBS line without a requisition, check its remaining budget on confirmation."
+msgstr "عند تحميل بند أمر شراء على بند في هيكل تجزئة العمل دون طلب شراء، افحص ميزانيته المتبقية عند التأكيد."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "Refuse to confirm an order while a line has neither a requisition nor a WBS line."
+msgstr "ارفض تأكيد الأمر ما دام فيه بند بلا طلب شراء ولا بند في هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_by_type
+#: model:ir.ui.menu,name:jakh_operations.menu_cost_by_type
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_pivot_cost_type
+msgid "Cost by cost type"
+msgstr "التكلفة حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_budget_lines
+#: model:ir.ui.menu,name:jakh_operations.menu_budget_lines
+msgid "Budget by cost type"
+msgstr "الميزانية حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_by_type
+msgid "No costs yet"
+msgstr "لا توجد تكاليف بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_by_type
+msgid "Commitments and actual costs per WBS line and cost type: material, labour, equipment, subcontract, preliminaries and other."
+msgstr "الالتزامات والتكاليف الفعلية لكل بند في هيكل تجزئة العمل ونوع تكلفة: مواد وعمالة ومعدات ومقاولو باطن وأعمال تمهيدية وأخرى."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+msgid "Actual costs"
+msgstr "التكاليف الفعلية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+msgid "Entry type"
+msgstr "نوع القيد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+msgid "Material"
+msgstr "مواد"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "Variations of %s"
+msgstr "تغييرات %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "A change event with variations stays on its project."
+msgstr "يبقى حدث التغيير الذي له تغييرات على مشروعه."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "Claim time bar: %s"
+msgstr "مهلة المطالبة: %s"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "%(event)s cannot move from %(state)s here."
+msgstr "لا يمكن نقل %(event)s من حالة %(state)s هنا."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "%(claim)s: give the %(what)s by %(date)s or the claim may be time-barred (FIDIC 20.2)."
+msgstr "%(claim)s: قدّم %(what)s بحلول %(date)s وإلا قد تسقط المطالبة بالتقادم (فيديك 20.2)."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "notice"
+msgstr "الإخطار"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid "fully detailed claim"
+msgstr "المطالبة المفصلة"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_change_event
+msgid "Change event"
+msgstr "حدث تغيير"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_claim
+msgid "Claim"
+msgstr "مطالبة"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_change_events
+#: model:ir.ui.menu,name:jakh_operations.menu_change_events
+msgid "Change events"
+msgstr "أحداث التغيير"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_claims
+#: model:ir.ui.menu,name:jakh_operations.menu_claims
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__claim_ids
+msgid "Claims"
+msgstr "المطالبات"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_variation_register
+#: model:ir.ui.menu,name:jakh_operations.menu_variation_register
+msgid "Variation register"
+msgstr "سجل التغييرات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__title
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__title
+msgid "Title"
+msgstr "العنوان"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__reference
+msgid "The instruction, RFI, drawing or letter number, as the sender wrote it."
+msgstr "رقم التعليمات أو طلب الاستيضاح أو المخطط أو الخطاب كما كتبه المرسل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__basis
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+msgid "Contract basis"
+msgstr "الأساس التعاقدي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__basis
+msgid "The FIDIC 2017 clause the change falls under. Check it against the Particular Conditions."
+msgstr "بند فيديك 2017 الذي يندرج تحته التغيير. راجعه مقابل الشروط الخاصة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__document_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Documents"
+msgstr "المستندات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__document_ids
+msgid "Drawings, specifications and correspondence behind this change."
+msgstr "المخططات والمواصفات والمراسلات التي يستند إليها هذا التغيير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__rom_cost
+msgid "Rough cost"
+msgstr "التكلفة التقديرية الأولية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__rom_cost
+msgid "First estimate of what the change costs us, before pricing."
+msgstr "تقدير أولي لتكلفة التغيير علينا قبل التسعير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__rom_revenue
+msgid "Rough value"
+msgstr "القيمة التقديرية الأولية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__rom_revenue
+msgid "First estimate of what the client pays, before pricing."
+msgstr "تقدير أولي لما سيدفعه العميل قبل التسعير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__time_requested_days
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__time_requested_days
+msgid "Time asked (days)"
+msgstr "المدة المطلوبة (أيام)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__time_granted_days
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__eot_granted_days
+msgid "Time granted (days)"
+msgstr "المدة الممنوحة (أيام)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__completion_date
+msgid "Completion date before"
+msgstr "تاريخ الإنجاز قبل التغيير"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__completion_date
+msgid "The contract completion date this change is measured against."
+msgstr "تاريخ إنجاز العقد الذي يُقاس عليه هذا التغيير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__revised_completion_date
+msgid "Completion date after"
+msgstr "تاريخ الإنجاز بعد التغيير"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__client_value
+msgid "Client value"
+msgstr "قيمة العميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__client_value
+msgid "Owner variations, approved and pending; omissions count negative."
+msgstr "تغييرات المالك المعتمدة والمعلقة؛ وتُحتسب الحذوفات بالسالب."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__client_value_approved
+msgid "Client value approved"
+msgstr "قيمة العميل المعتمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_change_event__cost_estimate
+msgid "Estimated cost of the owner variations plus subcontract variations."
+msgstr "التكلفة المقدرة لتغييرات المالك زائد تغييرات مقاولي الباطن."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__margin
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__margin
+msgid "Margin"
+msgstr "الهامش"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_variation__reference
+msgid "Instruction or request number."
+msgstr "رقم التعليمات أو الطلب."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_variation__cost_type
+msgid "Where the cost of this change sits in the budget."
+msgstr "موضع تكلفة هذا التغيير في الميزانية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__estimated_cost
+msgid "Estimated cost"
+msgstr "التكلفة المقدرة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_variation__estimated_cost
+msgid "Our cost of carrying out an owner variation. With “Adjust the budget”, approval adds it to the WBS budget."
+msgstr "تكلفة تنفيذنا لتغيير المالك. مع «تعديل الميزانية» يضيفها الاعتماد إلى ميزانية البند."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__adjust_budget
+msgid "Adjust the budget on approval"
+msgstr "تعديل الميزانية عند الاعتماد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_variation__adjust_budget
+msgid "Approving this owner variation adds its estimated cost (or removes it, for an omission) to the WBS budget."
+msgstr "يضيف اعتماد تغيير المالك هذا تكلفته المقدرة إلى ميزانية البند (أو يخصمها في حالة الحذف)."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_pending_changes
+msgid "Pending changes"
+msgstr "التغييرات المعلقة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_pending_changes
+msgid "Cost of variations not yet approved: owner variations that adjust the budget, and subcontract variations."
+msgstr "تكلفة التغييرات غير المعتمدة بعد: تغييرات المالك التي تعدّل الميزانية وتغييرات مقاولي الباطن."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__party__contractor
+msgid "Our claim"
+msgstr "مطالبتنا"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__party__employer
+msgid "Employer's claim"
+msgstr "مطالبة صاحب العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__awareness_date
+msgid "Aware since"
+msgstr "العلم منذ"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_claim__awareness_date
+msgid "When we became aware, or should have become aware, of the event (20.2.1)."
+msgstr "تاريخ علمنا بالحدث أو التاريخ الذي كان ينبغي أن نعلم فيه (20.2.1)."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__notice_due
+msgid "Notice due"
+msgstr "موعد الإخطار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_claim__notice_due
+msgid "Awareness + 28 days (20.2.1)."
+msgstr "تاريخ العلم + 28 يوماً (20.2.1)."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__notice_date
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__notified
+msgid "Notice given"
+msgstr "تاريخ الإخطار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__detailed_due
+msgid "Detailed claim due"
+msgstr "موعد المطالبة المفصلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_claim__detailed_due
+msgid "Awareness + 84 days (20.2.4)."
+msgstr "تاريخ العلم + 84 يوماً (20.2.4)."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__detailed_date
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__submitted
+msgid "Detailed claim given"
+msgstr "تاريخ تقديم المطالبة المفصلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__continuing
+msgid "Continuing effect"
+msgstr "أثر مستمر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_claim__continuing
+msgid "Monthly interim claims until the effect ends; final claim within 28 days of its end (20.2.6)."
+msgstr "مطالبات مرحلية شهرية حتى ينتهي الأثر؛ ومطالبة نهائية خلال 28 يوماً من انتهائه (20.2.6)."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__eot_claimed_days
+msgid "Time claimed (days)"
+msgstr "المدة المطالب بها (أيام)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__amount_claimed
+msgid "Amount Claimed"
+msgstr "المبلغ المطالب به"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__amount_agreed
+msgid "Amount Agreed"
+msgstr "المبلغ المتفق عليه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__determination_date
+msgid "Agreed or determined on"
+msgstr "تاريخ الاتفاق أو القرار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_claim__determination_date
+msgid "Agreement or determination under 3.7."
+msgstr "الاتفاق أو القرار بموجب البند 3.7."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__deadline_status
+msgid "Time bar"
+msgstr "المهلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__deadline_status__ok
+msgid "On time"
+msgstr "ضمن المهلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__deadline_status__soon
+msgid "Due within 7 days"
+msgstr "تستحق خلال 7 أيام"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__deadline_status__late
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_form
+msgid "Time bar passed"
+msgstr "انقضت المهلة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.variation_form_change
+msgid "Change"
+msgstr "التغيير"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Client approved"
+msgstr "اعتمده العميل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Client rejected"
+msgstr "رفضه العميل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Mark priced"
+msgstr "تحديد كمسعّر"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "Submit to client"
+msgstr "تقديم للعميل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_form
+msgid "Money"
+msgstr "المال"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_form
+msgid "Time"
+msgstr "الوقت"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "New owner variation"
+msgstr "تغيير مالك جديد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "New subcontract variation"
+msgstr "تغيير مقاول باطن جديد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "e.g. Additional basement waterproofing"
+msgstr "مثال: عزل مائي إضافي للقبو"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+msgid "What changed, who instructed it and why."
+msgstr "ما الذي تغيّر، ومن أصدر التعليمات، ولماذا."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_form
+msgid "Time bars (FIDIC 20.2)"
+msgstr "المهل (فيديك 20.2)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_form
+msgid "Event, entitlement and the contemporary records kept."
+msgstr "الحدث والاستحقاق والسجلات المعاصرة المحفوظة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
+msgid "With the client"
+msgstr "لدى العميل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
+msgid "Our claims"
+msgstr "مطالباتنا"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
+msgid "Employer's claims"
+msgstr "مطالبات صاحب العمل"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_change_events
+msgid "Record a change when it arrives"
+msgstr "سجّل التغيير فور وصوله"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_change_events
+msgid "Log each site instruction, RFI answer, drawing revision or client letter as a change event, then price it as owner and subcontract variations with their time impact."
+msgstr "سجّل كل تعليمات موقع أو رد على استيضاح أو مراجعة مخطط أو خطاب عميل كحدث تغيير، ثم سعّره كتغييرات للمالك ولمقاولي الباطن مع أثرها الزمني."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_variation_register
+msgid "Every owner and subcontract variation by project and status, with value, estimated cost, margin and time asked."
+msgstr "كل تغييرات المالك ومقاولي الباطن حسب المشروع والحالة، مع القيمة والتكلفة المقدرة والهامش والمدة المطلوبة."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_claims
+msgid "No claims"
+msgstr "لا توجد مطالبات"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_claims
+msgid "Register a claim when you become aware of the event: JAKH shows the 28-day notice and 84-day detailed-claim time bars and reminds the responsible person."
+msgstr "سجّل المطالبة فور علمك بالحدث: يعرض JAKH مهلة الإخطار البالغة 28 يوماً ومهلة المطالبة المفصلة البالغة 84 يوماً ويذكّر المسؤول."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_1
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_1
+msgid "13.1 Right to vary"
+msgstr "13.1 حق التغيير"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_2
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_2
+msgid "13.2 Value engineering"
+msgstr "13.2 هندسة القيمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_3_1
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_3_1
+msgid "13.3.1 Variation by instruction"
+msgstr "13.3.1 التغيير بموجب تعليمات"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_3_2
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_3_2
+msgid "13.3.2 Request for proposal"
+msgstr "13.3.2 طلب عرض"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_5
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_5
+msgid "13.5 Provisional sum"
+msgstr "13.5 المبالغ الاحتياطية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_6
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_6
+msgid "13.6 Daywork"
+msgstr "13.6 الأعمال باليومية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_7
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_7
+msgid "13.7 Change in laws"
+msgstr "13.7 تغيير القوانين"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__13_8
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__13_8
+msgid "13.8 Change in cost"
+msgstr "13.8 تغيير التكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__claim
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__claim
+msgid "Claim (clause 20)"
+msgstr "مطالبة (البند 20)"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__basis__internal
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__basis__internal
+msgid "Internal change"
+msgstr "تغيير داخلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__origin__site_instruction
+msgid "Site instruction"
+msgstr "تعليمات موقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__origin__engineer_instruction
+msgid "Engineer's instruction"
+msgstr "تعليمات المهندس"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__origin__rfi
+msgid "RFI response"
+msgstr "رد على طلب استيضاح"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__origin__drawing
+msgid "Drawing revision"
+msgstr "مراجعة مخطط"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__origin__letter
+msgid "Client letter"
+msgstr "خطاب العميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__origin__internal
+msgid "Internal"
+msgstr "داخلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__scope__out
+msgid "Out of scope: the client pays"
+msgstr "خارج النطاق: يدفع العميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__scope__in
+msgid "In scope: our cost"
+msgstr "ضمن النطاق: على حسابنا"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__scope__contingency
+msgid "Contingency draw"
+msgstr "سحب من الاحتياطي"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__scope__tbd
+msgid "To be decided"
+msgstr "لم يُحدَّد بعد"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__submitted
+msgid "Submitted to client"
+msgstr "مقدّم للعميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__agreed
+msgid "Agreed"
+msgstr "متفق عليها"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__determined
+msgid "Determined"
+msgstr "محسومة بقرار"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__withdrawn
+msgid "Withdrawn"
+msgstr "مسحوبة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_snapshots
+#: model:ir.ui.menu,name:jakh_operations.menu_cost_snapshots
+msgid "Cost snapshots"
+msgstr "لقطات التكلفة"
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
+msgid "Approved snapshots cannot be deleted."
+msgstr "لا يمكن حذف اللقطات المعتمدة."
+
+#. module: jakh_operations
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
+msgid "An approved snapshot is locked."
+msgstr "اللقطة المعتمدة مقفلة."
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_cost_snapshot
+msgid "Month-end cost snapshot"
+msgstr "لقطة تكلفة نهاية الشهر"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_cost_snapshot_line
+msgid "Month-end cost snapshot line"
+msgstr "بند لقطة تكلفة نهاية الشهر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__period
+msgid "Period end"
+msgstr "نهاية الفترة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__previous_id
+msgid "Compared with"
+msgstr "مقارنة بـ"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__actual_movement
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__actual_movement
+msgid "Cost this period"
+msgstr "تكلفة هذه الفترة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__forecast_movement
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__forecast_movement
+msgid "Forecast change"
+msgstr "تغير التوقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__certified
+msgid "Certified value"
+msgstr "القيمة المعتمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__previous_forecast
+msgid "Previous forecast"
+msgstr "التوقع السابق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__committed_movement
+msgid "Committed this period"
+msgstr "الملتزم به هذه الفترة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__certified_movement
+msgid "Certified this period"
+msgstr "المعتمد هذه الفترة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__margin
+msgid "Margin to date"
+msgstr "الهامش حتى تاريخه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot_line__margin
+msgid "Certified value minus actual cost."
+msgstr "القيمة المعتمدة ناقص التكلفة الفعلية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__variance
+msgid "Variance at completion"
+msgstr "الانحراف عند الإنجاز"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot_line__variance
+msgid "Revised budget minus forecast at completion."
+msgstr "الميزانية المعدلة ناقص التكلفة المتوقعة عند الإنجاز."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Approve snapshot"
+msgstr "اعتماد اللقطة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
+msgid "Period"
+msgstr "الفترة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
+msgid "Approved months"
+msgstr "الأشهر المعتمدة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
+msgid "Expected overrun"
+msgstr "تجاوز متوقع"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_movement
+#: model:ir.ui.menu,name:jakh_operations.menu_cost_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_pivot
+msgid "Monthly cost movement"
+msgstr "حركة التكلفة الشهرية"
+
+#. module: jakh_operations
+#: model:ir.actions.server,name:jakh_operations.action_take_cost_snapshot
+msgid "Take month-end cost snapshot"
+msgstr "التقاط لقطة تكلفة نهاية الشهر"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_commitments_by_supplier
+#: model:ir.ui.menu,name:jakh_operations.menu_commitments_by_supplier
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_pivot_supplier
+msgid "Commitments by supplier"
+msgstr "الالتزامات حسب المورد"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_location_budgets_all
+#: model:ir.ui.menu,name:jakh_operations.menu_location_budgets
+msgid "Building & location budgets"
+msgstr "ميزانيات المباني والمواقع"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_snapshots
+msgid "No month-end snapshots yet"
+msgstr "لا توجد لقطات نهاية شهر بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_snapshots
+msgid "Each month JAKH drafts a snapshot of every project's cost report. Finance approves it to lock the month; the next month shows its movement against it."
+msgstr "يُعدّ JAKH كل شهر لقطة من تقرير تكلفة كل مشروع. تعتمدها المالية لإقفال الشهر؛ ويعرض الشهر التالي حركته مقارنة بها."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_commitments_by_supplier
+msgid "No commitments yet"
+msgstr "لا توجد التزامات بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_commitments_by_supplier
+msgid "What each supplier and subcontractor has been committed, has delivered and has been paid for through bills, per project."
+msgstr "ما التُزم به لكل مورد ومقاول باطن، وما سلّمه، وما فُوتر له، لكل مشروع."

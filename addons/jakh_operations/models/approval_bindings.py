@@ -1,0 +1,130 @@
+"""Documents routed through JAKH approval rules (30 October 2026).
+
+Each binding names the document's own approver groups (the last rule step must be one of
+them), its waiting states, the amount and project rules match on, and whether it can be
+rejected or returned. Documents with no matching rule keep their existing approval.
+"""
+from odoo import models
+
+MANAGER, FINANCE, PROJECT_MANAGER = 'jakh_core.group_manager', 'jakh_core.group_finance', 'jakh_core.group_project_manager'
+TECHNICAL, COMMERCIAL = 'jakh_core.group_technical', 'jakh_core.group_commercial'
+
+
+def binding(groups, sequence, amount=None, reject=False, waiting=('submitted',), project='project_id', **extra):
+    return {'groups': groups, 'waiting': waiting, 'amount': amount, 'project': project, 'reject': reject,
+            'return': None, 'sequence': sequence, **extra}
+
+
+class PurchaseRequest(models.Model):
+    _name = 'jakh.purchase.request'
+    _inherit = ['jakh.approval.mixin', 'jakh.purchase.request']
+    _jakh_approval = binding((MANAGER, PROJECT_MANAGER, FINANCE), 10, amount=True)
+
+    def _jakh_approval_amount(self):
+        """Priced value of the requisition: quantity × approved unit price of every line."""
+        self.ensure_one()
+        return sum(cost.line_id.quantity * cost.unit_price for cost in self.sudo().cost_ids)
+
+
+class Variation(models.Model):
+    _name = 'jakh.project.variation'
+    _inherit = ['jakh.approval.mixin', 'jakh.project.variation']
+    # A variation is approved once priced, so its route starts at pricing.
+    _jakh_approval = binding((MANAGER, FINANCE), 20, amount='amount', reject=True, waiting=('priced',))
+
+    def action_price(self):
+        result = super().action_price()
+        self.filtered(lambda row: row.state == 'priced')._jakh_start_approval()
+        return result
+
+
+class BudgetRevision(models.Model):
+    _name = 'jakh.project.budget.revision'
+    _inherit = ['jakh.approval.mixin', 'jakh.project.budget.revision']
+    _jakh_approval = binding((MANAGER, FINANCE), 30, amount='proposed_budget', reject=True)
+
+
+class Forecast(models.Model):
+    _name = 'jakh.project.forecast'
+    _inherit = ['jakh.approval.mixin', 'jakh.project.forecast']
+    _jakh_approval = binding((MANAGER, FINANCE), 35, amount='forecast_final_cost', reject=True)
+
+
+class CashForecast(models.Model):
+    _name = 'jakh.project.cash.forecast'
+    _inherit = ['jakh.approval.mixin', 'jakh.project.cash.forecast']
+    _jakh_approval = binding((MANAGER, FINANCE), 36, amount='amount', reject=True)
+
+
+class MaterialRequest(models.Model):
+    _name = 'jakh.material.request'
+    _inherit = ['jakh.approval.mixin', 'jakh.material.request']
+    _jakh_approval = binding((MANAGER, PROJECT_MANAGER), 40)
+
+
+class MaterialReturn(models.Model):
+    _name = 'jakh.material.return'
+    _inherit = ['jakh.approval.mixin', 'jakh.material.return']
+    _jakh_approval = binding((MANAGER, PROJECT_MANAGER), 41, reject=True)
+
+
+class ContractBoqRevision(models.Model):
+    _name = 'jakh.contract.boq.revision'
+    _inherit = ['jakh.approval.mixin', 'jakh.contract.boq.revision']
+    _jakh_approval = binding((MANAGER, FINANCE), 50, reject=True)
+
+
+class BoqLocationBudget(models.Model):
+    _name = 'jakh.boq.location.budget'
+    _inherit = ['jakh.approval.mixin', 'jakh.boq.location.budget']
+    _jakh_approval = binding((MANAGER, FINANCE), 51, reject=True)
+
+
+class PaymentCertificate(models.Model):
+    # Certificates keep their own review route (contract settings); listed in My Approvals.
+    _name = 'jakh.payment.certificate'
+    _inherit = ['jakh.approval.mixin', 'jakh.payment.certificate']
+    _jakh_approval = binding((MANAGER, FINANCE, TECHNICAL, COMMERCIAL), 55, amount='net_before_tax', reject=True,
+                             project='contract_id.project_id', rules=False)
+
+
+class ContractCashDocument(models.Model):
+    _name = 'jakh.contract.cash.document'
+    _inherit = ['jakh.approval.mixin', 'jakh.contract.cash.document']
+    _jakh_approval = binding((MANAGER, FINANCE), 60, amount='amount')
+
+
+class FinalAccount(models.Model):
+    _name = 'jakh.project.final.account'
+    _inherit = ['jakh.approval.mixin', 'jakh.project.final.account']
+    _jakh_approval = binding((MANAGER,), 65, amount='certified_gross')
+
+
+class ServiceEntry(models.Model):
+    _name = 'jakh.subcontract.service.entry'
+    _inherit = ['jakh.approval.mixin', 'jakh.subcontract.service.entry']
+    _jakh_approval = binding((MANAGER, FINANCE), 70, reject=True)
+
+
+class SubcontractAmendment(models.Model):
+    _name = 'jakh.subcontract.amendment'
+    _inherit = ['jakh.approval.mixin', 'jakh.subcontract.amendment']
+    _jakh_approval = binding((MANAGER, FINANCE), 71, amount='commitment_delta', reject=True)
+
+
+class ServiceReversal(models.Model):
+    _name = 'jakh.subcontract.service.reversal'
+    _inherit = ['jakh.approval.mixin', 'jakh.subcontract.service.reversal']
+    _jakh_approval = binding((MANAGER, FINANCE), 72, amount='reversed_amount', reject=True)
+
+
+class SubcontractCertificate(models.Model):
+    _name = 'jakh.subcontract.payment.certificate'
+    _inherit = ['jakh.approval.mixin', 'jakh.subcontract.payment.certificate']
+    _jakh_approval = binding((MANAGER, FINANCE), 73, amount='net_before_tax')
+
+
+class SubcontractCashDocument(models.Model):
+    _name = 'jakh.subcontract.cash.document'
+    _inherit = ['jakh.approval.mixin', 'jakh.subcontract.cash.document']
+    _jakh_approval = binding((MANAGER, FINANCE), 74, amount='amount')

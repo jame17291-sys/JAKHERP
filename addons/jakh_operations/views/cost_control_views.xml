@@ -1,0 +1,86 @@
+<odoo>
+  <!-- Cost control by WBS line and cost type (30 October 2026). -->
+  <record id="wbs_form_cost_control" model="ir.ui.view"><field name="name">jakh.wbs.form.cost.control</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="jakh_core.view_wbs_form"/><field name="arch" type="xml">
+    <xpath expr="//notebook" position="inside">
+      <page string="Cost control" name="cost_control" groups="jakh_core.group_financial">
+        <group>
+          <group><field name="control_budget"/><field name="control_committed"/><field name="control_remaining" decoration-danger="control_remaining &lt; 0"/></group>
+          <group><field name="control_received"/><field name="control_actual"/><field name="control_spent_percent" widget="progressbar"/></group>
+          <group><field name="control_forecast"/><field name="control_variance" decoration-danger="control_variance &lt; 0" decoration-success="control_variance &gt; 0"/></group>
+        </group>
+        <field name="cost_breakdown_html" nolabel="1"/>
+      </page>
+    </xpath>
+  </field></record>
+  <record id="wbs_list_cost_control" model="ir.ui.view"><field name="name">jakh.wbs.list.cost.control</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="jakh_core.view_wbs_list"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='budget_amount']" position="after">
+      <field name="control_budget" groups="jakh_core.group_financial" optional="show"/>
+      <field name="control_committed" groups="jakh_core.group_financial" optional="show"/>
+      <field name="control_actual" groups="jakh_core.group_financial" optional="show"/>
+      <field name="control_forecast" groups="jakh_core.group_financial" optional="hide"/>
+      <field name="control_variance" groups="jakh_core.group_financial" optional="show" decoration-danger="control_variance &lt; 0"/>
+      <field name="control_spent_percent" groups="jakh_core.group_financial" optional="hide" widget="progressbar"/>
+    </xpath>
+  </field></record>
+  <record id="action_wbs_release_selected" model="ir.actions.server"><field name="name">Release selected WBS lines</field><field name="model_id" ref="jakh_core.model_jakh_wbs"/>
+    <field name="binding_model_id" ref="jakh_core.model_jakh_wbs"/><field name="binding_view_types">list</field><field name="group_ids" eval="[(4, ref('jakh_core.group_manager'))]"/>
+    <field name="state">code</field><field name="code">records.action_release_selected()</field></record>
+
+  <record id="request_form_cost_type" model="ir.ui.view"><field name="name">jakh.purchase.request.form.cost.type</field><field name="model">jakh.purchase.request</field><field name="inherit_id" ref="request_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="after"><field name="cost_type"/></xpath>
+  </field></record>
+  <record id="budget_revision_form_cost_type" model="ir.ui.view"><field name="name">jakh.project.budget.revision.form.cost.type</field><field name="model">jakh.project.budget.revision</field><field name="inherit_id" ref="budget_revision_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='proposed_budget']" position="after"><field name="cost_type" readonly="state != 'draft'"/></xpath>
+  </field></record>
+  <record id="contract_form_boq_control" model="ir.ui.view"><field name="name">jakh.project.contract.form.boq.control</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="contract_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='line_ids']/list/field[@name='unit_price']" position="after">
+      <field name="boq_budget" groups="jakh_core.group_financial" optional="show"/>
+      <field name="boq_committed" groups="jakh_core.group_financial" optional="show"/>
+      <field name="boq_actual" groups="jakh_core.group_financial" optional="show"/>
+    </xpath>
+  </field></record>
+
+  <record id="purchase_order_form_wbs" model="ir.ui.view"><field name="name">purchase.order.form.jakh.wbs</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="before">
+      <field name="jakh_wbs_id" optional="show" readonly="jakh_request_line_id"/>
+      <field name="jakh_cost_type" optional="show" readonly="jakh_request_line_id"/>
+      <field name="jakh_request_line_id" column_invisible="1"/>
+    </xpath>
+  </field></record>
+  <record id="purchase_settings_budget" model="ir.ui.view"><field name="name">res.config.settings.jakh.budget</field><field name="model">res.config.settings</field><field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/><field name="arch" type="xml">
+    <xpath expr="//block[@name='purchase_setting_container']" position="after">
+      <block title="Project budget control" name="jakh_budget_control">
+        <setting string="Budget check on purchase orders" help="When a purchase-order line is charged to a WBS line without a requisition, check its remaining budget on confirmation.">
+          <field name="jakh_budget_check"/>
+        </setting>
+        <setting help="Refuse to confirm an order while a line has neither a requisition nor a WBS line.">
+          <field name="jakh_require_wbs_on_purchases"/>
+        </setting>
+      </block>
+    </xpath>
+  </field></record>
+
+  <record id="control_entry_pivot_cost_type" model="ir.ui.view"><field name="name">jakh.project.control.entry.pivot.cost.type</field><field name="model">jakh.project.control.entry</field><field name="arch" type="xml">
+    <pivot string="Cost by cost type" sample="1"><field name="wbs_id" type="row"/><field name="cost_type" type="col"/><field name="amount" type="measure"/></pivot></field></record>
+  <record id="action_cost_by_type" model="ir.actions.act_window"><field name="name">Cost by cost type</field><field name="res_model">jakh.project.control.entry</field><field name="view_mode">pivot,list,graph</field>
+    <field name="view_id" ref="control_entry_pivot_cost_type"/><field name="domain">[('entry_type', 'in', ('commitment', 'actual_cost'))]</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No costs yet</p><p>Commitments and actual costs per WBS line and cost type: material, labour, equipment, subcontract, preliminaries and other.</p></field></record>
+  <record id="control_entry_search" model="ir.ui.view"><field name="name">jakh.project.control.entry.search</field><field name="model">jakh.project.control.entry</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="partner_id"/><field name="source_key"/>
+      <filter name="commitments" string="Commitments" domain="[('entry_type', '=', 'commitment')]"/><filter name="actuals" string="Actual costs" domain="[('entry_type', '=', 'actual_cost')]"/><filter name="receipts" string="Received" domain="[('entry_type', '=', 'receipt')]"/><filter name="revisions" string="Budget revisions" domain="[('entry_type', '=', 'budget_revision')]"/>
+      <separator/><filter name="date" string="Date" date="date"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/><filter name="group_entry_type" string="Entry type" context="{'group_by': 'entry_type'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/><filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="budget_line_list_report" model="ir.ui.view"><field name="name">jakh.wbs.budget.line.list.report</field><field name="model">jakh.wbs.budget.line</field><field name="arch" type="xml">
+    <list create="0" edit="0"><field name="project_id"/><field name="wbs_id"/><field name="cost_type"/><field name="name"/><field name="quantity"/><field name="uom_id"/><field name="unit_rate"/><field name="amount" sum="Total"/><field name="source" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
+  <record id="budget_line_search" model="ir.ui.view"><field name="name">jakh.wbs.budget.line.search</field><field name="model">jakh.wbs.budget.line</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="product_id"/><filter name="material" string="Material" domain="[('cost_type', '=', 'material')]"/><filter name="labour" string="Labour" domain="[('cost_type', '=', 'labour')]"/><filter name="equipment" string="Equipment" domain="[('cost_type', '=', 'equipment')]"/><filter name="subcontract" string="Subcontract" domain="[('cost_type', '=', 'subcontract')]"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="action_budget_lines" model="ir.actions.act_window"><field name="name">Budget by cost type</field><field name="res_model">jakh.wbs.budget.line</field><field name="view_mode">list,pivot</field>
+    <field name="view_id" ref="budget_line_list_report"/><field name="context">{'search_default_group_project': 1, 'search_default_group_cost_type': 1}</field></record>
+  <menuitem id="menu_cost_by_type" name="Cost by cost type" parent="jakh_core.menu_reports" action="action_cost_by_type" sequence="16"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <menuitem id="menu_budget_lines" name="Budget by cost type" parent="jakh_core.menu_reports" action="action_budget_lines" sequence="17"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+</odoo>

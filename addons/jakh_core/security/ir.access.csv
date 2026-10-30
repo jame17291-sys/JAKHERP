@@ -70,3 +70,20 @@ managed_readonly_utm_medium,managed readonly utm medium,utm.medium,,cud,"[('id',
 managed_readonly_utm_source,managed readonly utm source,utm.source,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 excel_transfer_user,Excel templates and imports,jakh.excel.transfer,base.group_user,crud,
 jakh_lock_dates_manager,Accounting administrators set company lock dates,jakh.lock.dates,account.group_account_manager,crud,
+approval_rule_reader,Approval rule readers,jakh.approval.rule,base.group_user,r,
+approval_rule_manager,Approval rule management,jakh.approval.rule,jakh_core.group_manager,cru,
+approval_rule_company,Approval rule company restriction,jakh.approval.rule,,crud,"[('company_id', 'in', company_ids)]"
+approval_step_reader,Approval step readers,jakh.approval.step,base.group_user,r,
+approval_step_manager,Approval step management,jakh.approval.step,jakh_core.group_manager,crud,
+approval_delegation_own,Own approval delegations,jakh.approval.delegation,base.group_user,crud,"[('user_id', '=', user.id)]"
+approval_delegation_manager,Approval delegation management,jakh.approval.delegation,jakh_core.group_manager,crud,
+approval_request_manager,Approval request readers,jakh.approval.request,jakh_core.group_manager,r,
+approval_request_auditor,Approval request auditors,jakh.approval.request,jakh_core.group_auditor,r,
+approval_decision_manager,Approval decision readers,jakh.approval.decision,jakh_core.group_manager,r,
+approval_decision_auditor,Approval decision auditors,jakh.approval.decision,jakh_core.group_auditor,r,
+wbs_budget_line_reader,WBS budget line readers,jakh.wbs.budget.line,base.group_user,r,
+wbs_budget_line_manager,WBS budget line management,jakh.wbs.budget.line,jakh_core.group_manager,crud,
+wbs_budget_line_company,WBS budget line company restriction,jakh.wbs.budget.line,,crud,"[('company_id', 'in', company_ids)]"
+wbs_budget_line_project,WBS budget line project visibility,jakh.wbs.budget.line,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_wbs_budget_line,managed readonly jakh wbs budget line,jakh.wbs.budget.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_wbs_budget_line,auditor read jakh wbs budget line,jakh.wbs.budget.line,jakh_core.group_auditor,r,

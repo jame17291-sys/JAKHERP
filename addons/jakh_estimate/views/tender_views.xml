@@ -1,0 +1,49 @@
+<odoo>
+  <!-- Tender register on the CRM opportunity (30 October 2026). -->
+  <record id="view_crm_lead_tender" model="ir.ui.view"><field name="name">crm.lead.jakh.tender</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_jakh_bid" type="object" string="Decide to bid" invisible="type != 'opportunity' or jakh_bid_decision != 'undecided'" groups="jakh_core.group_estimator,jakh_core.group_manager"/>
+        <button name="action_jakh_no_bid" type="object" string="Decide not to bid" invisible="type != 'opportunity' or jakh_bid_decision != 'undecided'" groups="jakh_core.group_estimator,jakh_core.group_manager"/>
+        <button name="action_jakh_tender_submitted" type="object" string="Tender submitted" invisible="not jakh_is_tender or jakh_tender_status not in ('invitation', 'estimating')"/>
+        <button name="action_jakh_tender_won" type="object" string="Tender won" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
+        <button name="action_jakh_tender_lost" type="object" string="Tender lost" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
+      </xpath>
+      <xpath expr="//div[hasclass('oe_title')]" position="before">
+        <field name="jakh_journey" widget="jakh_journey" nolabel="1" invisible="type != 'opportunity'"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page string="Tender" name="jakh_tender" invisible="type != 'opportunity'">
+          <group>
+            <group string="Tender"><field name="jakh_is_tender"/><field name="jakh_tender_reference"/><field name="jakh_submission_deadline"/><field name="jakh_estimator_id"/><field name="jakh_tender_status"/></group>
+            <group string="Bid decision"><field name="jakh_bid_decision"/><field name="jakh_bid_reason" placeholder="Fit, capacity, risk, client, expected margin."/><field name="jakh_bid_decided_by"/><field name="jakh_bid_decided_at"/></group>
+          </group>
+          <group string="Bid bond"><group><field name="jakh_bid_validity_days"/><field name="jakh_bond_required"/><field name="jakh_bond_amount" invisible="not jakh_bond_required"/></group>
+            <group><field name="jakh_bond_issuer" invisible="not jakh_bond_required"/><field name="jakh_bond_expiry" invisible="not jakh_bond_required"/><field name="jakh_bond_status" widget="badge" decoration-danger="jakh_bond_status in ('missing', 'short')" decoration-success="jakh_bond_status == 'ok'"/></group></group>
+          <separator string="Clarifications"/>
+          <field name="jakh_clarification_ids"><list editable="bottom"><field name="number"/><field name="date"/><field name="direction"/><field name="spec_reference"/><field name="question"/><field name="response"/><field name="response_date"/><field name="addendum"/><field name="state" widget="badge" decoration-warning="state == 'open'" decoration-success="state == 'answered'"/></list></field>
+        </page>
+      </xpath>
+    </field></record>
+  <record id="view_tender_register_list" model="ir.ui.view"><field name="name">crm.lead.jakh.tender.register</field><field name="model">crm.lead</field><field name="arch" type="xml">
+    <list decoration-danger="jakh_bond_status == 'short'" decoration-muted="jakh_tender_status in ('lost', 'no_bid')">
+      <field name="name"/><field name="jakh_tender_reference"/><field name="partner_id"/><field name="jakh_submission_deadline"/><field name="jakh_estimator_id"/>
+      <field name="jakh_bid_decision" widget="badge"/><field name="jakh_tender_status" widget="badge" decoration-success="jakh_tender_status == 'won'" decoration-info="jakh_tender_status == 'submitted'"/>
+      <field name="expected_revenue" sum="Expected revenue" optional="show"/><field name="jakh_open_clarifications" optional="show" string="Open questions"/><field name="jakh_bond_status" optional="show"/>
+      <field name="company_currency" column_invisible="1"/><field name="user_id" optional="hide"/></list></field></record>
+  <record id="view_tender_register_search" model="ir.ui.view"><field name="name">crm.lead.jakh.tender.search</field><field name="model">crm.lead</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="jakh_tender_reference"/><field name="partner_id"/><field name="jakh_estimator_id"/>
+      <filter name="active_tenders" string="Active tenders" domain="[('jakh_tender_status', 'in', ('invitation', 'estimating', 'submitted'))]"/>
+      <filter name="due_soon" string="Due in 14 days" domain="[('jakh_submission_deadline', '&gt;=', context_today().strftime('%Y-%m-%d')), ('jakh_submission_deadline', '&lt;=', (context_today() + relativedelta(days=14)).strftime('%Y-%m-%d'))]"/>
+      <filter name="undecided" string="Bid decision pending" domain="[('jakh_bid_decision', '=', 'undecided')]"/>
+      <separator/><filter name="won" string="Won" domain="[('jakh_tender_status', '=', 'won')]"/><filter name="lost" string="Lost" domain="[('jakh_tender_status', '=', 'lost')]"/>
+      <group><filter name="group_status" string="Tender status" context="{'group_by': 'jakh_tender_status'}"/><filter name="group_estimator" string="Estimator" context="{'group_by': 'jakh_estimator_id'}"/><filter name="group_client" string="Client" context="{'group_by': 'partner_id'}"/></group>
+      <searchpanel><field name="jakh_tender_status" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="action_tender_register" model="ir.actions.act_window"><field name="name">Tender register</field><field name="res_model">crm.lead</field><field name="view_mode">list,form,kanban,calendar</field>
+    <field name="domain">[('type', '=', 'opportunity'), ('jakh_is_tender', '=', True)]</field>
+    <field name="context">{'default_type': 'opportunity', 'default_jakh_is_tender': True, 'search_default_active_tenders': 1}</field>
+    <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('view_tender_register_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('crm.crm_lead_view_form')})]"/>
+    <field name="search_view_id" ref="view_tender_register_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Register a tender invitation</p><p>Record each invitation with its deadline, decide to bid or not with reasons, track the bid bond and clarifications, then prepare the BOQ estimate from it.</p></field></record>
+  <menuitem id="menu_tender_register" name="Tender register" parent="menu_estimates" action="action_tender_register" sequence="1"/>
+</odoo>

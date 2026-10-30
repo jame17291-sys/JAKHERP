@@ -80,3 +80,7 @@ managed_parent_jakh_estimate_version,managed parent jakh estimate version,jakh.e
 managed_parent_jakh_boq_import_batch,managed parent jakh boq import batch,jakh.boq.import.batch,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
 managed_parent_jakh_boq_import_file,managed parent jakh boq import file,jakh.boq.import.file,,crud,"[('batch_id', 'access', 'read')] if user.jakh_access_managed else []"
 managed_parent_jakh_boq_import_row,managed parent jakh boq import row,jakh.boq.import.row,,crud,"[('batch_id', 'access', 'read')] if user.jakh_access_managed else []"
+tender_clarification_sales,Tender clarifications for sales,jakh.tender.clarification,sales_team.group_sale_salesman,crud,
+tender_clarification_estimator,Tender clarifications for estimators,jakh.tender.clarification,jakh_core.group_estimator,crud,
+tender_clarification_reader,Tender clarification readers,jakh.tender.clarification,jakh_core.group_financial,r,
+tender_clarification_company,Tender clarification company restriction,jakh.tender.clarification,,crud,"[('company_id', 'in', company_ids + [False])]"

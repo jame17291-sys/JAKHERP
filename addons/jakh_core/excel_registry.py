@@ -166,6 +166,13 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.cost.snapshot': 'Month-end snapshot built from the project-control ledger',
+    'jakh.cost.snapshot.line': 'Lines of a month-end snapshot',
+    'jakh.approval.rule': 'Approval set-up: a few reviewed rules kept in the Approval rules screen',
+    'jakh.approval.step': 'Approval set-up: steps of a rule',
+    'jakh.approval.delegation': 'Personal, dated delegations entered by each approver',
+    'jakh.approval.request': 'Created by the approval engine when a document is submitted',
+    'jakh.approval.decision': 'Immutable record of approval decisions',
     'jakh.access.preset': 'Designation presets: reviewed access, applied only through Users & Access',
     'jakh.audit.event': 'Immutable audit trail',
     'jakh.boq.import.batch': 'The reviewed BOQ intake itself',
@@ -201,6 +208,10 @@ EXCLUDED = {
 
 # Data entry that still waits for its sheet: area and the slice it belongs to.
 PLANNED = {
+    'jakh.tender.clarification': 'Tendering: clarification register',
+    'jakh.change.event': 'Commercial: change events',
+    'jakh.claim': 'Commercial: claims register',
+    'jakh.wbs.budget.line': 'Project control: WBS budget lines by cost type',
     'jakh.estimate.building': 'Tendering: repeated building quantities',
     'jakh.estimate.quantity.override': 'Tendering: per-building quantity overrides',
     'jakh.estimate.resource': 'Tendering: resource build-ups per BOQ line',

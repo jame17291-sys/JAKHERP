@@ -1,0 +1,40 @@
+<odoo>
+  <!-- Approval engine (30 October 2026): rules, delegations, history and the My Approvals inbox. -->
+  <record id="view_approval_rule_list" model="ir.ui.view"><field name="name">jakh.approval.rule.list</field><field name="model">jakh.approval.rule</field><field name="arch" type="xml">
+    <list><field name="sequence" widget="handle"/><field name="name"/><field name="document_model"/><field name="amount_min"/><field name="amount_max"/><field name="project_ids" widget="many2many_tags" optional="show"/><field name="step_ids" string="Steps" widget="many2many_tags"/><field name="company_id" groups="base.group_multi_company"/><field name="currency_id" column_invisible="1"/></list></field></record>
+  <record id="view_approval_rule_form" model="ir.ui.view"><field name="name">jakh.approval.rule.form</field><field name="model">jakh.approval.rule</field><field name="arch" type="xml">
+    <form><sheet>
+      <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+      <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Requisitions over 50,000"/></h1></div>
+      <group>
+        <group string="Applies to"><field name="document_model"/><field name="project_ids" widget="many2many_tags"/><field name="amount_min"/><field name="amount_max"/><field name="currency_id" invisible="1"/></group>
+        <group string="Controls"><field name="sequence"/><field name="separate_submitter"/><field name="company_id" groups="base.group_multi_company"/><field name="active" invisible="1"/></group>
+      </group>
+      <p class="text-muted">Steps run in order. The last step runs the document's own approval, so its approvers must be allowed to approve the document. Documents that match no rule keep their own approval.</p>
+      <field name="step_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="approver_kind"/><field name="group_id" invisible="approver_kind != 'group'" required="approver_kind == 'group'"/><field name="user_ids" widget="many2many_tags" invisible="approver_kind != 'users'"/><field name="require_all" invisible="approver_kind != 'users'"/><field name="due_days"/></list></field>
+      <field name="note" placeholder="Why this rule exists, for the people who maintain it."/>
+    </sheet><chatter/></form></field></record>
+  <record id="view_approval_rule_search" model="ir.ui.view"><field name="name">jakh.approval.rule.search</field><field name="model">jakh.approval.rule</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="document_model"/><filter name="archived" string="Archived" domain="[('active', '=', False)]"/><group><filter name="group_document" string="Document" context="{'group_by': 'document_model'}"/></group></search></field></record>
+  <record id="action_approval_rules" model="ir.actions.act_window"><field name="name">Approval rules</field><field name="res_model">jakh.approval.rule</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Decide who approves what</p><p>Route documents by type, amount band and project through ordered steps, with separation of duties. Use Load recommended rules to start from best practice.</p></field></record>
+  <record id="action_approval_load_recommended" model="ir.actions.server"><field name="name">Load recommended rules</field><field name="model_id" ref="model_jakh_approval_rule"/><field name="binding_model_id" ref="model_jakh_approval_rule"/><field name="binding_view_types">list</field><field name="group_ids" eval="[(4, ref('jakh_core.group_manager'))]"/><field name="state">code</field><field name="code">action = model.action_load_recommended()</field></record>
+
+  <record id="view_approval_delegation_list" model="ir.ui.view"><field name="name">jakh.approval.delegation.list</field><field name="model">jakh.approval.delegation</field><field name="arch" type="xml">
+    <list editable="bottom"><field name="user_id"/><field name="delegate_id"/><field name="date_from"/><field name="date_to"/><field name="note"/></list></field></record>
+  <record id="action_approval_delegations" model="ir.actions.act_window"><field name="name">Delegations</field><field name="res_model">jakh.approval.delegation</field><field name="view_mode">list</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Going away?</p><p>Name who approves instead of you, and for which days. They approve on your behalf, and the history says so.</p></field></record>
+
+  <record id="view_approval_request_list" model="ir.ui.view"><field name="name">jakh.approval.request.list</field><field name="model">jakh.approval.request</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0"><field name="submitted_at"/><field name="name"/><field name="res_model" optional="hide"/><field name="project_id"/><field name="amount"/><field name="rule_id"/><field name="step_id"/><field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-warning="state == 'pending'"/><field name="submitted_by_id"/><field name="currency_id" column_invisible="1"/></list></field></record>
+  <record id="view_approval_request_form" model="ir.ui.view"><field name="name">jakh.approval.request.form</field><field name="model">jakh.approval.request</field><field name="arch" type="xml">
+    <form create="0" edit="0" delete="0"><sheet><h1><field name="name"/></h1><group><group><field name="rule_id"/><field name="step_id"/><field name="state"/><field name="step_deadline"/></group><group><field name="project_id"/><field name="amount"/><field name="currency_id" invisible="1"/><field name="submitted_by_id"/><field name="submitted_at"/></group></group>
+      <field name="decision_ids"><list><field name="decided_at"/><field name="step_name"/><field name="decision"/><field name="user_id"/><field name="acting_for_id"/><field name="comment"/></list></field></sheet></form></field></record>
+  <record id="view_approval_request_search" model="ir.ui.view"><field name="name">jakh.approval.request.search</field><field name="model">jakh.approval.request</field><field name="arch" type="xml">
+    <search><field name="name"/><field name="project_id"/><field name="submitted_by_id"/><filter name="pending" string="Waiting" domain="[('state', '=', 'pending')]"/><filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/><filter name="rejected" string="Rejected" domain="[('state', 'in', ('rejected', 'returned'))]"/><separator/><filter name="submitted_at" string="Submitted" date="submitted_at"/><group><filter name="group_rule" string="Rule" context="{'group_by': 'rule_id'}"/><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group></search></field></record>
+  <record id="action_approval_requests" model="ir.actions.act_window"><field name="name">Approval history</field><field name="res_model">jakh.approval.request</field><field name="view_mode">list,form</field></record>
+
+  <record id="action_approvals" model="ir.actions.client"><field name="name">My Approvals</field><field name="tag">jakh_approvals</field><field name="path">approvals</field></record>
+  <record id="cron_approval_reminders" model="ir.cron"><field name="name">JAKH: approval reminders</field><field name="model_id" ref="model_jakh_approval_request"/><field name="state">code</field><field name="code">model._cron_remind()</field><field name="interval_number">1</field><field name="interval_type">days</field></record>
+
+</odoo>

@@ -104,6 +104,34 @@ class TestEstimateWorkflow(TransactionCase):
         self.assertEqual(wbs.jakh_estimate_line_id, estimate.line_ids)
         self.assertTrue(wbs.jakh_sale_line_id)
         self.assertEqual(self.env['sale.order'].search_count([('jakh_estimate_id', '=', estimate.id)]), 1)
+        # Without resources, the line's cost becomes one budget line of the cost code's type.
+        self.assertEqual(wbs.budget_line_ids.mapped('amount'), [11000])
+        self.assertEqual(wbs.budget_line_ids.cost_type, 'material')
+        self.assertEqual(wbs.budget_line_ids.source, 'estimate')
+
+    def test_handover_breaks_the_budget_down_by_resource_type(self):
+        estimate = self._estimate()
+        estimate.write({'indirect_amount': 1100, 'unit_count': 1})
+        estimate.line_ids.write({'resource_ids': [
+            Command.create({'resource_type': 'material', 'name': 'Ready-mix concrete', 'quantity': 1.05, 'unit_cost': 60}),
+            Command.create({'resource_type': 'labour', 'name': 'Concrete gang', 'quantity': 0.5, 'unit_cost': 40}),
+            Command.create({'resource_type': 'equipment', 'name': 'Pump', 'quantity': 0.1, 'unit_cost': 50}),
+        ]})
+        estimate = self._approve(estimate)
+        estimate.action_handover()
+        wbs = self.env['jakh.wbs'].with_user(self.manager).search([('project_id', '=', estimate.project_id.id)])
+        lines = {line.cost_type: line for line in wbs.budget_line_ids}
+        self.assertEqual(set(lines), {'material', 'labour', 'equipment', 'preliminaries'})
+        self.assertAlmostEqual(lines['material'].quantity, 10.5)
+        self.assertAlmostEqual(lines['material'].amount, 630)
+        self.assertAlmostEqual(lines['labour'].amount, 200)
+        self.assertAlmostEqual(lines['equipment'].amount, 50)
+        self.assertAlmostEqual(lines['preliminaries'].amount, 1100)
+        self.assertAlmostEqual(sum(wbs.budget_line_ids.mapped('amount')), wbs.budget_amount)
+        self.assertFalse(wbs.breakdown_difference)
+        wbs.action_release()
+        with self.assertRaises(AccessError):
+            wbs.budget_line_ids[0].write({'amount': 1})
 
     def test_permissions_and_financial_field_restrictions(self):
         estimate = self._estimate()

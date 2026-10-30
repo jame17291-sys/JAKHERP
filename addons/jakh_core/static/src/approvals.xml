@@ -1,0 +1,60 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.Approvals">
+    <main class="jakh-area jakh-approvals o_action" tabindex="-1">
+      <header class="jakh-area-heading">
+        <span class="jakh-home-icon"><i class="oi" data-icon="inbox" aria-hidden="true"/></span>
+        <div class="flex-grow-1"><h1>My Approvals</h1><p class="text-muted mb-0">Documents waiting for your decision, from every part of JAKH. Each decision runs the document's own checks.</p></div>
+        <button type="button" class="btn btn-outline-primary" t-on-click="() => this.openRules()"><i class="oi me-1" data-icon="swap_horiz" aria-hidden="true"/>Delegate while away</button>
+        <button type="button" class="btn btn-outline-primary" t-att-disabled="this.state.loading" t-on-click="() => this.load()"><i class="oi me-1" data-icon="refresh" aria-hidden="true"/>Refresh</button>
+      </header>
+      <div class="jakh-approvals-body">
+        <div class="btn-group mb-3" role="tablist">
+          <button type="button" role="tab" class="btn btn-outline-primary" t-att-class="{ active: this.state.tab === 'waiting' }" t-att-aria-selected="this.state.tab === 'waiting' ? 'true' : 'false'" t-on-click="() => this.state.tab = 'waiting'">Waiting for me (<t t-out="this.state.waiting.length"/>)</button>
+          <button type="button" role="tab" class="btn btn-outline-primary" t-att-class="{ active: this.state.tab === 'mine' }" t-att-aria-selected="this.state.tab === 'mine' ? 'true' : 'false'" t-on-click="() => this.state.tab = 'mine'">Submitted by me (<t t-out="this.state.mine.length"/>)</button>
+        </div>
+        <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+        <p t-if="this.state.loading" role="status">Loading approvals…</p>
+        <t t-elif="!this.rows.length">
+          <p t-if="this.state.tab === 'waiting'" class="text-muted">Nothing waits for you. New requests also appear in your activities.</p>
+          <p t-else="" class="text-muted">None of your documents is waiting under an approval rule.</p>
+        </t>
+        <t t-else="">
+          <div t-if="this.state.tab === 'waiting'" class="d-flex align-items-center gap-3 mb-2">
+            <label class="d-flex align-items-center gap-2 mb-0"><input type="checkbox" t-att-checked="this.allSelected" t-on-change="() => this.toggleAll()"/>Select all</label>
+            <button type="button" class="btn btn-primary btn-sm" t-att-disabled="!this.selectedRows.length or this.state.busy" t-on-click="() => this.approveSelected()">Approve selected (<t t-out="this.selectedRows.length"/>)</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle jakh-approvals-table">
+              <thead><tr>
+                <th t-if="this.state.tab === 'waiting'"><span class="visually-hidden">Select</span></th>
+                <th>Document</th><th>Type</th><th>Project</th><th class="text-end">Amount</th><th>Step</th>
+                <th t-if="this.state.tab === 'waiting'">Submitted by</th><th t-else="">Waiting for</th>
+                <th>Days</th><th><span class="visually-hidden">Actions</span></th>
+              </tr></thead>
+              <tbody>
+                <tr t-foreach="this.rows" t-as="row" t-key="this.key(row)" t-att-class="{ 'table-warning': row.overdue }">
+                  <td t-if="this.state.tab === 'waiting'"><input type="checkbox" t-att-aria-label="row.name" t-att-checked="this.state.selected[this.key(row)]" t-on-change="() => this.toggle(row)"/></td>
+                  <td><a href="#" t-on-click.prevent="() => this.open(row)" t-out="row.name"/><div t-if="this.state.messages[this.key(row)]" class="text-danger small" t-out="this.state.messages[this.key(row)]"/></td>
+                  <td t-out="row.type"/>
+                  <td t-out="row.project"/>
+                  <td class="text-end text-nowrap"><bdi t-out="this.formatAmount(row)"/></td>
+                  <td><span t-out="row.step"/><small t-if="row.rule" class="d-block text-muted" t-out="row.rule"/><small t-if="row.on_behalf_of" class="d-block text-muted">For <t t-out="row.on_behalf_of"/></small></td>
+                  <td t-if="this.state.tab === 'waiting'" t-out="row.submitted_by"/><td t-else="" t-out="row.waiting_for"/>
+                  <td><span t-out="row.age_days"/><span t-if="row.overdue" class="badge text-bg-warning ms-1">Overdue</span></td>
+                  <td class="text-nowrap text-end">
+                    <t t-if="this.state.tab === 'waiting'">
+                      <button type="button" class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.approve(row)">Approve</button>
+                      <button t-if="row.can_return" type="button" class="btn btn-sm btn-outline-secondary ms-1" t-att-disabled="this.state.busy" t-on-click="() => this.sendBack(row)">Return</button>
+                      <button t-if="row.can_reject" type="button" class="btn btn-sm btn-outline-danger ms-1" t-att-disabled="this.state.busy" t-on-click="() => this.reject(row)">Reject</button>
+                    </t>
+                    <button t-else="" type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.open(row)">Open</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </t>
+      </div>
+    </main>
+  </t>
+</templates>

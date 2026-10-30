@@ -487,3 +487,31 @@ managed_readonly_jakh_site_receipt_line,managed readonly jakh site receipt line,
 auditor_read_jakh_site_receipt_line,auditor read jakh site receipt line,jakh.site.receipt.line,jakh_core.group_auditor,r,
 boq_document_controller,Document controller BOQ items,jakh.project.contract.line,jakh_core.group_document_controller,r,"[('contract_id', 'access', 'read')]"
 contract_document_controller,Document controller contracts,jakh.project.contract,jakh_core.group_document_controller,r,"[('project_id', 'access', 'read')]"
+control_entry_purchase,Purchasing project-control append only,jakh.project.control.entry,purchase.group_purchase_user,c,
+change_event_manager,Manager change events,jakh.change.event,jakh_core.group_manager,crud,
+change_event_pm,Project manager change events,jakh.change.event,jakh_core.group_project_manager,cru,
+change_event_finance,Finance change events,jakh.change.event,jakh_core.group_finance,cru,
+change_event_commercial,Commercial change events,jakh.change.event,jakh_core.group_commercial,cru,
+change_event_technical_read,Technical change event read,jakh.change.event,jakh_core.group_technical,r,
+auditor_read_change_event,Auditor change event read,jakh.change.event,jakh_core.group_auditor,r,
+change_event_company,Change event company restriction,jakh.change.event,,crud,"[('company_id', 'in', company_ids)]"
+change_event_project,Change event project restriction,jakh.change.event,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_change_event,managed readonly change_event,jakh.change.event,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+claim_manager,Manager claims,jakh.claim,jakh_core.group_manager,crud,
+claim_pm,Project manager claims,jakh.claim,jakh_core.group_project_manager,cru,
+claim_finance,Finance claims,jakh.claim,jakh_core.group_finance,cru,
+claim_commercial,Commercial claims,jakh.claim,jakh_core.group_commercial,cru,
+claim_technical_read,Technical claim read,jakh.claim,jakh_core.group_technical,r,
+auditor_read_claim,Auditor claim read,jakh.claim,jakh_core.group_auditor,r,
+claim_company,Claim company restriction,jakh.claim,,crud,"[('company_id', 'in', company_ids)]"
+claim_project,Claim project restriction,jakh.claim,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_claim,managed readonly claim,jakh.claim,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cost_snapshot_reader,Cost snapshot readers,jakh.cost.snapshot,jakh_core.group_financial,r,
+cost_snapshot_manager,Cost snapshot management,jakh.cost.snapshot,jakh_core.group_manager,rd,
+auditor_read_cost_snapshot,Auditor cost snapshot read,jakh.cost.snapshot,jakh_core.group_auditor,r,
+cost_snapshot_company,Cost snapshot company restriction,jakh.cost.snapshot,,crud,"[('company_id', 'in', company_ids)]"
+cost_snapshot_project,Cost snapshot project restriction,jakh.cost.snapshot,,crud,"[('project_id', 'access', 'read')]"
+cost_snapshot_line_reader,Cost snapshot line readers,jakh.cost.snapshot.line,jakh_core.group_financial,r,
+auditor_read_cost_snapshot_line,Auditor cost snapshot line read,jakh.cost.snapshot.line,jakh_core.group_auditor,r,
+cost_snapshot_line_company,Cost snapshot line company restriction,jakh.cost.snapshot.line,,crud,"[('company_id', 'in', company_ids)]"
+cost_snapshot_line_project,Cost snapshot line project restriction,jakh.cost.snapshot.line,,crud,"[('project_id', 'access', 'read')]"

@@ -734,6 +734,8 @@ msgstr "دراسات التكاليف"
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate__estimator_id
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_search
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_estimator_id
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
 msgid "Estimator"
 msgstr "مهندس التكاليف والتقدير"
 
@@ -1160,6 +1162,7 @@ msgstr ""
 
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate__opportunity_id
+#: code:addons/jakh_estimate/models/tender.py:0
 msgid "Opportunity"
 msgstr "الفرصة"
 
@@ -3542,3 +3545,338 @@ msgstr "الكمية التي تحتاجها وحدة واحدة من بند ج�
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__unit_cost
 msgid "Cost of one unit of this resource."
 msgstr "تكلفة وحدة واحدة من هذا المورد."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Allocated site indirects"
+msgstr "حصة التكاليف غير المباشرة للموقع"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "Only construction estimators and managers record the bid decision."
+msgstr "يسجّل قرار التقديم المقدّرون ومديرو الإنشاءات فقط."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "Q-%s"
+msgstr "س-%s"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "Write down the reasons for the bid decision on %s first."
+msgstr "اكتب أولاً أسباب قرار التقديم على %s."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "The bid bond of %s does not cover the bid validity. Extend or provide it before submission."
+msgstr "ضمان العطاء لـ %s لا يغطي مدة صلاحية العطاء. مدّده أو قدّمه قبل التقديم."
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bid_decision
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Bid decision"
+msgstr "قرار التقديم"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "BOQ loaded"
+msgstr "تحميل جدول الكميات"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "Estimate approved"
+msgstr "اعتماد التقدير"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Tender submitted"
+msgstr "تقديم المناقصة"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "Won and handed over"
+msgstr "الترسية والتسليم"
+
+#. module: jakh_estimate
+#: code:addons/jakh_estimate/models/tender.py:0
+msgid "%s lines"
+msgstr "%s بنود"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_is_tender
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__lead_id
+msgid "Tender"
+msgstr "المناقصة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_crm_lead__jakh_is_tender
+msgid "Listed in the tender register."
+msgstr "مدرجة في سجل المناقصات."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_tender_reference
+msgid "Tender number"
+msgstr "رقم المناقصة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_crm_lead__jakh_tender_reference
+msgid "The client's tender or RFP number."
+msgstr "رقم المناقصة أو طلب العروض لدى العميل."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_submission_deadline
+msgid "Submission deadline"
+msgstr "الموعد النهائي للتقديم"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_tender_status
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Tender status"
+msgstr "حالة المناقصة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_tender_status__invitation
+msgid "Invitation received"
+msgstr "تم استلام الدعوة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_tender_status__estimating
+msgid "Estimating"
+msgstr "قيد التقدير"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_tender_status__submitted
+msgid "Submitted"
+msgstr "مقدّمة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_tender_status__won
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Won"
+msgstr "فائزة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_tender_status__lost
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Lost"
+msgstr "خاسرة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_tender_status__no_bid
+msgid "Not bidding"
+msgstr "لن نتقدم"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bid_decision__undecided
+msgid "Undecided"
+msgstr "لم يُقرَّر"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bid_decision__bid
+msgid "Will bid"
+msgstr "سنتقدم"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bid_decision__no_bid
+msgid "Will not bid"
+msgstr "لن نتقدم"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bid_reason
+msgid "Decision reasons"
+msgstr "أسباب القرار"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_crm_lead__jakh_bid_reason
+msgid "Why we bid or not: fit, capacity, risk, client, margin."
+msgstr "سبب التقدم أو عدمه: الملاءمة والقدرة والمخاطر والعميل والهامش."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bid_decided_by
+msgid "Decided by"
+msgstr "قرّره"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bid_decided_at
+msgid "Decided on"
+msgstr "تاريخ القرار"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bid_validity_days
+msgid "Bid validity (days)"
+msgstr "صلاحية العطاء (أيام)"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_crm_lead__jakh_bid_validity_days
+msgid "How long the price must stay open after submission."
+msgstr "المدة التي يجب أن يبقى فيها السعر سارياً بعد التقديم."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bond_required
+msgid "Bid bond required"
+msgstr "ضمان العطاء مطلوب"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bond_amount
+msgid "Bid bond amount"
+msgstr "مبلغ ضمان العطاء"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bond_issuer
+msgid "Bond issuer"
+msgstr "جهة إصدار الضمان"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bond_expiry
+msgid "Bond expiry"
+msgstr "انتهاء الضمان"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bond_status
+msgid "Bond check"
+msgstr "فحص الضمان"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bond_status__na
+msgid "Not required"
+msgstr "غير مطلوب"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bond_status__missing
+msgid "Missing"
+msgstr "غير متوفر"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bond_status__short
+msgid "Expires before bid validity ends"
+msgstr "ينتهي قبل انتهاء صلاحية العطاء"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__crm_lead__jakh_bond_status__ok
+msgid "Covers bid validity"
+msgstr "يغطي صلاحية العطاء"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_clarification_ids
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Clarifications"
+msgstr "الاستيضاحات"
+
+#. module: jakh_estimate
+#: model:ir.model,name:jakh_estimate.model_jakh_tender_clarification
+msgid "Tender clarification"
+msgstr "استيضاح مناقصة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_tender_clarification__direction__ours
+msgid "Our question"
+msgstr "سؤالنا"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_tender_clarification__direction__client
+msgid "Client notice"
+msgstr "إشعار العميل"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__spec_reference
+msgid "Document reference"
+msgstr "مرجع المستند"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_tender_clarification__spec_reference
+msgid "Drawing, specification clause or BOQ item the question is about."
+msgstr "المخطط أو بند المواصفات أو بند جدول الكميات الذي يخصه السؤال."
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__addendum
+msgid "Addendum"
+msgstr "الملحق"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_tender_clarification__addendum
+msgid "The addendum number when the answer changed the tender documents."
+msgstr "رقم الملحق عندما يغيّر الرد مستندات المناقصة."
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_tender_clarification__state__open
+msgid "Waiting for answer"
+msgstr "بانتظار الرد"
+
+#. module: jakh_estimate
+#: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_tender_clarification__state__answered
+msgid "Answered"
+msgstr "تم الرد"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Decide to bid"
+msgstr "قرّر التقدم"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Decide not to bid"
+msgstr "قرّر عدم التقدم"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Tender won"
+msgstr "فزنا بالمناقصة"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Tender lost"
+msgstr "خسرنا المناقصة"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Bid bond"
+msgstr "ضمان العطاء"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Fit, capacity, risk, client, expected margin."
+msgstr "الملاءمة والقدرة والمخاطر والعميل والهامش المتوقع."
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_list
+msgid "Open questions"
+msgstr "أسئلة مفتوحة"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Active tenders"
+msgstr "المناقصات الجارية"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Due in 14 days"
+msgstr "تستحق خلال 14 يوماً"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Bid decision pending"
+msgstr "قرار التقديم معلّق"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_tender_register_search
+msgid "Client"
+msgstr "العميل"
+
+#. module: jakh_estimate
+#: model:ir.actions.act_window,name:jakh_estimate.action_tender_register
+#: model:ir.ui.menu,name:jakh_estimate.menu_tender_register
+msgid "Tender register"
+msgstr "سجل المناقصات"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_register
+msgid "Register a tender invitation"
+msgstr "سجّل دعوة مناقصة"
+
+#. module: jakh_estimate
+#: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_register
+msgid "Record each invitation with its deadline, decide to bid or not with reasons, track the bid bond and clarifications, then prepare the BOQ estimate from it."
+msgstr "سجّل كل دعوة بموعدها النهائي، وقرّر التقدم أو عدمه مع الأسباب، وتابع ضمان العطاء والاستيضاحات، ثم أعدّ منها تقدير جدول الكميات."
