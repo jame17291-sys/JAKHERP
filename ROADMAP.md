@@ -8,7 +8,8 @@ role centre and "View as".
 **30 October 2026:** the owner found the product hard to use and incomplete after r14.
 `docs/PRODUCT-REVIEW.md` checks each point against the code and proposes phases A to G
 (navigation and search first). The owner asked for all of A to G in that order. All seven are
-on main, tested and browser-checked on synthetic data, for release r15 (not deployed yet);
+on main, tested and browser-checked on synthetic data; release r15 is prepared (not deployed yet,
+owner steps in `deploy/CURRENT-RELEASE.md`);
 "Delivered" in `docs/PRODUCT-REVIEW.md` maps each step to the code and lists its limits.
 
 ## Released 21 October 2026

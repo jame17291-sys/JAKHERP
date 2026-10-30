@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Staged, receipt-keeping controller for the jakh-maintenance-20261030-r14 release
-(the designation access review, plant slices 1 to 4 and Studio slice 4; parent: the
-live r13 ERP at demo.jakh.net).
+"""Staged, receipt-keeping controller for the jakh-maintenance-20261030-r15 release
+(the product review's phases A to G: navigation and search, approvals, budget lines and cost
+control, change control, the tender journey and reports, stores and cost distribution, P6 /
+MS Project / CANDY imports; parent: the live r14 ERP at demo.jakh.net).
 The release identity is one block below; deploy/release/README-r4.md lists what
 changes for the next releases (new upstream apps, new modules, demo seed).
 
@@ -70,25 +71,31 @@ import urllib.request
 # The only block that changes per release (checklist: deploy/release/README-r4.md).
 # Keep it in step with promoted_launcher.py's identity block; the tests compare them.
 TENANT = 'demo'   # the customer system (deploy/tenants/demo.json) this release identity belongs to
-RELEASE = 'jakh-maintenance-20261030-r14'
-RELEASE_FOLDER = 'maintenance-20261030-r14'       # receipts: ~/.jakh-releases/<folder>/
-RELEASE_DIR = '/opt/jakh-maintenance-r14-release' # this release's receipts inside the image
-PARENT_IMAGE = 'sha256:f5043a675715549b079ebee8de6c85f6cf889e227bec8bcd08237a161f2e1356'
-PARENT_TAG = 'jakh-erp:live-parent-r13'           # local name of PARENT_IMAGE for FROM
-PARENT_FOLDER = 'maintenance-20261026-r13'         # the parent's launcher facts are the base
-LIVE_APP = 'jakh-maintenance-r13-live'
-NEW_APP = 'jakh-maintenance-r14-live'
-CANDIDATE_TAG = 'jakh-erp:maintenance-20261030-r14'
-REHEARSAL = 'jakh-maint-r14-rehearsal'
-# r14: the designation access review (jakh_core, jakh_operations, jakh_resources: three plant
-# designations, the Financial Controller retired into the CFO by jakh_core 20.0.2.2.0's
-# migration, workspaces that open, review access for planners and commercial reviewers, the
-# CFO's company lock dates screen), plant slices 1 to 4 (jakh_resources 20.0.1.3.0: equipment
-# behind plant bookings, hour meters and servicing by hours, spare parts on repairs, fixed assets
-# and depreciation; six new tables, empty until used) and Studio slice 4 (jakh_designer
-# 20.0.1.1.0, jakh_mcp: custom screens in reports and automations). jakh_branding ships a test
-# change and is upgraded with the rest. No new modules, no upstream apps.
-MODULES = ('jakh_core', 'jakh_operations', 'jakh_resources', 'jakh_branding', 'jakh_designer', 'jakh_mcp')   # upgraded with -u
+RELEASE = 'jakh-maintenance-20261030-r15'
+RELEASE_FOLDER = 'maintenance-20261030-r15'       # receipts: ~/.jakh-releases/<folder>/
+RELEASE_DIR = '/opt/jakh-maintenance-r15-release' # this release's receipts inside the image
+PARENT_IMAGE = 'sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452'
+PARENT_TAG = 'jakh-erp:live-parent-r14'           # local name of PARENT_IMAGE for FROM
+PARENT_FOLDER = 'maintenance-20261030-r14'         # the parent's launcher facts are the base
+LIVE_APP = 'jakh-maintenance-r14-live'
+NEW_APP = 'jakh-maintenance-r15-live'
+CANDIDATE_TAG = 'jakh-erp:maintenance-20261030-r15'
+REHEARSAL = 'jakh-maint-r15-rehearsal'
+# r15: the product review's phases A to G (docs/PRODUCT-REVIEW.md, "Delivered"). jakh_core
+# 20.0.2.3.0 (area home, search, guides, approval engine, budget lines by cost type, Excel slices),
+# jakh_estimate 20.0.2.2.0 (tender register, CSV and CANDY BOQ intake), jakh_operations 20.0.6.0.0
+# (cost control, change control, cost snapshots, stores, landed costs, overhead allocation, P6 and
+# MS Project schedules; its migration gives each budgeted WBS line one budget line and fills the
+# new cost type of existing cost facts), jakh_workflow 20.0.2.2.0 (project journey; its migration
+# replaces that line with the approved estimate's build-up by cost type where it still adds up to
+# the WBS budget, as handover now does), jakh_resources
+# 20.0.1.4.0 (timesheet labour costing), jakh_branding 20.0.1.12.0 (Odoo's onboarding tours off;
+# its migration clears them for existing users), jakh_designer ("Customise this form in Studio"
+# and "Build a report from this list" in every cog menu), and menu placement, code search and
+# Arabic in jakh_assurance and jakh_portal. New tables are empty until used, except the budget lines.
+# No new modules, no upstream apps.
+MODULES = ('jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance', 'jakh_workflow', 'jakh_branding', 'jakh_designer',
+           'jakh_resources', 'jakh_portal')   # upgraded with -u
 NEW_MODULES = ()          # installed with -i in the same run
 # Modules already present in the live runtime but not installed in the database (installed with
 # -i too, not required by the guard).
@@ -98,13 +105,14 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.3.0', 'jakh_estimate': '20.0.2.2.0', 'ja
                    'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.2.0', 'jakh_migration': '20.0.1.1.0',
                    'jakh_branding': '20.0.1.12.0', 'jakh_resources': '20.0.1.4.0', 'jakh_portal': '20.0.1.0.0',
                    'jakh_designer': '20.0.1.1.0', 'jakh_mcp': '20.0.1.0.0'}
-# Existing business tables a reviewed install may add rows to. r14: the designations (three
-# plant ones added, the Financial Controller removed), their groups, and one audit event per
-# person moved from the Financial Controller to the CFO.
-INSTALL_MAY_CHANGE = ('jakh_access_preset', 'jakh_access_preset_group_rel', 'jakh_audit_event')
+# Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
+# migrations create (a new table): one per cost type of the approved estimate for a handed-over
+# WBS line, otherwise one for the line's whole budget. Local rehearsal on r13's demo seed taken
+# through r14: none to 68 (17 WBS lines by 4 cost types); the 27 other new tables stay empty.
+INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line',)
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
-# r14 keeps the live data as it is: no demo restore and no demo reload.
+# r15 keeps the live data as it is: no demo restore and no demo reload.
 RESTORE_PARENT_DEMO_BACKUP = False
 DEMO_SEED = None   # scripts/<module> whose run(env, commit) the demo stage calls
 # Odoo HTTP worker processes (promoted_launcher.WORKER_CHOICES); with workers the ERP also
@@ -122,10 +130,10 @@ GATEWAY_SHA256 = '66abeb248c9a012678dcd44558aa79d5bce4dda30732dd5a60fededb47508c
 GATEWAY_CHANGES = False
 # The sandboxed PDF service (deploy/pdf/README.md): same image, its own container and an
 # internal network shared only with the ERP. Fixed subnets: Docker's pools are exhausted here.
-PDF_APP = 'jakh-pdf-r14'
+PDF_APP = 'jakh-pdf-r15'
 # The parent's PDF service: stopped at cut-over (both would answer as "pdf" with different
 # tokens), started again by rollback.
-PARENT_PDF_APP = 'jakh-pdf-r13'
+PARENT_PDF_APP = 'jakh-pdf-r14'
 PDF_SECCOMP_SHA256 = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 # Ubuntu 24.04 restricts unprivileged user namespaces through AppArmor; this one profile
 # (deploy/pdf/apparmor-jakh-pdf.txt) allows them to the PDF container only.

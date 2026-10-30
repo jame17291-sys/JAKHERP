@@ -357,7 +357,7 @@ live data kept as it is.
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
 
-**r14 (prepared 30 October 2026; parent: live r13).** The designation access review, plant
+**r14 (live 30 October 2026; parent: live r13).** The designation access review, plant
 slices 1 to 4 (`docs/PLANT.md`) and Studio slice 4 (custom screens in reports and automations).
 `jakh_core` 20.0.2.2.0 (the Financial Controller retired into the CFO, the CFO's lock-dates
 screen, the plant group, workspaces), `jakh_operations` (review access, menus),
@@ -376,11 +376,49 @@ spare parts, fixed assets; six new tables, empty until used), `jakh_designer` 20
   `EXPECTED_PARENT_RUNTIME` = r13's runtime manifest (`13d4fe4f…241a`),
   `EXPECTED_FILE_COUNT = 59` (45 changed, 14 new).
 - `expected-delta.json`: the 59 files since r13's addons (`2180c94`, the same as `23c9cc3`);
-  `source_commit` is `2af6c4a`.
+  `source_commit` is `2af6c4a`. Live 30 October, 14:58 UTC, from `f671a4e`; no stage stopped.
 - After the cut-over, before the golden copy: `tenant.py --tenant demo demo-access-key` (with a
   new key piped to JAKH CRM too) prepares View as users for the three new designations and the
   Plant & Equipment Manager's new version; the golden step refuses until every designation has
   one. Then retake the golden copy (a new image).
+- Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
+  blocks.
+
+**r15 (prepared 31 October 2026; parent: live r14).** The product review's phases A to G
+(`docs/PRODUCT-REVIEW.md`, "Delivered"): navigation and search, the approval engine, budget lines
+by cost type and cost control, change control, the tender journey and reports, stores and cost
+distribution, P6 / MS Project / CANDY imports and Excel slices. `jakh_core` 20.0.2.3.0,
+`jakh_estimate` 20.0.2.2.0, `jakh_operations` 20.0.6.0.0, `jakh_workflow` 20.0.2.2.0,
+`jakh_resources` 20.0.1.4.0, `jakh_branding` 20.0.1.12.0; `jakh_designer`, `jakh_assurance` and
+`jakh_portal` change without a version change. No new modules, no upstream apps, the live data
+kept.
+
+- `release.py`: r14's values as parent (image `sha256:c27f8cbb…1452` from r14's build receipt,
+  folder `maintenance-20261030-r14`, `jakh-maintenance-r14-live`, `jakh-pdf-r14`).
+  `MODULES = ('jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance', 'jakh_workflow',
+  'jakh_branding', 'jakh_designer', 'jakh_resources', 'jakh_portal')`; `jakh_mcp` and
+  `jakh_migration` have no changes and are not upgraded. `NEW_MODULES = ()`. `GATEWAY_CHANGES`
+  stays `False`. `INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line',)`: `jakh_operations`'
+  20.0.6.0.0 migration gives each budgeted WBS line one budget line, and `jakh_workflow`'s
+  20.0.2.2.0 migration replaces it with the approved estimate's build-up by cost type where that
+  still adds up to the WBS budget. `jakh_branding`'s 20.0.1.12.0 migration turns Odoo's onboarding
+  tours off for existing users (an update, no new rows).
+- `promoted_launcher.py`: r14 appended to `PARENTS` (source manifest `06a60a55…ce60`),
+  `EXPECTED_PARENT_RUNTIME` = r14's runtime manifest (`5b0a8eed…cd0f`),
+  `EXPECTED_FILE_COUNT = 147` (88 changed, 59 new).
+- `expected-delta.json`: the 147 files since r14's addons (`2af6c4a`); `source_commit` is
+  `5ce5971`.
+- Rehearsed locally along the live demo's lineage: a new database with r13's addons and demo
+  seed, upgraded to r14 as its cut-over did, then `-u` `MODULES` from `5ce5971`. The first
+  attempt stopped on a data-file load-order error that older test databases hid (fixed in
+  `427a8cc`; `tests/test_data_load_order.py` now catches it). Then: exit 0, no ERROR lines, no
+  warning r14's upgrade did not have; 823 to 851 tables; 27 new business tables empty and
+  `jakh_wbs_budget_line` none to 68 (17 WBS lines by 4 cost types, each adding up to its budget);
+  every cost fact typed; versions as guarded. A fresh install passes 480 native tests.
+- The cut-over prints many new, empty tables: show every check (not `head -40`), and look at the
+  signed-in backend (home, an area, search, View as, Arabic) before retaking the golden copy.
+- Designations are unchanged, so View as users stay prepared; retake the golden copy after the
+  cut-over (a new image, the budget lines).
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
 

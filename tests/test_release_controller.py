@@ -249,7 +249,7 @@ class ReleaseController(unittest.TestCase):
         steps.evented_port_status.return_value = 101
         steps.websocket_status.return_value = 101
         steps.wait_http.return_value = True
-        # r7 to r14 do not change the gateway: the live file must be this checkout's reviewed one.
+        # r7 to r15 do not change the gateway: the live file must be this checkout's reviewed one.
         source = Path(self.temporary.name) / 'cutover-source'
         (source / 'gateway').mkdir(parents=True, exist_ok=True)
         (source / 'gateway/nginx.conf').write_text('# reviewed gateway\n')
@@ -289,7 +289,7 @@ class ReleaseController(unittest.TestCase):
         steps.backup_into.assert_not_called()
 
     def test_a_release_that_keeps_the_gateway_needs_the_live_file_to_be_the_reviewed_one(self):
-        self.assertFalse(release.GATEWAY_CHANGES, 'r14 keeps the gateway')
+        self.assertFalse(release.GATEWAY_CHANGES, 'r15 keeps the gateway')
         steps, patches = self.cutover_steps(gateway=False)
         self.live_gateway.write_text('# changed by hand\n')
         with mock.patch.multiple(release, **patches), self.assertRaisesRegex(release.Stop, "not this checkout's reviewed"):

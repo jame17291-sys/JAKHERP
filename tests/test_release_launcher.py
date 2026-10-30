@@ -10,7 +10,7 @@ launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 
 FACTS = {
-    'schema': 2, 'release': 'jakh-maintenance-20261030-r14', 'candidate_image_id': 'sha256:' + 'b' * 64,
+    'schema': 2, 'release': 'jakh-maintenance-20261030-r15', 'candidate_image_id': 'sha256:' + 'b' * 64,
     'overlay_sha256': 'c' * 64, 'base_receipt_sha256': 'd' * 64, 'runtime_root': '/opt/jakh-runtime',
     'python_executable': '/usr/local/bin/python', 'import_aliases': [['jakh_erp', 'odoo']],
     'data_destination': '/var/lib/jakh-odoo', 'marker_sha256': 'e' * 64, 'config_sha256': 'f' * 64,
@@ -28,7 +28,7 @@ FACTS = {
 
 class ReleaseLauncher(unittest.TestCase):
     def test_reviewed_facts_validate(self):
-        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261030-r14')
+        self.assertEqual(launcher.validate_facts(copy.deepcopy(FACTS))['release'], 'jakh-maintenance-20261030-r15')
 
     def test_old_image_wrong_release_or_versions_are_refused(self):
         for change in ({'candidate_image_id': launcher.EXPECTED_PARENT_IMAGE},
@@ -71,13 +71,13 @@ class ReleaseLauncher(unittest.TestCase):
         self.assertEqual(multi[2], '-c')
         self.assertEqual(launcher.WORKER_CHOICES, (0, 2, 3, 4), 'no unbounded process count from the command line')
 
-    def test_r13_is_the_newest_unchanged_parent(self):
-        # r13's build receipt (26 October 2026, 11:52 UTC, from 2180c94; the image that went live).
-        self.assertEqual(launcher.PARENTS[-1], ('jakh-maintenance-20261026-r13', '/opt/jakh-maintenance-r13-release',
-                                                'ddcaff386f121a89b730aa03c43db33ea5384260126dc3ed35671b2fdd98138d'))
-        self.assertEqual(launcher.PARENTS[-2][0], 'jakh-maintenance-20261026-r12')
-        self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:f5043a675715549b079ebee8de6c85f6cf889e227bec8bcd08237a161f2e1356')
-        self.assertEqual(launcher.EXPECTED_PARENT_RUNTIME, '13d4fe4fa95bec05f690b368ab17052b232e7dfb9dc2f053e151bb86af58241a')
+    def test_r14_is_the_newest_unchanged_parent(self):
+        # r14's build receipt (30 October 2026, 14:49 UTC, from f671a4e; the image that went live).
+        self.assertEqual(launcher.PARENTS[-1], ('jakh-maintenance-20261030-r14', '/opt/jakh-maintenance-r14-release',
+                                                '06a60a55b68e3b93fe1bb04c7d869789b3f6cfed4f671af29009621fb4a3ce60'))
+        self.assertEqual(launcher.PARENTS[-2][0], 'jakh-maintenance-20261026-r13')
+        self.assertEqual(launcher.EXPECTED_PARENT_IMAGE, 'sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452')
+        self.assertEqual(launcher.EXPECTED_PARENT_RUNTIME, '5b0a8eedf8f2ce23c2c3bf35e406f2667660b3b7f2453b396af8aa8456decd0f')
         self.assertIn('jakh_mcp', launcher.REQUIRED_MODULES)
 
     def test_owner_may_also_belong_to_other_companies_but_keeps_the_retained_one(self):
