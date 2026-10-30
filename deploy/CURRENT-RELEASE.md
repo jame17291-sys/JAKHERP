@@ -29,20 +29,24 @@ roles page (29, the plant titles, no Financial Controller) and the plant section
 Arabic, desktop and phone width (no sideways scroll), console empty.
 
 Owner steps (website down for a few seconds at `cutover`; paste each output as text; stop at
-anything starting with `STOPPED`):
+anything starting with `STOPPED`). Cloud Shell lines refuse on the VM and VM lines refuse in Cloud Shell; if
+the prompt shows the VM, type `exit` first. A first attempt on 30 October ran the Cloud Shell lines
+on the VM: they failed, nothing changed, and the VM's gcloud left an unused SSH key there:
 
 1. **Cloud Shell (`jame17291@cloudshell`):** check out the release commit and ship it (Docker
    builds the site with the pinned Node image and compares it with the manifest; it must print
    `"build_matches_manifest": true` and 129 files):
    ```bash
-   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q ae66074 && python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r12
+   [ "$(hostname)" != instance-20261015-185136 ] && git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q ae66074 && python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r12
    ```
-   then, still in Cloud Shell, run the `gcloud compute ssh … < /home/jame17291/jakh-website-r12/ship.tar.gz`
-   line it prints (it creates `~/.jakh-releases/website-20261030-r12/` on the VM and must print
-   `source`).
+   then, still in Cloud Shell, send it (it creates `~/.jakh-releases/website-20261030-r12/` on the VM
+   and must print `source`):
+   ```bash
+   [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/website-20261030-r12 && tar -C ~/.jakh-releases/website-20261030-r12 -xzf - && ls ~/.jakh-releases/website-20261030-r12' < /home/jame17291/jakh-website-r12/ship.tar.gz
+   ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
    ```
 3. **VM (`jame17291@instance-20261015-185136`):** `facts`, `build` (no downtime; it must show
    `"routes_added": 2` and no failures), then `cutover`:
