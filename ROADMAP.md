@@ -5,6 +5,10 @@ construction-management capabilities. Order: finish the current release, then
 Phase 0 → 1 → 2 and 3 → 4 → 5. Phase 1 starts with the Financial Controller
 role centre and "View as".
 
+**30 October 2026:** the owner found the product hard to use and incomplete after r14.
+`docs/PRODUCT-REVIEW.md` checks each point against the code and proposes phases A to G
+(navigation and search first). The owner chooses the order before work starts.
+
 ## Released 21 October 2026
 
 `jakh-maintenance-20261021-r1` is live (details in `deploy/CURRENT-RELEASE.md`):
@@ -95,7 +99,7 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
   into a demo user for a designation to see its real menus and dashboard;
   "Return to admin" banner; every switch audited.
 - **Released 22 Oct (r3), every designation:** Financial Controller role centre (also
-  CFO): seven KPIs with month-to-date comparison and six-month trend, nine
+  CFO; the Financial Controller designation was retired in r14, 30 Oct, and the CFO keeps it): seven KPIs with month-to-date comparison and six-month trend, nine
   reminders, six report shortcuts. "View as" with real switching into
   reviewed demonstration users, off unless Settings → Demonstration database
   is ticked. Next role families: Director, Project Manager, Commercial/QS,
