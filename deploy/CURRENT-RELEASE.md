@@ -3,9 +3,24 @@
 Updated 30 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: website R12 (`jakh-website-20261030-r12`), release commit `ae66074`
+## Current website release: R12 (`jakh-website-20261030-r12`), live 30 October 2026, 15:59 UTC: roles and plant section follow ERP r14
 
-Prepared 30 October 2026, after ERP r14 went live. Nothing has run on the VM.
+The owner ran every step from `ae66074` on 30 October; no stage stopped. A first attempt ran the
+Cloud Shell lines on the VM (they failed and changed nothing), and two sends were refused at the
+SSH key's passphrase before the third went through; the VM's SSH set-up was checked and is fine.
+
+| Item | State |
+|---|---|
+| Ship (Cloud Shell) | built in `node:24.22.0-bookworm-slim`; matches `website-r12.json` (129 files); ship `64fc0203…6ea`; the VM printed `source` and `ae66074 Website R12 prepared: …` |
+| Facts (15:58 UTC) | live website R11's image `sha256:330d09b2…f39b` from `website-20261024-r11/web`; route map `cef2ed23…5d79` (R11's); live assets `index-CbCjLe-N.js`, `index-i5DtSepX.css`; ERP sign-in 302 to the demo; 5.4 GB free |
+| Build (15:58 UTC) | image `sha256:e74bd5a2f4f2139368ef26e0d2b4adbbcf8fe4cb310197436d4595833d65f98c` FROM R11's; rehearsal 58 pages and the old assets ok, no failures; 2 routes added |
+| Cut-over (15:59 UTC) | no failures: 58 pages, old assets and new `index-DF0QcrTV.js`, `index-se5vPspt.css` served, headers once each, ERP sign-in 302 |
+| Website container | `jakh-public-website-1`, from `~/.jakh-releases/website-20261030-r12/web/`; R11's `website-20261024-r11/web/` is the rollback |
+| Outside checks (15:59–16:01 UTC, through Cloudflare) | roles pages EN/AR: 29, the three plant titles, no Financial Controller; procurement page EN/AR: "Asset value" and depreciation; new and retained JS/CSS (R8, R9) 200; R11's content security policy; in a browser on `jakh.net`, Cloudflare's beacon runs, Arabic is RTL and the console is empty; demo login, ops.jakh.net and my.jakh.net 200 |
+
+The text below is how R12 was prepared.
+
+Prepared 30 October 2026, after ERP r14 went live.
 
 What changes on jakh.net (English and Arabic):
 
@@ -1466,7 +1481,7 @@ Checked by hand in the kept rehearsal container: 8072 answers 101 and 8069 500 a
 intended, but Odoo's evented process started 27 s after the HTTP workers, after the
 check had run. The evented-port and through-gateway checks now wait up to 90 s.
 
-## Current website release: R11 (`jakh-website-20261024-r11`), live 24 October 2026, 05:19 UTC
+## Previous website release: R11 (`jakh-website-20261024-r11`), live 24 October 2026, 05:19 UTC to 30 October, 15:59 UTC
 
 The owner ran `ship` in Cloud Shell from `528229d`:
 - The build equalled the list: 127 files; `ship.tar.gz` `e912df9be90148912c2490c9ccb4803bc85232bcae8e5b44d9185b8f22428acf`.
