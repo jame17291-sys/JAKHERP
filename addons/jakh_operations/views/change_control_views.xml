@@ -91,4 +91,25 @@
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
   <menuitem id="menu_variation_register" name="Variation register" parent="jakh_core.menu_reports" action="action_variation_register" sequence="18"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+  <!-- Excel buttons here, after the lists they extend (excel_views.xml loads first). -->
+  <record id="change_event_list_excel" model="ir.ui.view">
+    <field name="name">jakh.change.event.list.excel</field>
+    <field name="model">jakh.change.event</field>
+    <field name="inherit_id" ref="jakh_operations.change_event_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'change_control'}"/></header>
+      </xpath>
+    </field>
+  </record>
+  <record id="claim_list_excel" model="ir.ui.view">
+    <field name="name">jakh.claim.list.excel</field>
+    <field name="model">jakh.claim</field>
+    <field name="inherit_id" ref="jakh_operations.claim_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="inside">
+        <header><button name="%(jakh_core.action_excel_transfer)d" type="action" string="Excel" icon="fa-file-excel-o" display="always" context="{'jakh_excel_group': 'change_control'}"/></header>
+      </xpath>
+    </field>
+  </record>
 </odoo>

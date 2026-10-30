@@ -523,7 +523,7 @@ class ScheduleProgress(models.Model):
 class Project(models.Model):
     _inherit = 'project.project'
 
-    jakh_activity_count = fields.Integer(string='Activities', compute='_compute_jakh_activity_count')
+    jakh_activity_count = fields.Integer(string='Schedule activities', compute='_compute_jakh_activity_count')
 
     def _compute_jakh_activity_count(self):
         counts = dict(self.env['jakh.schedule.activity']._read_group([('project_id', 'in', self.ids)], ['project_id'], ['__count']))

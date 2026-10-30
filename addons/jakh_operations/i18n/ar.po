@@ -17979,6 +17979,7 @@ msgstr "%(source)s %(date)s · %(wbs)s"
 #: code:addons/jakh_operations/models/schedule_import.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_schedule_activities
 #: model:ir.ui.menu,name:jakh_operations.menu_schedule_activities
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_activity_count
 msgid "Schedule activities"
 msgstr "أنشطة الجدول الزمني"
 
