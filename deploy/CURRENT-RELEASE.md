@@ -3,9 +3,10 @@
 Updated 31 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 
-## Prepared, not live: ERP r15 for demo.jakh.net (`jakh-maintenance-20261030-r15`), release commit `b534c7e`
+## Prepared, not live: ERP r15 for demo.jakh.net (`jakh-maintenance-20261030-r15`), release commit `5dff807`
 
-Prepared 31 October 2026 from `5ce5971`. Nothing has run on the VM.
+Prepared 31 October 2026 from `5ce5971` (addons); release commit `5dff807` (`b534c7e` plus the reset tool's
+bundle warm-up below). Nothing has run on the VM.
 
 What it ships (details in `docs/PRODUCT-REVIEW.md` under "Delivered", and in
 `deploy/release/README-r4.md`):
@@ -64,10 +65,16 @@ Checked locally (30–31 October 2026), along the live demo's own history:
   - A fresh install of `5ce5971` passes 480 native tests: 0 failures, errors or skips.
   - 501 portable tests and 9 frontend suites pass.
 - **Browser:** checked on the seeded demo database in English, in Arabic and at phone width.
-- **CI:** not checked from the laptop. Look at `5ce5971` and `b534c7e` on GitHub before step 1.
+- **CI:** not checked from the laptop. Look at `5ce5971`, `b534c7e` and `5dff807` on GitHub before step 1.
 
 **The golden copy is retaken**, as after every release; its step C must show 28 of 28
-designations. The reset tool is unchanged.
+designations.
+
+**The reset tool changes: it now compiles both languages' bundles first.** Switching to Arabic on the
+demo was slow. The Arabic sign-in page's right-to-left styles took 10.4 s on their first request
+(1.3 s once compiled). The golden copy had none of the Arabic bundles, so every nightly reset threw
+them away. `golden` now asks the ERP for both languages' pages and bundles before taking the copy,
+and every nightly reset does the same after restoring. Neither ever stops because of it.
 
 Owner steps:
 
@@ -82,7 +89,7 @@ Owner steps:
 
 1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
    ```bash
-   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q b534c7e && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r15-ship
+   git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 5dff807 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r15-ship
    ```
    Then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
@@ -93,7 +100,7 @@ Owner steps:
    gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
    ```
 3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived. This must
-   print `b534c7e Release r15 for demo.jakh.net: …`. Then pause the nightly reset; this must print
+   print `5dff807 Release r15: the demo reset compiles both languages' bundles first`. Then pause the nightly reset; this must print
    `inactive`:
    ```bash
    [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r15/source log --oneline -1
@@ -144,7 +151,8 @@ Owner steps:
    [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
    ```
    - `plan` must name `jakh-maintenance-r15-live`.
-   - `golden` must show 28 of 28 designations.
+   - `golden` must show 28 of 28 designations, and `"assets"` with about 9 bundles and
+     `"errors": []`. Its first run compiles the Arabic bundles, so it takes a little longer.
    - `install` must show `"golden_matches_running_erp": true` and end with `active`.
 
 That is the whole release. If `golden` stops with "Prepare every designation for View as first",
