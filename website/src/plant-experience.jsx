@@ -1,17 +1,19 @@
-import { ArrowRightIcon, CalendarCheckIcon, GaugeIcon, TruckIcon, WrenchIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, CalendarCheckIcon, CoinsIcon, GaugeIcon, TruckIcon, WrenchIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
 
-// Only what the live ERP does: jakh.resource.assignment (booking, capacity check, actual-cost
-// entry accepted before posting), the native Maintenance and Fleet apps, and the Plant &
-// Equipment Manager role centre in jakh_resources. No figures, so nothing needs a demo label.
+// Only what the live ERP does (r14, 30 October 2026): jakh.resource.assignment (booking, capacity
+// and breakdown checks, actual-cost entry accepted before posting), the native Maintenance and
+// Fleet apps with jakh_resources' hour meters, repair parts and fixed asset register, and the Plant &
+// Equipment Manager role centre. No figures, so nothing needs a demo label.
 const PLANT_AREAS = [
   { icon: CalendarCheckIcon, title: ['Plant on projects', 'المعدات في المشاريع'],
     body: ['Book a machine or crew to a project and a released WBS item for set dates and a share of its time.', 'احجز معدة أو فريق عمل لمشروع ولبند معتمد في هيكل تجزئة العمل، لفترة محددة وبنسبة من وقته.'],
     points: [
       ['Approval stops a booking that would take a machine past 100% of its time across the company’s projects. Other projects’ details stay hidden.', 'يمنع الاعتماد أي حجز يتجاوز 100% من وقت المعدة عبر مشاريع الشركة، دون كشف تفاصيل المشاريع الأخرى.'],
+      ['Approval also stops a booking for a machine with an open breakdown, or one that is archived or scrapped. Reporting a breakdown flags the machine’s current and future bookings.', 'ويمنع الاعتماد كذلك حجز معدة عليها عطل مفتوح أو مؤرشفة أو مُخرجة من الخدمة، وعند الإبلاغ عن عطل تُنبَّه الحجوزات الحالية والقادمة لتلك المعدة.'],
       ['An approved booking cannot be edited. Cancel it and book again, so the record shows what changed.', 'لا يمكن تعديل الحجز بعد اعتماده؛ ألغِه واحجز من جديد ليبقى السجل موضحاً ما تغيّر.'],
       ['When the work ends, enter the actual hours, cost and source reference. JAKH prepares a cost entry for the same WBS item.', 'عند انتهاء العمل، أدخل الساعات والتكلفة الفعلية ومرجع المصدر، فيُعدّ JAKH قيد تكلفة للبند نفسه في هيكل تجزئة العمل.'],
       ['A manager or finance user accepts it before it is posted to the plant’s own cost and clearing accounts. Mistakes are corrected with a new entry, not an edit.', 'يقبله المدير أو المستخدم المالي قبل ترحيله إلى حسابي التكلفة والتسوية الخاصين بالمعدة، وتُصحَّح الأخطاء بقيد جديد لا بالتعديل.'],
@@ -21,8 +23,10 @@ const PLANT_AREAS = [
     points: [
       ['Equipment by category, with serial number and cost. Load your current list from the implementation workbook.', 'المعدات حسب الفئة مع الرقم التسلسلي والتكلفة، ويمكنك تحميل قائمتك الحالية من ملف التطبيق.'],
       ['Preventive and breakdown requests, each with a scheduled date and the date the problem was reported.', 'طلبات صيانة وقائية وطلبات أعطال، لكل منها موعد مجدول وتاريخ الإبلاغ عن المشكلة.'],
-      ['Lists of overdue maintenance and open breakdowns to follow up.', 'قوائم بالصيانة المتأخرة والأعطال المفتوحة للمتابعة.'],
-      ['A maintenance analysis report.', 'تقرير تحليل الصيانة.'],
+      ['Hour-meter readings, also taken from the hours of completed bookings. A reading cannot be changed; a correction needs a reason.', 'قراءات عداد الساعات، وتؤخذ أيضاً من ساعات الحجوزات المكتملة. لا تُعدَّل القراءة، والتصحيح يتطلب ذكر السبب.'],
+      ['Servicing every set number of hours: when a machine is due, JAKH raises the preventive request itself.', 'صيانة كل عدد محدد من الساعات: عند استحقاق الصيانة يُنشئ JAKH طلب الصيانة الوقائية تلقائياً.'],
+      ['Spare parts listed on a repair are issued by stores from a warehouse at stock value, and unused parts are returned. Parts cost shows per request and per machine.', 'تُدرج قطع الغيار على طلب الإصلاح وتصرفها المخازن من المستودع بقيمة المخزون، وتُعاد القطع غير المستخدمة. وتظهر تكلفة القطع لكل طلب ولكل معدة.'],
+      ['Lists of overdue maintenance and open breakdowns to follow up, and a maintenance analysis report.', 'قوائم بالصيانة المتأخرة والأعطال المفتوحة للمتابعة، وتقرير تحليل الصيانة.'],
     ] },
   { icon: TruckIcon, title: ['Vehicles', 'المركبات'],
     body: ['Keep each vehicle with its contracts and service history.', 'احتفظ بكل مركبة مع عقودها وسجل خدماتها.'],
@@ -32,6 +36,13 @@ const PLANT_AREAS = [
       ['Follow services that are still to be completed.', 'تابع الخدمات التي لم تكتمل بعد.'],
       ['A fleet cost report.', 'تقرير تكاليف الأسطول.'],
     ] },
+  { icon: CoinsIcon, title: ['Asset value', 'قيمة الأصول'],
+    body: ['Keep a fixed asset register for finance, linked to the machines it covers.', 'احتفظ بسجل للأصول الثابتة لدى المالية، مرتبط بالمعدات التي يشملها.'],
+    points: [
+      ['Straight-line depreciation by month, prepared as draft entries that finance reviews and posts.', 'إهلاك بطريقة القسط الثابت شهرياً، يُعدّ كقيود مسودة تراجعها المالية وترحّلها.'],
+      ['Net book value shown on the machine itself.', 'يظهر صافي القيمة الدفترية على المعدة نفسها.'],
+      ['Disposal records the gain or loss and takes the machine out of service.', 'يسجّل الاستبعاد الربح أو الخسارة ويُخرج المعدة من الخدمة.'],
+    ] },
 ];
 
 const WORKSPACE = [
@@ -39,6 +50,7 @@ const WORKSPACE = [
   ['The planned share of maintenance completed in the last 90 days', 'نسبة الصيانة المخطط لها من الصيانة المنجزة خلال آخر 90 يوماً'],
   ['Maintenance completed each month, planned against breakdowns', 'الصيانة المنجزة شهرياً: المخطط لها مقابل الأعطال'],
   ['Breakdowns reported, open requests, vehicles and fleet service costs', 'الأعطال المُبلغ عنها والطلبات المفتوحة والمركبات وتكاليف خدمات الأسطول'],
+  ['Reminders for services due by hours, booked plant with an open breakdown and repair parts waiting for stores', 'تنبيهات بالصيانات المستحقة حسب الساعات والآليات المحجوزة عليها عطل مفتوح وقطع الإصلاح بانتظار المخازن'],
 ];
 
 export const PLANT_SECTION_ID = 'plant';
@@ -52,9 +64,9 @@ export function PlantSection({ locale }) {
     <div className="plant-grid">{PLANT_AREAS.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{title[ar ? 1 : 0]}</h3><p>{body[ar ? 1 : 0]}</p>
       <ul className="plant-points">{points.map(([en, arabic]) => <li key={en}>{ar ? arabic : en}</li>)}</ul></article>)}</div>
     <div className="plant-workspace"><div><GaugeIcon size={28} aria-hidden="true"/><h3>{word(locale, 'The Plant & Equipment Manager’s workspace', 'مساحة عمل مدير الآليات والمعدات')}</h3>
-      <p>{word(locale, 'This job title gives access to plant, maintenance and fleet without purchasing, stores or finance approvals. Its workspace shows:', 'يمنح هذا المسمى الوظيفي صلاحية المعدات والصيانة والأسطول دون اعتمادات المشتريات أو المخازن أو المالية. وتعرض مساحة عمله:')}</p>
+      <p>{word(locale, 'This job title gives access to plant, maintenance and fleet without purchasing, stores or finance approvals. Workshop supervisors, maintenance technicians and fleet coordinators have job titles of their own. The manager’s workspace shows:', 'يمنح هذا المسمى الوظيفي صلاحية المعدات والصيانة والأسطول دون اعتمادات المشتريات أو المخازن أو المالية. ولمشرف الورشة وفني الصيانة ومنسق الأسطول مسميات وظيفية خاصة بهم. وتعرض مساحة عمل المدير:')}</p>
       <a className="text-link" href={`${url(locale, 'roles')}#supply`}>{word(locale, 'See job titles and access', 'اطّلع على المسميات الوظيفية والصلاحيات')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
       <ul className="plant-points">{WORKSPACE.map(([en, arabic]) => <li key={en}>{ar ? arabic : en}</li>)}</ul></div>
-    <p className="plant-note">{word(locale, 'Not in the standard set-up today: plant depreciation, spare parts issued to repair jobs, servicing by hour meter and off-hire dates for hired-in plant. Raise them when we scope your implementation.', 'غير مشمول في الإعداد القياسي حالياً: إهلاك المعدات، وصرف قطع الغيار لأعمال الإصلاح، والصيانة حسب عداد الساعات، وتواريخ إنهاء استئجار المعدات المستأجرة. اطرحها عند تحديد نطاق التطبيق.')}</p>
+    <p className="plant-note">{word(locale, 'Not in the standard set-up today: off-hire dates for hired-in plant. Raise it when we scope your implementation.', 'غير مشمول في الإعداد القياسي حالياً: تواريخ إنهاء استئجار المعدات المستأجرة. اطرحه عند تحديد نطاق التطبيق.')}</p>
   </section>;
 }

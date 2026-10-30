@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Website-only release controller (R11: the content security policy lets Cloudflare Web Analytics'
+"""Website-only release controller (R12: the roles page follows ERP r14, 29 designations with three
+plant titles and no Financial Controller, and the plant section shows hour meters, repair parts and
+fixed assets; R11: the content security policy lets Cloudflare Web Analytics'
 beacon load and report again, which R10 blocked; R10: the website's own security headers, a
 content security policy, framing protection and a permissions policy, with nosniff and the
 referrer policy left to the gateway; R9: Sign in goes to the customer portal my.jakh.net, and the footer has small "OPS
@@ -48,11 +50,11 @@ import urllib.error
 import urllib.request
 
 # ---------------------------------------------------------------- release identity
-RELEASE = 'jakh-website-20261024-r11'
-RELEASE_FOLDER = 'website-20261024-r11'
-WEBSITE_TAG = 'jakh-website:20261024-r11'
-PARENT_TAG = 'jakh-website:live-parent-r11'
-MANIFEST = 'deploy/release/website-r11.json'
+RELEASE = 'jakh-website-20261030-r12'
+RELEASE_FOLDER = 'website-20261030-r12'
+WEBSITE_TAG = 'jakh-website:20261030-r12'
+PARENT_TAG = 'jakh-website:live-parent-r12'
+MANIFEST = 'deploy/release/website-r12.json'
 NODE_IMAGE = 'node:24.22.0-bookworm-slim'      # the website Dockerfile's pinned Node
 # ---------------------------------------------------------------- end of release identity
 
@@ -165,7 +167,10 @@ def make_manifest(checkout):
                             '/en/about/': 'Why we built JAKH.',
                             # R9: Sign in is the customer portal; the footer links JAKH CRM and the demo ERP.
                             '/en/': 'href="https://my.jakh.net/portal/"', '/ar/': 'تسجيل دخول OPS',
-                            '/en/contact/': 'OPS sign in', '/ar/contact/': 'تسجيل دخول DEMO'},
+                            '/en/contact/': 'OPS sign in', '/ar/contact/': 'تسجيل دخول DEMO',
+                            # R12: ERP r14's plant capabilities on the Procurement & site page.
+                            '/en/solutions/procurement-site-operations/': 'Straight-line depreciation by month',
+                            '/ar/solutions/procurement-site-operations/': 'قراءات عداد الساعات'},
             # R8: ERP r5 is live, so its capabilities carry no "Next release" badge. R9: no old ERP sign-in link.
             'expect_absent': {'/en/roles/': 'release-badge', '/ar/roles/': 'release-badge',
                               '/en/': 'login_version=20261016-csrf2', '/ar/': 'login_version=20261016-csrf2'},

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6, R7 and R8 main assets before future code changes. These intentionally retained files are not dead source code.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6, R7, R8 and R9 main assets (R9's served by R9 to R11) before future code changes. These intentionally retained files are not dead source code.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -142,6 +142,21 @@
       "path": "assets/index-CR7SANfd.css.gz",
       "bytes": 11449,
       "sha256": "7b677d0b4d69cc34d0142062bf64b83644a70e19aee38c0ede4fbf1507445094"
+    },
+    {
+      "path": "assets/index-CbCjLe-N.js",
+      "bytes": 466461,
+      "sha256": "a9929deed5fd19c11c9680ff33dc6a18d7948bf9fe4d24c57077d0d1a9bc24d5"
+    },
+    {
+      "path": "assets/index-CbCjLe-N.js.br",
+      "bytes": 109701,
+      "sha256": "558ad3eba8fefd3dff7ef06f6721b10a4c1df7ca3975ccba964bca9d29cc8074"
+    },
+    {
+      "path": "assets/index-CbCjLe-N.js.gz",
+      "bytes": 133153,
+      "sha256": "e2c782a0f940faab1cc37051537ce3e139db66bcb80db7d8733ea8921ee53787"
     },
     {
       "path": "assets/index-D00L5F9k.css",
@@ -286,6 +301,21 @@
       "path": "assets/index-XMsx3OvX.css.gz",
       "bytes": 8232,
       "sha256": "948f5d9a828d453cf2e26a1c165704942bd6dce91ed8481d7479aebd26bfcc99"
+    },
+    {
+      "path": "assets/index-i5DtSepX.css",
+      "bytes": 60860,
+      "sha256": "bcbceb1595a25fa8fa8461a855ef8caadeace6e089ba85fe06de3445923fb379"
+    },
+    {
+      "path": "assets/index-i5DtSepX.css.br",
+      "bytes": 10049,
+      "sha256": "fca4eef46bcd535fe1fa7db635d08d76e3b75f2347c7c3ea3ffd8146a4d25a04"
+    },
+    {
+      "path": "assets/index-i5DtSepX.css.gz",
+      "bytes": 11474,
+      "sha256": "a1d3c368c098717c41c12095ec844631b6075a9d349b33225525a2c0d2dc343c"
     },
     {
       "path": "assets/index-reX54JoN.css",
