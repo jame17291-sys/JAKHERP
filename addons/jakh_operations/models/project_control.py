@@ -807,9 +807,8 @@ class AccountMove(models.Model):
                         location=variation.location_id, discipline=variation.discipline_id,
                     )
             if move.move_type in ('in_invoice', 'in_refund'):
-                for line in move.invoice_line_ids.filtered(lambda item: item.purchase_line_id.jakh_request_line_id):
-                    request_line = line.purchase_line_id.jakh_request_line_id
-                    request = request_line.request_id
+                for line in move.invoice_line_ids.filtered(lambda item: item.purchase_line_id and item.purchase_line_id._jakh_cost_target()):
+                    project, wbs = line.purchase_line_id._jakh_cost_target()
                     if move.currency_id != move.company_id.currency_id:
                         raise UserError(_('Linked project supplier invoices require company currency until an approved FX workflow is enabled.'))
                     ordered_product = line.purchase_line_id.product_id
@@ -820,7 +819,7 @@ class AccountMove(models.Model):
                     if line.account_id.account_type not in ('expense', 'expense_direct_cost', 'expense_depreciation'):
                         continue
                     entry = Entry._record(
-                        name=move.name, company=move.company_id, project=request.project_id, wbs=request.wbs_id,
+                        name=move.name, company=move.company_id, project=project, wbs=wbs,
                         entry_type='actual_cost', amount=line.balance, source_model=line._name, source_id=line.id,
                         source_key='%s:%s:actual_cost' % (line._name, line.id), entry_date=move.date,
                         quantity=line.quantity, partner=move.partner_id, notes=line.name,
@@ -835,18 +834,18 @@ class StockMove(models.Model):
     def _action_done(self, cancel_backorder=False):
         result = super()._action_done(cancel_backorder=cancel_backorder)
         Entry = self.env['jakh.project.control.entry']
-        for move in result.filtered(lambda row: row.purchase_line_id.jakh_request_line_id
+        for move in result.filtered(lambda row: row.purchase_line_id and row.purchase_line_id._jakh_cost_target()
                                     and (row._should_count_for_quantity_received() or row._is_purchase_return())):
-            request_line = move.purchase_line_id.jakh_request_line_id
-            request = request_line.request_id
+            project, wbs = move.purchase_line_id._jakh_cost_target()
+            request = move.purchase_line_id.jakh_request_line_id.request_id
             sign = -1 if move.location_dest_id.usage == 'supplier' else 1
             Entry._record(
                 name=move.reference or move.picking_id.name or move.display_name,
-                company=move.company_id, project=request.project_id, wbs=request.wbs_id,
+                company=move.company_id, project=project, wbs=wbs,
                 entry_type='receipt', amount=sign * move.quantity * move.purchase_line_id.price_unit,
                 quantity=sign * move.quantity, source_model=move._name, source_id=move.id,
                 source_key='%s:%s:receipt' % (move._name, move.id),
-                entry_date=fields.Date.to_date(move.date), partner=request.supplier_id,
+                entry_date=fields.Date.to_date(move.date), partner=request.supplier_id or move.purchase_line_id.order_id.partner_id,
                 notes=move.product_id.display_name,
             )
         return result

@@ -1,5 +1,5 @@
 """Cost control by WBS line and cost type (30 October 2026); fresh synthetic DB only."""
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
@@ -55,6 +55,48 @@ class TestCostControl(TransactionCase):
         order.button_cancel()
         self.assertEqual(sum(self.facts(line).mapped('amount')), 0, 'Cancelling releases it')
         self.assertEqual(self.wbs.control_committed, 0)
+
+    def test_direct_order_receipts_and_bills_reach_the_wbs(self):
+        """A line charged straight to a WBS line used to stop at its commitment (31 October 2026)."""
+        order = self.order(30, 6)
+        order.button_confirm()
+        line = order.order_line
+        for move in order.picking_ids.move_ids:
+            move.write({'quantity': move.product_uom_qty, 'picked': True})
+        order.picking_ids.move_ids._action_done()
+        Entry = self.env['jakh.project.control.entry'].sudo()
+        receipt = Entry.search([('wbs_id', '=', self.wbs.id), ('entry_type', '=', 'receipt')])
+        self.assertEqual((receipt.amount, receipt.cost_type, receipt.partner_id), (180, 'material', self.vendor))
+        self.assertEqual(self.wbs.control_received, 180)
+
+        def account(code, name, kind, reconcile=False):
+            return self.env['account.account'].create({'code': code, 'name': name, 'account_type': kind, 'reconcile': reconcile,
+                                                       'company_ids': [Command.set(self.company.ids)]})
+        expense = account('CCT902', 'Direct block cost', 'expense_direct_cost')
+        self.vendor.property_account_payable_id = account('CCT904', 'Direct payables', 'liability_payable', True)
+        journal = self.env['account.journal'].create({'name': 'Direct purchases', 'code': 'CCTP', 'type': 'purchase', 'company_id': self.company.id})
+        bill = self.env['account.move'].create({
+            'move_type': 'in_invoice', 'partner_id': self.vendor.id, 'invoice_date': fields.Date.today(), 'journal_id': journal.id,
+            'invoice_line_ids': [Command.create({'name': line.name, 'purchase_line_id': line.id, 'product_id': self.blocks.id,
+                                                 'account_id': expense.id, 'quantity': 30, 'price_unit': 6, 'tax_ids': [Command.clear()]})]})
+        bill.action_post()
+        actual = Entry.search([('wbs_id', '=', self.wbs.id), ('entry_type', '=', 'actual_cost')])
+        self.assertEqual((actual.amount, actual.cost_type, actual.account_move_line_id), (180, 'material', bill.invoice_line_ids))
+        self.wbs.invalidate_recordset()
+        self.assertEqual(self.wbs.control_actual, 180)
+        self.assertEqual(self.wbs.control_committed, 180, 'The commitment stays as the order value')
+
+    def test_a_line_without_a_wbs_reaches_no_project(self):
+        order = self.env['purchase.order'].with_user(self.manager).create({
+            'partner_id': self.vendor.id, 'company_id': self.company.id,
+            'order_line': [Command.create({'product_id': self.blocks.id, 'product_qty': 5, 'price_unit': 6, 'tax_ids': [Command.clear()]})]})
+        order.button_confirm()
+        for move in order.picking_ids.move_ids:
+            move.write({'quantity': move.product_uom_qty, 'picked': True})
+        order.picking_ids.move_ids._action_done()
+        self.assertFalse(order.order_line._jakh_cost_target())
+        self.assertFalse(self.env['jakh.project.control.entry'].sudo().search(
+            [('source_model', '=', 'stock.move'), ('source_id', 'in', order.picking_ids.move_ids.ids)]))
 
     def test_over_budget_orders_are_blocked_or_reported(self):
         order = self.order(200, 6)  # 1,200 against a 1,000 budget

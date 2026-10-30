@@ -468,13 +468,15 @@ class ApprovalInbox(models.AbstractModel):
         return {'waiting': waiting[:limit], 'mine': mine[:limit]}
 
     def _row(self, record, request, on_behalf=None):
-        amount = record._jakh_approval_amount()
-        project = record._jakh_approval_project()
         spec = record._jakh_approval
+        # The amount is read with full rights, so only people allowed to see prices get it
+        # (a site engineer saw the priced value of their own requisition until 31 October 2026).
+        amount = record._jakh_approval_amount() if spec.get('amount') and self.env.user.has_group('jakh_core.group_financial') else False
+        project = record._jakh_approval_project()
         submitted = request.submitted_at if request else record.write_date
         return {
             'model': record._name, 'id': record.id, 'name': record.display_name, 'type': record._jakh_approval_label(),
-            'project': project.display_name or '', 'amount': amount if spec.get('amount') else False,
+            'project': project.display_name or '', 'amount': amount,
             'currency': record._jakh_approval_company().currency_id.name,
             'submitted_by': (request.submitted_by_id if request else record.write_uid).name,
             'submitted_at': fields.Datetime.to_string(submitted) if submitted else '',

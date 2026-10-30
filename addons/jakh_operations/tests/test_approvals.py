@@ -115,6 +115,15 @@ class TestApprovalEngine(TransactionCase):
         legacy = self.revision(1050)
         self.assertIn(legacy.id, [row['id'] for row in Inbox.with_user(self.manager).get_inbox()['waiting'] if row['model'] == legacy._name])
 
+    def test_inbox_hides_amounts_from_users_without_financial_rights(self):
+        revision = self.revision(1500)
+        request = self.request(revision)
+        technical = new_test_user(self.env, login='jakh.approval.technical', groups='jakh_core.group_technical',
+                                  context={'no_reset_password': True})
+        Inbox = self.env['jakh.approval.inbox']
+        self.assertEqual(Inbox.with_user(self.pm_two)._row(revision, request)['amount'], 1500)
+        self.assertIs(Inbox.with_user(technical)._row(revision.with_user(technical).sudo(), request)['amount'], False)
+
     def test_last_step_must_be_able_to_approve_the_document(self):
         with self.assertRaises(ValidationError):
             self.env['jakh.approval.rule'].with_user(self.manager).create({

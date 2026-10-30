@@ -182,3 +182,16 @@ Limits to know:
 - P6 XML stores percentages as fractions; a file whose activities are all at or below 1% is read as
   fractions. Estimates handed over before r15 have lump-sum material budget lines (quantity 1), so
   their "material budget against issues" figures need real quantities first.
+
+## Fixed after r15 (31 October 2026)
+
+A gap analysis of plant and tools, mobilisation and reports (the plan with 17 owner decisions is a
+separate document) found three defects that were wrong whatever the plan decides. Each is fixed with
+native tests on a fresh synthetic database. They are on `main` after r15's release commit, so r15
+does not carry them.
+
+| Defect | Fix | Where |
+|---|---|---|
+| A purchase-order line charged straight to a WBS line recorded its commitment, but its receipts and supplier bills never reached the project, so the CVR understated cost | Receipts and bills follow the same rules as requisition lines (company currency, stocked goods billed to inventory, expense accounts only); lines without a WBS line reach no project | `jakh_operations/models/cost_control.py` `_jakh_cost_target`, `project_control.py` |
+| Any internal user could publish a dashboard to a public link, carrying a copy of its figures to anyone with the link | Only dashboard administrators can publish; the Share button is hidden from everyone else; links published earlier by other users are closed on upgrade | `jakh_branding/models/dashboard_sharing.py`, `data/dashboard_sharing.xml` |
+| The "My approvals" inbox showed amounts, read with full rights, to people without financial-data rights (a site engineer saw the priced value of their own requisition) | The amount is sent only to users with financial-data rights | `jakh_core/models/approvals.py` `_row` |

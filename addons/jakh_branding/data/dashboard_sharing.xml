@@ -1,0 +1,7 @@
+<odoo>
+  <!-- Only dashboard administrators publish dashboards to public links (31 October 2026). -->
+  <record id="spreadsheet_dashboard.spreadsheet_dashboard_share_create_uid_rule" model="ir.access">
+    <field name="active" eval="False"/>
+  </record>
+  <function model="spreadsheet.dashboard.share" name="_jakh_close_unmanaged_links"/>
+</odoo>

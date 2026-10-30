@@ -88,6 +88,18 @@ class PurchaseOrderLine(models.Model):
         self.ensure_one()
         return bool(self.jakh_wbs_id and not self.jakh_request_line_id and not self.display_type)
 
+    def _jakh_cost_target(self):
+        """(project, WBS line) that this line's receipts and supplier bills are charged to: the
+        requisition's, or the line's own when it was charged to a WBS line directly. Direct lines
+        used to stop at their commitment, so their cost never reached the CVR (31 October 2026)."""
+        self.ensure_one()
+        if self.jakh_request_line_id:
+            request = self.jakh_request_line_id.request_id
+            return request.project_id, request.wbs_id
+        if self._jakh_is_direct():
+            return self.jakh_wbs_id.project_id, self.jakh_wbs_id
+        return None
+
     def write(self, values):
         if 'jakh_wbs_id' in values:
             Entry = self.env['jakh.project.control.entry'].sudo()

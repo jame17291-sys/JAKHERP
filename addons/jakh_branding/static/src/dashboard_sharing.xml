@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="spreadsheet_dashboard.DashboardAction" t-inherit-mode="extension">
+        <xpath expr="//SpreadsheetShareButton" position="attributes">
+            <attribute name="t-if">this.jakhCanShare</attribute>
+        </xpath>
+    </t>
+</templates>

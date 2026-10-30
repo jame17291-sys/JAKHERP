@@ -12,3 +12,4 @@ from . import view_as
 from . import demo_access
 from . import demo_reset
 from . import onboarding
+from . import dashboard_sharing

@@ -3269,3 +3269,8 @@ msgstr "كل التطبيقات"
 #: code:addons/jakh_branding/static/src/sidebar.js:0
 msgid "Apps"
 msgstr "التطبيقات"
+
+#. module: jakh_branding
+#: code:addons/jakh_branding/models/dashboard_sharing.py:0
+msgid "Only dashboard administrators can publish a dashboard to a public link."
+msgstr "يمكن لمسؤولي لوحات المعلومات فقط نشر لوحة معلومات عبر رابط عام."
