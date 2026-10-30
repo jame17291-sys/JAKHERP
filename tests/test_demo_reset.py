@@ -125,13 +125,14 @@ class DemoReset(unittest.TestCase):
                                  demo_app=lambda cfg: RUNNING, inspect=lambda name: self.container(),
                                  erp_shell=self.fake('step-c', step_c),
                                  stop_app=self.fake('stop'), start_app=self.fake('start'), take_copy=self.fake('copy', fake_copy),
+                                 warm_assets=self.fake('warm', {'bundles': 9, 'slowest_seconds': 10.4, 'errors': []}),
                                  run=fake_run, out=fake_out), redirect_stdout(io.StringIO()):
             tool.stage_golden(SimpleNamespace(confirm='demo'))
         return uploaded
 
     def test_golden_deletes_only_crm_held_enquiries_then_copies_with_the_erp_stopped(self):
         uploaded = self.golden_run({'enquiries': 2, 'not_in_crm': 0, 'deleted': 2, 'designations': 18, 'designations_prepared': 18})
-        self.assertEqual(self.calls, ['step-c', 'stop', 'copy', 'start'])
+        self.assertEqual(self.calls, ['step-c', 'warm', 'stop', 'copy', 'start'], 'compiled bundles go into the copy')
         self.assertTrue(any(args[:3] == ('gcloud', 'storage', 'cp') for args in uploaded))
         self.assertEqual(json.loads((tool.STATE / 'golden.json').read_text())['bucket'].split('/demo-golden/')[0], 'gs://bucket')
         self.assertEqual(json.loads(tool.CONFIG.read_text())['hostname'], 'demo.jakh.net')
@@ -187,7 +188,7 @@ class DemoReset(unittest.TestCase):
         with mock.patch.multiple(tool, config=lambda: dict(CFG), release_module=lambda: release, demo_app=lambda cfg: RUNNING,
                                  erp_shell=shell, stop_app=self.fake('stop'), start_app=self.fake('start'),
                                  take_copy=self.fake('copy', lambda cfg, folder: folder.mkdir(parents=True) or {'owner': 'x'}),
-                                 put_back=put_back, run=docker,
+                                 put_back=put_back, run=docker, warm_assets=self.fake('warm', {'bundles': 9, 'slowest_seconds': 0.4, 'errors': []}),
                                  inspect=lambda name: self.container(),
                                  alert=lambda cfg, subject, text: alerts.append((subject, text))), redirect_stdout(io.StringIO()):
             try:
@@ -196,10 +197,30 @@ class DemoReset(unittest.TestCase):
                 self.alerts = [subject for subject, _text in alerts]
                 self.alert_texts = [text for _subject, text in alerts]
 
+    def test_warming_asks_for_both_languages_and_every_bundle_and_never_stops(self):
+        pages = {'/web/login?lang=en_US': '<link href="/web/assets/aa/web.assets_frontend.min.css"/><script src="/web/assets/bb/web.assets_frontend_lazy.min.js"></script>',
+                 '/web/login?lang=ar_001': '<link href="/web/assets/cc/web.assets_frontend.rtl.min.css"/>'}
+        asked = []
+
+        def get(cfg, release, path, timeout=300):
+            asked.append(path)
+            if path in pages:
+                return 200, pages[path].encode()
+            return (500, b'') if path.endswith('.min.js') and '/0/' in path else (200, b'body')
+        with mock.patch.object(tool, 'local_get', get):
+            result = tool.warm_assets(dict(CFG), SimpleNamespace())
+        self.assertEqual(asked[:2], ['/web/login?lang=en_US', '/web/login?lang=ar_001'])
+        self.assertIn('/web/assets/cc/web.assets_frontend.rtl.min.css', asked)
+        self.assertIn('/web/assets/0/web.assets_web.rtl.min.css', asked)
+        self.assertEqual(result['bundles'], 5)
+        self.assertEqual(result['errors'], ['web.assets_web.min.js 500'])
+        with mock.patch.object(tool, 'local_get', side_effect=OSError('refused')):
+            self.assertEqual(tool.warm_assets(dict(CFG), SimpleNamespace())['errors'], ['OSError: refused'])
+
     def test_reset_restores_the_golden_copy_and_puts_every_account_back(self):
         self.reset_run({'users': 2, 'created': 1, 'updated': 1, 'unmatched': []})
         self.assertEqual(self.calls, ['JAKH_RESET_EXPORT', 'stop', 'copy', 'put_back:' + STAMP, 'start',
-                                      'JAKH_RESET_APPLY', 'JAKH_RESET_EXPORT'])
+                                      'JAKH_RESET_APPLY', 'JAKH_RESET_EXPORT', 'warm'])
         done = json.loads((tool.STATE / 'reset.receipt.json').read_text())
         self.assertEqual((done['users'], done['created'], done['updated']), (2, 1, 1))
         self.assertEqual(done['erp'], MATCH, 'the golden copy was taken from the running image')

@@ -294,6 +294,59 @@ def login_answers(cfg, release, attempts=60):
     return False
 
 
+# Odoo compiles a bundle on its first request and keeps it in the database; right-to-left bundles
+# go through rtlcss and take seconds. A golden copy taken before anyone used Arabic therefore made
+# the first Arabic visitor of every day wait (10 s for the sign-in page's styles, 31 October 2026).
+WARM_PAGES = ('/web/login?lang=en_US', '/web/login?lang=ar_001')
+WARM_BUNDLES = ('web.assets_web.min.css', 'web.assets_web.rtl.min.css', 'web.assets_web.min.js')
+ASSET_URL = re.compile(r'(?:href|src)="(/web/assets/[^"]+)"')
+
+
+def local_get(cfg, release, path, timeout=300):
+    """One GET through the gateway as the demo's address; a redirect is followed locally (by its path)."""
+    port = release.gateway_port()
+
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *args, **kwargs):
+            return None
+    opener = urllib.request.build_opener(NoRedirect)
+    for _hop in range(3):
+        request = urllib.request.Request('http://127.0.0.1:%s%s' % (port, path), headers={'Host': cfg['hostname']})
+        try:
+            with opener.open(request, timeout=timeout) as response:
+                return response.status, response.read()
+        except urllib.error.HTTPError as error:
+            location = error.headers.get('Location') or ''
+            if error.code not in (301, 302, 303, 307, 308) or not location:
+                return error.code, error.read()
+            path = '/' + location.split('://', 1)[-1].split('/', 1)[-1] if '://' in location else location
+    return 310, b''
+
+
+def warm_assets(cfg, release):
+    """Both languages' sign-in pages, the bundles they use and the signed-in bundles, so every compiled
+    bundle exists before anyone asks (and goes into a golden copy). Never stops a stage."""
+    result = {'bundles': 0, 'slowest_seconds': 0.0, 'errors': []}
+    paths = {'/web/assets/0/' + name for name in WARM_BUNDLES}
+    try:
+        for page in WARM_PAGES:
+            status, body = local_get(cfg, release, page)
+            if status != 200:
+                result['errors'].append('%s %s' % (page, status))
+            paths.update(ASSET_URL.findall(body.decode(errors='replace')))
+        for path in sorted(paths):
+            started = time.monotonic()
+            status, _body = local_get(cfg, release, path)
+            if status == 200:
+                result['bundles'] += 1
+                result['slowest_seconds'] = max(result['slowest_seconds'], round(time.monotonic() - started, 1))
+            else:
+                result['errors'].append('%s %s' % (path.rsplit('/', 1)[-1], status))
+    except Exception as error:  # noqa: BLE001 - warming is a courtesy to the next visitor, never a reason to stop
+        result['errors'].append('%s: %s' % (type(error).__name__, str(error)[:200]))
+    return result
+
+
 def stop_app(app):
     run('docker', 'stop', '--time', '45', app)
     require(not (inspect(app) or {}).get('State', {}).get('Running'), '%s did not stop' % app)
@@ -441,6 +494,7 @@ def stage_golden(args):
             'Prepare every designation for View as first (tenant.py --tenant demo demo-access-key)')
     ok, reason = release.restart_check(app)
     require(ok, '%s would refuse to start again (%s); it was NOT stopped' % (app, reason))
+    warmed = warm_assets(cfg, release)  # compiled bundles of both languages go into the copy
     folder = STATE / 'golden' / stamp()
     stop_app(app)
     try:
@@ -456,7 +510,7 @@ def stage_golden(args):
     private_write(STATE / 'golden.json', json.dumps({'stamp': folder.name, 'bucket': destination, 'erp': erp}) + '\n')
     private_write(CONFIG, json.dumps(cfg, indent=1, sort_keys=True) + '\n')
     prune(STATE / 'golden', KEEP_GOLDEN)
-    report(receipt('golden', {'stamp': folder.name, 'bucket': destination, 'app': app, 'erp': erp, 'step_c': step_c,
+    report(receipt('golden', {'stamp': folder.name, 'bucket': destination, 'app': app, 'erp': erp, 'step_c': step_c, 'assets': warmed,
                               'bytes': {name: details['bytes'] for name, details in manifest['files'].items()}}))
 
 
@@ -517,8 +571,9 @@ def reset(cfg, release, run_folder):
         start_app(cfg, app, release)
         reason = error if isinstance(error, Stop) else '%s: %s' % (type(error).__name__, error)
         raise Stop('%s; the database as it was before the reset is back' % reason) from None
+    warmed = warm_assets(cfg, release)
     return {'app': app, 'erp': running, 'golden': golden.name, 'users': len(state['users']), 'created': applied['created'],
-            'updated': applied['updated']}
+            'updated': applied['updated'], 'assets': warmed}
 
 
 def account_keys(state):

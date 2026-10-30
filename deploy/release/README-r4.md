@@ -419,6 +419,10 @@ kept.
   signed-in backend (home, an area, search, View as, Arabic) before retaking the golden copy.
 - Designations are unchanged, so View as users stay prepared; retake the golden copy after the
   cut-over (a new image, the budget lines).
+- `demo_reset.py` compiles both languages' bundles before the golden copy and after each nightly
+  restore (`warm_assets`). The golden copy had none of the right-to-left bundles, so the first
+  Arabic visitor of every day waited for rtlcss (10.4 s for the sign-in page's styles, measured
+  31 October). The golden and reset receipts show `"assets": {"bundles": …, "errors": []}`.
 - Owner steps: every VM line starts with a hostname check; the rollback stays out of the code
   blocks.
 
