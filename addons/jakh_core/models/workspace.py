@@ -12,12 +12,13 @@ from .foundation import FINANCE_ONLY_MARGIN_ACTIONS, FINANCE_ONLY_MARGIN_MENUS
 
 # Shown in every workspace: home, approvals, messages, own tasks and employee self-service.
 # Project exceptions moved from Reports to My Work (31 October 2026); their own groups still
-# decide who sees them.
+# decide who sees them. My Dashboard (the board module, once the base image carries it) is for
+# everyone, so it shows in Reports > Saved Dashboards even where the workspace has no Reports.
 ESSENTIAL_MENUS = (
     'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_my_activities', 'jakh_core.menu_guides',
     'jakh_core.menu_approval_delegations', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
-    'jakh_operations.menu_project_threshold_alerts',
+    'jakh_operations.menu_project_threshold_alerts', 'board.menu_board_my_dash',
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
 AREA_ROOTS = (

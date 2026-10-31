@@ -134,7 +134,7 @@ class CostSnapshot(models.Model):
         today = fields.Date.context_today(self)
         period = period or (date(today.year, today.month, 1) - timedelta(days=1))
         snapshots = self._take(self.env['project.project'].browse(project_ids), period)
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'list,form', 'name': _('Cost snapshots'),
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'list,form', 'name': _('Month-end cost history'),
                 'domain': [('id', 'in', snapshots.ids)]}
 
 
