@@ -133,10 +133,12 @@ class TestRecordingRoutes(RecordingCase):
         self.parameters.set_int(policy.MAX_UPLOAD_MB, 1)
         try:
             too_large = self.upload(contract, b'0' * (1024 * 1024 + 10)).status_code
-        except requests.exceptions.ConnectionError:
-            # The 413 is answered before the body is read, so the client may still be
-            # sending when the server closes the connection.
+        except (requests.exceptions.ConnectionError, requests.exceptions.ChunkedEncodingError):
+            # The 413 is answered before the body is read, so the server may close the
+            # connection while the client is still sending or reading the answer.
             too_large = 413
+        # The server closed that connection; drop it so the next upload cannot reuse a dead socket.
+        self.opener.close()
         self.assertEqual(too_large, 413)
         self.parameters.set_int(policy.MAX_UPLOAD_MB, 1024)
         self.assertFalse(artifact.media_id)
