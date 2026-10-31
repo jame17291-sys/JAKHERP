@@ -866,3 +866,63 @@ msgstr "%s مستخلصات"
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%s cost entries"
 msgstr "%s قيود تكلفة"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m01
+msgid "Mobilisation status"
+msgstr "حالة التجهيز"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m01
+msgid "Where each project's mobilisation plan stands."
+msgstr "موقف خطة التجهيز لكل مشروع."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m01
+msgid "Project managers, Director"
+msgstr "مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m02
+msgid "Mobilisation assets by source and cost"
+msgstr "أصول التجهيز حسب المصدر والتكلفة"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m02
+msgid "What each mobilisation brings to site, where from and at what cost."
+msgstr "ما يجلبه كل تجهيز إلى الموقع ومن أين وبأي تكلفة."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m02
+msgid "Project managers, plant team"
+msgstr "مديرو المشاريع، فريق الآليات والمعدات"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m03
+msgid "Preliminaries recovery"
+msgstr "استرداد الأعمال التمهيدية"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m03
+msgid "Fixed and time-related preliminaries: cost against what the client has paid for them."
+msgstr "الأعمال التمهيدية الثابتة والمرتبطة بالمدة: التكلفة مقابل ما دفعه العميل عنها."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m03
+msgid "Quantity surveyors, project managers, Director"
+msgstr "مهندسو حصر الكميات، مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m04
+msgid "Demobilisation returns, off-hire and write-offs"
+msgstr "مرتجعات فك التجهيز وإنهاء الاستئجار والشطب"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m04
+msgid "What came back from site, what went off hire and what was written off."
+msgstr "ما عاد من الموقع وما انتهى استئجاره وما شُطب."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m04
+msgid "Project managers, stores"
+msgstr "مديرو المشاريع، المخازن"

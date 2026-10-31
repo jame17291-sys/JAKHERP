@@ -230,6 +230,63 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   brings WBS & Budgets into the Commercial and Tendering Managers' workspaces. Workspaces an
   administrator customised with Reports gain the new places on upgrade.
 
+### S03 — Report catalogue and datasets (built 31 October)
+
+- **One catalogue of every report.** `jakh.report.catalogue` (jakh_core) lists the 87 reports of the
+  plan: the 84 of the design with the critique's corrected statuses, plus the VAT summary (F05), the
+  ledger-to-accounts reconciliation (Z08) and data-quality exceptions (Z09). Each module ships its own
+  entries in `data/report_catalogue.xml`, native Odoo reports included (Invoice Analysis, Purchase
+  Analysis, Moves Analysis, Pipeline Analysis, maintenance, fleet, timesheet and time-off reports). An
+  entry has a code, its one name (the same as its menu), subject, purpose, who uses it, where it lives,
+  how it shows, what files it gives, how current it is, the team that owns its figures and, for the new
+  datasets, its formulas and signs. 55 entries are available; the 32 not built yet (the plan's later
+  reports and the plant, mobilisation and other slices still to come) are listed for the plan and never
+  shown to users. Directors and administrators review the whole list in Settings & Administration ›
+  Report catalogue; it is read-only there, because each update reloads it from the modules.
+- **The Reports hub.** Reports now opens a page with a search box and the catalogue by subject: for
+  each report its purpose, who uses it, where it lives, how it shows and an Open button that opens it
+  where it lives (never a copy). A person sees only entries that are available, meant for one of their
+  groups, whose action they may open (its groups, then read access to its model, as the dashboard
+  checks) and whose menu their workspace shows (critique 63): a Quantity Surveyor who may open the CVR
+  but has no Reports in the workspace does not get it in the hub either. Pages in the Reports menu that
+  the catalogue does not list (Monthly cost movement, until R3 merges it) appear under "More in
+  Reports", so the hub never hides a way in. Pins are dropped (critique 65): My Dashboard does that job.
+- **Budget vs committed vs actual by cost type** (C02) replaces the ledger pivot "Cost by cost type" in
+  Reports › Project cost & forecast. It reads `jakh.project.cost.analysis`, a read-only SQL view with
+  one row per project, WBS line, BOQ item, cost type, cost source and month: revised budget (budget
+  lines, the part of each WBS budget they do not break down, and approved budget revisions), committed,
+  received, actual cost, certified and billed revenue. What has no cost type (unbroken budget,
+  revisions without a cost type, costs recorded without one, revenue) sits under "Not by cost type", so
+  the totals equal the CVR's revised budget and the ledger's facts (critique 30; tested). Facts recorded
+  before 31 October 2026 show the cost source their source document gives; the ledger is not rewritten
+  (critique 20). Amounts need financial-data rights; rows follow the ledger's company and project rules.
+  Favourites saved on the old screen move to Cost ledger detail on upgrade.
+- **Portfolio health** (E01): `jakh.project.portfolio.summary` holds one row per active project with
+  revised budget, committed, actual, forecast at completion, contract value, certified, billed, forecast
+  margin, fade against the original margin, margin %, CPI, SPI, physical progress and open exceptions,
+  from the dashboard portfolio's own calculation. The hourly threshold run refreshes it; Directors and
+  Finance can refresh it at once.
+- **Ledger-to-accounts reconciliation** (Z08, critique 31), in Reports › Audit & data quality: per
+  project and month, cost posted to the project's analytic account against actual cost in project
+  control. A difference is cost one has and the other has not, such as bills of direct purchase orders
+  before S01. Labour charged from timesheets is shown apart (the timesheet is its analytic cost).
+- **Data-quality exceptions** (Z09, critique 59): costs without a cost type and released WBS budgets not
+  broken down by cost type, each with a link to its record. Diary plant not linked to a unit cannot be
+  checked yet (diary equipment lines name plant as text; E3 links them), nor hire-ins without a hire
+  order (hire-ins arrive with E6); each slice adds its check through `_jakh_quality_queries`.
+- **VAT summary by return box** (F05, critique 59), in Reports › Commercial & cash: posted amounts and VAT
+  by box of the UAE VAT201 return, read from the tax tags on journal items and signed as the engine's
+  tax report does. Working figures for the accountant to check; the return itself is prepared and filed
+  outside JAKH. No filing claim is made.
+- **Month-end cost history** is the one name of the cost snapshots screen (C05); merging Monthly cost
+  movement into it and the cost-type history are R3 (critique 60).
+- **My Dashboard (`board`).** The next base image carries the `board` module (added to
+  `deploy/runtime-modules.json`); releases are source overlays and cannot add upstream modules, so My
+  Dashboard arrives with that image. No JAKH module depends on it: the menu placement (first in Reports ›
+  Saved Dashboards), the always-shown menu list and its catalogue entry (Z03) look it up by XML ID and stay
+  silent while it is missing. Once installed, every designation sees My Dashboard (critique 18).
+- Public dashboard links were already limited to dashboard administrators on main (critique 56).
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).

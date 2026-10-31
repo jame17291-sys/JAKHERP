@@ -36,3 +36,4 @@ from . import test_landed_costs
 from . import test_schedule_import
 from . import test_cost_source
 from . import test_reports_menu
+from . import test_report_catalogue

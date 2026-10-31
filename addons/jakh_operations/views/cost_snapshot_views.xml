@@ -18,7 +18,7 @@
   <record id="cost_snapshot_search" model="ir.ui.view"><field name="name">jakh.cost.snapshot.search</field><field name="model">jakh.cost.snapshot</field><field name="arch" type="xml">
     <search><field name="project_id"/><filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/><filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
       <separator/><filter name="period" string="Period" date="period"/><group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_period" string="Period" context="{'group_by': 'period:month'}"/></group></search></field></record>
-  <record id="action_cost_snapshots" model="ir.actions.act_window"><field name="name">Cost snapshots</field><field name="res_model">jakh.cost.snapshot</field><field name="view_mode">list,form</field>
+  <record id="action_cost_snapshots" model="ir.actions.act_window"><field name="name">Month-end cost history</field><field name="res_model">jakh.cost.snapshot</field><field name="view_mode">list,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No month-end snapshots yet</p><p>Each month JAKH drafts a snapshot of every project's cost report. Finance approves it to lock the month; the next month shows its movement against it.</p></field></record>
 
   <record id="cost_snapshot_line_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.line.list</field><field name="model">jakh.cost.snapshot.line</field><field name="arch" type="xml">
@@ -52,7 +52,7 @@
       <field name="interval_number">1</field><field name="interval_type">months</field><field name="nextcall" eval="(DateTime.today().replace(day=1) + relativedelta(months=1, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/></record>
   </data>
 
-  <menuitem id="menu_cost_snapshots" name="Cost snapshots" parent="jakh_core.menu_reports_cost" action="action_cost_snapshots" sequence="50"
+  <menuitem id="menu_cost_snapshots" name="Month-end cost history" parent="jakh_core.menu_reports_cost" action="action_cost_snapshots" sequence="50"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
   <menuitem id="menu_cost_movement" name="Monthly cost movement" parent="jakh_core.menu_reports_cost" action="action_cost_movement" sequence="60"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>

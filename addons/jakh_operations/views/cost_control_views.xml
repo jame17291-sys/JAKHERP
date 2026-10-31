@@ -63,11 +63,30 @@
     </xpath>
   </field></record>
 
-  <record id="control_entry_pivot_cost_type" model="ir.ui.view"><field name="name">jakh.project.control.entry.pivot.cost.type</field><field name="model">jakh.project.control.entry</field><field name="arch" type="xml">
-    <pivot string="Cost by cost type" sample="1"><field name="wbs_id" type="row"/><field name="cost_type" type="col"/><field name="amount" type="measure"/></pivot></field></record>
-  <record id="action_cost_by_type" model="ir.actions.act_window"><field name="name">Cost by cost type</field><field name="res_model">jakh.project.control.entry</field><field name="view_mode">pivot,list,graph</field>
-    <field name="view_id" ref="control_entry_pivot_cost_type"/><field name="domain">[('entry_type', 'in', ('commitment', 'actual_cost'))]</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No costs yet</p><p>Commitments and actual costs per WBS line and cost type: material, labour, equipment, subcontract, preliminaries and other.</p></field></record>
+  <!-- Budget vs committed vs actual by cost type (C02, 31 October 2026): the cost analysis dataset replaces
+       the ledger pivot "Cost by cost type". Its totals equal the CVR's revised budget and the ledger's
+       facts; what is not broken down by cost type has a column of its own. -->
+  <record id="cost_analysis_pivot" model="ir.ui.view"><field name="name">jakh.project.cost.analysis.pivot</field><field name="model">jakh.project.cost.analysis</field><field name="arch" type="xml">
+    <pivot string="Budget vs committed vs actual by cost type"><field name="project_id" type="row"/><field name="cost_type" type="col"/>
+      <field name="budget" type="measure"/><field name="commitment" type="measure"/><field name="actual" type="measure"/></pivot></field></record>
+  <record id="cost_analysis_graph" model="ir.ui.view"><field name="name">jakh.project.cost.analysis.graph</field><field name="model">jakh.project.cost.analysis</field><field name="arch" type="xml">
+    <graph string="Budget vs committed vs actual by cost type" type="bar"><field name="cost_type"/><field name="budget" type="measure"/><field name="actual" type="measure"/></graph></field></record>
+  <record id="cost_analysis_list" model="ir.ui.view"><field name="name">jakh.project.cost.analysis.list</field><field name="model">jakh.project.cost.analysis</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0"><field name="date"/><field name="project_id"/><field name="wbs_id"/><field name="contract_line_id" optional="show"/><field name="cost_type"/>
+      <field name="cost_source" optional="show"/><field name="budget" sum="Revised budget"/><field name="commitment" sum="Committed"/><field name="receipt" sum="Received" optional="show"/>
+      <field name="actual" sum="Actual cost"/><field name="certified" sum="Certified revenue" optional="hide"/><field name="billed" sum="Billed revenue" optional="hide"/>
+      <field name="currency_id" column_invisible="1"/></list></field></record>
+  <record id="cost_analysis_search" model="ir.ui.view"><field name="name">jakh.project.cost.analysis.search</field><field name="model">jakh.project.cost.analysis</field><field name="arch" type="xml">
+    <search><field name="project_id"/><field name="wbs_id"/><field name="contract_line_id"/>
+      <filter name="prelims" string="Preliminaries" domain="['|', ('cost_type', '=', 'preliminaries'), ('is_prelims', '=', True)]"/>
+      <filter name="not_by_type" string="Not by cost type" domain="[('cost_type', '=', 'unallocated')]"/>
+      <separator/><filter name="date" string="Month" date="date"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/>
+        <filter name="group_boq" string="BOQ item" context="{'group_by': 'contract_line_id'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/>
+        <filter name="group_cost_source" string="Cost source" context="{'group_by': 'cost_source'}"/><filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="action_cost_analysis" model="ir.actions.act_window"><field name="name">Budget vs committed vs actual by cost type</field><field name="res_model">jakh.project.cost.analysis</field><field name="view_mode">pivot,graph,list</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No budgets or costs yet</p><p>Revised budget, committed, received and actual cost, certified and billed revenue by project, WBS line, BOQ item, cost type, cost source and month. Budget its budget lines do not break down, revisions without a cost type and revenue sit under "Not by cost type", so the totals equal the cost report (CVR).</p></field></record>
   <record id="control_entry_search" model="ir.ui.view"><field name="name">jakh.project.control.entry.search</field><field name="model">jakh.project.control.entry</field><field name="arch" type="xml">
     <search><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="partner_id"/><field name="source_key"/>
       <filter name="commitments" string="Commitments" domain="[('entry_type', '=', 'commitment')]"/><filter name="actuals" string="Actual costs" domain="[('entry_type', '=', 'actual_cost')]"/><filter name="receipts" string="Received" domain="[('entry_type', '=', 'receipt')]"/><filter name="revisions" string="Budget revisions" domain="[('entry_type', '=', 'budget_revision')]"/>
@@ -83,7 +102,7 @@
       <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
   <record id="action_budget_lines" model="ir.actions.act_window"><field name="name">Budget by cost type</field><field name="res_model">jakh.wbs.budget.line</field><field name="view_mode">list,pivot</field>
     <field name="view_id" ref="budget_line_list_report"/><field name="context">{'search_default_group_project': 1, 'search_default_group_cost_type': 1}</field></record>
-  <menuitem id="menu_cost_by_type" name="Cost by cost type" parent="jakh_core.menu_reports_cost" action="action_cost_by_type" sequence="20"
+  <menuitem id="menu_cost_by_type" name="Budget vs committed vs actual by cost type" parent="jakh_core.menu_reports_cost" action="action_cost_analysis" sequence="20"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <!-- The budget breakdown itself, kept with the WBS budget. -->
   <menuitem id="menu_budget_lines" name="Budget by cost type" parent="jakh_core.menu_wbs" action="action_budget_lines" sequence="25"

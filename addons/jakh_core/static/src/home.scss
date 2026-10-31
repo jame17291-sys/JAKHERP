@@ -136,6 +136,63 @@
     .oi { color: var(--jakh-home-teal); font-size: 22px; }
     .jakh-area-go { margin-inline-start: auto; font-size: 18px; }
 }
+// Reports hub (R2, 31 October 2026): the report catalogue by subject.
+.jakh-hub-intro { margin: 4px 0 0; color: #5b6d73; font-size: 14px; }
+.jakh-hub-search { margin-bottom: 24px; }
+.jakh-hub-note { max-width: 1100px; margin: 0 auto 16px; }
+.jakh-hub-sections {
+    display: grid;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.jakh-hub-section h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 600;
+    small { color: #5b6d73; font-weight: 400; }
+}
+.jakh-hub-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--jakh-home-line);
+    border-radius: 12px;
+    background: #fff;
+}
+.jakh-hub-entry {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    & + & { border-top: 1px solid var(--jakh-home-line); }
+    h3 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 15px; font-weight: 600; }
+    p { margin: 4px 0 0; }
+}
+.jakh-hub-text { flex: 1; min-width: 0; }
+.jakh-hub-code { color: var(--jakh-home-teal); font-size: 12px; font-weight: 700; }
+.jakh-hub-purpose { color: var(--jakh-home-ink); }
+.jakh-hub-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    color: #5b6d73;
+    font-size: 12.5px;
+}
+.jakh-hub-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+    li { padding: 1px 8px; border-radius: 10px; background: var(--jakh-home-tile); color: var(--jakh-home-teal); font-size: 12px; }
+    .jakh-hub-file { background: #f1f3f2; color: #20333b; }
+}
+.jakh-hub-open { flex: none; }
 .jakh-search-button {
     display: inline-flex;
     align-items: center;
@@ -157,6 +214,7 @@
     .jakh-search-button { min-width: 0; .jakh-search-label, kbd { display: none; } }
     .jakh-home-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 20px 10px; }
     .jakh-home-icon { width: 54px; height: 54px; .oi { font-size: 28px; } }
+    .jakh-hub-entry { flex-direction: column; align-items: stretch; }
 }
 
 // Guides: journeys on the left, their steps on the right.

@@ -80,6 +80,7 @@ msgstr "منفّذ الإجراء"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/dashboard.py:0
+#: code:addons/jakh_core/models/report_catalogue.py:0
 msgid "An internal account is required."
 msgstr "يلزم استخدام حساب داخلي."
 
@@ -136,6 +137,7 @@ msgstr "نظرة عامة على الأعمال والمشاريع"
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_audit
 #: model:ir.ui.menu,name:jakh_core.menu_audit
+#: model:jakh.report.catalogue,name:jakh_core.report_z06
 msgid "Business Audit"
 msgstr "سجل تدقيق الأعمال"
 
@@ -163,6 +165,7 @@ msgstr "المستخلصات بانتظار الاعتماد"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__code
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__code
 msgid "Code"
 msgstr "الرمز"
 
@@ -175,6 +178,7 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__company_id
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__level__company
 msgid "Company"
 msgstr "الشركة"
 
@@ -258,6 +262,7 @@ msgstr "أنشئ مسودة لهيكل تقسيم العمل ثم اعتمدها
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -268,6 +273,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -280,6 +286,7 @@ msgstr "العملة"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 #: model:ir.ui.menu,name:jakh_core.menu_dashboard
+#: code:addons/jakh_core/static/src/home.js:0
 msgid "Dashboard"
 msgstr "لوحة المعلومات"
 
@@ -308,6 +315,7 @@ msgstr "التفاصيل"
 #: model:ir.model.fields,field_description:jakh_core.field_res_company__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -348,6 +356,7 @@ msgstr "مهندس التكاليف والتقدير"
 #. module: jakh_core
 #: model:ir.ui.menu,name:account.menu_finance
 #: model:res.groups,name:jakh_core.group_finance
+#: model:jakh.report.catalogue,audience:jakh_core.report_f03
 msgid "Finance"
 msgstr "المالية"
 
@@ -397,6 +406,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_core.field_res_company__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -494,6 +504,7 @@ msgstr "العمالة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -504,6 +515,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -570,6 +582,7 @@ msgstr "مهامي"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -726,6 +739,8 @@ msgstr "مالك المنصة"
 #: model:res.groups,name:jakh_core.group_procurement
 #: model:ir.ui.menu,name:jakh_core.menu_area_procurement
 #: model:ir.actions.client,name:jakh_core.action_area_procurement
+#: model:jakh.report.catalogue,audience:jakh_core.report_p02
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__procurement
 msgid "Procurement"
 msgstr "الشراء"
 
@@ -739,6 +754,7 @@ msgstr "الشراء"
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 #: code:addons/jakh_core/models/global_search.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__level__project
 msgid "Project"
 msgstr "المشروع"
 
@@ -886,11 +902,13 @@ msgstr "المملكة العربية السعودية"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:spreadsheet_dashboard.spreadsheet_dashboard_menu_root
+#: model:jakh.report.catalogue,name:jakh_core.report_z02
 msgid "Saved Dashboards"
 msgstr "لوحات المعلومات المحفوظة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__sequence
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__sequence
 msgid "Sequence"
 msgstr "تسلسل"
 
@@ -1582,6 +1600,8 @@ msgstr "نطاق المستندات المالية"
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__available
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__status__standard
+#: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
 msgid "Available"
 msgstr "متاح"
 
@@ -3555,7 +3575,9 @@ msgid "Contacts"
 msgstr "جهات الاتصال"
 
 #. module: jakh_core
+#. odoo-javascript
 #: model:ir.ui.menu,name:calendar.mail_menu_calendar
+#: code:addons/jakh_core/static/src/home.js:0
 msgid "Calendar"
 msgstr "التقويم"
 
@@ -3785,6 +3807,8 @@ msgstr "رمز التكلفة"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__status
+#: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -4181,6 +4205,7 @@ msgstr "الرحلات الرئيسية في JAKH خطوة بخطوة. يفتح 
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.xml:0
 #: code:addons/jakh_core/static/src/approvals.xml:0
+#: code:addons/jakh_core/static/src/home.xml:0
 msgid "Open"
 msgstr "فتح"
 
@@ -4718,6 +4743,7 @@ msgstr "التفويضات"
 #: model:ir.ui.menu,name:jakh_core.menu_approval_requests
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_graph
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_pivot
+#: model:jakh.report.catalogue,name:jakh_core.report_z05
 msgid "Approval history"
 msgstr "سجل الاعتمادات"
 
@@ -4982,6 +5008,7 @@ msgstr "الخطوة التالية"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/journey.js:0
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__later
 msgid "Later"
 msgstr "لاحقاً"
 
@@ -5294,3 +5321,523 @@ msgstr "تكلفة المشروع وتوقعاته"
 #: model:ir.ui.menu,name:spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration
 msgid "Dashboard configuration"
 msgstr "إعداد لوحات المعلومات"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,name:jakh_core.report_f03
+msgid "Invoice Analysis"
+msgstr "تحليل الفاتورة"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_f03
+msgid "Invoiced amounts by customer, supplier, product and month. Cashflow Analysis and Analytic Report sit beside it."
+msgstr "المبالغ المفوترة حسب العميل والمورد والمنتج والشهر. ويجاورها تحليل التدفق النقدي والتقرير التحليلي."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,name:jakh_core.report_p02
+msgid "Purchase Analysis"
+msgstr "تحليل المشتريات"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_p02
+msgid "Ordered, received and billed quantities and amounts by supplier and product."
+msgstr "الكميات والمبالغ المطلوبة والمستلمة والمفوترة حسب المورد والمنتج."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,name:jakh_core.report_s04
+msgid "Moves Analysis"
+msgstr "تحليل الحركات"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_s04
+msgid "Stock moves by product, location and date; valuation sits beside it."
+msgstr "حركات المخزون حسب المنتج والموقع والتاريخ؛ ويجاوره تقييم المخزون."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_s04
+msgid "Stores, Finance"
+msgstr "المخازن، المالية"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,name:jakh_core.report_t03
+msgid "Pipeline Analysis"
+msgstr "تحليل مخطط سير العمل"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_t03
+msgid "Opportunities by stage, owner and expected value."
+msgstr "الفرص حسب المرحلة والمسؤول والقيمة المتوقعة."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_t03
+msgid "Business development"
+msgstr "تطوير الأعمال"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_z02
+msgid "Dashboards published for your job title."
+msgstr "لوحات المعلومات المنشورة لمسماك الوظيفي."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_z02
+msgid "Each job title"
+msgstr "كل مسمى وظيفي"
+
+#. module: jakh_core
+#. odoo-javascript
+#: model:jakh.report.catalogue,name:jakh_core.report_z03
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "My Dashboard"
+msgstr "لوحة بياناتي"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_z03
+msgid "Your own page of lists, pivots and graphs added from any screen."
+msgstr "صفحتك الخاصة من القوائم والجداول المحورية والرسوم المضافة من أي شاشة."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_z03
+msgid "Everyone"
+msgstr "الجميع"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_z05
+msgid "Approval requests and how long each step waited."
+msgstr "طلبات الاعتماد والمدة التي انتظرتها كل خطوة."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_z05
+msgid "Director, administrators"
+msgstr "مدير الإنشاءات، المسؤولون"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_z06
+msgid "Who did what to which business record, and when."
+msgstr "من فعل ماذا وبأي سجل أعمال ومتى."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_z06
+msgid "Auditors"
+msgstr "المدققون"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,name:jakh_core.report_z07
+msgid "Report usage"
+msgstr "استخدام التقارير"
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,purpose:jakh_core.report_z07
+msgid "Which reports are opened, by whom and how often."
+msgstr "أي التقارير تُفتح ومن يفتحها وكم مرة."
+
+#. module: jakh_core
+#: model:jakh.report.catalogue,audience:jakh_core.report_z07
+msgid "Administrators"
+msgstr "المسؤولون"
+
+#. module: jakh_core
+#: model:ir.model.constraint,message:jakh_core.constraint_jakh_report_catalogue_code_unique
+msgid "A catalogue code is used once."
+msgstr "يُستخدم رمز الفهرس مرة واحدة فقط."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__action_ref
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__native
+msgid "An Odoo report the hub links to."
+msgstr "تقرير من Odoo يرتبط به مركز التقارير."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__build
+msgid "Build"
+msgstr "إنشاء"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__cash_finance
+msgid "Cash and finance"
+msgstr "النقدية والمالية"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__code
+msgid "Catalogue code, such as C01: the letter is the subject."
+msgstr "رمز الفهرس، مثل C01: الحرف يدل على الموضوع."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__exports
+msgid "Comma-separated files it gives: xlsx, pdf, csv."
+msgstr "الملفات التي يقدمها، مفصولة بفواصل: xlsx، pdf، csv."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__display
+msgid "Comma-separated: list, pivot, graph, form, calendar, kanban, dashboard, spreadsheet, board."
+msgstr "مفصولة بفواصل: list، pivot، graph، form، calendar، kanban، dashboard، spreadsheet، board."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__commercial
+msgid "Commercial"
+msgstr "الشؤون التجارية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__daily
+msgid "Daily"
+msgstr "يومي"
+
+#. module: jakh_core
+#: model_terms:ir.actions.act_window,help:jakh_core.action_report_catalogue
+msgid "Each module lists its reports here. The Reports hub shows each person the available ones they may open."
+msgstr "تُدرج كل وحدة تقاريرها هنا. ويعرض مركز التقارير لكل شخص التقارير المتاحة التي يمكنه فتحها."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Every report you can open, by subject. Each one opens where it lives."
+msgstr "كل تقرير يمكنك فتحه، حسب الموضوع. يُفتح كل تقرير في مكانه."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__executive
+msgid "Executive and portfolio"
+msgstr "الإدارة التنفيذية والمحفظة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__exports
+msgid "Exports"
+msgstr "الملفات المصدّرة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "Form"
+msgstr "نموذج"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__kpi_notes
+msgid "Formulas, signs and which direction is good, for the figures this report shows."
+msgstr "المعادلات والإشارات واتجاه التحسن للأرقام التي يعرضها هذا التقرير."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__frequency
+msgid "Frequency"
+msgstr "التكرار"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "Graph"
+msgstr "رسم بياني"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__hourly
+msgid "Hourly"
+msgstr "كل ساعة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__frequency
+msgid "How current its figures are."
+msgstr "مدى حداثة أرقامه."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__improve
+msgid "Improve"
+msgstr "تحسين"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "Kanban"
+msgstr "كانبان"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__keep
+msgid "Keep"
+msgstr "إبقاء"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__level
+msgid "Level"
+msgstr "المستوى"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__link
+msgid "Link"
+msgstr "ربط"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "List"
+msgstr "قائمة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__live
+msgid "Live"
+msgstr "مباشر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Loading your reports…"
+msgstr "جارٍ تحميل تقاريرك…"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__kpi_notes
+msgid "Measures and conventions"
+msgstr "المقاييس والاصطلاحات"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__merge
+msgid "Merge"
+msgstr "دمج"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__mobilisation
+msgid "Mobilisation and preliminaries"
+msgstr "التجهيز والأعمال التمهيدية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__monthly
+msgid "Monthly"
+msgstr "شهري"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "More in Reports"
+msgstr "المزيد في التقارير"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__move
+msgid "Move"
+msgstr "نقل"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__native
+msgid "Native"
+msgstr "من Odoo"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "No report is open to you yet. Your administrator decides what each job title sees."
+msgstr "لا يوجد تقرير متاح لك بعد. يحدد المسؤول ما يراه كل مسمى وظيفي."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "No report matches. Try a shorter word."
+msgstr "لا يوجد تقرير مطابق. جرّب كلمة أقصر."
+
+#. module: jakh_core
+#: model_terms:ir.actions.act_window,help:jakh_core.action_report_catalogue
+msgid "No reports catalogued"
+msgstr "لا توجد تقارير مفهرسة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__status__later
+#: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
+msgid "Not built yet"
+msgstr "لم يُنشأ بعد"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
+msgid "Odoo reports"
+msgstr "تقارير Odoo"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__status
+msgid "Only available entries are shown in the Reports hub."
+msgstr "لا تظهر في مركز التقارير إلا البنود المتاحة."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__owner_group_id
+msgid "Owned by"
+msgstr "الجهة المسؤولة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__people
+msgid "People and labour"
+msgstr "الأفراد والعمالة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "Pivot"
+msgstr "جدول محوري"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__plan_status
+#: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
+msgid "Plan"
+msgstr "الخطة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__plant
+msgid "Plant, equipment and tools"
+msgstr "الآليات والمعدات والأدوات"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__level__both
+msgid "Project and company"
+msgstr "المشروع والشركة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__project_cost
+msgid "Project cost and forecast"
+msgstr "تكلفة المشروع وتوقعاته"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__purpose
+msgid "Purpose"
+msgstr "الغرض"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_report_catalogue
+#: model:ir.ui.menu,name:jakh_core.menu_report_catalogue
+msgid "Report catalogue"
+msgstr "فهرس التقارير"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_report_catalogue
+msgid "Report catalogue entry"
+msgstr "بند فهرس التقارير"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__status__deprecated
+msgid "Retired"
+msgstr "متوقف"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Search reports"
+msgstr "البحث في التقارير"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Search reports by name, purpose or who uses them"
+msgstr "ابحث في التقارير بالاسم أو الغرض أو من يستخدمها"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__display
+msgid "Shown as"
+msgstr "طريقة العرض"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__group_ids
+msgid "Shown to"
+msgstr "يظهر لـ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__group_ids
+msgid "Shown to people with one of these groups (empty: everyone). Their rights, the report's own access and their workspace still decide."
+msgstr "يظهر لمن يملك إحدى هذه المجموعات (فارغ: الجميع). وتبقى صلاحياتهم وصلاحيات التقرير نفسه ومساحة عملهم هي الحاكمة."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__site_quality
+msgid "Site, schedule, quality and HSE"
+msgstr "الموقع والبرنامج الزمني والجودة والصحة والسلامة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "Spreadsheet"
+msgstr "جدول بيانات"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__stores
+msgid "Stores"
+msgstr "المخازن"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__subcontracts
+msgid "Subcontracts"
+msgstr "عقود الباطن"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__section
+#: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
+msgid "Subject"
+msgstr "الموضوع"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__system
+msgid "System and governance"
+msgstr "النظام والحوكمة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__tender
+msgid "Tender and estimating"
+msgstr "المناقصات والتقدير"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__home_menu_id
+msgid "The menu the report opens from. Empty: the first menu that opens its action."
+msgstr "القائمة التي يُفتح منها التقرير. فارغ: أول قائمة تفتح إجراءه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.js:0
+msgid "The report list could not be loaded."
+msgstr "تعذر تحميل قائمة التقارير."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__name
+msgid "The report's one name: the same in its menu, the hub, role centres and its PDF."
+msgstr "الاسم الوحيد للتقرير: هو نفسه في قائمته ومركز التقارير ومراكز الأدوار وملف PDF."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__owner_group_id
+msgid "The team that answers for its figures."
+msgstr "الفريق المسؤول عن أرقامه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/report_catalogue.py:0
+msgid "Use the listed display and export codes for catalogue entry %s."
+msgstr "استخدم رموز العرض والتصدير المدرجة لبند الفهرس %s."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__weekly
+msgid "Weekly"
+msgstr "أسبوعي"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__purpose
+msgid "What the report answers, in one line."
+msgstr "ما يجيب عنه التقرير، في سطر واحد."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__plan_status
+msgid "What the reports plan of 31 October 2026 decided for it."
+msgstr "ما قررته له خطة التقارير في 31 أكتوبر 2026."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__home_menu_id
+msgid "Where it lives"
+msgstr "مكانه"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Where it lives:"
+msgstr "مكانه:"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__audience
+msgid "Who uses it"
+msgstr "من يستخدمه"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Who uses it:"
+msgstr "من يستخدمه:"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__action_ref
+msgid "XML ID of the action to open, read when the hub loads. Empty: the menu's action."
+msgstr "معرّف XML للإجراء الذي يُفتح، ويُقرأ عند تحميل مركز التقارير. فارغ: إجراء القائمة."

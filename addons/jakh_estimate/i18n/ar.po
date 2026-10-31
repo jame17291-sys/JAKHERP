@@ -705,6 +705,7 @@ msgstr "تقتصر صلاحية الاطلاع على مبالغ دراسة ال
 #. module: jakh_estimate
 #: model:ir.actions.act_window,name:jakh_estimate.action_estimate_analysis
 #: model:ir.ui.menu,name:jakh_estimate.menu_estimate_analysis
+#: model:jakh.report.catalogue,name:jakh_estimate.report_t02
 msgid "Estimate analysis"
 msgstr "تحليل دراسات التكاليف"
 
@@ -3890,6 +3891,7 @@ msgstr "العميل"
 #. module: jakh_estimate
 #: model:ir.actions.act_window,name:jakh_estimate.action_tender_register
 #: model:ir.ui.menu,name:jakh_estimate.menu_tender_register
+#: model:jakh.report.catalogue,name:jakh_estimate.report_t01
 msgid "Tender register"
 msgstr "سجل المناقصات"
 
@@ -3936,3 +3938,38 @@ msgstr "الأسئلة الموجهة إلى العميل وإشعاراته أ�
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid "The CSV file cannot be read: %s"
 msgstr "تعذّرت قراءة ملف CSV: %s"
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,purpose:jakh_estimate.report_t01
+msgid "Tenders by stage, client and submission date."
+msgstr "المناقصات حسب المرحلة والعميل وتاريخ التقديم."
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,audience:jakh_estimate.report_t01
+msgid "Tendering"
+msgstr "المناقصات"
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,purpose:jakh_estimate.report_t02
+msgid "Estimate cost and price by cost type, trade and BOQ section."
+msgstr "تكلفة دراسات التكاليف وسعرها حسب نوع التكلفة والتخصص وقسم جدول الكميات."
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,audience:jakh_estimate.report_t02
+msgid "Estimators"
+msgstr "مهندسو التكاليف والتقدير"
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,name:jakh_estimate.report_t04
+msgid "Hit rate"
+msgstr "معدل الفوز"
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,purpose:jakh_estimate.report_t04
+msgid "Tenders won against tenders submitted, by client and type."
+msgstr "المناقصات الفائزة مقابل المقدمة حسب العميل والنوع."
+
+#. module: jakh_estimate
+#: model:jakh.report.catalogue,audience:jakh_estimate.report_t04
+msgid "Business development, Director"
+msgstr "تطوير الأعمال، مدير الإنشاءات"

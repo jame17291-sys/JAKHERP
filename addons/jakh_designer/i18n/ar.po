@@ -988,6 +988,7 @@ msgstr "إزالة علامة التبويب"
 #: code:addons/jakh_designer/static/src/builders.xml:0
 #: model:ir.actions.client,name:jakh_designer.action_report_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_report_builder
+#: model:jakh.report.catalogue,name:jakh_designer.report_z04
 msgid "Report Builder"
 msgstr "منشئ التقارير"
 
@@ -1991,3 +1992,13 @@ msgstr "خصّص هذا النموذج في الاستوديو"
 #: code:addons/jakh_designer/static/src/studio_entry.xml:0
 msgid "Build a report from this list"
 msgstr "أنشئ تقريراً من هذه القائمة"
+
+#. module: jakh_designer
+#: model:jakh.report.catalogue,purpose:jakh_designer.report_z04
+msgid "Build a list or Excel report over any model you may read."
+msgstr "إنشاء تقرير قائمة أو Excel على أي نموذج يمكنك قراءته."
+
+#. module: jakh_designer
+#: model:jakh.report.catalogue,audience:jakh_designer.report_z04
+msgid "Administrators"
+msgstr "المسؤولون"

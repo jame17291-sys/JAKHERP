@@ -701,6 +701,7 @@ msgstr "مرجع جهة أو كود معتمد للمشروع؛ وليس شها�
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_cases
 #: model:ir.ui.menu,name:jakh_assurance.menu_cases
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h03
 msgid "Quality & HSE Actions"
 msgstr "إجراءات الجودة والصحة والسلامة والبيئة"
 
@@ -1116,6 +1117,7 @@ msgstr "ملاحظة / عيب"
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_snags
 #: model:ir.ui.menu,name:jakh_assurance.menu_snags
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h05
 msgid "Snags & defects"
 msgstr "الملاحظات والعيوب"
 
@@ -1261,5 +1263,51 @@ msgstr "تحليل الجودة والصحة والسلامة والبيئة"
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_document_turnaround
 #: model:ir.ui.menu,name:jakh_assurance.menu_document_reports
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h04
 msgid "Review turnaround"
 msgstr "زمن المراجعة"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h03
+msgid "Inspections, non-conformances, incidents and their corrective actions."
+msgstr "الفحوصات وحالات عدم المطابقة والحوادث والإجراءات التصحيحية."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h03
+msgid "Quality & HSE"
+msgstr "الجودة والصحة والسلامة"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h04
+msgid "How long document reviews take, by document type and reviewer."
+msgstr "المدة التي تستغرقها مراجعة المستندات حسب نوع المستند والمراجع."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h04
+msgid "Document control"
+msgstr "مراقبة المستندات"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h05
+msgid "Open snags and defects by project, location and trade."
+msgstr "الملاحظات والعيوب المفتوحة حسب المشروع والموقع والتخصص."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h05
+msgid "Quality, project managers"
+msgstr "الجودة، مديرو المشاريع"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h06
+msgid "HSE statistics"
+msgstr "إحصاءات الصحة والسلامة والبيئة"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h06
+msgid "Man-hours, lost-time injuries and incident rates on a stated base."
+msgstr "ساعات العمل وإصابات العمل المضيعة للوقت ومعدلات الحوادث على أساس معلن."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h06
+msgid "Quality & HSE, Director"
+msgstr "الجودة والصحة والسلامة، مدير الإنشاءات"

@@ -322,6 +322,10 @@ msgstr "استرداد الدفعة المقدمة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__amount
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__amount
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__base_amount
+#: model_terms:ir.ui.view,arch_db:jakh_operations.data_quality_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_list
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -688,6 +692,13 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__company_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
 msgid "Company"
 msgstr "الشركة"
 
@@ -883,6 +894,7 @@ msgstr "أنشئ أوامر الشراء المرتبطة من خلال طلب �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -939,6 +951,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1029,6 +1042,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1051,6 +1069,7 @@ msgstr "العملة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__date
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__date
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1175,6 +1194,11 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move_line__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1493,6 +1517,11 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move__id
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move_line__id
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1808,6 +1837,7 @@ msgstr "التسمية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1864,6 +1894,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -2624,6 +2655,13 @@ msgstr "الصنف"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.data_quality_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3836,6 +3874,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_k01
 msgid "Variations"
 msgstr "التغييرات"
 
@@ -3975,6 +4014,7 @@ msgstr "جدول محوري / مخطط"
 #: model:ir.actions.act_window,name:jakh_operations.action_project_control_report
 #: model:ir.ui.menu,name:jakh_operations.menu_project_control_report
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:jakh.report.catalogue,name:jakh_operations.report_c01
 msgid "Project cost & forecast (CVR)"
 msgstr "تكلفة المشروع وتوقعاته (CVR)"
 
@@ -3982,6 +4022,7 @@ msgstr "تكلفة المشروع وتوقعاته (CVR)"
 #. odoo-xml
 #: model:ir.actions.act_window,name:jakh_operations.action_control_entries
 #: model:ir.ui.menu,name:jakh_operations.menu_control_entries
+#: model:jakh.report.catalogue,name:jakh_operations.report_c11
 msgid "Project-control audit"
 msgstr "تدقيق رقابة المشروع"
 
@@ -4037,6 +4078,7 @@ msgstr "الميزانية الأصلية"
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report__revised_budget
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__revised_budget
 msgid "Revised Budget"
 msgstr "الميزانية المعدلة"
 
@@ -4180,6 +4222,9 @@ msgstr "الميزانية الأصلية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_budget
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_budget
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__budget
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Revised budget"
 msgstr "الميزانية المعدلة"
 
@@ -4198,6 +4243,10 @@ msgstr "تعرّض تكلفة الاستلام"
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_actual
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_actual
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__actual
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__actual
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -4251,6 +4300,8 @@ msgstr "الإيراد المعدل"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: code:addons/jakh_operations/models/role_centre.py:0
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__certified
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 msgid "Certified revenue"
 msgstr "الإيراد المستخلص"
 
@@ -4259,6 +4310,8 @@ msgstr "الإيراد المستخلص"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__billed_revenue
 #: code:addons/jakh_operations/models/role_centre.py:0
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__billed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 msgid "Billed revenue"
 msgstr "الإيراد المفوتر"
 
@@ -4269,6 +4322,8 @@ msgstr "الإيراد المفوتر"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__margin
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Forecast margin"
 msgstr "الهامش المتوقع"
 
@@ -4874,6 +4929,7 @@ msgstr "التنبؤات النقدية للمشاريع"
 #. odoo-xml
 #: model:ir.actions.act_window,name:jakh_operations.action_report_schedules
 #: model:ir.ui.menu,name:jakh_operations.menu_report_schedules
+#: model:jakh.report.catalogue,name:jakh_operations.report_z01
 msgid "Scheduled reports"
 msgstr "التقارير المجدولة"
 
@@ -4886,6 +4942,7 @@ msgstr "التقارير المجدولة"
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_u01
 msgid "Subcontract service entries"
 msgstr "إدخالات خدمات المقاولين الفرعيين"
 
@@ -4895,6 +4952,7 @@ msgstr "إدخالات خدمات المقاولين الفرعيين"
 #: model:ir.ui.menu,name:jakh_operations.menu_actual_feeds
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_c08
 msgid "Labour & plant actual feeds"
 msgstr "تغذيات تكاليف العمالة والمعدات الفعلية"
 
@@ -4932,6 +4990,7 @@ msgstr "القيمة المكتسبة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__cost_performance_index
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__cpi
 msgid "CPI"
 msgstr "مؤشر أداء التكلفة"
 
@@ -4940,6 +4999,7 @@ msgstr "مؤشر أداء التكلفة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__schedule_performance_index
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__spi
 msgid "SPI"
 msgstr "مؤشر أداء الجدول الزمني"
 
@@ -6893,6 +6953,7 @@ msgstr "الحسابات الختامية"
 #: model:ir.ui.menu,name:jakh_operations.menu_project_final_accounts
 #: code:addons/jakh_operations/models/role_centre.py:0
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:jakh.report.catalogue,name:jakh_operations.report_k09
 msgid "Final accounts & closeout"
 msgstr "الحسابات الختامية والإغلاق"
 
@@ -7226,6 +7287,8 @@ msgstr "نوع المصدر"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__labour
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__labour
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
@@ -7234,6 +7297,7 @@ msgstr "العمالة"
 #: model:ir.ui.menu,name:jakh_operations.menu_resource_assignments
 #: model_terms:ir.ui.view,arch_db:jakh_operations.resource_assignment_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.resource_assignment_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_q03
 msgid "Labour & plant allocation"
 msgstr "تخصيص العمالة والمعدات"
 
@@ -7278,6 +7342,12 @@ msgstr "مدة الاستعادة المقاسة (دقائق)"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cashflow_report_line__period
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_cash_forecast_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__date
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
 msgid "Month"
 msgstr "الشهر"
 
@@ -7955,6 +8025,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__quantity
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__receipt
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 msgid "Received"
 msgstr "مستلم"
 
@@ -8545,6 +8617,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__status
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__status
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -8564,6 +8638,8 @@ msgstr "حركة المخزون"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__subcontract
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__subcontract
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
@@ -8859,6 +8935,7 @@ msgstr "تم إنشاء فاتورة المورد"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_finance_agreement_form
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model:jakh.report.catalogue,name:jakh_operations.report_u03
 msgid "Supplier certificates"
 msgstr "مستخلصات الموردين"
 
@@ -10057,6 +10134,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_cost_line_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__contract_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__contract_line_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 msgid "BOQ item"
 msgstr "بند جدول الكميات"
 
@@ -11109,6 +11188,7 @@ msgstr "يمكن تعديل كمية دفعة الصرف الجزئي التال
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.claim_search
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__open
+#: model_terms:ir.ui.view,arch_db:jakh_operations.data_quality_list
 msgid "Open"
 msgstr "مفتوح"
 
@@ -11129,6 +11209,7 @@ msgstr "طلبات المواد المفتوحة"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.threshold_alert_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__open_alerts
 msgid "Open exceptions"
 msgstr "الاستثناءات المفتوحة"
 
@@ -11410,6 +11491,7 @@ msgstr "لا يمكن حذف سجل استثناءات المشروع."
 #: model:ir.actions.act_window,name:jakh_operations.action_project_threshold_alerts
 #: model:ir.ui.menu,name:jakh_operations.menu_project_threshold_alerts
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:jakh.report.catalogue,name:jakh_operations.report_e02
 msgid "Project exceptions"
 msgstr "استثناءات المشاريع"
 
@@ -11810,6 +11892,8 @@ msgstr "القيمة المعدّلة"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__current_contract_value
 #: model_terms:ir.ui.view,arch_db:jakh_operations.current_boq_report_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__contract_value
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Revised contract value"
 msgstr "قيمة العقد المعدّلة"
 
@@ -12439,6 +12523,7 @@ msgstr "هامش الربح المتوقع"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_reporting.py:0
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
 msgid "id"
 msgstr "المعرّف"
 
@@ -13908,6 +13993,7 @@ msgstr "متوسط أيام السداد"
 #: model:ir.actions.report,name:jakh_operations.report_financial_control
 #: model:ir.ui.menu,name:jakh_operations.menu_financial_report
 #: model_terms:ir.ui.view,arch_db:jakh_operations.financial_control_document
+#: model:jakh.report.catalogue,name:jakh_operations.report_f01
 msgid "Financial statements"
 msgstr "القوائم المالية"
 
@@ -15030,6 +15116,7 @@ msgstr "تم تسييله من المستفيد"
 
 #. module: jakh_operations
 #: model:ir.ui.menu,name:jakh_operations.menu_bank_guarantees
+#: model:jakh.report.catalogue,name:jakh_operations.report_k06
 msgid "Guarantees & bonds"
 msgstr "الضمانات والكفالات"
 
@@ -15103,6 +15190,7 @@ msgstr "الحرفة"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__equipment
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__equipment
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -15839,6 +15927,7 @@ msgstr "مؤرشفة"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__as_of
 msgid "As of"
 msgstr "حتى تاريخ"
 
@@ -15849,6 +15938,8 @@ msgstr "حتى تاريخ (شهرياً)"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__billed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Billed"
 msgstr "مفوترة للمورد"
 
@@ -16157,6 +16248,8 @@ msgstr "يجب أن تكون الأوامر المحمّلة على بند هي�
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__unallocated
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 msgid "Not by cost type"
 msgstr "غير مصنّف حسب نوع التكلفة"
 
@@ -16169,6 +16262,8 @@ msgstr "غير مصنّف حسب نوع التكلفة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__cost_type
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
@@ -16184,6 +16279,10 @@ msgstr "الميزانية"
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_committed
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_committed
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__commitment
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__committed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Committed"
 msgstr "الملتزم به"
 
@@ -16274,6 +16373,9 @@ msgstr "اختياري: نوع التكلفة الذي تغيّره هذه ال�
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__wbs_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__wbs_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
@@ -16284,6 +16386,7 @@ msgstr "بند هيكل تجزئة العمل الذي تُحمَّل عليه �
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_wbs__control_budget
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__revised_budget
 msgid "Budget plus approved budget revisions."
 msgstr "الميزانية زائد مراجعات الميزانية المعتمدة."
 
@@ -16304,6 +16407,8 @@ msgstr "التكلفة المرحّلة: المواد المصروفة والف�
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_forecast
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Forecast at completion"
 msgstr "التكلفة المتوقعة عند الإنجاز"
 
@@ -16388,27 +16493,10 @@ msgid "Refuse to confirm an order while a line has neither a requisition nor a W
 msgstr "ارفض تأكيد الأمر ما دام فيه بند بلا طلب شراء ولا بند في هيكل تجزئة العمل."
 
 #. module: jakh_operations
-#: model:ir.actions.act_window,name:jakh_operations.action_cost_by_type
-#: model:ir.ui.menu,name:jakh_operations.menu_cost_by_type
-#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_pivot_cost_type
-msgid "Cost by cost type"
-msgstr "التكلفة حسب نوع التكلفة"
-
-#. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_budget_lines
 #: model:ir.ui.menu,name:jakh_operations.menu_budget_lines
 msgid "Budget by cost type"
 msgstr "الميزانية حسب نوع التكلفة"
-
-#. module: jakh_operations
-#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_by_type
-msgid "No costs yet"
-msgstr "لا توجد تكاليف بعد"
-
-#. module: jakh_operations
-#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_by_type
-msgid "Commitments and actual costs per WBS line and cost type: material, labour, equipment, subcontract, preliminaries and other."
-msgstr "الالتزامات والتكاليف الفعلية لكل بند في هيكل تجزئة العمل ونوع تكلفة: مواد وعمالة ومعدات ومقاولو باطن وأعمال تمهيدية وأخرى."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
@@ -16429,6 +16517,7 @@ msgstr "نوع القيد"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__material
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__material
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__material
 msgid "Material"
 msgstr "مواد"
 
@@ -16497,6 +16586,7 @@ msgstr "مطالبة"
 #: model:ir.ui.menu,name:jakh_operations.menu_change_events
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_k08
 msgid "Change events"
 msgstr "أحداث التغيير"
 
@@ -16507,6 +16597,7 @@ msgstr "أحداث التغيير"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__claim_ids
 #: model_terms:ir.ui.view,arch_db:jakh_operations.claim_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.claim_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_k07
 msgid "Claims"
 msgstr "المطالبات"
 
@@ -17020,14 +17111,6 @@ msgstr "مسحوبة"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/cost_snapshot.py:0
-#: model:ir.actions.act_window,name:jakh_operations.action_cost_snapshots
-#: model:ir.ui.menu,name:jakh_operations.menu_cost_snapshots
-msgid "Cost snapshots"
-msgstr "لقطات التكلفة"
-
-#. module: jakh_operations
-#. odoo-python
-#: code:addons/jakh_operations/models/cost_snapshot.py:0
 msgid "Approved snapshots cannot be deleted."
 msgstr "لا يمكن حذف اللقطات المعتمدة."
 
@@ -17156,6 +17239,7 @@ msgstr "الالتزامات حسب المورد"
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_location_budgets_all
 #: model:ir.ui.menu,name:jakh_operations.menu_location_budgets
+#: model:jakh.report.catalogue,name:jakh_operations.report_c09
 msgid "Building & location budgets"
 msgstr "ميزانيات المباني والمواقع"
 
@@ -17350,6 +17434,7 @@ msgstr "اطلب من المخزن عدة مواد دفعة واحدة لبند 
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_material_use
 #: model:ir.ui.menu,name:jakh_operations.menu_material_use
+#: model:jakh.report.catalogue,name:jakh_operations.report_s03
 msgid "Material budget against issues"
 msgstr "ميزانية المواد مقابل الصرف"
 
@@ -17481,6 +17566,8 @@ msgstr "حمّل %s على أحد بنود هيكل تجزئة العمل الم
 #: model:ir.actions.act_window,name:jakh_operations.action_cost_allocations
 #: model:ir.ui.menu,name:jakh_operations.menu_cost_allocations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__overhead
+#: model:jakh.report.catalogue,name:jakh_operations.report_c10
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__overhead
 msgid "Overhead allocation"
 msgstr "توزيع التكاليف العامة"
 
@@ -17885,6 +17972,7 @@ msgstr "تأخذ البضائع التي ما زالت كاملة في المخ�
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_landed_costs
 #: model:ir.ui.menu,name:jakh_operations.menu_landed_costs
+#: model:jakh.report.catalogue,name:jakh_operations.report_p04
 msgid "Landed costs"
 msgstr "التكاليف الإضافية"
 
@@ -18376,6 +18464,8 @@ msgstr "الملخص"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_entry__cost_source
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__cost_source
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 msgid "Cost source"
 msgstr "مصدر التكلفة"
 
@@ -18386,41 +18476,49 @@ msgstr "من أين تأتي التكلفة: تأجير داخلي للآليا�
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__internal_hire
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__internal_hire
 msgid "Internal plant hire"
 msgstr "تأجير داخلي للآليات"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__hire_in
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__hire_in
 msgid "Hired in"
 msgstr "استئجار خارجي"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__lease
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__lease
 msgid "Leased"
 msgstr "إيجار طويل الأجل"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__borrowed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__borrowed
 msgid "Borrowed"
 msgstr "استعارة"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__stock_issue
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__stock_issue
 msgid "Issued from stock"
 msgstr "صرف من المخزون"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__purchase
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__purchase
 msgid "Purchased"
 msgstr "شراء"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__transport
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__transport
 msgid "Transport"
 msgstr "نقل"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__loss
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__loss
 msgid "Loss or damage"
 msgstr "فقد أو تلف"
 
@@ -18433,6 +18531,8 @@ msgstr "فقد أو تلف"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__other
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__other
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__other
 msgid "Other"
 msgstr "غير ذلك"
 
@@ -18444,6 +18544,7 @@ msgstr "غير ذلك"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__preliminaries
 msgid "Preliminaries & site overheads"
 msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
@@ -18455,6 +18556,7 @@ msgstr "الأعمال التمهيدية ومصاريف الموقع"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__overhead
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__overhead
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__overhead
 msgid "Head office overhead"
 msgstr "تكاليف عامة للمكتب الرئيسي"
 
@@ -18535,6 +18637,8 @@ msgstr "يجب أن ينتمي بُعد ضبط المشروع إلى الكيا�
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__is_prelims
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 msgid "Preliminaries"
 msgstr "الأعمال التمهيدية"
 
@@ -18640,6 +18744,7 @@ msgstr "التحليل"
 #: model:ir.ui.menu,name:jakh_operations.menu_construction_reports
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_cost_line_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_cost_line_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_c04
 msgid "BOQ & building cost report"
 msgstr "تقرير تكلفة جدول الكميات والمباني"
 
@@ -18692,6 +18797,7 @@ msgstr "تحليل توقعات التكلفة"
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_commitments_by_supplier
 #: model:ir.ui.menu,name:jakh_operations.menu_commitments_by_supplier
+#: model:jakh.report.catalogue,name:jakh_operations.report_c03
 msgid "Cost ledger detail"
 msgstr "تفاصيل دفتر التكاليف"
 
@@ -18751,6 +18857,7 @@ msgstr "لا توجد يوميات موقع بعد"
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_certificate_register
 #: model:ir.ui.menu,name:jakh_operations.menu_certificate_register
+#: model:jakh.report.catalogue,name:jakh_operations.report_k03
 msgid "Payment certificate register"
 msgstr "سجل مستخلصات الدفع"
 
@@ -18762,6 +18869,7 @@ msgstr "سجل مستخلصات الدفع"
 #: model:ir.actions.report,name:jakh_operations.report_project_cash_forecast
 #: model:ir.ui.menu,name:jakh_operations.menu_cashflow_report
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_cash_forecast_document
+#: model:jakh.report.catalogue,name:jakh_operations.report_f02
 msgid "Project cash flow"
 msgstr "التدفق النقدي للمشروع"
 
@@ -18785,6 +18893,7 @@ msgstr "الكميات المطلوبة حسب المنتج والمشروع و�
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_requisition_analysis
 #: model:ir.ui.menu,name:jakh_operations.menu_requisition_analysis
+#: model:jakh.report.catalogue,name:jakh_operations.report_p01
 msgid "Requisition analysis"
 msgstr "تحليل طلبات الشراء"
 
@@ -18801,6 +18910,7 @@ msgstr "طلبات الشراء حسب المشروع والحالة وشهر ا
 #: model:ir.ui.menu,name:jakh_operations.menu_schedule_progress
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_progress_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_progress_pivot
+#: model:jakh.report.catalogue,name:jakh_operations.report_h01
 msgid "Schedule progress"
 msgstr "تقدم البرنامج الزمني"
 
@@ -18813,6 +18923,7 @@ msgstr "تحليل محاضر استلام الأعمال"
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_site_diary_analysis
 #: model:ir.ui.menu,name:jakh_operations.menu_site_diary_analysis
+#: model:jakh.report.catalogue,name:jakh_operations.report_h02
 msgid "Site diary analysis"
 msgstr "تحليل يوميات الموقع"
 
@@ -18835,6 +18946,7 @@ msgstr "إصدارات الدراسة"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_construction_report__report_type__unbilled
 #: model:ir.ui.menu,name:jakh_operations.menu_unbilled_reports
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
+#: model:jakh.report.catalogue,name:jakh_operations.report_k02
 msgid "Unbilled certificates"
 msgstr "المستخلصات غير المفوترة"
 
@@ -18874,3 +18986,874 @@ msgstr "يستخدمه تقرير التكلفة"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_forecast__is_current
 msgid "The latest approved forecast of its WBS line: the one the cost report (CVR) uses."
 msgstr "أحدث توقع معتمد لبند هيكل تقسيم العمل الخاص به: وهو الذي يستخدمه تقرير التكلفة والقيمة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_e01
+#: model:ir.actions.act_window,name:jakh_operations.action_portfolio_summary
+#: model:ir.ui.menu,name:jakh_operations.menu_portfolio_summary
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_pivot
+msgid "Portfolio health"
+msgstr "صحة المحفظة"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_e01
+msgid "Budget, cost, forecast, contract value, margin, fade and indices of every active project, refreshed every hour."
+msgstr "الميزانية والتكلفة والتوقع وقيمة العقد والهامش وتراجعه والمؤشرات لكل مشروع نشط، تُحدَّث كل ساعة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_e01
+msgid "Director, CFO, project managers (own projects)"
+msgstr "مدير الإنشاءات، المدير المالي، مديرو المشاريع (مشاريعهم)"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_e01
+msgid "Forecast margin = revised contract value − forecast at completion. Fade = forecast margin − original margin; negative is worse than tendered."
+msgstr "الهامش المتوقع = قيمة العقد المعدلة − التكلفة المتوقعة عند الإنجاز. التراجع = الهامش المتوقع − الهامش الأصلي؛ القيمة السالبة أسوأ من المناقصة."
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_e01
+msgid "CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value; above 1 is good. Figures as of the last hourly refresh."
+msgstr "مؤشر أداء التكلفة = القيمة المكتسبة ÷ التكلفة الفعلية، ومؤشر أداء الجدول = القيمة المكتسبة ÷ القيمة المخططة؛ ما فوق 1 جيد. الأرقام حسب آخر تحديث كل ساعة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_e02
+msgid "Open and escalated breaches of the approved project threshold rules."
+msgstr "التجاوزات المفتوحة والمصعّدة لقواعد حدود المشاريع المعتمدة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_e02
+msgid "Project managers, Director"
+msgstr "مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_e03
+msgid "Executive dashboard"
+msgstr "لوحة الإدارة التنفيذية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_e03
+msgid "One certified dashboard of the portfolio for the directors."
+msgstr "لوحة معتمدة واحدة للمحفظة لأعضاء الإدارة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_e03
+#: model:jakh.report.catalogue,audience:jakh_operations.report_e04
+msgid "Director, CFO"
+msgstr "مدير الإنشاءات، المدير المالي"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_e04
+msgid "Backlog and revenue forecast"
+msgstr "الأعمال المتبقية وتوقع الإيرادات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_e04
+msgid "Contract value still to be earned and when it is expected."
+msgstr "قيمة العقود التي لم تُكتسب بعد وموعد اكتسابها المتوقع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c01
+msgid "Budget, commitments, actual cost, forecast and margin by WBS line for one project at a date."
+msgstr "الميزانية والالتزامات والتكلفة الفعلية والتوقع والهامش حسب بند هيكل تجزئة العمل لمشروع واحد في تاريخ محدد."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c01
+msgid "Project managers, quantity surveyors, Director, Finance, planners, auditors"
+msgstr "مديرو المشاريع، مهندسو حصر الكميات، مدير الإنشاءات، المالية، مخططو المشاريع، المدققون"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_c02
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_analysis
+#: model:ir.ui.menu,name:jakh_operations.menu_cost_by_type
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_pivot
+msgid "Budget vs committed vs actual by cost type"
+msgstr "الميزانية مقابل الملتزم به مقابل الفعلي حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c02
+msgid "Revised budget, committed, received and actual cost by project, WBS line, BOQ item, cost type, cost source and month."
+msgstr "الميزانية المعدلة والملتزم به والمستلم والتكلفة الفعلية حسب المشروع وبند هيكل تجزئة العمل وبند جدول الكميات ونوع التكلفة ومصدرها والشهر."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c02
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c05
+msgid "Project managers, quantity surveyors, Finance"
+msgstr "مديرو المشاريع، مهندسو حصر الكميات، المالية"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_c02
+msgid "Revised budget = WBS budget + approved budget revisions, as in the CVR. Budget its budget lines do not break down, revisions without a cost type and revenue sit under \"Not by cost type\", so totals equal the CVR."
+msgstr "الميزانية المعدلة = ميزانية هيكل تجزئة العمل + تعديلات الميزانية المعتمدة كما في تقرير التكلفة والقيمة. ما لا تفصّله بنود الميزانية والتعديلات بلا نوع تكلفة والإيرادات تظهر تحت \"غير مصنّف حسب نوع التكلفة\"، فتساوي الإجماليات تقرير التكلفة والقيمة."
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_c02
+msgid "Costs recorded before 31 October 2026 show the cost source read from their source document."
+msgstr "تُظهر التكاليف المسجلة قبل 31 أكتوبر 2026 مصدر التكلفة المقروء من مستندها المصدر."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c03
+msgid "Each commitment and cost fact, by supplier, source and machine."
+msgstr "كل التزام وواقعة تكلفة حسب المورد والمصدر والآلة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c03
+msgid "Finance, quantity surveyors"
+msgstr "المالية، مهندسو حصر الكميات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c04
+msgid "Cost, progress and billing by BOQ item, building and location."
+msgstr "التكلفة والتقدم والفوترة حسب بند جدول الكميات والمبنى والموقع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c04
+msgid "Project managers, quantity surveyors, planners"
+msgstr "مديرو المشاريع، مهندسو حصر الكميات، مخططو المشاريع"
+
+#. module: jakh_operations
+#. odoo-python
+#: model:jakh.report.catalogue,name:jakh_operations.report_c05
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_snapshots
+#: model:ir.ui.menu,name:jakh_operations.menu_cost_snapshots
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
+msgid "Month-end cost history"
+msgstr "سجل التكلفة في نهاية الشهر"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c05
+msgid "Each month's approved cost snapshot of every project and its movement against the month before."
+msgstr "لقطة التكلفة المعتمدة لكل مشروع في كل شهر وحركتها مقارنة بالشهر السابق."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_c06
+msgid "Earned value and S-curve"
+msgstr "القيمة المكتسبة ومنحنى S"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c06
+msgid "Planned value, earned value and actual cost over time from the month-end snapshots."
+msgstr "القيمة المخططة والقيمة المكتسبة والتكلفة الفعلية عبر الزمن من لقطات نهاية الشهر."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c06
+msgid "Project managers, planners"
+msgstr "مديرو المشاريع، مخططو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c08
+msgid "Accepted labour and plant cost charged to each project and WBS line."
+msgstr "تكاليف العمالة والمعدات المقبولة المحمّلة على كل مشروع وبند هيكل تجزئة عمل."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c08
+msgid "Finance, project managers"
+msgstr "المالية، مديرو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c09
+msgid "Reviewed budgets by building and location."
+msgstr "الميزانيات المراجعة حسب المبنى والموقع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c09
+#: model:jakh.report.catalogue,audience:jakh_operations.report_s02
+#: model:jakh.report.catalogue,audience:jakh_operations.report_s03
+msgid "Project managers, quantity surveyors"
+msgstr "مديرو المشاريع، مهندسو حصر الكميات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c10
+msgid "Overheads charged to projects and how they were shared."
+msgstr "التكاليف العامة المحمّلة على المشاريع وطريقة توزيعها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c10
+#: model:jakh.report.catalogue,audience:jakh_operations.report_f05
+msgid "Finance"
+msgstr "المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_c11
+msgid "Every project-control fact with its source document, for audit."
+msgstr "كل وقائع رقابة المشروع مع مستندها المصدر، للتدقيق."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_c11
+msgid "Auditors, Finance"
+msgstr "المدققون، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k01
+msgid "The variation register: instructed, priced and approved variations and their value."
+msgstr "سجل التغييرات: التغييرات المأمور بها والمسعّرة والمعتمدة وقيمتها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k01
+msgid "Quantity surveyors, project managers, Director"
+msgstr "مهندسو حصر الكميات، مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k02
+msgid "Approved certificates not yet invoiced, and their age."
+msgstr "المستخلصات المعتمدة التي لم تُفوتر بعد وعمرها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k02
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k03
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k09
+#: model:jakh.report.catalogue,audience:jakh_operations.report_u02
+#: model:jakh.report.catalogue,audience:jakh_operations.report_u03
+msgid "Commercial team, Finance"
+msgstr "الفريق التجاري، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k03
+msgid "Certified, invoiced, received and retained amounts of every payment certificate."
+msgstr "المبالغ المعتمدة والمفوترة والمستلمة والمحتجزة لكل مستخلص دفع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_k04
+msgid "Retention receivable and payable"
+msgstr "المحتجزات المستحقة القبض والدفع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k04
+msgid "Retention held by clients and held from subcontractors, and when it is due."
+msgstr "المحتجزات لدى العملاء والمحتجزة من المقاولين الفرعيين وموعد استحقاقها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k04
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k05
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k06
+msgid "Finance, commercial team"
+msgstr "المالية، الفريق التجاري"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_k05
+msgid "Advance recovery and guarantee balance"
+msgstr "استرداد الدفعات المقدمة ورصيد الضمانات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k05
+msgid "Advances paid and recovered, and the guarantees that still cover them."
+msgstr "الدفعات المقدمة المدفوعة والمستردة والضمانات التي ما زالت تغطيها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k06
+msgid "Bank guarantees and bonds with their expiry dates."
+msgstr "الضمانات البنكية والكفالات مع تواريخ انتهائها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k07
+msgid "The claims and extension-of-time register."
+msgstr "سجل المطالبات وتمديدات المدة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k07
+msgid "Quantity surveyors, project managers"
+msgstr "مهندسو حصر الكميات، مديرو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k08
+msgid "Possible changes logged before they become variations or claims."
+msgstr "التغييرات المحتملة المسجلة قبل أن تصبح تغييرات أو مطالبات."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k08
+msgid "Quantity surveyors"
+msgstr "مهندسو حصر الكميات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k09
+msgid "Final account and closeout status of each project."
+msgstr "حالة الحساب الختامي والإغلاق لكل مشروع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_k10
+msgid "WIP schedule"
+msgstr "جدول الأعمال قيد التنفيذ"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k10
+msgid "Earned revenue against billing each month: over- and under-billing."
+msgstr "الإيراد المكتسب مقابل الفوترة كل شهر: الفوترة الزائدة والناقصة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_k10
+msgid "CFO, Finance"
+msgstr "المدير المالي، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_f01
+msgid "Trial balance, ledger, profit and loss, balance sheet, ageing and company cash flow."
+msgstr "ميزان المراجعة ودفتر الأستاذ والأرباح والخسائر والميزانية العمومية وأعمار الذمم والتدفق النقدي للشركة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_f01
+#: model:jakh.report.catalogue,audience:jakh_operations.report_z09
+msgid "Finance, auditors, Director"
+msgstr "المالية، المدققون، مدير الإنشاءات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_f02
+msgid "Cash in and out of a project, forecast and actual."
+msgstr "التدفقات النقدية الداخلة والخارجة للمشروع، المتوقعة والفعلية."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_f02
+#: model:jakh.report.catalogue,audience:jakh_operations.report_z01
+msgid "Project managers, Finance"
+msgstr "مديرو المشاريع، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_f04
+msgid "Rolling 13-week company cash forecast"
+msgstr "توقع نقدية الشركة المتجدد لثلاثة عشر أسبوعاً"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_f04
+msgid "Company cash expected week by week for the next quarter."
+msgstr "النقدية المتوقعة للشركة أسبوعاً بأسبوع للربع القادم."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_f04
+msgid "CFO"
+msgstr "المدير المالي"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_f05
+#: model:ir.actions.act_window,name:jakh_operations.action_vat_summary
+#: model:ir.model,name:jakh_operations.model_jakh_vat_return_summary
+#: model:ir.ui.menu,name:jakh_operations.menu_vat_summary
+#: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_pivot
+msgid "VAT summary by return box"
+msgstr "ملخص ضريبة القيمة المضافة حسب خانة الإقرار"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_f05
+msgid "Posted amounts and VAT by box of the UAE VAT return, as working figures for the accountant; not a filing."
+msgstr "المبالغ المرحّلة وضريبة القيمة المضافة حسب خانة إقرار ضريبة القيمة المضافة في الإمارات، أرقام عمل للمحاسب وليست إقراراً."
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_f05
+msgid "Amounts come from the tax tags on posted journal items and are signed as the return shows them. Check them against the return before filing outside JAKH."
+msgstr "تأتي المبالغ من وسوم الضرائب على بنود القيود المرحّلة وبإشاراتها كما تظهر في الإقرار. راجعها مقابل الإقرار قبل تقديمه خارج JAKH."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_p01
+msgid "Requests and requisitions by status, project and supplier, and how long approvals take."
+msgstr "الطلبات وطلبات الشراء حسب الحالة والمشروع والمورد، والمدة التي تستغرقها الاعتمادات."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_p01
+msgid "Procurement, project managers, plant team"
+msgstr "المشتريات، مديرو المشاريع، فريق الآليات والمعدات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_p03
+msgid "Open commitments and overdue deliveries"
+msgstr "الالتزامات المفتوحة والتسليمات المتأخرة"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_p03
+msgid "Ordered but not yet received, and deliveries past their date."
+msgstr "ما طُلب ولم يُستلم بعد، والتسليمات التي تجاوزت موعدها."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_p03
+msgid "Procurement, project managers"
+msgstr "المشتريات، مديرو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_p04
+msgid "Freight, duty and other costs added to received goods."
+msgstr "الشحن والرسوم الجمركية والتكاليف الأخرى المضافة إلى البضائع المستلمة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_p04
+msgid "Finance, procurement"
+msgstr "المالية، المشتريات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_p06
+msgid "Supplier performance"
+msgstr "أداء الموردين"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_p06
+msgid "Delivery on time, quality and price of each supplier."
+msgstr "الالتزام بمواعيد التسليم والجودة والسعر لكل مورد."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_p06
+msgid "Procurement, Director"
+msgstr "المشتريات، مدير الإنشاءات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_s01
+msgid "Site store stock by project"
+msgstr "مخزون مخازن المواقع حسب المشروع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_s01
+msgid "Stock held at each project's site store, including returnables on loan."
+msgstr "المخزون في مخزن موقع كل مشروع، بما في ذلك المواد المرتجعة المعارة."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_s01
+msgid "Storekeepers, project managers"
+msgstr "أمناء المخازن، مديرو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_s02
+msgid "Material issues to projects"
+msgstr "صرف المواد إلى المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_s02
+msgid "Quantity and value of material issued to each project and WBS line, by product."
+msgstr "كمية وقيمة المواد المصروفة لكل مشروع وبند هيكل تجزئة عمل، حسب المنتج."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_s03
+msgid "Budgeted material against what has been issued to each project."
+msgstr "المواد المدرجة في الميزانية مقابل ما صُرف لكل مشروع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_s06
+msgid "Slow-moving stock and count variance"
+msgstr "المخزون بطيء الحركة وفروقات الجرد"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_s06
+msgid "Stock that has not moved and differences found at counts."
+msgstr "المخزون الذي لم يتحرك والفروقات التي ظهرت عند الجرد."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_s06
+msgid "Stores, Finance"
+msgstr "المخازن، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_q03
+msgid "The bookings plan: which crews and machines are allocated to which project, and when."
+msgstr "خطة الحجوزات: أي الطواقم والآليات مخصصة لأي مشروع ومتى."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_q03
+msgid "Plant team, project managers"
+msgstr "فريق الآليات والمعدات، مديرو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_u01
+msgid "Accepted subcontract work by subcontractor, project and month."
+msgstr "أعمال المقاولين الفرعيين المقبولة حسب المقاول والمشروع والشهر."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_u01
+#: model:jakh.report.catalogue,audience:jakh_operations.report_u04
+msgid "Commercial team"
+msgstr "الفريق التجاري"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_u02
+msgid "Subcontractor account statement"
+msgstr "كشف حساب المقاول الفرعي"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_u02
+msgid "Each subcontractor's certified, paid, retained and recovered amounts."
+msgstr "المبالغ المعتمدة والمدفوعة والمحتجزة والمستردة لكل مقاول فرعي."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_u03
+msgid "Payment certificates of subcontractors and suppliers."
+msgstr "مستخلصات الدفع للمقاولين الفرعيين والموردين."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_u04
+msgid "Subcontractor compliance expiry"
+msgstr "انتهاء وثائق امتثال المقاولين الفرعيين"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_u04
+msgid "Licences, insurances and approvals of subcontractors that are expiring."
+msgstr "تراخيص المقاولين الفرعيين وتأميناتهم وموافقاتهم التي توشك على الانتهاء."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_h01
+msgid "Accepted progress and earned value by WBS line from the schedule."
+msgstr "التقدم المقبول والقيمة المكتسبة حسب بند هيكل تجزئة العمل من البرنامج الزمني."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_h01
+msgid "Planners, project managers"
+msgstr "مخططو المشاريع، مديرو المشاريع"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_h02
+msgid "Manpower, plant hours and idle time, and delays from the site diaries."
+msgstr "العمالة وساعات الآليات وأوقات التعطل والتأخيرات من يوميات الموقع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_h02
+msgid "Project managers, planners, plant team"
+msgstr "مديرو المشاريع، مخططو المشاريع، فريق الآليات والمعدات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_z01
+msgid "Reports generated on a schedule and their deliveries in JAKH."
+msgstr "التقارير المُنشأة وفق جدول وتسليماتها داخل JAKH."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_z08
+#: model:ir.actions.act_window,name:jakh_operations.action_ledger_reconciliation
+#: model:ir.model,name:jakh_operations.model_jakh_ledger_reconciliation
+#: model:ir.ui.menu,name:jakh_operations.menu_ledger_reconciliation
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_pivot
+msgid "Ledger-to-accounts reconciliation"
+msgstr "مطابقة دفتر التكاليف مع الحسابات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_z08
+msgid "Cost posted to each project's analytic account against actual cost in project control, by month."
+msgstr "التكلفة المرحّلة إلى الحساب التحليلي لكل مشروع مقابل التكلفة الفعلية في رقابة المشروع، حسب الشهر."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_z08
+msgid "Finance, auditors"
+msgstr "المالية، المدققون"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_z08
+msgid "Difference = posted to the project account − project-control actual cost, leaving out labour charged from timesheets. Positive: posted cost that project control does not have."
+msgstr "الفرق = المرحّل إلى حساب المشروع − التكلفة الفعلية في رقابة المشروع، دون العمالة المحمّلة من الجداول الزمنية. الموجب: تكلفة مرحّلة لا تملكها رقابة المشروع."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,name:jakh_operations.report_z09
+#: model:ir.actions.act_window,name:jakh_operations.action_data_quality
+#: model:ir.ui.menu,name:jakh_operations.menu_data_quality
+msgid "Data-quality exceptions"
+msgstr "استثناءات جودة البيانات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_z09
+msgid "Records cost reports cannot classify, such as costs without a cost type."
+msgstr "سجلات لا تستطيع تقارير التكلفة تصنيفها، مثل التكاليف بلا نوع تكلفة."
+
+#. module: jakh_operations
+#: model:ir.model.constraint,message:jakh_operations.constraint_jakh_project_portfolio_summary_project_once
+msgid "A project has one portfolio summary."
+msgstr "للمشروع ملخص محفظة واحد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__report_line_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
+msgid "Box"
+msgstr "الخانة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__box
+msgid "Box code"
+msgstr "رمز الخانة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_data_quality_issue__kind__budget_not_by_type
+msgid "Budget not broken down by cost type"
+msgstr "ميزانية غير مفصّلة حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_cost_analysis__budget
+msgid "Budget plus approved budget revisions, as the cost report (CVR) shows it."
+msgstr "الميزانية مضافاً إليها تعديلات الميزانية المعتمدة، كما يعرضها تقرير التكلفة والقيمة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__physical_percent
+msgid "Budget-weighted accepted progress; 0 while a funded WBS line has none."
+msgstr "التقدم المقبول مرجحاً بالميزانية؛ صفر ما دام بند ممول في هيكل تجزئة العمل بلا تقدم."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__certified
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+msgid "Certified"
+msgstr "المستخلص"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_data_quality_issue__kind__cost_without_type
+msgid "Cost without a cost type"
+msgstr "تكلفة بلا نوع تكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_data_quality_issue__kind
+msgid "Costs without a cost type show as \"Not by cost type\" in cost reports. Budget not broken down cannot be compared with costs by type."
+msgstr "تظهر التكاليف التي بلا نوع تكلفة تحت \"غير مصنّف حسب نوع التكلفة\" في تقارير التكلفة. ولا يمكن مقارنة الميزانية غير المفصّلة بالتكاليف حسب النوع."
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_data_quality_issue
+msgid "Data-quality exception"
+msgstr "استثناء جودة البيانات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__difference
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_ledger_reconciliation__status__difference
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_list
+msgid "Difference"
+msgstr "الفرق"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
+msgid "Differences"
+msgstr "الفروقات"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_portfolio_summary
+msgid "Each active project's budget, cost, forecast, contract value, margin, fade and indices, as the dashboard portfolio shows them. Refreshed every hour."
+msgstr "ميزانية كل مشروع نشط وتكلفته وتوقعه وقيمة عقده وهامشه وتراجعه ومؤشراته، كما تعرضها محفظة لوحة المعلومات. تُحدَّث كل ساعة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__cpi
+msgid "Earned value / actual cost of the whole project; 0 while there is no actual cost."
+msgstr "القيمة المكتسبة ÷ التكلفة الفعلية للمشروع كله؛ صفر ما دامت لا توجد تكلفة فعلية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__spi
+msgid "Earned value / planned value of the whole project; 0 while there is no planned value."
+msgstr "القيمة المكتسبة ÷ القيمة المخططة للمشروع كله؛ صفر ما دامت لا توجد قيمة مخططة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__kind
+#: model_terms:ir.ui.view,arch_db:jakh_operations.data_quality_search
+msgid "Exception"
+msgstr "الاستثناء"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
+msgid "Forecast loss"
+msgstr "خسارة متوقعة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__margin_percent
+msgid "Forecast margin %"
+msgstr "نسبة الهامش المتوقع %"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__fade
+msgid "Forecast margin minus original margin. Negative: the project is expected to earn less than tendered."
+msgstr "الهامش المتوقع ناقص الهامش الأصلي. السالب: يُتوقع أن يحقق المشروع أقل مما سُعّر به في المناقصة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__timesheet_cost
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_list
+msgid "Labour charged from timesheets"
+msgstr "العمالة المحمّلة من الجداول الزمنية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__forecast
+msgid "Latest approved WBS forecasts; lines without one count at their revised budget."
+msgstr "آخر توقعات معتمدة لهيكل تجزئة العمل؛ وتُحتسب البنود التي بلا توقع بميزانيتها المعدلة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
+msgid "Margin fade"
+msgstr "تراجع الهامش"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__fade
+msgid "Margin fade (−) or gain (+)"
+msgstr "تراجع الهامش (−) أو تحسّنه (+)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+msgid "Margin fade or gain"
+msgstr "تراجع الهامش أو تحسّنه"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_ledger_reconciliation__status__matched
+msgid "Matched"
+msgstr "متطابق"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_analysis
+msgid "No budgets or costs yet"
+msgstr "لا توجد ميزانيات أو تكاليف بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_data_quality
+msgid "No exceptions"
+msgstr "لا توجد استثناءات"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_portfolio_summary
+msgid "No portfolio figures yet"
+msgstr "لا توجد أرقام للمحفظة بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_vat_summary
+msgid "No tax-tagged entries yet"
+msgstr "لا توجد قيود موسومة ضريبياً بعد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_cost_analysis__cost_type
+msgid "Not by cost type: budget its budget lines do not break down, revisions without a cost type, costs recorded without one, and revenue."
+msgstr "غير مصنّف حسب نوع التكلفة: الميزانية التي لا تفصّلها بنودها، والتعديلات بلا نوع تكلفة، والتكاليف المسجلة بلا نوع، والإيرادات."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_ledger_reconciliation
+msgid "Nothing to reconcile"
+msgstr "لا يوجد ما يُطابَق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__original_margin
+msgid "Original margin"
+msgstr "الهامش الأصلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__original_margin
+msgid "Original contract value minus original budget."
+msgstr "قيمة العقد الأصلية ناقص الميزانية الأصلية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_ledger_reconciliation__timesheet_cost
+msgid "Part of the project-control actual cost whose analytic cost is the timesheet itself, so its journal has none. Left out of the comparison."
+msgstr "جزء من التكلفة الفعلية في رقابة المشروع تكون تكلفته التحليلية هي الجدول الزمني نفسه، فلا يحملها قيده. ويُستبعد من المقارنة."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_ledger_reconciliation
+msgid "Per project and month, cost posted to the project's analytic account against actual cost in project control. A difference is cost one of them has and the other has not. Labour charged from timesheets is shown apart: the timesheet is its analytic cost."
+msgstr "لكل مشروع وشهر، التكلفة المرحّلة إلى الحساب التحليلي للمشروع مقابل التكلفة الفعلية في رقابة المشروع. الفرق تكلفة موجودة في أحدهما وغير موجودة في الآخر. وتُعرض العمالة المحمّلة من الجداول الزمنية منفصلة: فالجدول الزمني هو تكلفتها التحليلية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__physical_percent
+msgid "Physical progress %"
+msgstr "نسبة التقدم الفعلي %"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_vat_summary
+msgid "Posted amounts and VAT by box of the UAE VAT return, from the tax tags on journal items. Working figures for the accountant to check: the return itself is prepared and filed outside JAKH."
+msgstr "المبالغ المرحّلة وضريبة القيمة المضافة حسب خانة إقرار ضريبة القيمة المضافة في الإمارات، من وسوم الضرائب على بنود القيود. أرقام عمل يراجعها المحاسب: أما الإقرار نفسه فيُعدّ ويُقدَّم خارج JAKH."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_ledger_reconciliation__gl_cost
+msgid "Posted journal items on expense accounts with the project's analytic account, at its share."
+msgstr "بنود القيود المرحّلة على حسابات المصروفات التي تحمل الحساب التحليلي للمشروع، بنسبة حصته."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__gl_cost
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_list
+msgid "Posted to the project account"
+msgstr "المرحّل إلى حساب المشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_ledger_reconciliation__difference
+msgid "Posted to the project account minus project-control actual cost (without timesheet labour). Positive: posted cost that project control does not have."
+msgstr "المرحّل إلى حساب المشروع ناقص التكلفة الفعلية في رقابة المشروع (دون عمالة الجداول الزمنية). الموجب: تكلفة مرحّلة لا تملكها رقابة المشروع."
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_project_cost_analysis
+msgid "Project cost analysis"
+msgstr "تحليل تكلفة المشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_ledger_reconciliation__status__no_account
+msgid "Project has no analytic account"
+msgstr "المشروع بلا حساب تحليلي"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_project_portfolio_summary
+msgid "Project portfolio summary"
+msgstr "ملخص محفظة المشاريع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__ledger_cost
+#: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_list
+msgid "Project-control actual cost"
+msgstr "التكلفة الفعلية في رقابة المشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__res_id
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__res_model
+msgid "Record type"
+msgstr "نوع السجل"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_data_quality
+msgid "Records that cost reports cannot classify: costs without a cost type and released budgets not broken down by cost type."
+msgstr "سجلات لا تستطيع تقارير التكلفة تصنيفها: تكاليف بلا نوع تكلفة، وميزانيات معتمدة غير مفصّلة حسب نوع التكلفة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__reference
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+msgid "Refresh now"
+msgstr "تحديث الآن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__refreshed_at
+msgid "Refreshed"
+msgstr "آخر تحديث"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__report_id
+msgid "Return"
+msgstr "الإقرار"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_analysis
+msgid "Revised budget, committed, received and actual cost, certified and billed revenue by project, WBS line, BOQ item, cost type, cost source and month. Budget its budget lines do not break down, revisions without a cost type and revenue sit under \"Not by cost type\", so the totals equal the cost report (CVR)."
+msgstr "الميزانية المعدلة والملتزم به والمستلم والتكلفة الفعلية والإيراد المستخلص والمفوتر حسب المشروع وبند هيكل تجزئة العمل وبند جدول الكميات ونوع التكلفة ومصدرها والشهر. وتظهر الميزانية التي لا تفصّلها بنودها والتعديلات بلا نوع تكلفة والإيرادات تحت \"غير مصنّف حسب نوع التكلفة\"، فتساوي الإجماليات تقرير التكلفة والقيمة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__margin
+msgid "Revised contract value minus forecast at completion."
+msgstr "قيمة العقد المعدلة ناقص التكلفة المتوقعة عند الإنجاز."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_cost_analysis__is_prelims
+msgid "Site establishment, staff, temporary works and other preliminaries. Costs charged here count as preliminaries."
+msgstr "تجهيز الموقع والطاقم والأعمال المؤقتة وغيرها من الأعمال التمهيدية. تُحتسب التكاليف المحمّلة هنا أعمالاً تمهيدية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_vat_return_summary__base_amount
+msgid "Taxable amount of the box, signed as the return shows it."
+msgstr "المبلغ الخاضع للضريبة في الخانة، بإشارته كما يظهر في الإقرار."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/report_datasets.py:0
+msgid "The portfolio summary is refreshed from project control, not entered."
+msgstr "يُحدَّث ملخص المحفظة من رقابة المشروع ولا يُدخل يدوياً."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/report_controls.py:0
+msgid "The record is not available."
+msgstr "السجل غير متاح."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__tax_amount
+#: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_list
+msgid "VAT amount"
+msgstr "مبلغ ضريبة القيمة المضافة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_vat_return_summary__tax_amount
+msgid "VAT of the box, signed as the return shows it."
+msgstr "ضريبة القيمة المضافة في الخانة، بإشارتها كما تظهر في الإقرار."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_cost_analysis__cost_source
+msgid "Where the cost comes from. Costs recorded before 31 October 2026 show the source read from their source document. Budget and revenue have none."
+msgstr "مصدر التكلفة. تُظهر التكاليف المسجلة قبل 31 أكتوبر 2026 المصدر المقروء من مستندها المصدر. ولا مصدر للميزانية والإيرادات."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
+msgid "With open exceptions"
+msgstr "بها استثناءات مفتوحة"

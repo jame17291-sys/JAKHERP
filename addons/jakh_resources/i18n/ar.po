@@ -89,6 +89,7 @@ msgstr "سجل المعدات"
 
 #. module: jakh_resources
 #: model:ir.ui.menu,name:fleet.menu_root
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q14
 msgid "Fleet"
 msgstr "الأسطول"
 
@@ -592,6 +593,7 @@ msgstr "مأخوذة من الفئة؛ 0 يعني بلا صيانة حسب ال�
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
 #: model:ir.actions.act_window,name:jakh_resources.action_meter_readings
 #: model:ir.ui.menu,name:jakh_resources.menu_meter_readings
+#: model:jakh.report.catalogue,name:jakh_resources.report_q12
 msgid "Meter readings"
 msgstr "قراءات العداد"
 
@@ -955,6 +957,7 @@ msgstr "الإجمالي"
 #. module: jakh_resources
 #: model:ir.actions.act_window,name:jakh_resources.action_requests_parts_to_issue
 #: model:ir.ui.menu,name:jakh_resources.menu_requests_parts_to_issue
+#: model:jakh.report.catalogue,name:jakh_resources.report_s05
 msgid "Repair parts to issue"
 msgstr "قطع إصلاح للصرف"
 
@@ -1359,6 +1362,7 @@ msgstr "حساب الخسارة"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_search
 #: model:ir.actions.act_window,name:jakh_resources.action_fixed_assets
 #: model:ir.ui.menu,name:jakh_resources.menu_fixed_assets
+#: model:jakh.report.catalogue,name:jakh_resources.report_q13
 msgid "Fixed assets"
 msgstr "الأصول الثابتة"
 
@@ -1773,6 +1777,7 @@ msgstr "فارغ: كل مشروع لديه وقت غير محمَّل."
 #. module: jakh_resources
 #: model:ir.actions.act_window,name:jakh_resources.action_labour_charge
 #: model:ir.ui.menu,name:jakh_resources.menu_labour_charge
+#: model:jakh.report.catalogue,name:jakh_resources.report_l02
 msgid "Charge timesheet labour"
 msgstr "تحميل عمالة الجداول الزمنية"
 
@@ -2642,3 +2647,270 @@ msgstr "الكناسات"
 #: model:maintenance.equipment.category,name:jakh_resources.equipment_type_skips
 msgid "Skips"
 msgstr "حاويات النفايات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_c07
+msgid "Internal recharge and transfer log"
+msgstr "سجل إعادة التحميل الداخلي والنقل"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_c07
+msgid "Plant and tool charges between projects and the yard, with their transfers."
+msgstr "رسوم الآليات والأدوات بين المشاريع والساحة مع عمليات نقلها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_c07
+msgid "Project managers, Finance, plant team"
+msgstr "مديرو المشاريع، المالية، فريق الآليات والمعدات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_p05
+msgid "Purchase Agreements"
+msgstr "اتفاقيات الشراء"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_p05
+msgid "Blanket orders and rate agreements with suppliers, for purchases and hire."
+msgstr "أوامر الشراء الشاملة واتفاقيات الأسعار مع الموردين للشراء والاستئجار."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_p05
+msgid "Procurement"
+msgstr "المشتريات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_s05
+msgid "Spare parts requested for repairs and waiting to be issued."
+msgstr "قطع الغيار المطلوبة للإصلاحات بانتظار صرفها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_s05
+msgid "Stores"
+msgstr "المخازن"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q01
+msgid "Equipment register and where-is"
+msgstr "سجل المعدات وأماكنها"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q01
+msgid "Every machine and registered tool and where it is now."
+msgstr "كل آلة وأداة مسجلة ومكانها الحالي."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q01
+msgid "Plant team, project managers, stores"
+msgstr "فريق الآليات والمعدات، مديرو المشاريع، المخازن"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q02
+msgid "Equipment and tool requests"
+msgstr "طلبات المعدات والأدوات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q02
+msgid "Requests for plant and tools from site and how they were met."
+msgstr "طلبات الآليات والأدوات من المواقع وكيفية تلبيتها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q02
+msgid "Plant team, project managers, engineers"
+msgstr "فريق الآليات والمعدات، مديرو المشاريع، المهندسون"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q04
+msgid "On-hire register, off-hire due and overdue"
+msgstr "سجل المعدات المستأجرة وإنهاء الاستئجار المستحق والمتأخر"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q04
+msgid "Hired-in plant on site, and hires due or overdue to end."
+msgstr "الآليات المستأجرة في الموقع وعقود الاستئجار المستحق أو المتأخر إنهاؤها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q04
+msgid "Plant team, procurement, project managers"
+msgstr "فريق الآليات والمعدات، المشتريات، مديرو المشاريع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q05
+msgid "Utilisation and idle by category, unit and project"
+msgstr "الاستخدام والتعطل حسب الفئة والوحدة والمشروع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q05
+msgid "Working, idle and standby hours of plant."
+msgstr "ساعات عمل الآليات وتعطلها وانتظارها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q05
+msgid "Plant team, Director"
+msgstr "فريق الآليات والمعدات، مدير الإنشاءات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q06
+msgid "Internal hire charges and recovery vs ownership cost"
+msgstr "رسوم الاستئجار الداخلي واستردادها مقابل تكلفة الملكية"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q06
+msgid "What plant charged to projects against what it costs to own."
+msgstr "ما حمّلته الآليات على المشاريع مقابل تكلفة امتلاكها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q06
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q07
+msgid "Plant team, Finance"
+msgstr "فريق الآليات والمعدات، المالية"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q07
+msgid "Plant cost by machine across projects"
+msgstr "تكلفة الآليات حسب الآلة عبر المشاريع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q07
+msgid "Cost charged by each machine to each project."
+msgstr "التكلفة التي حمّلتها كل آلة على كل مشروع."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q08
+msgid "Transfers between sites"
+msgstr "النقل بين المواقع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q08
+msgid "Plant and tools moved between projects and the yard."
+msgstr "الآليات والأدوات المنقولة بين المشاريع والساحة."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q08
+msgid "Plant team, project managers"
+msgstr "فريق الآليات والمعدات، مديرو المشاريع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q09
+msgid "Tool and returnable custody, overdue, lost and damaged"
+msgstr "عهدة الأدوات والمواد المرتجعة والمتأخرة والمفقودة والتالفة"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q09
+msgid "Who holds tools and returnables, and what is overdue, lost or damaged."
+msgstr "من يحتفظ بالأدوات والمواد المرتجعة، وما هو متأخر أو مفقود أو تالف."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q09
+msgid "Stores, project managers"
+msgstr "المخازن، مديرو المشاريع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q10
+msgid "Avoidable rentals"
+msgstr "الاستئجار الممكن تجنبه"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q10
+msgid "Plant hired in while own units of the same kind stood idle."
+msgstr "آليات استؤجرت بينما كانت وحدات مماثلة مملوكة معطلة."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q10
+msgid "Director, plant team"
+msgstr "مدير الإنشاءات، فريق الآليات والمعدات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q11
+msgid "Maintenance Requests Analysis"
+msgstr "تحليل طلبات الصيانة"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q11
+msgid "Maintenance requests by equipment, team and type."
+msgstr "طلبات الصيانة حسب المعدة والفريق والنوع."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q11
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q12
+msgid "Plant team"
+msgstr "فريق الآليات والمعدات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q12
+msgid "Hour and distance meter readings and services coming due."
+msgstr "قراءات عدادات الساعات والمسافة والصيانات المقبلة."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q13
+msgid "Plant held as fixed assets and its depreciation."
+msgstr "الآليات المسجلة أصولاً ثابتة واستهلاكها."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q13
+msgid "Finance"
+msgstr "المالية"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_q14
+msgid "Costs Analysis"
+msgstr "تحليل التكاليف"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q14
+msgid "Fleet vehicle costs and odometers by vehicle and month."
+msgstr "تكاليف مركبات الأسطول وعداداتها حسب المركبة والشهر."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_l01
+msgid "Timesheets by Project"
+msgstr "الجداول الزمنية حسب المشروع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_l01
+msgid "Hours booked to each project and task."
+msgstr "الساعات المسجلة على كل مشروع ومهمة."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_l01
+msgid "Project managers, HR"
+msgstr "مديرو المشاريع، الموارد البشرية"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_l02
+msgid "Charge approved timesheet hours to projects as labour cost; what was charged shows in Labour & plant actual feeds."
+msgstr "تحميل ساعات الجداول الزمنية المعتمدة على المشاريع كتكلفة عمالة؛ ويظهر ما حُمّل في تغذيات تكاليف العمالة والمعدات الفعلية."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_l02
+msgid "Finance, project managers"
+msgstr "المالية، مديرو المشاريع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_l03
+msgid "Manpower histogram"
+msgstr "المدرج التكراري للعمالة"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_l03
+msgid "Planned and actual manpower on site over time."
+msgstr "العمالة المخططة والفعلية في الموقع عبر الزمن."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_l03
+msgid "Project managers, planners"
+msgstr "مديرو المشاريع، مخططو المشاريع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,name:jakh_resources.report_l04
+msgid "Time Off by Type"
+msgstr "أيام الإجازة حسب النوع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_l04
+msgid "Time off taken and planned by type and employee; attendance sits beside it."
+msgstr "الإجازات المأخوذة والمخططة حسب النوع والموظف؛ ويجاورها الحضور."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_l04
+msgid "HR"
+msgstr "الموارد البشرية"

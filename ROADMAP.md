@@ -102,7 +102,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    S01 foundations (cost source and machine on new ledger facts, category cost types and tracking,
    equipment categories and types with capabilities, preliminaries WBS lines); S02 reports clean-up
    (Reports grouped and holding reports only, an Analysis card per area, one name per report, native
-   margins for finance only). Details: `docs/PLANT.md`.
+   margins for finance only); S03 report catalogue and datasets (all 87 reports catalogued, a Reports
+   hub filtered by rights and workspace, a cost analysis reconciling to the CVR, portfolio summary,
+   ledger-to-accounts reconciliation, data-quality exceptions, VAT summary; My Dashboard arrives with
+   the next base image). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

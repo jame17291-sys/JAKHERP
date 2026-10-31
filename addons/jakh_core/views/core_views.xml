@@ -19,7 +19,7 @@
        their own with JAKH's documents placed inside them. JAKH areas open a landing page that
        lists their sections. -->
   <record id="action_home" model="ir.actions.client"><field name="name">Home</field><field name="tag">jakh_home</field><field name="path">home</field></record>
-  <record id="action_area_reports" model="ir.actions.client"><field name="name">Reports</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_reports'}"/></record>
+  <record id="action_area_reports" model="ir.actions.client"><field name="name">Reports</field><field name="tag">jakh_report_hub</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_reports'}"/></record>
   <record id="action_area_administration" model="ir.actions.client"><field name="name">Settings &amp; Administration</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_administration'}"/></record>
   <record id="action_area_assurance" model="ir.actions.client"><field name="name">Site, Quality &amp; HSE</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_assurance'}"/></record>
   <record id="action_area_projects" model="ir.actions.client"><field name="name">Projects &amp; Budgets</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_projects'}"/></record>

@@ -1,6 +1,6 @@
 /** @odoo-module **/
 
-import { Component, onMounted, proxy, signal, useProps } from "@odoo/owl";
+import { Component, onMounted, onWillStart, proxy, signal, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { debounce } from "@web/core/utils/timing";
@@ -8,7 +8,7 @@ import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { WebClient } from "@web/webclient/webclient";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
-import { getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus } from "@jakh_core/navigation";
+import { filterCatalogue, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus } from "@jakh_core/navigation";
 
 export function recordAction(record) {
     return { type: "ir.actions.act_window", res_model: record.model, res_id: record.id, views: [[false, "form"]], target: "current" };
@@ -122,8 +122,68 @@ export class JakhArea extends Component {
     iconFor(menu) { return iconForMenu(menu); }
 }
 
+// How a catalogue entry shows and what it gives to take away (jakh.report.catalogue codes).
+const CATALOGUE_LABELS = {
+    list: _t("List"), pivot: _t("Pivot"), graph: _t("Graph"), form: _t("Form"), calendar: _t("Calendar"),
+    kanban: _t("Kanban"), dashboard: _t("Dashboard"), spreadsheet: _t("Spreadsheet"), board: _t("My Dashboard"),
+    xlsx: "XLSX", pdf: "PDF", csv: "CSV",
+};
+
+/** The Reports hub (R2, 31 October 2026): every report the person may open, from the report
+ * catalogue, by subject, with what it answers, who uses it and where it lives. Opening an entry
+ * opens its own menu or action; the hub never copies a report. */
+export class JakhReportHub extends JakhArea {
+    static template = "jakh_core.ReportHub";
+    state = proxy({ query: "", sections: [], loading: true, error: "" });
+
+    setup() {
+        super.setup();
+        this.orm = useService("orm");
+        this.action = useService("action");
+        onWillStart(() => this.load());
+    }
+
+    async load() {
+        try {
+            this.state.sections = await this.orm.call("jakh.report.catalogue", "get_catalogue", []);
+        } catch (error) {
+            this.state.error = error.message || _t("The report list could not be loaded.");
+        } finally {
+            this.state.loading = false;
+        }
+    }
+
+    get shown() {
+        return filterCatalogue(this.state.sections, this.state.query);
+    }
+
+    get count() {
+        return this.state.sections.reduce((total, section) => total + section.entries.length, 0);
+    }
+
+    /** Pages in the Reports menu the catalogue does not list yet, so the hub never hides a way in. */
+    get others() {
+        const entries = this.state.sections.flatMap((section) => section.entries);
+        const menus = new Set(entries.map((entry) => entry.menu_id));
+        const actions = new Set(entries.map((entry) => entry.opens));
+        const words = normalizeSearch(this.state.query).split(" ").filter(Boolean);
+        return this.sections.flatMap((entry) => entry.links.length ? entry.links : [entry.section])
+            .filter((menu) => menu.actionID && !menus.has(menu.id) && !actions.has(menu.actionID))
+            .filter((menu) => words.every((word) => normalizeSearch(menu.name).includes(word)));
+    }
+
+    label(code) { return CATALOGUE_LABELS[code] || code; }
+    onInput(ev) { this.state.query = ev.target.value; }
+
+    openEntry(entry) {
+        if (entry.action_id) return this.action.doAction(entry.action_id);
+        return this.menu.selectMenu(entry.menu_id);
+    }
+}
+
 registry.category("actions").add("jakh_home", JakhHome);
 registry.category("actions").add("jakh_area", JakhArea);
+registry.category("actions").add("jakh_report_hub", JakhReportHub);
 
 // Documents in the menu search (Ctrl+K, then "/"): numbers and names across the ERP.
 registry.category("command_categories").add("jakh_records", { namespace: "/", name: _t("Documents") }, { sequence: 30 });

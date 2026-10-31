@@ -569,3 +569,23 @@ auditor_read_schedule_import,Auditor schedule import read,jakh.schedule.import,j
 schedule_import_company,Schedule import company restriction,jakh.schedule.import,,crud,"[('company_id', 'in', company_ids)]"
 schedule_import_project,Schedule import project restriction,jakh.schedule.import,,crud,"[('project_id', 'access', 'read')]"
 managed_readonly_schedule_import,managed readonly schedule import,jakh.schedule.import,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+cost_analysis_financial,Cost analysis readers,jakh.project.cost.analysis,jakh_core.group_financial,r,
+auditor_read_jakh_project_cost_analysis,auditor read jakh project cost analysis,jakh.project.cost.analysis,jakh_core.group_auditor,r,
+cost_analysis_company,Cost analysis company restriction,jakh.project.cost.analysis,,r,"[('company_id', 'in', company_ids)]"
+cost_analysis_project,Cost analysis project restriction,jakh.project.cost.analysis,,r,"[('project_id', 'access', 'read')]"
+portfolio_summary_financial,Portfolio summary readers,jakh.project.portfolio.summary,jakh_core.group_financial,r,
+auditor_read_jakh_project_portfolio_summary,auditor read jakh project portfolio summary,jakh.project.portfolio.summary,jakh_core.group_auditor,r,
+portfolio_summary_company,Portfolio summary company restriction,jakh.project.portfolio.summary,,crud,"[('company_id', 'in', company_ids)]"
+portfolio_summary_project,Portfolio summary project restriction,jakh.project.portfolio.summary,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_project_portfolio_summary,managed readonly jakh project portfolio summary,jakh.project.portfolio.summary,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+ledger_reconciliation_finance,Ledger reconciliation finance,jakh.ledger.reconciliation,jakh_core.group_finance,r,
+auditor_read_jakh_ledger_reconciliation,auditor read jakh ledger reconciliation,jakh.ledger.reconciliation,jakh_core.group_auditor,r,
+ledger_reconciliation_company,Ledger reconciliation company restriction,jakh.ledger.reconciliation,,r,"[('company_id', 'in', company_ids)]"
+ledger_reconciliation_project,Ledger reconciliation project restriction,jakh.ledger.reconciliation,,r,"[('project_id', 'access', 'read')]"
+data_quality_financial,Data-quality exception readers,jakh.data.quality.issue,jakh_core.group_financial,r,
+auditor_read_jakh_data_quality_issue,auditor read jakh data quality issue,jakh.data.quality.issue,jakh_core.group_auditor,r,
+data_quality_company,Data-quality exception company restriction,jakh.data.quality.issue,,r,"[('company_id', 'in', company_ids)]"
+data_quality_project,Data-quality exception project restriction,jakh.data.quality.issue,,r,"[('project_id', 'access', 'read')]"
+vat_summary_finance,VAT summary finance,jakh.vat.return.summary,jakh_core.group_finance,r,
+auditor_read_jakh_vat_return_summary,auditor read jakh vat return summary,jakh.vat.return.summary,jakh_core.group_auditor,r,
+vat_summary_company,VAT summary company restriction,jakh.vat.return.summary,,r,"[('company_id', 'in', company_ids)]"
