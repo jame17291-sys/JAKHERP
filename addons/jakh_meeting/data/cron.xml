@@ -1,0 +1,14 @@
+<odoo>
+  <data noupdate="1">
+    <!-- Expired recordings, abandoned uploads and consents no longer needed. Legal hold blocks deletion. -->
+    <record id="cron_expire_recordings" model="ir.cron">
+      <field name="name">JAKH: delete expired meeting recordings</field>
+      <field name="model_id" ref="mail.model_mail_call_artifact"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_jakh_expire_recordings()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">days</field>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

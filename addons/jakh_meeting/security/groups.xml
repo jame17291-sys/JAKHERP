@@ -1,0 +1,14 @@
+<odoo>
+  <!-- Given person by person as additional capabilities in Users & Access. No designation
+       preset includes them, and neither implies system administration. -->
+  <record id="group_meeting_recorder" model="res.groups">
+    <field name="name">Record meetings</field>
+    <field name="privilege_id" ref="jakh_core.privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+  <record id="group_meeting_recording_admin" model="res.groups">
+    <field name="name">Meeting recording administrator</field>
+    <field name="privilege_id" ref="jakh_core.privilege_construction"/>
+    <field name="implied_ids" eval="[(4, ref('group_meeting_recorder'))]"/>
+  </record>
+</odoo>

@@ -39,7 +39,7 @@ class TestArabicCatalogs(unittest.TestCase):
         self.assertEqual({module.name for module in modules}, {
             'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance',
             'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer', 'jakh_resources', 'jakh_portal',
-            'jakh_mcp'})
+            'jakh_mcp', 'jakh_meeting'})
         for module in modules:
             with self.subTest(module=module.name):
                 catalog = polib.pofile(str(module / 'i18n/ar.po'))
@@ -75,7 +75,7 @@ class TestArabicCatalogs(unittest.TestCase):
                         self.assertTrue(message in messages, f'{source}:{node.lineno}: Missing Arabic term: {message}')
 
     def test_frontend_messages_use_native_javascript_catalog_markers(self):
-        for module in ('jakh_core', 'jakh_branding'):
+        for module in ('jakh_core', 'jakh_branding', 'jakh_meeting'):
             catalog = {entry.msgid: entry for entry in polib.pofile(str(ADDONS / module / 'i18n/ar.po'))}
             for source in (ADDONS / module / 'static/src').glob('*.js'):
                 for literal in re.findall(r'_t\(("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')', source.read_text()):

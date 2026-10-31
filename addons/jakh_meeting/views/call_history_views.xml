@@ -1,0 +1,86 @@
+<odoo>
+  <!-- Recordings stay in the native Call History and its Call Debrief player (critique A7). -->
+  <record id="view_call_history_list" model="ir.ui.view">
+    <field name="name">discuss.call.history.list.jakh.meeting</field>
+    <field name="model">discuss.call.history</field>
+    <field name="inherit_id" ref="mail.discuss_call_history_view_tree"/>
+    <field name="arch" type="xml">
+      <field name="duration_hour" position="after">
+        <field name="jakh_project_id" optional="show"/>
+        <field name="jakh_recording_expires_on" optional="show"/>
+        <field name="jakh_legal_hold" optional="show" groups="jakh_meeting.group_meeting_recording_admin"/>
+      </field>
+    </field>
+  </record>
+  <record id="view_call_history_search" model="ir.ui.view">
+    <field name="name">discuss.call.history.search.jakh.meeting</field>
+    <field name="model">discuss.call.history</field>
+    <field name="inherit_id" ref="mail.discuss_call_history_view_search"/>
+    <field name="arch" type="xml">
+      <field name="channel_id" position="after">
+        <field name="jakh_project_id"/>
+        <filter name="with_recordings" string="With recordings" domain="[('artifact_ids', '!=', False)]"/>
+        <filter name="expiring_soon" string="Deleted within 7 days"
+                domain="[('jakh_recording_expires_on', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+        <filter name="legal_hold" string="On legal hold" domain="[('jakh_legal_hold', '=', True)]"
+                groups="jakh_meeting.group_meeting_recording_admin"/>
+        <filter name="group_project" string="Project" context="{'group_by': 'jakh_project_id'}"/>
+      </field>
+    </field>
+  </record>
+  <record id="view_call_history_form" model="ir.ui.view">
+    <field name="name">discuss.call.history.form.jakh.meeting</field>
+    <field name="model">discuss.call.history</field>
+    <field name="inherit_id" ref="mail.discuss_call_history_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <header groups="jakh_meeting.group_meeting_recording_admin">
+          <button name="action_jakh_legal_hold" type="object" string="Place recordings on legal hold"
+                  invisible="not artifact_ids or jakh_legal_hold"/>
+          <button name="action_jakh_release_legal_hold" type="object" string="Release legal hold"
+                  invisible="not jakh_legal_hold"
+                  confirm="The recordings will be deleted at the end of their retention period. Release the legal hold?"/>
+        </header>
+      </xpath>
+      <field name="start_dt" position="after">
+        <field name="jakh_project_id"/>
+      </field>
+      <field name="duration_hour" position="after">
+        <field name="jakh_recording_expires_on" invisible="not jakh_recording_expires_on"/>
+        <field name="jakh_legal_hold" groups="jakh_meeting.group_meeting_recording_admin"/>
+      </field>
+      <xpath expr="//notebook" position="after">
+        <notebook groups="jakh_meeting.group_meeting_recording_admin" invisible="not jakh_consent_ids">
+          <page name="jakh_consents" string="Recording consents">
+            <field name="jakh_consent_ids" nolabel="1" readonly="1">
+              <list>
+                <field name="decided_at"/>
+                <field name="participant_name"/>
+                <field name="decision"/>
+                <field name="notice_version_id"/>
+              </list>
+            </field>
+          </page>
+        </notebook>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_recording_hold_form" model="ir.ui.view">
+    <field name="name">jakh.meeting.recording.hold.form</field>
+    <field name="model">jakh.meeting.recording.hold</field>
+    <field name="arch" type="xml">
+      <form>
+        <p>Recordings on legal hold are not deleted, neither at the end of their retention period nor by hand.
+          The hold and its reason are kept in Business Audit.</p>
+        <group>
+          <field name="call_history_id"/>
+          <field name="reason"/>
+        </group>
+        <footer>
+          <button name="action_confirm" type="object" string="Place on legal hold" class="btn-primary"/>
+          <button special="cancel" string="Cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>
