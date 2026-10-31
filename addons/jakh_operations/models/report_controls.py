@@ -10,8 +10,8 @@ files or changes a record.
 - ``jakh.data.quality.issue`` (Z09, critique 59): records that reports cannot classify. Today:
   costs without a cost type (except a requisition's cancellation that cost reports net against
   its typed commitment) and released WBS budgets not broken down by cost type. Later slices
-  add their checks through ``_jakh_quality_queries`` (site diary plant not linked to a unit once
-  diaries name units; hire-ins without a hire order once hire-ins exist).
+  add their checks through ``_jakh_quality_queries``: jakh_resources adds site diary plant not
+  linked to a booked machine (plan E3); hire-ins without a hire order once hire-ins exist.
 - ``jakh.vat.return.summary`` (F05, critique 59): tax-tagged amounts of posted journal items by
   box of the UAE VAT return (the VAT201 report definition that l10n_ae installs). Working figures
   for the accountant to check; the return itself is prepared and filed outside JAKH.

@@ -57,6 +57,10 @@ class TestPlantRates(TransactionCase):
         cls.crane, cls.crane_two, cls.hired = (cls.machine(name) for name in ('QA crane 60 t', 'QA crane 80 t', 'QA hired crane'))
         cls.hired.jakh_resource_ids.write({'ownership': 'hired_in', 'owner_partner_id': cls.supplier.id})
         cls.Entry = cls.env['jakh.project.control.entry']
+        # Plant cost recovered on an expense account is credited to the plant cost centre (plan E3, critique 27).
+        plan = cls.env['account.analytic.plan'].create({'name': 'QA rates departments'})
+        cls.company.jakh_plant_analytic_account_id = cls.env['account.analytic.account'].create(
+            {'name': 'QA rates plant department', 'plan_id': plan.id, 'company_id': cls.company.id})
 
     @classmethod
     def machine(cls, name, category=None):

@@ -699,6 +699,7 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__company_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -15201,6 +15202,7 @@ msgstr "الحرفة"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__equipment
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__equipment
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__equipment
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__name
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -20143,3 +20145,15 @@ msgstr "لماذا تختلف التكلفة الفعلية عن السعر ال
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "%(line)s takes %(wbs)s over its remaining budget."
 msgstr "%(line)s يتجاوز به %(wbs)s ميزانيته المتبقية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "A hired-in or borrowed unit is costed through its supplier's bill, not by typing its actual cost."
+msgstr "تُحتسب تكلفة الوحدة المستأجرة أو المستعارة من فاتورة مورّدها، لا بكتابة تكلفتها الفعلية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/execution_controls.py:0
+msgid "Only a feed not accepted yet can move to the next open period."
+msgstr "لا يُنقل إلى الفترة المحاسبية المفتوحة التالية إلا قيد تكلفة لم يُقبل بعد."

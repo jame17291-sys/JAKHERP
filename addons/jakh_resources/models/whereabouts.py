@@ -17,9 +17,9 @@ Statuses, the first that applies:
   transfer document; a transit stock location cannot be the equipment's location (internal only).
 - Overdue return: nothing holds the machine now, and the booking that ended last is still allocated
   (its actuals not prepared, nor cancelled), so it has not been confirmed back from that project.
-- Idle on a project: booked for at least 7 days, and the hour meter has not moved over the last 7
-  days although it was read in them. Until site diaries name their units (a later slice), the hour
-  meter is the record of a machine's working hours.
+- Idle on a project: booked for at least 7 days, and approved site diaries of the last 7 days name
+  the machine with no hours worked (plan E3). A machine no approved diary of those days names is idle
+  when the hour meter has not moved over the last 7 days although it was read in them.
 - On a project: a booking holds it.
 - Hired in, not booked: a hired-in unit nothing holds (waiting for work or off-hire).
 - Available: everything else.
@@ -65,6 +65,8 @@ class EquipmentWhereabouts(models.Model):
         'jakh.site.resource': ['equipment_id', 'active', 'ownership', 'owner_partner_id'],
         'jakh.resource.assignment': ['resource_id', 'project_id', 'state', 'start_at', 'end_at', 'capacity_percent'],
         'jakh.equipment.meter.reading': ['equipment_id', 'date', 'hours', 'source'],
+        'jakh.site.diary.equipment': ['diary_id', 'equipment_id', 'hours'],
+        'jakh.site.diary': ['date', 'state'],
     }
 
     equipment_id = fields.Many2one('maintenance.equipment', string='Equipment', readonly=True)
@@ -133,6 +135,12 @@ class EquipmentWhereabouts(models.Model):
                        (ARRAY_AGG(hours ORDER BY date DESC, id DESC) FILTER (WHERE date < %(since)s))[1] AS earlier_hours
                   FROM jakh_equipment_meter_reading
                  GROUP BY equipment_id
+            ), diary AS (
+                SELECT line.equipment_id, SUM(line.hours) AS worked
+                  FROM jakh_site_diary_equipment line
+                  JOIN jakh_site_diary sheet ON sheet.id = line.diary_id
+                 WHERE line.equipment_id IS NOT NULL AND sheet.state = 'approved' AND sheet.date >= %(since)s
+                 GROUP BY line.equipment_id
             )
             SELECT CASE WHEN booking.assignment_id IS NULL THEN e.id * 4
                         WHEN twin.withheld THEN booking.assignment_id * 4 + 2
@@ -151,8 +159,9 @@ class EquipmentWhereabouts(models.Model):
                         WHEN breakdown.equipment_id IS NOT NULL THEN 'down_for_repair'
                         WHEN booking.overdue THEN 'overdue'
                         WHEN booking.assignment_id IS NOT NULL AND booking.start_at <= %(since_at)s
-                             AND meter.recent_hours IS NOT NULL AND meter.earlier_hours IS NOT NULL AND NOT meter.corrected
-                             AND meter.recent_hours <= meter.earlier_hours THEN 'idle'
+                             AND (diary.worked <= 0
+                                  OR (diary.equipment_id IS NULL AND meter.recent_hours IS NOT NULL AND meter.earlier_hours IS NOT NULL
+                                      AND NOT meter.corrected AND meter.recent_hours <= meter.earlier_hours)) THEN 'idle'
                         WHEN booking.assignment_id IS NOT NULL THEN 'on_project'
                         WHEN resource.ownership = 'hired_in' THEN 'hired_in'
                         ELSE 'available' END AS status
@@ -164,6 +173,7 @@ class EquipmentWhereabouts(models.Model):
               JOIN LATERAL (SELECT FALSE AS withheld UNION ALL SELECT TRUE WHERE booking.assignment_id IS NOT NULL) twin ON TRUE
               LEFT JOIN breakdown ON breakdown.equipment_id = e.id
               LEFT JOIN meter ON meter.equipment_id = e.id
+              LEFT JOIN diary ON diary.equipment_id = e.id
         )""", now=now, since=since.date(), since_at=since, holding=HOLDING_STATES, to_flush=flush)
 
     @api.depends('equipment_id')

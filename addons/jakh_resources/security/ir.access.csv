@@ -47,3 +47,23 @@ equipment_rate_reader,People with financial data read internal rate cards,jakh.e
 auditor_read_jakh_equipment_rate,auditor read jakh equipment rate,jakh.equipment.rate,jakh_core.group_auditor,r,
 equipment_rate_company,Internal rate cards company scope,jakh.equipment.rate,,crud,"[('company_id', 'in', company_ids)]"
 managed_readonly_jakh_equipment_rate,managed readonly jakh equipment rate,jakh.equipment.rate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+resource_charge_manager,Directors read internal hire charges,jakh.resource.charge,jakh_core.group_manager,r,
+resource_charge_pm,Project managers read the internal hire charges of their projects,jakh.resource.charge,jakh_core.group_project_manager,r,
+resource_charge_finance,Finance reads internal hire charges,jakh.resource.charge,jakh_core.group_finance,r,
+resource_charge_plant,Plant team reads internal hire charges (quantities),jakh.resource.charge,jakh_core.group_plant,r,
+auditor_read_jakh_resource_charge,auditor read jakh resource charge,jakh.resource.charge,jakh_core.group_auditor,r,
+resource_charge_company,Internal hire charges company scope,jakh.resource.charge,,r,"[('company_id', 'in', company_ids)]"
+resource_charge_project,Internal hire charges project scope,jakh.resource.charge,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_resource_charge,managed readonly jakh resource charge,jakh.resource.charge,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+diary_hours_manager,Directors read plant hours from site diaries,jakh.equipment.diary.hours,jakh_core.group_manager,r,
+diary_hours_pm,Project managers read the plant hours of their projects,jakh.equipment.diary.hours,jakh_core.group_project_manager,r,
+diary_hours_plant,Plant team reads plant hours from site diaries,jakh.equipment.diary.hours,jakh_core.group_plant,r,
+diary_hours_planner,Planners read plant hours from site diaries,jakh.equipment.diary.hours,jakh_core.group_planner,r,
+diary_hours_finance,Finance reads the plant hours behind charges,jakh.equipment.diary.hours,jakh_core.group_finance,r,
+auditor_read_jakh_equipment_diary_hours,auditor read jakh equipment diary hours,jakh.equipment.diary.hours,jakh_core.group_auditor,r,
+diary_hours_company,Plant hours from site diaries company scope,jakh.equipment.diary.hours,,r,"[('company_id', 'in', company_ids)]"
+diary_hours_project,Plant hours from site diaries project scope,jakh.equipment.diary.hours,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_diary_hours,managed readonly jakh equipment diary hours,jakh.equipment.diary.hours,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+diary_cause_change_manager,Directors decide idle causes,jakh.diary.cause.change,jakh_core.group_manager,crud,
+diary_cause_change_pm,Project managers decide idle causes,jakh.diary.cause.change,jakh_core.group_project_manager,crud,
+diary_cause_change_plant,Plant team decides idle causes,jakh.diary.cause.change,jakh_core.group_plant,crud,

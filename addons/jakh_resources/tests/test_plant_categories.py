@@ -34,6 +34,10 @@ class TestPlantCategories(TransactionCase):
                                          'reconcile': True, 'company_ids': [Command.set(cls.company.ids)]})
         cls.journal = cls.env['account.journal'].create({'name': 'QA plant hire', 'code': 'QPCJ', 'type': 'general',
                                                          'company_id': cls.company.id})
+        # Plant cost recovered on an expense account is credited to the plant cost centre (plan E3, critique 27).
+        plan = cls.env['account.analytic.plan'].create({'name': 'QA plant categories departments'})
+        cls.company.jakh_plant_analytic_account_id = cls.env['account.analytic.account'].create(
+            {'name': 'QA plant categories plant department', 'plan_id': plan.id, 'company_id': cls.company.id})
         cls.project = cls.env['project.project'].create({'name': 'QA Plant categories site', 'company_id': cls.company.id,
                                                          'privacy_visibility': 'employees'})
         cls.wbs = cls.env['jakh.wbs'].create({'name': 'QA site set-up', 'code': 'QA-PLC-1', 'project_id': cls.project.id})

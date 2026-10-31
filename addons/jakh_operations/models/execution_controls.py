@@ -21,6 +21,11 @@ from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
 
 from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
 
+# Feeds a server flow prepares for people whose role does not create feeds, such as the plant team's
+# internal hire charges (decision 3 of the plant plan): the flow checks its caller and passes this
+# object in the context, which no client request can carry.
+SERVER_FEED = object()
+
 
 def _finite_input(values, names):
     """Reject unsupported numbers before native precision conversion occurs."""
@@ -246,7 +251,8 @@ class ProjectActualFeed(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        if self.env.context.get('_jakh_server_feed') is not SERVER_FEED:
+            require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
         if (_has_server_defaults(self.env, self._server_fields)
                 or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Actual-cost feed workflow values are assigned by server actions.'))
@@ -288,6 +294,19 @@ class ProjectActualFeed(models.Model):
                 'source_system': row.source_system, 'external_id': row.external_id, 'amount': row.amount,
             })
         return result
+
+    def _jakh_post_on(self, day):
+        """Move a validated feed to ``day``, the first day of the next open accounting period, before it
+        is accepted: a cost dated in a locked period posts in the next open one. For server flows only,
+        which decide the day; audited for the real user."""
+        for row in self.filtered(lambda feed: feed.work_date != day):
+            if row.state not in ('draft', 'submitted'):
+                raise UserError(_('Only a feed not accepted yet can move to the next open period.'))
+            previous = row.work_date
+            super(ProjectActualFeed, row.sudo()).write({'work_date': day})
+            self.env['jakh.audit.event']._append(row.company_id, 'actual_feed.moved_to_open_period', row, {
+                'from': fields.Date.to_string(previous), 'to': fields.Date.to_string(day)})
+        return True
 
     def action_submit(self):
         for row in self:

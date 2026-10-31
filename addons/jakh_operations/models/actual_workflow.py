@@ -56,6 +56,20 @@ class ActualFeed(models.Model):
             elif row.correction_of_id:
                 raise ValidationError(_('Use the cost-correction effect when referencing an original cost.'))
 
+    def _jakh_booking(self):
+        """The booking whose actual cost this feed carries, read as superuser (empty for other feeds);
+        a correction's is its original's. jakh_resources also finds the booking of an internal hire charge."""
+        self.ensure_one()
+        feed = self.sudo()
+        feed = feed.correction_of_id or feed
+        return self.env['jakh.resource.assignment'].sudo().search([('actual_feed_id', '=', feed.id)], limit=1)
+
+    def _jakh_offset_analytic(self):
+        """The analytic distribution of the journal's credit line, or False. jakh_resources puts internal
+        hire recovered on an expense account on the plant cost centre (critique 27 of the plant plan)."""
+        self.ensure_one()
+        return False
+
     def _check_finance_configuration(self):
         self.ensure_one()
         if not self.journal_id or not self.expense_account_id or not self.offset_account_id:
@@ -102,6 +116,7 @@ class ActualFeed(models.Model):
                                     if row.project_id.account_id and row.source_system != 'timesheet' else False,
                                     'debit': max(signed, 0), 'credit': max(-signed, 0)}),
                     Command.create({'name': row.name, 'account_id': row.offset_account_id.id,
+                                    'analytic_distribution': row._jakh_offset_analytic(),
                                     'debit': max(-signed, 0), 'credit': max(signed, 0)}),
                 ],
             })

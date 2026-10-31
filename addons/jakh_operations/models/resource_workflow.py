@@ -17,7 +17,9 @@ Only Finance (Directors included) sets internal rates and changes a booking's ac
 reason (decision 4); project managers read them, and the plant team sees quantities only (decision 2).
 jakh_resources takes the rate from approved internal rate cards; without one, the plant register
 entry's hourly rate. A booking's actual cost carries its commitment's cost source, so committed and
-incurred net by source (hired in, borrowed or internal hire).
+incurred net by source (hired in, borrowed or internal hire). From plan E3, jakh_resources charges plant
+bookings month by month (internal hire charges); completing one then charges what is left, and nobody
+types the actual cost of a hired-in or borrowed unit, whose supplier's bill is its cost.
 """
 import math
 from datetime import UTC, timedelta
@@ -315,6 +317,16 @@ class ResourceAssignment(models.Model):
             return self.company_id.currency_id.round(self.actual_hours * self.resource_id.sudo().hourly_rate)
         return self._jakh_rated_cost(self._jakh_actual_quantity())
 
+    def _jakh_charged_by_period(self):
+        """Whether this booking is charged by period rather than by one feed at completion. jakh_resources
+        charges plant by period (plan E3); labour crews are costed through timesheets."""
+        self.ensure_one()
+        return False
+
+    def _jakh_complete_by_charges(self):
+        """Complete a booking charged by period: jakh_resources."""
+        raise UserError(_('Complete an approved allocation with actual hours, cost and source evidence.'))
+
     def _jakh_commits(self):
         """Plant bookings commit their internal hire. Labour crews are costed through timesheets and
         their own feeds, so their bookings commit nothing."""
@@ -367,6 +379,10 @@ class ResourceAssignment(models.Model):
         and the reason together."""
         if not self.env.user.has_group(RATE_KEEPER):
             raise AccessError(_('Only Finance changes the actual cost of a booking; it follows the rate frozen at allocation.'))
+        if self.filtered(lambda row: row.resource_id.ownership in ZERO_RATE_OWNERSHIP):
+            # Critique 25 of the plant plan: the supplier's or lender's bill is their cost, so an amount
+            # typed here would count it twice.
+            raise UserError(_('A hired-in or borrowed unit is costed through its supplier\'s bill, not by typing its actual cost.'))
         if self.filtered(lambda row: row.state != 'approved'):
             raise UserError(_('Change the actual cost of an allocated booking before its actual cost is prepared.'))
         if amount is None:
@@ -457,6 +473,9 @@ class ResourceAssignment(models.Model):
         self.ensure_one(); self.project_id._jakh_assert_open(); lock_records(self)
         if self.actual_feed_id:
             return form_action(self.actual_feed_id)
+        if self._jakh_charged_by_period():
+            # Plant is charged by period (jakh_resources: internal hire charges); completing charges what is left.
+            return self._jakh_complete_by_charges()
         if self.state != 'approved' or self.actual_hours <= 0 or not self.completion_reference:
             raise UserError(_('Complete an approved allocation with actual hours, cost and source evidence.'))
         resource = self.resource_id

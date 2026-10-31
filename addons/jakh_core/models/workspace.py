@@ -42,6 +42,11 @@ WHERE_IS = 'jakh_resources.menu_equipment_whereabouts'
 # Plant & Equipment › Set-up › Internal rate cards (31 October 2026, plan E2): Finance keeps them, project
 # managers read them (decision 4); the plant team sees quantities only and never the rates (decision 2).
 RATE_CARDS = 'jakh_resources.menu_equipment_rates'
+# Plant & Equipment › Hire charges (31 October 2026, plan E3): internal hire charges month by month, which the plant
+# team prepares (quantities only) and Finance accepts, and the plant hours site diaries record, whose idle
+# causes the plant team or the project manager confirms.
+HIRE_CHARGES = 'jakh_resources.menu_resource_charges'
+DIARY_PLANT_HOURS = 'jakh_resources.menu_diary_plant_hours'
 # Reports that left the Reports area on 31 October 2026, and the screens that replaced its removed
 # duplicates (Variation register, Quality / HSE Reporting, Posted Ledger). Every designation that
 # lists Reports also lists where these are now, which tests check, and an upgrade adds them to
@@ -109,18 +114,19 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
+                        HIRE_CHARGES, DIARY_PLANT_HOURS,
                         'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
-                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, PROJECTS_ANALYSIS, PLANT_ANALYSIS,
-                SITE_ANALYSIS, REPORTS),
+                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, DIARY_PLANT_HOURS,
+                PROJECTS_ANALYSIS, PLANT_ANALYSIS, SITE_ANALYSIS, REPORTS),
     'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
     'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
                             'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds',
-                           'jakh_resources.menu_labour_charge', RATE_CARDS, 'jakh_operations.menu_cost_allocations',
+                           'jakh_resources.menu_labour_charge', RATE_CARDS, HIRE_CHARGES, 'jakh_operations.menu_cost_allocations',
                            'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
                            SITE_ANALYSIS, REPORTS),
     'ap_clerk': ('account.menu_finance',),
@@ -128,7 +134,7 @@ DEFAULT_WORKSPACES = {
     'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', SITE_ANALYSIS, REPORTS),
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
-                      WHERE_IS, 'jakh_operations.menu_plant_register', PLANT_ANALYSIS),
+                      WHERE_IS, 'jakh_operations.menu_plant_register', HIRE_CHARGES, DIARY_PLANT_HOURS, PLANT_ANALYSIS),
     'workshop_supervisor': ('maintenance.menu_maintenance_title',),
     'maintenance_technician': ('maintenance.menu_maintenance_title',),
     'fleet_coordinator': ('fleet.menu_root',),

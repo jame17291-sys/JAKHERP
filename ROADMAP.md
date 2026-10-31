@@ -108,7 +108,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    the next base image); S04 equipment register and where-is (project and status from the active
    booking, ownership on the plant register, project managers see their own projects' machines); S05
    internal rate cards that Finance approves, frozen on each booking, and booking commitments after the
-   budget check (opening commitments for bookings allocated before). Details: `docs/PLANT.md`.
+   budget check (opening commitments for bookings allocated before); S06 monthly internal hire charges
+   from approved site diaries and the booked period, which Finance accepts (recovery on the plant cost
+   centre, locked periods posting in the next open one, corrections appended), and site diaries that
+   name their machines, with idle causes the plant team or the project manager confirms. Details:
+   `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

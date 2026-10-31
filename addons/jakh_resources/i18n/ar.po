@@ -441,6 +441,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_control_entry__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.control_entry_search_equipment
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__equipment_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدة"
 
@@ -459,6 +460,9 @@ msgstr "قيود سجل الآليات"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_resource_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__resource_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__resource_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__resource_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__resource_id
 msgid "Plant register entry"
 msgstr "قيد سجل الآليات"
 
@@ -533,6 +537,8 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -561,6 +567,7 @@ msgstr "حجز المشروع"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__note
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__reason
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__note
 msgid "Reason"
 msgstr "السبب"
 
@@ -665,6 +672,9 @@ msgstr "مثال: استُبدل العداد"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__correction_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Corrections"
 msgstr "التصحيحات"
 
@@ -692,14 +702,6 @@ msgstr "الصيانة حسب الساعات"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_meter
 msgid "Record a reading"
 msgstr "تسجيل قراءة"
-
-#. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/meters.py:0
-msgid ""
-"Readings from project bookings are recorded by JAKH when their actual hours "
-"are prepared."
-msgstr "تُسجّل JAKH قراءات حجوزات المشاريع عند إعداد ساعاتها الفعلية."
 
 #. module: jakh_resources
 #. odoo-python
@@ -836,6 +838,7 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1167,6 +1170,10 @@ msgstr "الاسم"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__resource_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__equipment_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1234,6 +1241,8 @@ msgstr "اليومية"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -1242,6 +1251,7 @@ msgstr "الحالة"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__diary_state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1306,11 +1316,13 @@ msgstr "الأصل"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__sequence
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Month"
 msgstr "الشهر"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__date
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1441,6 +1453,7 @@ msgstr "إعداد قيد الاستبعاد"
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_cause_change_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -1877,6 +1890,7 @@ msgstr "طريقة متابعة هذه الآليات في الموقع. إن ت
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_cost_type
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__cost_type
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
@@ -1973,31 +1987,40 @@ msgstr "جهاز قياس"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__material
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__material
 msgid "Material"
 msgstr "المواد"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__labour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__subcontract
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__preliminaries
 msgid "Preliminaries & site overheads"
 msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__overhead
 msgid "Head office overhead"
 msgstr "تكاليف عامة للمكتب الرئيسي"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__other
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__other
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__other
 msgid "Other"
 msgstr "غير ذلك"
 
@@ -3017,18 +3040,21 @@ msgstr "مملوكة للشركة"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__leased
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__leased
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__lease
 msgid "Leased"
 msgstr "إيجار طويل الأجل"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__hired_in
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__hired_in
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__hire_in
 msgid "Hired in"
 msgstr "استئجار خارجي"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__borrowed
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__borrowed
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__borrowed
 msgid "Borrowed"
 msgstr "استعارة"
 
@@ -3104,6 +3130,10 @@ msgstr "مُكهّنة"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__project_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__project_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3114,6 +3144,9 @@ msgstr "مشروع الحجز الذي يشغل الآلية."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__assignment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__assignment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__assignment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__assignment_id
 msgid "Booking"
 msgstr "الحجز"
 
@@ -3337,6 +3370,7 @@ msgstr "اعتمد بطاقة سعر مقدَّمة."
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__diary_state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -3501,21 +3535,25 @@ msgstr "تكلفة الملكية"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__day
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__day
 msgid "Per day"
 msgstr "لكل يوم"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__hour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__hour
 msgid "Per hour"
 msgstr "لكل ساعة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__month
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__month
 msgid "Per month"
 msgstr "لكل شهر"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__week
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__week
 msgid "Per week"
 msgstr "لكل أسبوع"
 
@@ -3527,12 +3565,14 @@ msgstr "فئة المنتج"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__unit_rate
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__unit_rate
 msgid "Rate"
 msgstr "السعر"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__basis
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__basis
 msgid "Rate basis"
 msgstr "وحدة السعر"
 
@@ -3593,6 +3633,7 @@ msgstr "الإعداد"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__standby_rate
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__standby_rate
 msgid "Standby rate"
 msgstr "سعر الانتظار"
 
@@ -3609,6 +3650,7 @@ msgstr "تقديم للاعتماد"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__submitted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__diary_state__submitted
 msgid "Submitted"
 msgstr "مقدّم للاعتماد"
 
@@ -3647,3 +3689,774 @@ msgstr "ما يستردّه السعر"
 #: code:addons/jakh_resources/models/plant_rates.py:0
 msgid "You submitted %s, so someone else in Finance must approve it."
 msgstr "أنت قدّمت %s، لذا يجب أن يعتمدها شخص آخر في المالية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "%(booking)s has internal hire charges. Complete it with its evidence instead of cancelling it."
+msgstr "على %(booking)s رسوم تأجير داخلي. أكمله مع دليله بدلًا من إلغائه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "%(machine)s stood by for %(hours)s hours on %(date)s because of the client. Record it in the claims register and link the claim to the diary line, so it is recovered from the client."
+msgstr "بقيت %(machine)s في الانتظار %(hours)s ساعة في %(date)s بسبب العميل. سجّل ذلك في سجل المطالبات واربط المطالبة بسطر اليومية لاسترداده من العميل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "%(user)s confirmed %(hours)s idle hours of %(machine)s: %(cause)s."
+msgstr "أكّد %(user)s أن سبب %(hours)s ساعة توقف للآلة %(machine)s هو: %(cause)s."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_resource_charge_one_per_period
+msgid "A booking is charged once per period; later changes are corrections."
+msgstr "يُحمَّل الحجز مرة واحدة لكل فترة؛ والتغييرات اللاحقة تصحيحات."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_resource_charge_what_is_charged
+msgid "A charge is for a booking, or for a returnable item at a location."
+msgstr "الرسم يكون لحجز، أو لصنف مُرتجَع في موقع."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_resource_charge_period_order
+msgid "A charge period ends on or after its start."
+msgstr "تنتهي فترة الرسم في يوم بدايتها أو بعده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "A line naming a machine is for that one unit. Add a line for each machine."
+msgstr "السطر الذي يسمّي آلة يخص تلك الوحدة وحدها. أضف سطرًا لكل آلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "A machine cannot work and stand idle more than 24 hours in a day."
+msgstr "لا يمكن أن تتجاوز ساعات عمل الآلة وتوقفها 24 ساعة في اليوم."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_resource_charge_one_returnable_period
+msgid "A returnable item is charged once per location and period; later changes are corrections."
+msgstr "يُحمَّل الصنف المُرتجَع مرة واحدة لكل موقع وفترة؛ والتغييرات اللاحقة تصحيحات."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_equipment_meter_reading_diary_line_once
+msgid "A site diary line adds its hours to the meter once."
+msgstr "يضيف سطر يومية الموقع ساعاته إلى العداد مرة واحدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__state__accepted
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+msgid "Accepted"
+msgstr "مقبول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__feed_id
+msgid "Actual-cost feed"
+msgstr "قيد التكلفة الفعلية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__minimum_added
+msgid "Added for the minimum"
+msgstr "المضاف لبلوغ الحد الأدنى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__amount
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+msgid "Amount"
+msgstr "المبلغ"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__amount_by_finance
+msgid "Amount set by Finance"
+msgstr "مبلغ حددته المالية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+msgid "Amounts"
+msgstr "المبالغ"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Another person confirms the idle causes of the site diary you prepared."
+msgstr "يؤكّد شخص آخر أسباب التوقف في يومية الموقع التي أعددتها."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__quantity_source__diary
+msgid "Approved site diaries"
+msgstr "يوميات الموقع المعتمدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_meter_reading__source__diary
+msgid "Approved site diary"
+msgstr "يومية موقع معتمدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__breakdown
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__breakdown
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__breakdown
+msgid "Breakdown"
+msgstr "عطل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__cause_status
+msgid "Cause"
+msgstr "السبب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__cause_confirmed_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__cause_confirmed_by
+msgid "Cause confirmed by"
+msgstr "أكّد السبب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__cause_confirmed_at
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__cause_confirmed_at
+msgid "Cause confirmed on"
+msgstr "تاريخ تأكيد السبب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__client
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__client
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__client
+msgid "Caused by the client"
+msgstr "بسبب العميل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__charged
+msgid "Charged"
+msgstr "محمّلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__minimum_added
+msgid "Charged on the booking's final period so the booking reaches its rate's minimum quantity."
+msgstr "يُحمَّل في الفترة الأخيرة من الحجز ليبلغ الحجز الحد الأدنى لكمية سعره."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Choose the diary lines whose cause you decide."
+msgstr "اختر أسطر اليومية التي تحدد سببها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Choose the plant cost centre (Purchase settings, Internal plant hire) before accepting plant cost recovered on an expense account: the recovery reduces the plant department's cost there."
+msgstr "اختر مركز تكلفة الآليات (إعدادات المشتريات، التأجير الداخلي للآليات) قبل قبول تكلفة آليات مستردة على حساب مصروفات: فالاسترداد يخفّض تكلفة قسم الآليات هناك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Choose why the machine stood idle."
+msgstr "اختر سبب توقف الآلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__claim_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__claim_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__claim_id
+msgid "Claim"
+msgstr "المطالبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__claim_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+msgid "Claims"
+msgstr "المطالبات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Client-caused standby to claim"
+msgstr "انتظار بسبب العميل للمطالبة به"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Complete an allocated booking with its completion evidence."
+msgstr "أكمل الحجز المخصّص مع دليل إتمامه."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_cause_change_form
+msgid "Confirm"
+msgstr "تأكيد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Confirm idle causes once the site diary is submitted."
+msgstr "أكّد أسباب التوقف بعد تقديم يومية الموقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__cause_status__confirmed
+msgid "Confirmed"
+msgstr "مؤكَّد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__idle_hours
+msgid "Confirmed idle hours for lack of work or a breakdown: they stay with the plant department."
+msgstr "ساعات توقف مؤكدة لعدم وجود عمل أو بسبب عطل: تبقى على قسم الآليات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__standby_hours
+msgid "Confirmed idle hours the client or the job caused (weather, waiting)."
+msgstr "ساعات توقف مؤكدة تسبب بها العميل أو العمل (الطقس، الانتظار)."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Correction of %s"
+msgstr "تصحيح %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__correction_of_id
+msgid "Corrects"
+msgstr "يصحّح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__cost_source
+msgid "Cost source"
+msgstr "مصدر التكلفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_data_quality_issue__kind
+msgid "Costs without a cost type show as \"Not by cost type\" in cost reports. Budget not broken down cannot be compared with costs by type."
+msgstr "تظهر التكاليف التي بلا نوع تكلفة تحت \"غير مصنّف حسب نوع التكلفة\" في تقارير التكلفة. ولا يمكن مقارنة الميزانية غير المفصّلة بالتكاليف حسب النوع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_diary_hours__charged
+msgid "Counted by an internal hire charge."
+msgstr "احتُسبت في رسم تأجير داخلي."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_diary_cause_change
+msgid "Decide the cause of idle hours"
+msgstr "تحديد سبب ساعات التوقف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Decide the idle cause"
+msgstr "تحديد سبب التوقف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_cause_change_form
+msgid "Decide why the machine stood idle. A cause other than the one recorded on site needs its reason, which stays with the line and in the audit trail. Hours already charged are corrected in the next charge."
+msgstr "حدّد سبب توقف الآلة. السبب المختلف عمّا سُجّل في الموقع يحتاج إلى مبرر يبقى مع السطر وفي سجل التدقيق. الساعات المحمّلة من قبل تُصحَّح في الرسم التالي."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__diary_state
+msgid "Diary"
+msgstr "اليومية"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_resource_charges
+msgid "Each month that has ended, plant bookings are charged to their projects: approved site diary hours for hourly rates, the booked period otherwise. Finance accepts each charge's cost. Use \"Prepare internal hire charges\" to charge the months that have ended now."
+msgstr "في كل شهر ينتهي تُحمَّل حجوزات الآليات على مشاريعها: ساعات يوميات الموقع المعتمدة للأسعار بالساعة، والفترة المحجوزة فيما عدا ذلك. وتقبل المالية تكلفة كل رسم. استخدم «إعداد رسوم التأجير الداخلي» لتحميل الأشهر المنتهية الآن."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Enter the actual hours of a machine charged by the hour that no approved site diary names."
+msgstr "أدخل الساعات الفعلية لآلة تُحمَّل بالساعة ولا تذكرها أي يومية موقع معتمدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_data_quality_issue__kind
+msgid "Exception"
+msgstr "الاستثناء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_diary_cause_change__claim_id
+msgid "For client-caused standby: the claim that recovers it from the client."
+msgstr "للانتظار بسبب العميل: المطالبة التي تسترده من العميل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__period_start
+msgid "From"
+msgstr "من"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__worked_hours
+msgid "From approved site diaries."
+msgstr "من يوميات الموقع المعتمدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Give the reason for deciding another cause than the one recorded on site."
+msgstr "اذكر مبرر تحديد سبب غير السبب المسجّل في الموقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__stock_location_id
+msgid "Held at"
+msgstr "محفوظ في"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_charges
+msgid "Hire charges"
+msgstr "رسوم التأجير"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Idle causes are confirmed from Plant hours from site diaries."
+msgstr "تُؤكَّد أسباب التوقف من شاشة «ساعات الآليات من يوميات الموقع»."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__idle_hours
+msgid "Idle hours"
+msgstr "ساعات التوقف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_diary_hours__standby_hours
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_diary_equipment__standby_hours
+msgid "Idle hours for weather, waiting or the client: charged at the standby rate to machines charged by the hour, once the cause is confirmed."
+msgstr "ساعات توقف بسبب الطقس أو الانتظار أو العميل: تُحمَّل بسعر الانتظار على الآليات المسعّرة بالساعة بعد تأكيد السبب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__idle_hours
+msgid "Idle hours not charged"
+msgstr "ساعات توقف غير محمّلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__quantity
+msgid "In the rate basis' unit, times the share of the unit booked; for hourly rates the approved diary hours. Includes what the minimum quantity adds on the final period."
+msgstr "بوحدة السعر، مضروبة في حصة الوحدة المحجوزة؛ وللأسعار بالساعة ساعات اليوميات المعتمدة. وتشمل ما يضيفه الحد الأدنى للكمية في الفترة الأخيرة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Internal hire %(start)s to %(end)s"
+msgstr "تأجير داخلي من %(start)s إلى %(end)s"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_resource_charge
+msgid "Internal hire charge"
+msgstr "رسم تأجير داخلي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_resource_charges
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__charge_ids
+#: model:ir.ui.menu,name:jakh_resources.menu_resource_charges
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_assignment_form_charges
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_pivot
+msgid "Internal hire charges"
+msgstr "رسوم التأجير الداخلي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Internal hire charges are kept. Later changes are posted as corrections."
+msgstr "تُحفظ رسوم التأجير الداخلي. التغييرات اللاحقة تُرحَّل تصحيحات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Internal hire charges are prepared by JAKH from bookings and approved site diaries."
+msgstr "تُعِدّ JAKH رسوم التأجير الداخلي من الحجوزات ويوميات الموقع المعتمدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Internal hire charges do not change. Later changes are posted as corrections."
+msgstr "لا تتغير رسوم التأجير الداخلي. التغييرات اللاحقة تُرحَّل تصحيحات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Internal hire charges prepared"
+msgstr "رسوم التأجير الداخلي المُعدّة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__internal_hire
+msgid "Internal plant hire"
+msgstr "تأجير داخلي للآليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__stock_issue
+msgid "Issued from stock"
+msgstr "صرف من المخزون"
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_prepare_internal_hire_charges_ir_actions_server
+msgid "JAKH: prepare internal hire charges"
+msgstr "JAKH: إعداد رسوم التأجير الداخلي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Link standby to a claim of the same project."
+msgstr "اربط وقت الانتظار بمطالبة من المشروع نفسه."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__loss
+msgid "Loss or damage"
+msgstr "فقد أو تلف"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_diary_plant_hours
+msgid "No idle causes to confirm"
+msgstr "لا أسباب توقف بانتظار التأكيد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_resource_charges
+msgid "No internal hire charges yet"
+msgstr "لا رسوم تأجير داخلي بعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_diary_equipment__idle_cause
+msgid "No work and breakdowns stay with the plant department. Weather, waiting and the client are standby, charged at the standby rate once the plant team or the project manager confirms it."
+msgstr "عدم وجود عمل والأعطال تبقى على قسم الآليات. أما الطقس والانتظار والعميل فهي انتظار يُحمَّل بسعر الانتظار بعد أن يؤكده فريق الآليات أو مدير المشروع."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__no_work
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__no_work
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__no_work
+msgid "No work for it"
+msgstr "لا عمل لها"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__cause_status__none
+msgid "Not idle"
+msgstr "بلا توقف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Nothing to prepare: every month that has ended is charged."
+msgstr "لا شيء للإعداد: كل شهر انتهى محمّل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Only a machine's idle hours have a cause to confirm."
+msgstr "ساعات توقف الآلة وحدها لها سبب يُؤكَّد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__operator_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__operator_employee_id
+msgid "Operator"
+msgstr "المشغّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__overhead
+msgid "Overhead allocation"
+msgstr "توزيع التكاليف العامة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+msgid "Period"
+msgstr "الفترة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_plant_analytic_account_id
+#: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__jakh_plant_analytic_account_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_plant_cost_centre
+msgid "Plant cost centre"
+msgstr "مركز تكلفة الآليات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Plant cost recovered from projects reduces plant cost: credit a recovery (expense) or clearing account, not income."
+msgstr "تكلفة الآليات المستردة من المشاريع تخفّض تكلفة الآليات: اجعل الدائن حساب استرداد (مصروفات) أو حسابًا وسيطًا، لا حساب إيرادات."
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_diary_plant_hours
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_diary_hours
+#: model:ir.ui.menu,name:jakh_resources.menu_diary_plant_hours
+msgid "Plant hours from site diaries"
+msgstr "ساعات الآليات من يوميات الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__posting_date
+msgid "Posted on"
+msgstr "تاريخ الترحيل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+msgid "Prepare internal hire charges"
+msgstr "إعداد رسوم التأجير الداخلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__prepared_by
+msgid "Prepared by"
+msgstr "أعدّها"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__prepared_at
+msgid "Prepared on"
+msgstr "تاريخ الإعداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__purchase
+msgid "Purchased"
+msgstr "شراء"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+msgid "Quantities"
+msgstr "الكميات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__quantity
+msgid "Quantity charged"
+msgstr "الكمية المحمّلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__quantity_source
+msgid "Quantity from"
+msgstr "مصدر الكمية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/meters.py:0
+msgid "Readings from project bookings and site diaries are recorded by JAKH."
+msgstr "تُسجّل JAKH قراءات حجوزات المشاريع ويوميات الموقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__cause_note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__cause_note
+msgid "Reason for the cause"
+msgstr "مبرر السبب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Recounted after the charge: worked hours %(worked)s to %(new_worked)s, standby hours charged %(standby)s to %(new_standby)s, quantity %(quantity)s to %(new_quantity)s."
+msgstr "أُعيد الحساب بعد الرسم: ساعات العمل من %(worked)s إلى %(new_worked)s، وساعات الانتظار المحمّلة من %(standby)s إلى %(new_standby)s، والكمية من %(quantity)s إلى %(new_quantity)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+msgid "Rejected by Finance"
+msgstr "رفضته المالية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__product_id
+msgid "Returnable item"
+msgstr "صنف مُرتجَع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Say why %(machine)s stood idle."
+msgstr "اذكر سبب توقف %(machine)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__diary_id
+msgid "Site diary"
+msgstr "يومية موقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__diary_hour_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+msgid "Site diary hours"
+msgstr "ساعات يومية الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__diary_line_id
+msgid "Site diary line"
+msgstr "سطر يومية الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__diary_line_ids
+msgid "Site diary lines"
+msgstr "أسطر يومية الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_data_quality_issue__kind__diary_plant_unbooked
+msgid "Site diary plant not linked to a booked machine"
+msgstr "آليات في يومية الموقع غير مرتبطة بآلة محجوزة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Some bookings were not charged"
+msgstr "لم تُحمَّل بعض الحجوزات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__standby_quantity
+msgid "Standby charged at the standby rate: machines charged by the hour only. Day, week and month rates already charge every day on site."
+msgstr "انتظار يُحمَّل بسعر الانتظار: للآليات المسعّرة بالساعة فقط. أما الأسعار باليوم والأسبوع والشهر فتحمّل كل يوم في الموقع أصلًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__standby_hours
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__standby_hours
+msgid "Standby hours"
+msgstr "ساعات الانتظار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__standby_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+msgid "Standby hours charged"
+msgstr "ساعات الانتظار المحمّلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__standby_hours
+msgid "Standby hours each"
+msgstr "ساعات الانتظار لكل وحدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_diary_equipment__assignment_id
+msgid "The allocated booking that holds the machine on this project that day."
+msgstr "الحجز المخصّص الذي يشغل الآلة في هذا المشروع في ذلك اليوم."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_plant_cost_centre
+msgid "The analytic account of the plant department. Internal hire recovered from projects on an expense (recovery) account is credited to it, so the plant department's cost shows net of what projects paid."
+msgstr "الحساب التحليلي لقسم الآليات. يُقيَّد له دائنًا التأجير الداخلي المسترد من المشاريع على حساب مصروفات (استرداد)، فتظهر تكلفة قسم الآليات صافية مما دفعته المشاريع."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__quantity_source__period
+msgid "The booked period"
+msgstr "الفترة المحجوزة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__amount_by_finance
+msgid "The booking's actual cost Finance set with a reason, charged once for the whole booking."
+msgstr "التكلفة الفعلية للحجز التي حددتها المالية مع مبرر، وتُحمَّل مرة واحدة للحجز كله."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__quantity_source__booking
+msgid "The booking's actual hours"
+msgstr "الساعات الفعلية للحجز"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_diary_equipment__claim_id
+msgid "The claim in the claims register that recovers client-caused standby from the client."
+msgstr "المطالبة في سجل المطالبات التي تسترد الانتظار بسبب العميل من العميل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__claim_ids
+msgid "The claims that recover the client-caused standby of this charge."
+msgstr "المطالبات التي تسترد الانتظار بسبب العميل في هذا الرسم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_diary_equipment__equipment_id
+msgid "The machine from the plant register. Its approved hours count for the booking that holds it on this project that day. Leave empty for plant that is not registered."
+msgstr "الآلة من سجل الآليات. تُحتسب ساعاتها المعتمدة للحجز الذي يشغلها في هذا المشروع في ذلك اليوم. اتركه فارغًا للآليات غير المسجلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__posting_date
+msgid "The period's last day, or the first day of the next open accounting period when it is locked."
+msgstr "آخر يوم في الفترة، أو أول يوم في الفترة المحاسبية المفتوحة التالية إذا كانت مقفلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_res_company__jakh_plant_analytic_account_id
+#: model:ir.model.fields,help:jakh_resources.field_res_config_settings__jakh_plant_analytic_account_id
+msgid "The plant department's analytic account. Internal hire recovered from projects on an expense (recovery) account is credited to it, so the plant department's cost is shown net of what projects paid."
+msgstr "الحساب التحليلي لقسم الآليات. يُقيَّد له دائنًا التأجير الداخلي المسترد من المشاريع على حساب مصروفات (استرداد)، فتظهر تكلفة قسم الآليات صافية مما دفعته المشاريع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "These hours are charged to the project and stay on the diary."
+msgstr "هذه الساعات محمّلة على المشروع وتبقى في اليومية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "These hours are charged to the project. The diary is the record of the day: a cause decided again is corrected in the next charge."
+msgstr "هذه الساعات محمّلة على المشروع. اليومية سجلّ لذلك اليوم: السبب الذي يُعاد تحديده يُصحَّح في الرسم التالي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "This booking is charged month by month. Finance corrects a charge through a cost correction of its feed."
+msgstr "يُحمَّل هذا الحجز شهرًا بشهر. تصحّح المالية الرسم بتصحيح تكلفة لقيده."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__period_end
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__cause_status__to_confirm
+msgid "To confirm"
+msgstr "بانتظار التأكيد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__transport
+msgid "Transport"
+msgstr "نقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__wbs_id
+msgid "WBS line"
+msgstr "بند هيكل تجزئة العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__state__prepared
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+msgid "Waiting for Finance"
+msgstr "بانتظار المالية"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__waiting
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__waiting
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__waiting
+msgid "Waiting for materials, access or instructions"
+msgstr "انتظار المواد أو الوصول أو التعليمات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__weather
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__weather
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__weather
+msgid "Weather"
+msgstr "الطقس"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__reason
+msgid "What changed"
+msgstr "ما الذي تغيّر"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+msgid "What is charged"
+msgstr "ما الذي يُحمَّل"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_diary_plant_hours
+msgid "When a site diary names a machine from the plant register, its worked, idle and standby hours show here. The plant team or the project manager confirms why a machine stood idle: no work and breakdowns stay with the plant department; weather, waiting and the client are standby."
+msgstr "عندما تسمّي يومية الموقع آلة من سجل الآليات تظهر هنا ساعات عملها وتوقفها وانتظارها. ويؤكد فريق الآليات أو مدير المشروع سبب توقف الآلة: عدم وجود عمل والأعطال تبقى على قسم الآليات؛ والطقس والانتظار والعميل انتظار."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__idle_cause
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__idle_cause
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__idle_cause
+msgid "Why idle"
+msgstr "سبب التوقف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_diary_equipment__cause_note
+msgid "Why the plant team or the project manager decided another cause than the one recorded on site."
+msgstr "لماذا حدد فريق الآليات أو مدير المشروع سببًا غير السبب المسجل في الموقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_diary_cause_change__note
+msgid "Why this cause, when it is not the one recorded on site. Kept with the line and audited."
+msgstr "سبب اختيار هذا السبب حين يختلف عمّا سُجّل في الموقع. يُحفظ مع السطر ويُدقَّق."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__worked_hours
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__worked_hours
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+msgid "Worked hours"
+msgstr "ساعات العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "id"
+msgstr "المعرّف"

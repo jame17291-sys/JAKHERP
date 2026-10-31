@@ -285,9 +285,9 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   October 2026 have none and show as a standing negative difference.
 - **Data-quality exceptions** (Z09, critique 59): costs without a cost type (apart from the requisition
   releases above, which the cost analysis classifies) and released WBS budgets not broken down by cost
-  type, each with a link to its record. Diary plant not linked to a unit cannot be
-  checked yet (diary equipment lines name plant as text; E3 links them), nor hire-ins without a hire
-  order (hire-ins arrive with E6); each slice adds its check through `_jakh_quality_queries`.
+  type, each with a link to its record. Diary plant not linked to a booked machine is checked from S06
+  (E3 links diary lines to machines); hire-ins without a hire order are not checked yet (hire-ins arrive
+  with E6); each slice adds its check through `_jakh_quality_queries`.
 - **VAT summary by return box** (F05, critique 59), in Reports › Commercial & cash: posted amounts and VAT
   by box of the UAE VAT201 return, read from the tax tags on journal items and signed as the engine's
   tax report does (a box formula starting with "-" turns sales credits positive; tested with a seeded
@@ -423,6 +423,75 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   before rather than the frozen rate.
 - **Workspaces:** Project managers and project accountants see Internal rate cards; Directors, the CFO,
   accountants and auditors through their full menu. The plant team does not.
+
+### S06 — Monthly internal hire charges and site diaries that name their machines (built 31 October)
+
+- **Charges by period** (`jakh.resource.charge`; Plant & Equipment › Hire charges › Internal hire charges). A
+  plant booking is charged month by month, one charge per booking and calendar month it touches (the
+  first and last clipped to the booking), instead of once at its end (critique 25). What a month charges
+  follows the rate frozen at allocation (decision 6): a month rate the share of the calendar month (or 26
+  working days by company setting); day and week rates the working days on the company calendar without
+  its public holidays (the UAE official MoHRE holidays the company loads); the share of the unit booked
+  applies. Units on day, week or month rates are charged every day they are on site, whatever the diary
+  says (decision 7, critique 35). An hourly rate charges the hours **approved** site diaries record for
+  the booking (critique 34), plus standby at the standby rate. The minimum quantity of the rate is charged
+  on the final period. A machine charged by the hour that no approved diary names keeps its old evidence:
+  the actual hours entered when the booking is completed. One charge per booking and period start; a
+  hired-in or borrowed unit at a zero rate is not charged (its supplier's bill is its cost).
+- **When.** A monthly run on the first of the month, and the plant team's "Prepare internal hire charges"
+  on the list, charge every month that has ended except a booking's final one, which completing the
+  booking charges. The plant team has no new rights (decision 3): the server checks the caller's role
+  (plant team, project managers for their projects, Finance, Directors), writes as superuser and records
+  the real user on the charge ("Prepared by") and in the audit trail. A booking that cannot be charged
+  now (its WBS line or project closed) is listed with the reason and the others go on.
+- **Posting.** Each charge prepares one verified plant feed (external id `charge:<id>`), which Finance
+  accepts through the existing feed path: Dr the project's cost account with the project's analytic
+  account / Cr the plant register entry's clearing account, or its machine category's recovery account.
+  The recovery account is an expense account, so recovered plant cost reduces plant cost instead of
+  counting as revenue, and its credit carries the **plant cost centre** (Purchase settings › Internal plant
+  hire, Finance only), which acceptance requires when plant cost is recovered on an expense account; plant
+  cost is never credited to income (critique 27). The facts name the machine, take the machine's cost
+  type and the booking's cost source (internal hire for owned and leased plant). A charge dated in a
+  locked accounting period posts on the first day of the next open one, also when the period was locked
+  after the charge was prepared (the move is audited).
+- **Completing a booking** charges what is left (the final month, with the minimum) and takes the sum of
+  its charges as its actual cost; the commitment above it is released as before. A booking whose actual
+  cost Finance set with a reason is charged that amount once, for the whole booking, and is not charged
+  by month. A booking with charges is completed, not cancelled; Finance corrects its cost through its
+  feeds, not by typing it. Typing the actual cost of a hired-in or borrowed booking is refused (critique 25).
+  Labour crews are costed through timesheets and keep one feed at completion.
+- **Later changes are corrections, never edits.** Hours approved late, idle causes decided again and
+  holidays loaded later change what a month should be charged: the next run appends a further charge, or
+  a credit against the period's accepted feed (each at most what is left of it), with what changed. A
+  period waiting for Finance is not corrected until Finance decides; a charge Finance rejects is prepared
+  again at the next run.
+- **Site diaries name their machines** (critique 34). A diary's equipment line may name a machine of the
+  plant register (one line per unit), its operator, the hours worked, the hours idle and why: no work,
+  breakdown, weather, waiting for materials, access or instructions, or caused by the client. JAKH finds the
+  booking that holds the machine on that project that day. No work and breakdowns stay with the plant
+  department (decision 7); weather, waiting and the client are standby, charged at the standby rate to
+  machines charged by the hour once confirmed. Free-text lines stay for plant outside the register; on an
+  approved diary from 31 October 2026 they, and machines no booking holds that day, are data-quality
+  exceptions (Z09); earlier diaries could not name machines and are not listed.
+- **Who decides what the project pays.** The site engineer records the cause; the plant team or the
+  project manager confirms it once the diary is submitted, or decides another with its reason (Plant &
+  Equipment › Hire charges › Plant hours from site diaries: causes to confirm, standby, machines, months). Whoever
+  prepared the diary does not confirm it (a Director may). The plant team does not read site diaries: it
+  reads the machines' lines there and confirms through server methods, audited. Charged hours are frozen;
+  a cause decided again after charging is corrected in the next charge.
+- **Client-caused standby** (critique 46) is linked to its claim in the claims register on the diary line
+  (the charge lists its claims for those who read claims); confirmed without a claim, the project manager
+  gets a to-do on the diary to record one.
+- **Hour meters** (critique 25): an approved diary adds each machine's worked hours to its meter, unless the
+  meter was read on or after that day or the booking's completion already counted them; a completed
+  booking still adds its actual hours when no diary or reading counted them. Where-is now calls a machine
+  idle on a project from approved diaries of the last 7 days that name it with no hours worked, and from
+  its hour meter when no approved diary named it.
+- **Who sees what** (decision 2). The plant team, project managers (their projects), Finance, Directors and
+  auditors read charges; amounts, rates and feeds are for people with financial data. Planners also read
+  the plant hours. **Workspaces:** the Plant & Equipment Manager and project managers see both screens,
+  project accountants the charges, planners the plant hours; Directors, the CFO, accountants and auditors
+  through their full menu.
 
 ## Decisions taken by default (the owner may change them)
 

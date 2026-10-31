@@ -297,6 +297,8 @@ EXCLUDED = {
     'jakh.data.quality.issue': 'Report of records cost reports cannot classify',
     'jakh.vat.return.summary': 'Report of tax-tagged journal items by VAT return box',
     'jakh.equipment.whereabouts': 'Report of where each machine is, from the bookings that hold it',
+    'jakh.resource.charge': 'Internal hire charges, prepared each month from bookings and approved site diaries',
+    'jakh.equipment.diary.hours': 'Report of the plant hours site diaries record',
     'jakh.report.schedule': 'Scheduled report configuration, made on its screen',
     'jakh.subcontract.application': "Subcontractors' payment applications from the subcontractor portal",
     'jakh.subcontract.application.line': "Lines of subcontractors' portal applications",

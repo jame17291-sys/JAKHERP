@@ -192,9 +192,8 @@ class ProjectControlEquipment(models.Model):
         if source_model == 'jakh.project.actual.feed':
             # A correction takes its original fact's machine, which is empty for a cost accepted before
             # 31 October 2026 (the ledger's ``reverses``); its booking is read only without that fact.
-            feed = source.sudo()
-            feed = feed.correction_of_id or feed
-            booking = self.env['jakh.resource.assignment'].sudo().search([('actual_feed_id', '=', feed.id)], limit=1)
+            # An internal hire charge's feed names its booking's machine (plan E3).
+            booking = source._jakh_booking()
             if booking.resource_id.equipment_id:
                 values['equipment_id'] = booking.resource_id.equipment_id
         elif source_model == 'jakh.resource.assignment' and source.sudo().resource_id.equipment_id:
