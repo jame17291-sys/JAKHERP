@@ -34,6 +34,9 @@
                 confirm="The receiving bookings start now (or at the arrival time entered). Receive?"/>
         <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'submitted', 'approved')"
                 groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_cancel" type="object" string="Cancel in transit" invisible="state != 'in_transit'"
+                groups="jakh_core.group_plant,jakh_core.group_manager"
+                confirm="The machines and items go to the plant yard, booked to no project. Cancel the transfer?"/>
         <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,in_transit,received"/>
       </header>
       <sheet>
@@ -67,23 +70,26 @@
         </group>
         <notebook>
           <page string="Machines and items" name="lines">
-            <field name="line_ids" readonly="state != 'draft'">
+            <!-- Approved, only the hours worked before leaving are entered, up to dispatch. -->
+            <field name="line_ids" readonly="state not in ('draft', 'approved')" create="state == 'draft'" delete="state == 'draft'">
               <list editable="bottom">
-                <field name="sequence" widget="handle"/>
-                <field name="equipment_id" domain="[('jakh_registered', '=', True)]" options="{'no_create': True}"/>
-                <field name="product_id" options="{'no_create': True}"/>
-                <field name="quantity" invisible="equipment_id"/><field name="uom_id" invisible="equipment_id" optional="show"/>
+                <field name="sequence" widget="handle" readonly="parent.state != 'draft'"/>
+                <field name="equipment_id" domain="[('jakh_registered', '=', True)]" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="product_id" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="lot_id" invisible="equipment_id" optional="show" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="quantity" invisible="equipment_id" readonly="parent.state != 'draft'"/>
+                <field name="uom_id" invisible="equipment_id" optional="show"/>
                 <field name="tracking_class" optional="hide"/>
-                <field name="booked_until" invisible="product_id"/>
-                <field name="capacity_percent" invisible="product_id" optional="hide"/>
-                <field name="actual_hours_out" invisible="product_id" optional="hide"/>
+                <field name="booked_until" invisible="product_id" readonly="parent.state != 'draft'"/>
+                <field name="capacity_percent" invisible="product_id" optional="hide" readonly="parent.state != 'draft'"/>
+                <field name="actual_hours_out" invisible="product_id" optional="show" readonly="parent.state not in ('draft', 'approved')"/>
                 <field name="assignment_out_id" optional="show"/><field name="assignment_in_id" optional="show"/>
               </list>
             </field>
           </page>
           <page string="Condition" name="condition">
             <group>
-              <field name="condition_out" readonly="state not in ('draft', 'submitted', 'approved')"/>
+              <field name="condition_out" readonly="state not in ('draft', 'approved')"/>
               <field name="condition_in" readonly="state != 'in_transit'"/>
             </group>
           </page>
@@ -98,6 +104,8 @@
       <filter name="approved" string="To dispatch" domain="[('state', '=', 'approved')]"/>
       <filter name="in_transit" string="In transit" domain="[('state', '=', 'in_transit')]"/>
       <filter name="received" string="Received" domain="[('state', '=', 'received')]"/>
+      <filter name="no_haulage" string="Haulage not linked" groups="jakh_core.group_financial"
+              domain="[('transport_mode', '=', 'haulier'), ('transport_purchase_line_id', '=', False), ('state', 'not in', ('draft', 'cancelled'))]"/>
       <separator/>
       <filter name="planned" string="Planned arrival" date="planned_at"/>
       <group>
@@ -136,11 +144,17 @@
     <field name="view_mode">list</field>
     <field name="view_id" ref="returnables_on_site_list"/>
     <field name="search_view_id" ref="returnables_on_site_search"/>
-    <field name="domain">[('jakh_returnable_project_id', '!=', False), ('quantity', '!=', 0)]</field>
+    <!-- Opened through action_returnables_on_site_open, which shows the plant team, stores, Directors, Finance and
+         auditors every project's items; anyone else sees those of the projects they may read. -->
+    <field name="domain">[('jakh_returnable_project_id', 'access', 'read'), ('quantity', '!=', 0)]</field>
     <field name="context">{'search_default_group_project': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No items on loan</p>
       <p>Scaffold, props, fence panels and tools lent to projects by transfers. They stay company stock outside the site store, so material requests never issue them, and they are charged by quantity and days.</p></field>
   </record>
+
+  <record id="action_returnables_on_site_open" model="ir.actions.server"><field name="name">Returnable items on site</field>
+    <field name="model_id" ref="stock.model_stock_quant"/><field name="state">code</field>
+    <field name="code">action = model.action_jakh_returnables_on_site()</field></record>
 
   <!-- Returnable items lost or damaged on site (decision 11): the plant team confirms, Finance approves the cost. -->
   <record id="returnable_writeoff_list" model="ir.ui.view"><field name="name">jakh.returnable.writeoff.list</field><field name="model">jakh.returnable.writeoff</field><field name="arch" type="xml">
@@ -167,7 +181,9 @@
         <group>
           <group>
             <field name="project_id" readonly="state != 'draft'"/><field name="wbs_id" readonly="state != 'draft'"/>
-            <field name="product_id" readonly="state != 'draft'"/><field name="quantity" readonly="state != 'draft'"/>
+            <field name="product_id" readonly="state != 'draft'"/>
+            <field name="lot_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="quantity" readonly="state != 'draft'"/>
             <field name="uom_id"/><field name="kind" readonly="state != 'draft'"/>
             <field name="company_id" groups="base.group_multi_company"/>
           </group>
@@ -217,6 +233,7 @@
     <form create="0" edit="0" delete="0">
       <header>
         <button name="action_post" type="object" string="Post" class="btn-primary" invisible="state != 'draft'" groups="jakh_core.group_finance"/>
+        <button name="action_prepare_again" type="object" string="Prepare again" invisible="state != 'draft'" groups="jakh_core.group_finance"/>
         <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'" groups="jakh_core.group_finance"/>
         <field name="state" widget="statusbar"/>
       </header>
@@ -228,7 +245,7 @@
             <field name="posted_at"/><field name="account_move_id"/></group>
         </group>
         <field name="line_ids">
-          <list><field name="product_id"/><field name="useful_life_months"/><field name="months_before"/><field name="quantity"/>
+          <list><field name="product_id"/><field name="useful_life_months"/><field name="months_before"/><field name="months_left"/><field name="quantity"/>
             <field name="unit_cost_before"/><field name="unit_cost_after"/><field name="currency_id" column_invisible="1"/>
             <field name="amount" sum="Write-down"/></list>
         </field>
@@ -247,7 +264,7 @@
   <menuitem id="menu_plant_requests" name="Requests" parent="jakh_operations.menu_area_plant" sequence="8"/>
   <menuitem id="menu_equipment_transfers" name="Transfers between sites" parent="menu_plant_requests" action="action_equipment_transfers" sequence="20"
             groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
-  <menuitem id="menu_returnables_on_site" name="Returnable items on site" parent="jakh_operations.menu_plant_registers" action="action_returnables_on_site"
+  <menuitem id="menu_returnables_on_site" name="Returnable items on site" parent="jakh_operations.menu_plant_registers" action="action_returnables_on_site_open"
             sequence="30"
             groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_storekeeper,jakh_core.group_finance,jakh_core.group_auditor"/>
   <menuitem id="menu_returnable_writeoffs" name="Lost or damaged items" parent="jakh_operations.menu_plant_registers" action="action_returnable_writeoffs"

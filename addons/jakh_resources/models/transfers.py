@@ -22,15 +22,31 @@ projects' consents are given by different people. Only consent the transfer need
 from the yard has no releasing project, one back to the yard no receiving project.
 
 The budget check of the receiving bookings runs when the transfer is approved (critique 40), together with
-the capacity check, so a machine physically on site always books on arrival. People without financial data
-(the plant team, decision 2) are told which WBS line lacks budget, never the amounts.
+the capacity check, counting what the other approved transfers onto the same WBS line will commit when they
+arrive. People without financial data (the plant team, decision 2), and anyone who cannot read the receiving
+WBS line, are told which line lacks budget, never the amounts. From approval until arrival the transfer holds
+its machines for the receiving project: no other booking or transfer takes them, and a machine moves on one
+open transfer at a time. Arrival books from the actual arrival; an arrival earlier than planned, or a rate
+that rose since approval, checks only the cost above what approval checked. A transfer whose arrival cannot
+book (a breakdown in transit, a booking that would end before it arrives) is cancelled in transit by the
+plant team or a Director: its machines and items go to the plant yard, booked to no project.
+
+Hours (critique 25): for a machine charged by the hour, "Hours worked before leaving" are the hours no
+approved site diary records, entered up to dispatch. The releasing booking's actual hours are those plus the
+diary hours, so its final charge and the hour meter both take exactly the hours entered.
+
+Items move by quantity, or by serial or lot number for items tracked that way, so custody follows the very
+item. A move dated back into a month already charged for items on site is refused: charged months stay as
+charged.
 
 Transport (decision 8; critique 39): a haulier on a purchase order, or the supplier delivers. Inbound
 transport is charged to the receiving project, the return to the yard to the releasing project; a project
 manager may charge a move between projects to the releasing project instead. The haulier's order line is
 raised through purchasing on the paying project's WBS line, for a product of a haulage and transport
-category, and linked here: its commitment, receipt and bill are then reported as transport. Moves in the
-company's own vehicles are not in this version: vehicles are not bookable plant yet.
+category, and linked here by a project manager, a Director or Finance: its commitment, receipt and bill are
+then reported as transport. A transfer moved by a haulier and dispatched with no order line linked is a
+data-quality exception (Z09) until one is. Moves in the company's own vehicles are not in this version:
+vehicles are not bookable plant yet.
 
 Rights (decision 3): the plant team, project managers and Directors prepare transfers; nobody gains rights
 on bookings or stock. Dispatch and arrival check the caller's role and then end, book and move as
@@ -43,17 +59,29 @@ transfers stay within one legal entity.
 from collections import defaultdict
 from datetime import datetime
 
+from zoneinfo import ZoneInfo
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools import SQL
 
 from odoo.addons.jakh_operations.models.cost_control import TRACKING_CLASSES
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_records, require_role
 from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
 
 from .diary_plant import refuse_read_only
+from .plant import HOLDING_STATES
 
 # Who prepares, dispatches and receives transfers.
 TRANSFER_ROLES = ['group_plant', 'group_manager', 'group_project_manager']
+# Who links the haulier's order line (decision 8): people with financial data who handle the order.
+TRANSPORT_LINKERS = ['group_manager', 'group_project_manager', 'group_finance']
+# Who cancels a transfer in transit, sending its machines and items to the yard.
+TRANSIT_CANCELLERS = ['group_plant', 'group_manager']
+# A transfer in these states holds its machines: none moves on two open transfers at once.
+OPEN_STATES = ('submitted', 'approved', 'in_transit')
+# Who sees every project's returnable items on site; project managers and planners see their projects'.
+RETURNABLE_KEEPERS = ('group_plant', 'group_storekeeper', 'group_manager', 'group_finance', 'group_auditor')
 # Products that move on transfers: lent to projects, never issued. Returnable and serialised items are
 # charged by quantity and days; tools counted by quantity once, when they arrive (decision 5).
 ITEM_CLASSES = ('returnable', 'serialised', 'quantity_tool')
@@ -85,9 +113,9 @@ class EquipmentTransfer(models.Model):
     planned_at = fields.Datetime(string='Planned arrival', required=True, default=fields.Datetime.now, tracking=True,
                                  help='When the machines are expected on the receiving site: the budget and capacity checks book them '
                                       'from then.')
-    dispatched_at = fields.Datetime(string='Dispatched on', tracking=True,
+    dispatched_at = fields.Datetime(string='Dispatched on', tracking=True, copy=False,
                                     help='When they left. Empty when dispatching: now. The releasing bookings end then.')
-    received_at = fields.Datetime(string='Received on', tracking=True,
+    received_at = fields.Datetime(string='Received on', tracking=True, copy=False,
                                   help='When they arrived. Empty when receiving: now. The receiving bookings start then.')
     transport_mode = fields.Selection([('haulier', 'Haulier on a purchase order'), ('supplier', 'The supplier delivers')],
                                       string='Transport', required=True, default='haulier', tracking=True,
@@ -106,7 +134,7 @@ class EquipmentTransfer(models.Model):
     condition_out = fields.Text(string='Condition when dispatched')
     condition_in = fields.Text(string='Condition on arrival')
     line_ids = fields.One2many('jakh.equipment.transfer.line', 'transfer_id', string='Machines and items', copy=True)
-    state = fields.Selection(STATES, string='Status', required=True, default='draft', readonly=True, tracking=True, index=True)
+    state = fields.Selection(STATES, string='Status', required=True, default='draft', readonly=True, tracking=True, index=True, copy=False)
     submitted_by = fields.Many2one('res.users', string='Submitted by', readonly=True, copy=False)
     released_by = fields.Many2one('res.users', string='Released by', readonly=True, copy=False,
                                   help='The releasing project\'s manager, or a Director in their place.')
@@ -157,11 +185,15 @@ class EquipmentTransfer(models.Model):
 
     def write(self, values):
         if not self.env.su:
-            require_role(self.env, TRANSFER_ROLES)
             refuse_read_only(self.env)
             if set(values) & self._server_fields:
                 raise AccessError(self.env._('The status and consents of a transfer are set by its actions.'))
-            editable = {'draft': None, 'approved': {'dispatched_at', 'condition_out', 'transport_purchase_line_id'},
+            if 'transport_purchase_line_id' in values and set(values) <= {'transport_purchase_line_id', 'message_main_attachment_id'}:
+                return self._jakh_link_transport(values)
+            require_role(self.env, TRANSFER_ROLES)
+            # Approved: the dispatch time, the condition and the hours worked before leaving (on the lines) are
+            # entered up to dispatch.
+            editable = {'draft': None, 'approved': {'dispatched_at', 'condition_out', 'line_ids', 'transport_purchase_line_id'},
                         'in_transit': {'received_at', 'condition_in', 'transport_purchase_line_id'},
                         'received': {'transport_purchase_line_id'}}
             for transfer in self:
@@ -170,6 +202,19 @@ class EquipmentTransfer(models.Model):
                     raise UserError(self.env._('%(transfer)s is %(state)s: only a draft transfer changes.', transfer=transfer.name,
                                                state=dict(STATES)[transfer.state]))
         return super().write(values)
+
+    def _jakh_link_transport(self, values):
+        """Link the haulier's order line (decision 8). Project managers, Directors and Finance, who handle the
+        order and its bill, link it at any time before the transfer is cancelled; Finance reads transfers only,
+        so the link is written as superuser once the caller's role and access are checked."""
+        require_role(self.env, TRANSPORT_LINKERS)
+        if not self.env.user.has_group(FINANCIAL):
+            raise AccessError(self.env._('Your JAKH role cannot perform this action.'))
+        self.check_access('read')
+        if self.filtered(lambda transfer: transfer.state == 'cancelled'):
+            raise UserError(self.env._('A cancelled transfer has no haulage.'))
+        # The order line's project, company and category are checked by _check_transport.
+        return super(EquipmentTransfer, self.sudo()).write(values)
 
     def unlink(self):
         if self.filtered(lambda transfer: transfer.state != 'draft'):
@@ -272,6 +317,22 @@ class EquipmentTransfer(models.Model):
                                   self.to_project_id.display_name))
         if self.transport_mode == 'haulier' and not self.transport_project_id:
             raise UserError(_('Say which project pays for the haulage.'))
+        self._jakh_check_machines_free()
+
+    def _jakh_check_machines_free(self):
+        """A machine moves on one open transfer at a time: from submission until it is received or the transfer
+        is cancelled, no other transfer lists it. The machines' register entries are locked so two transfers
+        submitted at once cannot both pass."""
+        self.ensure_one()
+        units = self.line_ids.filtered('equipment_id').sudo()
+        if not units:
+            return
+        lock_records(units.resource_id, budget=True)
+        other = self.env['jakh.equipment.transfer.line'].sudo().search([
+            ('equipment_id', 'in', units.equipment_id.ids), ('transfer_id', '!=', self.id), ('transfer_id.state', 'in', OPEN_STATES)], limit=1)
+        if other:
+            raise UserError(self.env._('%(machine)s is already on transfer %(transfer)s: receive or cancel that one first.',
+                                       machine=other.equipment_id.display_name, transfer=other.transfer_id.name))
 
     def action_submit(self):
         require_role(self.env, TRANSFER_ROLES)
@@ -364,38 +425,68 @@ class EquipmentTransfer(models.Model):
             'project_id': self.to_project_id.id, 'wbs_id': self.to_wbs_id.id, 'start_at': start, 'end_at': line.booked_until,
             'capacity_percent': line.capacity_percent, 'site_reference': self.name})
 
-    def _jakh_approve(self):
-        """All consents are in: the receiving bookings pass the capacity and budget checks now (critique
-        40), so the machines book on arrival whatever the budget mode says then."""
+    def _jakh_pending_on(self, wbs):
+        """What the other approved transfers onto ``wbs`` will commit when they arrive: the cost their approval
+        checked, for the machines not received yet."""
+        self.ensure_one()
+        lines = self.env['jakh.equipment.transfer.line'].sudo().search([
+            ('transfer_id.to_wbs_id', '=', wbs.id), ('transfer_id.state', 'in', ('approved', 'in_transit')), ('transfer_id', '!=', self.id),
+            ('equipment_id', '!=', False), ('assignment_in_id', '=', False)])
+        return self.company_id.currency_id.round(sum(lines.mapped('checked_cost')))
+
+    def _jakh_check_transfer_budget(self, wbs, amount, remedy):
+        """Run ``wbs``'s budget check for ``amount`` more, on top of what the other approved transfers onto it
+        will commit. The refusal names amounts only to people with financial data who may read the line;
+        the plant team, and a releasing project's manager who cannot read the receiving project, are told
+        which line lacks budget (decision 2)."""
         self.ensure_one()
         _ = self.env._
+        lock_records(wbs.sudo(), budget=True)
+        pending = self._jakh_pending_on(wbs)
+        label = _('%s, with the transfers approved before it', self.name) if pending else self.name
+        disclose = self.env.user.has_group(FINANCIAL) and self.env['jakh.wbs'].browse(wbs.id).has_access('read')
+        try:
+            with self.env.cr.savepoint():
+                wbs.sudo()._jakh_check_budget(amount + pending, label, self.sudo(), remedy, note_amounts=False)
+        except UserError:
+            if disclose:
+                raise
+            raise UserError(_('%(wbs)s has not enough budget left for the machines this transfer books. Ask the project manager to '
+                              'revise the budget, or shorten the bookings.', wbs=wbs.display_name)) from None
+
+    def _jakh_booking_cost(self, booking):
+        """The commitment allocating ``booking`` (saved or not) will record: its planned quantity, at least
+        the minimum, at the rate in force on its first day."""
+        if not booking._jakh_commits():
+            return 0.0
+        terms = booking._jakh_allocation_terms()
+        quantity = max(terms['planned_quantity'], terms['minimum_quantity'])
+        return self.company_id.currency_id.round(quantity * terms['unit_rate'])
+
+    def _jakh_approve(self):
+        """All consents are in: the receiving bookings pass the capacity and budget checks now (critique
+        40), counting the other approved transfers onto the same WBS line; from now on the transfer holds
+        its machines, so they book on arrival."""
+        self.ensure_one()
+        _ = self.env._
+        self._jakh_check_machines_free()
         planned = defaultdict(float)
+        checked = {}
         if self.to_project_id:
             for line in self.line_ids.filtered('equipment_id'):
                 booking = self._jakh_planned_booking(line, self.planned_at)
                 obstacle = booking.resource_id._jakh_booking_obstacle()
                 if obstacle:
                     raise UserError(obstacle)
-                if booking._jakh_over_capacity(exclude=self._jakh_outgoing(line, self.planned_at)):
+                if booking.with_context(jakh_transfer_id=self.id)._jakh_over_capacity(exclude=self._jakh_outgoing(line, self.planned_at)):
                     raise UserError(_('%(machine)s is already booked beyond its capacity from %(start)s; change the dates or the share.',
                                       machine=line.equipment_id.display_name, start=self.planned_at))
-                if booking._jakh_commits():
-                    terms = booking._jakh_allocation_terms()
-                    quantity = max(terms['planned_quantity'], terms['minimum_quantity'])
-                    planned[booking.wbs_id] += self.company_id.currency_id.round(quantity * terms['unit_rate'])
-        financial = self.env.user.has_group(FINANCIAL)
+                checked[line] = self._jakh_booking_cost(booking)
+                planned[booking.wbs_id] += checked[line]
         for wbs, amount in planned.items():
-            lock_records(wbs.sudo(), budget=True)
-            try:
-                with self.env.cr.savepoint():
-                    wbs.sudo()._jakh_check_budget(amount, self.name, self.sudo(), _('Revise the budget, shorten the bookings or book a smaller share.'),
-                                                  note_amounts=False)
-            except UserError:
-                if financial:
-                    raise
-                # The plant team does not see amounts (decision 2).
-                raise UserError(_('%(wbs)s has not enough budget left for the machines this transfer books. Ask the project manager to '
-                                  'revise the budget, or shorten the bookings.', wbs=wbs.display_name)) from None
+            self._jakh_check_transfer_budget(wbs, amount, _('Revise the budget, shorten the bookings or book a smaller share.'))
+        for line, cost in checked.items():
+            line.sudo().checked_cost = cost
         self._jakh_transition(state='approved')
         self.message_post(body=_('Approved: every consent is given.'))
 
@@ -415,18 +506,47 @@ class EquipmentTransfer(models.Model):
             for line in transfer.line_ids.filtered('equipment_id'):
                 transfer._jakh_release_unit(line, moment)
             transit = transfer.company_id._jakh_returnable_transit()
+            source = transfer.line_ids.filtered('product_id') and transfer._jakh_item_place(transfer.from_project_id)
             for line in transfer.line_ids.filtered('product_id'):
-                line.sudo().move_out_id = transfer._jakh_move(line, transfer._jakh_item_place(transfer.from_project_id), transit, moment)
+                transfer._jakh_refuse_charged_month(line, source, moment)
+                line.sudo().move_out_id = transfer._jakh_move(line, source, transit, moment)
             transfer._jakh_transition(state='in_transit', dispatched_at=moment, dispatched_by=self.env.user)
             transfer.message_post(body=_('Dispatched on %s.', fields.Datetime.to_string(moment)))
         return True
 
+    def _jakh_refuse_charged_month(self, line, location, moment):
+        """Items held on a project are charged month by month from the dated moves: a move dated back into a
+        month already charged there would leave that charge wrong, so it is refused."""
+        self.ensure_one()
+        if not location.sudo().jakh_returnable_project_id:
+            return
+        zone = ZoneInfo(self.company_id.tz or 'Asia/Dubai')
+        day = moment.replace(tzinfo=ZoneInfo('UTC')).astimezone(zone).date()
+        charged = self.env['jakh.resource.charge'].sudo().search([
+            ('stock_location_id', '=', location.id), ('product_id', '=', line.product_id.id), ('kind', '=', 'returnable'),
+            ('correction_of_id', '=', False), ('period_end', '>=', day)], order='period_end desc', limit=1)
+        if charged:
+            raise UserError(self.env._('%(item)s at %(place)s is charged up to %(day)s already: record the move after that day.',
+                                       item=line.product_id.display_name, place=location.display_name,
+                                       day=fields.Date.to_string(charged.period_end)))
+
     def _jakh_release_unit(self, line, moment):
         """End the releasing project's booking of ``line``'s machine at ``moment`` and prepare its final
-        charge; the commitment it no longer needs is released. Its earlier charges and facts stay."""
+        charge; the commitment it no longer needs is released and the hours worked are added to the meter.
+        Its earlier charges and facts stay. A machine leaves the project that holds it, or the yard."""
         self.ensure_one()
         _ = self.env._
-        for booking in self._jakh_outgoing(line, moment).with_context(_jakh_server_booking=SERVER_BOOKING):
+        outgoing = self._jakh_outgoing(line, moment)
+        resource = line.sudo().resource_id
+        if self.from_project_id and not outgoing:
+            raise UserError(_('No allocated booking of %(project)s holds %(machine)s on %(moment)s: transfer it from where it is.',
+                              project=self.from_project_id.display_name, machine=line.equipment_id.display_name,
+                              moment=fields.Datetime.to_string(moment)))
+        if not self.from_project_id and self.env['jakh.resource.assignment'].sudo().search_count([
+                ('resource_id', '=', resource.id), ('state', 'in', HOLDING_STATES), ('start_at', '<=', moment), ('end_at', '>', moment)]):
+            raise UserError(_('%(machine)s is booked on a project on %(moment)s, not in the yard: transfer it from that project.',
+                              machine=line.equipment_id.display_name, moment=fields.Datetime.to_string(moment)))
+        for booking in outgoing.with_context(_jakh_server_booking=SERVER_BOOKING):
             if not booking.start_at < moment:
                 raise UserError(_('%(booking)s starts at the dispatch: cancel it on %(project)s instead of transferring it.',
                                   booking=booking.display_name, project=booking.project_id.display_name))
@@ -436,8 +556,10 @@ class EquipmentTransfer(models.Model):
             values = {}
             if not booking.completion_reference:
                 values['completion_reference'] = reason
-            if line.actual_hours_out and booking.actual_hours <= 0:
-                values['actual_hours'] = line.actual_hours_out
+            if line.actual_hours_out > 0 and booking.actual_hours <= 0:
+                # The hours entered are those no approved diary records; the booking's actual hours are its
+                # total, which completion and the meter reduce by the diary hours (plan E3).
+                values['actual_hours'] = booking._jakh_diary_hours() + line.actual_hours_out
             if values:
                 booking.write(values)
             if booking._jakh_charged_by_period():
@@ -447,6 +569,7 @@ class EquipmentTransfer(models.Model):
                                       'for part of its booking.', machine=line.equipment_id.display_name,
                                       project=booking.project_id.display_name))
                 booking._jakh_complete_by_charges()
+                booking._jakh_record_meter()
             else:
                 booking.message_post(body=_('Ended by transfer %s; complete it with its actual hours and evidence.', self.name))
             line.sudo().assignment_out_id = booking
@@ -457,7 +580,6 @@ class EquipmentTransfer(models.Model):
         refuse_read_only(self.env)
         _ = self.env._
         now = fields.Datetime.now()
-        Booking = self.env['jakh.resource.assignment'].sudo().with_context(_jakh_server_booking=SERVER_BOOKING)
         for transfer in self:
             lock_records(transfer)
             if transfer.state != 'in_transit':
@@ -467,26 +589,42 @@ class EquipmentTransfer(models.Model):
                 raise UserError(_('Record an arrival that has happened, after the dispatch.'))
             store = (transfer.to_project_id.sudo().jakh_warehouse_id.lot_stock_id if transfer.to_project_id
                      else transfer.company_id.sudo().jakh_plant_yard_location_id)
+            # The transfer's own hold on its machines does not stand in the way of its arrival.
+            Booking = self.env['jakh.resource.assignment'].sudo().with_context(_jakh_server_booking=SERVER_BOOKING,
+                                                                                jakh_transfer_id=transfer.id)
+            extra = defaultdict(float)
+            bookings = []
             for line in transfer.line_ids.filtered('equipment_id'):
                 if transfer.to_project_id:
                     if line.booked_until <= moment:
-                        raise UserError(_('The booking of %s on the receiving project ends before its arrival; ask for a new transfer date.',
-                                          line.equipment_id.display_name))
+                        raise UserError(_('The booking of %s on the receiving project ends before its arrival: cancel the transfer, which '
+                                          'sends it to the yard, and transfer it again.', line.equipment_id.display_name))
                     booking = Booking.create({
                         'name': '%s · %s' % (transfer.name, line.equipment_id.name), 'resource_id': line.sudo().resource_id.id,
                         'project_id': transfer.to_project_id.id, 'wbs_id': transfer.to_wbs_id.id, 'start_at': moment,
                         'end_at': line.booked_until, 'capacity_percent': line.capacity_percent, 'site_reference': transfer.name})
-                    # The budget check ran when the transfer was approved (critique 40).
-                    booking._jakh_allocate(check_budget=False)
-                    booking.message_post(body=_('Booked on arrival of transfer %(transfer)s, received by %(user)s.', transfer=transfer.name,
-                                                user=self.env.user.name))
-                    line.sudo().assignment_in_id = booking
+                    # The budget check ran when the transfer was approved (critique 40); only what costs more than it
+                    # checked, from an earlier arrival or a higher rate, is checked again now.
+                    more = transfer.company_id.currency_id.round(transfer._jakh_booking_cost(booking) - line.sudo().checked_cost)
+                    if more > 0:
+                        extra[booking.wbs_id] += more
+                    bookings.append((line, booking))
+            for wbs, amount in extra.items():
+                transfer._jakh_check_transfer_budget(wbs, amount, _('Revise the budget before receiving the machines.'))
+            for line, booking in bookings:
+                booking._jakh_allocate(check_budget=False)
+                booking.message_post(body=_('Booked on arrival of transfer %(transfer)s, received by %(user)s.', transfer=transfer.name,
+                                            user=self.env.user.name))
+                line.sudo().assignment_in_id = booking
+            for line in transfer.line_ids.filtered('equipment_id'):
                 if store:
                     # Server flows move registered machines (critique 32): only the stock location they show.
                     line.equipment_id.sudo().location_id = store
             transit = transfer.company_id._jakh_returnable_transit()
+            destination = transfer.line_ids.filtered('product_id') and transfer._jakh_item_place(transfer.to_project_id)
             for line in transfer.line_ids.filtered('product_id'):
-                line.sudo().move_in_id = transfer._jakh_move(line, transit, transfer._jakh_item_place(transfer.to_project_id), moment)
+                transfer._jakh_refuse_charged_month(line, destination, moment)
+                line.sudo().move_in_id = transfer._jakh_move(line, transit, destination, moment)
                 if transfer.to_project_id and line.tracking_class == 'quantity_tool':
                     self.env['jakh.resource.charge'].sudo()._jakh_charge_tool_assignment(line, moment)
             transfer._jakh_transition(state='received', received_at=moment, received_by=self.env.user)
@@ -494,18 +632,41 @@ class EquipmentTransfer(models.Model):
         return True
 
     def action_cancel(self):
+        """Cancel a transfer before dispatch; in transit, the plant team or a Director cancels it and its
+        machines and items go to the plant yard, booked to no project (an arrival that cannot book)."""
         require_role(self.env, TRANSFER_ROLES)
         refuse_read_only(self.env)
         for transfer in self:
             lock_records(transfer)
+            if transfer.state == 'in_transit':
+                transfer._jakh_cancel_in_transit()
+                continue
             if transfer.state not in ('draft', 'submitted', 'approved'):
-                raise UserError(self.env._('A dispatched transfer is received, not cancelled.'))
+                raise UserError(self.env._('A received transfer is not cancelled: transfer the machines and items again.'))
             transfer._jakh_transition(state='cancelled')
         return True
 
+    def _jakh_cancel_in_transit(self):
+        self.ensure_one()
+        _ = self.env._
+        require_role(self.env, TRANSIT_CANCELLERS)
+        moment = fields.Datetime.now()
+        items = self.line_ids.filtered('product_id')
+        yard = self._jakh_yard() if items else self.company_id.sudo().jakh_plant_yard_location_id
+        for line in self.line_ids.filtered('equipment_id'):
+            if yard:
+                line.equipment_id.sudo().location_id = yard
+        transit = self.company_id._jakh_returnable_transit()
+        for line in items:
+            line.sudo().move_in_id = self._jakh_move(line, transit, yard, moment)
+        self._jakh_transition(state='cancelled')
+        self.message_post(body=_('Cancelled in transit by %s: the machines and items are at the plant yard, booked to no project.',
+                                 self.env.user.name))
+
     def _jakh_move(self, line, source, destination, moment):
         """Move ``line``'s items from ``source`` to ``destination`` at ``moment``, as a completed stock move
-        dated then (charges count quantity and days from these moves). Company stock throughout, so no value moves."""
+        dated then (charges count quantity and days from these moves). Company stock throughout, so no value
+        moves. An item tracked by serial or lot number moves by that number, never one the reservation picks."""
         self.ensure_one()
         product = line.product_id
         move = self.env['stock.move'].sudo().with_company(self.company_id).create({
@@ -513,14 +674,45 @@ class EquipmentTransfer(models.Model):
             'location_dest_id': destination.id, 'company_id': self.company_id.id, 'origin': self.name, 'reference': self.name,
             'jakh_transfer_line_id': line.id})
         move._action_confirm()
-        move._action_assign()
-        if product.uom_id.compare(move.quantity, line.quantity) < 0:
-            raise UserError(self.env._('Only %(available)s %(unit)s of %(item)s is at %(place)s.', available=move.quantity,
-                                       unit=product.uom_id.name, item=product.display_name, place=source.display_name))
+        reserve_items(move, line.quantity, source, line.lot_id)
         move.picked = True
         move._action_done()
         move.write({'date': moment})
         return move
+
+
+def check_tracked_item(product, lot, quantity):
+    """An item tracked by serial or lot number names the one it is; a serial number is one item."""
+    _ = product.env._
+    if not product:
+        return
+    if not product.tracking:
+        # Odoo 20: a storable product tracked by quantity only has no tracking method.
+        if lot:
+            raise ValidationError(_('%s is not tracked by serial or lot number.', product.display_name))
+        return
+    if not lot:
+        raise ValidationError(_('Choose the serial or lot number of %s.', product.display_name))
+    if lot.product_id != product:
+        raise ValidationError(_('%(number)s is not a number of %(item)s.', number=lot.name, item=product.display_name))
+    if product.tracking == 'serial' and product.uom_id.compare(quantity, 1):
+        raise ValidationError(_('A serial number is one item: list each serial number of %s on its own line.', product.display_name))
+
+
+def reserve_items(move, quantity, source, lot):
+    """Reserve ``quantity`` of ``move``'s product at ``source``: of the serial or lot number ``lot`` when the
+    item is tracked, else whatever the removal strategy picks. Refuses when not that much is there."""
+    product = move.product_id
+    if lot:
+        move._update_reserved_quantity(quantity, source, lot_id=lot, strict=False)
+        if any(reserved.lot_id != lot for reserved in move.move_line_ids):
+            raise UserError(move.env._('%(number)s of %(item)s is not at %(place)s.', number=lot.name, item=product.display_name,
+                                       place=source.display_name))
+    else:
+        move._action_assign()
+    if product.uom_id.compare(move.quantity, quantity) < 0:
+        raise UserError(move.env._('Only %(available)s %(unit)s of %(item)s is at %(place)s.', available=move.quantity,
+                                   unit=product.uom_id.name, item=product.display_name, place=source.display_name))
 
 
 class EquipmentTransferLine(models.Model):
@@ -537,6 +729,9 @@ class EquipmentTransferLine(models.Model):
                                   compute_sudo=True)
     product_id = fields.Many2one('product.product', string='Item', domain=[('is_storable', '=', True)],
                                  help='A returnable item or tool counted by quantity, lent from stock.')
+    lot_id = fields.Many2one('stock.lot', string='Serial or lot number', index='btree_not_null',
+                             domain="[('product_id', '=', product_id)]",
+                             help='For an item tracked by serial or lot number: the one that moves. A serial number is one item.')
     quantity = fields.Float(string='Quantity', default=1, digits='Product Unit')
     uom_id = fields.Many2one(related='product_id.uom_id', string='Unit')
     tracking_class = fields.Selection(TRACKING_CLASSES, string='Site tracking', compute='_compute_tracking_class')
@@ -545,7 +740,11 @@ class EquipmentTransferLine(models.Model):
     capacity_percent = fields.Float(string='Share of the machine (%)', default=100)
     actual_hours_out = fields.Float(string='Hours worked before leaving', digits=(16, 2),
                                     help='For a machine charged by the hour: the hours it worked on the releasing project that no '
-                                         'approved site diary records.')
+                                         'approved site diary records. Entered up to dispatch.')
+    currency_id = fields.Many2one(related='company_id.currency_id')
+    checked_cost = fields.Monetary(string='Cost checked at approval', readonly=True, copy=False, groups=FINANCIAL,
+                                   help='The receiving booking\'s cost the budget check passed when the transfer was approved. Arrival '
+                                        'checks only what costs more.')
     assignment_out_id = fields.Many2one('jakh.resource.assignment', string='Booking ended', readonly=True, copy=False)
     assignment_in_id = fields.Many2one('jakh.resource.assignment', string='Booking started', readonly=True, copy=False)
     move_out_id = fields.Many2one('stock.move', string='Stock move out', readonly=True, copy=False, groups='stock.group_stock_user')
@@ -561,7 +760,7 @@ class EquipmentTransferLine(models.Model):
         for line in self:
             line.resource_id = line.equipment_id.jakh_resource_ids.filtered('active')[:1]
 
-    @api.constrains('equipment_id', 'product_id', 'quantity', 'capacity_percent')
+    @api.constrains('equipment_id', 'product_id', 'quantity', 'capacity_percent', 'lot_id')
     def _check_line(self):
         _ = self.env._
         for line in self:
@@ -572,6 +771,7 @@ class EquipmentTransferLine(models.Model):
                     raise ValidationError(_('%s is not lent to projects: issue it through a material request.', line.product_id.display_name))
                 if line.quantity <= 0:
                     raise ValidationError(_('Move a positive quantity of %s.', line.product_id.display_name))
+            check_tracked_item(line.product_id, line.lot_id, line.quantity)
             if line.equipment_id and not 0 < line.capacity_percent <= 100:
                 raise ValidationError(_('Book a share of the machine between zero and 100%.'))
 
@@ -583,8 +783,11 @@ class EquipmentTransferLine(models.Model):
         return super().create(values_list)
 
     def write(self, values):
-        if not self.env.su and self.transfer_id.filtered(lambda transfer: transfer.state != 'draft'):
-            raise UserError(self.env._('Only a draft transfer changes.'))
+        if not self.env.su:
+            for transfer in self.transfer_id:
+                # Approved, only the hours worked before leaving are entered, up to dispatch.
+                if transfer.state != 'draft' and not (transfer.state == 'approved' and set(values) <= {'actual_hours_out'}):
+                    raise UserError(self.env._('Only a draft transfer changes.'))
         return super().write(values)
 
     def unlink(self):
@@ -611,6 +814,69 @@ class StockQuant(models.Model):
 
     jakh_returnable_project_id = fields.Many2one(related='location_id.jakh_returnable_project_id', store=True, index='btree_not_null',
                                                  string='Lent to project')
+
+    @api.model
+    def action_jakh_returnables_on_site(self):
+        """Returnable items on site: the plant team, stores, Directors, Finance and auditors see every
+        project's; anyone else (project managers, planners) only those of the projects they may read, as on
+        the where-is, so other projects' names and holdings stay with the people who keep the items."""
+        action = self.env['ir.actions.act_window']._for_xml_id('jakh_resources.action_returnables_on_site')
+        if any(self.env.user.has_group('jakh_core.' + name) for name in RETURNABLE_KEEPERS):
+            action['domain'] = [('jakh_returnable_project_id', '!=', False), ('quantity', '!=', 0)]
+        return action
+
+
+class ResourceAssignment(models.Model):
+    _inherit = 'jakh.resource.assignment'
+
+    def _jakh_capacity_holdings(self, exclude=None):
+        """An approved transfer holds its machines for the receiving project from its planned arrival (from
+        its dispatch once in transit) until its booking there ends, so nothing else books them in between
+        (critique 40). The transfer arriving does not count its own hold (``jakh_transfer_id``)."""
+        holdings = super()._jakh_capacity_holdings(exclude)
+        lines = self.env['jakh.equipment.transfer.line'].sudo().search([
+            ('resource_id', '=', self.resource_id.id), ('transfer_id.state', 'in', ('approved', 'in_transit')),
+            ('transfer_id.to_project_id', '!=', False), ('transfer_id', '!=', self.env.context.get('jakh_transfer_id') or False),
+            ('assignment_in_id', '=', False), ('booked_until', '>', self.start_at)])
+        for line in lines:
+            transfer = line.transfer_id
+            start = min(transfer.planned_at, transfer.dispatched_at or transfer.planned_at)
+            if start < self.end_at:
+                holdings.append((start, line.booked_until, line.capacity_percent))
+        return holdings
+
+    def _jakh_diary_hours(self):
+        """The hours approved site diaries record for this booking's machine within its period: what its
+        charges by the hour and the hour meter take from the diaries already."""
+        self.ensure_one()
+        periods = self._jakh_charge_periods()
+        lines = self.env['jakh.site.diary.equipment'].sudo().search([
+            ('assignment_id', '=', self.id), ('diary_id.state', '=', 'approved'), ('diary_id.date', '>=', periods[0][0]),
+            ('diary_id.date', '<=', periods[-1][1])])
+        return sum(lines.mapped('hours'))
+
+
+class DataQualityIssue(models.Model):
+    _inherit = 'jakh.data.quality.issue'
+    _depends = {
+        'jakh.equipment.transfer': ['company_id', 'to_project_id', 'to_wbs_id', 'transport_project_id', 'transport_mode',
+                                    'transport_purchase_line_id', 'state', 'dispatched_at', 'name'],
+    }
+
+    kind = fields.Selection(selection_add=[('transfer_no_haulage', 'Transfer by a haulier with no haulage order line')])
+
+    @api.model
+    def _jakh_quality_queries(self):
+        # Decision 8 is checked on the order line a transfer links; one dispatched without it would leave its
+        # haulage on whichever project the order was raised on, unseen (Finance links it).
+        return super()._jakh_quality_queries() + [
+            SQL("""SELECT transfer.id::bigint * 100 + 5, 'transfer_no_haulage', transfer.company_id, transfer.transport_project_id,
+                          NULL::integer, transfer.dispatched_at::date, transfer.name::varchar, 'jakh.equipment.transfer'::varchar,
+                          transfer.id, NULL::numeric
+                     FROM jakh_equipment_transfer transfer
+                    WHERE transfer.transport_mode = 'haulier' AND transfer.transport_purchase_line_id IS NULL
+                      AND transfer.state IN ('in_transit', 'received')"""),
+        ]
 
 
 class ResCompany(models.Model):

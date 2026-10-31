@@ -114,10 +114,12 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    charged only to its return, the day count frozen with the rate), and site diaries that name their
    machines, with idle causes the plant team or the project manager confirms; S07 transfers between sites
    (consent on the transfer by both project managers and the plant team, the releasing booking charged up
-   to dispatch and the receiving one from arrival, the budget check at approval, transport by decision 8)
-   and returnable items on site (held outside the store, refused by material requests, charged by
-   quantity and days, tools once; loss and damage charged to the project that held them; a monthly
-   write-down Finance posts). Details: `docs/PLANT.md`.
+   to dispatch and the receiving one from arrival, the budget check at approval counting the other
+   transfers on their way, the machines held from approval, cancel in transit to the yard, transport by
+   decision 8) and returnable items on site (held outside the store, refused by material requests, charged
+   by quantity and days, tools once, serial numbers moved by number; loss and damage charged to the project
+   that held them; a monthly write-down Finance posts, one month at a time, from the figures it was
+   prepared on). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

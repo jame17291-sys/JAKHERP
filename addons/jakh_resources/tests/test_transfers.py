@@ -8,8 +8,18 @@ check runs when the transfer is approved, so arrival always books; transport is 
 and reported as transport; material requests refuse lent items; items on loan are not stock to issue and
 are charged by quantity and days, tools once; lost and damaged items are charged to the project that held
 them, as the plant team confirms and Finance approves; returnable stock is written down each month with a
-valued adjustment; the plant team runs all of it without new rights and sees no amounts."""
+valued adjustment; the plant team runs all of it without new rights and sees no amounts.
+
+The review fixes add: a machine moves on one open transfer at a time and an approved transfer holds it, a
+transfer in transit is cancelled to the yard when its arrival cannot book, approved transfers count against
+the receiving budget until they arrive and an early arrival is checked for what it adds, hours entered up to
+dispatch are charged and metered, serial numbers move and are lost by number, charged months are not moved
+into, a write-down posts only the figures it was prepared from, restocked items get a new life, and items on
+site are shown per readable project. The clock is frozen on 2 November 2026: the bookings are dated."""
+import ast
 from datetime import date, datetime, time, timedelta
+
+from freezegun import freeze_time
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -22,6 +32,7 @@ def dubai(day, hour=0):
     return datetime.combine(day, time(hour)) - timedelta(hours=4)
 
 
+@freeze_time('2026-11-02 06:00:00')
 @tagged('post_install', '-at_install', 'jakh')
 class TestTransfers(TransactionCase):
     @classmethod
@@ -87,8 +98,8 @@ class TestTransfers(TransactionCase):
         cls.Entry = cls.env['jakh.project.control.entry']
         cls.Charges = cls.env['jakh.resource.charge']
         # Items lent to projects: returnable scaffold and a tool counted by quantity, at perpetual valuation.
-        valuation = {'property_valuation': 'real_time', 'property_cost_method': 'standard', 'property_stock_valuation_account_id': cls.inventory.id,
-                     'property_account_expense_categ_id': cls.cost.id}
+        cls.valuation = valuation = {'property_valuation': 'real_time', 'property_cost_method': 'standard',
+                                     'property_stock_valuation_account_id': cls.inventory.id, 'property_account_expense_categ_id': cls.cost.id}
         Category = cls.env['product.category']
         cls.scaffolding = Category.create({'name': 'QA system scaffold', 'jakh_tracking_class': 'returnable', 'jakh_cost_type': 'equipment',
                                            **valuation})
@@ -162,11 +173,36 @@ class TestTransfers(TransactionCase):
     def where(self, equipment):
         return self.env['jakh.equipment.whereabouts'].with_user(self.director).search([('equipment_id', '=', equipment.id), ('headline', '=', True)])
 
-    def lend(self, quantity=40, drills=2, moment=None):
-        """Lend scaffold tubes and drills from the yard to site B, received on 10 September 2026."""
+    def store(self):
+        """Site B's store, with its returnable items on site charged to its establishment line."""
         if not self.site_b.jakh_warehouse_id:
             self.site_b.with_user(self.pm_b).action_jakh_create_store()
             self.site_b.with_user(self.director).jakh_returnable_wbs_id = self.prelims_b
+        return self.site_b.jakh_returnable_location_id
+
+    def person(self, code, login, projects=None):
+        """A user set up through the access wizard; with ``projects``, limited to those projects."""
+        preset = self.env['jakh.access.preset'].search([('code', '=', code)], limit=1)
+        scope = {'project_scope': 'assigned', 'project_ids': [Command.set(projects.ids)]} if projects else {'project_scope': 'company'}
+        wizard = self.env['jakh.access.setup'].with_user(self.administrator).create({
+            'preset_id': preset.id, 'company_ids': [Command.set(self.company.ids)], 'company_id': self.company.id, 'name': login,
+            'login': login, **scope, 'designation': code, 'lang': 'en_US', 'reason': 'Synthetic transfer acceptance'})
+        wizard.action_preview()
+        wizard.action_apply()
+        return wizard.target_user_id or self.env['res.users'].search([('login', '=', login)], limit=1)
+
+    def diary(self, project, day, worked, approver):
+        diary = self.env['jakh.site.diary'].with_user(self.engineer).create({
+            'project_id': project.id, 'date': day, 'work_done': 'QA lifting steel',
+            'manpower_line_ids': [Command.create({'trade': 'Riggers', 'count': 2})],
+            'equipment_line_ids': [Command.create({'equipment_id': self.crane.id, 'hours': worked})]})
+        diary.with_user(self.engineer).action_submit()
+        diary.with_user(approver).action_approve()
+        return diary
+
+    def lend(self, quantity=40, drills=2, moment=None):
+        """Lend scaffold tubes and drills from the yard to site B, received on 10 September 2026."""
+        self.store()
         lines = [{'product_id': self.tube.id, 'quantity': quantity}] + ([{'product_id': self.drill.id, 'quantity': drills}] if drills else [])
         loan = self.consent(self.transfer(lines, target=self.site_b, transport_mode='supplier', planned=dubai(date(2026, 9, 10), 8)))
         loan.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 9, 10), 8)})
@@ -242,6 +278,8 @@ class TestTransfers(TransactionCase):
 
     def test_the_budget_check_runs_when_the_transfer_is_approved(self):
         self.card(category_id=self.cranes.id)
+        # Site A holds the machine it releases.
+        self.book(self.crane_two, self.site_a, self.wbs_a, dubai(date(2026, 8, 1)), dubai(date(2027, 1, 1)), self.pm_a)
         line = {'equipment_id': self.crane_two.id, 'booked_until': dubai(date(2027, 3, 1))}
         transfer = self.transfer([line], self.site_a, self.site_b, self.tight_b)
         transfer.with_user(self.plant).action_submit()
@@ -297,6 +335,12 @@ class TestTransfers(TransactionCase):
         self.assertEqual(inbound.sudo().transport_purchase_line_id, order.order_line)
         with self.assertRaises(ValidationError), self.cr.savepoint():
             loan.with_user(self.pm_a).write({'transport_purchase_line_id': order.order_line.id})
+        # Finance, who handles the haulier's order and bill, links it too; the plant team does not.
+        inbound.with_user(self.pm_b).write({'transport_purchase_line_id': False})
+        back.with_user(self.finance).write({'transport_purchase_line_id': order.order_line.id})
+        self.assertEqual(back.sudo().transport_purchase_line_id, order.order_line)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            back.with_user(self.plant).write({'transport_purchase_line_id': False})
         # The plant team sees who pays for the move, not the order line and its price.
         self.assertNotIn('transport_purchase_line_id', self.env['jakh.equipment.transfer'].with_user(self.plant).fields_get())
         # Borrowing from a sister company is not a transfer (decision 17).
@@ -356,6 +400,39 @@ class TestTransfers(TransactionCase):
         # A month is charged once.
         self.Charges.with_user(self.plant).action_jakh_prepare_charges()
         self.assertEqual(len(self.Charges.search([('product_id', '=', self.tube.id), ('period_start', '=', date(2026, 9, 1))])), 1)
+        # September and October are charged: a return dated back into them would leave their charges wrong.
+        back = self.consent(self.transfer([{'product_id': self.tube.id, 'quantity': 10}], source=self.site_b, transport_mode='supplier'))
+        back.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 20), 8)})
+        with self.assertRaisesRegex(UserError, 'charged up to 2026-10-31'), self.cr.savepoint():
+            back.with_user(self.plant).action_dispatch()
+        back.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 11, 1), 8)})
+        back.with_user(self.plant).action_dispatch()
+        self.assertEqual(Quant._get_available_quantity(self.tube, location), 30)
+
+    def test_returnable_items_on_site_show_the_projects_each_person_may_read(self):
+        self.lend(drills=0)
+        location = self.site_b.jakh_returnable_location_id
+        Quant = self.env['stock.quant']
+
+        def seen(user):
+            action = Quant.with_user(user).action_jakh_returnables_on_site()
+            domain = action['domain'] if isinstance(action['domain'], list) else ast.literal_eval(action['domain'])
+            return Quant.with_user(user).search(domain).filtered(lambda quant: quant.location_id == location)
+
+        scoped = self.person('project_manager', 'qa.transfer.scoped.pm', projects=self.site_a)
+        self.assertFalse(seen(scoped))
+        self.assertEqual(seen(self.pm_b).quantity, 40)
+        for keeper in (self.plant, self.director, self.finance):
+            self.assertEqual(seen(keeper).quantity, 40)
+        # Duplicating a transfer or a write-off gives a new draft.
+        loan = self.env['jakh.equipment.transfer'].search([('to_project_id', '=', self.site_b.id)], limit=1)
+        copy = loan.with_user(self.plant).copy()
+        self.assertEqual((copy.state, copy.dispatched_at, len(copy.line_ids)), ('draft', False, 1))
+        lost = self.env['jakh.returnable.writeoff'].with_user(self.plant).create({
+            'project_id': self.site_b.id, 'wbs_id': self.wbs_b.id, 'product_id': self.tube.id, 'quantity': 1, 'kind': 'lost',
+            'reason': 'QA one tube missing'})
+        lost.with_user(self.plant).action_submit()
+        self.assertEqual(lost.with_user(self.plant).copy().state, 'draft')
 
     def test_lost_and_damaged_items_are_charged_to_the_project_that_held_them(self):
         self.lend(drills=0)
@@ -414,9 +491,208 @@ class TestTransfers(TransactionCase):
         self.assertEqual((line.product_value_id.product_id, line.product_value_id.account_move_id), (self.tube, move))
         self.assertEqual(self.tube.with_company(self.company).total_value, 4500)
         # Straight line: the next month takes the cost divided by the nine months left.
-        following = Writedown.sudo()._jakh_prepare(self.company, writedown.period_start + timedelta(days=40))
+        following = Writedown.sudo()._jakh_prepare(self.company, date(2026, 11, 1))
         line = following.line_ids.filtered(lambda row: row.product_id == self.tube)
-        self.assertEqual((line.months_before, line.unit_cost_after, line.amount), (1, 40, 500))
+        self.assertEqual((line.months_before, line.months_left, line.unit_cost_after, line.amount), (1, 9, 40, 500))
+        # One month at a time: December waits for November, which waits for Finance.
+        with self.assertRaisesRegex(UserError, 'waits for Finance'), self.cr.savepoint():
+            Writedown.sudo()._jakh_prepare(self.company, date(2026, 12, 1))
+        # The cost changed after November was prepared: posting it would write down a cost the items no longer
+        # have, so it is refused and prepared again from today's cost.
+        self.tube.sudo().standard_price = 44
+        with self.assertRaisesRegex(UserError, 'prepare it again'), self.cr.savepoint():
+            following.with_user(self.controller).action_post()
+        self.assertEqual((following.state, self.tube.standard_price), ('draft', 44))
+        action = following.with_user(self.finance).action_prepare_again()
+        again = Writedown.browse(action['res_id'])
+        line = again.line_ids.filtered(lambda row: row.product_id == self.tube)
+        self.assertEqual((following.state, again.period_start, line.unit_cost_before, line.months_left), ('cancelled', date(2026, 11, 1), 44, 9))
+        self.assertAlmostEqual(line.unit_cost_after, 39.11, places=2)
+        again.with_user(self.controller).action_post()
+        self.assertAlmostEqual(self.tube.standard_price, 39.11, places=2)
+        self.assertAlmostEqual(self.tube.with_company(self.company).total_value, 3911, places=2)
+        # Each posting links only the valuation record it made.
+        first = writedown.line_ids.filtered(lambda row: row.product_id == self.tube)
+        self.assertEqual((first.product_value_id.account_move_id, line.product_value_id.account_move_id), (move, again.account_move_id))
+        self.assertNotEqual(first.product_value_id, line.product_value_id)
+        # A month before one posted is not written down any more.
+        with self.assertRaisesRegex(UserError, 'later month'), self.cr.savepoint():
+            Writedown.sudo()._jakh_prepare(self.company, date(2026, 9, 1))
+
+    def test_restocked_returnables_are_written_down_over_a_new_life(self):
+        props = self.env['product.category'].create({'name': 'QA steel props', 'jakh_tracking_class': 'returnable', **self.valuation})
+        props.with_user(self.finance).jakh_useful_life_months = 2
+        prop = self.env['product.product'].create({'name': 'QA steel prop', 'type': 'consu', 'is_storable': True, 'standard_price': 50,
+                                                   'categ_id': props.id})
+        Quant = self.env['stock.quant']
+        Quant._update_available_quantity(prop, self.warehouse.lot_stock_id, 10)
+        Writedown = self.env['jakh.returnable.writedown'].sudo()
+        for month in (date(2026, 7, 1), date(2026, 8, 1)):
+            Writedown._jakh_prepare(self.company, month).with_user(self.controller).action_post()
+        self.assertEqual(prop.standard_price, 0)
+        # Restocked at full cost after its life ran out: the new value gets a whole life of its own.
+        prop.standard_price = 60
+        Quant._update_available_quantity(prop, self.warehouse.lot_stock_id, 10)
+        line = Writedown._jakh_prepare(self.company, date(2026, 9, 1)).line_ids.filtered(lambda row: row.product_id == prop)
+        self.assertEqual((line.months_before, line.months_left, line.quantity, line.unit_cost_before, line.unit_cost_after, line.amount),
+                         (2, 2, 20, 60, 30, 600))
+
+    def test_a_machine_moves_on_one_transfer_at_a_time_and_never_sticks_in_transit(self):
+        self.card(category_id=self.cranes.id)
+        self.book(self.crane, self.site_a, self.wbs_a, dubai(date(2026, 8, 1)), dubai(date(2027, 1, 1)), self.pm_a)
+        first = self.consent(self.transfer([{'equipment_id': self.crane.id, 'booked_until': dubai(date(2027, 1, 1))}],
+                                           self.site_a, self.site_b, self.wbs_b, planned=dubai(date(2026, 10, 20))))
+        # The machine is on an approved transfer: no second transfer takes it.
+        second = self.transfer([{'equipment_id': self.crane.id, 'booked_until': dubai(date(2027, 1, 1))}], target=self.site_a,
+                               wbs=self.wbs_a, transport_mode='supplier')
+        with self.assertRaisesRegex(UserError, first.name), self.cr.savepoint():
+            second.with_user(self.plant).action_submit()
+        # A machine its releasing project does not hold is not dispatched from it.
+        stray = self.consent(self.transfer([{'equipment_id': self.crane_two.id, 'booked_until': dubai(date(2027, 1, 1))}],
+                                           self.site_a, self.site_b, self.wbs_b, transport_mode='supplier'))
+        with self.assertRaisesRegex(UserError, 'No allocated booking'), self.cr.savepoint():
+            stray.with_user(self.plant).action_dispatch()
+        stray.with_user(self.plant).action_cancel()
+        first.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
+        first.with_user(self.plant).action_dispatch()
+        # In transit, the transfer holds the machine for site B: site A cannot book it again meanwhile.
+        rebook = self.env['jakh.resource.assignment'].with_user(self.pm_a).create({
+            'name': 'QA rebook', 'resource_id': self.crane.jakh_resource_ids.id, 'project_id': self.site_a.id, 'wbs_id': self.wbs_a.id,
+            'start_at': dubai(date(2026, 10, 25)), 'end_at': dubai(date(2026, 11, 30)), 'site_reference': 'QA plot'})
+        with self.assertRaisesRegex(UserError, 'capacity'), self.cr.savepoint():
+            rebook.action_approve()
+        # Moved by a haulier with no haulage order line: a data-quality exception until Finance links one.
+        Issues = self.env['jakh.data.quality.issue'].with_user(self.finance)
+        unlinked = [('kind', '=', 'transfer_no_haulage'), ('res_id', '=', first.id)]
+        self.assertEqual(Issues.search(unlinked).project_id, self.site_b)
+        order = self.env['purchase.order'].create({'partner_id': self.haulier.id, 'company_id': self.company.id, 'order_line': [
+            Command.create({'product_id': self.haulage.id, 'product_qty': 1, 'price_unit': 900, 'jakh_wbs_id': self.wbs_b.id,
+                            'tax_ids': [Command.clear()]})]})
+        first.with_user(self.finance).write({'transport_purchase_line_id': order.order_line.id})
+        self.assertFalse(Issues.search(unlinked))
+        # It broke down on the way: its arrival cannot book. A project manager cannot strand it; the plant team
+        # cancels the transfer in transit and the machine waits in the yard, booked to no project.
+        self.env['maintenance.request'].create({'name': 'QA hydraulic leak in transit', 'equipment_id': self.crane.id,
+                                                'maintenance_type': 'corrective'})
+        with self.assertRaisesRegex(UserError, 'breakdown'), self.cr.savepoint():
+            first.with_user(self.plant).action_receive()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            first.with_user(self.pm_b).action_cancel()
+        first.with_user(self.plant).action_cancel()
+        self.env.invalidate_all()
+        self.assertEqual((first.state, first.line_ids.assignment_in_id, self.crane.location_id),
+                         ('cancelled', self.env['jakh.resource.assignment'], self.warehouse.lot_stock_id))
+        self.assertNotEqual(self.where(self.crane).status, 'in_transit')
+        self.assertFalse(self.where(self.crane).project_id)
+
+    def test_approved_transfers_hold_the_budget_until_they_arrive(self):
+        self.card(category_id=self.cranes.id)
+        lifting = self.env['jakh.wbs'].with_user(self.director).create({'name': 'QA site B lifting', 'code': 'QA-TRF-BL',
+                                                                         'project_id': self.site_b.id, 'budget_amount': 21000})
+        lifting.action_release()
+
+        def to_b(machine, planned):
+            return self.transfer([{'equipment_id': machine.id, 'booked_until': dubai(date(2026, 11, 1))}], target=self.site_b,
+                                 wbs=lifting, transport_mode='supplier', planned=planned)
+        # 14 working days at 1,000 a day, checked when approved.
+        first = self.consent(to_b(self.crane, dubai(date(2026, 10, 16))))
+        self.assertEqual((first.state, first.line_ids.sudo().checked_cost), ('approved', 14000))
+        # Another 14 days on the same line would pass alone, but not with the first transfer still to arrive.
+        second = to_b(self.crane_two, dubai(date(2026, 10, 16)))
+        second.with_user(self.plant).action_submit()
+        second.with_user(self.pm_b).action_accept()
+        with self.assertRaises(UserError) as refusal, self.cr.savepoint():
+            second.with_user(self.plant_two).action_plant_approve()
+        self.assertIn(lifting.display_name, str(refusal.exception))
+        self.assertNotIn('remaining budget of', str(refusal.exception))
+        # A Director standing in for the plant team, who reads the line, is told the amounts.
+        with self.assertRaisesRegex(UserError, 'remaining budget of'), self.cr.savepoint():
+            second.with_user(self.director).action_plant_approve()
+        second.with_user(self.plant).action_cancel()
+        # Six days fit beside the first transfer.
+        third = self.consent(to_b(self.crane_two, dubai(date(2026, 10, 26))))
+        self.assertEqual(third.line_ids.sudo().checked_cost, 6000)
+        # Arriving on 12 October books 18 days: the 12,000 more than approval checked does not fit beside the first.
+        third.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 10))})
+        third.with_user(self.plant).action_dispatch()
+        third.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 12))})
+        with self.assertRaises(UserError) as refusal, self.cr.savepoint():
+            third.with_user(self.plant).action_receive()
+        self.assertIn(lifting.display_name, str(refusal.exception))
+        third.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 26))})
+        third.with_user(self.plant).action_receive()
+        booking = third.line_ids.assignment_in_id
+        self.assertEqual((booking.state, booking.start_at, self.committed(booking)), ('approved', dubai(date(2026, 10, 26)), 6000))
+        # A releasing project's manager who cannot read the receiving project is not told its budget either.
+        site_c = self.env['project.project'].with_user(self.director).create({
+            'name': 'QA transfer site C', 'company_id': self.company.id, 'privacy_visibility': 'employees', 'user_id': self.pm_a.id})
+        scoped = self.person('project_manager', 'qa.transfer.scoped.release', projects=site_c)
+        site_c.with_user(self.director).user_id = scoped
+        third_crane = self.machine('QA third transferred crane')
+        tight = self.transfer([{'equipment_id': third_crane.id, 'booked_until': dubai(date(2027, 3, 1))}], site_c, self.site_b, self.tight_b)
+        tight.with_user(self.plant).action_submit()
+        tight.with_user(self.pm_b).action_accept()
+        tight.with_user(self.plant_two).action_plant_approve()
+        with self.assertRaises(UserError) as refusal, self.cr.savepoint():
+            tight.with_user(scoped).action_release()
+        self.assertIn(self.tight_b.display_name, str(refusal.exception))
+        self.assertNotIn('remaining budget of', str(refusal.exception))
+
+    def test_hours_entered_up_to_dispatch_are_charged_and_metered(self):
+        self.card(category_id=self.cranes.id, basis='hour', unit_rate=100)
+        booking_a = self.book(self.crane, self.site_a, self.wbs_a, dubai(date(2026, 8, 1)), dubai(date(2027, 1, 1)), self.pm_a)
+        self.diary(self.site_a, date(2026, 9, 7), 8, self.pm_a)
+        self.assertEqual(self.crane.jakh_meter_hours, 8)
+        transfer = self.consent(self.transfer([{'equipment_id': self.crane.id, 'booked_until': dubai(date(2027, 1, 1))}],
+                                              self.site_a, self.site_b, self.wbs_b))
+        transfer.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
+        # No approved diary names it in August or October: its hours are asked for, and entered on the approved transfer.
+        with self.assertRaisesRegex(UserError, 'Enter the hours'), self.cr.savepoint():
+            transfer.with_user(self.plant).action_dispatch()
+        line = transfer.line_ids
+        with self.assertRaises(UserError), self.cr.savepoint():
+            transfer.with_user(self.plant).write({'line_ids': [Command.update(line.id, {'booked_until': dubai(date(2027, 2, 1))})]})
+        transfer.with_user(self.plant).write({'line_ids': [Command.update(line.id, {'actual_hours_out': 60})]})
+        transfer.with_user(self.plant).action_dispatch()
+        self.env.invalidate_all()
+        # The 60 hours no diary records are charged on top of the 8 the diary did, and added to the meter once.
+        self.assertEqual((booking_a.state, booking_a.actual_hours), ('completed', 68))
+        self.assertEqual(self.net(booking_a), {date(2026, 9, 1): 800, date(2026, 10, 1): 6000})
+        self.assertEqual(self.crane.jakh_meter_hours, 68)
+
+    def test_items_tracked_by_serial_number_move_and_are_lost_by_number(self):
+        location = self.store()
+        instruments = self.env['product.category'].create({'name': 'QA survey instruments', 'jakh_tracking_class': 'serialised',
+                                                           'jakh_cost_type': 'equipment', **self.valuation})
+        station = self.env['product.product'].create({'name': 'QA total station', 'type': 'consu', 'is_storable': True,
+                                                      'tracking': 'serial', 'standard_price': 2000, 'categ_id': instruments.id})
+        yard = self.warehouse.lot_stock_id
+        numbers = self.env['stock.lot'].create([{'name': 'QA-TS-%03d' % index, 'product_id': station.id, 'company_id': self.company.id}
+                                                for index in (1, 2, 3)])
+        for number in numbers:
+            self.env['stock.quant']._update_available_quantity(station, yard, 1, lot_id=number)
+        with self.assertRaisesRegex(ValidationError, 'serial or lot number'), self.cr.savepoint():
+            self.transfer([{'product_id': station.id, 'quantity': 1}], target=self.site_b, transport_mode='supplier')
+        with self.assertRaisesRegex(ValidationError, 'one item'), self.cr.savepoint():
+            self.transfer([{'product_id': station.id, 'quantity': 2, 'lot_id': numbers[1].id}], target=self.site_b, transport_mode='supplier')
+        loan = self.consent(self.transfer([{'product_id': station.id, 'quantity': 1, 'lot_id': numbers[1].id}], target=self.site_b,
+                                          transport_mode='supplier'))
+        loan.with_user(self.plant).action_dispatch()
+        loan.with_user(self.plant).action_receive()
+        Quant = self.env['stock.quant']
+        held = Quant.search([('product_id', '=', station.id), ('location_id', '=', location.id), ('quantity', '>', 0)])
+        self.assertEqual(held.lot_id, numbers[1])
+        self.assertEqual(Quant.search([('product_id', '=', station.id), ('location_id', '=', yard.id), ('quantity', '>', 0)]).lot_id,
+                         numbers[0] | numbers[2])
+        # The station lost on site is the one written off.
+        lost = self.env['jakh.returnable.writeoff'].with_user(self.plant).create({
+            'project_id': self.site_b.id, 'wbs_id': self.wbs_b.id, 'product_id': station.id, 'lot_id': numbers[1].id, 'quantity': 1,
+            'kind': 'lost', 'reason': 'QA station missing from the site office'})
+        lost.with_user(self.plant).action_submit()
+        lost.with_user(self.plant_two).action_confirm()
+        lost.with_user(self.finance).action_approve()
+        self.assertEqual(lost.sudo().move_id.move_line_ids.lot_id, numbers[1])
+        self.assertFalse(Quant.search([('product_id', '=', station.id), ('location_id', '=', location.id), ('quantity', '>', 0)]))
 
     def test_transfers_reach_the_plant_team_project_managers_and_finance(self):
         def menus(code):
@@ -433,7 +709,7 @@ class TestTransfers(TransactionCase):
         writeoffs, writedowns = 'jakh_resources.menu_returnable_writeoffs', 'jakh_resources.menu_returnable_writedowns'
         self.assertEqual(self.env.ref(transfers).parent_id.parent_id, self.env.ref('jakh_operations.menu_area_plant'))
         for code, expected in (('plant_manager', {transfers, on_site, writeoffs}), ('project_manager', {transfers, on_site, writeoffs}),
-                               ('project_accountant', {writeoffs, writedowns}), ('storekeeper', {on_site}),
+                               ('project_accountant', {writeoffs, writedowns}), ('storekeeper', {on_site}), ('inventory_manager', {on_site}),
                                ('director', {transfers, on_site, writeoffs, writedowns}), ('auditor', {transfers, on_site, writeoffs, writedowns})):
             with self.subTest(designation=code):
                 seen = menus(code)

@@ -49,8 +49,8 @@ HIRE_CHARGES = 'jakh_resources.menu_resource_charges'
 DIARY_PLANT_HOURS = 'jakh_resources.menu_diary_plant_hours'
 # Plant & Equipment › Requests › Transfers between sites, and Register › Returnable items on site and Lost or
 # damaged items (31 October 2026, plan E5): the plant team and project managers move machines and items between
-# sites and record losses, which Finance approves; storekeepers see what is on loan; Finance posts the monthly
-# write-down of returnable stock (Hire charges › Write-down of returnable items).
+# sites and record losses, which Finance approves; storekeepers and inventory managers see what is on loan;
+# Finance posts the monthly write-down of returnable stock (Hire charges › Write-down of returnable items).
 TRANSFERS = 'jakh_resources.menu_equipment_transfers'
 RETURNABLES_ON_SITE = 'jakh_resources.menu_returnables_on_site'
 WRITE_OFFS = 'jakh_resources.menu_returnable_writeoffs'
@@ -98,7 +98,7 @@ DEFAULT_WORKSPACES = {
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
                            'jakh_operations.menu_purchase_requests') + _CONTRACT_ADMIN,
     'storekeeper': _STORES + (RETURNABLES_ON_SITE,),
-    'inventory_manager': _STORES + (SITE_ANALYSIS, REPORTS),
+    'inventory_manager': _STORES + (RETURNABLES_ON_SITE, SITE_ANALYSIS, REPORTS),
     'procurement': _PROCUREMENT,
     'purchase_manager': _PROCUREMENT + (SITE_ANALYSIS, REPORTS),
     'subcontractor_manager': ('jakh_operations.menu_subcontract_finance',

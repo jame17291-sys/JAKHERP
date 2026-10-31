@@ -15,11 +15,12 @@ on transfers between sites (transfers.py) and are charged by internal hire charg
 Each charge prepares a verified plant feed on Finance's journal and accounts for returnable items: Dr the
 project's cost (project analytic) / Cr a recovery account on the plant cost centre. Months that have ended
 are charged by the monthly run or "Prepare internal hire charges"; a month is charged once (Finance corrects
-an accepted charge through a cost correction of its feed).
+an accepted charge through a cost correction of its feed), and a transfer dated back into a charged month is
+refused (transfers.py), so a charged month's quantity does not change after it.
 
 Loss and damage (decision 11). An item lost on site, or damaged beyond fair wear, is written off to the
 project that held it: the plant team confirms what happened (quantities only, decision 2) and Finance
-approves the cost. A lost item leaves stock for Finance's loss location, which posts its stock value as the
+approves the cost. An item tracked by serial or lot number names it, and that very number leaves stock. A lost item leaves stock for Finance's loss location, which posts its stock value as the
 project's cost; a damaged item stays and the project pays its assessed repair cost, credited to the
 recovery account. Both reach the ledger as actual cost with the cost source "Loss or damage". Whoever
 submitted a write-off neither confirms nor approves it, and the confirmation and the approval are given
@@ -27,10 +28,14 @@ by different people.
 
 Value over time (decision 10; critique 28). Returnable stock is written down each month over its product
 category's useful life (months), a Finance-only setting: straight line, so each month takes the unit cost
-divided by the months left. The monthly run prepares the write-down; Finance posts it, which lowers the
-items' unit cost (a native valuation record) and posts the same amount from the stock valuation account to
-Finance's write-down account, on the plant cost centre. Items at first-in-first-out cost are not written
-down: their category is set to average or standard cost first.
+divided by the months left. Stock is pooled at one unit cost, so the months left are weighted by value: stock
+added since the last write-down brings a whole life for the value it added, and a product written down to
+nothing and restocked starts again. The monthly run prepares the write-down, one month at a time; Finance
+posts it, which lowers the items' unit cost (a native valuation record) and posts the same amount from the
+stock valuation account to Finance's write-down account, on the plant cost centre. Posting locks the items
+and refuses a write-down whose costs or quantities changed since it was prepared: Finance prepares it again.
+Items at first-in-first-out cost are not written down: their category is set to average or standard cost
+first.
 """
 import logging
 from datetime import datetime, time, timedelta
@@ -48,7 +53,7 @@ from odoo.addons.jakh_operations.models.procurement import FINANCIAL, form_actio
 
 from .diary_plant import refuse_read_only
 from .plant_categories import EXPENSE_ACCOUNT_TYPES
-from .transfers import ITEM_CLASSES, TRANSFER_ROLES
+from .transfers import ITEM_CLASSES, TRANSFER_ROLES, check_tracked_item, reserve_items
 
 _logger = logging.getLogger(__name__)
 
@@ -166,14 +171,21 @@ class ResourceCharge(models.Model):
     _inherit = 'jakh.resource.charge'
 
     @api.model
-    def _jakh_item_quantity(self, location, product, start, end, basis, company):
+    def _jakh_item_changes(self, location, product):
+        """(date, quantity in or out) of ``product`` at ``location``, from its completed stock moves, by date."""
+        moves = self.env['stock.move'].sudo().search([
+            ('product_id', '=', product.id), ('state', '=', 'done'), '|', ('location_id', '=', location.id),
+            ('location_dest_id', '=', location.id)], order='date, id')
+        return [(move.date, move.product_qty if move.location_dest_id == location else -move.product_qty) for move in moves
+                if move.location_id != move.location_dest_id]
+
+    @api.model
+    def _jakh_item_quantity(self, location, product, start, end, basis, company, changes=None):
         """Quantity x days of ``product`` held at ``location`` over the local days ``start`` to ``end``, in the
         rate basis' unit: the quantity at the end of each day, from the dated, completed stock moves."""
         zone = ZoneInfo(company.tz or 'Asia/Dubai')
-        moves = self.env['stock.move'].sudo().search([
-            ('product_id', '=', product.id), ('state', '=', 'done'), ('date', '<', local_day_end(end, zone)),
-            '|', ('location_id', '=', location.id), ('location_dest_id', '=', location.id)], order='date, id')
-        changes = [(move.date, move.product_qty if move.location_dest_id == location else -move.product_qty) for move in moves]
+        if changes is None:
+            changes = self._jakh_item_changes(location, product)
         calendar = company.resource_calendar_id.sudo()
         month_days = (start + relativedelta(day=31)).day
         total, day, index, held = 0.0, start, 0, 0.0
@@ -198,32 +210,42 @@ class ResourceCharge(models.Model):
     def _jakh_prepare_returnables(self, company, projects=None):
         """Charge items lent to ``projects`` (default: every project of ``company`` with returnable items on
         site) by quantity and days for each month that has ended. Runs as superuser; callers check the role.
+        Each item's moves are read once; months already charged, and months that start empty and see no move,
+        are passed over without counting, so a run stays short however long the items have been lent.
         Returns (charges, reasons a project or item was not charged)."""
         created, held = self.browse(), []
         Project = self.env['project.project'].sudo()
         projects = (projects or Project.search([('company_id', '=', company.id), ('jakh_returnable_location_id', '!=', False)])).sudo()
-        today = datetime.now(ZoneInfo(company.tz or 'Asia/Dubai')).date()
+        zone = ZoneInfo(company.tz or 'Asia/Dubai')
+        today = datetime.now(zone).date()
         Move = self.env['stock.move'].sudo()
         for project in projects.filtered('jakh_returnable_location_id'):
             location = project.jakh_returnable_location_id
             moves = Move.search([('state', '=', 'done'), '|', ('location_id', '=', location.id), ('location_dest_id', '=', location.id)])
             for product in moves.product_id.filtered(lambda item: item.categ_id._jakh_tracking_class() in DAY_CLASSES):
-                zone = ZoneInfo(company.tz or 'Asia/Dubai')
-                first = min(moves.filtered(lambda move: move.product_id == product).mapped('date'))
-                month = first.replace(tzinfo=ZoneInfo('UTC')).astimezone(zone).date().replace(day=1)
+                changes = self._jakh_item_changes(location, product)
+                if not changes:
+                    continue
+                charged = set(self.sudo().search([('stock_location_id', '=', location.id), ('product_id', '=', product.id),
+                                                   ('kind', '=', 'returnable'), ('correction_of_id', '=', False)]).mapped('period_start'))
+                month = changes[0][0].replace(tzinfo=ZoneInfo('UTC')).astimezone(zone).date().replace(day=1)
                 while month + relativedelta(day=31) < today:
                     end = month + relativedelta(day=31)
-                    try:
-                        with self.env.cr.savepoint():
-                            created |= self._jakh_charge_returnable_month(project, product, month, end)
-                    except (UserError, ValidationError, AccessError) as error:
-                        held.append('%s, %s: %s' % (project.display_name, product.display_name, error.args[0] if error.args else error))
-                        break
+                    begin, finish = local_day_end(month - timedelta(days=1), zone), local_day_end(end, zone)
+                    opening = sum(quantity for moment, quantity in changes if moment < begin)
+                    moving = any(begin <= moment < finish for moment, _quantity in changes)
+                    if month not in charged and (moving or float_compare(opening, 0, precision_digits=4) > 0):
+                        try:
+                            with self.env.cr.savepoint():
+                                created |= self._jakh_charge_returnable_month(project, product, month, end, changes=changes)
+                        except (UserError, ValidationError, AccessError) as error:
+                            held.append('%s, %s: %s' % (project.display_name, product.display_name, error.args[0] if error.args else error))
+                            break
                     month = end + timedelta(days=1)
         return created, held
 
     @api.model
-    def _jakh_charge_returnable_month(self, project, product, start, end):
+    def _jakh_charge_returnable_month(self, project, product, start, end, changes=None):
         """One month of ``product`` held at ``project``'s returnable items on site, and its feed."""
         _ = self.env._
         location = project.jakh_returnable_location_id
@@ -242,7 +264,7 @@ class ResourceCharge(models.Model):
         wbs = project.jakh_returnable_wbs_id
         if not wbs:
             raise UserError(_('Choose the WBS line of %s that pays for returnable items on site.', project.display_name))
-        quantity = self._jakh_item_quantity(location, product, start, end, rate.basis, company)
+        quantity = self._jakh_item_quantity(location, product, start, end, rate.basis, company, changes=changes)
         amount = company.currency_id.round(quantity * rate.unit_rate)
         if float_compare(quantity, 0, precision_digits=4) <= 0 or company.currency_id.is_zero(amount):
             return Charge.browse()
@@ -328,6 +350,8 @@ class ReturnableWriteOff(models.Model):
     wbs_id = fields.Many2one('jakh.wbs', string='WBS line charged', required=True, check_company=True, tracking=True,
                              domain="[('project_id', '=', project_id), ('state', '=', 'released')]")
     product_id = fields.Many2one('product.product', string='Item', required=True, tracking=True, domain=[('is_storable', '=', True)])
+    lot_id = fields.Many2one('stock.lot', string='Serial or lot number', tracking=True, domain="[('product_id', '=', product_id)]",
+                             help='For an item tracked by serial or lot number: the one lost or damaged.')
     quantity = fields.Float(string='Quantity', required=True, default=1, digits='Product Unit', tracking=True)
     uom_id = fields.Many2one(related='product_id.uom_id', string='Unit')
     kind = fields.Selection([('lost', 'Lost'), ('damaged', 'Damaged beyond fair wear')], string='What happened', required=True,
@@ -335,12 +359,12 @@ class ReturnableWriteOff(models.Model):
                             help='Lost: the items leave stock and their stock value is charged. Damaged: they stay, and their assessed '
                                  'repair cost is charged.')
     reason = fields.Text(string='What happened, and the evidence', required=True)
-    assessed_cost = fields.Monetary(string='Assessed repair cost', groups=FINANCIAL, tracking=True,
+    assessed_cost = fields.Monetary(string='Assessed repair cost', groups=FINANCIAL, tracking=True, copy=False,
                                     help='For damaged items: what the repair costs, which the project pays. Finance approves it.')
-    amount = fields.Monetary(string='Charged to the project', readonly=True, groups=FINANCIAL)
+    amount = fields.Monetary(string='Charged to the project', readonly=True, groups=FINANCIAL, copy=False)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('confirmed', 'Confirmed by the plant team'),
                               ('done', 'Charged'), ('rejected', 'Rejected')], string='Status', default='draft', required=True,
-                             readonly=True, tracking=True)
+                             readonly=True, tracking=True, copy=False)
     submitted_by = fields.Many2one('res.users', string='Submitted by', readonly=True, copy=False)
     confirmed_by = fields.Many2one('res.users', string='Confirmed by', readonly=True, copy=False)
     confirmed_at = fields.Datetime(string='Confirmed on', readonly=True, copy=False)
@@ -386,7 +410,7 @@ class ReturnableWriteOff(models.Model):
             raise UserError(self.env._('Only a draft write-off can be deleted.'))
         return super().unlink()
 
-    @api.constrains('project_id', 'wbs_id', 'product_id', 'quantity')
+    @api.constrains('project_id', 'wbs_id', 'product_id', 'quantity', 'lot_id')
     def _check_writeoff(self):
         for row in self:
             if row.wbs_id.project_id != row.project_id:
@@ -396,6 +420,7 @@ class ReturnableWriteOff(models.Model):
             if row.product_id.sudo().categ_id._jakh_tracking_class() not in ITEM_CLASSES:
                 raise ValidationError(self.env._('%s is not lent to projects: a material request charges it when issued.',
                                                  row.product_id.display_name))
+            check_tracked_item(row.product_id, row.lot_id, row.quantity)
 
     def _jakh_transition(self, **values):
         for row in self:
@@ -405,11 +430,13 @@ class ReturnableWriteOff(models.Model):
         return True
 
     def _jakh_held(self):
-        """The quantity of the item held at the project's returnable items on site."""
+        """The quantity of the item (of its serial or lot number) held at the project's returnable items on site."""
         self.ensure_one()
         location = self.project_id.sudo().jakh_returnable_location_id
         if not location:
             return 0.0
+        if self.lot_id:
+            return self.env['stock.quant'].sudo()._get_available_quantity(self.product_id, location, lot_id=self.lot_id, strict=True)
         return self.env['stock.quant'].sudo()._get_available_quantity(self.product_id, location)
 
     def action_submit(self):
@@ -482,10 +509,8 @@ class ReturnableWriteOff(models.Model):
             'product_id': product.id, 'product_uom_qty': self.quantity, 'uom_id': product.uom_id.id, 'location_id': location.id,
             'location_dest_id': loss.id, 'company_id': company.id, 'origin': self.name, 'reference': self.name, 'jakh_writeoff_id': self.id})
         move._action_confirm()
-        move._action_assign()
-        if product.uom_id.compare(move.quantity, self.quantity) < 0:
-            raise UserError(_('%(project)s holds less than %(quantity)s of %(item)s on site.', project=self.project_id.display_name,
-                              quantity=self.quantity, item=product.display_name))
+        # The lost serial or lot number leaves stock, not one the reservation picks.
+        reserve_items(move, self.quantity, location, self.lot_id)
         move.picked = True
         move._action_done()
         journal = move.account_move_id
@@ -572,41 +597,72 @@ class ReturnableWriteDown(models.Model):
         raise UserError(self.env._('Write-downs are kept; cancel one that is not posted.'))
 
     @api.model
+    def _jakh_stock_quantities(self, company, products=None):
+        """{product: quantity} of ``company``'s stock in internal and transit locations: what its value is on."""
+        domain = [('company_id', '=', company.id), ('location_id.usage', 'in', ('internal', 'transit')), ('quantity', '!=', 0)]
+        if products is not None:
+            domain.append(('product_id', 'in', products.ids))
+        return {product: quantity for product, quantity in self.env['stock.quant'].sudo()._read_group(domain, ['product_id'], ['quantity:sum'])}
+
+    @api.model
+    def _jakh_months_left(self, product, company, life, value):
+        """The useful life left of ``product``'s stock, now worth ``value``, in months. Each write-down takes a
+        month; stock added since the last one (its value grew) brings a whole life for the value it added, so
+        the pool's life left is weighted by value. Restocking a product written down to nothing starts again."""
+        last = self.env['jakh.returnable.writedown.line'].sudo().search(
+            [('product_id', '=', product.id), ('company_id', '=', company.id), ('writedown_id.state', '=', 'posted')],
+            order='period_start desc, id desc', limit=1)
+        if not last:
+            return float(life)
+        # A useful life Finance changed since moves what is left by as much.
+        left = max(last.months_left - 1 + life - last.useful_life_months, 0.0)
+        before = last.quantity * last.unit_cost_after
+        if company.currency_id.compare_amounts(value, before) > 0:
+            left = (before * left + (value - before) * life) / value
+        return float_round(left, precision_digits=2)
+
+    @api.model
     def _jakh_prepare(self, company, period_start):
         """Prepare the write-down of ``company``'s returnable stock for the month starting ``period_start``:
-        each item of a category with a useful life loses its unit cost divided by the months it has left."""
+        each item of a category with a useful life loses its unit cost divided by the months it has left.
+        Months are written down in order: not while an earlier month waits for Finance, nor before one posted."""
         _ = self.env._
         Writedown = self.sudo()
         existing = Writedown.search([('company_id', '=', company.id), ('period_start', '=', period_start), ('state', '!=', 'cancelled')],
                                     limit=1)
         if existing:
             return existing
+        waiting = Writedown.search([('company_id', '=', company.id), ('state', '=', 'draft'), ('period_start', '<', period_start)], limit=1)
+        if waiting:
+            raise UserError(_('%s waits for Finance: post or cancel it before the next month is written down.', waiting.name))
+        if Writedown.search_count([('company_id', '=', company.id), ('state', '=', 'posted'), ('period_start', '>', period_start)]):
+            raise UserError(_('A later month is written down already: %s is not written down any more.', period_start.strftime('%Y-%m')))
         period_end = period_start + relativedelta(day=31)
-        quants = self.env['stock.quant'].sudo()._read_group(
-            [('company_id', '=', company.id), ('location_id.usage', 'in', ('internal', 'transit')), ('quantity', '>', 0)],
-            ['product_id'], ['quantity:sum'])
         Line = self.env['jakh.returnable.writedown.line'].sudo()
+        precision = self.env['decimal.precision'].precision_get('Product Price')
         lines, skipped = [], []
-        for product, quantity in quants:
+        for product, quantity in self._jakh_stock_quantities(company).items():
             product = product.with_company(company)
             category = product.categ_id
             life = category._jakh_useful_life()
-            if not life or category._jakh_tracking_class() not in ITEM_CLASSES:
+            if not life or category._jakh_tracking_class() not in ITEM_CLASSES or quantity <= 0:
                 continue
             if product.cost_method == 'fifo':
                 skipped.append(_('%s: first-in-first-out cost; set its category to average or standard cost.', product.display_name))
                 continue
-            done = Line.search_count([('product_id', '=', product.id), ('company_id', '=', company.id), ('writedown_id.state', '=', 'posted')])
-            left = life - done
             cost = product.standard_price
-            if left <= 0 or cost <= 0:
+            if cost <= 0:
                 continue
-            after = float_round(cost * (left - 1) / left, precision_digits=self.env['decimal.precision'].precision_get('Product Price'))
+            left = self._jakh_months_left(product, company, life, quantity * cost)
+            if left <= 0:
+                continue
+            after = float_round(cost * (left - 1) / left, precision_digits=precision) if left > 1 else 0.0
             amount = company.currency_id.round(quantity * (cost - after))
             if company.currency_id.is_zero(amount):
                 continue
-            lines.append(Command.create({'product_id': product.id, 'useful_life_months': life, 'months_before': done, 'quantity': quantity,
-                                         'unit_cost_before': cost, 'unit_cost_after': after, 'amount': amount}))
+            done = Line.search_count([('product_id', '=', product.id), ('company_id', '=', company.id), ('writedown_id.state', '=', 'posted')])
+            lines.append(Command.create({'product_id': product.id, 'useful_life_months': life, 'months_before': done, 'months_left': left,
+                                         'quantity': quantity, 'unit_cost_before': cost, 'unit_cost_after': after, 'amount': amount}))
         if not lines and not skipped:
             return Writedown.browse()
         return Writedown.create({
@@ -626,30 +682,63 @@ class ReturnableWriteDown(models.Model):
             raise UserError(self.env._('Nothing to write down: no returnable stock of a category with a useful life.'))
         return form_action(writedown)
 
+    def action_prepare_again(self):
+        """Finance prepares a waiting write-down again from today's costs and quantities: the prepared one is
+        cancelled and its month prepared anew."""
+        require_role(self.env, ['group_finance'])
+        refuse_read_only(self.env)
+        self.ensure_one()
+        lock_records(self, budget=True)
+        if self.state != 'draft':
+            raise UserError(self.env._('Prepare again a write-down that is not posted.'))
+        self.action_cancel()
+        writedown = self._jakh_prepare(self.company_id, self.period_start)
+        if not writedown:
+            raise UserError(self.env._('Nothing to write down: no returnable stock of a category with a useful life.'))
+        return form_action(writedown)
+
     @api.model
     def _cron_jakh_prepare(self):
         """Monthly: prepare the write-down of the month that ended, for Finance to post."""
         for company in self.env['res.company'].sudo().search([]):
             start = datetime.now(ZoneInfo(company.tz or 'Asia/Dubai')).date().replace(day=1) - relativedelta(months=1)
-            if self.sudo()._jakh_prepare(company, start):
-                _logger.info('Returnable write-down prepared for %s', company.name)
+            try:
+                with self.env.cr.savepoint():
+                    if self.sudo()._jakh_prepare(company, start):
+                        _logger.info('Returnable write-down prepared for %s', company.name)
+            except UserError as error:
+                _logger.warning('Returnable write-down not prepared for %s: %s', company.name, error.args[0] if error.args else error)
         return True
 
     def action_post(self):
         """Finance posts the write-down (decision 10): each item's unit cost falls, and the same amount moves
-        from stock valuation to the write-down account, on the plant cost centre."""
+        from stock valuation to the write-down account, on the plant cost centre. The items are locked, and a
+        write-down whose costs or quantities changed since it was prepared (a receipt, an issue, a cost
+        update) is refused: Finance prepares it again, so the entry and the stock value move together."""
         require_role(self.env, ['group_finance'])
         refuse_read_only(self.env)
         _ = self.env._
-        for row in self:
+        for row in self.sorted('period_start'):
             lock_records(row, budget=True)
             if row.state != 'draft':
                 raise UserError(_('Post a prepared write-down.'))
             company = row.company_id.sudo()
+            if self.sudo().search_count([('company_id', '=', company.id), ('state', '=', 'draft'), ('period_start', '<', row.period_start)]):
+                raise UserError(_('Post the earlier months of returnable stock first.'))
             account = company.jakh_returnable_writedown_account_id
             if not account or not company.account_stock_journal_id:
                 raise UserError(_('Finance chooses the write-down account of returnable items (Purchase settings, Internal plant hire) '
                                   'and the stock journal first.'))
+            products = row.line_ids.product_id.with_company(company).sudo()
+            lock_records(products, budget=True)
+            quantities = self._jakh_stock_quantities(company, products)
+            precision = self.env['decimal.precision'].precision_get('Product Price')
+            for line in row.line_ids:
+                product = line.product_id.with_company(company).sudo()
+                if (float_compare(product.standard_price, line.unit_cost_before, precision_digits=precision)
+                        or product.uom_id.compare(quantities.get(product, 0.0), line.quantity)):
+                    raise UserError(_('The cost or the quantity of %(item)s changed since %(writedown)s was prepared: prepare it again.',
+                                      item=product.display_name, writedown=row.name))
             centre = company.jakh_plant_analytic_account_id
             items = []
             for line in row.line_ids.filtered('amount'):
@@ -669,11 +758,14 @@ class ReturnableWriteDown(models.Model):
                 'date': fields.Date.context_today(self), 'line_ids': items}) if items else self.env['account.move']
             if move:
                 move.action_post()
+            Value = self.env['product.value'].sudo()
             for line in row.line_ids:
                 product = line.product_id.with_company(company).sudo()
+                known = Value.search([('product_id', '=', product.id), ('company_id', '=', company.id)]).ids
                 product.standard_price = line.unit_cost_after
-                value = self.env['product.value'].sudo().search([('product_id', '=', product.id), ('company_id', '=', company.id)],
-                                                                order='date desc, id desc', limit=1)
+                # Only the valuation record this cost change made is the write-down's.
+                value = Value.search([('product_id', '=', product.id), ('company_id', '=', company.id), ('id', 'not in', known)],
+                                     order='id desc', limit=1)
                 if value and move:
                     value.account_move_id = move
                 line.sudo().product_value_id = value
@@ -704,6 +796,10 @@ class ReturnableWriteDownLine(models.Model):
     product_id = fields.Many2one('product.product', string='Item', required=True, readonly=True)
     useful_life_months = fields.Integer(string='Useful life (months)', readonly=True)
     months_before = fields.Integer(string='Months written down before', readonly=True)
+    period_start = fields.Date(related='writedown_id.period_start', store=True, string='Month')
+    months_left = fields.Float(string='Months of life left', digits=(16, 2), readonly=True,
+                               help='Before this write-down. Stock added since the last one brings a whole useful life for the value '
+                                    'it added, so the months left are weighted by value.')
     quantity = fields.Float(string='Quantity', digits='Product Unit', readonly=True)
     unit_cost_before = fields.Float(string='Unit cost before', digits='Product Price', readonly=True)
     unit_cost_after = fields.Float(string='Unit cost after', digits='Product Price', readonly=True)

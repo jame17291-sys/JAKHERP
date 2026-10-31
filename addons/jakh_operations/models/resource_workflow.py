@@ -483,23 +483,30 @@ class ResourceAssignment(models.Model):
                 'views': [(False, 'form')], 'target': 'new', 'name': _('Change actual cost'),
                 'context': {'jakh_assignment_id': self.id}}
 
-    def _jakh_over_capacity(self, exclude=None):
-        """Whether this booking (saved or not) would take its resource beyond its capacity, counted across
-        every project of its legal entity; ``exclude`` are bookings that will no longer hold it (a booking a
-        transfer ends at dispatch). Only the answer is disclosed: foreign project details do not leave this
-        private server check."""
+    def _jakh_capacity_holdings(self, exclude=None):
+        """(start, end, share) of everything else that holds this booking's resource over its period: the
+        allocated bookings of its legal entity, less ``exclude``. jakh_resources adds the machines that
+        approved transfers between sites hold for their receiving project (plan E5)."""
         self.ensure_one()
         domain = [('resource_id', '=', self.resource_id.id), ('company_id', '=', self.company_id.id),
                   ('state', 'in', ['approved', 'completed']), ('start_at', '<', self.end_at), ('end_at', '>', self.start_at)]
         excluded = (exclude or self.browse()).ids + ([self.id] if isinstance(self.id, int) else [])
         if excluded:
             domain.append(('id', 'not in', excluded))
-        others = self.sudo().search(domain)
+        return [(other.start_at, other.end_at, other.capacity_percent) for other in self.sudo().search(domain)]
+
+    def _jakh_over_capacity(self, exclude=None):
+        """Whether this booking (saved or not) would take its resource beyond its capacity, counted across
+        every project of its legal entity; ``exclude`` are bookings that will no longer hold it (a booking a
+        transfer ends at dispatch). Only the answer is disclosed: foreign project details do not leave this
+        private server check."""
+        self.ensure_one()
+        holdings = self._jakh_capacity_holdings(exclude)
         points = {self.start_at, self.end_at}
-        for other in others:
-            points.update((max(self.start_at, other.start_at), min(self.end_at, other.end_at)))
+        for start, end, _share in holdings:
+            points.update((max(self.start_at, start), min(self.end_at, end)))
         for point in sorted(points)[:-1]:
-            total = self.capacity_percent + sum(other.capacity_percent for other in others if other.start_at <= point < other.end_at)
+            total = self.capacity_percent + sum(share for start, end, share in holdings if start <= point < end)
             if total > 100 + 0.000001:
                 return True
         return False

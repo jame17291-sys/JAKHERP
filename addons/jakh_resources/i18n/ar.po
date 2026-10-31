@@ -849,6 +849,7 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1340,6 +1341,7 @@ msgstr "الأصل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__period_start
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__period_start
 msgid "Month"
 msgstr "الشهر"
 
@@ -4604,6 +4606,7 @@ msgstr "تأجير داخلي بلا حساب استرداد"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writedown_form
 msgid "Prepare again"
 msgstr "إعادة الإعداد"
 
@@ -4712,8 +4715,8 @@ msgstr "%s: تكلفته بطريقة الوارد أولًا صادر أولً�
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/transfers.py:0
-msgid "A dispatched transfer is received, not cancelled."
-msgstr "النقل المُرسَل يُستلم ولا يُلغى."
+msgid "A received transfer is not cancelled: transfer the machines and items again."
+msgstr "النقل المُستلَم لا يُلغى: انقل الآليات والمواد مرة أخرى."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__equipment_id
@@ -5059,8 +5062,8 @@ msgstr "تضبط المالية اليومية والحسابات للمواد �
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__actual_hours_out
-msgid "For a machine charged by the hour: the hours it worked on the releasing project that no approved site diary records."
-msgstr "للآلة المحمَّلة بالساعة: الساعات التي عملتها في المشروع المُسلِّم ولا تسجلها أي يومية موقع معتمدة."
+msgid "For a machine charged by the hour: the hours it worked on the releasing project that no approved site diary records. Entered up to dispatch."
+msgstr "للآلة المحمَّلة بالساعة: الساعات التي عملتها في المشروع المُسلِّم ولا تسجلها أي يومية موقع معتمدة. تُدخَل حتى الإرسال."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__assessed_cost
@@ -5534,6 +5537,7 @@ msgstr "تُخفَّض قيمة المواد القابلة للإرجاع من 
 #: model:ir.actions.act_window,name:jakh_resources.action_returnables_on_site
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__kind__returnable
 #: model:ir.ui.menu,name:jakh_resources.menu_returnables_on_site
+#: model:ir.actions.server,name:jakh_resources.action_returnables_on_site_open
 msgid "Returnable items on site"
 msgstr "المواد القابلة للإرجاع في الموقع"
 
@@ -5648,8 +5652,8 @@ msgstr "وصول العدد الذي تخصه هذه الرسوم لمرة وا�
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/transfers.py:0
-msgid "The booking of %s on the receiving project ends before its arrival; ask for a new transfer date."
-msgstr "ينتهي حجز %s في المشروع المستلم قبل وصولها؛ اطلب تاريخ نقل جديدًا."
+msgid "The booking of %s on the receiving project ends before its arrival: cancel the transfer, which sends it to the yard, and transfer it again."
+msgstr "ينتهي حجز %s في المشروع المستلِم قبل وصوله: ألغِ النقل، فيذهب إلى ساحة الآليات، ثم انقله مرة أخرى."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_res_company__jakh_returnable_expense_account_id
@@ -6079,3 +6083,173 @@ msgstr "لا يمكن لدورك إعطاء هذه الموافقة على %s."
 #: code:addons/jakh_resources/models/transfers.py:0
 msgid "Your role cannot refuse consent to %s."
 msgstr "لا يمكن لدورك رفض الموافقة على %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "A cancelled transfer has no haulage."
+msgstr "لا نقلَ بالشاحنات لنقلٍ مُلغى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%(machine)s is already on transfer %(transfer)s: receive or cancel that one first."
+msgstr "%(machine)s مُدرَجة في النقل %(transfer)s: استلمه أو ألغِه أولًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%s, with the transfers approved before it"
+msgstr "%s، مع عمليات النقل المعتمدة قبله"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%(item)s at %(place)s is charged up to %(day)s already: record the move after that day."
+msgstr "%(item)s في %(place)s محمَّلة حتى %(day)s بالفعل: سجّل الحركة بعد ذلك اليوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "No allocated booking of %(project)s holds %(machine)s on %(moment)s: transfer it from where it is."
+msgstr "لا يوجد حجز مخصَّص في %(project)s يشغل %(machine)s في %(moment)s: انقلها من مكانها الفعلي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%(machine)s is booked on a project on %(moment)s, not in the yard: transfer it from that project."
+msgstr "%(machine)s محجوزة في مشروع في %(moment)s وليست في الساحة: انقلها من ذلك المشروع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Revise the budget before receiving the machines."
+msgstr "عدّل الميزانية قبل استلام الآليات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Cancelled in transit by %s: the machines and items are at the plant yard, booked to no project."
+msgstr "ألغاه %s أثناء النقل: الآليات والمواد في ساحة الآليات، غير محجوزة لأي مشروع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%(number)s of %(item)s is not at %(place)s."
+msgstr "الرقم %(number)s من %(item)s ليس في %(place)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%s is not tracked by serial or lot number."
+msgstr "%s لا يُتتبَّع برقم تسلسلي أو رقم دفعة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Choose the serial or lot number of %s."
+msgstr "اختر الرقم التسلسلي أو رقم الدفعة لـ %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "%(number)s is not a number of %(item)s."
+msgstr "%(number)s ليس رقمًا من أرقام %(item)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "A serial number is one item: list each serial number of %s on its own line."
+msgstr "الرقم التسلسلي لمادة واحدة: أدرج كل رقم تسلسلي لـ %s في بند مستقل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Your JAKH role cannot perform this action."
+msgstr "دورك في JAKH لا يسمح بتنفيذ هذا الإجراء."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/returnables.py:0
+msgid "%s waits for Finance: post or cancel it before the next month is written down."
+msgstr "%s بانتظار المالية: رحّله أو ألغِه قبل تخفيض قيمة الشهر التالي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/returnables.py:0
+msgid "A later month is written down already: %s is not written down any more."
+msgstr "خُفِّضت قيمة شهر لاحق بالفعل: لم يعد يُخفَّض الشهر %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/returnables.py:0
+msgid "Prepare again a write-down that is not posted."
+msgstr "أعِدّ مجددًا تخفيض قيمة لم يُرحَّل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/returnables.py:0
+msgid "Post the earlier months of returnable stock first."
+msgstr "رحّل الأشهر السابقة للمخزون القابل للإرجاع أولًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/returnables.py:0
+msgid "The cost or the quantity of %(item)s changed since %(writedown)s was prepared: prepare it again."
+msgstr "تغيّرت تكلفة %(item)s أو كميتها منذ إعداد %(writedown)s: أعِدّه مجددًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__lot_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__lot_id
+msgid "Serial or lot number"
+msgstr "الرقم التسلسلي أو رقم الدفعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__lot_id
+msgid "For an item tracked by serial or lot number: the one that moves. A serial number is one item."
+msgstr "لمادة تُتتبَّع برقم تسلسلي أو رقم دفعة: الرقم الذي يُنقل. الرقم التسلسلي لمادة واحدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__lot_id
+msgid "For an item tracked by serial or lot number: the one lost or damaged."
+msgstr "لمادة تُتتبَّع برقم تسلسلي أو رقم دفعة: الرقم المفقود أو التالف."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__checked_cost
+msgid "Cost checked at approval"
+msgstr "التكلفة المدققة عند الاعتماد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__checked_cost
+msgid "The receiving booking's cost the budget check passed when the transfer was approved. Arrival checks only what costs more."
+msgstr "تكلفة حجز المشروع المستلِم التي اجتازت فحص الميزانية عند اعتماد النقل. لا يُفحص عند الوصول إلا ما يزيد عليها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__months_left
+msgid "Months of life left"
+msgstr "الأشهر المتبقية من العمر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writedown_line__months_left
+msgid "Before this write-down. Stock added since the last one brings a whole useful life for the value it added, so the months left are weighted by value."
+msgstr "قبل هذا التخفيض. المخزون المضاف منذ التخفيض السابق يأتي بعمر إنتاجي كامل للقيمة التي أضافها، فتُرجَّح الأشهر المتبقية بالقيمة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_data_quality_issue__kind__transfer_no_haulage
+msgid "Transfer by a haulier with no haulage order line"
+msgstr "نقل بالشاحنات بلا بند أمر نقل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_search
+msgid "Haulage not linked"
+msgstr "النقل بالشاحنات غير مربوط"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
+msgid "Cancel in transit"
+msgstr "إلغاء أثناء النقل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
+msgid "The machines and items go to the plant yard, booked to no project. Cancel the transfer?"
+msgstr "تذهب الآليات والمواد إلى ساحة الآليات، غير محجوزة لأي مشروع. إلغاء النقل؟"

@@ -539,13 +539,29 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Budget at approval, not arrival** (critique 40). When the last consent is given, the receiving bookings
   are checked as they will be booked from the planned arrival: the machine's breakdown or scrap, its capacity
   across all projects (the booking the transfer ends does not count), and the company's budget check on the
-  receiving WBS line. Blocked, the transfer stays waiting for consent; the plant team is told which WBS line
-  lacks budget, never the amounts (decision 2). Arrival then always books, whatever the budget mode says.
+  receiving WBS line, counting what the other approved transfers onto that line will commit when they arrive.
+  Blocked, the transfer stays waiting for consent; the plant team, and anyone who cannot read the receiving
+  WBS line (a releasing project's manager limited to their own projects), is told which line lacks budget,
+  never the amounts (decision 2). The cost each machine's booking was checked for is kept on the transfer
+  line (people with financial data see it): arrival checks only what costs more than that, from an arrival
+  earlier than planned or a rate that rose since.
+- **A transfer holds its machines** (review of 1 November). A machine moves on one open transfer at a time:
+  from submission until it is received or the transfer is cancelled, no other transfer lists it. From approval
+  (from dispatch once in transit) until its booking on the receiving project ends, the transfer holds the
+  machine in the capacity check, so no project books it meanwhile. Dispatch refuses a machine the releasing
+  project does not hold then, and a machine "from the yard" that a project holds.
+- **Cancel in transit.** An arrival that cannot book (a breakdown opened on the way, a booking that would end
+  before the arrival, budget refused for an early arrival) does not strand the transfer: the plant team or a
+  Director cancels it in transit, and its machines and items go to the plant yard, booked to no project. A
+  new transfer then moves them on.
 - **Cost follows location from the transfer on; past charges never move.** At dispatch the releasing
   project's booking ends (the audited early close), its final month is charged and the booking completed by
   its charges (a machine charged by the hour whose months no approved site diary covers needs its hours on
   the transfer line), and the commitment it no longer needs is released; its earlier charges and facts stay
-  exactly as they were. At arrival the receiving project's booking is allocated from that moment, at the rate
+  exactly as they were. "Hours worked before leaving" are the hours no approved diary records and can be
+  entered on the approved transfer up to dispatch (nothing else changes after consent): the booking's actual
+  hours are those plus the diary hours, so the final charge and the hour meter take exactly the hours entered
+  (the meter is updated at dispatch). At arrival the receiving project's booking is allocated from that moment, at the rate
   card in force then, with its commitment. The days in transit are charged to neither project (decision 8),
   and the where-is shows the machine in transit, on no project, until it arrives. A registered machine's
   stock location follows it to the receiving project's store, or the yard.
@@ -554,7 +570,10 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   releasing project; a project manager may charge a move between projects to the releasing project instead.
   The haulier's order line is raised through purchasing on a WBS line of the paying project, for a product of
   a haulage and transport category (seeded: "Haulage and plant transport"), and linked on the transfer (people
-  with financial data see it); its commitment, receipt and bill are reported with the cost source transport.
+  with financial data see it) by a project manager, a Director or Finance, at any time before the transfer is
+  cancelled; its commitment, receipt and bill are reported with the cost source transport. A transfer moved by
+  a haulier and dispatched with no order line linked is a Z09 data-quality exception ("Transfer by a haulier
+  with no haulage order line") until Finance links one; the transfer list has a "Haulage not linked" filter.
   Moves in the company's own vehicles are not in this version: vehicles are not bookable plant yet.
 - **Borrowing from a sister company is out of this version** (decision 17). Another legal entity lends under
   intercompany invoices, with 5% UAE VAT unless both are in one VAT group; a transfer stays within one legal
@@ -564,9 +583,12 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   first use). Items lent there stay company stock, which material requests neither count nor issue. Material
   requests and site material requests refuse returnable and serialised products (they are lent, not issued),
   and never issue from a returnable location; tools counted by quantity may still be issued. Plant &
-  Equipment › Register › Returnable items on site lists what each project holds (storekeepers see it too).
-  Transfers move items as dated stock moves through a transit location: out of the releasing project's
-  location (or the yard, a company setting) at dispatch, into the receiving one's at arrival.
+  Equipment › Register › Returnable items on site lists what each project holds: the plant team, storekeepers,
+  inventory managers, Directors, Finance and auditors see every project's, project managers and planners only
+  those of the projects they may read (as on the where-is). Transfers move items as dated stock moves through
+  a transit location: out of the releasing project's location (or the yard, a company setting) at dispatch,
+  into the receiving one's at arrival. Items tracked by serial or lot number name it on the transfer line (a
+  serial number is one item) and on a write-off, and that very number moves or leaves stock.
 - **Charged by quantity and days** (decision 5). Returnable and serialised items held on a project are
   charged month by month: the quantity held at the end of each day, from the opening balance and the dated
   stock moves of the location (no daily snapshot), counted as decision 6 counts the rate's basis (working days
@@ -578,7 +600,10 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   monthly run and "Prepare internal hire charges" charge the months that have ended; each charge prepares a
   verified plant feed on Finance's journal and accounts for returnable items (Dr the project's cost / Cr a
   recovery account on the plant cost centre), which Finance accepts. A month is charged once; Finance corrects
-  an accepted charge through a cost correction of its feed. The plant team sees quantities, never amounts.
+  an accepted charge through a cost correction of its feed. A transfer dated back into a month already charged
+  for the item at that project is refused, so charged months stay right. Each run reads an item's moves once
+  and passes over months already charged or that start empty and see no move. The plant team sees
+  quantities, never amounts.
 - **Lost or damaged items** (decision 11; Plant & Equipment › Register › Lost or damaged items). Items lost on
   site, or damaged beyond fair wear, are charged to the project that held them. The plant team, a project
   manager or a Director records it; the plant team (or a Director) confirms what happened, seeing quantities
@@ -591,14 +616,20 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Returnable stock loses value** (decision 10; critique 28). Finance sets a useful life in months on product
   categories (Finance-only). A monthly run prepares the write-down of the month that ended (Plant & Equipment ›
   Hire charges › Write-down of returnable items; Finance may prepare it too): straight line, each item losing
-  its unit cost divided by the months it has left. Finance posts it: the items' unit cost falls (a native
-  valuation record) and the same amount moves from the stock valuation account to Finance's write-down account,
-  on the plant cost centre. Items at first-in-first-out cost are listed and not written down until their
-  category uses average or standard cost.
+  its unit cost divided by the months it has left. Stock is pooled at one unit cost, so the months left are
+  weighted by value: stock added since the last write-down brings a whole useful life for the value it
+  added, and an item written down to nothing and restocked starts a new life. Months are written down in
+  order: not while an earlier month waits for Finance, nor before a month posted. Finance posts it: the items
+  are locked, and a write-down whose costs or quantities changed since it was prepared is refused ("Prepare
+  again" prepares the same month from today's figures); the items' unit cost falls (the native valuation
+  record that change makes is linked to it) and the same amount moves from the stock valuation account to
+  Finance's write-down account, on the plant cost centre. Items at first-in-first-out cost are listed and not
+  written down until their category uses average or standard cost.
 - **Workspaces and catalogue.** The Plant & Equipment Manager and project managers see Transfers between
   sites, Returnable items on site and Lost or damaged items; project accountants the write-offs and the
-  write-down; storekeepers Returnable items on site; Directors, the CFO, accountants and auditors through their
-  full menu. Catalogue entry Q08 (Transfers between sites) is available.
+  write-down; storekeepers and inventory managers Returnable items on site; Directors, the CFO, accountants
+  and auditors through their full menu. Catalogue entry Q08 (Transfers between sites) is available.
+  Transfers and write-offs can be duplicated into a new draft.
 
 ## Decisions taken by default (the owner may change them)
 
