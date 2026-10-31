@@ -63,6 +63,8 @@ class EquipmentCategory(models.Model):
                 raise ValidationError(self.env._('Equipment categories have two levels: a category and its types.'))
             if parent.company_id and parent.company_id != category.company_id:
                 raise ValidationError(self.env._('A type must belong to the same company as its category.'))
+        # A type moved to another category keeps only values its machines can still have.
+        self.env['jakh.equipment.capability.value'].sudo().search([('equipment_id.category_id', 'in', self.ids)])._check_value()
 
     @api.constrains('jakh_expense_account_id', 'jakh_recovery_account_id')
     def _check_jakh_accounts(self):
@@ -122,8 +124,10 @@ class EquipmentCapability(models.Model):
     unit = fields.Char(string='Unit', required=True, translate=True, help='For example: t, m or kVA.')
 
     def write(self, values):
-        if 'category_id' in values and self.env['jakh.equipment.capability.value'].sudo().search_count([('capability_id', 'in', self.ids)]):
-            raise ValidationError(self.env._('A capability recorded on machines stays with its category. Add a new one instead.'))
+        # Recorded values keep their meaning: 60 t never becomes 60 kg.
+        changed = 'category_id' in values or 'unit' in values and any(row.unit != values['unit'] for row in self)
+        if changed and self.env['jakh.equipment.capability.value'].sudo().search_count([('capability_id', 'in', self.ids)]):
+            raise ValidationError(self.env._('A capability recorded on machines keeps its category and unit. Add a new one instead.'))
         return super().write(values)
 
 
@@ -158,6 +162,11 @@ class MaintenanceEquipment(models.Model):
                                                   compute='_compute_jakh_category_terms')
     jakh_tracking_class = fields.Selection(EQUIPMENT_TRACKING_CLASSES, string='Site tracking', compute='_compute_jakh_category_terms')
 
+    @api.constrains('category_id')
+    def _check_jakh_capability_category(self):
+        # A machine moved to another category keeps only values that category describes.
+        self.sudo().jakh_capability_value_ids._check_value()
+
     @api.depends('category_id.jakh_tracking_class', 'category_id.jakh_parent_id.jakh_tracking_class',
                  'category_id.jakh_capability_ids', 'category_id.jakh_parent_id.jakh_capability_ids')
     def _compute_jakh_category_terms(self):
@@ -181,6 +190,8 @@ class ProjectControlEquipment(models.Model):
     def _jakh_infer_dimensions(self, entry_type, source_model, source):
         values = super()._jakh_infer_dimensions(entry_type, source_model, source)
         if source_model == 'jakh.project.actual.feed':
+            # A correction takes its original fact's machine, which is empty for a cost accepted before
+            # 31 October 2026 (the ledger's ``reverses``); its booking is read only without that fact.
             feed = source.sudo()
             feed = feed.correction_of_id or feed
             booking = self.env['jakh.resource.assignment'].sudo().search([('actual_feed_id', '=', feed.id)], limit=1)

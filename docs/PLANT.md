@@ -120,6 +120,19 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   labour, subcontract, loss or damage, overhead allocation or other. It is inferred from the source
   document when the workflow does not give it. Facts recorded before stay empty: the ledger is never
   rewritten, and later reports derive their source from the source document.
+- **A reversal nets against what it reverses.** A material return, a cancelled requisition's release,
+  a service-entry reversal, a cancelled order amendment and a cost correction take the cost type,
+  cost source and machine of the fact they reverse, even when the category, the WBS line's
+  preliminaries flag or the rules changed in between. Reversing a fact from before 31 October 2026
+  leaves them empty as on the original, so reports derive both the same way (a requisition's release
+  is recorded against the requisition, `jakh.purchase.request`, its commitment against the priced line).
+- **Cost source is what is bought, cost type where it is reported.** On a preliminaries WBS line every
+  cost is preliminaries, but a requisition or order line keeps the source its product says: plant hire
+  (an equipment category, a service) is hired in, a service without a category cost type is a
+  subcontract, other services and goods are purchased. Until requisition lines say how something is
+  acquired (a later slice), a hire on a preliminaries line is recognised by its product category.
+  Service entries and their reversals take their order line's cost type and source, as its
+  commitment and bills do (they were always subcontract before).
 - **The machine on plant facts.** Facts can name the machine (`equipment_id`), added by this addon,
   which jakh_operations does not depend on. Accepted plant charges from a booking name its machine;
   other workflows pass it explicitly. jakh_operations offers any dependent addon the same way to add
@@ -128,13 +141,17 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   them: consumable (charged when issued), tool counted by quantity, returnable (lent and charged by
   quantity and days), tracked by serial number, or service. A category without them takes its parent's.
   Stock issued to a WBS line takes its category's cost type, except on a **preliminaries WBS line**,
-  which always wins: what is charged there is preliminaries.
+  which always wins: what is charged there is preliminaries. Requisition and purchase-order lines
+  default the same way and follow the WBS line whichever is picked first, also when a WBS line is
+  flagged later, until a person chooses another cost type or the requisition is approved or the order
+  confirmed.
 - **Equipment categories and types** (two levels, such as Lifting and material handling › Mobile
   cranes): site tracking (heavy plant, light plant, registered tool, temporary facility, vehicle,
   instrument), cost type (equipment; preliminaries for temporary facilities and site safety), operator
   licences (employee skills), and capabilities with units (lifting capacity in t, reach in m, output in
-  kVA) recorded on each machine, so a request can ask for "a crane of at least 50 t". A type takes what
-  it leaves empty from its category. A plant booking's charge takes its cost type from the machine's
+  kVA) recorded on each machine, so a request can ask for "a crane of at least 50 t". A capability
+  recorded on machines keeps its category and unit, and a machine or type cannot move to a category
+  without it. A type takes what it leaves empty from its category. A plant booking's charge takes its cost type from the machine's
   type, so a site cabin's hire is preliminaries.
 - **Default accounts, finance only.** A category or type may carry a default cost account and a
   recovery account (both expense accounts, so recovered plant cost reduces plant cost instead of

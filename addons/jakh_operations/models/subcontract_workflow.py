@@ -302,6 +302,7 @@ class SubcontractServiceReversal(models.Model):
                 entry_type='receipt', amount=-amount, quantity=-row.quantity,
                 source_model=row._name, source_id=row.id, source_key='%s:%s:service_reversal' % (row._name, row.id),
                 entry_date=row.date, partner=original.partner_id, notes=row.reason,
+                reverses='%s:%s:accepted_service' % (original._name, original.id),
             )
             row._transition(state='approved', approved_by=self.env.user.id, approved_at=fields.Datetime.now(), reversed_amount=float(amount))
             row.purchase_line_id._sync_jakh_service_receipt()
@@ -612,6 +613,7 @@ class PurchaseRequest(models.Model):
                     source_key='%s:%s:cancelled_amendment' % (amendment._name, amendment.id),
                     entry_date=fields.Date.context_today(self), partner=request.supplier_id,
                     notes=self.env._('Unreceived subcontract amendment cancelled with its requisition.'),
+                    reverses='%s:%s:approved_amendment' % (amendment._name, amendment.id),
                 )
                 amendment._transition(state='cancelled')
         return result

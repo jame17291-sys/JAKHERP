@@ -194,8 +194,7 @@ class PurchaseRequest(models.Model):
                     contract=cost.line_id.contract_line_id.contract_id, contract_line=cost.line_id.contract_line_id,
                     location=cost.line_id.location_id, discipline=cost.line_id.discipline_id,
                     # The release nets against its commitment in each cost type and source.
-                    cost_type=cost.line_id.cost_type or False,
-                    cost_source=self.env['jakh.project.control.entry']._jakh_infer_cost_source('commitment', cost._name, cost),
+                    reverses='%s:%s:approved_commitment' % (cost._name, cost.id),
                 )
             rec._transition(state='cancelled', reserved_amount=0)
         return True

@@ -2050,8 +2050,8 @@ msgstr "يغيّر مديرو المعدات فقط فئات المعدات؛ و
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/plant_categories.py:0
-msgid "A capability recorded on machines stays with its category. Add a new one instead."
-msgstr "تبقى القدرة المسجلة على الآليات مع فئتها. أضف قدرة جديدة بدلاً من ذلك."
+msgid "A capability recorded on machines keeps its category and unit. Add a new one instead."
+msgstr "تحتفظ القدرة المسجلة على الآليات بفئتها ووحدتها. أضف قدرة جديدة بدلاً من ذلك."
 
 #. module: jakh_resources
 #. odoo-python

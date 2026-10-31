@@ -109,7 +109,11 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.4.0', 'jakh_estimate': '20.0.2.2.0', 'ja
 # migrations create (a new table): one per cost type of the approved estimate for a handed-over
 # WBS line, otherwise one for the line's whole budget. Local rehearsal on r13's demo seed taken
 # through r14: none to 68 (17 WBS lines by 4 cost types); the 27 other new tables stay empty.
-INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line',)
+# Plant and reports S01 (branch plant-reports, 31 October 2026; jakh_operations 20.0.6.1.0,
+# jakh_resources 20.0.1.5.0) seeds, kept on upgrade: +14 product categories, +87 equipment categories
+# and types, and 14 capabilities in its new table. To re-measure at the rehearsal of the release that
+# carries it.
+INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 # r15 keeps the live data as it is: no demo restore and no demo reload.

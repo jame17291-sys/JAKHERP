@@ -5161,11 +5161,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_operations/models/actual_workflow.py:0
 msgid ""
-"A cost correction must preserve its project, WBS and resource type and "
-"explain the correction."
+"A cost correction must preserve its project, WBS line, resource type and "
+"cost type, and explain the correction."
 msgstr ""
-"يجب أن يحتفظ تصحيح التكلفة بالمشروع وهيكل تقسيم العمل ونوع المورد الأصلي، مع"
-" توضيح سبب التصحيح."
+"يجب أن يحتفظ تصحيح التكلفة بالمشروع وبند هيكل تقسيم العمل ونوع المورد ونوع "
+"التكلفة الأصلية، مع توضيح سبب التصحيح."
 
 #. module: jakh_operations
 #. odoo-python

@@ -37,6 +37,18 @@ def product_cost_type(product, wbs=None, default=None):
     return product.categ_id._jakh_cost_type() or default or ('material' if product.type == 'consu' else 'subcontract')
 
 
+def line_cost_type(product, wbs, current=False):
+    """The cost type a requisition or purchase-order line takes, keeping one a person chose. A value
+    the product defaults to on some WBS line (its own cost type, or preliminaries) is a default, so it
+    follows the line's product and WBS line, whichever is picked first; any other value stays. A line
+    still being entered has no product yet and waits for one."""
+    if not product:
+        return current
+    if current and current not in (product_cost_type(product), 'preliminaries'):
+        return current
+    return product_cost_type(product, wbs)
+
+
 class ProductCategory(models.Model):
     _inherit = 'product.category'
 
@@ -90,10 +102,15 @@ class PurchaseRequestLine(models.Model):
     cost_type = fields.Selection(COST_TYPES, compute='_compute_cost_type', store=True, readonly=False, precompute=True,
                                  help='Where this cost is reported in the budget: material, labour, equipment, subcontract, preliminaries or other.')
 
-    @api.depends('product_id')
+    # Flagging a WBS line as preliminaries later changes the lines still being prepared; approved
+    # quantities keep the cost type their commitment was recorded with.
+    @api.depends('product_id', 'request_id.wbs_id.jakh_is_prelims')
     def _compute_cost_type(self):
         for line in self:
-            line.cost_type = line.cost_type or product_cost_type(line.product_id, line.request_id.wbs_id)
+            if line.cost_type and line.request_id.state not in ('draft', 'submitted'):
+                line.cost_type = line.cost_type
+            else:
+                line.cost_type = line_cost_type(line.product_id, line.request_id.wbs_id, line.cost_type)
 
 
 class BudgetRevision(models.Model):
@@ -116,13 +133,16 @@ class PurchaseOrderLine(models.Model):
             if line.jakh_request_line_id:
                 line.jakh_wbs_id = line.jakh_request_line_id.request_id.wbs_id
 
-    @api.depends('jakh_request_line_id.cost_type', 'product_id')
+    @api.depends('jakh_request_line_id.cost_type', 'product_id', 'jakh_wbs_id.jakh_is_prelims')
     def _compute_jakh_cost_type(self):
         for line in self:
             if line.jakh_request_line_id:
                 line.jakh_cost_type = line.jakh_request_line_id.cost_type
-            elif not line.jakh_cost_type:
-                line.jakh_cost_type = product_cost_type(line.product_id, line.jakh_wbs_id)
+            elif line.jakh_cost_type and line.order_id.state in ('purchase', 'cancel'):
+                # A confirmed order keeps the cost type its commitment was recorded with.
+                line.jakh_cost_type = line.jakh_cost_type
+            else:
+                line.jakh_cost_type = line_cost_type(line.product_id, line.jakh_wbs_id, line.jakh_cost_type)
 
     def _jakh_is_direct(self):
         self.ensure_one()

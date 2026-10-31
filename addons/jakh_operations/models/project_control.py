@@ -93,12 +93,15 @@ class ProjectControlEntry(models.Model):
     def _record(self, *, name, company, project, wbs, entry_type, amount, source_model,
                 source_id, source_key, entry_date=None, quantity=0, partner=False,
                 contract=False, contract_line=False, provenance='native', notes=False,
-                location=None, discipline=None, cost_type=None, cost_source=None, dimensions=None):
+                location=None, discipline=None, cost_type=None, cost_source=None, dimensions=None,
+                reverses=None):
         """Create an idempotent fact from an authorized server action only.
 
         ``cost_source`` is inferred from the source when not passed. ``dimensions`` gives values for
         the extra dimensions that dependent modules add to facts (``_jakh_dimension_fields``), such
-        as the machine in jakh_resources; any left out are inferred from the source the same way."""
+        as the machine in jakh_resources; any left out are inferred from the source the same way.
+        ``reverses`` is the source key of the fact a return, release or correction nets against: the
+        cost type, cost source and dimensions not passed are copied from it rather than inferred."""
         if not all(math.isfinite(float(value)) for value in (amount, quantity)):
             raise ValidationError(self.env._('%(label)s must be a finite decimal.', label=self.env._('Signed amount')))
         if entry_type not in dict(CONTROL_TYPES):
@@ -150,6 +153,20 @@ class ProjectControlEntry(models.Model):
                 discipline = contract_line.discipline_id
         from .construction_dimensions import check_dimensions
         check_dimensions(self, project, wbs, contract_line, location, discipline)
+        if reverses:
+            # A reversal lands in its original's cost type, cost source and machine even when the
+            # product category, the WBS line's preliminaries flag or these rules changed in between.
+            # An original from before 31 October 2026 has no cost source or machine, and neither has
+            # its reversal: reports derive both from their source documents.
+            original = self.sudo().search([('company_id', '=', company.id), ('source_key', '=', reverses)], limit=1)
+            if original:
+                if cost_type is None:
+                    cost_type = original.cost_type
+                if cost_source is None:
+                    cost_source = original.cost_source
+                for field_name in self._jakh_dimension_fields():
+                    if dimensions.get(field_name) is None:
+                        dimensions[field_name] = original[field_name]
         if cost_type is None:
             cost_type = self._jakh_infer_cost_type(entry_type, source_model, source, wbs)
         if cost_source is None:
@@ -271,7 +288,10 @@ class ProjectControlEntry(models.Model):
         if source_model == 'jakh.project.variation':
             return source.cost_type or 'subcontract'
         if source_model.startswith('jakh.subcontract.'):
-            return 'subcontract'
+            # Service entries, their reversals and order amendments are reported with their order
+            # line, as its commitment and bills are.
+            line = source.purchase_line_id if 'purchase_line_id' in source._fields else False
+            return line and line.jakh_cost_type or 'subcontract'
         if source_model == 'jakh.project.actual.feed':
             return source.cost_type or {'labour': 'labour', 'plant': 'equipment'}.get(source.actual_type, 'other')
         if source_model == 'jakh.purchase.request.cost':
@@ -296,8 +316,6 @@ class ProjectControlEntry(models.Model):
         source = source.sudo()
         if source_model == 'jakh.project.actual.feed':
             return 'internal_hire' if source.actual_type == 'plant' else 'labour'
-        if source_model.startswith('jakh.subcontract.'):
-            return 'subcontract'
         if source_model == 'jakh.project.variation':
             return 'subcontract' if source.variation_type == 'subcontract' else 'other'
         if source_model == 'jakh.cost.allocation.line':
@@ -307,17 +325,29 @@ class ProjectControlEntry(models.Model):
         if source_model == 'stock.move' and not source.purchase_line_id:
             return 'stock_issue'
         if source_model == 'jakh.purchase.request.cost':
-            line, cost_type = source.line_id, source.line_id.cost_type
-        elif source_model == 'purchase.order.line':
-            line, cost_type = source, source.jakh_cost_type
-        elif 'purchase_line_id' in source._fields and source.purchase_line_id:
-            line, cost_type = source.purchase_line_id, source.purchase_line_id.jakh_cost_type
-        else:
-            return 'other'
+            return self._jakh_purchase_cost_source(source.line_id, source.line_id.cost_type)
+        # Receipts, bills, service entries, their reversals and order amendments follow their order line.
+        line = source if source_model == 'purchase.order.line' else source.purchase_line_id if 'purchase_line_id' in source._fields else False
+        if line:
+            return self._jakh_purchase_cost_source(line, line.jakh_cost_type)
+        if source_model.startswith('jakh.subcontract.'):
+            return 'subcontract'
+        return 'other'
+
+    @api.model
+    def _jakh_purchase_cost_source(self, line, cost_type):
+        """Cost source of a requisition or purchase-order line: what is bought, not where it is
+        reported. A preliminaries WBS line reports everything charged to it as preliminaries
+        (critique 29), so such a line is judged by its product's own cost type: a generator hired for
+        site establishment is still hired in, and guarding is still a subcontract."""
+        from .cost_control import product_cost_type
+        product = line.product_id
+        if not cost_type or cost_type == 'preliminaries':
+            cost_type = product_cost_type(product)
         if cost_type == 'subcontract':
             return 'subcontract'
         # A plant service bought as equipment is a hire. Hire orders pass their source explicitly.
-        if cost_type == 'equipment' and line.product_id.type == 'service':
+        if cost_type == 'equipment' and product.type == 'service':
             return 'hire_in'
         return 'purchase'
 

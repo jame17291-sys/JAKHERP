@@ -412,7 +412,9 @@ class StockMove(models.Model):
                 entry_type='actual_cost', amount=expense.balance, quantity=-move.quantity if returned else move.quantity,
                 source_model=move._name, source_id=move.id, source_key='stock.move:%s:%s' % (move.id, 'site_return' if returned else 'site_issue'),
                 entry_date=journal.date, contract=row.contract_line_id.contract_id, contract_line=row.contract_line_id,
-                location=row.location_id, discipline=row.discipline_id)
+                location=row.location_id, discipline=row.discipline_id,
+                # A return credits the cost type its issue was charged to, whatever its category says now.
+                reverses='stock.move:%s:site_issue' % returned.issue_move_id.id if returned else None)
             entry._attach_posting(expense)
             row._refresh_quantities()
             if returned:

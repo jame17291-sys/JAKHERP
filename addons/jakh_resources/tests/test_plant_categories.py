@@ -131,6 +131,20 @@ class TestPlantCategories(TransactionCase):
             Value.create({'equipment_id': crane.id, 'capability_id': capacity.id, 'value': 50})
         with self.assertRaises(ValidationError), self.cr.savepoint():
             capacity.write({'category_id': self.env.ref('jakh_resources.equipment_category_power').id})
+        # Recorded values keep their meaning: the unit stays, and the machine or its type cannot move to
+        # a category that does not have the capability.
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            capacity.with_user(self.equipment_manager).write({'unit': 'kg'})
+        capacity.with_user(self.equipment_manager).write({'unit': 't', 'name': 'Rated lifting capacity'})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            crane.write({'category_id': self.env.ref('jakh_resources.equipment_type_excavators').id})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            cranes.with_user(self.equipment_manager).write({'jakh_parent_id': self.env.ref('jakh_resources.equipment_category_earthmoving').id})
+        crane.write({'category_id': self.env.ref('jakh_resources.equipment_type_crawler_cranes').id})
+        self.assertEqual(crane.jakh_capability_value_ids.value, 60)
+        unused = self.env['jakh.equipment.capability'].with_user(self.equipment_manager).create(
+            {'category_id': cranes.id, 'name': 'QA jib length', 'unit': 'm'})
+        unused.write({'unit': 'ft'})
         # Operator licences of the category apply to its types.
         skill_type = self.env['hr.skill.type'].create({'name': 'QA lifting licences', 'skill_ids': [Command.create({'name': 'QA crane operator card'})],
                                                        'skill_level_ids': [Command.create({'name': 'Holder', 'level_progress': 100})]})
@@ -182,6 +196,25 @@ class TestPlantCategories(TransactionCase):
         crane_fact = Entry.search([('source_model', '=', feed._name), ('source_id', '=', crane_feed.id)])
         self.assertEqual((crane_fact.equipment_id, crane_fact.cost_type), (crane, 'equipment'))
         self.assertEqual(Entry.search([('equipment_id', '=', crane.id)]), crane_fact)
+        # A correction is charged to its original fact's machine. One accepted before 31 October 2026
+        # names none, and neither does its correction, so the machine's totals do not go negative.
+        self.env.cr.execute('UPDATE jakh_project_control_entry SET equipment_id = NULL, cost_source = NULL WHERE id = %s', [crane_fact.id])
+        crane_fact.invalidate_recordset(['equipment_id', 'cost_source'])
+        corrections = self.env['jakh.project.actual.feed']
+        for original, reference in ((feed, 'QA-CAB-1-C'), (crane_feed, 'QA-CRN-1-C')):
+            correction = self.env['jakh.project.actual.feed'].with_user(self.manager).create({
+                'name': 'QA correction ' + original.name, 'source_system': 'plant', 'actual_type': 'plant', 'cost_type': False,
+                'external_id': reference, 'source_reference': reference, 'project_id': self.project.id, 'wbs_id': self.wbs.id,
+                'work_date': original.work_date, 'resource_reference': original.resource_reference, 'quantity': 1, 'amount': 10,
+                'journal_id': original.journal_id.id, 'expense_account_id': original.expense_account_id.id,
+                'offset_account_id': original.offset_account_id.id, 'effect': 'credit', 'correction_of_id': original.id,
+                'correction_reason': 'QA hour charged twice.'})
+            correction.action_submit(); correction.action_accept()
+            corrections |= correction
+        credits = Entry.search([('source_model', '=', feed._name), ('source_id', 'in', corrections.ids)], order='id')
+        self.assertEqual([(fact.equipment_id, fact.cost_type, fact.cost_source, fact.amount) for fact in credits],
+                         [(cabin, 'preliminaries', 'internal_hire', -10), (Equipment, 'equipment', False, -10)])
+        self.assertEqual(Entry.search([('equipment_id', '=', crane.id)]), self.env['jakh.project.control.entry'])
         # Facts may also name a machine directly; one of another company is refused.
         values = dict(name='QA cabin transport', company=self.company, project=self.project, wbs=self.wbs, entry_type='commitment',
                       amount=50, source_model=self.project._name, source_id=self.project.id, source_key='qa-plant-categories:transport',
