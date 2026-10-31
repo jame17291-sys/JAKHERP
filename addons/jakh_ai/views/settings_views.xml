@@ -1,0 +1,55 @@
+<odoo>
+  <record id="settings_ai_review" model="ir.ui.view">
+    <field name="name">JAKH AI review settings</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="jakh_mcp.settings_mcp"/>
+    <field name="arch" type="xml">
+      <xpath expr="//block[@name='jakh_mcp']" position="after">
+        <block title="AI review" name="jakh_ai" groups="base.group_system">
+          <setting id="jakh_ai_enabled" string="AI review on every screen"
+                   help="An AI review button on every screen: JAKH's fixed checks run at once, then Claude writes a summary and ranks the risks, from what the person's role can see. Read-only: AI never approves, posts, pays or changes anything. Off by default.">
+            <field name="jakh_ai_enabled"/>
+            <div class="mt-2" invisible="not jakh_ai_enabled">
+              <label for="jakh_ai_company_enabled" string="This company"/>
+              <field name="jakh_ai_company_enabled" class="ms-2"/>
+            </div>
+            <div class="mt-1" invisible="not jakh_ai_enabled">
+              <label for="jakh_ai_preset_ids"/>
+              <field name="jakh_ai_preset_ids" widget="many2many_tags" options="{'no_create': True}"/>
+            </div>
+          </setting>
+          <setting id="jakh_ai_provider" string="AI provider" invisible="not jakh_ai_enabled"
+                   help="Off: JAKH's checks only, no data leaves the system. Claude API: the screen's data, as the person's role sees it, is sent to Anthropic for processing outside the UAE.">
+            <field name="jakh_ai_provider"/>
+            <div class="mt-2">
+              <field name="jakh_ai_key_state" readonly="1"/>
+            </div>
+            <div class="mt-1 d-flex flex-wrap gap-2">
+              <button name="action_jakh_ai_set_key" type="object" string="Enter key" class="btn-link" icon="oi-arrow-right"
+                      invisible="jakh_ai_key_managed"/>
+              <button name="action_jakh_ai_remove_key" type="object" string="Remove key" class="btn-link"
+                      invisible="jakh_ai_key_managed" confirm="Remove the AI review key? AI review then runs its checks only."/>
+              <button name="action_jakh_ai_test_connection" type="object" string="Test connection" class="btn-link"/>
+            </div>
+          </setting>
+          <setting id="jakh_ai_model" string="Model and where it runs" invisible="not jakh_ai_enabled or jakh_ai_provider != 'anthropic'"
+                   help="Claude Opus 5.5 by default; Claude Sonnet 5.5 costs about half. United States only is priced higher than global.">
+            <field name="jakh_ai_model"/>
+            <div class="mt-1"><field name="jakh_ai_inference_geo"/></div>
+          </setting>
+          <setting id="jakh_ai_limits" string="Limits" invisible="not jakh_ai_enabled"
+                   help="Reviews with AI per person per day (cached answers and checks-only reviews do not count), the monthly token budget per company (0: no budget) and how many days answers are kept. Over a limit, people still get the checks.">
+            <div><label for="jakh_ai_daily_limit"/><field name="jakh_ai_daily_limit" class="ms-2"/></div>
+            <div><label for="jakh_ai_monthly_tokens"/><field name="jakh_ai_monthly_tokens" class="ms-2"/></div>
+            <div><label for="jakh_ai_keep_days"/><field name="jakh_ai_keep_days" class="ms-2"/></div>
+          </setting>
+          <setting id="jakh_ai_materiality" string="Materiality" invisible="not jakh_ai_enabled"
+                   help="Cost or time impact at or above this amount or share is high severity in this company.">
+            <div><field name="jakh_ai_currency_id" invisible="1"/><field name="jakh_ai_materiality"/></div>
+            <div><field name="jakh_ai_materiality_percent"/> %</div>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- AI review runner (models/review.py). request_review wakes it with _trigger() for each queued
+       review; this hourly schedule only fails stale rows and applies retention. -->
+  <record id="cron_run_reviews" model="ir.cron">
+    <field name="name">JAKH AI reviews</field>
+    <field name="model_id" ref="model_jakh_ai_review"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_run_reviews()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">hours</field>
+    <field name="active" eval="True"/>
+  </record>
+</odoo>

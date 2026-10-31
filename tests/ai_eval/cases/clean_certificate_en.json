@@ -1,0 +1,59 @@
+{
+ "family": "ipc",
+ "effort": "high",
+ "lang": "en_US",
+ "screen": {
+  "key": "ipc.form",
+  "title": "IPC-0012",
+  "role": {
+   "designation": "commercial_manager",
+   "name": "commercial_manager"
+  },
+  "company_currency": "AED",
+  "materiality": {
+   "amount": "50,000.00 AED",
+   "percent": 5
+  },
+  "today": "2026-06-10",
+  "tz": "Asia/Dubai"
+ },
+ "pack": {
+  "main": {
+   "model": "jakh.payment.certificate",
+   "fields": [
+    {
+     "id": "f1",
+     "label": "Status",
+     "value": "Submitted"
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "id": "ipc.dry_run",
+   "result": "clear",
+   "severity": "high",
+   "source": "contract",
+   "measured": {
+    "net_before_tax": "96,300.00 AED (tax_exclusive)"
+   }
+  },
+  {
+   "id": "ipc.independent_review",
+   "result": "clear",
+   "severity": "high",
+   "source": "contract",
+   "measured": {
+    "policy": "required"
+   }
+  }
+ ],
+ "hidden": [],
+ "expect": {
+  "cite_checks": [],
+  "not_verdicts": [
+   "hold"
+  ]
+ }
+}

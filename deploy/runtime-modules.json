@@ -12,7 +12,7 @@
     "fleet_maintenance", "google_gmail", "hr", "hr_attendance", "hr_calendar", "hr_fleet",
     "hr_holidays", "hr_holidays_attendance", "hr_maintenance", "hr_skills", "hr_timesheet", "hr_timesheet_attendance",
     "hr_work_entry", "html_editor", "http_routing", "iap", "iap_crm", "iap_mail",
-    "jakh_assurance", "jakh_branding", "jakh_core", "jakh_designer", "jakh_estimate", "jakh_mcp", "jakh_migration",
+    "jakh_ai", "jakh_assurance", "jakh_branding", "jakh_core", "jakh_designer", "jakh_estimate", "jakh_mcp", "jakh_migration",
     "jakh_operations", "jakh_portal", "jakh_resources", "jakh_workflow", "l10n_account_withholding_tax", "l10n_ae", "l10n_gcc_invoice",
     "l10n_gcc_invoice_stock_account", "l10n_sa", "mail", "mail_bot", "mail_bot_hr", "mail_plugin",
     "maintenance", "microsoft_outlook", "mysubscription", "onboarding", "partner_autocomplete", "payment",

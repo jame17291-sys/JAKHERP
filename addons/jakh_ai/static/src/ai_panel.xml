@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_ai.Panel">
+    <aside t-if="this.state.open" class="jakh-ai-panel" t-att-dir="this.dir" role="complementary" aria-labelledby="jakh-ai-title">
+      <header class="jakh-ai-head">
+        <div class="jakh-ai-head-title">
+          <i class="oi" data-icon="wand_stars" aria-hidden="true"/>
+          <div>
+            <h2 id="jakh-ai-title">AI review</h2>
+            <p class="jakh-ai-sub" dir="auto">
+              <bdi t-if="this.payload.title" t-out="this.payload.title"/>
+              <t t-if="this.payload.data_as_of"> · <span>Data as of</span> <bdi t-out="this.payload.data_as_of"/> UTC</t>
+              <t t-if="this.payload.model_name"> · <bdi t-out="this.payload.model_name"/></t>
+            </p>
+          </div>
+        </div>
+        <div class="jakh-ai-head-actions">
+          <button type="button" class="btn btn-sm btn-light" t-att-disabled="this.state.loading" t-on-click="() => this.regenerate()"
+                  title="Run again" aria-label="Run again"><i class="oi" data-icon="refresh" aria-hidden="true"/></button>
+          <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.copy()" title="Copy" aria-label="Copy">
+            <i class="oi" t-att-data-icon="this.state.copied ? 'check' : 'content_copy'" aria-hidden="true"/></button>
+          <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.close()" title="Close" aria-label="Close">
+            <i class="oi" data-icon="close" aria-hidden="true"/></button>
+        </div>
+      </header>
+
+      <div class="jakh-ai-body">
+        <p class="jakh-ai-status" role="status" aria-live="polite" dir="auto" t-out="this.statusLine"/>
+        <div t-if="this.state.error" class="alert alert-danger" role="alert" dir="auto" t-out="this.state.error"/>
+
+        <section t-if="this.showDisclosure" class="jakh-ai-disclosure" role="dialog" aria-modal="false" aria-labelledby="jakh-ai-disclosure-title">
+          <h3 id="jakh-ai-disclosure-title">Before the AI part runs</h3>
+          <p dir="auto" t-out="this.state.ui.disclosure.text"/>
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="button" class="btn btn-primary btn-sm" t-att-disabled="this.state.consentBusy" t-on-click="() => this.acceptDisclosure()">I understand</button>
+            <button type="button" class="btn btn-secondary btn-sm" t-on-click="() => this.declineDisclosure()">Not now</button>
+          </div>
+        </section>
+
+        <p t-if="this.payload.dirty" class="jakh-ai-note" dir="auto">This review uses the saved record. Your unsaved changes are not included.</p>
+
+        <section t-if="this.payload.state === 'help' or this.payload.state === 'refused_screen'" class="jakh-ai-section">
+          <p t-if="this.payload.purpose" dir="auto" t-out="this.payload.purpose"/>
+          <p t-if="this.payload.decides" dir="auto" t-out="this.payload.decides"/>
+          <p dir="auto" t-out="this.payload.message"/>
+        </section>
+
+        <t t-if="this.payload.glance">
+          <section class="jakh-ai-section" aria-labelledby="jakh-ai-glance">
+            <h3 id="jakh-ai-glance">At a glance</h3>
+            <dl t-if="this.payload.glance.lines" class="jakh-ai-glance">
+              <t t-foreach="this.payload.glance.lines" t-as="line" t-key="line.id">
+                <dt dir="auto" t-out="line.label"/>
+                <dd><bdi t-out="line.value"/></dd>
+              </t>
+            </dl>
+            <p t-if="this.payload.glance.kind === 'list'" dir="auto">
+              <span>Records</span>: <bdi t-out="this.payload.glance.records"/> · <span>checked</span>: <bdi t-out="this.payload.glance.checked"/>
+            </p>
+            <ul t-if="this.payload.glance.by_status and this.payload.glance.by_status.length" class="jakh-ai-list">
+              <li t-foreach="this.payload.glance.by_status" t-as="group" t-key="group_index" dir="auto">
+                <t t-out="group.label"/>: <bdi t-out="group.count"/>
+              </li>
+            </ul>
+          </section>
+
+          <section class="jakh-ai-section" aria-labelledby="jakh-ai-checks">
+            <h3 id="jakh-ai-checks">Checks</h3>
+            <button type="button" class="btn btn-link p-0 jakh-ai-toggle" t-att-aria-expanded="this.state.showChecks ? 'true' : 'false'"
+                    t-on-click="() => this.state.showChecks = !this.state.showChecks">
+              <span dir="auto" t-out="this.checksSummary"/>
+            </button>
+            <ul class="jakh-ai-checks">
+              <t t-foreach="this.payload.checks" t-as="check" t-key="check.id">
+                <li t-if="this.state.showChecks or check.result === 'hit'" t-attf-class="jakh-ai-check jakh-ai-{{ check.result }} jakh-ai-sev-{{ check.severity }}">
+                  <div class="d-flex gap-2 align-items-start">
+                    <span t-if="check.result === 'hit'" class="jakh-ai-badge" t-attf-class="jakh-ai-badge-{{ check.severity }}" t-out="this.labels.severity[check.severity]"/>
+                    <span t-else="" class="jakh-ai-badge jakh-ai-badge-muted" t-out="this.labels.result[check.result]"/>
+                    <div class="flex-grow-1">
+                      <div class="fw-semibold" dir="auto" t-out="check.label"/>
+                      <div t-if="check.result === 'not_evaluable' and check.reason" class="text-muted small" dir="auto" t-out="check.reason"/>
+                      <div t-if="check.result !== 'not_evaluable' and this.measuredText(check)" class="small"><bdi t-out="this.measuredText(check)"/></div>
+                      <div t-if="check.source and check.result === 'hit'" class="text-muted small" dir="auto">
+                        <t t-if="check.threshold !== null and check.threshold !== undefined"><span>Threshold</span>: <bdi t-out="check.threshold"/> · </t><t t-out="check.source"/>
+                      </div>
+                      <div t-if="check.result === 'hit'" class="small" dir="auto" t-out="check.action"/>
+                      <span t-if="check.evidence and check.evidence.length" class="jakh-ai-chips">
+                        <button t-foreach="check.evidence" t-as="item" t-key="item.id" type="button" class="jakh-ai-chip"
+                                t-att-title="this.evidenceTitle(item)" t-on-click="() => this.openEvidence(item)">
+                          <span dir="auto" t-out="item.label"/><t t-if="item.value">: <bdi t-out="item.value"/></t>
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              </t>
+            </ul>
+          </section>
+        </t>
+
+        <section t-if="this.result" class="jakh-ai-section" aria-labelledby="jakh-ai-result">
+          <h3 id="jakh-ai-result">AI summary</h3>
+          <p class="jakh-ai-headline" dir="auto">
+            <span class="jakh-ai-verdict" t-attf-class="jakh-ai-verdict-{{ this.result.verdict }}" t-out="this.labels.verdict[this.result.verdict]"/>
+            <t t-out="this.result.headline"/>
+          </p>
+          <ul class="jakh-ai-list">
+            <li t-foreach="this.result.summary" t-as="line" t-key="line_index" dir="auto" t-out="line"/>
+          </ul>
+          <ol class="jakh-ai-findings">
+            <li t-foreach="this.result.findings" t-as="finding" t-key="finding.finding_key" class="jakh-ai-finding">
+              <div class="d-flex gap-2 align-items-start">
+                <span class="jakh-ai-badge" t-attf-class="jakh-ai-badge-{{ finding.severity }}" t-out="this.labels.severity[finding.severity]"/>
+                <div class="flex-grow-1">
+                  <div class="text-muted small">
+                    <t t-out="this.labels.category[finding.category]"/>
+                    <t t-if="finding.origin === 'check'"> · <span>JAKH check</span></t>
+                    <t t-if="finding.confidence === 'needs_verification'"> · <span class="jakh-ai-verify" t-out="this.labels.confidence.needs_verification"/></t>
+                  </div>
+                  <div class="fw-semibold" dir="auto" t-out="finding.title"/>
+                  <span t-if="finding.evidence and finding.evidence.length" class="jakh-ai-chips">
+                        <button t-foreach="finding.evidence" t-as="item" t-key="item.id" type="button" class="jakh-ai-chip"
+                                t-att-title="this.evidenceTitle(item)" t-on-click="() => this.openEvidence(item)">
+                          <span dir="auto" t-out="item.label"/><t t-if="item.value">: <bdi t-out="item.value"/></t>
+                        </button>
+                      </span>
+                  <p class="mb-1" dir="auto" t-out="finding.why_it_matters"/>
+                  <p class="mb-1" dir="auto"><strong>Next step</strong>: <t t-out="finding.suggested_action"/></p>
+                  <p class="text-muted small mb-1">
+                    <t t-out="this.labels.owner[finding.owner_role]"/>
+                    <t t-if="finding.due_date"> · <span>by</span> <bdi t-out="finding.due_date"/></t>
+                  </p>
+                  <div class="jakh-ai-votes">
+                    <button type="button" class="btn btn-sm btn-link" t-att-aria-pressed="this.state.votes[finding.finding_key] === 'up' ? 'true' : 'false'"
+                            t-on-click="() => this.vote(finding, 'up')" title="Helpful" aria-label="Helpful"><i class="oi" data-icon="thumb_up" aria-hidden="true"/></button>
+                    <button type="button" class="btn btn-sm btn-link" t-att-aria-pressed="this.state.votes[finding.finding_key] === 'down' ? 'true' : 'false'"
+                            t-on-click="() => this.vote(finding, 'down')" title="Not helpful" aria-label="Not helpful"><i class="oi" data-icon="thumb_down" aria-hidden="true"/></button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p t-if="this.result.more_findings_count" class="text-muted small" dir="auto">
+            <span>More findings not shown</span>: <bdi t-out="this.result.more_findings_count"/>
+          </p>
+          <p t-if="!this.result.findings.length" dir="auto">No issues found in the checks performed.</p>
+        </section>
+
+        <section t-if="(this.payload.hidden and this.payload.hidden.length) or (this.result and this.result.unknowns.length) or (this.payload.unknowns and this.payload.unknowns.length)"
+                 class="jakh-ai-section" aria-labelledby="jakh-ai-unknowns">
+          <h3 id="jakh-ai-unknowns">Not visible to your role, or not known</h3>
+          <ul class="jakh-ai-list">
+            <li t-foreach="this.payload.hidden or []" t-as="line" t-key="'h' + line_index" dir="auto" t-out="line"/>
+            <li t-foreach="this.payload.unknowns or []" t-as="line" t-key="'u' + line_index" dir="auto" t-out="line"/>
+            <t t-if="this.result">
+              <li t-foreach="this.result.unknowns" t-as="line" t-key="'r' + line_index" dir="auto" t-out="line"/>
+            </t>
+          </ul>
+        </section>
+      </div>
+
+      <footer class="jakh-ai-foot" dir="auto">AI-generated from what your role can see. Check before you decide. AI never approves, posts, pays or changes anything.</footer>
+    </aside>
+  </t>
+</templates>
