@@ -3,7 +3,8 @@ from odoo import Command
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
-from odoo.addons.jakh_core.models.foundation import ADMINISTRATION_APPS, NATIVE_APPS
+from odoo.addons.jakh_core.models.foundation import (
+    ADMINISTRATION_APPS, FINANCE_ONLY_MARGIN_ACTIONS, FINANCE_ONLY_MARGIN_MENUS, NATIVE_APPS, PROCUREMENT_ANALYSIS_MENUS)
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -104,6 +105,48 @@ class TestJakhNavigation(TransactionCase):
         roots = self.roots(surveyor)
         self.assertIn('jakh_operations.menu_area_commercial', roots, 'A commercial designation sees its area')
         self.assertIn('calendar.mail_menu_calendar', roots, 'Calendar is in every workspace')
+
+    def test_native_margins_are_for_finance_only(self):
+        """Owner decision 15: outside finance, the CVR is the only project margin anyone sees."""
+        margins = [xmlid for xmlid in FINANCE_ONLY_MARGIN_MENUS if self.ref(xmlid)]
+        if not margins:
+            self.skipTest('Native project margins are not installed')
+        finance = self.env.ref('jakh_core.group_finance')
+        manager = self.person('project_manager', 'qa.navigation.margins.pm')
+        director = self.person('director', 'qa.navigation.margins.director')
+        for xmlid in margins:
+            with self.subTest(menu=xmlid):
+                self.assertEqual(self.ref(xmlid).group_ids, finance)
+                self.assertIn(xmlid, self.visible(director))
+                self.assertNotIn(xmlid, self.visible(manager))
+        # An update of the upstream module links its own group again; they stay hidden.
+        project_managers = self.env.ref('project.group_project_manager')
+        for xmlid in margins:
+            self.ref(xmlid).write({'group_ids': [Command.link(project_managers.id)]})
+        for xmlid in margins:
+            self.assertNotIn(xmlid, self.visible(manager))
+        project = self.env['project.project'].create({'name': 'Synthetic margins project'})
+        for xmlid in FINANCE_ONLY_MARGIN_ACTIONS:
+            action = self.ref(xmlid)
+            if action:
+                with self.subTest(button=xmlid):
+                    self.assertEqual(action.groups_ids, finance)
+                    action.write({'groups_ids': [Command.link(project_managers.id)]})
+                    self.assertFalse(action.with_user(manager).with_context(active_id=project.id).is_visible)
+
+    def test_procurement_officers_read_native_purchase_analysis(self):
+        """Owner decision 16: read-only purchase analysis for procurement officers."""
+        if not self.ref('purchase.purchase_report'):
+            self.skipTest('Native purchase reporting is not installed')
+        officer = self.person('procurement', 'qa.navigation.procurement')
+        visible = self.visible(officer)
+        for xmlid in PROCUREMENT_ANALYSIS_MENUS:
+            self.assertIn(xmlid, visible)
+        Report = self.env['purchase.report'].with_user(officer)
+        self.assertTrue(Report.has_access('read'))
+        self.assertFalse(Report.has_access('write') or Report.has_access('create'), 'Read only')
+        store = self.person('storekeeper', 'qa.navigation.no.purchase')
+        self.assertNotIn('purchase.purchase_report', self.visible(store))
 
     def test_global_search_finds_documents_by_name_and_number_with_user_rights(self):
         project = self.env['project.project'].create({'name': 'Synthetic Marina Tower 7731'})

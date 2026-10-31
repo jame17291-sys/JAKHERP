@@ -107,7 +107,8 @@
     </field>
   </record>
   <record id="action_cashflow_policies" model="ir.actions.act_window"><field name="name">Cash-flow accounting policies</field><field name="res_model">jakh.cashflow.policy</field><field name="view_mode">list,form</field></record>
-  <menuitem id="menu_cashflow_policies" name="Cash-flow accounting policies" parent="jakh_core.menu_reports" action="action_cashflow_policies" sequence="12" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+  <!-- Configuration of the posted company cash movements report, with Finance's configuration. -->
+  <menuitem id="menu_cashflow_policies" name="Cash-flow accounting policies" parent="account.menu_finance_configuration" action="action_cashflow_policies" sequence="2" groups="jakh_core.group_manager,jakh_core.group_finance"/>
   <record id="financial_report_workflow_form" model="ir.ui.view">
     <field name="name">jakh.financial.report.workflow.form</field><field name="model">jakh.financial.report</field><field name="inherit_id" ref="financial_report_form"/>
     <field name="arch" type="xml">
@@ -128,5 +129,5 @@
     <field name="arch" type="xml"><xpath expr="//field[@name='label']" position="after"><field name="cashflow_category" optional="show"/><field name="classification_note" optional="hide"/></xpath></field>
   </record>
   <record id="action_company_cashflow" model="ir.actions.act_window"><field name="name">Posted company cash movements</field><field name="res_model">jakh.financial.report</field><field name="view_mode">form</field><field name="context">{'default_report_type':'cash_flow'}</field><field name="target">current</field></record>
-  <menuitem id="menu_company_cashflow" name="Company cash flow" parent="jakh_core.menu_reports" action="action_company_cashflow" sequence="11" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+  <!-- Company cash flow is a type of Financial statements, which has the menu. Role centres keep this shortcut to it. -->
 </odoo>

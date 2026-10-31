@@ -8,11 +8,16 @@ workspace without a data migration.
 """
 from odoo import api, fields, models
 
+from .foundation import FINANCE_ONLY_MARGIN_ACTIONS, FINANCE_ONLY_MARGIN_MENUS
+
 # Shown in every workspace: home, approvals, messages, own tasks and employee self-service.
+# Project exceptions moved from Reports to My Work (31 October 2026); their own groups still
+# decide who sees them.
 ESSENTIAL_MENUS = (
     'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_my_activities', 'jakh_core.menu_guides',
     'jakh_core.menu_approval_delegations', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
+    'jakh_operations.menu_project_threshold_alerts',
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
 AREA_ROOTS = (
@@ -21,21 +26,33 @@ AREA_ROOTS = (
     'jakh_designer.menu_area_studio',
 )
 REPORTS = 'jakh_core.menu_reports'
+# Each area's Analysis sub-menu (31 October 2026): pivots and graphs over that area's documents.
+PROJECTS_ANALYSIS = 'jakh_operations.menu_projects_analysis'
+COMMERCIAL_ANALYSIS = 'jakh_operations.menu_commercial_analysis'
+PROCUREMENT_ANALYSIS = 'jakh_operations.menu_procurement_analysis'
+STORES_ANALYSIS = 'jakh_operations.menu_stores_analysis'
+PLANT_ANALYSIS = 'jakh_operations.menu_plant_analysis'
+SUBCONTRACTS_ANALYSIS = 'jakh_operations.menu_subcontracts_analysis'
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
-                'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts')
+                'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
+                PROCUREMENT_ANALYSIS)
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
-           'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use')
+           'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use',
+           STORES_ANALYSIS)
 
 # Reviewed default workspace per designation code (a menu brings its sub-menus). Designations not
 # listed (director, CFO, accountant, auditor) keep every menu their rights
 # allow. Menus of modules that are not installed are skipped. List only menus the designation's
 # own rights open: AP/AR clerks hold no JAKH cost data and Inventory Managers do not purchase.
+# Reports that left the Reports area on 31 October 2026 (cost forecasts, project cash forecasts
+# and budget lines under WBS & Budgets, financial statements in Finance) stay in reach: every
+# designation that listed Reports also lists their new place, which tests check.
 DEFAULT_WORKSPACES = {
     'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts', 'jakh_operations.menu_variations',
                           'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                           'jakh_operations.menu_payment_certificates', 'jakh_portal.menu_applications',
-                          'jakh_operations.menu_construction_reports'),
+                          'jakh_operations.menu_construction_reports', COMMERCIAL_ANALYSIS),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
                       'jakh_assurance.menu_documents'),
@@ -48,13 +65,13 @@ DEFAULT_WORKSPACES = {
     'subcontractor_manager': ('jakh_operations.menu_subcontract_finance',
                               'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses',
                               'jakh_operations.menu_service_reversals', 'jakh_operations.menu_project_contracts',
-                              'jakh_portal.menu_applications', 'contacts.menu_contacts'),
+                              'jakh_portal.menu_applications', 'contacts.menu_contacts', SUBCONTRACTS_ANALYSIS),
     'commercial_manager': ('jakh_workflow.menu_project_onboarding', 'jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
                            'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                            'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
-                           'jakh_operations.menu_project_final_accounts', REPORTS),
+                           'jakh_operations.menu_project_final_accounts', COMMERCIAL_ANALYSIS, 'jakh_operations.menu_budget_lines', REPORTS),
     'tendering_manager': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates', 'sale.sale_menu_root',
-                          'jakh_operations.menu_bank_guarantees', REPORTS),
+                          'jakh_operations.menu_bank_guarantees', 'jakh_operations.menu_budget_lines', REPORTS),
     'estimator': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates'),
     'project_manager': ('jakh_workflow.menu_project_onboarding', 'project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule',
                         'jakh_operations.menu_project_contracts',
@@ -63,21 +80,24 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge',
-                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance', REPORTS),
+                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
+                        PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
+                        SUBCONTRACTS_ANALYSIS, REPORTS),
     'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
-                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', REPORTS),
+                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', PROJECTS_ANALYSIS, PLANT_ANALYSIS,
+                REPORTS),
     'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
     'document_controller': ('jakh_core.menu_assurance', REPORTS),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds',
                            'jakh_resources.menu_labour_charge', 'jakh_operations.menu_cost_allocations',
-                           'jakh_operations.menu_landed_costs', REPORTS),
+                           'jakh_operations.menu_landed_costs', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, REPORTS),
     'ap_clerk': ('account.menu_finance',),
     'ar_clerk': ('account.menu_finance',),
     'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', REPORTS),
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
-                      'jakh_operations.menu_plant_register'),
+                      'jakh_operations.menu_plant_register', PLANT_ANALYSIS),
     'workshop_supervisor': ('maintenance.menu_maintenance_title',),
     'maintenance_technician': ('maintenance.menu_maintenance_title',),
     'fleet_coordinator': ('fleet.menu_root',),
@@ -148,6 +168,9 @@ class Menu(models.Model):
         workspace = self.env.user._jakh_workspace_menus()
         # Read-only sudo resolves menu IDs; it grants no menu, action or model access.
         Menu = self.sudo().with_context(active_test=False)
+        if not self.env.user.has_group('jakh_core.group_finance'):
+            # Native analytic margins are for finance only; the CVR is the margin others see.
+            hidden.update(_menus(self.env, FINANCE_ONLY_MARGIN_MENUS).ids)
         if workspace:
             keep = workspace | _menus(self.env, ESSENTIAL_MENUS)
             keep_ids = set(Menu.search([('id', 'child_of', keep.ids)]).ids) | set(Menu.search([('id', 'parent_of', keep.ids)]).ids)
@@ -159,3 +182,18 @@ class Menu(models.Model):
             if area.id not in hidden and not (set(Menu.search([('id', 'child_of', area.id), ('id', '!=', area.id)]).ids) & visible):
                 hidden.add(area.id)
         return sorted(hidden)
+
+
+class EmbeddedActions(models.Model):
+    _inherit = 'ir.embedded.actions'
+
+    def _compute_is_visible(self):
+        """Native margin buttons on a project stay with finance (owner decision 15), even after an
+        update of their upstream module links its own group again."""
+        super()._compute_is_visible()
+        if not self.env.user.has_group('jakh_core.group_finance'):
+            margins = {ref.id for xmlid in FINANCE_ONLY_MARGIN_ACTIONS
+                       if (ref := self.env.ref(xmlid, raise_if_not_found=False))}
+            for action in self:
+                if action.id in margins:
+                    action.is_visible = False

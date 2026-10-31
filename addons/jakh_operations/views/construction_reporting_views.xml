@@ -71,13 +71,13 @@
   </record>
   <record id="construction_cost_line_pivot" model="ir.ui.view">
     <field name="name">jakh.construction.report.line.pivot</field><field name="model">jakh.construction.report.line</field>
-    <field name="arch" type="xml"><pivot string="BOQ and building cost" disable_linking="1"><field name="building_id" type="row"/><field name="contract_line_id" type="row"/><field name="location_id" type="col"/>
+    <field name="arch" type="xml"><pivot string="BOQ &amp; building cost report" disable_linking="1"><field name="building_id" type="row"/><field name="contract_line_id" type="row"/><field name="location_id" type="col"/>
       <field name="original_budget" type="measure"/><field name="revised_budget" type="measure"/><field name="commitments" type="measure"/><field name="actual_cost" type="measure"/><field name="received_cost" type="measure"/>
     </pivot></field>
   </record>
   <record id="construction_cost_line_graph" model="ir.ui.view">
     <field name="name">jakh.construction.report.line.graph</field><field name="model">jakh.construction.report.line</field>
-    <field name="arch" type="xml"><graph string="BOQ and building cost"><field name="building_id"/><field name="actual_cost" type="measure"/></graph></field>
+    <field name="arch" type="xml"><graph string="BOQ &amp; building cost report"><field name="building_id"/><field name="actual_cost" type="measure"/></graph></field>
   </record>
   <record id="construction_cost_line_search" model="ir.ui.view">
     <field name="name">jakh.construction.report.line.search</field><field name="model">jakh.construction.report.line</field>
@@ -87,10 +87,10 @@
     </search></field>
   </record>
   <record id="action_construction_cost_rows" model="ir.actions.act_window"><field name="name">BOQ and building cost detail</field><field name="res_model">jakh.construction.report.line</field><field name="view_mode">list,pivot,graph</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
-  <record id="action_construction_reports" model="ir.actions.act_window"><field name="name">Construction control</field><field name="res_model">jakh.construction.report</field><field name="view_mode">form</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
-  <record id="action_unbilled_reports" model="ir.actions.act_window"><field name="name">Approved unbilled certificates</field><field name="res_model">jakh.construction.report</field><field name="view_mode">form</field><field name="context">{'default_report_type':'unbilled'}</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
-  <menuitem id="menu_construction_reports" name="BOQ &amp; building cost control" parent="jakh_core.menu_reports" action="action_construction_reports" sequence="12" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
-  <menuitem id="menu_unbilled_reports" name="Approved unbilled certificates" parent="jakh_core.menu_reports" action="action_unbilled_reports" sequence="13" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <record id="action_construction_reports" model="ir.actions.act_window"><field name="name">BOQ &amp; building cost report</field><field name="res_model">jakh.construction.report</field><field name="view_mode">form</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
+  <record id="action_unbilled_reports" model="ir.actions.act_window"><field name="name">Unbilled certificates</field><field name="res_model">jakh.construction.report</field><field name="view_mode">form</field><field name="context">{'default_report_type':'unbilled'}</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
+  <menuitem id="menu_construction_reports" name="BOQ &amp; building cost report" parent="jakh_core.menu_reports_cost" action="action_construction_reports" sequence="30" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <menuitem id="menu_unbilled_reports" name="Unbilled certificates" parent="jakh_core.menu_reports_commercial" action="action_unbilled_reports" sequence="10" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <record id="threshold_policy_list" model="ir.ui.view"><field name="name">jakh.project.threshold.policy.list</field><field name="model">jakh.project.threshold.policy</field><field name="arch" type="xml"><list><field name="name"/><field name="project_id"/><field name="metric"/><field name="comparison"/><field name="threshold"/><field name="owner_id"/><field name="state" widget="badge"/><field name="last_checked_at"/></list></field></record>
   <record id="threshold_policy_form" model="ir.ui.view">
@@ -109,6 +109,7 @@
   <record id="threshold_alert_search" model="ir.ui.view"><field name="name">jakh.project.threshold.alert.search</field><field name="model">jakh.project.threshold.alert</field><field name="arch" type="xml"><search><field name="name"/><field name="project_id"/><field name="owner_id"/><filter name="open" string="Open exceptions" domain="[('state','in',['open','escalated'])]"/><filter name="escalated" string="Escalated" domain="[('state','=','escalated')]"/><filter name="by_project" string="Project" context="{'group_by':'project_id'}"/></search></field></record>
   <record id="action_project_threshold_policies" model="ir.actions.act_window"><field name="name">Project threshold rules</field><field name="res_model">jakh.project.threshold.policy</field><field name="view_mode">list,form</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
   <record id="action_project_threshold_alerts" model="ir.actions.act_window"><field name="name">Project exceptions</field><field name="res_model">jakh.project.threshold.alert</field><field name="view_mode">list,form</field><field name="context">{'search_default_open':1}</field><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
-  <menuitem id="menu_project_threshold_alerts" name="Project exceptions" parent="jakh_core.menu_reports" action="action_project_threshold_alerts" sequence="14" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <!-- Exceptions are work to act on: they sit in My Work, shown in every workspace their groups allow. -->
+  <menuitem id="menu_project_threshold_alerts" name="Project exceptions" parent="jakh_core.menu_construction" action="action_project_threshold_alerts" sequence="3" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <menuitem id="menu_project_threshold_policies" name="Project threshold rules" parent="jakh_core.menu_administration" action="action_project_threshold_policies" sequence="25" groups="jakh_core.group_manager,jakh_core.group_finance"/>
 </odoo>

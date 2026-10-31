@@ -89,7 +89,8 @@ class TestArabicCatalogs(unittest.TestCase):
         for xmlid in ('crm.crm_menu_root', 'sale.sale_menu_root', 'project.menu_main_pm',
                       'purchase.menu_purchase_root', 'stock.menu_stock_root', 'account.menu_finance',
                       'contacts.menu_contacts', 'mail.menu_root_discuss', 'project_todo.menu_todo_todos',
-                      'spreadsheet_dashboard.spreadsheet_dashboard_menu_root'):
+                      'spreadsheet_dashboard.spreadsheet_dashboard_menu_root',
+                      'spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration'):
             self.assertIn('model:ir.ui.menu,name:' + xmlid, references)
 
 

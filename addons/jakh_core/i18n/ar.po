@@ -78,11 +78,6 @@ msgid "Actor"
 msgstr "منفّذ الإجراء"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_administration
-msgid "Administration"
-msgstr "الإدارة"
-
-#. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/dashboard.py:0
 msgid "An internal account is required."
@@ -464,11 +459,6 @@ msgid "JAKH Dashboard"
 msgstr "لوحة معلومات JAKH"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_construction
-msgid "JAKH ERP"
-msgstr "JAKH ERP"
-
-#. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/language.py:0
 msgid "JAKH ERP supports English and Arabic only."
@@ -567,11 +557,6 @@ msgstr "أنشطتي واعتماداتي"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_activities
-msgid "My Approvals & Activities"
-msgstr "اعتماداتي وأنشطتي"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:project_todo.menu_todo_todos
@@ -735,16 +720,6 @@ msgstr "لوحة معلومات JAKH وفق الصلاحيات"
 #: model:res.groups,name:jakh_core.group_platform_owner
 msgid "Platform Owner"
 msgstr "مالك المنصة"
-
-#. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_journals
-msgid "Posted Journal Entries"
-msgstr "قيود اليومية المُرحّلة"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_journals
-msgid "Posted Ledger"
-msgstr "دفتر الأستاذ المرحّل"
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_procurement
@@ -4680,6 +4655,8 @@ msgstr "التفويضات"
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_approval_requests
 #: model:ir.ui.menu,name:jakh_core.menu_approval_requests
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_graph
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_pivot
 msgid "Approval history"
 msgstr "سجل الاعتمادات"
 
@@ -5221,3 +5198,23 @@ msgstr "لا تُحدَّد رسوم الأعمال التمهيدية إلا ل
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
 msgid "Total"
 msgstr "الإجمالي"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_reports_audit
+msgid "Audit & data quality"
+msgstr "التدقيق وجودة البيانات"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_reports_commercial
+msgid "Commercial & cash"
+msgstr "الشؤون التجارية والنقد"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_reports_cost
+msgid "Project cost & forecast"
+msgstr "تكلفة المشروع وتوقعاته"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration
+msgid "Dashboard configuration"
+msgstr "إعداد لوحات المعلومات"

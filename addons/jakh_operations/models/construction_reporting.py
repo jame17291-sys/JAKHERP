@@ -422,7 +422,8 @@ class ConstructionReport(models.TransientModel):
     _check_company_auto = True
 
     name = fields.Char(compute='_compute_name', string='Report', readonly=True)
-    report_type = fields.Selection([('cost', 'BOQ and building cost'), ('unbilled', 'Approved unbilled certificates')], required=True, default='cost')
+    # The report names used everywhere: menu, role-centre shortcut, PDF and XLSX title (31 October 2026).
+    report_type = fields.Selection([('cost', 'BOQ & building cost report'), ('unbilled', 'Unbilled certificates')], required=True, default='cost')
     project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
@@ -469,12 +470,16 @@ class ConstructionReport(models.TransientModel):
     @api.depends_context('lang')
     def _compute_name(self):
         for report in self:
-            title = (dict(self._fields['report_type']._description_selection(self.env))['unbilled'] if report.report_type == 'unbilled'
-                     else self.env._('Construction control'))
+            title = report._report_title()
             report.name = (self.env._('%(report)s · %(project)s · %(date)s') % {
                 'report': title, 'project': report.project_id.display_name,
                 'date': format_date(self.env, report.as_of_date) if report.as_of_date else '',
             }) if report.project_id else title
+
+    def _report_title(self):
+        """The report's one name, in the user's language: its type label."""
+        self.ensure_one()
+        return dict(self._fields['report_type']._description_selection(self.env))[self.report_type or 'cost']
 
     @api.onchange('project_id', 'report_type', 'as_of_date', 'wbs_id', 'contract_line_id', 'location_id', 'discipline_id')
     def _onchange_report_criteria(self):
@@ -658,12 +663,12 @@ class ConstructionReport(models.TransientModel):
         self.ensure_one(); self.check_access('read')
         output = io.BytesIO()
         workbook = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
-        sheet = workbook.add_worksheet(self.env._('Construction control')[:31])
+        sheet = workbook.add_worksheet(self._report_title()[:31])
         if (self.env.context.get('lang') or self.env.user.lang or '').startswith('ar'):
             sheet.right_to_left()
         header = workbook.add_format({'bold': True, 'bg_color': '#dcebe8', 'border': 1})
         money = workbook.add_format({'num_format': '#,##0.00'})
-        sheet.merge_range('A1:F1', self.env._('JAKH Construction Control'), header)
+        sheet.merge_range('A1:F1', self._report_title(), header)
         metadata = [(self.env._('Company'), payload['company']), (self.env._('Project'), payload['project']),
                     (self.env._('Currency'), payload['currency']), (self.env._('Report date'), payload['as_of']),
                     (self.env._('Generated at'), payload['generated_at']), (self.env._('Calculation basis'), payload['basis'])]
@@ -729,8 +734,8 @@ class ConstructionReport(models.TransientModel):
 class ConstructionReportSchedule(models.Model):
     _inherit = 'jakh.report.schedule'
 
-    report_type = fields.Selection(selection_add=[('construction_cost', 'BOQ and building cost snapshot'),
-                                                  ('unbilled', 'Approved unbilled certificate snapshot')],
+    report_type = fields.Selection(selection_add=[('construction_cost', 'BOQ & building cost report snapshot'),
+                                                  ('unbilled', 'Unbilled certificates snapshot')],
                                    ondelete={'construction_cost': 'set default', 'unbilled': 'set default'})
 
     def _snapshot(self, as_of=False):
@@ -964,8 +969,8 @@ class CashForecastPresentation(models.TransientModel):
         headers = [self.env._('Month'), self.env._('Cash in'), self.env._('Cash out'), self.env._('Net cash'), self.env._('Closing cash')]
         rows = [[str(row['period']), row['cash_in'], row['cash_out'], row['net_cash'], row['closing_cash']] for row in payload['rows']]
         attachment = self.env['ir.attachment'].create({
-            'name': 'JAKH-cash-forecast-%s.xlsx' % self.date_to,
-            'raw': _company_workbook(self.env, self.company_id, self.env._('Project cash forecast'), metadata, headers, rows),
+            'name': 'JAKH-project-cash-flow-%s.xlsx' % self.date_to,
+            'raw': _company_workbook(self.env, self.company_id, self.env._('Project cash flow'), metadata, headers, rows),
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'res_model': self._name, 'res_id': self.id, 'public': False,
         })

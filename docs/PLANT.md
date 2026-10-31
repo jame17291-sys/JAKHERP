@@ -168,6 +168,50 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - jakh_resources now declares Stock Maintenance, Employee Skills and HR Maintenance, which it uses;
   they were installed already, by auto-install.
 
+### S02 — Reports clean-up (built 31 October)
+
+- **Reports holds reports only, grouped.** Its sections are Project cost & forecast (CVR, Cost by cost
+  type, BOQ & building cost report, Cost ledger detail, Cost snapshots, Monthly cost movement), Commercial
+  & cash (Unbilled certificates, Project cash flow) and Audit & data quality (Project-control audit),
+  then Scheduled reports and Saved Dashboards. Scheduled reports is the only set-up screen left there.
+- **Data entry and set-up moved out.** Cost forecasts, Project cash forecasts and Budget by cost type
+  sit under Projects & Budgets › WBS & Budgets. Financial statements (trial balance, ledger, aging and
+  posted company cash movements in one report) sits in Finance & Accounting › Reporting, and Cash-flow
+  accounting policies in Finance › Configuration, which needs accounting-manager rights (the CFO and
+  the Director; accountants open a policy from the financial statements form). Project exceptions moved
+  to My Work, shown in every workspace their groups allow. Saved-dashboard set-up moved to Settings &
+  Administration as Dashboard configuration.
+- **Duplicates removed.** The Variation register (now Commercial › Variations with its pivot and
+  graph), Quality / HSE Reporting, Document Lifecycle Reporting (now Review turnaround, below), Posted
+  Ledger (native Journal Entries) and the Company cash flow menu (a type of Financial statements; role
+  centres keep their shortcut to it). Schedule progress has one menu, under Projects & Budgets ›
+  Schedule. Site resources stays: it is how Directors and Project Managers reach the register.
+- **An Analysis card in every area**, holding that area's pivots and graphs: Cost forecast analysis and
+  Labour & plant cost analysis (Projects & Budgets), Payment certificate register (Commercial),
+  Requisition analysis (Procurement), Material request analysis (Stores & Inventory), Allocation analysis
+  (Plant & Equipment; hours only), Quality & HSE analysis, Review turnaround and Site diary analysis
+  (Site, Quality & HSE), Service entry analysis (Subcontracts). The area pages show each Analysis
+  sub-menu as a card; no screen code changed.
+- **Real pivot and graph views** for variations, forecasts, cash forecasts, schedule progress, actual
+  feeds, service entries, change events, claims, payment certificates, quality and HSE cases, document
+  revisions, plant and labour bookings, approval history, requisitions, material requests and site
+  diaries, replacing the count-only defaults. Money measures need financial-data rights, so plant and
+  stores people see quantities.
+- **One name per report**, on the menu, the role-centre shortcut, the PDF and the XLSX: Financial
+  statements, BOQ & building cost report, Project cash flow, Schedule progress, Unbilled certificates,
+  Cost ledger detail, Document revisions, Review turnaround. Role-centre shortcuts to JAKH screens read
+  exactly like their menus, in English and Arabic.
+- **Native project margins for finance only** (decision 15): Project › Reporting › Margins and
+  Forecast Margins, and the Margins and Forecast Margins buttons on a project, need Finance rights as
+  well as Project reporting rights (of the reviewed designations, only the Director holds both), so
+  Project Managers and everyone else see the CVR's margin alone. They stay hidden even if an
+  update of the upstream module links its own group again. The native project profitability panel does
+  not exist in this engine's Community edition, so there was nothing more to hide.
+- **Purchase analysis for procurement officers** (decision 16): Purchasing › Reporting › Purchase,
+  read-only, as before for purchase managers.
+- **Workspaces** list each area's Analysis for the designations working there, and every designation
+  that reached a report in Reports still reaches it in its new place (tests check both).
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).

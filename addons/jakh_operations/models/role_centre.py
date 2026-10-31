@@ -319,9 +319,9 @@ class Dashboard(models.AbstractModel):
             'reports': self._jakh_reports([
                 (self.env._('Company cash flow'), 'jakh_operations.action_company_cashflow'),
                 (self.env._('Financial statements'), 'jakh_operations.action_financial_report'),
-                (self.env._('Cash flow forecast'), 'jakh_operations.action_cashflow_report'),
-                (self.env._('Construction control report'), 'jakh_operations.action_construction_reports'),
-                (self.env._('Final accounts'), 'jakh_operations.action_project_final_accounts')]),
+                (self.env._('Project cash flow'), 'jakh_operations.action_cashflow_report'),
+                (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports'),
+                (self.env._('Final accounts & closeout'), 'jakh_operations.action_project_final_accounts')]),
             'notice': self.env._('Active company only, in its currency. DSO and DPO use open balances against the last 90 days of posted invoices and bills.'),
         }
 
@@ -376,6 +376,6 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Supplier payments'), 'account.action_account_payments_payable'),
                 (self.env._('Bank statements'), 'account.action_bank_statement_tree'),
                 (self.env._('Financial statements'), 'jakh_operations.action_financial_report'),
-                (self.env._('Construction control report'), 'jakh_operations.action_construction_reports')]),
+                (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports')]),
             'notice': self.env._('Active company only, in its currency. Customer and supplier figures follow your finance document scope.'),
         }

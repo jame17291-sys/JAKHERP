@@ -39,9 +39,11 @@
 
   <record id="control_entry_pivot_supplier" model="ir.ui.view"><field name="name">jakh.project.control.entry.pivot.supplier</field><field name="model">jakh.project.control.entry</field><field name="arch" type="xml">
     <pivot string="Commitments by supplier"><field name="partner_id" type="row"/><field name="entry_type" type="col"/><field name="amount" type="measure"/></pivot></field></record>
-  <record id="action_commitments_by_supplier" model="ir.actions.act_window"><field name="name">Commitments by supplier</field><field name="res_model">jakh.project.control.entry</field><field name="view_mode">pivot,list</field>
+  <!-- Cost ledger detail (31 October 2026, formerly Commitments by supplier): the cost facts of the
+       project-control ledger, by supplier first; Group by gives cost source, cost type, month or machine. -->
+  <record id="action_commitments_by_supplier" model="ir.actions.act_window"><field name="name">Cost ledger detail</field><field name="res_model">jakh.project.control.entry</field><field name="view_mode">pivot,list,graph</field>
     <field name="view_id" ref="control_entry_pivot_supplier"/><field name="domain">[('entry_type', 'in', ('commitment', 'receipt', 'actual_cost'))]</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No commitments yet</p><p>What each supplier and subcontractor has been committed, has delivered and has been paid for through bills, per project.</p></field></record>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cost facts yet</p><p>What each supplier and subcontractor has been committed, has delivered and has been paid for through bills, per project. Group by cost source, cost type, month or machine for the other views of the same facts.</p></field></record>
   <record id="action_location_budgets_all" model="ir.actions.act_window"><field name="name">Building &amp; location budgets</field><field name="res_model">jakh.boq.location.budget</field><field name="view_mode">list,form</field></record>
 
   <!-- Created once: later upgrades keep the schedule (the first run is the 1st of next month). -->
@@ -50,11 +52,11 @@
       <field name="interval_number">1</field><field name="interval_type">months</field><field name="nextcall" eval="(DateTime.today().replace(day=1) + relativedelta(months=1, hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/></record>
   </data>
 
-  <menuitem id="menu_cost_snapshots" name="Cost snapshots" parent="jakh_core.menu_reports" action="action_cost_snapshots" sequence="19"
+  <menuitem id="menu_cost_snapshots" name="Cost snapshots" parent="jakh_core.menu_reports_cost" action="action_cost_snapshots" sequence="50"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
-  <menuitem id="menu_cost_movement" name="Monthly cost movement" parent="jakh_core.menu_reports" action="action_cost_movement" sequence="20"
+  <menuitem id="menu_cost_movement" name="Monthly cost movement" parent="jakh_core.menu_reports_cost" action="action_cost_movement" sequence="60"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
-  <menuitem id="menu_commitments_by_supplier" name="Commitments by supplier" parent="jakh_core.menu_reports" action="action_commitments_by_supplier" sequence="21"
+  <menuitem id="menu_commitments_by_supplier" name="Cost ledger detail" parent="jakh_core.menu_reports_cost" action="action_commitments_by_supplier" sequence="40"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
   <menuitem id="menu_location_budgets" name="Building &amp; location budgets" parent="jakh_core.menu_area_projects" action="action_location_budgets_all" sequence="25"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>

@@ -1,6 +1,6 @@
 import json
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 # Native apps on the JAKH home screen or inside a JAKH area, with contracting names.
@@ -14,11 +14,28 @@ NATIVE_APPS = (
     ('contacts.menu_contacts', 'Contacts', 85, None), ('mail.menu_root_discuss', 'Team Discussions', 86, None),
     ('calendar.mail_menu_calendar', 'Calendar', 87, None), ('project_todo.menu_todo_todos', 'My Tasks', 88, None),
 )
-# Technical native tools kept inside Settings & Administration.
+# Technical native tools kept inside Settings & Administration. Saved-dashboard set-up left
+# Reports on 31 October 2026: the Reports area holds reports, not configuration.
 ADMINISTRATION_APPS = (
     ('base.menu_administration', 80), ('base.menu_management', 81), ('utm.menu_link_tracker_root', 82),
-    ('base.menu_tests', 83),
+    ('base.menu_tests', 83), ('spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration', 84),
 )
+# Native menus shown under a contracting name of their own (menu, name). This addon's ar.po
+# supplies the Arabic name.
+RENAMED_NATIVE_MENUS = (
+    ('spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration', 'Dashboard configuration'),
+)
+# Native analytic margins can disagree with the CVR, so only finance designations see them
+# (owner decision 15, 31 October 2026): the Project reporting menus and the margin buttons on
+# a project. Engine ids from sale_project and sale_project_margin. workspace.py hides them at
+# run time as well, because an update of those upstream modules links their own group again.
+FINANCE_ONLY_MARGIN_MENUS = ('sale_project.analytic_margins_menu_project',
+                             'sale_project_margin.analytic_projected_margins_menu_project')
+FINANCE_ONLY_MARGIN_ACTIONS = ('sale_project.project_embedded_action_project_actual_margin',
+                               'sale_project_margin.project_embedded_action_project_projected_margin')
+# Procurement officers read native purchase analysis (owner decision 16). Purchase users can
+# already read the report model; only its menus were limited to purchase managers.
+PROCUREMENT_ANALYSIS_MENUS = ('purchase.purchase_report_main', 'purchase.purchase_report')
 
 
 class CostCode(models.Model):
@@ -197,7 +214,8 @@ class ModuleMenu(models.Model):
         administration = self.env.ref('jakh_core.menu_administration')
         reports = self.env.ref('jakh_core.menu_reports')
         # Native apps are apps of their own on the JAKH home screen, with contracting names.
-        # Configure upstream menus, never patch upstream code or weaken their groups.
+        # Configure upstream menus, never patch upstream code. Their groups change only by an
+        # owner decision (15: margins for finance only; 16: purchase analysis for procurement).
         for xmlid, name, sequence, area in NATIVE_APPS:
             menu = self.env.ref(xmlid, raise_if_not_found=False)
             if menu:
@@ -216,6 +234,26 @@ class ModuleMenu(models.Model):
             menu = self.env.ref(xmlid, raise_if_not_found=False)
             if menu:
                 menu.write({'parent_id': administration.id, 'sequence': sequence})
+        translated = [code for code, _name in self.env['res.lang'].get_installed() if code != 'en_US']
+        for xmlid, name in RENAMED_NATIVE_MENUS:
+            menu = self.env.ref(xmlid, raise_if_not_found=False)
+            if menu and menu.with_context(lang='en_US').name != name:
+                menu.with_context(lang='en_US').write({'name': name})
+                if translated:
+                    # Upstream translations describe the replaced name; this addon's ar.po
+                    # supplies the new one when translations load.
+                    menu.update_field_translations('name', dict.fromkeys(translated, False))
+        finance = self.env.ref('jakh_core.group_finance')
+        for xmlid in FINANCE_ONLY_MARGIN_MENUS:
+            if menu := self.env.ref(xmlid, raise_if_not_found=False):
+                menu.write({'group_ids': [Command.set(finance.ids)]})
+        for xmlid in FINANCE_ONLY_MARGIN_ACTIONS:
+            if action := self.env.ref(xmlid, raise_if_not_found=False):
+                action.write({'groups_ids': [Command.set(finance.ids)]})
+        procurement = self.env.ref('jakh_core.group_procurement')
+        for xmlid in PROCUREMENT_ANALYSIS_MENUS:
+            if menu := self.env.ref(xmlid, raise_if_not_found=False):
+                menu.write({'group_ids': [Command.link(procurement.id)]})
         # Before 30 October 2026 every other native app root was folded into Administration.
         # Give those back their own place on the home screen: nothing installed is hidden.
         admin_xmlids = {xmlid for xmlid, _sequence in ADMINISTRATION_APPS}

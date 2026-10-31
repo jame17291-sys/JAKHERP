@@ -101,8 +101,8 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.4.0', 'jakh_estimate': '20.0.2.2.0', 'jakh_operations': '20.0.6.1.0',
-                   'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.2.0', 'jakh_migration': '20.0.1.1.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.5.0', 'jakh_estimate': '20.0.2.2.0', 'jakh_operations': '20.0.6.2.0',
+                   'jakh_assurance': '20.0.2.2.0', 'jakh_workflow': '20.0.2.2.0', 'jakh_migration': '20.0.1.1.0',
                    'jakh_branding': '20.0.1.12.0', 'jakh_resources': '20.0.1.5.0', 'jakh_portal': '20.0.1.0.0',
                    'jakh_designer': '20.0.1.1.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
@@ -112,7 +112,8 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.4.0', 'jakh_estimate': '20.0.2.2.0', 'ja
 # Plant and reports S01 (branch plant-reports, 31 October 2026; jakh_operations 20.0.6.1.0,
 # jakh_resources 20.0.1.5.0) seeds, kept on upgrade: +14 product categories, +87 equipment categories
 # and types, and 14 capabilities in its new table. To re-measure at the rehearsal of the release that
-# carries it.
+# carries it. S02 (reports clean-up; jakh_core 20.0.2.5.0, jakh_operations 20.0.6.2.0, jakh_assurance
+# 20.0.2.2.0) changes menus, actions and views only: no business table gains rows.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'

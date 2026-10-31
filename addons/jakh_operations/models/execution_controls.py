@@ -559,7 +559,7 @@ class ProjectCashflowReport(models.TransientModel):
     @api.depends('project_id')
     def _compute_name(self):
         for row in self:
-            row.name = self.env._('Project cash forecast · %s') % (row.project_id.name or '')
+            row.name = self.env._('Project cash flow · %s') % (row.project_id.name or '')
 
     @api.model_create_multi
     def create(self, values_list):
