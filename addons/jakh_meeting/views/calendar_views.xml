@@ -1,0 +1,13 @@
+<odoo>
+  <record id="view_calendar_event_form" model="ir.ui.view">
+    <field name="name">calendar.event.form.jakh.meeting</field>
+    <field name="model">calendar.event</field>
+    <field name="inherit_id" ref="calendar.view_calendar_event_form"/>
+    <field name="arch" type="xml">
+      <div name="videocall_location_div" position="after">
+        <field name="jakh_project_id" readonly="not user_can_edit"/>
+        <field name="jakh_recording_allowed" readonly="not user_can_edit" invisible="videocall_source != 'discuss'"/>
+      </div>
+    </field>
+  </record>
+</odoo>

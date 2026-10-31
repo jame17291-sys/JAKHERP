@@ -111,7 +111,7 @@ node tests/test_designer_frontend.mjs
 CI includes portable source/control checks and frontend regressions, plus a
 separate native job using the checksum-verified vendor source, reviewed offline
 RTL compiler and a new synthetic PostgreSQL cluster. The native job covers all
-ten addons and checks the actual test-log summary. This describes configured
+twelve addons and checks the actual test-log summary. This describes configured
 coverage, not a claim that newly edited source has passed CI. See
 [verification and release gates](deploy/CURRENT-RELEASE.md#verification-and-release-gates).
 

@@ -109,9 +109,17 @@ class TestJakhResources(TransactionCase):
 
     def test_validation_accepts_only_reviewed_resource_groups(self):
         allowed = access_setup._allowed_groups(self.env)
-        core = access_setup._allowed_groups.jakh_core_original(self.env)
-        resource = self.env['jakh.access.preset']._jakh_resource_groups()
-        self.assertEqual(allowed, core | resource)
+        core = access_setup._core_business_groups(self.env)
+        Presets = self.env['jakh.access.preset']
+        resource = Presets._jakh_resource_groups()
+        # Other installed JAKH addons add their own reviewed groups through the same hook,
+        # and nothing else: today only jakh_meeting's two recording groups.
+        reviewed = resource
+        if hasattr(Presets, '_jakh_meeting_groups'):
+            reviewed |= Presets._jakh_meeting_groups()
+        extra = Presets._jakh_extra_business_groups()
+        self.assertEqual(extra, reviewed)
+        self.assertEqual(allowed, core | reviewed)
         self.assertFalse(core & self.groups(RESOURCE_ONLY))
         self.assertIn(self.env.ref('jakh_core.group_plant'), core)
         self.assertTrue(self.groups(xmlid for xmlids in PRESET_GROUPS.values() for xmlid in xmlids) <= allowed)

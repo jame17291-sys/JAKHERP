@@ -1,0 +1,1961 @@
+# Arabic translation of JAKH Meetings and Recording.
+# Native call and recording strings that the bundled mail catalog leaves empty are covered here;
+# the web client finds them through its global translation fallback.
+# The recording notice text itself is owner content, reviewed by counsel and a translator.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.js:0
+msgid "%(name)s is presenting"
+msgstr "%(name)s يعرض الآن"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/consent_dialog.js:0
+msgid "%(name)s is recording this meeting."
+msgstr "%(name)s يسجّل هذا الاجتماع."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.js:0
+msgid "%(name_1)s and %(name_2)s are presenting"
+msgstr "%(name_1)s و%(name_2)s يعرضان الآن"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.js:0
+msgid "%(name_1)s, %(name_2)s and %(count)s more are presenting"
+msgstr "%(name_1)s و%(name_2)s و%(count)s آخرون يعرضون الآن"
+
+#. module: jakh_meeting
+#: model:ir.model.constraint,message:jakh_meeting.constraint_jakh_meeting_recording_consent_one_participant
+msgid "A consent belongs to exactly one participant."
+msgstr "تخص الموافقة مشاركًا واحدًا فقط."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/core/common/notification_message.js:0
+msgid ""
+"A recording is being processed and will be available "
+"%(anchor_start)shere%(anchor_end)s."
+msgstr "تجري معالجة تسجيل وسيكون متاحًا %(anchor_start)sهنا%(anchor_end)s."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "A recording on legal hold cannot be deleted. Release the hold first."
+msgstr "لا يمكن حذف تسجيل خاضع للحجز القانوني. ارفع الحجز أولًا."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/meeting_ready_banner.xml:0
+msgid "Add Others"
+msgstr "إضافة آخرين"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,help:jakh_meeting.field_res_config_settings__jakh_meeting_upload_base_url
+msgid ""
+"Address of the internal listener that only the recording server can reach, "
+"for example http://jakh-recording-gateway:8082. The recording server calls "
+"back and uploads there."
+msgstr ""
+"عنوان المستمع الداخلي الذي لا يصل إليه إلا خادم التسجيل، مثل http://jakh-"
+"recording-gateway:8082. يرسل خادم التسجيل إليه الاستدعاءات ويرفع التسجيلات."
+
+#. module: jakh_meeting
+#: model:ir.model.fields,help:jakh_meeting.field_calendar_event__jakh_recording_allowed
+msgid ""
+"Adds a sentence to the invitation: the organiser may record this meeting, "
+"and everyone is asked for consent before being recorded."
+msgstr ""
+"يضيف جملة إلى الدعوة: قد يسجّل المنظّم هذا الاجتماع، ويُطلب من الجميع "
+"الموافقة قبل تسجيلهم."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Adjust the slider to set the voice detection sensitivity."
+msgstr "حرّك شريط التمرير لضبط حساسية اكتشاف الصوت."
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_consent_search
+msgid "Agreed"
+msgstr "وافق"
+
+#. module: jakh_meeting
+#: model:ir.model.fields.selection,name:jakh_meeting.selection__jakh_meeting_recording_consent__decision__agreed
+msgid "Agreed to be recorded"
+msgstr "وافق على التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.xml:0
+msgid "Allow Microphone and Camera"
+msgstr "السماح بالميكروفون والكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/channel_member_list_patch.js:0
+msgid "Also invited"
+msgstr "مدعوون أيضًا"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "An approved notice version cannot be changed."
+msgstr "لا يمكن تغيير نسخة معتمدة من الإشعار."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "An approved notice version cannot be deleted."
+msgstr "لا يمكن حذف نسخة معتمدة من الإشعار."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "Another meeting recording administrator must approve your edit."
+msgstr "يجب أن يعتمد تعديلك مسؤول آخر عن تسجيلات الاجتماعات."
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__decided_at
+msgid "Answered at"
+msgstr "وقت الرد"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Applying recording request"
+msgstr "جارٍ تطبيق طلب التسجيل"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_form
+msgid "Approve notice for use"
+msgstr "اعتماد الإشعار للاستخدام"
+
+#. module: jakh_meeting
+#: model:ir.model.fields.selection,name:jakh_meeting.selection__jakh_meeting_recording_notice__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__approved_by_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__approved_by_id
+msgid "Approved by"
+msgstr "اعتمده"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_jakh_meeting_recording_notice_version
+msgid "Approved meeting recording notice version"
+msgstr "نسخة معتمدة من إشعار تسجيل الاجتماعات"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__approved_on
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__approved_on
+msgid "Approved on"
+msgstr "تاريخ الاعتماد"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__approved_version_id
+msgid "Approved version"
+msgstr "النسخة المعتمدة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__version_ids
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_form
+msgid "Approved versions"
+msgstr "النسخ المعتمدة"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_form
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_version_form
+msgid "Arabic"
+msgstr "العربية"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_ir_attachment
+msgid "Attachment"
+msgstr "المرفق"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "Attachments are kept in the file store."
+msgstr "تُحفظ المرفقات في مخزن الملفات."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Audio player:"
+msgstr "مشغل الصوت:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/discuss_call_history_indicators/discuss_call_history_indicators_field.js:0
+msgid "Audio recording"
+msgstr "تسجيل صوتي"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/change_layout_dialog.js:0
+msgid "Auto (dynamic)"
+msgstr "تلقائي (ديناميكي)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "available bitrate:"
+msgstr "معدل البت المتاح:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/pip_banner.xml:0
+msgid "Bring back"
+msgstr "إعادة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/pip_banner.xml:0
+msgid "Bring the call back here"
+msgstr "إعادة المكالمة إلى هنا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/device_select.js:0
+msgid "Browser Default"
+msgstr "الإعداد الافتراضي للمتصفح"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_calendar_event
+msgid "Calendar Event"
+msgstr "فعالية التقويم"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__call_history_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__call_history_id
+msgid "Call"
+msgstr "المكالمة"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_mail_call_artifact
+msgid "Call Artifact"
+msgstr "ناتج المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "Call Debrief"
+msgstr "ملخص المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/discuss_call_history_duration/discuss_call_history_duration_field.js:0
+msgid "Call Duration"
+msgstr "مدة المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/discuss_call_history_indicators/discuss_call_history_indicators_field.js:0
+msgid "Call Recording Indicators"
+msgstr "مؤشرات تسجيل المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Call Switch Confirmation"
+msgstr "تأكيد تبديل المكالمة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_viewer_partner_ids
+msgid "Can watch"
+msgstr "يمكنه المشاهدة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_hold_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
+msgid "Change Layout"
+msgstr "تغيير التخطيط"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/change_layout_dialog.xml:0
+msgid "Change layout"
+msgstr "تغيير التخطيط"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_discuss_channel_member
+msgid "Channel Member"
+msgstr "عضو القناة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Click the button below to register a new shortcut."
+msgstr "انقر على الزر أدناه لتسجيل اختصار جديد."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/device_select.js:0
+msgid "Click to Activate"
+msgstr "انقر للتفعيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "clock rate:"
+msgstr "معدل الساعة:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "codec:"
+msgstr "الترميز:"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__company_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Connection type:"
+msgstr "نوع الاتصال:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Connection:"
+msgstr "الاتصال:"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__channel_id
+msgid "Conversation"
+msgstr "المحادثة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/meeting_ready_banner.xml:0
+msgid "Copy link"
+msgstr "نسخ الرابط"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "Could not load call recordings"
+msgstr "تعذّر تحميل تسجيلات المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Could not start the recording"
+msgstr "تعذّر بدء التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Could not stop the recording"
+msgstr "تعذّر إيقاف التسجيل"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__create_uid
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__create_uid
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__create_uid
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__create_date
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__create_date
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__create_date
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Data channel:"
+msgstr "قناة البيانات:"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__decision
+msgid "Decision"
+msgstr "القرار"
+
+#. module: jakh_meeting
+#: model:ir.model.fields.selection,name:jakh_meeting.selection__jakh_meeting_recording_consent__decision__declined
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_consent_search
+msgid "Declined"
+msgstr "رفض"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Delay:"
+msgstr "التأخير:"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_expires_on
+msgid "Delete after"
+msgstr "يُحذف بعد"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_search
+msgid "Deleted within 7 days"
+msgstr "يُحذف خلال 7 أيام"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.js:0
+msgid "Disable background blur"
+msgstr "إيقاف تمويه الخلفية"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_discuss_channel
+msgid "Discussion Channel"
+msgstr "قناة النقاش"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_calendar_event__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel_member__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_access_preset__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_template__display_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.xml:0
+msgid "Do you want people to see and hear you in the meeting?"
+msgstr "هل تريد أن يراك الآخرون ويسمعوك في الاجتماع؟"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "down DTLS:"
+msgstr "DTLS الوارد:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "down ICE:"
+msgstr "ICE الوارد:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Download Logs"
+msgstr "تنزيل السجلات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Download:"
+msgstr "التنزيل:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "DTLS:"
+msgstr "DTLS:"
+
+#. module: jakh_meeting
+#: model:ir.model.constraint,message:jakh_meeting.constraint_jakh_meeting_recording_notice_version_version_unique
+msgid "Each notice version is approved once."
+msgstr "تُعتمد كل نسخة من الإشعار مرة واحدة."
+
+#. module: jakh_meeting
+#: model_terms:ir.actions.act_window,help:jakh_meeting.action_recording_consents
+msgid ""
+"Each participant's answer to the recording notice, with the notice version "
+"they were shown. Answers cannot be changed or deleted by hand."
+msgstr ""
+"رد كل مشارك على إشعار التسجيل، مع نسخة الإشعار التي عُرضت عليه. لا يمكن "
+"تغيير الردود أو حذفها يدويًا."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Edge Softness"
+msgstr "نعومة الحواف"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__edited_by_id
+msgid "Edited by"
+msgstr "عدّله"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_mail_template
+msgid "Email Template"
+msgstr "قالب البريد الإلكتروني"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_jakh_access_preset
+msgid "Employee Access Preset"
+msgstr "قالب صلاحيات الموظف"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.js:0
+msgid "Enable background blur"
+msgstr "تفعيل تمويه الخلفية"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "End Date Field"
+msgstr "حقل تاريخ الانتهاء"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "End of Media"
+msgstr "نهاية الوسائط"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_form
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_version_form
+msgid "English"
+msgstr "الإنجليزية"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_notice_form
+msgid ""
+"Every participant reads this text before agreeing to be recorded. Editing it starts a new version and\n"
+"            switches recording off until another meeting recording administrator approves it. Have it reviewed by\n"
+"            your counsel and a translator."
+msgstr ""
+"يقرأ كل مشارك هذا النص قبل الموافقة على تسجيله. يؤدي تعديله إلى بدء نسخة "
+"جديدة وإيقاف التسجيل حتى يعتمده مسؤول آخر عن تسجيلات الاجتماعات. اطلب "
+"مراجعته من مستشارك القانوني ومترجم."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid ""
+"Every participant sees this notice and is asked to agree. People who do not "
+"agree stay in the meeting with their microphone and camera off."
+msgstr ""
+"يرى كل مشارك هذا الإشعار ويُطلب منه الموافقة. من لا يوافق يبقى في الاجتماع "
+"مع إيقاف الميكروفون والكاميرا."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.js:0
+msgid "Exit fullscreen (F)"
+msgstr "الخروج من ملء الشاشة (F)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "From peer:"
+msgstr "من الطرف الآخر:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.js:0
+msgid "Fullscreen (F)"
+msgstr "ملء الشاشة (F)"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "Give the reason for the legal hold."
+msgstr "اذكر سبب الحجز القانوني."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/microphone_warning.xml:0
+msgid ""
+"Go to your computer's settings to unmute your mic and increase its level"
+msgstr "انتقل إلى إعدادات جهازك لإلغاء كتم الميكروفون ورفع مستواه"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__guest_id
+msgid "Guest"
+msgstr "الضيف"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/blur_performance_warning.xml:0
+msgid ""
+"Hardware acceleration is disabled. Blur effect impacts performance "
+"significantly."
+msgstr "تسريع الأجهزة معطّل. يؤثر التمويه في الأداء بشكل كبير."
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid "http://jakh-recording-gateway:8082"
+msgstr "http://jakh-recording-gateway:8082"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid "I agree to be recorded"
+msgstr "أوافق على تسجيلي"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "ICE connection:"
+msgstr "اتصال ICE:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "ICE gathering:"
+msgstr "تجميع ICE:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "ICE:"
+msgstr "ICE:"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_calendar_event__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel_member__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_ir_attachment__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_access_preset__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_template__id
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.xml:0
+msgid ""
+"Illustration showing a lady pushing a giant toggle button representing "
+"microphone and camera permissions"
+msgstr ""
+"رسم توضيحي لسيدة تدفع زر تبديل كبيرًا يمثّل أذونات الميكروفون والكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/public_web/messaging_menu/messaging_menu_item_patch.xml:0
+msgid "In a call"
+msgstr "في مكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/meeting_chat.xml:0
+msgid "In call messages"
+msgstr "رسائل المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/channel_member_list_patch.js:0
+msgid "In this call"
+msgstr "في هذه المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_invitation.xml:0
+msgid "Incoming call..."
+msgstr "مكالمة واردة..."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Intensity"
+msgstr "الشدة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_upload_base_url
+msgid "Internal upload address"
+msgstr "عنوان الرفع الداخلي"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "Invalid call timing: end date is before start date."
+msgstr "توقيت المكالمة غير صالح: تاريخ الانتهاء قبل تاريخ البدء."
+
+#. module: jakh_meeting
+#: model:ir.module.module,shortdesc:base.module_jakh_meeting
+msgid "JAKH Meetings and Recording"
+msgstr "اجتماعات وتسجيلات JAKH"
+
+#. module: jakh_meeting
+#: model:ir.actions.server,name:jakh_meeting.cron_expire_recordings_ir_actions_server
+msgid "JAKH: delete expired meeting recordings"
+msgstr "JAKH: حذف تسجيلات الاجتماعات المنتهية"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_retention_days
+msgid "Keep recordings for (days)"
+msgstr "مدة الاحتفاظ بالتسجيلات (أيام)"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Keep recordings for 1 to 3650 days."
+msgstr "احتفظ بالتسجيلات من 1 إلى 3650 يومًا."
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_discuss_call_history
+msgid "Keep the call history"
+msgstr "حفظ سجل المكالمات"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_max_upload_mb
+msgid "Largest recording (MB)"
+msgstr "أكبر حجم للتسجيل (ميغابايت)"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__edited_by_id
+msgid "Last edited by"
+msgstr "آخر تعديل بواسطة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__edited_on
+msgid "Last edited on"
+msgstr "آخر تعديل في"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__write_uid
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__write_uid
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__write_uid
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__write_date
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__write_date
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__write_date
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid "Leave the meeting"
+msgstr "مغادرة الاجتماع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_legal_hold
+msgid "Legal hold"
+msgstr "حجز قانوني"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_legal_hold_reason
+msgid "Legal hold reason"
+msgstr "سبب الحجز القانوني"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,help:jakh_meeting.field_res_config_settings__jakh_meeting_recording_enabled
+msgid ""
+"Lets people in \"Record meetings\" record video calls through the recording "
+"server. Off by default."
+msgstr ""
+"يتيح لأعضاء «تسجيل الاجتماعات» تسجيل مكالمات الفيديو عبر خادم التسجيل. معطّل"
+" افتراضيًا."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Log step:"
+msgstr "خطوة السجل:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "Media Error"
+msgstr "خطأ في الوسائط"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel__jakh_company_id
+msgid "Meeting company"
+msgstr "شركة الاجتماع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel__jakh_organizer_id
+msgid "Meeting organiser"
+msgstr "منظّم الاجتماع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_recording_enabled
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_configuration
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid "Meeting recording"
+msgstr "تسجيل الاجتماعات"
+
+#. module: jakh_meeting
+#: model:res.groups,name:jakh_meeting.group_meeting_recording_admin
+msgid "Meeting recording administrator"
+msgstr "مسؤول تسجيلات الاجتماعات"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid ""
+"Meeting recording cannot be switched on until every readiness check passes."
+msgstr "لا يمكن تفعيل تسجيل الاجتماعات حتى تنجح جميع فحوص الجاهزية."
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_jakh_meeting_recording_consent
+msgid "Meeting recording consent"
+msgstr "موافقة تسجيل الاجتماع"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "Meeting recording from “%(channel)s”"
+msgstr "تسجيل الاجتماع من «%(channel)s»"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid "Meeting recording is not available on this system."
+msgstr "تسجيل الاجتماعات غير متاح على هذا النظام."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+#: model:ir.model,name:jakh_meeting.model_jakh_meeting_recording_notice
+msgid "Meeting recording notice"
+msgstr "إشعار تسجيل الاجتماعات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid "Microphone and camera off"
+msgstr "الميكروفون والكاميرا متوقفان"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/microphone_warning.xml:0
+msgid "Microphone muted by system"
+msgstr "الميكروفون مكتوم من النظام"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
+msgid "Minimize"
+msgstr "تصغير"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Missing"
+msgstr "غير مكتمل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.js:0
+msgid "Mute (M)"
+msgstr "كتم الصوت (M)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
+msgid "Muted for you"
+msgstr "مكتوم لديك"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__participant_name
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,help:jakh_meeting.field_res_config_settings__jakh_meeting_retention_days
+msgid ""
+"New recordings are deleted this many days after they are published, unless "
+"on legal hold."
+msgstr ""
+"تُحذف التسجيلات الجديدة بعد هذا العدد من الأيام من نشرها، ما لم تكن خاضعة "
+"للحجز القانوني."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.xml:0
+msgid "No Camera Preview"
+msgstr "لا توجد معاينة للكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/microphone_warning.xml:0
+msgid "No microphone permissions"
+msgstr "لا توجد أذونات للميكروفون"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "No recording server key is stored in the database."
+msgstr "لا يوجد مفتاح لخادم التسجيل محفوظ في قاعدة البيانات."
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_unannounced
+msgid "Not announced in the meeting"
+msgstr "لم يُعلن عنه في الاجتماع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__notice_id
+msgid "Notice"
+msgstr "الإشعار"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__text_ar
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__text_ar
+msgid "Notice in Arabic"
+msgstr "الإشعار بالعربية"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__text_en
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__text_en
+msgid "Notice in English"
+msgstr "الإشعار بالإنجليزية"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__notice_version_id
+msgid "Notice shown"
+msgstr "الإشعار المعروض"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "Notice versions are created only by approving the notice."
+msgstr "تُنشأ نسخ الإشعار فقط عند اعتماده."
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__jakh_legal_hold
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_search
+msgid "On legal hold"
+msgstr "خاضع للحجز القانوني"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "Only a meeting recording administrator can approve the notice."
+msgstr "لا يعتمد الإشعار إلا مسؤول تسجيلات الاجتماعات."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "Only a meeting recording administrator can change a legal hold."
+msgstr "لا يغيّر الحجز القانوني إلا مسؤول تسجيلات الاجتماعات."
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_require_event_flag
+msgid "Only meetings marked \"Recording may be requested\""
+msgstr "الاجتماعات المعلّمة بـ«قد يُطلب تسجيل الاجتماع» فقط"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "Only one recording notice exists. Edit it instead."
+msgstr "يوجد إشعار تسجيل واحد فقط. عدّله بدلًا من ذلك."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_menu.xml:0
+msgid "Open Conversation"
+msgstr "فتح المحادثة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/meeting_ready_banner.xml:0
+msgid "or share this permanent link with others you want in the meeting:"
+msgstr "أو شارك هذا الرابط الدائم مع من تريد حضورهم الاجتماع:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Packets received:"
+msgstr "الحزم المستلمة:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Packets sent:"
+msgstr "الحزم المرسلة:"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__partner_id
+msgid "Participant"
+msgstr "المشارك"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.js:0
+msgid "Pause (K)"
+msgstr "إيقاف مؤقت (K)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.xml:0
+msgid "Permissions Lady"
+msgstr "سيدة الأذونات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.xml:0
+msgid "Permissions Lady - Lady pushing a giant toggle button"
+msgstr "سيدة الأذونات - سيدة تدفع زر تبديل كبيرًا"
+
+#. module: jakh_meeting
+#: model:ir.model,name:jakh_meeting.model_jakh_meeting_recording_hold
+msgid "Place meeting recordings on legal hold"
+msgstr "وضع تسجيلات الاجتماعات تحت الحجز القانوني"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_hold_form
+msgid "Place on legal hold"
+msgstr "وضع تحت الحجز القانوني"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_history.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_form
+msgid "Place recordings on legal hold"
+msgstr "وضع التسجيلات تحت الحجز القانوني"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.js:0
+msgid "Play (K)"
+msgstr "تشغيل (K)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "Playback Error"
+msgstr "خطأ في التشغيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.xml:0
+msgid "Playback speed"
+msgstr "سرعة التشغيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.xml:0
+msgid "Please allow access in your browser settings."
+msgstr "يرجى السماح بالوصول من إعدادات المتصفح."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.xml:0
+msgid "Presentation Audio"
+msgstr "صوت العرض"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/quick_voice_settings.js:0
+msgid "Press [%(shortcut)s]"
+msgstr "اضغط [%(shortcut)s]"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Press any key to register it as your shortcut."
+msgstr "اضغط أي مفتاح لتسجيله اختصارًا لك."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/change_layout_dialog.xml:0
+msgid "Prioritize tiles with video"
+msgstr "إعطاء الأولوية للمربعات التي تعرض فيديو"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_calendar_event__jakh_project_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__jakh_project_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel__jakh_project_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__project_id
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_project_id
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_search
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_consent_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/ptt_extension_service.js:0
+msgid ""
+"Push-to-Talk works only while this tab is in focus. To use it outside this "
+"tab, we recommend installing our %(anchor_start)sextension%(anchor_end)s."
+msgstr ""
+"تعمل خاصية الضغط للتحدث فقط أثناء التركيز على علامة التبويب هذه. لاستخدامها "
+"خارجها ننصح بتثبيت %(anchor_start)sالإضافة%(anchor_end)s."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Ready"
+msgstr "جاهز"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_hold__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_meeting
+#: model:res.groups,name:jakh_meeting.group_meeting_recorder
+msgid "Record meetings"
+msgstr "تسجيل الاجتماعات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Record the call"
+msgstr "تسجيل المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Record transcription"
+msgstr "تسجيل النص المكتوب"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Record video"
+msgstr "تسجيل الفيديو"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid ""
+"Record video calls on the recording server (SFU). Only people in \"Record "
+"meetings\" who organise or own the meeting, or recording administrators, can"
+" start a recording, and every participant is asked for consent first. Off "
+"until every readiness check passes."
+msgstr ""
+"سجّل مكالمات الفيديو على خادم التسجيل (SFU). لا يبدأ التسجيل إلا أعضاء "
+"«تسجيل الاجتماعات» الذين ينظّمون الاجتماع أو يملكونه، أو مسؤولو التسجيلات، "
+"ويُطلب من كل مشارك الموافقة أولًا. يبقى معطّلًا حتى تنجح جميع فحوص الجاهزية."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Recording"
+msgstr "التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_recording_indicator.xml:0
+msgid "recording audio only"
+msgstr "تسجيل الصوت فقط"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/controllers/recording.py:0
+msgid ""
+"Recording by %(name)s stopped. It will be listed in Call History once it is "
+"processed."
+msgstr "توقف التسجيل الذي بدأه %(name)s. سيظهر في سجل المكالمات بعد معالجته."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Recording cannot start due to insufficient disk space"
+msgstr "لا يمكن بدء التسجيل لعدم كفاية مساحة القرص"
+
+#. module: jakh_meeting
+#: model:ir.actions.act_window,name:jakh_meeting.action_recording_consents
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__jakh_consent_ids
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_consents
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_form
+msgid "Recording consents"
+msgstr "موافقات التسجيل"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/consent.py:0
+msgid "Recording consents are recorded only from the meeting."
+msgstr "تُسجَّل موافقات التسجيل من الاجتماع فقط."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/consent.py:0
+msgid "Recording consents cannot be changed."
+msgstr "لا يمكن تغيير موافقات التسجيل."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/consent.py:0
+msgid "Recording consents cannot be deleted."
+msgstr "لا يمكن حذف موافقات التسجيل."
+
+#. module: jakh_meeting
+#: model:ir.actions.act_window,name:jakh_meeting.action_recording_events
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_events
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid "Recording events"
+msgstr "أحداث التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Recording has started"
+msgstr "بدأ التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+#: code:addons/mail/static/src/discuss/call/common/call_recording_indicator.xml:0
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Recording in progress"
+msgstr "التسجيل جارٍ"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid "Recording in progress, started by %(name)s"
+msgstr "التسجيل جارٍ، بدأه %(name)s"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Recording is not allowed"
+msgstr "التسجيل غير مسموح به"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_calendar_event__jakh_recording_allowed
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_channel__jakh_recording_flag
+msgid "Recording may be requested"
+msgstr "قد يُطلب تسجيل الاجتماع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_mimetype
+msgid "Recording media type"
+msgstr "نوع وسائط التسجيل"
+
+#. module: jakh_meeting
+#: model:ir.actions.act_window,name:jakh_meeting.action_recording_notice
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_notice
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid "Recording notice"
+msgstr "إشعار التسجيل"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_readiness
+msgid "Recording readiness"
+msgstr "جاهزية التسجيل"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/controllers/recording.py:0
+msgid ""
+"Recording started by %(name)s. Everyone in the call is asked for consent "
+"before being recorded."
+msgstr "بدأ %(name)s التسجيل. يُطلب من كل من في المكالمة الموافقة قبل تسجيله."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Recording stopped due to an internal error"
+msgstr "توقف التسجيل بسبب خطأ داخلي"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Recording stopped due to timeout"
+msgstr "توقف التسجيل لانتهاء المدة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_recording_indicator.xml:0
+msgid "recording video"
+msgstr "تسجيل الفيديو"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "Recordings are created only by the recording server."
+msgstr "لا يُنشئ التسجيلات إلا خادم التسجيل."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/consent_dialog.js:0
+#: code:addons/jakh_meeting/static/src/start_dialog.js:0
+msgid "Recordings are kept for %(days)s days."
+msgstr "يُحتفظ بالتسجيلات لمدة %(days)s يومًا."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid ""
+"Recordings change only through the recording server and the legal hold "
+"actions."
+msgstr "لا تتغير التسجيلات إلا عبر خادم التسجيل وإجراءات الحجز القانوني."
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__jakh_recording_expires_on
+msgid "Recordings deleted after"
+msgstr "تُحذف التسجيلات بعد"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,help:jakh_meeting.field_calendar_event__jakh_project_id
+msgid ""
+"Recordings of this meeting are visible only to people who may see this "
+"project."
+msgstr "لا تظهر تسجيلات هذا الاجتماع إلا لمن يحق له رؤية هذا المشروع."
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_recording_hold_form
+msgid ""
+"Recordings on legal hold are not deleted, neither at the end of their retention period nor by hand.\n"
+"          The hold and its reason are kept in Business Audit."
+msgstr ""
+"لا تُحذف التسجيلات الخاضعة للحجز القانوني، لا عند انتهاء مدة الاحتفاظ ولا "
+"يدويًا. يُحفظ الحجز وسببه في سجل تدقيق الأعمال."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Register new shortcut"
+msgstr "تسجيل اختصار جديد"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_form
+msgid "Release legal hold"
+msgstr "رفع الحجز القانوني"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Remove from call"
+msgstr "إزالة من المكالمة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "RTC Session ID:"
+msgstr "معرّف جلسة RTC:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_menu.xml:0
+msgid "Select Actions"
+msgstr "اختيار الإجراءات"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__sha256
+msgid "SHA-256 of both texts"
+msgstr "SHA-256 للنصين"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
+msgid "Share just a tab or a different window instead."
+msgstr "شارك علامة تبويب واحدة أو نافذة أخرى بدلًا من ذلك."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.xml:0
+msgid "SHIFT+, SHIFT+."
+msgstr "SHIFT+, SHIFT+."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid "Show in English"
+msgstr "عرض بالإنجليزية"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
+msgid "Show My Screen Anyway"
+msgstr "عرض شاشتي على أي حال"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/change_layout_dialog.js:0
+msgid "Sidebar"
+msgstr "الشريط الجانبي"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_size_bytes
+msgid "Size (bytes)"
+msgstr "الحجم (بايت)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+#: code:addons/mail/static/src/discuss/call/common/quick_voice_settings.xml:0
+msgid "Speakers"
+msgstr "مكبرات الصوت"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/change_layout_dialog.js:0
+msgid "Spotlight"
+msgstr "التركيز"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief.js:0
+msgid "Start Date Field"
+msgstr "حقل تاريخ البدء"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+#: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Start recording"
+msgstr "بدء التسجيل"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid "Stay without microphone and camera"
+msgstr "البقاء دون ميكروفون أو كاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
+msgid "Stop Presenting"
+msgstr "إيقاف العرض"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.xml:0
+msgid "Stop presenting"
+msgstr "إيقاف العرض"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
+#: code:addons/mail/static/src/discuss/call/common/call_recording_indicator.xml:0
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Stop recording"
+msgstr "إيقاف التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Switch"
+msgstr "تبديل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "Switch to the other call?"
+msgstr "هل تريد الانتقال إلى المكالمة الأخرى؟"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "The internal upload address is set."
+msgstr "عنوان الرفع الداخلي محدد."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "The largest recording must be 1 to 2047 MB."
+msgstr "يجب أن يكون أكبر حجم للتسجيل من 1 إلى 2047 ميغابايت."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "The notice version and approval are maintained by the system."
+msgstr "يدير النظام نسخة الإشعار واعتماده."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid ""
+"The notice was edited while you were reviewing it. Reload it and review the "
+"current text before approving it."
+msgstr ""
+"عُدِّل الإشعار أثناء مراجعتك له. أعد تحميله وراجع النص الحالي قبل اعتماده."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/mail_template.py:0
+msgid ""
+"The organiser may record this meeting. You will be asked for consent before "
+"you are recorded."
+msgstr "قد يسجّل منظّم الاجتماع هذا الاجتماع. ستُطلب موافقتك قبل تسجيلك."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "The recording notice cannot be deleted. Edit its text instead."
+msgstr "لا يمكن حذف إشعار التسجيل. عدّل نصه بدلًا من ذلك."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "The recording notice is approved."
+msgstr "إشعار التسجيل معتمد."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "The recording server (SFU) address is configured."
+msgstr "عنوان خادم التسجيل (SFU) مهيأ."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "The recording server key is provided by the server environment."
+msgstr "مفتاح خادم التسجيل مقدَّم من بيئة الخادم."
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_form
+msgid ""
+"The recordings will be deleted at the end of their retention period. Release"
+" the legal hold?"
+msgstr ""
+"ستُحذف التسجيلات عند انتهاء مدة الاحتفاظ بها. هل تريد رفع الحجز القانوني؟"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_history.py:0
+msgid ""
+"This call has a recording on legal hold. Release the hold before deleting "
+"it."
+msgstr "لهذه المكالمة تسجيل خاضع للحجز القانوني. ارفع الحجز قبل حذفها."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_history.py:0
+msgid ""
+"This call has recording consent records. They are kept while the call has "
+"recordings and for the retention period after each answer, so the call "
+"cannot be deleted yet."
+msgstr ""
+"لهذه المكالمة سجلات موافقة على التسجيل، ويُحتفظ بها ما دامت للمكالمة تسجيلات"
+" وطوال مدة الاحتفاظ بعد كل رد، لذا لا يمكن حذف المكالمة بعد."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/policy.py:0
+msgid "This is not a demonstration database."
+msgstr "هذه ليست قاعدة بيانات تجريبية."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/consent_dialog.js:0
+msgid "This meeting is being recorded."
+msgstr "هذا الاجتماع قيد التسجيل."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid ""
+"This meeting is being recorded. Answer the consent request in the browser "
+"tab that hosts the call."
+msgstr ""
+"هذا الاجتماع قيد التسجيل. أجب عن طلب الموافقة في علامة تبويب المتصفح التي "
+"تستضيف المكالمة."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid "This meeting is being recorded. Your microphone and camera stay off."
+msgstr "هذا الاجتماع قيد التسجيل. يبقى الميكروفون والكاميرا متوقفين."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/controllers/recording.py:0
+msgid "This recording was not announced in the meeting before it started."
+msgstr "لم يُعلن عن هذا التسجيل في الاجتماع قبل بدئه."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "This will disconnect you from your ongoing call."
+msgstr "سيؤدي ذلك إلى قطع اتصالك بالمكالمة الجارية."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/change_layout_dialog.js:0
+msgid "Tiled"
+msgstr "مربعات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
+msgid ""
+"To avoid an infinity mirror, don't share your entire screen or browser "
+"window."
+msgstr "لتجنّب تكرار الصورة بلا نهاية، لا تشارك شاشتك كاملة أو نافذة المتصفح."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "To minimize, press ESC"
+msgstr "للتصغير اضغط ESC"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "To peer:"
+msgstr "إلى الطرف الآخر:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.xml:0
+msgid "Toggle Presentation Audio"
+msgstr "تشغيل صوت العرض أو إيقافه"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_recording_indicator.xml:0
+msgid "transcription active"
+msgstr "النسخ النصي مفعّل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Transcription in progress"
+msgstr "النسخ النصي جارٍ"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
+#: code:addons/mail/static/src/discuss/call/common/call_preview.js:0
+msgid "Turn camera off"
+msgstr "إيقاف الكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_denied_dialog.js:0
+msgid "Turn on the camera and microphone permissions"
+msgstr "فعّل أذونات الكاميرا والميكروفون"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_denied_dialog.js:0
+msgid "Turn on the camera permission"
+msgstr "فعّل إذن الكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_denied_dialog.js:0
+msgid "Turn on the microphone permission"
+msgstr "فعّل إذن الميكروفون"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_preview.xml:0
+msgid "Turn on your camera to see the preview."
+msgstr "شغّل الكاميرا لرؤية المعاينة."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_denied_dialog.js:0
+msgid "Unable to access your camera"
+msgstr "تعذّر الوصول إلى الكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_denied_dialog.js:0
+msgid "Unable to access your camera and microphone"
+msgstr "تعذّر الوصول إلى الكاميرا والميكروفون"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_denied_dialog.js:0
+msgid "Unable to access your microphone"
+msgstr "تعذّر الوصول إلى الميكروفون"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.js:0
+msgid "Unmute (M)"
+msgstr "إلغاء الكتم (M)"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid ""
+"Until you agree, your microphone and camera stay off and nothing of you is "
+"recorded."
+msgstr "إلى أن توافق، يبقى الميكروفون والكاميرا متوقفين ولا يُسجَّل لك شيء."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "up DTLS:"
+msgstr "DTLS الصادر:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "up ICE:"
+msgstr "ICE الصادر:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/core/web/follower_subtype_dialog.xml:0
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Update"
+msgstr "تحديث"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid "Updating recording"
+msgstr "جارٍ تحديث التسجيل"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_upload_expires_at
+msgid "Upload link expires"
+msgstr "ينتهي رابط الرفع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_upload_received
+msgid "Upload received"
+msgstr "تم استلام الرفع"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_mail_call_artifact__jakh_upload_token_hash
+msgid "Upload token hash"
+msgstr "بصمة رمز الرفع"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Upload:"
+msgstr "الرفع:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
+msgid "Use camera"
+msgstr "استخدام الكاميرا"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
+msgid "Use microphone"
+msgstr "استخدام الميكروفون"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_consent__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__version
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice_version__version
+msgid "Version"
+msgstr "النسخة"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+msgid ""
+"Video captures participants' audio, video, and screen shares. Transcription "
+"creates a written record of the call. Results will be available in the chat "
+"and call history once they are ready."
+msgstr ""
+"يلتقط الفيديو صوت المشاركين وصورتهم وشاشاتهم المشتركة، ويُنشئ النسخ النصي "
+"سجلًا مكتوبًا للمكالمة. تتوفر النتائج في المحادثة وسجل المكالمات عند "
+"جاهزيتها."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_context_menu.xml:0
+msgid "Video player:"
+msgstr "مشغل الفيديو:"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/recording_dialog.xml:0
+#: code:addons/mail/static/src/views/fields/discuss_call_history_indicators/discuss_call_history_indicators_field.js:0
+msgid "Video recording"
+msgstr "تسجيل فيديو"
+
+#. module: jakh_meeting
+#: model:ir.module.module,summary:base.module_jakh_meeting
+msgid ""
+"Video-meeting recording through the Odoo SFU: who may record, consent from "
+"every participant, project and company scope, retention and legal hold"
+msgstr ""
+"تسجيل اجتماعات الفيديو عبر خادم Odoo SFU: من يحق له التسجيل، وموافقة كل "
+"مشارك، ونطاق المشروع والشركة، ومدة الاحتفاظ، والحجز القانوني"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "View recording"
+msgstr "عرض التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/core/web/thread_actions.js:0
+msgid "View Recordings"
+msgstr "عرض التسجيلات"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_settings.xml:0
+msgid "Voice & Audio"
+msgstr "الصوت والسماعات"
+
+#. module: jakh_meeting
+#: model:ir.model.fields.selection,name:jakh_meeting.selection__jakh_meeting_recording_notice__state__review
+msgid "Waiting for approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_actions.js:0
+msgid "Wide View"
+msgstr "عرض عريض"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_search
+msgid "With recordings"
+msgstr "مع تسجيلات"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid "Write the notice in both English and Arabic before approving it."
+msgstr "اكتب الإشعار بالإنجليزية والعربية قبل اعتماده."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/views/fields/call_debrief/call_debrief_media_controls.xml:0
+msgid "x"
+msgstr "x"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.js:0
+msgid "You and %(name)s are presenting"
+msgstr "أنت و%(name)s تعرضان الآن"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/rtc_service.js:0
+msgid "You are not allowed to stop the recording"
+msgstr "غير مسموح لك بإيقاف التسجيل"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_participant_card.xml:0
+msgid "You are Presenting"
+msgstr "أنت تعرض الآن"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.js:0
+msgid "You are presenting"
+msgstr "أنت تعرض الآن"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
+msgid "You can still turn off your camera anytime."
+msgstr "يمكنك إيقاف الكاميرا في أي وقت."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_permission_dialog.js:0
+msgid "You can still turn off your microphone anytime."
+msgstr "يمكنك إيقاف الميكروفون في أي وقت."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid "You cannot record this meeting."
+msgstr "لا يمكنك تسجيل هذا الاجتماع."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/call_presentation_bar.js:0
+msgid "You, %(name)s and %(count)s more are presenting"
+msgstr "أنت و%(name)s و%(count)s آخرون تعرضون الآن"
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording.xml:0
+msgid ""
+"You, participants who agree before the recording ends, and recording "
+"administrators can watch it. The recording server stops a recording at its "
+"time limit (60 minutes by default)."
+msgstr ""
+"يمكن مشاهدته لك وللمشاركين الذين يوافقون قبل انتهاء التسجيل ولمسؤولي "
+"التسجيلات. يوقف خادم التسجيل التسجيل عند حده الزمني (60 دقيقة افتراضيًا)."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid "Your answer could not be saved. Please try again."
+msgstr "تعذّر حفظ ردك. يرجى المحاولة مرة أخرى."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/pip_banner.xml:0
+msgid "Your call is in another window."
+msgstr "مكالمتك في نافذة أخرى."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/mail/static/src/discuss/call/common/meeting_ready_banner.xml:0
+msgid "Your Meeting is Ready"
+msgstr "اجتماعك جاهز"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/call_artifact.py:0
+msgid "Your meeting recording is available in JAKH ERP."
+msgstr "تسجيل اجتماعك متاح في JAKH ERP."

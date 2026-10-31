@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="jakh_meeting.RecordingConsentDialog">
+        <Dialog size="'md'" header="false" footer="true" title.translate="Recording">
+            <div class="o-jakh-RecordingConsent d-flex flex-column gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="oi oi-filled text-danger" data-icon="circle" role="img" aria-hidden="true"/>
+                    <h4 class="mb-0" t-out="this.startedByText"/>
+                </div>
+                <p class="mb-0 text-prewrap" t-att-dir="this.state.arabic ? 'rtl' : 'ltr'" t-att-lang="this.state.arabic ? 'ar' : 'en'" t-out="this.noticeText"/>
+                <p class="mb-0 text-muted" t-if="this.props.retentionDays" t-out="this.retentionText"/>
+                <p class="mb-0 text-muted">Until you agree, your microphone and camera stay off and nothing of you is recorded.</p>
+                <div>
+                    <button class="btn btn-link px-0" t-on-click="() => this.toggleLanguage()">
+                        <t t-if="this.state.arabic">Show in English</t>
+                        <t t-else="" t-translation="off">عرض بالعربية</t>
+                    </button>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.choose(this.props.agree)">I agree to be recorded</button>
+                <button class="btn btn-secondary" t-att-disabled="this.state.busy" t-on-click="() => this.choose(this.props.stay)">Stay without microphone and camera</button>
+                <button class="btn btn-outline-danger" t-att-disabled="this.state.busy" t-on-click="() => this.choose(this.props.leave)">Leave the meeting</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="jakh_meeting.RecordingStartDialog">
+        <Dialog size="'md'" title.translate="Start recording">
+            <div class="o-jakh-RecordingStart d-flex flex-column gap-2">
+                <p class="mb-0">Every participant sees this notice and is asked to agree. People who do not agree stay in the meeting with their microphone and camera off.</p>
+                <p class="mb-0 text-prewrap" t-att-dir="this.state.arabic ? 'rtl' : 'ltr'" t-att-lang="this.state.arabic ? 'ar' : 'en'" t-out="this.noticeText"/>
+                <p class="mb-0 text-muted" t-if="this.props.retentionDays" t-out="this.retentionText"/>
+                <p class="mb-0 text-muted">You, participants who agree before the recording ends, and recording administrators can watch it. The recording server stops a recording at its time limit (60 minutes by default).</p>
+                <div>
+                    <button class="btn btn-link px-0" t-on-click="() => this.toggleLanguage()">
+                        <t t-if="this.state.arabic">Show in English</t>
+                        <t t-else="" t-translation="off">عرض بالعربية</t>
+                    </button>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-danger" t-att-disabled="this.state.busy" t-on-click="() => this.onConfirm()">Start recording</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- The live indicator says who started the recording and offers the consent again. -->
+    <t t-name="jakh_meeting.CallRecordingIndicator" t-inherit="discuss.CallRecordingIndicator" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-discuss-CallRecordingIndicator-icons')]" position="after">
+            <span class="small text-truncate" t-out="this.rtc.jakhRecordingLabel()"/>
+            <button t-if="this.rtc.jakhBlocked" class="btn btn-sm btn-warning text-nowrap" t-on-click="() => this.rtc.jakhOpenConsent()">Microphone and camera off</button>
+        </xpath>
+    </t>
+
+</templates>

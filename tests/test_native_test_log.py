@@ -12,16 +12,16 @@ def fixture():
     lines = ['INFO odoo.modules.loading: Module %s loaded in 0.1s' % name for name in sorted(checker.ADDONS)]
     lines += ['INFO odoo.addons.%s.tests.test_control: Starting Control.test_guard ...' % name
               for name in sorted(checker.TEST_PACKAGES)]
-    lines += ["INFO odoo.tests.result: 0 failed, 0 error(s) of 210 tests when loading database 'jakh_staging_a'"]
+    lines += ["INFO odoo.tests.result: 0 failed, 0 error(s) of 240 tests when loading database 'jakh_staging_a'"]
     return '\n'.join(lines)
 
 
 class NativeLogTests(unittest.TestCase):
     def test_complete_run_records_scope_without_log_contents(self):
         result = checker.check_log(fixture())
-        self.assertEqual((result['tests'], result['failures'], result['errors']), (210, 0, 0))
-        self.assertEqual(len(result['loaded_addons']), 11)
-        self.assertEqual(len(result['started_test_packages']), 11)
+        self.assertEqual((result['tests'], result['failures'], result['errors']), (240, 0, 0))
+        self.assertEqual(len(result['loaded_addons']), 12)
+        self.assertEqual(len(result['started_test_packages']), 12)
 
     def test_missing_or_multiple_completion_summaries_fail(self):
         for text in ['process exited zero', fixture() + '\n' + fixture()]:
@@ -30,7 +30,7 @@ class NativeLogTests(unittest.TestCase):
 
     def test_failures_errors_wrong_database_and_truncated_suite_fail(self):
         for old, new in [('0 failed', '1 failed'), ('0 error(s)', '1 error(s)'),
-                         ("'jakh_staging_a'", "'other'"), ('210 tests', '8 tests')]:
+                         ("'jakh_staging_a'", "'other'"), ('240 tests', '8 tests'), ('240 tests', '232 tests')]:
             with self.subTest(new=new), self.assertRaises(ValueError):
                 checker.check_log(fixture().replace(old, new))
 
@@ -40,7 +40,9 @@ class NativeLogTests(unittest.TestCase):
                        'INFO odoo.addons.jakh_designer.tests.',
                        'INFO odoo.modules.loading: Module jakh_portal ',
                        'INFO odoo.addons.jakh_resources.tests.',
-                       'INFO odoo.addons.jakh_workflow.tests.']:
+                       'INFO odoo.addons.jakh_workflow.tests.',
+                       'INFO odoo.modules.loading: Module jakh_meeting ',
+                       'INFO odoo.addons.jakh_meeting.tests.']:
             text = '\n'.join(line for line in fixture().splitlines() if not line.startswith(prefix))
             with self.subTest(prefix=prefix), self.assertRaises(ValueError):
                 checker.check_log(text)

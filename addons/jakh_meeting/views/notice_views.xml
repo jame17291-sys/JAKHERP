@@ -1,0 +1,79 @@
+<odoo>
+  <record id="view_recording_notice_form" model="ir.ui.view">
+    <field name="name">jakh.meeting.recording.notice.form</field>
+    <field name="model">jakh.meeting.recording.notice</field>
+    <field name="arch" type="xml">
+      <form create="0" delete="0" duplicate="0">
+        <header>
+          <button name="action_approve" type="object" string="Approve notice for use" class="btn-primary"
+                  invisible="state == 'approved'" groups="jakh_meeting.group_meeting_recording_admin"
+                  context="{'jakh_reviewed_version': version}"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="note">
+            Every participant reads this text before agreeing to be recorded. Editing it starts a new version and
+            switches recording off until another meeting recording administrator approves it. Have it reviewed by
+            your counsel and a translator.
+          </div>
+          <group>
+            <field name="name"/>
+            <field name="version"/>
+            <field name="edited_by_id"/>
+            <field name="edited_on"/>
+            <field name="approved_by_id"/>
+            <field name="approved_on"/>
+          </group>
+          <notebook>
+            <page name="english" string="English">
+              <field name="text_en" nolabel="1"/>
+            </page>
+            <page name="arabic" string="Arabic">
+              <field name="text_ar" nolabel="1" class="text-end" dir="rtl"/>
+            </page>
+            <page name="versions" string="Approved versions">
+              <field name="version_ids" nolabel="1">
+                <list>
+                  <field name="version"/>
+                  <field name="edited_by_id"/>
+                  <field name="approved_by_id"/>
+                  <field name="approved_on"/>
+                  <field name="sha256"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_recording_notice_version_form" model="ir.ui.view">
+    <field name="name">jakh.meeting.recording.notice.version.form</field>
+    <field name="model">jakh.meeting.recording.notice.version</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0" duplicate="0">
+        <sheet>
+          <group>
+            <field name="version"/>
+            <field name="edited_by_id"/>
+            <field name="approved_by_id"/>
+            <field name="approved_on"/>
+            <field name="sha256"/>
+          </group>
+          <group string="English">
+            <field name="text_en" nolabel="1" colspan="2"/>
+          </group>
+          <group string="Arabic">
+            <field name="text_ar" nolabel="1" colspan="2" class="text-end" dir="rtl"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_recording_notice" model="ir.actions.act_window">
+    <field name="name">Recording notice</field>
+    <field name="res_model">jakh.meeting.recording.notice</field>
+    <field name="view_mode">form</field>
+    <field name="res_id" ref="recording_notice"/>
+  </record>
+</odoo>

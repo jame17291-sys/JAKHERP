@@ -1,0 +1,31 @@
+<odoo>
+  <!-- A starting text that states only how the system works. The owner's counsel and a
+       translator review it, and another recording administrator approves it, before use. -->
+  <data noupdate="1">
+    <record id="recording_notice" model="jakh.meeting.recording.notice">
+      <field name="name">Meeting recording notice</field>
+      <field name="text_en">This meeting is being recorded on the JAKH ERP recording server.
+
+What is recorded: the video, audio and shared screens of participants who agree to be recorded. Participants who do not agree stay in the meeting with their microphone and camera off.
+
+Who can watch: the person who started the recording, participants who agreed before the recording ended, and the company's meeting recording administrators.
+
+How long it is kept: for the number of days shown below. It is then deleted automatically, unless an administrator places it on legal hold. Copies can remain in system backups until those backups expire.
+
+Your choices: agree to be recorded, stay without your microphone and camera, or leave the meeting.
+
+This notice cannot stop other participants from recording their own screens with other tools.</field>
+      <field name="text_ar">يُسجَّل هذا الاجتماع على خادم التسجيل في JAKH ERP.
+
+ما يُسجَّل: الفيديو والصوت والشاشات المشتركة للمشاركين الذين يوافقون على تسجيلهم. يبقى المشاركون الذين لا يوافقون في الاجتماع مع إيقاف الميكروفون والكاميرا.
+
+من يمكنه المشاهدة: الشخص الذي بدأ التسجيل، والمشاركون الذين وافقوا قبل انتهاء التسجيل، ومسؤولو تسجيلات الاجتماعات في الشركة.
+
+مدة الاحتفاظ: عدد الأيام المبيّن أدناه، ثم يُحذف التسجيل تلقائيًا ما لم يضعه مسؤول تحت الحجز القانوني. قد تبقى نسخ منه في النسخ الاحتياطية للنظام حتى انتهاء مدتها.
+
+خياراتك: الموافقة على تسجيلك، أو البقاء دون ميكروفون أو كاميرا، أو مغادرة الاجتماع.
+
+لا يمكن لهذا الإشعار منع المشاركين الآخرين من تسجيل شاشاتهم بأدوات أخرى.</field>
+    </record>
+  </data>
+</odoo>

@@ -35,6 +35,13 @@ to reports and automations.
 authority for current container, image and volume identities; the checkpoint
 table below is historical.
 
+**Meeting recording (`jakh_meeting`, not released):** a twelfth addon records Discuss video
+calls through an Odoo SFU media server, with consent from every participant, project and
+company scope, retention and legal hold. It is off by default and does nothing until an SFU is
+deployed and every readiness check passes. `docs/MEETING-RECORDING.md` lists what it does and
+the owner's steps (SFU key file, internal upload listener, two administrators approving the
+notice, release tooling) before it is switched on anywhere.
+
 The ERP working tree preserves all later uncommitted/untracked files. The
 retained Git remote is https://github.com/JameelKhab/JAKH.git (moved on 26 October 2026 from
 https://github.com/jame17291-sys/JAKHERP.git, now an archive); its local

@@ -28,6 +28,7 @@ node tests/test_designer_frontend.mjs
 node tests/test_admin_identity_frontend.mjs
 node tests/test_editor_spreadsheet_identity_frontend.mjs
 node tests/test_ui_identity_frontend.mjs
+node tests/test_meeting_recording_frontend.mjs
 ```
 
 The reviewed RTLCSS 4.3.0 compiler is already installed in
