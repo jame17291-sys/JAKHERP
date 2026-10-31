@@ -315,7 +315,14 @@ class ProjectControlEntry(models.Model):
             return False
         source = source.sudo()
         if source_model == 'jakh.project.actual.feed':
-            return 'internal_hire' if source.actual_type == 'plant' else 'labour'
+            if source.actual_type != 'plant':
+                return 'labour'
+            # A booking's actual cost lands in its commitment's source (hired in, borrowed or internal
+            # hire, by who owns the unit), so committed and incurred net by source; a correction follows
+            # its original. Plant feeds without a booking are internal hire.
+            feed = source.correction_of_id or source
+            booking = self.env['jakh.resource.assignment'].sudo().search([('actual_feed_id', '=', feed.id)], limit=1)
+            return booking._jakh_cost_source() if booking else 'internal_hire'
         if source_model == 'jakh.project.variation':
             return 'subcontract' if source.variation_type == 'subcontract' else 'other'
         if source_model == 'jakh.cost.allocation.line':

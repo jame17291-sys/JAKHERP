@@ -10,14 +10,17 @@ appended, never edited. A rate card changed later never touches an allocated boo
 
 Day count (decision 6): hourly rates count working hours, day and week rates working days on the
 company's working calendar without its public holidays (the UAE official holidays the company loads),
-and a month rate the calendar month, or 26 working days where the company counts so.
+and a month rate the calendar month, each day of it the booking touches counting whole (decision 7: a
+unit on a month rate is charged every day it is on site), or 26 working days where the company counts so.
 
-Only Finance sets internal rates and changes a booking's actual cost, with a reason (decision 4);
-project managers read them, and the plant team sees quantities only (decision 2). jakh_resources
-takes the rate from approved internal rate cards; without one, the plant register entry's hourly rate.
+Only Finance (Directors included) sets internal rates and changes a booking's actual cost, with a
+reason (decision 4); project managers read them, and the plant team sees quantities only (decision 2).
+jakh_resources takes the rate from approved internal rate cards; without one, the plant register
+entry's hourly rate. A booking's actual cost carries its commitment's cost source, so committed and
+incurred net by source (hired in, borrowed or internal hire).
 """
 import math
-from datetime import UTC
+from datetime import UTC, timedelta
 from zoneinfo import ZoneInfo
 
 from dateutil.relativedelta import relativedelta
@@ -205,7 +208,8 @@ class ResourceAssignment(models.Model):
         if self.filtered(lambda row: row.state == 'approved') and set(values) - {'actual_hours', 'completion_reference'} - FINANCE_COST_FIELDS:
             raise UserError(_('Cancel and replace an approved allocation before changing its resource, timing or scope.'))
         if set(values) & FINANCE_COST_FIELDS and not self.env.su:
-            self._jakh_check_cost_change(values.get('actual_cost', 0.0), values.get('actual_cost_reason'))
+            # The amount and its reason go together: a reason alone would make the current amount Finance's.
+            self._jakh_check_cost_change(values['actual_cost'] if 'actual_cost' in values else None, values.get('actual_cost_reason'))
             result = super().write({**values, 'actual_cost_override': True})
             self._jakh_audit_cost_change()
             return result
@@ -265,13 +269,15 @@ class ResourceAssignment(models.Model):
         if end <= start:
             return 0.0
         if basis == 'month' and not company.jakh_plant_month_26_days:
-            months, cursor, stop_at = 0.0, start.replace(tzinfo=None), end.replace(tzinfo=None)
-            while cursor < stop_at:
-                first = cursor.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-                following = first + relativedelta(months=1)
-                stop = min(stop_at, following)
-                months += (stop - cursor) / (following - first)
-                cursor = stop
+            # A month rate covers the calendar month: each local day the booking touches counts whole,
+            # as a share of its own month, so a booking over every working day of a month is one month
+            # whatever the hours of its first and last day. An end at midnight does not touch that day.
+            months, day, last = 0.0, start.date(), (end - timedelta(microseconds=1)).date()
+            while day <= last:
+                month_end = day + relativedelta(day=31)
+                stop = min(last, month_end)
+                months += ((stop - day).days + 1) / month_end.day
+                day = stop + timedelta(days=1)
             return float_round(months, precision_digits=4)
         if calendar:
             work = calendar.get_work_duration_data(start, end, compute_leaves=True)
@@ -357,14 +363,18 @@ class ResourceAssignment(models.Model):
             self._jakh_commit(cost, quantity)
 
     def _jakh_check_cost_change(self, amount, reason):
+        """Finance changes an allocated booking's actual cost, giving the amount (``None``: not given)
+        and the reason together."""
         if not self.env.user.has_group(RATE_KEEPER):
             raise AccessError(_('Only Finance changes the actual cost of a booking; it follows the rate frozen at allocation.'))
         if self.filtered(lambda row: row.state != 'approved'):
             raise UserError(_('Change the actual cost of an allocated booking before its actual cost is prepared.'))
+        if amount is None:
+            raise UserError(_('Give the actual cost of the booking together with the reason for it.'))
         if not (reason or '').strip():
             raise UserError(_('Give the reason for changing the actual cost of the booking.'))
         if not math.isfinite(amount or 0.0) or (amount or 0.0) < 0:
-            raise ValidationError(_('Use a valid allocation period, capacity between zero and 100, and non-negative actuals.'))
+            raise ValidationError(_('The actual cost of a booking cannot be negative.'))
 
     def _jakh_audit_cost_change(self):
         for row in self.sudo():
@@ -401,7 +411,8 @@ class ResourceAssignment(models.Model):
             self.env['jakh.audit.event']._append(row.company_id, 'resource_allocation.closed_early', row, {
                 'end_at': fields.Datetime.to_string(moment), 'reason': reason})
             booking.message_post(body=_('Ended early on %(moment)s: %(reason)s', moment=fields.Datetime.to_string(moment), reason=reason))
-            booking._jakh_release_unused(booking._jakh_rated_cost(quantity), quantity)
+            # The booking keeps at least its minimum, in quantity as in amount.
+            booking._jakh_release_unused(booking._jakh_rated_cost(quantity), max(quantity, booking.minimum_quantity))
         return True
 
     def action_jakh_change_actual_cost(self):

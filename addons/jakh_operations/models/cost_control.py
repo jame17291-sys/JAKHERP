@@ -82,7 +82,7 @@ class ProductCategory(models.Model):
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
-    jakh_budget_check = fields.Selection([('block', 'Block over-budget orders'), ('warn', 'Warn in the order history'), ('none', 'Off')],
+    jakh_budget_check = fields.Selection([('block', 'Block over-budget commitments'), ('warn', 'Warn in the document history'), ('none', 'Off')],
                                          string='Budget check on purchase orders and plant bookings', default='block', required=True,
                                          help='Applies when a purchase-order line is charged to a WBS line without a requisition, '
                                               'and when plant is allocated to a WBS line at an internal rate.')

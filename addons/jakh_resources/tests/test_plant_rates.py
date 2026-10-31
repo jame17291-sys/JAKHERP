@@ -7,11 +7,14 @@ quantities, never amounts; and the upgrade gives each booking already allocated 
 import importlib.util
 from datetime import date, datetime, time, timedelta
 
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.modules.module import get_module_path
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools import SQL
 
 MONDAY = date(2026, 11, 9)
 
@@ -88,6 +91,11 @@ class TestPlantRates(TransactionCase):
         return self.Entry.search([('source_model', '=', booking._name), ('source_id', '=', booking.id),
                                   ('entry_type', '=', 'commitment')], order='id')
 
+    def row_version(self, record):
+        """The physical version of a row: any UPDATE gives it a new one; a lock alone does not."""
+        self.env.cr.execute(SQL('SELECT ctid::text FROM %s WHERE id = %s', SQL.identifier(record._table), record.id))
+        return self.env.cr.fetchone()[0]
+
     def test_finance_approves_rate_cards_and_project_managers_only_read_them(self):
         Rates = self.env['jakh.equipment.rate']
         for user in (self.pm, self.plant):
@@ -123,7 +131,18 @@ class TestPlantRates(TransactionCase):
             inside.with_user(self.controller).action_approve()
         later.with_user(self.controller).action_retire()
         self.assertEqual(later.state, 'retired')
+        # Approving touches the key's row as well as locking it: under REPEATABLE READ a concurrent
+        # approval that waited on the lock then fails to serialise and retries with a fresh snapshot,
+        # instead of approving an overlapping card from its old one.
+        before = self.row_version(self.cranes)
         inside.with_user(self.controller).action_approve()
+        self.assertNotEqual(self.row_version(self.cranes), before)
+        # Finance duplicates a card to change a rate: the copy is a new draft card, with no approval.
+        duplicate = later.with_user(self.finance).copy({'unit_rate': 1900, 'date_from': date(2027, 1, 1)})
+        self.assertEqual((duplicate.state, duplicate.submitted_by, duplicate.approved_by, duplicate.approved_at, duplicate.unit_rate),
+                         ('draft', self.env['res.users'], self.env['res.users'], False, 1900))
+        draft_copy = duplicate.with_user(self.finance).copy()
+        self.assertEqual((draft_copy.state, draft_copy.category_id), ('draft', self.cranes))
         # Approval rules apply through the engine (binding 47); Finance's own approval stays the last step.
         self.assertIn('jakh.equipment.rate', self.env['jakh.approval.rule']._jakh_recommended_rules())
         rule = self.env['jakh.approval.rule'].with_user(self.director).create({
@@ -234,6 +253,8 @@ class TestPlantRates(TransactionCase):
         Dialog = self.env['jakh.resource.cost.override'].with_user(self.finance).with_context(action['context'])
         with self.assertRaises(UserError), self.cr.savepoint():
             Dialog.create({'actual_cost': 700, 'reason': '   '}).action_apply()
+        with self.assertRaisesRegex(ValidationError, 'cannot be negative'), self.cr.savepoint():
+            Dialog.create({'actual_cost': -500, 'reason': 'QA credit from the supplier'}).action_apply()
         Dialog.create({'actual_cost': 700, 'reason': 'QA agreed with the supplier'}).action_apply()
         booking.invalidate_recordset()
         self.assertEqual((booking.actual_cost, booking.actual_cost_override, booking.actual_cost_reason),
@@ -241,10 +262,17 @@ class TestPlantRates(TransactionCase):
         events = self.env['jakh.audit.event'].search([('resource_model', '=', booking._name), ('resource_id', '=', booking.id),
                                                       ('operation', '=', 'resource_allocation.actual_cost_set')])
         self.assertEqual(events.actor_id, self.finance)
-        # A Director changes it on the booking, and also needs the reason.
-        with self.assertRaises(UserError), self.cr.savepoint():
-            booking.with_user(self.director).write({'actual_cost': 650})
+        # A Director (Finance too) gives the amount and the reason together: a reason alone would make
+        # whatever amount the booking holds Finance's.
+        for values in ({'actual_cost': 650}, {'actual_cost_reason': 'QA corrected after the supplier visit'}):
+            with self.subTest(values=values), self.assertRaises(UserError), self.cr.savepoint():
+                booking.with_user(self.director).write(values)
         booking.with_user(self.director).write({'actual_cost': 650, 'actual_cost_reason': 'QA corrected after the supplier visit'})
+        # On the booking's form the actual cost is read-only: Finance and Directors change it in the dialog.
+        form = self.env.ref('jakh_operations.resource_assignment_form')
+        arch = etree.fromstring(self.env['jakh.resource.assignment'].with_user(self.director).get_view(form.id)['arch'])
+        self.assertIn(arch.xpath("//field[@name='actual_cost']")[0].get('readonly'), ('1', 'True'))
+        self.assertTrue(arch.xpath("//button[@name='action_jakh_change_actual_cost']"))
         # The actuals carry Finance's amount; what the booking did not use is no longer committed.
         booking.with_user(self.pm).write({'actual_hours': 40, 'completion_reference': 'QA crane log'})
         booking.with_user(self.pm).action_prepare_actual()
@@ -282,6 +310,43 @@ class TestPlantRates(TransactionCase):
         self.assertEqual(self.committed(week), 0)
         with self.assertRaises(UserError), self.cr.savepoint():
             week._jakh_close_at(dubai(MONDAY + timedelta(days=1)), 'QA cancelled already')
+        # Ending early below the card's minimum keeps the minimum, in quantity as in amount.
+        pump = self.machine('QA pump with a minimum')
+        self.card(resource_id=pump.jakh_resource_ids.id, unit_rate=1000, minimum_quantity=10)
+        fortnight = self.book(pump, dubai(MONDAY), dubai(MONDAY + timedelta(days=14)))
+        self.assertEqual((fortnight.planned_quantity, self.committed(fortnight)), (12, 12000))
+        fortnight._jakh_close_at(dubai(MONDAY + timedelta(days=3)), 'QA pump off-hired')
+        held = self.commitments(fortnight)
+        self.assertEqual((fortnight.planned_quantity, sum(held.mapped('amount')), sum(held.mapped('quantity'))), (3, 10000, 10))
+
+    def test_a_hired_in_unit_commits_and_incurs_in_one_cost_source(self):
+        Account = self.env['account.account']
+        companies = [Command.set(self.company.ids)]
+        cost = Account.create({'name': 'QA hire cost', 'code': 'QPR901', 'account_type': 'expense_direct_cost', 'company_ids': companies})
+        clearing = Account.create({'name': 'QA hire clearing', 'code': 'QPR902', 'account_type': 'expense', 'company_ids': companies})
+        journal = self.env['account.journal'].create({'name': 'QA plant rates', 'code': 'QPRJ', 'type': 'general', 'company_id': self.company.id})
+        for machine in (self.hired, self.crane):
+            machine.jakh_resource_ids.write({'cost_journal_id': journal.id, 'expense_account_id': cost.id, 'clearing_account_id': clearing.id})
+        # Finance agrees a rate for the hired unit itself; the type's card prices the company's own crane.
+        self.card(resource_id=self.hired.jakh_resource_ids.id, unit_rate=800)
+        self.card(category_id=self.cranes.id, unit_rate=1500)
+        hired = self.book(self.hired, dubai(MONDAY), dubai(MONDAY + timedelta(days=7)))
+        owned = self.book(self.crane, dubai(MONDAY), dubai(MONDAY + timedelta(days=7)))
+        hired._jakh_close_at(dubai(MONDAY + timedelta(days=3)), 'QA off-hired early')
+        for booking in (hired, owned):
+            booking.with_user(self.pm).write({'actual_hours': 20, 'completion_reference': 'QA log ' + booking.name})
+            booking.with_user(self.pm).action_prepare_actual()
+            booking.actual_feed_id.with_user(self.director).action_accept()
+        # Commitment, release and actual cost of one booking share its source, so committed and incurred
+        # net by source in the cost analysis: hired in for the hired unit, internal hire for the company's.
+        for booking, source, amounts in ((hired, 'hire_in', [4800, -2400]), (owned, 'internal_hire', [9000])):
+            with self.subTest(source=source):
+                commitments = self.commitments(booking)
+                actual = self.Entry.search([('source_model', '=', 'jakh.project.actual.feed'), ('source_id', '=', booking.actual_feed_id.id)])
+                self.assertEqual(commitments.mapped('amount'), amounts)
+                self.assertEqual((actual.amount, actual.entry_type), (sum(amounts), 'actual_cost'))
+                self.assertEqual(set((commitments | actual).mapped('cost_source')), {source})
+                self.assertEqual((commitments | actual).equipment_id, booking.resource_id.equipment_id)
 
     def test_day_count_follows_the_company_calendar_and_uae_holidays(self):
         booking = self.book(self.crane, dubai(MONDAY), dubai(MONDAY + timedelta(days=7)), approve=False)
@@ -298,6 +363,13 @@ class TestPlantRates(TransactionCase):
         self.assertEqual(month(date(2026, 11, 1), date(2026, 12, 1)), 1)
         self.assertEqual(month(date(2026, 11, 16), date(2026, 12, 1)), 0.5)
         self.assertAlmostEqual(month(date(2026, 11, 16), date(2026, 12, 16)), 0.5 + 15 / 31, places=4)
+        # Every day of the month on site is the whole month, whatever the hours of the first and last day;
+        # each day touched counts whole (decision 7: charged every day on site).
+        self.assertEqual(booking._jakh_period_quantity(dubai(date(2026, 11, 1), 7), dubai(date(2026, 11, 30), 18), 'month'), 1)
+        self.assertAlmostEqual(booking._jakh_period_quantity(dubai(date(2026, 11, 3), 7), dubai(date(2026, 11, 3), 18), 'month'), 1 / 30,
+                               places=4)
+        self.assertAlmostEqual(booking._jakh_period_quantity(dubai(date(2026, 11, 30), 7), dubai(date(2026, 12, 1), 18), 'month'),
+                               1 / 30 + 1 / 31, places=4)
         self.company.jakh_plant_month_26_days = True
         self.assertAlmostEqual(week('month'), 5 / 26, places=4)
 
@@ -327,6 +399,8 @@ class TestPlantRates(TransactionCase):
             bookings |= self.book(self.crane, dubai(MONDAY + timedelta(days=offset)), dubai(MONDAY + timedelta(days=offset + 7)), approve=False)
             # As before 31 October 2026: allocated without a frozen rate or a commitment.
             self.env.cr.execute('UPDATE jakh_resource_assignment SET state = %s WHERE id = %s', [state, bookings[-1:].id])
+        # A project manager typed the second booking's actual cost, which preparing its actuals then posted.
+        self.env.cr.execute('UPDATE jakh_resource_assignment SET actual_hours = 10, actual_cost = 5000 WHERE id = %s', [bookings[1].id])
         bookings.invalidate_recordset()
         path = get_module_path('jakh_resources') + '/migrations/20.0.1.8.0/post-migrate.py'
         spec = importlib.util.spec_from_file_location('jakh_resources_post_migrate_20_0_1_8_0', path)
@@ -342,8 +416,20 @@ class TestPlantRates(TransactionCase):
             self.assertEqual((len(fact), fact.amount, fact.quantity, fact.equipment_id, fact.cost_source, fact.date),
                              (1, 4800, 48, self.crane, 'internal_hire', fields.Date.context_today(fact)))
             self.assertIn('Opening commitment', fact.notes)
+            self.assertNotIn('2026', fact.notes, 'The note names no date: the fact is dated the upgrade day')
             self.assertEqual((booking.rate_basis, booking.unit_rate, booking.planned_quantity), ('hour', 100, 48))
         self.assertFalse(self.commitments(bookings[2]) | self.commitments(bookings[3]))
+        # The typed amount is kept as the one Finance set, with its reason, audited once however often it runs.
+        typed, untyped = bookings[1], bookings[0]
+        self.assertEqual((typed.actual_cost, typed.actual_cost_override, untyped.actual_cost_override), (5000, True, False))
+        self.assertIn('before rates were frozen', typed.actual_cost_reason)
+        self.assertEqual(self.env['jakh.audit.event'].search_count([
+            ('resource_model', '=', typed._name), ('resource_id', 'in', bookings.ids), ('operation', '=', 'resource_allocation.actual_cost_set')]), 1)
+        # Preparing its actuals posts the typed amount, not ten hours at the frozen rate; it cost more
+        # than its commitment, which it keeps.
+        typed.with_user(self.pm).write({'completion_reference': 'QA crane log typed before'})
+        typed.with_user(self.pm).action_prepare_actual()
+        self.assertEqual((typed.state, typed.actual_cost, typed.actual_feed_id.amount, self.committed(typed)), ('completed', 5000, 5000, 4800))
         # Cancelling one now releases what it holds, against its opening fact.
         bookings[0].with_user(self.pm).action_cancel()
         self.assertEqual(self.commitments(bookings[0]).mapped('amount'), [4800, -4800])

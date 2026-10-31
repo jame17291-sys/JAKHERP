@@ -368,8 +368,10 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   approves it. Only one approved card per machine, type or category is in force on a day: approving an
   open-ended card ends the earlier open-ended one the day before, and any other overlap is refused.
   Approved cards do not change; Finance retires them and adds a new card from the day the new rate
-  applies. Project managers, planners, commercial staff and auditors read cards; the plant team does
-  not see them (decision 2).
+  applies (duplicating a card gives a new draft). Approvals of cards for the same machine, type or
+  category are serialised: each locks and touches that key's row, so two Finance users approving
+  overlapping cards at the same moment cannot both succeed. Project managers, planners, commercial
+  staff and auditors read cards; the plant team does not see them (decision 2).
 - **Which rate a booking takes.** On allocation, the most specific approved card in force on the
   booking's first day (in the company's time zone): the machine's own, then its type's, then
   its category's. Type and category cards apply to company-owned and leased plant only (decision 12);
@@ -381,34 +383,44 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Day count** (decision 6). Hourly rates count working hours and day rates working days on the
   company's working calendar, without its public holidays (the UAE official MoHRE holidays the company
   loads as global leaves); a week is the calendar's working days in a week. A month rate covers the
-  calendar month, part months pro rata; a company setting (Purchase settings › Internal plant hire)
-  counts a month as 26 working days instead. The planned quantity is the booked period in the basis'
-  unit times the share of the unit booked.
+  calendar month: each day of a month the booking touches counts whole, as a share of that month, so a
+  booking over every day of a month is one month whatever the hours of its first and last day (units
+  on a month rate are charged every day they are on site, decision 7); a company setting (Purchase
+  settings › Internal plant hire) counts a month as 26 working days instead. The planned quantity is
+  the booked period in the basis' unit times the share of the unit booked.
 - **Commitment at allocation.** A plant booking records a commitment of planned quantity × rate (at
   least the minimum quantity) on its WBS line in the project-control ledger, with its cost type (from
-  the machine's category), cost source (internal hire for owned and leased plant) and machine. The
-  company's budget check runs first, shared with direct purchase-order lines (block, warn or off):
+  the machine's category), cost source (internal hire for owned and leased plant, hired in or
+  borrowed for those units) and machine; the actual cost from the booking's feed takes the same cost
+  source, so committed and incurred net by source in the cost analysis. The company's budget check
+  runs first, shared with direct purchase-order lines (block, warn or off):
   blocked, the booking stays a draft; warned, the booking's history says so without amounts, because
   the plant team reads bookings. Cancelling records the negative change; completing for less than the
   commitment releases the rest; a server method ends a booking early (`_jakh_close_at`, for transfers,
   off-hire and breakdowns in later slices) and releases the time it no longer holds, audited with its
-  reason. Releases net against the booking's first commitment, in its cost type, source and machine.
-  Facts are appended, never edited.
+  reason; ending below the card's minimum keeps the minimum, in quantity as in amount. Releases net
+  against the booking's first commitment, in its cost type, source and machine. Facts are appended,
+  never edited. The budget check's choices read "Block over-budget commitments" and "Warn in the
+  document history", since they cover orders and bookings.
 - **Actual cost.** When actuals are prepared, the frozen rate prices the booking: the actual hours for
   an hourly rate, the booked period for day, week and month rates, at least the minimum quantity.
-  Project managers no longer type it. Finance changes it, with a reason, while the booking is
-  allocated: from a "Change actual cost" dialog (Finance reads bookings but does not edit them) or, for
-  Directors, on the booking. The reason stays on the booking, the change is tracked and audited, and
-  the feed carries Finance's amount.
+  Project managers no longer type it: on the booking's form it is read-only. Finance (Directors
+  included) changes it, with a reason, while the booking is allocated, from the "Change actual cost"
+  dialog (Finance reads bookings but does not edit them); the amount and its reason always go
+  together, and a negative amount is refused. The reason stays on the booking, the change is tracked
+  and audited, and the feed carries Finance's amount.
 - **Who sees what** (decision 2). Rates, amounts and the committed cost of a booking are for people
   with financial data (project managers, Finance, Directors, auditors); the plant team sees the rate
   basis, planned and minimum quantities and hours. Only Finance sets the plant register entry's hourly
   rate; project managers read it.
 - **Bookings allocated before the upgrade** (critique 24) get one opening commitment each: their terms
   are frozen as at their first day (no card is approved yet, so their hourly rate) and one fact, dated
-  the upgrade day and noted as an opening commitment, is appended. Bookings that already hold a
-  commitment are skipped, so running it again adds nothing; completed and cancelled bookings are left
-  alone. Cancelling an old booking then releases what it holds.
+  the upgrade day and noted as an opening commitment (the note names no date), is appended. Bookings
+  that already hold a commitment are skipped, so running it again adds nothing; completed and cancelled
+  bookings are left alone. Cancelling an old booking then releases what it holds. An actual cost a
+  project manager had typed on a booking still allocated is kept as Finance's amount, with a reason
+  saying it was typed before the upgrade, audited once, so preparing its actuals posts that amount as
+  before rather than the frozen rate.
 - **Workspaces:** Project managers and project accountants see Internal rate cards; Directors, the CFO,
   accountants and auditors through their full menu. The plant team does not.
 

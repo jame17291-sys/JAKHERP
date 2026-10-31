@@ -16343,13 +16343,13 @@ msgstr "يُطبَّق عندما يُحمَّل بند أمر شراء على �
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__block
-msgid "Block over-budget orders"
-msgstr "منع الأوامر المتجاوزة للميزانية"
+msgid "Block over-budget commitments"
+msgstr "منع الالتزامات المتجاوزة للميزانية"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__warn
-msgid "Warn in the order history"
-msgstr "التنبيه في سجل الأمر"
+msgid "Warn in the document history"
+msgstr "التنبيه في سجل المستند"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__none
@@ -19992,6 +19992,18 @@ msgstr "تُثبَّت عند تخصيص الحجز: فترة الحجز بوح�
 #: code:addons/jakh_operations/models/resource_workflow.py:0
 msgid "Give the reason for changing the actual cost of the booking."
 msgstr "اذكر سبب تغيير التكلفة الفعلية للحجز."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Give the actual cost of the booking together with the reason for it."
+msgstr "اذكر التكلفة الفعلية للحجز مع سبب تغييرها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "The actual cost of a booking cannot be negative."
+msgstr "لا يمكن أن تكون التكلفة الفعلية للحجز سالبة."
 
 #. module: jakh_operations
 #. odoo-python

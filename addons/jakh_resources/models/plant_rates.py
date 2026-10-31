@@ -24,9 +24,7 @@ from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools import SQL
-
-from odoo.addons.jakh_operations.models.procurement import require_role
+from odoo.addons.jakh_operations.models.procurement import lock_records, require_role
 from odoo.addons.jakh_operations.models.resource_workflow import RATE_BASES, ResourceAssignment as BaseAssignment
 
 FINANCIAL = 'jakh_core.group_financial'
@@ -34,6 +32,8 @@ KEYS = ('resource_id', 'category_id', 'product_category_id')
 MONEY = ('unit_rate', 'standby_rate', 'cost_ownership', 'cost_depreciation', 'cost_repairs', 'cost_insurance', 'cost_fuel')
 # Who owns a unit decides whether type and category cards apply to it (decision 12: leases are charged like owned plant).
 CARD_OWNERSHIP = ('owned', 'leased')
+# The reason kept with an actual cost typed on a booking before the upgrade (stored data, in English like the ledger's notes).
+KEPT_ACTUAL_COST = 'Typed on the booking before rates were frozen on bookings; kept at the upgrade as its actual cost.'
 
 
 class EquipmentRate(models.Model):
@@ -71,7 +71,8 @@ class EquipmentRate(models.Model):
     cost_fuel = fields.Monetary(string='Fuel', groups=FINANCIAL, help='Information only: what the rate recovers.')
     note = fields.Text(string='Notes')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected'),
-                              ('retired', 'Retired')], string='Status', default='draft', required=True, readonly=True, tracking=True, index=True)
+                              ('retired', 'Retired')], string='Status', default='draft', required=True, readonly=True, tracking=True, index=True,
+                             copy=False)
     submitted_by = fields.Many2one('res.users', string='Submitted by', readonly=True, copy=False)
     approved_by = fields.Many2one('res.users', string='Approved by', readonly=True, copy=False)
     approved_at = fields.Datetime(string='Approved on', readonly=True, copy=False)
@@ -142,10 +143,13 @@ class EquipmentRate(models.Model):
                                                  rate=rate.display_name, other=clash.display_name))
 
     def _jakh_lock_key(self):
-        """Serialise approvals of cards for the same machine, type or category: lock its row."""
+        """Serialise approvals of cards for the same machine, type or category: lock its row and touch
+        it, so a concurrent approval that waited on the lock fails to serialise and retries with a fresh
+        snapshot, in which it sees this approval (REPEATABLE READ; a lock alone would let it continue
+        with its old snapshot and approve an overlapping card)."""
         for rate in self:
             _name, key = rate._jakh_key()
-            self.env.cr.execute(SQL('SELECT id FROM %s WHERE id = %s FOR UPDATE', SQL.identifier(key._table), key.id))
+            lock_records(key.sudo(), budget=True)
 
     def _transition(self, **values):
         result = super(EquipmentRate, self.sudo()).write(values)
@@ -261,11 +265,12 @@ class ResourceAssignment(models.Model):
 
     @api.model
     def _jakh_open_commitments(self):
-        """Opening commitments for bookings allocated before 31 October 2026 (critique 24), so that
-        cancelling or closing one releases what it holds. Each freezes the terms in force on its first
-        day (with no rate cards approved yet, its plant register entry's hourly rate) and appends one
-        fact dated today, without a budget check: the booking was allocated already. Bookings with a
-        commitment are left alone, so running it again adds nothing. The ledger is never edited."""
+        """Opening commitments for bookings allocated before rates were frozen on bookings (critique 24),
+        so that cancelling or closing one releases what it holds. Each freezes the terms in force on its
+        first day (with no rate cards approved yet, its plant register entry's hourly rate) and appends
+        one fact dated the upgrade day, without a budget check: the booking was allocated already.
+        Bookings with a commitment are left alone, so running it again adds nothing. The ledger is never
+        edited, and the fact's note names no date, since the upgrade day is the fact's own date."""
         Entry = self.env['jakh.project.control.entry'].sudo()
         opened = self.browse()
         for booking in self.sudo().search([('state', '=', 'approved')], order='id'):
@@ -277,6 +282,19 @@ class ResourceAssignment(models.Model):
                 super(BaseAssignment, booking).write(terms)
             booking._jakh_commit(booking._jakh_rated_cost(booking.planned_quantity),
                                  max(booking.planned_quantity, booking.minimum_quantity),
-                                 notes='Opening commitment of a booking allocated before 31 October 2026')
+                                 notes='Opening commitment of a booking allocated before rates were frozen on bookings (upgrade)')
             opened |= booking
         return opened
+
+    @api.model
+    def _jakh_keep_entered_actual_costs(self):
+        """Before rates were frozen on bookings, project managers typed a booking's actual cost, and
+        preparing its actuals posted the typed amount. A booking still allocated with an amount typed
+        keeps it: the amount becomes the one Finance set, with a reason saying so, and the change is
+        audited, so preparing its actuals posts that amount rather than the frozen rate. Bookings whose
+        amount Finance set already are left alone, so running it again changes nothing."""
+        kept = self.sudo().search([('state', '=', 'approved'), ('actual_cost', '!=', 0), ('actual_cost_override', '=', False)], order='id')
+        for booking in kept:
+            super(BaseAssignment, booking).write({'actual_cost_override': True, 'actual_cost_reason': KEPT_ACTUAL_COST})
+        kept._jakh_audit_cost_change()
+        return kept
