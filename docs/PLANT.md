@@ -435,58 +435,85 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   applies. Units on day, week or month rates are charged every day they are on site, whatever the diary
   says (decision 7, critique 35). An hourly rate charges the hours **approved** site diaries record for
   the booking (critique 34), plus standby at the standby rate. The minimum quantity of the rate is charged
-  on the final period. A machine charged by the hour that no approved diary names keeps its old evidence:
-  the actual hours entered when the booking is completed. One charge per booking and period start; a
-  hired-in or borrowed unit at a zero rate is not charged (its supplier's bill is its cost).
+  on the final period. Each month of an hourly booking takes its own evidence: approved diaries where they
+  name the machine that month; otherwise (a month before diaries named machines, or one the site did not
+  record) the actual hours the project manager enters at completion, which are the booking's hours less the
+  diary hours charged, charged on the last such month (completion asks for them while such a month
+  exists). That month keeps the actual hours as its evidence afterwards. One charge per booking and period
+  start; a hired-in or borrowed unit at a zero rate is not charged (its supplier's bill is its cost). The
+  calendar, the month convention and the time zone are frozen on the booking with its rate (shown under
+  "Rate frozen at allocation"), so a company changing its working week or month convention re-prices
+  nothing already allocated; public holidays loaded later on that calendar still count.
 - **When.** A monthly run on the first of the month, and the plant team's "Prepare internal hire charges"
   on the list, charge every month that has ended except a booking's final one, which completing the
   booking charges. The plant team has no new rights (decision 3): the server checks the caller's role
-  (plant team, project managers for their projects, Finance, Directors), writes as superuser and records
-  the real user on the charge ("Prepared by") and in the audit trail. A booking that cannot be charged
-  now (its WBS line or project closed) is listed with the reason and the others go on.
+  (plant team, project managers for their projects, Finance, Directors), refuses managed users whose
+  business records are read-only, writes as superuser and records the real user on the charge ("Prepared
+  by") and in the audit trail. A booking that cannot be charged now (its WBS line or project closed) is
+  listed with the reason and the others go on. Completed bookings are looked at again for three months
+  after they end; later changes are Finance's to post as verified feeds.
 - **Posting.** Each charge prepares one verified plant feed (external id `charge:<id>`), which Finance
   accepts through the existing feed path: Dr the project's cost account with the project's analytic
-  account / Cr the plant register entry's clearing account, or its machine category's recovery account.
-  The recovery account is an expense account, so recovered plant cost reduces plant cost instead of
-  counting as revenue, and its credit carries the **plant cost centre** (Purchase settings › Internal plant
-  hire, Finance only), which acceptance requires when plant cost is recovered on an expense account; plant
-  cost is never credited to income (critique 27). The facts name the machine, take the machine's cost
+  account / Cr a **recovery account**: the plant register entry's clearing account when it is an expense
+  account, otherwise its machine type's or category's recovery account (for internal hire charges this
+  refines the S01 account precedence). The recovery account is an expense account, so recovered plant cost
+  reduces plant cost instead of counting as revenue, and its credit carries the **plant cost centre**
+  (Purchase settings › Internal plant hire, Finance only), which acceptance requires when plant cost is
+  recovered on an expense account; plant cost is never credited to income (critique 27). An entry with no
+  recovery account anywhere keeps crediting its clearing account (for example a balance-sheet accrual), and
+  Data quality (Z09) lists each allocated booking of it as "Internal hire without a recovery account" until
+  Finance sets one. The facts name the machine, take the machine's cost
   type and the booking's cost source (internal hire for owned and leased plant). A charge dated in a
   locked accounting period posts on the first day of the next open one, also when the period was locked
   after the charge was prepared (the move is audited).
-- **Completing a booking** charges what is left (the final month, with the minimum) and takes the sum of
-  its charges as its actual cost; the commitment above it is released as before. A booking whose actual
-  cost Finance set with a reason is charged that amount once, for the whole booking, and is not charged
-  by month. A booking with charges is completed, not cancelled; Finance corrects its cost through its
-  feeds, not by typing it. Typing the actual cost of a hired-in or borrowed booking is refused (critique 25).
-  Labour crews are costed through timesheets and keep one feed at completion.
+- **Completing a booking** charges what is left (the final month, with the minimum) and takes its charges,
+  less the cost corrections Finance accepted against their feeds, as its actual cost; the commitment above
+  it is released, keeping the quantity its charges charged. Finance's later corrections and rejections move
+  the completed booking's cost and commitment at once. A booking whose actual cost Finance set with a reason
+  is charged that amount once, for the whole booking, and is not charged by month; when Finance set it
+  after rejecting the first month's charge, that charge carries Finance's amount. The charge says only
+  "Actual cost set by Finance": Finance's reason stays on the booking, which the plant team does not read.
+  A booking with charges is completed, not cancelled; Finance corrects its cost through its feeds, not by
+  typing it. Typing the actual cost of a hired-in or borrowed booking is refused (critique 25). Labour
+  crews are costed through timesheets and keep one feed at completion.
+- **Returned early.** Allocated bookings cannot change their timing, and a charged one cannot be cancelled:
+  the project manager records when the unit came back ("Returned early" on the booking, with the reason).
+  The booking ends then through the audited early close, so its final charge stops there, months charged
+  after it are credited and the rest of its commitment is released.
 - **Later changes are corrections, never edits.** Hours approved late, idle causes decided again and
   holidays loaded later change what a month should be charged: the next run appends a further charge, or
-  a credit against the period's accepted feed (each at most what is left of it), with what changed. A
-  period waiting for Finance is not corrected until Finance decides; a charge Finance rejects is prepared
-  again at the next run.
+  a credit against the period's accepted feed (each at most what is left of it), with what changed, in the
+  cost type and source of the charge it corrects. A period waiting for Finance is not corrected until
+  Finance decides. A charge or correction Finance rejects stays rejected until what its month should be
+  charged changes again; Finance or a Director may also prepare it again from the charge ("Prepare again").
 - **Site diaries name their machines** (critique 34). A diary's equipment line may name a machine of the
   plant register (one line per unit), its operator, the hours worked, the hours idle and why: no work,
   breakdown, weather, waiting for materials, access or instructions, or caused by the client. JAKH finds the
   booking that holds the machine on that project that day. No work and breakdowns stay with the plant
   department (decision 7); weather, waiting and the client are standby, charged at the standby rate to
-  machines charged by the hour once confirmed. Free-text lines stay for plant outside the register; on an
-  approved diary from 31 October 2026 they, and machines no booking holds that day, are data-quality
-  exceptions (Z09); earlier diaries could not name machines and are not listed.
+  machines charged by the hour once confirmed. A line keeps finding its booking: when the diary is
+  approved, and when a booking of that machine, project and days is allocated, cancelled or ends early,
+  the lines not charged yet are matched again (so a booking cancelled and replaced passes its lines on). A
+  machine works and stands idle at most 24 hours a day over every site diary of that day. Free-text lines
+  stay for plant outside the register; on an approved diary from 31 October 2026 they, and machines no
+  allocated or completed booking holds that day, are data-quality exceptions (Z09); earlier diaries could
+  not name machines and are not listed.
 - **Who decides what the project pays.** The site engineer records the cause; the plant team or the
   project manager confirms it once the diary is submitted, or decides another with its reason (Plant &
   Equipment › Hire charges › Plant hours from site diaries: causes to confirm, standby, machines, months). Whoever
-  prepared the diary does not confirm it (a Director may). The plant team does not read site diaries: it
-  reads the machines' lines there and confirms through server methods, audited. Charged hours are frozen;
-  a cause decided again after charging is corrected in the next charge.
-- **Client-caused standby** (critique 46) is linked to its claim in the claims register on the diary line
-  (the charge lists its claims for those who read claims); confirmed without a claim, the project manager
-  gets a to-do on the diary to record one.
+  prepared the diary does not confirm it (a Director may), nor does a managed user whose business records
+  are read-only. The plant team does not read site diaries: it reads the machines' lines there and
+  confirms through server methods, audited. Charged hours are frozen; a cause decided again after charging
+  is corrected in the next charge.
+- **Client-caused standby** (critique 46) is linked to its claim in the claims register when the project
+  manager decides the cause (the line and the charge show claims only to those who read claims; site
+  engineers do not); confirmed without a claim, the project manager gets a to-do on the diary to record one.
 - **Hour meters** (critique 25): an approved diary adds each machine's worked hours to its meter, unless the
   meter was read on or after that day or the booking's completion already counted them; a completed
-  booking still adds its actual hours when no diary or reading counted them. Where-is now calls a machine
-  idle on a project from approved diaries of the last 7 days that name it with no hours worked, and from
-  its hour meter when no approved diary named it.
+  booking adds its actual hours less those its approved diaries added, unless the meter was read on the
+  machine during or after the booking. Where-is now calls a machine idle on a project from approved
+  diaries of the last 7 days that name it with no hours worked while none of those days' diaries still
+  waits for approval, and otherwise from its hour meter.
 - **Who sees what** (decision 2). The plant team, project managers (their projects), Finance, Directors and
   auditors read charges; amounts, rates and feeds are for people with financial data. Planners also read
   the plant hours. **Workspaces:** the Plant & Equipment Manager and project managers see both screens,

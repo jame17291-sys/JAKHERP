@@ -67,3 +67,7 @@ managed_readonly_jakh_equipment_diary_hours,managed readonly jakh equipment diar
 diary_cause_change_manager,Directors decide idle causes,jakh.diary.cause.change,jakh_core.group_manager,crud,
 diary_cause_change_pm,Project managers decide idle causes,jakh.diary.cause.change,jakh_core.group_project_manager,crud,
 diary_cause_change_plant,Plant team decides idle causes,jakh.diary.cause.change,jakh_core.group_plant,crud,
+managed_readonly_jakh_diary_cause_change,managed readonly jakh diary cause change,jakh.diary.cause.change,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+early_return_manager,Directors record early returns,jakh.resource.early.return,jakh_core.group_manager,crud,
+early_return_pm,Project managers record early returns,jakh.resource.early.return,jakh_core.group_project_manager,crud,
+managed_readonly_jakh_resource_early_return,managed readonly jakh resource early return,jakh.resource.early.return,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

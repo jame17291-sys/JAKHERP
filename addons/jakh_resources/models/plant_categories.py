@@ -206,13 +206,25 @@ class SiteResourceCosting(models.Model):
     _inherit = 'jakh.site.resource'
 
     def _jakh_cost_accounts(self):
-        """The entry's own accounts win; empty ones come from its machine's type, then category."""
+        """The entry's own accounts win; empty ones come from its machine's type, then category. Internal
+        hire charges credit a recovery account where there is one (``_jakh_recovery_account``)."""
         journal, expense, clearing = super()._jakh_cost_accounts()
         category = self.sudo().equipment_id.category_id
         if category:
             expense = expense or category._jakh_default_account('jakh_expense_account_id', self.company_id)
             clearing = clearing or category._jakh_default_account('jakh_recovery_account_id', self.company_id)
         return journal, expense, clearing
+
+    def _jakh_recovery_account(self):
+        """The account internal hire charged to projects is credited to (critique 27): a recovery (expense)
+        account, so it reduces plant cost. The entry's own clearing account when it is an expense account,
+        otherwise its machine type's or category's recovery account; empty when there is neither (the
+        charge then credits the clearing account, and Data quality lists the entry's bookings)."""
+        self.ensure_one()
+        entry = self.sudo()
+        if entry.clearing_account_id.account_type in EXPENSE_ACCOUNT_TYPES:
+            return entry.clearing_account_id
+        return entry.equipment_id.category_id._jakh_default_account('jakh_recovery_account_id', entry.company_id)
 
     def _jakh_cost_type(self):
         return self.sudo().equipment_id.category_id._jakh_cost_type() or super()._jakh_cost_type()

@@ -5,14 +5,19 @@ that holds it on that project that day, so the line's hours count for that booki
 charges. Each line records the hours worked, the hours idle and why (no work, breakdown, weather,
 waiting for materials, access or instructions, or caused by the client), and may name the operator.
 
+A line keeps finding its booking: when the diary is approved, and when a booking of that machine,
+project and day is allocated, cancelled or ends early, the lines not charged yet are matched again.
+Data quality (Z09) lists approved plant that no allocated or completed booking holds. A machine works
+and stands idle at most 24 hours a day, over every site diary of that day.
+
 Who decides what the project pays (critique 34): the site engineer records the cause, and the plant
 team or the project manager confirms it once the diary is submitted; whoever prepared the diary does
-not confirm it (a Director may). Only approved diaries count. For machines charged by the hour, worked
-hours are charged at the rate; idle hours for no work or a breakdown stay with the plant department
-(decision 7); idle hours for weather, waiting or the client are standby, charged at the standby rate
-once confirmed. Machines on day, week or month rates are charged every day on site whatever the
-diary says. Client-caused standby is linked to its claim in the claims register, or the project
-manager gets a to-do to record one (critique 46).
+not confirm it (a Director may), nor does a managed user whose business records are read-only. Only
+approved diaries count. For machines charged by the hour, worked hours are charged at the rate; idle
+hours for no work or a breakdown stay with the plant department (decision 7); idle hours for weather,
+waiting or the client are standby, charged at the standby rate once confirmed. Machines on day, week or
+month rates are charged every day on site whatever the diary says. Client-caused standby is linked to its claim in the claims register, or the project
+manager gets a to-do to record one (critique 46); only people who read claims see the link.
 
 Charged hours are frozen: the diary is a record of the day and its lines no longer change. A cause
 decided again later (with its reason) is posted at the next preparation as a correction of the charge.
@@ -33,6 +38,7 @@ from odoo.tools import SQL
 from odoo.addons.jakh_operations.models.procurement import require_role
 
 from .plant import BOOKING_READERS
+from .plant_categories import EXPENSE_ACCOUNT_TYPES
 from .whereabouts import HOLDING_STATES
 
 IDLE_CAUSES = [
@@ -50,6 +56,14 @@ FROZEN = {'equipment_id', 'hours', 'idle_hours', 'count', 'diary_id'}
 CONFIRMING = object()
 # Site diaries name their machines from this day (plan E3).
 DIARY_UNITS_FROM = date(2026, 10, 31)
+
+
+def refuse_read_only(env):
+    """Managed users whose business records are read-only may read charges and plant hours, never change
+    what a project pays: the server methods that write as superuser refuse them first."""
+    user = env.user
+    if user.jakh_access_managed and user.jakh_access_readonly:
+        raise AccessError(env._('Your access to business records is read-only.'))
 
 
 def local_day(company, day):
@@ -84,7 +98,7 @@ class SiteDiaryEquipment(models.Model):
     cause_confirmed_at = fields.Datetime(string='Cause confirmed on', readonly=True, copy=False)
     cause_note = fields.Char(string='Reason for the cause', readonly=True, copy=False,
                              help='Why the plant team or the project manager decided another cause than the one recorded on site.')
-    claim_id = fields.Many2one('jakh.claim', string='Claim', ondelete='restrict', index='btree_not_null',
+    claim_id = fields.Many2one('jakh.claim', string='Claim', ondelete='restrict', index='btree_not_null', groups=CLAIM_READERS,
                                domain="[('project_id', '=', project_id)]",
                                help='The claim in the claims register that recovers client-caused standby from the client.')
 
@@ -118,7 +132,9 @@ class SiteDiaryEquipment(models.Model):
                 continue
             if line.count != 1:
                 raise ValidationError(self.env._('A line naming a machine is for that one unit. Add a line for each machine.'))
-            if line.hours + line.idle_hours > 24:
+            # Over every line naming the machine on a site diary of that day, on any project.
+            same_day = self.sudo().search([('equipment_id', '=', line.equipment_id.id), ('diary_id.date', '=', line.diary_id.date)])
+            if sum(row.hours + row.idle_hours for row in same_day | line.sudo()) > 24:
                 raise ValidationError(self.env._('A machine cannot work and stand idle more than 24 hours in a day.'))
             if line.idle_hours > 0 and not line.idle_cause:
                 raise ValidationError(self.env._('Say why %(machine)s stood idle.', machine=line.equipment_id.display_name))
@@ -157,6 +173,18 @@ class SiteDiaryEquipment(models.Model):
             raise UserError(self.env._('These hours are charged to the project and stay on the diary.'))
         return super().unlink()
 
+    def _jakh_relink(self):
+        """Match these lines to the booking that holds their machine now, except lines a charge counted
+        (their hours are frozen). Runs as superuser for server flows."""
+        lines = self.sudo().filtered(lambda line: line.equipment_id)
+        counted = self.env['jakh.resource.charge'].sudo().search([('diary_line_ids', 'in', lines.ids), ('state', '!=', 'rejected')])
+        lines -= counted.diary_line_ids
+        if lines:
+            self.env.add_to_compute(lines._fields['assignment_id'], lines)
+            self.env.add_to_compute(lines._fields['resource_id'], lines)
+            lines.flush_recordset(['assignment_id', 'resource_id'])
+        return lines
+
     def _jakh_charged(self):
         """Whether an internal hire charge not rejected by Finance counted any of these lines."""
         ids = [line_id for line_id in self.ids if line_id]
@@ -169,6 +197,7 @@ class SiteDiaryEquipment(models.Model):
         the diary itself, so they act on the rows of Plant hours from site diaries they may read; the
         line is written as superuser and the change audited for the real user (decision 3)."""
         require_role(self.env, CONFIRMERS)
+        refuse_read_only(self.env)
         _ = self.env._
         Hours = self.env['jakh.equipment.diary.hours']
         now = fields.Datetime.now()
@@ -238,13 +267,54 @@ class SiteDiary(models.Model):
     def action_approve(self):
         result = super().action_approve()
         lines = self.sudo().equipment_line_ids
-        # A machine booked after the diary was written is found now, before its hours count.
-        unmatched = lines.filtered(lambda line: line.equipment_id and not line.assignment_id)
-        if unmatched:
-            self.env.add_to_compute(lines._fields['assignment_id'], unmatched)
-            self.env.add_to_compute(lines._fields['resource_id'], unmatched)
-            unmatched.flush_recordset(['assignment_id', 'resource_id'])
+        # A machine booked after the diary was written, or whose booking was cancelled and replaced, is
+        # found now, before its hours count.
+        lines.filtered(lambda line: line.equipment_id and line.assignment_id.state not in HOLDING_STATES)._jakh_relink()
         lines._jakh_record_meter()
+        return result
+
+
+class ResourceAssignment(models.Model):
+    _inherit = 'jakh.resource.assignment'
+
+    def _jakh_diary_lines(self):
+        """Site diary lines naming this booking's machine on its project during its days, read as superuser."""
+        self.ensure_one()
+        booking = self.sudo()
+        equipment = booking.resource_id.equipment_id
+        if not equipment:
+            return self.env['jakh.site.diary.equipment'].sudo()
+        zone = booking._jakh_calendar()[1]
+        first = booking.start_at.replace(tzinfo=UTC).astimezone(zone).date()
+        last = (booking.end_at.replace(tzinfo=UTC).astimezone(zone) - timedelta(microseconds=1)).date()
+        return self.env['jakh.site.diary.equipment'].sudo().search([
+            ('equipment_id', '=', equipment.id), ('project_id', '=', booking.project_id.id),
+            ('diary_id.date', '>=', first), ('diary_id.date', '<=', last)])
+
+    def _jakh_relink_diary_lines(self, lines=None):
+        """Site diaries name machines, not bookings: when a booking starts or stops holding its machine,
+        the lines it covers (or covered) find the booking that holds the machine now."""
+        Lines = self.env['jakh.site.diary.equipment'].sudo()
+        found = Lines.browse() if lines is None else lines
+        if lines is None:
+            for booking in self:
+                found |= booking._jakh_diary_lines() | Lines.search([('assignment_id', '=', booking.id)])
+        return found._jakh_relink()
+
+    def action_approve(self):
+        result = super().action_approve()
+        self._jakh_relink_diary_lines()
+        return result
+
+    def action_cancel(self):
+        result = super().action_cancel()
+        self._jakh_relink_diary_lines()
+        return result
+
+    def _jakh_close_at(self, moment, reason):
+        lines = self.env['jakh.site.diary.equipment'].sudo().search([('assignment_id', 'in', self.ids)])
+        result = super()._jakh_close_at(moment, reason)
+        self._jakh_relink_diary_lines(lines)
         return result
 
 
@@ -312,6 +382,7 @@ class DiaryHours(models.Model):
 
     def action_change_cause(self):
         require_role(self.env, CONFIRMERS)
+        refuse_read_only(self.env)
         self.check_access('read')
         return {'type': 'ir.actions.act_window', 'res_model': 'jakh.diary.cause.change', 'view_mode': 'form',
                 'views': [(False, 'form')], 'target': 'new', 'name': self.env._('Decide the idle cause'),
@@ -347,15 +418,28 @@ class DiaryCauseChange(models.TransientModel):
 
 class DataQualityIssue(models.Model):
     """Z09 (critique 59): plant on an approved site diary that names no machine of the plant register, or
-    a machine no booking holds on that project that day. Its hours cannot be charged to the project. Diaries
-    name their machines from 31 October 2026; earlier diaries could not and are not listed."""
+    a machine no allocated or completed booking holds on that project that day (a cancelled one does not).
+    Its hours cannot be charged to the project. Diaries name their machines from 31 October 2026; earlier
+    diaries could not and are not listed.
+
+    Also (critique 27): an allocated plant booking with a rate whose internal hire would credit no
+    recovery (expense) account, because neither its plant register entry's clearing account nor its
+    machine's type or category recovery account is one. Its charges then credit the clearing account, and
+    the recovery does not reduce plant cost; Finance sets a recovery account."""
     _inherit = 'jakh.data.quality.issue'
     _depends = {
         'jakh.site.diary.equipment': ['diary_id', 'equipment_id', 'assignment_id', 'name'],
         'jakh.site.diary': ['company_id', 'project_id', 'date', 'state'],
+        'jakh.resource.assignment': ['state', 'resource_id', 'project_id', 'wbs_id', 'company_id', 'start_at', 'rate_basis',
+                                     'unit_rate', 'standby_rate'],
+        'jakh.site.resource': ['kind', 'name', 'clearing_account_id', 'equipment_id'],
+        'maintenance.equipment': ['category_id'],
+        'maintenance.equipment.category': ['jakh_parent_id', 'jakh_recovery_account_id'],
+        'account.account': ['account_type'],
     }
 
-    kind = fields.Selection(selection_add=[('diary_plant_unbooked', 'Site diary plant not linked to a booked machine')])
+    kind = fields.Selection(selection_add=[('diary_plant_unbooked', 'Site diary plant not linked to a booked machine'),
+                                           ('plant_hire_no_recovery', 'Internal hire without a recovery account')])
 
     @api.model
     def _jakh_quality_queries(self):
@@ -364,5 +448,20 @@ class DataQualityIssue(models.Model):
                           diary.date, line.name::varchar, 'jakh.site.diary'::varchar, diary.id, NULL::numeric
                      FROM jakh_site_diary_equipment line
                      JOIN jakh_site_diary diary ON diary.id = line.diary_id
-                    WHERE diary.state = 'approved' AND line.assignment_id IS NULL AND diary.date >= %s""", DIARY_UNITS_FROM),
+                     LEFT JOIN jakh_resource_assignment booking ON booking.id = line.assignment_id
+                    WHERE diary.state = 'approved' AND (booking.id IS NULL OR booking.state NOT IN %s)
+                      AND diary.date >= %s""", HOLDING_STATES, DIARY_UNITS_FROM),
+            SQL("""SELECT booking.id::bigint * 100 + 4, 'plant_hire_no_recovery', booking.company_id, booking.project_id, booking.wbs_id,
+                          booking.start_at::date, resource.name::varchar, 'jakh.site.resource'::varchar, resource.id, NULL::numeric
+                     FROM jakh_resource_assignment booking
+                     JOIN jakh_site_resource resource ON resource.id = booking.resource_id
+                     LEFT JOIN account_account clearing ON clearing.id = resource.clearing_account_id
+                     LEFT JOIN maintenance_equipment machine ON machine.id = resource.equipment_id
+                     LEFT JOIN maintenance_equipment_category kind ON kind.id = machine.category_id
+                     LEFT JOIN maintenance_equipment_category parent ON parent.id = kind.jakh_parent_id
+                    WHERE booking.state = 'approved' AND resource.kind = 'plant' AND booking.rate_basis IS NOT NULL
+                      AND (COALESCE(booking.unit_rate, 0) <> 0 OR COALESCE(booking.standby_rate, 0) <> 0)
+                      AND (clearing.account_type IS NULL OR clearing.account_type NOT IN %s)
+                      AND kind.jakh_recovery_account_id IS NULL AND parent.jakh_recovery_account_id IS NULL""",
+                EXPENSE_ACCOUNT_TYPES),
         ]

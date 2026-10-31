@@ -18,8 +18,9 @@ Statuses, the first that applies:
 - Overdue return: nothing holds the machine now, and the booking that ended last is still allocated
   (its actuals not prepared, nor cancelled), so it has not been confirmed back from that project.
 - Idle on a project: booked for at least 7 days, and approved site diaries of the last 7 days name
-  the machine with no hours worked (plan E3). A machine no approved diary of those days names is idle
-  when the hour meter has not moved over the last 7 days although it was read in them.
+  the machine with no hours worked, while no diary of those days still waiting for approval names it
+  (plan E3). A machine whose diaries of those days do not decide it is idle when the hour meter has
+  not moved over the last 7 days although it was read in them.
 - On a project: a booking holds it.
 - Hired in, not booked: a hired-in unit nothing holds (waiting for work or off-hire).
 - Available: everything else.
@@ -136,11 +137,13 @@ class EquipmentWhereabouts(models.Model):
                   FROM jakh_equipment_meter_reading
                  GROUP BY equipment_id
             ), diary AS (
+                -- Approved diaries decide only when none of the same days still waits for approval.
                 SELECT line.equipment_id, SUM(line.hours) AS worked
                   FROM jakh_site_diary_equipment line
                   JOIN jakh_site_diary sheet ON sheet.id = line.diary_id
-                 WHERE line.equipment_id IS NOT NULL AND sheet.state = 'approved' AND sheet.date >= %(since)s
+                 WHERE line.equipment_id IS NOT NULL AND sheet.date >= %(since)s
                  GROUP BY line.equipment_id
+                HAVING BOOL_AND(sheet.state = 'approved')
             )
             SELECT CASE WHEN booking.assignment_id IS NULL THEN e.id * 4
                         WHEN twin.withheld THEN booking.assignment_id * 4 + 2

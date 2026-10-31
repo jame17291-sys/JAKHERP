@@ -3,6 +3,7 @@ import ast
 from pathlib import Path
 import re
 import unittest
+import xml.etree.ElementTree as ET
 
 import polib
 
@@ -96,6 +97,25 @@ class TestArabicCatalogs(unittest.TestCase):
                       'spreadsheet_dashboard.spreadsheet_dashboard_menu_root',
                       'spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration'):
             self.assertIn('model:ir.ui.menu,name:' + xmlid, references)
+
+    def test_plant_hire_charge_screens_have_arabic_view_terms(self):
+        """The engine imports view terms per view: a term needs an entry that names the view it is on, or
+        Arabic users read English there, as on Plant hours from site diaries before the plan E3 review."""
+        module = ADDONS / 'jakh_resources'
+        references = {}
+        for entry in polib.pofile(str(module / 'i18n/ar.po')):
+            for reference, line in entry.occurrences:
+                references.setdefault(reference, set()).add(entry.msgid)
+        for record in ET.parse(module / 'views/resource_charge_views.xml').iter('record'):
+            if record.get('model') != 'ir.ui.view':
+                continue
+            terms = set()
+            for node in record.find("field[@name='arch']").iter():
+                terms.update(node.get(name) for name in ('string', 'help', 'sum', 'confirm', 'placeholder') if node.get(name))
+                if node.tag == 'p' and (node.text or '').strip():
+                    terms.add(' '.join(node.text.split()))
+            with self.subTest(view=record.get('id')):
+                self.assertFalse(terms - references.get('model_terms:ir.ui.view,arch_db:jakh_resources.' + record.get('id'), set()))
 
 
 if __name__ == '__main__':

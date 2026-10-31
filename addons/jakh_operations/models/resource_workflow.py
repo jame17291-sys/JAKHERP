@@ -12,6 +12,9 @@ Day count (decision 6): hourly rates count working hours, day and week rates wor
 company's working calendar without its public holidays (the UAE official holidays the company loads),
 and a month rate the calendar month, each day of it the booking touches counting whole (decision 7: a
 unit on a month rate is charged every day it is on site), or 26 working days where the company counts so.
+The calendar, the month convention and the time zone are frozen with the rate terms, so a company that
+changes its working week or its month convention later does not re-price bookings already allocated;
+public holidays loaded later on that calendar still count.
 
 Only Finance (Directors included) sets internal rates and changes a booking's actual cost, with a
 reason (decision 4); project managers read them, and the plant team sees quantities only (decision 2).
@@ -41,6 +44,7 @@ RATE_BASES = [('hour', 'Per hour'), ('day', 'Per day'), ('week', 'Per week'), ('
 # agreed rate Finance gives them.
 OWNERSHIP_COST_SOURCES = {'owned': 'internal_hire', 'leased': 'internal_hire', 'hired_in': 'hire_in', 'borrowed': 'borrowed'}
 FINANCE_COST_FIELDS = {'actual_cost', 'actual_cost_reason'}
+MONTH_COUNTS = [('calendar', 'The calendar month'), ('26_days', '26 working days')]
 
 # Who owns a unit or crew (31 October 2026, plan E1). Hired-in and borrowed units start at a zero
 # internal rate: the supplier's bill (or the lender's terms) is their cost, so an internal hire
@@ -180,13 +184,22 @@ class ResourceAssignment(models.Model):
     planned_quantity = fields.Float(string='Planned quantity', readonly=True, copy=False, digits=(16, 4), aggregator=False,
                                     help='Frozen when the booking is allocated: the booked period in the rate basis\' unit, '
                                          'times the share of the unit booked.')
+    # The day count is frozen with the rate (decision 6): a company that changes its working calendar or
+    # its month convention later does not re-price bookings already allocated.
+    rate_calendar_id = fields.Many2one('resource.calendar', string='Working calendar', readonly=True, copy=False, ondelete='restrict',
+                                       help='Frozen when the booking is allocated: the company\'s working calendar, on which day and week '
+                                            'rates count working days. Public holidays loaded later on it still count.')
+    rate_month_count = fields.Selection(MONTH_COUNTS, string='Month rates count', readonly=True, copy=False,
+                                        help='Frozen when the booking is allocated: whether a month rate covers the calendar month or '
+                                             '26 working days.')
+    rate_tz = fields.Char(string='Day count time zone', readonly=True, copy=False)
     committed_cost = fields.Monetary(string='Committed', compute='_compute_committed_cost', groups=FINANCIAL,
                                      help='The commitment this booking holds on its WBS line: planned quantity times the rate, '
                                           'less what cancelling, closing early or completing for less released.')
     actual_cost_override = fields.Boolean(string='Actual cost set by Finance', readonly=True, copy=False, groups=FINANCIAL)
     actual_cost_reason = fields.Text(string='Reason for the actual cost', readonly=True, copy=False, groups=FINANCIAL, tracking=True)
     _server_fields = {'state', 'approved_by', 'actual_feed_id', 'rate_basis', 'unit_rate', 'standby_rate', 'minimum_quantity',
-                      'planned_quantity', 'actual_cost_override'}
+                      'planned_quantity', 'actual_cost_override', 'rate_calendar_id', 'rate_month_count', 'rate_tz'}
 
     @api.model_create_multi
     def create(self, values_list):
@@ -254,23 +267,34 @@ class ResourceAssignment(models.Model):
         return {'rate_basis': 'hour', 'unit_rate': self.resource_id.sudo().hourly_rate, 'standby_rate': 0.0, 'minimum_quantity': 0.0}
 
     def _jakh_calendar(self):
-        """The company's working calendar and the company's time zone, in which its days are counted."""
+        """The working calendar and the time zone in which the booking's days are counted: those frozen
+        at allocation, or the company's for a booking allocated before they were frozen."""
         self.ensure_one()
+        booking = self.sudo()
         company = self.company_id or self.env.company
+        if booking.rate_month_count:
+            return booking.rate_calendar_id, ZoneInfo(booking.rate_tz or company.tz or 'Asia/Dubai')
         return company.resource_calendar_id.sudo(), ZoneInfo(company.tz or 'Asia/Dubai')
+
+    def _jakh_month_26_days(self):
+        """Whether a month rate counts 26 working days: as frozen at allocation, else the company's setting."""
+        self.ensure_one()
+        booking = self.sudo()
+        if booking.rate_month_count:
+            return booking.rate_month_count == '26_days'
+        return (self.company_id or self.env.company).jakh_plant_month_26_days
 
     def _jakh_period_quantity(self, start_at, end_at, basis):
         """The quantity of a period in a rate basis' unit, for the whole unit (decision 6). Hours and
-        days are working time on the company's working calendar, without its public holidays; a week is
+        days are working time on the booking's working calendar, without its public holidays; a week is
         the calendar's working days in a week; a month is the calendar month, or 26 working days."""
         self.ensure_one()
-        company = self.company_id or self.env.company
         calendar, zone = self._jakh_calendar()
         start = start_at.replace(tzinfo=UTC).astimezone(zone)
         end = end_at.replace(tzinfo=UTC).astimezone(zone)
         if end <= start:
             return 0.0
-        if basis == 'month' and not company.jakh_plant_month_26_days:
+        if basis == 'month' and not self._jakh_month_26_days():
             # A month rate covers the calendar month: each local day the booking touches counts whole,
             # as a share of its own month, so a booking over every working day of a month is one month
             # whatever the hours of its first and last day. An end at midnight does not touch that day.
@@ -297,6 +321,10 @@ class ResourceAssignment(models.Model):
         terms = self._jakh_rate_terms(self.start_at.replace(tzinfo=UTC).astimezone(self._jakh_calendar()[1]).date())
         quantity = self._jakh_period_quantity(self.start_at, self.end_at, terms['rate_basis'])
         terms['planned_quantity'] = float_round(quantity * self.capacity_percent / 100, precision_digits=4)
+        # The day count that priced the planned quantity is frozen with it.
+        calendar, zone = self._jakh_calendar()
+        terms.update(rate_calendar_id=calendar.id, rate_tz=zone.key,
+                     rate_month_count='26_days' if self._jakh_month_26_days() else 'calendar')
         return terms
 
     def _jakh_rated_cost(self, quantity):

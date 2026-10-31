@@ -110,9 +110,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    internal rate cards that Finance approves, frozen on each booking, and booking commitments after the
    budget check (opening commitments for bookings allocated before); S06 monthly internal hire charges
    from approved site diaries and the booked period, which Finance accepts (recovery on the plant cost
-   centre, locked periods posting in the next open one, corrections appended), and site diaries that
-   name their machines, with idle causes the plant team or the project manager confirms. Details:
-   `docs/PLANT.md`.
+   centre, locked periods posting in the next open one, corrections appended, a unit returned early
+   charged only to its return, the day count frozen with the rate), and site diaries that name their
+   machines, with idle causes the plant team or the project manager confirms. Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

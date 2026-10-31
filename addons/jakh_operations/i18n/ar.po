@@ -20157,3 +20157,38 @@ msgstr "تُحتسب تكلفة الوحدة المستأجرة أو المست�
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "Only a feed not accepted yet can move to the next open period."
 msgstr "لا يُنقل إلى الفترة المحاسبية المفتوحة التالية إلا قيد تكلفة لم يُقبل بعد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__rate_calendar_id
+msgid "Working calendar"
+msgstr "تقويم العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__rate_calendar_id
+msgid "Frozen when the booking is allocated: the company's working calendar, on which day and week rates count working days. Public holidays loaded later on it still count."
+msgstr "يُجمَّد عند تخصيص الحجز: تقويم عمل الشركة الذي تُحتسب عليه أيام العمل للأسعار اليومية والأسبوعية. وتظل العطل الرسمية المحمَّلة عليه لاحقًا محتسبة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__rate_month_count
+msgid "Month rates count"
+msgstr "احتساب الأسعار الشهرية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__rate_month_count
+msgid "Frozen when the booking is allocated: whether a month rate covers the calendar month or 26 working days."
+msgstr "يُجمَّد عند تخصيص الحجز: هل يغطي السعر الشهري الشهر التقويمي أم 26 يوم عمل."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_month_count__calendar
+msgid "The calendar month"
+msgstr "الشهر التقويمي"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_month_count__26_days
+msgid "26 working days"
+msgstr "26 يوم عمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__rate_tz
+msgid "Day count time zone"
+msgstr "المنطقة الزمنية لاحتساب الأيام"

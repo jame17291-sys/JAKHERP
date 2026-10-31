@@ -8,7 +8,8 @@ notice hours, JAKH opens one preventive request; closing it records the service
 at the hours then on the meter. A completed project booking adds its actual hours
 to the meter unless the meter was read during or after the booking. From plan E3
 (31 October 2026), an approved site diary adds the worked hours of each machine it
-names (diary_plant.py), so a long booking keeps the meter and servicing moving.
+names (diary_plant.py), so a long booking keeps the meter and servicing moving; a
+completed booking then adds only the hours its approved diaries did not.
 """
 import math
 
@@ -197,15 +198,20 @@ class ResourceAssignment(models.Model):
         return result
 
     def _jakh_record_meter(self):
-        """Add a completed booking's actual hours to its machine's meter, once. Skipped when the
-        meter was read during or after the booking: that reading already counts those hours."""
+        """Add a completed booking's actual hours to its machine's meter, once, less the hours approved
+        site diaries of the booking added already (plan E3). Skipped when the meter was read on the
+        machine during or after the booking: that reading already counts those hours."""
         Readings = self.env['jakh.equipment.meter.reading'].sudo()
         for booking in self.filtered(lambda row: row.state == 'completed' and row.actual_hours > 0):
             equipment = booking.resource_id.sudo().equipment_id
             if not equipment or Readings.search_count([('booking_id', '=', booking.id)]):
                 continue
-            if Readings.search_count([('equipment_id', '=', equipment.id), ('source', '!=', 'booking'),
+            if Readings.search_count([('equipment_id', '=', equipment.id), ('source', 'in', ('manual', 'correction')),
                                       ('date', '>=', fields.Date.to_date(booking.start_at))]):
                 continue
-            Readings.create({'equipment_id': equipment.id, 'hours': equipment.jakh_meter_hours + booking.actual_hours,
+            from_diaries = Readings.search([('diary_line_id.assignment_id', '=', booking.id)]).diary_line_id
+            hours = booking.actual_hours - sum(from_diaries.mapped('hours'))
+            if hours <= 0:
+                continue
+            Readings.create({'equipment_id': equipment.id, 'hours': equipment.jakh_meter_hours + hours,
                              'source': 'booking', 'booking_id': booking.id, 'note': booking.completion_reference})

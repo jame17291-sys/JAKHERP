@@ -11,24 +11,36 @@ and one calendar month the booking touches (the first and last months clipped to
   standby at the standby rate for idle hours the client or the job caused, once the plant team or the
   project manager confirmed the cause; idle hours for lack of work or a breakdown are not charged.
 The booked share of the unit applies to periods; diary hours are the booking's own. The minimum
-quantity of the rate is charged on the final period. A booking no approved diary names that is charged
-by the hour keeps its old evidence: the actual hours entered when it is completed.
+quantity of the rate is charged on the final period. Each month of an hourly booking takes its own
+evidence: approved diaries where they name the machine in that month; otherwise (a month before diaries
+named machines on 31 October 2026, or one the site did not record) the actual hours the project manager
+enters at completion, less the diary hours charged, which completion charges on the last such month and
+which then stays its evidence. A booking returned early is ended then through "Returned early" (an
+audited early close), so its final charge stops there; months charged beyond it are credited.
 
 The monthly run (and the plant team's "Prepare internal hire charges", decision 3: no new rights; the
-server checks the caller's role, writes as superuser and audits the real user) charges every month that
-has ended except a booking's final one, which its completion charges. Each charge prepares one verified
-plant feed that Finance accepts through the existing feed path: Dr the project's cost account (project
-analytic account) / Cr the plant register entry's clearing account, or its machine category's recovery
-account. A recovery account is an expense account, so recovered plant cost reduces plant cost rather
-than counting as revenue, and its credit carries the plant cost centre's analytic account (critique 27).
+server checks the caller's role, refuses managed read-only users, writes as superuser and audits the
+real user) charges every month that has ended except a booking's final one, which its completion
+charges. Each charge prepares one verified plant feed that Finance accepts through the existing feed
+path: Dr the project's cost account (project analytic account) / Cr a recovery account. The recovery
+account is an expense account, so recovered plant cost reduces plant cost rather than counting as
+revenue, and its credit carries the plant cost centre's analytic account (critique 27): the plant
+register entry's clearing account when it is an expense account, otherwise its machine type's or
+category's recovery account. An entry with neither keeps crediting its clearing account, and Data
+quality (Z09) lists its bookings for Finance.
 
 Charges are never edited. Hours approved late, causes decided again and holidays loaded later change
 what a month should be charged: the next run appends a correction, a further charge or a credit
-against the accepted feed (as feed corrections already are). A rejected charge is prepared again. A
-charge dated in a locked accounting period posts on the first day of the next open one, also when the
-period was locked after the charge was prepared. Completing a booking sums its charges as its actual
-cost and releases the commitment it no longer needs; a booking with charges is completed, not cancelled,
-and Finance corrects its cost through its feeds rather than by typing it.
+against the accepted feed (as feed corrections already are). The day count is frozen on the booking
+with its rate, so a company changing its working week or month convention re-prices nothing. A charge
+or correction Finance rejects stays rejected until what its month should be charged changes again, or
+Finance or a Director prepares it again. A charge dated in a locked accounting period posts on the first
+day of the next open one, also when the period was locked after the charge was prepared. Completing a
+booking takes its charges, less the cost corrections Finance accepted against them, as its actual cost
+and releases the commitment it no longer needs; a booking with charges is completed, not cancelled, and
+Finance corrects its cost through its feeds rather than by typing it. When Finance set a booking's
+actual cost after rejecting its charges, completion charges that amount once. Completed bookings are
+looked at again for three months after they end; later changes are Finance's to post.
 """
 import logging
 from datetime import UTC, datetime, time, timedelta
@@ -45,7 +57,7 @@ from odoo.addons.jakh_operations.models.execution_controls import SERVER_FEED
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, form_action, lock_records, require_role
 from odoo.addons.jakh_operations.models.resource_workflow import RATE_BASES, ResourceAssignment as BaseAssignment
 
-from .diary_plant import STANDBY_CAUSES
+from .diary_plant import STANDBY_CAUSES, refuse_read_only
 from .plant_categories import EXPENSE_ACCOUNT_TYPES
 
 _logger = logging.getLogger(__name__)
@@ -56,6 +68,11 @@ PREPARERS = ['group_plant', 'group_manager', 'group_project_manager', 'group_fin
 UNIT_LABELS = {'hour': 'hours', 'day': 'days', 'week': 'weeks', 'month': 'months'}
 INCOME_ACCOUNT_TYPES = ('income', 'income_other')
 QUANTITY_SOURCES = [('period', 'The booked period'), ('diary', 'Approved site diaries'), ('booking', "The booking's actual hours")]
+# Who may prepare again a charge or correction Finance rejected.
+DECIDERS = ['group_manager', 'group_finance']
+# Completed bookings are looked at again for this many months after they end (late diaries, causes decided
+# again, rejected charges); later changes are Finance's to post as verified feeds.
+COMPLETED_RESCAN_MONTHS = 3
 
 
 class ResourceCharge(models.Model):
@@ -180,7 +197,9 @@ class ResourceCharge(models.Model):
             'worked_hours': row['worked_hours'], 'idle_hours': row['idle_hours'], 'standby_hours': row['standby_hours'],
             'standby_quantity': row['standby_quantity'], 'unit_rate': booking.unit_rate, 'standby_rate': booking.standby_rate,
             'amount': row['amount'], 'amount_by_finance': row.get('amount_by_finance', False),
-            'cost_type': resource._jakh_cost_type(), 'cost_source': booking._jakh_cost_source(),
+            # A correction is reported where its original was, whatever the machine's category says now.
+            'cost_type': correction_of.cost_type if correction_of else resource._jakh_cost_type(),
+            'cost_source': correction_of.cost_source if correction_of else booking._jakh_cost_source(),
             'correction_of_id': correction_of.id if correction_of else False, 'reason': reason,
             'diary_line_ids': [Command.set(row['lines'].ids)], 'prepared_by': self.env.uid, 'prepared_at': fields.Datetime.now(),
         })
@@ -204,6 +223,8 @@ class ResourceCharge(models.Model):
             journal, expense, clearing = credits.journal_id, credits.expense_account_id, credits.offset_account_id
         else:
             journal, expense, clearing = resource._jakh_cost_accounts()
+            # Internal hire is credited to a recovery (expense) account where there is one (critique 27).
+            clearing = resource._jakh_recovery_account() or clearing
         day = charge._jakh_open_day(charge.period_end, journal)
         Feed = self.env['jakh.project.actual.feed'].sudo().with_company(charge.company_id).with_context(_jakh_server_feed=SERVER_FEED)
         reference = 'charge:%s' % charge.id
@@ -234,23 +255,38 @@ class ResourceCharge(models.Model):
         """Prepare a charge Finance rejected again, with what the period should be charged now."""
         self.ensure_one()
         self.sudo().write({
-            'quantity_source': row['quantity_source'], 'quantity': row['quantity'], 'minimum_added': row['minimum_added'],
-            'worked_hours': row['worked_hours'], 'idle_hours': row['idle_hours'], 'standby_hours': row['standby_hours'],
-            'standby_quantity': row['standby_quantity'], 'amount': row['amount'], 'diary_line_ids': [Command.set(row['lines'].ids)],
-            'prepared_by': self.env.uid, 'prepared_at': fields.Datetime.now(),
+            'period_end': row['period_end'], 'quantity_source': row['quantity_source'], 'quantity': row['quantity'],
+            'minimum_added': row['minimum_added'], 'worked_hours': row['worked_hours'], 'idle_hours': row['idle_hours'],
+            'standby_hours': row['standby_hours'], 'standby_quantity': row['standby_quantity'], 'amount': row['amount'],
+            'amount_by_finance': row.get('amount_by_finance', False), 'reason': row.get('reason', False),
+            'diary_line_ids': [Command.set(row['lines'].ids)], 'prepared_by': self.env.uid, 'prepared_at': fields.Datetime.now(),
         })
         self._jakh_post()
         return self
 
-    def _jakh_correct(self, booking, row, live):
+    def _jakh_differs(self, row):
+        """Whether ``row`` charges this charge's period otherwise than this charge did."""
+        self.ensure_one()
+        charge = self.sudo()
+        return (not charge.company_id.currency_id.is_zero(row['amount'] - charge.amount)
+                or any(float_compare(row[name], charge[name], precision_digits=4)
+                       for name in ('quantity', 'standby_quantity', 'minimum_added')))
+
+    def _jakh_correct(self, booking, row, live, again=False):
         """Append what changed since this period's charges were accepted: a further charge, or credits
-        against the accepted feeds of the period (the original first), each at most what is left of it."""
+        against the accepted feeds of the period (the original first), each at most what is left of it.
+        A change Finance rejected is not proposed again (``again``: it is) until the period changes again."""
         self.ensure_one()
         currency = booking.company_id.currency_id
         Charge = self.browse()
         delta = currency.round(row['amount'] - sum(live.mapped('amount')))
         if currency.is_zero(delta):
             return Charge
+        refused = self.sudo().correction_ids.filtered(lambda charge: charge.state == 'rejected' and charge.id > max(live.ids))
+        if refused and not again:
+            latest = max(refused.mapped('prepared_at'))
+            if currency.compare_amounts(sum(refused.filtered(lambda charge: charge.prepared_at == latest).mapped('amount')), delta) == 0:
+                return Charge
         change = {name: float_round(row[name] - sum(live.mapped(name)), precision_digits=4)
                   for name in ('quantity', 'minimum_added', 'worked_hours', 'idle_hours', 'standby_hours', 'standby_quantity')}
         reason = self.env._('Recounted after the charge: worked hours %(worked)s to %(new_worked)s, standby hours charged %(standby)s '
@@ -283,6 +319,7 @@ class ResourceCharge(models.Model):
         """Prepare the internal hire charges of every month that has ended, for the bookings the caller may
         read (decision 3: plant, project managers, Finance and Directors; no new rights)."""
         require_role(self.env, PREPARERS)
+        refuse_read_only(self.env)
         _ = self.env._
         bookings = self.env['jakh.resource.assignment'].search([('state', 'in', ('approved', 'completed')),
                                                                 ('resource_id.kind', '=', 'plant'), ('rate_basis', '!=', False)])
@@ -298,6 +335,36 @@ class ResourceCharge(models.Model):
         if charges:
             params['next'] = action
         return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': params}
+
+    def action_jakh_prepare_again(self):
+        """Finance or a Director prepares again a charge or correction Finance rejected, which the monthly
+        run leaves rejected while its period does not change. Runs as superuser after the role check."""
+        require_role(self.env, DECIDERS)
+        refuse_read_only(self.env)
+        self.check_access('read')
+        created = self.browse()
+        for charge in self.sudo():
+            if charge.state != 'rejected':
+                raise UserError(self.env._('Only a charge Finance rejected is prepared again.'))
+            booking = charge.assignment_id
+            family = charge.correction_of_id or charge
+            if family.correction_ids.filtered(lambda row: row.state == 'prepared'):
+                raise UserError(self.env._('Finance decides on what this month already waits for first.'))
+            if charge.amount_by_finance:
+                # Finance's own amount for the booking: posted again as it is.
+                charge.write({'prepared_by': self.env.uid, 'prepared_at': fields.Datetime.now()})
+                charge._jakh_post()
+                created |= charge
+            else:
+                created |= booking.with_company(booking.company_id)._jakh_prepare_charges(final=booking.state == 'completed', again=charge)
+            if booking.state == 'completed':
+                booking._jakh_settle_charges()
+            self.env['jakh.audit.event']._append(charge.company_id, 'resource_charge.prepared_again', charge, {'booking': booking.id})
+        if not created:
+            raise UserError(self.env._('Nothing to prepare again: the month is charged as it should be.'))
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'list,form',
+                'views': [(False, 'list'), (False, 'form')], 'name': self.env._('Internal hire charges prepared'),
+                'domain': [('id', 'in', created.ids)]}
 
     @api.model
     def _cron_jakh_prepare_charges(self):
@@ -361,20 +428,23 @@ class ResourceAssignment(models.Model):
         hourly = booking.rate_basis == 'hour'
         Lines = self.env['jakh.site.diary.equipment'].sudo()
         approved = [('assignment_id', '=', booking.id), ('diary_id.state', '=', 'approved')]
-        # Hourly machines no approved diary names keep the actual hours entered at completion, also once
-        # a diary approved after that names them: their final charge counted those hours.
-        from_booking = hourly and bool(
-            booking.charge_ids.filtered(lambda charge: charge.quantity_source == 'booking' and not charge.correction_of_id)
-            or not Lines.search_count(approved))
+        # A month of an hourly booking charged from the booking's actual hours keeps that evidence, also
+        # once a diary approved after that names the machine in it: those actual hours counted it.
+        from_booking = set(booking.charge_ids.filtered(
+            lambda charge: charge.quantity_source == 'booking' and not charge.correction_of_id and charge.state != 'rejected'
+        ).mapped('period_start'))
         rows = []
         for start, end in periods:
             lines = Lines.search(approved + [('diary_id.date', '>=', start), ('diary_id.date', '<=', end)])
+            if hourly and (not lines or start in from_booking):
+                # No approved diary names the machine this month: the booking's actual hours are its evidence.
+                lines = Lines
             confirmed = lines.filtered('cause_confirmed_by')
             standby = sum(confirmed.filtered(lambda line: line.idle_cause in STANDBY_CAUSES).mapped('idle_hours'))
             idle = sum(confirmed.filtered(lambda line: line.idle_cause not in STANDBY_CAUSES).mapped('idle_hours'))
             worked = sum(lines.mapped('hours'))
             if hourly:
-                quantity, source = (0.0, 'booking') if from_booking else (worked, 'diary')
+                quantity, source = (worked, 'diary') if lines else (0.0, 'booking')
             else:
                 begin, finish = booking._jakh_period_moments(start, end)
                 quantity = float_round(booking._jakh_period_quantity(begin, finish, booking.rate_basis) * booking.capacity_percent / 100,
@@ -384,9 +454,14 @@ class ResourceAssignment(models.Model):
                          'minimum_added': 0.0, 'worked_hours': worked, 'idle_hours': idle, 'standby_hours': standby,
                          'standby_quantity': standby if hourly else 0.0, 'lines': lines})
         if final and rows:
+            booked = [row for row in rows if row['quantity_source'] == 'booking']
+            if booked:
+                # The actual hours entered at completion are the booking's hours: what the diaries charged
+                # is taken off, and the rest is charged on the last month no diary covers.
+                diary_hours = sum(row['worked_hours'] for row in rows if row['quantity_source'] == 'diary')
+                rest = float_round(max(booking.actual_hours - diary_hours, 0.0), precision_digits=4)
+                booked[-1].update(quantity=rest, worked_hours=rest)
             last = rows[-1]
-            if from_booking:
-                last.update(quantity=max(booking.actual_hours, 0.0), worked_hours=max(booking.actual_hours, 0.0))
             total = sum(row['quantity'] for row in rows)
             if float_compare(booking.minimum_quantity, total, precision_digits=4) > 0:
                 last['minimum_added'] = float_round(booking.minimum_quantity - total, precision_digits=4)
@@ -395,10 +470,19 @@ class ResourceAssignment(models.Model):
             row['amount'] = currency.round(row['quantity'] * booking.unit_rate + row['standby_quantity'] * booking.standby_rate)
         return rows
 
-    def _jakh_prepare_charges(self, final=False, until=None):
+    def _jakh_uncovered_periods(self):
+        """The months of an hourly booking that no approved site diary covers, whose hours come from the
+        booking's actual hours."""
+        self.ensure_one()
+        if self.sudo().rate_basis != 'hour':
+            return []
+        return [(row['period_start'], row['period_end']) for row in self._jakh_expected_charges(True) if row['quantity_source'] == 'booking']
+
+    def _jakh_prepare_charges(self, final=False, until=None, again=None):
         """Charge the periods of this booking that are over (``final``: all of them, the booking being
-        completed), and append corrections to periods already charged and accepted. Runs as superuser:
-        callers check their role first."""
+        completed), and append corrections to periods already charged and accepted. A charge or change
+        Finance rejected stays rejected while its period does not change, unless ``again`` is that charge.
+        Runs as superuser: callers check their role first."""
         self.ensure_one()
         booking = self.sudo()
         Charge = self.env['jakh.resource.charge'].sudo()
@@ -410,11 +494,20 @@ class ResourceAssignment(models.Model):
         lock_records(booking, budget=True)
         today = until or booking._jakh_local_today()
         created = Charge
-        for row in booking._jakh_expected_charges(final):
-            if not final and row['period_end'] >= today:
+        rows = booking._jakh_expected_charges(final)
+        # Months charged before the booking was ended early are no longer the booking's: nothing is due.
+        current = {start for start, _end in booking._jakh_charge_periods()}
+        for original in booking.charge_ids.filtered(lambda charge: not charge.correction_of_id and charge.period_start not in current):
+            rows.append({'period_start': original.period_start, 'period_end': original.period_end, 'quantity': 0.0,
+                         'quantity_source': original.quantity_source, 'minimum_added': 0.0, 'worked_hours': 0.0, 'idle_hours': 0.0,
+                         'standby_hours': 0.0, 'standby_quantity': 0.0, 'lines': self.env['jakh.site.diary.equipment'], 'amount': 0.0,
+                         'gone': True})
+        for row in rows:
+            if not final and not row.get('gone') and row['period_end'] >= today:
                 continue
             family = Charge.search([('assignment_id', '=', booking.id), ('period_start', '=', row['period_start'])], order='id')
             original = family.filtered(lambda charge: not charge.correction_of_id)
+            asked = bool(again) and again.period_start == row['period_start']
             if not original:
                 if not currency.is_zero(row['amount']):
                     created |= Charge._jakh_create(booking, row)
@@ -424,41 +517,61 @@ class ResourceAssignment(models.Model):
                 # Finance has not decided on this period yet, or set the booking's cost itself.
                 continue
             if not live:
-                if not currency.is_zero(row['amount']):
+                # Finance rejected the period's charge: it stays rejected until the period changes.
+                if not currency.is_zero(row['amount']) and (asked or original._jakh_differs(row)):
                     created |= original._jakh_refresh(booking, row)
                 continue
             if original.state == 'accepted':
-                created |= original._jakh_correct(booking, row, live)
-        if created and booking.state == 'completed':
-            # A completed booking's actual cost follows its charges; a commitment above it is released.
+                created |= original._jakh_correct(booking, row, live, again=asked)
+        if booking.state == 'completed':
             booking.invalidate_recordset(['charge_ids'])
-            actual = currency.round(sum(booking.charge_ids.filtered(lambda charge: charge.state != 'rejected').mapped('amount')))
-            super(BaseAssignment, booking).write({'actual_cost': actual})
-            booking._jakh_release_unused(actual, max(booking.planned_quantity, booking.minimum_quantity))
+            booking._jakh_settle_charges()
         return created
 
     def _jakh_charge_set_by_finance(self):
         """The one charge of a booking whose actual cost Finance set with a reason: that amount, for the
-        whole booking, dated its last day."""
+        whole booking, dated its last day. Finance's reason stays on the booking, which the plant team
+        does not read; the charge says only that Finance set the amount. A first month's charge Finance
+        rejected before setting the cost carries Finance's amount now."""
         self.ensure_one()
         booking = self.sudo()
         Charge = self.env['jakh.resource.charge'].sudo()
         periods = booking._jakh_charge_periods()
         existing = Charge.search([('assignment_id', '=', booking.id), ('period_start', '=', periods[0][0]),
                                   ('correction_of_id', '=', False)], limit=1)
-        if existing or booking.company_id.currency_id.is_zero(booking.actual_cost):
+        if (existing and existing.state != 'rejected') or booking.company_id.currency_id.is_zero(booking.actual_cost):
             return existing
-        quantity = booking._jakh_actual_quantity()
-        return Charge._jakh_create(booking, {
-            'period_start': periods[0][0], 'period_end': periods[-1][1], 'quantity': quantity, 'quantity_source': 'booking',
-            'minimum_added': 0.0, 'worked_hours': booking.actual_hours, 'idle_hours': 0.0, 'standby_hours': 0.0,
-            'standby_quantity': 0.0, 'amount': booking.actual_cost, 'amount_by_finance': True,
-            'lines': self.env['jakh.site.diary.equipment']}, reason=booking.actual_cost_reason)
+        row = {'period_start': periods[0][0], 'period_end': periods[-1][1], 'quantity': booking._jakh_actual_quantity(),
+               'quantity_source': 'booking', 'minimum_added': 0.0, 'worked_hours': booking.actual_hours, 'idle_hours': 0.0,
+               'standby_hours': 0.0, 'standby_quantity': 0.0, 'amount': booking.actual_cost, 'amount_by_finance': True,
+               'reason': self.env._('Actual cost set by Finance'), 'lines': self.env['jakh.site.diary.equipment']}
+        if existing:
+            return existing._jakh_refresh(booking, row)
+        return Charge._jakh_create(booking, row, reason=row['reason'])
 
-    def _jakh_has_diary_hours(self):
+    def _jakh_charged_cost(self):
+        """What this booking's charges cost its project: the charges Finance did not reject, less the cost
+        corrections Finance accepted against their feeds (critique 34: Finance corrects a charge through
+        its feed)."""
         self.ensure_one()
-        return bool(self.env['jakh.site.diary.equipment'].sudo().search_count(
-            [('assignment_id', '=', self.id), ('diary_id.state', '=', 'approved')], limit=1))
+        booking = self.sudo()
+        charges = booking.charge_ids.filtered(lambda charge: charge.state != 'rejected')
+        feeds = booking.charge_ids.feed_id
+        corrected = self.env['jakh.project.actual.feed'].sudo().search([
+            ('correction_of_id', 'in', feeds.ids), ('state', '=', 'accepted'), ('id', 'not in', feeds.ids)])
+        return booking.company_id.currency_id.round(sum(charges.mapped('amount')) - sum(corrected.mapped('amount')))
+
+    def _jakh_settle_charges(self):
+        """A completed booking's actual cost follows its charges and Finance's corrections of them; the
+        part of its commitment above that is released, keeping the quantity its charges charged."""
+        self.ensure_one()
+        booking = self.sudo()
+        actual = booking._jakh_charged_cost()
+        if booking.company_id.currency_id.compare_amounts(actual, booking.actual_cost):
+            super(BaseAssignment, booking).write({'actual_cost': actual})
+        charges = booking.charge_ids.filtered(lambda charge: charge.state != 'rejected' and charge.basis == booking.rate_basis)
+        booking._jakh_release_unused(actual, max(sum(charges.mapped('quantity')), booking.minimum_quantity))
+        return actual
 
     def _jakh_complete_by_charges(self):
         """Complete a plant booking: charge what is left (the final period carries the minimum), take the
@@ -470,21 +583,22 @@ class ResourceAssignment(models.Model):
         booking = self.sudo()
         if self.state != 'approved' or not self.completion_reference:
             raise UserError(_('Complete an allocated booking with its completion evidence.'))
-        if (booking.rate_basis == 'hour' and not booking.actual_cost_override and booking.actual_hours <= 0
-                and not self._jakh_has_diary_hours()):
-            raise UserError(_('Enter the actual hours of a machine charged by the hour that no approved site diary names.'))
+        if booking.rate_basis == 'hour' and not booking.actual_cost_override and booking.actual_hours <= 0:
+            uncovered = booking._jakh_uncovered_periods()
+            if uncovered:
+                raise UserError(_('Enter the actual hours of %(booking)s: no approved site diary names the machine from %(start)s '
+                                  'to %(end)s.', booking=booking.display_name, start=format_date(self.env, uncovered[0][0]),
+                                  end=format_date(self.env, uncovered[0][1])))
         if booking.actual_cost_override:
             booking._jakh_charge_set_by_finance()
         else:
             booking._jakh_prepare_charges(final=True)
         booking.invalidate_recordset(['charge_ids'])
         charges = booking.charge_ids.filtered(lambda charge: charge.state != 'rejected')
-        actual = booking.company_id.currency_id.round(sum(charges.mapped('amount')))
         final = charges.filtered('feed_id').sorted(lambda charge: (charge.period_end, charge.id))[-1:]
-        self._transition(state='completed', actual_feed_id=final.feed_id.id, actual_cost=actual)
+        self._transition(state='completed', actual_feed_id=final.feed_id.id)
         # What the booking did not use is no longer committed; its charges carry its actual cost.
-        quantity = sum(charges.filtered(lambda charge: charge.basis == booking.rate_basis).mapped('quantity'))
-        self._jakh_release_unused(actual, max(quantity, booking.minimum_quantity))
+        booking._jakh_settle_charges()
         if len(charges) == 1 and final:
             return form_action(final.feed_id)
         return self.action_jakh_charges()
@@ -494,10 +608,11 @@ class ResourceAssignment(models.Model):
         line closed, its project closed) is listed with the reason and the others go on."""
         created = self.env['jakh.resource.charge'].sudo()
         held = []
+        since = fields.Datetime.now() - relativedelta(months=COMPLETED_RESCAN_MONTHS)
         for booking in self:
             record = booking.sudo()
-            if record.state == 'completed' and not record.charge_ids:
-                # Completed before charges by period, with one feed.
+            if record.state == 'completed' and ((not record.charge_ids and record.actual_feed_id) or record.end_at < since):
+                # Completed before charges by period, with one feed; or ended long ago: Finance posts what changes.
                 continue
             try:
                 with self.env.cr.savepoint():
@@ -509,9 +624,36 @@ class ResourceAssignment(models.Model):
     def action_cancel(self):
         for row in self:
             if row.sudo().charge_ids.filtered(lambda charge: charge.state != 'rejected'):
-                raise UserError(self.env._('%(booking)s has internal hire charges. Complete it with its evidence instead of '
-                                           'cancelling it.', booking=row.display_name))
+                raise UserError(self.env._('%(booking)s has internal hire charges. Record when the machine was returned if it came '
+                                           'back early, and complete the booking with its evidence instead of cancelling it.',
+                                           booking=row.display_name))
         return super().action_cancel()
+
+    def action_jakh_return_early(self):
+        """Open the dialog in which the project manager records that the machine came back early."""
+        self.ensure_one()
+        require_role(self.env, ['group_manager', 'group_project_manager'])
+        self.check_access('write')
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.resource.early.return', 'view_mode': 'form',
+                'views': [(False, 'form')], 'target': 'new', 'name': self.env._('Returned early'),
+                'context': {'jakh_assignment_id': self.id}}
+
+    def _jakh_return_early(self, moment, reason):
+        """The project manager records that the booked unit came back before its booking ended: the booking
+        ends then (the audited early close), so its final charge stops there, months charged beyond it are
+        credited and the rest of its commitment is released. Allocated bookings cannot otherwise change their
+        timing, and a booking with charges cannot be cancelled."""
+        self.ensure_one()
+        _ = self.env._
+        require_role(self.env, ['group_manager', 'group_project_manager'])
+        refuse_read_only(self.env)
+        self.check_access('write')
+        self.project_id._jakh_assert_open()
+        if self.state != 'approved':
+            raise UserError(_('Record the early return of an allocated booking.'))
+        if moment > fields.Datetime.now():
+            raise UserError(_('Record a return that has happened.'))
+        return self._jakh_close_at(moment, reason)
 
     def _jakh_check_cost_change(self, amount, reason):
         super()._jakh_check_cost_change(amount, reason)
@@ -559,6 +701,17 @@ class ActualFeed(models.Model):
                                        'clearing account, not income.'))
         return result
 
+    def _jakh_settle_bookings(self):
+        """Completed bookings charged by period whose charges these feeds post or correct: their actual
+        cost and commitment follow Finance's decision at once."""
+        bookings = self.env['jakh.resource.assignment'].sudo()
+        for feed in self.sudo():
+            booking = (feed.correction_of_id or feed)._jakh_charge().assignment_id
+            if booking.state == 'completed':
+                bookings |= booking
+        for booking in bookings:
+            booking._jakh_settle_charges()
+
     def action_accept(self):
         require_role(self.env, ['group_manager', 'group_finance'])
         for row in self.filtered(lambda feed: feed.state == 'submitted'):
@@ -569,7 +722,38 @@ class ActualFeed(models.Model):
                 if day != row.work_date:
                     row._jakh_post_on(day)
                     charge.write({'posting_date': day})
-        return super().action_accept()
+        result = super().action_accept()
+        self._jakh_settle_bookings()
+        return result
+
+    def action_reject(self):
+        result = super().action_reject()
+        self._jakh_settle_bookings()
+        return result
+
+
+class ResourceEarlyReturn(models.TransientModel):
+    _name = 'jakh.resource.early.return'
+    _description = 'Record the early return of a booked unit'
+
+    assignment_id = fields.Many2one('jakh.resource.assignment', string='Booking', required=True, readonly=True, ondelete='cascade')
+    returned_at = fields.Datetime(string='Returned on', required=True, default=fields.Datetime.now,
+                                  help='When the unit left the project. The booking ends then; its charges stop there.')
+    reason = fields.Text(string='Reason', required=True, help='Why it came back before its booking ended. Kept on the booking and in the audit trail.')
+
+    @api.model
+    def default_get(self, fields_list):
+        values = super().default_get(fields_list)
+        booking = self.env['jakh.resource.assignment'].browse(self.env.context.get('jakh_assignment_id')).exists()
+        if booking:
+            booking.check_access('read')
+            values['assignment_id'] = booking.id
+        return values
+
+    def action_apply(self):
+        self.ensure_one()
+        self.assignment_id._jakh_return_early(self.returned_at, self.reason)
+        return {'type': 'ir.actions.act_window_close'}
 
 
 class ResCompany(models.Model):

@@ -25,7 +25,12 @@
     </list></field></record>
   <record id="resource_charge_form" model="ir.ui.view"><field name="name">jakh.resource.charge.form</field><field name="model">jakh.resource.charge</field><field name="arch" type="xml">
     <form create="0" edit="0" delete="0">
-      <header><field name="state" widget="statusbar"/></header>
+      <header>
+        <!-- A charge or change Finance rejected stays rejected while its month does not change; Finance or a Director may prepare it again. -->
+        <button name="action_jakh_prepare_again" type="object" string="Prepare again" invisible="state != 'rejected'"
+                groups="jakh_core.group_manager,jakh_core.group_finance"/>
+        <field name="state" widget="statusbar"/>
+      </header>
       <sheet>
         <group>
           <group string="What is charged">
@@ -178,9 +183,14 @@
   <menuitem id="menu_diary_plant_hours" name="Plant hours from site diaries" parent="menu_plant_charges" action="action_diary_plant_hours" sequence="20"
             groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_auditor"/>
 
-  <!-- A booking lists its charges. -->
+  <!-- A booking lists its charges. A unit back before its booking ends is recorded as returned early: the booking ends
+       then (an audited early close), so its charges stop there. -->
   <record id="resource_assignment_form_charges" model="ir.ui.view"><field name="name">jakh.resource.assignment.form.charges</field><field name="model">jakh.resource.assignment</field>
     <field name="inherit_id" ref="jakh_operations.resource_assignment_form"/><field name="arch" type="xml">
+      <xpath expr="//button[@name='action_cancel']" position="before">
+        <button name="action_jakh_return_early" type="object" string="Returned early" invisible="state != 'approved'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+      </xpath>
       <xpath expr="//group[@name='rate_terms']" position="after">
         <group string="Internal hire charges" name="charges" invisible="state == 'draft' or not charge_ids">
           <field name="charge_ids" nolabel="1" colspan="2">
@@ -191,6 +201,16 @@
         </group>
       </xpath>
     </field></record>
+
+  <record id="resource_early_return_form" model="ir.ui.view"><field name="name">jakh.resource.early.return.form</field><field name="model">jakh.resource.early.return</field><field name="arch" type="xml">
+    <form>
+      <p>The booking ends when the unit left the project. Its internal hire charges stop there, months already charged after it are credited, and the rest of its commitment is released. The reason stays on the booking and in the audit trail.</p>
+      <group><field name="assignment_id"/><field name="returned_at"/><field name="reason"/></group>
+      <footer>
+        <button name="action_apply" type="object" string="End the booking" class="btn-primary"/>
+        <button string="Cancel" special="cancel"/>
+      </footer>
+    </form></field></record>
 
   <!-- Site diaries name their machines: worked, idle and standby hours, and why a machine stood idle. -->
   <record id="site_diary_form_plant" model="ir.ui.view"><field name="name">jakh.site.diary.form.plant</field><field name="model">jakh.site.diary</field>
@@ -206,7 +226,8 @@
         <field name="standby_hours" optional="show"/>
         <field name="operator_employee_id" optional="show"/>
         <field name="cause_confirmed_by" optional="hide"/>
-        <field name="claim_id" optional="hide" invisible="idle_cause != 'client'"/>
+        <field name="claim_id" optional="hide" invisible="idle_cause != 'client'"
+               groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
         <field name="project_id" column_invisible="1"/>
       </xpath>
     </field></record>

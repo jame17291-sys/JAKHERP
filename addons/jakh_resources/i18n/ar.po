@@ -568,6 +568,7 @@ msgstr "حجز المشروع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__note
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__reason
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -1174,6 +1175,7 @@ msgstr "الاسم"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__equipment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1317,12 +1319,14 @@ msgstr "الأصل"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__sequence
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 msgid "Month"
 msgstr "الشهر"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1454,6 +1458,7 @@ msgstr "إعداد قيد الاستبعاد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_disposal_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charge_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_cause_change_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_early_return_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -3134,6 +3139,7 @@ msgstr "مُكهّنة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__project_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3147,6 +3153,7 @@ msgstr "مشروع الحجز الذي يشغل الآلية."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__assignment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__assignment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__assignment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__assignment_id
 msgid "Booking"
 msgstr "الحجز"
 
@@ -3692,12 +3699,6 @@ msgstr "أنت قدّمت %s، لذا يجب أن يعتمدها شخص آخر �
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/resource_charges.py:0
-msgid "%(booking)s has internal hire charges. Complete it with its evidence instead of cancelling it."
-msgstr "على %(booking)s رسوم تأجير داخلي. أكمله مع دليله بدلًا من إلغائه."
-
-#. module: jakh_resources
-#. odoo-python
 #: code:addons/jakh_resources/models/diary_plant.py:0
 msgid "%(machine)s stood by for %(hours)s hours on %(date)s because of the client. Record it in the claims register and link the claim to the diary line, so it is recovered from the client."
 msgstr "بقيت %(machine)s في الانتظار %(hours)s ساعة في %(date)s بسبب العميل. سجّل ذلك في سجل المطالبات واربط المطالبة بسطر اليومية لاسترداده من العميل."
@@ -3821,6 +3822,7 @@ msgstr "تاريخ تأكيد السبب"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__client
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__client
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__client
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 msgid "Caused by the client"
 msgstr "بسبب العميل"
 
@@ -3956,12 +3958,6 @@ msgid "Each month that has ended, plant bookings are charged to their projects: 
 msgstr "في كل شهر ينتهي تُحمَّل حجوزات الآليات على مشاريعها: ساعات يوميات الموقع المعتمدة للأسعار بالساعة، والفترة المحجوزة فيما عدا ذلك. وتقبل المالية تكلفة كل رسم. استخدم «إعداد رسوم التأجير الداخلي» لتحميل الأشهر المنتهية الآن."
 
 #. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/resource_charges.py:0
-msgid "Enter the actual hours of a machine charged by the hour that no approved site diary names."
-msgstr "أدخل الساعات الفعلية لآلة تُحمَّل بالساعة ولا تذكرها أي يومية موقع معتمدة."
-
-#. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_data_quality_issue__kind
 msgid "Exception"
 msgstr "الاستثناء"
@@ -4005,6 +4001,7 @@ msgstr "تُؤكَّد أسباب التوقف من شاشة «ساعات الآ
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__idle_hours
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
 msgid "Idle hours"
 msgstr "ساعات التوقف"
 
@@ -4292,6 +4289,7 @@ msgstr "انتظار يُحمَّل بسعر الانتظار: للآليات ا
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__standby_hours
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__standby_hours
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
 msgid "Standby hours"
 msgstr "ساعات الانتظار"
 
@@ -4434,6 +4432,7 @@ msgstr "عندما تسمّي يومية الموقع آلة من سجل الآ�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__idle_cause
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__idle_cause
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__idle_cause
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 msgid "Why idle"
 msgstr "سبب التوقف"
 
@@ -4452,6 +4451,7 @@ msgstr "سبب اختيار هذا السبب حين يختلف عمّا سُج�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__worked_hours
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
 msgid "Worked hours"
 msgstr "ساعات العمل"
 
@@ -4460,3 +4460,136 @@ msgstr "ساعات العمل"
 #: code:addons/jakh_resources/models/resource_charges.py:0
 msgid "id"
 msgstr "المعرّف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/diary_plant.py:0
+msgid "Your access to business records is read-only."
+msgstr "صلاحيتك على سجلات العمل للقراءة فقط."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Only a charge Finance rejected is prepared again."
+msgstr "لا يُعاد إعداد إلا رسم رفضته المالية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Finance decides on what this month already waits for first."
+msgstr "تبتّ المالية أولًا فيما ينتظره هذا الشهر بالفعل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Nothing to prepare again: the month is charged as it should be."
+msgstr "لا شيء لإعادة إعداده: الشهر محمَّل كما ينبغي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Actual cost set by Finance"
+msgstr "تكلفة فعلية حددتها المالية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Enter the actual hours of %(booking)s: no approved site diary names the machine from %(start)s to %(end)s."
+msgstr "أدخل الساعات الفعلية لـ %(booking)s: لا تذكر أي يومية موقع معتمدة الآلة من %(start)s إلى %(end)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "%(booking)s has internal hire charges. Record when the machine was returned if it came back early, and complete the booking with its evidence instead of cancelling it."
+msgstr "على %(booking)s رسوم تأجير داخلي. سجّل موعد إعادة الآلة إن عادت مبكرًا، وأكمل الحجز مع دليله بدلًا من إلغائه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_assignment_form_charges
+msgid "Returned early"
+msgstr "أُعيدت مبكرًا"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Record the early return of an allocated booking."
+msgstr "سجّل الإعادة المبكرة لحجز مخصَّص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/resource_charges.py:0
+msgid "Record a return that has happened."
+msgstr "سجّل إعادة حدثت بالفعل."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_resource_early_return
+msgid "Record the early return of a booked unit"
+msgstr "تسجيل الإعادة المبكرة لوحدة محجوزة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__returned_at
+msgid "Returned on"
+msgstr "تاريخ الإعادة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_early_return__returned_at
+msgid "When the unit left the project. The booking ends then; its charges stop there."
+msgstr "متى غادرت الوحدة المشروع. ينتهي الحجز عندها وتتوقف رسومه هناك."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_early_return__reason
+msgid "Why it came back before its booking ended. Kept on the booking and in the audit trail."
+msgstr "سبب عودتها قبل انتهاء حجزها. يُحفظ في الحجز وفي سجل التدقيق."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_data_quality_issue__kind__plant_hire_no_recovery
+msgid "Internal hire without a recovery account"
+msgstr "تأجير داخلي بلا حساب استرداد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+msgid "Prepare again"
+msgstr "إعادة الإعداد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_early_return_form
+msgid "End the booking"
+msgstr "إنهاء الحجز"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_early_return_form
+msgid "The booking ends when the unit left the project. Its internal hire charges stop there, months already charged after it are credited, and the rest of its commitment is released. The reason stays on the booking and in the audit trail."
+msgstr "ينتهي الحجز عند مغادرة الوحدة المشروع. تتوقف رسوم التأجير الداخلي عندها، وتُقيَّد دائنًا الأشهر المحمَّلة بعدها، ويُحرَّر باقي الالتزام. ويبقى السبب في الحجز وفي سجل التدقيق."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_form
+msgid "Confirm cause"
+msgstr "تأكيد السبب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_form
+msgid "Decide cause"
+msgstr "تحديد السبب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+msgid "Causes to confirm"
+msgstr "أسباب بانتظار التأكيد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+msgid "Standby"
+msgstr "انتظار"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+msgid "Approved diaries"
+msgstr "اليوميات المعتمدة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+msgid "Not charged yet"
+msgstr "لم تُحمَّل بعد"
