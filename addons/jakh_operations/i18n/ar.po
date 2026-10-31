@@ -895,6 +895,7 @@ msgstr "أنشئ أوامر الشراء المرتبطة من خلال طلب �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -952,6 +953,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1047,6 +1049,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1199,6 +1203,7 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1522,6 +1527,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1838,6 +1844,7 @@ msgstr "التسمية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1895,6 +1902,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -4247,6 +4255,7 @@ msgstr "تعرّض تكلفة الاستلام"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__actual
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__actual_cost
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -7999,6 +8008,7 @@ msgstr "جاهز لاعتماد العملية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__reason
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__reason
 msgid "Reason"
 msgstr "السبب"
 
@@ -16283,6 +16293,7 @@ msgstr "الميزانية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__committed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__committed_cost
 msgid "Committed"
 msgstr "الملتزم به"
 
@@ -16321,13 +16332,14 @@ msgstr "حمّل كل بند في %(order)s على بند في هيكل تجزئ
 #: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_budget_check
 #: model:ir.model.fields,field_description:jakh_operations.field_res_config_settings__jakh_budget_check
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
-msgid "Budget check on purchase orders"
-msgstr "فحص الميزانية في أوامر الشراء"
+msgid "Budget check on purchase orders and plant bookings"
+msgstr "فحص الميزانية في أوامر الشراء وحجوزات الآليات"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_budget_check
-msgid "Applies when a purchase-order line is charged to a WBS line without a requisition."
-msgstr "يُطبَّق عندما يُحمَّل بند أمر شراء على بند في هيكل تجزئة العمل دون طلب شراء."
+#: model:ir.model.fields,help:jakh_operations.field_res_config_settings__jakh_budget_check
+msgid "Applies when a purchase-order line is charged to a WBS line without a requisition, and when plant is allocated to a WBS line at an internal rate."
+msgstr "يُطبَّق عندما يُحمَّل بند أمر شراء على بند في هيكل تجزئة العمل دون طلب شراء، وعندما تُخصَّص آليات لبند في هيكل تجزئة العمل بسعر داخلي."
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__res_company__jakh_budget_check__block
@@ -16484,8 +16496,8 @@ msgstr "ضبط ميزانية المشروع"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
-msgid "When a purchase-order line is charged to a WBS line without a requisition, check its remaining budget on confirmation."
-msgstr "عند تحميل بند أمر شراء على بند في هيكل تجزئة العمل دون طلب شراء، افحص ميزانيته المتبقية عند التأكيد."
+msgid "When a purchase-order line is charged to a WBS line without a requisition, check its remaining budget on confirmation; when plant is allocated at an internal rate, check it on allocation."
+msgstr "عند تحميل بند أمر شراء على بند في هيكل تجزئة العمل دون طلب شراء، افحص ميزانيته المتبقية عند التأكيد؛ وعند تخصيص آليات بسعر داخلي، افحصها عند التخصيص."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
@@ -17767,8 +17779,8 @@ msgstr "سعر الساعة الداخلي"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_site_resource__hourly_rate
-msgid "Cost of one working hour charged to projects. Fills the actual cost of completed allocations."
-msgstr "تكلفة ساعة العمل المحمَّلة على المشاريع. تملأ التكلفة الفعلية للتخصيصات المكتملة."
+msgid "Cost of one working hour charged to projects when no approved internal rate card applies, and for labour crews. Frozen on each booking when it is allocated. Only Finance sets it."
+msgstr "تكلفة ساعة العمل المحمَّلة على المشاريع عندما لا تنطبق بطاقة سعر داخلي معتمدة، وللأطقم العمالية. تُثبَّت على كل حجز عند تخصيصه. تحددها المالية وحدها."
 
 #. module: jakh_operations
 #. odoo-python
@@ -18477,6 +18489,7 @@ msgstr "من أين تأتي التكلفة: تأجير داخلي للآليا�
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__internal_hire
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__internal_hire
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
 msgid "Internal plant hire"
 msgstr "تأجير داخلي للآليات"
 
@@ -19902,5 +19915,219 @@ msgstr "حدد مالك الآلية أو الطاقم الذي لا تملكه 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/resource_workflow.py:0
-msgid "%(resource)s has an internal hourly rate. A hired-in or borrowed unit is costed through its supplier's bill, so its rate is cleared in the same change: ask Finance, the project manager or a Director to make it."
-msgstr "%(resource)s لها سعر داخلي بالساعة. تُحتسب تكلفة الآلية المستأجرة من الخارج أو المستعارة من فاتورة المورد، لذلك يُلغى سعرها في التغيير نفسه: اطلب من المالية أو مدير المشروع أو مدير الإنشاءات إجراءه."
+msgid "%(resource)s has an internal hourly rate. A hired-in or borrowed unit is costed through its supplier's bill, so its rate is cleared in the same change: ask Finance to make it."
+msgstr "%(resource)s لها سعر داخلي بالساعة. تُحتسب تكلفة الآلية المستأجرة من الخارج أو المستعارة من فاتورة المورد، لذلك يُلغى سعرها في التغيير نفسه: اطلب من المالية إجراءه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__actual_cost_override
+msgid "Actual cost set by Finance"
+msgstr "تكلفة فعلية حددتها المالية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__assignment_id
+msgid "Booking"
+msgstr "الحجز"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__jakh_rate_editable
+msgid "Can set the internal rate"
+msgstr "يمكنه تحديد السعر الداخلي"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.resource_assignment_form
+msgid "Change actual cost"
+msgstr "تغيير التكلفة الفعلية"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_resource_cost_override
+msgid "Change the actual cost of a booking"
+msgstr "تغيير التكلفة الفعلية لحجز"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Change the actual cost of an allocated booking before its actual cost is prepared."
+msgstr "غيّر التكلفة الفعلية لحجز مخصَّص قبل إعداد تكلفته الفعلية."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.resource_cost_override_form
+msgid "Discard"
+msgstr "تجاهل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Ended early on %(moment)s: %(reason)s"
+msgstr "انتهى مبكرًا في %(moment)s: %(reason)s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__unit_rate
+msgid "Frozen when the booking is allocated, from the internal rate in force on its first day. A rate changed later does not change it."
+msgstr "يُثبَّت عند تخصيص الحجز من السعر الداخلي الساري في يومه الأول. ولا يغيّره تعديل السعر لاحقًا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__rate_basis
+msgid "Frozen when the booking is allocated. Hour: working hours. Day and week: working days on the company calendar, without public holidays. Month: the calendar month, or 26 working days where the company counts so."
+msgstr "يُثبَّت عند تخصيص الحجز. الساعة: ساعات العمل. اليوم والأسبوع: أيام العمل في تقويم الشركة دون العطلات الرسمية. الشهر: الشهر الميلادي، أو 26 يوم عمل حيث تحتسب الشركة ذلك."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__minimum_quantity
+msgid "Frozen when the booking is allocated: at least this quantity of the rate basis is charged."
+msgstr "يُثبَّت عند تخصيص الحجز: تُحمَّل هذه الكمية على الأقل من وحدة السعر."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__standby_rate
+msgid "Frozen when the booking is allocated: charged for standby the client or the job causes."
+msgstr "يُثبَّت عند تخصيص الحجز: يُحمَّل عن الانتظار الذي يسببه العميل أو العمل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__planned_quantity
+msgid "Frozen when the booking is allocated: the booked period in the rate basis' unit, times the share of the unit booked."
+msgstr "تُثبَّت عند تخصيص الحجز: فترة الحجز بوحدة السعر، مضروبة في الحصة المحجوزة من الآلية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Give the reason for changing the actual cost of the booking."
+msgstr "اذكر سبب تغيير التكلفة الفعلية للحجز."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Give the reason for ending the booking early."
+msgstr "اذكر سبب إنهاء الحجز مبكرًا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__minimum_quantity
+msgid "Minimum quantity"
+msgstr "الحد الأدنى للكمية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_plant_month_26_days
+#: model:ir.model.fields,field_description:jakh_operations.field_res_config_settings__jakh_plant_month_26_days
+msgid "Month rates count 26 working days"
+msgstr "الأسعار الشهرية تحتسب 26 يوم عمل"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "Off: a month rate covers the calendar month. On: a month is 26 working days on the company's working calendar, without its public holidays. Day and week rates always count working days."
+msgstr "معطّل: يغطي السعر الشهري الشهر الميلادي. مفعّل: الشهر 26 يوم عمل في تقويم عمل الشركة دون عطلاتها الرسمية. وتحتسب الأسعار اليومية والأسبوعية أيام العمل دائمًا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_plant_month_26_days
+#: model:ir.model.fields,help:jakh_operations.field_res_config_settings__jakh_plant_month_26_days
+msgid "Off: a monthly internal rate covers the calendar month. On: a month is 26 working days on the company's working calendar, without its public holidays."
+msgstr "معطّل: يغطي السعر الداخلي الشهري الشهر الميلادي. مفعّل: الشهر 26 يوم عمل في تقويم عمل الشركة دون عطلاتها الرسمية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Only Finance changes the actual cost of a booking; it follows the rate frozen at allocation."
+msgstr "المالية وحدها تغيّر التكلفة الفعلية للحجز؛ فهي تتبع السعر المثبَّت عند التخصيص."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Only Finance sets internal rates; project managers read them."
+msgstr "المالية وحدها تحدد الأسعار الداخلية؛ ويطّلع عليها مديرو المشاريع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Only an allocated booking can end early, at a moment within its period."
+msgstr "يمكن إنهاء الحجز المخصَّص وحده مبكرًا، في وقت يقع ضمن فترته."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__day
+msgid "Per day"
+msgstr "لكل يوم"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__hour
+msgid "Per hour"
+msgstr "لكل ساعة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__month
+msgid "Per month"
+msgstr "لكل شهر"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__week
+msgid "Per week"
+msgstr "لكل أسبوع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__planned_quantity
+msgid "Planned quantity"
+msgstr "الكمية المخططة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__unit_rate
+msgid "Rate"
+msgstr "السعر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__rate_basis
+msgid "Rate basis"
+msgstr "وحدة السعر"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.resource_assignment_form
+msgid "Rate frozen at allocation"
+msgstr "السعر المثبَّت عند التخصيص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__actual_cost_reason
+msgid "Reason for the actual cost"
+msgstr "سبب التكلفة الفعلية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Revise the budget, shorten the booking or book a smaller share of the unit."
+msgstr "راجع الميزانية أو قصّر الحجز أو احجز حصة أصغر من الآلية."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.resource_cost_override_form
+msgid "Set actual cost"
+msgstr "تحديد التكلفة الفعلية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__actual_cost
+msgid "Set when the actual cost is prepared: the frozen rate times the actual hours (hourly rates) or the booked period (day, week and month rates), at least the minimum quantity. Only Finance changes it, with a reason."
+msgstr "تُحدَّد عند إعداد التكلفة الفعلية: السعر المثبَّت مضروبًا في الساعات الفعلية (الأسعار بالساعة) أو في فترة الحجز (الأسعار اليومية والأسبوعية والشهرية)، بما لا يقل عن الحد الأدنى للكمية. والمالية وحدها تغيّرها مع ذكر السبب."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__standby_rate
+msgid "Standby rate"
+msgstr "سعر الانتظار"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "The actual cost of a booking is set when its actuals are prepared."
+msgstr "تُحدَّد التكلفة الفعلية للحجز عند إعداد تكاليفه الفعلية."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.resource_cost_override_form
+msgid "The booking's frozen rate prices its actual cost. Set another amount only with the reason, which stays on the booking and in the audit trail."
+msgstr "يُسعِّر السعر المثبَّت في الحجز تكلفته الفعلية. لا تحدد مبلغًا آخر إلا مع السبب، الذي يبقى على الحجز وفي سجل التدقيق."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_assignment__committed_cost
+msgid "The commitment this booking holds on its WBS line: planned quantity times the rate, less what cancelling, closing early or completing for less released."
+msgstr "الالتزام الذي يحمله هذا الحجز على بنده في هيكل تجزئة العمل: الكمية المخططة مضروبة في السعر، مطروحًا منها ما حرّره الإلغاء أو الإنهاء المبكر أو الإنجاز بتكلفة أقل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_resource_cost_override__reason
+msgid "Why the actual cost differs from the frozen rate, for the audit trail."
+msgstr "لماذا تختلف التكلفة الفعلية عن السعر المثبَّت، لسجل التدقيق."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "%(line)s takes %(wbs)s over its remaining budget."
+msgstr "%(line)s يتجاوز به %(wbs)s ميزانيته المتبقية."

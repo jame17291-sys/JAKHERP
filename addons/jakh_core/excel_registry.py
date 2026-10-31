@@ -348,6 +348,7 @@ PLANNED = {
     'jakh.fixed.asset': 'Plant: fixed asset register',
     'jakh.equipment.capability': 'Plant: capabilities of equipment categories and types',
     'jakh.equipment.capability.value': 'Plant: capabilities of each machine',
+    'jakh.equipment.rate': 'Plant: internal rate cards, which Finance approves',
     'jakh.project.schedule.progress': 'Site: schedule progress',
     'jakh.payment.certificate': 'Measurements: client certificates',
     'jakh.payment.certificate.line': 'Measurements: certificate measurements',

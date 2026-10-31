@@ -83,8 +83,9 @@ class ResCompany(models.Model):
     _inherit = 'res.company'
 
     jakh_budget_check = fields.Selection([('block', 'Block over-budget orders'), ('warn', 'Warn in the order history'), ('none', 'Off')],
-                                         string='Budget check on purchase orders', default='block', required=True,
-                                         help='Applies when a purchase-order line is charged to a WBS line without a requisition.')
+                                         string='Budget check on purchase orders and plant bookings', default='block', required=True,
+                                         help='Applies when a purchase-order line is charged to a WBS line without a requisition, '
+                                              'and when plant is allocated to a WBS line at an internal rate.')
     jakh_require_wbs_on_purchases = fields.Boolean(string='Every purchase-order line needs a WBS line',
                                                    help='Confirming an order is refused while a line has no requisition and no WBS line.')
 
@@ -175,21 +176,8 @@ class PurchaseOrderLine(models.Model):
     def _jakh_check_budget(self, delta):
         """Refuse or report an increase that takes the WBS line over its revised budget."""
         self.ensure_one()
-        mode = self.company_id.jakh_budget_check
-        if mode == 'none':
-            return
-        Entry = self.env['jakh.project.control.entry'].sudo()
-        wbs = self.jakh_wbs_id
-        budget = Entry._effective_budget(wbs)
-        committed = Entry._sum(wbs, ['commitment'])
-        available = budget - committed
-        if Decimal(str(delta)) > available:
-            message = _('%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s.',
-                        line=self.name or self.product_id.display_name, amount=self.currency_id.format(delta),
-                        wbs=wbs.display_name, available=self.currency_id.format(float(available)))
-            if mode == 'block':
-                raise UserError(message + ' ' + _('Revise the budget or reduce the order.'))
-            self.order_id.message_post(body=message)
+        self.jakh_wbs_id._jakh_check_budget(delta, self.name or self.product_id.display_name, self.order_id,
+                                            _('Revise the budget or reduce the order.'))
 
     def _jakh_sync_direct_commitment(self):
         """Keep each direct line's commitment equal to its untaxed value while the order is
@@ -306,6 +294,27 @@ class Wbs(models.Model):
     def action_release_selected(self):
         """Release several draft WBS lines at once (managers)."""
         return self.filtered(lambda row: row.state == 'draft').action_release()
+
+    def _jakh_check_budget(self, delta, label, document, remedy, note_amounts=True):
+        """Refuse or report a new commitment of ``delta`` that takes this line over its revised budget,
+        as the company's budget check says (block, warn or off). Shared by purchase-order lines charged
+        to a WBS line and plant bookings (31 October 2026, plan E2). A warning goes to ``document``'s
+        history, without amounts when people without financial data read it (``note_amounts``);
+        ``remedy`` ends the refusal, which only the person committing sees."""
+        self.ensure_one()
+        mode = self.company_id.jakh_budget_check
+        if mode == 'none':
+            return
+        Entry = self.env['jakh.project.control.entry'].sudo()
+        available = Entry._effective_budget(self) - Entry._sum(self, ['commitment'])
+        if Decimal(str(delta)) > available:
+            currency = self.company_id.currency_id
+            message = _('%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s.',
+                        line=label, amount=currency.format(delta), wbs=self.display_name, available=currency.format(float(available)))
+            if mode == 'block':
+                raise UserError(message + ' ' + remedy)
+            document.message_post(body=message if note_amounts else _('%(line)s takes %(wbs)s over its remaining budget.',
+                                                                      line=label, wbs=self.display_name))
 
 
 class ContractLine(models.Model):

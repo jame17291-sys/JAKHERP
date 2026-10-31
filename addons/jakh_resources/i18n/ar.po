@@ -532,6 +532,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -834,6 +835,7 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1164,6 +1166,7 @@ msgstr "الاسم"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__resource_id
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1229,12 +1232,16 @@ msgstr "اليومية"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__status
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
 msgid "Status"
 msgstr "الحالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1309,6 +1316,7 @@ msgstr "التاريخ"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__amount
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_depreciation
 msgid "Depreciation"
 msgstr "الإهلاك"
 
@@ -3254,3 +3262,388 @@ msgstr "حجز الآلية صاحب الحصة الأكبر، أو سطرها �
 #: code:addons/jakh_resources/models/whereabouts.py:0
 msgid "Whether a machine is in the plant register, and who owns it, come from its plant register entry."
 msgstr "كون الآلية مسجلة في سجل الآليات، ومن يملكها، يأتيان من قيدها في سجل الآليات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "%(rate)s overlaps the approved rate card %(other)s. One approved card per machine, type or category is in force on a day: retire it or choose other dates."
+msgstr "%(rate)s يتداخل مع بطاقة السعر المعتمدة %(other)s. تسري بطاقة معتمدة واحدة لكل آلة أو نوع أو فئة في اليوم الواحد: أوقفها أو اختر تواريخ أخرى."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__minimum_quantity
+msgid "A booking is charged at least this quantity of the rate basis."
+msgstr "يُحمَّل الحجز هذه الكمية على الأقل من وحدة السعر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "A rate card ends on or after the day it comes into force."
+msgstr "تنتهي بطاقة السعر في يوم سريانها أو بعده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "A rate card is for one machine, one equipment type or category, or one product category."
+msgstr "بطاقة السعر لآلة واحدة، أو لنوع معدات أو فئة معدات واحدة، أو لفئة منتجات واحدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "A rate card is for plant; labour crews keep their hourly rate."
+msgstr "بطاقة السعر للآليات؛ وتحتفظ الأطقم العمالية بسعرها بالساعة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__category_id
+msgid "A rate for every company-owned or leased machine of this type, or of every type of this category."
+msgstr "سعر لكل آلة مملوكة للشركة أو مستأجرة بعقد إيجار من هذا النوع، أو من كل أنواع هذه الفئة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__resource_id
+msgid "A rate for one machine (its plant register entry), the most specific."
+msgstr "سعر لآلة واحدة (قيدها في سجل الآليات)، وهو الأكثر تحديدًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__product_category_id
+msgid "A rate for returnables and tools of this category lent to projects."
+msgstr "سعر للمواد القابلة للإرجاع والأدوات من هذه الفئة المُعارة للمشاريع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "A submitted or approved rate card does not change. Retire it and add a new card from the day the new rate applies."
+msgstr "لا تتغير بطاقة السعر المقدَّمة أو المعتمدة. أوقفها وأضف بطاقة جديدة من يوم سريان السعر الجديد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_approval_rule
+msgid "Approval rule"
+msgstr "قاعدة اعتماد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Approve a submitted rate card."
+msgstr "اعتمد بطاقة سعر مقدَّمة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__approved
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_by
+msgid "Approved by"
+msgstr "اعتمده"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_at
+msgid "Approved on"
+msgstr "تاريخ الاعتماد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Back to draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Bookings already allocated keep this rate; new bookings no longer take it. Retire it?"
+msgstr "تحتفظ الحجوزات المخصَّصة بهذا السعر، ولا تأخذه الحجوزات الجديدة بعد الآن. هل تريد إيقافه؟"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__standby_rate
+msgid "Charged per unit of the rate basis for standby the client or the job causes."
+msgstr "يُحمَّل لكل وحدة سعر عن الانتظار الذي يسببه العميل أو العمل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__unit_rate
+msgid "Charged per unit of the rate basis."
+msgstr "يُحمَّل لكل وحدة سعر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__date_to
+msgid "Empty: until a later card replaces it."
+msgstr "فارغ: إلى أن تحل محلها بطاقة لاحقة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__category_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+msgid "Equipment type or category"
+msgstr "نوع المعدات أو فئتها"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Finance approval"
+msgstr "اعتماد المالية"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_rates
+msgid "Finance sets the rate projects are charged for company plant, per equipment category, type or machine, from a date. A booking freezes the rate in force when it is allocated."
+msgstr "تحدد المالية السعر الذي تُحمَّل به المشاريع مقابل آليات الشركة، لكل فئة معدات أو نوع أو آلة، اعتبارًا من تاريخ. ويثبِّت الحجز السعر الساري عند تخصيصه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_fuel
+msgid "Fuel"
+msgstr "الوقود"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__includes_fuel
+msgid "Fuel included"
+msgstr "يشمل الوقود"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__basis
+msgid "Hour: working hours. Day and week: working days on the company calendar, without public holidays. Month: the calendar month, or 26 working days where the company counts so."
+msgstr "الساعة: ساعات العمل. اليوم والأسبوع: أيام العمل في تقويم الشركة دون العطلات الرسمية. الشهر: الشهر الميلادي، أو 26 يوم عمل حيث تحتسب الشركة ذلك."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "In force"
+msgstr "السريان"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__date_from
+msgid "In force from"
+msgstr "ساري من"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+msgid "In force today"
+msgstr "السارية اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__date_to
+msgid "In force until"
+msgstr "ساري حتى"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Information only: how the rate was built. Projects are charged the rate."
+msgstr "للعلم فقط: كيف بُني السعر. وتُحمَّل المشاريع السعر نفسه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__cost_depreciation
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__cost_fuel
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__cost_insurance
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__cost_ownership
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__cost_repairs
+msgid "Information only: what the rate recovers."
+msgstr "للعلم فقط: ما يستردّه السعر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_insurance
+msgid "Insurance"
+msgstr "التأمين"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_rate
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__rate_id
+msgid "Internal rate card"
+msgstr "بطاقة سعر داخلي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_equipment_rates
+#: model:ir.ui.menu,name:jakh_resources.menu_equipment_rates
+msgid "Internal rate cards"
+msgstr "بطاقات الأسعار الداخلية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Internal rate cards are submitted and approved by their own actions."
+msgstr "تُقدَّم بطاقات الأسعار الداخلية وتُعتمد من خلال إجراءاتها الخاصة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__minimum_quantity
+msgid "Minimum quantity"
+msgstr "الحد الأدنى للكمية"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_rates
+msgid "No internal rate cards yet"
+msgstr "لا توجد بطاقات أسعار داخلية بعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__note
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Only a submitted or rejected rate card goes back to draft."
+msgstr "لا تعود إلى مسودة إلا بطاقة سعر مقدَّمة أو مرفوضة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Only draft or rejected rate cards can be deleted."
+msgstr "لا يمكن حذف إلا بطاقات الأسعار المسودة أو المرفوضة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_ownership
+msgid "Ownership cost"
+msgstr "تكلفة الملكية"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__day
+msgid "Per day"
+msgstr "لكل يوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__hour
+msgid "Per hour"
+msgstr "لكل ساعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__month
+msgid "Per month"
+msgstr "لكل شهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__week
+msgid "Per week"
+msgstr "لكل أسبوع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__product_category_id
+msgid "Product category"
+msgstr "فئة المنتج"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__unit_rate
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Rate"
+msgstr "السعر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__basis
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+msgid "Rate basis"
+msgstr "وحدة السعر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Rates, costs and the minimum quantity cannot be negative."
+msgstr "لا يمكن أن تكون الأسعار والتكاليف والحد الأدنى للكمية سالبة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Reject a submitted rate card."
+msgstr "ارفض بطاقة سعر مقدَّمة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_repairs
+msgid "Repairs"
+msgstr "الإصلاحات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Replaced from %(day)s by %(rate)s."
+msgstr "حلّت محلها من %(day)s البطاقة %(rate)s."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Retire"
+msgstr "إيقاف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Retire an approved rate card."
+msgstr "أوقف بطاقة سعر معتمدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__retired
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+msgid "Retired"
+msgstr "موقوف"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_setup
+msgid "Set-up"
+msgstr "الإعداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__standby_rate
+msgid "Standby rate"
+msgstr "سعر الانتظار"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "Submit a draft rate card."
+msgstr "قدّم بطاقة سعر مسودة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "Submit for approval"
+msgstr "تقديم للاعتماد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__submitted
+msgid "Submitted"
+msgstr "مقدّم للاعتماد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__submitted_by
+msgid "Submitted by"
+msgstr "قدّمه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_assignment__rate_id
+msgid "The approved card whose terms were frozen when the booking was allocated."
+msgstr "البطاقة المعتمدة التي ثُبِّتت شروطها عند تخصيص الحجز."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__includes_fuel
+msgid "The rate covers fuel, which the plant cost centre then pays."
+msgstr "يغطي السعر الوقود، الذي يتحمله عندئذ مركز تكلفة الآليات."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+msgid "Waiting for approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "What it prices"
+msgstr "ما تسعّره"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+msgid "What the rate recovers"
+msgstr "ما يستردّه السعر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_rates.py:0
+msgid "You submitted %s, so someone else in Finance must approve it."
+msgstr "أنت قدّمت %s، لذا يجب أن يعتمدها شخص آخر في المالية."

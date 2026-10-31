@@ -39,6 +39,9 @@ SITE_ANALYSIS = 'jakh_assurance.menu_site_analysis'
 # planners see only machines on their projects there; Directors and project managers keep Site resources,
 # their way to the plant register and labour crews (critique 5).
 WHERE_IS = 'jakh_resources.menu_equipment_whereabouts'
+# Plant & Equipment › Set-up › Internal rate cards (31 October 2026, plan E2): Finance keeps them, project
+# managers read them (decision 4); the plant team sees quantities only and never the rates (decision 2).
+RATE_CARDS = 'jakh_resources.menu_equipment_rates'
 # Reports that left the Reports area on 31 October 2026, and the screens that replaced its removed
 # duplicates (Variation register, Quality / HSE Reporting, Posted Ledger). Every designation that
 # lists Reports also lists where these are now, which tests check, and an upgrade adds them to
@@ -105,7 +108,7 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
-                        'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources',
+                        'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
                         'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
@@ -117,7 +120,7 @@ DEFAULT_WORKSPACES = {
                             'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds',
-                           'jakh_resources.menu_labour_charge', 'jakh_operations.menu_cost_allocations',
+                           'jakh_resources.menu_labour_charge', RATE_CARDS, 'jakh_operations.menu_cost_allocations',
                            'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
                            SITE_ANALYSIS, REPORTS),
     'ap_clerk': ('account.menu_finance',),

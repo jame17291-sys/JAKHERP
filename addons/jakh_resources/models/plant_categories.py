@@ -197,6 +197,9 @@ class ProjectControlEquipment(models.Model):
             booking = self.env['jakh.resource.assignment'].sudo().search([('actual_feed_id', '=', feed.id)], limit=1)
             if booking.resource_id.equipment_id:
                 values['equipment_id'] = booking.resource_id.equipment_id
+        elif source_model == 'jakh.resource.assignment' and source.sudo().resource_id.equipment_id:
+            # A booking's commitment (plan E2) names its machine.
+            values['equipment_id'] = source.sudo().resource_id.equipment_id
         return values
 
 

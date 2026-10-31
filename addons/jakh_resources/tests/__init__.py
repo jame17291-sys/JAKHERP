@@ -2,3 +2,4 @@ from . import test_resources
 from . import test_labour_costing
 from . import test_plant_categories
 from . import test_whereabouts
+from . import test_plant_rates

@@ -233,6 +233,8 @@ allocation_plant,Plant coordination reads plant bookings,jakh.resource.assignmen
 allocation_planner,Planner reads resource allocations,jakh.resource.assignment,jakh_core.group_planner,r,
 allocation_company,Resource allocation company scope,jakh.resource.assignment,,crud,"[('company_id', 'in', company_ids)]"
 allocation_project,Resource allocation project scope,jakh.resource.assignment,,crud,"[('project_id', 'access', 'read')]"
+resource_cost_override_finance,Finance sets the actual cost of a booking with a reason,jakh.resource.cost.override,jakh_core.group_finance,crud,
+managed_readonly_jakh_resource_cost_override,managed readonly jakh resource cost override,jakh.resource.cost.override,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 ses_reversal_manager,Manager service corrections,jakh.subcontract.service.reversal,jakh_core.group_manager,crud,
 ses_reversal_finance,Finance service corrections,jakh.subcontract.service.reversal,jakh_core.group_finance,crud,
 ses_reversal_procurement,Procurement service corrections,jakh.subcontract.service.reversal,jakh_core.group_procurement,r,

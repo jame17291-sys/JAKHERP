@@ -42,3 +42,8 @@ equipment_whereabouts_planner,Planners see the machines on their projects,jakh.e
 auditor_read_jakh_equipment_whereabouts,auditor read jakh equipment whereabouts,jakh.equipment.whereabouts,jakh_core.group_auditor,r,"['|', ('project_withheld', '=', False), ('booked_project_id', 'not any', [('id', 'access', 'read')])]"
 equipment_whereabouts_company,Equipment where-is company restriction,jakh.equipment.whereabouts,,r,"[('company_id', 'in', company_ids + [False])]"
 equipment_whereabouts_project,Equipment where-is project restriction,jakh.equipment.whereabouts,,r,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+equipment_rate_finance,Finance keeps and approves internal rate cards,jakh.equipment.rate,jakh_core.group_finance,crud,
+equipment_rate_reader,People with financial data read internal rate cards,jakh.equipment.rate,jakh_core.group_financial,r,
+auditor_read_jakh_equipment_rate,auditor read jakh equipment rate,jakh.equipment.rate,jakh_core.group_auditor,r,
+equipment_rate_company,Internal rate cards company scope,jakh.equipment.rate,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_equipment_rate,managed readonly jakh equipment rate,jakh.equipment.rate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

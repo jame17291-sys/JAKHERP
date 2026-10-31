@@ -305,7 +305,7 @@ class TestEquipmentWhereabouts(TransactionCase):
         prepared early holds it until its end, and one that ended without being closed is overdue back."""
         crane = self.machine('QA early crane')
         early = self.book(crane, self.tower, self.tower_wbs, start_days=-1, days=10)
-        early.write({'actual_hours': 6, 'actual_cost': 600, 'completion_reference': 'QA crane log early'})
+        early.write({'actual_hours': 6, 'actual_cost': 600, 'actual_cost_reason': 'QA agreed charge', 'completion_reference': 'QA crane log early'})
         early.action_prepare_actual()
         self.assertEqual(early.state, 'completed')
         self.assertEqual((self.where(crane).status, self.where(crane).project_id, self.where(crane).expected_return),
@@ -326,7 +326,7 @@ class TestEquipmentWhereabouts(TransactionCase):
         self.assertEqual((self.where(pump).status, self.where(pump).assignment_id), ('on_project', current))
         current.action_cancel()
         self.assertEqual(self.where(pump).status, 'overdue')
-        late.write({'actual_hours': 10, 'actual_cost': 1000, 'completion_reference': 'QA pump log'})
+        late.write({'actual_hours': 10, 'actual_cost': 1000, 'actual_cost_reason': 'QA agreed charge', 'completion_reference': 'QA pump log'})
         late.action_prepare_actual()
         self.assertEqual((self.where(pump).status, self.where(pump).project_id), ('available', self.env['project.project']))
 

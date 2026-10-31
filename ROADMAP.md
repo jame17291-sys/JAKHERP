@@ -106,8 +106,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    hub filtered by rights and workspace, a cost analysis reconciling to the CVR, portfolio summary,
    ledger-to-accounts reconciliation, data-quality exceptions, VAT summary; My Dashboard arrives with
    the next base image); S04 equipment register and where-is (project and status from the active
-   booking, ownership on the plant register, project managers see their own projects' machines).
-   Details: `docs/PLANT.md`.
+   booking, ownership on the plant register, project managers see their own projects' machines); S05
+   internal rate cards that Finance approves, frozen on each booking, and booking commitments after the
+   budget check (opening commitments for bookings allocated before). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

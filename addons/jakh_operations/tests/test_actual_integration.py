@@ -177,7 +177,7 @@ class TestActualIntegration(TransactionCase):
             excess.action_approve()  # Its second hour still overlaps the late shift.
         late.action_cancel()
         excess.action_approve(); excess.action_cancel()
-        shared.write({'actual_hours': 4, 'actual_cost': 60, 'completion_reference': 'Verified plant return'})
+        shared.write({'actual_hours': 4, 'actual_cost': 60, 'actual_cost_reason': 'Agreed shared-shift rate', 'completion_reference': 'Verified plant return'})
         shared.action_prepare_actual(); shared.action_prepare_actual()
         self.assertEqual(self.env['jakh.project.actual.feed'].search_count([('external_id', '=', 'allocation:%s' % shared.id)]), 1)
         shared.actual_feed_id.action_accept()

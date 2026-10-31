@@ -101,9 +101,9 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.7.0', 'jakh_estimate': '20.0.2.3.0', 'jakh_operations': '20.0.6.4.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.8.0', 'jakh_estimate': '20.0.2.3.0', 'jakh_operations': '20.0.6.5.0',
                    'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.3.0', 'jakh_migration': '20.0.1.1.0',
-                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.7.0', 'jakh_portal': '20.0.2.0.0',
+                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.8.0', 'jakh_portal': '20.0.2.0.0',
                    'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
 # migrations create (a new table): one per cost type of the approved estimate for a handed-over
@@ -124,9 +124,13 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.7.0', 'jakh_estimate': '20.0.2.3.0', 'ja
 # S04 (equipment register and where-is; jakh_core 20.0.2.7.0, jakh_operations 20.0.6.4.0, jakh_resources
 # 20.0.1.7.0) adds columns (plant register ownership, owner; equipment register flags) and a read-only SQL
 # report, and clears one catalogue entry's stored Arabic: no business table gains rows.
+# S05 (internal rate cards and booking commitments; jakh_core 20.0.2.8.0, jakh_operations 20.0.6.5.0,
+# jakh_resources 20.0.1.8.0) adds the rate card table (empty until Finance adds cards) and booking columns.
+# Its migration appends one opening commitment fact, and its audit event, for each plant booking still
+# allocated at upgrade (critique 24); none where no plant booking is allocated or its rate is zero.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
                       'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',
-                      'jakh_project_portfolio_summary')
+                      'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 # r15 keeps the live data as it is: no demo restore and no demo reload.

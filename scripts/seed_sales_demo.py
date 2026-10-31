@@ -557,7 +557,10 @@ class SalesDemo(Demo):
                 'start_at': start, 'end_at': start + timedelta(hours=10)})
             assignment.action_approve()
             cost = round(budget * share * (1.30 if job['spec']['risk'] else 0.95), 2)
-            assignment.write({'actual_hours': 10, 'actual_cost': max(cost, 1), 'completion_reference': 'Monthly verified timesheet return'})
+            # The register entries carry no internal rate, so Finance (the Director here) sets the month's
+            # cost with its reason (plan E2: only Finance changes a booking's actual cost).
+            assignment.write({'actual_hours': 10, 'actual_cost': max(cost, 1), 'actual_cost_reason': 'Monthly verified plant cost (Demo)',
+                              'completion_reference': 'Monthly verified timesheet return'})
             assignment.action_prepare_actual()
             assignment.actual_feed_id.with_env(finance).action_accept()
 

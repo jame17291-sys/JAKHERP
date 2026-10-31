@@ -162,7 +162,7 @@ class TestPlantCategories(TransactionCase):
             'name': 'QA booking %s' % entry.name, 'resource_id': entry.id, 'project_id': self.project.id, 'wbs_id': self.wbs.id,
             'start_at': start, 'end_at': start + relativedelta(days=1), 'site_reference': 'QA compound', 'capacity_percent': 100})
         row.action_approve()
-        row.write({'actual_hours': hours, 'actual_cost': cost, 'completion_reference': 'QA log ' + entry.name})
+        row.write({'actual_hours': hours, 'actual_cost': cost, 'actual_cost_reason': 'QA agreed charge', 'completion_reference': 'QA log ' + entry.name})
         row.action_prepare_actual()
         return row.actual_feed_id
 
