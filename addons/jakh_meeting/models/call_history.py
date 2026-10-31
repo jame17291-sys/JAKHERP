@@ -1,9 +1,11 @@
 """Call History: project, expiry and legal hold for recordings, and safe deletion.
 
-PostgreSQL deletes a call's recordings by cascade when its conversation or call
-is deleted, which would skip the legal hold and leave the media file behind. The
-hooks below refuse while a recording is on hold or consent records remain, and
-otherwise delete the recordings first through the ORM (critique A9).
+PostgreSQL deletes a call's recordings by cascade when its conversation (or the
+conversation it is a thread of) or call is deleted, which would skip the legal
+hold and leave the media file behind. The hooks below refuse while a recording is
+on hold or consent records remain, and otherwise delete the recordings first
+through the ORM (critique A9). Deleting a calendar meeting keeps such a
+conversation instead, as Discuss keeps one with messages.
 """
 import os
 import time
@@ -48,8 +50,8 @@ class DiscussCallHistory(models.Model):
             [('call_history_id', 'in', calls.ids)])
         if consents:
             raise UserError(self.env._(
-                'This call has recording consent records. They are kept until the retention period after its last '
-                'recording ends, so the call cannot be deleted yet.'))
+                'This call has recording consent records. They are kept while the call has recordings and for the '
+                'retention period after each answer, so the call cannot be deleted yet.'))
         server(artifacts).with_context(jakh_meeting_delete_reason=reason).unlink()
 
     def action_jakh_legal_hold(self):
@@ -67,9 +69,12 @@ class DiscussCallHistory(models.Model):
 
     @api.model
     def _jakh_purge_consents(self):
-        """Delete consents of calls without recordings, once the retention period has passed."""
+        """Delete consents of ended calls without recordings, once the retention period has passed.
+
+        A call still running may be recording: its recording gets its viewers only when it stops."""
         cutoff = fields.Datetime.now() - timedelta(days=retention_days(self.env))
-        consents = self.env['jakh.meeting.recording.consent'].sudo().search([('decided_at', '<', cutoff)])
+        consents = self.env['jakh.meeting.recording.consent'].sudo().search(
+            [('decided_at', '<', cutoff), ('call_history_id.end_dt', '!=', False)])
         calls = consents.call_history_id.filtered(lambda call: not call.sudo().artifact_ids)
         stale = consents.filtered(lambda consent: consent.call_history_id in calls)
         server(stale).unlink()
@@ -81,8 +86,27 @@ class DiscussChannel(models.Model):
 
     @api.ondelete(at_uninstall=False)
     def _jakh_unlink_recordings_first(self):
-        calls = self.env['discuss.call.history'].sudo().search([('channel_id', 'in', self.ids)])
+        # Threads go with their conversation by cascade, so their calls are checked too.
+        channels = self | self.sudo().with_context(active_test=False).sub_channel_ids
+        calls = self.env['discuss.call.history'].sudo().search([('channel_id', 'in', channels.ids)])
         calls._jakh_delete_recordings('conversation_deleted')
+
+    def _jakh_has_recording_records(self):
+        """Whether this conversation or its threads keep recordings or recording consents."""
+        channels = self.sudo().with_context(active_test=False)
+        channels |= channels.sub_channel_ids
+        calls = self.env['discuss.call.history'].sudo().search([('channel_id', 'in', channels.ids)])
+        return bool(calls.artifact_ids) or bool(self.env['jakh.meeting.recording.consent'].sudo().search_count(
+            [('call_history_id', 'in', calls.ids)], limit=1))
+
+    def _unlink_orphan_meeting_channels(self):
+        """Deleting a calendar meeting keeps (unpins) its conversation while it has recordings or
+        consent records, which cannot be deleted yet, instead of failing the deletion."""
+        # sudo: discuss.channel - as the native method, for a meeting the user was allowed to delete.
+        channels = self.sudo().with_context(active_test=False)
+        kept = channels.filtered(lambda channel: not channel.calendar_event_ids and channel._jakh_has_recording_records())
+        kept.channel_member_ids.unpin_dt = fields.Datetime.now()
+        return super(DiscussChannel, self - kept)._unlink_orphan_meeting_channels()
 
 
 class RecordingHold(models.TransientModel):

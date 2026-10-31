@@ -1,0 +1,12 @@
+<odoo>
+  <!-- Recording administrators do not need system rights (Settings) to review the notice,
+       the consents and the recording events. -->
+  <menuitem id="menu_recording_configuration" name="Meeting recording" parent="mail.menu_configuration"
+            sequence="70" groups="jakh_meeting.group_meeting_recording_admin"/>
+  <menuitem id="menu_recording_notice" name="Recording notice" parent="menu_recording_configuration"
+            action="action_recording_notice" sequence="10"/>
+  <menuitem id="menu_recording_consents" name="Recording consents" parent="menu_recording_configuration"
+            action="action_recording_consents" sequence="20"/>
+  <menuitem id="menu_recording_events" name="Recording events" parent="menu_recording_configuration"
+            action="action_recording_events" sequence="30"/>
+</odoo>

@@ -822,6 +822,7 @@ msgstr "منظّم الاجتماع"
 
 #. module: jakh_meeting
 #: model:ir.model.fields,field_description:jakh_meeting.field_res_config_settings__jakh_meeting_recording_enabled
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_configuration
 #: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
 msgid "Meeting recording"
 msgstr "تسجيل الاجتماعات"
@@ -1202,6 +1203,7 @@ msgstr "لا يمكن بدء التسجيل لعدم كفاية مساحة ال�
 #. module: jakh_meeting
 #: model:ir.actions.act_window,name:jakh_meeting.action_recording_consents
 #: model:ir.model.fields,field_description:jakh_meeting.field_discuss_call_history__jakh_consent_ids
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_consents
 #: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
 #: model_terms:ir.ui.view,arch_db:jakh_meeting.view_call_history_form
 msgid "Recording consents"
@@ -1227,6 +1229,7 @@ msgstr "لا يمكن حذف موافقات التسجيل."
 
 #. module: jakh_meeting
 #: model:ir.actions.act_window,name:jakh_meeting.action_recording_events
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_events
 #: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
 msgid "Recording events"
 msgstr "أحداث التسجيل"
@@ -1270,6 +1273,7 @@ msgstr "نوع وسائط التسجيل"
 
 #. module: jakh_meeting
 #: model:ir.actions.act_window,name:jakh_meeting.action_recording_notice
+#: model:ir.ui.menu,name:jakh_meeting.menu_recording_notice
 #: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
 msgid "Recording notice"
 msgstr "إشعار التسجيل"
@@ -1500,14 +1504,23 @@ msgstr "عنوان الرفع الداخلي محدد."
 #. module: jakh_meeting
 #. odoo-python
 #: code:addons/jakh_meeting/models/res_config_settings.py:0
-msgid "The largest recording must be 1 to 10240 MB."
-msgstr "يجب أن يكون أكبر حجم للتسجيل من 1 إلى 10240 ميغابايت."
+msgid "The largest recording must be 1 to 2047 MB."
+msgstr "يجب أن يكون أكبر حجم للتسجيل من 1 إلى 2047 ميغابايت."
 
 #. module: jakh_meeting
 #. odoo-python
 #: code:addons/jakh_meeting/models/notice.py:0
 msgid "The notice version and approval are maintained by the system."
 msgstr "يدير النظام نسخة الإشعار واعتماده."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/notice.py:0
+msgid ""
+"The notice was edited while you were reviewing it. Reload it and review the "
+"current text before approving it."
+msgstr ""
+"عُدِّل الإشعار أثناء مراجعتك له. أعد تحميله وراجع النص الحالي قبل اعتماده."
 
 #. module: jakh_meeting
 #. odoo-python
@@ -1561,11 +1574,12 @@ msgstr "لهذه المكالمة تسجيل خاضع للحجز القانون�
 #. odoo-python
 #: code:addons/jakh_meeting/models/call_history.py:0
 msgid ""
-"This call has recording consent records. They are kept until the retention "
-"period after its last recording ends, so the call cannot be deleted yet."
+"This call has recording consent records. They are kept while the call has "
+"recordings and for the retention period after each answer, so the call "
+"cannot be deleted yet."
 msgstr ""
-"لهذه المكالمة سجلات موافقة على التسجيل، ويُحتفظ بها حتى انتهاء مدة الاحتفاظ "
-"بعد آخر تسجيل لها، لذا لا يمكن حذف المكالمة بعد."
+"لهذه المكالمة سجلات موافقة على التسجيل، ويُحتفظ بها ما دامت للمكالمة تسجيلات"
+" وطوال مدة الاحتفاظ بعد كل رد، لذا لا يمكن حذف المكالمة بعد."
 
 #. module: jakh_meeting
 #. odoo-python
@@ -1578,6 +1592,16 @@ msgstr "هذه ليست قاعدة بيانات تجريبية."
 #: code:addons/jakh_meeting/static/src/consent_dialog.js:0
 msgid "This meeting is being recorded."
 msgstr "هذا الاجتماع قيد التسجيل."
+
+#. module: jakh_meeting
+#. odoo-javascript
+#: code:addons/jakh_meeting/static/src/recording_service.js:0
+msgid ""
+"This meeting is being recorded. Answer the consent request in the browser "
+"tab that hosts the call."
+msgstr ""
+"هذا الاجتماع قيد التسجيل. أجب عن طلب الموافقة في علامة تبويب المتصفح التي "
+"تستضيف المكالمة."
 
 #. module: jakh_meeting
 #. odoo-javascript

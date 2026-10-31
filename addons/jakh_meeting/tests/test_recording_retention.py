@@ -93,11 +93,46 @@ class TestRecordingRetention(RecordingCase):
         self.assertTrue(self.channel.exists())
         artifact.with_user(self.admin).unlink()
         self.assertFalse(media.exists())
+        self.call.sudo().end_dt = fields.Datetime.now()
         self.env['mail.call.artifact']._cron_jakh_expire_recordings()
-        self.assertFalse(consents.exists(), 'Purged after retention once no recording remains')
+        self.assertFalse(consents.exists(), 'Purged after retention once the call ended and no recording remains')
         call = self.call
         self.channel.sudo().unlink()
         self.assertFalse(call.exists())
+
+    def test_consents_of_a_running_call_are_kept(self):
+        # A long call may be recording: its recording gets its viewers only when it stops.
+        consent = self.consent(self.participant, self.call, 'agreed', at=fields.Datetime.now() - timedelta(days=91))
+        self.env['mail.call.artifact']._cron_jakh_expire_recordings()
+        self.assertTrue(consent.exists())
+        self.call.sudo().end_dt = fields.Datetime.now()
+        self.env['mail.call.artifact']._cron_jakh_expire_recordings()
+        self.assertFalse(consent.exists(), 'Purged once the call ended without recordings')
+
+    def test_deleting_the_meeting_keeps_a_conversation_with_consents(self):
+        # Deleting the last meeting removes its conversation natively; consents cannot go yet.
+        self.consent(self.participant, self.call, 'agreed')
+        channel = self.channel
+        self.event.unlink()
+        self.assertTrue(channel.exists(), 'Kept (unpinned) instead of failing the deletion')
+        self.assertTrue(channel.channel_member_ids.mapped('unpin_dt'))
+
+    def test_deleting_a_conversation_checks_its_threads(self):
+        thread = self.channel.with_user(self.organiser)._create_sub_channel(name='QA site thread')
+        call = self.env['discuss.call.history'].sudo().create(
+            {'channel_id': thread.id, 'start_dt': fields.Datetime.now() - timedelta(hours=1),
+             'end_dt': fields.Datetime.now()})
+        artifact = self.recording(call)
+        media = artifact.media_id
+        self.hold(artifact)
+        # PostgreSQL deletes threads with their conversation, past the hook on the thread.
+        with self.assertRaises(UserError):
+            self.channel.sudo().unlink()
+        call.with_user(self.admin).action_jakh_release_legal_hold()
+        self.channel.sudo().unlink()
+        self.assertFalse(thread.exists())
+        self.assertFalse(media.exists(), 'The media goes through the ORM, not left behind')
+        self.assertIn('meeting_recording.conversation_deleted', self.operations())
 
     def test_meeting_series_share_project_and_flag(self):
         start = fields.Datetime.now() + timedelta(days=1)

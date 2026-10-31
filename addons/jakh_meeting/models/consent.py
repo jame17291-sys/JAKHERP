@@ -1,8 +1,9 @@
 """Each participant's answer to the recording notice, kept unchanged.
 
 Rows are created only by the consent and announce routes, never changed, and
-deleted only by the retention job once the call has no recording left. The link
-to the call history is restrictive, so deleting a call cannot erase them.
+deleted only by the retention job once the call has ended and has no recording
+left. The link to the call history is restrictive, so deleting a call cannot
+erase them.
 """
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
@@ -54,14 +55,21 @@ class RecordingConsent(models.Model):
         return super().unlink()
 
     @api.model
+    def _jakh_member_domain(self, call_history, member):
+        return [('call_history_id', '=', call_history.id),
+                ('partner_id', '=', member.partner_id.id) if member.partner_id else ('guest_id', '=', member.guest_id.id)]
+
+    @api.model
     def _jakh_latest(self, call_history, member, version=None):
         """The member's latest answer in this call, for this notice version when given."""
-        domain = [('call_history_id', '=', call_history.id)]
-        domain.append(('partner_id', '=', member.partner_id.id) if member.partner_id
-                      else ('guest_id', '=', member.guest_id.id))
+        domain = self._jakh_member_domain(call_history, member)
         if version is not None:
             domain.append(('notice_version_id', '=', version.id))
         return self.sudo().search(domain, order='decided_at desc, id desc', limit=1)
+
+    @api.model
+    def _jakh_answer_count(self, call_history, member):
+        return self.sudo().search_count(self._jakh_member_domain(call_history, member))
 
     @api.model
     def _jakh_record(self, call_history, member, decision, version, user=None):

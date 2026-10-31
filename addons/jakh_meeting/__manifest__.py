@@ -16,6 +16,7 @@
         'views/call_history_views.xml',
         'views/calendar_views.xml',
         'views/settings_views.xml',
+        'views/menus.xml',
     ],
     'assets': {
         'web.assets_backend': [
@@ -26,5 +27,6 @@
             'jakh_meeting/static/src/**/*',
         ],
     },
+    'post_init_hook': '_jakh_meeting_post_init',
     'installable': True,
 }

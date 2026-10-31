@@ -6,7 +6,8 @@
       <form create="0" delete="0" duplicate="0">
         <header>
           <button name="action_approve" type="object" string="Approve notice for use" class="btn-primary"
-                  invisible="state == 'approved'" groups="jakh_meeting.group_meeting_recording_admin"/>
+                  invisible="state == 'approved'" groups="jakh_meeting.group_meeting_recording_admin"
+                  context="{'jakh_reviewed_version': version}"/>
           <field name="state" widget="statusbar"/>
         </header>
         <sheet>

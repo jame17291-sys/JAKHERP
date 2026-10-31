@@ -21,6 +21,8 @@ UPLOAD_BASE_URL = 'jakh_meeting.upload_base_url'
 MAX_UPLOAD_MB = 'jakh_meeting.max_upload_mb'
 DEFAULT_RETENTION_DAYS = 90
 DEFAULT_MAX_UPLOAD_MB = 1024
+# Attachment sizes are 32-bit integer columns (ir.attachment.file_size): stay below 2 GiB.
+LARGEST_UPLOAD_MB = 2047
 RECORDER_GROUP = 'jakh_meeting.group_meeting_recorder'
 ADMIN_GROUP = 'jakh_meeting.group_meeting_recording_admin'
 # jakh_branding's View-as session key (controllers/view_as.py).
@@ -57,7 +59,7 @@ def retention_days(env):
 
 def max_upload_bytes(env):
     megabytes = parameters(env).get_int(MAX_UPLOAD_MB) or DEFAULT_MAX_UPLOAD_MB
-    return min(max(megabytes, 1), 10240) * 1024 * 1024
+    return min(max(megabytes, 1), LARGEST_UPLOAD_MB) * 1024 * 1024
 
 
 def upload_base_url(env):

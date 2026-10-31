@@ -69,7 +69,7 @@ class RecordingCase(HttpCase):
         cls.guest = cls.env['mail.guest'].create({'name': 'QA Recording Guest'})
         notice = cls.env.ref('jakh_meeting.recording_notice')
         if notice.state != 'approved':
-            notice.with_user(cls.admin).action_approve()
+            cls.approve(notice, cls.admin)
         # Scheduled from the project (the native meeting activity needs project rights).
         cls.event = cls.env['calendar.event'].create({
             'name': 'QA site progress meeting', 'user_id': cls.organiser.id,
@@ -86,6 +86,16 @@ class RecordingCase(HttpCase):
         cls.channel._add_members(guests=cls.guest)
 
     # ------------------------------------------------------------------ helpers
+
+    @staticmethod
+    def approve(notice, user):
+        """Approve the notice as the form does: for the version on screen."""
+        return notice.with_user(user).with_context(jakh_reviewed_version=notice.version).action_approve()
+
+    def events(self, call, operation):
+        return self.env['jakh.audit.event'].sudo().search([
+            ('resource_model', '=', call._name), ('resource_id', '=', call.id),
+            ('operation', '=', 'meeting_recording.' + operation)])
 
     def member(self, person):
         members = self.channel.sudo().channel_member_ids

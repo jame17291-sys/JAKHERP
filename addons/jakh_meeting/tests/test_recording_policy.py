@@ -1,5 +1,7 @@
 """Who may record: readiness, the policy matrix and the permissions in the SFU call token."""
-from odoo import Command
+from datetime import timedelta
+
+from odoo import Command, fields
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import new_test_user
@@ -26,6 +28,54 @@ class TestRecordingPolicy(RecordingCase):
         self.assertFalse(self.channel.jakh_recording_flag)
         self.event.write({'jakh_recording_allowed': True})
         self.assertTrue(self.channel.jakh_recording_flag)
+
+    def test_attendees_cannot_take_over_the_meeting_scope(self):
+        """An attendee may edit the meeting and link meetings to its conversation, natively;
+        that never makes them the organiser or changes the recording scope."""
+        start = fields.Datetime.now() + timedelta(days=2)
+        event = self.env['calendar.event'].with_user(self.organiser).create({
+            'name': 'QA coordination meeting', 'start': start, 'stop': start + timedelta(hours=1),
+            'partner_ids': [Command.set((self.organiser | self.recorder | self.participant).partner_id.ids)],
+            'videocall_location': self.env['calendar.event'].get_discuss_videocall_location(),
+            'jakh_project_id': self.project.id})
+        if not event.videocall_channel_id:
+            event._create_videocall_channel()
+        channel = event.videocall_channel_id.sudo()
+        self.assertEqual(channel.jakh_organizer_id, self.organiser)
+        self.assertEqual(channel._jakh_recording_refusal(self.recorder), 'not_organiser')
+        event.with_user(self.recorder).write(
+            {'user_id': self.recorder.id, 'jakh_recording_allowed': True, 'jakh_project_id': False})
+        self.env['calendar.event'].with_user(self.recorder).create({
+            'name': 'QA back-dated meeting', 'user_id': self.recorder.id, 'videocall_channel_id': channel.id,
+            'start': '2020-01-06 08:00:00', 'stop': '2020-01-06 09:00:00', 'jakh_recording_allowed': True,
+            'partner_ids': [Command.set(self.recorder.partner_id.ids)]})
+        channel.invalidate_recordset()
+        self.assertEqual(channel.calendar_event_ids.sorted('start')[:1].user_id, self.recorder)
+        scope = (channel.jakh_organizer_id, channel.jakh_project_id, channel.jakh_company_id, channel.jakh_recording_flag)
+        self.assertEqual(scope, (self.organiser, self.project, self.company, False))
+        self.assertEqual(channel._jakh_recording_refusal(self.recorder), 'not_organiser')
+        self.parameters.set_bool(policy.REQUIRE_EVENT_FLAG, True)
+        self.assertEqual(channel._jakh_recording_refusal(self.organiser), 'event_flag',
+                         'The flag set by an attendee does not count')
+        # The organiser still changes the meeting, and may hand it over.
+        event.with_user(self.organiser).write({'jakh_recording_allowed': True})
+        self.assertTrue(channel.jakh_recording_flag)
+        self.assertIsNone(channel._jakh_recording_refusal(self.organiser))
+        event.with_user(self.organiser).write({'user_id': self.recorder.id})
+        self.assertEqual(channel.jakh_organizer_id, self.recorder)
+        self.assertIsNone(channel._jakh_recording_refusal(self.recorder))
+        # So does an owner or admin of the conversation.
+        channel.channel_member_ids.filtered(lambda member: member.partner_id == self.participant.partner_id).channel_role = 'admin'
+        event.with_user(self.participant).write({'jakh_project_id': self.other_project.id})
+        self.assertEqual(channel.jakh_project_id, self.other_project)
+
+    def test_largest_recording_fits_the_attachment_size_column(self):
+        # ir.attachment.file_size is a 32-bit integer: 2 GiB or more could never be stored.
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['res.config.settings'].create({'jakh_meeting_max_upload_mb': 2048})
+        self.env['res.config.settings'].create({'jakh_meeting_max_upload_mb': 2047})
+        self.parameters.set_int(policy.MAX_UPLOAD_MB, 10240)
+        self.assertLess(policy.max_upload_bytes(self.env), 2 ** 31)
 
     def test_readiness_lines_never_show_values(self):
         lines = policy.readiness(self.env)
@@ -61,7 +111,7 @@ class TestRecordingPolicy(RecordingCase):
         settings = self.env['res.config.settings'].create({'jakh_meeting_recording_enabled': True})
         with self.assertRaises(Exception), self.cr.savepoint():
             settings.execute()
-        notice.with_user(self.second_admin).action_approve()
+        self.approve(notice, self.second_admin)
         self.env['res.config.settings'].create({'jakh_meeting_recording_enabled': True}).execute()
         self.assertTrue(self.parameters.get_bool(policy.ENABLED))
         self.assertIsNone(self.refusal(self.organiser))

@@ -5,9 +5,11 @@ people record Discuss video calls, including the meeting view that calendar meet
 with the native "Record video" option.
 
 Recording happens on an Odoo SFU media server, not in the browser. **No SFU is deployed yet.**
-Until the owner deploys one and every readiness check passes, nothing changes for users: the
-Record button stays hidden and every recording route answers 404. This page lists what the
-software does and what the owner must still do.
+Until the owner deploys one, switches recording on and every readiness check passes, users see
+no recording feature: the Record button stays hidden, and the SFU, upload, consent, announcement
+and report routes answer 404. Only the state check that every call join makes answers (one small
+request, which says that recording is off). This page lists what the software does and what the
+owner must still do.
 
 ## How a recording flows
 
@@ -17,14 +19,16 @@ software does and what the owner must still do.
    records the starter's own consent, logs `start_announced`, posts a bilingual message in the
    conversation and tells every participant's browser. Browsers of people who have not agreed
    stop sending media and show the consent dialog. About 1.5 seconds later the starter's browser
-   asks the SFU to record.
+   asks the SFU to record. A Start repeated within 5 seconds (a double click) is logged and posted
+   once, but every Start tells the browsers again, so a quick stop and restart is announced too.
 3. Each participant answers: **I agree to be recorded** (أوافق على تسجيلي), **Stay without
    microphone and camera** (البقاء دون ميكروفون أو كاميرا) or **Leave the meeting** (مغادرة الاجتماع).
    The answer is stored with the exact notice version shown.
 4. When the recording stops, the SFU calls `POST /mail/rtc/recording/<call>/routing` on the
    internal listener with a JWT signed with the channel key. JAKH checks the policy again for the
    starter the SFU signed, creates a pending recording (company, project, viewers, "not
-   announced" flag) and returns a one-time upload slot: `PUT
+   announced" flag: no announcement by that starter in the 60 seconds before the recording
+   started) and returns a one-time upload slot: `PUT
    <internal base>/jakh/meeting/recording/upload/<id>` with an `X-JAKH-Upload-Token` header,
    valid for 2 hours. Only the token's SHA-256 is stored. JAKH posts "Recording stopped" in the
    conversation.
@@ -51,6 +55,11 @@ person may start a recording in any call when all of these hold:
 - they are not a read-only managed user (auditors), not a View-as demonstration user and not
   in a View-as session.
 
+The organiser, project, company and flag come from the calendar meeting as it was when its
+conversation was created, and from later changes by the organiser or an owner or admin of the
+conversation. Attendees can edit a meeting natively (even its organiser) and link other meetings
+to its conversation; such changes do not change who may record or the recording's scope.
+
 Optionally, Settings can also require the meeting flag **Recording may be requested** (قد يُطلب
 تسجيل الاجتماع). With the flag, the four calendar invitation emails carry one sentence: "The
 organiser may record this meeting. You will be asked for consent before you are recorded."
@@ -73,30 +82,44 @@ switching recording off or editing the notice stops recordings that have not bee
 
 always within the recording's company and project. Decliners, members who were absent, other
 companies, people without the project, portal users and guests cannot watch, list or download
-it. Recording administrators can read and delete recordings, not change them: viewers, scope,
-expiry and starter change only through the server. Legal hold is set and released with logged
-actions on the Call History form.
+it. Recording administrators see in Call History only the calls with recordings in their
+companies and projects. They can read and delete recordings, not change them: viewers, scope,
+expiry and starter change only through the server. Nobody, administrators included, can delete,
+replace, publish or share a recording's file through the attachment itself. Legal hold is set
+and released with logged actions on the Call History form.
 
 ## Retention and legal hold
 
 - New recordings are kept for the configured number of days (default 90, 1 to 3650), then a
   daily job deletes them with their media. Changing the setting affects new recordings only.
 - Uploads still pending after 48 hours are discarded; interrupted upload parts are removed.
-- Legal hold blocks the job, manual deletion, and deleting the call or its conversation.
-- Consents are kept while any recording of the call remains, and for at least the retention
-  period after the answer; the daily job then deletes them.
+- Legal hold blocks the job, manual deletion, and deleting the call or its conversation
+  (including a conversation whose thread holds the recording).
+- Consents are kept while any recording of the call remains, while the call is still running,
+  and for at least the retention period after the answer; the daily job then deletes them.
+- While a call has consent records, the call and its conversation cannot be deleted (Discuss
+  says why). Deleting the calendar meeting still works: its conversation is then kept and
+  unpinned, as Discuss does for a meeting conversation with messages, until the records expire.
 - Every step (announcement, refusal, upload, completion, hold, deletion, expiry, notice edit
-  and approval, switching on or off, and browsers' reports) is a `jakh.audit.event` (Settings,
-  Meeting recording, Recording events). Those events are immutable, like all JAKH business events.
+  and approval, switching on or off, and browsers' reports) is a `jakh.audit.event` (Discuss,
+  Configuration, Meeting recording, Recording events). Those events are immutable, like all JAKH
+  business events, and only recording administrators can read them (not Business Audit readers,
+  because hold reasons and who attended which call are recorded there). Repeated refusals and
+  failures are logged once, and each participant's reports and answers per call are capped (50
+  reports, 20 answers; a refusal is always kept).
+
+Recording administrators find the notice, consents and events under Discuss, Configuration,
+Meeting recording; they do not need system rights. Settings links to the same screens.
 
 ## The notice
 
-Settings, Discuss, Meeting recording, Recording notice. It has an English and an Arabic text.
+Discuss, Configuration, Meeting recording, Recording notice. It has an English and an Arabic text.
 The installed text states only how the system works. **It must be reviewed by your counsel and
 a translator before use.** Editing either text starts a new version and switches recording off
 until **another** meeting recording administrator approves it; the editor cannot approve their
-own edit. Each approved version is kept unchanged with both texts and a SHA-256 hash, and each
-consent points at the version the person saw.
+own edit, and an approval covers only the version the approver had on screen (an edit made
+meanwhile must be reviewed again). Each approved version is kept unchanged with both texts and
+a SHA-256 hash, and each consent points at the version the person saw.
 
 ## Readiness checklist
 
@@ -148,8 +171,9 @@ Run commands in Google Cloud Shell; enter passphrases and keys privately, never 
 6. **Internal upload listener.** Add an nginx server (for example port 8082) reachable only from
    the SFU (private Docker network or firewall), proxying `/mail/rtc/recording/` and
    `/jakh/meeting/recording/upload/` to Odoo, with `client_max_body_size` equal to Largest
-   recording, `proxy_request_buffering off`, `access_log off`, and no trust of
-   `CF-Connecting-IP` there (the upload token is the real control). Public hosts return 404 for
+   recording (at most 2047 MB: attachment sizes are 32-bit numbers), `proxy_request_buffering
+   off`, `access_log off`, and no trust of `CF-Connecting-IP` there (the upload token is the
+   real control). Public hosts return 404 for
    both paths. Enter its address as Internal upload address. The SFU then calls back and uploads
    there; nothing passes through Cloudflare (whose request-size cap would also break uploads).
 7. **Backups keep deleted recordings.** Daily offsite filestore archives are append-only and
@@ -184,7 +208,8 @@ Run commands in Google Cloud Shell; enter passphrases and keys privately, never 
 
 - No legal or compliance claim. Consent wording and retention are the owner's decisions with
   counsel. The ERP runs in us-central1: no UAE data residency.
-- Blocking happens in each participant's own browser. A modified browser exposes only its own
+- Blocking happens in the browser tab that hosts the call; another tab of the same browser
+  that shows the call points the person to it. A modified browser exposes only its own
   user. The server-side controls are the policy in the SFU call token, the SFU-signed starter,
   the announcement record and the "not announced" flag.
 - The SFU starts recording at once. Participants who have not agreed stop sending when the
@@ -200,12 +225,17 @@ Run commands in Google Cloud Shell; enter passphrases and keys privately, never 
 ## Tests
 
 - Native (`addons/jakh_meeting/tests`, tag `jakh`): policy matrix, call-token permissions,
-  readiness, Users & Access additions; routes with a simulated SFU (JWT signed with
-  `get_derived_sfu_key`, as upstream mail's test_05): refusals, the upload contract, wrong token,
-  type, size and replay, completion, viewers and the Arabic email; consent, announce and observe;
-  access through the ORM and `/web/content`; retention, legal hold and deletion cascades;
-  calendar series and the invitation sentence in English and Arabic.
+  readiness, Users & Access additions, attendees who edit the meeting; routes with a simulated
+  SFU (JWT signed with `get_derived_sfu_key`, as upstream mail's test_05): refusals and their log,
+  the upload contract, wrong token, type, size and replay, completion, viewers and the Arabic
+  email, announcements by someone else or long before; consent, announce and observe, routes
+  closed while off, limits, the reviewed notice version; access through the ORM and
+  `/web/content`, project scope for viewers and administrators, the media attachment, recording
+  events; retention, legal hold and deletion cascades (threads, the calendar meeting, running
+  calls); calendar series and the invitation sentence in English and Arabic.
 - Portable: `tests/test_meeting_recording_catalog.py` (Arabic coverage of the empty native call
   strings, generated from the pinned catalog; invitation anchor; AI connection boundary).
 - Frontend: `node tests/test_meeting_recording_frontend.mjs` (upload gate, guards, pre-join
-  check, consent and start flows against stubs). A two-browser manual check is still required.
+  check and the double-join guard, leaving during a recording, consent and start flows, the
+  notice version answered, late state answers, calls hosted in another tab, against stubs). A
+  two-browser manual check is still required.

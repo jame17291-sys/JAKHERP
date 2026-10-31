@@ -3,8 +3,8 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
-from .policy import (DEFAULT_MAX_UPLOAD_MB, DEFAULT_RETENTION_DAYS, ENABLED, MAX_UPLOAD_MB, REQUIRE_EVENT_FLAG,
-                     RETENTION_DAYS, UPLOAD_BASE_URL, audit, readiness)
+from .policy import (DEFAULT_MAX_UPLOAD_MB, DEFAULT_RETENTION_DAYS, ENABLED, LARGEST_UPLOAD_MB, MAX_UPLOAD_MB,
+                     REQUIRE_EVENT_FLAG, RETENTION_DAYS, UPLOAD_BASE_URL, audit, readiness)
 
 
 class Settings(models.TransientModel):
@@ -43,8 +43,8 @@ class Settings(models.TransientModel):
         for settings in self:
             if not 1 <= settings.jakh_meeting_retention_days <= 3650:
                 raise ValidationError(self.env._('Keep recordings for 1 to 3650 days.'))
-            if not 1 <= settings.jakh_meeting_max_upload_mb <= 10240:
-                raise ValidationError(self.env._('The largest recording must be 1 to 10240 MB.'))
+            if not 1 <= settings.jakh_meeting_max_upload_mb <= LARGEST_UPLOAD_MB:
+                raise ValidationError(self.env._('The largest recording must be 1 to 2047 MB.'))
 
     def set_values(self):
         parameters = self.env['ir.config_parameter'].sudo()

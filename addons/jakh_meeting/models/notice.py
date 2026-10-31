@@ -67,16 +67,24 @@ class RecordingNotice(models.Model):
         raise AccessError(self.env._('The recording notice cannot be deleted. Edit its text instead.'))
 
     def action_approve(self):
-        """Approve the current text. Only another recording administrator may do so."""
+        """Approve the text the approver reviewed. Only another recording administrator may do so.
+
+        The form sends the version on screen (context jakh_reviewed_version), so an edit
+        made while the approver was reading is never approved unseen."""
         self.ensure_one()
         if not self.env.user.has_group(ADMIN_GROUP):
             raise AccessError(self.env._('Only a meeting recording administrator can approve the notice.'))
+        reviewed = self.env.context.get('jakh_reviewed_version')
         self.env.cr.execute('SELECT id FROM jakh_meeting_recording_notice WHERE id = %s FOR UPDATE', [self.id])
         self.invalidate_recordset()
         if self.state == 'approved':
             return True
         if self.edited_by_id and self.edited_by_id == self.env.user:
             raise UserError(self.env._('Another meeting recording administrator must approve your edit.'))
+        if reviewed != self.version:
+            raise UserError(self.env._(
+                'The notice was edited while you were reviewing it. Reload it and review the current text before '
+                'approving it.'))
         if not (self.text_en or '').strip() or not (self.text_ar or '').strip():
             raise ValidationError(self.env._('Write the notice in both English and Arabic before approving it.'))
         version = self.env['jakh.meeting.recording.notice.version']._jakh_snapshot(self)

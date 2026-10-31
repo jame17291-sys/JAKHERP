@@ -25,7 +25,7 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 | Path | Contents |
 |---|---|
-| repo root | Maintained ERP: eight addons, tests, scripts, deploy notes, CI |
+| repo root | Maintained ERP: twelve addons, tests, scripts, deploy notes, CI |
 | `website/` | Published R6 English/Arabic website (React/Vite/SSR, Node enquiry server); read `website/AGENTS.md` |
 | `gateway/` | Nginx config, preserved production route map, candidate-map generator |
 | `crm/` | JAKH CRM 3 for JAKH's own sales at ops.jakh.net (Node 24, no npm packages); deploy with `deploy/CRM-RUNBOOK.md` |

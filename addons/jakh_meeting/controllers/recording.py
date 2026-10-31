@@ -39,7 +39,17 @@ UPLOAD_WINDOW = timedelta(hours=2)
 # The SFU starts recording just after the starter's announcement; allow for clock
 # differences between the SFU and this server.
 ANNOUNCE_TOLERANCE = timedelta(seconds=30)
-ANNOUNCE_REPEAT_WINDOW = timedelta(seconds=30)
+# An announcement covers a recording that starts within this time after it: the
+# browser waits 1.5 s, the native start waits up to 15 s for the SFU connection and
+# gives up after 20 s (recording_service.js ANNOUNCEMENT_TIMEOUT), plus clock tolerance.
+ANNOUNCE_LOOKBACK = timedelta(seconds=60)
+# A repeated Start (double click) posts one message in the conversation. Browsers are
+# told every time, well within the 20 s after which they forget an announcement.
+ANNOUNCE_REPEAT_WINDOW = timedelta(seconds=5)
+# Browsers' reports and answers are bounded per participant and call, so a
+# participant cannot fill the immutable event log or the consent table.
+OBSERVED_REPORT_LIMIT = 50
+CONSENT_ANSWER_LIMIT = 20
 STOP_CODES = {'recording_timeout', 'disk_space_exhausted', 'recording_failed'}
 CHUNK = 1024 * 1024
 
@@ -76,6 +86,18 @@ def _audit_refusal(env, company, operation, resource, details):
             audit(env(cr=cr, su=True), company, operation, resource, details)
     except Exception:  # noqa: BLE001 - logging a refusal must never mask it
         _logger.warning('Could not log a meeting recording refusal', exc_info=True)
+
+
+def _recording_on(env):
+    return recording_switched_on(env) and recording_ready(env)
+
+
+def _events(env, call, operations, **conditions):
+    """The meeting recording events of a call, newest first."""
+    domain = [('resource_model', '=', call._name), ('resource_id', '=', call.id),
+              ('operation', 'in', [AUDIT_PREFIX + name for name in operations])]
+    domain += [(name, '=', value) for name, value in conditions.items()]
+    return env['jakh.audit.event'].sudo().search(domain, order='id desc')
 
 
 def _open_call(channel):
@@ -148,9 +170,12 @@ class JakhRecordingRtcController(RtcController):
                            {'reason': refusal, 'user_id': user_id or False})
             raise NotFound()
         started_at = call_history.start_dt + timedelta(milliseconds=start_ms)
+        # Announced by the starter the SFU signed, just before this recording started: an
+        # announcement earlier in the call does not cover a later, unannounced recording.
         announced = env['jakh.audit.event'].sudo().search_count([
             ('operation', '=', AUDIT_PREFIX + 'start_announced'), ('resource_model', '=', call_history._name),
             ('resource_id', '=', call_history.id), ('actor_id', '=', starter.id),
+            ('create_date', '>=', started_at - ANNOUNCE_LOOKBACK),
             ('create_date', '<=', started_at + ANNOUNCE_TOLERANCE)], limit=1)
         token = secrets.token_urlsafe(32)
         company = channel.jakh_company_id or starter.company_id
@@ -270,7 +295,7 @@ class JakhRecordingRtcController(RtcController):
         announcer, active_hint = self._recording_hints(call)
         return {
             'call_history_id': call.id or False,
-            'enabled': bool(recording_switched_on(env) and recording_ready(env)),
+            'enabled': bool(_recording_on(env)),
             'decision': decision,
             'may_consent': not _caller_refusal(member),
             'notice': {
@@ -283,26 +308,27 @@ class JakhRecordingRtcController(RtcController):
         }
 
     def _recording_hints(self, call):
-        """Who announced the latest recording, and whether participants last reported one running.
+        """Who announced the latest recording, and whether a recording is probably running.
 
-        Both come from participants' browsers, so they only make a client more cautious."""
+        Running: participants last reported one, or one was announced moments ago and has
+        neither started nor failed yet. Reports come from participants' browsers, so the
+        hint only makes a client more cautious."""
         if not call:
             return False, False
-        events = request.env['jakh.audit.event'].sudo().search([
-            ('resource_model', '=', call._name), ('resource_id', '=', call.id),
-            ('operation', 'in', [AUDIT_PREFIX + name for name in ('start_announced', 'observed_start', 'observed_stop')]),
-        ], order='id desc', limit=20)
-        announced = events.filtered(lambda event: event.operation == AUDIT_PREFIX + 'start_announced')[:1]
-        latest = events[:1]
-        return (announced.actor_id.name or False,
-                bool(latest and latest.operation in (AUDIT_PREFIX + 'start_announced', AUDIT_PREFIX + 'observed_start')))
+        env = request.env
+        announced = _events(env, call, ('start_announced',))[:1]
+        latest = _events(env, call, ('start_announced', 'start_failed', 'observed_start', 'observed_stop'))[:1]
+        operation = latest.operation.removeprefix(AUDIT_PREFIX) if latest else None
+        running = operation == 'observed_start' or (
+            operation == 'start_announced' and latest.create_date >= fields.Datetime.now() - ANNOUNCE_LOOKBACK)
+        return announced.actor_id.name or False, running
 
     @mail_route('/jakh/meeting/recording/consent', methods=['POST'], type='jsonrpc', auth='public')
     def recording_consent(self, channel_id, decision, notice_version_id):
         member = _self_member(channel_id)
         if decision not in ('agreed', 'declined'):
             raise BadRequest()
-        if _caller_refusal(member):
+        if _caller_refusal(member) or not _recording_on(request.env):
             raise NotFound()
         # sudo: discuss.channel.member - the caller's own sessions in this call.
         if not member.sudo().rtc_session_ids:
@@ -312,7 +338,11 @@ class JakhRecordingRtcController(RtcController):
         if not call or not version or version.id != notice_version_id:
             raise NotFound()
         user = request.env.user if member.partner_id else None
-        consent = request.env['jakh.meeting.recording.consent']._jakh_record(call, member, decision, version, user)
+        Consent = request.env['jakh.meeting.recording.consent']
+        # Changing one's mind is always kept as a refusal; agreeing again stops after the limit.
+        if decision == 'agreed' and Consent._jakh_answer_count(call, member) >= CONSENT_ANSWER_LIMIT:
+            raise NotFound()
+        consent = Consent._jakh_record(call, member, decision, version, user)
         # Existing recordings are never opened to a later agreement (critique B12).
         return {'decision': consent.decision, 'call_history_id': call.id}
 
@@ -322,18 +352,29 @@ class JakhRecordingRtcController(RtcController):
         channel = member.channel_id
         env = request.env
         call = _open_call(channel)
-        if action not in ('start', 'start_failed') or not call:
+        if action not in ('start', 'start_failed') or not call or not _recording_on(env):
             raise NotFound()
         company = channel.sudo().jakh_company_id or env.user.company_id
         if action == 'start_failed':
-            audit(env, company, 'start_failed', call, {})
+            # Only the starter of a recent announcement reports its failure, once.
+            announcement = _events(env, call, ('start_announced',), actor_id=env.uid)[:1]
+            if not announcement or announcement.create_date < fields.Datetime.now() - 2 * ANNOUNCE_LOOKBACK:
+                raise NotFound()
+            if not _events(env, call, ('start_failed',), actor_id=env.uid).filtered(
+                    lambda event: event.id > announcement.id):
+                audit(env, company, 'start_failed', call, {})
             return {'ok': True}
         # sudo: discuss.channel.member - the caller's own sessions in this call.
         refusal = channel._jakh_recording_refusal(env.user) or (None if member.sudo().rtc_session_ids else 'not_in_call')
         version = _current_notice(env).approved_version_id
         if refusal or not version:
-            audit(env, company, 'start_refused', call, {'reason': refusal or 'not_ready'})
-            return {'ok': False, 'reason': refusal or 'not_ready'}
+            reason = refusal or 'not_ready'
+            details = {'reason': reason}
+            # One event per person, call and reason: repeated attempts add nothing.
+            if not _events(env, call, ('start_refused',), actor_id=env.uid).filtered(
+                    lambda event: event.details == json.dumps(details, sort_keys=True)):
+                audit(env, company, 'start_refused', call, details)
+            return {'ok': False, 'reason': reason}
         request.env['jakh.meeting.recording.consent']._jakh_record(call, member, 'agreed', version, env.user)
         recent = env['jakh.audit.event'].sudo().search_count([
             ('operation', '=', AUDIT_PREFIX + 'start_announced'), ('resource_model', '=', call._name),
@@ -345,15 +386,18 @@ class JakhRecordingRtcController(RtcController):
                 'Recording started by %(name)s. Everyone in the call is asked for consent before being recorded.',
                 name=env.user.name) for lang in ('en_US', 'ar_001')}
             channel._jakh_post_recording_notice(texts['en_US'], texts['ar_001'])
-            # Participants who have not agreed stop sending before the SFU starts recording.
-            channel.sudo()._bus_send('jakh_meeting/recording_announced',
-                                     {'channel_id': channel.id, 'call_history_id': call.id, 'by': env.user.name})
+        # Participants who have not agreed stop sending before the SFU starts recording, also
+        # for a quick restart: browsers forget an announcement when a recording stops.
+        channel.sudo()._bus_send('jakh_meeting/recording_announced',
+                                 {'channel_id': channel.id, 'call_history_id': call.id, 'by': env.user.name})
         return {'ok': True, 'decision': 'agreed', 'notice_version_id': version.id}
 
     @mail_route('/jakh/meeting/recording/observed', methods=['POST'], type='jsonrpc', auth='public')
     def recording_observed(self, channel_id, state, stop_code=None):
         """A participant's browser reports the SFU's recording state. Logged only (critique B14)."""
         member = _self_member(channel_id)
+        if not _recording_on(request.env):
+            raise NotFound()
         # sudo: discuss.channel.member - the caller's own sessions in this call.
         if not member.sudo().rtc_session_ids:
             raise NotFound()
@@ -362,16 +406,10 @@ class JakhRecordingRtcController(RtcController):
             raise NotFound()
         operation = AUDIT_PREFIX + ('observed_start' if state else 'observed_stop')
         reporter = _member_key(member)
-        previous = request.env['jakh.audit.event'].sudo().search([
-            ('resource_model', '=', call._name), ('resource_id', '=', call.id),
-            ('operation', 'in', [AUDIT_PREFIX + 'observed_start', AUDIT_PREFIX + 'observed_stop'])],
-            order='id desc', limit=100)
-        for event in previous:
-            details = json.loads(event.details or '{}')
-            if all(details.get(key) == value for key, value in reporter.items()):
-                if event.operation == operation:
-                    return {'logged': False}
-                break
+        mine = _events(request.env, call, ('observed_start', 'observed_stop')).filtered(
+            lambda event: all(json.loads(event.details or '{}').get(key) == value for key, value in reporter.items()))
+        if (mine and mine[0].operation == operation) or len(mine) >= OBSERVED_REPORT_LIMIT:
+            return {'logged': False}
         details = dict(reporter, stop_code=stop_code if stop_code in STOP_CODES else False)
         company = member.channel_id.sudo().jakh_company_id or request.env.company
         audit(request.env, company, operation.removeprefix(AUDIT_PREFIX), call, details)

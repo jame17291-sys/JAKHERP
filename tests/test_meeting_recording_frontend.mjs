@@ -36,7 +36,15 @@ function load(rpcAnswers = {}) {
         }
         async _handleNetworkUpdates() { log('native network'); }
         async joinCall(channel, options) { log('native join', channel.id, { ...options }); }
-        clear() { log('native clear'); }
+        clear() {
+            // As native clear(): the recording state is reset, and immediate effects run,
+            // before the session and channel are.
+            log('native clear');
+            this.recordingState = { audio: false, video: false, transcription: false };
+            for (const effect of this.effects || []) effect.fn.call(this, false);
+            this.localSession = undefined;
+            this.localChannel = undefined;
+        }
         async unmute() { log('native unmute'); }
         async setMute(muted) { log('native setMute', muted); if (this.localSession) this.localSession.is_muted = muted; }
         async toggleVideo(type, options) { log('native toggleVideo', type, options); }
@@ -284,6 +292,104 @@ const state = (extra = {}) => ({ call_history_id: 11, enabled: true, decision: f
     rtc.recordingState = { audio: false, video: false, transcription: false };
     await rtc.effects[0].fn.call(rtc, false);
     assert.equal(rtc.jakhBlocked, false, 'Unblocked when recording stops');
+}
+
+// 10. A second Join while the pre-join check waits is ignored, as natively (hasPendingRequest).
+{
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    const { rtc, calls } = load({ '/jakh/meeting/recording/state': async () => { await gate; return state(); } });
+    const first = rtc.joinCall({ id: 7 }, { audio: true });
+    assert.equal(rtc.hasPendingRequest, true, 'The native double-join guard holds during the pre-join check');
+    await rtc.joinCall({ id: 7 }, { audio: true });
+    release();
+    await first;
+    assert.equal(calls.filter(([name]) => name === 'native join').length, 1, 'One join for a double click');
+    assert.equal(rtc.hasPendingRequest, false);
+    const offline = load({ '/jakh/meeting/recording/state': new Error('offline') });
+    await offline.rtc.joinCall({ id: 7 }, { audio: true });
+    assert.equal(offline.rtc.hasPendingRequest, false, 'Released when the check fails too');
+}
+
+// 11. Leaving during a recording is not reported as a stop and changes nothing else.
+{
+    const { rtc, rpcLog } = load({ '/jakh/meeting/recording/observed': { logged: true } });
+    rtc.start();
+    rtc.recordingState = { audio: true, video: true, transcription: false };
+    rtc.jakhDecision = 'agreed';
+    rtc.clear();
+    assert.ok(!rpcLog.some(([route]) => route.endsWith('/observed')), 'No observed stop when leaving');
+    assert.equal(rtc.jakhClearing, false);
+}
+
+// 12. The answer names the notice its dialog showed; a newer notice replaces an open dialog.
+{
+    const newer = { ...notice, version_id: 4, version: 3, text_en: 'Notice, revised' };
+    const answers = {
+        '/jakh/meeting/recording/state': state({ notice: newer }),
+        '/jakh/meeting/recording/consent': params => ({ decision: params.decision }),
+    };
+    const stale = load(answers);
+    stale.rtc.jakhNotice = notice;
+    stale.rtc._jakhBlock();
+    stale.rtc.jakhOpenConsent();
+    stale.rtc.jakhNotice = newer;
+    await stale.dialogs[0].props.agree();
+    assert.equal(stale.rpcLog.at(-1)[1].notice_version_id, 3, 'The version shown, not the one cached later');
+    const { rtc, dialogs, rpcLog } = load(answers);
+    rtc.dialog = {
+        add: (component, props, options) => {
+            const entry = { props, closed: false };
+            dialogs.push(entry);
+            return () => { entry.closed = true; options?.onClose?.(); };
+        },
+    };
+    rtc.jakhNotice = notice;
+    rtc._jakhBlock();
+    rtc.jakhOpenConsent();
+    await rtc._jakhRefreshState(7);
+    assert.equal(dialogs[0].closed, true, 'The outdated notice is closed');
+    assert.equal(dialogs.length, 2);
+    assert.equal(dialogs[1].props.notice.version_id, 4, 'and the current one shown');
+    assert.equal(rtc.jakhConsentOpen, true);
+    await dialogs[1].props.agree();
+    assert.equal(rpcLog.at(-1)[1].notice_version_id, 4);
+}
+
+// 13. A /state answer computed before the person agreed does not undo the agreement.
+{
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    const { rtc, dialogs } = load({
+        '/jakh/meeting/recording/state': async () => { await gate; return state({ decision: false }); },
+        '/jakh/meeting/recording/consent': params => ({ decision: params.decision }),
+    });
+    rtc.jakhNotice = notice;
+    rtc._jakhBlock();
+    rtc.jakhOpenConsent();
+    const pending = rtc._jakhRefreshState(7);
+    await dialogs[0].props.agree();
+    release();
+    await pending;
+    assert.equal(rtc.jakhDecision, 'agreed');
+    assert.equal(rtc.jakhBlocked, false);
+}
+
+// 14. A tab that shows a call hosted in another tab points the person to that tab.
+{
+    const { rtc, calls } = load();
+    rtc.localSession = undefined;
+    rtc.localChannel = undefined;
+    rtc.isRemote = true;
+    rtc._remotelyHostedChannelId = 7;
+    const told = () => calls.filter(([name, text]) => name === 'notify' && text.includes('browser tab that hosts the call')).length;
+    rtc._jakhOnAnnounced({ channel_id: 8, by: 'Organiser' });
+    assert.equal(told(), 0, 'Another call');
+    rtc._jakhOnAnnounced({ channel_id: 7, by: 'Organiser' });
+    assert.equal(told(), 1);
+    await rtc.unmute();
+    assert.equal(told(), 2, 'Unmuting here says where to answer');
+    assert.ok(calls.some(([name]) => name === 'native unmute'), 'and still forwards to the hosting tab');
 }
 
 console.log('meeting recording frontend checks passed');

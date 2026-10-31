@@ -36,8 +36,9 @@ function isActive(recordingState) {
 /**
  * Consent in the browser that hosts the call. The tab hosting the connection
  * sends media, so it decides; other tabs of the same browser forward their
- * actions to it. A modified browser exposes only its own user: the server keeps
- * the policy, the SFU-signed starter and the announcement record.
+ * actions to it and point the person to it. A modified browser exposes only its
+ * own user: the server keeps the policy, the SFU-signed starter and the
+ * announcement record.
  */
 patch(Rtc.prototype, {
     setup() {
@@ -55,6 +56,13 @@ patch(Rtc.prototype, {
         this.jakhLastStopCode = undefined;
         this.jakhRestore = undefined;
         this.jakhAnnouncementTimeout = undefined;
+        /** Answers from /state older than the latest request or answer are ignored. */
+        this.jakhStateSequence = 0;
+        this.jakhClearing = false;
+        this.jakhConsentDialog = undefined;
+        this.jakhConsentClose = undefined;
+        this.jakhConsentNoticeId = undefined;
+        this.jakhRemoteAnnounced = false;
     },
 
     start() {
@@ -140,6 +148,12 @@ patch(Rtc.prototype, {
     // Joining: every entry point reaches joinCall
 
     async joinCall(channel, options = {}) {
+        // Keep the native guard against a second join (toggleCall and the Join buttons
+        // check hasPendingRequest) while the pre-join check waits for the server.
+        if (this.hasPendingRequest) {
+            return;
+        }
+        this.hasPendingRequest = true;
         this._jakhReset();
         const joinOptions = { ...options };
         let state;
@@ -147,6 +161,8 @@ patch(Rtc.prototype, {
             state = await this._jakhRefreshState(channel.id);
         } catch {
             state = undefined;
+        } finally {
+            this.hasPendingRequest = false;
         }
         if (state?.recording_hint && this.jakhDecision !== "agreed") {
             joinOptions.audio = false;
@@ -156,13 +172,21 @@ patch(Rtc.prototype, {
     },
 
     clear() {
-        super.clear(...arguments);
+        // Leaving resets the native recording state before the session: that is not a
+        // recording that stopped, so it is neither reported nor acted on.
+        this.jakhClearing = true;
+        try {
+            super.clear(...arguments);
+        } finally {
+            this.jakhClearing = false;
+        }
         // joinCall clears the previous session after its pre-join check: keep the
         // answer it fetched, drop only what belongs to the connection.
         browser.clearTimeout(this.jakhAnnouncementTimeout);
         this.jakhAnnounced = false;
         this.jakhBlocked = false;
         this.jakhRestore = undefined;
+        this.jakhRemoteAnnounced = false;
     },
 
     _jakhReset() {
@@ -173,21 +197,32 @@ patch(Rtc.prototype, {
         this.jakhBlocked = false;
         this.jakhRestore = undefined;
         this.jakhStartedBy = undefined;
+        this.jakhRemoteAnnounced = false;
     },
 
     async _jakhRefreshState(channelId) {
+        const sequence = ++this.jakhStateSequence;
         const state = await rpc(
             "/jakh/meeting/recording/state",
             { channel_id: channelId },
             { silent: true }
         );
-        if (state) {
+        // A later request, an answer given meanwhile or another call supersedes this one.
+        if (state && sequence === this.jakhStateSequence) {
+            const shownNotice = this.jakhConsentOpen ? this.jakhConsentNoticeId : undefined;
             this.jakhCallHistoryId = state.call_history_id || undefined;
             this.jakhDecision = state.decision || undefined;
             this.jakhNotice = state.notice || undefined;
             this.jakhRetentionDays = state.retention_days;
             this.jakhStartedBy = state.announced_by || undefined;
             this.jakhMayConsent = state.may_consent !== false;
+            if (shownNotice !== undefined && shownNotice !== this.jakhNotice?.version_id) {
+                // The notice changed while its dialog was open: show the new text.
+                this._jakhCloseConsent();
+                if (this.jakhBlocked) {
+                    this.jakhOpenConsent();
+                }
+            }
         }
         return state;
     },
@@ -196,7 +231,7 @@ patch(Rtc.prototype, {
     // Recording state
 
     async _jakhOnRecordingChange(isRecording) {
-        if (!this.localSession || !this.localChannel) {
+        if (this.jakhClearing || !this.localSession || !this.localChannel) {
             return;
         }
         const channelId = this.localChannel.id;
@@ -230,6 +265,17 @@ patch(Rtc.prototype, {
     },
 
     _jakhOnAnnounced(payload) {
+        if (
+            payload &&
+            !this.localSession &&
+            this.isRemote &&
+            payload.channel_id === this._remotelyHostedChannelId
+        ) {
+            // This tab only shows a call hosted in another tab, which asks for consent.
+            this.jakhRemoteAnnounced = true;
+            this._jakhNotifyRemote();
+            return;
+        }
         if (
             !payload ||
             !this.localSession ||
@@ -296,11 +342,31 @@ patch(Rtc.prototype, {
     // ------------------------------------------------------------------
     // Consent dialog
 
+    _jakhNotifyRemote() {
+        this.notification?.add(
+            _t(
+                "This meeting is being recorded. Answer the consent request in the browser tab that hosts the call."
+            ),
+            { type: "warning" }
+        );
+    },
+
+    _jakhCloseConsent() {
+        const close = this.jakhConsentClose;
+        this.jakhConsentOpen = false;
+        this.jakhConsentDialog = undefined;
+        this.jakhConsentClose = undefined;
+        this.jakhConsentNoticeId = undefined;
+        close?.();
+    },
+
     jakhOpenConsent() {
         if (this.jakhConsentOpen || !this.localChannel || !this.dialog) {
             return;
         }
-        if (!this.jakhNotice || !this.jakhMayConsent) {
+        // The answer names the notice this dialog shows, even if a newer one arrives meanwhile.
+        const notice = this.jakhNotice;
+        if (!notice || !this.jakhMayConsent) {
             this.notification?.add(
                 _t("This meeting is being recorded. Your microphone and camera stay off."),
                 { type: "warning" }
@@ -313,22 +379,29 @@ patch(Rtc.prototype, {
                 const result = await rpc("/jakh/meeting/recording/consent", {
                     channel_id: channel.id,
                     decision,
-                    notice_version_id: this.jakhNotice.version_id,
+                    notice_version_id: notice.version_id,
                 });
+                // A /state answer still on its way was computed before this answer.
+                this.jakhStateSequence++;
                 this.jakhDecision = result?.decision;
             } catch {
                 this.notification?.add(_t("Your answer could not be saved. Please try again."), {
                     type: "danger",
                 });
+                // The notice may have changed: the next dialog shows the current one.
+                this._jakhRefreshState(channel.id).catch(() => {});
                 return false;
             }
             return true;
         };
+        const dialog = {};
         this.jakhConsentOpen = true;
-        this.dialog.add(
+        this.jakhConsentDialog = dialog;
+        this.jakhConsentNoticeId = notice.version_id;
+        this.jakhConsentClose = this.dialog.add(
             JakhRecordingConsentDialog,
             {
-                notice: this.jakhNotice,
+                notice,
                 startedBy: this.jakhStartedBy || "",
                 retentionDays: this.jakhRetentionDays || 0,
                 agree: async () => {
@@ -346,7 +419,12 @@ patch(Rtc.prototype, {
             },
             {
                 onClose: () => {
-                    this.jakhConsentOpen = false;
+                    if (this.jakhConsentDialog === dialog) {
+                        this.jakhConsentOpen = false;
+                        this.jakhConsentDialog = undefined;
+                        this.jakhConsentClose = undefined;
+                        this.jakhConsentNoticeId = undefined;
+                    }
                 },
             }
         );
@@ -356,6 +434,10 @@ patch(Rtc.prototype, {
     // Guards while blocked: re-open the dialog instead
 
     async unmute() {
+        if (this.isRemote && this.jakhRemoteAnnounced) {
+            // Forwarded to the hosting tab, which may ask for consent there.
+            this._jakhNotifyRemote();
+        }
         if (this.jakhBlocked && !this.isRemote) {
             this.jakhOpenConsent();
             return;

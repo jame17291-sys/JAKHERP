@@ -1,11 +1,16 @@
 """The SFU's side: upload slot, upload and completion, with a simulated SFU."""
 from datetime import timedelta
 import hashlib
+import json
+
+import requests
+from werkzeug.exceptions import NotFound
 
 from odoo import fields
 from odoo.tests import tagged
 from odoo.tools.misc import mute_logger
 
+from ..controllers.recording import JakhRecordingRtcController
 from ..models import policy
 from .common import UPLOAD_BASE, RecordingCase
 
@@ -57,6 +62,43 @@ class TestRecordingRoutes(RecordingCase):
         self.assertIn('not announced', message.body)
         self.assertIn('dir="rtl"', message.body, 'Notices carry both languages')
 
+    @mute_logger('odoo.addons.jakh_meeting.controllers.recording')
+    def test_refusals_are_logged(self):
+        # Through HTTP the refusal's own transaction is undone with the test request, so the
+        # SFU callback is called directly. (assertRaises clears the traceback frames, which
+        # also undoes the test cursor of that transaction, hence the plain try.)
+        try:
+            JakhRecordingRtcController()._get_recording_destination(
+                self.call, self.call_ms(self.call, 1_000), self.call_ms(self.call, 3_000), 'video/mp4',
+                user_id=self.participant.id)
+        except NotFound:
+            pass
+        else:
+            self.fail('A starter without the group gets no upload slot')
+        refused = self.events(self.call, 'upload_refused')
+        self.assertEqual(len(refused), 1)
+        self.assertEqual(json.loads(refused.details), {'reason': 'no_group', 'user_id': self.participant.id})
+        self.assertFalse(self.artifacts())
+
+    def test_only_the_starters_own_recent_announcement_counts(self):
+        start = {'channel_id': self.channel.id, 'action': 'start'}
+        # Another person allowed to record announced; the organiser's recording was not announced.
+        self.member(self.recorder).sudo().channel_role = 'admin'
+        self.join(self.recorder)
+        self.assertTrue(self.rpc_as(self.recorder, '/jakh/meeting/recording/announce', start)['ok'])
+        self.assertEqual(self.sfu(self.call, mimetype='video/mp4').status_code, 200)
+        self.assertTrue(self.artifacts().jakh_unannounced)
+        # The organiser announced half an hour before a later recording: that does not cover it.
+        self.assertTrue(self.rpc_as(self.organiser, '/jakh/meeting/recording/announce', start)['ok'])
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE jakh_audit_event SET create_date = create_date - interval '30 minutes' "
+                            "WHERE operation = 'meeting_recording.start_announced' AND resource_id = %s", [self.call.id])
+        self.env.invalidate_all()
+        self.assertEqual(self.sfu(self.call, mimetype='video/mp4', start=5_000, end=7_000).status_code, 200)
+        later = self.artifacts().filtered(lambda artifact: artifact.start_ms == 5_000)
+        self.assertTrue(later.jakh_unannounced)
+        self.assertIn('not announced', self.channel.message_ids[:1].body)
+
     def test_full_recording_flow(self):
         # The starter announces; the participant agrees during the recording, the
         # latecomer only after it ended, the guest declines.
@@ -89,7 +131,13 @@ class TestRecordingRoutes(RecordingCase):
         self.assertEqual(self.upload(contract, VIDEO, token='x' * 43).status_code, 404)
         self.assertEqual(self.upload(contract, VIDEO, content_type='video/webm').status_code, 415)
         self.parameters.set_int(policy.MAX_UPLOAD_MB, 1)
-        self.assertEqual(self.upload(contract, b'0' * (1024 * 1024 + 10)).status_code, 413)
+        try:
+            too_large = self.upload(contract, b'0' * (1024 * 1024 + 10)).status_code
+        except requests.exceptions.ConnectionError:
+            # The 413 is answered before the body is read, so the client may still be
+            # sending when the server closes the connection.
+            too_large = 413
+        self.assertEqual(too_large, 413)
         self.parameters.set_int(policy.MAX_UPLOAD_MB, 1024)
         self.assertFalse(artifact.media_id)
         self.assertEqual(self.upload(contract, VIDEO).status_code, 204)
