@@ -6,6 +6,15 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from .procurement import FINANCIAL, form_action, lock_records, require_role
 from .execution_controls import _has_server_defaults
 
+# Who owns a unit or crew (31 October 2026, plan E1). Hired-in and borrowed units start at a zero
+# internal rate: the supplier's bill (or the lender's terms) is their cost, so an internal hire
+# charge on top would count it twice.
+OWNERSHIP = [
+    ('owned', 'Company-owned'), ('leased', 'Leased'), ('hired_in', 'Hired in'), ('borrowed', 'Borrowed'),
+    ('client_free_issue', 'Client free issue'), ('subcontractor', "Subcontractor's"),
+]
+ZERO_RATE_OWNERSHIP = ('hired_in', 'borrowed')
+
 
 class SiteResource(models.Model):
     _name = 'jakh.site.resource'
@@ -18,6 +27,12 @@ class SiteResource(models.Model):
     kind = fields.Selection([('labour', 'Labour crew'), ('plant', 'Plant / equipment')], required=True, default='plant')
     source_reference = fields.Char(required=True)
     active = fields.Boolean(default=True)
+    ownership = fields.Selection(OWNERSHIP, string='Ownership', required=True, default='owned', tracking=True,
+                                 help='Who owns this unit or crew. Hired-in and borrowed units start at a zero internal '
+                                      'rate, because the supplier\'s bill is their cost.')
+    owner_partner_id = fields.Many2one('res.partner', string='Owner', check_company=True, tracking=True,
+                                       help='The supplier, lessor, lender, client or subcontractor that owns a unit the company does not own.')
+    assignment_ids = fields.One2many('jakh.resource.assignment', 'resource_id', string='Bookings')
     cost_journal_id = fields.Many2one('account.journal', check_company=True, groups=FINANCIAL, domain="[('type','=','general')]")
     expense_account_id = fields.Many2one('account.account', check_company=True, groups=FINANCIAL)
     clearing_account_id = fields.Many2one('account.account', check_company=True, groups=FINANCIAL)
@@ -26,6 +41,18 @@ class SiteResource(models.Model):
                                   help='Cost of one working hour charged to projects. Fills the actual cost of completed allocations.')
 
     _source_once = models.Constraint('UNIQUE(company_id,source_reference)', 'A site resource reference must be unique within its legal entity.')
+
+    @api.constrains('ownership', 'owner_partner_id')
+    def _check_owner(self):
+        if self.filtered(lambda row: row.ownership != 'owned' and not row.owner_partner_id):
+            raise ValidationError(_('Name the owner of a unit or crew the company does not own.'))
+
+    @api.onchange('ownership')
+    def _onchange_ownership_rate(self):
+        if self.ownership in ZERO_RATE_OWNERSHIP:
+            self.hourly_rate = 0
+        if self.ownership == 'owned':
+            self.owner_partner_id = False
 
     def _jakh_cost_accounts(self):
         """(journal, cost account, clearing account) for this resource's actual costs: its own finance
@@ -42,7 +69,11 @@ class SiteResource(models.Model):
     def write(self, values):
         if set(values) & {'company_id', 'kind', 'source_reference'} and self.env['jakh.resource.assignment'].search_count([('resource_id', 'in', self.ids)]):
             raise UserError(_('A resource used by project allocations cannot change its legal entity, type or identity.'))
-        return super().write(values)
+        result = super().write(values)
+        if values.get('ownership') in ZERO_RATE_OWNERSHIP and 'hourly_rate' not in values:
+            # The plant team changes ownership without seeing rates; the rate still drops to zero.
+            self.sudo().filtered('hourly_rate').write({'hourly_rate': 0})
+        return result
 
 
 class ResourceAssignment(models.Model):

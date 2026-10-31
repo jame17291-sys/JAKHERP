@@ -440,6 +440,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__equipment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_control_entry__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.control_entry_search_equipment
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__equipment_id
 msgid "Equipment"
 msgstr "المعدة"
 
@@ -457,6 +458,7 @@ msgstr "قيود سجل الآليات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_resource_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__resource_id
 msgid "Plant register entry"
 msgstr "قيد سجل الآليات"
 
@@ -529,6 +531,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1224,6 +1227,8 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__status
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -1853,6 +1858,7 @@ msgstr "الأنواع"
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_tracking_class
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_tracking_class
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__tracking_class
 msgid "Site tracking"
 msgstr "التتبع في الموقع"
 
@@ -1886,6 +1892,7 @@ msgstr "الرخص أو الشهادات التي يجب أن يحملها ال�
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_capability_value_ids
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_form_jakh_plant
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_capabilities
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__capabilities
 msgid "Capabilities"
 msgstr "القدرات"
 
@@ -1917,36 +1924,42 @@ msgstr "يُقيَّد دائناً بالتأجير الداخلي المحمّ
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__heavy_plant
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__heavy_plant
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__heavy_plant
 msgid "Heavy plant"
 msgstr "آليات ثقيلة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__light_plant
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__light_plant
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__light_plant
 msgid "Light plant"
 msgstr "آليات خفيفة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__unique_tool
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__unique_tool
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__unique_tool
 msgid "Registered tool"
 msgstr "عدة مسجلة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__temporary_facility
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__temporary_facility
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__temporary_facility
 msgid "Temporary facility"
 msgstr "منشأة مؤقتة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__vehicle
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__vehicle
 msgid "Vehicle"
 msgstr "مركبة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__instrument
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__instrument
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__instrument
 msgid "Instrument"
 msgstr "جهاز قياس"
 
@@ -2691,6 +2704,12 @@ msgstr "المخازن"
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_q01
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_whereabouts
+#: model:ir.actions.act_window,name:jakh_resources.action_equipment_whereabouts
+#: model:ir.ui.menu,name:jakh_resources.menu_equipment_whereabouts
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_pivot
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_form
 msgid "Equipment register and where-is"
 msgstr "سجل المعدات وأماكنها"
 
@@ -2698,11 +2717,6 @@ msgstr "سجل المعدات وأماكنها"
 #: model:jakh.report.catalogue,purpose:jakh_resources.report_q01
 msgid "Every machine and registered tool and where it is now."
 msgstr "كل آلة وأداة مسجلة ومكانها الحالي."
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,audience:jakh_resources.report_q01
-msgid "Plant team, project managers, stores"
-msgstr "فريق الآليات والمعدات، مديرو المشاريع، المخازن"
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_q02
@@ -2932,3 +2946,262 @@ msgstr "الإجازات المأخوذة والمخططة حسب النوع و�
 #: model:jakh.report.catalogue,audience:jakh_resources.report_l04
 msgid "HR"
 msgstr "الموارد البشرية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__active
+msgid "Active"
+msgstr "نشطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__category_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Category"
+msgstr "الفئة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__category_id
+msgid "The category of the machine's type, such as Lifting and material handling."
+msgstr "فئة نوع الآلية، مثل معدات الرفع والمناولة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__type_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Type"
+msgstr "النوع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__type_id
+msgid "The machine's own category or type, such as Mobile cranes."
+msgstr "فئة الآلية نفسها أو نوعها، مثل الرافعات المتنقلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__registered
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_registered
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_search_jakh_whereabouts
+msgid "In the plant register"
+msgstr "في سجل الآليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_registered
+msgid "Booked to projects through its plant register entry. Its location then follows its bookings and transfers and is not typed."
+msgstr "تُحجز للمشاريع من خلال قيدها في سجل الآليات، ويتبع موقعها عندئذٍ حجوزاتها وعمليات نقلها ولا يُكتب يدوياً."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__ownership
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_ownership
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Ownership"
+msgstr "الملكية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_ownership
+msgid "From its plant register entry."
+msgstr "من قيدها في سجل الآليات."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__owned
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__owned
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Company-owned"
+msgstr "مملوكة للشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__leased
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__leased
+msgid "Leased"
+msgstr "إيجار طويل الأجل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__hired_in
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__hired_in
+msgid "Hired in"
+msgstr "استئجار خارجي"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__borrowed
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__borrowed
+msgid "Borrowed"
+msgstr "استعارة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__client_free_issue
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__client_free_issue
+msgid "Client free issue"
+msgstr "توريد مجاني من العميل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__subcontractor
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__subcontractor
+msgid "Subcontractor's"
+msgstr "ملك مقاول الباطن"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Not owned"
+msgstr "غير مملوكة للشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__owner_partner_id
+msgid "Owner"
+msgstr "المالك"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__available
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__available
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Available"
+msgstr "متاحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__on_project
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__on_project
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "On a project"
+msgstr "في مشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__idle
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__idle
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Idle on a project"
+msgstr "متوقفة في مشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__in_transit
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__in_transit
+msgid "In transit"
+msgstr "قيد النقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__down_for_repair
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__down_for_repair
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Down for repair"
+msgstr "معطلة للإصلاح"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__hired_in
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__hired_in
+msgid "Hired in, not booked"
+msgstr "مستأجرة من الخارج وغير محجوزة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__scrapped
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__scrapped
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Scrapped"
+msgstr "مُكهّنة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Project"
+msgstr "المشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__project_id
+msgid "The project of the machine's active booking."
+msgstr "مشروع الحجز الحالي للآلية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__assignment_id
+msgid "Booking"
+msgstr "الحجز"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__assignment_id
+msgid "The allocated booking the machine is on now."
+msgstr "الحجز المخصص الذي تعمل عليه الآلية الآن."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__expected_return
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_expected_return
+msgid "Booked until"
+msgstr "محجوزة حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__expected_return
+msgid "When the active booking ends and the machine is expected back."
+msgstr "موعد انتهاء الحجز الحالي والموعد المتوقع لعودة الآلية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_status
+msgid "Where-is status"
+msgstr "حالة مكان الآلية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_status
+msgid "From its active booking, open breakdowns and scrapping."
+msgstr "من حجزها الحالي وأعطالها المفتوحة وتكهينها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_project_id
+msgid "On project"
+msgstr "في المشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_project_id
+msgid "The project of its active booking."
+msgstr "مشروع حجزها الحالي."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_assignment_id
+msgid "Active booking"
+msgstr "الحجز الحالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_expected_return
+msgid "When its active booking ends."
+msgstr "موعد انتهاء حجزها الحالي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/whereabouts.py:0
+msgid "%(machine)s is in the plant register: its location follows its bookings and transfers and is not typed."
+msgstr "%(machine)s مسجلة في سجل الآليات: يتبع موقعها حجوزاتها وعمليات نقلها ولا يُكتب يدوياً."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_form
+msgid "Open machine"
+msgstr "فتح الآلية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_whereabouts
+msgid "Where it is"
+msgstr "مكانها"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Due back within 7 days"
+msgstr "تعود خلال 7 أيام"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Archived"
+msgstr "مؤرشفة"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_whereabouts
+msgid "No machines here yet"
+msgstr "لا توجد آليات هنا بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_whereabouts
+msgid "Each machine in Maintenance shows here with the project of its active booking, its status and who owns it. Project managers see the machines on their own projects."
+msgstr "تظهر هنا كل آلية في الصيانة مع مشروع حجزها الحالي وحالتها ومالكها. ويرى مديرو المشاريع الآليات الموجودة في مشاريعهم فقط."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q01
+msgid "Plant team, Director, project managers (own projects)"
+msgstr "فريق الآليات والمعدات، مدير الإنشاءات، مديرو المشاريع (مشاريعهم)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__capabilities
+msgid "What the machine can do, such as lifting capacity 60 t, from its Capabilities tab."
+msgstr "ما تستطيع الآلية القيام به، مثل قدرة رفع 60 طناً، من تبويب القدرات."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_kanban
+msgid "<span>Booked until</span>"
+msgstr "<span>محجوزة حتى</span>"

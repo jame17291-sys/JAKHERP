@@ -7,6 +7,7 @@ from . import module
 from . import parts
 from . import plant
 from . import plant_categories
+from . import whereabouts
 from . import role_centre
 from . import timesheet
 from . import labour_costing

@@ -35,3 +35,11 @@ equipment_capability_value_reader,Employees read machine capabilities,jakh.equip
 equipment_capability_value_manager,Equipment managers record machine capabilities,jakh.equipment.capability.value,maintenance.group_equipment_manager,crud,
 equipment_capability_value_company,Machine capabilities company scope,jakh.equipment.capability.value,,crud,"[('company_id', 'in', company_ids + [False])]"
 managed_readonly_jakh_equipment_capability_value,managed readonly jakh equipment capability value,jakh.equipment.capability.value,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_whereabouts_plant,Plant team sees where every machine is,jakh.equipment.whereabouts,jakh_core.group_plant,r,
+equipment_whereabouts_director,Directors see where every machine is,jakh.equipment.whereabouts,jakh_core.group_manager,r,
+equipment_whereabouts_equipment,Equipment managers see where every machine is,jakh.equipment.whereabouts,maintenance.group_equipment_manager,r,
+equipment_whereabouts_pm,Project managers see the machines on their projects,jakh.equipment.whereabouts,jakh_core.group_project_manager,r,"[('project_id', '!=', False)]"
+equipment_whereabouts_planner,Planners see the machines on their projects,jakh.equipment.whereabouts,jakh_core.group_planner,r,"[('project_id', '!=', False)]"
+auditor_read_jakh_equipment_whereabouts,auditor read jakh equipment whereabouts,jakh.equipment.whereabouts,jakh_core.group_auditor,r,
+equipment_whereabouts_company,Equipment where-is company restriction,jakh.equipment.whereabouts,,r,"[('company_id', 'in', company_ids + [False])]"
+equipment_whereabouts_project,Equipment where-is project restriction,jakh.equipment.whereabouts,,r,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"

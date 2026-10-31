@@ -105,7 +105,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    margins for finance only); S03 report catalogue and datasets (all 87 reports catalogued, a Reports
    hub filtered by rights and workspace, a cost analysis reconciling to the CVR, portfolio summary,
    ledger-to-accounts reconciliation, data-quality exceptions, VAT summary; My Dashboard arrives with
-   the next base image). Details: `docs/PLANT.md`.
+   the next base image); S04 equipment register and where-is (project and status from the active
+   booking, ownership on the plant register, project managers see their own projects' machines).
+   Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

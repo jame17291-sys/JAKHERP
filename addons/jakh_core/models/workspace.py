@@ -35,6 +35,10 @@ STORES_ANALYSIS = 'jakh_operations.menu_stores_analysis'
 PLANT_ANALYSIS = 'jakh_operations.menu_plant_analysis'
 SUBCONTRACTS_ANALYSIS = 'jakh_operations.menu_subcontracts_analysis'
 SITE_ANALYSIS = 'jakh_assurance.menu_site_analysis'
+# Plant & Equipment › Register (31 October 2026, plan E1): where each machine is. Project managers and
+# planners see only machines on their projects there; Directors and project managers keep Site resources,
+# their way to the plant register and labour crews (critique 5).
+WHERE_IS = 'jakh_resources.menu_equipment_whereabouts'
 # Reports that left the Reports area on 31 October 2026, and the screens that replaced its removed
 # duplicates (Variation register, Quality / HSE Reporting, Posted Ledger). Every designation that
 # lists Reports also lists where these are now, which tests check, and an upgrade adds them to
@@ -101,12 +105,12 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
-                        'jakh_resources.menu_labour_charge',
+                        'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources',
                         'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
-                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', PROJECTS_ANALYSIS, PLANT_ANALYSIS,
+                'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, PROJECTS_ANALYSIS, PLANT_ANALYSIS,
                 SITE_ANALYSIS, REPORTS),
     'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
     'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
@@ -121,7 +125,7 @@ DEFAULT_WORKSPACES = {
     'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', SITE_ANALYSIS, REPORTS),
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
-                      'jakh_operations.menu_plant_register', PLANT_ANALYSIS),
+                      WHERE_IS, 'jakh_operations.menu_plant_register', PLANT_ANALYSIS),
     'workshop_supervisor': ('maintenance.menu_maintenance_title',),
     'maintenance_technician': ('maintenance.menu_maintenance_title',),
     'fleet_coordinator': ('fleet.menu_root',),

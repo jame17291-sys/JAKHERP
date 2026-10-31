@@ -7572,6 +7572,7 @@ msgstr "مرجع الطلب"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_delivery__owner_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_schedule__owner_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__owner_partner_id
 msgid "Owner"
 msgstr "المالك"
 
@@ -13664,7 +13665,6 @@ msgstr ""
 " واعكس الفواتير المرحلة بالكامل وسوِّها. لا يغيّر النظام سجل الفواتير السابق"
 " تلقائياً."
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/access_policy.py:0
@@ -18483,18 +18483,21 @@ msgstr "تأجير داخلي للآليات"
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__hire_in
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__hire_in
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__hired_in
 msgid "Hired in"
 msgstr "استئجار خارجي"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__lease
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__lease
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__leased
 msgid "Leased"
 msgstr "إيجار طويل الأجل"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__borrowed
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__borrowed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__borrowed
 msgid "Borrowed"
 msgstr "استعارة"
 
@@ -19841,3 +19844,57 @@ msgstr "مصدر التكلفة. تُظهر التكاليف المسجلة قب
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
 msgid "With open exceptions"
 msgstr "بها استثناءات مفتوحة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__ownership
+#: model_terms:ir.ui.view,arch_db:jakh_operations.site_resource_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
+msgid "Ownership"
+msgstr "الملكية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__assignment_ids
+msgid "Bookings"
+msgstr "الحجوزات"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__owned
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
+msgid "Company-owned"
+msgstr "مملوكة للشركة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__client_free_issue
+msgid "Client free issue"
+msgstr "توريد مجاني من العميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__subcontractor
+msgid "Subcontractor's"
+msgstr "ملك مقاول الباطن"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
+msgid "Not owned"
+msgstr "غير مملوكة للشركة"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_plant_registers
+msgid "Register"
+msgstr "السجلات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_site_resource__ownership
+msgid "Who owns this unit or crew. Hired-in and borrowed units start at a zero internal rate, because the supplier's bill is their cost."
+msgstr "مالك هذه الآلية أو الطاقم. تبدأ الآليات المستأجرة من الخارج والمستعارة بسعر داخلي صفري، لأن فاتورة المورد هي تكلفتها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_site_resource__owner_partner_id
+msgid "The supplier, lessor, lender, client or subcontractor that owns a unit the company does not own."
+msgstr "المورد أو المؤجر أو المُعير أو العميل أو مقاول الباطن الذي يملك آلية لا تملكها الشركة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "Name the owner of a unit or crew the company does not own."
+msgstr "حدد مالك الآلية أو الطاقم الذي لا تملكه الشركة."

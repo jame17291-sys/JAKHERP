@@ -296,6 +296,7 @@ EXCLUDED = {
     'jakh.ledger.reconciliation': 'Report comparing posted project cost with the project-control ledger',
     'jakh.data.quality.issue': 'Report of records cost reports cannot classify',
     'jakh.vat.return.summary': 'Report of tax-tagged journal items by VAT return box',
+    'jakh.equipment.whereabouts': 'Report of where each machine is, from its active booking',
     'jakh.report.schedule': 'Scheduled report configuration, made on its screen',
     'jakh.subcontract.application': "Subcontractors' payment applications from the subcontractor portal",
     'jakh.subcontract.application.line': "Lines of subcontractors' portal applications",
