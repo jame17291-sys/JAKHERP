@@ -12,10 +12,11 @@ audit-logged, and never changes an internal approval:
 - jakh.subcontract.application is a subcontractor's payment application, reviewed by the QS, who
   turns it into the normal service entry.
 
-Every answer schedules an activity for the person who acts on it and posts an internal note; the
-external text is escaped, never rendered as HTML.
+Every answer schedules an activity for the person who acts on it and posts an internal note, both
+in the language of the contractor's staff, not the external party's; the external text is escaped,
+never rendered as HTML.
 """
-from odoo import _, api, Command, fields, models
+from odoo import _, api, Command, fields, models, tools
 from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .parties import RESPONDING_OWNER_ROLES
@@ -40,9 +41,21 @@ def portal_partner(env):
 
 
 def follow_up(record, user, summary, note=''):
-    """An internal to-do for the person who acts on what the portal recorded."""
+    """An internal to-do for the person who acts on what the portal recorded. ``note`` is HTML:
+    callers pass external text through tools.plaintext2html first."""
     if user and user.active and not user.share:
         record.sudo().activity_schedule('mail.mail_activity_data_todo', user_id=user.id, summary=summary[:250], note=note)
+
+
+def internal_env(record, user=None):
+    """The record's environment in the language of the contractor's person who reads the note.
+
+    A portal request runs in the external party's language; the activity and the internal note
+    are read by the project team, so they use that person's language (else the company's).
+    """
+    user = user or record._jakh_project().user_id
+    lang = (user.lang if user and not user.share else False) or record.company_id.partner_id.lang or 'en_US'
+    return record.with_context(lang=lang).env
 
 
 class ClientResponse(models.Model):
@@ -92,7 +105,6 @@ class ClientResponse(models.Model):
         if not self.env.su:
             raise AccessError(_('Responses are recorded from the portal, or on behalf with the scanned letter.'))
         records = super().create(vals_list)
-        decisions = dict(self._fields['decision']._description_selection(self.env))
         for record in records:
             target = record._target()
             operation = 'portal.client_' + record.decision if record.kind == 'decision' else 'portal.' + record.kind
@@ -100,9 +112,11 @@ class ClientResponse(models.Model):
                 'partner_id': record.partner_id.id, 'user_id': record.user_id.id, 'response_id': record.id,
                 'on_behalf': record.recorded_on_behalf, 'view_as': record.recorded_in_view_as,
                 'code': record.review_code or False})
+            env = internal_env(target)
+            decisions = dict(self._fields['decision']._description_selection(env))
             # A plain-text body: the external comment is escaped, never rendered as HTML.
-            target.sudo().message_post(body=_('%(partner)s: %(decision)s. %(comment)s', partner=record.partner_id.name,
-                                              decision=decisions[record.decision], comment=record.comment or ''))
+            target.sudo().message_post(body=env._('%(partner)s: %(decision)s. %(comment)s', partner=record.partner_id.name,
+                                                  decision=decisions[record.decision], comment=record.comment or ''))
         return records
 
     def write(self, vals):
@@ -258,12 +272,13 @@ class PaymentCertificate(models.Model):
         return self.contract_id.project_id
 
     def _jakh_check_response(self, kind, decision, comment, party, member, review_code=False):
-        """One acknowledgement or dispute per certificate, from the Employer side, once finance approved it."""
+        """One acknowledgement or dispute per certificate, from the Employer side, once finance approved it,
+        by a contact who sees the figures it answers on."""
         self.ensure_one()
         if (kind != 'decision' or decision not in ('acknowledged', 'disputed') or party.role not in RESPONDING_OWNER_ROLES
                 or party.project_id != self._jakh_project() or party.state != 'active'):
             raise AccessError(_('This party cannot answer this certificate.'))
-        if member and not member._jakh_can('money', 'reviewer'):
+        if member and not (member._jakh_can('money', 'reviewer') and member._jakh_amounts()):
             raise AccessError(_('This portal contact can read but not answer.'))
         if self.state not in ('approved', 'invoiced') or self.client_response_ids:
             raise UserError(_('This certificate cannot be answered now.'))
@@ -273,8 +288,9 @@ class PaymentCertificate(models.Model):
     def _jakh_after_response(self, response):
         if response.decision == 'disputed':
             manager = self.contract_id.project_id.user_id
-            follow_up(self, manager, _('%(partner)s disputed %(certificate)s', partner=response.partner_id.name, certificate=self.name),
-                      response.comment or '')
+            env = internal_env(self, manager)
+            follow_up(self, manager, env._('%(partner)s disputed %(certificate)s', partner=response.partner_id.name, certificate=self.name),
+                      tools.plaintext2html(response.comment or ''))
 
 
 class Variation(models.Model):
@@ -291,7 +307,7 @@ class Variation(models.Model):
         if (kind != 'decision' or decision not in ('approved', 'rejected') or party.role not in RESPONDING_OWNER_ROLES
                 or party.project_id != self.project_id or party.state != 'active'):
             raise AccessError(_('This party cannot answer this variation.'))
-        if member and not member._jakh_can('money', 'reviewer'):
+        if member and not (member._jakh_can('money', 'reviewer') and member._jakh_amounts()):
             raise AccessError(_('This portal contact can read but not answer.'))
         if self.state != 'priced' or self.client_response_ids:
             raise UserError(_('This variation cannot be answered now.'))
@@ -300,9 +316,10 @@ class Variation(models.Model):
 
     def _jakh_after_response(self, response):
         if response.decision == 'rejected':
-            follow_up(self, self.project_id.user_id,
-                      _('%(partner)s rejected %(variation)s', partner=response.partner_id.name, variation=self.name),
-                      response.comment or '')
+            manager = self.project_id.user_id
+            env = internal_env(self, manager)
+            follow_up(self, manager, env._('%(partner)s rejected %(variation)s', partner=response.partner_id.name, variation=self.name),
+                      tools.plaintext2html(response.comment or ''))
 
 
 class ChangeEvent(models.Model):
@@ -331,6 +348,21 @@ class Project(models.Model):
         for project in self:
             if min(project.jakh_rfi_days, project.jakh_submittal_days, project.jakh_ncr_days) < 0:
                 raise ValidationError(_('Answer periods cannot be negative.'))
+
+    def _jakh_construction(self):
+        """Construction projects: a WBS, a location, a contract or a project party. Odoo's own project
+        sharing (/my/projects, /my/tasks) ignores memberships and revocations, so they never use it."""
+        self.ensure_one()
+        project = self.sudo().with_context(active_test=False)
+        return bool(project.jakh_wbs_ids or project.jakh_location_ids or project.jakh_party_ids
+                    or self.env['jakh.project.contract'].sudo().search_count([('project_id', '=', self.id)], limit=1))
+
+    def write(self, values):
+        if values.get('privacy_visibility') in ('portal', 'invited_users') and any(
+                project._jakh_construction() for project in self):
+            raise UserError(_('Construction projects are shared with the Employer and the Engineer through Project parties, '
+                              'not through Odoo\'s project sharing.'))
+        return super().write(values)
 
     def _jakh_engineer(self):
         """The active Engineer party of this project (the first one, when contracts appoint several)."""

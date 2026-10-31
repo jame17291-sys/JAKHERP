@@ -34,7 +34,7 @@
               <field name="spec_section" readonly="state != 'draft'"/><field name="required_by" readonly="state != 'draft'"/>
               <field name="manager_id" options="{'no_create': True}"/></group>
             <group><field name="court" widget="badge"/><field name="submitted_at"/><field name="due_date"/><field name="days_late" invisible="not days_late"/>
-              <field name="first_opened" invisible="not first_opened"/>
+              <field name="answered_days_late" invisible="not answered_days_late"/><field name="first_opened" invisible="not first_opened"/>
               <field name="cost_impact" readonly="state != 'draft'"/><field name="time_impact" readonly="state != 'draft'"/>
               <field name="change_event_id" invisible="not change_event_id"/></group>
           </group>
@@ -94,8 +94,8 @@
           <button name="action_submit" string="Send to the Engineer" type="object" class="btn-primary" invisible="state != 'draft' or not id"/>
           <button name="action_apply_code" string="Apply the Engineer's code to the revision" type="object" class="btn-primary"
                   groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="state != 'reviewed' or code_applied"/>
-          <button name="action_close" string="Close" type="object" invisible="state != 'reviewed' or review_code not in ('A', 'B', 'R')"/>
-          <button name="action_resubmit" string="Resubmit (next revision)" type="object" invisible="state != 'reviewed' or review_code not in ('C', 'D')"/>
+          <button name="action_close" string="Close" type="object" invisible="state != 'reviewed' or not code_applied"/>
+          <button name="action_resubmit" string="Resubmit (next revision)" type="object" invisible="state != 'reviewed' or review_code not in ('C', 'D') or not code_applied"/>
           <button name="action_record_response" string="Record a response received by letter" type="object"
                   groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="state not in ('submitted', 'reviewed')"/>
           <button name="action_void" string="Void" type="object" invisible="state not in ('draft', 'submitted')"/>
@@ -109,15 +109,15 @@
               <field name="document_kind"/><field name="discipline_id" readonly="state != 'draft'" options="{'no_create': True}"/>
               <field name="manager_id" options="{'no_create': True}"/><field name="previous_id" invisible="not previous_id"/></group>
             <group><field name="court" widget="badge"/><field name="submitted_at"/><field name="due_date"/><field name="days_late" invisible="not days_late"/>
-              <field name="first_opened" invisible="not first_opened"/>
+              <field name="answered_days_late" invisible="not answered_days_late"/><field name="first_opened" invisible="not first_opened"/>
               <field name="review_code" widget="badge"/><field name="reviewed_at"/><field name="code_applied"/></group>
           </group>
           <field name="description" readonly="state != 'draft'" placeholder="What is submitted and for which works"/>
-          <group string="Closing"><field name="closing_note" nolabel="1" colspan="2" placeholder="Why the submittal is void"/></group>
+          <group string="Closing"><field name="closing_note" nolabel="1" colspan="2" placeholder="Why the submittal is void, or why a C or D submittal is not resubmitted"/></group>
           <field name="response_ids" invisible="not response_ids">
             <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="kind"/><field name="review_code"/><field name="recorded_on_behalf"/><field name="comment"/></list>
           </field>
-          <div class="alert alert-info" role="note">Codes: A approved; B approved as noted, no resubmission; C revise and resubmit; D rejected; R for record. The due date is a practice default in calendar days: confirm it against the contract.</div>
+          <div class="alert alert-info" role="note">Codes: A approved; B approved as noted, no resubmission; C revise and resubmit; D rejected; R for record only, which leaves the revision to our own reviewer. While the Engineer holds the revision, only the Engineer's code decides it. The due date is a practice default in calendar days: confirm it against the contract.</div>
         </sheet>
         <chatter/>
       </form>

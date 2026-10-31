@@ -3,9 +3,10 @@
 Templates receive only these primitives, never a recordset, so they cannot walk to internal costs,
 margins, budgets, review notes or the chatter. Money is formatted here and left out entirely when
 the member may not see amounts. Owner figures come only from this project's certificates and the
-invoices linked to them or to its contract cash documents, never from everything billed to the
-partner. Progress is shown as percentages and dates only, never planned or earned value. External
-text is returned as text; templates escape it.
+invoices linked to them or to its contract cash documents (with their posted credit notes), never
+from everything billed to the partner. Progress is shown as percentages and dates only, never
+planned or earned value. External text is returned as text; templates escape it. Files posted in a
+record's internal chatter are never listed or served.
 """
 from datetime import date, timedelta
 
@@ -16,6 +17,9 @@ from odoo.addons.jakh_operations.models.schedule_import import planned_fraction
 
 from ..models.parties import CONSULTANT_ROLES, OWNER_ROLES, RESPONDING_OWNER_ROLES
 from .access import CERTIFICATE_STATES, FILE_TYPES, PHOTO_TYPES, VARIATION_STATES
+
+# Codes after which the Employer side reads a submittal (approved, with or without comments).
+OWNER_SUBMITTAL_CODES = ('A', 'B')
 
 ATTENTION_DAYS = 60
 PHOTOS_PER_PAGE = 24
@@ -132,7 +136,10 @@ def photo_rows(env, project, month=None, limit=8, offset=0):
 # ---------------------------------------------------------------------- owner: certificates and variations
 
 def _certificate_state(env, certificate):
-    return env._('Invoiced') if certificate.state == 'invoiced' else env._('Approved by the contractor')
+    """'Invoiced' only once the invoice is posted; a draft invoice is not yet issued to the client."""
+    if certificate.state == 'invoiced' and certificate.invoice_id.state == 'posted':
+        return env._('Invoice issued')
+    return env._('Approved by the contractor')
 
 
 def certificate_rows(env, member, certificates):
@@ -151,7 +158,8 @@ def certificate_rows(env, member, certificates):
 
 
 def _can_respond(member):
-    return member.role in RESPONDING_OWNER_ROLES and member._jakh_can('money', 'reviewer')
+    """Employer contacts answer certificates and variations only on figures they can see."""
+    return member.role in RESPONDING_OWNER_ROLES and member._jakh_can('money', 'reviewer') and member._jakh_amounts()
 
 
 def certificate_view(env, member, certificate):
@@ -214,18 +222,27 @@ def _contract_figures(env, member, contracts, certificates, currency):
     """Contract sum, applied, invoiced, paid, retention, advance: this project's links only."""
     Cash = env['jakh.contract.cash.document'].sudo()
     today = fields.Date.context_today(env.user)
-    cash = Cash.search([('contract_id', 'in', contracts.ids), ('state', 'in', ('approved', 'invoiced'))])
+    cash = Cash.search([('contract_id', 'in', contracts.ids), ('state', '=', 'invoiced')])
     latest = {}
     for certificate in certificates.sorted(lambda row: (row.approval_sequence, row.id)):
         latest[certificate.contract_id.id] = certificate
-    moves = (certificates.invoice_id | cash.invoice_id).filtered(lambda move: move.state == 'posted')
+    invoices = (certificates.invoice_id | cash.invoice_id).filtered(lambda move: move.state == 'posted')
+    # A posted credit note nets out its invoice (one level, as the construction reports do): a reversed
+    # invoice is neither invoiced nor paid.
+    moves = invoices | invoices.reversal_move_ids.filtered(lambda move: move.state == 'posted')
     invoiced = sum(moves.mapped('amount_total_signed'))
     outstanding = sum(moves.mapped('amount_residual_signed'))
     overdue = sum(move.amount_residual_signed for move in moves
                   if move.invoice_date_due and move.invoice_date_due < today and move.amount_residual_signed > 0)
     retention = sum(certificates.mapped('retention_amount'))
-    released = sum(cash.filtered(lambda row: row.kind == 'retention').mapped('amount'))
-    advance = sum(cash.filtered(lambda row: row.kind == 'advance' and row.invoice_id.state == 'posted').mapped('amount'))
+
+    def issued(kind):
+        """Retention released and advance invoiced count once their invoice is posted and not reversed."""
+        return sum(cash.filtered(lambda row: row.kind == kind and row.invoice_id.state == 'posted'
+                                 and not row.invoice_id.reversal_move_ids.filtered(lambda move: move.state == 'posted'))
+                   .mapped('amount'))
+    released = issued('retention')
+    advance = issued('advance')
     recovered = sum(certificates.mapped('recovery_amount'))
     show = lambda value: money(env, value, currency)
     return {
@@ -274,7 +291,8 @@ def progress(env, project, contracts):
         weights[line.wbs_id.id] = weights.get(line.wbs_id.id, 0.0) + line.quantity * line.unit_price
     result = {}
     if latest:
-        total = sum(weights.get(wbs, 0.0) for wbs in latest) or 0.0
+        # Every WBS line of the contract counts: one without accepted progress is 0 %, not left out.
+        total = sum(weights.values()) or 0.0
         if total:
             actual = sum(row.progress_percent * weights.get(wbs, 0.0) for wbs, row in latest.items()) / total
         else:
@@ -306,16 +324,24 @@ def milestones(env, project, limit=15):
     return rows
 
 
-def change_rows(env, project):
-    """Shared change events: what happened and the time asked, with the contractor's register status.
-    The status is the contractor's own record, never presented as the Employer's approval."""
+def change_rows(env, member):
+    """Shared change events of the contracts the member follows: what happened and the time asked,
+    with the contractor's register status. The status is the contractor's own record, never
+    presented as the Employer's approval or as a notice to them. An event without a contract shows
+    only to members who follow every contract of the project."""
+    project = member.project_id
+    contracts = contracts_of(member)
+    every = env['jakh.project.contract'].sudo().search([('project_id', '=', project.id), ('state', 'in', ('active', 'closed'))])
+    domain = [('project_id', '=', project.id), ('share_with_parties', '=', True)]
+    if every - contracts:
+        domain.append(('contract_id', 'in', contracts.ids))
+    else:
+        domain += ['|', ('contract_id', '=', False), ('contract_id', 'in', contracts.ids)]
     rows = []
-    for event in env['jakh.change.event'].sudo().search([('project_id', '=', project.id), ('share_with_parties', '=', True)],
-                                                        order='date desc, id desc', limit=30):
+    for event in env['jakh.change.event'].sudo().search(domain, order='date desc, id desc', limit=30):
         rows.append({'name': event.name or '', 'title': event.title or '', 'date': day(env, event.date),
                      'origin': label(event, 'origin'), 'basis': label(event, 'basis'), 'reference': event.reference or '',
-                     'time_asked': event.time_requested_days or 0, 'status': label(event, 'state'),
-                     'submitted': event.state == 'submitted'})
+                     'time_asked': event.time_requested_days or 0, 'status': label(event, 'state')})
     return rows
 
 
@@ -332,7 +358,7 @@ def owner_overview(env, member):
     amounts = member._jakh_amounts()
     figures = _contract_figures(env, member, contracts, certificates, currency) if amounts and contracts else None
     guarantees = _guarantees(env, member, contracts, currency)
-    changes = change_rows(env, project)
+    changes = change_rows(env, member)
     attention = []
     for row in certificate_rows(env, member, certificates):
         if row['awaiting']:
@@ -340,9 +366,6 @@ def owner_overview(env, member):
     for row in variation_rows(env, member, variations):
         if row['awaiting']:
             attention.append({'text': env._('%s waits for your decision', row['name']), 'url': '/my/jakh/variations/%s' % row['id']})
-    for row in changes:
-        if row['submitted']:
-            attention.append({'text': env._('Change event %(name)s was submitted to you: %(title)s', name=row['name'], title=row['title']), 'url': ''})
     if figures and figures['overdue'] > 0:
         attention.append({'text': env._('Overdue invoices: %s', money(env, figures['overdue'], currency)), 'url': '/my/invoices'})
     for row in guarantees:
@@ -375,7 +398,7 @@ def consultant_overview(env, member):
     return {'header': header(env, member), 'tabs': tabs(env, member, 'overview'), 'owner': False,
             'court': court, 'counts': counts, 'late': len([row for row in court if row['days_late']]),
             'progress': progress(env, project, env['jakh.project.contract'].sudo().search([('project_id', '=', project.id)])),
-            'milestones': milestones(env, project), 'changes': change_rows(env, project) if member._jakh_can('changes') else [],
+            'milestones': milestones(env, project), 'changes': change_rows(env, member) if member._jakh_can('changes') else [],
             'photos': photos, 'photo_total': total}
 
 
@@ -406,8 +429,25 @@ def rfi_view(env, member, rfi):
             'can_comment': answering and rfi.state in ('submitted', 'answered')}
 
 
+def record_files(env, record):
+    """The files of a controlled record (a document revision, an NCR), without those posted in its
+    internal chatter: a colleague's markup or note sent with a chatter message is not the document."""
+    Attachment = env['ir.attachment'].sudo()
+    files = Attachment.search([('res_model', '=', record._name), ('res_id', '=', record.id)])
+    chatter = env['mail.message'].sudo().search([('model', '=', record._name), ('res_id', '=', record.id),
+                                                 ('attachment_ids', '!=', False)]).attachment_ids
+    return files - chatter
+
+
 def revision_files(env, revision):
-    return env['ir.attachment'].sudo().search([('res_model', '=', 'jakh.document.revision'), ('res_id', '=', revision.id)])
+    return record_files(env, revision)
+
+
+def ncr_files(env, case):
+    """The evidence the Engineer verifies: before and after photos and the case's own files."""
+    photos = (case.photo_before_ids | case.photo_after_ids).filtered(
+        lambda attachment: attachment.res_model == case._name and attachment.res_id == case.id)
+    return photos | record_files(env, case)
 
 
 def submittal_rows(env, submittals):
@@ -446,6 +486,7 @@ def ncr_view(env, member, case):
             'severity': label(case, 'severity'), 'state': label(case, 'state'), 'court': label(case, 'engineer_court'),
             'due': day(env, case._jakh_due()), 'location': case.location_id.name or '',
             'description': html2plaintext(case.description or ''), 'resolution': html2plaintext(case.resolution or ''),
+            'files': file_rows(ncr_files(env, case)),
             'receipts': receipt_rows(env, case),
             'responses': response_rows(env, case.response_ids, member),
             'can_verify': verifying and member.role == 'engineer' and case._jakh_court() == 'engineer',
@@ -461,6 +502,8 @@ def visible_items(env, member, model):
     domain = [('project_id', '=', member.project_id.id), ('state', 'not in', ('draft', 'void'))]
     if member.role == 'sub_consultant':
         domain.append(('discipline_id', 'in', member.discipline_ids.ids))
+    if model == 'jakh.submittal' and member.role in OWNER_ROLES:
+        domain += [('review_code', 'in', OWNER_SUBMITTAL_CODES), ('state', 'in', ('reviewed', 'closed'))]
     return Model.search(domain, order='id desc')
 
 

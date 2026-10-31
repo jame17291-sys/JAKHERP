@@ -15,7 +15,7 @@ company, so the sign-in itself must be archived to end those too.
 """
 from dateutil.relativedelta import relativedelta
 
-from odoo import _, api, fields, models
+from odoo import _, api, Command, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 
@@ -30,13 +30,15 @@ LEVELS = [('viewer', 'Viewer: reads'), ('reviewer', 'Reviewer: answers and comme
           ('signatory', 'Signatory: binding acts')]
 LEVEL_RANK = {'viewer': 0, 'reviewer': 1, 'signatory': 2}
 # What each role reads in the portal; the member's level decides whether it may also answer.
-# The Employer reads RFIs and submittals; claims and incidents are never shown in the portals.
+# The Employer reads RFIs and approved submittals; claims and incidents are never shown in the portals.
+# NCRs carry no discipline, so sub-consultants (who work on their own disciplines) do not see them:
+# only the Engineer verifies a correction.
 ROLE_TOOLS = {
     'employer': {'overview', 'money', 'photos', 'rfi', 'submittal', 'ncr', 'changes'},
     'employer_rep': {'overview', 'money', 'photos', 'rfi', 'submittal', 'ncr', 'changes'},
     'pmc': {'overview', 'money', 'photos', 'rfi', 'submittal', 'ncr', 'changes'},
     'engineer': {'overview', 'photos', 'rfi', 'submittal', 'ncr', 'changes', 'court'},
-    'sub_consultant': {'overview', 'photos', 'rfi', 'submittal', 'ncr', 'court'},
+    'sub_consultant': {'overview', 'photos', 'rfi', 'submittal', 'court'},
 }
 INVITERS = ('jakh_core.group_manager', 'jakh_core.group_document_controller', 'jakh_core.group_project_manager')
 INVITATION_MONTHS = 12
@@ -188,10 +190,18 @@ class ProjectParty(models.Model):
         """Move the partner-based client portal to memberships without anyone losing access.
 
         Each client company of a project (the project's customer and the customer on each of its
-        contracts) becomes an Employer party; every portal user of that company becomes a reviewer
-        member, which keeps today's powers (acknowledge or dispute certificates, answer priced
-        variations), with no end date and the project manager as inviter. Construction projects stop
-        listing in Odoo's own /my/projects. Runs once from the 20.0.2.0.0 migration; safe to rerun.
+        contracts) becomes an Employer party that follows all of that client's contracts on the
+        project, as the partner-based portal did. Every active portal user who works for that company
+        (in Odoo 20 the commercial partner is the topmost parent) becomes a reviewer member, which
+        keeps today's powers (acknowledge or dispute certificates, answer priced variations), with no
+        end date and the project manager as inviter; the project's company is added to the user's
+        companies, as the access wizard does. Archived sign-ins stay cut off. Projects without a legal
+        entity hold no construction records and are skipped.
+
+        Construction projects (a WBS, a location or a contract) stop using Odoo's own project
+        sharing (/my/projects, /my/tasks): both portal settings become employees-only, and the
+        collaborators Odoo removes are kept in the audit. Other projects keep their sharing.
+        Runs once from the 20.0.2.0.0 migration; safe to rerun.
         """
         env = self.env(su=True)
         cr = env.cr
@@ -205,30 +215,36 @@ class ProjectParty(models.Model):
         cr.execute("UPDATE jakh_client_response SET kind = 'decision' WHERE kind IS NULL")
         env['jakh.client.response'].invalidate_model()
         projects = env['project.project'].with_context(active_test=False).search([])
-        projects.filtered(lambda project: project.privacy_visibility == 'portal').write({'privacy_visibility': 'employees'})
+        Contract = env['jakh.project.contract']
+        shared = projects.filtered(lambda project: project.privacy_visibility in ('portal', 'invited_users') and project.company_id
+                                   and (project.jakh_wbs_ids or project.jakh_location_ids
+                                        or Contract.search_count([('project_id', '=', project.id)], limit=1)))
+        for project in shared:
+            env['jakh.audit.event']._append(project.company_id, 'project.sharing_ended', project, {
+                'privacy_visibility': project.privacy_visibility,
+                'collaborators': [(row.partner_id.id, row.access_mode) for row in project.collaborator_ids]})
+        shared.write({'privacy_visibility': 'employees'})
         for field, default in (('jakh_rfi_days', 7), ('jakh_submittal_days', 14), ('jakh_ncr_days', 7)):
             projects.filtered(lambda project: not project[field]).write({field: default})
         Party, Member = env['jakh.project.party'], env['jakh.project.party.member']
-        Contract = env['jakh.project.contract']
-        Users = env['res.users'].with_context(active_test=False)
+        Users = env['res.users']
+        ours = env['res.company'].search([]).partner_id
         created = Party
-        for project in projects:
+        for project in projects.filtered('company_id'):
             contracts = Contract.search([('project_id', '=', project.id)])
             partners = (project.partner_id.commercial_partner_id | contracts.partner_id.commercial_partner_id)
-            for partner in partners:
-                if partner in env['res.company'].search([]).partner_id:
-                    continue
+            for partner in partners - ours:
                 if Party.search_count([('project_id', '=', project.id), ('partner_id', '=', partner.id)]):
                     continue
-                own = contracts.filtered(lambda contract: contract.partner_id.commercial_partner_id == partner)
                 party = Party.create({'project_id': project.id, 'partner_id': partner.id, 'role': 'employer',
-                                      'contract_id': own.id if len(own) == 1 else False,
                                       'appointment_reference': _('Client of the project before the 20.0.2 portal')})
                 super(ProjectParty, party).write({'state': 'active', 'origin': 'migration'})
                 users = Users.search([('share', '=', True), ('partner_id', 'child_of', partner.id)])
                 for user in users:
                     if Member.search_count([('project_id', '=', project.id), ('user_id', '=', user.id), ('state', '=', 'active')]):
                         continue
+                    if project.company_id not in user.company_ids:
+                        user.write({'company_ids': [Command.link(project.company_id.id)]})
                     Member.create({'party_id': party.id, 'partner_id': user.partner_id.id, 'user_id': user.id,
                                    'level': 'reviewer', 'show_amounts': True, 'invited_by': project.user_id.id,
                                    'function': user.partner_id.function})
@@ -280,11 +296,13 @@ class PartyMember(models.Model):
         for member in self:
             member.display_name = '%s · %s' % (member.partner_id.name or '', roles.get(member.role, ''))
 
-    @api.constrains('partner_id', 'user_id', 'party_id', 'state')
+    @api.constrains('partner_id', 'user_id', 'party_id', 'state', 'discipline_ids')
     def _check_member(self):
         for member in self:
             if member.partner_id.commercial_partner_id != member.party_id.partner_id:
                 raise ValidationError(_('A portal contact must work for the party\'s company.'))
+            if member.discipline_ids.filtered(lambda discipline: discipline.company_id != member.company_id):
+                raise ValidationError(_('The disciplines must belong to the project\'s company.'))
             if member.user_id and (not member.user_id.share or member.user_id.partner_id != member.partner_id):
                 raise ValidationError(_('A portal contact signs in with a portal account of their own.'))
             if member.user_id and member.state == 'active' and self.sudo().search_count([
@@ -305,6 +323,10 @@ class PartyMember(models.Model):
     def write(self, values):
         if set(values) & self._server_fields and not self.env.su:
             raise AccessError(_('Use Give portal access or Revoke to change what a portal contact can do.'))
+        if not self.env.su:
+            # Disciplines decide what a sub-consultant reads: the same people who give access change them.
+            for member in self:
+                require_inviter(self.env, member.project_id)
         before = {member.id: member.discipline_ids.ids for member in self} if 'discipline_ids' in values else {}
         result = super().write(values)
         if before:
@@ -327,6 +349,7 @@ class PartyMember(models.Model):
                   ('company_id', 'in', user.company_ids.ids),
                   '|', ('date_from', '=', False), ('date_from', '<=', today),
                   '|', ('date_to', '=', False), ('date_to', '>=', today),
+                  '|', ('party_id.date_from', '=', False), ('party_id.date_from', '<=', today),
                   '|', ('party_id.date_to', '=', False), ('party_id.date_to', '>=', today)]
         if project is not None:
             domain.append(('project_id', '=', project.id))

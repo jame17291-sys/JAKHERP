@@ -250,7 +250,8 @@ class TestReportingWorkflow(TransactionCase):
 
     def test_revoked_project_access_records_failure_without_financial_data_and_can_retry(self):
         owner = new_test_user(self.env, login='workflow.report.finance', groups='jakh_core.group_finance,project.group_project_user')
-        self.project.write({'privacy_visibility': 'invited_users', 'allowed_internal_user_ids': [Command.link(owner.id)]})
+        # Team members only: construction projects never use Odoo's portal-visible sharing (jakh_portal).
+        self.project.write({'privacy_visibility': 'followers', 'allowed_internal_user_ids': [Command.link(owner.id)]})
         schedule = self._schedule(owner=owner, next_run_on=fields.Date.today())
         self.project.write({'allowed_internal_user_ids': [Command.unlink(owner.id)]})
         failure = schedule.sudo()._run_once(scheduled=True)

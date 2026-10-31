@@ -186,6 +186,8 @@
       <h5 class="mt-3">Non-conformance</h5>
       <div class="o_jakh_text" t-out="view['description']"/>
       <t t-if="view['resolution']"><h5 class="mt-3">Contractor's correction</h5><div class="o_jakh_text" t-out="view['resolution']"/></t>
+      <t t-if="view['files']"><h5 class="mt-3">Evidence</h5>
+        <ul class="list-unstyled"><li t-foreach="view['files']" t-as="file"><a t-att-href="file['url']" t-out="file['name']"/></li></ul></t>
       <t t-set="responses" t-value="view['responses']"/>
       <t t-call="jakh_portal.portal_responses"/>
       <t t-call="jakh_portal.portal_error"/>

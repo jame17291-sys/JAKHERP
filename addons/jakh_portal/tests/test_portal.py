@@ -30,7 +30,8 @@ class TestJakhPortals(PortalCase):
         self.assertEqual(self.url_open('/my/jakh/certificates/%s' % self.pending.id).status_code, 404)
         self.assertEqual(self.url_open('/my/jakh/variations/%s' % self.unpriced.id).status_code, 404)
         certificate = self.url_open('/my/jakh/certificates/%s' % self.certificate.id).text
-        for text in ('Applied to date', 'Other deductions', '360.00', '/my/invoices/%s' % self.certificate.invoice_id.id):
+        for text in ('Applied to date', 'Other deductions', '360.00', '/my/invoices/%s' % self.certificate.invoice_id.id,
+                     'Invoice issued'):
             self.assertIn(text, certificate)
         from odoo.addons.jakh_operations.models.pdf_renderer import _backend_available
         if _backend_available():
@@ -57,15 +58,48 @@ class TestJakhPortals(PortalCase):
     def test_disputes_and_rejections_reach_the_project_manager(self):
         self.login(self.client_user)
         self.post('/my/jakh/certificates/%s/respond' % self.certificate.id,
-                  {'decision': 'disputed', 'comment': '<b>Quantities</b> are overstated'})
+                  {'decision': 'disputed', 'comment': '<b>Quantities</b> are overstated <img src="https://tracker.example/p.png">'})
         activity = self.certificate.activity_ids
         self.assertEqual((activity.user_id, len(activity)), (self.manager, 1))
         self.assertIn('disputed', activity.summary)
+        self.assertIn('overstated', str(activity.note))
+        self.assertNotIn('<b>Quantities', str(activity.note), 'the activity note escapes portal text too')
+        self.assertNotIn('<img', str(activity.note), 'no remote image loads in the project manager\'s to-do')
         note = self.certificate.message_ids.filtered(lambda message: 'overstated' in (message.body or ''))[:1]
         self.assertTrue(note.subtype_id.internal, 'an internal note, never a message to the client')
         self.assertNotIn('<b>Quantities', note.body, 'portal text is escaped')
-        self.post('/my/jakh/variations/%s/respond' % self.variation.id, {'decision': 'rejected', 'comment': 'Not instructed'})
-        self.assertEqual(self.variation.activity_ids.user_id, self.manager)
+        self.post('/my/jakh/variations/%s/respond' % self.variation.id,
+                  {'decision': 'rejected', 'comment': 'Not instructed <a href="https://evil.example/login">sign in</a>'})
+        activity = self.variation.activity_ids
+        self.assertEqual(activity.user_id, self.manager)
+        self.assertIn('&lt;a href=', str(activity.note), 'the client\'s markup is shown as text')
+        self.assertNotIn('>sign in</a>', str(activity.note), 'no link disguised behind the client\'s wording')
+
+    def test_contacts_without_amounts_never_answer_on_figures(self):
+        """An Employer's representative who may not see amounts cannot acknowledge or approve them."""
+        firm = self.env['res.partner'].create({'name': 'Portal client representative', 'is_company': True})
+        representative = self.user('portal.representative', 'base.group_portal', firm)
+        self.grant(self.appoint(self.project, firm, 'employer_rep'), representative, level='reviewer', show_amounts=False)
+        self.login(representative)
+        for url in ('/my/jakh/certificates/%s' % self.certificate.id, '/my/jakh/variations/%s' % self.variation.id):
+            page = self.url_open(url)
+            with self.subTest(url=url):
+                self.assertEqual(page.status_code, 200)
+                self.assertNotIn('/respond', page.text)
+        self.assertNotIn('waits for your', self.url_open('/my/jakh/projects/%s' % self.project.id).text)
+        self.assertEqual(self.post('/my/jakh/certificates/%s/respond' % self.certificate.id, {'decision': 'acknowledged'}).status_code, 404)
+        self.assertEqual(self.post('/my/jakh/variations/%s/respond' % self.variation.id, {'decision': 'approved'}).status_code, 404)
+        self.assertFalse(self.certificate.client_response_ids | self.variation.client_response_ids)
+
+    def test_client_pdf_states_the_contractors_approval(self):
+        """The Employer's PDF never presents the contractor's finance approval as a certification."""
+        html, _kind = self.env['ir.actions.report']._render_qweb_html('jakh_portal.report_client_certificate', self.certificate.ids)
+        html = html.decode()
+        self.assertIn('interim payment statement', html)
+        self.assertIn('Invoice issued', html)
+        self.assertIn('not a certification by the Engineer', html)
+        self.assertNotIn('Interim payment certificate', html)
+        self.assertNotIn('Status: Approved.', html)
 
     def test_viewers_and_other_firms_read_without_answering(self):
         self.login(self.viewer_user)

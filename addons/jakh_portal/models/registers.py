@@ -1,27 +1,32 @@
 """Contract administration registers shared with the Engineer: RFIs, submittals and NCR verification.
 
 RFIs and submittals are internal records first: the contractor drafts them, numbers them on
-submission (one ir.sequence per company) and puts the ball in the Engineer's court with a due date
-from the project's default period (a practice default in calendar days, to confirm against the
-contract). The Engineer answers in the portal, or a document controller records an answer received
-by letter; either way the answer is an append-only jakh.client.response and the register only moves
-its own state and court.
+submission (one gap-free ir.sequence per project and register) and puts the ball in the Engineer's
+court with a due date from the project's default period (a practice default in calendar days, to
+confirm against the contract). The Engineer answers in the portal, or a document controller records
+an answer received by letter; either way the answer is an append-only jakh.client.response and the
+register only moves its own state and court. The due date stays on the record after the answer, with
+the days the answer came late, as evidence for delay claims.
 
 Submittals wrap the controlled document revision (kinds submittal, method statement and ITP)
-instead of copying it. The Engineer's review code reaches that revision only through a dedicated,
-checked transition run by a document controller. NCRs stay jakh.assurance.case records: the
-Engineer's verification is a response that asks the case's owner to act, and Quality closes the
-case through its usual independent check.
+instead of copying it. While a submittal is with the Engineer, or coded but not yet applied, the
+revision is decided only by the Engineer's code, which a document controller applies through a
+dedicated, checked transition: the register's own reviewer cannot approve or reject it meanwhile.
+A and B approve the revision, C and D reject it, R (for record only) leaves it to the contractor's
+own review. A resubmission keeps the first number with an -Rnn suffix and must be a later revision of
+the same document. NCRs stay jakh.assurance.case records: the Engineer's verification is a response
+that asks the case's owner to act, and Quality closes the case through its usual independent check.
 """
-from datetime import timedelta
+from datetime import datetime, time, timedelta
 
 from odoo import _, api, fields, models, tools
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.addons.jakh_operations.models.procurement import form_action, lock_records, require_role
 
-from .parties import CONSULTANT_ROLES
-from .portal import REVIEW_CODES, follow_up
+from .parties import CONSULTANT_ROLES, OWNER_ROLES
+from .portal import REVIEW_CODES, follow_up, internal_env
 
 COURTS = [('contractor', 'Contractor'), ('engineer', 'Engineer'), ('none', 'Nobody')]
 IMPACTS = [('none', 'None'), ('possible', 'Possible'), ('yes', 'Yes')]
@@ -29,7 +34,11 @@ EDITORS = ['group_manager', 'group_project_manager', 'group_technical', 'group_d
 DOCUMENT_CONTROL = ['group_manager', 'group_document_controller']
 # Codes after which the work may proceed and the submittal closes (B needs no resubmission).
 CLOSING_CODES = ('A', 'B', 'R')
+# Codes that approve the revision in the register. R takes it for record only: no approval.
+APPROVING_CODES = ('A', 'B')
 SUBMITTAL_KINDS = ('submittal', 'method', 'itp')
+# A submittal whose revision only the Engineer's code may decide: with the Engineer, or coded and not yet applied.
+LIVE_SUBMITTAL = [('state', 'in', ('submitted', 'reviewed')), ('code_applied', '=', False)]
 
 
 class PortalItem(models.AbstractModel):
@@ -49,14 +58,17 @@ class PortalItem(models.AbstractModel):
     court_since = fields.Datetime(readonly=True, copy=False)
     submitted_at = fields.Datetime(readonly=True, copy=False)
     due_date = fields.Date(readonly=True, copy=False, tracking=True,
-                           help="The project's default period (practice default, confirm against the contract), in calendar days.")
+                           help="The project's default period (practice default, confirm against the contract), in calendar days. "
+                                "Kept after the answer as evidence.")
+    answered_days_late = fields.Integer(string='Answered days late', readonly=True, copy=False,
+                                        help='How many days after the due date the Engineer answered (0 when on time).')
     days_late = fields.Integer(compute='_compute_days_late')
     is_overdue = fields.Boolean(compute='_compute_days_late', search='_search_overdue', string='Overdue')
     closing_note = fields.Text(tracking=True)
     first_opened = fields.Char(string='First opened in the portal by', compute='_compute_first_opened',
                                help='Who of the Engineer\'s side first opened the item in the portal, and when. Not a contractual delivery.')
 
-    _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date'}
+    _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date', 'answered_days_late'}
     _locked_fields = {'subject', 'project_id', 'discipline_id'}
 
     @api.depends('due_date', 'court')
@@ -121,24 +133,45 @@ class PortalItem(models.AbstractModel):
         return result
 
     def _jakh_number(self, code, prefix):
-        """The next number of this company's sequence for the register; numbers are never reused."""
+        """The next number of this project's gap-free sequence for the register; numbers are never reused.
+
+        Each project counts its own RFIs and submittals, so the Engineer of one project sees no gaps
+        left by another project of the same company.
+        """
         self.ensure_one()
         Sequence = self.env['ir.sequence'].sudo()
-        self.env.cr.execute('SELECT id FROM res_company WHERE id = %s FOR UPDATE', [self.company_id.id])
+        project = self.project_id
+        # Serializes the first number of a project, when its sequence is created.
+        self.env.cr.execute('SELECT id FROM project_project WHERE id = %s FOR UPDATE', [project.id])
+        code = '%s.project.%s' % (code, project.id)
         sequence = Sequence.search([('code', '=', code), ('company_id', '=', self.company_id.id)], limit=1)
         if not sequence:
-            sequence = Sequence.create({'name': '%s (%s)' % (prefix.strip('-'), self.company_id.name), 'code': code,
+            sequence = Sequence.create({'name': '%s (%s)' % (prefix.strip('-'), project.name), 'code': code,
                                         'prefix': prefix, 'padding': 4, 'implementation': 'no_gap',
                                         'company_id': self.company_id.id})
         return sequence.next_by_id()
 
-    def _jakh_send_to_engineer(self, code, prefix, days):
+    def _jakh_send_to_engineer(self, code, prefix, days, name=None):
         now = fields.Datetime.now()
         values = {'court': 'engineer', 'court_since': now, 'submitted_at': now, 'state': 'submitted',
                   'due_date': fields.Date.context_today(self) + timedelta(days=days)}
         if not self.submitted_at:
-            values['name'] = self._jakh_number(code, prefix)
+            values['name'] = name or self._jakh_number(code, prefix)
         return self._jakh_move(**values)
+
+    def _jakh_answered(self, response):
+        """When the official answer reached the contractor, and how late it was.
+
+        An answer recorded from a letter counts from the day the letter was received, not from
+        the day it was typed in; one given in the portal counts from now.
+        """
+        now, day = fields.Datetime.now(), fields.Date.context_today(self)
+        when = now
+        if response.recorded_on_behalf and response.received_date and response.received_date < day:
+            when = max(datetime.combine(response.received_date, time(12)), self.submitted_at or now)
+            day = response.received_date
+        late = (day - self.due_date).days if self.due_date else 0
+        return when, max(late, 0)
 
     def _jakh_require_engineer(self):
         if not self.project_id._jakh_engineer():
@@ -190,10 +223,23 @@ class Rfi(models.Model):
     change_event_id = fields.Many2one('jakh.change.event', readonly=True, copy=False)
     response_ids = fields.One2many('jakh.client.response', 'rfi_id', string='Responses', readonly=True)
 
-    _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date', 'answer', 'answered_at',
-                      'change_event_id', 'response_ids'}
+    _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date', 'answered_days_late', 'answer',
+                      'answered_at', 'change_event_id', 'response_ids'}
     _locked_fields = PortalItem._locked_fields | {'question', 'proposed_solution', 'spec_section', 'cost_impact',
                                                   'time_impact', 'attachment_ids'}
+
+    @api.model_create_multi
+    def create(self, values_list):
+        records = super().create(values_list)
+        # Files uploaded on the unsaved form belong to the RFI, so the attachment lock applies once it is sent.
+        claim_photos(records, 'attachment_ids')
+        return records
+
+    def write(self, values):
+        result = super().write(values)
+        if 'attachment_ids' in values:
+            claim_photos(self, 'attachment_ids')
+        return result
 
     def action_submit(self):
         for rfi in self:
@@ -226,7 +272,7 @@ class Rfi(models.Model):
                 raise UserError(_('Close an answered RFI.'))
             if rfi._jakh_impact() and not rfi.change_event_id and not (rfi.closing_note or '').strip():
                 raise UserError(_('This answer has cost or time impact: raise a change event or explain in the closing note why none is needed.'))
-            rfi._jakh_move(state='closed', court='none', court_since=fields.Datetime.now(), due_date=False)
+            rfi._jakh_move(state='closed', court='none', court_since=fields.Datetime.now())
         return True
 
     def action_void(self):
@@ -234,7 +280,7 @@ class Rfi(models.Model):
             lock_records(rfi)
             if rfi.state not in ('draft', 'submitted') or not (rfi.closing_note or '').strip():
                 raise UserError(_('Write the reason in the closing note, then void a draft or unanswered RFI.'))
-            rfi._jakh_move(state='void', court='none', court_since=fields.Datetime.now(), due_date=False)
+            rfi._jakh_move(state='void', court='none', court_since=fields.Datetime.now())
         return True
 
     def _jakh_check_response(self, kind, decision, comment, party, member, review_code=False):
@@ -250,14 +296,16 @@ class Rfi(models.Model):
             raise UserError(_('This RFI is not open for comments.'))
 
     def _jakh_after_response(self, response):
+        user = self.manager_id or self.project_id.user_id
+        env = internal_env(self, user)
         if response.kind == 'answer':
-            now = fields.Datetime.now()
-            self._jakh_move(state='answered', answer=response.comment, answered_at=now, court='contractor',
-                            court_since=now, due_date=False)
-            summary = _('%(party)s answered %(rfi)s', party=response.partner_id.name, rfi=self.name)
+            when, late = self._jakh_answered(response)
+            self._jakh_move(state='answered', answer=response.comment, answered_at=when, court='contractor',
+                            court_since=when, answered_days_late=late)
+            summary = env._('%(party)s answered %(rfi)s', party=response.partner_id.name, rfi=self.name)
         else:
-            summary = _('%(party)s commented on %(rfi)s', party=response.partner_id.name, rfi=self.name)
-        follow_up(self, self.manager_id or self.project_id.user_id, summary, tools.plaintext2html(response.comment or ''))
+            summary = env._('%(party)s commented on %(rfi)s', party=response.partner_id.name, rfi=self.name)
+        follow_up(self, user, summary, tools.plaintext2html(response.comment or ''))
 
 
 class Submittal(models.Model):
@@ -285,8 +333,8 @@ class Submittal(models.Model):
     next_ids = fields.One2many('jakh.submittal', 'previous_id', string='Resubmission', readonly=True)
     response_ids = fields.One2many('jakh.client.response', 'submittal_id', string='Responses', readonly=True)
 
-    _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date', 'review_code', 'reviewed_at',
-                      'code_applied', 'previous_id', 'next_ids', 'response_ids'}
+    _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date', 'answered_days_late', 'review_code',
+                      'reviewed_at', 'code_applied', 'previous_id', 'next_ids', 'response_ids'}
     _locked_fields = PortalItem._locked_fields | {'document_revision_id', 'description'}
 
     @api.constrains('document_revision_id', 'project_id')
@@ -306,18 +354,37 @@ class Submittal(models.Model):
                 raise UserError(_('Submit the document revision in the register first: the Engineer reviews a locked file.'))
             if self.search_count([('id', '!=', row.id), ('document_revision_id', '=', revision.id), ('state', '!=', 'void')]):
                 raise UserError(_('This revision is already with the Engineer.'))
+            if revision.document_id.revision_ids.filtered(lambda other: other.id > revision.id and other.state == 'approved'):
+                raise UserError(_('A later revision of this document is already approved: send the latest revision to the Engineer.'))
+            previous = row.previous_id
+            if previous:
+                if not previous.code_applied:
+                    raise UserError(_('Apply the Engineer\'s code to the previous submission\'s revision before resubmitting.'))
+                if revision.document_id != previous.document_id or revision.id <= previous.document_revision_id.id:
+                    raise UserError(_('A resubmission sends a later revision of the same document.'))
             row._jakh_require_engineer()
-            row._jakh_send_to_engineer('jakh.submittal', 'SUB-', row.project_id.jakh_submittal_days or 14)
-            if row.previous_id and row.previous_id.state == 'reviewed':
-                row.previous_id._jakh_move(state='superseded', court='none', court_since=fields.Datetime.now(), due_date=False)
+            row._jakh_send_to_engineer('jakh.submittal', 'SUB-', row.project_id.jakh_submittal_days or 14,
+                                       name=row._jakh_resubmission_number() if previous else None)
+            if previous and previous.state == 'reviewed':
+                previous._jakh_move(state='superseded', court='none', court_since=fields.Datetime.now())
         return True
+
+    def _jakh_resubmission_number(self):
+        """The first submission's number with the resubmission count: SUB-0007-R01, SUB-0007-R02."""
+        self.ensure_one()
+        first, count = self.previous_id, 1
+        while first.previous_id:
+            first, count = first.previous_id, count + 1
+        return '%s-R%02d' % (first.name, count)
 
     def action_resubmit(self):
         """Code C or D: start the next submission, linked to this one; choose its new revision."""
         self.ensure_one()
         lock_records(self)
-        if self.state != 'reviewed' or self.review_code not in ('C', 'D') or self.next_ids:
+        if self.state != 'reviewed' or self.review_code not in ('C', 'D') or self.next_ids.filtered(lambda row: row.state != 'void'):
             raise UserError(_('Resubmit once after a C or D code.'))
+        if not self.code_applied:
+            raise UserError(_('Apply the Engineer\'s code to the previous submission\'s revision before resubmitting.'))
         follow = self.create({'subject': self.subject, 'project_id': self.project_id.id, 'description': self.description,
                               'discipline_id': self.discipline_id.id, 'manager_id': self.manager_id.id})
         follow._jakh_move(previous_id=self.id)
@@ -329,13 +396,20 @@ class Submittal(models.Model):
         return self.document_revision_id._jakh_apply_consultant_code(self)
 
     def action_close(self):
+        """A, B and R close the submittal. A C or D submittal that will not be resubmitted closes
+        only with the reason in the closing note."""
         for row in self:
             lock_records(row)
-            if row.state != 'reviewed' or row.review_code not in CLOSING_CODES:
-                raise UserError(_('Close a submittal coded A, B or R; C and D are resubmitted.'))
+            if row.state != 'reviewed' or not row.review_code:
+                raise UserError(_('Close a reviewed submittal.'))
+            if row.review_code not in CLOSING_CODES:
+                if not (row.closing_note or '').strip():
+                    raise UserError(_('C and D are resubmitted. To close without resubmitting, write the reason in the closing note.'))
+                if row.next_ids.filtered(lambda follow: follow.state != 'void'):
+                    raise UserError(_('This submittal already has a resubmission.'))
             if not row.code_applied:
                 raise UserError(_('Apply the Engineer\'s code to the document revision first.'))
-            row._jakh_move(state='closed', court='none', court_since=fields.Datetime.now(), due_date=False)
+            row._jakh_move(state='closed', court='none', court_since=fields.Datetime.now())
         return True
 
     def action_void(self):
@@ -343,7 +417,15 @@ class Submittal(models.Model):
             lock_records(row)
             if row.state not in ('draft', 'submitted') or not (row.closing_note or '').strip():
                 raise UserError(_('Write the reason in the closing note, then void a draft or unreviewed submittal.'))
-            row._jakh_move(state='void', court='none', court_since=fields.Datetime.now(), due_date=False)
+            row._jakh_move(state='void', court='none', court_since=fields.Datetime.now())
+        return True
+
+    def _jakh_visible_to(self, member):
+        """The Employer side reads approved submittals only (A or B); the Engineer's side reads them all."""
+        if not super()._jakh_visible_to(member):
+            return False
+        if member.role in OWNER_ROLES:
+            return self.review_code in APPROVING_CODES and self.state in ('reviewed', 'closed')
         return True
 
     def _jakh_check_response(self, kind, decision, comment, party, member, review_code=False):
@@ -360,15 +442,17 @@ class Submittal(models.Model):
             raise UserError(_('This submittal is not open for comments.'))
 
     def _jakh_after_response(self, response):
+        user = self.manager_id or self.project_id.user_id
+        env = internal_env(self, user)
         if response.kind == 'review':
-            now = fields.Datetime.now()
-            self._jakh_move(state='reviewed', review_code=response.review_code, reviewed_at=now, court='contractor',
-                            court_since=now, due_date=False)
-            summary = _('%(party)s coded %(submittal)s: %(code)s', party=response.partner_id.name, submittal=self.name,
-                        code=response.review_code)
+            when, late = self._jakh_answered(response)
+            self._jakh_move(state='reviewed', review_code=response.review_code, reviewed_at=when, court='contractor',
+                            court_since=when, answered_days_late=late)
+            summary = env._('%(party)s coded %(submittal)s: %(code)s', party=response.partner_id.name, submittal=self.name,
+                            code=response.review_code)
         else:
-            summary = _('%(party)s commented on %(submittal)s', party=response.partner_id.name, submittal=self.name)
-        follow_up(self, self.manager_id or self.project_id.user_id, summary, tools.plaintext2html(response.comment or ''))
+            summary = env._('%(party)s commented on %(submittal)s', party=response.partner_id.name, submittal=self.name)
+        follow_up(self, user, summary, tools.plaintext2html(response.comment or ''))
 
 
 class DocumentRevision(models.Model):
@@ -376,12 +460,43 @@ class DocumentRevision(models.Model):
 
     submittal_ids = fields.One2many('jakh.submittal', 'document_revision_id', string='Submittals', readonly=True)
 
+    def _jakh_check_engineer_route(self, approving=False):
+        """While the Engineer holds a revision, only the Engineer's code decides it.
+
+        The register's own reviewer cannot approve or reject a revision whose submittal is with
+        the Engineer or coded and not yet applied, and cannot approve a later revision of the same
+        document meanwhile: that would make a drawing current before, or against, the Engineer's code.
+        """
+        Submittal = self.env['jakh.submittal'].sudo()
+        for revision in self:
+            live = Submittal.search([('document_id', '=', revision.document_id.id), *LIVE_SUBMITTAL], order='id')
+            own = live.filtered(lambda submittal: submittal.document_revision_id == revision)[:1]
+            if own:
+                raise UserError(_('Revision %(revision)s is with the Engineer as %(submittal)s. The Engineer\'s review code '
+                                  'decides it: a document controller applies the code from the submittal.',
+                                  revision=revision.name, submittal=own.name))
+            earlier = live.filtered(lambda submittal: submittal.document_revision_id.id < revision.id)[:1]
+            if approving and earlier:
+                raise UserError(_('An earlier revision of this document is with the Engineer as %(submittal)s. Apply the '
+                                  'Engineer\'s code there first, so the register keeps the latest revision current.',
+                                  submittal=earlier.name))
+
+    def action_approve(self):
+        self._jakh_check_engineer_route(approving=True)
+        return super().action_approve()
+
+    def action_reject(self):
+        self._jakh_check_engineer_route()
+        return super().action_reject()
+
     def _jakh_apply_consultant_code(self, submittal):
         """Apply the Engineer's code to the revision the Engineer reviewed.
 
         The internal reviewer's own approval stays as it was for every other revision. Here the
         decision is the Engineer's, recorded as an official response, so a document controller
-        applies it: A, B and R approve the revision (it becomes current), C and D reject it.
+        applies it: A and B approve the revision (it becomes current), C and D reject it. R takes
+        the document for record only: the Engineer approved nothing, so the revision stays with the
+        contractor's own reviewer, who may decide it once the code is applied.
         """
         self.ensure_one()
         require_role(self.env, DOCUMENT_CONTROL)
@@ -391,11 +506,12 @@ class DocumentRevision(models.Model):
             raise UserError(_('Apply the code of a reviewed submittal to its own revision, once.'))
         if self.state != 'submitted':
             raise UserError(_('The revision is no longer waiting for review; it was decided in the register.'))
-        state = 'approved' if submittal.review_code in CLOSING_CODES else 'rejected'
-        values = {'completed_at': fields.Datetime.now()}
-        if state == 'approved':
-            values['approved_by_id'] = self.env.uid
-        self._transition(('submitted',), state, values)
+        if submittal.review_code != 'R':
+            state = 'approved' if submittal.review_code in APPROVING_CODES else 'rejected'
+            values = {'completed_at': fields.Datetime.now()}
+            if state == 'approved':
+                values['approved_by_id'] = self.env.uid
+            self._transition(('submitted',), state, values)
         self.env['jakh.audit.event']._append(self.company_id, 'document.consultant_code', self, {
             'submittal_id': submittal.id, 'code': submittal.review_code})
         submittal._jakh_move(code_applied=True)
@@ -454,6 +570,9 @@ class AssuranceCase(models.Model):
             raise AccessError(_('Ask the Engineer to verify with the button.'))
         if values.get('share_with_parties') and self.filtered(lambda case: case.kind != 'ncr'):
             raise UserError(_('Only non-conformance reports are shared with the Engineer.'))
+        if 'share_with_parties' in values and not values['share_with_parties'] and self.filtered(
+                lambda case: case.share_with_parties and (case.verification_requested_at or case.response_ids)):
+            raise UserError(_('The Engineer was asked to verify this NCR: it stays shared until it is closed.'))
         result = super().write(values)
         if values.get('share_with_parties'):
             for case in self.filtered(lambda row: row.state == 'resolved' and not row.verification_requested_at):
@@ -479,7 +598,7 @@ class AssuranceCase(models.Model):
         return True
 
     def action_close(self):
-        for case in self.filtered(lambda row: row.kind == 'ncr' and row.share_with_parties):
+        for case in self.filtered(lambda row: row.kind == 'ncr' and (row.share_with_parties or row.verification_requested_at)):
             if case._jakh_last_verification().decision != 'verified':
                 raise UserError(_('The Engineer has not verified this NCR yet. Record the verification (in the portal or from '
                                   'their letter) before closing.'))
@@ -514,12 +633,13 @@ class AssuranceCase(models.Model):
 
     def _jakh_after_response(self, response):
         owner = self.responsible_id if self.responsible_id and not self.responsible_id.share else self.project_id.user_id
+        env = internal_env(self, owner)
         if response.decision == 'verified':
-            summary = _('%(party)s verified %(case)s: close it', party=response.partner_id.name, case=self.name)
+            summary = env._('%(party)s verified %(case)s: close it', party=response.partner_id.name, case=self.name)
         elif response.decision == 'not_accepted':
-            summary = _('%(party)s did not accept the correction of %(case)s', party=response.partner_id.name, case=self.name)
+            summary = env._('%(party)s did not accept the correction of %(case)s', party=response.partner_id.name, case=self.name)
         else:
-            summary = _('%(party)s commented on %(case)s', party=response.partner_id.name, case=self.name)
+            summary = env._('%(party)s commented on %(case)s', party=response.partner_id.name, case=self.name)
         follow_up(self, owner, summary, tools.plaintext2html(response.comment or ''))
 
 
@@ -553,12 +673,13 @@ class BallInCourt(models.Model):
         self.env.cr.execute("""
             CREATE VIEW jakh_ball_in_court AS (
                 SELECT rfi.id * 2 AS id, 'rfi' AS item_type, rfi.id AS res_id, rfi.name, rfi.subject, rfi.project_id,
-                       rfi.company_id, rfi.discipline_id, rfi.manager_id, rfi.court, rfi.court_since, rfi.due_date
+                       rfi.company_id, rfi.discipline_id, rfi.manager_id, rfi.court, rfi.court_since,
+                       CASE WHEN rfi.court = 'engineer' THEN rfi.due_date END AS due_date
                   FROM jakh_rfi rfi WHERE rfi.court IN ('engineer', 'contractor')
                 UNION ALL
                 SELECT submittal.id * 2 + 1, 'submittal', submittal.id, submittal.name, submittal.subject, submittal.project_id,
                        submittal.company_id, submittal.discipline_id, submittal.manager_id, submittal.court,
-                       submittal.court_since, submittal.due_date
+                       submittal.court_since, CASE WHEN submittal.court = 'engineer' THEN submittal.due_date END
                   FROM jakh_submittal submittal WHERE submittal.court IN ('engineer', 'contractor')
             )""")
 
@@ -566,3 +687,11 @@ class BallInCourt(models.Model):
         self.ensure_one()
         model = {'rfi': 'jakh.rfi', 'submittal': 'jakh.submittal'}[self.item_type]
         return form_action(self.env[model].browse(self.res_id))
+
+
+class Attachment(models.Model):
+    _inherit = 'ir.attachment'
+
+    def _jakh_controlled_attachment_states(self):
+        # The files sent with an RFI are what the Engineer answered against: locked once it is sent.
+        return {**super()._jakh_controlled_attachment_states(), 'jakh.rfi': ('draft',)}

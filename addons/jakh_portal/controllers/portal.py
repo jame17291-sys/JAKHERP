@@ -8,6 +8,7 @@ import math
 
 from odoo import fields, http
 from odoo.http import request
+from odoo.http.stream import content_disposition
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
 from ..models.parties import CONSULTANT_ROLES
@@ -184,10 +185,19 @@ class JakhPortal(CustomerPortal):
             members = live_members(target._jakh_project()).filtered(lambda member: tool and member._jakh_can(tool))
             return any(target._jakh_visible_to(member) and views.response_rows(env, response, member) for member in members)
         if attachment.res_model == 'jakh.document.revision':
-            submittals = env['jakh.submittal'].sudo().search([('document_revision_id', '=', attachment.res_id),
+            revision = env['jakh.document.revision'].sudo().browse(attachment.res_id).exists()
+            if not revision or attachment not in views.revision_files(env, revision):
+                return False
+            submittals = env['jakh.submittal'].sudo().search([('document_revision_id', '=', revision.id),
                                                               ('state', 'not in', ('draft', 'void'))])
             return any(submittal._jakh_visible_to(member) for submittal in submittals
                        for member in live_members(submittal.project_id).filtered(lambda row: row._jakh_can('submittal')))
+        if attachment.res_model == 'jakh.assurance.case':
+            case = env['jakh.assurance.case'].sudo().browse(attachment.res_id).exists()
+            if not case or attachment not in views.ncr_files(env, case):
+                return False
+            return any(case._jakh_visible_to(member)
+                       for member in live_members(case.project_id).filtered(lambda row: row._jakh_can('ncr')))
         rfis = env['jakh.rfi'].sudo().search([('attachment_ids', 'in', attachment.id), ('state', 'not in', ('draft', 'void'))])
         return any(rfi._jakh_visible_to(member) for rfi in rfis
                    for member in live_members(rfi.project_id).filtered(lambda row: row._jakh_can('rfi')))
@@ -199,8 +209,8 @@ class JakhPortal(CustomerPortal):
             raise request.not_found()
         headers = secure_headers(attachment.mimetype)
         if attachment.mimetype == 'application/pdf':
-            name = (attachment.name or 'document.pdf').replace('"', '')
-            headers.append(('Content-Disposition', 'attachment; filename="%s"' % name.encode('ascii', 'ignore').decode()))
+            # RFC 6266 filename*: an Arabic file name downloads as written, not as a hidden ".pdf".
+            headers.append(('Content-Disposition', content_disposition(attachment.name or 'document.pdf')))
         return request.make_response(attachment.raw.content, headers)
 
     # ------------------------------------------------------------------ subcontractor

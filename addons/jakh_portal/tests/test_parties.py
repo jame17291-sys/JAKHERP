@@ -59,6 +59,15 @@ class TestProjectParties(PortalCase):
         member.write({'function': 'Resident Engineer', 'discipline_ids': [Command.set(self.mep.ids)]})
         self.assertTrue(self.env['jakh.audit.event'].search_count([('operation', '=', 'external_access.disciplines'),
                                                                    ('resource_id', '=', member.id)]))
+        # Disciplines decide what a sub-consultant reads: a project manager of another project cannot widen them.
+        outsider = new_test_user(self.env, login='portal.outsider.pm3', groups='jakh_core.group_project_manager', context=CONTEXT)
+        self.assertTrue(self.mep_member.with_user(outsider).read(['discipline_ids']), 'readable to any project reader')
+        with self.assertRaises(AccessError):
+            self.mep_member.with_user(outsider).write({'discipline_ids': [Command.set((self.mep | self.structure).ids)]})
+        self.assertEqual(self.mep_member.discipline_ids, self.mep)
+        foreign = self.env['jakh.discipline'].create({'name': 'Foreign MEP', 'code': 'FRG-MEP', 'company_id': self.foreign_company.id})
+        with self.assertRaises(ValidationError):
+            self.mep_member.sudo().write({'discipline_ids': [Command.link(foreign.id)]})
         with self.assertRaises(UserError):
             member.unlink()
         with self.assertRaises(ValidationError):
@@ -138,6 +147,22 @@ class TestProjectParties(PortalCase):
         self.assertTrue(self.employer.message_ids.filtered(lambda message: 'ends on' in (message.body or '')))
         self.assertFalse(self.env['jakh.project.party.member']._jakh_live(user=self.engineer_user, project=self.project))
 
+    def test_a_party_appointed_from_a_later_date_is_not_live_yet(self):
+        Member = self.env['jakh.project.party.member']
+        self.assertTrue(Member._jakh_live(user=self.mep_user, project=self.project))
+        self.sub_consultant.with_user(self.manager).write({'date_from': fields.Date.today() + timedelta(days=30)})
+        self.assertFalse(Member._jakh_live(user=self.mep_user, project=self.project))
+
+    def test_reactivating_an_archived_sign_in_brings_back_only_the_new_access(self):
+        """Archiving the sign-in was how a contact was cut off; a new invitation must not revive old memberships."""
+        self.client_user.active = False
+        self.grant(self.appoint(self.other_project, self.client, 'pmc'), self.client_user)
+        self.assertTrue(self.client_user.active)
+        self.assertEqual(self.client_member.state, 'revoked')
+        Member = self.env['jakh.project.party.member']
+        self.assertFalse(Member._jakh_live(user=self.client_user, project=self.project))
+        self.assertTrue(Member._jakh_live(user=self.client_user, project=self.other_project))
+
     def test_migration_keeps_every_client_contact(self):
         """20.0.1 followed the partner on the project; 20.0.2 follows memberships and loses nobody."""
         legacy_client = self.env['res.partner'].create({'name': 'Legacy client', 'is_company': True})
@@ -158,13 +183,57 @@ class TestProjectParties(PortalCase):
         self.env.cr.execute('UPDATE jakh_client_response SET project_id = NULL WHERE id = %s', [response.id])
         self.env.invalidate_all()
         Party = self.env['jakh.project.party']
+        # An archived sign-in (how a contact was cut off in 20.0.1) must not become a live membership.
+        archived_user = self.user('portal.legacy.archived', 'base.group_portal', legacy_client)
+        archived_user.active = False
+        # A contact of the client's subsidiary works for the client in Odoo 20 (the commercial partner
+        # is the topmost parent), so it keeps its access and the migration does not stop on it.
+        subsidiary = self.env['res.partner'].create({'name': 'Legacy subsidiary', 'is_company': True, 'parent_id': legacy_client.id})
+        subsidiary_user = self.user('portal.legacy.subsidiary', 'base.group_portal', subsidiary)
+        self.assertEqual(subsidiary_user.partner_id.commercial_partner_id, legacy_client)
+        # A service project that is not construction keeps Odoo's own sharing and its collaborator.
+        service = self.env['project.project'].create({'name': 'Legacy service desk', 'company_id': self.company.id,
+                                                      'partner_id': legacy_client.id, 'privacy_visibility': 'portal'})
+        # A project without a legal entity holds no construction records: skipped, no crash.
+        loose = self.env['project.project'].create({'name': 'Legacy loose project', 'company_id': False,
+                                                    'partner_id': legacy_client.id, 'privacy_visibility': 'portal'})
+        # Shared with invited users only: Odoo's portal pages also follow that setting.
+        invited = self.env['project.project'].with_user(self.manager).create({
+            'name': 'Legacy invited tower', 'company_id': self.company.id, 'user_id': self.manager.id,
+            'partner_id': legacy_client.id, 'privacy_visibility': 'invited_users'})
+        self.env['jakh.wbs'].with_user(self.manager).create({'name': 'Invited frame', 'code': 'LEG-02', 'project_id': invited.id})
+        # Commercially closed, with an archived task: Odoo clears the task share tokens on a privacy change.
+        closed = self.env['project.project'].with_user(self.manager).create({
+            'name': 'Legacy closed tower', 'company_id': self.company.id, 'user_id': self.manager.id,
+            'partner_id': legacy_client.id, 'privacy_visibility': 'portal'})
+        self.env['jakh.wbs'].with_user(self.manager).create({'name': 'Closed frame', 'code': 'LEG-03', 'project_id': closed.id})
+        self.env['project.task'].create({'name': 'Handover walk', 'project_id': closed.id})
+        closed.with_user(self.manager)._jakh_set_closed(True)
+        # Another legal entity's project: the client's existing sign-in was created in this company only.
+        foreign = self.env['project.project'].create({'name': 'Legacy foreign tower', 'company_id': self.foreign_company.id,
+                                                      'partner_id': legacy_client.id})
+        self.assertNotIn(self.foreign_company, legacy_user.company_ids)
         Party._jakh_migrate_portal()
         self.assertEqual(response.project_id, self.project)
         self.assertEqual(project.privacy_visibility, 'employees')
+        self.assertEqual((invited.privacy_visibility, closed.privacy_visibility, service.privacy_visibility),
+                         ('employees', 'employees', 'portal'))
+        self.assertTrue(service.collaborator_ids, 'a non-construction project keeps its collaborators')
+        ended = self.env['jakh.audit.event'].search([('operation', '=', 'project.sharing_ended'), ('resource_id', '=', invited.id)])
+        self.assertIn(str(legacy_client.id), ended.details, 'the removed collaborators are kept in the audit')
+        self.assertFalse(Party.search_count([('project_id', '=', loose.id)]))
+        member = self.env['jakh.project.party.member']._jakh_live(user=legacy_user, project=foreign)
+        self.assertTrue(member, 'nobody loses a project of another legal entity')
+        self.assertIn(self.foreign_company, legacy_user.company_ids)
+        self.assertFalse(self.env['jakh.project.party.member'].sudo().search_count([('user_id', '=', archived_user.id)]))
+        self.assertTrue(self.env['jakh.project.party.member']._jakh_live(user=subsidiary_user, project=project))
+        with self.assertRaises(UserError):
+            project.with_user(self.manager).write({'privacy_visibility': 'portal'})
         parties = Party.search([('project_id', '=', project.id)])
         self.assertEqual(set(parties.partner_id.ids), {legacy_client.id, contract_client.id})
         self.assertEqual(set(parties.mapped('origin')), {'migration'})
         self.assertEqual(set(parties.mapped('state')), {'active'})
+        self.assertFalse(parties.contract_id, 'a migrated client follows all its contracts on the project, as before')
         for user in (legacy_user, contract_user):
             member = self.env['jakh.project.party.member']._jakh_live(user=user, project=project)
             with self.subTest(user=user.login):

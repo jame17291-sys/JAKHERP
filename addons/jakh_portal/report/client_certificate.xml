@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <!-- Client copy of an interim payment certificate: the figures the client sees, nothing internal. -->
+  <!-- Client copy of the contractor's payment statement: the figures the client sees, nothing internal.
+       Finance approval is the contractor's own; the PDF never presents it as a certification. -->
   <record id="report_client_certificate" model="ir.actions.report">
     <field name="name">Client payment certificate</field><field name="model">jakh.payment.certificate</field><field name="report_type">qweb-pdf</field>
     <field name="report_name">jakh_portal.client_certificate_document</field>
@@ -10,7 +11,7 @@
   <template id="client_certificate_document">
     <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
       <div class="page" t-att-dir="'rtl' if (o.env.context.get('lang') or '').startswith('ar') else 'ltr'" style="font-size:11px;text-align:start;">
-        <h2>Interim payment certificate</h2>
+        <h2>Contractor's interim payment statement</h2>
         <p><strong>Certificate: </strong><span t-out="o.name"/> · <strong>Date: </strong><span t-out="o.date"/></p>
         <p><strong>Project: </strong><span t-out="o.contract_id.project_id.name"/> · <strong>Client: </strong><span t-out="o.contract_id.partner_id.name"/> · <strong>Currency: </strong><span t-out="o.currency_id.name"/></p>
         <table class="table table-sm">
@@ -24,7 +25,7 @@
             <tr><th>Net before tax</th><td class="text-end"><strong><span t-field="o.net_before_tax" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></strong></td></tr>
           </tbody>
         </table>
-        <p class="text-muted">Status: <span t-field="o.state"/>. Tax is shown on the invoice issued for this certificate.</p>
+        <p class="text-muted">Status: <t t-if="o.state == 'invoiced' and o.invoice_id.state == 'posted'">Invoice issued</t><t t-else="">Approved by the contractor</t>. These are the contractor's figures; they are not a certification by the Engineer or an approval by the Employer. Tax is shown on the invoice issued for this certificate.</p>
       </div>
     </t></t></t>
   </template>

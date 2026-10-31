@@ -560,6 +560,7 @@ msgstr "معتمد"
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/controllers/views.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
 msgid "Approved by the contractor"
 msgstr "معتمدة من المقاول"
 
@@ -1186,6 +1187,7 @@ msgstr "التخصصات"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_project_project__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1578,6 +1580,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__id
 #: model:ir.model.fields,field_description:jakh_portal.field_project_project__id
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -3971,3 +3974,145 @@ msgstr "· <strong>التاريخ: </strong>"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
 msgid "· <strong>Order: </strong>"
 msgstr "· <strong>الأمر: </strong>"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid ". These are the contractor's figures; they are not a certification by the Engineer or an approval by the Employer. Tax is shown on the invoice issued for this certificate."
+msgstr ". هذه أرقام المقاول، وليست اعتماداً من المهندس ولا موافقة من صاحب العمل. تظهر الضريبة في الفاتورة الصادرة لهذه الشهادة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "A later revision of this document is already approved: send the latest revision to the Engineer."
+msgstr "اعتُمدت مراجعة لاحقة لهذه الوثيقة بالفعل: أرسل أحدث مراجعة إلى المهندس."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "A resubmission sends a later revision of the same document."
+msgstr "إعادة التقديم ترسل مراجعة لاحقة للوثيقة نفسها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "An earlier revision of this document is with the Engineer as %(submittal)s. Apply the Engineer's code there first, so the register keeps the latest revision current."
+msgstr "مراجعة سابقة لهذه الوثيقة لدى المهندس بصفتها %(submittal)s. طبّق رمز المهندس عليها أولاً، لتبقى أحدث مراجعة هي السارية في السجل."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_portal_item__answered_days_late
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__answered_days_late
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__answered_days_late
+msgid "Answered days late"
+msgstr "أيام التأخير في الرد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Apply the Engineer's code to the previous submission's revision before resubmitting."
+msgstr "طبّق رمز المهندس على مراجعة التقديم السابق قبل إعادة التقديم."
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "C and D are resubmitted. To close without resubmitting, write the reason in the closing note."
+msgstr "يُعاد تقديم C وD. للإغلاق دون إعادة تقديم، اكتب السبب في ملاحظة الإغلاق."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Close a reviewed submittal."
+msgstr "أغلق طلب اعتماد تمت مراجعته."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_form
+msgid "Codes: A approved; B approved as noted, no resubmission; C revise and resubmit; D rejected; R for record only, which leaves the revision to our own reviewer. While the Engineer holds the revision, only the Engineer's code decides it. The due date is a practice default in calendar days: confirm it against the contract."
+msgstr "الرموز: A معتمد؛ B معتمد مع الملاحظات دون إعادة تقديم؛ C يُعدَّل ويُعاد تقديمه؛ D مرفوض؛ R للعلم والتسجيل فقط، ويترك المراجعة لمراجعنا الداخلي. ما دامت المراجعة لدى المهندس، فلا يبتّ فيها إلا رمز المهندس. تاريخ الاستحقاق قيمة افتراضية متعارف عليها بالأيام التقويمية: تحقق منه مقابل العقد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/portal.py:0
+msgid "Construction projects are shared with the Employer and the Engineer through Project parties, not through Odoo's project sharing."
+msgstr "تُشارك مشاريع الإنشاء مع صاحب العمل والمهندس من خلال أطراف المشروع، لا من خلال مشاركة المشاريع في Odoo."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "Contractor's interim payment statement"
+msgstr "كشف الدفع المرحلي للمقاول"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_ncr
+msgid "Evidence"
+msgstr "الأدلة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_portal_item__answered_days_late
+#: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__answered_days_late
+#: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__answered_days_late
+msgid "How many days after the due date the Engineer answered (0 when on time)."
+msgstr "عدد الأيام التي ردّ فيها المهندس بعد تاريخ الاستحقاق (0 عند الرد في الموعد)."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/controllers/views.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
+msgid "Invoice issued"
+msgstr "صدرت الفاتورة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Revision %(revision)s is with the Engineer as %(submittal)s. The Engineer's review code decides it: a document controller applies the code from the submittal."
+msgstr "المراجعة %(revision)s لدى المهندس بصفتها %(submittal)s. يبتّ فيها رمز مراجعة المهندس: يطبّق مراقب الوثائق الرمز من طلب الاعتماد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "The Engineer was asked to verify this NCR: it stays shared until it is closed."
+msgstr "طُلب من المهندس التحقق من تقرير عدم المطابقة هذا: يبقى مشاركاً حتى إغلاقه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/parties.py:0
+msgid "The disciplines must belong to the project's company."
+msgstr "يجب أن تتبع التخصصات شركة المشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/response_record.py:0
+msgid "The letter cannot be received before the item was sent to the Engineer."
+msgstr "لا يمكن أن يرد الخطاب قبل إرسال البند إلى المهندس."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/response_record.py:0
+msgid "The letter cannot be received in the future."
+msgstr "لا يمكن أن يكون تاريخ ورود الخطاب في المستقبل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/external_access.py:0
+msgid "The portal sign-in had been archived; access is given again project by project."
+msgstr "كان تسجيل الدخول إلى البوابة مؤرشفاً؛ يُمنح الوصول من جديد مشروعاً تلو الآخر."
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_portal_item__due_date
+#: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__due_date
+#: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__due_date
+msgid "The project's default period (practice default, confirm against the contract), in calendar days. Kept after the answer as evidence."
+msgstr "المهلة الافتراضية للمشروع (قيمة متعارف عليها، تحقق منها مقابل العقد)، بالأيام التقويمية. يبقى بعد الرد دليلاً."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "This submittal already has a resubmission."
+msgstr "لطلب الاعتماد هذا إعادة تقديم بالفعل."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_form
+msgid "Why the submittal is void, or why a C or D submittal is not resubmitted"
+msgstr "سبب إلغاء طلب الاعتماد، أو سبب عدم إعادة تقديم طلب حاصل على C أو D"

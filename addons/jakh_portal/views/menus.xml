@@ -12,6 +12,7 @@
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_document_controller,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <menuitem id="menu_client_responses" name="Client and consultant responses" parent="menu_area_contract_administration" action="action_client_responses" sequence="40"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_commercial,jakh_core.group_document_controller,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
+  <!-- Commercial users give the second approval of signatories, so they reach the parties too. -->
   <menuitem id="menu_project_parties" name="Project parties" parent="menu_area_contract_administration" action="action_project_parties" sequence="50"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_document_controller,jakh_core.group_auditor"/>
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_document_controller,jakh_core.group_commercial,jakh_core.group_auditor"/>
 </odoo>

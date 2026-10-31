@@ -4,7 +4,10 @@ from odoo.tests import tagged
 
 from .common import PortalCase, SENTINEL_AMOUNT, SENTINEL_TEXT
 
-SENTINELS = (SENTINEL_TEXT, '%.2f' % SENTINEL_AMOUNT, '{:,.2f}'.format(SENTINEL_AMOUNT), '987654', '987,654')
+# The amounts themselves, and the margin they make on VO 3 (600 value - 987,654.32 estimated cost).
+MARGIN = 600 - SENTINEL_AMOUNT
+SENTINELS = (SENTINEL_TEXT, '%.2f' % SENTINEL_AMOUNT, '{:,.2f}'.format(SENTINEL_AMOUNT), '987654', '987,654',
+             '%.2f' % abs(MARGIN), '{:,.2f}'.format(abs(MARGIN)), '987054', '987,054')
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -34,6 +37,12 @@ class TestPortalLeaks(PortalCase):
                         self.assertNotIn(sentinel, page.text)
             counters = self.make_jsonrpc_request('/my/counters', {'counters': {'jakh_project_count': 'service_category'}})
             self.assertNotIn(str(SENTINEL_AMOUNT), str(counters))
+        # The client's PDF of the certificate (scanned as its HTML: the PDF stream is compressed).
+        html, _kind = self.env['ir.actions.report'].with_context(lang='en_US')._render_qweb_html(
+            'jakh_portal.report_client_certificate', self.certificate.ids)
+        for sentinel in SENTINELS:
+            with self.subTest(report=sentinel):
+                self.assertNotIn(sentinel, html.decode())
 
     def test_amounts_follow_the_membership(self):
         variation_value, net = '600.00', '360.00'

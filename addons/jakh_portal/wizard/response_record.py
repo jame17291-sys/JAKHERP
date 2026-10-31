@@ -3,9 +3,13 @@
 A document controller attaches the scanned letter (required), its reference and the date it was
 received. The answer goes through the same checks and append-only store as one given in the
 portal and is flagged "recorded by the contractor"; it is never presented as signed by the party.
+The register dates the answer from the day the letter was received, which cannot be in the future
+or before the item was sent. An answer recorded while an administrator views as a designation is
+flagged as made in View as.
 """
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.http import request
 from odoo.tools.mimetypes import guess_mimetype
 from odoo.tools.misc import clean_context
 from odoo.addons.jakh_operations.models.procurement import require_role
@@ -60,6 +64,21 @@ class ResponseRecord(models.TransientModel):
             return False
         return self.env[self.res_model].browse(self.res_id).exists()
 
+    @staticmethod
+    def _in_view_as():
+        """An administrator is viewing as a demonstration designation (jakh_branding's View as)."""
+        try:
+            return bool(request and request.session.get('jakh_view_as'))
+        except RuntimeError:  # no request bound to this thread (cron, shell)
+            return False
+
+    def _check_received_date(self, target):
+        sent = target.verification_requested_at if target._name == 'jakh.assurance.case' else target.submitted_at
+        if self.received_date > fields.Date.context_today(self):
+            raise UserError(_('The letter cannot be received in the future.'))
+        if sent and self.received_date < fields.Date.context_today(self, sent):
+            raise UserError(_('The letter cannot be received before the item was sent to the Engineer.'))
+
     def action_apply(self):
         self.ensure_one()
         self = self.with_context(clean_context(self.env.context))
@@ -77,9 +96,10 @@ class ResponseRecord(models.TransientModel):
         decision = self.verification if self.kind == 'verification' else DECISIONS.get(self.kind)
         if not decision:
             raise UserError(_('Choose whether the Engineer verified the correction.'))
+        self._check_received_date(target)
         self.env['jakh.client.response']._jakh_respond(
             target.sudo(), self.kind, decision, self.comment, party=self.party_id.sudo(),
-            review_code=self.review_code if self.kind == 'review' else False,
+            review_code=self.review_code if self.kind == 'review' else False, view_as=self._in_view_as(),
             letter={'name': self.letter_name or _('Letter %s', self.source_reference), 'data': data, 'mimetype': mimetype,
                     'reference': self.source_reference.strip(), 'received': self.received_date})
         return {'type': 'ir.actions.act_window_close'}

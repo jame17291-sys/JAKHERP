@@ -113,7 +113,18 @@ class ExternalAccess(models.TransientModel):
         elif company not in user.company_ids:
             user.write({'company_ids': [Command.link(company.id)]})
         if not user.active:
+            # An archived sign-in was cut off on purpose: bringing it back gives only the access granted
+            # now, never the memberships it held before it was archived.
+            stale = self.env['jakh.project.party.member'].sudo().search([('user_id', '=', user.id), ('state', '=', 'active')])
+            if stale:
+                stale.write({'state': 'revoked', 'revoked_at': fields.Datetime.now(), 'revoked_by': self.env.uid,
+                             'revoke_reason': _('The portal sign-in had been archived; access is given again project by project.')})
+                for member in stale:
+                    self.env['jakh.audit.event']._append(member.company_id, 'external_access.revoked', member, {
+                        'user_id': user.id, 'reason': 'archived sign-in reactivated', 'archived_user': False})
             user.active = True
+            self.env['jakh.audit.event']._append(company, 'external_access.user_reactivated', user, {
+                'partner_id': contact.id, 'revoked_members': stale.ids})
         return user
 
     def action_apply(self):

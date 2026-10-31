@@ -30,8 +30,9 @@ class JakhConsultantPortal(http.Controller):
         return record, member
 
     def _receipt(self, record, member):
-        """First opened by the addressed party: an audit event, once per user and item (not a contractual delivery)."""
-        if member.role not in CONSULTANT_ROLES:
+        """First opened by the addressed party: an audit event, once per user and item (not a contractual delivery).
+        An administrator viewing as a demonstration persona never opens it on the party's behalf."""
+        if member.role not in CONSULTANT_ROLES or in_view_as():
             return
         Event = request.env['jakh.audit.event']
         if not Event.sudo().search_count([('operation', '=', 'portal.first_opened'), ('resource_model', '=', record._name),

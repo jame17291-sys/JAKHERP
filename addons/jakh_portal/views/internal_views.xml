@@ -54,7 +54,7 @@
                 groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="kind != 'ncr' or not share_with_parties"/>
       </xpath>
       <field name="authority_reference" position="after">
-        <field name="share_with_parties" invisible="kind != 'ncr'" readonly="state in ['closed', 'cancelled']"/>
+        <field name="share_with_parties" invisible="kind != 'ncr'" readonly="state in ['closed', 'cancelled'] or verification_requested_at"/>
         <field name="engineer_court" invisible="kind != 'ncr' or not share_with_parties"/>
         <field name="engineer_verification" invisible="kind != 'ncr' or not share_with_parties"/>
       </field>
