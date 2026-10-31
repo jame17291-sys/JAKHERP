@@ -1,0 +1,3 @@
+<odoo>
+  <record id="cron_member_expiry" model="ir.cron"><field name="name">JAKH: portal access expiry</field><field name="model_id" ref="model_jakh_project_party_member"/><field name="state">code</field><field name="code">model._cron_expire()</field><field name="interval_number">1</field><field name="interval_type">days</field></record>
+</odoo>

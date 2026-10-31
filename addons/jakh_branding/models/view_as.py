@@ -13,9 +13,11 @@ from odoo.exceptions import AccessError, UserError
 
 DEMONSTRATION_PARAMETER = 'jakh_branding.demonstration_database'
 LOGIN_PREFIX = 'view-as.'
-# Portal personas: a demonstration client or subcontractor contact with portal access only.
+# Portal personas: a demonstration owner (client), consultant or subcontractor contact with portal
+# access only. What the owner and consultant see follows their project memberships (jakh_portal).
 # code -> (login, landing page)
 PORTAL_PERSONAS = {'portal.client': ('view-as.portal-client', '/my/jakh/projects'),
+                   'portal.consultant': ('view-as.portal-consultant', '/my/jakh/court'),
                    'portal.subcontractor': ('view-as.portal-subcontractor', '/my/jakh/subcontracts')}
 
 
@@ -75,7 +77,8 @@ class ViewAs(models.AbstractModel):
 
     @api.model
     def _portal_labels(self):
-        return {'portal.client': self.env._('Client portal'), 'portal.subcontractor': self.env._('Subcontractor portal')}
+        return {'portal.client': self.env._('Owner (client) portal'), 'portal.consultant': self.env._('Consultant portal'),
+                'portal.subcontractor': self.env._('Subcontractor portal')}
 
     @api.model
     def _portal_user(self, login):

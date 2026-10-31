@@ -1,10 +1,13 @@
 {
-    'name': 'JAKH Client and Subcontractor Portals',
-    'version': '20.0.1.0.0',
-    'summary': 'Clients review certificates, variations and site photos; subcontractors apply for payment online',
+    'name': 'JAKH Client, Consultant and Subcontractor Portals',
+    'version': '20.0.2.0.0',
+    'summary': 'Owners follow their projects and answer certificates and variations; the Engineer answers RFIs, '
+               'codes submittals and verifies NCRs; subcontractors apply for payment online',
     'author': 'JAKH', 'license': 'LGPL-3',
-    'depends': ['jakh_operations', 'portal'],
-    'data': ['security/ir.access.csv', 'views/internal_views.xml', 'views/portal_templates.xml',
-             'report/client_certificate.xml', 'data/portal_entries.xml'],
+    'depends': ['jakh_operations', 'portal', 'auth_signup'],
+    'data': ['security/ir.access.csv', 'data/portal_cron.xml', 'views/internal_views.xml', 'views/party_views.xml',
+             'views/register_views.xml', 'views/menus.xml', 'views/portal_templates.xml',
+             'views/portal_consultant_templates.xml', 'report/client_certificate.xml', 'data/portal_entries.xml'],
+    'assets': {'web.assets_frontend': ['jakh_portal/static/src/portal.scss']},
     'installable': True,
 }
