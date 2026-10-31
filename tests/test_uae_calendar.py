@@ -62,6 +62,26 @@ class UaeCalendar(unittest.TestCase):
         resources = (PACKAGE / 'scripts/seed_sales_demo_resources.py').read_text()
         self.assertIn("'hr_work_entry.uae_public_holiday_entry_type'", resources)
 
+    def test_portal_seed_dates_are_working_days_and_parties_are_fictional(self):
+        """The consultant portal seed: every frozen date is a UAE working day and every firm is marked Demo."""
+        text = (PACKAGE / 'scripts/seed_sales_demo_field.py').read_text()
+        start, end = text.index('    def portals(self, tower):'), text.index('def diary_photos(')
+        portals = text[start:end]
+        self.assertIn('Al Noor Engineering Consultants (Demo)', portals)
+        self.assertIn('Coastline MEP Consultants (Demo)', portals)
+        self.assertIn("_prepare_portal_persona('portal.consultant'", portals)
+        frozen = re.findall(r'demo\.at\(([^\n]+)', portals)
+        self.assertGreaterEqual(len(frozen), 8)
+        for call in frozen:
+            with self.subTest(call=call):
+                self.assertTrue(call.startswith('working_day('), call)
+        for name in re.findall(r"'name': '([^']+)', 'is_company': True", portals):
+            with self.subTest(name=name):
+                self.assertTrue(name.endswith('(Demo)'), name)
+        for name in re.findall(r"'name': '([^']+)', 'parent_id'", portals):
+            with self.subTest(name=name):
+                self.assertTrue(name.endswith('(Demo)'), name)
+
 
 if __name__ == '__main__':
     unittest.main()

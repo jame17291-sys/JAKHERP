@@ -262,7 +262,8 @@ class FieldDemo:
     # ------------------------------------------------------------ portals
 
     def portals(self, tower):
-        """A client contact and a subcontractor contact who use the portals (View as: Client / Subcontractor portal)."""
+        """A client, a consultant and a subcontractor who use the portals (View as: Owner (client),
+        Consultant and Subcontractor portal). Client and consultant pages follow project memberships."""
         from odoo import Command
         demo = self.demo
         director = demo.actor_env('director')
@@ -276,15 +277,21 @@ class FieldDemo:
         ViewAs = demo.env['jakh.view.as']
         client_user = ViewAs._prepare_portal_persona('portal.client', client_contact)
         sub_user = ViewAs._prepare_portal_persona('portal.subcontractor', sub_contact)
+        if 'jakh.project.party' in demo.env:
+            with demo.at(working_day(demo.real_today - timedelta(days=40))):
+                employer = self.appoint(tower, client.commercial_partner_id, 'employer', 'Contract %s' % tower['contract'].name)
+                self.grant(employer, client_contact, 'reviewer')
         # The client acknowledged the earlier certificates online; the latest approved one waits for them.
         certificates = demo.env['jakh.payment.certificate'].search(
             [('contract_id', '=', tower['contract'].id), ('state', '=', 'invoiced')], order='date desc', limit=3)
         for certificate in certificates:
             with demo.at(working_day(certificate.date + timedelta(days=4))):
                 # Exactly what the portal's respond route records.
-                demo.env['jakh.client.response'].with_user(client_user).sudo().create({
-                    'company_id': certificate.company_id.id, 'partner_id': client.commercial_partner_id.id, 'user_id': client_user.id,
-                    'certificate_id': certificate.id, 'decision': 'acknowledged', 'comment': 'Agreed with our quantity surveyor.'})
+                values = {'company_id': certificate.company_id.id, 'partner_id': client.commercial_partner_id.id, 'user_id': client_user.id,
+                          'certificate_id': certificate.id, 'decision': 'acknowledged', 'comment': 'Agreed with our quantity surveyor.'}
+                if 'project_id' in demo.env['jakh.client.response']._fields:
+                    values['project_id'] = tower['project'].id
+                demo.env['jakh.client.response'].with_user(client_user).sudo().create(values)
         # This month's payment application from the subcontractor, waiting for the QS.
         line = tower['subcontract_order'].order_line.filtered(lambda row: not row.display_type)[:1]
         with demo.at(working_day(demo.real_today - timedelta(days=1))):
@@ -299,7 +306,115 @@ class FieldDemo:
                 'res_model': application._name, 'res_id': application.id})
             application.sudo().write({'attachment_ids': [Command.set(attachment.ids)]})
         demo.save('portal_subcontract_application', application.with_env(demo.env))
-        return {'client': client_user.login, 'subcontractor': sub_user.login}
+        summary = {'client': client_user.login, 'subcontractor': sub_user.login}
+        if 'jakh.rfi' in demo.env:
+            summary['consultant'] = self.consultants(tower)
+        return summary
+
+    # ------------------------------------------------------------ consultant portal
+
+    def appoint(self, tower, partner, role, reference):
+        party = self.demo.actor_env('director')['jakh.project.party'].create({
+            'project_id': tower['project'].id, 'partner_id': partner.id, 'role': role, 'appointment_reference': reference,
+            'contract_id': tower['contract'].id if role == 'employer' else False})
+        party.action_activate()
+        return party
+
+    def grant(self, party, contact, level, disciplines=None, email=None):
+        """Portal access through the reviewed wizard, as the director; no invitation email from a demo."""
+        director = self.demo.actor_env('director')
+        values = {'project_id': party.project_id.id, 'party_id': party.id, 'level': level, 'send_invitation': False,
+                  'discipline_ids': [(6, 0, (disciplines.ids if disciplines else []))]}
+        values.update({'contact_id': contact.id} if contact.user_ids else {'contact_id': contact.id, 'contact_email': email})
+        director['jakh.external.access'].create(values).action_apply()
+        return director['jakh.project.party.member'].search([('party_id', '=', party.id), ('partner_id', '=', contact.id)], limit=1)
+
+    def consultants(self, tower):
+        """A fictional consulting firm as the Engineer (a Resident Engineer for View as) and an MEP
+        sub-consultant, with RFIs and submittals in every state they meet: one overdue, one answered
+        with cost impact and its change event, A, C with an R01 resubmission, and pending."""
+        demo = self.demo
+        director, technical = demo.actor_env('director'), demo.actor_env('technical')
+        pm, documents = demo.actor_env('project_manager'), demo.actor_env('documents')
+        project = tower['project']
+        Partner = director['res.partner']
+        firm = Partner.create({'name': 'Al Noor Engineering Consultants (Demo)', 'is_company': True, 'company_id': demo.company.id})
+        mep_firm = Partner.create({'name': 'Coastline MEP Consultants (Demo)', 'is_company': True, 'company_id': demo.company.id})
+        resident = Partner.create({'name': 'Omar Haddad (Demo)', 'parent_id': firm.id, 'type': 'contact', 'company_id': demo.company.id,
+                                   'function': 'Resident Engineer'})
+        mep_contact = Partner.create({'name': 'Priya Nair (Demo)', 'parent_id': mep_firm.id, 'type': 'contact', 'company_id': demo.company.id,
+                                      'function': 'MEP sub-consultant', 'email': 'mep.subconsultant.demo@example.com'})
+        engineer_user = demo.env['jakh.view.as']._prepare_portal_persona('portal.consultant', resident)
+        mep = director['jakh.discipline'].create({'name': 'MEP services (Demo)', 'code': 'DEMO-MEP', 'company_id': demo.company.id})
+        with demo.at(working_day(demo.real_today - timedelta(days=40))):
+            engineer = self.appoint(tower, firm, 'engineer', 'Engineer appointment AN-001 (Demo)')
+            sub_consultant = self.appoint(tower, mep_firm, 'sub_consultant', 'MEP sub-consultancy CM-014 (Demo)')
+            engineer_member = self.grant(engineer, resident, 'reviewer')
+            mep_member = self.grant(sub_consultant, mep_contact, 'reviewer', mep, mep_contact.email)
+        Response = demo.env['jakh.client.response']
+        engineer_says = Response.with_user(engineer_user)
+        mep_says = Response.with_user(mep_member.user_id)
+        manager = demo.actors['project_manager'].id
+        Rfi = technical['jakh.rfi']
+
+        def rfi(days_ago, subject, question, **values):
+            with demo.at(working_day(demo.real_today - timedelta(days=days_ago))):
+                record = Rfi.create({'subject': subject, 'project_id': project.id, 'question': question, 'manager_id': manager, **values})
+                record.action_submit()
+            return record
+
+        late = rfi(14, 'Lift pit waterproofing detail', 'Drawing A-310 shows a single membrane at the lift pit; the specification '
+                   'asks for two layers. Which applies?', time_impact='possible')
+        answered = rfi(24, 'Lobby ceiling height', 'The architectural sections give 3.2 m but the MEP services need 3.0 m. '
+                       'Please confirm the finished ceiling level.', cost_impact='yes', time_impact='yes')
+        with demo.at(working_day(demo.real_today - timedelta(days=19))):
+            engineer_says._jakh_respond(answered.sudo(), 'answer', 'answered', 'Lower the lobby ceiling to 3.0 m and add the '
+                                        'bulkhead shown on sketch SK-07. Treat it as a variation.', member=engineer_member.sudo())
+        with demo.at(working_day(demo.real_today - timedelta(days=17))):
+            answered.with_env(pm).action_raise_change_event()
+        mep_rfi = rfi(3, 'Chilled water riser size', 'Drawing M-201 and the schedule disagree on the riser size. Which governs?',
+                      discipline_id=mep.id)
+        with demo.at(working_day(demo.real_today - timedelta(days=2))):
+            mep_says._jakh_respond(mep_rfi.sudo(), 'comment', 'commented', 'Co-review: the schedule size clashes with the cable '
+                                   'tray at level 2.', member=mep_member.sudo())
+
+        def submittal(days_ago, code, title, kind, revision='00', previous=None):
+            with demo.at(working_day(demo.real_today - timedelta(days=days_ago))):
+                document = previous.document_id if previous else technical['jakh.document'].create({
+                    'name': title, 'code': code, 'project_id': project.id, 'kind': kind})
+                record = technical['jakh.document.revision'].create({
+                    'document_id': document.id, 'name': revision, 'summary': title, 'reviewer_id': demo.actors['documents'].id,
+                    'due_date': demo.today + timedelta(days=14)})
+                technical['ir.attachment'].create({'name': '%s-%s.pdf' % (code, revision), 'mimetype': 'application/pdf',
+                                                   'raw': drawing_sheet(code, title, revision, tower['spec']['name'], 'mep'),
+                                                   'res_model': record._name, 'res_id': record.id, 'public': False})
+                record.action_submit()
+                if previous:
+                    follow = technical['jakh.submittal'].browse(previous.with_env(technical).action_resubmit()['res_id'])
+                    follow.write({'document_revision_id': record.id})
+                else:
+                    follow = technical['jakh.submittal'].create({'subject': title, 'project_id': project.id, 'manager_id': manager,
+                                                                 'document_revision_id': record.id, 'discipline_id': mep.id})
+                follow.action_submit()
+            return follow
+
+        def review(record, days_ago, code, comment=''):
+            with demo.at(working_day(demo.real_today - timedelta(days=days_ago))):
+                engineer_says._jakh_respond(record.sudo(), 'review', 'coded', comment, member=engineer_member.sudo(), review_code=code)
+                record.with_env(documents).action_apply_code()
+
+        method = submittal(30, 'DEMO-MS-001', 'Method statement: post-tensioned slabs (Demo)', 'method')
+        review(method, 22, 'A')
+        method.with_env(pm).action_close()
+        pipes = submittal(26, 'DEMO-MAT-001', 'Material submittal: chilled water pipework (Demo)', 'submittal')
+        review(pipes, 15, 'C', 'Submit the pressure rating certificate and the insulation data sheet.')
+        resubmitted = submittal(6, 'DEMO-MAT-001', 'Material submittal: chilled water pipework (Demo)', 'submittal', '01', pipes)
+        pending = submittal(2, 'DEMO-MAT-002', 'Material submittal: waterproofing membrane (Demo)', 'submittal')
+        for key, record in (('portal_rfi_overdue', late), ('portal_rfi_answered', answered), ('portal_rfi_mep', mep_rfi),
+                            ('portal_submittal_closed', method), ('portal_submittal_resubmitted', resubmitted),
+                            ('portal_submittal_pending', pending)):
+            demo.save(key, record.with_env(demo.env))
+        return engineer_user.login
 
 
 def diary_photos(demo, diary, job, weeks_ago):

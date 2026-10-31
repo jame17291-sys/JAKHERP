@@ -18,12 +18,14 @@ ESSENTIAL_MENUS = (
 AREA_ROOTS = (
     'jakh_core.menu_area_projects', 'jakh_core.menu_area_procurement', 'jakh_core.menu_area_stores', 'jakh_core.menu_reports', 'jakh_core.menu_administration', 'jakh_core.menu_assurance', 'jakh_estimate.menu_estimates',
     'jakh_operations.menu_area_commercial', 'jakh_operations.menu_area_subcontracts', 'jakh_operations.menu_area_plant',
-    'jakh_designer.menu_area_studio',
+    'jakh_designer.menu_area_studio', 'jakh_portal.menu_area_contract_administration',
 )
 REPORTS = 'jakh_core.menu_reports'
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
                 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts')
+# Contract administration (jakh_portal): the registers shared with the Engineer and the Employer.
+_CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh_portal.menu_ball_in_court')
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
            'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use')
 
@@ -35,12 +37,12 @@ DEFAULT_WORKSPACES = {
     'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts', 'jakh_operations.menu_variations',
                           'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                           'jakh_operations.menu_payment_certificates', 'jakh_portal.menu_applications',
-                          'jakh_operations.menu_construction_reports'),
+                          'jakh_portal.menu_client_responses', 'jakh_operations.menu_construction_reports'),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
-                      'jakh_assurance.menu_documents'),
+                      'jakh_assurance.menu_documents', 'jakh_portal.menu_rfis'),
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
-                           'jakh_operations.menu_purchase_requests'),
+                           'jakh_operations.menu_purchase_requests') + _CONTRACT_ADMIN,
     'storekeeper': _STORES,
     'inventory_manager': _STORES + (REPORTS,),
     'procurement': _PROCUREMENT,
@@ -52,7 +54,7 @@ DEFAULT_WORKSPACES = {
     'commercial_manager': ('jakh_workflow.menu_project_onboarding', 'jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
                            'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                            'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
-                           'jakh_operations.menu_project_final_accounts', REPORTS),
+                           'jakh_portal.menu_client_responses', 'jakh_operations.menu_project_final_accounts', REPORTS),
     'tendering_manager': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates', 'sale.sale_menu_root',
                           'jakh_operations.menu_bank_guarantees', REPORTS),
     'estimator': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates'),
@@ -63,11 +65,13 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge',
-                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance', REPORTS),
+                        'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
+                        'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
                 'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', REPORTS),
     'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
-    'document_controller': ('jakh_core.menu_assurance', REPORTS),
+    'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
+                            'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds',
                            'jakh_resources.menu_labour_charge', 'jakh_operations.menu_cost_allocations',

@@ -1,0 +1,42 @@
+// JAKH client and consultant portal pages. Scoped to the page root so the shared frontend
+// bundle (and the preserved login redesign) is untouched; logical properties follow RTL.
+.o_jakh_portal {
+    .o_jakh_heading h3 a {
+        color: inherit;
+        text-decoration: none;
+    }
+    .o_jakh_card {
+        border: 1px solid $border-color;
+        border-radius: $border-radius;
+        padding-block: map-get($spacers, 2);
+        padding-inline: map-get($spacers, 3);
+        background: $white;
+        height: 100%;
+    }
+    .o_jakh_figures th {
+        font-weight: 500;
+        padding-inline-end: map-get($spacers, 4);
+    }
+    .o_jakh_text {
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+    .o_jakh_timeline > li {
+        border-inline-start: 3px solid $border-color;
+        padding-inline-start: map-get($spacers, 3);
+    }
+    .o_jakh_attention {
+        border-inline-start: 4px solid $warning !important;
+    }
+    .o_jakh_court {
+        background-color: $light;
+        color: $body-color;
+        border: 1px solid $border-color;
+    }
+    .o_jakh_court_engineer {
+        background-color: $warning;
+    }
+    .o_jakh_late td:first-child {
+        border-inline-start: 3px solid $danger;
+    }
+}

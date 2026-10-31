@@ -1,24 +1,28 @@
-"""Client and subcontractor portal pages.
+"""Owner (client) and subcontractor portal pages, home counters and safe file downloads.
 
-Every route first resolves the record through the signed-in user's commercial
-partner (client of the contract, or the subcontractor on the purchase order)
-and answers 404 for anything else. Internal records are then read with sudo
-through explicit field lists: never the finance-only internal fields beyond
-the figures a client or subcontractor is meant to see on their own documents.
+Client and consultant routes resolve a live project membership first (access.py) and answer 404
+for anything else; their templates receive read models only (views.py). The subcontractor pages
+still follow the purchase order's company, as before. CSRF protection stays on for every form.
 """
 import math
 
-from odoo import _, fields, http
+from odoo import fields, http
 from odoo.http import request
 from odoo.addons.portal.controllers.portal import CustomerPortal
 
+from ..models.parties import CONSULTANT_ROLES
 from ..models.portal import portal_partner
+from . import views
+from .access import (CERTIFICATE_STATES, FILE_TYPES, PHOTO_TYPES, VARIATION_STATES, in_view_as, live_members,
+                     member_for, member_of)
 
-CERTIFICATE_STATES = ('submitted', 'approved', 'invoiced')
-VARIATION_STATES = ('submitted', 'priced', 'approved', 'certified', 'rejected')
-MAX_FILES, MAX_FILE_BYTES = 5, 10 * 1024 * 1024
-# Raster formats only: an SVG or HTML upload must never run as a page on the ERP's origin.
-PHOTO_TYPES = ('image/jpeg', 'image/png', 'image/webp', 'image/gif')
+MAX_APPLICATION_FILES, MAX_APPLICATION_BYTES = 5, 10 * 1024 * 1024
+ERRORS = ('comment', 'files', 'values', 'state')
+
+
+def secure_headers(mimetype):
+    return [('Content-Type', mimetype), ('Cache-Control', 'private, max-age=3600'),
+            ('X-Content-Type-Options', 'nosniff'), ('Content-Security-Policy', "default-src 'none'")]
 
 
 class JakhPortal(CustomerPortal):
@@ -28,94 +32,118 @@ class JakhPortal(CustomerPortal):
     def _partner(self):
         return portal_partner(request.env)
 
-    def _client_projects(self):
-        partner = self._partner()
-        return request.env['project.project'].sudo().search([('partner_id', 'child_of', partner.id)], order='name')
-
-    def _client_project(self, project_id):
-        project = request.env['project.project'].sudo().browse(project_id).exists()
-        if not project or project.partner_id.commercial_partner_id != self._partner():
-            raise request.not_found()
-        return project
-
-    def _client_certificate(self, certificate_id):
-        certificate = request.env['jakh.payment.certificate'].sudo().browse(certificate_id).exists()
-        if (not certificate or certificate.state not in CERTIFICATE_STATES
-                or certificate.contract_id.partner_id.commercial_partner_id != self._partner()):
-            raise request.not_found()
-        return certificate
-
-    def _client_variation(self, variation_id):
-        variation = request.env['jakh.project.variation'].sudo().browse(variation_id).exists()
-        owner = variation.contract_id.partner_id or variation.project_id.partner_id
-        if (not variation or variation.variation_type != 'owner' or variation.state not in VARIATION_STATES
-                or owner.commercial_partner_id != self._partner()):
-            raise request.not_found()
-        return variation
-
     def _subcontract(self, agreement_id):
         agreement = request.env['jakh.subcontract.finance.agreement'].sudo().browse(agreement_id).exists()
         if not agreement or agreement.partner_id.commercial_partner_id != self._partner():
             raise request.not_found()
         return agreement
 
+    def _member_projects(self):
+        return live_members().project_id
+
+    @staticmethod
+    def _error(kw):
+        return kw.get('error') if kw.get('error') in ERRORS else ''
+
     # ------------------------------------------------------------------ portal home
 
-    def _prepare_home_portal_values(self, counters):
-        values = super()._prepare_home_portal_values(counters)
-        if 'jakh_project_count' in counters:
-            values['jakh_project_count'] = len(self._client_projects())
-        if 'jakh_subcontract_count' in counters:
-            values['jakh_subcontract_count'] = request.env['jakh.subcontract.finance.agreement'].sudo().search_count(
-                [('partner_id', 'child_of', self._partner().id)])
-        return values
+    def _prepare_portal_counter_values(self, counter):
+        if counter == 'jakh_project_count':
+            return 'project.project', [('id', 'in', self._member_projects().ids)], 'sudo'
+        if counter == 'jakh_subcontract_count':
+            return 'jakh.subcontract.finance.agreement', [('partner_id', 'child_of', self._partner().id)], 'sudo'
+        if counter == 'jakh_court_count':
+            consultants = live_members().filtered(lambda member: member.role in CONSULTANT_ROLES)
+            return 'jakh.project.party.member', [('id', 'in', consultants.ids)], 'sudo'
+        return super()._prepare_portal_counter_values(counter)
 
-    # ------------------------------------------------------------------ client
+    # ------------------------------------------------------------------ projects
 
     @http.route('/my/jakh/projects', type='http', auth='user', website=False)
     def jakh_projects(self, **kw):
-        return request.render('jakh_portal.portal_projects', {'page_name': 'jakh_projects', 'projects': self._client_projects()})
+        return request.render('jakh_portal.portal_projects', {'page_name': 'jakh_projects',
+                                                              'projects': views.project_rows(request.env, live_members())})
 
     @http.route('/my/jakh/projects/<int:project_id>', type='http', auth='user', website=False)
     def jakh_project(self, project_id, **kw):
-        project = self._client_project(project_id)
-        certificates = request.env['jakh.payment.certificate'].sudo().search([
-            ('contract_id.project_id', '=', project.id), ('contract_id.partner_id', 'child_of', self._partner().id),
-            ('state', 'in', CERTIFICATE_STATES)], order='date desc, id desc')
-        variations = request.env['jakh.project.variation'].sudo().search([
-            ('project_id', '=', project.id), ('variation_type', '=', 'owner'), ('state', 'in', VARIATION_STATES)],
-            order='date desc, id desc').filtered(
-            lambda row: (row.contract_id.partner_id or project.partner_id).commercial_partner_id == self._partner())
-        diaries = request.env['jakh.site.diary'].sudo().search([
-            ('project_id', '=', project.id), ('state', '=', 'approved'), ('share_with_client', '=', True)],
-            order='date desc', limit=20)
-        return request.render('jakh_portal.portal_project', {
-            'page_name': 'jakh_project', 'project': project, 'certificates': certificates, 'variations': variations,
-            'photos': [(diary.date, photo) for diary in diaries for photo in diary.photo_ids
-                       if photo.mimetype in PHOTO_TYPES]})
+        project, member = member_for(project_id, 'overview')
+        env = request.env
+        if member.role in CONSULTANT_ROLES:
+            values = views.consultant_overview(env, member)
+        else:
+            values = views.owner_overview(env, member)
+        return request.render('jakh_portal.portal_project', {'page_name': 'jakh_project', 'view': values})
+
+    @http.route('/my/jakh/projects/<int:project_id>/photos', type='http', auth='user', website=False)
+    def jakh_photos(self, project_id, month=None, page=1, **kw):
+        project, member = member_for(project_id, 'photos')
+        try:
+            page = max(int(page), 1)
+        except (TypeError, ValueError):
+            page = 1
+        if month and (len(month) != 7 or month[4] != '-' or not (month[:4] + month[5:]).isdigit()):
+            month = None
+        size = views.PHOTOS_PER_PAGE
+        photos, total, months = views.photo_rows(request.env, project, month=month, limit=size, offset=(page - 1) * size)
+        return request.render('jakh_portal.portal_photos', {
+            'page_name': 'jakh_photos', 'header': views.header(request.env, member),
+            'tabs': views.tabs(request.env, member, 'photos'), 'photos': photos, 'months': months, 'month': month or '',
+            'page': page, 'pages': max(1, math.ceil(total / size))})
+
+    @http.route('/my/jakh/photo/<int:attachment_id>', type='http', auth='user', website=False)
+    def jakh_photo(self, attachment_id, **kw):
+        photo = request.env['ir.attachment'].sudo().browse(attachment_id).exists()
+        diary = request.env['jakh.site.diary'].sudo().browse(photo.res_id if photo.res_model == 'jakh.site.diary' else 0).exists()
+        if (not diary or photo not in diary.photo_ids or diary.state != 'approved' or not diary.share_with_client
+                or photo.mimetype not in PHOTO_TYPES):
+            raise request.not_found()
+        member_of(diary.project_id, 'photos')
+        return request.make_response(photo.raw.content, secure_headers(photo.mimetype))
+
+    # ------------------------------------------------------------------ certificates and variations
+
+    def _certificate(self, certificate_id, level='viewer'):
+        certificate = request.env['jakh.payment.certificate'].sudo().browse(certificate_id).exists()
+        if not certificate or certificate.state not in CERTIFICATE_STATES:
+            raise request.not_found()
+        member = member_of(certificate.contract_id.project_id, 'money', level)
+        if certificate.contract_id not in views.contracts_of(member):
+            raise request.not_found()
+        return certificate, member
+
+    def _variation(self, variation_id, level='viewer'):
+        variation = request.env['jakh.project.variation'].sudo().browse(variation_id).exists()
+        if not variation or variation.variation_type != 'owner' or variation.state not in VARIATION_STATES:
+            raise request.not_found()
+        member = member_of(variation.project_id, 'money', level)
+        if variation.contract_id not in views.contracts_of(member):
+            raise request.not_found()
+        return variation, member
 
     @http.route('/my/jakh/certificates/<int:certificate_id>', type='http', auth='user', website=False)
     def jakh_certificate(self, certificate_id, **kw):
-        certificate = self._client_certificate(certificate_id)
+        certificate, member = self._certificate(certificate_id)
         return request.render('jakh_portal.portal_certificate', {
-            'page_name': 'jakh_certificate', 'certificate': certificate, 'responses': certificate.client_response_ids,
-            'can_respond': certificate.state in ('submitted', 'approved') and not certificate.client_response_ids})
+            'page_name': 'jakh_certificate', 'view': views.certificate_view(request.env, member, certificate),
+            'header': views.header(request.env, member), 'tabs': views.tabs(request.env, member, 'overview'),
+            'error': self._error(kw)})
 
     @http.route('/my/jakh/certificates/<int:certificate_id>/respond', type='http', auth='user', methods=['POST'], website=False)
     def jakh_certificate_respond(self, certificate_id, decision=None, comment=None, **kw):
-        certificate = self._client_certificate(certificate_id)
-        if decision not in ('acknowledged', 'disputed') or certificate.client_response_ids or certificate.state not in ('submitted', 'approved'):
+        certificate, member = self._certificate(certificate_id, 'reviewer')
+        if decision not in ('acknowledged', 'disputed') or not views.certificate_view(request.env, member, certificate)['can_respond']:
             raise request.not_found()
         if decision == 'disputed' and not (comment or '').strip():
             return request.redirect('/my/jakh/certificates/%s?error=comment' % certificate.id)
-        request.env['jakh.client.response'].sudo().create({
-            'company_id': certificate.company_id.id, 'partner_id': self._partner().id, 'user_id': request.env.uid,
-            'certificate_id': certificate.id, 'decision': decision, 'comment': (comment or '').strip()[:2000]})
+        request.env['jakh.client.response']._jakh_respond(certificate, 'decision', decision, comment, member=member,
+                                                          view_as=in_view_as())
         return request.redirect('/my/jakh/certificates/%s' % certificate.id)
 
     @http.route('/my/jakh/certificates/<int:certificate_id>/pdf', type='http', auth='user', website=False)
     def jakh_certificate_pdf(self, certificate_id, **kw):
-        certificate = self._client_certificate(certificate_id)
+        certificate, member = self._certificate(certificate_id)
+        if not member._jakh_amounts():
+            raise request.not_found()
         # Always a real PDF (Odoo would return HTML in test mode without force_report_rendering).
         pdf, _kind = request.env['ir.actions.report'].sudo().with_context(
             lang=request.env.user.lang, force_report_rendering=True)._render_qweb_pdf(
@@ -125,34 +153,55 @@ class JakhPortal(CustomerPortal):
 
     @http.route('/my/jakh/variations/<int:variation_id>', type='http', auth='user', website=False)
     def jakh_variation(self, variation_id, **kw):
-        variation = self._client_variation(variation_id)
+        variation, member = self._variation(variation_id)
         return request.render('jakh_portal.portal_variation', {
-            'page_name': 'jakh_variation', 'variation': variation, 'responses': variation.client_response_ids,
-            'can_respond': variation.state == 'priced' and not variation.client_response_ids})
+            'page_name': 'jakh_variation', 'view': views.variation_view(request.env, member, variation),
+            'header': views.header(request.env, member), 'tabs': views.tabs(request.env, member, 'overview'),
+            'error': self._error(kw)})
 
     @http.route('/my/jakh/variations/<int:variation_id>/respond', type='http', auth='user', methods=['POST'], website=False)
     def jakh_variation_respond(self, variation_id, decision=None, comment=None, **kw):
-        variation = self._client_variation(variation_id)
-        if decision not in ('approved', 'rejected') or variation.state != 'priced' or variation.client_response_ids:
+        variation, member = self._variation(variation_id, 'reviewer')
+        if decision not in ('approved', 'rejected') or not views.variation_view(request.env, member, variation)['can_respond']:
             raise request.not_found()
         if decision == 'rejected' and not (comment or '').strip():
             return request.redirect('/my/jakh/variations/%s?error=comment' % variation.id)
-        request.env['jakh.client.response'].sudo().create({
-            'company_id': variation.company_id.id, 'partner_id': self._partner().id, 'user_id': request.env.uid,
-            'variation_id': variation.id, 'decision': decision, 'comment': (comment or '').strip()[:2000]})
+        request.env['jakh.client.response']._jakh_respond(variation, 'decision', decision, comment, member=member,
+                                                          view_as=in_view_as())
         return request.redirect('/my/jakh/variations/%s' % variation.id)
 
-    @http.route('/my/jakh/photo/<int:attachment_id>', type='http', auth='user', website=False)
-    def jakh_photo(self, attachment_id, **kw):
-        photo = request.env['ir.attachment'].sudo().browse(attachment_id).exists()
-        diary = request.env['jakh.site.diary'].sudo().browse(photo.res_id if photo.res_model == 'jakh.site.diary' else 0).exists()
-        if (not diary or photo not in diary.photo_ids or diary.state != 'approved' or not diary.share_with_client
-                or diary.project_id.partner_id.commercial_partner_id != self._partner()
-                or photo.mimetype not in PHOTO_TYPES):
+    # ------------------------------------------------------------------ files
+
+    def _file_visible(self, attachment):
+        """A file is served only when it belongs to something the user's membership shows."""
+        env = request.env
+        if attachment.res_model == 'jakh.client.response':
+            response = env['jakh.client.response'].sudo().browse(attachment.res_id).exists()
+            target = response and response._target()
+            if not target or attachment not in (response.attachment_ids | response.letter_id):
+                return False
+            tool = {'jakh.rfi': 'rfi', 'jakh.submittal': 'submittal', 'jakh.assurance.case': 'ncr'}.get(target._name)
+            members = live_members(target._jakh_project()).filtered(lambda member: tool and member._jakh_can(tool))
+            return any(target._jakh_visible_to(member) and views.response_rows(env, response, member) for member in members)
+        if attachment.res_model == 'jakh.document.revision':
+            submittals = env['jakh.submittal'].sudo().search([('document_revision_id', '=', attachment.res_id),
+                                                              ('state', 'not in', ('draft', 'void'))])
+            return any(submittal._jakh_visible_to(member) for submittal in submittals
+                       for member in live_members(submittal.project_id).filtered(lambda row: row._jakh_can('submittal')))
+        rfis = env['jakh.rfi'].sudo().search([('attachment_ids', 'in', attachment.id), ('state', 'not in', ('draft', 'void'))])
+        return any(rfi._jakh_visible_to(member) for rfi in rfis
+                   for member in live_members(rfi.project_id).filtered(lambda row: row._jakh_can('rfi')))
+
+    @http.route('/my/jakh/files/<int:attachment_id>', type='http', auth='user', website=False)
+    def jakh_file(self, attachment_id, **kw):
+        attachment = request.env['ir.attachment'].sudo().browse(attachment_id).exists()
+        if not attachment or attachment.mimetype not in FILE_TYPES or not self._file_visible(attachment):
             raise request.not_found()
-        return request.make_response(photo.raw.content, [
-            ('Content-Type', photo.mimetype), ('Cache-Control', 'private, max-age=3600'),
-            ('X-Content-Type-Options', 'nosniff'), ('Content-Security-Policy', "default-src 'none'")])
+        headers = secure_headers(attachment.mimetype)
+        if attachment.mimetype == 'application/pdf':
+            name = (attachment.name or 'document.pdf').replace('"', '')
+            headers.append(('Content-Disposition', 'attachment; filename="%s"' % name.encode('ascii', 'ignore').decode()))
+        return request.make_response(attachment.raw.content, headers)
 
     # ------------------------------------------------------------------ subcontractor
 
@@ -195,15 +244,15 @@ class JakhPortal(CustomerPortal):
             return request.redirect('/my/jakh/subcontracts/%s?error=values' % agreement.id)
         if not (start and end and end >= start and claims):
             return request.redirect('/my/jakh/subcontracts/%s?error=values' % agreement.id)
-        files = request.httprequest.files.getlist('documents')[:MAX_FILES]
+        files = request.httprequest.files.getlist('documents')[:MAX_APPLICATION_FILES]
         application = request.env['jakh.subcontract.application'].sudo().create({
             'agreement_id': agreement.id, 'period_start': start, 'period_end': end, 'submitted_by': request.env.uid,
             'comment': (comment or '').strip()[:4000],
             'line_ids': [(0, 0, {'purchase_line_id': line.id, 'claimed_quantity': quantity}) for line, quantity in claims]})
         attachments = request.env['ir.attachment'].sudo()
         for upload in files:
-            data = upload.read(MAX_FILE_BYTES + 1)
-            if data and len(data) <= MAX_FILE_BYTES:
+            data = upload.read(MAX_APPLICATION_BYTES + 1)
+            if data and len(data) <= MAX_APPLICATION_BYTES:
                 attachments |= attachments.create({'name': upload.filename or 'document', 'raw': data, 'public': False,
                                                    'res_model': application._name, 'res_id': application.id})
         if attachments:

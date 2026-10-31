@@ -8,7 +8,7 @@
       <xpath expr="//sheet" position="inside">
         <group string="Client portal responses" invisible="not client_response_ids">
           <field name="client_response_ids" nolabel="1" colspan="2" readonly="1">
-            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="user_id"/><field name="decision" widget="badge"/><field name="comment"/></list>
+            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="user_id"/><field name="decision" widget="badge"/><field name="recorded_in_view_as" optional="hide"/><field name="comment"/></list>
           </field>
         </group>
       </xpath>
@@ -21,7 +21,7 @@
       <xpath expr="//sheet" position="inside">
         <group string="Client portal responses" invisible="not client_response_ids">
           <field name="client_response_ids" nolabel="1" colspan="2" readonly="1">
-            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="user_id"/><field name="decision" widget="badge"/><field name="comment"/></list>
+            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="user_id"/><field name="decision" widget="badge"/><field name="recorded_in_view_as" optional="hide"/><field name="comment"/></list>
           </field>
         </group>
       </xpath>
@@ -35,6 +35,102 @@
         <field name="share_with_client" readonly="state != 'draft'"/>
       </field>
     </field>
+  </record>
+  <record id="change_event_share" model="ir.ui.view">
+    <field name="name">jakh.change.event.share.with.parties</field><field name="model">jakh.change.event</field>
+    <field name="inherit_id" ref="jakh_operations.change_event_form"/>
+    <field name="arch" type="xml">
+      <field name="reference" position="after"><field name="share_with_parties"/></field>
+    </field>
+  </record>
+  <record id="case_share_with_engineer" model="ir.ui.view">
+    <field name="name">jakh.assurance.case.share.with.engineer</field><field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="jakh_assurance.view_case_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/field[@name='state']" position="before">
+        <button name="action_request_verification" string="Ask the Engineer to verify again" type="object" groups="jakh_core.group_quality"
+                invisible="kind != 'ncr' or not share_with_parties or state != 'resolved' or engineer_court == 'engineer'"/>
+        <button name="action_record_response" string="Record a response received by letter" type="object"
+                groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="kind != 'ncr' or not share_with_parties"/>
+      </xpath>
+      <field name="authority_reference" position="after">
+        <field name="share_with_parties" invisible="kind != 'ncr'" readonly="state in ['closed', 'cancelled']"/>
+        <field name="engineer_court" invisible="kind != 'ncr' or not share_with_parties"/>
+        <field name="engineer_verification" invisible="kind != 'ncr' or not share_with_parties"/>
+      </field>
+      <xpath expr="//notebook" position="inside">
+        <page string="Engineer" invisible="kind != 'ncr' or not share_with_parties">
+          <group><field name="verification_requested_at"/></group>
+          <field name="response_ids" readonly="1"><list><field name="create_date" string="Date"/><field name="partner_id"/><field name="kind"/><field name="decision" widget="badge"/><field name="recorded_on_behalf"/><field name="comment"/></list></field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="project_contract_administration" model="ir.ui.view">
+    <field name="name">project.project.jakh.contract.administration</field><field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page name="jakh_contract_administration" string="Contract administration">
+          <group string="Answer periods: practice defaults, confirm against the contract (calendar days)">
+            <field name="jakh_rfi_days"/><field name="jakh_submittal_days"/><field name="jakh_ncr_days"/>
+          </group>
+          <field name="jakh_party_ids" readonly="1"><list><field name="partner_id"/><field name="role"/><field name="contract_id"/><field name="state" widget="badge"/><field name="member_count"/></list></field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Every answer from the portals, and those recorded from letters, in one read-only list. -->
+  <record id="response_list" model="ir.ui.view">
+    <field name="name">jakh.client.response.list</field><field name="model">jakh.client.response</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="create_date" string="Date"/><field name="project_id"/><field name="partner_id"/><field name="user_id"/>
+        <field name="kind"/><field name="decision" widget="badge" decoration-danger="decision in ('disputed', 'rejected', 'not_accepted')" decoration-success="decision in ('acknowledged', 'approved', 'verified')"/>
+        <field name="review_code" optional="show"/>
+        <field name="certificate_id" optional="show" groups="jakh_core.group_financial"/><field name="variation_id" optional="show" groups="jakh_core.group_financial"/>
+        <field name="rfi_id" optional="show"/><field name="submittal_id" optional="show"/><field name="case_id" optional="show"/>
+        <field name="recorded_on_behalf" optional="show"/><field name="recorded_in_view_as" optional="hide"/><field name="comment" optional="show"/>
+      </list>
+    </field>
+  </record>
+  <record id="response_form" model="ir.ui.view">
+    <field name="name">jakh.client.response.form</field><field name="model">jakh.client.response</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0" delete="0">
+        <sheet>
+          <group>
+            <group><field name="project_id"/><field name="partner_id"/><field name="party_id"/><field name="member_id"/><field name="user_id"/><field name="create_date" string="Date"/></group>
+            <group><field name="kind"/><field name="decision"/><field name="review_code" invisible="not review_code"/>
+              <field name="certificate_id" invisible="not certificate_id" groups="jakh_core.group_financial"/><field name="variation_id" invisible="not variation_id" groups="jakh_core.group_financial"/>
+              <field name="rfi_id" invisible="not rfi_id"/><field name="submittal_id" invisible="not submittal_id"/><field name="case_id" invisible="not case_id"/></group>
+          </group>
+          <group string="Recorded by the contractor from a letter" invisible="not recorded_on_behalf">
+            <field name="recorded_on_behalf"/><field name="source_reference"/><field name="received_date"/><field name="letter_id"/>
+          </group>
+          <group><field name="recorded_in_view_as" invisible="not recorded_in_view_as"/><field name="comment"/><field name="attachment_ids" widget="many2many_binary"/></group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="response_search" model="ir.ui.view">
+    <field name="name">jakh.client.response.search</field><field name="model">jakh.client.response</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="project_id"/><field name="partner_id"/><field name="comment"/>
+        <filter name="needs_action" string="Disputes and rejections" domain="[('decision', 'in', ('disputed', 'rejected', 'not_accepted'))]"/>
+        <filter name="kind_client" string="Client decisions" domain="[('kind', '=', 'decision')]"/>
+        <filter name="kind_engineer" string="Engineer's answers" domain="[('kind', 'in', ('answer', 'review', 'verification'))]"/>
+        <filter name="on_behalf" string="Recorded from letters" domain="[('recorded_on_behalf', '=', True)]"/>
+        <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_partner" string="Party company" context="{'group_by': 'partner_id'}"/><filter name="group_kind" string="Kind" context="{'group_by': 'kind'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_client_responses" model="ir.actions.act_window">
+    <field name="name">Client and consultant responses</field><field name="res_model">jakh.client.response</field><field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No responses yet</p>
+      <p>Clients acknowledge certificates and answer variations, and the Engineer answers RFIs, codes submittals and verifies NCRs, in the portals. Each answer gives the responsible person an activity.</p></field>
   </record>
 
   <!-- Subcontractor payment applications: the QS reviews and turns them into service entries. -->

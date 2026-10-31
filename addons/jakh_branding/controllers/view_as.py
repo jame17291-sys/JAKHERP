@@ -10,10 +10,15 @@ SESSION_KEY = 'jakh_view_as'
 
 
 def _switch(user):
-    """Same session fields as a native login; the session id is rotated on save."""
+    """Same session fields as a native login; the session id is rotated on save.
+
+    The identity check belongs to the person who passed it: a persona never inherits the
+    administrator's recent check, and the administrator never inherits the persona's.
+    """
     session = request.session
     env = request.env(user=user.id)
     session.should_rotate = True
+    session.pop('identity-check-last', None)
     session.update({
         'login': user.login, 'uid': user.id, 'context': dict(env['res.users'].context_get()),
         'session_token': env.user._compute_session_token(session.sid),

@@ -70,6 +70,12 @@ export const MENU_ICONS = Object.freeze({
     "jakh_operations.menu_service_reversals": "undo",
     "jakh_operations.menu_subcontract_finance": "account_balance",
     "jakh_portal.menu_applications": "inbox",
+    "jakh_portal.menu_area_contract_administration": "forum",
+    "jakh_portal.menu_rfis": "list_alt",
+    "jakh_portal.menu_submittals": "upload",
+    "jakh_portal.menu_ball_in_court": "schedule",
+    "jakh_portal.menu_client_responses": "inbox",
+    "jakh_portal.menu_project_parties": "group",
     "jakh_workflow.menu_project_onboarding": "rocket_launch",
 });
 const PREFIX_ICONS = [

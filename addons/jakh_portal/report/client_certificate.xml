@@ -15,11 +15,12 @@
         <p><strong>Project: </strong><span t-out="o.contract_id.project_id.name"/> · <strong>Client: </strong><span t-out="o.contract_id.partner_id.name"/> · <strong>Currency: </strong><span t-out="o.currency_id.name"/></p>
         <table class="table table-sm">
           <tbody>
-            <tr><th>Certified to date</th><td class="text-end"><span t-field="o.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
-            <tr><th>Previously certified</th><td class="text-end"><span t-field="o.previous_gross" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+            <tr><th>Applied to date (contractor's statement)</th><td class="text-end"><span t-field="o.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+            <tr><th>Previously applied</th><td class="text-end"><span t-field="o.previous_gross" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
             <tr><th>This certificate</th><td class="text-end"><span t-field="o.period_gross" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
             <tr><th>Retention</th><td class="text-end"><span t-field="o.retention_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
             <tr><th>Advance recovery</th><td class="text-end"><span t-field="o.recovery_amount" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
+            <tr><th>Other deductions</th><td class="text-end"><span t-field="o.other_deductions" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></td></tr>
             <tr><th>Net before tax</th><td class="text-end"><strong><span t-field="o.net_before_tax" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/></strong></td></tr>
           </tbody>
         </table>

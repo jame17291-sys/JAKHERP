@@ -89,6 +89,9 @@ class ReviewControls(unittest.TestCase):
             ('jakh_operations/models/subcontract_workflow.py', 'SubcontractAmendment', 'state'),
             ('jakh_operations/models/contract_revision.py', 'ContractBOQRevision', 'state'),
             ('jakh_operations/models/closeout_guards.py', 'ProjectCloseGuard', 'jakh_workflow_closed'),
+            ('jakh_portal/models/parties.py', 'ProjectParty', 'state'),
+            ('jakh_portal/models/parties.py', 'PartyMember', 'level'),
+            ('jakh_portal/models/registers.py', 'PortalItem', 'court'),
         ]
         for path, name, field in cases:
             Guard = load_guard(path, name, {'create'})
