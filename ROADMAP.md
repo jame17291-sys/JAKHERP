@@ -12,6 +12,22 @@ on main, tested and browser-checked on synthetic data; release r15 is prepared (
 owner steps in `deploy/CURRENT-RELEASE.md`);
 "Delivered" in `docs/PRODUCT-REVIEW.md` maps each step to the code and lists its limits.
 
+## AI review on every screen (asked 31 October 2026; branch `ai-review`, not released)
+
+The owner asked for an AI button on every screen that summarises the page and highlights the
+risks to pay attention to. Addon `jakh_ai`, documented in `docs/AI-REVIEW.md`:
+
+- **Built (slices S0 to S3):** the switch, gate and key handling (platform key file first;
+  Settings key written only by `set_key`, no access rows), the button and side panel on every view
+  type and the JAKH client actions, about 60 fixed checks in code for certificates, claims, change
+  events, variations, requisitions, orders, WBS, projects and the CVR, approvals, quality and
+  documents, site diaries and the programme, the queued Claude call from a cron (never in a web
+  worker), the reviewer prompt, rubrics and worked examples, and the server-side verifier.
+- **Off by default; checks only until set up.** The AI part needs a new base-image release
+  (the `anthropic` SDK cannot come in an overlay), the platform key file mount, the owner's
+  decisions on provider, disclosure (legal review), limits and cost, and a live evaluation run.
+- **Not built:** Vertex, the review over MCP (S5), feedback analytics beyond the usage pivot (S4).
+
 ## Released 21 October 2026
 
 `jakh-maintenance-20261021-r1` is live (details in `deploy/CURRENT-RELEASE.md`):

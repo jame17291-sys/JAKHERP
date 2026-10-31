@@ -10,7 +10,9 @@ Kept for every account (except the hidden system and public users), matched by l
 password hash and authenticator secret, active, language, time zone, companies, groups (by XML
 ID, or by name when a group has none), the contact's name and email, the demo-account fields,
 the last sign-in, API keys, passkeys and AI connections (jakh_mcp). Also kept: the integration
-keys and switches below, so a key set after the golden copy survives. An account the golden copy does not have (a lead,
+keys and switches below, so a key set after the golden copy survives, and the AI review settings
+(jakh_ai); the AI review key comes from the platform key file, and consent and review rows
+start again each night. An account the golden copy does not have (a lead,
 a new staff member) is created again; its user ID, and so any open session, changes.
 
 Access policies set through Users & Access (designation, project and finance scope) are not
@@ -30,7 +32,11 @@ SECRET_COLUMNS = ('password', 'totp_secret')
 # Per-account rows: table -> the column naming the account.
 ACCOUNT_ROWS = {'res_users_apikeys': 'user_id', 'auth_passkey_key': 'create_uid', 'jakh_mcp_grant': 'user_id'}
 PARAMETERS = ('jakh.demo_access_key_sha256', 'jakh.usage_key_sha256', 'jakh_branding.demo_accounts',
-              'jakh_branding.demonstration_database', 'jakh_mcp.registration_secret', 'jakh_mcp.disabled')
+              'jakh_branding.demonstration_database', 'jakh_mcp.registration_secret', 'jakh_mcp.disabled',
+              # AI review settings (jakh_ai.access.PARAMETERS). The key itself is not a parameter: on the
+              # demo it comes from the platform key file (JAKH_AI_API_KEY_FILE), which no reset touches.
+              'jakh_ai.enabled', 'jakh_ai.provider', 'jakh_ai.model', 'jakh_ai.inference_geo', 'jakh_ai.daily_limit',
+              'jakh_ai.monthly_tokens', 'jakh_ai.keep_days', 'jakh_ai.designations')
 
 
 class DemoReset(models.AbstractModel):

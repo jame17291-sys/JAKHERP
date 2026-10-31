@@ -191,6 +191,9 @@ class ProjectTaskGuard(models.Model):
         records = super().create(values_list); _guard(records); return records
 
     def write(self, values):
-        if set(values) - {'message_follower_ids', 'message_ids', 'activity_ids'}:
+        # Clearing a share token only removes portal access (Odoo does it when a project stops
+        # being shared); it is not project work, so a closed project allows it.
+        revoking = set(values) == {'access_token'} and not values['access_token']
+        if set(values) - {'message_follower_ids', 'message_ids', 'activity_ids'} and not revoking:
             _guard(self)
         return super().write(values)

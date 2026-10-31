@@ -1,0 +1,50 @@
+"""The reviewed UAE public holidays for AI review working-day checks (dia.missing_days).
+
+A copy of scripts/uae_calendar.py, which the demonstration seeds use: the scripts folder is not
+deployed with the addons. tests/test_ai_review_static.py fails when the two lists differ, so
+add newly announced MoHRE dates to both. Dates outside COVERED_FROM..COVERED_UNTIL are not
+guessed: the check reports them as not evaluable.
+
+Public holidays are the private-sector days announced by the Ministry of Human
+Resources and Emiratisation (MoHRE) under Cabinet Resolution No. 27 of 2024
+(u.ae lists the occasions). Islamic holidays follow the moon sighting and the
+Cabinet may move a holiday to the start or end of the week, so every date is
+copied from the announcements (checked online on 22 October 2026) and never
+calculated. Only the UAE calendar is used; there is no other country here.
+
+The working week follows the UAE's Saturday-Sunday weekend: offices work Monday
+to Friday and construction sites also work on Saturday.
+"""
+from datetime import date, timedelta
+
+# (first day, last day, occasion), as announced for the private sector.
+PUBLIC_HOLIDAYS = [
+    (date(2025, 1, 1), date(2025, 1, 1), "New Year's Day"),
+    (date(2025, 3, 30), date(2025, 4, 1), 'Eid Al Fitr'),  # Ramadan 1446 had 29 days
+    (date(2025, 6, 5), date(2025, 6, 5), 'Arafat Day'),
+    (date(2025, 6, 6), date(2025, 6, 8), 'Eid Al Adha'),
+    (date(2025, 6, 27), date(2025, 6, 27), 'Hijri New Year'),  # moved to Friday
+    (date(2025, 9, 5), date(2025, 9, 5), "Prophet Muhammad's Birthday"),  # moved to Friday
+    (date(2025, 12, 1), date(2025, 12, 2), 'Eid Al Etihad (National Day)'),  # moved to Monday and Tuesday
+    (date(2026, 1, 1), date(2026, 1, 1), "New Year's Day"),
+    (date(2026, 3, 19), date(2026, 3, 22), 'Eid Al Fitr'),  # Ramadan 1447 had 30 days, so 30 Ramadan is included
+    (date(2026, 5, 26), date(2026, 5, 26), 'Arafat Day'),
+    (date(2026, 5, 27), date(2026, 5, 29), 'Eid Al Adha'),
+    (date(2026, 6, 15), date(2026, 6, 15), 'Hijri New Year'),  # moved to Monday
+    (date(2026, 8, 28), date(2026, 8, 28), "Prophet Muhammad's Birthday"),  # moved to Friday
+    # The days the resolution sets; MoHRE had not announced the 2026 days by 22 October 2026.
+    (date(2026, 12, 2), date(2026, 12, 3), 'Eid Al Etihad (National Day)'),
+    (date(2027, 1, 1), date(2027, 1, 1), "New Year's Day"),
+]
+# The list is complete for these days. The next holiday after 1 January 2027 is
+# Eid Al Fitr 1448, in March 2027; add the announced dates before seeding later.
+COVERED_FROM, COVERED_UNTIL = date(2025, 1, 1), date(2027, 2, 28)
+
+HOLIDAY_DATES = frozenset(first + timedelta(days=offset) for first, last, _occasion in PUBLIC_HOLIDAYS
+                          for offset in range((last - first).days + 1))
+
+
+def require_covered(first, last):
+    """Refuse days the reviewed holiday list does not cover, instead of guessing them."""
+    if first < COVERED_FROM or last > COVERED_UNTIL:
+        raise ValueError('UAE public holidays are reviewed from %s to %s only' % (COVERED_FROM, COVERED_UNTIL))

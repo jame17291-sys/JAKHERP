@@ -205,3 +205,29 @@ synthetic database. Nothing here is released yet.
 |---|---|---|
 | S01 Foundations | Cost source on new ledger facts (old facts are never rewritten), judged by what is bought even on a preliminaries WBS line; returns, releases, service reversals and corrections take the cost type, source and machine of the fact they reverse; the machine on plant facts, through a dimension hook dependent addons can use; cost type and site tracking on product categories, with stock issues costed by category and a preliminaries WBS line winning; equipment categories and types with tracking, cost type, operator licences, capabilities and finance-only default accounts (the plant register entry's own accounts win); a seeded category tree in English and Arabic; preliminaries flags on WBS lines and a Preliminaries filter on budget lines; jakh_resources declares Stock Maintenance, Employee Skills and HR Maintenance | `jakh_operations/models/project_control.py`, `cost_control.py`; `jakh_resources/models/plant_categories.py`; `jakh_core/models/foundation.py` |
 | S02 Reports clean-up | Reports grouped into sections and holding reports only (data entry and set-up moved to their documents, Finance or Administration; four duplicate menus removed; one Schedule progress menu); an Analysis card in every area; written pivot and graph views for sixteen document types, never adding up forecast revisions or cumulative schedule updates, with Cost forecast analysis reconciling to the CVR; one name per report on menus, role-centre shortcuts, PDFs, exports and the demo walkthrough, in English and Arabic; native project margins (menus, tabs and form buttons) for finance only; purchase analysis for procurement officers, within their project scope; workspaces updated so every designation keeps its reports or their replacements, customised ones included | `jakh_core/views/core_views.xml`, `models/workspace.py`, `models/foundation.py`; `jakh_operations/views/analysis_views.xml`; `jakh_assurance/views/assurance_views.xml` |
+
+## On main after r15: portals, meeting recording and AI review (31 October 2026)
+
+Three features the owner asked for on 30 October. Each was built on its own branch, reviewed by
+independent reviewers from four angles with each finding checked against the code, fixed with
+tests, then merged. r15 stays pinned at `5dff807` and carries none of them.
+
+| Feature | What it does | Before it works in production | Guide |
+|---|---|---|---|
+| Consultant and owner portals (`jakh_portal` 20.0.2.0.0) | Project parties and portal contacts invited per project with an expiry; consultants answer RFIs, code submittals (A/B/C/D/R) and verify NCRs from "My court"; owners see a project overview built from that project's own certificates, invoices, retention, advance, guarantees and progress; a new internal "Contract administration" area (RFIs, submittals, ball in court, responses, parties) | A normal overlay release; existing client logins keep their access | `addons/jakh_portal` |
+| Meeting recording in video mode (`jakh_meeting`, new) | Consent from every participant before they are recorded, notice approved by a second administrator, project and company scope, 90-day retention with legal hold; off until every readiness check passes | An Odoo SFU server pinned to the bundled client (v1.3.3), the key mounted as a file, an internal upload listener, counsel review of the notice, release-tool changes, and a two-browser live check | `docs/MEETING-RECORDING.md` |
+| AI review on every screen (`jakh_ai`, new) | A button on every screen: fixed checks at once, then Claude writes a summary and ranks the risks from what the person's role can see; people sent as pseudonyms, personal data redacted, every number checked against the data; never approves or changes anything | A new base image carrying the pinned Anthropic SDK, a key (Settings or a mounted file), the switch on, an active subscription report (or valid demo access), and legal review of the disclosure; until then it runs checks only | `docs/AI-REVIEW.md` |
+
+Verified on the merged tree: portable suite 518 tests OK and all frontend suites; native tests on a
+fresh synthetic database with all thirteen addons, and a browser check on seeded demo data of the AI
+panel (English and Arabic), the consultant's "My court" and RFI pages, and the owner overview at
+phone width. The browser check found three display issues, fixed the same day: the AI panel's check
+details now show names and plain words in the person's language instead of pseudonyms and codes,
+the owner's attention list says "Overdue with the Engineer: 1" instead of "1 items", and the View-as
+banner names the persona in the page's own language.
+
+Fixing the first exposed a wider Arabic defect: the engine loads a Python string's Arabic text only
+from catalogue entries marked `odoo-python`, and about 400 entries across eight modules lacked the
+mark, so Arabic users read those messages (errors, notices, labels raised in code) in English. All of
+them are marked now, and `tests/test_arabic_catalogs.py` fails when a translated Python string's
+entry is not.

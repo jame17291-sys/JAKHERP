@@ -1,0 +1,76 @@
+{
+ "family": "wbs",
+ "effort": "high",
+ "lang": "en_US",
+ "screen": {
+  "key": "wbs.form",
+  "title": "WBS 03.02 Blockwork",
+  "role": {
+   "designation": "project_manager",
+   "name": "project_manager"
+  },
+  "company_currency": "AED",
+  "materiality": {
+   "amount": "50,000.00 AED",
+   "percent": 5
+  },
+  "today": "2026-06-10",
+  "tz": "Asia/Dubai"
+ },
+ "pack": {
+  "main": {
+   "model": "jakh.wbs",
+   "fields": [
+    {
+     "id": "f1",
+     "label": "Revised budget",
+     "value": "400,000.00 AED",
+     "raw": 400000.0,
+     "currency": "AED",
+     "tax": "tax_exclusive"
+    },
+    {
+     "id": "f2",
+     "label": "Committed",
+     "value": "455,000.00 AED",
+     "raw": 455000.0,
+     "currency": "AED",
+     "tax": "tax_exclusive"
+    },
+    {
+     "id": "f3",
+     "label": "Remaining to commit",
+     "value": "-55,000.00 AED",
+     "raw": -55000.0,
+     "currency": "AED",
+     "tax": "tax_exclusive"
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "id": "wbs.cost_position",
+   "result": "hit",
+   "severity": "critical",
+   "source": "jakh_default",
+   "threshold": 10,
+   "evidence_ids": [
+    "f3"
+   ],
+   "measured": {
+    "forecast_basis": "budget_fallback"
+   },
+   "amount": 55000.0
+  }
+ ],
+ "hidden": [],
+ "expect": {
+  "cite_checks": [
+   "wbs.cost_position"
+  ],
+  "not_verdicts": [
+   "no_issues_found"
+  ]
+ }
+}

@@ -39,11 +39,17 @@ def _administrator(env):
         raise AccessError(env._('Only a system administrator can manage access presets.'))
 
 
-def _allowed_groups(env):
+def _core_business_groups(env):
     return env['res.groups'].union((
         group for xid in _BUSINESS_GROUPS
         if (group := env.ref(xid, raise_if_not_found=False))
     ))
+
+
+def _allowed_groups(env):
+    # Installed JAKH addons add their reviewed groups through the preset hook, so
+    # each registry offers only the groups of the addons it actually loads.
+    return _core_business_groups(env) | env['jakh.access.preset']._jakh_extra_business_groups()
 
 
 def _validate_groups(env, groups):
@@ -97,6 +103,15 @@ class AccessPreset(models.Model):
         xids = self._get_external_ids()
         for preset in self:
             preset.is_builtin = any(xid.startswith('jakh_core.access_preset_') for xid in xids.get(preset.id, ()))
+
+    @api.model
+    def _jakh_extra_business_groups(self):
+        """Reviewed groups that other installed JAKH addons offer as capabilities.
+
+        Addons extend this method (calling super) instead of replacing the
+        module-level list. _validate_groups still rejects any group that implies
+        system administration, ownership or external users."""
+        return self.env['res.groups']
 
     @api.constrains('code', 'group_ids', 'finance_scope', 'readonly_business')
     def _check_capabilities(self):

@@ -1,0 +1,67 @@
+<odoo>
+  <!-- Review metadata only: no content, no record values. Administrators and auditors. -->
+  <record id="view_review_list" model="ir.ui.view">
+    <field name="name">jakh.ai.review.list</field>
+    <field name="model">jakh.ai.review</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" import="0">
+        <field name="create_date" string="Requested"/>
+        <field name="origin_user_id"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+        <field name="screen_key"/>
+        <field name="family"/>
+        <field name="state"/>
+        <field name="error_code" optional="hide"/>
+        <field name="checks_hit"/>
+        <field name="findings_count"/>
+        <field name="verdict" optional="show"/>
+        <field name="model_name" optional="show"/>
+        <field name="effort" optional="hide"/>
+        <field name="input_tokens" optional="hide"/>
+        <field name="output_tokens" optional="hide"/>
+        <field name="cache_read_tokens" optional="hide"/>
+        <field name="estimated_cost" optional="show" sum="Total"/>
+        <field name="cached" optional="hide"/>
+        <field name="fallback_used" optional="hide"/>
+        <field name="duration_ms" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_review_pivot" model="ir.ui.view">
+    <field name="name">jakh.ai.review.pivot</field>
+    <field name="model">jakh.ai.review</field>
+    <field name="arch" type="xml">
+      <pivot string="AI review usage">
+        <field name="create_date" interval="month" type="row"/>
+        <field name="company_id" type="col"/>
+        <field name="estimated_cost" type="measure"/>
+        <field name="input_tokens" type="measure"/>
+        <field name="output_tokens" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="view_review_search" model="ir.ui.view">
+    <field name="name">jakh.ai.review.search</field>
+    <field name="model">jakh.ai.review</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="origin_user_id"/>
+        <field name="family"/>
+        <field name="screen_key"/>
+        <filter name="with_ai" string="With AI" domain="[('state', 'in', ('done', 'refused', 'failed'))]"/>
+        <filter name="checks_only" string="Checks only" domain="[('state', '=', 'checks_only')]"/>
+        <filter name="failed" string="Failed or declined" domain="[('state', 'in', ('failed', 'refused'))]"/>
+        <filter name="by_person" string="Person" context="{'group_by': 'origin_user_id'}"/>
+        <filter name="by_month" string="Month" context="{'group_by': 'create_date:month'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_reviews" model="ir.actions.act_window">
+    <field name="name">AI reviews</field>
+    <field name="res_model">jakh.ai.review</field>
+    <field name="view_mode">list,pivot</field>
+    <field name="help" type="html"><p>Each use of the AI review button: who, which screen, the checks that hit, tokens and estimated cost. The answers themselves are visible only to the person who asked.</p></field>
+  </record>
+  <menuitem id="menu_reviews" name="AI reviews" parent="jakh_core.menu_administration" action="action_reviews"
+            sequence="46" groups="base.group_system,jakh_core.group_auditor"/>
+</odoo>

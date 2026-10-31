@@ -1,5 +1,6 @@
 """View as: demonstration databases only, administrators only, audited both ways."""
 import re
+import time
 
 from odoo import Command
 from odoo.exceptions import UserError
@@ -99,6 +100,35 @@ class TestViewAs(HttpCase):
         back = self.url_open('/jakh/view_as/return/portal', data={'csrf_token': token}, allow_redirects=False)
         self.assertEqual(back.status_code, 303)
         self.assertEqual(self.session_info()['uid'], self.admin_user.id)
+
+    def test_consultant_persona_lands_on_my_court_without_the_admin_identity_check(self):
+        self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
+        ViewAs = self.env['jakh.view.as'].with_user(self.admin_user)
+        engineer = self.env['res.partner'].create({'name': 'QA resident engineer'})
+        persona = ViewAs._prepare_portal_persona('portal.consultant', engineer)
+        self.assertEqual((persona.share, persona.login), (True, 'view-as.portal-consultant'))
+        labels = {option['code']: option['name'] for option in ViewAs.get_options()['presets']}
+        self.assertEqual(labels['portal.consultant'], 'Consultant portal')
+        self.assertEqual(ViewAs._portal_labels()['portal.client'], 'Owner (client) portal')
+        # The administrator passed an identity check moments ago; the persona must not inherit it.
+        self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass', session_extra={'identity-check-last': time.time()})
+        self.assertIn('identity-check-last', self.url_open('/my').session)
+        result = self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'portal.consultant'})
+        self.assertEqual(result['redirect'], '/my/jakh/court')
+        page = self.url_open('/my')
+        self.assertEqual(self.session_info()['uid'], persona.id)
+        self.assertNotIn('identity-check-last', page.session)
+
+    def test_the_banner_names_the_persona_in_the_page_language(self):
+        """The label stored at the switch is in the administrator's language; the banner is not."""
+        self.env['res.lang']._activate_lang('ar_001')
+        ViewAs = self.env['jakh.view.as']
+        viewing = {'portal_code': 'portal.client', 'preset': 'stored in the administrator language'}
+        self.assertEqual(ViewAs.with_context(lang='en_US')._viewing_label(viewing), 'Owner (client) portal')
+        arabic = ViewAs.with_context(lang='ar_001')._viewing_label(viewing)
+        self.assertNotIn('Owner', arabic)
+        self.assertNotEqual(arabic, viewing['preset'])
+        self.assertEqual(ViewAs._viewing_label({'preset': 'Site engineer'}), 'Site engineer', 'Internal personas keep their name')
 
     def test_portal_persona_never_takes_over_a_real_account(self):
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)

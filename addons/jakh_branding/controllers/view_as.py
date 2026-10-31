@@ -10,10 +10,15 @@ SESSION_KEY = 'jakh_view_as'
 
 
 def _switch(user):
-    """Same session fields as a native login; the session id is rotated on save."""
+    """Same session fields as a native login; the session id is rotated on save.
+
+    The identity check belongs to the person who passed it: a persona never inherits the
+    administrator's recent check, and the administrator never inherits the persona's.
+    """
     session = request.session
     env = request.env(user=user.id)
     session.should_rotate = True
+    session.pop('identity-check-last', None)
     session.update({
         'login': user.login, 'uid': user.id, 'context': dict(env['res.users'].context_get()),
         'session_token': env.user._compute_session_token(session.sid),
@@ -35,7 +40,8 @@ class ViewAsController(http.Controller):
             origin = env.user
             _switch(demo)
             request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'lead': origin.jakh_demo_lead,
-                                            'preset': env['jakh.view.as']._portal_labels()[code], 'preset_id': False}
+                                            'preset': env['jakh.view.as']._portal_labels()[code], 'preset_id': False,
+                                            'portal_code': code}
             return {'ok': True, 'redirect': PORTAL_PERSONAS[code][1]}
         preset = env['jakh.access.preset'].sudo().search([('code', '=', code), ('available', '=', True)], limit=1)
         if not preset:

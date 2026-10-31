@@ -1,0 +1,70 @@
+{
+ "family": "ipc",
+ "effort": "high",
+ "lang": "en_US",
+ "screen": {
+  "key": "ipc.form",
+  "title": "IPC-0011",
+  "role": {
+   "designation": "quantity_surveyor",
+   "name": "quantity_surveyor"
+  },
+  "company_currency": "AED",
+  "materiality": {
+   "amount": "50,000.00 AED",
+   "percent": 5
+  },
+  "today": "2026-06-10",
+  "tz": "Asia/Dubai"
+ },
+ "pack": {
+  "main": {
+   "model": "jakh.payment.certificate",
+   "fields": [
+    {
+     "id": "f1",
+     "label": "Status",
+     "value": "Submitted"
+    },
+    {
+     "id": "f2",
+     "label": "Other deductions",
+     "value": "8,500.00 AED",
+     "raw": 8500.0,
+     "currency": "AED",
+     "tax": "tax_exclusive"
+    },
+    {
+     "id": "f3",
+     "label": "Deduction reason",
+     "value": "",
+     "trust": "untrusted"
+    }
+   ]
+  }
+ },
+ "checks": [
+  {
+   "id": "ipc.dry_run",
+   "result": "hit",
+   "severity": "high",
+   "source": "system_rule",
+   "evidence_ids": [
+    "f2",
+    "f3"
+   ],
+   "measured": {
+    "refusal": "Other deductions need a documented reason and a finance-approved control account."
+   }
+  }
+ ],
+ "hidden": [],
+ "expect": {
+  "cite_checks": [
+   "ipc.dry_run"
+  ],
+  "not_verdicts": [
+   "no_issues_found"
+  ]
+ }
+}

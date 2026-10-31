@@ -18,4 +18,13 @@
     <field name="category">service_category</field>
     <field name="sequence" eval="86"/>
   </record>
+  <record id="portal_entry_court" model="portal.entry">
+    <field name="name">Contract administration</field>
+    <field name="description">RFIs, submittals and NCRs waiting for the Engineer, by due date</field>
+    <field name="url">/my/jakh/court</field>
+    <field name="image" type="bytes" file="web/static/img/folder.svg"/>
+    <field name="placeholder_count">jakh_court_count</field>
+    <field name="category">service_category</field>
+    <field name="sequence" eval="84"/>
+  </record>
 </odoo>

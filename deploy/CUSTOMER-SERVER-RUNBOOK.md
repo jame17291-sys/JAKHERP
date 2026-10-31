@@ -41,6 +41,11 @@ gateway network `10.80.0.0/24` on a customer server is fixed by `host.py`):
 With the owner's answers the agent commits the record, runs the tests and pushes;
 the steps below use that commit as `<commit>`.
 
+Meeting recording (`jakh_meeting`) stays off on a customer system until its owner steps in
+`docs/MEETING-RECORDING.md` are done for that customer: an SFU of its own, the SFU key as a
+mounted file, the internal upload listener, and two recording administrators approving the
+notice. None of this is part of the steps below.
+
 ## 1. jakh.net's server: survey and export (read-only)
 
 Ship the reviewed checkout as in `deploy/DEMO-SPLIT-RUNBOOK.md` step 1, then on the VM:

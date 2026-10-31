@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- RFIs: raised by the contractor, answered by the Engineer in the portal or by letter. -->
+  <record id="rfi_list" model="ir.ui.view">
+    <field name="name">jakh.rfi.list</field><field name="model">jakh.rfi</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="is_overdue">
+        <field name="name"/><field name="subject"/><field name="project_id"/><field name="discipline_id" optional="show"/>
+        <field name="court" widget="badge" decoration-warning="court == 'engineer'" decoration-info="court == 'contractor'"/>
+        <field name="due_date"/><field name="days_late" optional="show"/><field name="cost_impact" optional="hide"/><field name="time_impact" optional="hide"/>
+        <field name="state" widget="badge" decoration-success="state in ('answered', 'closed')"/><field name="is_overdue" column_invisible="True"/>
+      </list>
+    </field>
+  </record>
+  <record id="rfi_form" model="ir.ui.view">
+    <field name="name">jakh.rfi.form</field><field name="model">jakh.rfi</field>
+    <field name="arch" type="xml">
+      <form string="RFI">
+        <header>
+          <button name="action_submit" string="Send to the Engineer" type="object" class="btn-primary" invisible="state != 'draft' or not id"/>
+          <button name="action_raise_change_event" string="Raise change event" type="object" class="btn-primary"
+                  invisible="state not in ('answered', 'closed') or change_event_id or (cost_impact != 'yes' and time_impact != 'yes')"/>
+          <button name="action_close" string="Close" type="object" invisible="state != 'answered'"/>
+          <button name="action_record_response" string="Record a response received by letter" type="object"
+                  groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="state not in ('submitted', 'answered')"/>
+          <button name="action_void" string="Void" type="object" invisible="state not in ('draft', 'submitted')"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,submitted,answered,closed"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name"/></h1><field name="subject" placeholder="Subject" readonly="state != 'draft'"/></div>
+          <group>
+            <group><field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="discipline_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="spec_section" readonly="state != 'draft'"/><field name="required_by" readonly="state != 'draft'"/>
+              <field name="manager_id" options="{'no_create': True}"/></group>
+            <group><field name="court" widget="badge"/><field name="submitted_at"/><field name="due_date"/><field name="days_late" invisible="not days_late"/>
+              <field name="answered_days_late" invisible="not answered_days_late"/><field name="first_opened" invisible="not first_opened"/>
+              <field name="cost_impact" readonly="state != 'draft'"/><field name="time_impact" readonly="state != 'draft'"/>
+              <field name="change_event_id" invisible="not change_event_id"/></group>
+          </group>
+          <group string="Question">
+            <field name="question" nolabel="1" colspan="2" readonly="state != 'draft'"/>
+            <field name="proposed_solution" readonly="state != 'draft'"/>
+            <field name="attachment_ids" widget="many2many_binary" readonly="state != 'draft'"/>
+          </group>
+          <group string="Official answer" invisible="not answer"><field name="answer" nolabel="1" colspan="2"/><field name="answered_at"/></group>
+          <group string="Closing"><field name="closing_note" nolabel="1" colspan="2" placeholder="Why no change event is needed, or why the RFI is void"/></group>
+          <field name="response_ids" invisible="not response_ids">
+            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="kind"/><field name="decision"/><field name="recorded_on_behalf"/><field name="comment"/></list>
+          </field>
+          <div class="alert alert-info" role="note">The due date uses the project's answer period: a practice default in calendar days. Confirm it against the contract.</div>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="rfi_search" model="ir.ui.view">
+    <field name="name">jakh.rfi.search</field><field name="model">jakh.rfi</field>
+    <field name="arch" type="xml">
+      <search><field name="name"/><field name="subject"/><field name="project_id"/><field name="discipline_id"/>
+        <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'submitted', 'answered'))]"/>
+        <filter name="with_engineer" string="With the Engineer" domain="[('court', '=', 'engineer')]"/>
+        <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+        <filter name="impact" string="Cost or time impact" domain="['|', ('cost_impact', '=', 'yes'), ('time_impact', '=', 'yes')]"/>
+        <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_court" string="Ball in court" context="{'group_by': 'court'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_rfis" model="ir.actions.act_window">
+    <field name="name">RFIs</field><field name="res_model">jakh.rfi</field><field name="view_mode">list,form</field>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No RFIs yet</p>
+      <p>Ask the Engineer a question about the drawings or specification. It is numbered when sent, and the Engineer answers in the portal.</p></field>
+  </record>
+
+  <!-- Submittals: a controlled document revision sent to the Engineer for a review code. -->
+  <record id="submittal_list" model="ir.ui.view">
+    <field name="name">jakh.submittal.list</field><field name="model">jakh.submittal</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="is_overdue">
+        <field name="name"/><field name="subject"/><field name="project_id"/><field name="document_id" optional="show"/><field name="revision" optional="show"/>
+        <field name="court" widget="badge" decoration-warning="court == 'engineer'" decoration-info="court == 'contractor'"/>
+        <field name="due_date"/><field name="days_late" optional="show"/><field name="review_code"/>
+        <field name="state" widget="badge" decoration-success="state == 'closed'" decoration-muted="state in ('superseded', 'void')"/>
+        <field name="is_overdue" column_invisible="True"/>
+      </list>
+    </field>
+  </record>
+  <record id="submittal_form" model="ir.ui.view">
+    <field name="name">jakh.submittal.form</field><field name="model">jakh.submittal</field>
+    <field name="arch" type="xml">
+      <form string="Submittal">
+        <header>
+          <button name="action_submit" string="Send to the Engineer" type="object" class="btn-primary" invisible="state != 'draft' or not id"/>
+          <button name="action_apply_code" string="Apply the Engineer's code to the revision" type="object" class="btn-primary"
+                  groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="state != 'reviewed' or code_applied"/>
+          <button name="action_close" string="Close" type="object" invisible="state != 'reviewed' or not code_applied"/>
+          <button name="action_resubmit" string="Resubmit (next revision)" type="object" invisible="state != 'reviewed' or review_code not in ('C', 'D') or not code_applied"/>
+          <button name="action_record_response" string="Record a response received by letter" type="object"
+                  groups="jakh_core.group_manager,jakh_core.group_document_controller" invisible="state not in ('submitted', 'reviewed')"/>
+          <button name="action_void" string="Void" type="object" invisible="state not in ('draft', 'submitted')"/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,submitted,reviewed,closed"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name"/></h1><field name="subject" placeholder="Subject" readonly="state != 'draft'"/></div>
+          <group>
+            <group><field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="document_revision_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="document_kind"/><field name="discipline_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="manager_id" options="{'no_create': True}"/><field name="previous_id" invisible="not previous_id"/></group>
+            <group><field name="court" widget="badge"/><field name="submitted_at"/><field name="due_date"/><field name="days_late" invisible="not days_late"/>
+              <field name="answered_days_late" invisible="not answered_days_late"/><field name="first_opened" invisible="not first_opened"/>
+              <field name="review_code" widget="badge"/><field name="reviewed_at"/><field name="code_applied"/></group>
+          </group>
+          <field name="description" readonly="state != 'draft'" placeholder="What is submitted and for which works"/>
+          <group string="Closing"><field name="closing_note" nolabel="1" colspan="2" placeholder="Why the submittal is void, or why a C or D submittal is not resubmitted"/></group>
+          <field name="response_ids" invisible="not response_ids">
+            <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="kind"/><field name="review_code"/><field name="recorded_on_behalf"/><field name="comment"/></list>
+          </field>
+          <div class="alert alert-info" role="note">Codes: A approved; B approved as noted, no resubmission; C revise and resubmit; D rejected; R for record only, which leaves the revision to our own reviewer. While the Engineer holds the revision, only the Engineer's code decides it. The due date is a practice default in calendar days: confirm it against the contract.</div>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="submittal_search" model="ir.ui.view">
+    <field name="name">jakh.submittal.search</field><field name="model">jakh.submittal</field>
+    <field name="arch" type="xml">
+      <search><field name="name"/><field name="subject"/><field name="project_id"/><field name="document_id"/>
+        <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'submitted', 'reviewed'))]"/>
+        <filter name="with_engineer" string="With the Engineer" domain="[('court', '=', 'engineer')]"/>
+        <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+        <filter name="resubmit" string="To resubmit (C or D)" domain="[('state', '=', 'reviewed'), ('review_code', 'in', ('C', 'D'))]"/>
+        <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_court" string="Ball in court" context="{'group_by': 'court'}"/><filter name="group_code" string="Review code" context="{'group_by': 'review_code'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_submittals" model="ir.actions.act_window">
+    <field name="name">Submittals</field><field name="res_model">jakh.submittal</field><field name="view_mode">list,form</field>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No submittals yet</p>
+      <p>Submit a submittal, method statement or ITP revision in the document register, then send it here to the Engineer for a review code.</p></field>
+  </record>
+
+  <!-- Ball in court: every open RFI and submittal, grouped by who holds it. -->
+  <record id="ball_in_court_list" model="ir.ui.view">
+    <field name="name">jakh.ball.in.court.list</field><field name="model">jakh.ball.in.court</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="item_type"/><field name="name"/><field name="subject"/><field name="project_id"/><field name="discipline_id" optional="show"/>
+        <field name="manager_id" optional="show"/><field name="court" widget="badge" decoration-warning="court == 'engineer'"/>
+        <field name="court_since" optional="show"/><field name="due_date"/><field name="days_late"/>
+        <button name="action_open" string="Open record" type="object" icon="fa-external-link"/>
+      </list>
+    </field>
+  </record>
+  <record id="ball_in_court_search" model="ir.ui.view">
+    <field name="name">jakh.ball.in.court.search</field><field name="model">jakh.ball.in.court</field>
+    <field name="arch" type="xml">
+      <search><field name="name"/><field name="subject"/><field name="project_id"/>
+        <filter name="with_engineer" string="With the Engineer" domain="[('court', '=', 'engineer')]"/>
+        <filter name="with_us" string="With us" domain="[('court', '=', 'contractor')]"/>
+        <group><filter name="group_court" string="Ball in court" context="{'group_by': 'court'}"/><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_type" string="Register" context="{'group_by': 'item_type'}"/></group>
+      </search>
+    </field>
+  </record>
+  <record id="action_ball_in_court" model="ir.actions.act_window">
+    <field name="name">Ball in court</field><field name="res_model">jakh.ball.in.court</field><field name="view_mode">list</field>
+    <field name="context">{'search_default_group_court': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing open</p>
+      <p>Open RFIs and submittals appear here, grouped by who holds the ball, with the days late.</p></field>
+  </record>
+
+  <record id="response_record_form" model="ir.ui.view">
+    <field name="name">jakh.response.record.form</field><field name="model">jakh.response.record</field>
+    <field name="arch" type="xml">
+      <form string="Record a response received by letter">
+        <group>
+          <group><field name="res_model"/><field name="res_id" invisible="1"/><field name="project_id" invisible="1"/>
+            <field name="party_id" options="{'no_create': True}"/><field name="kind"/>
+            <field name="review_code" invisible="kind != 'review'" required="kind == 'review'"/>
+            <field name="verification" invisible="kind != 'verification'" required="kind == 'verification'"/></group>
+          <group><field name="source_reference"/><field name="received_date"/><field name="letter" filename="letter_name"/><field name="letter_name" invisible="1"/></group>
+        </group>
+        <field name="comment"/>
+        <div class="alert alert-info" role="note">The response is flagged as recorded by the contractor from this letter. It is never shown as signed by the party.</div>
+        <footer>
+          <button name="action_apply" string="Record" type="object" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

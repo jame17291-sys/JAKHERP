@@ -31,7 +31,7 @@
       <div t-if="jakh_viewing" class="alert alert-warning rounded-0 mb-0 py-2" role="status">
         <form method="post" action="/jakh/view_as/return/portal" class="container d-flex flex-wrap align-items-center gap-2">
           <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-          <span>Viewing as <strong t-out="jakh_viewing.get('preset')"/></span>
+          <span>Viewing as <strong t-out="request.env['jakh.view.as'].sudo()._viewing_label(jakh_viewing)"/></span>
           <button type="submit" class="btn btn-sm btn-light"><t t-if="jakh_viewing.get('lead')">Return to my account</t><t t-else="">Return to admin</t></button>
         </form>
       </div>

@@ -1,14 +1,13 @@
 """Reviewed resource-app capabilities for designation access presets.
 
-jakh_core validates presets against its own reviewed group list. This addon
-adds the native HR, attendance, timesheet, maintenance and fleet groups, and its
-own maintenance technician group, to that list, only in databases where it is
-installed. jakh_core's closure check still
-rejects any preset that grants system administration, ownership or external
-users.
+jakh_core validates presets against its own reviewed group list plus the groups
+installed JAKH addons add through jakh.access.preset._jakh_extra_business_groups.
+This addon adds the native HR, attendance, timesheet, maintenance and fleet
+groups, and its own maintenance technician group, only in databases where it is
+installed. jakh_core's closure check still rejects any preset that grants system
+administration, ownership or external users.
 """
 from odoo import Command, api, models
-from odoo.addons.jakh_core.models import access_setup
 
 
 # Employee self-service, as upstream gives every new internal user: request
@@ -25,24 +24,6 @@ RESOURCE_GROUPS = (
 ) + SELF_SERVICE_GROUPS
 
 
-def _extend_allowed_groups():
-    core = getattr(access_setup._allowed_groups, 'jakh_core_original', access_setup._allowed_groups)
-
-    def allowed_groups(env):
-        groups = core(env)
-        # The marker exists only in registries where this addon is loaded, so
-        # other databases served by the same process keep jakh_core's list.
-        if hasattr(env.registry.get('jakh.access.preset'), '_jakh_resource_groups'):
-            groups |= env['jakh.access.preset']._jakh_resource_groups()
-        return groups
-
-    allowed_groups.jakh_core_original = core
-    access_setup._allowed_groups = allowed_groups
-
-
-_extend_allowed_groups()
-
-
 class AccessPreset(models.Model):
     _inherit = 'jakh.access.preset'
 
@@ -51,6 +32,10 @@ class AccessPreset(models.Model):
             group for xmlid in RESOURCE_GROUPS
             if (group := self.env.ref(xmlid, raise_if_not_found=False))
         ))
+
+    @api.model
+    def _jakh_extra_business_groups(self):
+        return super()._jakh_extra_business_groups() | self._jakh_resource_groups()
 
     @api.model
     def _jakh_self_service_groups(self):

@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+recording_admin_artifact,Recording administrators read and delete recordings,mail.call.artifact,jakh_meeting.group_meeting_recording_admin,rd,
+recording_admin_call,Recording administrators read calls that have recordings in their scope,discuss.call.history,jakh_meeting.group_meeting_recording_admin,r,"[('artifact_ids', 'any', ['|', ('jakh_company_id', '=', False), ('jakh_company_id', 'in', company_ids)] + (['|', ('jakh_project_id', '=', False), ('jakh_project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []))]"
+recording_artifact_company,Recordings company scope,mail.call.artifact,,crud,"['|', ('jakh_company_id', '=', False), ('jakh_company_id', 'in', company_ids)]"
+recording_artifact_project,Recordings project scope,mail.call.artifact,,crud,"['|', ('jakh_project_id', '=', False), ('jakh_project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+recording_artifact_audience,Recordings audience,mail.call.artifact,,crud,"[] if user.has_group('jakh_meeting.group_meeting_recording_admin') else ['|', ('recording_started_by_id', '=', user.id), ('jakh_viewer_partner_ids', 'in', [user.partner_id.id])]"
+managed_readonly_mail_call_artifact,managed readonly mail call artifact,mail.call.artifact,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+recording_artifact_server_only,Recordings and their media change only through the server,mail.call.artifact,,u,"[('id', '=', 0)]"
+recording_notice_reader,Employees read the recording notice,jakh.meeting.recording.notice,base.group_user,r,
+recording_notice_admin,Recording administrators edit the recording notice,jakh.meeting.recording.notice,jakh_meeting.group_meeting_recording_admin,ru,
+managed_readonly_recording_notice,managed readonly recording notice,jakh.meeting.recording.notice,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+recording_notice_version_reader,Employees read approved notice versions,jakh.meeting.recording.notice.version,base.group_user,r,
+recording_consent_own,People read their own recording consents,jakh.meeting.recording.consent,base.group_user,r,"[('user_id', '=', user.id)]"
+recording_consent_admin,Recording administrators read recording consents,jakh.meeting.recording.consent,jakh_meeting.group_meeting_recording_admin,r,
+recording_consent_company,Recording consents company scope,jakh.meeting.recording.consent,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+recording_consent_project,Recording consents project scope,jakh.meeting.recording.consent,,crud,"['|', ('project_id', '=', False), ('project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+recording_hold_admin,Recording administrators place legal holds,jakh.meeting.recording.hold,jakh_meeting.group_meeting_recording_admin,crud,
+recording_admin_audit,Recording administrators read recording events,jakh.audit.event,jakh_meeting.group_meeting_recording_admin,r,"[('operation', '=like', 'meeting_recording.%')]"
+recording_audit_admin_only,Recording events only for recording administrators,jakh.audit.event,,r,"[] if user.has_group('jakh_meeting.group_meeting_recording_admin') else [('operation', 'not =like', 'meeting_recording.%')]"

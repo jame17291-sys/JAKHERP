@@ -1,0 +1,45 @@
+<odoo>
+  <record id="view_recording_consent_list" model="ir.ui.view">
+    <field name="name">jakh.meeting.recording.consent.list</field>
+    <field name="model">jakh.meeting.recording.consent</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" import="0">
+        <field name="decided_at"/>
+        <field name="participant_name"/>
+        <field name="decision"/>
+        <field name="channel_id"/>
+        <field name="call_history_id" optional="hide"/>
+        <field name="notice_version_id"/>
+        <field name="lang" optional="hide"/>
+        <field name="project_id" optional="show"/>
+        <field name="company_id" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_recording_consent_search" model="ir.ui.view">
+    <field name="name">jakh.meeting.recording.consent.search</field>
+    <field name="model">jakh.meeting.recording.consent</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="participant_name"/>
+        <field name="channel_id"/>
+        <field name="project_id"/>
+        <filter name="agreed" string="Agreed" domain="[('decision', '=', 'agreed')]"/>
+        <filter name="declined" string="Declined" domain="[('decision', '=', 'declined')]"/>
+        <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_recording_consents" model="ir.actions.act_window">
+    <field name="name">Recording consents</field>
+    <field name="res_model">jakh.meeting.recording.consent</field>
+    <field name="view_mode">list</field>
+    <field name="help" type="html"><p>Each participant's answer to the recording notice, with the notice version they were shown. Answers cannot be changed or deleted by hand.</p></field>
+  </record>
+  <record id="action_recording_events" model="ir.actions.act_window">
+    <field name="name">Recording events</field>
+    <field name="res_model">jakh.audit.event</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('operation', '=like', 'meeting_recording.%')]</field>
+  </record>
+</odoo>

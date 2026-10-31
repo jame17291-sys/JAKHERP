@@ -1,1 +1,7 @@
 from . import test_portal
+from . import test_portal_home
+from . import test_portal_scoping
+from . import test_portal_leaks
+from . import test_portal_views
+from . import test_parties
+from . import test_registers

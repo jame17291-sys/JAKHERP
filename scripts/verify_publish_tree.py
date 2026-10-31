@@ -60,6 +60,7 @@ SECRET_PATTERNS = [
     ('private-key', re.compile(r'-----BEGIN (?:RSA |DSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----')),
     ('github-token', re.compile(r'\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{70,})\b')),
     ('openai-token', re.compile(r'\bsk-(?:proj-|svcacct-)[A-Za-z0-9_-]{30,}\b|\bsk-[A-Za-z0-9]{48}\b')),
+    ('anthropic-key', re.compile(r'\bsk-ant-[A-Za-z0-9_-]{20,}')),
     ('slack-token', re.compile(r'\bxox[baprs]-[A-Za-z0-9-]{20,}\b')),
     ('aws-access-key', re.compile(r'\b(?:AKIA|ASIA)[A-Z0-9]{16}\b')),
     ('google-api-key', re.compile(r'\bAIza[A-Za-z0-9_-]{35}\b')),

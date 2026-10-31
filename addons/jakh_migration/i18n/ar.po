@@ -229,26 +229,31 @@ msgid "Validate / Preview"
 msgstr "تحقق ومعاينة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "%(sheet)s row %(row)s: %(error)s"
 msgstr "%(sheet)s الصف %(row)s: %(error)s"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "%(sheet)s: %(created)s new, %(updated)s updated"
 msgstr "%(sheet)s: %(created)s جديد، %(updated)s محدّث"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "%s must be a date (YYYY-MM-DD)."
 msgstr "يجب أن يكون %s تاريخًا (YYYY-MM-DD)."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "%s must be a number."
 msgstr "يجب أن يكون %s رقمًا."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "%s rows need attention:"
 msgstr "%s صفوف تحتاج إلى مراجعة:"
@@ -264,12 +269,14 @@ msgid "2. Upload the filled workbook"
 msgstr "2. رفع الملف بعد تعبئته"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "A construction director imports implementation data into an allowed company."
 msgstr "يستورد مدير الإنشاءات بيانات التطبيق إلى شركة مسموح بها."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Budget"
 msgstr "الموازنة"
@@ -280,6 +287,7 @@ msgid "By"
 msgstr "بواسطة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Contract BOQ: lines go to the project's draft contract (created for the "
@@ -289,6 +297,7 @@ msgstr ""
 "المشروع إن لم يوجد)."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Cost"
 msgstr "التكلفة"
@@ -313,16 +322,19 @@ msgid "Draft"
 msgstr "مسودة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "End date"
 msgstr "تاريخ الانتهاء"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Every listed project must exist once in this company."
 msgstr "يجب أن يوجد كل مشروع مدرج مرة واحدة في هذه الشركة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Fill one sheet per dataset from row 3. Row 1 holds the column names (* = "
@@ -342,6 +354,7 @@ msgid "Filled workbook"
 msgstr "الملف المعبأ"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Give the project a client first (Projects sheet)."
 msgstr "حدد عميلًا للمشروع أولًا (ورقة المشاريع)."
@@ -352,6 +365,7 @@ msgid "I reviewed the preview"
 msgstr "راجعت المعاينة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 #: model:ir.actions.act_window,name:jakh_migration.action_implementation_import
 #: model:ir.model,name:jakh_migration.model_jakh_implementation_import
@@ -361,6 +375,7 @@ msgid "Implementation workbook"
 msgstr "ملف التطبيق"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Implementation workbook import"
 msgstr "استيراد ملف التطبيق"
@@ -381,11 +396,13 @@ msgid "Include existing records"
 msgstr "تضمين السجلات الموجودة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "JAKH implementation workbook"
 msgstr "ملف تطبيق JAKH"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Main contract — %s"
 msgstr "العقد الرئيسي — %s"
@@ -396,11 +413,13 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "No errors."
 msgstr "لا توجد أخطاء."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Not imported: opening receivables, payables and ledger balances, passwords "
@@ -410,6 +429,7 @@ msgstr ""
 "المرور والرواتب."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Nothing was imported. Fix these rows and preview again:\n"
@@ -437,11 +457,13 @@ msgstr ""
 "السجل. لا تُستورد الأرصدة الافتتاحية للذمم ودفتر الأستاذ."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Only an administrator imports users and designations."
 msgstr "لا يستورد المستخدمين والمسميات الوظيفية إلا مدير النظام."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Opening stock: counted quantities for the main warehouse; stores review and "
@@ -451,6 +473,7 @@ msgstr ""
 "في المخزون."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Order of import: users, partners, cost codes, products, projects, WBS & "
@@ -461,6 +484,7 @@ msgstr ""
 "الافتتاحي."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Partners: Type is client, supplier or subcontractor. Products: Type is "
@@ -475,6 +499,7 @@ msgid "Preview"
 msgstr "معاينة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Preview the workbook and confirm that you reviewed the result first."
 msgstr "عاين الملف وأكد أنك راجعت النتيجة أولًا."
@@ -485,26 +510,31 @@ msgid "Previewed"
 msgstr "تمت المعاينة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Project \"%s\" must exist once in this company."
 msgstr "يجب أن يوجد المشروع \"%s\" مرة واحدة في هذه الشركة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Quantity"
 msgstr "الكمية"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Quantity must be zero or more."
 msgstr "يجب أن تكون الكمية صفرًا أو أكثر."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Rate"
 msgstr "سعر الوحدة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Rights: you import with your own rights. Users need an administrator, "
@@ -521,21 +551,25 @@ msgid "Set up JAKH from one Excel workbook"
 msgstr "أعدّ JAKH من ملف إكسل واحد"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Sheet %(sheet)s is missing the columns: %(columns)s"
 msgstr "تنقص الورقة %(sheet)s الأعمدة: %(columns)s"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Sheet %(sheet)s row %(row)s contains a formula. Paste values only."
 msgstr "يحتوي الصف %(row)s في الورقة %(sheet)s على معادلة. الصق القيم فقط."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Sheet %s has more than 10,000 rows."
 msgstr "تحتوي الورقة %s على أكثر من 10,000 صف."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Start date"
 msgstr "تاريخ البدء"
@@ -546,31 +580,37 @@ msgid "State"
 msgstr "الحالة"
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The company has no warehouse."
 msgstr "لا يوجد مستودع للشركة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The expanded workbook is too large."
 msgstr "الملف بعد فك ضغطه كبير جدًا."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The file is not a readable XLSX workbook."
 msgstr "الملف ليس ملف XLSX قابلًا للقراءة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The parent code must be listed above this row in the same project."
 msgstr "يجب أن يُدرج رمز الأب فوق هذا الصف في المشروع نفسه."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The product must exist and be a stocked material."
 msgstr "يجب أن يكون المنتج موجودًا ومادة مخزنية."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "The project's contract is already active; change its BOQ with a BOQ "
@@ -578,66 +618,79 @@ msgid ""
 msgstr "عقد المشروع مفعّل بالفعل؛ عدّل جدول كمياته بمراجعة جدول الكميات."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The workbook has no rows to import."
 msgstr "لا يحتوي الملف على صفوف للاستيراد."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "This WBS is released; change its budget with a budget revision."
 msgstr "هذا البند في هيكل تجزئة العمل معتمد؛ عدّل موازنته بمراجعة موازنة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Type must be client, supplier or subcontractor."
 msgstr "يجب أن يكون النوع client أو supplier أو subcontractor."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Type must be material or service."
 msgstr "يجب أن يكون النوع material أو service."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unit \"%s\" must match one existing unit."
 msgstr "يجب أن تطابق الوحدة \"%s\" وحدة واحدة موجودة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unknown WBS code for this project."
 msgstr "رمز هيكل تجزئة العمل غير معروف لهذا المشروع."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unknown client code."
 msgstr "رمز العميل غير معروف."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unknown cost code."
 msgstr "رمز التكلفة غير معروف."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unknown manager login."
 msgstr "دخول المدير غير معروف."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unknown or unavailable designation code."
 msgstr "رمز المسمى الوظيفي غير معروف أو غير متاح."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Unknown user login."
 msgstr "دخول المستخدم غير معروف."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Upload the filled workbook first."
 msgstr "ارفع الملف المعبأ أولًا."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Upload the filled workbook, press Preview, check the result, tick \"I "
@@ -647,11 +700,13 @@ msgstr ""
 "ثم اضغط استيراد."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "Use the XLSX workbook, no larger than 20 MiB."
 msgstr "استخدم ملف XLSX لا يزيد على 20 ميغابايت."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "Use the codes as keys: importing the same code again updates the record "
@@ -661,6 +716,7 @@ msgstr ""
 " نسخة مكررة."
 
 #. module: jakh_migration
+#. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid ""
 "WBS & budgets: a released WBS keeps its budget; change it later with a "

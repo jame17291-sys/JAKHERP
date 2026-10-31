@@ -141,6 +141,7 @@ msgid "Project"
 msgstr "المشروع"
 
 #. module: jakh_workflow
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.estimate_process_navigation
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Contract"
@@ -157,6 +158,7 @@ msgid "BOQ workbooks"
 msgstr "ملفات جدول الكميات"
 
 #. module: jakh_workflow
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.intake_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.sale_estimate_process_navigation
 #: code:addons/jakh_workflow/journey.py:0
@@ -217,6 +219,7 @@ msgid "5. Review & activate"
 msgstr "5. المراجعة والتفعيل"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "A director or project manager assigns the project team."
 msgstr "يعيّن المدير أو مدير المشروع فريق المشروع."
@@ -252,6 +255,7 @@ msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Add %s to selected projects"
 msgstr "أضف %s إلى المشاريع المحددة"
@@ -267,21 +271,25 @@ msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Budgets are released."
 msgstr "تم اعتماد الموازنات."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Choose exactly one project manager."
 msgstr "اختر مدير مشروع واحدًا فقط."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Choose the project manager and team below, then apply."
 msgstr "اختر مدير المشروع والفريق أدناه، ثم طبّق."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Choose the tender estimate first."
 msgstr "اختر تقدير المناقصة أولًا."
@@ -302,6 +310,7 @@ msgid "Create the project"
 msgstr "إنشاء المشروع"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Create the project first."
 msgstr "أنشئ المشروع أولًا."
@@ -328,11 +337,13 @@ msgid "Done"
 msgstr "منجز"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The director enters the project name and client, then creates the project."
 msgstr "يُدخل المدير اسم المشروع والعميل، ثم ينشئ المشروع."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Enter the project name."
 msgstr "أدخل اسم المشروع."
@@ -343,6 +354,7 @@ msgid "Existing or direct project"
 msgstr "مشروع قائم أو مباشر"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Finance completes the contract set-up and activates it."
 msgstr "تُكمل المالية إعداد العقد وتفعّله."
@@ -363,6 +375,7 @@ msgid "From a won tender"
 msgstr "من مناقصة فائزة"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Give these people access to the project through Users & Access: %s"
 msgstr ""
@@ -396,6 +409,7 @@ msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Import the contract BOQ from Excel or enter it on the contract."
 msgstr "استورد جدول كميات العقد من إكسل أو أدخله في العقد."
@@ -448,6 +462,7 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "New project set-up"
 msgstr "إعداد مشروع جديد"
@@ -533,11 +548,13 @@ msgid "Progress"
 msgstr "التقدم"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Project %s created."
 msgstr "تم إنشاء المشروع %s."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Project %s is ready."
 msgstr "المشروع %s جاهز."
@@ -682,6 +699,7 @@ msgid "Team Applied"
 msgstr "تم تطبيق الفريق"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "Team assigned: %s"
 msgstr "تم تعيين الفريق: %s"
@@ -692,16 +710,19 @@ msgid "Tender estimate"
 msgstr "تقدير المناقصة"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The BOQ is in place."
 msgstr "جدول الكميات جاهز."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The contract is active."
 msgstr "العقد مفعّل."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid ""
 "The director approves the estimate and hands it over; this creates the "
@@ -709,26 +730,31 @@ msgid ""
 msgstr "يعتمد المدير التقدير ويسلّمه؛ وينشئ ذلك المشروع."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The director checks each WBS budget and releases it."
 msgstr "يراجع المدير موازنة كل بند في هيكل تجزئة العمل ويعتمدها."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The estimator imports the BOQ workbook into the estimate."
 msgstr "يستورد مهندس التقدير ملف جدول الكميات إلى التقدير."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The project must be the one handed over from the tender estimate."
 msgstr "يجب أن يكون المشروع هو المُسلَّم من تقدير المناقصة."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "The team is assigned."
 msgstr "تم تعيين الفريق."
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/onboarding.py:0
 msgid "There is no contract to activate yet."
 msgstr "لا يوجد عقد للتفعيل بعد."
@@ -759,6 +785,7 @@ msgid "Created by me"
 msgstr "أنشأتها أنا"
 
 #. module: jakh_workflow
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.search_jakh_project_onboarding
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Direct award"
@@ -775,56 +802,67 @@ msgid "Route"
 msgstr "المسار"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Tender"
 msgstr "المناقصة"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Budget released"
 msgstr "اعتماد الميزانية للتنفيذ"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Procurement"
 msgstr "المشتريات"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Certified progress"
 msgstr "التقدم المعتمد"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "Cost report"
 msgstr "تقرير التكلفة"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "None"
 msgstr "لا يوجد"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%s active"
 msgstr "%s نشط"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%(released)s of %(total)s WBS lines"
 msgstr "%(released)s من %(total)s بنود هيكل تجزئة العمل"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%s requisitions approved"
 msgstr "%s طلبات شراء معتمدة"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%s certificates"
 msgstr "%s مستخلصات"
 
 #. module: jakh_workflow
+#. odoo-python
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%s cost entries"
 msgstr "%s قيود تكلفة"

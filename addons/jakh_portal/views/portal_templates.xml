@@ -1,80 +1,228 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <!-- Client portal: projects, certificates, variations, site photos -->
-  <template id="portal_projects" name="JAKH construction projects">
+  <!-- Shared frame of the client and consultant pages: project heading, tabs, then the page. Every
+       value comes from a read model (controllers/views.py): plain text, already formatted. -->
+  <template id="portal_frame" name="JAKH portal page">
     <t t-call="portal.portal_layout">
-      <h3 class="mt-3">Construction projects</h3>
-      <p t-if="not projects" class="text-muted">No projects are shared with your company yet.</p>
-      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
-        <thead><tr><th>Project</th><th>Start</th><th>End</th></tr></thead>
-        <tbody><tr t-foreach="projects" t-as="project">
-          <td><a t-att-href="'/my/jakh/projects/%s' % project.id" t-out="project.name"/></td>
-          <td t-out="project.date_start or ''"/><td t-out="project.date or ''"/>
-        </tr></tbody>
-      </table></div>
-    </t>
-  </template>
-
-  <template id="portal_project" name="JAKH construction project">
-    <t t-call="portal.portal_layout">
-      <h3 class="mt-3" t-out="project.name"/>
-      <h5 class="mt-4">Payment certificates</h5>
-      <p t-if="not certificates" class="text-muted">No certificates have been issued yet.</p>
-      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
-        <thead><tr><th>Certificate</th><th>Date</th><th class="text-end">This certificate</th><th class="text-end">Certified to date</th><th>Status</th><th>Your response</th></tr></thead>
-        <tbody><tr t-foreach="certificates" t-as="certificate">
-          <td><a t-att-href="'/my/jakh/certificates/%s' % certificate.id" t-out="certificate.name"/></td>
-          <td t-out="certificate.date"/>
-          <td class="text-end"><span t-field="certificate.period_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
-          <td class="text-end"><span t-field="certificate.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
-          <td><t t-if="certificate.state == 'invoiced'">Invoiced</t><span t-else="" t-field="certificate.state"/></td>
-          <td><t t-if="certificate.client_response_ids"><span t-field="certificate.client_response_ids[0].decision"/></t>
-            <span t-elif="certificate.state in ('submitted', 'approved')" class="text-muted">Awaiting</span><span t-else="" class="text-muted">—</span></td>
-        </tr></tbody>
-      </table></div>
-      <h5 class="mt-4">Variations</h5>
-      <p t-if="not variations" class="text-muted">No variations to review.</p>
-      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
-        <thead><tr><th>Variation</th><th>Date</th><th class="text-end">Value</th><th>Status</th><th>Your response</th></tr></thead>
-        <tbody><tr t-foreach="variations" t-as="variation">
-          <td><a t-att-href="'/my/jakh/variations/%s' % variation.id" t-out="variation.name"/></td>
-          <td t-out="variation.date"/>
-          <td class="text-end"><span t-field="variation.amount" t-options="{'widget': 'monetary', 'display_currency': variation.currency_id}"/></td>
-          <td><span t-field="variation.state"/></td>
-          <td><t t-if="variation.client_response_ids"><span t-field="variation.client_response_ids[0].decision"/></t><span t-else="" class="text-muted">—</span></td>
-        </tr></tbody>
-      </table></div>
-      <h5 class="mt-4">Site progress photos</h5>
-      <p t-if="not photos" class="text-muted">No photos have been shared yet.</p>
-      <div t-else="" class="row g-2">
-        <div t-foreach="photos" t-as="item" class="col-6 col-md-3">
-          <a t-att-href="'/my/jakh/photo/%s' % item[1].id" target="_blank">
-            <img t-att-src="'/my/jakh/photo/%s' % item[1].id" class="img-fluid rounded border" loading="lazy" t-att-alt="item[1].name"/>
-          </a>
-          <div class="small text-muted" t-out="item[0]"/>
+      <div class="o_jakh_portal pb-4">
+        <div t-if="header" class="o_jakh_heading mt-3">
+          <h3 class="mb-1"><a t-att-href="'/my/jakh/projects/%s' % header['project_id']" t-out="header['project']"/></h3>
+          <div class="text-muted small"><span t-out="header['party']"/> · <span t-out="header['role']"/> · <span t-out="header['level']"/></div>
         </div>
+        <ul t-if="tabs" class="nav nav-tabs o_jakh_tabs mt-3 mb-3">
+          <li t-foreach="tabs" t-as="tab" class="nav-item">
+            <a t-att-href="tab['url']" t-attf-class="nav-link #{'active' if tab['active'] else ''}" t-att-aria-current="'page' if tab['active'] else None" t-out="tab['label']"/>
+          </li>
+        </ul>
+        <t t-out="0"/>
       </div>
     </t>
   </template>
 
+  <template id="portal_error" name="JAKH portal form error">
+    <div t-if="error" class="alert alert-warning mt-3" role="alert">
+      <t t-if="error == 'comment'">Write a comment: it is required for this answer.</t>
+      <t t-elif="error == 'files'">Attach PDF or image files only, at most 10 files of 20 MB each.</t>
+      <t t-elif="error == 'state'">This item changed in the meantime and cannot take this answer now. Reload the page.</t>
+      <t t-else="">Check the values and try again.</t>
+    </div>
+  </template>
+
+  <template id="portal_responses" name="JAKH responses">
+    <div t-if="responses" class="mt-4">
+      <h5>Responses</h5>
+      <ul class="list-unstyled o_jakh_timeline">
+        <li t-foreach="responses" t-as="response" class="mb-3">
+          <div><strong t-out="response['party']"/> · <span t-out="response['contact']"/> · <span class="text-muted" t-out="response['date']"/></div>
+          <div><span class="badge text-bg-light border" t-out="response['decision']"/>
+            <span t-if="response['code']" class="badge text-bg-secondary ms-1"><t t-out="response['code']"/></span>
+            <span class="text-muted small ms-1" t-out="response['kind']"/></div>
+          <div t-if="response['on_behalf']" class="small text-muted">Recorded by the contractor from letter <t t-out="response['reference']"/> received on <t t-out="response['received']"/>.</div>
+          <div t-if="response['comment']" class="o_jakh_text mt-1" t-out="response['comment']"/>
+          <div t-if="response['files']" class="small mt-1"><t t-foreach="response['files']" t-as="file"><a t-att-href="file['url']" class="me-2" t-out="file['name']"/></t></div>
+        </li>
+      </ul>
+    </div>
+  </template>
+
+  <template id="portal_upload" name="JAKH portal upload">
+    <label class="form-label mt-2" for="files">Files (PDF or images, up to 10 files of 20 MB each)</label>
+    <input id="files" type="file" name="files" multiple="1" class="form-control mb-2" accept="application/pdf,image/jpeg,image/png,image/webp,image/gif"/>
+  </template>
+
+  <!-- Client and owner: projects, overview, certificates, variations and site photos -->
+  <template id="portal_projects" name="JAKH projects">
+    <t t-call="jakh_portal.portal_frame">
+      <h3 class="mt-3">Your projects</h3>
+      <p t-if="not projects" class="text-muted">No project is shared with you yet. Your contact at the contractor gives portal access per project.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Project</th><th>Your role</th><th>Start</th><th>End</th></tr></thead>
+        <tbody><tr t-foreach="projects" t-as="project">
+          <td><a t-att-href="'/my/jakh/projects/%s' % project['id']" t-out="project['name']"/></td>
+          <td><t t-out="project['role']"/> · <span class="text-muted" t-out="project['party']"/></td>
+          <td t-out="project['start']"/><td t-out="project['end']"/>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_progress" name="JAKH progress and milestones">
+    <h5 class="mt-4">Progress</h5>
+    <div t-if="view['progress']" class="row g-2 mb-2">
+      <div t-if="view['progress'].get('actual')" class="col-6 col-md-3"><div class="o_jakh_card"><div class="small text-muted">Actual progress</div><div class="fs-4" t-out="view['progress']['actual']"/><div class="small text-muted">Accepted progress, <t t-out="view['progress']['as_of']"/></div></div></div>
+      <div t-if="view['progress'].get('planned')" class="col-6 col-md-3"><div class="o_jakh_card"><div class="small text-muted">Planned today</div><div class="fs-4" t-out="view['progress']['planned']"/><div class="small text-muted">From the programme dates</div></div></div>
+      <div t-if="view['progress'].get('programme')" class="col-6 col-md-3"><div class="o_jakh_card"><div class="small text-muted">Programme activities complete</div><div class="fs-4" t-out="view['progress']['programme']"/></div></div>
+      <div t-if="view['progress'].get('forecast')" class="col-6 col-md-3"><div class="o_jakh_card"><div class="small text-muted">Forecast finish</div><div class="fs-5" t-out="view['progress']['forecast']"/></div></div>
+    </div>
+    <p t-else="" class="text-muted">No accepted progress yet.</p>
+    <div t-if="view['milestones']" class="table-responsive"><table class="table table-sm align-middle">
+      <thead><tr><th>Milestones and critical activities</th><th>Planned finish</th><th>Forecast or actual finish</th><th>Status</th></tr></thead>
+      <tbody><tr t-foreach="view['milestones']" t-as="row">
+        <td><span class="text-muted me-1" t-out="row['code']"/><t t-out="row['name']"/>
+          <span t-if="row['milestone']" class="badge text-bg-light border ms-1">Milestone</span><span t-if="row['critical']" class="badge text-bg-warning ms-1">Critical</span></td>
+        <td t-out="row['planned']"/><td t-out="row['forecast']"/>
+        <td><t t-out="row['status']"/><span t-if="row['late']" class="text-danger ms-1"><t t-out="row['late']"/> days late</span></td>
+      </tr></tbody>
+    </table></div>
+  </template>
+
+  <template id="portal_photo_strip" name="JAKH latest photos">
+    <h5 class="mt-4">Site photos</h5>
+    <p t-if="not view['photos']" class="text-muted">No photos have been shared yet.</p>
+    <div t-else="" class="row g-2">
+      <div t-foreach="view['photos']" t-as="photo" class="col-6 col-md-3">
+        <a t-att-href="photo['url']" target="_blank"><img t-att-src="photo['url']" class="img-fluid rounded border" loading="lazy" t-att-alt="photo['name']"/></a>
+        <div class="small text-muted" t-out="photo['date']"/>
+      </div>
+    </div>
+    <a t-if="view['photo_total'] &gt; len(view['photos'])" class="d-inline-block mt-2" t-att-href="'/my/jakh/projects/%s/photos' % view['header']['project_id']">All photos</a>
+  </template>
+
+  <template id="portal_changes" name="JAKH shared change events">
+    <t t-if="view['changes']">
+      <h5 class="mt-4">Change events</h5>
+      <p class="small text-muted">The status is the contractor's register. It is not an approval by the Employer or the Engineer.</p>
+      <div class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Number</th><th>Change</th><th>Origin</th><th>Contract basis</th><th class="text-end">Time asked (days)</th><th>Status</th></tr></thead>
+        <tbody><tr t-foreach="view['changes']" t-as="row">
+          <td t-out="row['name']"/><td><t t-out="row['title']"/><div class="small text-muted" t-out="row['reference']"/></td>
+          <td t-out="row['origin']"/><td t-out="row['basis']"/><td class="text-end" t-out="row['time_asked']"/><td t-out="row['status']"/>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_project" name="JAKH project overview">
+    <t t-set="header" t-value="view['header']"/><t t-set="tabs" t-value="view['tabs']"/>
+    <t t-call="jakh_portal.portal_frame">
+      <t t-if="view['owner']">
+        <div t-if="view['attention']" class="o_jakh_attention alert alert-light border mt-2">
+          <h5>Needs your attention</h5>
+          <ul class="mb-0"><li t-foreach="view['attention']" t-as="item"><a t-if="item['url']" t-att-href="item['url']" t-out="item['text']"/><t t-else="" t-out="item['text']"/></li></ul>
+        </div>
+        <t t-call="jakh_portal.portal_progress"/>
+        <t t-if="view['figures']">
+          <h5 class="mt-4">Contract and payments</h5>
+          <div class="row g-2">
+            <div class="col-12 col-md-6"><table class="table table-sm o_jakh_figures">
+              <tr t-foreach="view['figures']['sum'] + view['figures']['cash']" t-as="row" t-att-class="'text-danger' if row.get('alert') else None">
+                <th t-out="row['label']"/><td class="text-end" t-out="row['value']"/></tr>
+            </table></div>
+            <div class="col-12 col-md-6"><table class="table table-sm o_jakh_figures">
+              <tr t-foreach="view['figures']['retention'] + view['figures']['advance']" t-as="row"><th t-out="row['label']"/><td class="text-end" t-out="row['value']"/></tr>
+            </table></div>
+          </div>
+          <p class="small text-muted">Figures come from this project's payment certificates and the invoices issued for them. The contractor's approval for certification is not an approval by the Employer or the Engineer. Your company's invoices are under <a href="/my/invoices">Invoices</a>.</p>
+        </t>
+        <p t-elif="not view['amounts']" class="text-muted mt-3">Amounts are not shown for your access.</p>
+        <t t-if="view['guarantees']">
+          <h5 class="mt-4">Guarantees issued to the Employer</h5>
+          <div class="table-responsive"><table class="table table-sm align-middle">
+            <thead><tr><th>Guarantee</th><th>Kind</th><th>Bank</th><th t-if="view['amounts']" class="text-end">Amount</th><th>Expiry</th><th>Status</th></tr></thead>
+            <tbody><tr t-foreach="view['guarantees']" t-as="row">
+              <td t-out="row['name']"/><td t-out="row['kind']"/><td t-out="row['bank']"/><td t-if="view['amounts']" class="text-end" t-out="row['amount']"/>
+              <td><t t-out="row['expiry']"/><span t-if="row['soon']" class="badge text-bg-warning ms-1">Expires soon</span></td><td t-out="row['state']"/>
+            </tr></tbody>
+          </table></div>
+        </t>
+        <h5 class="mt-4">Payment certificates</h5>
+        <p t-if="not view['certificates']" class="text-muted">No certificates have been issued yet.</p>
+        <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+          <thead><tr><th>Certificate</th><th>Date</th><th t-if="view['amounts']" class="text-end">This certificate</th><th t-if="view['amounts']" class="text-end">Applied to date</th><th>Status</th><th>Your response</th></tr></thead>
+          <tbody><tr t-foreach="view['certificates']" t-as="row">
+            <td><a t-att-href="'/my/jakh/certificates/%s' % row['id']" t-out="row['name']"/></td><td t-out="row['date']"/>
+            <td t-if="view['amounts']" class="text-end" t-out="row.get('period')"/><td t-if="view['amounts']" class="text-end" t-out="row.get('cumulative')"/>
+            <td t-out="row['state']"/>
+            <td><t t-if="row['response']" t-out="row['response']"/><span t-elif="row['awaiting']" class="text-muted">Awaiting</span><span t-else="" class="text-muted">—</span></td>
+          </tr></tbody>
+        </table></div>
+        <h5 class="mt-4">Variations</h5>
+        <p t-if="not view['variations']" class="text-muted">No variations to review.</p>
+        <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+          <thead><tr><th>Variation</th><th>Date</th><th t-if="view['amounts']" class="text-end">Value</th><th>Status</th><th>Your response</th></tr></thead>
+          <tbody><tr t-foreach="view['variations']" t-as="row">
+            <td><a t-att-href="'/my/jakh/variations/%s' % row['id']" t-out="row['name']"/></td><td t-out="row['date']"/>
+            <td t-if="view['amounts']" class="text-end" t-out="row.get('amount')"/><td t-out="row['state']"/>
+            <td><t t-if="row['response']" t-out="row['response']"/><span t-elif="row['awaiting']" class="text-muted">Awaiting</span><span t-else="" class="text-muted">—</span></td>
+          </tr></tbody>
+        </table></div>
+        <t t-call="jakh_portal.portal_changes"/>
+        <t t-call="jakh_portal.portal_photo_strip"/>
+      </t>
+      <t t-else="">
+        <h5 class="mt-2">In the Engineer's court</h5>
+        <p class="small text-muted"><t t-out="view['counts']['rfi']"/> RFIs · <t t-out="view['counts']['submittal']"/> submittals · <t t-out="view['counts']['ncr']"/> NCRs to verify<t t-if="view['late']"> · <span class="text-danger"><t t-out="view['late']"/> overdue</span></t></p>
+        <t t-set="rows" t-value="view['court']"/>
+        <t t-call="jakh_portal.portal_court_table"/>
+        <t t-call="jakh_portal.portal_progress"/>
+        <t t-call="jakh_portal.portal_changes"/>
+        <t t-call="jakh_portal.portal_photo_strip"/>
+      </t>
+    </t>
+  </template>
+
+  <template id="portal_photos" name="JAKH site photos">
+    <t t-call="jakh_portal.portal_frame">
+      <form method="get" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <label class="form-label mb-0" for="month">Month</label>
+        <select id="month" name="month" class="form-select w-auto" onchange="this.form.submit()">
+          <option value="">All months</option>
+          <option t-foreach="months" t-as="item" t-att-value="item" t-att-selected="item == month" t-out="item"/>
+        </select>
+        <noscript><button type="submit" class="btn btn-secondary btn-sm">Show</button></noscript>
+      </form>
+      <p t-if="not photos" class="text-muted">No photos have been shared for this period.</p>
+      <div t-else="" class="row g-2">
+        <div t-foreach="photos" t-as="photo" class="col-6 col-md-3">
+          <a t-att-href="photo['url']" target="_blank"><img t-att-src="photo['url']" class="img-fluid rounded border" loading="lazy" t-att-alt="photo['name']"/></a>
+          <div class="small text-muted" t-out="photo['date']"/>
+        </div>
+      </div>
+      <nav t-if="pages &gt; 1" class="mt-3" aria-label="Photo pages"><ul class="pagination">
+        <li t-foreach="range(1, pages + 1)" t-as="number" t-attf-class="page-item #{'active' if number == page else ''}">
+          <a class="page-link" t-att-href="'?page=%s&amp;month=%s' % (number, month)" t-out="number"/></li>
+      </ul></nav>
+    </t>
+  </template>
+
   <template id="portal_certificate" name="JAKH payment certificate">
-    <t t-call="portal.portal_layout">
-      <h3 class="mt-3"><t t-out="certificate.name"/> · <t t-if="certificate.state == 'invoiced'">Invoiced</t><span t-else="" t-field="certificate.state"/></h3>
-      <p><strong>Project: </strong><span t-out="certificate.contract_id.project_id.name"/> · <strong>Date: </strong><span t-out="certificate.date"/></p>
-      <table class="table table-sm w-auto">
-        <tr><th>Certified to date</th><td class="text-end"><span t-field="certificate.cumulative_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
-        <tr><th>Previously certified</th><td class="text-end"><span t-field="certificate.previous_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
-        <tr><th>This certificate</th><td class="text-end"><span t-field="certificate.period_gross" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
-        <tr><th>Retention</th><td class="text-end"><span t-field="certificate.retention_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
-        <tr><th>Advance recovery</th><td class="text-end"><span t-field="certificate.recovery_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td></tr>
-        <tr><th>Net before tax</th><td class="text-end"><strong><span t-field="certificate.net_before_tax" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></strong></td></tr>
+    <t t-call="jakh_portal.portal_frame">
+      <h4 class="mt-2"><t t-out="view['name']"/> · <t t-out="view['state']"/></h4>
+      <p><strong>Project: </strong><span t-out="view['project']"/> · <strong>Date: </strong><span t-out="view['date']"/></p>
+      <table t-if="view['figures']" class="table table-sm w-auto o_jakh_figures">
+        <tr t-foreach="view['figures']" t-as="row"><th t-out="row['label']"/><td class="text-end"><strong t-if="row.get('strong')" t-out="row['value']"/><t t-else="" t-out="row['value']"/></td></tr>
       </table>
-      <a class="btn btn-secondary" t-att-href="'/my/jakh/certificates/%s/pdf' % certificate.id" target="_blank">Download PDF</a>
+      <p t-else="" class="text-muted">Amounts are not shown for your access.</p>
+      <p class="small text-muted">These are the contractor's figures for this interim payment certificate. Tax is shown on the invoice.</p>
+      <p t-if="view['invoice']"><strong>Invoice: </strong><a t-att-href="view['invoice']['url']" t-out="view['invoice']['name']"/> · <span t-out="view['invoice']['payment']"/></p>
+      <a t-if="view['pdf_url']" class="btn btn-secondary" t-att-href="view['pdf_url']" target="_blank">Download PDF</a>
+      <t t-set="responses" t-value="view['responses']"/>
       <t t-call="jakh_portal.portal_responses"/>
-      <form t-if="can_respond" method="post" t-att-action="'/my/jakh/certificates/%s/respond' % certificate.id" class="mt-4">
+      <t t-call="jakh_portal.portal_error"/>
+      <form t-if="view['can_respond']" method="post" t-att-action="'/my/jakh/certificates/%s/respond' % view['id']" class="mt-4">
         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
         <label class="form-label" for="comment">Comment (required to dispute)</label>
-        <textarea id="comment" name="comment" class="form-control mb-2" rows="3" maxlength="2000"/>
+        <textarea id="comment" name="comment" class="form-control mb-2" rows="3" maxlength="4000"/>
         <button type="submit" name="decision" value="acknowledged" class="btn btn-primary">Acknowledge</button>
         <button type="submit" name="decision" value="disputed" class="btn btn-outline-danger ms-2">Dispute</button>
       </form>
@@ -82,32 +230,26 @@
   </template>
 
   <template id="portal_variation" name="JAKH variation">
-    <t t-call="portal.portal_layout">
-      <h3 class="mt-3"><t t-out="variation.name"/> · <span t-field="variation.state"/></h3>
-      <p><strong>Project: </strong><span t-out="variation.project_id.name"/> · <strong>Date: </strong><span t-out="variation.date"/></p>
-      <p t-out="variation.description"/>
-      <table class="table table-sm w-auto">
-        <tr><th>Quantity</th><td class="text-end"><span t-out="variation.quantity"/> <span t-out="variation.uom_id.name"/></td></tr>
-        <tr><th>Value</th><td class="text-end"><strong><span t-field="variation.amount" t-options="{'widget': 'monetary', 'display_currency': variation.currency_id}"/></strong></td></tr>
+    <t t-call="jakh_portal.portal_frame">
+      <h4 class="mt-2"><t t-out="view['name']"/> · <t t-out="view['state']"/></h4>
+      <p><strong>Project: </strong><span t-out="view['project']"/> · <strong>Date: </strong><span t-out="view['date']"/></p>
+      <p class="o_jakh_text" t-out="view['description']"/>
+      <table class="table table-sm w-auto o_jakh_figures">
+        <tr><th>Quantity</th><td class="text-end" t-out="view['quantity']"/></tr>
+        <tr t-if="view['amount']"><th>Value</th><td class="text-end"><strong t-out="view['amount']"/></td></tr>
       </table>
+      <p class="small text-muted">Your answer is recorded beside the variation for the contractor. It does not change the contractor's own approval.</p>
+      <t t-set="responses" t-value="view['responses']"/>
       <t t-call="jakh_portal.portal_responses"/>
-      <form t-if="can_respond" method="post" t-att-action="'/my/jakh/variations/%s/respond' % variation.id" class="mt-4">
+      <t t-call="jakh_portal.portal_error"/>
+      <form t-if="view['can_respond']" method="post" t-att-action="'/my/jakh/variations/%s/respond' % view['id']" class="mt-4">
         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
         <label class="form-label" for="comment">Comment (required to reject)</label>
-        <textarea id="comment" name="comment" class="form-control mb-2" rows="3" maxlength="2000"/>
+        <textarea id="comment" name="comment" class="form-control mb-2" rows="3" maxlength="4000"/>
         <button type="submit" name="decision" value="approved" class="btn btn-primary">Approve</button>
         <button type="submit" name="decision" value="rejected" class="btn btn-outline-danger ms-2">Reject</button>
       </form>
     </t>
-  </template>
-
-  <template id="portal_responses" name="JAKH client responses">
-    <div t-if="responses" class="mt-4">
-      <h5>Responses</h5>
-      <ul class="list-unstyled">
-        <li t-foreach="responses" t-as="response"><span t-field="response.decision"/> · <span t-out="response.user_id.name"/> · <span t-field="response.create_date"/><div t-if="response.comment" class="text-muted" t-out="response.comment"/></li>
-      </ul>
-    </div>
   </template>
 
   <!-- Subcontractor portal: subcontracts, certificates and monthly payment applications -->

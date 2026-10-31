@@ -3160,6 +3160,18 @@ msgstr "بوابة العميل"
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/models/view_as.py:0
+msgid "Consultant portal"
+msgstr "بوابة الاستشاري"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
+msgid "Owner (client) portal"
+msgstr "بوابة المالك (العميل)"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
 msgid "Subcontractor portal"
 msgstr "بوابة مقاول الباطن"
 
@@ -3271,6 +3283,7 @@ msgid "Apps"
 msgstr "التطبيقات"
 
 #. module: jakh_branding
+#. odoo-python
 #: code:addons/jakh_branding/models/dashboard_sharing.py:0
 msgid "Only dashboard administrators can publish a dashboard to a public link."
 msgstr "يمكن لمسؤولي لوحات المعلومات فقط نشر لوحة معلومات عبر رابط عام."

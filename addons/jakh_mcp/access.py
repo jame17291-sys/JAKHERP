@@ -47,9 +47,16 @@ PRIVATE_SCHEME = re.compile(r'[a-z][a-z0-9+\-]*(\.[a-z0-9+\-]+)+')
 
 def access_state(env, user):
     """(allowed, reason) for this user on this database; reasons are stable codes."""
-    parameters = env['ir.config_parameter'].sudo()
-    if parameters.get_bool(DISABLED_PARAMETER):
+    if env['ir.config_parameter'].sudo().get_bool(DISABLED_PARAMETER):
         return False, 'disabled'
+    return entitlement(env, user)
+
+
+def entitlement(env, user):
+    """(allowed, reason) without the AI connections switch: an internal user, on the demo a lead
+    with valid demo access, elsewhere an active subscription. jakh_ai's AI review uses this too,
+    so its own switch does not depend on the AI connections switch."""
+    parameters = env['ir.config_parameter'].sudo()
     user = user.sudo()
     if not user.active or user.share or not user.has_group('base.group_user'):
         return False, 'not_internal'
