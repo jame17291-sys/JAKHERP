@@ -508,6 +508,9 @@ class ProjectFinalAccount(models.Model):
         for line in purchase_lines:
             if line.order_id.state not in ('purchase', 'done'):
                 raise UserError(_('Complete or cancel every released purchase order before final closure.'))
+            if line._jakh_hire_closed():
+                # A hire is complete when its hire-in is closed: off hire, collected and billed (plan E6).
+                continue
             received = line.qty_received
             if line.jakh_requires_ses:
                 # Corrections reduce both accepted scope and posted billing.

@@ -101,9 +101,9 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.11.0', 'jakh_estimate': '20.0.2.3.0', 'jakh_operations': '20.0.6.8.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.12.0', 'jakh_estimate': '20.0.2.3.0', 'jakh_operations': '20.0.6.9.0',
                    'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.3.0', 'jakh_migration': '20.0.1.1.0',
-                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.11.0', 'jakh_portal': '20.0.2.0.0',
+                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.12.0', 'jakh_portal': '20.0.2.0.0',
                    'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
 # migrations create (a new table): one per cost type of the approved estimate for a handed-over
@@ -139,6 +139,10 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.11.0', 'jakh_estimate': '20.0.2.3.0', 'j
 # 20.0.1.11.0) adds the request tables, an approval step condition column, requisition, purchase order, booking
 # and transfer columns, one sequence, and clears one catalogue entry's stored Arabic. No business table gains
 # rows at upgrade: a company's recommended request rule is loaded with its first request.
+# S09 (hire-ins; jakh_core 20.0.2.12.0, jakh_operations 20.0.6.9.0, jakh_resources 20.0.1.12.0) adds the hire-in
+# table, requisition line hire terms (existing lines take "Purchase"), order line, plant register and company
+# columns, one sequence and two scheduled runs, and clears one catalogue entry's stored Arabic. No business table
+# gains rows at upgrade: hire-ins are made when hire orders are confirmed, their facts by the month-end run.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
                       'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',
                       'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event')

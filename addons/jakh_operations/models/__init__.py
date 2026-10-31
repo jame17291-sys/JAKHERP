@@ -31,6 +31,7 @@ from . import site_controls
 from . import site_receipt
 from . import drawings
 from . import cost_control
+from . import hire_terms
 from . import change_control
 from . import cost_snapshot
 from . import approval_bindings

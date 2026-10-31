@@ -286,8 +286,8 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Data-quality exceptions** (Z09, critique 59): costs without a cost type (apart from the requisition
   releases above, which the cost analysis classifies) and released WBS budgets not broken down by cost
   type, each with a link to its record. Diary plant not linked to a booked machine is checked from S06
-  (E3 links diary lines to machines); hire-ins without a hire order are not checked yet (hire-ins arrive
-  with E6); each slice adds its check through `_jakh_quality_queries`.
+  (E3 links diary lines to machines); plant hire ordered onto a project outside hire-ins, and hire-ins billed
+  beyond their days on hire, from S09 (E6); each slice adds its check through `_jakh_quality_queries`.
 - **VAT summary by return box** (F05, critique 59), in Reports › Commercial & cash: posted amounts and VAT
   by box of the UAE VAT201 return, read from the tax tags on journal items and signed as the engine's
   tax report does (a box formula starting with "-" turns sales credits positive; tested with a seeded
@@ -729,6 +729,73 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Settings** (Purchase settings › Internal plant hire): the capital threshold for plant (decision 1) and the
   low-value limit of tool requests.
 
+### S09 — Hire-ins and off-hire (built 1 November)
+
+Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
+
+- **Requisitions say how they acquire.** A requisition line is a purchase (the default), a hire, a lease of up to
+  12 months or a borrowing fee. Hire, lease and borrowing are paid for by time, so the line gives its hire terms:
+  the units, the first and last day, the supplier's rate basis (hour, day, week or month), the minimum the
+  supplier charges per unit, with or without the supplier's operator (wet hire) and who fuels it. Its quantity is
+  the units times the hire period in the rate basis, at least the minimum, counted as internal rates count
+  (decision 6: working hours and days on the company calendar without its public holidays; a month the calendar
+  month, or 26 working days where the company counts so). The price procurement gives is the supplier's rate per
+  unit of that basis, so the commitment approved is the rate times the period, and the order and the supplier's
+  bills count the same days. Procurement sets the rate basis and minimum with the price (Restricted pricing).
+  Fulfil of an equipment request fills the terms the request approved (a rate per day that procurement may
+  change); what the request approved (units, dates, operator, fuel) stays as approved.
+- **Leases** (decision 12, critique 41). A lease of up to 12 months is hired like any hire, with the lease flag,
+  and reported as leased. A lease of more than 12 months is refused on a project requisition: an equipment
+  request buys it through the company route, charged to no project, and it reaches projects by internal hire with
+  the lease cost on the plant cost centre. No right-of-use accounting is claimed.
+- **Hire-ins** (`jakh.hire.order`, numbered HIR-; Plant & Equipment › Requests › Hire-ins). Confirming the order
+  of such a line makes a hire-in: the supplier, units, hire dates, rate basis, the supplier's rate (people with
+  financial data only), minimum, wet or dry and fuel. When the unit arrives the plant team (or the project's
+  manager, or a Director) puts it on hire. With a machine type (from its equipment request, or chosen then) each
+  unit becomes a machine of the maintenance register with a plant register entry owned by the supplier (hired in,
+  or borrowed), at a zero internal rate, booked to the hire's project and WBS line until the hire's last day: site
+  diaries name it, the where-is locates it, and internal hire never charges it on top of the supplier's bill.
+  Items hired without a machine type are followed on the hire-in only. The off-hire is requested with the
+  supplier's off-hire reference and the moment the hire stops: the bookings end then and are completed (the unit
+  shows "Hired in, not booked" until collected). Collected, its machines leave the plant and maintenance registers.
+  Closed (the project manager, Finance or a Director) once the bills are in, what its terms committed beyond what
+  they cost (the bills, or the days on hire when more) is released against their commitment, and final closure of
+  the project counts its order lines complete.
+- **Extensions** (critique 22). A hire runs longer only on a new requisition, raised from the hire-in ("Extend
+  until", then "Raise extension requisition") for the days after its last day: one line of the same product and
+  units, on the same WBS line and supplier, starting the day after the last day; procurement prices it and it is
+  approved like any requisition. Confirming its order moves the hire's last day, and units on hire are booked for
+  the extra days. The original requisition, order and commitment never change. A lease cannot be extended past 12
+  months.
+- **Month-end figures** (critique 23). On the first of each month a scheduled run records each hire-in's days on
+  hire up to the end of the month that ended, at its terms' rates (an extension's days at the extension's rate,
+  days after the last term at the last rate, the minimum once off hire), as received cost exposure in the
+  project-control ledger: a receipt fact with the hire's cost type, its cost source (hired in, leased or borrowed),
+  the supplier and the machine. Only the change since the last run is appended, and it is never reversed when the
+  supplier bills: bills are actual cost, shown beside it, so received less billed is the hire's unbilled days.
+  There is no accrual journal in this version: the profit and loss waits for the bill. Finance or a Director may
+  record the days on hire to today between runs. The order line's received quantity follows the days on hire.
+- **Bills checked against the days on hire** (critique 45). Hire lines are not subcontract work: they are checked
+  on their hire-in instead of by service entries. Every posted supplier bill on a hire-in's order lines is compared
+  with its days on hire: after the off-hire, a term may be billed up to its days on hire to the off-hire (at least
+  its minimum); before it, up to the greater of its days on hire so far and the days ordered, so bills in advance
+  within the hire ordered pass. Billed beyond, the hire-in is flagged (Bills to check), the project's manager gets
+  a to-do, a draft bill shows the warning before it is posted, and Data quality (Z09) lists it. Z09 also lists
+  plant hire (an equipment service) ordered straight onto a project's WBS line from 1 November 2026 outside the
+  hire-in control.
+- **Off-hire reminders.** A daily run gives the project's manager and the Plant & Equipment Manager (the plant
+  team) a to-do when a hire-in on hire ends within the company's reminder days (three by default, Purchase settings
+  › Internal plant hire › Hire-ins) or has passed its last day, and when a unit off hire is not collected that many
+  days after its off-hire.
+- **Rights** (decision 3). Nobody gains rights on bookings, the plant register, maintenance equipment,
+  requisitions or the ledger: the server checks the caller's role, writes as superuser and records the real user
+  on the hire-in and in the audit trail. The plant team sees quantities and dates, never rates or amounts
+  (decision 2); procurement and project accountants read hire-ins and their bills.
+- **Workspaces and catalogue.** The Plant & Equipment Manager, project managers, planners, procurement officers,
+  purchase managers and project accountants see Hire-ins; Directors, the CFO, accountants and auditors through
+  their full menu. Catalogue entry Q04 (Hire-ins: the on-hire register, off-hire due and overdue, and supplier bills
+  checked against the days on hire) is available.
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).
@@ -739,7 +806,8 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 ## Not in scope
 
 IoT or telematics feeds, predictive failure models, insurance and third-party inspection
-certificates (Phase 3's permit and expiry register). Hired-in plant and off-hire are now in scope,
-in the plant, mobilisation and reports plan above (owner decision, 31 October 2026). Borrowing plant or
+certificates (Phase 3's permit and expiry register). Hired-in plant and off-hire are now in scope
+(owner decision 13, 31 October 2026) and built in S09 above; right-of-use accounting for leases is not
+(no IFRS 16 claim). Borrowing plant or
 tools from a sister company is out of version 1 (owner decision 17): it is another legal entity, which
 needs intercompany invoices with 5% UAE VAT unless both companies are in one VAT group.

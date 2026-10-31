@@ -289,7 +289,9 @@ class TestEquipmentRequests(TransactionCase):
         tools.with_user(self.stores).action_fulfil()
         requisition = hired.sudo().purchase_request_id
         self.assertFalse(requisition.jakh_need_approved)
-        self.price(requisition, 2000)
+        # Priced per tube and working day (plan E6): 20 tubes for the 12 working days asked, 24,000.
+        self.assertEqual(requisition.line_ids.quantity, 240)
+        self.price(requisition, 100)
         self.assertEqual(self.route(requisition).step_id.name, 'Project manager')
         transfer = tools.sudo().transfer_ids
         self.assertEqual((transfer.request_consented, transfer.needs_release, transfer.needs_acceptance, transfer.needs_plant_approval),

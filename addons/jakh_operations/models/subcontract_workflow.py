@@ -32,8 +32,11 @@ class PurchaseOrderLine(models.Model):
     jakh_amendment_id = fields.Many2one('jakh.subcontract.amendment', readonly=True, copy=False, check_company=True)
 
     def _jakh_service_lines(self):
-        # Derive authority from the project link, never from a writable flag.
-        return self.filtered(lambda line: line.jakh_request_line_id and (line.jakh_requires_ses or line.product_id.type == 'service'))
+        # Derive authority from the project link, never from a writable flag. Hire, leases and borrowing are
+        # accepted by their days on hire on their hire-in (plan E6), not by service entries.
+        from .hire_terms import TIME_BASED
+        return self.filtered(lambda line: line.jakh_request_line_id and line.jakh_request_line_id.jakh_acquisition not in TIME_BASED
+                             and (line.jakh_requires_ses or line.product_id.type == 'service'))
 
     @api.model_create_multi
     def create(self, values_list):
@@ -43,12 +46,14 @@ class PurchaseOrderLine(models.Model):
         return super().create(values_list)
 
     def _create_jakh(self, values_list):
+        from .hire_terms import TIME_BASED
         values_list = [dict(values) for values in values_list]
         for values in values_list:
             if set(values) & {'jakh_requires_ses', 'jakh_amendment_id'}:
                 raise AccessError(_('Subcontract matching and amendment references are assigned by server actions.'))
             product = self.env['product.product'].browse(values.get('product_id'))
-            if values.get('jakh_request_line_id') and product.type == 'service':
+            request_line = self.env['jakh.purchase.request.line'].browse(values.get('jakh_request_line_id'))
+            if request_line and product.type == 'service' and request_line.jakh_acquisition not in TIME_BASED:
                 values['jakh_requires_ses'] = True
         return super()._create_jakh(values_list)
 

@@ -548,6 +548,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -856,6 +857,7 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1277,6 +1279,8 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__request_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -2825,21 +2829,6 @@ msgid "Plant team, project managers, engineers"
 msgstr "فريق الآليات والمعدات، مديرو المشاريع، المهندسون"
 
 #. module: jakh_resources
-#: model:jakh.report.catalogue,name:jakh_resources.report_q04
-msgid "On-hire register, off-hire due and overdue"
-msgstr "سجل المعدات المستأجرة وإنهاء الاستئجار المستحق والمتأخر"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_q04
-msgid "Hired-in plant on site, and hires due or overdue to end."
-msgstr "الآليات المستأجرة في الموقع وعقود الاستئجار المستحق أو المتأخر إنهاؤها."
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,audience:jakh_resources.report_q04
-msgid "Plant team, procurement, project managers"
-msgstr "فريق الآليات والمعدات، المشتريات، مديرو المشاريع"
-
-#. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_q05
 msgid "Utilisation and idle by category, unit and project"
 msgstr "الاستخدام والتعطل حسب الفئة والوحدة والمشروع"
@@ -3209,6 +3198,8 @@ msgstr "مُكهّنة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__project_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3621,24 +3612,28 @@ msgstr "تكلفة الملكية"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__day
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__day
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__day
 msgid "Per day"
 msgstr "لكل يوم"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__hour
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__hour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__hour
 msgid "Per hour"
 msgstr "لكل ساعة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__month
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__month
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__month
 msgid "Per month"
 msgstr "لكل شهر"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__week
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__week
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__week
 msgid "Per week"
 msgstr "لكل أسبوع"
 
@@ -3651,6 +3646,7 @@ msgstr "فئة المنتج"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__unit_rate
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__unit_rate
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__unit_rate
 msgid "Rate"
 msgstr "السعر"
 
@@ -3658,6 +3654,7 @@ msgstr "السعر"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__basis
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__basis
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rate_basis
 msgid "Rate basis"
 msgstr "وحدة السعر"
 
@@ -4500,6 +4497,7 @@ msgstr "نقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__wbs_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__wbs_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__wbs_id
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
@@ -4937,6 +4935,7 @@ msgstr "الحجز المبدوء"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__cancelled
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__cancelled
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__line_state__cancelled
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -5314,6 +5313,7 @@ msgstr "الحركة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -5332,6 +5332,7 @@ msgstr "يحتاج موافقة المشروع المُسلِّم"
 #: code:addons/jakh_resources/models/returnables.py:0
 #: code:addons/jakh_resources/models/transfers.py:0
 #: code:addons/jakh_resources/models/equipment_requests.py:0
+#: code:addons/jakh_resources/models/hire_orders.py:0
 msgid "New"
 msgstr "جديد"
 
@@ -5370,6 +5371,7 @@ msgstr "لا شيء لتخفيض قيمته: لا يوجد مخزون قابل �
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__name
 msgid "Number"
 msgstr "الرقم"
 
@@ -5502,6 +5504,8 @@ msgstr "استلم نقلًا قيد النقل."
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__received
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__received_amount
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_list
 msgid "Received"
 msgstr "المستلم"
 
@@ -6473,31 +6477,37 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط الأنشطة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -6548,6 +6558,7 @@ msgstr "على الأقل"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -6721,6 +6732,7 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -6728,6 +6740,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -6752,6 +6765,7 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -6762,6 +6776,7 @@ msgstr "اسم العرض"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__request_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request__jakh_equipment_request_id
 #: model:ir.model.fields,field_description:jakh_resources.field_purchase_order__jakh_equipment_request_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__equipment_request_id
 msgid "Equipment and tool request"
 msgstr "طلب معدات وأدوات"
 
@@ -6807,11 +6822,13 @@ msgstr "التكلفة الخارجية"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -6840,6 +6857,7 @@ msgstr "متاحة من %s"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__fuel_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__fuel_by
 msgid "Fuel by"
 msgstr "الوقود على"
 
@@ -6893,11 +6911,14 @@ msgstr "التنفيذ"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__hire
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__acquisition__hire
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
 msgid "Hire"
 msgstr "استئجار"
 
@@ -6910,27 +6931,33 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__id
 msgid "ID"
 msgstr "المعرّف"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة تدل على نشاط استثنائي."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
 
@@ -6951,6 +6978,7 @@ msgstr "الاستئجار الداخلي"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -6981,6 +7009,7 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -6988,11 +7017,13 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__lease
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__is_lease
 msgid "Lease"
 msgstr "إيجار"
 
@@ -7027,16 +7058,19 @@ msgstr "آلة أو مادة في طلب معدات وأدوات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة Material Symbols مثل checklist"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -7070,21 +7104,25 @@ msgstr "يحتاج موافقة فريق الآليات والمعدات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -7117,6 +7155,7 @@ msgstr "ليس طلبًا منخفض القيمة للعدد والمواد فق
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__fuel_by__na
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__fuel_by__na
 msgid "Not applicable"
 msgstr "لا ينطبق"
 
@@ -7140,21 +7179,25 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراء"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
@@ -7306,6 +7349,7 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -7330,6 +7374,7 @@ msgstr "طلب معدات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__line_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__request_line_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__request_line_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__equipment_request_line_id
 msgid "Request line"
 msgstr "بند الطلب"
 
@@ -7340,6 +7385,7 @@ msgstr "مقدّم الطلب"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__purchase_request_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__request_id
 msgid "Requisition"
 msgstr "طلب شراء"
 
@@ -7351,11 +7397,13 @@ msgstr "طلبات الشراء"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/equipment_requests.py:0
+#: code:addons/jakh_resources/models/hire_orders.py:0
 msgid "Requisitions for a request are raised by its Fulfil."
 msgstr "تُنشأ طلبات الشراء للطلب من إجراء التنفيذ فيه."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -7366,6 +7414,7 @@ msgstr "إعادة لإجراء تغييرات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -7414,6 +7463,7 @@ msgstr "المواصفات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_state
 msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
 
@@ -7458,6 +7508,7 @@ msgstr "المبنى أو المنطقة المطلوب فيها."
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__fuel_by__company
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__fuel_by__company
 msgid "The company"
 msgstr "الشركة"
 
@@ -7507,6 +7558,7 @@ msgstr "تُحدَّد حالة الطلب بإجراءاته."
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__fuel_by__supplier
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__fuel_by__supplier
 msgid "The supplier"
 msgstr "المورد"
 
@@ -7566,11 +7618,13 @@ msgstr "تُنشأ عمليات النقل للطلب من إجراء التنف
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__source_resource_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__units
 msgid "Units"
 msgstr "الوحدات"
 
@@ -7795,3 +7849,849 @@ msgstr "الطلب المعتمد الذي ينفّذه هذا النقل."
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__request_consented
 msgid "The request's approvers consented for the receiving project and the plant team, so only the releasing project consents here. Cleared when the transfer goes back to draft."
 msgstr "وافق معتمدو الطلب عن المشروع المستلم وفريق الآليات والمعدات، فلا يوافق هنا إلا المشروع المُسلِّم. يُمسح إذا أُعيد النقل إلى المسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s (%(supplier)s) ended on %(day)s and is still on hire: request its off-hire, or extend it."
+msgstr "انتهى %(hire)s (%(supplier)s) في %(day)s ولا يزال قيد الاستئجار: اطلب إنهاء استئجاره، أو مدّده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s (%(supplier)s) ends on %(day)s: request its off-hire, or extend it on a new requisition."
+msgstr "ينتهي %(hire)s (%(supplier)s) في %(day)s: اطلب إنهاء استئجاره، أو مدّده بطلب شراء جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s ended on %(day)s, before its unit arrived: extend it on a new requisition first."
+msgstr "انتهى %(hire)s في %(day)s قبل وصول وحدته: مدّده بطلب شراء جديد أولًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s extension to %(day)s"
+msgstr "تمديد %(hire)s حتى %(day)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s is %(state)s: it is not extended any more. Cancel %(requisition)s."
+msgstr "حالة %(hire)s هي %(state)s: لم يعد يُمدَّد. ألغِ %(requisition)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s is %(state)s: request its off-hire rather than cancel the order of its days."
+msgstr "حالة %(hire)s هي %(state)s: اطلب إنهاء استئجاره بدلًا من إلغاء أمر شراء أيامه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s is %(state)s: that does not change now."
+msgstr "حالة %(hire)s هي %(state)s: لا يتغير ذلك الآن."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s went off hire on %(day)s (reference %(reference)s) and is not collected: ask %(supplier)s to collect it."
+msgstr "أُنهي استئجار %(hire)s في %(day)s (المرجع %(reference)s) ولم تُسترجع الوحدة: اطلب من %(supplier)s استرجاعها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s: %(excess)s billed after the off-hire reference %(reference)s of %(day)s."
+msgstr "%(hire)s: فوترة %(excess)s بعد مرجع إنهاء الاستئجار %(reference)s بتاريخ %(day)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s: %(excess)s billed beyond both the days on hire and the hire ordered."
+msgstr "%(hire)s: فوترة %(excess)s تتجاوز أيام الاستئجار والاستئجار المطلوب معًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(product)s, extension of %(hire)s from %(first)s to %(last)s"
+msgstr "%(product)s، تمديد %(hire)s من %(first)s إلى %(last)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(requisition)s extends %(hire)s: one line hiring the same units of %(product)s from %(supplier)s on the same WBS line, from the day after its last day (%(day)s)."
+msgstr "%(requisition)s يمدّد %(hire)s: بند واحد يستأجر الوحدات نفسها من %(product)s من %(supplier)s على بند هيكل تجزئة العمل نفسه، ابتداءً من اليوم التالي لآخر يوم فيه (%(day)s)."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%s closed"
+msgstr "أُغلق %s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%s goes off hire after it went on hire."
+msgstr "يُنهى استئجار %s بعد بدء استئجاره."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%s hires machines of a type: hire them as whole units."
+msgstr "%s يستأجر آليات من نوع معيّن: استأجرها كوحدات كاملة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%s is being extended already: its extension requisition is not confirmed yet."
+msgstr "يجري تمديد %s بالفعل: لم يُؤكَّد طلب شراء التمديد بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%s is not waiting for its unit."
+msgstr "%s لا ينتظر وحدته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "A hire-in is cancelled with its purchase order, never deleted."
+msgstr "يُلغى الاستئجار الخارجي مع أمر الشراء الخاص به، ولا يُحذف أبدًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "A hire-in is extended from the hire-in itself."
+msgstr "يُمدَّد الاستئجار الخارجي من سجل الاستئجار نفسه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__is_lease
+msgid "A lease of up to 12 months, hired like any hire. Longer leases are bought through the company route and charged by internal hire (decision 12)."
+msgstr "إيجار لمدة تصل إلى 12 شهرًا، يُستأجر مثل أي استئجار. أما الإيجارات الأطول فتُشترى عبر مسار الشركة وتُحمَّل بالتأجير الداخلي (القرار 12)."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_hire_orders
+msgid "A requisition line that hires, leases for up to 12 months or borrows for a fee becomes a hire-in when its purchase order is confirmed. The plant team puts it on hire when the unit arrives and requests its off-hire with the supplier's reference. Days on hire are recorded at each month-end as received cost, and supplier bills are checked against them. A hire runs longer only on a new requisition."
+msgstr "يصبح بند طلب الشراء الذي يستأجر أو يؤجر لمدة تصل إلى 12 شهرًا أو يستعير برسم استئجارًا خارجيًا عند تأكيد أمر الشراء. يبدأ فريق الآليات والمعدات الاستئجار عند وصول الوحدة ويطلب إنهاءه بمرجع المورد. تُسجَّل أيام الاستئجار في نهاية كل شهر كتكلفة مستلمة، وتُطابق فواتير المورد معها. لا يُمدَّد الاستئجار إلا بطلب شراء جديد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__acquisition
+msgid "Acquired by"
+msgstr "طريقة الاقتناء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "An extension order was cancelled: the hire ends on %s."
+msgstr "أُلغي أمر تمديد: ينتهي الاستئجار في %s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__bill_check
+msgid "Bill check"
+msgstr "مطابقة الفواتير"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__bill_note
+msgid "Bill check note"
+msgstr "ملاحظة مطابقة الفواتير"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__billed_amount
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_list
+msgid "Billed"
+msgstr "المفوتر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__bill_check__after_off_hire
+msgid "Billed after the off-hire reference"
+msgstr "مفوتر بعد مرجع إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__bill_excess
+msgid "Billed beyond"
+msgstr "المفوتر زيادةً"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__bill_check__ahead
+msgid "Billed beyond the days on hire"
+msgstr "مفوتر بما يتجاوز أيام الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__billed_quantity
+msgid "Billed quantity"
+msgstr "الكمية المفوترة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Bills to check"
+msgstr "فواتير للمراجعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__acquisition__borrow
+msgid "Borrowing fee"
+msgstr "رسم استعارة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Cancelled with %s."
+msgstr "أُلغي مع %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Choose a machine type of the hire-in's company."
+msgstr "اختر نوع آلية تابعًا لشركة الاستئجار الخارجي."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Close a hire-in once its unit is collected and its bills are in."
+msgstr "أغلق الاستئجار الخارجي بعد استرجاع وحدته وورود فواتيره."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Close the hire-in? Its last days on hire are recorded, and nothing is billed on it after this."
+msgstr "إغلاق الاستئجار الخارجي؟ تُسجَّل آخر أيام استئجاره، ولا يُفوتر عليه شيء بعد ذلك."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__closed_by
+msgid "Closed by"
+msgstr "أغلقه"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Closed by %s."
+msgstr "أغلقه %s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__closed_at
+msgid "Closed on"
+msgstr "تاريخ الإغلاق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Collect the hired unit"
+msgstr "استرجاع الوحدة المستأجرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__collected
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Collected"
+msgstr "استرجعها المورد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__collected_at
+msgid "Collected on"
+msgstr "تاريخ الاسترجاع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Collected on %(moment)s, recorded by %(user)s."
+msgstr "استُرجعت في %(moment)s، وسجّل ذلك %(user)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__collected_by
+msgid "Collection recorded by"
+msgstr "سجّل الاسترجاع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Days on hire and bills"
+msgstr "أيام الاستئجار والفواتير"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__received_amount
+msgid "Days on hire recorded as received cost exposure by the month-end runs."
+msgstr "أيام الاستئجار المسجلة كتعرض لتكلفة مستلمة في عمليات نهاية الشهر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__unbilled_amount
+msgid "Days on hire recorded at month-end that the supplier has not billed yet."
+msgstr "أيام الاستئجار المسجلة في نهاية الشهر التي لم يفوترها المورد بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Days on hire to %s, not billed"
+msgstr "أيام الاستئجار حتى %s، غير مفوترة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_account_bank_statement_line__jakh_hire_bill_note
+#: model:ir.model.fields,help:jakh_resources.field_account_move__jakh_hire_bill_note
+msgid "Days this bill charges beyond the days on hire of its hire-ins."
+msgstr "الأيام التي تحمّلها هذه الفاتورة بما يتجاوز أيام استئجار سجلات الاستئجار الخارجي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Enter the new last day of %s, after its current last day."
+msgstr "أدخل آخر يوم جديد لـ %s بعد آخر يوم حالي فيه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Enter the supplier's off-hire reference of %s."
+msgstr "أدخل مرجع المورد لإنهاء استئجار %s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request_line__jakh_equipment_request_line_id
+msgid "Equipment request line"
+msgstr "بند طلب المعدات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Extend a hire-in that is waiting for its unit or on hire."
+msgstr "مدّد استئجارًا خارجيًا ينتظر وحدته أو قيد الاستئجار."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__extend_to
+msgid "Extend until"
+msgstr "تمديد حتى"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Extended to %(day)s by %(order)s."
+msgstr "مُدّد حتى %(day)s بموجب %(order)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Extended to %s, the lease would run over 12 months: a lease that long is bought through the company route and charged by internal hire (decision 12)."
+msgstr "بالتمديد حتى %s سيتجاوز الإيجار 12 شهرًا: الإيجار بهذه المدة يُشترى عبر مسار الشركة ويُحمَّل بالتأجير الداخلي (القرار 12)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request__jakh_hire_order_id
+msgid "Extends hire-in"
+msgstr "يمدّد الاستئجار الخارجي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__extension_ids
+msgid "Extension requisitions"
+msgstr "طلبات شراء التمديد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Extension to %(day)s asked for on %(requisition)s by %(user)s. Procurement prices it; the hire runs longer once its order is confirmed."
+msgstr "طلب %(user)s التمديد حتى %(day)s في %(requisition)s. تسعّره المشتريات، ويُمدَّد الاستئجار عند تأكيد أمر الشراء الخاص به."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Extensions"
+msgstr "التمديدات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__hire_from
+msgid "First day of the hire ordered."
+msgstr "أول يوم في الاستئجار المطلوب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__unit_reference
+msgid "Fleet or plate number of the unit, kept on its machine."
+msgstr "رقم الأسطول أو اللوحة للوحدة، ويُحفظ على الآلية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Hire closed: what it did not use is no longer committed."
+msgstr "أُغلق الاستئجار: لم يعد ما لم يُستخدم منه ملتزمًا به."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__term_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Hire terms"
+msgstr "شروط الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_hire_order
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__jakh_hire_order_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_resource__jakh_hire_order_id
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order_line__jakh_hire_order_id
+msgid "Hire-in"
+msgstr "استئجار خارجي"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_data_quality_issue__kind__hire_bill_to_check
+msgid "Hire-in billed beyond its days on hire"
+msgstr "استئجار خارجي مفوتر بما يتجاوز أيام استئجاره"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_account_bank_statement_line__jakh_hire_bill_note
+#: model:ir.model.fields,field_description:jakh_resources.field_account_move__jakh_hire_bill_note
+msgid "Hire-in check"
+msgstr "مطابقة الاستئجار الخارجي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order__jakh_hire_count
+msgid "Hire-in count"
+msgstr "عدد سجلات الاستئجار الخارجي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Hire-in for %(order)s, confirmed by %(user)s. The plant team puts it on hire when the unit arrives."
+msgstr "استئجار خارجي لـ %(order)s، أكّده %(user)s. يبدأ فريق الآليات والمعدات الاستئجار عند وصول الوحدة."
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_hire_orders
+#: model:ir.ui.menu,name:jakh_resources.menu_hire_orders
+#: model:jakh.report.catalogue,name:jakh_resources.report_q04
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_order_form_hire_orders
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_hire_reminders
+msgid "Hire-ins"
+msgstr "الاستئجار الخارجي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Hire-ins are made when their purchase order is confirmed."
+msgstr "تُنشأ سجلات الاستئجار الخارجي عند تأكيد أمر الشراء الخاص بها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__product_id
+msgid "Hired as"
+msgstr "مستأجر بصفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__hire_from
+msgid "Hired from"
+msgstr "مستأجر من"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__resource_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Hired units"
+msgstr "الوحدات المستأجرة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Hired units join the plant register when their hire-in goes on hire."
+msgstr "تنضم الوحدات المستأجرة إلى سجل الآليات عند بدء استئجارها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__hire_to
+msgid "Hired until"
+msgstr "مستأجر حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__bill_excess
+msgid "In the rate basis: billed beyond the off-hire reference, or before off-hire beyond both the days on hire and the hire ordered."
+msgstr "بوحدة السعر: ما فُوتر بعد مرجع إنهاء الاستئجار، أو قبل إنهائه بما يتجاوز أيام الاستئجار والاستئجار المطلوب معًا."
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_hire_reminders_ir_actions_server
+msgid "JAKH: off-hire reminders"
+msgstr "JAKH: تذكيرات إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.actions.server,name:jakh_resources.cron_hire_exposure_ir_actions_server
+msgid "JAKH: record days on hire of hire-ins"
+msgstr "JAKH: تسجيل أيام الاستئجار الخارجي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__hire_to
+msgid "Last day of the hire ordered, extensions included. A hire runs longer only on a new requisition."
+msgstr "آخر يوم في الاستئجار المطلوب، شاملًا التمديدات. لا يُمدَّد الاستئجار إلا بطلب شراء جديد."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__acquisition__lease
+msgid "Lease of up to 12 months"
+msgstr "إيجار لمدة تصل إلى 12 شهرًا"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Leases"
+msgstr "الإيجارات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__equipment_category_id
+msgid "Machine type"
+msgstr "نوع الآلية"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__bill_check__ok
+msgid "Matches the days on hire"
+msgstr "مطابقة لأيام الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__minimum_quantity
+msgid "Minimum per unit"
+msgstr "الحد الأدنى لكل وحدة"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_hire_orders
+msgid "No hire-ins yet"
+msgstr "لا يوجد استئجار خارجي بعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__off_hire_at
+msgid "Off hire from"
+msgstr "إنهاء الاستئجار من"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Off hire from %(moment)s, reference %(reference)s, requested by %(user)s."
+msgstr "إنهاء الاستئجار من %(moment)s، المرجع %(reference)s، بطلب من %(user)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Off hire on %(hire)s, reference %(reference)s"
+msgstr "إنهاء الاستئجار في %(hire)s، المرجع %(reference)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Off hire, to collect"
+msgstr "منتهي الاستئجار، بانتظار الاسترجاع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Off hire: complete this booking with its evidence. %s"
+msgstr "انتهى الاستئجار: أكمل هذا الحجز بمستنداته. %s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Off-hire due"
+msgstr "موعد إنهاء الاستئجار"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Off-hire overdue"
+msgstr "تأخر إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__off_hire_reference
+msgid "Off-hire reference"
+msgstr "مرجع إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_hire_reminder_days
+#: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__jakh_hire_reminder_days
+msgid "Off-hire reminders (days)"
+msgstr "تذكيرات إنهاء الاستئجار (أيام)"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__off_hire_requested
+msgid "Off-hire requested"
+msgstr "طُلب إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__off_hire_requested_by
+msgid "Off-hire requested by"
+msgstr "طلب إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__off_hire_requested_at
+msgid "Off-hire requested on"
+msgstr "تاريخ طلب إنهاء الاستئجار"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "On and off hire"
+msgstr "بدء الاستئجار وإنهاؤه"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__on_hire
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "On hire"
+msgstr "قيد الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__on_hire_at
+msgid "On hire from"
+msgstr "بدء الاستئجار من"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "On hire from %(moment)s, put on hire by %(user)s."
+msgstr "بدء الاستئجار من %(moment)s، بدأه %(user)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__on_hire_quantity
+msgid "On hire to date"
+msgstr "الاستئجار حتى تاريخه"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q04
+msgid "On-hire register: plant hired in on site, off-hire due and overdue, and supplier bills checked against the days on hire."
+msgstr "سجل الاستئجار: الآليات المستأجرة في الموقع، وإنهاء الاستئجار المستحق والمتأخر، وفواتير الموردين المطابقة لأيام الاستئجار."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__purchase_line_id
+msgid "Order line"
+msgstr "بند أمر الشراء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Order lines join a hire-in when their order is confirmed."
+msgstr "تنضم بنود أمر الشراء إلى الاستئجار الخارجي عند تأكيد الأمر."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Ordered"
+msgstr "المطلوب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_data_quality_issue__kind__hire_without_order
+msgid "Plant hire charged to a project without a hire-in"
+msgstr "استئجار آليات محمّل على مشروع دون سجل استئجار خارجي"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q04
+msgid "Plant team, procurement, project managers, Finance"
+msgstr "فريق الآليات والمعدات، المشتريات، مديرو المشاريع، المالية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__billed_amount
+msgid "Posted supplier bills on the hire-in's order lines."
+msgstr "فواتير الموردين المرحّلة على بنود أوامر شراء الاستئجار الخارجي."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__purchase_order_id
+msgid "Purchase order"
+msgstr "أمر الشراء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Put %s on hire when the unit arrives, not before."
+msgstr "ابدأ استئجار %s عند وصول الوحدة، وليس قبل ذلك."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Put on hire"
+msgstr "بدء الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__on_hire_by
+msgid "Put on hire by"
+msgstr "بدأ الاستئجار"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Raise extension requisition"
+msgstr "إنشاء طلب شراء للتمديد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__exposure_date
+msgid "Received to"
+msgstr "مستلم حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__unbilled_amount
+msgid "Received, not billed"
+msgstr "مستلم وغير مفوتر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Record a collection that has happened, after the unit went on hire."
+msgstr "سجّل استرجاعًا تم فعلًا، بعد بدء استئجار الوحدة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Record days on hire to today"
+msgstr "تسجيل أيام الاستئجار حتى اليوم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Record the collection of a unit whose off-hire was requested."
+msgstr "سجّل استرجاع وحدة طُلب إنهاء استئجارها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Request off-hire"
+msgstr "طلب إنهاء الاستئجار"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Request the off-hire of a unit on hire."
+msgstr "اطلب إنهاء استئجار وحدة قيد الاستئجار."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__partner_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Supplier bill to check"
+msgstr "فاتورة مورد للمراجعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__unit_reference
+msgid "Supplier's unit reference"
+msgstr "مرجع وحدة المورد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "Terms"
+msgstr "الشروط"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "The hire stops at the off-hire time entered (or now), and the units' bookings end then. Request off-hire?"
+msgstr "يتوقف الاستئجار في وقت الإنهاء المدخل (أو الآن)، وتنتهي حجوزات الوحدات عندئذ. طلب إنهاء الاستئجار؟"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_assignment__jakh_hire_order_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_site_resource__jakh_hire_order_id
+msgid "The hire-in that brought this unit: hired in, or borrowed."
+msgstr "سجل الاستئجار الخارجي الذي جلب هذه الوحدة: مستأجرة أو مستعارة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_purchase_order_line__jakh_hire_order_id
+msgid "The hire-in whose units, or extra days, this line hires."
+msgstr "سجل الاستئجار الخارجي الذي يستأجر هذا البند وحداته أو أيامه الإضافية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__exposure_date
+msgid "The last day the month-end run recorded the days on hire to."
+msgstr "آخر يوم سجّلت عملية نهاية الشهر أيام الاستئجار حتى تاريخه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_purchase_request_line__jakh_equipment_request_line_id
+msgid "The line of the approved equipment and tool request this requisition line hires."
+msgstr "بند طلب المعدات والأدوات المعتمد الذي يستأجره بند طلب الشراء هذا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__extend_to
+msgid "The new last day. \"Raise extension requisition\" asks for the days after the current last day on a new requisition."
+msgstr "آخر يوم جديد. يطلب \"إنشاء طلب شراء للتمديد\" الأيام التالية لآخر يوم حالي في طلب شراء جديد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__term_ids
+msgid "The order line that hired the units, and those of its extensions."
+msgstr "بند أمر الشراء الذي استأجر الوحدات، وبنود تمديداته."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_res_company__jakh_hire_reminder_days
+#: model:ir.model.fields,help:jakh_resources.field_res_config_settings__jakh_hire_reminder_days
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_hire_reminders
+msgid "The project manager and the plant team get a to-do this many days before a hire-in ends, and when a unit off hire is not collected this many days after its off-hire."
+msgstr "يتلقى مدير المشروع وفريق الآليات والمعدات مهمة قبل انتهاء الاستئجار الخارجي بهذا العدد من الأيام، وعندما لا تُسترجع وحدة منتهية الاستئجار بعد هذا العدد من الأيام من إنهاء استئجارها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__purchase_line_id
+msgid "The purchase order line that hired the units."
+msgstr "بند أمر الشراء الذي استأجر الوحدات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "The status, terms and figures of a hire-in are set by its actions."
+msgstr "تُحدَّد حالة الاستئجار الخارجي وشروطه وأرقامه من خلال إجراءاته."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__off_hire_reference
+msgid "The supplier's off-hire number. Days billed after it are flagged."
+msgstr "رقم إنهاء الاستئجار لدى المورد. تُعلَّم الأيام المفوترة بعده."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__unit_rate
+msgid "The supplier's rate per unit of the rate basis, from the order line. An extension has its own."
+msgstr "سعر المورد لكل وحدة من وحدة السعر، من بند أمر الشراء. وللتمديد سعره الخاص."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__equipment_category_id
+msgid "The type of machine hired. Each unit becomes a machine of the plant register when it is put on hire, so it can be entered on site diaries and located. Empty: items, followed on the hire-in only."
+msgstr "نوع الآلية المستأجرة. تصبح كل وحدة آلية في سجل الآليات عند بدء استئجارها، لتُدخل في يوميات الموقع ويُعرف مكانها. فارغ: مواد تُتابع في سجل الاستئجار الخارجي فقط."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+msgid "The unit arrived: it goes on hire now (or at the time entered), and a machine type books each unit to the project. Put on hire?"
+msgstr "وصلت الوحدة: يبدأ استئجارها الآن (أو في الوقت المدخل)، ويحجز نوع الآلية كل وحدة للمشروع. بدء الاستئجار؟"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_purchase_request__jakh_hire_order_id
+msgid "This requisition asks for more days of a hire-in."
+msgstr "يطلب طلب الشراء هذا أيامًا إضافية لاستئجار خارجي."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__on_hire_quantity
+msgid "Units times the days (or hours, weeks, months) on hire up to today or the off-hire, in the rate basis, counted as internal rates count."
+msgstr "الوحدات مضروبة في أيام (أو ساعات أو أسابيع أو أشهر) الاستئجار حتى اليوم أو حتى إنهاء الاستئجار، بوحدة السعر، وتُحسب كما تُحسب الأسعار الداخلية."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+msgid "Waiting for the unit"
+msgstr "بانتظار الوحدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__off_hire_at
+msgid "When the hire stops, as the supplier's off-hire reference says. Empty when requesting it: now."
+msgstr "وقت توقف الاستئجار، كما يذكر مرجع إنهاء الاستئجار لدى المورد. فارغ عند الطلب: الآن."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__collected_at
+msgid "When the supplier took the unit away. Empty when recording it: now."
+msgstr "وقت استرجاع المورد للوحدة. فارغ عند التسجيل: الآن."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__on_hire_at
+msgid "When the unit arrived. Empty when putting it on hire: now."
+msgstr "وقت وصول الوحدة. فارغ عند بدء الاستئجار: الآن."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__operator_included
+msgid "With operator (wet hire)"
+msgstr "مع مشغّل (استئجار بمشغّل)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "days"
+msgstr "أيام"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "hours"
+msgstr "ساعات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "months"
+msgstr "أشهر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "weeks"
+msgstr "أسابيع"

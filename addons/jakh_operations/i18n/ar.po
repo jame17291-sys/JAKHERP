@@ -2738,6 +2738,7 @@ msgstr "يجب ألا تكون الكميات وأسعار الوحدات سال
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__quantity
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__hire_quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -20055,21 +20056,25 @@ msgstr "يمكن إنهاء الحجز المخصَّص وحده مبكرًا، 
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__day
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__hire_rate_basis__day
 msgid "Per day"
 msgstr "لكل يوم"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__hour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__hire_rate_basis__hour
 msgid "Per hour"
 msgstr "لكل ساعة"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__month
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__hire_rate_basis__month
 msgid "Per month"
 msgstr "لكل شهر"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_resource_assignment__rate_basis__week
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__hire_rate_basis__week
 msgid "Per week"
 msgstr "لكل أسبوع"
 
@@ -20085,6 +20090,8 @@ msgstr "السعر"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__rate_basis
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__hire_rate_basis
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__hire_rate_basis
 msgid "Rate basis"
 msgstr "وحدة السعر"
 
@@ -20324,3 +20331,155 @@ msgstr "أُنشئ %s لطلب معدات وأدوات معتمد اعتمد م�
 #: code:addons/jakh_operations/models/procurement.py:0
 msgid "Procurement chooses the supplier of %s and prices every line before it is submitted: its approval rule follows its value."
 msgstr "تختار المشتريات مورّد %s وتسعّر كل بنوده قبل تقديمه، لتتبع قاعدة اعتماده قيمته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "%s has no working time in its rate basis from its first to its last day: give other dates or a minimum per unit."
+msgstr "لا يتضمن %s وقت عمل في وحدة السعر من أول يوم إلى آخر يوم: أدخل تواريخ أخرى أو حدًا أدنى لكل وحدة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "%s is hired, leased or borrowed: ask for it as a service product, which is not received into stock."
+msgstr "%s مستأجر أو مؤجَّر أو مستعار: اطلبه كمنتج خدمة لا يُستلم في المخزون."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "A hire ends on or after its first day, for a positive number of units and a minimum that is not negative."
+msgstr "ينتهي الاستئجار في يومه الأول أو بعده، لعدد موجب من الوحدات وبحد أدنى غير سالب."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/execution_controls.py:0
+msgid "A hire, lease or borrowing is accepted by its days on hire on its hire-in, not by a service entry."
+msgstr "يُقبل الاستئجار أو الإيجار أو الاستعارة بأيام الاستئجار في سجل الاستئجار الخارجي، وليس بإدخال خدمة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "A lease of more than 12 months is charged like owned plant (decision 12): it is bought through the company route of an equipment request, not on a project requisition."
+msgstr "يُحمَّل الإيجار الذي يزيد على 12 شهرًا مثل الآليات المملوكة (القرار 12): يُشترى عبر مسار الشركة في طلب المعدات، وليس في طلب شراء المشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__jakh_acquisition
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__jakh_acquisition
+msgid "Acquired by"
+msgstr "طريقة الاقتناء"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__jakh_acquisition__borrow
+msgid "Borrowing fee"
+msgstr "رسم استعارة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__hire_from
+msgid "First day of the hire."
+msgstr "أول يوم في الاستئجار."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__fuel_by
+msgid "Fuel by"
+msgstr "الوقود على"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "Give the first and last day of the hire of %s and the supplier's rate basis."
+msgstr "أدخل أول يوم وآخر يوم في استئجار %s ووحدة سعر المورد."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__jakh_acquisition__hire
+msgid "Hire"
+msgstr "استئجار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__hire_from
+msgid "Hired from"
+msgstr "مستأجر من"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__hire_to
+msgid "Hired until"
+msgstr "مستأجر حتى"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__hire_units
+msgid "How many units are hired, leased or borrowed: machines, or items such as props."
+msgstr "عدد الوحدات المستأجرة أو المؤجَّرة أو المستعارة: آليات، أو مواد مثل الدعامات."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__hire_to
+msgid "Last day of the hire. A hire runs longer only on a new requisition."
+msgstr "آخر يوم في الاستئجار. لا يُمدَّد الاستئجار إلا بطلب شراء جديد."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__jakh_acquisition__lease
+msgid "Lease of up to 12 months"
+msgstr "إيجار لمدة تصل إلى 12 شهرًا"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__minimum_hire_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__minimum_hire_quantity
+msgid "Minimum per unit"
+msgstr "الحد الأدنى لكل وحدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__fuel_by__na
+msgid "Not applicable"
+msgstr "لا ينطبق"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__jakh_acquisition__purchase
+msgid "Purchase"
+msgstr "شراء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_cost__jakh_acquisition
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__jakh_acquisition
+msgid "Purchase, or paid for by time: hire, a lease of up to 12 months, or a borrowing fee. Paid for by time, the line gives its hire terms and its quantity follows from them."
+msgstr "شراء، أو دفع حسب المدة: استئجار، أو إيجار لمدة تصل إلى 12 شهرًا، أو رسم استعارة. عند الدفع حسب المدة يحدد البند شروط الاستئجار وتُحسب كميته منها."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__fuel_by__company
+msgid "The company"
+msgstr "الشركة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_cost__minimum_hire_quantity
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__minimum_hire_quantity
+msgid "The least the supplier charges per unit, in the rate basis (a minimum hire of one month, say)."
+msgstr "أقل ما يحمّله المورد لكل وحدة، بوحدة السعر (حد أدنى للاستئجار شهر واحد مثلًا)."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "The quantity of a hire, lease or borrowing follows its units, dates and rate basis."
+msgstr "كمية الاستئجار أو الإيجار أو الاستعارة تُحسب من وحداته وتواريخه ووحدة سعره."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__fuel_by__supplier
+msgid "The supplier"
+msgstr "المورد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__operator_included
+msgid "The supplier's operator comes with the unit and is on the supplier's bill."
+msgstr "يأتي مشغّل المورد مع الوحدة ويُحتسب في فاتورة المورد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__hire_units
+msgid "Units hired"
+msgstr "الوحدات المستأجرة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_cost__hire_rate_basis
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request_line__hire_rate_basis
+msgid "What the supplier's rate is per: hour, day, week or month. Hours and days count working time on the company calendar without its public holidays; a month is the calendar month, or 26 working days where the company counts so. The price is the rate per unit of this basis."
+msgstr "الوحدة التي يُحسب بها سعر المورد: ساعة أو يوم أو أسبوع أو شهر. تُحسب الساعات والأيام من وقت العمل في تقويم الشركة دون العطلات الرسمية؛ والشهر هو الشهر التقويمي، أو 26 يوم عمل حيث تحسب الشركة كذلك. السعر هو سعر كل وحدة من هذه الوحدة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__operator_included
+msgid "With operator (wet hire)"
+msgstr "مع مشغّل (استئجار بمشغّل)"

@@ -352,6 +352,12 @@ class ProjectControlEntry(models.Model):
         if product.categ_id._jakh_is_transport():
             # Haulage that moves plant between sites (plan E5): commitment, receipt and bill all say transport.
             return 'transport'
+        # A line that says it hires, leases or borrows (plan E6): its commitment, its hire-in's month-end exposure
+        # and its bills report that source.
+        from .hire_terms import ACQUISITION_COST_SOURCES
+        request_line = line if line._name == 'jakh.purchase.request.line' else line.jakh_request_line_id
+        if request_line.jakh_acquisition in ACQUISITION_COST_SOURCES:
+            return ACQUISITION_COST_SOURCES[request_line.jakh_acquisition]
         if not cost_type or cost_type == 'preliminaries':
             cost_type = product_cost_type(product)
         if cost_type == 'subcontract':

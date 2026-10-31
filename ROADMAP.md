@@ -125,7 +125,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    line and supplier that procurement prices before submitting and whose approved need cannot change,
    capital purchases charged to no project that buy only the approved lines and need a Director above
    what a Director approved, lines fulfilled or cancelled one by one and opened again when their
-   documents are cancelled). Details: `docs/PLANT.md`.
+   documents are cancelled); S09 hire-ins and off-hire (requisition hire terms that price the supplier's
+   rate per day, week or month, hire-ins from confirmed orders put on and off hire by the plant team,
+   hired machines at a zero internal rate on diaries and the where-is, extensions on new requisitions,
+   month-end days on hire as received cost exposure, bills checked against the days on hire, off-hire
+   reminders, leases over 12 months refused on projects). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

@@ -613,7 +613,10 @@ class ResourceAssignment(models.Model):
         booking = self.sudo()
         if self.state != 'approved' or not self.completion_reference:
             raise UserError(_('Complete an allocated booking with its completion evidence.'))
-        if booking.rate_basis == 'hour' and not booking.actual_cost_override and booking.actual_hours <= 0:
+        currency = booking.company_id.currency_id
+        # A unit at a zero rate (hired in or borrowed, plan E6) is charged nothing, so it needs no hours to complete.
+        rated = not (currency.is_zero(booking.unit_rate) and currency.is_zero(booking.standby_rate))
+        if booking.rate_basis == 'hour' and not booking.actual_cost_override and booking.actual_hours <= 0 and rated:
             uncovered = booking._jakh_uncovered_periods()
             if uncovered:
                 raise UserError(_('Enter the actual hours of %(booking)s: no approved site diary names the machine from %(start)s '

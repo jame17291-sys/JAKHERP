@@ -112,6 +112,9 @@ class SubcontractServiceEntry(models.Model):
             _require_project_scope(row)
             if row.purchase_line_id.product_id.type != 'service':
                 raise ValidationError(_('A subcontract service entry can be used only for a service product.'))
+            from .hire_terms import TIME_BASED
+            if request_line.jakh_acquisition in TIME_BASED:
+                raise ValidationError(_('A hire, lease or borrowing is accepted by its days on hire on its hire-in, not by a service entry.'))
             if row.quantity <= 0:
                 raise ValidationError(_('A subcontract service entry requires a positive accepted quantity.'))
 

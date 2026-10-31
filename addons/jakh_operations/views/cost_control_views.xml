@@ -37,6 +37,29 @@
     <xpath expr="//field[@name='wbs_id']" position="attributes"><attribute name="readonly">state != 'draft' or jakh_need_approved</attribute></xpath>
     <xpath expr="//field[@name='project_id']" position="attributes"><attribute name="readonly">state != 'draft' or jakh_need_approved</attribute></xpath>
   </field></record>
+  <!-- Hire terms (1 November 2026, plan E6): a line paid for by time gives its units, dates and the supplier's rate basis, and
+       its quantity follows from them. Procurement sets the rate basis and minimum with the price, beside it. -->
+  <record id="request_form_hire_terms" model="ir.ui.view"><field name="name">jakh.purchase.request.form.hire.terms</field><field name="model">jakh.purchase.request</field><field name="inherit_id" ref="request_form_cost_type"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='line_ids']/list/field[@name='cost_type']" position="after">
+      <field name="jakh_acquisition" optional="show"/>
+      <field name="hire_units" optional="show" invisible="jakh_acquisition == 'purchase'" required="jakh_acquisition != 'purchase'"/>
+      <field name="hire_from" optional="show" invisible="jakh_acquisition == 'purchase'" required="jakh_acquisition != 'purchase'"/>
+      <field name="hire_to" optional="show" invisible="jakh_acquisition == 'purchase'" required="jakh_acquisition != 'purchase'"/>
+      <field name="hire_rate_basis" optional="show" invisible="jakh_acquisition == 'purchase'" required="jakh_acquisition != 'purchase'"/>
+      <field name="minimum_hire_quantity" optional="hide" invisible="jakh_acquisition == 'purchase'"/>
+      <field name="operator_included" optional="hide" invisible="jakh_acquisition == 'purchase'"/>
+      <field name="fuel_by" optional="hide" invisible="jakh_acquisition == 'purchase'"/>
+    </xpath>
+    <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="attributes">
+      <attribute name="readonly">jakh_acquisition != 'purchase'</attribute>
+    </xpath>
+    <xpath expr="//field[@name='cost_ids']/list/field[@name='unit_price']" position="before">
+      <field name="jakh_acquisition" column_invisible="1"/>
+      <field name="hire_rate_basis" optional="show" invisible="jakh_acquisition == 'purchase'" required="jakh_acquisition != 'purchase'"/>
+      <field name="minimum_hire_quantity" optional="show" invisible="jakh_acquisition == 'purchase'"/>
+      <field name="hire_quantity" optional="show"/>
+    </xpath>
+  </field></record>
   <record id="budget_revision_form_cost_type" model="ir.ui.view"><field name="name">jakh.project.budget.revision.form.cost.type</field><field name="model">jakh.project.budget.revision</field><field name="inherit_id" ref="budget_revision_form"/><field name="arch" type="xml">
     <xpath expr="//field[@name='proposed_budget']" position="after"><field name="cost_type" readonly="state != 'draft'"/></xpath>
   </field></record>

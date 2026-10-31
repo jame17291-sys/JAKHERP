@@ -38,7 +38,8 @@ records them on each document and in the audit trail:
   project's manager or a Director approved the request, they are approved needs: what they ask for cannot
   change, and approval rules skip the project manager while Finance approves the price (critique 12). A
   low-value request stores alone approved raises ordinary requisitions, which the project manager reviews,
-  and its transfers from other projects ask every consent;
+  and its transfers from other projects ask every consent. Their lines carry the hire terms the request
+  approved (units, dates, operator, fuel), and their confirmed orders become hire-ins (plan E6);
 - a purchase, or a lease over 12 months (decision 12): a company purchase order to the plant yard, charged
   to no project, so no project commitment is left behind (critique 21). It buys the request's lines at the
   expected price; its products and quantities cannot change, and a Construction Director confirms it when it
@@ -497,10 +498,7 @@ class EquipmentRequest(models.Model):
                 'name': '%s · %s' % (self.name, wbs.code or wbs.name), 'project_id': self.project_id.id, 'wbs_id': wbs.id,
                 'required_date': min(group.mapped('date_from')), 'material_plan_reference': self.name, 'jakh_need_approved': reviewed,
                 'jakh_equipment_request_id': self.id, 'created_from_request_by': self.env.user.id,
-                'line_ids': [Command.create({
-                    'name': line._jakh_purchase_description(), 'product_id': line.sudo().purchase_product_id.id,
-                    'uom_id': line.sudo().purchase_product_id.uom_id.id, 'quantity': line.quantity,
-                    'location_id': self.delivery_location_id.id}) for line in group]}
+                'line_ids': [Command.create(line._jakh_requisition_line(self.delivery_location_id)) for line in group]}
             if supplier:
                 values['supplier_id'] = supplier.id
             with naming(group):
@@ -1189,6 +1187,18 @@ class EquipmentRequestLine(models.Model):
         if product.tracking == 'serial':
             return [{'product_id': product.id, 'lot_id': lot.id, 'quantity': 1, 'request_line_id': line.id} for lot in line.lot_ids]
         return [{'product_id': product.id, 'lot_id': line.lot_ids[:1].id, 'quantity': line.quantity, 'request_line_id': line.id}]
+
+    def _jakh_requisition_line(self, location):
+        """Requisition line values for hire, a lease of up to 12 months or a borrowing fee (plan E6): the units and
+        dates the request approved, the operator and fuel, and a rate basis per day that procurement may change with
+        the price. Its quantity follows from them, and its hire-in names this line."""
+        self.ensure_one()
+        line = self.sudo()
+        product = line.purchase_product_id
+        return {'name': line._jakh_purchase_description(), 'product_id': product.id, 'uom_id': product.uom_id.id,
+                'location_id': location.id, 'jakh_acquisition': {'hire': 'hire', 'lease': 'lease', 'borrow': 'borrow'}[line.source],
+                'hire_units': line.quantity, 'hire_from': line.date_from, 'hire_to': line.date_to, 'hire_rate_basis': 'day',
+                'operator_included': line.operator_mode == 'supplier', 'fuel_by': line.fuel_by, 'jakh_equipment_request_line_id': line.id}
 
     def _jakh_purchase_description(self):
         """What a requisition or purchase order line asks for, in words."""

@@ -302,6 +302,7 @@ EXCLUDED = {
     'jakh.returnable.writedown': 'Monthly write-down of returnable stock, prepared by JAKH and posted by Finance',
     'jakh.returnable.writedown.line': 'Items of a monthly write-down of returnable stock',
     'jakh.equipment.request.capability': 'Capabilities asked for on an equipment request line, entered with the line',
+    'jakh.hire.order': 'Hire-ins, made when a hire purchase order is confirmed and moved on by their actions',
     'jakh.report.schedule': 'Scheduled report configuration, made on its screen',
     'jakh.subcontract.application': "Subcontractors' payment applications from the subcontractor portal",
     'jakh.subcontract.application.line': "Lines of subcontractors' portal applications",

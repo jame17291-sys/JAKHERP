@@ -39,11 +39,11 @@
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
   <record id="report_q04" model="jakh.report.catalogue">
-    <field name="code">Q04</field><field name="name">On-hire register, off-hire due and overdue</field><field name="section">plant</field>
-    <field name="purpose">Hired-in plant on site, and hires due or overdue to end.</field>
-    <field name="audience">Plant team, procurement, project managers</field>
-    <field name="display">list,calendar</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="code">Q04</field><field name="name">Hire-ins</field><field name="section">plant</field>
+    <field name="purpose">On-hire register: plant hired in on site, off-hire due and overdue, and supplier bills checked against the days on hire.</field>
+    <field name="audience">Plant team, procurement, project managers, Finance</field>
+    <field name="home_menu_id" ref="menu_hire_orders"/><field name="display">list,calendar</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
   <record id="report_q05" model="jakh.report.catalogue">
     <field name="code">Q05</field><field name="name">Utilisation and idle by category, unit and project</field><field name="section">plant</field>
