@@ -20,31 +20,47 @@ Approval runs through the engine (sequence 42) with step conditions checked when
 items only (below the company's limit: stores alone approve it), then plant sourcing when it asks for
 machines, stores sourcing when it asks for tools or items, and the Construction Director when it buys or
 leases plant or equipment (decision 1: every such purchase or lease while the company's capital threshold
-is empty, otherwise those above it or of unknown value). The recommended rule is loaded for the company with
+is empty, otherwise when the request's purchases and leases together are above it or any is of unknown
+value, so splitting a purchase into lines does not avoid the Director). Rules for requests take no amount
+band: their value is known only once they are sourced. The recommended rule is loaded for the company with
 its first request when it has none (critique 14); where rules exist and none applies, only a Construction
-Director, never the requester, approves a request. Consent of a releasing project is given on the transfer,
-not on the request (critique 10).
+Director, never the requester, approves a request. The requester never decides a step of their own request,
+whoever submitted it. Consent of a releasing project is given on the transfer, not on the request (critique
+10).
 
 Fulfil (decision 3). The plant team fulfils machines and stores fulfil tools and items, or a Director
 either; they gain no rights on what is created. The server checks their role, writes as superuser and
 records them on each document and in the audit trail:
 - a company unit: a booking, allocated now with its commitment after the budget check;
 - the plant yard or another project: a transfer, which waits for the releasing project's consent;
-- hire, a lease of up to 12 months or a borrowing fee: requisitions, one per WBS line and supplier (critique
-  44), raised as approved needs, so approval rules skip the project manager and Finance approves the price
-  (critique 12);
+- hire, a lease of up to 12 months or a borrowing fee: draft requisitions, one per WBS line and supplier
+  (critique 44), which procurement prices and submits, so their approval rule follows their value. Where the
+  project's manager or a Director approved the request, they are approved needs: what they ask for cannot
+  change, and approval rules skip the project manager while Finance approves the price (critique 12). A
+  low-value request stores alone approved raises ordinary requisitions, which the project manager reviews,
+  and its transfers from other projects ask every consent;
 - a purchase, or a lease over 12 months (decision 12): a company purchase order to the plant yard, charged
-  to no project, so no project commitment is left behind (critique 21).
+  to no project, so no project commitment is left behind (critique 21). It buys the request's lines at the
+  expected price; its products and quantities cannot change, and a Construction Director confirms it when it
+  is a capital purchase no Director approved at that price.
+
+Fulfil runs for the whole request or line by line; a refusal names the line. Lines of an approved request
+that cannot be fulfilled are cancelled by the requester, the project's manager or a Director, and the request
+is done once every line is fulfilled or cancelled. When a document Fulfil raised is cancelled (a transfer, a
+requisition, a company purchase or a booking), its lines are open again, to fulfil again or cancel.
 """
 from collections import defaultdict
+from contextlib import contextmanager
 from datetime import datetime
 
 from markupsafe import Markup, escape
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.misc import clean_context
 
-from odoo.addons.jakh_operations.models.cost_control import TRACKING_CLASSES
+from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.addons.jakh_operations.models.cost_control import TRACKING_CLASSES, BudgetExceeded
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_records, require_role
 from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
 
@@ -80,6 +96,19 @@ FUEL = [('company', 'The company'), ('supplier', 'The supplier'), ('na', 'Not ap
 def reveal_names(env):
     """Whether the current user reads other projects' names in availability (critique 19)."""
     return any(env.user.has_group(xmlid) for xmlid in NAME_READERS)
+
+
+@contextmanager
+def naming(lines):
+    """Name ``lines`` in a refusal raised while fulfilling them, so the others are fulfilled on their own or the
+    line is cancelled. Access refusals pass unchanged."""
+    try:
+        yield
+    except AccessError:
+        raise
+    except UserError as error:
+        raise UserError(lines.env._('%(lines)s: %(error)s Fulfil the other lines on their own, or cancel this one.',
+                                    lines=', '.join(lines.mapped('display_name')), error=error.args[0])) from error
 
 
 class EquipmentRequest(models.Model):
@@ -135,7 +164,9 @@ class EquipmentRequest(models.Model):
     def create(self, values_list):
         require_role(self.env, REQUESTERS)
         refuse_read_only(self.env)
-        if any(set(values) & (self._server_fields - {'name'}) for values in values_list):
+        # Defaults from the caller's context count as values: they would be applied after this check.
+        if (any(set(values) & (self._server_fields - {'name'}) for values in values_list)
+                or has_server_defaults(self.env, self._server_fields - {'name', 'requested_by'})):
             raise AccessError(self.env._('The status of a request is set by its actions.'))
         for values in values_list:
             values['name'] = self.env['ir.sequence'].next_by_code('jakh.equipment.request') or self.env._('New')
@@ -296,17 +327,30 @@ class EquipmentRequest(models.Model):
             request.message_post(body=self.env._('Sent back to draft for changes.'))
         return True
 
+    def _jakh_check_canceller(self):
+        """Who cancels a request, or the lines of an approved one: its requester or submitter, the project's
+        manager or a Director."""
+        user = self.env.user
+        for request in self:
+            if not (user in (request.requested_by | request.submitted_by) or user.has_group(MANAGER)
+                    or user == request.project_id.sudo().user_id):
+                raise AccessError(self.env._('The requester, the project\'s manager or a Director cancels %s.', request.name))
+
     def action_cancel(self):
+        """Cancel a draft request or one waiting for approval. On an approved request, cancel the lines not
+        fulfilled yet: the request is then done, or cancelled when none was fulfilled. Fulfilled lines are
+        cancelled on their own documents."""
         refuse_read_only(self.env)
         user = self.env.user
         for request in self:
             lock_records(request, budget=True)
-            if request.state not in ('draft', 'submitted'):
-                raise UserError(self.env._('Cancel a draft request or one waiting for approval; fulfilled lines are cancelled on their '
-                                           'own documents.'))
-            if not (user in (request.requested_by | request.submitted_by) or user.has_group(MANAGER)
-                    or user == request.project_id.sudo().user_id):
-                raise AccessError(self.env._('The requester, the project\'s manager or a Director cancels %s.', request.name))
+            if request.state not in ('draft', 'submitted', 'approved'):
+                raise UserError(self.env._('%s is decided or fulfilled: its fulfilled lines are cancelled on their own documents.',
+                                           request.name))
+            request._jakh_check_canceller()
+            if request.state == 'approved':
+                request.line_ids.filtered(lambda line: not line.fulfilled and not line.cancelled)._jakh_mark_cancelled()
+                continue
             pending = self.env['jakh.approval.request'].sudo().search([('res_model', '=', request._name), ('res_id', '=', request.id),
                                                                        ('state', '=', 'pending')])
             pending.write({'state': 'cancelled', 'step_id': False})
@@ -321,16 +365,23 @@ class EquipmentRequest(models.Model):
         """Create what the approved sources need, for the lines the caller's team fulfils: the plant team
         machines, stores tools and items, a Director either. As superuser, after the role check; each document
         names the request and the person, and the audit trail records them."""
+        return self._jakh_fulfil()
+
+    def _jakh_fulfil(self, chosen=None):
+        """Fulfil the requests' open lines the caller's team fulfils, or only the ``chosen`` ones. A refusal names
+        the line, so the others are fulfilled on their own or the line is cancelled."""
         require_role(self.env, SOURCING)
         refuse_read_only(self.env)
         _ = self.env._
         user = self.env.user
-        for request in self:
+        # What Fulfil creates takes no defaults from the caller's screen (a project form's default project, say).
+        for request in self.with_context(clean_context(self.env.context)):
             lock_records(request, budget=True)
             if request.state != 'approved':
                 raise UserError(_('Fulfil an approved request.'))
             request.project_id._jakh_assert_open()
-            lines = request.line_ids.filtered(lambda line: not line.fulfilled and line._jakh_may_fulfil())
+            lines = request.line_ids if chosen is None else request.line_ids.filtered(lambda line: line.id in chosen.ids)
+            lines = lines.filtered(lambda line: not line.fulfilled and not line.cancelled and line._jakh_may_fulfil())
             if not lines:
                 raise UserError(_('Nothing on %s is left for you to fulfil: the plant team fulfils machines, stores fulfil tools and items.',
                                   request.name))
@@ -349,9 +400,45 @@ class EquipmentRequest(models.Model):
             self.env['jakh.audit.event']._append(request.company_id, 'equipment_request.fulfilled', request, {
                 'lines': lines.ids, 'documents': ['%s,%s' % (document._name, document.id) for document in documents]})
             request.message_post(body=_('Fulfilled by %(user)s: %(documents)s.', user=user.name, documents=names))
-            if all(request.line_ids.mapped('fulfilled')):
-                request._jakh_transition(state='done', fulfilled_at=now)
+            request._jakh_complete()
         return True
+
+    def _jakh_complete(self):
+        """An approved request is done once every line is fulfilled or cancelled; cancelled when none was fulfilled."""
+        for request in self:
+            lines = request.line_ids
+            if request.state != 'approved' or lines.filtered(lambda line: not line.fulfilled and not line.cancelled):
+                continue
+            if lines.filtered('fulfilled'):
+                request._jakh_transition(state='done', fulfilled_at=fields.Datetime.now())
+            else:
+                request._jakh_transition(state='cancelled')
+
+    def _jakh_need_reviewed(self):
+        """Whether the project's manager or a Construction Director approved the request: then the documents Fulfil
+        raises do not ask them again (critique 12). A low-value request stores alone approved was not reviewed, so
+        its requisitions go to the project manager and its transfers from other projects ask every consent."""
+        self.ensure_one()
+        request = self.sudo()
+        route = self.env['jakh.approval.request'].sudo().search([
+            ('res_model', '=', self._name), ('res_id', '=', self.id), ('state', '=', 'approved'),
+            ('submitted_at', '>=', request.submitted_at)], order='id desc', limit=1)
+        if not route:
+            # Where no approval rule applies, only a Director approves a request.
+            return bool(request.approved_by) and request.approved_by.has_group(MANAGER)
+        decisions = route.decision_ids.filtered(lambda decision: decision.decision == 'approved')
+        manager = request.project_id.user_id
+        return any(user == manager or user.has_group(MANAGER) for user in decisions.user_id | decisions.acting_for_id)
+
+    def _jakh_director_approved(self):
+        """Whether a Construction Director approved the request, in its approval route or as its final approval."""
+        self.ensure_one()
+        request = self.sudo()
+        route = self.env['jakh.approval.request'].sudo().search([
+            ('res_model', '=', self._name), ('res_id', '=', self.id), ('state', '=', 'approved'),
+            ('submitted_at', '>=', request.submitted_at)], order='id desc', limit=1)
+        deciders = route.decision_ids.filtered(lambda decision: decision.decision == 'approved').user_id | request.approved_by
+        return any(user.has_group(MANAGER) for user in deciders)
 
     def _jakh_fulfil_bookings(self, lines):
         """Company units: one booking each, allocated now with its commitment after the budget check."""
@@ -360,46 +447,55 @@ class EquipmentRequest(models.Model):
         made = []
         for line in lines:
             start, end = line._jakh_window()
-            for unit in line.sudo().source_resource_ids:
-                booking = Booking.create({
-                    'name': '%s · %s' % (self.name, unit.name), 'resource_id': unit.id, 'project_id': self.project_id.id,
-                    'wbs_id': line.wbs_id.id, 'start_at': start, 'end_at': end, 'capacity_percent': 100, 'site_reference': self.name,
-                    'request_line_id': line.id, 'created_from_request_by': self.env.user.id})
-                line._jakh_allocate(booking)
-                booking.message_post(body=_('Booked for %(request)s by %(user)s.', request=self.name, user=self.env.user.name))
-                made.append(booking)
+            with naming(line):
+                for unit in line.sudo().source_resource_ids:
+                    booking = Booking.create({
+                        'name': '%s · %s' % (self.name, unit.name), 'resource_id': unit.id, 'project_id': self.project_id.id,
+                        'wbs_id': line.wbs_id.id, 'start_at': start, 'end_at': end, 'capacity_percent': 100,
+                        'site_reference': self.name, 'request_line_id': line.id, 'created_from_request_by': self.env.user.id})
+                    line._jakh_allocate(booking)
+                    booking.message_post(body=_('Booked for %(request)s by %(user)s.', request=self.name, user=self.env.user.name))
+                    made.append(booking)
         return made
 
     def _jakh_fulfil_transfers(self, lines):
-        """The plant yard or another project: one transfer per releasing site and WBS line, waiting for the
-        releasing project's consent; one from the yard is approved at once."""
+        """The plant yard or another project: one transfer per releasing site and WBS line. Where the project's
+        manager or a Director approved the request, it waits for the releasing project's consent only, and one
+        from the yard is approved at once; a low-value request stores alone approved consents only to loans from
+        the yard, and its transfers from other projects ask every consent."""
         groups = defaultdict(lambda: self.env['jakh.equipment.request.line'])
         for line in lines:
             groups[(line.sudo().source_project_id, line.wbs_id)] |= line
         Transfer = self.env['jakh.equipment.transfer'].sudo().with_context(_jakh_server_transfer=SERVER_TRANSFER)
+        reviewed = self._jakh_need_reviewed()
         made = []
         for (source, wbs), group in groups.items():
             starts = [line._jakh_window()[0] for line in group]
-            transfer = Transfer.create({
-                'from_project_id': source.id, 'to_project_id': self.project_id.id, 'to_wbs_id': wbs.id,
-                'planned_at': max(min(starts), fields.Datetime.now()), 'request_id': self.id, 'created_from_request_by': self.env.user.id,
-                'line_ids': [Command.create(values) for line in group for values in line._jakh_transfer_lines()]})
-            transfer._jakh_submit_from_request()
+            with naming(group):
+                transfer = Transfer.create({
+                    'from_project_id': source.id, 'to_project_id': self.project_id.id, 'to_wbs_id': wbs.id,
+                    'planned_at': max(min(starts), fields.Datetime.now()), 'request_id': self.id,
+                    'created_from_request_by': self.env.user.id, 'request_consented': reviewed or not source,
+                    'line_ids': [Command.create(values) for line in group for values in line._jakh_transfer_lines()]})
+                transfer._jakh_submit_from_request()
             made.append(transfer)
         return made
 
     def _jakh_fulfil_requisitions(self, lines):
-        """Hire, short leases and borrowing fees: one requisition per WBS line and supplier (critique 44), raised
-        as an approved need so its rule skips the project manager (critique 12). Procurement prices it."""
+        """Hire, short leases and borrowing fees: one draft requisition per WBS line and supplier (critique 44),
+        which procurement prices and submits, so its approval rule follows its value. Where the project's manager
+        or a Director approved the request it is an approved need: what it asks for cannot change, and its rule
+        skips the project manager (critique 12)."""
         groups = defaultdict(lambda: self.env['jakh.equipment.request.line'])
         for line in lines:
             groups[(line.wbs_id, line.sudo().supplier_id)] |= line
         Requisition = self.env['jakh.purchase.request'].sudo()
+        reviewed = self._jakh_need_reviewed()
         made = []
         for (wbs, supplier), group in groups.items():
             values = {
                 'name': '%s · %s' % (self.name, wbs.code or wbs.name), 'project_id': self.project_id.id, 'wbs_id': wbs.id,
-                'required_date': min(group.mapped('date_from')), 'material_plan_reference': self.name, 'jakh_need_approved': True,
+                'required_date': min(group.mapped('date_from')), 'material_plan_reference': self.name, 'jakh_need_approved': reviewed,
                 'jakh_equipment_request_id': self.id, 'created_from_request_by': self.env.user.id,
                 'line_ids': [Command.create({
                     'name': line._jakh_purchase_description(), 'product_id': line.sudo().purchase_product_id.id,
@@ -407,8 +503,11 @@ class EquipmentRequest(models.Model):
                     'location_id': self.delivery_location_id.id}) for line in group]}
             if supplier:
                 values['supplier_id'] = supplier.id
-            requisition = Requisition.create(values)
-            requisition.action_submit()
+            with naming(group):
+                requisition = Requisition.create(values)
+            requisition.message_post(body=self.env._(
+                'Raised for %(request)s by %(user)s. Procurement prices it and submits it for approval.', request=self.name,
+                user=self.env.user.name))
             super(EquipmentRequestLine, group.sudo()).write({'purchase_request_id': requisition.id})
             made.append(requisition)
         return made
@@ -422,20 +521,25 @@ class EquipmentRequest(models.Model):
         yard = self.company_id.sudo().jakh_plant_yard_location_id
         receipt = yard.warehouse_id.in_type_id if yard and yard.warehouse_id else False
         Order = self.env['purchase.order'].sudo().with_company(self.company_id)
+        currency = self.company_id.currency_id
         made = []
         for supplier, group in groups.items():
             values = {'partner_id': supplier.id, 'company_id': self.company_id.id, 'origin': self.name, 'jakh_company_purchase': True,
                       'jakh_equipment_request_id': self.id, 'created_from_request_by': self.env.user.id}
             if receipt:
                 values['picking_type_id'] = receipt.id
-            order = Order.create(values)
-            for line in group:
-                product = line.sudo().purchase_product_id
-                order_line = self.env['purchase.order.line'].sudo().create({
-                    'order_id': order.id, 'product_id': product.id, 'name': line._jakh_purchase_description(),
-                    'product_qty': line.quantity, 'uom_id': product.uom_id.id,
-                    'date_planned': line._jakh_window()[0]})
-                super(EquipmentRequestLine, line.sudo()).write({'purchase_line_id': order_line.id})
+            with naming(group):
+                order = Order.create(values)
+                for line in group.sudo():
+                    product = line.purchase_product_id
+                    row = {'order_id': order.id, 'product_id': product.id, 'name': line._jakh_purchase_description(),
+                           'product_qty': line.quantity, 'uom_id': product.uom_id.id, 'date_planned': line._jakh_window()[0]}
+                    if line.estimated_unit_price:
+                        # The expected price approved on the request; procurement may lower it.
+                        row['price_unit'] = currency._convert(line.estimated_unit_price, order.currency_id, self.company_id,
+                                                              fields.Date.context_today(self))
+                    order_line = self.env['purchase.order.line'].sudo().create(row)
+                    super(EquipmentRequestLine, line).write({'purchase_line_id': order_line.id})
             order.message_post(body=self.env._('Company purchase for %(request)s, raised by %(user)s: charged to no project.',
                                                request=self.name, user=self.env.user.name))
             made.append(order)
@@ -454,14 +558,19 @@ class EquipmentRequest(models.Model):
 
     def _jakh_capex_lines(self):
         """Lines that buy or lease plant or equipment and go to the Construction Director (decision 1): all of
-        them while the company has no capital threshold, else those above it or of unknown value."""
+        them while the company has no capital threshold; otherwise all of them when they are worth more than it
+        together, or any is of unknown value. The request's purchases and leases count together, so splitting one
+        into lines does not avoid the Director."""
         self.ensure_one()
         request = self.sudo()
         lines = request.line_ids.filtered(lambda line: line.source in ('purchase', 'lease'))
         threshold = request.company_id.jakh_capex_threshold
-        if not threshold:
+        if not threshold or not lines:
             return lines
-        return lines.filtered(lambda line: not line._jakh_estimate() or line._jakh_estimate() > threshold)
+        values = [line._jakh_estimate() for line in lines]
+        if not all(values) or request.company_id.currency_id.compare_amounts(sum(values), threshold) > 0:
+            return lines
+        return lines.browse()
 
 
 class EquipmentRequestApproval(models.Model):
@@ -477,6 +586,10 @@ class EquipmentRequestApproval(models.Model):
         self.ensure_one()
         request = self.sudo()
         return request.estimated_internal_cost + request.estimated_external_cost
+
+    def _jakh_approval_originators(self):
+        # The requester decides no step of their request, whoever submitted it.
+        return self.sudo().requested_by
 
     def _jakh_approval_conditions(self):
         _ = self.env._
@@ -509,6 +622,20 @@ class EquipmentRequestApproval(models.Model):
                     rule.message_post(body=self.env._('Loaded with the first equipment and tool request, as %s had no rule for them. '
                                                       'Change or archive it to route requests otherwise.', company.name))
         return super()._jakh_start_approval()
+
+    def action_submit(self):
+        result = super().action_submit()
+        # Where rules exist and none applies, a Director who did not raise the request approves it: refused now when
+        # there is none, rather than left waiting for nobody.
+        for request in self.filtered(lambda request: request.state == 'submitted' and not request._jakh_pending_request()):
+            company = request.company_id
+            directors = self.env.ref(MANAGER).sudo().all_user_ids.filtered(
+                lambda user: user.active and not user.share and company in user.company_ids)
+            if not directors - request.requested_by - request.submitted_by:
+                raise UserError(self.env._('No approval rule applies to %s, and no Construction Director other than the people who raised '
+                                           'and submitted it can approve it. Change the approval rules, or have someone else submit it.',
+                                           request.name))
+        return result
 
     def action_approve(self):
         # The sourcing team's decision confirms the sources of its lines and freezes what was available.
@@ -550,7 +677,10 @@ class EquipmentRequestLine(models.Model):
                                      help='Our operator is labour, booked and costed through timesheets; under wet hire, the supplier\'s.')
     fuel_by = fields.Selection(FUEL, string='Fuel by', required=True, default='company')
     wbs_id = fields.Many2one('jakh.wbs', string='WBS line', required=True, check_company=True,
-                             domain="[('project_id', '=', project_id), ('state', '=', 'released')]")
+                             domain="[('project_id', '=', project_id), ('state', '=', 'released')]",
+                             help='Machines, hire, leases and purchases are charged to this line. Tools and items lent from the plant yard '
+                                  'or another project are charged to the project\'s WBS line for returnable items, which a new item line '
+                                  'takes.')
     # Sources are chosen again on a copy: a duplicated request is sourced afresh.
     source = fields.Selection(SOURCES, string='Source', copy=False,
                               help='Internal first: a company unit, the plant yard, a transfer from another project; then borrowing, hire, '
@@ -581,7 +711,10 @@ class EquipmentRequestLine(models.Model):
                                         groups=','.join(NAME_READERS))
     sourced_by = fields.Many2one('res.users', string='Sourced by', readonly=True, copy=False)
     sourced_at = fields.Datetime(string='Sourced on', readonly=True, copy=False)
-    fulfilled = fields.Boolean(string='Fulfilled', readonly=True, copy=False)
+    fulfilled = fields.Boolean(string='Fulfilled', readonly=True, copy=False,
+                               help='Its documents are raised. Open again when they are all cancelled.')
+    cancelled = fields.Boolean(string='Cancelled', readonly=True, copy=False,
+                               help='Cancelled on the approved request, not fulfilled: a unit no longer free, a need that went away.')
     fulfilled_by = fields.Many2one('res.users', string='Fulfilled by', readonly=True, copy=False)
     fulfilled_at = fields.Datetime(string='Fulfilled on', readonly=True, copy=False)
     assignment_ids = fields.One2many('jakh.resource.assignment', 'request_line_id', string='Bookings', groups=BOOKING_READERS)
@@ -589,11 +722,11 @@ class EquipmentRequestLine(models.Model):
     purchase_request_id = fields.Many2one('jakh.purchase.request', string='Requisition', readonly=True, copy=False,
                                           groups=REQUISITION_READERS)
     purchase_line_id = fields.Many2one('purchase.order.line', string='Company purchase line', readonly=True, copy=False, groups=FINANCIAL)
-    line_state = fields.Selection([('to_source', 'To source'), ('sourced', 'Sourced'), ('fulfilled', 'Fulfilled')], string='Progress',
-                                  compute='_compute_line_state')
+    line_state = fields.Selection([('to_source', 'To source'), ('sourced', 'Sourced'), ('fulfilled', 'Fulfilled'), ('cancelled', 'Cancelled')],
+                                  string='Progress', compute='_compute_line_state')
 
     _server_fields = {'sourced_by', 'sourced_at', 'fulfilled', 'fulfilled_by', 'fulfilled_at', 'purchase_request_id', 'purchase_line_id',
-                      'availability_snapshot'}
+                      'availability_snapshot', 'cancelled'}
     _source_fields = {'source', 'source_resource_ids', 'source_project_id', 'lot_ids', 'supplier_id', 'purchase_product_id',
                       'rejected_internal_reason'}
 
@@ -603,10 +736,11 @@ class EquipmentRequestLine(models.Model):
             line.kind = 'machine' if line.equipment_category_id else 'item' if line.product_id else False
             line.tracking_class = line.product_id.sudo().categ_id._jakh_tracking_class() if line.product_id else False
 
-    @api.depends('fulfilled', 'sourced_by')
+    @api.depends('fulfilled', 'sourced_by', 'cancelled')
     def _compute_line_state(self):
         for line in self:
-            line.line_state = 'fulfilled' if line.fulfilled else 'sourced' if line.sourced_by else 'to_source'
+            line.line_state = ('cancelled' if line.cancelled else 'fulfilled' if line.fulfilled else 'sourced' if line.sourced_by
+                               else 'to_source')
 
     @api.depends('source', 'source_resource_ids', 'quantity', 'date_from', 'date_to', 'estimated_unit_price', 'purchase_product_id',
                  'product_id', 'wbs_id')
@@ -632,6 +766,9 @@ class EquipmentRequestLine(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
+        # Defaults from the caller's context count as values: they would be applied after this check.
+        if has_server_defaults(self.env, self._server_fields):
+            raise AccessError(self.env._('The sourcing and fulfilment of a request line are set by its actions.'))
         if not self.env.su:
             refuse_read_only(self.env)
             if any(set(values) & self._server_fields for values in values_list):
@@ -701,6 +838,71 @@ class EquipmentRequestLine(models.Model):
                 raise ValidationError(_('Transfer from another project.'))
             if line.lot_ids.filtered(lambda lot: lot.product_id != line.product_id):
                 raise ValidationError(_('Choose serial or lot numbers of %s.', line.product_id.display_name))
+
+    @api.onchange('product_id')
+    def _onchange_product_wbs(self):
+        # Lent items are charged to the project's WBS line for returnable items (returnables.py).
+        wbs = self.request_id.project_id.sudo().jakh_returnable_wbs_id
+        if self.product_id and wbs:
+            self.wbs_id = wbs
+
+    # Fulfilling, cancelling and opening lines of an approved request again.
+
+    def action_jakh_fulfil(self):
+        """Fulfil these lines only, the others later or never."""
+        return self.request_id._jakh_fulfil(self)
+
+    def action_jakh_cancel(self):
+        """Cancel lines of an approved request that are not fulfilled: a unit no longer free, a need that went away.
+        The requester, the person who submitted it, the project's manager or a Director cancels them."""
+        refuse_read_only(self.env)
+        _ = self.env._
+        for request in self.request_id:
+            lock_records(request, budget=True)
+            request._jakh_check_canceller()
+            if request.state != 'approved':
+                raise UserError(_('Cancel the lines of an approved request; change a draft request, or cancel the whole request.'))
+        if self.filtered(lambda line: line.fulfilled or line.cancelled):
+            raise UserError(_('A fulfilled line is cancelled on its own documents.'))
+        self._jakh_mark_cancelled()
+        return True
+
+    def _jakh_mark_cancelled(self):
+        """Cancel these open lines as superuser after the caller's checks; the audit trail records who."""
+        if not self:
+            return
+        super(EquipmentRequestLine, self.sudo()).write({'cancelled': True})
+        for request in self.request_id:
+            lines = self.filtered(lambda line: line.request_id == request)
+            self.env['jakh.audit.event']._append(request.company_id, 'equipment_request.line_cancelled', request, {'lines': lines.ids})
+            request.message_post(body=self.env._('Cancelled by %(user)s, not fulfilled: %(lines)s.', user=self.env.user.name,
+                                                 lines=', '.join(lines.mapped('display_name'))))
+            request._jakh_complete()
+
+    def _jakh_documents_alive(self):
+        """Whether a document Fulfil raised for the line is not cancelled."""
+        self.ensure_one()
+        line = self.sudo()
+        return bool(line.assignment_ids.filtered(lambda booking: booking.state != 'cancelled')
+                    or line.transfer_line_ids.transfer_id.filtered(lambda transfer: transfer.state != 'cancelled')
+                    or line.purchase_request_id.filtered(lambda requisition: requisition.state != 'cancelled')
+                    or line.purchase_line_id.order_id.filtered(lambda order: order.state != 'cancel'))
+
+    def _jakh_reopen(self, document):
+        """``document``, raised by Fulfil, was cancelled: lines it fulfilled with nothing else left are open again,
+        to fulfil again or cancel, and their request waits to be fulfilled."""
+        lines = self.sudo().filtered(lambda line: line.fulfilled and not line._jakh_documents_alive())
+        if not lines:
+            return
+        super(EquipmentRequestLine, lines).write({'fulfilled': False, 'fulfilled_by': False, 'fulfilled_at': False})
+        for request in lines.request_id:
+            mine = lines.filtered(lambda line: line.request_id == request)
+            if request.state == 'done':
+                super(EquipmentRequest, request).write({'state': 'approved', 'fulfilled_at': False})
+            self.env['jakh.audit.event']._append(request.company_id, 'equipment_request.reopened', request, {
+                'lines': mine.ids, 'document': '%s,%s' % (document._name, document.id)})
+            request.message_post(body=self.env._('%(document)s was cancelled, so %(lines)s are open again: fulfil them again or cancel them.',
+                                                 document=document.display_name, lines=', '.join(mine.mapped('display_name'))))
 
     @api.depends('equipment_category_id', 'product_id', 'quantity')
     def _compute_display_name(self):
@@ -968,7 +1170,8 @@ class EquipmentRequestLine(models.Model):
         try:
             with self.env.cr.savepoint():
                 booking._jakh_allocate()
-        except UserError:
+        except BudgetExceeded:
+            # Only the budget refusal names amounts; the others pass unchanged.
             if self.env.user.has_group(FINANCIAL):
                 raise
             raise UserError(_('%(wbs)s has not enough budget left for %(unit)s. Ask the project manager to revise the budget.',
@@ -1047,6 +1250,14 @@ class EquipmentRequestCapability(models.Model):
 class ApprovalRule(models.Model):
     _inherit = 'jakh.approval.rule'
 
+    @api.constrains('document_model', 'amount_min', 'amount_max')
+    def _check_equipment_amounts(self):
+        # A request's value is known only once it is sourced, after it is submitted, so an amount band would match
+        # nothing but an empty request (critique 13). Its steps' conditions route it instead.
+        if self.filtered(lambda rule: rule.document_model == 'jakh.equipment.request' and (rule.amount_min or rule.amount_max)):
+            raise ValidationError(self.env._('Equipment and tool requests are routed by their steps\' conditions, not by amount: their '
+                                             'value is known only once they are sourced. Leave the amount band empty.'))
+
     @api.model
     def _jakh_recommended_rules(self):
         rules = super()._jakh_recommended_rules()
@@ -1076,7 +1287,9 @@ class ResourceAssignment(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if not self.env.su and any(values.get('request_line_id') or values.get('created_from_request_by') for values in values_list):
+        # Defaults from the caller's context count as values: they would be applied after this check.
+        if has_server_defaults(self.env, {'request_line_id', 'created_from_request_by'}) or (
+                not self.env.su and any(values.get('request_line_id') or values.get('created_from_request_by') for values in values_list)):
             raise AccessError(self.env._('Bookings for a request are made by its Fulfil.'))
         return super().create(values_list)
 
@@ -1084,6 +1297,22 @@ class ResourceAssignment(models.Model):
         if not self.env.su and set(values) & {'request_line_id', 'created_from_request_by'}:
             raise AccessError(self.env._('Bookings for a request are made by its Fulfil.'))
         return super().write(values)
+
+    def action_cancel(self):
+        result = super().action_cancel()
+        for booking in self.sudo().filtered('request_line_id'):
+            booking.request_line_id._jakh_reopen(booking)
+        return result
+
+
+class EquipmentTransfer(models.Model):
+    _inherit = 'jakh.equipment.transfer'
+
+    def action_cancel(self):
+        result = super().action_cancel()
+        for transfer in self.sudo().filtered('request_id'):
+            transfer.line_ids.request_line_id._jakh_reopen(transfer)
+        return result
 
 
 class EquipmentTransferLine(models.Model):
@@ -1094,7 +1323,8 @@ class EquipmentTransferLine(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if not self.env.su and any(values.get('request_line_id') for values in values_list):
+        if has_server_defaults(self.env, {'request_line_id'}) or (
+                not self.env.su and any(values.get('request_line_id') for values in values_list)):
             raise AccessError(self.env._('Transfers for a request are raised by its Fulfil.'))
         return super().create(values_list)
 
@@ -1113,7 +1343,9 @@ class PurchaseRequest(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if not self.env.su and any(values.get('jakh_equipment_request_id') or values.get('created_from_request_by') for values in values_list):
+        if has_server_defaults(self.env, {'jakh_equipment_request_id', 'created_from_request_by'}) or (
+                not self.env.su and any(values.get('jakh_equipment_request_id') or values.get('created_from_request_by')
+                                        for values in values_list)):
             raise AccessError(self.env._('Requisitions for a request are raised by its Fulfil.'))
         return super().create(values_list)
 
@@ -1121,6 +1353,23 @@ class PurchaseRequest(models.Model):
         if not self.env.su and set(values) & {'jakh_equipment_request_id', 'created_from_request_by'}:
             raise AccessError(self.env._('Requisitions for a request are raised by its Fulfil.'))
         return super().write(values)
+
+    def unlink(self):
+        if not self.env.su and self.filtered('jakh_equipment_request_id'):
+            raise UserError(self.env._('A requisition raised for an equipment and tool request is cancelled, not deleted, so its request '
+                                       'knows the line is open again.'))
+        return super().unlink()
+
+    def _jakh_approval_originators(self):
+        # Whoever raised the equipment and tool request decides no step of the requisitions raised for it.
+        return super()._jakh_approval_originators() | self.sudo().jakh_equipment_request_id.requested_by
+
+    def action_cancel(self):
+        result = super().action_cancel()
+        Line = self.env['jakh.equipment.request.line'].sudo()
+        for requisition in self.sudo().filtered('jakh_equipment_request_id'):
+            Line.search([('purchase_request_id', '=', requisition.id)])._jakh_reopen(requisition)
+        return result
 
 
 class PurchaseOrder(models.Model):
@@ -1132,7 +1381,9 @@ class PurchaseOrder(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if not self.env.su and any(values.get('jakh_equipment_request_id') or values.get('created_from_request_by') for values in values_list):
+        if has_server_defaults(self.env, {'jakh_equipment_request_id', 'created_from_request_by'}) or (
+                not self.env.su and any(values.get('jakh_equipment_request_id') or values.get('created_from_request_by')
+                                        for values in values_list)):
             raise AccessError(self.env._('Company purchases for a request are raised by its Fulfil.'))
         return super().create(values_list)
 
@@ -1140,6 +1391,98 @@ class PurchaseOrder(models.Model):
         if not self.env.su and set(values) & {'jakh_equipment_request_id', 'created_from_request_by'}:
             raise AccessError(self.env._('Company purchases for a request are raised by its Fulfil.'))
         return super().write(values)
+
+    def button_confirm(self):
+        self.filtered(lambda order: order.sudo().jakh_equipment_request_id and order.jakh_company_purchase)._jakh_check_company_purchase()
+        return super().button_confirm()
+
+    def button_cancel(self):
+        result = super().button_cancel()
+        Line = self.env['jakh.equipment.request.line'].sudo()
+        for order in self.sudo().filtered('jakh_equipment_request_id'):
+            Line.search([('purchase_line_id', 'in', order.order_line.ids)])._jakh_reopen(order)
+        return result
+
+    def _jakh_check_company_purchase(self):
+        """A company purchase buys what its approved request asked for (critique 21): its lines, products and
+        quantities, nothing else. When the request's company purchases together are a capital purchase (above the
+        company's threshold, or any while it has none: decision 1), a Construction Director confirms it unless a
+        Director approved the request and every line costs no more than the expected price approved on it."""
+        _ = self.env._
+        Line = self.env['jakh.equipment.request.line'].sudo()
+        for order in self.sudo():
+            request = order.jakh_equipment_request_id
+            company = order.company_id
+            currency = company.currency_id
+            day = fields.Date.to_date(order.date_order) or fields.Date.context_today(order)
+            rows = order.order_line.filtered(lambda row: not row.display_type)
+            sources = Line.search([('purchase_line_id', 'in', rows.ids)])
+            for row in rows:
+                source = sources.filtered(lambda line, row=row: line.purchase_line_id == row)
+                if (not source or row.product_id != source.purchase_product_id or row.uom_id != source.purchase_product_id.uom_id
+                        or row.uom_id.compare(row.product_qty, source.quantity) != 0):
+                    raise UserError(_('%(order)s buys what %(request)s approved: its products and quantities only. Raise another request '
+                                      'for anything else.', order=order.name, request=request.name))
+            value = lambda row: row.order_id.currency_id._convert(row.price_subtotal, currency, company, day)
+            others = Line.search([('request_id', '=', request.id), ('purchase_line_id', '!=', False)]).purchase_line_id.filtered(
+                lambda row: row.order_id.state != 'cancel' and not row.display_type)
+            threshold = company.jakh_capex_threshold
+            if threshold and currency.compare_amounts(sum(value(row) for row in others | rows), threshold) <= 0:
+                continue
+            if self.env.user.has_group(MANAGER):
+                continue
+            if not request._jakh_director_approved():
+                raise UserError(_('A Construction Director confirms %(order)s, a capital purchase for %(request)s: no Director approved '
+                                  'the request.', order=order.name, request=request.name))
+            for row in rows:
+                source = sources.filtered(lambda line, row=row: line.purchase_line_id == row)
+                if not source.estimated_unit_price or currency.compare_amounts(
+                        value(row), source.estimated_unit_price * source.quantity) > 0:
+                    raise UserError(_('A Construction Director confirms %(order)s, a capital purchase for %(request)s: its price is above '
+                                      'the expected price approved on the request, or none was given.', order=order.name,
+                                      request=request.name))
+
+    def _jakh_yard(self):
+        """The plant yard a company purchase is received into, whatever the receipt type's own destination."""
+        self.ensure_one()
+        return self.jakh_company_purchase and self.company_id.sudo().jakh_plant_yard_location_id
+
+    def _get_destination_location(self):
+        yard = self._jakh_yard()
+        return yard.id if yard else super()._get_destination_location()
+
+    def _get_final_location_record(self):
+        return self._jakh_yard() or super()._get_final_location_record()
+
+
+class PurchaseOrderLine(models.Model):
+    _inherit = 'purchase.order.line'
+
+    # A company purchase raised for a request buys what the request approved (critique 21): procurement may lower
+    # prices, while products and quantities change only on a new request.
+    _jakh_request_fields = {'product_id', 'product_qty', 'uom_id', 'order_id', 'display_type'}
+
+    @api.model_create_multi
+    def create(self, values_list):
+        if not self.env.su:
+            orders = self.env['purchase.order'].browse([
+                values.get('order_id', self.env.context.get('default_order_id')) for values in values_list
+                if not values.get('display_type') and values.get('order_id', self.env.context.get('default_order_id'))])
+            if orders.sudo().filtered('jakh_equipment_request_id'):
+                raise AccessError(self.env._('A company purchase buys what its equipment and tool request approved: raise another '
+                                             'request for more.'))
+        return super().create(values_list)
+
+    def write(self, values):
+        if not self.env.su and set(values) & self._jakh_request_fields and self.order_id.sudo().filtered('jakh_equipment_request_id'):
+            raise AccessError(self.env._('A company purchase buys what its equipment and tool request approved: raise another request '
+                                         'for more.'))
+        return super().write(values)
+
+    def unlink(self):
+        if not self.env.su and self.filtered(lambda row: not row.display_type and row.order_id.sudo().jakh_equipment_request_id):
+            raise UserError(self.env._('Cancel the company purchase rather than remove what its equipment and tool request approved.'))
+        return super().unlink()
 
 
 class Project(models.Model):

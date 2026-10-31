@@ -655,38 +655,73 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Approval with step conditions** (approval engine, sequence 42; critique 7, 8, 9, 13, 14 and 66). The engine
   gains one thing: a step may run only when its document meets a condition, checked when the route reaches
   the step, and a skipped step is written to the approval history. Three rules keep every route safe: a step
-  nobody else may decide (everyone it names submitted the document, decided an earlier step or left) waits for
-  a Construction Director, never skipped; a route never approves at once, so the rule's last step runs while
-  nobody but the submitter has approved, or when the person who approved last may not approve the document
-  itself; and the final decision is refused to anyone without the document's own approval rights. Documents
-  without conditions route exactly as before. The recommended rule for requests: the project manager reviews
+  nobody else may decide (everyone it names submitted or raised the document, decided an earlier step or left)
+  waits for a Construction Director, never skipped; where every Director decided an earlier step (a company
+  with one Director), the only one left decides it too, and where nobody at all may decide it (the only
+  Director raised the request), reaching the step is refused with the reason rather than left waiting for
+  nobody; a route never approves at once, so the rule's last step runs while nobody but the submitter has
+  approved, or when the person who approved last may not approve the document itself; and the final decision
+  is refused to anyone without the document's own approval rights. Separation of duties keeps both the
+  submitter and the people a document names as raising it from every step (a document hook, nobody by
+  default): the requester of an equipment request decides no step of it, nor of the requisitions raised for
+  it, whoever submitted them. Documents without conditions route exactly as before. The recommended rule for requests: the project manager reviews
   the need (skipped for a request for tools and items only worth less than the company's low-value limit, so
   stores alone approve it), then plant sourcing when it asks for machines, stores sourcing when it asks for
   tools or items, then the Construction Director when it buys or leases plant or equipment (decision 1: all of
-  them while the company's capital threshold is empty, otherwise those above it or of unknown value). A
-  company with no rule for requests gets the recommended one with its first request; where rules exist and
-  none applies, only a Director who did not raise it approves a request. Releasing-site consent is given on
-  the transfer, not on the request (critique 10).
-- **Requisitions approve the price once** (critique 12). A requisition raised for an approved request carries
-  "Need approved on its request". The recommended requisition rules skip the project manager for it and have
-  Finance approve its price; requisitions raised directly route as before. Companies that loaded the
-  recommended rules before keep theirs until a manager adds the conditions (Approval rules › steps › Only
-  when).
+  them while the company's capital threshold is empty; otherwise all of them when the request's purchases and
+  leases together are above it or any is of unknown value, so splitting a purchase into lines does not avoid
+  the Director). Rules for requests take no amount band: a request's value is known only once it is sourced,
+  after it is submitted. A company with no rule for requests gets the recommended one with its first request;
+  where rules exist and none applies, only a Director who did not raise or submit it approves a request, and
+  a request no such Director exists for is refused at submission. Releasing-site consent is given on the
+  transfer, not on the request (critique 10).
+- **Requisitions approve the price once** (critique 12). A requisition raised for a request the project's
+  manager or a Construction Director approved carries "Need approved on its request". The recommended
+  requisition rules skip the project manager for it and have Finance approve its price; requisitions raised
+  directly route as before. What such a requisition asks for was approved on the request, so its project,
+  WBS line, products and quantities cannot change and no line is added or removed, by anyone; procurement
+  chooses the supplier and prices it. It is priced before it is submitted, so the rule chosen for it follows
+  its value (amount bands), and it is cancelled rather than deleted. A low-value request that stores alone
+  approved had no such review: its requisitions are ordinary ones, which the project manager reviews.
+  Companies that loaded the recommended rules before keep theirs until a manager adds the conditions
+  (Approval rules › steps › Only when).
 - **Fulfil** (decision 3; critique 15, 16, 21 and 44). The plant team fulfils machines and stores tools and
   items, a Director either; they gain no rights on what is created. The server checks the role, writes as
   superuser and records the person on each document ("Booked from the request by", "Raised from the request
   by") and in the audit trail:
   - a company unit: a booking from the line's first day to its last, allocated at once with its commitment
     after the budget check (amounts named only to people with financial data);
-  - the plant yard or another project: a transfer per releasing site and WBS line. The request's approvers
-    consented for the receiving project and the plant team, so the transfer asks only the releasing project's
-    manager (or a Director); one from the yard is approved when raised, after the capacity and budget checks;
-  - hire, a lease of up to 12 months or a borrowing fee: requisitions, one per WBS line and proposed supplier,
-    submitted for approval, which procurement prices;
-  - a purchase, or a lease over 12 months (decision 12): a company purchase order to the proposed supplier,
-    delivered to the plant yard and charged to no project. Its lines take no WBS line (they are refused one),
-    so the project keeps no commitment (critique 21); the company's "WBS line on every purchase" rule does
-    not apply to it. A capital item reaches projects later through internal hire, yard stock when it is lent.
+  - the plant yard or another project: a transfer per releasing site and WBS line. Where the project's manager
+    or a Director approved the request, its approvers consented for the receiving project and the plant team
+    ("Consented on its request"), so the transfer asks only the releasing project's manager (or a Director);
+    one from the yard is approved when raised, after the capacity and budget checks. A low-value request that
+    stores alone approved consents only to loans from the yard: its transfers from other projects ask every
+    consent. The consent holds for the transfer as raised: sent back to draft, it asks every consent again.
+    A transfer raised for a request is cancelled, not deleted;
+  - hire, a lease of up to 12 months or a borrowing fee: draft requisitions, one per WBS line and proposed
+    supplier, which procurement prices and submits for approval;
+  - a purchase, or a lease over 12 months (decision 12): a company purchase order to the proposed supplier, at
+    the expected price given on the request, received into the plant yard itself (whatever the receipt type's
+    own destination) and charged to no project. Its lines take no WBS line (they are refused one), so the
+    project keeps no commitment (critique 21); the company's "WBS line on every purchase" rule does not apply
+    to it. It buys the request's lines only: no other product, quantity or line, and none removed (procurement
+    may change prices). Confirming it, the request's company purchases together are compared with the capital
+    threshold: below it, anyone who confirms purchases may; above it (or always, while there is none), a
+    Construction Director confirms it unless a Director approved the request and no line costs more than the
+    expected price approved on it. A capital item reaches projects later through internal hire, yard stock
+    when it is lent.
+  Fulfil runs for the whole request or line by line ("Fulfil this line"), and a refusal names its line. Lines of
+  an approved request that cannot be fulfilled (a unit no longer free, a need that went away) are cancelled by
+  the requester, the person who submitted it, the project's manager or a Director, one by one or all those not
+  fulfilled at once; the request is done once every line is fulfilled or cancelled (cancelled when none was
+  fulfilled). "Fulfilled" means the documents are raised: cancelling a booking, transfer, requisition or
+  company purchase Fulfil raised opens its lines again, and the request waits under "To fulfil" to fulfil them
+  again or cancel them. Context defaults cannot set any value Fulfil sets (states, consents, request links).
+  Only the budget refusal of a booking is reworded for people without financial data; any other refusal
+  reaches them as it is. A purchased unit is booked to the requesting project once it is in the plant
+  register, on a new request or booking. Tools and items lent from the yard or another project are charged
+  to the project's WBS line for returnable items (a new item line takes it); a requisition cancelled before
+  it was approved releases no commitment, as it recorded none.
 - **Workspaces and catalogue.** Site and technical engineers, project managers, planners, the Plant &
   Equipment Manager, storekeepers and inventory managers see Equipment and tool requests; Directors, Finance
   and auditors through their full menu. Catalogue entry Q02 (Equipment and tool requests) is available, its

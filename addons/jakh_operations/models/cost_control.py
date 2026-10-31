@@ -15,6 +15,7 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
 from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 COST_FACTS = ('commitment', 'receipt', 'actual_cost')
 # How site stores and plant follow a product (31 October 2026): consumables are charged when issued;
@@ -23,6 +24,11 @@ TRACKING_CLASSES = [
     ('consumable', 'Consumable'), ('quantity_tool', 'Tool counted by quantity'), ('returnable', 'Returnable'),
     ('serialised', 'Tracked by serial number'), ('service', 'Service'),
 ]
+
+
+class BudgetExceeded(UserError):
+    """A commitment the company's budget check blocks. Callers that tell people without financial data which
+    line lacks budget, without its amounts, catch this and nothing else."""
 
 
 def product_cost_type(product, wbs=None, default=None):
@@ -243,7 +249,9 @@ class PurchaseOrder(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if not self.env.su and any(values.get('jakh_company_purchase') for values in values_list):
+        # A default from the caller's context counts as a value: it would be applied after this check.
+        if has_server_defaults(self.env, {'jakh_company_purchase'}) or (
+                not self.env.su and any(values.get('jakh_company_purchase') for values in values_list)):
             raise AccessError(_('Company purchases are raised from approved equipment and tool requests.'))
         orders = super().create(values_list)
         orders.filtered('jakh_company_purchase').order_line._jakh_refuse_wbs_on_company_purchase()
@@ -353,7 +361,7 @@ class Wbs(models.Model):
             message = _('%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s.',
                         line=label, amount=currency.format(delta), wbs=self.display_name, available=currency.format(float(available)))
             if mode == 'block':
-                raise UserError(message + ' ' + remedy)
+                raise BudgetExceeded(message + ' ' + remedy)
             document.message_post(body=message if note_amounts else _('%(line)s takes %(wbs)s over its remaining budget.',
                                                                       line=label, wbs=self.display_name))
 

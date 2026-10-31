@@ -20312,3 +20312,15 @@ msgstr "أُنشئ لطلب معدات أو أدوات معتمد"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request__jakh_need_approved
 msgid "Raised from an approved equipment or tool request, whose approvers approved the need. Approval rules can skip the project manager's review; the price is still approved here."
 msgstr "أُنشئ من طلب معدات أو أدوات معتمد، اعتمد معتمدوه الحاجة. يمكن لقواعد الاعتماد تخطي مراجعة مدير المشروع؛ ويبقى السعر يُعتمد هنا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement.py:0
+msgid "%s was raised for an approved equipment or tool request, which approved what it asks for: procurement prices it, and a new request changes it."
+msgstr "أُنشئ %s لطلب معدات وأدوات معتمد اعتمد ما يطلبه: تسعّره المشتريات، ولا يغيّره إلا طلب جديد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement.py:0
+msgid "Procurement chooses the supplier of %s and prices every line before it is submitted: its approval rule follows its value."
+msgstr "تختار المشتريات مورّد %s وتسعّر كل بنوده قبل تقديمه، لتتبع قاعدة اعتماده قيمته."

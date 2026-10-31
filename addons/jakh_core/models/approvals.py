@@ -11,8 +11,12 @@ its document offers (``_jakh_approval_conditions``); it then runs only when the 
 (``_jakh_approval_step_applies``), checked when the route reaches the step, so a step after sourcing sees
 what sourcing chose. A skipped step is written to the approval history. Conditions are the only addition:
 there are no document roles, and steps without a condition run as before. Three rules keep routes safe:
-- A step nobody may decide (everyone it names submitted the document or decided an earlier step, or left)
-  is never skipped: it waits for a Construction Director, who decides it instead.
+- A step nobody may decide (everyone it names submitted or raised the document, decided an earlier step, or
+  left) is never skipped: it waits for a Construction Director, who decides it instead. Where every Director
+  decided an earlier step (a company with one Director), they decide it too; where nobody but the people who
+  submitted or raised the document is left, reaching the step is refused with the reason, never left waiting.
+- Separation of duties excludes the submitter and the people a document names as raising it
+  (``_jakh_approval_originators``, none by default), so a requester never approves what someone else submitted.
 - A route never approves at once: the rule's last step runs, whatever its condition, while nobody other
   than the submitter has approved, or when the person who approved last may not approve the document itself.
 - The final decision runs the document's own approval, so whoever makes it must hold the document's own
@@ -258,26 +262,34 @@ class ApprovalRequest(models.Model):
         self.ensure_one()
         return self.env[self.res_model].browse(self.res_id).exists()
 
+    def _separated(self):
+        """Who never decides a step of this document: its submitter and the people it names as raising it."""
+        self.ensure_one()
+        if not self.rule_id.separate_submitter:
+            return self.env['res.users']
+        return self.submitted_by_id | self._record()._jakh_approval_originators()
+
+    def _earlier_deciders(self):
+        """Who decided another step of this route: nobody decides two steps."""
+        self.ensure_one()
+        if not self.rule_id.separate_submitter:
+            return self.env['res.users']
+        return self.decision_ids.filtered(lambda d: d.step_id != self.step_id and d.decision != 'skipped').mapped('user_id')
+
     def _step_candidates(self):
         """The people the current step names, less those separation of duties excludes."""
         self.ensure_one()
-        users = self.step_id._approvers(self._record())
-        if self.rule_id.separate_submitter:
-            users -= self.submitted_by_id
-            users -= self.decision_ids.filtered(lambda d: d.step_id != self.step_id and d.decision != 'skipped').mapped('user_id')
-        return users
+        return self.step_id._approvers(self._record()) - self._separated() - self._earlier_deciders()
 
     def _escalation_users(self):
         """Construction Directors who decide a step nobody else may decide (critique 7), less those separation
-        of duties excludes. A step is never skipped for want of an approver."""
+        of duties excludes. A step is never skipped for want of an approver: when every Director left decided an
+        earlier step (a company with one Director), they decide this one too, rather than nobody."""
         self.ensure_one()
         company = self._record()._jakh_approval_company()
         users = self.env.ref('jakh_core.group_manager').sudo().all_user_ids.filtered(
-            lambda user: user.active and not user.share and company in user.company_ids)
-        if self.rule_id.separate_submitter:
-            users -= self.submitted_by_id
-            users -= self.decision_ids.filtered(lambda d: d.step_id != self.step_id and d.decision != 'skipped').mapped('user_id')
-        return users
+            lambda user: user.active and not user.share and company in user.company_ids) - self._separated()
+        return (users - self._earlier_deciders()) or users
 
     def _step_escalated(self):
         """Whether the current step waits for a Construction Director because nobody it names may decide it."""
@@ -297,7 +309,7 @@ class ApprovalRequest(models.Model):
             users -= self.decision_ids.filtered(lambda d: d.step_id == self.step_id and d.decision == 'approved').mapped('acting_for_id')
         approvers = {user: self.env['res.users'] for user in users}
         for delegate, away in self.env['jakh.approval.delegation']._delegates(users).items():
-            if delegate not in approvers and not (self.rule_id.separate_submitter and delegate == self.submitted_by_id):
+            if delegate not in approvers and delegate not in self._separated():
                 approvers[delegate] = away
         return approvers
 
@@ -367,10 +379,15 @@ class ApprovalRequest(models.Model):
             record.sudo().message_post(body=self.env._('Approval steps not needed: %s.', ', '.join(skipped.mapped('name'))))
 
     def _go_to(self, step, skipped):
-        """Record the skipped steps, then wait at ``step``."""
+        """Record the skipped steps, then wait at ``step``: refused when nobody may decide it, so a document never
+        waits for nobody (a company whose only Director raised a request that needs a Director, for instance)."""
         self.ensure_one()
         self._log_skipped(skipped)
         self.write({'step_id': step.id, 'step_deadline': fields.Date.context_today(self) + timedelta(days=step.due_days or 0)})
+        if not self._current_approvers():
+            raise UserError(self.env._('Nobody can decide “%(step)s” of %(document)s: the people it names and the Construction Directors '
+                                       'who would stand in submitted or raised it, or there are none. Have someone else submit it, or '
+                                       'change the approval rule.', step=step.name, document=self._record().display_name))
 
     def _advance(self):
         """Move to the next step, or finish. Returns True when the request is fully approved."""
@@ -456,6 +473,11 @@ class ApprovalMixin(models.AbstractModel):
         conditions override this; every step runs by default."""
         return True
 
+    def _jakh_approval_originators(self):
+        """The people who raised this document, when someone else may submit it: separation of duties keeps them
+        from deciding its steps, as it does the submitter. Nobody by default."""
+        return self.env['res.users']
+
     def _jakh_approval_holds_rights(self, user):
         """Whether ``user`` holds this document's own approval rights."""
         return any(user.has_group(xmlid) for xmlid in self._jakh_approval['groups'])
@@ -514,6 +536,8 @@ class ApprovalMixin(models.AbstractModel):
         if user not in approvers:
             if request.rule_id.separate_submitter and user == request.submitted_by_id:
                 raise AccessError(self.env._('You submitted %s, so someone else must decide it.', self.display_name))
+            if user in request._separated():
+                raise AccessError(self.env._('You raised %s, so someone else must decide it.', self.display_name))
             names = ', '.join(sorted(approver.name for approver in approvers)) or self.env._('nobody yet')
             raise AccessError(self.env._('Step “%(step)s” of %(document)s is decided by %(people)s.',
                                          step=request.step_id.name, document=self.display_name, people=names))

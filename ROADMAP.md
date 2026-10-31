@@ -121,8 +121,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    that held them; a monthly write-down Finance posts, one month at a time, from the figures it was
    prepared on); S08 equipment and tool requests (engineers ask by category and capability, the plant team
    and stores source internal first and fulfil without new rights, approval step conditions with empty
-   steps escalating to a Director, requisitions split by WBS line and supplier that skip the project
-   manager, capital purchases charged to no project). Details: `docs/PLANT.md`.
+   steps escalating to a Director and neither submitter nor requester deciding, requisitions split by WBS
+   line and supplier that procurement prices before submitting and whose approved need cannot change,
+   capital purchases charged to no project that buy only the approved lines and need a Director above
+   what a Director approved, lines fulfilled or cancelled one by one and opened again when their
+   documents are cancelled). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

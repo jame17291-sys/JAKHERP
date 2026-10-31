@@ -31,6 +31,11 @@
   </field></record>
   <record id="request_form_cost_type" model="ir.ui.view"><field name="name">jakh.purchase.request.form.cost.type</field><field name="model">jakh.purchase.request</field><field name="inherit_id" ref="request_form"/><field name="arch" type="xml">
     <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="after"><field name="cost_type"/></xpath>
+    <!-- Raised for an approved equipment or tool request (plan E4): what it asks for was approved there. -->
+    <xpath expr="//field[@name='material_plan_reference']" position="after"><field name="jakh_need_approved" invisible="not jakh_need_approved"/></xpath>
+    <xpath expr="//field[@name='line_ids']" position="attributes"><attribute name="readonly">state not in ('draft','submitted') or jakh_need_approved</attribute></xpath>
+    <xpath expr="//field[@name='wbs_id']" position="attributes"><attribute name="readonly">state != 'draft' or jakh_need_approved</attribute></xpath>
+    <xpath expr="//field[@name='project_id']" position="attributes"><attribute name="readonly">state != 'draft' or jakh_need_approved</attribute></xpath>
   </field></record>
   <record id="budget_revision_form_cost_type" model="ir.ui.view"><field name="name">jakh.project.budget.revision.form.cost.type</field><field name="model">jakh.project.budget.revision</field><field name="inherit_id" ref="budget_revision_form"/><field name="arch" type="xml">
     <xpath expr="//field[@name='proposed_budget']" position="after"><field name="cost_type" readonly="state != 'draft'"/></xpath>

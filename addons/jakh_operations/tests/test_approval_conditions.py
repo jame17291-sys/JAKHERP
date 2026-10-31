@@ -3,7 +3,8 @@
 A step may run only when its document meets a condition, checked when the route reaches it, and a skipped
 step is written to the history. A step nobody else may decide waits for a Construction Director instead of
 being skipped; a route never approves at once; and the final decision needs the document's own approval
-rights. Documents without conditions route exactly as before."""
+rights. Documents without conditions route exactly as before, and name nobody but their submitter for separation
+of duties."""
 from datetime import timedelta
 
 from odoo import Command, fields
@@ -157,6 +158,8 @@ class TestApprovalConditions(TransactionCase):
                     continue
                 self.assertEqual(document._jakh_approval_conditions(), [], 'Only requisitions and equipment requests offer conditions')
                 self.assertTrue(document._jakh_approval_step_applies('requisition_direct'))
+                # Separation of duties excludes nobody but the submitter unless a document names who raised it.
+                self.assertFalse(document._jakh_approval_originators())
         # A step cannot take a condition its document does not offer.
         with self.assertRaises(ValidationError):
             self.env['jakh.approval.rule'].with_user(self.director).create({

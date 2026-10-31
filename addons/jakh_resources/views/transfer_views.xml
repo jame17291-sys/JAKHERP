@@ -58,7 +58,7 @@
           </group>
           <group string="Consent">
             <field name="submitted_by"/>
-            <field name="request_id" invisible="not request_id"/>
+            <field name="request_id" invisible="not request_id"/><field name="request_consented" invisible="not request_id"/>
             <field name="needs_release" invisible="1"/><field name="needs_acceptance" invisible="1"/><field name="needs_plant_approval" invisible="1"/>
             <field name="released_by" invisible="not needs_release"/><field name="released_at" invisible="not needs_release"/>
             <field name="accepted_by" invisible="not needs_acceptance"/><field name="accepted_at" invisible="not needs_acceptance"/>

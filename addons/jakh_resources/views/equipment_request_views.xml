@@ -19,6 +19,14 @@
     <form>
       <field name="kind" invisible="1"/><field name="company_id" invisible="1"/><field name="project_id" invisible="1"/>
       <field name="currency_id" invisible="1"/><field name="tracking_class" invisible="1"/><field name="request_state" invisible="1"/>
+      <field name="cancelled" invisible="1"/>
+      <!-- An approved request is fulfilled line by line if need be; a line that cannot be is cancelled. -->
+      <div class="d-flex gap-2 mb-2" invisible="request_state != 'approved' or fulfilled or cancelled">
+        <button name="action_jakh_fulfil" type="object" string="Fulfil this line" class="btn-primary"
+                groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>
+        <button name="action_jakh_cancel" type="object" string="Cancel this line" class="btn-secondary"
+                confirm="Cancel this line of the approved request? It will not be fulfilled."/>
+      </div>
       <group>
         <group string="What is needed">
           <field name="equipment_category_id" invisible="product_id" options="{'no_create': True}" readonly="request_state != 'draft'"/>
@@ -90,6 +98,8 @@
                 groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"
                 confirm="Book the company units, and raise the transfers, requisitions and company purchases of the lines your team fulfils?"/>
         <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'submitted')"/>
+        <button name="action_cancel" type="object" string="Cancel the lines not fulfilled" invisible="state != 'approved'"
+                confirm="Cancel every line of this request that is not fulfilled yet?"/>
         <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,done"/>
       </header>
       <sheet>
@@ -126,7 +136,16 @@
                 <field name="source"/><field name="availability_summary" optional="show"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="estimated_cost" groups="jakh_core.group_financial" optional="show" sum="Estimated"/>
-                <field name="line_state" widget="badge" decoration-success="line_state == 'fulfilled'" decoration-info="line_state == 'sourced'"/>
+                <field name="line_state" widget="badge" decoration-success="line_state == 'fulfilled'" decoration-info="line_state == 'sourced'"
+                       decoration-muted="line_state == 'cancelled'"/>
+                <field name="request_state" column_invisible="1"/><field name="fulfilled" column_invisible="1"/>
+                <field name="cancelled" column_invisible="1"/>
+                <button name="action_jakh_fulfil" type="object" string="Fulfil" icon="fa-check"
+                        invisible="request_state != 'approved' or fulfilled or cancelled"
+                        groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>
+                <button name="action_jakh_cancel" type="object" string="Cancel line" icon="fa-times"
+                        invisible="request_state != 'approved' or fulfilled or cancelled"
+                        confirm="Cancel this line of the approved request? It will not be fulfilled."/>
               </list>
             </field>
           </page>

@@ -4935,6 +4935,8 @@ msgstr "الحجز المبدوء"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writedown__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__cancelled
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__cancelled
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__line_state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -6602,12 +6604,6 @@ msgstr "استعارة"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/equipment_requests.py:0
-msgid "Cancel a draft request or one waiting for approval; fulfilled lines are cancelled on their own documents."
-msgstr "ألغِ طلبًا مسودة أو بانتظار الاعتماد؛ أما البنود المنفّذة فتُلغى في مستنداتها."
-
-#. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "Cancelled by %s."
 msgstr "ألغاه %s."
 
@@ -7456,11 +7452,6 @@ msgid "The WBS line new lines are charged to; each line may name another."
 msgstr "بند هيكل تجزئة العمل الذي تُحمَّل عليه البنود الجديدة؛ ولكل بند أن يحدد غيره."
 
 #. module: jakh_resources
-#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__request_id
-msgid "The approved request this transfer fulfils: its approvers consented for the receiving project and the plant team, so only the releasing project consents here."
-msgstr "الطلب المعتمد الذي ينفّذه هذا النقل: وافق معتمدوه عن المشروع المستلم وفريق الآليات والمعدات، فلا يوافق هنا إلا المشروع المُسلِّم."
-
-#. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__delivery_location_id
 msgid "The building or zone it is needed at."
 msgstr "المبنى أو المنطقة المطلوب فيها."
@@ -7641,3 +7632,166 @@ msgstr "سبب عدم اللجوء للداخلي"
 #: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "at least"
 msgstr "على الأقل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(document)s was cancelled, so %(lines)s are open again: fulfil them again or cancel them."
+msgstr "أُلغي %(document)s، فعادت البنود %(lines)s مفتوحة: نفّذها من جديد أو ألغِها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(lines)s: %(error)s Fulfil the other lines on their own, or cancel this one."
+msgstr "%(lines)s: %(error)s نفّذ البنود الأخرى كلًّا على حدة، أو ألغِ هذا البند."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(order)s buys what %(request)s approved: its products and quantities only. Raise another request for anything else."
+msgstr "يشتري %(order)s ما اعتمده %(request)s: منتجاته وكمياته فقط. أنشئ طلبًا آخر لأي شيء غير ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is decided or fulfilled: its fulfilled lines are cancelled on their own documents."
+msgstr "تقرّر %s أو نُفّذ: تُلغى بنوده المنفّذة في مستنداتها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A Construction Director confirms %(order)s, a capital purchase for %(request)s: its price is above the expected price approved on the request, or none was given."
+msgstr "يؤكد مدير الإنشاءات %(order)s، وهو شراء رأسمالي لـ %(request)s: سعره أعلى من السعر المتوقع المعتمد في الطلب، أو لم يُحدَّد سعر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A Construction Director confirms %(order)s, a capital purchase for %(request)s: no Director approved the request."
+msgstr "يؤكد مدير الإنشاءات %(order)s، وهو شراء رأسمالي لـ %(request)s: لم يعتمد أي مدير الطلب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A company purchase buys what its equipment and tool request approved: raise another request for more."
+msgstr "يشتري الشراء للشركة ما اعتمده طلب المعدات والأدوات الخاص به: أنشئ طلبًا آخر للمزيد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A fulfilled line is cancelled on its own documents."
+msgstr "يُلغى البند المنفّذ في مستنداته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A requisition raised for an equipment and tool request is cancelled, not deleted, so its request knows the line is open again."
+msgstr "يُلغى طلب الشراء المنشأ لطلب معدات وأدوات ولا يُحذف، ليعرف الطلب أن البند عاد مفتوحًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "A transfer raised for an equipment and tool request is cancelled, not deleted, so its request knows the line is open again."
+msgstr "يُلغى النقل المنشأ لطلب معدات وأدوات ولا يُحذف، ليعرف الطلب أن البند عاد مفتوحًا."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Cancel every line of this request that is not fulfilled yet?"
+msgstr "هل تريد إلغاء كل بنود هذا الطلب التي لم تُنفّذ بعد؟"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Cancel line"
+msgstr "إلغاء البند"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Cancel the company purchase rather than remove what its equipment and tool request approved."
+msgstr "ألغِ الشراء للشركة بدل حذف ما اعتمده طلب المعدات والأدوات الخاص به."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Cancel the lines not fulfilled"
+msgstr "إلغاء البنود غير المنفّذة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Cancel the lines of an approved request; change a draft request, or cancel the whole request."
+msgstr "ألغِ بنود طلب معتمد؛ أما الطلب المسودة فعدّله، أو ألغِ الطلب كله."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Cancel this line"
+msgstr "إلغاء هذا البند"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Cancel this line of the approved request? It will not be fulfilled."
+msgstr "هل تريد إلغاء هذا البند من الطلب المعتمد؟ لن يُنفّذ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Cancelled by %(user)s, not fulfilled: %(lines)s."
+msgstr "ألغاه %(user)s دون تنفيذ: %(lines)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__cancelled
+msgid "Cancelled on the approved request, not fulfilled: a unit no longer free, a need that went away."
+msgstr "أُلغي في الطلب المعتمد دون تنفيذ: وحدة لم تعد متاحة، أو حاجة زالت."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__request_consented
+msgid "Consented on its request"
+msgstr "موافق عليه في طلبه"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Equipment and tool requests are routed by their steps' conditions, not by amount: their value is known only once they are sourced. Leave the amount band empty."
+msgstr "تُوجَّه طلبات المعدات والأدوات بشروط خطواتها لا بالمبلغ: لا تُعرف قيمتها إلا بعد تحديد مصادرها. اترك نطاق المبلغ فارغًا."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Fulfil this line"
+msgstr "تنفيذ هذا البند"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__fulfilled
+msgid "Its documents are raised. Open again when they are all cancelled."
+msgstr "أُنشئت مستنداته. يعود مفتوحًا إذا أُلغيت كلها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__wbs_id
+msgid "Machines, hire, leases and purchases are charged to this line. Tools and items lent from the plant yard or another project are charged to the project's WBS line for returnable items, which a new item line takes."
+msgstr "تُحمَّل على هذا البند الآليات والاستئجار والإيجار والمشتريات. أما الأدوات والمواد المُعارة من ساحة الآليات أو من مشروع آخر فتُحمَّل على بند هيكل تجزئة العمل للمواد القابلة للإرجاع في المشروع، ويأخذه أي بند مواد جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "No approval rule applies to %s, and no Construction Director other than the people who raised and submitted it can approve it. Change the approval rules, or have someone else submit it."
+msgstr "لا تنطبق أي قاعدة اعتماد على %s، ولا يوجد مدير إنشاءات غير من أنشأه وقدّمه يستطيع اعتماده. غيّر قواعد الاعتماد، أو اجعل شخصًا آخر يقدّمه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Raised for %(request)s by %(user)s. Procurement prices it and submits it for approval."
+msgstr "أُنشئ لـ %(request)s بواسطة %(user)s. تسعّره المشتريات وتقدّمه للاعتماد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Raised for %(request)s by %(user)s. The receiving project's manager did not review that request, so this transfer asks every consent."
+msgstr "أُنشئ لـ %(request)s بواسطة %(user)s. لم يراجع مدير المشروع المستلم ذلك الطلب، لذا يطلب هذا النقل كل الموافقات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__request_id
+msgid "The approved request this transfer fulfils."
+msgstr "الطلب المعتمد الذي ينفّذه هذا النقل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__request_consented
+msgid "The request's approvers consented for the receiving project and the plant team, so only the releasing project consents here. Cleared when the transfer goes back to draft."
+msgstr "وافق معتمدو الطلب عن المشروع المستلم وفريق الآليات والمعدات، فلا يوافق هنا إلا المشروع المُسلِّم. يُمسح إذا أُعيد النقل إلى المسودة."

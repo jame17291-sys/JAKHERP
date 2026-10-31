@@ -5894,3 +5894,15 @@ msgstr "فقط عندما"
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "Step “%s” has a condition its document does not offer."
 msgstr "للخطوة «%s» شرط لا يتيحه مستندها."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Nobody can decide “%(step)s” of %(document)s: the people it names and the Construction Directors who would stand in submitted or raised it, or there are none. Have someone else submit it, or change the approval rule."
+msgstr "لا أحد يستطيع أن يقرر «%(step)s» من %(document)s: من تسمّيهم الخطوة ومديرو الإنشاءات الذين يحلّون محلهم قدّموه أو أنشؤوه، أو لا يوجد أحد منهم. اجعل شخصًا آخر يقدّمه، أو غيّر قاعدة الاعتماد."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "You raised %s, so someone else must decide it."
+msgstr "أنت من أنشأ %s، لذا يجب أن يقرره شخص آخر."
