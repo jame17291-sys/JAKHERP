@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- Equipment register and where-is (31 October 2026, plan E1): a machine's project and status come
-         from its active booking, never from its typed location (critique 32). Read-only. -->
+         from the bookings that hold it, never from its typed location (critique 32). One row per machine and
+         booking that holds it; a project the reader may not open is never named. Read-only. -->
     <record id="equipment_whereabouts_list" model="ir.ui.view">
         <field name="name">jakh.equipment.whereabouts.list</field><field name="model">jakh.equipment.whereabouts</field>
         <field name="arch" type="xml">
@@ -10,8 +11,10 @@
                 <field name="category_id" optional="show"/>
                 <field name="type_id" optional="show"/>
                 <field name="status" widget="badge" decoration-success="status == 'available'" decoration-info="status == 'on_project'"
-                       decoration-warning="status in ('idle', 'in_transit', 'hired_in')" decoration-danger="status in ('down_for_repair', 'scrapped')"/>
+                       decoration-warning="status in ('idle', 'in_transit', 'hired_in')" decoration-danger="status in ('overdue', 'down_for_repair', 'scrapped')"/>
                 <field name="project_id"/>
+                <field name="project_withheld" optional="show"/>
+                <field name="share" optional="hide"/>
                 <field name="expected_return" optional="show"/>
                 <field name="capabilities" optional="show"/>
                 <field name="ownership" optional="show"/>
@@ -27,11 +30,13 @@
         <field name="arch" type="xml">
             <kanban create="0" default_group_by="status" group_create="0" group_delete="0" group_edit="0" records_draggable="0">
                 <field name="status"/>
+                <field name="project_withheld"/>
                 <templates>
                     <t t-name="card">
                         <field name="equipment_id" class="fw-bold"/>
                         <field name="type_id" class="text-muted"/>
                         <field name="project_id"/>
+                        <div t-if="record.project_withheld.raw_value" class="small text-muted">Project not shown</div>
                         <div t-if="record.expected_return.raw_value" class="small">
                             <span>Booked until</span> <field name="expected_return" widget="date"/>
                         </div>
@@ -57,8 +62,10 @@
                     <group>
                         <group>
                             <field name="status"/>
-                            <field name="project_id"/>
-                            <field name="assignment_id"/>
+                            <field name="project_id" invisible="project_withheld"/>
+                            <field name="project_withheld" invisible="not project_withheld"/>
+                            <field name="assignment_id" invisible="project_withheld"/>
+                            <field name="share" invisible="not share"/>
                             <field name="expected_return"/>
                         </group>
                         <group>
@@ -88,8 +95,9 @@
                 <filter name="registered" string="In the plant register" domain="[('registered', '=', True)]"/>
                 <separator/>
                 <filter name="available" string="Available" domain="[('status', '=', 'available')]"/>
-                <filter name="on_project" string="On a project" domain="[('status', 'in', ('on_project', 'idle'))]"/>
+                <filter name="on_project" string="On a project" domain="[('status', 'in', ('on_project', 'idle', 'overdue'))]"/>
                 <filter name="idle" string="Idle on a project" domain="[('status', '=', 'idle')]"/>
+                <filter name="overdue" string="Overdue return" domain="[('status', '=', 'overdue')]"/>
                 <filter name="down_for_repair" string="Down for repair" domain="[('status', '=', 'down_for_repair')]"/>
                 <filter name="scrapped" string="Scrapped" domain="[('status', '=', 'scrapped')]"/>
                 <separator/>
@@ -116,13 +124,14 @@
         <field name="view_mode">list,kanban,pivot,form</field>
         <field name="search_view_id" ref="equipment_whereabouts_search"/>
         <field name="context">{'search_default_registered': 1}</field>
-        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No machines here yet</p><p>Each machine in Maintenance shows here with the project of its active booking, its status and who owns it. Project managers see the machines on their own projects.</p></field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No machines here yet</p><p>Each machine in Maintenance shows here with the project of the booking that holds it, its status and who owns it, once for each project sharing it. Project managers and planners see the machines on their own projects.</p></field>
     </record>
     <menuitem id="menu_equipment_whereabouts" name="Equipment register and where-is" parent="jakh_operations.menu_plant_registers"
               action="action_equipment_whereabouts" sequence="5"
-              groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,maintenance.group_equipment_manager"/>
+              groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_auditor"/>
 
-    <!-- The machine itself: its where-is, and a stock location only server flows move once it is in the plant register. -->
+    <!-- The machine itself: its where-is, and a stock location only server flows move once it is in the plant register.
+         Until transfers keep that location, it is hidden there rather than shown beside the project it contradicts. -->
     <record id="view_equipment_form_jakh_whereabouts" model="ir.ui.view">
         <field name="name">maintenance.equipment.form.jakh.whereabouts</field><field name="model">maintenance.equipment</field>
         <field name="inherit_id" ref="stock_maintenance.maintenance_stock_equipment_view_form"/>
@@ -142,6 +151,7 @@
             </xpath>
             <xpath expr="//field[@name='location_id']" position="attributes">
                 <attribute name="readonly">jakh_registered</attribute>
+                <attribute name="invisible">jakh_registered</attribute>
             </xpath>
         </field>
     </record>

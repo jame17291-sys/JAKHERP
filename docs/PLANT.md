@@ -306,41 +306,53 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 
 ### S04 — Equipment register and where-is (built 31 October)
 
-- **One source of truth for where a machine is** (critique 32). Its project and status come from its
-  active booking: allocated, started and not yet ended. The stock location typed on the equipment
-  plays no part, and once a machine is in the plant register nobody types it any more: only server
-  flows move it (transfers, a later slice). Machines outside the plant register keep the native
-  field.
+- **One source of truth for where a machine is** (critique 32). Its project and status come from the
+  bookings that hold it, by the allocation capacity check's own rule: allocated or with actuals
+  prepared, from start to end. The stock location typed on the equipment plays no part, and once a
+  machine is in the plant register nobody types it any more and its form no longer shows it (it would
+  contradict the project beside it): only server flows move it (transfers, a later slice). The lock
+  reads the plant register itself, and the stored "in the plant register" and ownership flags cannot
+  be written. Machines outside the plant register keep the native field.
 - **Statuses**, the first that applies: scrapped (archived, or a scrap date); down for repair (an open
-  breakdown; it stays on its project); idle on a project (booked for at least 7 days, and the hour
-  meter, read in the last 7 days, has not moved since the reading before them); on a project; hired
-  in, not booked; available. In transit is reserved for transfers, which will set it from the transfer
-  document rather than from a transit stock location (the equipment's location accepts internal
-  locations only). Idle reads the hour meter until site diaries name their units (E3); a machine never
-  read stays on a project. A machine shared by projects at part capacity shows the booking with the
-  largest share.
+  breakdown; it stays on its project); overdue return (nothing holds it now and the booking that ended
+  last is still allocated, neither closed with its actuals nor cancelled, so it has not been confirmed
+  back: it keeps that project and its booked-until date, and "Due back within 7 days" lists it); idle
+  on a project (booked for at least 7 days, and the hour meter, read in the last 7 days, has not moved
+  since the reading before them); on a project; hired in, not booked; available. In transit is
+  reserved for transfers, which will set it from the transfer document rather than from a transit
+  stock location (the equipment's location accepts internal locations only). Idle reads the hour
+  meter until site diaries name their units (E3); a machine never read stays on a project. A machine
+  shared by projects at part capacity has one row per project with its share; the largest share is
+  its main row, which gives the status and project on its own form.
 - **Plant & Equipment › Register** holds Equipment register and where-is (list, kanban by status, pivot
   by category and status; filters and groupings by status, project, category, type and ownership; due
   back within 7 days), the Plant register (plant team) and Site resources (Directors and project
   managers, critique 5). The equipment form shows its where-is status, project, booked-until date,
   ownership and whether it is in the plant register; the equipment list shows the status.
-- **Who sees what.** The plant team, Directors, equipment managers (the workshop, and the HR and fleet
-  officers native Odoo makes equipment managers) and auditors see every machine; project managers and
-  planners only the machines on projects they may read. Every row also follows
-  the person's project scope, so a project nobody may read is never named, also not on the machine's
-  own form, which every employee may open. Read-only for everyone. Storekeepers do not see it; tools
-  and returnables on site come with transfers.
+- **Who sees what.** The plant team, Directors and auditors see every machine; project managers and
+  planners the rows of projects they may read, so the manager of a 40% share finds the shared crane
+  too, and sees only their own project. A project is never named to someone who may not read it,
+  also not on the machine's own form, which every employee may open: each booking row has a twin
+  without its project and booking, which the plant team and auditors read instead when the project is
+  open to its members only. The machine stays in their register with its status and booked-until
+  date. Equipment managers (the workshop, and the HR and fleet officers native Odoo makes equipment
+  managers) do not read bookings, as their designations say: they see the status on the machine's
+  form and list only. Read-only for everyone. Storekeepers do not see it; tools and returnables on
+  site come with transfers.
 - **Ownership on the plant register:** company-owned, leased, hired in, borrowed, client free issue
   or the subcontractor's, with the owner for any unit the company does not own. Hired-in and borrowed
-  units start at a zero internal rate, because the supplier's bill is their cost; changing a unit to
-  hired in or borrowed resets its rate even when the person (the plant team) cannot see rates. Finance
-  or a manager may still set one on purpose. Labour crews use the same field (own or the
-  subcontractor's).
+  units start at a zero internal rate, because the supplier's bill is their cost. The rate is finance
+  data (decision 2), so it is never cleared behind anyone's back: the plant team cannot change a unit
+  that still has a rate to hired in or borrowed (the change is refused), and Finance, the project
+  manager or a Director clears the rate in the same change, which the form proposes to them and the
+  chatter tracks. Moving between hired in and borrowed, or re-sending the same ownership, keeps a rate
+  set on purpose. Labour crews use the same field (own or the subcontractor's).
 - **Capabilities per unit** (S01, the equipment's Capabilities tab) show on each where-is row, such as
   "Lifting capacity 60 t", so the plant team sees which unit can do a job (critique 37).
 - **Workspaces:** the Plant & Equipment Manager, Project Managers and Planners see Equipment register
-  and where-is; Project Managers now also see Site resources. Catalogue entry Q01 is available, for the
-  plant team, Directors and project managers.
+  and where-is, and auditors through their full menu; Project Managers now also see Site resources.
+  Catalogue entry Q01 is available, for the plant team, Directors, auditors, project managers and
+  planners.
 
 ## Decisions taken by default (the owner may change them)
 

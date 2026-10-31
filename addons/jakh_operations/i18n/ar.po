@@ -19898,3 +19898,9 @@ msgstr "المورد أو المؤجر أو المُعير أو العميل أ�
 #: code:addons/jakh_operations/models/resource_workflow.py:0
 msgid "Name the owner of a unit or crew the company does not own."
 msgstr "حدد مالك الآلية أو الطاقم الذي لا تملكه الشركة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/resource_workflow.py:0
+msgid "%(resource)s has an internal hourly rate. A hired-in or borrowed unit is costed through its supplier's bill, so its rate is cleared in the same change: ask Finance, the project manager or a Director to make it."
+msgstr "%(resource)s لها سعر داخلي بالساعة. تُحتسب تكلفة الآلية المستأجرة من الخارج أو المستعارة من فاتورة المورد، لذلك يُلغى سعرها في التغيير نفسه: اطلب من المالية أو مدير المشروع أو مدير الإنشاءات إجراءه."

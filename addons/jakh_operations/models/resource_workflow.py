@@ -8,7 +8,8 @@ from .execution_controls import _has_server_defaults
 
 # Who owns a unit or crew (31 October 2026, plan E1). Hired-in and borrowed units start at a zero
 # internal rate: the supplier's bill (or the lender's terms) is their cost, so an internal hire
-# charge on top would count it twice.
+# charge on top would count it twice. Zero is only a default: the rate is finance data, so a change
+# of ownership never clears it behind the back of people who keep rates (decision 2).
 OWNERSHIP = [
     ('owned', 'Company-owned'), ('leased', 'Leased'), ('hired_in', 'Hired in'), ('borrowed', 'Borrowed'),
     ('client_free_issue', 'Client free issue'), ('subcontractor', "Subcontractor's"),
@@ -37,7 +38,7 @@ class SiteResource(models.Model):
     expense_account_id = fields.Many2one('account.account', check_company=True, groups=FINANCIAL)
     clearing_account_id = fields.Many2one('account.account', check_company=True, groups=FINANCIAL)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    hourly_rate = fields.Monetary(string='Internal hourly rate', groups=FINANCIAL,
+    hourly_rate = fields.Monetary(string='Internal hourly rate', groups=FINANCIAL, tracking=True,
                                   help='Cost of one working hour charged to projects. Fills the actual cost of completed allocations.')
 
     _source_once = models.Constraint('UNIQUE(company_id,source_reference)', 'A site resource reference must be unique within its legal entity.')
@@ -49,7 +50,8 @@ class SiteResource(models.Model):
 
     @api.onchange('ownership')
     def _onchange_ownership_rate(self):
-        if self.ownership in ZERO_RATE_OWNERSHIP:
+        # Proposed on the form to the people who keep rates; they save it, or set a rate on purpose.
+        if self.ownership in ZERO_RATE_OWNERSHIP and self.has_field_access(self._fields['hourly_rate'], 'write'):
             self.hourly_rate = 0
         if self.ownership == 'owned':
             self.owner_partner_id = False
@@ -69,11 +71,18 @@ class SiteResource(models.Model):
     def write(self, values):
         if set(values) & {'company_id', 'kind', 'source_reference'} and self.env['jakh.resource.assignment'].search_count([('resource_id', 'in', self.ids)]):
             raise UserError(_('A resource used by project allocations cannot change its legal entity, type or identity.'))
-        result = super().write(values)
         if values.get('ownership') in ZERO_RATE_OWNERSHIP and 'hourly_rate' not in values:
-            # The plant team changes ownership without seeing rates; the rate still drops to zero.
-            self.sudo().filtered('hourly_rate').write({'hourly_rate': 0})
-        return result
+            # A unit that becomes hired in or borrowed while it still has an internal rate would be
+            # charged twice. The rate is finance data the plant team neither sees nor writes, so it is
+            # never cleared for them: the change is refused, and someone who keeps rates clears the rate
+            # in the same change (tracked in the chatter). Moving between hired in and borrowed, or
+            # re-sending the same ownership, keeps a rate finance set on purpose.
+            rated = self.sudo().filtered(lambda row: row.ownership not in ZERO_RATE_OWNERSHIP and row.hourly_rate)
+            if rated:
+                raise UserError(_('%(resource)s has an internal hourly rate. A hired-in or borrowed unit is costed through '
+                                  'its supplier\'s bill, so its rate is cleared in the same change: ask Finance, the project '
+                                  'manager or a Director to make it.', resource=rated[0].display_name))
+        return super().write(values)
 
 
 class ResourceAssignment(models.Model):

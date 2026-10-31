@@ -2984,8 +2984,8 @@ msgstr "في سجل الآليات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_registered
-msgid "Booked to projects through its plant register entry. Its location then follows its bookings and transfers and is not typed."
-msgstr "تُحجز للمشاريع من خلال قيدها في سجل الآليات، ويتبع موقعها عندئذٍ حجوزاتها وعمليات نقلها ولا يُكتب يدوياً."
+msgid "Booked to projects through its plant register entry. Where it is then comes from its bookings, and its stock location is locked: only server flows such as transfers move it."
+msgstr "تُحجز للمشاريع من خلال قيدها في سجل الآليات، ويُعرف مكانها عندئذٍ من حجوزاتها، ويُقفل موقعها في المخزون: لا تنقلها إلا عمليات الخادم مثل عمليات النقل."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__ownership
@@ -3101,8 +3101,8 @@ msgstr "المشروع"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__project_id
-msgid "The project of the machine's active booking."
-msgstr "مشروع الحجز الحالي للآلية."
+msgid "The project of the booking that holds the machine."
+msgstr "مشروع الحجز الذي يشغل الآلية."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__assignment_id
@@ -3111,8 +3111,8 @@ msgstr "الحجز"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__assignment_id
-msgid "The allocated booking the machine is on now."
-msgstr "الحجز المخصص الذي تعمل عليه الآلية الآن."
+msgid "The allocated booking that holds the machine."
+msgstr "الحجز المخصص الذي يشغل الآلية."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__expected_return
@@ -3122,8 +3122,8 @@ msgstr "محجوزة حتى"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__expected_return
-msgid "When the active booking ends and the machine is expected back."
-msgstr "موعد انتهاء الحجز الحالي والموعد المتوقع لعودة الآلية."
+msgid "When the booking ends and the machine is expected back."
+msgstr "موعد انتهاء الحجز والموعد المتوقع لعودة الآلية."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_status
@@ -3132,8 +3132,8 @@ msgstr "حالة مكان الآلية"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_status
-msgid "From its active booking, open breakdowns and scrapping."
-msgstr "من حجزها الحالي وأعطالها المفتوحة وتكهينها."
+msgid "From the bookings that hold it, open breakdowns and scrapping."
+msgstr "من الحجوزات التي تشغلها وأعطالها المفتوحة وتكهينها."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_project_id
@@ -3142,8 +3142,8 @@ msgstr "في المشروع"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_project_id
-msgid "The project of its active booking."
-msgstr "مشروع حجزها الحالي."
+msgid "The project of the booking that holds it."
+msgstr "مشروع الحجز الذي يشغلها."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_assignment_id
@@ -3152,14 +3152,14 @@ msgstr "الحجز الحالي"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_expected_return
-msgid "When its active booking ends."
-msgstr "موعد انتهاء حجزها الحالي."
+msgid "When the booking that holds it ends."
+msgstr "موعد انتهاء الحجز الذي يشغلها."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/whereabouts.py:0
-msgid "%(machine)s is in the plant register: its location follows its bookings and transfers and is not typed."
-msgstr "%(machine)s مسجلة في سجل الآليات: يتبع موقعها حجوزاتها وعمليات نقلها ولا يُكتب يدوياً."
+msgid "%(machine)s is in the plant register: its stock location is locked, and where it is comes from its bookings. Only server flows such as transfers move it."
+msgstr "%(machine)s مسجلة في سجل الآليات: موقعها في المخزون مقفل، ويُعرف مكانها من حجوزاتها. لا تنقلها إلا عمليات الخادم مثل عمليات النقل."
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_form
@@ -3188,13 +3188,13 @@ msgstr "لا توجد آليات هنا بعد"
 
 #. module: jakh_resources
 #: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_whereabouts
-msgid "Each machine in Maintenance shows here with the project of its active booking, its status and who owns it. Project managers see the machines on their own projects."
-msgstr "تظهر هنا كل آلية في الصيانة مع مشروع حجزها الحالي وحالتها ومالكها. ويرى مديرو المشاريع الآليات الموجودة في مشاريعهم فقط."
+msgid "Each machine in Maintenance shows here with the project of the booking that holds it, its status and who owns it, once for each project sharing it. Project managers and planners see the machines on their own projects."
+msgstr "تظهر هنا كل آلية في الصيانة مع مشروع الحجز الذي يشغلها وحالتها ومالكها، مرة لكل مشروع يتشاركها. ويرى مديرو المشاريع ومخططو المشاريع الآليات الموجودة في مشاريعهم فقط."
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,audience:jakh_resources.report_q01
-msgid "Plant team, Director, project managers (own projects)"
-msgstr "فريق الآليات والمعدات، مدير الإنشاءات، مديرو المشاريع (مشاريعهم)"
+msgid "Plant team, Director, auditors, project managers and planners (own projects)"
+msgstr "فريق الآليات والمعدات، مدير الإنشاءات، المدققون، مديرو المشاريع ومخططو المشاريع (مشاريعهم)"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__capabilities
@@ -3205,3 +3205,52 @@ msgstr "ما تستطيع الآلية القيام به، مثل قدرة رف�
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_kanban
 msgid "<span>Booked until</span>"
 msgstr "<span>محجوزة حتى</span>"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__status__overdue
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_status__overdue
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+msgid "Overdue return"
+msgstr "متأخرة عن الإرجاع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__booked_project_id
+msgid "Booked project"
+msgstr "المشروع المحجوزة له"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__project_withheld
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_kanban
+msgid "Project not shown"
+msgstr "المشروع غير معروض"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__project_withheld
+msgid "Booked to a project you may not open, so its name is not shown."
+msgstr "محجوزة لمشروع لا يحق لك فتحه، لذلك لا يُعرض اسمه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__share
+msgid "Share of its time (%)"
+msgstr "حصة الحجز من وقتها (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__share
+msgid "The share of the machine's time this booking holds. A machine shared by projects shows once for each."
+msgstr "حصة الحجز من وقت الآلية. تظهر الآلية التي تتشاركها عدة مشاريع مرة لكل مشروع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__headline
+msgid "Main row"
+msgstr "السطر الرئيسي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_whereabouts__headline
+msgid "The machine's booking with the largest share, or its only row."
+msgstr "حجز الآلية صاحب الحصة الأكبر، أو سطرها الوحيد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/whereabouts.py:0
+msgid "Whether a machine is in the plant register, and who owns it, come from its plant register entry."
+msgstr "كون الآلية مسجلة في سجل الآليات، ومن يملكها، يأتيان من قيدها في سجل الآليات."

@@ -1,31 +1,41 @@
 """Where each machine is (31 October 2026, plan E1; critique 32 of the plan).
 
-One source of truth: a machine's project and status come from its active project booking (allocated,
-started and not yet ended), never from the stock location typed on the equipment. That location is
-locked on machines in the plant register: only server flows (transfers, a later slice) move them.
+One source of truth: a machine's project and status come from the bookings that hold it now, never
+from the stock location typed on the equipment. A booking holds its machine by the allocation
+capacity check's own rule: allocated or with actuals prepared, from its start until its end. That
+location is locked on machines in the plant register (hidden on their form): only server flows
+(transfers, a later slice) move them.
+
+One row per machine and booking that holds it, so a machine shared by projects at part capacity
+shows once for each project, with its share. A machine nothing holds has one row. Its main row (the
+largest share) gives the status and project on the machine's own form.
 
 Statuses, the first that applies:
 - Scrapped: archived, or with a scrap date.
 - Down for repair: an open breakdown request.
 - In transit: reserved for transfers between sites (a later slice), which will drive it from the
   transfer document; a transit stock location cannot be the equipment's location (internal only).
+- Overdue return: nothing holds the machine now, and the booking that ended last is still allocated
+  (its actuals not prepared, nor cancelled), so it has not been confirmed back from that project.
 - Idle on a project: booked for at least 7 days, and the hour meter has not moved over the last 7
   days although it was read in them. Until site diaries name their units (a later slice), the hour
   meter is the record of a machine's working hours.
-- On a project: an active booking.
-- Hired in, not booked: a hired-in unit without an active booking (waiting for work or off-hire).
+- On a project: a booking holds it.
+- Hired in, not booked: a hired-in unit nothing holds (waiting for work or off-hire).
 - Available: everything else.
 
-A machine shared by projects at part capacity shows the booking with the largest share. Who sees
-what (``jakh.equipment.whereabouts`` access rows): the plant team, Directors, equipment managers and
-auditors every machine; project managers and planners only machines on projects they may read; a
-project nobody may read is never named. The project, booking and return date on the equipment
-form follow the same rows.
+Who sees what (``jakh.equipment.whereabouts`` access rows). The plant team, Directors and auditors see
+every machine; project managers and planners only the rows of projects they may read. A project is
+never named to someone who may not read it: each booking row has a twin without its project, booking
+or name, and a reader sees the named row when they may read the project and the twin otherwise. So the
+plant team still finds a machine booked to a project open to its members only. Equipment managers
+(the workshop, and the HR and fleet officers upstream Odoo makes equipment managers) do not read
+bookings and see only the status on the machine's form.
 """
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import SQL
 
 from odoo.addons.jakh_operations.models.resource_workflow import OWNERSHIP
@@ -34,16 +44,19 @@ from .plant_categories import EQUIPMENT_TRACKING_CLASSES
 
 STATUSES = [
     ('available', 'Available'), ('on_project', 'On a project'), ('idle', 'Idle on a project'), ('in_transit', 'In transit'),
-    ('down_for_repair', 'Down for repair'), ('hired_in', 'Hired in, not booked'), ('scrapped', 'Scrapped'),
+    ('overdue', 'Overdue return'), ('down_for_repair', 'Down for repair'), ('hired_in', 'Hired in, not booked'),
+    ('scrapped', 'Scrapped'),
 ]
 IDLE_DAYS = 7
+# Bookings that hold their machine until their end: the allocation capacity check counts the same states.
+HOLDING_STATES = ('approved', 'completed')
 
 
 class EquipmentWhereabouts(models.Model):
     _name = 'jakh.equipment.whereabouts'
     _description = 'Equipment register and where-is'
     _auto = False
-    _order = 'status, project_id, equipment_id'
+    _order = 'status, project_id, equipment_id, share desc'
     _rec_name = 'equipment_id'
     _depends = {
         'maintenance.equipment': ['company_id', 'active', 'scrap_date', 'category_id'],
@@ -68,11 +81,20 @@ class EquipmentWhereabouts(models.Model):
     owner_partner_id = fields.Many2one('res.partner', string='Owner', readonly=True)
     status = fields.Selection(STATUSES, string='Status', readonly=True)
     project_id = fields.Many2one('project.project', string='Project', readonly=True,
-                                 help='The project of the machine\'s active booking.')
+                                 help='The project of the booking that holds the machine.')
+    # The project of the row's booking, also on its twin without the project. Only the access rows read
+    # it, to show the twin to people who may not read that project.
+    booked_project_id = fields.Many2one('project.project', string='Booked project', readonly=True, groups='base.group_system')
+    project_withheld = fields.Boolean(string='Project not shown', readonly=True,
+                                      help='Booked to a project you may not open, so its name is not shown.')
     assignment_id = fields.Many2one('jakh.resource.assignment', string='Booking', readonly=True,
-                                    help='The allocated booking the machine is on now.')
+                                    help='The allocated booking that holds the machine.')
+    share = fields.Float(string='Share of its time (%)', readonly=True, aggregator=False,
+                         help='The share of the machine\'s time this booking holds. A machine shared by projects shows once for each.')
+    headline = fields.Boolean(string='Main row', readonly=True,
+                              help='The machine\'s booking with the largest share, or its only row.')
     expected_return = fields.Datetime(string='Booked until', readonly=True,
-                                      help='When the active booking ends and the machine is expected back.')
+                                      help='When the booking ends and the machine is expected back.')
     capabilities = fields.Char(string='Capabilities', compute='_compute_capabilities',
                                help='What the machine can do, such as lifting capacity 60 t, from its Capabilities tab.')
 
@@ -82,13 +104,25 @@ class EquipmentWhereabouts(models.Model):
         since = now - timedelta(days=IDLE_DAYS)
         flush = [self.env[name]._fields[field] for name, field_names in self._depends.items() for field in field_names]
         return SQL("""(
-            WITH booking AS (
-                SELECT DISTINCT ON (resource.equipment_id) resource.equipment_id, booking.id AS assignment_id,
-                       booking.project_id, booking.start_at, booking.end_at
+            WITH held AS (
+                SELECT resource.equipment_id, booking.id AS assignment_id, booking.project_id, booking.start_at,
+                       booking.end_at, booking.capacity_percent, FALSE AS overdue
                   FROM jakh_resource_assignment booking
                   JOIN jakh_site_resource resource ON resource.id = booking.resource_id AND resource.equipment_id IS NOT NULL
-                 WHERE booking.state = 'approved' AND booking.start_at <= %(now)s AND booking.end_at > %(now)s
-                 ORDER BY resource.equipment_id, booking.capacity_percent DESC, booking.start_at, booking.id
+                 WHERE booking.state IN %(holding)s AND booking.start_at <= %(now)s AND booking.end_at > %(now)s
+            ), last_ended AS (
+                SELECT DISTINCT ON (resource.equipment_id) resource.equipment_id, booking.id AS assignment_id,
+                       booking.project_id, booking.start_at, booking.end_at, booking.capacity_percent,
+                       booking.state = 'approved' AS overdue
+                  FROM jakh_resource_assignment booking
+                  JOIN jakh_site_resource resource ON resource.id = booking.resource_id AND resource.equipment_id IS NOT NULL
+                 WHERE booking.state IN %(holding)s AND booking.end_at <= %(now)s
+                   AND NOT EXISTS (SELECT 1 FROM held WHERE held.equipment_id = resource.equipment_id)
+                 ORDER BY resource.equipment_id, booking.end_at DESC, booking.id DESC
+            ), booking AS (
+                SELECT holding.*, ROW_NUMBER() OVER (PARTITION BY holding.equipment_id
+                                                     ORDER BY holding.capacity_percent DESC, holding.start_at, holding.assignment_id) = 1 AS headline
+                  FROM (SELECT * FROM held UNION ALL SELECT * FROM last_ended WHERE overdue) holding
             ), breakdown AS (
                 SELECT DISTINCT equipment_id FROM maintenance_request
                  WHERE equipment_id IS NOT NULL AND maintenance_type = 'corrective' AND state NOT IN ('done', 'cancelled')
@@ -100,14 +134,22 @@ class EquipmentWhereabouts(models.Model):
                   FROM jakh_equipment_meter_reading
                  GROUP BY equipment_id
             )
-            SELECT e.id, e.id AS equipment_id, e.company_id, e.active,
+            SELECT CASE WHEN booking.assignment_id IS NULL THEN e.id * 4
+                        WHEN twin.withheld THEN booking.assignment_id * 4 + 2
+                        ELSE booking.assignment_id * 4 + 1 END AS id,
+                   e.id AS equipment_id, e.company_id, e.active,
                    COALESCE(kind.jakh_parent_id, kind.id) AS category_id, e.category_id AS type_id,
                    COALESCE(kind.jakh_tracking_class, parent.jakh_tracking_class) AS tracking_class,
                    resource.id AS resource_id, resource.id IS NOT NULL AS registered,
                    resource.ownership, resource.owner_partner_id,
-                   booking.assignment_id, booking.project_id, booking.end_at AS expected_return,
+                   CASE WHEN NOT twin.withheld THEN booking.project_id END AS project_id,
+                   booking.project_id AS booked_project_id, twin.withheld AS project_withheld,
+                   CASE WHEN NOT twin.withheld THEN booking.assignment_id END AS assignment_id,
+                   booking.capacity_percent AS share, COALESCE(booking.headline, TRUE) AS headline,
+                   booking.end_at AS expected_return,
                    CASE WHEN NOT e.active OR e.scrap_date IS NOT NULL THEN 'scrapped'
                         WHEN breakdown.equipment_id IS NOT NULL THEN 'down_for_repair'
+                        WHEN booking.overdue THEN 'overdue'
                         WHEN booking.assignment_id IS NOT NULL AND booking.start_at <= %(since_at)s
                              AND meter.recent_hours IS NOT NULL AND meter.earlier_hours IS NOT NULL AND NOT meter.corrected
                              AND meter.recent_hours <= meter.earlier_hours THEN 'idle'
@@ -119,9 +161,10 @@ class EquipmentWhereabouts(models.Model):
               LEFT JOIN maintenance_equipment_category parent ON parent.id = kind.jakh_parent_id
               LEFT JOIN jakh_site_resource resource ON resource.equipment_id = e.id AND resource.active
               LEFT JOIN booking ON booking.equipment_id = e.id
+              JOIN LATERAL (SELECT FALSE AS withheld UNION ALL SELECT TRUE WHERE booking.assignment_id IS NOT NULL) twin ON TRUE
               LEFT JOIN breakdown ON breakdown.equipment_id = e.id
               LEFT JOIN meter ON meter.equipment_id = e.id
-        )""", now=now, since=since.date(), since_at=since, to_flush=flush)
+        )""", now=now, since=since.date(), since_at=since, holding=HOLDING_STATES, to_flush=flush)
 
     @api.depends('equipment_id')
     def _compute_display_name(self):
@@ -146,17 +189,17 @@ class MaintenanceEquipment(models.Model):
     _inherit = 'maintenance.equipment'
 
     jakh_registered = fields.Boolean(string='In the plant register', compute='_compute_jakh_register', store=True,
-                                     help='Booked to projects through its plant register entry. Its location then follows '
-                                          'its bookings and transfers and is not typed.')
+                                     help='Booked to projects through its plant register entry. Where it is then comes from its '
+                                          'bookings, and its stock location is locked: only server flows such as transfers move it.')
     jakh_ownership = fields.Selection(OWNERSHIP, string='Ownership', compute='_compute_jakh_register', store=True,
                                       help='From its plant register entry.')
     jakh_status = fields.Selection(STATUSES, string='Where-is status', compute='_compute_jakh_whereabouts',
-                                   search='_search_jakh_status', help='From its active booking, open breakdowns and scrapping.')
+                                   search='_search_jakh_status', help='From the bookings that hold it, open breakdowns and scrapping.')
     jakh_project_id = fields.Many2one('project.project', string='On project', compute='_compute_jakh_whereabouts',
-                                      search='_search_jakh_project', help='The project of its active booking.')
+                                      search='_search_jakh_project', help='The project of the booking that holds it.')
     jakh_assignment_id = fields.Many2one('jakh.resource.assignment', string='Active booking', compute='_compute_jakh_whereabouts')
     jakh_expected_return = fields.Datetime(string='Booked until', compute='_compute_jakh_whereabouts',
-                                           help='When its active booking ends.')
+                                           help='When the booking that holds it ends.')
 
     @api.depends('jakh_resource_ids', 'jakh_resource_ids.active', 'jakh_resource_ids.ownership')
     def _compute_jakh_register(self):
@@ -167,39 +210,53 @@ class MaintenanceEquipment(models.Model):
 
     @api.depends('active', 'scrap_date', 'maintenance_ids.state', 'maintenance_ids.maintenance_type',
                  'jakh_resource_ids.assignment_ids.state', 'jakh_resource_ids.assignment_ids.start_at',
-                 'jakh_resource_ids.assignment_ids.end_at')
+                 'jakh_resource_ids.assignment_ids.end_at', 'jakh_resource_ids.assignment_ids.capacity_percent')
     @api.depends_context('uid')
     def _compute_jakh_whereabouts(self):
-        """Status for everyone; the project, booking and return date only where the person may read the
-        machine's where-is row (its project's readers, and the plant team)."""
+        """The status for everyone, from the machine's main row. The project, booking and return date only
+        from where-is rows the person may read: a project manager sees their own project's share, the
+        plant team the largest share of a project they may read (or only the return date)."""
         Where = self.env['jakh.equipment.whereabouts'].with_context(active_test=False)
         ids = [equipment_id for equipment_id in self._origin.ids if equipment_id]
-        rows = {row.id: row for row in Where.sudo().search_fetch(
-            [('id', 'in', ids)], ['status', 'project_id', 'assignment_id', 'expected_return'])} if ids else {}
-        readable = set(Where.search([('id', 'in', ids)]).ids) if ids and Where.has_access('read') else set()
+        statuses = {row.equipment_id.id: row.status for row in Where.sudo().search_fetch(
+            [('equipment_id', 'in', ids), ('headline', '=', True), ('project_withheld', '=', False)],
+            ['equipment_id', 'status'])} if ids else {}
+        shown = {}
+        if ids and Where.has_access('read'):
+            for row in Where.search_fetch([('equipment_id', 'in', ids)], ['equipment_id', 'project_id', 'assignment_id', 'expected_return'],
+                                          order='project_withheld, headline desc, share desc, id'):
+                shown.setdefault(row.equipment_id.id, row)
         for equipment in self:
-            row = rows.get(equipment._origin.id)
-            shown = row if row and row.id in readable else Where.sudo()
-            equipment.jakh_status = row.status if row else False
-            equipment.jakh_project_id = shown.project_id
-            equipment.jakh_assignment_id = shown.assignment_id
-            equipment.jakh_expected_return = shown.expected_return
+            row = shown.get(equipment._origin.id, Where)
+            equipment.jakh_status = statuses.get(equipment._origin.id, False)
+            equipment.jakh_project_id = row.project_id
+            equipment.jakh_assignment_id = row.assignment_id
+            equipment.jakh_expected_return = row.expected_return
 
     def _search_jakh_status(self, operator, value):
-        Where = self.env['jakh.equipment.whereabouts'].with_context(active_test=False)
-        return [('id', 'in', Where.sudo()._search([('status', operator, value)]))]
+        Where = self.env['jakh.equipment.whereabouts'].sudo().with_context(active_test=False)
+        query = Where._search([('headline', '=', True), ('project_withheld', '=', False), ('status', operator, value)])
+        return [('id', 'in', query.subselect(query.table['equipment_id']))]
 
     def _search_jakh_project(self, operator, value):
         Where = self.env['jakh.equipment.whereabouts'].with_context(active_test=False)
         if not Where.has_access('read'):
             return [('id', 'in', [])]
-        return [('id', 'in', Where._search([('project_id', operator, value)]))]
+        query = Where._search([('project_id', operator, value)])
+        return [('id', 'in', query.subselect(query.table['equipment_id']))]
 
     def write(self, values):
-        if 'location_id' in values and not self.env.su:
-            moved = self.filtered(lambda equipment: equipment.jakh_registered and equipment.location_id.id != (values['location_id'] or False))
-            if moved:
-                raise UserError(self.env._(
-                    '%(machine)s is in the plant register: its location follows its bookings and transfers and is not typed.',
-                    machine=moved[0].display_name))
+        if not self.env.su:
+            if {'jakh_registered', 'jakh_ownership'} & set(values):
+                raise AccessError(self.env._('Whether a machine is in the plant register, and who owns it, come from its plant '
+                                             'register entry.'))
+            if 'location_id' in values:
+                # Read from the plant register itself, not from the stored flag on the machine.
+                registered = set(self.env['jakh.site.resource'].sudo().search([('equipment_id', 'in', self.ids)]).equipment_id.ids)
+                moved = self.filtered(lambda equipment: equipment.id in registered
+                                      and equipment.location_id.id != (values['location_id'] or False))
+                if moved:
+                    raise UserError(self.env._(
+                        '%(machine)s is in the plant register: its stock location is locked, and where it is comes from its '
+                        'bookings. Only server flows such as transfers move it.', machine=moved[0].display_name))
         return super().write(values)

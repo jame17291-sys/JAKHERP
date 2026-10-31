@@ -27,7 +27,7 @@
   <record id="report_q01" model="jakh.report.catalogue">
     <field name="code">Q01</field><field name="name">Equipment register and where-is</field><field name="section">plant</field>
     <field name="purpose">Every machine and registered tool and where it is now.</field>
-    <field name="audience">Plant team, Director, project managers (own projects)</field>
+    <field name="audience">Plant team, Director, auditors, project managers and planners (own projects)</field>
     <field name="home_menu_id" ref="menu_equipment_whereabouts"/><field name="display">list,kanban,pivot</field>
     <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
