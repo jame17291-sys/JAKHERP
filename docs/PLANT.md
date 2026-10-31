@@ -247,8 +247,15 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   each report its purpose, who uses it, where it lives, how it shows and an Open button that opens it
   where it lives (never a copy). A person sees only entries that are available, meant for one of their
   groups, whose action they may open (its groups, then read access to its model, as the dashboard
-  checks) and whose menu their workspace shows (critique 63): a Quantity Surveyor who may open the CVR
-  but has no Reports in the workspace does not get it in the hub either. Pages in the Reports menu that
+  checks) and whose menu their workspace shows (critique 63). Reports itself shows wherever the hub has
+  an entry for the person, even when their workspace lists nothing under Reports (Plant & Equipment
+  Managers, estimators, procurement, stores): the hub then lists the reports of their own areas, and
+  the Reports sections stay hidden. Quantity Surveyors' workspace lists the cost reports the catalogue
+  names them for (CVR, cost by cost type, Cost ledger detail, BOQ & building cost report, Month-end cost
+  history, Building & location budgets), and a test holds every "Who uses it" naming quantity surveyors
+  or the plant team to the hub of that designation. An entry opens a screen to read, never a dialog that
+  enters data: Labour charged to projects (L02) is a list of the timesheet labour charged, in Projects &
+  Budgets › Analysis, beside the Charge timesheet labour dialog. Pages in the Reports menu that
   the catalogue does not list (Monthly cost movement, until R3 merges it) appear under "More in
   Reports", so the hub never hides a way in. Pins are dropped (critique 65): My Dashboard does that job.
 - **Budget vs committed vs actual by cost type** (C02) replaces the ledger pivot "Cost by cost type" in
@@ -259,32 +266,42 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   revisions without a cost type, costs recorded without one, revenue) sits under "Not by cost type", so
   the totals equal the CVR's revised budget and the ledger's facts (critique 30; tested). Facts recorded
   before 31 October 2026 show the cost source their source document gives; the ledger is not rewritten
-  (critique 20). Amounts need financial-data rights; rows follow the ledger's company and project rules.
-  Favourites saved on the old screen move to Cost ledger detail on upgrade.
+  (critique 20). A requisition cancelled before then released its commitment under the requisition and
+  without a cost type; the view takes the cost type and source of the commitment the release's key names,
+  so the two net to nothing (tested). Amounts need financial-data rights; rows follow the ledger's
+  company and project rules. Favourites saved on the old screen move to Cost ledger detail on upgrade
+  with the old screen's limit to commitments and actual cost added to their filter (Cost ledger detail
+  also lists receipts); planners, who opened the old screen, now find Cost ledger detail in Reports.
 - **Portfolio health** (E01): `jakh.project.portfolio.summary` holds one row per active project with
   revised budget, committed, actual, forecast at completion, contract value, certified, billed, forecast
   margin, fade against the original margin, margin %, CPI, SPI, physical progress and open exceptions,
   from the dashboard portfolio's own calculation. The hourly threshold run refreshes it; Directors and
-  Finance can refresh it at once.
+  Finance can refresh it at once with the list's Refresh now button.
 - **Ledger-to-accounts reconciliation** (Z08, critique 31), in Reports › Audit & data quality: per
   project and month, cost posted to the project's analytic account against actual cost in project
   control. A difference is cost one has and the other has not, such as bills of direct purchase orders
-  before S01. Labour charged from timesheets is shown apart (the timesheet is its analytic cost).
-- **Data-quality exceptions** (Z09, critique 59): costs without a cost type and released WBS budgets not
-  broken down by cost type, each with a link to its record. Diary plant not linked to a unit cannot be
+  before S01. Labour charged from timesheets is shown apart (the timesheet is its analytic cost). Landed
+  costs charged to a project now post to its analytic account, as its bills do; those posted before 31
+  October 2026 have none and show as a standing negative difference.
+- **Data-quality exceptions** (Z09, critique 59): costs without a cost type (apart from the requisition
+  releases above, which the cost analysis classifies) and released WBS budgets not broken down by cost
+  type, each with a link to its record. Diary plant not linked to a unit cannot be
   checked yet (diary equipment lines name plant as text; E3 links them), nor hire-ins without a hire
   order (hire-ins arrive with E6); each slice adds its check through `_jakh_quality_queries`.
 - **VAT summary by return box** (F05, critique 59), in Reports › Commercial & cash: posted amounts and VAT
   by box of the UAE VAT201 return, read from the tax tags on journal items and signed as the engine's
-  tax report does. Working figures for the accountant to check; the return itself is prepared and filed
-  outside JAKH. No filing claim is made.
+  tax report does (a box formula starting with "-" turns sales credits positive; tested with a seeded
+  return, credit note, draft and another country's tags). Working figures for the accountant to check;
+  the return itself is prepared and filed outside JAKH. No filing claim is made.
 - **Month-end cost history** is the one name of the cost snapshots screen (C05); merging Monthly cost
   movement into it and the cost-type history are R3 (critique 60).
 - **My Dashboard (`board`).** The next base image carries the `board` module (added to
   `deploy/runtime-modules.json`); releases are source overlays and cannot add upstream modules, so My
   Dashboard arrives with that image. No JAKH module depends on it: the menu placement (first in Reports ›
   Saved Dashboards), the always-shown menu list and its catalogue entry (Z03) look it up by XML ID and stay
-  silent while it is missing. Once installed, every designation sees My Dashboard (critique 18).
+  silent while it is missing. Once installed, every designation sees My Dashboard (critique 18). Its
+  folder, Saved Dashboards, then shows everywhere too, but the Saved Dashboards report (Z02) lives on the
+  folder's own Dashboards page, so the hub lists it only where the workspace includes it.
 - Public dashboard links were already limited to dashboard administrators on main (critique 56).
 
 ## Decisions taken by default (the owner may change them)

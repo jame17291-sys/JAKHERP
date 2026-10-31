@@ -4,10 +4,12 @@ files or changes a record.
 - ``jakh.ledger.reconciliation`` (Z08, critique 31): per project and month, cost posted in the
   general ledger to the project's analytic account against the actual cost in the project-control
   ledger. A difference shows cost one of them has and the other has not, such as bills of direct
-  purchase orders before 31 October 2026. Labour charged from timesheets is listed apart: its
+  purchase orders before 31 October 2026, or landed costs charged to projects before then, whose
+  journal items had no analytic account. Labour charged from timesheets is listed apart: its
   journal carries no analytic distribution, because the timesheet already does.
 - ``jakh.data.quality.issue`` (Z09, critique 59): records that reports cannot classify. Today:
-  costs without a cost type and released WBS budgets not broken down by cost type. Later slices
+  costs without a cost type (except a requisition's cancellation that cost reports net against
+  its typed commitment) and released WBS budgets not broken down by cost type. Later slices
   add their checks through ``_jakh_quality_queries`` (site diary plant not linked to a unit once
   diaries name units; hire-ins without a hire order once hire-ins exist).
 - ``jakh.vat.return.summary`` (F05, critique 59): tax-tagged amounts of posted journal items by
@@ -19,7 +21,7 @@ from odoo.exceptions import AccessError
 from odoo.tools import SQL
 
 from .procurement import FINANCIAL, form_action
-from .report_datasets import flush_fields
+from .report_datasets import RELEASED_COMMITMENT, flush_fields
 
 EXPENSE_TYPES = ('expense', 'expense_direct_cost', 'expense_depreciation')
 COST_FACTS = ('commitment', 'receipt', 'actual_cost', 'variation_cost')
@@ -53,7 +55,8 @@ class LedgerReconciliation(models.Model):
                                           'so its journal has none. Left out of the comparison.')
     difference = fields.Monetary(readonly=True, groups=FINANCIAL,
                                  help='Posted to the project account minus project-control actual cost (without timesheet labour). '
-                                      'Positive: posted cost that project control does not have.')
+                                      'Positive: posted cost that project control does not have. Landed costs charged to projects '
+                                      'before 31 October 2026 have no analytic account and show as a negative difference.')
     status = fields.Selection([('matched', 'Matched'), ('difference', 'Difference'), ('no_account', 'Project has no analytic account')],
                               readonly=True)
 
@@ -101,7 +104,8 @@ class DataQualityIssue(models.Model):
     _auto = False
     _order = 'date desc, id desc'
     _depends = {
-        'jakh.project.control.entry': ['company_id', 'project_id', 'wbs_id', 'entry_type', 'cost_type', 'amount', 'date', 'name'],
+        'jakh.project.control.entry': ['company_id', 'project_id', 'wbs_id', 'entry_type', 'cost_type', 'cost_source', 'amount', 'date',
+                                       'name', 'source_model', 'source_key'],
         'jakh.wbs': ['company_id', 'project_id', 'budget_amount', 'state', 'code', 'create_date'],
         'jakh.wbs.budget.line': ['wbs_id', 'amount'],
     }
@@ -130,7 +134,8 @@ class DataQualityIssue(models.Model):
             SQL("""SELECT e.id::bigint * 100 + 1 AS id, 'cost_without_type' AS kind, e.company_id, e.project_id, e.wbs_id, e.date,
                           e.name::varchar AS reference, 'jakh.project.control.entry'::varchar AS res_model, e.id AS res_id, e.amount
                      FROM jakh_project_control_entry e
-                    WHERE e.entry_type IN %s AND e.cost_type IS NULL""", COST_FACTS),
+                     %s
+                    WHERE e.entry_type IN %s AND e.cost_type IS NULL AND orig.cost_type IS NULL""", RELEASED_COMMITMENT, COST_FACTS),
             SQL("""SELECT w.id::bigint * 100 + 2, 'budget_not_by_type', w.company_id, w.project_id, w.id, w.create_date::date,
                           w.code::varchar, 'jakh.wbs'::varchar, w.id, COALESCE(w.budget_amount, 0) - COALESCE(lines.amount, 0)
                      FROM jakh_wbs w

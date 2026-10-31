@@ -56,8 +56,9 @@
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
   <menuitem id="menu_cost_movement" name="Monthly cost movement" parent="jakh_core.menu_reports_cost" action="action_cost_movement" sequence="60"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+  <!-- Planners as well: they opened "Cost by cost type", whose saved filters moved here (31 October 2026). -->
   <menuitem id="menu_commitments_by_supplier" name="Cost ledger detail" parent="jakh_core.menu_reports_cost" action="action_commitments_by_supplier" sequence="40"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <menuitem id="menu_location_budgets" name="Building &amp; location budgets" parent="jakh_core.menu_area_projects" action="action_location_budgets_all" sequence="25"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
 </odoo>

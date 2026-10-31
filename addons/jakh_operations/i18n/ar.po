@@ -18783,6 +18783,7 @@ msgstr "سجل تدقيق الأعمال"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_certificate_register
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_k03
 msgid "Certified value, retention, advance recovery and net amount by contract and month."
 msgstr "القيمة المعتمدة والمحتجزات واسترداد الدفعة المقدمة والصافي حسب العقد والشهر."
 
@@ -18825,6 +18826,7 @@ msgstr "تحليل تكاليف العمالة والمعدات"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_site_diary_analysis
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_h02
 msgid "Manpower, equipment on site and hours lost by project and month, from the site diaries."
 msgstr "العمالة والمعدات في الموقع والساعات الضائعة حسب المشروع والشهر، من يوميات الموقع."
 
@@ -18899,6 +18901,7 @@ msgstr "تحليل طلبات الشراء"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_requisition_analysis
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_p01
 msgid "Requisitions by project, status and required month, with the budget they reserve."
 msgstr "طلبات الشراء حسب المشروع والحالة وشهر الحاجة، مع الميزانية التي تحجزها."
 
@@ -19137,6 +19140,7 @@ msgstr "القيمة المخططة والقيمة المكتسبة والتكل
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,audience:jakh_operations.report_c06
+#: model:jakh.report.catalogue,audience:jakh_operations.report_h02
 msgid "Project managers, planners"
 msgstr "مديرو المشاريع، مخططو المشاريع"
 
@@ -19158,9 +19162,13 @@ msgstr "الميزانيات المراجعة حسب المبنى والموقع
 #. module: jakh_operations
 #: model:jakh.report.catalogue,audience:jakh_operations.report_c09
 #: model:jakh.report.catalogue,audience:jakh_operations.report_s02
-#: model:jakh.report.catalogue,audience:jakh_operations.report_s03
 msgid "Project managers, quantity surveyors"
 msgstr "مديرو المشاريع، مهندسو حصر الكميات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_s03
+msgid "Project managers, procurement, stores"
+msgstr "مديرو المشاريع، المشتريات، المخازن"
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,purpose:jakh_operations.report_c10
@@ -19206,11 +19214,6 @@ msgstr "المستخلصات المعتمدة التي لم تُفوتر بعد 
 #: model:jakh.report.catalogue,audience:jakh_operations.report_u03
 msgid "Commercial team, Finance"
 msgstr "الفريق التجاري، المالية"
-
-#. module: jakh_operations
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_k03
-msgid "Certified, invoiced, received and retained amounts of every payment certificate."
-msgstr "المبالغ المعتمدة والمفوترة والمستلمة والمحتجزة لكل مستخلص دفع."
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,name:jakh_operations.report_k04
@@ -19341,16 +19344,6 @@ msgid "Amounts come from the tax tags on posted journal items and are signed as 
 msgstr "تأتي المبالغ من وسوم الضرائب على بنود القيود المرحّلة وبإشاراتها كما تظهر في الإقرار. راجعها مقابل الإقرار قبل تقديمه خارج JAKH."
 
 #. module: jakh_operations
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_p01
-msgid "Requests and requisitions by status, project and supplier, and how long approvals take."
-msgstr "الطلبات وطلبات الشراء حسب الحالة والمشروع والمورد، والمدة التي تستغرقها الاعتمادات."
-
-#. module: jakh_operations
-#: model:jakh.report.catalogue,audience:jakh_operations.report_p01
-msgid "Procurement, project managers, plant team"
-msgstr "المشتريات، مديرو المشاريع، فريق الآليات والمعدات"
-
-#. module: jakh_operations
 #: model:jakh.report.catalogue,name:jakh_operations.report_p03
 msgid "Open commitments and overdue deliveries"
 msgstr "الالتزامات المفتوحة والتسليمات المتأخرة"
@@ -19361,6 +19354,7 @@ msgid "Ordered but not yet received, and deliveries past their date."
 msgstr "ما طُلب ولم يُستلم بعد، والتسليمات التي تجاوزت موعدها."
 
 #. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_p01
 #: model:jakh.report.catalogue,audience:jakh_operations.report_p03
 msgid "Procurement, project managers"
 msgstr "المشتريات، مديرو المشاريع"
@@ -19490,16 +19484,6 @@ msgstr "التقدم المقبول والقيمة المكتسبة حسب بن�
 #: model:jakh.report.catalogue,audience:jakh_operations.report_h01
 msgid "Planners, project managers"
 msgstr "مخططو المشاريع، مديرو المشاريع"
-
-#. module: jakh_operations
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_h02
-msgid "Manpower, plant hours and idle time, and delays from the site diaries."
-msgstr "العمالة وساعات الآليات وأوقات التعطل والتأخيرات من يوميات الموقع."
-
-#. module: jakh_operations
-#: model:jakh.report.catalogue,audience:jakh_operations.report_h02
-msgid "Project managers, planners, plant team"
-msgstr "مديرو المشاريع، مخططو المشاريع، فريق الآليات والمعدات"
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,purpose:jakh_operations.report_z01
@@ -19746,8 +19730,8 @@ msgstr "المرحّل إلى حساب المشروع"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_ledger_reconciliation__difference
-msgid "Posted to the project account minus project-control actual cost (without timesheet labour). Positive: posted cost that project control does not have."
-msgstr "المرحّل إلى حساب المشروع ناقص التكلفة الفعلية في رقابة المشروع (دون عمالة الجداول الزمنية). الموجب: تكلفة مرحّلة لا تملكها رقابة المشروع."
+msgid "Posted to the project account minus project-control actual cost (without timesheet labour). Positive: posted cost that project control does not have. Landed costs charged to projects before 31 October 2026 have no analytic account and show as a negative difference."
+msgstr "المرحّل إلى حساب المشروع ناقص التكلفة الفعلية في رقابة المشروع (دون عمالة الجداول الزمنية). الموجب: تكلفة مرحّلة لا تملكها رقابة المشروع. التكاليف الإضافية المحمّلة على المشاريع قبل 31 أكتوبر 2026 ليس لها حساب تحليلي وتظهر فرقًا سالبًا."
 
 #. module: jakh_operations
 #: model:ir.model,name:jakh_operations.model_jakh_project_cost_analysis

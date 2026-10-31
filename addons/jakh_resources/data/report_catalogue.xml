@@ -123,10 +123,10 @@
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
   </record>
   <record id="report_l02" model="jakh.report.catalogue">
-    <field name="code">L02</field><field name="name">Charge timesheet labour</field><field name="section">people</field>
-    <field name="purpose">Charge approved timesheet hours to projects as labour cost; what was charged shows in Labour &amp; plant actual feeds.</field>
+    <field name="code">L02</field><field name="name">Labour charged to projects</field><field name="section">people</field>
+    <field name="purpose">Timesheet labour charged to each project and WBS line, with its hours and cost, and whether Finance accepted it.</field>
     <field name="audience">Finance, project managers</field>
-    <field name="home_menu_id" ref="menu_labour_charge"/><field name="display">form</field>
+    <field name="home_menu_id" ref="menu_labour_charged"/><field name="display">list,pivot,graph</field>
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
   </record>
   <record id="report_l03" model="jakh.report.catalogue">

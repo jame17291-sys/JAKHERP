@@ -9,7 +9,9 @@ pack read, beside the point-in-time reports (CVR, BOQ & building cost report).
     (critique 30). Original budgets are dated in the month their WBS line was created.
   * commitment, receipt, actual, certified and billed = the ledger facts of each kind.
   * Facts recorded before 31 October 2026 have no cost source. The view derives one from their
-    source document (critique 20); the ledger itself is never rewritten.
+    source document (critique 20); the ledger itself is never rewritten. A requisition cancelled
+    before then released its commitment without a cost type, under the requisition: it takes the
+    cost type and source of the commitment its key names, so the two net to nothing.
 - ``jakh.project.portfolio.summary`` (E01): one stored row per active project with the portfolio
   figures of the dashboard, from the same calculation (``jakh.construction.control._summaries``).
   The hourly threshold evaluation refreshes it.
@@ -27,6 +29,13 @@ from .procurement import FINANCIAL, require_role
 
 _logger = logging.getLogger(__name__)
 NOT_BY_TYPE = ('unallocated', 'Not by cost type')
+# The commitment a requisition's cancellation released, for facts ``e`` recorded before 31 October
+# 2026: the release names the requisition and has no cost type, but its key names the cost line, and
+# the commitment of that line is keyed by it (procurement.py). Joined as ``orig``.
+RELEASED_COMMITMENT = SQL("""LEFT JOIN jakh_project_control_entry orig
+                         ON e.cost_source IS NULL AND e.source_model = 'jakh.purchase.request' AND orig.company_id = e.company_id
+                        AND orig.source_key = 'jakh.purchase.request.cost:'
+                            || substring(e.source_key FROM ':commitment_reversal:([0-9]+)$') || ':approved_commitment'""")
 
 
 def flush_fields(model):
@@ -41,7 +50,7 @@ class ProjectCostAnalysis(models.Model):
     _order = 'date desc, project_id, wbs_id'
     _depends = {
         'jakh.project.control.entry': ['company_id', 'project_id', 'wbs_id', 'contract_line_id', 'entry_type', 'cost_type',
-                                       'cost_source', 'amount', 'date', 'source_model', 'source_id'],
+                                       'cost_source', 'amount', 'date', 'source_model', 'source_id', 'source_key'],
         'jakh.wbs': ['company_id', 'project_id', 'budget_amount', 'create_date'],
         'jakh.wbs.budget.line': ['wbs_id', 'cost_type', 'amount'],
         # Source documents of facts recorded before 31 October 2026, read for their cost source.
@@ -83,18 +92,20 @@ class ProjectCostAnalysis(models.Model):
         return SQL("""(
             WITH facts AS (
                 SELECT e.id::bigint AS row_id, e.company_id, e.project_id, e.wbs_id, e.contract_line_id,
-                       COALESCE(e.cost_type, 'unallocated') AS cost_type,
+                       COALESCE(e.cost_type, orig.cost_type, 'unallocated') AS cost_type,
                        CASE WHEN e.entry_type NOT IN ('commitment', 'receipt', 'actual_cost') THEN NULL
                             WHEN e.cost_source IS NOT NULL THEN e.cost_source
+                            WHEN orig.cost_source IS NOT NULL THEN orig.cost_source
                             WHEN e.source_model = 'jakh.project.actual.feed'
                                  THEN CASE WHEN feed.actual_type = 'plant' THEN 'internal_hire' ELSE 'labour' END
                             WHEN e.source_model = 'jakh.cost.allocation.line' THEN 'overhead'
                             WHEN e.source_model = 'jakh.landed.cost.line' THEN 'purchase'
                             WHEN e.source_model = 'stock.move' AND sm.purchase_line_id IS NULL THEN 'stock_issue'
-                            WHEN starts_with(e.source_model, 'jakh.subcontract.') OR e.cost_type = 'subcontract' THEN 'subcontract'
-                            WHEN e.cost_type = 'equipment' AND pt.type = 'service' THEN 'hire_in'
+                            WHEN starts_with(e.source_model, 'jakh.subcontract.') OR COALESCE(e.cost_type, orig.cost_type) = 'subcontract'
+                                 THEN 'subcontract'
+                            WHEN COALESCE(e.cost_type, orig.cost_type) = 'equipment' AND pt.type = 'service' THEN 'hire_in'
                             WHEN e.source_model IN ('purchase.order.line', 'stock.move', 'account.move.line', 'jakh.purchase.request.cost')
-                                 THEN 'purchase'
+                                 OR orig.id IS NOT NULL THEN 'purchase'
                             ELSE 'other' END AS cost_source,
                        date_trunc('month', e.date)::date AS date,
                        CASE WHEN e.entry_type = 'budget_revision' THEN e.amount ELSE 0 END AS budget,
@@ -109,8 +120,10 @@ class ProjectCostAnalysis(models.Model):
                   LEFT JOIN stock_move sm ON e.cost_source IS NULL AND e.source_model = 'stock.move' AND sm.id = e.source_id
                   LEFT JOIN account_move_line aml
                          ON e.cost_source IS NULL AND e.source_model = 'account.move.line' AND aml.id = e.source_id
+                  %(released)s
                   LEFT JOIN jakh_purchase_request_cost rc
-                         ON e.cost_source IS NULL AND e.source_model = 'jakh.purchase.request.cost' AND rc.id = e.source_id
+                         ON e.cost_source IS NULL AND rc.id = CASE WHEN e.source_model = 'jakh.purchase.request.cost' THEN e.source_id
+                                                                   ELSE orig.source_id END
                   LEFT JOIN jakh_purchase_request_line rl ON rl.id = rc.line_id
                   LEFT JOIN purchase_order_line pol
                          ON e.cost_source IS NULL AND pol.id = CASE WHEN e.source_model = 'purchase.order.line' THEN e.source_id
@@ -146,7 +159,7 @@ class ProjectCostAnalysis(models.Model):
                    SUM(certified) AS certified, SUM(billed) AS billed
               FROM source_rows
              GROUP BY company_id, project_id, wbs_id, contract_line_id, cost_type, cost_source, date
-        )""", to_flush=flush_fields(self))
+        )""", released=RELEASED_COMMITMENT, to_flush=flush_fields(self))
 
 
 class ProjectPortfolioSummary(models.Model):
@@ -237,9 +250,9 @@ class ProjectPortfolioSummary(models.Model):
         stale.unlink()
         return len(kept)
 
-    @api.model
     def action_refresh_now(self):
-        """Refresh at once rather than at the next hourly run (directors and finance)."""
+        """Refresh at once rather than at the next hourly run (directors and finance). A list-header
+        button: the client calls it on the selected rows, often none, so it is not an api.model method."""
         require_role(self.env, ['group_manager', 'group_finance'])
         count = self._jakh_refresh()
         self.env['jakh.audit.event']._append(self.env.company, 'portfolio_summary.refreshed', self.env.company, {'projects': count})

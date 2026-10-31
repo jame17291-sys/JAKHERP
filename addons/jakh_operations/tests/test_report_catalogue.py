@@ -4,6 +4,7 @@ The hub lists each person only the reports they may open from their own workspac
 built yet. The cost analysis adds up to the CVR's revised budget and the ledger's facts, the
 portfolio summary to the dashboard's figures, and the ledger-to-accounts reconciliation flags cost
 posted to a project account that project control does not have."""
+import ast
 import importlib.util
 from collections import Counter
 
@@ -12,6 +13,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.modules.module import get_module_path
+from odoo.service.model import call_kw
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -120,6 +122,9 @@ class TestReportCatalogue(TransactionCase):
                 menu = entry._jakh_home_menu(action)
                 self.assertTrue(menu, 'Every available report says where it lives')
                 self.assertEqual(menu.action, action)
+                # A report opens a screen to read, never a dialog that enters or posts data.
+                if action._name == 'ir.actions.act_window':
+                    self.assertNotEqual(action.target, 'new', 'A data-entry dialog catalogued as a report')
                 self.assertTrue(entry.purpose and entry.audience)
                 xmlid = menu.get_external_id()[menu.id]
                 if xmlid.startswith('jakh_'):
@@ -154,15 +159,13 @@ class TestReportCatalogue(TransactionCase):
         shown = self.hub(manager)
         self.assertLessEqual({'E01', 'C01', 'C02', 'C08', 'Q03', 'H01'}, set(shown))
         self.assertFalse({'Z08', 'F05', 'F01', 'Z04'} & set(shown))
-        # Quantity surveyors may open the CVR, but their workspace has no Reports area: the hub
-        # follows the workspace (critique 63) and lists what it shows, such as Variations.
+        # Quantity surveyors: not the whole Reports area, but the cost reports the plan names them
+        # for are in their workspace, so the hub (which follows it, critique 63) lists them.
         surveyor = self.person('quantity_surveyor', 'qa.catalogue.qs')
         shown = self.hub(surveyor)
         self.assertNotIn(REPORTS, DEFAULT_WORKSPACES['quantity_surveyor'])
-        self.assertIn(self.ref('jakh_operations.menu_project_control_report').id,
-                      self.env['ir.ui.menu'].with_user(surveyor)._visible_menu_ids())
-        self.assertNotIn('C01', shown)
-        self.assertLessEqual({'K01', 'K03', 'C04'}, set(shown))
+        self.assertLessEqual({'C01', 'C02', 'C03', 'C04', 'C05', 'C09', 'K01', 'K03'}, set(shown))
+        self.assertFalse({'E01', 'Z08', 'F05'} & set(shown))
         # The plant designation sees quantities only: its bookings and maintenance, no cost report.
         plant = self.person('plant_manager', 'qa.catalogue.plant')
         shown = self.hub(plant)
@@ -224,6 +227,72 @@ class TestReportCatalogue(TransactionCase):
         director = self.person('director', 'qa.catalogue.reach.director')
         menus = {menu['xmlid'] for key, menu in self.env['ir.ui.menu'].with_user(director).load_menus(False).items() if isinstance(key, int)}
         self.assertIn('jakh_core.menu_report_catalogue', menus)
+        # Labour charged to projects (L02) is a list in Projects & Budgets > Analysis, which the
+        # project manager's and project accountant's workspaces list.
+        self.assertIn('jakh_resources.menu_labour_charged', menus)
+        for user in (manager, accountant):
+            self.assertIn('L02', self.hub(user))
+        action = self.ref('jakh_resources.action_labour_charged')
+        self.assertEqual((action.res_model, action.target, action.domain), ('jakh.project.actual.feed', 'current',
+                                                                             "[('source_system', '=', 'timesheet')]"))
+
+    def test_reports_hub_reaches_designations_without_a_reports_menu(self):
+        """Reports opens the hub, which lists reports of every area the workspace shows: it is there
+        whenever the hub has an entry for the person, though the workspace lists nothing under Reports."""
+        Menu = self.env['ir.ui.menu']
+        reports = self.ref(REPORTS)
+        sections = set(Menu.search([('id', 'child_of', reports.id), ('id', '!=', reports.id)]).ids)
+        board = self.ref('board.menu_board_my_dash')
+        expected = {'plant_manager': {'Q03', 'Q11'}, 'estimator': {'T01', 'T02'}, 'procurement': {'P01'}, 'storekeeper': set()}
+        for code, codes in expected.items():
+            user = self.person(code, 'qa.catalogue.hubreach.' + code)
+            shown, visible = set(self.hub(user)), self.visible(user)
+            with self.subTest(designation=code):
+                self.assertNotIn(REPORTS, DEFAULT_WORKSPACES[code])
+                self.assertTrue(shown)
+                self.assertLessEqual(codes, shown)
+                self.assertIn(reports.id, visible, 'The Reports hub is out of reach')
+                if not board:
+                    self.assertFalse(sections & visible, 'Only the hub: the Reports sections stay outside the workspace')
+        # A workspace with nothing the hub lists keeps no empty Reports page.
+        storekeeper = self.env['res.users'].search([('login', '=', 'qa.catalogue.hubreach.storekeeper')])
+        storekeeper.jakh_access_preset_id.write({'workspace_customized': True,
+                                                 'workspace_menu_ids': [Command.set(self.ref('jakh_core.menu_dashboard').ids)]})
+        self.assertFalse(self.hub(storekeeper))
+        self.assertNotIn(reports.id, self.visible(storekeeper))
+
+    def test_audiences_name_only_people_who_reach_the_report(self):
+        """'Who uses it' is a promise: a designation the audience names finds the report in its own hub."""
+        entries = self.env['jakh.report.catalogue'].with_context(lang='en_US').search([('status', '=', 'standard')])
+        checked = 0
+        for words, code in (('quantity surveyors', 'quantity_surveyor'), ('plant team', 'plant_manager')):
+            shown = set(self.hub(self.person(code, 'qa.catalogue.audience.' + code)))
+            for entry in entries.filtered(lambda entry: words in (entry.audience or '').lower() and entry._jakh_action()):
+                checked += 1
+                with self.subTest(designation=code, code=entry.code):
+                    self.assertIn(entry.code, shown)
+        self.assertGreaterEqual(checked, 10)
+
+    def test_a_folder_shown_for_an_essential_menu_does_not_list_its_report(self):
+        """My Dashboard (board, with the next base image) is shown in every workspace, and with it its
+        folder, Saved Dashboards, which opens the dashboards too. The Saved Dashboards report (Z02)
+        lives on the folder's own page, so it still follows the workspace."""
+        saved = self.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_root')
+        page = self.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_dashboard')
+        if not (saved and page):
+            self.skipTest('Saved Dashboards come from spreadsheet_dashboard')
+        entry = self.env['jakh.report.catalogue'].search([('code', '=', 'Z02')])
+        self.assertEqual(entry._jakh_home_menu(entry._jakh_action()), page)
+        if not self.ref('board.menu_board_my_dash'):
+            # A stand-in for My Dashboard while the base image does not carry board.
+            stand_in = self.env['ir.ui.menu'].create({'name': 'QA My Dashboard', 'parent_id': saved.id, 'sequence': 5,
+                                                      'action': 'ir.actions.client,%d' % self.ref('jakh_core.action_home').id})
+            self.env['ir.model.data'].create({'module': 'board', 'name': 'menu_board_my_dash', 'model': 'ir.ui.menu', 'res_id': stand_in.id})
+        surveyor = self.person('quantity_surveyor', 'qa.catalogue.folder.qs')
+        self.assertIn(saved.id, self.visible(surveyor))
+        self.assertNotIn(page.id, self.visible(surveyor))
+        self.assertNotIn('Z02', self.hub(surveyor), 'Saved Dashboards is not in this workspace')
+        self.assertIn('Z02', self.hub(self.person('director', 'qa.catalogue.folder.director')))
 
     # ------------------------------------------------------------------ datasets
 
@@ -294,6 +363,19 @@ class TestReportCatalogue(TransactionCase):
         self.env['jakh.project.threshold.policy']._cron_evaluate()
         self.assertFalse(Summary.search([('project_id', '=', self.villa.id)]))
 
+    def test_portfolio_refresh_button_runs_as_the_list_calls_it(self):
+        """Refresh now is a list-header button: the client calls it with the selected rows, usually none."""
+        Summary = self.env['jakh.project.portfolio.summary']
+        director = self.person('director', 'qa.catalogue.refresh.director')
+        self.assertEqual(call_kw(Summary.with_user(director), 'action_refresh_now', [[]], {}),
+                         {'type': 'ir.actions.client', 'tag': 'soft_reload'})
+        rows = Summary.search([('project_id', 'in', (self.tower | self.villa).ids)])
+        self.assertEqual(rows.project_id, self.tower | self.villa)
+        self.assertEqual(call_kw(Summary.with_user(director), 'action_refresh_now', [rows.ids], {})['tag'], 'soft_reload')
+        manager = self.person('project_manager', 'qa.catalogue.refresh.pm')
+        with self.assertRaises(AccessError):
+            call_kw(Summary.with_user(manager), 'action_refresh_now', [[]], {})
+
     def test_reconciliation_flags_posted_cost_missing_from_project_control(self):
         # Each construction project has its own analytic account (its accounting cost centre).
         account = self.tower.account_id
@@ -342,9 +424,92 @@ class TestReportCatalogue(TransactionCase):
         self.assertEqual(untyped.action_open_record()['res_id'], untyped.res_id)
         unbroken = Issue.search([('kind', '=', 'budget_not_by_type'), ('project_id', '=', self.tower.id)])
         self.assertEqual({row.wbs_id: row.amount for row in unbroken}, {self.frame: 100, self.finishes: 500})
-        # The VAT summary reads tax-tagged posted items as working figures; it posts nothing.
+
+    def test_cost_analysis_nets_an_old_requisition_release_against_its_commitment(self):
+        """A requisition cancelled before 31 October 2026 released its commitment under the requisition,
+        without a cost type or source. Its key names the cost line, so the analysis lands it under the
+        commitment's cost type and source and the two net to nothing; data quality does not list it."""
+        Entry = self.env['jakh.project.control.entry'].with_user(self.manager)
+        common = {'company': self.company, 'project': self.villa, 'wbs': self.villa_works, 'entry_type': 'commitment'}
+        cost_id, request_id = 2147480001, 2147480002
+        # Source documents that no longer resolve record no cost source, as facts did before then.
+        Entry._record(name='QA requisition', amount=1000, cost_type='material', source_model='jakh.purchase.request.cost',
+                      source_id=cost_id, source_key='jakh.purchase.request.cost:%d:approved_commitment' % cost_id, **common)
+        release = Entry._record(name='QA requisition cancellation', amount=-1000, cost_type=False, source_model='jakh.purchase.request',
+                                source_id=request_id, source_key='jakh.purchase.request:%d:commitment_reversal:%d' % (request_id, cost_id),
+                                **common)
+        self.assertFalse(release.cost_type or release.cost_source)
+        rows = self.Analysis.with_user(self.manager).search([('project_id', '=', self.villa.id)])
+        committed = rows.filtered(lambda row: row.cost_type == 'material' and row.cost_source == 'purchase')
+        self.assertEqual(len(committed), 1)
+        self.assertAlmostEqual(committed.commitment, 0)
+        self.assertFalse(rows.filtered(lambda row: row.commitment and (row.cost_type == 'unallocated' or row.cost_source == 'other')))
+        Issue = self.env['jakh.data.quality.issue'].with_user(self.manager)
+        self.assertFalse(Issue.search([('kind', '=', 'cost_without_type'), ('res_id', '=', release.id)]))
+        # A release whose commitment is missing still shows as not by cost type, and is listed.
+        orphan = Entry._record(name='QA orphan cancellation', amount=-50, cost_type=False, source_model='jakh.purchase.request',
+                               source_id=request_id, source_key='jakh.purchase.request:%d:commitment_reversal:2147480009' % request_id, **common)
+        rows = self.Analysis.with_user(self.manager).search([('project_id', '=', self.villa.id), ('cost_type', '=', 'unallocated')])
+        self.assertAlmostEqual(sum(rows.mapped('commitment')), -50)
+        self.assertTrue(Issue.search([('kind', '=', 'cost_without_type'), ('res_id', '=', orphan.id)]))
+
+    def test_vat_summary_adds_up_tagged_items_by_box_and_month(self):
+        """F05 reads the tax tags of posted journal items by box of a UAE return, signed as the return
+        shows them: a box formula starting with '-' (sales) turns the ledger's credits positive. Working
+        figures only; it posts and files nothing."""
+        Account = self.env['account.account']
+
+        def account(code, kind):
+            return Account.create({'name': 'QA VAT ' + code, 'code': code, 'account_type': kind, 'company_ids': [Command.set(self.company.ids)]})
+        sales, purchases = account('QRV901', 'income'), account('QRV902', 'expense')
+        output_vat, input_vat = account('QRV903', 'liability_current'), account('QRV904', 'asset_current')
+        clearing = account('QRV905', 'asset_current')
+        journal = self.env['account.journal'].create({'name': 'QA VAT journal', 'code': 'QRVJ', 'type': 'general', 'company_id': self.company.id})
+
+        def tax_report(country, boxes):
+            report = self.env['account.report'].create({'name': 'QA VAT return ' + country.code, 'country_id': country.id})
+            lines = {code: self.env['account.report.line'].create({
+                'name': 'QA box ' + code, 'code': code, 'report_id': report.id, 'sequence': sequence, 'expression_ids': [
+                    Command.create({'label': 'base', 'engine': 'tax_tags', 'formula': base}),
+                    Command.create({'label': 'tax', 'engine': 'tax_tags', 'formula': tax})]})
+                for sequence, (code, base, tax) in enumerate(boxes)}
+            return report, lines
+        uae = self.env.ref('base.ae')
+        report, boxes = tax_report(uae, [('QRVAE1', '-QRVAT1B', '-QRVAT1T'), ('QRVAE9', 'QRVAT9B', 'QRVAT9T')])
+        # Another country's return with the same box formulas: its tags are its own and stay out.
+        saudi = self.env.ref('base.sa')
+        tax_report(saudi, [('QRVSA1', '-QRVAT1B', '-QRVAT1T')])
+        Tag = self.env['account.account.tag'].with_context(active_test=False)
+
+        def tag(name, country=uae):
+            found = Tag.search([('name', '=', name), ('country_id', '=', country.id), ('applicability', '=', 'taxes')])
+            self.assertEqual(len(found), 1, name)
+            return found
+
+        def post(date, lines, draft=False):
+            move = self.env['account.move'].create({'move_type': 'entry', 'journal_id': journal.id, 'date': date, 'line_ids': [
+                Command.create({'name': 'QA VAT', 'account_id': account.id, 'debit': max(amount, 0), 'credit': max(-amount, 0),
+                                'tax_tag_ids': [Command.set(tags.ids)]}) for account, amount, tags in lines]})
+            if not draft:
+                move.action_post()
+            return move
+        today = fields.Date.context_today(self.Analysis)
+        this_month, last_month = today.replace(day=1), today.replace(day=1) - relativedelta(months=1)
+        # Last month: a sale of 1,000 with 50 VAT and a purchase of 400 with 20 VAT.
+        post(last_month, [(sales, -1000, tag('QRVAT1B')), (output_vat, -50, tag('QRVAT1T')), (purchases, 400, tag('QRVAT9B')),
+                          (input_vat, 20, tag('QRVAT9T')), (clearing, 630, Tag)])
+        # This month: a sale of 300 with 15 VAT, a credit note of 100 with 5 VAT, an item tagged for the
+        # Saudi return, and a draft that is not posted.
+        post(this_month, [(sales, -300, tag('QRVAT1B')), (output_vat, -15, tag('QRVAT1T')), (sales, 100, tag('QRVAT1B')),
+                          (output_vat, 5, tag('QRVAT1T')), (sales, -999, tag('QRVAT1B', saudi)), (clearing, 1209, Tag)])
+        post(this_month, [(sales, -777, tag('QRVAT1B')), (clearing, 777, Tag)], draft=True)
         accountant = self.person('accountant', 'qa.catalogue.vat')
-        self.env['jakh.vat.return.summary'].with_user(accountant).search([])
+        rows = self.env['jakh.vat.return.summary'].with_user(accountant).search([('report_id', '=', report.id)])
+        self.assertEqual({(row.box, row.date): (row.base_amount, row.tax_amount) for row in rows}, {
+            ('QRVAE1', last_month): (1000, 50), ('QRVAE9', last_month): (400, 20), ('QRVAE1', this_month): (200, 10)})
+        self.assertEqual(len(rows), 3, 'One row per box and month')
+        self.assertEqual(len(set(rows.ids)), 3)
+        self.assertEqual(rows.filtered(lambda row: row.box == 'QRVAE9').report_line_id, boxes['QRVAE9'])
 
     def test_upgrade_moves_cost_by_type_favourites_and_renews_renamed_arabic(self):
         """The 20.0.6.3.0 upgrade script, run on this database: favourites of the removed ledger pivot
@@ -355,6 +520,8 @@ class TestReportCatalogue(TransactionCase):
                                           'res_id': stand_in.id})
         favourite = self.env['ir.filters'].create({'name': 'Material by WBS line', 'model_id': 'jakh.project.control.entry',
                                                    'action_id': stand_in.id, 'domain': "[('cost_type', '=', 'material')]"})
+        everything = self.env['ir.filters'].create({'name': 'Everything by month', 'model_id': 'jakh.project.control.entry',
+                                                    'action_id': stand_in.id, 'domain': '[]'})
         self.env['res.lang']._activate_lang('ar_001')
         menu = self.ref('jakh_operations.menu_cost_snapshots')
         menu.with_context(lang='ar_001').write({'name': 'لقطات التكلفة'})
@@ -365,6 +532,11 @@ class TestReportCatalogue(TransactionCase):
         script.migrate(self.env.cr, '20.0.6.2.0')
         self.env.invalidate_all()
         self.assertEqual(favourite.action_id.id, ledger.id)
+        # The new screen also lists receipts: moved favourites keep the old screen's own limit.
+        self.assertEqual(favourite.domain, "[('entry_type', 'in', ['commitment', 'actual_cost']), ('cost_type', '=', 'material')]")
+        self.assertEqual(everything.domain, "[('entry_type', 'in', ['commitment', 'actual_cost'])]")
+        self.assertEqual(set(self.env['jakh.project.control.entry'].search(ast.literal_eval(favourite.domain)).mapped('entry_type')),
+                         {'commitment', 'actual_cost'})
         stand_in.unlink()
         self.assertTrue(favourite.exists(), 'Removing the old action no longer deletes the favourite')
         self.assertEqual(menu.with_context(lang='ar_001').name, 'Month-end cost history', 'Old Arabic cleared for the catalog')

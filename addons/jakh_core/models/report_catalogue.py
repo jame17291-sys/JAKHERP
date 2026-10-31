@@ -83,11 +83,17 @@ class ReportCatalogue(models.Model):
         return self.sudo().home_menu_id.action or False
 
     def _jakh_home_menu(self, action):
+        """The menu the report opens from: its own, or the first page that opens its action. A page,
+        not a folder that also opens it (Saved Dashboards), so a workspace that shows the folder only
+        for a sub-menu it keeps (My Dashboard) does not show the report."""
         self.ensure_one()
         if self.sudo().home_menu_id:
             return self.sudo().home_menu_id
         Menu = self.env['ir.ui.menu'].sudo()
-        return Menu.search([('action', '=', '%s,%d' % (action._name, action.id))], order='id', limit=1) if action else Menu
+        if not action:
+            return Menu
+        menus = Menu.search([('action', '=', '%s,%d' % (action._name, action.id))], order='id')
+        return (menus.filtered(lambda menu: not menu.child_id) or menus)[:1]
 
     @staticmethod
     def _jakh_menu_path(menu):
@@ -109,6 +115,37 @@ class ReportCatalogue(models.Model):
         return True
 
     @api.model
+    def _jakh_available(self, visible):
+        """Available entries meant for one of the user's groups whose action they may open and whose
+        menu, with every menu above it, is in ``visible``: (entry, action, menu), lazily."""
+        user = self.env.user
+        # Entries are reference metadata; each one is checked against the user's own rights below.
+        for entry in self.sudo().search([('status', '=', 'standard')]):
+            if entry.group_ids and not (entry.group_ids & user.all_group_ids):
+                continue
+            action = entry._jakh_action()
+            if not action or not entry.with_user(user)._jakh_can_open(action):
+                continue
+            menu = entry._jakh_home_menu(action)
+            if not menu or not all(ancestor.id in visible for ancestor in self._jakh_menu_chain(menu)):
+                continue
+            yield entry, action, menu
+
+    @staticmethod
+    def _jakh_menu_chain(menu):
+        chain = menu.browse()
+        while menu:
+            chain |= menu
+            menu = menu.parent_id
+        return chain
+
+    @api.model
+    def _jakh_has_entries(self, visible):
+        """Whether the hub has an entry for the user among the menus in ``visible``; menu loading asks
+        it before the menus are loaded, so it cannot read them back."""
+        return self.env.user._is_internal() and next(self._jakh_available(visible), None) is not None
+
+    @api.model
     def get_catalogue(self):
         """The Reports hub: available entries by subject that this person may open from their workspace."""
         user = self.env.user
@@ -120,16 +157,7 @@ class ReportCatalogue(models.Model):
         levels = dict(self._fields['level']._description_selection(self.env))
         frequencies = dict(self._fields['frequency']._description_selection(self.env))
         found = {}
-        # Entries are reference metadata; each one is checked against the user's own rights below.
-        for entry in self.sudo().search([('status', '=', 'standard')]):
-            if entry.group_ids and not (entry.group_ids & user.all_group_ids):
-                continue
-            action = entry._jakh_action()
-            if not action or not entry.with_user(user)._jakh_can_open(action):
-                continue
-            menu = entry._jakh_home_menu(action)
-            if not menu or menu.id not in visible:
-                continue
+        for entry, action, menu in self._jakh_available(visible):
             found.setdefault(entry.section, []).append({
                 'code': entry.code, 'name': entry.name, 'purpose': entry.purpose or '', 'audience': entry.audience or '',
                 'display': entry._jakh_codes('display'), 'exports': entry._jakh_codes('exports'),

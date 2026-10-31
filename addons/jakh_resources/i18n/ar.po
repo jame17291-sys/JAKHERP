@@ -892,6 +892,7 @@ msgstr "الكمية غير المستخدمة التي تستردها المخ�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__cost
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__acquisition_value
 #: model_terms:ir.ui.view,arch_db:jakh_resources.actual_feed_timesheets
+#: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charged_list
 msgid "Cost"
 msgstr "التكلفة"
 
@@ -1777,7 +1778,6 @@ msgstr "فارغ: كل مشروع لديه وقت غير محمَّل."
 #. module: jakh_resources
 #: model:ir.actions.act_window,name:jakh_resources.action_labour_charge
 #: model:ir.ui.menu,name:jakh_resources.menu_labour_charge
-#: model:jakh.report.catalogue,name:jakh_resources.report_l02
 msgid "Charge timesheet labour"
 msgstr "تحميل عمالة الجداول الزمنية"
 
@@ -1793,6 +1793,7 @@ msgstr "تتحول ساعات الجداول الزمنية غير المحمَ�
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.actual_feed_timesheets
+#: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charged_list
 msgid "Hours"
 msgstr "الساعات"
 
@@ -2877,8 +2878,25 @@ msgstr "مديرو المشاريع، الموارد البشرية"
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,purpose:jakh_resources.report_l02
-msgid "Charge approved timesheet hours to projects as labour cost; what was charged shows in Labour & plant actual feeds."
-msgstr "تحميل ساعات الجداول الزمنية المعتمدة على المشاريع كتكلفة عمالة؛ ويظهر ما حُمّل في تغذيات تكاليف العمالة والمعدات الفعلية."
+msgid "Timesheet labour charged to each project and WBS line, with its hours and cost, and whether Finance accepted it."
+msgstr "عمالة الجداول الزمنية المحمّلة على كل مشروع وبند من هيكل تجزئة العمل، بساعاتها وتكلفتها، وهل اعتمدتها المالية."
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_labour_charged
+#: model:ir.ui.menu,name:jakh_resources.menu_labour_charged
+#: model:jakh.report.catalogue,name:jakh_resources.report_l02
+msgid "Labour charged to projects"
+msgstr "العمالة المحمّلة على المشاريع"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_labour_charged
+msgid "No timesheet labour charged yet"
+msgstr "لم تُحمَّل عمالة من الجداول الزمنية بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_labour_charged
+msgid "Each charge of approved timesheet hours to a WBS line, with its hours and cost. Finance accepts a charge before it reaches job cost."
+msgstr "كل تحميل لساعات الجداول الزمنية المعتمدة على بند من هيكل تجزئة العمل، بساعاتها وتكلفتها. تعتمد المالية التحميل قبل أن يصل إلى تكلفة المشروع."
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,audience:jakh_resources.report_l02

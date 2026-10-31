@@ -63,10 +63,15 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
 # designation that listed Reports also lists their new place, which tests check. Budget by cost
 # type brings its parent, WBS & Budgets, which commercial and tendering managers may read.
 DEFAULT_WORKSPACES = {
+    # Quantity surveyors also read the cost reports the report catalogue names them for (C01 to C05,
+    # building and location budgets C09): the Reports hub lists only what the workspace shows.
     'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts', 'jakh_operations.menu_variations',
                           'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                           'jakh_operations.menu_payment_certificates', 'jakh_portal.menu_applications',
-                          'jakh_portal.menu_client_responses', 'jakh_operations.menu_construction_reports', COMMERCIAL_ANALYSIS),
+                          'jakh_portal.menu_client_responses', 'jakh_operations.menu_project_control_report',
+                          'jakh_operations.menu_cost_by_type', 'jakh_operations.menu_commitments_by_supplier',
+                          'jakh_operations.menu_construction_reports', 'jakh_operations.menu_cost_snapshots',
+                          'jakh_operations.menu_location_budgets', COMMERCIAL_ANALYSIS),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
                       'jakh_assurance.menu_documents') + _CONTRACT_ADMIN,
@@ -214,10 +219,18 @@ class Menu(models.Model):
             hidden.update(set(Menu.search([]).ids) - keep_ids)
         # An area's landing action is always allowed, so its root would show with no
         # section the user can open. Hide such an area.
-        visible = set(self._visible_menu_ids()) - hidden
+        allowed = set(self._visible_menu_ids())
+        visible = allowed - hidden
         for area in _menus(self.env, AREA_ROOTS):
             if area.id not in hidden and not (set(Menu.search([('id', 'child_of', area.id), ('id', '!=', area.id)]).ids) & visible):
                 hidden.add(area.id)
+        # Reports opens the hub, which lists reports of every area the workspace shows, not only
+        # those under Reports: it stays whenever the hub has one for the user, even where the
+        # workspace lists nothing under Reports (plant, stores, estimating and others).
+        reports = self.env.ref(REPORTS, raise_if_not_found=False)
+        if reports and reports.id in hidden and reports.id in allowed:
+            if self.env['jakh.report.catalogue']._jakh_has_entries(allowed - hidden):
+                hidden.discard(reports.id)
         return sorted(hidden)
 
 

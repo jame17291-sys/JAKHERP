@@ -119,7 +119,7 @@
   </record>
   <record id="report_k03" model="jakh.report.catalogue">
     <field name="code">K03</field><field name="name">Payment certificate register</field><field name="section">commercial</field>
-    <field name="purpose">Certified, invoiced, received and retained amounts of every payment certificate.</field>
+    <field name="purpose">Certified value, retention, advance recovery and net amount by contract and month.</field>
     <field name="audience">Commercial team, Finance</field>
     <field name="home_menu_id" ref="menu_certificate_register"/><field name="display">pivot,graph,list</field>
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
@@ -204,8 +204,8 @@
   </record>
   <record id="report_p01" model="jakh.report.catalogue">
     <field name="code">P01</field><field name="name">Requisition analysis</field><field name="section">procurement</field>
-    <field name="purpose">Requests and requisitions by status, project and supplier, and how long approvals take.</field>
-    <field name="audience">Procurement, project managers, plant team</field>
+    <field name="purpose">Requisitions by project, status and required month, with the budget they reserve.</field>
+    <field name="audience">Procurement, project managers</field>
     <field name="home_menu_id" ref="menu_requisition_analysis"/><field name="display">pivot,graph,list</field>
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
@@ -247,7 +247,7 @@
   <record id="report_s03" model="jakh.report.catalogue">
     <field name="code">S03</field><field name="name">Material budget against issues</field><field name="section">stores</field>
     <field name="purpose">Budgeted material against what has been issued to each project.</field>
-    <field name="audience">Project managers, quantity surveyors</field>
+    <field name="audience">Project managers, procurement, stores</field>
     <field name="home_menu_id" ref="menu_material_use"/><field name="display">list</field>
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">keep</field>
   </record>
@@ -302,8 +302,8 @@
   </record>
   <record id="report_h02" model="jakh.report.catalogue">
     <field name="code">H02</field><field name="name">Site diary analysis</field><field name="section">site_quality</field>
-    <field name="purpose">Manpower, plant hours and idle time, and delays from the site diaries.</field>
-    <field name="audience">Project managers, planners, plant team</field>
+    <field name="purpose">Manpower, equipment on site and hours lost by project and month, from the site diaries.</field>
+    <field name="audience">Project managers, planners</field>
     <field name="home_menu_id" ref="menu_site_diary_analysis"/><field name="display">pivot,graph,list</field>
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>

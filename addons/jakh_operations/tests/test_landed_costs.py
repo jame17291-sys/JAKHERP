@@ -85,6 +85,14 @@ class TestLandedCosts(TransactionCase):
         fact = self.env['jakh.project.control.entry'].search([('source_model', '=', tiles._name), ('source_id', '=', tiles.id)])
         self.assertEqual((fact.amount, fact.wbs_id, fact.cost_type, fact.entry_type), (30, self.wbs, 'material', 'actual_cost'))
         self.assertEqual(fact.account_move_line_id.move_id, move)
+        # Project cost is posted to the project's analytic account, as its bills are, so the
+        # ledger-to-accounts reconciliation finds it on both sides.
+        self.assertTrue(self.project.account_id)
+        self.assertEqual(fact.account_move_line_id.analytic_distribution, {str(self.project.account_id.id): 100})
+        self.assertFalse(move.line_ids.filtered(lambda line: line.account_id == self.inventory).analytic_distribution)
+        month = self.env['jakh.ledger.reconciliation'].search([('project_id', '=', self.project.id),
+                                                               ('date', '=', landed.date.replace(day=1))])
+        self.assertEqual((month.gl_cost, month.ledger_cost, month.status), (30, 30, 'matched'))
         with self.assertRaises(UserError):
             landed.write({'description': 'Changed'})
 
