@@ -25,6 +25,21 @@ class PurchaseRequest(models.Model):
         self.ensure_one()
         return sum(cost.line_id.quantity * cost.unit_price for cost in self.sudo().cost_ids)
 
+    def _jakh_approval_conditions(self):
+        # Critique 12 of the plant plan: the need of a requisition raised for an approved equipment or tool
+        # request was approved there, so its rule can skip the project manager and keep the price approval.
+        _ = self.env._
+        direct = _('Raised directly, not for an approved request')
+        from_request = _('Raised for an approved equipment or tool request')
+        return [('requisition_direct', direct), ('requisition_from_request', from_request)]
+
+    def _jakh_approval_step_applies(self, code):
+        if code == 'requisition_direct':
+            return not self.sudo().jakh_need_approved
+        if code == 'requisition_from_request':
+            return self.sudo().jakh_need_approved
+        return super()._jakh_approval_step_applies(code)
+
 
 class Variation(models.Model):
     _name = 'jakh.project.variation'

@@ -119,7 +119,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    decision 8) and returnable items on site (held outside the store, refused by material requests, charged
    by quantity and days, tools once, serial numbers moved by number; loss and damage charged to the project
    that held them; a monthly write-down Finance posts, one month at a time, from the figures it was
-   prepared on). Details: `docs/PLANT.md`.
+   prepared on); S08 equipment and tool requests (engineers ask by category and capability, the plant team
+   and stores source internal first and fulfil without new rights, approval step conditions with empty
+   steps escalating to a Director, requisitions split by WBS line and supplier that skip the project
+   manager, capital purchases charged to no project). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

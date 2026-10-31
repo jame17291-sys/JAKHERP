@@ -12,6 +12,7 @@ from . import diary_plant
 from . import resource_charges
 from . import transfers
 from . import returnables
+from . import equipment_requests
 # The where-is report reads the transfer tables, so its view is created after them.
 from . import whereabouts
 from . import role_centre

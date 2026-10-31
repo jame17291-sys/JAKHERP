@@ -70,19 +70,28 @@ class PurchaseRequest(models.Model):
     approved_at = fields.Datetime(readonly=True)
     reserved_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
     purchase_order_id = fields.Many2one('purchase.order', readonly=True, check_company=True, groups=FINANCIAL)
+    # Requisitions raised for an approved equipment or tool request (1 November 2026, plan E4; critique 12):
+    # the request's approvers approved the need, so approval rules may skip the project manager's review.
+    jakh_need_approved = fields.Boolean(string='Need approved on its request', readonly=True, copy=False,
+                                        help='Raised from an approved equipment or tool request, whose approvers approved the need. '
+                                             'Approval rules can skip the project manager\'s review; the price is still approved here.')
 
     @api.model_create_multi
     def create(self, values_list):
         protected = {'state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'}
-        if has_server_defaults(self.env, protected):
+        if has_server_defaults(self.env, protected | {'jakh_need_approved'}):
             raise AccessError(_('Workflow values are assigned by server actions.'))
         for vals in values_list:
             if any(key in vals for key in ('approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id')) or vals.get('state', 'draft') != 'draft':
+                raise AccessError(_('Workflow values are assigned by server actions.'))
+            if vals.get('jakh_need_approved') and not self.env.su:
                 raise AccessError(_('Workflow values are assigned by server actions.'))
         return super().create(values_list)
 
     def write(self, vals):
         if set(vals) & {'state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'}:
+            raise AccessError(_('Use the requisition workflow actions.'))
+        if 'jakh_need_approved' in vals and not self.env.su:
             raise AccessError(_('Use the requisition workflow actions.'))
         if self.filtered(lambda rec: rec.state not in ('draft', 'submitted')):
             raise UserError(_('Approved requisitions are immutable. Cancel and create a revised request.'))

@@ -263,6 +263,7 @@ msgstr "أنشئ مسودة لهيكل تقسيم العمل ثم اعتمدها
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -274,6 +275,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -316,6 +318,7 @@ msgstr "التفاصيل"
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -407,6 +410,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -505,6 +509,7 @@ msgstr "العمالة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -516,6 +521,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -583,6 +589,7 @@ msgstr "مهامي"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -909,6 +916,7 @@ msgstr "لوحات المعلومات المحفوظة"
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__sequence
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__sequence
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__sequence
 msgid "Sequence"
 msgstr "تسلسل"
 
@@ -4603,6 +4611,7 @@ msgstr "المعتمد الذي يُحتسب له القرار؛ ويختلف ع
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__rule_id
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__rule_id
 msgid "Rule"
 msgstr "القاعدة"
 
@@ -5841,3 +5850,47 @@ msgstr "من يستخدمه:"
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__action_ref
 msgid "XML ID of the action to open, read when the hub loads. Empty: the menu's action."
 msgstr "معرّف XML للإجراء الذي يُفتح، ويُقرأ عند تحميل مركز التقارير. فارغ: إجراء القائمة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(user)s cannot give the final approval of %(document)s: it runs the document's own approval, which they may not give."
+msgstr "لا يمكن لـ %(user)s إعطاء الاعتماد النهائي لـ %(document)s: فهو يُجري اعتماد المستند نفسه، وهو ليس من صلاحياته."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
+msgid "A step with a condition runs only when the document meets it, checked when the route reaches the step. A step nobody else may decide waits for a Construction Director, and the last step always runs while nobody but the submitter has approved."
+msgstr "لا تُنفّذ الخطوة ذات الشرط إلا إذا استوفاه المستند، ويُتحقق من ذلك عند وصول المسار إلى الخطوة. والخطوة التي لا يحق لأحد غير ذلك البتّ فيها تنتظر مدير الإنشاءات، وتُنفّذ الخطوة الأخيرة دائمًا ما دام لم يعتمد أحد غير مقدّم المستند."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approval steps not needed: %s."
+msgstr "خطوات اعتماد غير لازمة: %s."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_step__condition_code
+msgid "Empty: the step always runs. Otherwise it runs only when the document meets the condition, checked when the route reaches the step; a skipped step is written to the approval history. The last step still runs while nobody but the submitter has approved."
+msgstr "فارغ: تُنفّذ الخطوة دائمًا. وإلا فلا تُنفّذ إلا إذا استوفى المستند الشرط، ويُتحقق من ذلك عند وصول المسار إلى الخطوة؛ وتُسجَّل الخطوة المتخطاة في سجل الاعتمادات. وتبقى الخطوة الأخيرة تُنفّذ ما دام لم يعتمد أحد غير مقدّم المستند."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__skipped
+msgid "Not needed"
+msgstr "غير لازمة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Not needed: “%s” does not apply."
+msgstr "غير لازمة: الشرط «%s» لا ينطبق."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__condition_code
+msgid "Only when"
+msgstr "فقط عندما"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Step “%s” has a condition its document does not offer."
+msgstr "للخطوة «%s» شرط لا يتيحه مستندها."

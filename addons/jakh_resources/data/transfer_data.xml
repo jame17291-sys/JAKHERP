@@ -3,6 +3,8 @@
   <!-- Plan E5: numbers of transfers between sites and of write-offs, and the monthly write-down of returnable stock. -->
   <data noupdate="1">
     <record id="seq_equipment_transfer" model="ir.sequence"><field name="name">Transfer between sites</field><field name="code">jakh.equipment.transfer</field><field name="prefix">TRF-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <!-- Plan E4: numbers of equipment and tool requests. -->
+    <record id="seq_equipment_request" model="ir.sequence"><field name="name">Equipment and tool request</field><field name="code">jakh.equipment.request</field><field name="prefix">EQR-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
     <record id="seq_returnable_writeoff" model="ir.sequence"><field name="name">Lost or damaged items</field><field name="code">jakh.returnable.writeoff</field><field name="prefix">WOF-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
     <!-- On the first of each month, prepare the write-down of the month that ended; Finance posts it (decision 10). -->
     <record id="cron_prepare_returnable_writedown" model="ir.cron">

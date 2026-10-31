@@ -23,7 +23,7 @@
         <button name="action_accept" type="object" string="Accept (receiving project)" class="btn-primary"
                 invisible="state != 'submitted' or not needs_acceptance or accepted_by" groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_plant_approve" type="object" string="Approve (plant team)" class="btn-primary"
-                invisible="state != 'submitted' or plant_approved_by" groups="jakh_core.group_plant,jakh_core.group_manager"/>
+                invisible="state != 'submitted' or not needs_plant_approval or plant_approved_by" groups="jakh_core.group_plant,jakh_core.group_manager"/>
         <button name="action_return_to_draft" type="object" string="Send back to draft" invisible="state != 'submitted'"
                 groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_dispatch" type="object" string="Dispatch" class="btn-primary" invisible="state != 'approved'"
@@ -58,10 +58,11 @@
           </group>
           <group string="Consent">
             <field name="submitted_by"/>
-            <field name="needs_release" invisible="1"/><field name="needs_acceptance" invisible="1"/>
+            <field name="request_id" invisible="not request_id"/>
+            <field name="needs_release" invisible="1"/><field name="needs_acceptance" invisible="1"/><field name="needs_plant_approval" invisible="1"/>
             <field name="released_by" invisible="not needs_release"/><field name="released_at" invisible="not needs_release"/>
             <field name="accepted_by" invisible="not needs_acceptance"/><field name="accepted_at" invisible="not needs_acceptance"/>
-            <field name="plant_approved_by"/><field name="plant_approved_at"/>
+            <field name="plant_approved_by" invisible="not needs_plant_approval"/><field name="plant_approved_at" invisible="not needs_plant_approval"/>
           </group>
           <group string="Movement">
             <field name="dispatched_at" readonly="state != 'approved'"/><field name="dispatched_by"/>

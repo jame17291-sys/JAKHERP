@@ -34,9 +34,9 @@
   <record id="report_q02" model="jakh.report.catalogue">
     <field name="code">Q02</field><field name="name">Equipment and tool requests</field><field name="section">plant</field>
     <field name="purpose">Requests for plant and tools from site and how they were met.</field>
-    <field name="audience">Plant team, project managers, engineers</field>
-    <field name="display">list,kanban,pivot</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="audience">Plant team, stores, project managers, engineers</field>
+    <field name="home_menu_id" ref="menu_equipment_requests"/><field name="display">list,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
   <record id="report_q04" model="jakh.report.catalogue">
     <field name="code">Q04</field><field name="name">On-hire register, off-hire due and overdue</field><field name="section">plant</field>

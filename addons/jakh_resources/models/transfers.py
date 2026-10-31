@@ -55,6 +55,11 @@ superuser, recording the real user on the transfer, the bookings and the audit t
 Borrowing from a sister company is not a transfer (decision 17): it is another legal entity, which needs
 intercompany invoices with 5% UAE VAT unless both are in one VAT group. It is not in this version;
 transfers stay within one legal entity.
+
+Transfers for an approved equipment and tool request (1 November 2026, plan E4). The request's approvers
+consented for the receiving project and the plant team, so only the releasing project's consent is asked on
+the transfer (critique 10); one from the yard is approved when it is raised, after the same checks. The
+plant team or stores raise it through the request's Fulfil, which checks their role (decision 3).
 """
 from collections import defaultdict
 from datetime import datetime
@@ -71,6 +76,11 @@ from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
 
 from .diary_plant import refuse_read_only
 from .plant import HOLDING_STATES
+
+# Fulfilling an approved equipment and tool request raises transfers for the plant team or stores, after its
+# own role check (plan E4): this object in the context under '_jakh_server_transfer' skips only the role check
+# of creating one. A Python object, so no client request can carry it.
+SERVER_TRANSFER = object()
 
 # Who prepares, dispatches and receives transfers.
 TRANSFER_ROLES = ['group_plant', 'group_manager', 'group_project_manager']
@@ -149,6 +159,12 @@ class EquipmentTransfer(models.Model):
     received_by = fields.Many2one('res.users', string='Received by', readonly=True, copy=False)
     needs_release = fields.Boolean(compute='_compute_needs', string='Needs the releasing project\'s consent')
     needs_acceptance = fields.Boolean(compute='_compute_needs', string='Needs the receiving project\'s consent')
+    needs_plant_approval = fields.Boolean(compute='_compute_needs', string='Needs the plant team\'s consent')
+    request_id = fields.Many2one('jakh.equipment.request', string='Equipment and tool request', readonly=True, copy=False,
+                                 index='btree_not_null',
+                                 help='The approved request this transfer fulfils: its approvers consented for the receiving project and '
+                                      'the plant team, so only the releasing project consents here.')
+    created_from_request_by = fields.Many2one('res.users', string='Raised from the request by', readonly=True, copy=False)
 
     _server_fields = {'state', 'submitted_by', 'released_by', 'released_at', 'accepted_by', 'accepted_at', 'plant_approved_by',
                       'plant_approved_at', 'dispatched_by', 'received_by', 'name'}
@@ -167,18 +183,27 @@ class EquipmentTransfer(models.Model):
             side = transfer.from_project_id if transfer.transport_charge_to == 'releasing' else transfer.to_project_id
             transfer.transport_project_id = side if transfer.transport_mode == 'haulier' else False
 
-    @api.depends('from_project_id', 'to_project_id')
+    @api.depends('from_project_id', 'to_project_id', 'request_id')
     def _compute_needs(self):
         for transfer in self:
             transfer.needs_release = bool(transfer.from_project_id)
-            transfer.needs_acceptance = bool(transfer.to_project_id)
+            # An approved request consented for the receiving project and the plant team (plan E4).
+            transfer.needs_acceptance = bool(transfer.to_project_id) and not transfer.request_id
+            transfer.needs_plant_approval = not transfer.request_id
+
+    def _jakh_needs(self, kind):
+        self.ensure_one()
+        return {'release': self.needs_release, 'accept': self.needs_acceptance, 'plant': self.needs_plant_approval}[kind]
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, TRANSFER_ROLES)
+        if self.env.context.get('_jakh_server_transfer') is not SERVER_TRANSFER:
+            require_role(self.env, TRANSFER_ROLES)
         refuse_read_only(self.env)
         if any(set(values) & (self._server_fields - {'name'}) for values in values_list):
             raise AccessError(self.env._('The status and consents of a transfer are set by its actions.'))
+        if not self.env.su and any(values.get('request_id') or values.get('created_from_request_by') for values in values_list):
+            raise AccessError(self.env._('Transfers for a request are raised by its Fulfil.'))
         for values in values_list:
             values['name'] = self.env['ir.sequence'].next_by_code('jakh.equipment.transfer') or self.env._('New')
         return super().create(values_list)
@@ -186,7 +211,7 @@ class EquipmentTransfer(models.Model):
     def write(self, values):
         if not self.env.su:
             refuse_read_only(self.env)
-            if set(values) & self._server_fields:
+            if set(values) & (self._server_fields | {'request_id', 'created_from_request_by'}):
                 raise AccessError(self.env._('The status and consents of a transfer are set by its actions.'))
             if 'transport_purchase_line_id' in values and set(values) <= {'transport_purchase_line_id', 'message_main_attachment_id'}:
                 return self._jakh_link_transport(values)
@@ -366,7 +391,7 @@ class EquipmentTransfer(models.Model):
             lock_records(transfer, budget=True)
             if transfer.state != 'submitted':
                 raise UserError(_('Only a transfer waiting for consent is consented to.'))
-            if project_field and not transfer[project_field]:
+            if not transfer._jakh_needs(kind):
                 raise UserError(_('This transfer does not need that consent.'))
             if transfer[signer]:
                 raise UserError(_('This consent is already given.'))
@@ -380,8 +405,31 @@ class EquipmentTransfer(models.Model):
             transfer._jakh_transition(**{signer: user, moment: fields.Datetime.now()})
             transfer.message_post(body={'release': _('Released by the releasing project.'), 'accept': _('Accepted by the receiving project.'),
                                         'plant': _('Approved by the plant team.')}[kind])
-            if ((not transfer.from_project_id or transfer.released_by) and (not transfer.to_project_id or transfer.accepted_by)
-                    and transfer.plant_approved_by):
+            if transfer._jakh_consented():
+                transfer._jakh_approve()
+        return True
+
+    def _jakh_consented(self):
+        """Whether every consent this transfer needs is given."""
+        self.ensure_one()
+        return all(not self._jakh_needs(kind) or self[signer] for kind, (signer, _moment, _project) in CONSENTS.items())
+
+    def _jakh_submit_from_request(self):
+        """Submit transfers that Fulfil raised for an approved equipment and tool request (plan E4). Fulfil
+        checked its caller's role (decision 3); the request's approvers consented for the receiving project and
+        the plant team, so a transfer from another project waits for that project's consent, and one from the
+        yard is approved now, after the checks approval runs (capacity and budget, critique 40)."""
+        _ = self.env._
+        for transfer in self:
+            lock_records(transfer.sudo())
+            if transfer.state != 'draft' or not transfer.request_id:
+                raise UserError(_('Only a draft transfer raised for a request is submitted this way.'))
+            transfer._jakh_check_ready()
+            transfer._jakh_transition(state='submitted', submitted_by=self.env.user, released_by=False, released_at=False,
+                                      accepted_by=False, accepted_at=False, plant_approved_by=False, plant_approved_at=False)
+            transfer.message_post(body=_('Raised for %(request)s by %(user)s. Its approvers consented for the receiving project and the '
+                                         'plant team.', request=transfer.request_id.name, user=self.env.user.name))
+            if transfer._jakh_consented():
                 transfer._jakh_approve()
         return True
 

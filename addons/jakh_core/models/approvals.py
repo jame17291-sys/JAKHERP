@@ -5,6 +5,18 @@ Documents opt in through ``jakh.approval.mixin`` and a ``_jakh_approval`` specif
 engine adds steps in front of a document's own approval; it never replaces it: the final step
 runs the document's own ``action_approve``, so its role checks, budget checks and postings
 still apply. A document with no matching rule keeps its existing approval unchanged.
+
+Step conditions (1 November 2026, plan E4; critique 7, 8, 9, 13 and 66). A step may name a condition
+its document offers (``_jakh_approval_conditions``); it then runs only when the document says it applies
+(``_jakh_approval_step_applies``), checked when the route reaches the step, so a step after sourcing sees
+what sourcing chose. A skipped step is written to the approval history. Conditions are the only addition:
+there are no document roles, and steps without a condition run as before. Three rules keep routes safe:
+- A step nobody may decide (everyone it names submitted the document or decided an earlier step, or left)
+  is never skipped: it waits for a Construction Director, who decides it instead.
+- A route never approves at once: the rule's last step runs, whatever its condition, while nobody other
+  than the submitter has approved, or when the person who approved last may not approve the document itself.
+- The final decision runs the document's own approval, so whoever makes it must hold the document's own
+  approval rights (checked then, as conditional steps can end a route early).
 """
 from datetime import timedelta
 
@@ -104,15 +116,25 @@ class ApprovalRule(models.Model):
         _ = self.env._
         group = lambda xmlid: self.env.ref(xmlid).id
 
-        def step(name, xmlid, days=2):
-            return Command.create({'name': name, 'approver_kind': 'group', 'group_id': group(xmlid), 'due_days': days})
+        def step(name, xmlid, days=2, condition=False):
+            return Command.create({'name': name, 'approver_kind': 'group', 'group_id': group(xmlid), 'due_days': days,
+                                   'condition_code': condition})
         manager, finance = 'jakh_core.group_manager', 'jakh_core.group_finance'
         project_manager, commercial = 'jakh_core.group_project_manager', 'jakh_core.group_commercial'
+        # A requisition raised for an approved equipment or tool request skips the project manager, who approved
+        # the need there; Finance approves its price (critique 12). Others route as before. The conditions are
+        # offered by jakh_operations, which binds requisitions; without it a rule would name an unknown one.
+        direct, from_request = (('requisition_direct', 'requisition_from_request')
+                                if dict(self.env['jakh.approval.step']._selection_condition_code()).get('requisition_direct')
+                                else (False, False))
+        small = [step(_('Project manager'), project_manager, condition=direct)]
+        if from_request:
+            small.append(step(_('Finance approval'), finance, condition=from_request))
         return {
             'jakh.purchase.request': [
-                {'name': _('Requisitions up to 50,000'), 'sequence': 10, 'amount_max': 50000, 'step_ids': [step(_('Project manager'), project_manager)]},
+                {'name': _('Requisitions up to 50,000'), 'sequence': 10, 'amount_max': 50000, 'step_ids': small},
                 {'name': _('Requisitions over 50,000'), 'sequence': 20, 'amount_min': 50000.01,
-                 'step_ids': [step(_('Project manager review'), project_manager), step(_('Finance approval'), finance)]},
+                 'step_ids': [step(_('Project manager review'), project_manager, condition=direct), step(_('Finance approval'), finance)]},
             ],
             'jakh.project.variation': [{'name': _('Variations'), 'step_ids': [step(_('Commercial review'), commercial), step(_('Management approval'), manager)]}],
             'jakh.project.budget.revision': [{'name': _('Budget revisions'), 'step_ids': [step(_('Project manager review'), project_manager), step(_('Finance approval'), finance)]}],
@@ -137,6 +159,18 @@ class ApprovalStep(models.Model):
     user_ids = fields.Many2many('res.users', string='People', domain=[('share', '=', False)])
     require_all = fields.Boolean(string='Everyone must approve', help='Named people only: every person listed must approve. Otherwise one approval is enough.')
     due_days = fields.Integer(string='Days to decide', default=2, help='Reminders go to the approvers when a step waits longer than this.')
+    condition_code = fields.Selection('_selection_condition_code', string='Only when',
+                                      help='Empty: the step always runs. Otherwise it runs only when the document meets the condition, '
+                                           'checked when the route reaches the step; a skipped step is written to the approval history. '
+                                           'The last step still runs while nobody but the submitter has approved.')
+
+    @api.model
+    def _selection_condition_code(self):
+        conditions = {}
+        for name in _models_with_approval(self.env, rules_only=True):
+            for code, label in self.env[name]._jakh_approval_conditions():
+                conditions.setdefault(code, label)
+        return list(conditions.items())
 
     @api.constrains('approver_kind', 'group_id', 'user_ids')
     def _check_approvers(self):
@@ -145,6 +179,18 @@ class ApprovalStep(models.Model):
                 raise ValidationError(self.env._('Choose the group that approves step “%s”.', step.name))
             if step.approver_kind == 'users' and not step.user_ids:
                 raise ValidationError(self.env._('Choose the people who approve step “%s”.', step.name))
+
+    @api.constrains('condition_code', 'rule_id')
+    def _check_condition(self):
+        for step in self.filtered('condition_code'):
+            offered = dict(self.env[step.rule_id.document_model]._jakh_approval_conditions())
+            if step.condition_code not in offered:
+                raise ValidationError(self.env._('Step “%s” has a condition its document does not offer.', step.name))
+
+    def _applies(self, record):
+        """Whether this step runs for ``record`` now: always without a condition."""
+        self.ensure_one()
+        return not self.condition_code or bool(record._jakh_approval_step_applies(self.condition_code))
 
     def _approvers(self, record):
         self.ensure_one()
@@ -212,18 +258,43 @@ class ApprovalRequest(models.Model):
         self.ensure_one()
         return self.env[self.res_model].browse(self.res_id).exists()
 
+    def _step_candidates(self):
+        """The people the current step names, less those separation of duties excludes."""
+        self.ensure_one()
+        users = self.step_id._approvers(self._record())
+        if self.rule_id.separate_submitter:
+            users -= self.submitted_by_id
+            users -= self.decision_ids.filtered(lambda d: d.step_id != self.step_id and d.decision != 'skipped').mapped('user_id')
+        return users
+
+    def _escalation_users(self):
+        """Construction Directors who decide a step nobody else may decide (critique 7), less those separation
+        of duties excludes. A step is never skipped for want of an approver."""
+        self.ensure_one()
+        company = self._record()._jakh_approval_company()
+        users = self.env.ref('jakh_core.group_manager').sudo().all_user_ids.filtered(
+            lambda user: user.active and not user.share and company in user.company_ids)
+        if self.rule_id.separate_submitter:
+            users -= self.submitted_by_id
+            users -= self.decision_ids.filtered(lambda d: d.step_id != self.step_id and d.decision != 'skipped').mapped('user_id')
+        return users
+
+    def _step_escalated(self):
+        """Whether the current step waits for a Construction Director because nobody it names may decide it."""
+        self.ensure_one()
+        return bool(self.state == 'pending' and self.step_id and not self._step_candidates())
+
     def _current_approvers(self):
         """{user: on behalf of (or empty)} who may decide the current step."""
         self.ensure_one()
         if self.state != 'pending' or not self.step_id:
             return {}
-        record = self._record()
-        users = self.step_id._approvers(record)
-        if self.step_id.require_all:
+        users = self._step_candidates()
+        if not users:
+            # Escalated: one Director decides the step, whatever it asked for.
+            users = self._escalation_users()
+        elif self.step_id.require_all:
             users -= self.decision_ids.filtered(lambda d: d.step_id == self.step_id and d.decision == 'approved').mapped('acting_for_id')
-        if self.rule_id.separate_submitter:
-            users -= self.submitted_by_id
-            users -= self.decision_ids.filtered(lambda d: d.step_id != self.step_id).mapped('user_id')
         approvers = {user: self.env['res.users'] for user in users}
         for delegate, away in self.env['jakh.approval.delegation']._delegates(users).items():
             if delegate not in approvers and not (self.rule_id.separate_submitter and delegate == self.submitted_by_id):
@@ -249,18 +320,74 @@ class ApprovalRequest(models.Model):
                                     document=request.name, step=request.step_id.name))
             request.activity_ids = [Command.set(activities.ids)]
 
+    def _step_waiting(self):
+        """Whether the current step still waits after an approval: everyone it names must approve and some
+        have not. A step escalated to the Directors needs one decision."""
+        self.ensure_one()
+        if not self.step_id.require_all:
+            return False
+        candidates = self._step_candidates()
+        approved = self.decision_ids.filtered(lambda d: d.step_id == self.step_id and d.decision == 'approved').mapped('acting_for_id')
+        return bool(candidates - approved)
+
+    def _next_step(self, after=None):
+        """The next step that runs after ``after`` (from the first when empty), with the steps skipped on
+        the way. Conditions are checked now, when the route reaches the step (critique 13). The last step
+        is never skipped while nobody but the submitter has approved (critique 8), nor when the person who
+        approved last may not approve the document itself (critique 9)."""
+        self.ensure_one()
+        record = self._record()
+        steps = self.rule_id.step_ids.sorted()
+        last = steps[-1:]
+        if after:
+            steps = steps.filtered(lambda s: (s.sequence, s.id) > (after.sequence, after.id))
+        approvals = self.decision_ids.filtered(lambda d: d.decision == 'approved' and d.user_id != self.submitted_by_id)
+        skipped = self.env['jakh.approval.step']
+        for step in steps:
+            if step._applies(record):
+                return step, skipped
+            if step == last and (not approvals or not record._jakh_approval_holds_rights(approvals[-1].user_id)):
+                return step, skipped
+            skipped |= step
+        return self.env['jakh.approval.step'], skipped
+
+    def _log_skipped(self, skipped):
+        """Write the steps a condition skipped to the approval history and the document's chatter."""
+        self.ensure_one()
+        if not skipped:
+            return
+        record = self._record()
+        labels = dict(self.env['jakh.approval.step']._fields['condition_code']._description_selection(self.env))
+        for row in skipped:
+            self.decision_ids.create({
+                'request_id': self.id, 'step_id': row.id, 'step_name': row.name, 'user_id': self.env.user.id,
+                'acting_for_id': self.env.user.id, 'decision': 'skipped',
+                'comment': self.env._('Not needed: “%s” does not apply.', labels.get(row.condition_code, row.condition_code))})
+        if hasattr(record, 'message_post'):
+            record.sudo().message_post(body=self.env._('Approval steps not needed: %s.', ', '.join(skipped.mapped('name'))))
+
+    def _go_to(self, step, skipped):
+        """Record the skipped steps, then wait at ``step``."""
+        self.ensure_one()
+        self._log_skipped(skipped)
+        self.write({'step_id': step.id, 'step_deadline': fields.Date.context_today(self) + timedelta(days=step.due_days or 0)})
+
     def _advance(self):
         """Move to the next step, or finish. Returns True when the request is fully approved."""
         self.ensure_one()
-        steps = self.rule_id.step_ids.sorted()
-        if self.step_id.require_all and self._current_approvers():
+        if self._step_waiting():
             return False
-        following = steps.filtered(lambda s: (s.sequence, s.id) > (self.step_id.sequence, self.step_id.id))
-        if following:
-            nxt = following[0]
-            self.write({'step_id': nxt.id, 'step_deadline': fields.Date.context_today(self) + timedelta(days=nxt.due_days or 0)})
+        nxt, skipped = self._next_step(self.step_id)
+        if nxt:
+            self._go_to(nxt, skipped)
             self._notify()
             return False
+        # The final decision runs the document's own approval as its decider (critique 9).
+        record = self._record()
+        if not record._jakh_approval_holds_rights(self.env.user):
+            raise AccessError(self.env._('%(user)s cannot give the final approval of %(document)s: it runs the document\'s own '
+                                         'approval, which they may not give.', user=self.env.user.name, document=record.display_name))
+        self._log_skipped(skipped)
         self.write({'state': 'approved', 'step_id': False})
         self._notify()
         return True
@@ -289,7 +416,8 @@ class ApprovalDecision(models.Model):
     user_id = fields.Many2one('res.users', string='Decided by', required=True)
     acting_for_id = fields.Many2one('res.users', string='Counts as', required=True,
                                     help='The approver the decision counts for; differs from the person when they acted as a delegate.')
-    decision = fields.Selection([('approved', 'Approved'), ('rejected', 'Rejected'), ('returned', 'Returned for revision')], required=True)
+    decision = fields.Selection([('approved', 'Approved'), ('rejected', 'Rejected'), ('returned', 'Returned for revision'),
+                                 ('skipped', 'Not needed')], required=True)
     comment = fields.Text()
     decided_at = fields.Datetime(required=True, default=fields.Datetime.now)
 
@@ -318,6 +446,19 @@ class ApprovalMixin(models.AbstractModel):
             'jakh.subcontract.cash.document': _('Supplier advance or release'), 'jakh.estimate': _('Tender study'),
         }
         return labels.get(self._name) or self.env['ir.model']._get(self._name).name
+
+    def _jakh_approval_conditions(self):
+        """(code, label) of the conditions this document offers approval steps. None by default."""
+        return []
+
+    def _jakh_approval_step_applies(self, code):
+        """Whether a step with condition ``code`` runs for this document now. Documents that offer
+        conditions override this; every step runs by default."""
+        return True
+
+    def _jakh_approval_holds_rights(self, user):
+        """Whether ``user`` holds this document's own approval rights."""
+        return any(user.has_group(xmlid) for xmlid in self._jakh_approval['groups'])
 
     def _jakh_approval_amount(self):
         """The amount rules compare with, in company currency. Bindings whose ``amount`` is True
@@ -349,17 +490,19 @@ class ApprovalMixin(models.AbstractModel):
             rule = self.env['jakh.approval.rule']._jakh_rule_for(record)
             if not rule or not rule.step_ids:
                 continue
-            first = rule.step_ids.sorted()[0]
             request = Request.create({
                 'name': record.display_name, 'res_model': record._name, 'res_id': record.id,
                 'company_id': record._jakh_approval_company().id, 'project_id': record._jakh_approval_project().id,
-                'amount': record._jakh_approval_amount(), 'rule_id': rule.id, 'step_id': first.id,
-                'step_deadline': fields.Date.context_today(self) + timedelta(days=first.due_days or 0),
-                'submitted_by_id': self.env.user.id,
+                'amount': record._jakh_approval_amount(), 'rule_id': rule.id, 'submitted_by_id': self.env.user.id,
             })
-            route = ' → '.join(rule.step_ids.sorted().mapped('name'))
+            labels = dict(self.env['jakh.approval.step']._fields['condition_code']._description_selection(self.env))
+            route = ' → '.join(step.name + (' (%s)' % labels.get(step.condition_code, step.condition_code) if step.condition_code else '')
+                               for step in rule.step_ids.sorted())
             if hasattr(record, 'message_post'):
                 record.message_post(body=self.env._('Submitted for approval under “%(rule)s”: %(route)s.', rule=rule.name, route=route))
+            # Conditions are checked as the route reaches each step; with no approval yet, a step always waits.
+            first, skipped = request._next_step()
+            request._go_to(first, skipped)
             request._notify()
 
     def _jakh_decide(self, decision, comment=False):

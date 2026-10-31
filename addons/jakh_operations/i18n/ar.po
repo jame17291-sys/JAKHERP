@@ -20268,3 +20268,47 @@ msgstr "بند هيكل تجزئة العمل للمواد القابلة للإ
 #: model:ir.model.fields,help:jakh_operations.field_project_project__jakh_returnable_location_id
 msgid "Where items lent to the project are held: company stock outside the site store's stock, so material requests never issue them. Created with the site store."
 msgstr "مكان حفظ المواد المُعارة للمشروع: مخزون الشركة خارج مخزون مخزن الموقع، فلا تصرفها طلبات المواد أبدًا. يُنشأ مع مخزن الموقع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "A company purchase is charged to no project: its lines take no WBS line."
+msgstr "شراء الشركة لا يُحمَّل على أي مشروع: لا تأخذ بنوده بند هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_purchase_order__jakh_company_purchase
+msgid "Capital items, long leases and yard stock bought for the company. Its lines are charged to no project, so no project commitment is recorded."
+msgstr "أصول رأسمالية وإيجارات طويلة ومخزون للساحة تُشترى للشركة. لا تُحمَّل بنوده على أي مشروع، فلا يُسجَّل أي التزام على مشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_company_purchase
+msgid "Company purchase"
+msgstr "شراء للشركة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Company purchases are raised from approved equipment and tool requests."
+msgstr "تُنشأ مشتريات الشركة من طلبات المعدات والأدوات المعتمدة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_need_approved
+msgid "Need approved on its request"
+msgstr "الحاجة معتمدة في طلبها"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/approval_bindings.py:0
+msgid "Raised directly, not for an approved request"
+msgstr "أُنشئ مباشرة، لا لطلب معتمد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/approval_bindings.py:0
+msgid "Raised for an approved equipment or tool request"
+msgstr "أُنشئ لطلب معدات أو أدوات معتمد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_purchase_request__jakh_need_approved
+msgid "Raised from an approved equipment or tool request, whose approvers approved the need. Approval rules can skip the project manager's review; the price is still approved here."
+msgstr "أُنشئ من طلب معدات أو أدوات معتمد، اعتمد معتمدوه الحاجة. يمكن لقواعد الاعتماد تخطي مراجعة مدير المشروع؛ ويبقى السعر يُعتمد هنا."

@@ -160,7 +160,8 @@ class PurchaseOrderLine(models.Model):
 
     def _jakh_is_direct(self):
         self.ensure_one()
-        return bool(self.jakh_wbs_id and not self.jakh_request_line_id and not self.display_type)
+        return bool(self.jakh_wbs_id and not self.jakh_request_line_id and not self.display_type
+                    and not self.order_id.jakh_company_purchase)
 
     def _jakh_cost_target(self):
         """(project, WBS line) that this line's receipts and supplier bills are charged to: the
@@ -175,6 +176,8 @@ class PurchaseOrderLine(models.Model):
         return None
 
     def write(self, values):
+        if values.get('jakh_wbs_id') and self.order_id.filtered('jakh_company_purchase'):
+            raise UserError(_('A company purchase is charged to no project: its lines take no WBS line.'))
         if 'jakh_wbs_id' in values:
             Entry = self.env['jakh.project.control.entry'].sudo()
             for line in self:
@@ -185,6 +188,10 @@ class PurchaseOrderLine(models.Model):
         if set(values) & {'product_qty', 'price_unit', 'jakh_wbs_id', 'discount', 'tax_ids'}:
             self.filtered(lambda line: line.order_id.state in ('purchase', 'done'))._jakh_sync_direct_commitment()
         return result
+
+    def _jakh_refuse_wbs_on_company_purchase(self):
+        if self.filtered(lambda line: line.jakh_wbs_id and line.order_id.jakh_company_purchase):
+            raise UserError(_('A company purchase is charged to no project: its lines take no WBS line.'))
 
     def _jakh_check_budget(self, delta):
         """Refuse or report an increase that takes the WBS line over its revised budget."""
@@ -227,9 +234,30 @@ class PurchaseOrderLine(models.Model):
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
 
+    # The company route (1 November 2026, plan E4; critique 21): capital items, long leases and yard stock
+    # bought for the company, not for one project. Its lines take no WBS line, so no project is committed;
+    # a capital item reaches projects later through internal hire, yard stock when it is lent.
+    jakh_company_purchase = fields.Boolean(string='Company purchase', readonly=True, copy=False,
+                                           help='Capital items, long leases and yard stock bought for the company. Its lines are charged to '
+                                                'no project, so no project commitment is recorded.')
+
+    @api.model_create_multi
+    def create(self, values_list):
+        if not self.env.su and any(values.get('jakh_company_purchase') for values in values_list):
+            raise AccessError(_('Company purchases are raised from approved equipment and tool requests.'))
+        orders = super().create(values_list)
+        orders.filtered('jakh_company_purchase').order_line._jakh_refuse_wbs_on_company_purchase()
+        return orders
+
+    def write(self, values):
+        if 'jakh_company_purchase' in values and not self.env.su:
+            raise AccessError(_('Company purchases are raised from approved equipment and tool requests.'))
+        return super().write(values)
+
     def button_confirm(self):
+        self.filtered('jakh_company_purchase').order_line._jakh_refuse_wbs_on_company_purchase()
         for order in self:
-            if order.company_id.jakh_require_wbs_on_purchases:
+            if order.company_id.jakh_require_wbs_on_purchases and not order.jakh_company_purchase:
                 missing = order.order_line.filtered(lambda line: not line.display_type and not line.jakh_wbs_id)
                 if missing:
                     raise UserError(_('Charge every line of %(order)s to a WBS line before confirming it: %(lines)s.',

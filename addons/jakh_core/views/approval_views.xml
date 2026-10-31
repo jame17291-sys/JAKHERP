@@ -11,7 +11,8 @@
         <group string="Controls"><field name="sequence"/><field name="separate_submitter"/><field name="company_id" groups="base.group_multi_company"/><field name="active" invisible="1"/></group>
       </group>
       <p class="text-muted">Steps run in order. The last step runs the document's own approval, so its approvers must be allowed to approve the document. Documents that match no rule keep their own approval.</p>
-      <field name="step_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="approver_kind"/><field name="group_id" invisible="approver_kind != 'group'" required="approver_kind == 'group'"/><field name="user_ids" widget="many2many_tags" invisible="approver_kind != 'users'"/><field name="require_all" invisible="approver_kind != 'users'"/><field name="due_days"/></list></field>
+      <p class="text-muted">A step with a condition runs only when the document meets it, checked when the route reaches the step. A step nobody else may decide waits for a Construction Director, and the last step always runs while nobody but the submitter has approved.</p>
+      <field name="step_ids"><list editable="bottom"><field name="sequence" widget="handle"/><field name="name"/><field name="approver_kind"/><field name="group_id" invisible="approver_kind != 'group'" required="approver_kind == 'group'"/><field name="user_ids" widget="many2many_tags" invisible="approver_kind != 'users'"/><field name="require_all" invisible="approver_kind != 'users'"/><field name="condition_code" optional="show"/><field name="due_days"/></list></field>
       <field name="note" placeholder="Why this rule exists, for the people who maintain it."/>
     </sheet><chatter/></form></field></record>
   <record id="view_approval_rule_search" model="ir.ui.view"><field name="name">jakh.approval.rule.search</field><field name="model">jakh.approval.rule</field><field name="arch" type="xml">

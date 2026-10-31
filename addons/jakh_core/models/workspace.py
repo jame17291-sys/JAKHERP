@@ -55,6 +55,10 @@ TRANSFERS = 'jakh_resources.menu_equipment_transfers'
 RETURNABLES_ON_SITE = 'jakh_resources.menu_returnables_on_site'
 WRITE_OFFS = 'jakh_resources.menu_returnable_writeoffs'
 WRITE_DOWNS = 'jakh_resources.menu_returnable_writedowns'
+# Plant & Equipment › Requests › Equipment and tool requests (1 November 2026, plan E4): site and technical engineers,
+# project managers and Directors raise them, the plant team sources machines and stores source tools and items, and
+# planners follow them (critique 18: the site engineer's workspace gains the menu).
+EQUIPMENT_REQUESTS = 'jakh_resources.menu_equipment_requests'
 # Reports that left the Reports area on 31 October 2026, and the screens that replaced its removed
 # duplicates (Variation register, Quality / HSE Reporting, Posted Ledger). Every designation that
 # lists Reports also lists where these are now, which tests check, and an upgrade adds them to
@@ -94,11 +98,11 @@ DEFAULT_WORKSPACES = {
                           'jakh_operations.menu_location_budgets', COMMERCIAL_ANALYSIS),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
-                      'jakh_assurance.menu_documents') + _CONTRACT_ADMIN,
+                      'jakh_assurance.menu_documents', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
-                           'jakh_operations.menu_purchase_requests') + _CONTRACT_ADMIN,
-    'storekeeper': _STORES + (RETURNABLES_ON_SITE,),
-    'inventory_manager': _STORES + (RETURNABLES_ON_SITE, SITE_ANALYSIS, REPORTS),
+                           'jakh_operations.menu_purchase_requests', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
+    'storekeeper': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS),
+    'inventory_manager': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS, SITE_ANALYSIS, REPORTS),
     'procurement': _PROCUREMENT,
     'purchase_manager': _PROCUREMENT + (SITE_ANALYSIS, REPORTS),
     'subcontractor_manager': ('jakh_operations.menu_subcontract_finance',
@@ -122,13 +126,13 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
-                        HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS,
+                        HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS,
                         'jakh_operations.menu_schedule_progress', 'jakh_operations.menu_ses', 'jakh_core.menu_assurance',
                         PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, PROCUREMENT_ANALYSIS, STORES_ANALYSIS, PLANT_ANALYSIS,
                         SUBCONTRACTS_ANALYSIS, 'jakh_portal.menu_client_responses', 'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
                 'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, DIARY_PLANT_HOURS,
-                PROJECTS_ANALYSIS, PLANT_ANALYSIS, SITE_ANALYSIS, REPORTS),
+                EQUIPMENT_REQUESTS, PROJECTS_ANALYSIS, PLANT_ANALYSIS, SITE_ANALYSIS, REPORTS),
     'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
     'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
                             'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
@@ -144,7 +148,7 @@ DEFAULT_WORKSPACES = {
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
                       WHERE_IS, 'jakh_operations.menu_plant_register', HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS,
-                      RETURNABLES_ON_SITE, WRITE_OFFS, PLANT_ANALYSIS),
+                      RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, PLANT_ANALYSIS),
     'workshop_supervisor': ('maintenance.menu_maintenance_title',),
     'maintenance_technician': ('maintenance.menu_maintenance_title',),
     'fleet_coordinator': ('fleet.menu_root',),

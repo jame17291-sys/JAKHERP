@@ -106,3 +106,36 @@ auditor_read_jakh_returnable_writedown_line,auditor read jakh returnable writedo
 returnable_writedown_line_company,Write-down items company scope,jakh.returnable.writedown.line,,r,"[('company_id', 'in', company_ids)]"
 managed_readonly_jakh_returnable_writedown_line,managed readonly jakh returnable writedown line,jakh.returnable.writedown.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 product_category_finance,Finance sets the useful life of returnable items,product.category,jakh_core.group_finance,u,
+equipment_request_technical,Site and technical engineers raise equipment and tool requests on their projects,jakh.equipment.request,jakh_core.group_technical,cru,"['|', '|', ('project_id.user_id', '=', user.id), ('project_id.message_partner_ids', 'in', [user.partner_id.id]), ('project_id', 'in', user.jakh_allowed_project_ids.ids if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else [])]"
+equipment_request_pm,Project managers raise and review equipment and tool requests,jakh.equipment.request,jakh_core.group_project_manager,cru,
+equipment_request_manager,Directors raise and approve equipment and tool requests,jakh.equipment.request,jakh_core.group_manager,crud,
+equipment_request_plant,Plant team reads equipment and tool requests it sources,jakh.equipment.request,jakh_core.group_plant,r,
+equipment_request_stores,Stores read equipment and tool requests they source,jakh.equipment.request,jakh_core.group_storekeeper,r,
+equipment_request_finance,Finance reads equipment and tool requests,jakh.equipment.request,jakh_core.group_finance,r,
+equipment_request_planner,Planners read equipment and tool requests,jakh.equipment.request,jakh_core.group_planner,r,
+auditor_read_jakh_equipment_request,auditor read jakh equipment request,jakh.equipment.request,jakh_core.group_auditor,r,
+equipment_request_company,Equipment and tool requests company scope,jakh.equipment.request,,crud,"[('company_id', 'in', company_ids)]"
+equipment_request_project,Equipment and tool requests project scope,jakh.equipment.request,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_request,managed readonly jakh equipment request,jakh.equipment.request,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_request_line_technical,Engineers list what their requests need,jakh.equipment.request.line,jakh_core.group_technical,crud,"[('request_id', 'access', 'write')]"
+equipment_request_line_pm,Project managers list what requests need,jakh.equipment.request.line,jakh_core.group_project_manager,crud,
+equipment_request_line_manager,Directors list and source what requests need,jakh.equipment.request.line,jakh_core.group_manager,crud,
+equipment_request_line_plant,Plant team sources machines on requests,jakh.equipment.request.line,jakh_core.group_plant,ru,
+equipment_request_line_stores,Stores source tools and items on requests,jakh.equipment.request.line,jakh_core.group_storekeeper,ru,
+equipment_request_line_finance,Finance reads what requests need,jakh.equipment.request.line,jakh_core.group_finance,r,
+equipment_request_line_planner,Planners read what requests need,jakh.equipment.request.line,jakh_core.group_planner,r,
+auditor_read_jakh_equipment_request_line,auditor read jakh equipment request line,jakh.equipment.request.line,jakh_core.group_auditor,r,
+equipment_request_line_company,Request lines company scope,jakh.equipment.request.line,,crud,"[('company_id', 'in', company_ids)]"
+equipment_request_line_parent,Request lines follow their request,jakh.equipment.request.line,,crud,"[('request_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_request_line,managed readonly jakh equipment request line,jakh.equipment.request.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_request_capability_technical,Engineers say what capabilities a machine needs,jakh.equipment.request.capability,jakh_core.group_technical,crud,"[('line_id', 'access', 'write')]"
+equipment_request_capability_pm,Project managers say what capabilities a machine needs,jakh.equipment.request.capability,jakh_core.group_project_manager,crud,
+equipment_request_capability_manager,Directors say what capabilities a machine needs,jakh.equipment.request.capability,jakh_core.group_manager,crud,
+equipment_request_capability_plant,Plant team reads the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_plant,r,
+equipment_request_capability_stores,Stores read the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_storekeeper,r,
+equipment_request_capability_finance,Finance reads the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_finance,r,
+equipment_request_capability_planner,Planners read the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_planner,r,
+auditor_read_jakh_equipment_request_capability,auditor read jakh equipment request capability,jakh.equipment.request.capability,jakh_core.group_auditor,r,
+equipment_request_capability_company,Capabilities asked for company scope,jakh.equipment.request.capability,,crud,"[('company_id', 'in', company_ids)]"
+equipment_request_capability_parent,Capabilities asked for follow their request line,jakh.equipment.request.capability,,crud,"[('line_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_request_capability,managed readonly jakh equipment request capability,jakh.equipment.request.capability,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

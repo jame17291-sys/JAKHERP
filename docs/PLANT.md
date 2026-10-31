@@ -631,6 +631,69 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   and auditors through their full menu. Catalogue entry Q08 (Transfers between sites) is available.
   Transfers and write-offs can be duplicated into a new draft.
 
+### S08 — Equipment and tool requests (built 1 November)
+
+- **Ask for the need, not a machine** (`jakh.equipment.request`; Plant & Equipment › Requests › Equipment and
+  tool requests, a button on the project form and "Request equipment" on the site diary). Site and technical
+  engineers raise requests on their own projects (the requisition's assignment rule), as do project managers
+  and Directors. A line asks for an equipment category or type with the capabilities a unit must have (at
+  least 50 t, critique 37), or for a returnable item or tool lent to projects, with the quantity, dates,
+  operator (none, ours, the supplier's), fuel and the WBS line it is charged to. Consumables are refused: a
+  site material request issues them.
+- **Availability, internal first.** Each line shows what the company has, computed as superuser within the
+  request's company: the machines of the category and its types with every capability asked for, where each
+  is now, until when it is booked and whether it is free for the dates (or from when), breakdowns included;
+  for items, the plant yard's stock, what is on loan at each project and what site stores hold. Other
+  projects' names are shown only to the plant team, stores and Directors; project managers see "Another
+  project", and the requester sees how many internal candidates there are (critique 19).
+- **Sourcing.** While the request waits for approval, the plant team sources machines and stores source tools
+  and items (Directors either): a company unit that is free, plant yard stock, a transfer from another
+  project, borrowing, hire, lease or purchase. Hire, lease and purchase need the reason internal options were
+  rejected; units, releasing projects, stock, serial numbers, products and suppliers are checked when the
+  sourcing step is approved, and what was available then is frozen on the line as a snapshot only the plant
+  team, stores and Directors read. Expected prices are for people with financial data (decision 2).
+- **Approval with step conditions** (approval engine, sequence 42; critique 7, 8, 9, 13, 14 and 66). The engine
+  gains one thing: a step may run only when its document meets a condition, checked when the route reaches
+  the step, and a skipped step is written to the approval history. Three rules keep every route safe: a step
+  nobody else may decide (everyone it names submitted the document, decided an earlier step or left) waits for
+  a Construction Director, never skipped; a route never approves at once, so the rule's last step runs while
+  nobody but the submitter has approved, or when the person who approved last may not approve the document
+  itself; and the final decision is refused to anyone without the document's own approval rights. Documents
+  without conditions route exactly as before. The recommended rule for requests: the project manager reviews
+  the need (skipped for a request for tools and items only worth less than the company's low-value limit, so
+  stores alone approve it), then plant sourcing when it asks for machines, stores sourcing when it asks for
+  tools or items, then the Construction Director when it buys or leases plant or equipment (decision 1: all of
+  them while the company's capital threshold is empty, otherwise those above it or of unknown value). A
+  company with no rule for requests gets the recommended one with its first request; where rules exist and
+  none applies, only a Director who did not raise it approves a request. Releasing-site consent is given on
+  the transfer, not on the request (critique 10).
+- **Requisitions approve the price once** (critique 12). A requisition raised for an approved request carries
+  "Need approved on its request". The recommended requisition rules skip the project manager for it and have
+  Finance approve its price; requisitions raised directly route as before. Companies that loaded the
+  recommended rules before keep theirs until a manager adds the conditions (Approval rules › steps › Only
+  when).
+- **Fulfil** (decision 3; critique 15, 16, 21 and 44). The plant team fulfils machines and stores tools and
+  items, a Director either; they gain no rights on what is created. The server checks the role, writes as
+  superuser and records the person on each document ("Booked from the request by", "Raised from the request
+  by") and in the audit trail:
+  - a company unit: a booking from the line's first day to its last, allocated at once with its commitment
+    after the budget check (amounts named only to people with financial data);
+  - the plant yard or another project: a transfer per releasing site and WBS line. The request's approvers
+    consented for the receiving project and the plant team, so the transfer asks only the releasing project's
+    manager (or a Director); one from the yard is approved when raised, after the capacity and budget checks;
+  - hire, a lease of up to 12 months or a borrowing fee: requisitions, one per WBS line and proposed supplier,
+    submitted for approval, which procurement prices;
+  - a purchase, or a lease over 12 months (decision 12): a company purchase order to the proposed supplier,
+    delivered to the plant yard and charged to no project. Its lines take no WBS line (they are refused one),
+    so the project keeps no commitment (critique 21); the company's "WBS line on every purchase" rule does
+    not apply to it. A capital item reaches projects later through internal hire, yard stock when it is lent.
+- **Workspaces and catalogue.** Site and technical engineers, project managers, planners, the Plant &
+  Equipment Manager, storekeepers and inventory managers see Equipment and tool requests; Directors, Finance
+  and auditors through their full menu. Catalogue entry Q02 (Equipment and tool requests) is available, its
+  audience naming stores.
+- **Settings** (Purchase settings › Internal plant hire): the capital threshold for plant (decision 1) and the
+  low-value limit of tool requests.
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).

@@ -545,6 +545,9 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -561,6 +564,7 @@ msgstr "الساعات على العداد"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__source
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__source
 msgid "Source"
 msgstr "المصدر"
 
@@ -850,6 +854,8 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -860,11 +866,15 @@ msgid "Part"
 msgstr "القطعة"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__uom_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__unit
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__unit
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__uom_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__uom_id
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__unit
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__uom_id
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -1189,6 +1199,7 @@ msgstr "الاسم"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__equipment_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__kind__machine
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1263,6 +1274,9 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__request_state
 msgid "Status"
 msgstr "الحالة"
 
@@ -1274,6 +1288,7 @@ msgstr "الحالة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__diary_state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writeoff__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1485,6 +1500,7 @@ msgstr "إعداد قيد الاستبعاد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_early_return_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writedown_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -1692,6 +1708,7 @@ msgstr "تاريخ الاقتناء (شهرياً)"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__request_id
 msgid "Request"
 msgstr "الطلب"
 
@@ -1912,6 +1929,7 @@ msgstr "الأنواع"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__tracking_class
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__tracking_class
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__tracking_class
 msgid "Site tracking"
 msgstr "التتبع في الموقع"
 
@@ -2069,12 +2087,14 @@ msgstr "الفئة أو النوع"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__sequence
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__sequence
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__capability_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__capability_id
 msgid "Capability"
 msgstr "القدرة"
 
@@ -2086,6 +2106,7 @@ msgstr "مثلاً: سعة الرفع."
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_capability__unit
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_capability_value__unit
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_capability__unit
 msgid "For example: t, m or kVA."
 msgstr "مثلاً: طن أو م أو ك.ف.أ."
 
@@ -2783,7 +2804,13 @@ msgid "Every machine and registered tool and where it is now."
 msgstr "كل آلة وأداة مسجلة ومكانها الحالي."
 
 #. module: jakh_resources
+#. odoo-python
 #: model:jakh.report.catalogue,name:jakh_resources.report_q02
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_equipment_requests
+#: model:ir.ui.menu,name:jakh_resources.menu_equipment_requests
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_pivot
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_equipment_requests
 msgid "Equipment and tool requests"
 msgstr "طلبات المعدات والأدوات"
 
@@ -3030,8 +3057,10 @@ msgid "The category of the machine's type, such as Lifting and material handling
 msgstr "فئة نوع الآلية، مثل معدات الرفع والمناولة."
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__type_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "Type"
 msgstr "النوع"
 
@@ -3054,9 +3083,11 @@ msgid "Booked to projects through its plant register entry. Where it is then com
 msgstr "تُحجز للمشاريع من خلال قيدها في سجل الآليات، ويُعرف مكانها عندئذٍ من حجوزاتها، ويُقفل موقعها في المخزون: لا تنقلها إلا عمليات الخادم مثل عمليات النقل."
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__ownership
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_ownership
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "Ownership"
 msgstr "الملكية"
 
@@ -3175,6 +3206,9 @@ msgstr "مُكهّنة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writeoff_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnables_on_site_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__project_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3198,9 +3232,11 @@ msgid "The allocated booking that holds the machine."
 msgstr "الحجز المخصص الذي يشغل الآلية."
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__expected_return
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_expected_return
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__booked_until
+#: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "Booked until"
 msgstr "محجوزة حتى"
 
@@ -3401,6 +3437,7 @@ msgstr "قاعدة اعتماد"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
 msgid "Approve"
 msgstr "اعتماد"
 
@@ -3415,17 +3452,20 @@ msgstr "اعتمد بطاقة سعر مقدَّمة."
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__diary_state__approved
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__approved
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__approved
 msgid "Approved"
 msgstr "معتمد"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__approved_by
 msgid "Approved by"
 msgstr "اعتمده"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_at
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__approved_at
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__approved_at
 msgid "Approved on"
 msgstr "تاريخ الاعتماد"
 
@@ -3630,6 +3670,7 @@ msgstr "لا يمكن أن تكون الأسعار والتكاليف والحد
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writeoff_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
 msgid "Reject"
 msgstr "رفض"
 
@@ -3642,6 +3683,7 @@ msgstr "ارفض بطاقة سعر مقدَّمة."
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__rejected
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writeoff__state__rejected
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__rejected
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -3706,6 +3748,7 @@ msgstr "مقدّم للاعتماد"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__submitted_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__submitted_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__submitted_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__submitted_by
 msgid "Submitted by"
 msgstr "قدّمه"
 
@@ -3721,6 +3764,8 @@ msgstr "يغطي السعر الوقود، الذي يتحمله عندئذ مر
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__submitted
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
 msgid "Waiting for approval"
 msgstr "بانتظار الاعتماد"
 
@@ -4016,6 +4061,7 @@ msgstr "للانتظار بسبب العميل: المطالبة التي تست
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__period_start
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__date_from
 msgid "From"
 msgstr "من"
 
@@ -4182,6 +4228,7 @@ msgstr "ساعات توقف الآلة وحدها لها سبب يُؤكَّد."
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__operator_employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__operator_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__operator_mode
 msgid "Operator"
 msgstr "المشغّل"
 
@@ -4249,11 +4296,14 @@ msgid "Quantities"
 msgstr "الكميات"
 
 #. module: jakh_resources
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__quantity
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__quantity
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__quantity
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnables_on_site_list
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -4304,6 +4354,7 @@ msgstr "اذكر سبب توقف %(machine)s."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__diary_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__diary_id
 msgid "Site diary"
 msgstr "يومية موقع"
 
@@ -4447,6 +4498,8 @@ msgstr "نقل"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__wbs_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__wbs_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__wbs_id
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
@@ -4881,6 +4934,7 @@ msgstr "الحجز المبدوء"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writedown__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -4966,6 +5020,7 @@ msgstr "الموافقة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__consumable
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__consumable
 msgid "Consumable"
 msgstr "مستهلك"
 
@@ -4983,6 +5038,7 @@ msgstr "تالف بما يتجاوز الاستهلاك العادي"
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__uom_id
 #: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__uom_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
 
@@ -5221,6 +5277,8 @@ msgstr "آلة أو مادة في نقل"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__line_ids
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
 msgid "Machines and items"
 msgstr "الآليات والمواد"
 
@@ -5253,6 +5311,7 @@ msgstr "الحركة"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -5270,6 +5329,7 @@ msgstr "يحتاج موافقة المشروع المُسلِّم"
 #. odoo-python
 #: code:addons/jakh_resources/models/returnables.py:0
 #: code:addons/jakh_resources/models/transfers.py:0
+#: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "New"
 msgstr "جديد"
 
@@ -5307,6 +5367,7 @@ msgstr "لا شيء لتخفيض قيمته: لا يوجد مخزون قابل �
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__name
 msgid "Number"
 msgstr "الرقم"
 
@@ -5375,9 +5436,11 @@ msgid "Plant booking"
 msgstr "حجز آلية"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_plant_yard_location_id
 #: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__jakh_plant_yard_location_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_returnables
+#: code:addons/jakh_resources/models/equipment_requests.py:0
 msgid "Plant yard"
 msgstr "ساحة الآليات"
 
@@ -5508,6 +5571,7 @@ msgstr "الطلبات"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__returnable
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__returnable
 msgid "Returnable"
 msgstr "قابل للإرجاع"
 
@@ -5571,6 +5635,7 @@ msgstr "أُعيد إلى المسودة؛ ومُسحت موافقاته."
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__service
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__service
 msgid "Service"
 msgstr "خدمة"
 
@@ -5601,6 +5666,7 @@ msgstr "حركة المخزون الصادرة"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writeoff_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
 msgid "Submit"
 msgstr "تقديم"
 
@@ -5839,6 +5905,7 @@ msgstr "الحد الأقصى لرسوم تخصيص العدد (لكل وحدة)
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__quantity_tool
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__quantity_tool
 msgid "Tool counted by quantity"
 msgstr "عدة تُعدّ بالكمية"
 
@@ -5876,6 +5943,7 @@ msgstr "تُحمَّل العدد المعدودة بالكمية مرة واح�
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__serialised
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__serialised
 msgid "Tracked by serial number"
 msgstr "متتبَّع بالرقم التسلسلي"
 
@@ -6253,3 +6321,1323 @@ msgstr "إلغاء أثناء النقل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
 msgid "The machines and items go to the plant yard, booked to no project. Cancel the transfer?"
 msgstr "تذهب الآليات والمواد إلى ساحة الآليات، غير محجوزة لأي مشروع. إلغاء النقل؟"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(capability)s does not describe %(category)s."
+msgstr "%(capability)s لا تصف %(category)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(count)s units of this kind in the company, %(free)s free for these dates."
+msgstr "%(count)s وحدات من هذا النوع في الشركة، %(free)s منها متاحة في هذه التواريخ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(source)s is not a source for %(line)s."
+msgstr "%(source)s ليس مصدرًا لـ %(line)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(start)s to %(end)s"
+msgstr "من %(start)s إلى %(end)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(unit)s is not booked on %(project)s, so it is not transferred from there."
+msgstr "%(unit)s غير محجوزة على %(project)s، فلا تُنقل من هناك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(unit)s is not of %(category)s."
+msgstr "%(unit)s ليست من %(category)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(wbs)s has not enough budget left for %(unit)s. Ask the project manager to revise the budget."
+msgstr "لا يكفي المتبقي من ميزانية %(wbs)s لـ %(unit)s. اطلب من مدير المشروع تعديل الميزانية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%(yard)g in the plant yard, %(loan)g on loan at %(count)s projects."
+msgstr "%(yard)g في ساحة الآليات، و%(loan)g معارة لدى %(count)s مشاريع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s has no machine in the maintenance register: only registered machines are transferred."
+msgstr "لا توجد لـ %s آلة في سجل الصيانة: لا تُنقل إلا الآليات المسجلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is decided: its lines no longer change."
+msgstr "تم البتّ في %s: لم تعد بنوده تتغير."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is no longer free for these dates: source the line again on a new request."
+msgstr "لم تعد %s متاحة في هذه التواريخ: حدّد مصدر البند مجددًا في طلب جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is not a company unit: hire, borrow or transfer it instead."
+msgstr "%s ليست من وحدات الشركة: استأجرها أو استعرها أو انقلها بدلًا من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is not a machine of this company's plant register."
+msgstr "%s ليست آلة في سجل آليات هذه الشركة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is not free for these dates: choose another unit or a transfer."
+msgstr "%s غير متاحة في هذه التواريخ: اختر وحدة أخرى أو نقلًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s is not lent to projects: issue it through a site material request."
+msgstr "%s لا تُعار للمشاريع: اصرفها عبر طلب مواد للموقع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "%s waits in its approval route: return or reject it there."
+msgstr "%s بانتظار مسار اعتماده: أعده أو ارفضه من هناك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A Director or the project's manager decides %s."
+msgstr "يبتّ مدير أو مدير المشروع في %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A capability asked for is zero or more."
+msgstr "القدرة المطلوبة صفر أو أكثر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__equipment_category_id
+msgid "A category, such as Lifting and material handling, or a type, such as Mobile cranes."
+msgstr "فئة، مثل الرفع ومناولة المواد، أو نوع، مثل الرافعات المتحركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__own_fleet
+msgid "A company unit"
+msgstr "وحدة للشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_res_company__jakh_equipment_fast_limit
+#: model:ir.model.fields,help:jakh_resources.field_res_config_settings__jakh_equipment_fast_limit
+msgid "A request for tools and items only, worth less than this at cost, is approved by stores alone, without the project manager's review. Empty: every request is reviewed."
+msgstr "يعتمد المخزن وحده طلب العدد والمواد فقط الذي تقل قيمته بالتكلفة عن هذا، دون مراجعة مدير المشروع. فارغ: يُراجع كل طلب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A request line asks for one equipment category or type, or for one tool or item."
+msgstr "يطلب بند الطلب فئة أو نوع معدات واحدًا، أو عدة أو مادة واحدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A request line ends on or after its first day."
+msgstr "ينتهي بند الطلب في يومه الأول أو بعده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "A request raised from a site diary is for the diary's project."
+msgstr "الطلب المُنشأ من يومية موقع يكون لمشروع اليومية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__product_id
+msgid "A returnable item, or a tool lent to projects. Consumables are issued through a site material request."
+msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشاريع. تُصرف المواد المستهلكة عبر طلب مواد للموقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_ids
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط الأنشطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Add the machines, tools or items %s asks for."
+msgstr "أضف الآليات أو العدد أو المواد التي يطلبها %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Another project"
+msgstr "مشروع آخر"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Anything else the machine, tool or item must meet."
+msgstr "أي شيء آخر يجب أن تستوفيه الآلة أو العدة أو المادة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Approve a request waiting for approval."
+msgstr "اعتمد طلبًا بانتظار الاعتماد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Approved. The plant team and stores fulfil it."
+msgstr "تم الاعتماد. ينفّذه فريق الآليات والمعدات والمخازن."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Ask for a positive quantity, and for whole machines."
+msgstr "اطلب كمية موجبة، وآليات كاملة."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_requests
+msgid "Ask for what the work needs: a type of plant with the capabilities it must have, or tools and items lent to projects, for your dates and WBS line. The plant team and stores source it, internal first, and fulfil it once approved."
+msgstr "اطلب ما يحتاجه العمل: نوع آليات بالقدرات التي يجب أن تتوفر فيه، أو عددًا ومواد تُعار للمشاريع، لتواريخك وبند هيكل تجزئة العمل. يحدد فريق الآليات والمعدات والمخازن المصدر، الداخلي أولًا، وينفّذونه بعد اعتماده."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__minimum
+msgid "At least"
+msgstr "على الأقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__availability_html
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Availability"
+msgstr "التوفر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__availability_snapshot
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Availability when sourced"
+msgstr "التوفر عند تحديد المصدر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Available on %(moment)s, when %(user)s confirmed the source."
+msgstr "المتاح في %(moment)s، عندما أكّد %(user)s المصدر."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Book the company units, and raise the transfers, requisitions and company purchases of the lines your team fulfils?"
+msgstr "هل تريد حجز وحدات الشركة، وإنشاء عمليات النقل وطلبات الشراء ومشتريات الشركة للبنود التي ينفّذها فريقك؟"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Booked for %(request)s by %(user)s."
+msgstr "حُجزت لـ %(request)s بواسطة %(user)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__created_from_request_by
+msgid "Booked from the request by"
+msgstr "حجزها من الطلب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__assignment_ids
+msgid "Bookings"
+msgstr "الحجوزات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Bookings for a request are made by its Fulfil."
+msgstr "تُنشأ حجوزات الطلب من إجراء التنفيذ فيه."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__borrow
+msgid "Borrow"
+msgstr "استعارة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Cancel a draft request or one waiting for approval; fulfilled lines are cancelled on their own documents."
+msgstr "ألغِ طلبًا مسودة أو بانتظار الاعتماد؛ أما البنود المنفّذة فتُلغى في مستنداتها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Cancelled by %s."
+msgstr "ألغاه %s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__capability_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Capabilities needed"
+msgstr "القدرات المطلوبة"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_request_capability
+msgid "Capability a requested machine must have"
+msgstr "قدرة يجب أن تتوفر في الآلة المطلوبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_capex_threshold
+#: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__jakh_capex_threshold
+msgid "Capital threshold for plant"
+msgstr "الحد الرأسمالي للآليات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Charge %s to a released WBS line."
+msgstr "حمّل %s على بند هيكل تجزئة عمل مُفعّل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Charge request lines to a WBS line of the request's project."
+msgstr "حمّل بنود الطلب على بند هيكل تجزئة عمل من مشروع الطلب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose %(count)s units for %(line)s."
+msgstr "اختر %(count)s وحدات لـ %(line)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose a serial number for each of the %(count)g %(item)s."
+msgstr "اختر رقمًا تسلسليًا لكل واحدة من %(count)g %(item)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose serial or lot numbers of %s."
+msgstr "اختر أرقامًا تسلسلية أو أرقام دفعات لـ %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose the lot number of %s."
+msgstr "اختر رقم دفعة %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose the plant yard of %s (Purchase settings, Internal plant hire)."
+msgstr "اختر ساحة آليات %s (إعدادات المشتريات، الاستئجار الداخلي للآليات)."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose the product %s is bought or leased as."
+msgstr "اختر المنتج الذي يُشترى به %s أو يُستأجر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose the service product that %s is hired, leased or borrowed as."
+msgstr "اختر منتج الخدمة الذي يُستأجر به %s أو يُستعار."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Choose where %s comes from."
+msgstr "اختر مصدر %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Company purchase for %(request)s, raised by %(user)s: charged to no project."
+msgstr "شراء للشركة لـ %(request)s، أنشأه %(user)s: لا يُحمَّل على أي مشروع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__purchase_line_id
+msgid "Company purchase line"
+msgstr "بند شراء الشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__purchase_order_ids
+msgid "Company purchases"
+msgstr "مشتريات الشركة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Company purchases for a request are raised by its Fulfil."
+msgstr "تُنشأ مشتريات الشركة للطلب من إجراء التنفيذ فيه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__estimated_internal_cost
+msgid "Company units and items at their internal rates, for the dates asked."
+msgstr "وحدات الشركة وموادها بأسعارها الداخلية، للتواريخ المطلوبة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Construction Director: purchase or lease"
+msgstr "مدير الإنشاءات: شراء أو إيجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_res_company__jakh_capex_threshold
+#: model:ir.model.fields,help:jakh_resources.field_res_config_settings__jakh_capex_threshold
+msgid "Decision 1. Empty: every purchase or lease of plant or equipment requested goes to the Construction Director. Set: only those above it, or of unknown value."
+msgstr "القرار 1. فارغ: يذهب كل شراء أو إيجار مطلوب لآليات أو معدات إلى مدير الإنشاءات. مُحدَّد: ما يتجاوزه فقط، أو ما قيمته غير معروفة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__delivery_location_id
+msgid "Deliver to"
+msgstr "التسليم إلى"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Deliver to a building or zone of the request's project."
+msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_request
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__request_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request__jakh_equipment_request_id
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order__jakh_equipment_request_id
+msgid "Equipment and tool request"
+msgstr "طلب معدات وأدوات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__equipment_category_id
+msgid "Equipment category or type"
+msgstr "فئة المعدات أو نوعها"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.project_equipment_requests
+msgid "Equipment requests"
+msgstr "طلبات المعدات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Estimated"
+msgstr "المقدّر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__estimated_cost
+msgid "Estimated cost"
+msgstr "التكلفة المقدّرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__estimated_external_cost
+msgid "Estimated external cost"
+msgstr "التكلفة الخارجية المقدّرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__estimated_internal_cost
+msgid "Estimated internal hire"
+msgstr "الاستئجار الداخلي المقدّر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__estimated_unit_price
+msgid "Expected price"
+msgstr "السعر المتوقع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_list
+msgid "External cost"
+msgstr "التكلفة الخارجية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_follower_ids
+msgid "Followers"
+msgstr "المتابعون"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعون (الشركاء)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__lot_ids
+msgid "For an item tracked by serial or lot number: the ones that move."
+msgstr "للمادة المتتبَّعة برقم تسلسلي أو رقم دفعة: ما ينتقل منها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "For these dates"
+msgstr "لهذه التواريخ"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Free for these dates"
+msgstr "متاحة في هذه التواريخ"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Free from %s"
+msgstr "متاحة من %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__fuel_by
+msgid "Fuel by"
+msgstr "الوقود على"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Fuel: %s"
+msgstr "الوقود: %s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Fulfil"
+msgstr "تنفيذ"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Fulfil an approved request."
+msgstr "نفّذ طلبًا معتمدًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__fulfilled
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__done
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__line_state__fulfilled
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+msgid "Fulfilled"
+msgstr "منفّذ"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__fulfilled_by
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Fulfilled by"
+msgstr "نفّذه"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Fulfilled by %(user)s: %(documents)s."
+msgstr "نفّذه %(user)s: %(documents)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__fulfilled_at
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__fulfilled_at
+msgid "Fulfilled on"
+msgstr "تاريخ التنفيذ"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Fulfilment"
+msgstr "التنفيذ"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__hire
+msgid "Hire"
+msgstr "استئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__estimated_external_cost
+msgid "Hire, leases, borrowing fees and purchases at the expected price."
+msgstr "الاستئجار والإيجارات ورسوم الاستعارة والمشتريات بالسعر المتوقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "أيقونة تدل على نشاط استثنائي."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__availability_summary
+msgid "Internal candidates"
+msgstr "البدائل الداخلية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__source
+msgid "Internal first: a company unit, the plant yard, a transfer from another project; then borrowing, hire, lease and purchase."
+msgstr "الداخلي أولًا: وحدة للشركة، ساحة الآليات، نقل من مشروع آخر؛ ثم الاستعارة والاستئجار والإيجار والشراء."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_list
+msgid "Internal hire"
+msgstr "الاستئجار الداخلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "It asks for machines"
+msgstr "يطلب آليات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "It asks for tools or items"
+msgstr "يطلب عددًا أو مواد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "It buys or leases plant or equipment"
+msgstr "يشتري آليات أو معدات أو يستأجرها"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__lease
+msgid "Lease"
+msgstr "إيجار"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Lines are added to a draft request."
+msgstr "تُضاف البنود إلى طلب مسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Lines are removed from a draft request."
+msgstr "تُحذف البنود من طلب مسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Loaded with the first equipment and tool request, as %s had no rule for them. Change or archive it to route requests otherwise."
+msgstr "حُمّلت مع أول طلب معدات وأدوات، إذ لم تكن لدى %s قاعدة لها. عدّلها أو أرشفها لتوجيه الطلبات بطريقة أخرى."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_equipment_fast_limit
+#: model:ir.model.fields,field_description:jakh_resources.field_res_config_settings__jakh_equipment_fast_limit
+msgid "Low-value tool requests up to"
+msgstr "طلبات العدد منخفضة القيمة حتى"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_request_line
+msgid "Machine or item on an equipment and tool request"
+msgstr "آلة أو مادة في طلب معدات وأدوات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "أيقونة Material Symbols مثل checklist"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسالة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+msgid "My requests"
+msgstr "طلباتي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Name the project %s is transferred from."
+msgstr "حدّد المشروع الذي يُنقل منه %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Name the supplier of %s: a company purchase goes to them."
+msgstr "حدّد مورد %s: يُرسل إليه شراء الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__required_date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+msgid "Needed on site"
+msgstr "مطلوب في الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__needs_plant_approval
+msgid "Needs the plant team's consent"
+msgstr "يحتاج موافقة فريق الآليات والمعدات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "حدث التقويم للنشاط التالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "No approval rule applies to %s, so a Construction Director who did not raise it approves it."
+msgstr "لا تنطبق أي قاعدة اعتماد على %s، لذا يعتمده مدير إنشاءات لم يُنشئه."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_equipment_requests
+msgid "No equipment or tool requests yet"
+msgstr "لا توجد طلبات معدات أو أدوات بعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__operator_mode__none
+msgid "No operator"
+msgstr "بدون مشغّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__urgency__normal
+msgid "Normal"
+msgstr "عادي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Not a low-value request for tools and items only"
+msgstr "ليس طلبًا منخفض القيمة للعدد والمواد فقط"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__fuel_by__na
+msgid "Not applicable"
+msgstr "لا ينطبق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Not booked"
+msgstr "غير محجوزة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Not free in these dates"
+msgstr "غير متاحة في هذه التواريخ"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Nothing on %s is left for you to fulfil: the plant team fulfils machines, stores fulfil tools and items."
+msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآليات والمعدات الآليات، وتنفّذ المخازن العدد والمواد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "عدد الرسائل التي تتطلب إجراء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "عدد الرسائل التي بها خطأ في التسليم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "On loan at %s"
+msgstr "معارة لدى %s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only %(available)g %(unit)s of %(item)s is at %(place)s."
+msgstr "لا يوجد سوى %(available)g %(unit)s من %(item)s في %(place)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only a draft request can be deleted; cancel the others."
+msgstr "لا يُحذف إلا طلب مسودة؛ ألغِ غيره."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only a draft request changes; its sources change on its lines."
+msgstr "لا يتغير إلا طلب مسودة؛ وتتغير مصادره في بنوده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Only a draft transfer raised for a request is submitted this way."
+msgstr "لا يُقدَّم بهذه الطريقة إلا نقل مسودة أُنشئ لطلب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only a request waiting for approval goes back to draft."
+msgstr "لا يعود إلى المسودة إلا طلب بانتظار الاعتماد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only people with financial data give the expected price."
+msgstr "لا يحدد السعر المتوقع إلا من لديهم صلاحية البيانات المالية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only the need of a draft request changes."
+msgstr "لا تتغير إلا حاجة طلب مسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Only the need of a draft request changes; its sources are chosen by the plant team and stores."
+msgstr "لا تتغير إلا حاجة طلب مسودة؛ ويختار مصادره فريق الآليات والمعدات والمخازن."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Operator: %s"
+msgstr "المشغّل: %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__operator_mode__own
+msgid "Our operator"
+msgstr "مشغّلنا"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__operator_mode
+msgid "Our operator is labour, booked and costed through timesheets; under wet hire, the supplier's."
+msgstr "مشغّلنا عمالة تُحجز وتُكلَّف عبر الجداول الزمنية؛ وفي الاستئجار مع المشغّل يكون مشغّل المورد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__estimated_unit_price
+msgid "Per unit, for the dates asked. Empty: the product's cost."
+msgstr "للوحدة، للتواريخ المطلوبة. فارغ: تكلفة المنتج."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Plant sourcing"
+msgstr "تحديد مصادر الآليات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q02
+msgid "Plant team, stores, project managers, engineers"
+msgstr "فريق الآليات والمعدات، المخازن، مديرو المشاريع، المهندسون"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__yard_store
+msgid "Plant yard stock"
+msgstr "مخزون ساحة الآليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__supplier_id
+msgid "Procurement may choose another for a requisition. Needed for a company purchase."
+msgstr "يمكن للمشتريات اختيار غيره لطلب الشراء. مطلوب لشراء الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__purchase_product_id
+msgid "Product to buy or hire"
+msgstr "المنتج المراد شراؤه أو استئجاره"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__line_state
+msgid "Progress"
+msgstr "التقدم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Project manager review"
+msgstr "مراجعة مدير المشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__supplier_id
+msgid "Proposed supplier"
+msgstr "المورد المقترح"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__purchase
+msgid "Purchase"
+msgstr "شراء"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_equipment_requests
+msgid "Purchases and leases of plant or equipment above the capital threshold go to the Construction Director; with no threshold, all of them do. Requests for tools and items only, worth less than the low-value limit, are approved by stores alone."
+msgstr "تذهب مشتريات الآليات أو المعدات وإيجاراتها التي تتجاوز الحد الرأسمالي إلى مدير الإنشاءات؛ ودون حد تذهب كلها. ويعتمد المخزن وحده طلبات العدد والمواد فقط التي تقل قيمتها عن حد القيمة المنخفضة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Raised for %(request)s by %(user)s. Its approvers consented for the receiving project and the plant team."
+msgstr "أُنشئ لـ %(request)s بواسطة %(user)s. وافق معتمدوه عن المشروع المستلم وفريق الآليات والمعدات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__created_from_request_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_purchase_request__created_from_request_by
+#: model:ir.model.fields,field_description:jakh_resources.field_purchase_order__created_from_request_by
+msgid "Raised from the request by"
+msgstr "أنشأه من الطلب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Raised from the site diary of %s."
+msgstr "أُنشئ من يومية الموقع بتاريخ %s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Reject a request waiting for approval."
+msgstr "ارفض طلبًا بانتظار الاعتماد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Rejected."
+msgstr "مرفوض."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.site_diary_equipment_request
+msgid "Request equipment"
+msgstr "طلب معدات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__line_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__request_line_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__request_line_id
+msgid "Request line"
+msgstr "بند الطلب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__requested_by
+msgid "Requested by"
+msgstr "مقدّم الطلب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__purchase_request_id
+msgid "Requisition"
+msgstr "طلب شراء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__purchase_request_ids
+msgid "Requisitions"
+msgstr "طلبات الشراء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Requisitions for a request are raised by its Fulfil."
+msgstr "تُنشأ طلبات الشراء للطلب من إجراء التنفيذ فيه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Return for changes"
+msgstr "إعادة لإجراء تغييرات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Say why no company unit, yard stock or transfer meets %s before it is hired, leased or bought."
+msgstr "اذكر لماذا لا تلبي أي وحدة للشركة أو مخزون الساحة أو نقلٌ %s قبل استئجاره أو تأجيره أو شرائه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Sent back to draft for changes."
+msgstr "أُعيد إلى المسودة لإجراء تغييرات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__lot_ids
+msgid "Serial or lot numbers"
+msgstr "الأرقام التسلسلية أو أرقام الدفعات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Site store of %s"
+msgstr "مخزن موقع %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__line_state__sourced
+msgid "Sourced"
+msgstr "حُدّد مصدره"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__sourced_by
+msgid "Sourced by"
+msgstr "حدّد المصدر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__sourced_at
+msgid "Sourced on"
+msgstr "تاريخ تحديد المصدر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__specification
+msgid "Specification"
+msgstr "المواصفات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_state
+msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
+msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Stores sourcing"
+msgstr "تحديد مصادر المخازن"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Submit a draft request."
+msgstr "قدّم طلبًا مسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Submitted for approval."
+msgstr "قُدّم للاعتماد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__submitted_at
+msgid "Submitted on"
+msgstr "تاريخ التقديم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "The WBS line belongs to the request's project."
+msgstr "بند هيكل تجزئة العمل يتبع مشروع الطلب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__wbs_id
+msgid "The WBS line new lines are charged to; each line may name another."
+msgstr "بند هيكل تجزئة العمل الذي تُحمَّل عليه البنود الجديدة؛ ولكل بند أن يحدد غيره."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer__request_id
+msgid "The approved request this transfer fulfils: its approvers consented for the receiving project and the plant team, so only the releasing project consents here."
+msgstr "الطلب المعتمد الذي ينفّذه هذا النقل: وافق معتمدوه عن المشروع المستلم وفريق الآليات والمعدات، فلا يوافق هنا إلا المشروع المُسلِّم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__delivery_location_id
+msgid "The building or zone it is needed at."
+msgstr "المبنى أو المنطقة المطلوب فيها."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__fuel_by__company
+msgid "The company"
+msgstr "الشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__source_resource_ids
+msgid "The machines from the plant register: free company units, or those on the project they are transferred from."
+msgstr "الآليات من سجل الآليات: وحدات الشركة المتاحة، أو تلك الموجودة في المشروع الذي تُنقل منه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "The plant team sources machines and stores source tools and items: your role cannot source %s."
+msgstr "يحدد فريق الآليات والمعدات مصادر الآليات، وتحدد المخازن مصادر العدد والمواد: لا يمكن لدورك تحديد مصدر %s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__source_project_id
+msgid "The project releasing the machines or items. Only the plant team, stores and Directors see it (critique 19); the releasing project consents on the transfer."
+msgstr "المشروع الذي يُسلِّم الآليات أو المواد. لا يراه إلا فريق الآليات والمعدات والمخازن والمديرون (الملاحظة 19)؛ ويوافق المشروع المُسلِّم على النقل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "The requester, the project's manager or a Director cancels %s."
+msgstr "يُلغي %s مقدّم الطلب أو مدير المشروع أو مدير."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__purchase_product_id
+msgid "The service hired, leased or borrowed for a fee, or the product bought."
+msgstr "الخدمة المستأجرة أو المؤجَّرة أو المستعارة برسوم، أو المنتج المشترى."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__diary_id
+msgid "The site diary this request was raised from."
+msgstr "يومية الموقع التي أُنشئ منها هذا الطلب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "The sourcing and fulfilment of a request line are set by its actions."
+msgstr "يُحدَّد مصدر بند الطلب وتنفيذه بإجراءاته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "The status of a request is set by its actions."
+msgstr "تُحدَّد حالة الطلب بإجراءاته."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__fuel_by__supplier
+msgid "The supplier"
+msgstr "المورد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__operator_mode__supplier
+msgid "The supplier's operator"
+msgstr "مشغّل المورد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+msgid "To fulfil"
+msgstr "بانتظار التنفيذ"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__line_state__to_source
+msgid "To source"
+msgstr "بانتظار تحديد المصدر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__product_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__kind__item
+msgid "Tool or item"
+msgstr "عدة أو مادة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__source_project_id
+msgid "Transfer from"
+msgstr "النقل من"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__source__transfer
+msgid "Transfer from another project"
+msgstr "نقل من مشروع آخر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Transfer from another project."
+msgstr "انقل من مشروع آخر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__transfer_line_ids
+msgid "Transfer lines"
+msgstr "بنود النقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__transfer_ids
+msgid "Transfers"
+msgstr "عمليات النقل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Transfers for a request are raised by its Fulfil."
+msgstr "تُنشأ عمليات النقل للطلب من إجراء التنفيذ فيه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "نوع النشاط الاستثنائي في السجل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__source_resource_ids
+msgid "Units"
+msgstr "الوحدات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__date_to
+msgid "Until"
+msgstr "حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__urgency
+msgid "Urgency"
+msgstr "الأولوية"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__urgency__urgent
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+msgid "Urgent"
+msgstr "عاجل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "What is needed"
+msgstr "المطلوب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__reason
+msgid "What it is for"
+msgstr "الغرض منه"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Where"
+msgstr "الموقع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_line_form
+msgid "Where it comes from"
+msgstr "مصدره"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "Where now"
+msgstr "الموقع الآن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__rejected_internal_reason
+msgid "Why no company unit, yard stock or transfer meets the need: required to hire, lease or buy."
+msgstr "لماذا لا تلبي أي وحدة للشركة أو مخزون الساحة أو نقلٌ الحاجة: مطلوب للاستئجار أو الإيجار أو الشراء."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__rejected_internal_reason
+msgid "Why not internal"
+msgstr "سبب عدم اللجوء للداخلي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/equipment_requests.py:0
+msgid "at least"
+msgstr "على الأقل"

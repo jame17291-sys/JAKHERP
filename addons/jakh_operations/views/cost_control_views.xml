@@ -44,8 +44,11 @@
   </field></record>
 
   <record id="purchase_order_form_wbs" model="ir.ui.view"><field name="name">purchase.order.form.jakh.wbs</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='partner_id']" position="after">
+      <field name="jakh_company_purchase" invisible="not jakh_company_purchase"/>
+    </xpath>
     <xpath expr="//field[@name='order_line']/list/field[@name='product_qty']" position="before">
-      <field name="jakh_wbs_id" optional="show" readonly="jakh_request_line_id"/>
+      <field name="jakh_wbs_id" optional="show" readonly="jakh_request_line_id or parent.jakh_company_purchase"/>
       <field name="jakh_cost_type" optional="show" readonly="jakh_request_line_id"/>
       <field name="jakh_request_line_id" column_invisible="1"/>
     </xpath>
