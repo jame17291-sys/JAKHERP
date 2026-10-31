@@ -70,8 +70,8 @@
     <field name="code">Q08</field><field name="name">Transfers between sites</field><field name="section">plant</field>
     <field name="purpose">Plant and tools moved between projects and the yard.</field>
     <field name="audience">Plant team, project managers</field>
-    <field name="display">list</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_equipment_transfers"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
   <record id="report_q09" model="jakh.report.catalogue">
     <field name="code">Q09</field><field name="name">Tool and returnable custody, overdue, lost and damaged</field><field name="section">plant</field>

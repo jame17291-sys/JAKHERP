@@ -82,7 +82,7 @@ class TestPlantCategories(TransactionCase):
         self.assertEqual((ppe.jakh_tracking_class, ppe.jakh_cost_type), ('consumable', 'preliminaries'))
         self.assertEqual(ppe.with_context(lang='ar_001').name, 'معدات الوقاية الشخصية')
         products = self.env['product.category'].search([('parent_id', '=', self.env.ref('jakh_operations.product_category_site_supplies').id)])
-        self.assertEqual(len(products), 13)
+        self.assertEqual(len(products), 14)
         self.assertEqual(set(products.mapped('jakh_tracking_class')), {'consumable', 'quantity_tool', 'returnable', 'service'})
         for row in products | products.parent_id:
             self.assertRegex(row.with_context(lang='ar_001').name, arabic, row.name)

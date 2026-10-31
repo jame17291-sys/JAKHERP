@@ -41,6 +41,13 @@ and releases the commitment it no longer needs; a booking with charges is comple
 Finance corrects its cost through its feeds rather than by typing it. When Finance set a booking's
 actual cost after rejecting its charges, completion charges that amount once. Completed bookings are
 looked at again for three months after they end; later changes are Finance's to post.
+
+Items lent to projects (31 October 2026, plan E5; decision 5) are charged here too, without a booking:
+returnable and serialised items by quantity and days at each project's "Returnable items on site", month
+by month, from the opening balance and the dated stock moves of transfers (jakh_resources/models/returnables.py);
+tools counted by quantity once, when they arrive on a project (a share of their value, capped, both company
+settings). Their rate is the approved internal rate card of their product category, and their feeds use
+Finance's journal and accounts for returnable items.
 """
 import logging
 from datetime import UTC, datetime, time, timedelta
@@ -65,7 +72,11 @@ _logger = logging.getLogger(__name__)
 # Who may run "Prepare internal hire charges": the plant team for the plant it keeps, project managers for
 # their projects, Finance and Directors.
 PREPARERS = ['group_plant', 'group_manager', 'group_project_manager', 'group_finance']
-UNIT_LABELS = {'hour': 'hours', 'day': 'days', 'week': 'weeks', 'month': 'months'}
+UNIT_LABELS = {'hour': 'hours', 'day': 'days', 'week': 'weeks', 'month': 'months', 'assignment': 'items'}
+# Quantity and days of lent items, in the rate basis' unit (plan E5).
+ITEM_UNIT_LABELS = {'day': 'item days', 'week': 'item weeks', 'month': 'item months', 'assignment': 'items'}
+CHARGE_BASES = RATE_BASES + [('assignment', 'Once, when assigned')]
+CHARGE_KINDS = [('hire', 'Plant booking'), ('returnable', 'Returnable items on site'), ('assignment', 'Tools assigned')]
 INCOME_ACCOUNT_TYPES = ('income', 'income_other')
 QUANTITY_SOURCES = [('period', 'The booked period'), ('diary', 'Approved site diaries'), ('booking', "The booking's actual hours")]
 # Who may prepare again a charge or correction Finance rejected.
@@ -89,12 +100,15 @@ class ResourceCharge(models.Model):
                                     ondelete='restrict', check_company=True)
     resource_id = fields.Many2one('jakh.site.resource', string='Plant register entry', readonly=True, ondelete='restrict')
     equipment_id = fields.Many2one('maintenance.equipment', string='Machine', readonly=True, index='btree_not_null', ondelete='restrict')
-    # Returnables lent to a project are charged quantity x days per location and item (a later slice).
+    # Items lent to a project are charged quantity x days per location and item, tools once when they arrive (plan E5).
+    kind = fields.Selection(CHARGE_KINDS, string='Charge for', required=True, readonly=True, default='hire', index=True)
     product_id = fields.Many2one('product.product', string='Returnable item', readonly=True, ondelete='restrict')
     stock_location_id = fields.Many2one('stock.location', string='Held at', readonly=True, ondelete='restrict')
+    transfer_line_id = fields.Many2one('jakh.equipment.transfer.line', string='Transfer line', readonly=True, ondelete='restrict',
+                                       index='btree_not_null', help='The arrival of tools this one-off charge is for.')
     period_start = fields.Date(string='From', required=True, readonly=True)
     period_end = fields.Date(string='To', required=True, readonly=True)
-    basis = fields.Selection(RATE_BASES, string='Rate basis', required=True, readonly=True)
+    basis = fields.Selection(CHARGE_BASES, string='Rate basis', required=True, readonly=True)
     quantity_source = fields.Selection(QUANTITY_SOURCES, string='Quantity from', readonly=True)
     quantity = fields.Float(string='Quantity charged', digits=(16, 4), readonly=True,
                             help='In the rate basis\' unit, times the share of the unit booked; for hourly rates the approved diary hours. '
@@ -140,8 +154,10 @@ class ResourceCharge(models.Model):
     _one_per_period = models.UniqueIndex('(assignment_id, period_start) WHERE correction_of_id IS NULL AND assignment_id IS NOT NULL',
                                          'A booking is charged once per period; later changes are corrections.')
     _one_returnable_period = models.UniqueIndex(
-        '(stock_location_id, product_id, period_start) WHERE correction_of_id IS NULL AND product_id IS NOT NULL',
+        '(stock_location_id, product_id, period_start) WHERE correction_of_id IS NULL AND product_id IS NOT NULL AND transfer_line_id IS NULL',
         'A returnable item is charged once per location and period; later changes are corrections.')
+    _one_tool_assignment = models.UniqueIndex('(transfer_line_id) WHERE correction_of_id IS NULL AND transfer_line_id IS NOT NULL',
+                                              'Tools are charged once when they arrive.')
     _what_is_charged = models.Constraint(
         'CHECK((assignment_id IS NOT NULL) OR (product_id IS NOT NULL AND stock_location_id IS NOT NULL))',
         'A charge is for a booking, or for a returnable item at a location.')
@@ -221,10 +237,13 @@ class ResourceCharge(models.Model):
         resource = charge.resource_id
         if credits:
             journal, expense, clearing = credits.journal_id, credits.expense_account_id, credits.offset_account_id
-        else:
+        elif booking:
             journal, expense, clearing = resource._jakh_cost_accounts()
             # Internal hire is credited to a recovery (expense) account where there is one (critique 27).
             clearing = resource._jakh_recovery_account() or clearing
+        else:
+            # Items lent to projects: Finance's journal and accounts for returnable items (plan E5).
+            journal, expense, clearing = charge.company_id._jakh_returnable_accounts()
         day = charge._jakh_open_day(charge.period_end, journal)
         Feed = self.env['jakh.project.actual.feed'].sudo().with_company(charge.company_id).with_context(_jakh_server_feed=SERVER_FEED)
         reference = 'charge:%s' % charge.id
@@ -236,8 +255,9 @@ class ResourceCharge(models.Model):
             'source_reference': self.env._('Internal hire %(start)s to %(end)s', start=charge.period_start, end=charge.period_end),
             'project_id': charge.project_id.id, 'wbs_id': charge.wbs_id.id, 'contract_line_id': booking.contract_line_id.id,
             'location_id': booking.location_id.id, 'discipline_id': booking.discipline_id.id, 'work_date': day,
-            'resource_reference': resource.source_reference,
-            'quantity': abs(charge.quantity) + abs(charge.standby_quantity) or 1.0, 'unit_label': UNIT_LABELS[charge.basis],
+            'resource_reference': resource.source_reference if booking else (charge.product_id.default_code or charge.product_id.name),
+            'quantity': abs(charge.quantity) + abs(charge.standby_quantity) or 1.0,
+            'unit_label': UNIT_LABELS[charge.basis] if booking else ITEM_UNIT_LABELS[charge.basis],
             'amount': abs(charge.amount), 'journal_id': journal.id, 'expense_account_id': expense.id, 'offset_account_id': clearing.id,
         }
         if credits:
@@ -324,6 +344,13 @@ class ResourceCharge(models.Model):
         bookings = self.env['jakh.resource.assignment'].search([('state', 'in', ('approved', 'completed')),
                                                                 ('resource_id.kind', '=', 'plant'), ('rate_basis', '!=', False)])
         charges, held = bookings._jakh_prepare_all()
+        # Items lent to the projects the caller may read (plan E5).
+        projects = self.env['project.project'].search([('jakh_returnable_location_id', '!=', False)])
+        for company in projects.company_id:
+            items, waiting = self.sudo().with_company(company)._jakh_prepare_returnables(company, projects.filtered(
+                lambda project: project.company_id == company))
+            charges |= items
+            held += waiting
         action = {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'list,form',
                   'views': [(False, 'list'), (False, 'form')], 'name': _('Internal hire charges prepared'),
                   'domain': [('id', 'in', charges.ids)]}
@@ -350,14 +377,14 @@ class ResourceCharge(models.Model):
             family = charge.correction_of_id or charge
             if family.correction_ids.filtered(lambda row: row.state == 'prepared'):
                 raise UserError(self.env._('Finance decides on what this month already waits for first.'))
-            if charge.amount_by_finance:
-                # Finance's own amount for the booking: posted again as it is.
+            if charge.amount_by_finance or not booking:
+                # Finance's own amount for the booking, or items lent to a project: posted again as it is.
                 charge.write({'prepared_by': self.env.uid, 'prepared_at': fields.Datetime.now()})
                 charge._jakh_post()
                 created |= charge
             else:
                 created |= booking.with_company(booking.company_id)._jakh_prepare_charges(final=booking.state == 'completed', again=charge)
-            if booking.state == 'completed':
+            if booking and booking.state == 'completed':
                 booking._jakh_settle_charges()
             self.env['jakh.audit.event']._append(charge.company_id, 'resource_charge.prepared_again', charge, {'booking': booking.id})
         if not created:
@@ -375,6 +402,9 @@ class ResourceCharge(models.Model):
                 ('company_id', '=', company.id), ('state', 'in', ('approved', 'completed')),
                 ('resource_id.kind', '=', 'plant'), ('rate_basis', '!=', False)])
             charges, held = bookings._jakh_prepare_all()
+            items, waiting = self.sudo().with_company(company)._jakh_prepare_returnables(company)
+            charges |= items
+            held += waiting
             for reason in held:
                 _logger.warning('Internal hire charge not prepared: %s', reason)
             if charges:

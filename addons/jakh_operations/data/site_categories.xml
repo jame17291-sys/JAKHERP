@@ -17,6 +17,8 @@
     <record id="product_category_ppe" model="product.category"><field name="name">Personal protective equipment</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">preliminaries</field></record>
     <record id="product_category_cleaning_services" model="product.category"><field name="name">Cleaning and waste services</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">service</field><field name="jakh_cost_type">preliminaries</field></record>
     <record id="product_category_general_consumables" model="product.category"><field name="name">General consumables</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">material</field></record>
+    <!-- Haulage between sites and the yard (plan E5): its purchases are reported as transport. -->
+    <record id="product_category_haulage" model="product.category"><field name="name">Haulage and plant transport</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">service</field><field name="jakh_cost_type">equipment</field><field name="jakh_is_transport" eval="True"/></record>
     <record id="product_category_fuel" model="product.category"><field name="name">Fuel and lubricants</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">material</field></record>
   </data>
 </odoo>

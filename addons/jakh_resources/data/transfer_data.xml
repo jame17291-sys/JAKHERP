@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Plan E5: numbers of transfers between sites and of write-offs, and the monthly write-down of returnable stock. -->
+  <data noupdate="1">
+    <record id="seq_equipment_transfer" model="ir.sequence"><field name="name">Transfer between sites</field><field name="code">jakh.equipment.transfer</field><field name="prefix">TRF-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <record id="seq_returnable_writeoff" model="ir.sequence"><field name="name">Lost or damaged items</field><field name="code">jakh.returnable.writeoff</field><field name="prefix">WOF-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <!-- On the first of each month, prepare the write-down of the month that ended; Finance posts it (decision 10). -->
+    <record id="cron_prepare_returnable_writedown" model="ir.cron">
+      <field name="name">JAKH: prepare the write-down of returnable items</field>
+      <field name="model_id" ref="model_jakh_returnable_writedown"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_jakh_prepare()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">months</field>
+      <field name="nextcall" eval="(DateTime.now().replace(day=1, hour=2, minute=0, second=0) + relativedelta(months=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

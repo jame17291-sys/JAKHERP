@@ -13,8 +13,9 @@ largest share) gives the status and project on the machine's own form.
 Statuses, the first that applies:
 - Scrapped: archived, or with a scrap date.
 - Down for repair: an open breakdown request.
-- In transit: reserved for transfers between sites (a later slice), which will drive it from the
-  transfer document; a transit stock location cannot be the equipment's location (internal only).
+- In transit: dispatched on a transfer between sites and not received yet (plan E5). The transfer
+  document drives it, not a transit stock location (the equipment's location is internal only); the
+  releasing booking ended at dispatch, so the machine is on no project until it arrives.
 - Overdue return: nothing holds the machine now, and the booking that ended last is still allocated
   (its actuals not prepared, nor cancelled), so it has not been confirmed back from that project.
 - Idle on a project: booked for at least 7 days, and approved site diaries of the last 7 days name
@@ -41,6 +42,7 @@ from odoo.tools import SQL
 
 from odoo.addons.jakh_operations.models.resource_workflow import OWNERSHIP
 
+from .plant import HOLDING_STATES
 from .plant_categories import EQUIPMENT_TRACKING_CLASSES
 
 STATUSES = [
@@ -49,8 +51,6 @@ STATUSES = [
     ('scrapped', 'Scrapped'),
 ]
 IDLE_DAYS = 7
-# Bookings that hold their machine until their end: the allocation capacity check counts the same states.
-HOLDING_STATES = ('approved', 'completed')
 
 
 class EquipmentWhereabouts(models.Model):
@@ -68,6 +68,8 @@ class EquipmentWhereabouts(models.Model):
         'jakh.equipment.meter.reading': ['equipment_id', 'date', 'hours', 'source'],
         'jakh.site.diary.equipment': ['diary_id', 'equipment_id', 'hours'],
         'jakh.site.diary': ['date', 'state'],
+        'jakh.equipment.transfer': ['state'],
+        'jakh.equipment.transfer.line': ['transfer_id', 'equipment_id'],
     }
 
     equipment_id = fields.Many2one('maintenance.equipment', string='Equipment', readonly=True)
@@ -126,6 +128,11 @@ class EquipmentWhereabouts(models.Model):
                 SELECT holding.*, ROW_NUMBER() OVER (PARTITION BY holding.equipment_id
                                                      ORDER BY holding.capacity_percent DESC, holding.start_at, holding.assignment_id) = 1 AS headline
                   FROM (SELECT * FROM held UNION ALL SELECT * FROM last_ended WHERE overdue) holding
+            ), transit AS (
+                SELECT DISTINCT line.equipment_id
+                  FROM jakh_equipment_transfer_line line
+                  JOIN jakh_equipment_transfer transfer ON transfer.id = line.transfer_id
+                 WHERE line.equipment_id IS NOT NULL AND transfer.state = 'in_transit'
             ), breakdown AS (
                 SELECT DISTINCT equipment_id FROM maintenance_request
                  WHERE equipment_id IS NOT NULL AND maintenance_type = 'corrective' AND state NOT IN ('done', 'cancelled')
@@ -160,6 +167,7 @@ class EquipmentWhereabouts(models.Model):
                    booking.end_at AS expected_return,
                    CASE WHEN NOT e.active OR e.scrap_date IS NOT NULL THEN 'scrapped'
                         WHEN breakdown.equipment_id IS NOT NULL THEN 'down_for_repair'
+                        WHEN transit.equipment_id IS NOT NULL THEN 'in_transit'
                         WHEN booking.overdue THEN 'overdue'
                         WHEN booking.assignment_id IS NOT NULL AND booking.start_at <= %(since_at)s
                              AND (diary.worked <= 0
@@ -175,6 +183,7 @@ class EquipmentWhereabouts(models.Model):
               LEFT JOIN booking ON booking.equipment_id = e.id
               JOIN LATERAL (SELECT FALSE AS withheld UNION ALL SELECT TRUE WHERE booking.assignment_id IS NOT NULL) twin ON TRUE
               LEFT JOIN breakdown ON breakdown.equipment_id = e.id
+              LEFT JOIN transit ON transit.equipment_id = e.id
               LEFT JOIN meter ON meter.equipment_id = e.id
               LEFT JOIN diary ON diary.equipment_id = e.id
         )""", now=now, since=since.date(), since_at=since, holding=HOLDING_STATES, to_flush=flush)

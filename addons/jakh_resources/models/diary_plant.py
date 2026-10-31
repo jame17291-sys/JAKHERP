@@ -37,9 +37,8 @@ from odoo.tools import SQL
 
 from odoo.addons.jakh_operations.models.procurement import require_role
 
-from .plant import BOOKING_READERS
+from .plant import BOOKING_READERS, HOLDING_STATES
 from .plant_categories import EXPENSE_ACCOUNT_TYPES
-from .whereabouts import HOLDING_STATES
 
 IDLE_CAUSES = [
     ('no_work', 'No work for it'), ('breakdown', 'Breakdown'), ('weather', 'Weather'),
@@ -301,8 +300,8 @@ class ResourceAssignment(models.Model):
                 found |= booking._jakh_diary_lines() | Lines.search([('assignment_id', '=', booking.id)])
         return found._jakh_relink()
 
-    def action_approve(self):
-        result = super().action_approve()
+    def _jakh_allocate(self, check_budget=True):
+        result = super()._jakh_allocate(check_budget=check_budget)
         self._jakh_relink_diary_lines()
         return result
 

@@ -53,6 +53,11 @@ class TestArabicCatalogs(unittest.TestCase):
                 for entry in catalog:
                     self.assertRegex(entry.comment, r'^modules?: \w+',
                                      'Native translation import requires the module marker: ' + entry.msgid)
+                    for path, line in entry.occurrences:
+                        # The native reader parses a code reference's line number; without one the whole
+                        # catalog fails to load (31 October 2026).
+                        if path.startswith('code:'):
+                            self.assertTrue(line.isdigit(), 'A code reference needs its line number: %s (%s)' % (path, entry.msgid))
                     pattern = PLACEHOLDER if entry.msgid in interpolated or 'python-format' in entry.flags else UNAMBIGUOUS_PLACEHOLDER
                     self.assertEqual(sorted(pattern.findall(entry.msgid)),
                                      sorted(pattern.findall(entry.msgstr)), entry.msgid)

@@ -20192,3 +20192,79 @@ msgstr "26 يوم عمل"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__rate_tz
 msgid "Day count time zone"
 msgstr "المنطقة الزمنية لاحتساب الأيام"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "%s is lent to projects, not issued: transfer it to the project's returnable items on site."
+msgstr "%s يُعار للمشاريع ولا يُصرف: انقله إلى المواد القابلة للإرجاع في موقع المشروع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Choose a WBS line of this project for its returnable items."
+msgstr "اختر بند هيكل تجزئة عمل من هذا المشروع لمواده القابلة للإرجاع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Create the site store of %s first: items lent to it are held beside it."
+msgstr "أنشئ مخزن موقع %s أولًا: تُحفظ المواد المُعارة له بجانبه."
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_haulage
+msgid "Haulage and plant transport"
+msgstr "النقل الثقيل ونقل الآليات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_product_category__jakh_is_transport
+msgid "Haulage and transport"
+msgstr "النقل الثقيل والنقل"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_stock_location
+msgid "Inventory Location"
+msgstr "موقع المخزون"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Items on loan to a project are not issued from its returnable items on site."
+msgstr "لا تُصرف المواد المُعارة لمشروع من مواده القابلة للإرجاع في الموقع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_product_category__jakh_is_transport
+msgid "Purchases of these products move plant and materials between sites. Their cost is reported as transport, on the project that pays for the move. Empty: the parent category's."
+msgstr "مشتريات هذه المنتجات تنقل الآليات والمواد بين المواقع. تُسجَّل تكلفتها نقلًا، على المشروع الذي يدفع ثمن النقل. فارغ: ما تحدده الفئة الأم."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_location__jakh_returnable_project_id
+msgid "Returnable items of project"
+msgstr "المواد القابلة للإرجاع للمشروع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_returnable_location_id
+msgid "Returnable items on site"
+msgstr "المواد القابلة للإرجاع في الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_stock_location__jakh_returnable_project_id
+msgid "Set on the location that holds items lent to this project."
+msgstr "يُحدَّد على الموقع الذي يحفظ المواد المُعارة لهذا المشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_project_project__jakh_returnable_wbs_id
+msgid "The WBS line charged for returnable items and tools lent to the project, such as a preliminaries line."
+msgstr "بند هيكل تجزئة العمل الذي تُحمَّل عليه المواد القابلة للإرجاع والعدد المُعارة للمشروع، مثل بند الأعمال التمهيدية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_returnable_wbs_id
+msgid "WBS line for returnable items"
+msgstr "بند هيكل تجزئة العمل للمواد القابلة للإرجاع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_project_project__jakh_returnable_location_id
+msgid "Where items lent to the project are held: company stock outside the site store's stock, so material requests never issue them. Created with the site store."
+msgstr "مكان حفظ المواد المُعارة للمشروع: مخزون الشركة خارج مخزون مخزن الموقع، فلا تصرفها طلبات المواد أبدًا. يُنشأ مع مخزن الموقع."

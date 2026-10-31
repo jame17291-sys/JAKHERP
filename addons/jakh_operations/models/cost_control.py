@@ -60,6 +60,19 @@ class ProductCategory(models.Model):
                                                 'assigned. Returnable: lent to a project and charged by quantity and days. Tracked by serial '
                                                 'number: each item lent and followed on its own. Service: not stocked. Empty: the parent category\'s.')
 
+    jakh_is_transport = fields.Boolean(string='Haulage and transport',
+                                       help='Purchases of these products move plant and materials between sites. Their cost is reported '
+                                            'as transport, on the project that pays for the move. Empty: the parent category\'s.')
+
+    def _jakh_is_transport(self):
+        """Whether this category, or a parent, is haulage and transport (plan E5)."""
+        category = self[:1]
+        while category:
+            if category.jakh_is_transport:
+                return True
+            category = category.parent_id
+        return False
+
     def _jakh_cost_type(self):
         """This category's cost type, or the nearest parent's."""
         category = self[:1]

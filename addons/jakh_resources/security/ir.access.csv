@@ -71,3 +71,38 @@ managed_readonly_jakh_diary_cause_change,managed readonly jakh diary cause chang
 early_return_manager,Directors record early returns,jakh.resource.early.return,jakh_core.group_manager,crud,
 early_return_pm,Project managers record early returns,jakh.resource.early.return,jakh_core.group_project_manager,crud,
 managed_readonly_jakh_resource_early_return,managed readonly jakh resource early return,jakh.resource.early.return,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_transfer_plant,Plant team prepares transfers between sites,jakh.equipment.transfer,jakh_core.group_plant,cru,
+equipment_transfer_manager,Directors prepare and consent to transfers between sites,jakh.equipment.transfer,jakh_core.group_manager,crud,
+equipment_transfer_pm,Project managers prepare and consent to transfers of their projects,jakh.equipment.transfer,jakh_core.group_project_manager,crud,
+equipment_transfer_finance,Finance reads transfers between sites,jakh.equipment.transfer,jakh_core.group_finance,r,
+auditor_read_jakh_equipment_transfer,auditor read jakh equipment transfer,jakh.equipment.transfer,jakh_core.group_auditor,r,
+equipment_transfer_company,Transfers between sites company scope,jakh.equipment.transfer,,crud,"[('company_id', 'in', company_ids)]"
+equipment_transfer_project,Transfers between sites project scope,jakh.equipment.transfer,,crud,"['|', ('from_project_id', 'access', 'read'), ('to_project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_transfer,managed readonly jakh equipment transfer,jakh.equipment.transfer,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_transfer_line_plant,Plant team lists what a transfer moves,jakh.equipment.transfer.line,jakh_core.group_plant,crud,
+equipment_transfer_line_manager,Directors list what a transfer moves,jakh.equipment.transfer.line,jakh_core.group_manager,crud,
+equipment_transfer_line_pm,Project managers list what a transfer moves,jakh.equipment.transfer.line,jakh_core.group_project_manager,crud,
+equipment_transfer_line_finance,Finance reads what transfers move,jakh.equipment.transfer.line,jakh_core.group_finance,r,
+auditor_read_jakh_equipment_transfer_line,auditor read jakh equipment transfer line,jakh.equipment.transfer.line,jakh_core.group_auditor,r,
+equipment_transfer_line_company,Transfer lines company scope,jakh.equipment.transfer.line,,crud,"[('company_id', 'in', company_ids)]"
+equipment_transfer_line_project,Transfer lines project scope,jakh.equipment.transfer.line,,crud,"['|', ('transfer_id.from_project_id', 'access', 'read'), ('transfer_id.to_project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_transfer_line,managed readonly jakh equipment transfer line,jakh.equipment.transfer.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+returnable_writeoff_plant,Plant team records and confirms lost or damaged returnable items,jakh.returnable.writeoff,jakh_core.group_plant,cru,
+returnable_writeoff_manager,Directors record and confirm lost or damaged returnable items,jakh.returnable.writeoff,jakh_core.group_manager,crud,
+returnable_writeoff_pm,Project managers record lost or damaged returnable items,jakh.returnable.writeoff,jakh_core.group_project_manager,crud,
+returnable_writeoff_finance,Finance assesses and approves write-offs of returnable items,jakh.returnable.writeoff,jakh_core.group_finance,ru,
+auditor_read_jakh_returnable_writeoff,auditor read jakh returnable writeoff,jakh.returnable.writeoff,jakh_core.group_auditor,r,
+returnable_writeoff_company,Write-offs of returnable items company scope,jakh.returnable.writeoff,,crud,"[('company_id', 'in', company_ids)]"
+returnable_writeoff_project,Write-offs of returnable items project scope,jakh.returnable.writeoff,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_returnable_writeoff,managed readonly jakh returnable writeoff,jakh.returnable.writeoff,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+returnable_writedown_finance,Finance posts the write-down of returnable stock,jakh.returnable.writedown,jakh_core.group_finance,r,
+returnable_writedown_manager,Directors read the write-down of returnable stock,jakh.returnable.writedown,jakh_core.group_manager,r,
+auditor_read_jakh_returnable_writedown,auditor read jakh returnable writedown,jakh.returnable.writedown,jakh_core.group_auditor,r,
+returnable_writedown_company,Write-downs of returnable stock company scope,jakh.returnable.writedown,,r,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_returnable_writedown,managed readonly jakh returnable writedown,jakh.returnable.writedown,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+returnable_writedown_line_finance,Finance reads the items of a write-down,jakh.returnable.writedown.line,jakh_core.group_finance,r,
+returnable_writedown_line_manager,Directors read the items of a write-down,jakh.returnable.writedown.line,jakh_core.group_manager,r,
+auditor_read_jakh_returnable_writedown_line,auditor read jakh returnable writedown line,jakh.returnable.writedown.line,jakh_core.group_auditor,r,
+returnable_writedown_line_company,Write-down items company scope,jakh.returnable.writedown.line,,r,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_returnable_writedown_line,managed readonly jakh returnable writedown line,jakh.returnable.writedown.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+product_category_finance,Finance sets the useful life of returnable items,product.category,jakh_core.group_finance,u,

@@ -10,6 +10,8 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 OPEN_BREAKDOWN = [('maintenance_type', '=', 'corrective'), ('state', 'not in', ['done', 'cancelled'])]
+# Bookings that hold their machine until their end: the allocation capacity check counts the same states.
+HOLDING_STATES = ('approved', 'completed')
 # The roles that may read plant register entries and bookings (jakh_operations' access rows).
 BOOKING_READERS = ('jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,'
                    'jakh_core.group_plant,jakh_core.group_planner,jakh_core.group_auditor')
@@ -62,12 +64,13 @@ class SiteResource(models.Model):
 class ResourceAssignment(models.Model):
     _inherit = 'jakh.resource.assignment'
 
-    def action_approve(self):
+    def _jakh_allocate(self, check_budget=True):
+        # Allocating by hand and a transfer's arrival (plan E5) both refuse a machine broken down or scrapped.
         for row in self.filtered(lambda booking: booking.state == 'draft'):
             obstacle = row.resource_id._jakh_booking_obstacle()
             if obstacle:
                 raise UserError(obstacle)
-        return super().action_approve()
+        return super()._jakh_allocate(check_budget=check_budget)
 
 
 class MaintenanceEquipment(models.Model):

@@ -106,6 +106,8 @@
       <group string="Site store" name="jakh_site_store" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_storekeeper">
         <field name="jakh_warehouse_id" options="{'no_create': True}"/>
         <button name="action_jakh_create_store" type="object" string="Create the site store" class="btn-secondary" invisible="jakh_warehouse_id" colspan="2"/>
+        <field name="jakh_returnable_location_id" invisible="not jakh_returnable_location_id"/>
+        <field name="jakh_returnable_wbs_id" options="{'no_create': True}"/>
       </group>
     </xpath>
   </field></record>

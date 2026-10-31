@@ -318,9 +318,10 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   last is still allocated, neither closed with its actuals nor cancelled, so it has not been confirmed
   back: it keeps that project and its booked-until date, and "Due back within 7 days" lists it); idle
   on a project (booked for at least 7 days, and the hour meter, read in the last 7 days, has not moved
-  since the reading before them); on a project; hired in, not booked; available. In transit is
-  reserved for transfers, which will set it from the transfer document rather than from a transit
-  stock location (the equipment's location accepts internal locations only). Idle reads the hour
+  since the reading before them); on a project; hired in, not booked; available. In transit (after
+  down for repair) comes from transfers between sites (S07): dispatched and not yet received, read from
+  the transfer document rather than from a transit stock location (the equipment's location accepts
+  internal locations only). Idle reads the hour
   meter until site diaries name their units (E3); a machine never read stays on a project. A machine
   shared by projects at part capacity has one row per project with its share; the largest share is
   its main row, which gives the status and project on its own form.
@@ -520,6 +521,85 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   project accountants the charges, planners the plant hours; Directors, the CFO, accountants and auditors
   through their full menu.
 
+### S07 — Transfers between sites and returnable items on site (built 31 October)
+
+- **Transfers between sites** (`jakh.equipment.transfer`; Plant & Equipment › Requests › Transfers between
+  sites). One document moves machines of the plant register, and returnable items or tools, from one project
+  to another, from the plant yard to a project, or back to the yard. The plant team, project managers and
+  Directors prepare it; nobody gains rights on bookings or stock (decision 3): dispatch and arrival check the
+  caller's role, then end, book and move as superuser, and the real user is recorded on the transfer, on the
+  receiving booking ("Allocated by") and in the audit trail.
+- **Consent on the transfer** (critique 10, 66; the approval engine is not changed). The releasing project's
+  manager releases, the receiving project's manager accepts and the plant team (the Plant & Equipment
+  Manager) approves; only the consents the transfer needs are asked (no releasing project from the yard, no
+  receiving one back to it). A Director stands in for a project manager, or for the plant team, so a step is
+  never left empty (critique 7); whoever submitted the transfer consents to none of it, and the plant team's
+  consent and the projects' consents are given by different people. Any of them may send it back to draft,
+  which clears the consents.
+- **Budget at approval, not arrival** (critique 40). When the last consent is given, the receiving bookings
+  are checked as they will be booked from the planned arrival: the machine's breakdown or scrap, its capacity
+  across all projects (the booking the transfer ends does not count), and the company's budget check on the
+  receiving WBS line. Blocked, the transfer stays waiting for consent; the plant team is told which WBS line
+  lacks budget, never the amounts (decision 2). Arrival then always books, whatever the budget mode says.
+- **Cost follows location from the transfer on; past charges never move.** At dispatch the releasing
+  project's booking ends (the audited early close), its final month is charged and the booking completed by
+  its charges (a machine charged by the hour whose months no approved site diary covers needs its hours on
+  the transfer line), and the commitment it no longer needs is released; its earlier charges and facts stay
+  exactly as they were. At arrival the receiving project's booking is allocated from that moment, at the rate
+  card in force then, with its commitment. The days in transit are charged to neither project (decision 8),
+  and the where-is shows the machine in transit, on no project, until it arrives. A registered machine's
+  stock location follows it to the receiving project's store, or the yard.
+- **Transport** (decision 8; critique 39). A haulier on a purchase order, or the supplier delivers (its price
+  includes the move). Inbound transport is charged to the receiving project, the return to the yard to the
+  releasing project; a project manager may charge a move between projects to the releasing project instead.
+  The haulier's order line is raised through purchasing on a WBS line of the paying project, for a product of
+  a haulage and transport category (seeded: "Haulage and plant transport"), and linked on the transfer (people
+  with financial data see it); its commitment, receipt and bill are reported with the cost source transport.
+  Moves in the company's own vehicles are not in this version: vehicles are not bookable plant yet.
+- **Borrowing from a sister company is out of this version** (decision 17). Another legal entity lends under
+  intercompany invoices, with 5% UAE VAT unless both are in one VAT group; a transfer stays within one legal
+  entity and refuses a project of another.
+- **Returnable items on site** (critique 33). With its store, a project gets a "Returnable items on site"
+  location beside the store's stock location, never inside it (projects whose store existed before get it on
+  first use). Items lent there stay company stock, which material requests neither count nor issue. Material
+  requests and site material requests refuse returnable and serialised products (they are lent, not issued),
+  and never issue from a returnable location; tools counted by quantity may still be issued. Plant &
+  Equipment › Register › Returnable items on site lists what each project holds (storekeepers see it too).
+  Transfers move items as dated stock moves through a transit location: out of the releasing project's
+  location (or the yard, a company setting) at dispatch, into the receiving one's at arrival.
+- **Charged by quantity and days** (decision 5). Returnable and serialised items held on a project are
+  charged month by month: the quantity held at the end of each day, from the opening balance and the dated
+  stock moves of the location (no daily snapshot), counted as decision 6 counts the rate's basis (working days
+  on the company calendar without public holidays for day and week rates; the calendar month, or 26 working
+  days, for month rates), at the approved internal rate card of the item's product category (or its parent's)
+  in force on the month's first day. They are charged to the project's "WBS line for returnable items" (on the
+  project form; a transfer of items to a project needs it). Tools counted by quantity are charged once when
+  they arrive on a project: a share of their unit cost per item, at most a cap (both Finance settings). The
+  monthly run and "Prepare internal hire charges" charge the months that have ended; each charge prepares a
+  verified plant feed on Finance's journal and accounts for returnable items (Dr the project's cost / Cr a
+  recovery account on the plant cost centre), which Finance accepts. A month is charged once; Finance corrects
+  an accepted charge through a cost correction of its feed. The plant team sees quantities, never amounts.
+- **Lost or damaged items** (decision 11; Plant & Equipment › Register › Lost or damaged items). Items lost on
+  site, or damaged beyond fair wear, are charged to the project that held them. The plant team, a project
+  manager or a Director records it; the plant team (or a Director) confirms what happened, seeing quantities
+  only; Finance approves the cost. A lost item leaves stock for Finance's loss location (with an expense
+  valuation account), so its stock value is the project's cost; a damaged item stays, and the project pays its
+  assessed repair cost (entered by people with financial data), credited to the recovery account on the plant
+  cost centre. Both reach the ledger as actual cost with the cost source "Loss or damage". Whoever submitted a
+  write-off neither confirms nor approves it, and the confirmation and the approval are given by different
+  people.
+- **Returnable stock loses value** (decision 10; critique 28). Finance sets a useful life in months on product
+  categories (Finance-only). A monthly run prepares the write-down of the month that ended (Plant & Equipment ›
+  Hire charges › Write-down of returnable items; Finance may prepare it too): straight line, each item losing
+  its unit cost divided by the months it has left. Finance posts it: the items' unit cost falls (a native
+  valuation record) and the same amount moves from the stock valuation account to Finance's write-down account,
+  on the plant cost centre. Items at first-in-first-out cost are listed and not written down until their
+  category uses average or standard cost.
+- **Workspaces and catalogue.** The Plant & Equipment Manager and project managers see Transfers between
+  sites, Returnable items on site and Lost or damaged items; project accountants the write-offs and the
+  write-down; storekeepers Returnable items on site; Directors, the CFO, accountants and auditors through their
+  full menu. Catalogue entry Q08 (Transfers between sites) is available.
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).
@@ -531,4 +611,6 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 
 IoT or telematics feeds, predictive failure models, insurance and third-party inspection
 certificates (Phase 3's permit and expiry register). Hired-in plant and off-hire are now in scope,
-in the plant, mobilisation and reports plan above (owner decision, 31 October 2026).
+in the plant, mobilisation and reports plan above (owner decision, 31 October 2026). Borrowing plant or
+tools from a sister company is out of version 1 (owner decision 17): it is another legal entity, which
+needs intercompany invoices with 5% UAE VAT unless both companies are in one VAT group.

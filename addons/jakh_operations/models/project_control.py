@@ -349,6 +349,9 @@ class ProjectControlEntry(models.Model):
         site establishment is still hired in, and guarding is still a subcontract."""
         from .cost_control import product_cost_type
         product = line.product_id
+        if product.categ_id._jakh_is_transport():
+            # Haulage that moves plant between sites (plan E5): commitment, receipt and bill all say transport.
+            return 'transport'
         if not cost_type or cost_type == 'preliminaries':
             cost_type = product_cost_type(product)
         if cost_type == 'subcontract':

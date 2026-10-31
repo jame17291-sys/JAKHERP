@@ -27,7 +27,7 @@
     <field name="state">code</field><field name="code">records.action_release_selected()</field></record>
 
   <record id="product_category_form_cost_type" model="ir.ui.view"><field name="name">product.category.form.jakh.cost.type</field><field name="model">product.category</field><field name="inherit_id" ref="product.product_category_form_view"/><field name="arch" type="xml">
-    <xpath expr="//group[@name='first']" position="inside"><field name="jakh_cost_type"/><field name="jakh_tracking_class"/></xpath>
+    <xpath expr="//group[@name='first']" position="inside"><field name="jakh_cost_type"/><field name="jakh_tracking_class"/><field name="jakh_is_transport"/></xpath>
   </field></record>
   <record id="request_form_cost_type" model="ir.ui.view"><field name="name">jakh.purchase.request.form.cost.type</field><field name="model">jakh.purchase.request</field><field name="inherit_id" ref="request_form"/><field name="arch" type="xml">
     <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="after"><field name="cost_type"/></xpath>

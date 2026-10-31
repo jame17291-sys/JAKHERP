@@ -7,16 +7,29 @@
   controlled one-product material requests that stores issue against.
 - Material budget lines with a product compare the budgeted quantity with what was issued
   (net of returns) to that WBS line.
+
+Returnable items on site (31 October 2026, plan E5; critique 33). With its store, a project gets a
+"Returnable items on site" location: scaffold, props, fence panels and tools lent to the project stay
+company stock there, outside the store's stock location, so material requests never count them as stock
+to issue. Returnable and serialised products are lent (jakh_resources: transfers), never issued.
 """
 import re
 
 from odoo import api, fields, models, _
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .procurement import require_role
 
 # Who raises site material requests (the same roles that create single-product material requests).
 REQUESTERS = ['group_manager', 'group_project_manager', 'group_procurement']
+# Products of these site tracking classes are lent to projects, not issued (plan E5).
+LENT_CLASSES = ('returnable', 'serialised')
+
+
+def lent_product(product):
+    """Whether a product is lent to projects rather than issued: its category, or its parent's, says
+    returnable or tracked by serial number."""
+    return product.sudo().categ_id._jakh_tracking_class() in LENT_CLASSES
 
 
 class Project(models.Model):
@@ -24,13 +37,32 @@ class Project(models.Model):
 
     jakh_warehouse_id = fields.Many2one('stock.warehouse', string='Site store', check_company=True, copy=False,
                                         help="The project's own store. Requisitioned goods are received into it and site materials are issued from it.")
+    jakh_returnable_location_id = fields.Many2one('stock.location', string='Returnable items on site', readonly=True, copy=False,
+                                                  check_company=True,
+                                                  help='Where items lent to the project are held: company stock outside the site store\'s '
+                                                       'stock, so material requests never issue them. Created with the site store.')
+    jakh_returnable_wbs_id = fields.Many2one('jakh.wbs', string='WBS line for returnable items', copy=False, check_company=True,
+                                             domain="[('project_id', '=', id), ('state', '=', 'released')]",
+                                             help='The WBS line charged for returnable items and tools lent to the project, such as a '
+                                                  'preliminaries line.')
+
+    @api.constrains('jakh_returnable_wbs_id')
+    def _check_returnable_wbs(self):
+        if self.filtered(lambda project: project.jakh_returnable_wbs_id and project.jakh_returnable_wbs_id.project_id != project):
+            raise ValidationError(_('Choose a WBS line of this project for its returnable items.'))
 
     def action_jakh_create_store(self):
         require_role(self.env, ['group_manager', 'group_project_manager', 'group_storekeeper'])
+        return self._jakh_create_store()
+
+    def _jakh_create_store(self):
+        """Create the site store of these projects, with their location for returnable items. Callers
+        check the role; written as superuser."""
         # Archived warehouses keep their names and codes, so they count too.
         Warehouse = self.env['stock.warehouse'].sudo().with_context(active_test=False)
         for project in self:
             if project.jakh_warehouse_id:
+                project._jakh_returnable_location()
                 continue
             company = project.company_id or self.env.company
             base = re.sub(r'[^A-Z0-9]', '', (project.name or 'SITE').upper())[:3] or 'S'
@@ -45,14 +77,40 @@ class Project(models.Model):
             project.sudo().jakh_warehouse_id = warehouse
             project.sudo().message_post(body=_('Site store %(store)s created (code %(code)s).', store=warehouse.name, code=code),
                                         author_id=self.env.user.partner_id.id)
+            project._jakh_returnable_location()
         return True
+
+    def _jakh_returnable_location(self):
+        """The project's location for returnable items on site, created on first use for a project whose
+        store existed before 31 October 2026. It sits in the store's warehouse beside its stock location,
+        never inside it (critique 33), so it is company stock that material requests do not count."""
+        self.ensure_one()
+        project = self.sudo()
+        if project.jakh_returnable_location_id:
+            return project.jakh_returnable_location_id
+        warehouse = project.jakh_warehouse_id
+        if not warehouse:
+            raise UserError(_('Create the site store of %s first: items lent to it are held beside it.', project.display_name))
+        location = self.env['stock.location'].sudo().create({
+            'name': _('Returnable items on site'), 'usage': 'internal', 'location_id': warehouse.view_location_id.id,
+            'company_id': warehouse.company_id.id, 'jakh_returnable_project_id': project.id})
+        project.jakh_returnable_location_id = location
+        return location
 
     def action_jakh_store_stock(self):
         self.ensure_one()
         if not self.jakh_warehouse_id:
             raise UserError(_('Create the site store first.'))
         return {'type': 'ir.actions.act_window', 'res_model': 'stock.quant', 'view_mode': 'list', 'name': _('Stock in %s', self.jakh_warehouse_id.name),
-                'domain': [('location_id', 'child_of', self.jakh_warehouse_id.view_location_id.id), ('location_id.usage', '=', 'internal')]}
+                'domain': [('location_id', 'child_of', self.jakh_warehouse_id.view_location_id.id), ('location_id.usage', '=', 'internal'),
+                           ('location_id.jakh_returnable_project_id', '=', False)]}
+
+
+class StockLocation(models.Model):
+    _inherit = 'stock.location'
+
+    jakh_returnable_project_id = fields.Many2one('project.project', string='Returnable items of project', readonly=True, index='btree_not_null',
+                                                 copy=False, help='Set on the location that holds items lent to this project.')
 
 
 class Warehouse(models.Model):
@@ -96,6 +154,17 @@ class MaterialRequest(models.Model):
         store = self.project_id.jakh_warehouse_id
         if store and not self.source_location_id:
             self.source_location_id = store.lot_stock_id
+
+    @api.constrains('product_id', 'source_location_id')
+    def _check_not_lent(self):
+        # Returnable and serialised items are lent through transfers and stay company stock; issuing
+        # them would expense them in full (critique 33 of the plant plan).
+        for row in self:
+            if row.product_id and lent_product(row.product_id):
+                raise ValidationError(_('%s is lent to projects, not issued: transfer it to the project\'s returnable items on site.',
+                                        row.product_id.display_name))
+            if row.source_location_id.sudo().jakh_returnable_project_id:
+                raise ValidationError(_('Items on loan to a project are not issued from its returnable items on site.'))
 
 
 class MaterialRequestBatch(models.Model):
@@ -203,6 +272,13 @@ class MaterialRequestBatchLine(models.Model):
         if self.batch_id.filtered('request_ids'):
             raise AccessError(_('A submitted material request is changed through its individual requests.'))
         return super().unlink()
+
+    @api.constrains('product_id')
+    def _check_not_lent(self):
+        for line in self:
+            if line.product_id and lent_product(line.product_id):
+                raise ValidationError(_('%s is lent to projects, not issued: transfer it to the project\'s returnable items on site.',
+                                        line.product_id.display_name))
 
     batch_id = fields.Many2one('jakh.material.request.batch', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='batch_id.company_id', store=True)

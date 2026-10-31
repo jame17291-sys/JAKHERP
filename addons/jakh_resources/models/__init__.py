@@ -8,9 +8,12 @@ from . import parts
 from . import plant
 from . import plant_categories
 from . import plant_rates
-from . import whereabouts
 from . import diary_plant
 from . import resource_charges
+from . import transfers
+from . import returnables
+# The where-is report reads the transfer tables, so its view is created after them.
+from . import whereabouts
 from . import role_centre
 from . import timesheet
 from . import labour_costing

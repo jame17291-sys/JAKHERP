@@ -43,7 +43,8 @@ class TestCostSource(TransactionCase):
         cls.ppe_category = Category.create({'name': 'QA site PPE', 'jakh_cost_type': 'preliminaries',
                                             'jakh_tracking_class': 'consumable', **valuation})
         cls.materials = Category.create({'name': 'QA site materials', **valuation})
-        props = Category.create({'name': 'QA props', 'jakh_cost_type': 'equipment', 'jakh_tracking_class': 'returnable', **valuation})
+        # Tools counted by quantity may be issued; returnable items are lent, never issued (plan E5).
+        props = Category.create({'name': 'QA props', 'jakh_cost_type': 'equipment', 'jakh_tracking_class': 'quantity_tool', **valuation})
         cls.prop_parts = Category.create({'name': 'QA prop parts', 'parent_id': props.id, **valuation})
         Product = cls.env['product.product']
         cls.helmet = Product.create({'name': 'QA safety helmet', 'type': 'consu', 'is_storable': True, 'standard_price': 10,
@@ -167,7 +168,7 @@ class TestCostSource(TransactionCase):
 
     def test_purchase_defaults_follow_the_category_and_the_preliminaries_line(self):
         self.assertEqual(self.ppe_category._jakh_tracking_class(), 'consumable')
-        self.assertEqual(self.prop_parts._jakh_tracking_class(), 'returnable')
+        self.assertEqual(self.prop_parts._jakh_tracking_class(), 'quantity_tool')
         self.assertEqual(product_cost_type(self.helmet), 'preliminaries')
         self.assertEqual(product_cost_type(self.prop_pin), 'equipment')
         self.assertEqual(product_cost_type(self.cement), 'material')

@@ -23,6 +23,12 @@ entry's hourly rate. A booking's actual cost carries its commitment's cost sourc
 incurred net by source (hired in, borrowed or internal hire). From plan E3, jakh_resources charges plant
 bookings month by month (internal hire charges); completing one then charges what is left, and nobody
 types the actual cost of a hired-in or borrowed unit, whose supplier's bill is its cost.
+
+Transfers between sites (plan E5, critique 15 and 40): a transfer ends the releasing project's booking at
+dispatch and allocates the receiving project's booking at arrival, for whoever runs it (the plant team
+included, decision 3). Those server flows check their caller's role themselves and pass ``SERVER_BOOKING``
+in the context, which only Python code can carry; the budget check of the receiving booking ran when the
+transfer was approved, so arrival allocates without it (``_jakh_allocate(check_budget=False)``).
 """
 import math
 from datetime import UTC, timedelta
@@ -55,6 +61,10 @@ OWNERSHIP = [
     ('client_free_issue', 'Client free issue'), ('subcontractor', "Subcontractor's"),
 ]
 ZERO_RATE_OWNERSHIP = ('hired_in', 'borrowed')
+# Server flows that book units for their caller (transfers between sites, plan E5) put this object in the
+# context under '_jakh_server_booking': it skips only the role check of creating and changing bookings.
+# A Python object, so no client request can carry it.
+SERVER_BOOKING = object()
 
 
 class SiteResource(models.Model):
@@ -201,9 +211,13 @@ class ResourceAssignment(models.Model):
     _server_fields = {'state', 'approved_by', 'actual_feed_id', 'rate_basis', 'unit_rate', 'standby_rate', 'minimum_quantity',
                       'planned_quantity', 'actual_cost_override', 'rate_calendar_id', 'rate_month_count', 'rate_tz'}
 
+    def _jakh_server_booking(self):
+        return self.env.context.get('_jakh_server_booking') is SERVER_BOOKING
+
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager'])
+        if not self._jakh_server_booking():
+            require_role(self.env, ['group_manager', 'group_project_manager'])
         if (_has_server_defaults(self.env, self._server_fields | FINANCE_COST_FIELDS)
                 or any(set(values) & self._server_fields for values in values_list)):
             raise AccessError(_('Resource-allocation workflow values are assigned by server actions.'))
@@ -215,7 +229,8 @@ class ResourceAssignment(models.Model):
 
     def write(self, values):
         self.project_id._jakh_assert_open()
-        require_role(self.env, ['group_manager', 'group_project_manager'])
+        if not self._jakh_server_booking():
+            require_role(self.env, ['group_manager', 'group_project_manager'])
         if set(values) & self._server_fields:
             raise AccessError(_('Use the controlled allocation actions.'))
         if self.filtered(lambda row: row.state in ('completed', 'cancelled')):
@@ -468,33 +483,50 @@ class ResourceAssignment(models.Model):
                 'views': [(False, 'form')], 'target': 'new', 'name': _('Change actual cost'),
                 'context': {'jakh_assignment_id': self.id}}
 
-    def action_approve(self):
-        require_role(self.env, ['group_manager', 'group_project_manager'])
+    def _jakh_over_capacity(self, exclude=None):
+        """Whether this booking (saved or not) would take its resource beyond its capacity, counted across
+        every project of its legal entity; ``exclude`` are bookings that will no longer hold it (a booking a
+        transfer ends at dispatch). Only the answer is disclosed: foreign project details do not leave this
+        private server check."""
+        self.ensure_one()
+        domain = [('resource_id', '=', self.resource_id.id), ('company_id', '=', self.company_id.id),
+                  ('state', 'in', ['approved', 'completed']), ('start_at', '<', self.end_at), ('end_at', '>', self.start_at)]
+        excluded = (exclude or self.browse()).ids + ([self.id] if isinstance(self.id, int) else [])
+        if excluded:
+            domain.append(('id', 'not in', excluded))
+        others = self.sudo().search(domain)
+        points = {self.start_at, self.end_at}
+        for other in others:
+            points.update((max(self.start_at, other.start_at), min(self.end_at, other.end_at)))
+        for point in sorted(points)[:-1]:
+            total = self.capacity_percent + sum(other.capacity_percent for other in others if other.start_at <= point < other.end_at)
+            if total > 100 + 0.000001:
+                return True
+        return False
+
+    def _jakh_allocate(self, check_budget=True):
+        """Allocate draft bookings: capacity across the legal entity, the rate frozen, then the commitment
+        after the budget check (``check_budget``: a transfer checked it when it was approved, critique 40).
+        Callers check the role of who allocates."""
         for row in self:
             row.project_id._jakh_assert_open(); lock_records(row); lock_records(row.resource_id, budget=True)
             if row.state == 'approved':
                 continue
             if row.state != 'draft' or row.wbs_id.state != 'released' or not row.resource_id.active:
                 raise UserError(_('Allocate a draft assignment against a released WBS and available resource.'))
-            # Capacity is checked across every project in this permitted legal
-            # entity. Only the availability result is disclosed; foreign
-            # project details do not leave this private server check.
-            others = self.sudo().search([('resource_id', '=', row.resource_id.id), ('company_id', '=', row.company_id.id),
-                ('state', 'in', ['approved', 'completed']), ('id', '!=', row.id),
-                ('start_at', '<', row.end_at), ('end_at', '>', row.start_at)])
-            points = {row.start_at, row.end_at}
-            for other in others:
-                points.update((max(row.start_at, other.start_at), min(row.end_at, other.end_at)))
-            for point in sorted(points)[:-1]:
-                total = row.capacity_percent + sum(other.capacity_percent for other in others if other.start_at <= point < other.end_at)
-                if total > 100 + 0.000001:
-                    raise UserError(_('This resource is already allocated beyond its available capacity for the requested period.'))
+            if row._jakh_over_capacity():
+                raise UserError(_('This resource is already allocated beyond its available capacity for the requested period.'))
             # The rate in force is frozen with the booking; its commitment waits for the budget check.
             terms = row._jakh_allocation_terms()
             lock_records(row.wbs_id, budget=True)
             row._transition(state='approved', approved_by=self.env.user.id, **terms)
-            row._jakh_commit(row._jakh_rated_cost(row.planned_quantity), max(row.planned_quantity, row.minimum_quantity), check_budget=True)
+            row._jakh_commit(row._jakh_rated_cost(row.planned_quantity), max(row.planned_quantity, row.minimum_quantity),
+                             check_budget=check_budget)
         return True
+
+    def action_approve(self):
+        require_role(self.env, ['group_manager', 'group_project_manager'])
+        return self._jakh_allocate()
 
     def action_prepare_actual(self):
         require_role(self.env, ['group_manager', 'group_project_manager'])
