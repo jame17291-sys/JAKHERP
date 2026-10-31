@@ -18557,6 +18557,8 @@ msgstr "القيمة المعتمدة والمحتجزات واسترداد ال
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_forecast_analysis
 #: model:ir.ui.menu,name:jakh_operations.menu_forecast_analysis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_analysis_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_analysis_pivot
 msgid "Cost forecast analysis"
 msgstr "تحليل توقعات التكلفة"
 
@@ -18574,8 +18576,8 @@ msgstr "ضبط المستندات والمواصفات"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_forecast_analysis
-msgid "Forecast final cost by project and month, from the approved forecasts the cost report uses."
-msgstr "التكلفة النهائية المتوقعة حسب المشروع والشهر، من التوقعات المعتمدة التي يستخدمها تقرير التكلفة."
+msgid "Forecast final cost by project and WBS line: the latest approved forecast of each line, which the cost report (CVR) uses. Earlier revisions stay under Cost forecasts. Lines without an approved forecast are not listed; the CVR counts them at their revised budget."
+msgstr "التكلفة النهائية المتوقعة حسب المشروع وبند هيكل تقسيم العمل: أحدث توقع معتمد لكل بند، وهو الذي يستخدمه تقرير التكلفة والقيمة. تبقى المراجعات السابقة ضمن توقعات التكلفة. لا تظهر هنا البنود التي ليس لها توقع معتمد؛ إذ يحتسبها تقرير التكلفة والقيمة بميزانيتها المعدلة."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cashflow_report_form
@@ -18729,3 +18731,19 @@ msgstr "ما التُزم به لكل مورد ومقاول باطن وما سل
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_service_entry_analysis
 msgid "Work recorded against subcontract orders by subcontractor, project and month."
 msgstr "الأعمال المسجلة على أوامر المقاولات الفرعية حسب مقاول الباطن والمشروع والشهر."
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_finance_setup
+msgid "Finance set-up"
+msgstr "إعداد المالية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__is_current
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
+msgid "Used by the cost report"
+msgstr "يستخدمه تقرير التكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_forecast__is_current
+msgid "The latest approved forecast of its WBS line: the one the cost report (CVR) uses."
+msgstr "أحدث توقع معتمد لبند هيكل تقسيم العمل الخاص به: وهو الذي يستخدمه تقرير التكلفة والقيمة."

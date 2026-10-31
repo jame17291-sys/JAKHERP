@@ -11,10 +11,17 @@
   <menuitem id="menu_stores_analysis" name="Analysis" parent="jakh_core.menu_area_stores" sequence="90"/>
   <menuitem id="menu_plant_analysis" name="Analysis" parent="menu_area_plant" sequence="90"/>
 
-  <!-- Projects & Budgets -->
+  <!-- Projects & Budgets. A forecast is a revision: only the latest approved one of each WBS line
+       counts, as in the CVR, so the totals equal the CVR's forecast final cost of the lines that
+       have a forecast (the CVR takes the revised budget for the others). -->
+  <record id="forecast_analysis_pivot" model="ir.ui.view"><field name="name">jakh.project.forecast.analysis.pivot</field><field name="model">jakh.project.forecast</field><field name="priority">20</field><field name="arch" type="xml">
+    <pivot string="Cost forecast analysis"><field name="project_id" type="row"/><field name="wbs_id" type="row"/><field name="forecast_final_cost" type="measure" groups="jakh_core.group_financial"/></pivot></field></record>
+  <record id="forecast_analysis_graph" model="ir.ui.view"><field name="name">jakh.project.forecast.analysis.graph</field><field name="model">jakh.project.forecast</field><field name="priority">20</field><field name="arch" type="xml">
+    <graph string="Cost forecast analysis" type="bar"><field name="project_id"/><field name="forecast_final_cost" type="measure" groups="jakh_core.group_financial"/></graph></field></record>
   <record id="action_forecast_analysis" model="ir.actions.act_window"><field name="name">Cost forecast analysis</field><field name="res_model">jakh.project.forecast</field><field name="view_mode">pivot,graph,list,form</field>
-    <field name="context">{'search_default_state_approved': 1}</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No approved cost forecasts yet</p><p>Forecast final cost by project and month, from the approved forecasts the cost report uses.</p></field></record>
+    <field name="domain">[('is_current', '=', True)]</field>
+    <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'pivot', 'view_id': ref('forecast_analysis_pivot')}), (0, 0, {'sequence': 2, 'view_mode': 'graph', 'view_id': ref('forecast_analysis_graph')})]"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No approved cost forecasts yet</p><p>Forecast final cost by project and WBS line: the latest approved forecast of each line, which the cost report (CVR) uses. Earlier revisions stay under Cost forecasts. Lines without an approved forecast are not listed; the CVR counts them at their revised budget.</p></field></record>
   <menuitem id="menu_forecast_analysis" name="Cost forecast analysis" parent="menu_projects_analysis" action="action_forecast_analysis" sequence="10"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
   <record id="action_actual_feed_analysis" model="ir.actions.act_window"><field name="name">Labour &amp; plant cost analysis</field><field name="res_model">jakh.project.actual.feed</field><field name="view_mode">graph,pivot,list,form</field>

@@ -177,14 +177,16 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
 - **Data entry and set-up moved out.** Cost forecasts, Project cash forecasts and Budget by cost type
   sit under Projects & Budgets › WBS & Budgets. Financial statements (trial balance, ledger, aging and
   posted company cash movements in one report) sits in Finance & Accounting › Reporting, and Cash-flow
-  accounting policies in Finance › Configuration, which needs accounting-manager rights (the CFO and
-  the Director; accountants open a policy from the financial statements form). Project exceptions moved
+  accounting policies in Finance & Accounting › Finance set-up, which every Finance user sees
+  (accountants and project accountants prepare and approve the policies; the native Configuration
+  menu needs accounting-manager rights). Project exceptions moved
   to My Work, shown in every workspace their groups allow. Saved-dashboard set-up moved to Settings &
   Administration as Dashboard configuration.
 - **Duplicates removed.** The Variation register (now Commercial › Variations with its pivot and
   graph), Quality / HSE Reporting, Document Lifecycle Reporting (now Review turnaround, below), Posted
   Ledger (native Journal Entries) and the Company cash flow menu (a type of Financial statements; role
-  centres keep their shortcut to it). Schedule progress has one menu, under Projects & Budgets ›
+  centres keep their shortcut to it). Favourites saved on the Variation register or Posted Journal
+  Entries move to Variations and Journal Entries on upgrade. Schedule progress has one menu, under Projects & Budgets ›
   Schedule. Site resources stays: it is how Directors and Project Managers reach the register.
 - **An Analysis card in every area**, holding that area's pivots and graphs: Cost forecast analysis and
   Labour & plant cost analysis (Projects & Budgets), Payment certificate register (Commercial),
@@ -196,21 +198,37 @@ report catalogue. The owner accepted every default decision on 31 October 2026. 
   feeds, service entries, change events, claims, payment certificates, quality and HSE cases, document
   revisions, plant and labour bookings, approval history, requisitions, material requests and site
   diaries, replacing the count-only defaults. Money measures need financial-data rights, so plant and
-  stores people see quantities.
+  stores people see quantities. Figures that must not be added together stay apart: owner and
+  subcontract variations, our claims and the employer's, cash in and cash out, and each status in its
+  own column, so the approved column is what the CVR and Project cash flow read.
+- **Every analysis reconciles to the CVR.** A forecast is a revision, and a schedule update holds
+  cumulative-to-date values, so neither is ever added up: the Cost forecasts and Schedule progress
+  screens count documents by project, month and status. Cost forecast analysis reads only the latest
+  approved forecast of each WBS line, the one the CVR uses (approval keeps it flagged "Used by the cost
+  report"; the upgrade flags existing ones), so its total equals the CVR's forecast final cost of the
+  lines that have a forecast; the CVR takes the revised budget for the others. Planned and earned
+  value stay in the CVR until the earned value S-curve (R3). Cost ledger detail offers pivot and
+  list.
 - **One name per report**, on the menu, the role-centre shortcut, the PDF and the XLSX: Financial
   statements, BOQ & building cost report, Project cash flow, Schedule progress, Unbilled certificates,
   Cost ledger detail, Document revisions, Review turnaround. Role-centre shortcuts to JAKH screens read
   exactly like their menus, in English and Arabic.
 - **Native project margins for finance only** (decision 15): Project › Reporting › Margins and
-  Forecast Margins, and the Margins and Forecast Margins buttons on a project, need Finance rights as
-  well as Project reporting rights (of the reviewed designations, only the Director holds both), so
-  Project Managers and everyone else see the CVR's margin alone. They stay hidden even if an
-  update of the upstream module links its own group again. The native project profitability panel does
+  Forecast Margins, the Margins and Forecast Margins tabs, and the Real Costs and Estimated Costs
+  buttons on the project form, need Finance rights as well as their native Project rights (of the
+  reviewed designations, only the Director holds both), so Project Managers and everyone else see the
+  CVR's margin alone. They stay hidden even if an update of the upstream module links its own group
+  again. The native project profitability panel does
   not exist in this engine's Community edition, so there was nothing more to hide.
 - **Purchase analysis for procurement officers** (decision 16): Purchasing › Reporting › Purchase,
-  read-only, as before for purchase managers.
+  read-only, as before for purchase managers. An officer limited to assigned projects sees there only
+  the orders of those projects and orders with no requisition, as on the purchase orders.
 - **Workspaces** list each area's Analysis for the designations working there, and every designation
-  that reached a report in Reports still reaches it in its new place (tests check both).
+  that reached a report in Reports still reaches it in its new place, or the screen that replaced it
+  (tests check both): Site, Quality & HSE › Analysis for everyone who listed Reports, Variations for
+  Project Accountants and Tendering Managers, Site diary analysis for Planners. Budget by cost type
+  brings WBS & Budgets into the Commercial and Tendering Managers' workspaces. Workspaces an
+  administrator customised with Reports gain the new places on upgrade.
 
 ## Decisions taken by default (the owner may change them)
 

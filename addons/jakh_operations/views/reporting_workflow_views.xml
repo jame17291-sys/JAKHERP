@@ -107,8 +107,11 @@
     </field>
   </record>
   <record id="action_cashflow_policies" model="ir.actions.act_window"><field name="name">Cash-flow accounting policies</field><field name="res_model">jakh.cashflow.policy</field><field name="view_mode">list,form</field></record>
-  <!-- Configuration of the posted company cash movements report, with Finance's configuration. -->
-  <menuitem id="menu_cashflow_policies" name="Cash-flow accounting policies" parent="account.menu_finance_configuration" action="action_cashflow_policies" sequence="2" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+  <!-- Configuration of the posted company cash movements report. Finance prepares and approves
+       these policies, and the native Configuration menu needs accounting-manager rights, so they
+       sit in a Finance set-up menu of their own that Finance users see. -->
+  <menuitem id="menu_finance_setup" name="Finance set-up" parent="account.menu_finance" sequence="34" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+  <menuitem id="menu_cashflow_policies" name="Cash-flow accounting policies" parent="menu_finance_setup" action="action_cashflow_policies" sequence="10" groups="jakh_core.group_manager,jakh_core.group_finance"/>
   <record id="financial_report_workflow_form" model="ir.ui.view">
     <field name="name">jakh.financial.report.workflow.form</field><field name="model">jakh.financial.report</field><field name="inherit_id" ref="financial_report_form"/>
     <field name="arch" type="xml">

@@ -485,8 +485,12 @@ class ProjectForecast(models.Model):
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True)
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
+    # Forecasts are revisions: adding them up counts a WBS line once per revision. Analyses read
+    # only the forecast the cost report uses, which approval keeps flagged (31 October 2026).
+    is_current = fields.Boolean('Used by the cost report', readonly=True, copy=False, index=True,
+        help='The latest approved forecast of its WBS line: the one the cost report (CVR) uses.')
 
-    _server_fields = {'state', 'approved_by', 'approved_at'}
+    _server_fields = {'state', 'approved_by', 'approved_at', 'is_current'}
     _nonnegative = models.Constraint('CHECK(forecast_final_cost >= 0)', 'Forecast final cost cannot be negative.')
 
     @api.model_create_multi
@@ -547,7 +551,27 @@ class ProjectForecast(models.Model):
                 entry_date=row.as_of_date, notes=row.basis,
             )
             row._transition(state='approved', approved_by=self.env.user.id, approved_at=fields.Datetime.now())
+            self._jakh_mark_current(row.wbs_id)
         return True
+
+    @api.model
+    def _jakh_mark_current(self, wbs):
+        """Flag, per WBS line, the approved forecast the cost report uses: the source of the latest
+        forecast fact by date, then by recording order, exactly as the CVR picks it."""
+        if not wbs:
+            return
+        # The flag is server bookkeeping on forecasts of the WBS lines just approved (or, in the
+        # upgrade, every line with a forecast); elevation reads their facts and sets the flag only.
+        Entry = self.env['jakh.project.control.entry'].sudo()
+        latest = {}
+        for entry in Entry.search([('wbs_id', 'in', wbs.ids), ('entry_type', '=', 'forecast_final_cost')],
+                                  order='date desc, id desc'):
+            latest.setdefault(entry.wbs_id.id, entry)
+        current = {entry.source_id for entry in latest.values() if entry.source_model == self._name}
+        for row in self.sudo().search([('wbs_id', 'in', wbs.ids), '|', ('is_current', '=', True), ('id', 'in', list(current))]):
+            flag = row.id in current and row.state == 'approved'
+            if row.is_current != flag:
+                super(ProjectForecast, row).write({'is_current': flag})
 
     def action_reject(self):
         require_role(self.env, ['group_manager', 'group_finance'])

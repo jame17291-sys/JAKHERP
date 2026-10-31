@@ -6,7 +6,7 @@ always see every menu. Presets nobody customised follow the reviewed defaults
 below, resolved when menus load, so menus added by later modules join their
 workspace without a data migration.
 """
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 
 from .foundation import FINANCE_ONLY_MARGIN_ACTIONS, FINANCE_ONLY_MARGIN_MENUS
 
@@ -33,6 +33,17 @@ PROCUREMENT_ANALYSIS = 'jakh_operations.menu_procurement_analysis'
 STORES_ANALYSIS = 'jakh_operations.menu_stores_analysis'
 PLANT_ANALYSIS = 'jakh_operations.menu_plant_analysis'
 SUBCONTRACTS_ANALYSIS = 'jakh_operations.menu_subcontracts_analysis'
+SITE_ANALYSIS = 'jakh_assurance.menu_site_analysis'
+# Reports that left the Reports area on 31 October 2026, and the screens that replaced its removed
+# duplicates (Variation register, Quality / HSE Reporting, Posted Ledger). Every designation that
+# lists Reports also lists where these are now, which tests check, and an upgrade adds them to
+# customised workspaces that listed Reports (_jakh_keep_moved_reports).
+REPORTS_MOVED_OUT = (
+    'jakh_operations.menu_forecasts', 'jakh_operations.menu_cash_forecasts', 'jakh_operations.menu_budget_lines',
+    'jakh_operations.menu_financial_report', 'jakh_operations.menu_cashflow_policies',
+    'jakh_operations.menu_variations', 'jakh_assurance.menu_case_analysis', 'jakh_assurance.menu_document_reports',
+    'account.menu_action_move_journal_line_form',
+)
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
                 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
@@ -45,9 +56,9 @@ _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_
 # listed (director, CFO, accountant, auditor) keep every menu their rights
 # allow. Menus of modules that are not installed are skipped. List only menus the designation's
 # own rights open: AP/AR clerks hold no JAKH cost data and Inventory Managers do not purchase.
-# Reports that left the Reports area on 31 October 2026 (cost forecasts, project cash forecasts
-# and budget lines under WBS & Budgets, financial statements in Finance) stay in reach: every
-# designation that listed Reports also lists their new place, which tests check.
+# Reports that left the Reports area on 31 October 2026 (REPORTS_MOVED_OUT) stay in reach: every
+# designation that listed Reports also lists their new place, which tests check. Budget by cost
+# type brings its parent, WBS & Budgets, which commercial and tendering managers may read.
 DEFAULT_WORKSPACES = {
     'quantity_surveyor': ('jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts', 'jakh_operations.menu_variations',
                           'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
@@ -59,9 +70,9 @@ DEFAULT_WORKSPACES = {
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
                            'jakh_operations.menu_purchase_requests'),
     'storekeeper': _STORES,
-    'inventory_manager': _STORES + (REPORTS,),
+    'inventory_manager': _STORES + (SITE_ANALYSIS, REPORTS),
     'procurement': _PROCUREMENT,
-    'purchase_manager': _PROCUREMENT + (REPORTS,),
+    'purchase_manager': _PROCUREMENT + (SITE_ANALYSIS, REPORTS),
     'subcontractor_manager': ('jakh_operations.menu_subcontract_finance',
                               'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses',
                               'jakh_operations.menu_service_reversals', 'jakh_operations.menu_project_contracts',
@@ -69,9 +80,11 @@ DEFAULT_WORKSPACES = {
     'commercial_manager': ('jakh_workflow.menu_project_onboarding', 'jakh_estimate.menu_estimates', 'jakh_operations.menu_project_contracts',
                            'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                            'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_bank_guarantees',
-                           'jakh_operations.menu_project_final_accounts', COMMERCIAL_ANALYSIS, 'jakh_operations.menu_budget_lines', REPORTS),
+                           'jakh_operations.menu_project_final_accounts', COMMERCIAL_ANALYSIS, 'jakh_operations.menu_budget_lines',
+                           SITE_ANALYSIS, REPORTS),
     'tendering_manager': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates', 'sale.sale_menu_root',
-                          'jakh_operations.menu_bank_guarantees', 'jakh_operations.menu_budget_lines', REPORTS),
+                          'jakh_operations.menu_bank_guarantees', 'jakh_operations.menu_variations', 'jakh_operations.menu_budget_lines',
+                          SITE_ANALYSIS, REPORTS),
     'estimator': ('jakh_workflow.menu_project_onboarding', 'crm.crm_menu_root', 'jakh_estimate.menu_estimates'),
     'project_manager': ('jakh_workflow.menu_project_onboarding', 'project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule',
                         'jakh_operations.menu_project_contracts',
@@ -85,16 +98,17 @@ DEFAULT_WORKSPACES = {
                         SUBCONTRACTS_ANALYSIS, REPORTS),
     'planner': ('project.menu_main_pm', 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
                 'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', PROJECTS_ANALYSIS, PLANT_ANALYSIS,
-                REPORTS),
+                SITE_ANALYSIS, REPORTS),
     'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
     'document_controller': ('jakh_core.menu_assurance', REPORTS),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds',
                            'jakh_resources.menu_labour_charge', 'jakh_operations.menu_cost_allocations',
-                           'jakh_operations.menu_landed_costs', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS, REPORTS),
+                           'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
+                           SITE_ANALYSIS, REPORTS),
     'ap_clerk': ('account.menu_finance',),
     'ar_clerk': ('account.menu_finance',),
-    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', REPORTS),
+    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', SITE_ANALYSIS, REPORTS),
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
                       'jakh_operations.menu_plant_register', PLANT_ANALYSIS),
@@ -134,6 +148,24 @@ class AccessPreset(models.Model):
         if self.workspace_customized:
             return self.sudo().workspace_menu_ids
         return _menus(self.env, DEFAULT_WORKSPACES.get(self.code, ()))
+
+    @api.model
+    def _jakh_keep_moved_reports(self):
+        """Customised workspaces that list Reports also list where its moved reports went.
+
+        Called by the jakh_operations upgrade to 20.0.6.2.0, once those menus exist. Presets that
+        follow the reviewed default need nothing: DEFAULT_WORKSPACES already lists them.
+        """
+        reports = self.env.ref(REPORTS, raise_if_not_found=False)
+        moved = _menus(self.env, REPORTS_MOVED_OUT)
+        if not reports or not moved:
+            return self.browse()
+        presets = self.sudo().search([('workspace_customized', '=', True), ('workspace_menu_ids', 'in', reports.ids)])
+        for preset in presets:
+            missing = moved - preset.workspace_menu_ids
+            if missing:
+                preset.write({'workspace_menu_ids': [Command.link(menu.id) for menu in missing]})
+        return presets
 
     @api.onchange('workspace_customized')
     def _onchange_workspace_customized(self):

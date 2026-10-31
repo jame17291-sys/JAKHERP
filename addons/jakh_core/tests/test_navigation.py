@@ -4,7 +4,8 @@ from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
 from odoo.addons.jakh_core.models.foundation import (
-    ADMINISTRATION_APPS, FINANCE_ONLY_MARGIN_ACTIONS, FINANCE_ONLY_MARGIN_MENUS, NATIVE_APPS, PROCUREMENT_ANALYSIS_MENUS)
+    ADMINISTRATION_APPS, FINANCE_ONLY_MARGIN_ACTIONS, FINANCE_ONLY_MARGIN_BUTTONS, FINANCE_ONLY_MARGIN_MENUS, NATIVE_APPS,
+    PROCUREMENT_ANALYSIS_MENUS)
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -133,6 +134,17 @@ class TestJakhNavigation(TransactionCase):
                     self.assertEqual(action.groups_ids, finance)
                     action.write({'groups_ids': [Command.link(project_managers.id)]})
                     self.assertFalse(action.with_user(manager).with_context(active_id=project.id).is_visible)
+        # The Real Costs and Estimated Costs buttons on the project form, shown to project managers
+        # natively, need Finance as well; the Director holds both.
+        buttons = [name for name in FINANCE_ONLY_MARGIN_BUTTONS if hasattr(self.env['project.project'], name)]
+        self.assertTrue(buttons)
+
+        def form(user):
+            return self.env['project.project'].with_user(user).get_views([(False, 'form')])['views']['form']['arch']
+        for name in buttons:
+            with self.subTest(button=name):
+                self.assertNotIn('name="%s"' % name, form(manager))
+                self.assertIn('name="%s"' % name, form(director))
 
     def test_procurement_officers_read_native_purchase_analysis(self):
         """Owner decision 16: read-only purchase analysis for procurement officers."""

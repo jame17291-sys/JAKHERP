@@ -1,26 +1,39 @@
 """Reports clean-up (R1, 31 October 2026): a grouped Reports hub, an Analysis card in every area,
 one name per report and no lost way in for any designation; fresh synthetic DB only."""
+import importlib.util
 import re
 
 from lxml import etree
 
 from odoo import Command
+from odoo.modules.module import get_module_path
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.jakh_core.models.dashboard import ROLE_FAMILIES
-from odoo.addons.jakh_core.models.workspace import DEFAULT_WORKSPACES, REPORTS
+from odoo.addons.jakh_core.models.workspace import DEFAULT_WORKSPACES, REPORTS, REPORTS_MOVED_OUT
 
 ARABIC = re.compile('[؀-ۿ]')
 # The only set-up screen allowed in Reports (critique 61): what runs when, for the reports there.
 SCHEDULES = 'jakh_operations.menu_report_schedules'
-# Reports that left the Reports area. A designation that reached them there still reaches them.
+# Reports that left the Reports area, and where they are now. A designation that reached them
+# there still reaches them (REPORTS_MOVED_OUT, with the screens that replaced removed duplicates).
 MOVED_REPORTS = {
     'jakh_operations.menu_financial_report': 'account.menu_finance_reports',
     'jakh_operations.menu_forecasts': 'jakh_core.menu_wbs',
     'jakh_operations.menu_cash_forecasts': 'jakh_core.menu_wbs',
     'jakh_operations.menu_budget_lines': 'jakh_core.menu_wbs',
     'jakh_operations.menu_project_threshold_alerts': 'jakh_core.menu_construction',
+    'jakh_operations.menu_cashflow_policies': 'jakh_operations.menu_finance_setup',
+    'jakh_assurance.menu_document_reports': 'jakh_assurance.menu_site_analysis',
+}
+# Data screens over revisions or cumulative status updates: their default pivot and graph count
+# documents and offer none of these as a summed measure.
+NOT_ADDED_UP = {
+    'jakh.project.forecast': ('forecast_final_cost', 'remaining_committed_cost', 'remaining_uncommitted_cost',
+                              'risk_allowance', 'actual_cost_snapshot', 'commitments_snapshot'),
+    'jakh.project.schedule.progress': ('planned_value', 'earned_value', 'progress_percent'),
 }
 # Each area's Analysis sub-menu and a report it holds.
 ANALYSIS = {
@@ -58,11 +71,13 @@ class TestReportsMenu(TransactionCase):
     def xmlid(self, record):
         return record.get_external_id().get(record.id, '')
 
-    def person(self, code, login):
+    def person(self, code, login, projects=None):
+        """A user set up through the access wizard; with ``projects``, limited to those projects."""
         preset = self.env['jakh.access.preset'].search([('code', '=', code)], limit=1)
+        scope = {'project_scope': 'assigned', 'project_ids': [Command.set(projects.ids)]} if projects else {'project_scope': 'company'}
         wizard = self.env['jakh.access.setup'].with_user(self.administrator).create({
             'preset_id': preset.id, 'company_ids': [Command.set(self.company.ids)],
-            'company_id': self.company.id, 'project_scope': 'company', 'name': login, 'login': login,
+            'company_id': self.company.id, 'name': login, 'login': login, **scope,
             'designation': code, 'lang': 'en_US', 'reason': 'Synthetic reports acceptance'})
         wizard.action_preview()
         wizard.action_apply()
@@ -113,7 +128,11 @@ class TestReportsMenu(TransactionCase):
         for xmlid, parent in MOVED_REPORTS.items():
             if self.ref(parent):
                 self.assertEqual(self.ref(xmlid).parent_id, self.ref(parent), xmlid)
-        self.assertEqual(self.ref('jakh_operations.menu_cashflow_policies').parent_id, self.ref('account.menu_finance_configuration'))
+        # Finance prepares cash-flow policies: their set-up menu needs Finance rights, not the
+        # accounting-manager rights of the native Configuration menu.
+        setup = self.ref('jakh_operations.menu_finance_setup')
+        self.assertEqual(setup.parent_id, self.ref('account.menu_finance'))
+        self.assertIn(self.ref('jakh_core.group_finance'), setup.group_ids)
         dashboards = self.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration')
         if dashboards:
             self.assertEqual(dashboards.parent_id, self.ref('jakh_core.menu_administration'), 'Dashboard set-up left Reports')
@@ -155,7 +174,8 @@ class TestReportsMenu(TransactionCase):
         self.env['ir.module.module'].search([('name', '=like', 'jakh_%'), ('state', '=', 'installed')]
                                             )._update_translations(['ar_001'], overwrite=True)
         renamed = ('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', 'spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration')
-        menus = self.report_menus() | self.Menu.browse([menu.id for menu in map(self.ref, (*MOVED_REPORTS, *renamed)) if menu])
+        moved = (*MOVED_REPORTS, *REPORTS_MOVED_OUT, 'jakh_operations.menu_finance_setup')
+        menus = self.report_menus() | self.Menu.browse([menu.id for menu in map(self.ref, (*moved, *renamed)) if menu])
         checked = 0
         for menu in menus:
             xmlid = self.xmlid(menu)
@@ -202,9 +222,10 @@ class TestReportsMenu(TransactionCase):
             visible = self.visible(user)
             workspace = DEFAULT_WORKSPACES.get(code)
             had_reports = workspace is None or REPORTS in workspace
-            for xmlid in MOVED_REPORTS:
+            # Moved reports, and the screens that replaced the duplicates removed from Reports.
+            for xmlid in REPORTS_MOVED_OUT:
                 menu = self.ref(xmlid)
-                if had_reports and menu.id in allowed:
+                if had_reports and menu and menu.id in allowed:
                     checked += 1
                     with self.subTest(designation=code, menu=xmlid):
                         self.assertIn(xmlid, visible, 'A report this designation reached in Reports is out of reach')
@@ -213,8 +234,11 @@ class TestReportsMenu(TransactionCase):
                     if menu.id in allowed:
                         with self.subTest(designation=code, menu=self.xmlid(menu)):
                             self.assertIn(self.xmlid(menu), visible)
-        self.assertTrue(checked)
-        # Each area's analysis reaches the people who work in it.
+        self.assertGreaterEqual(checked, 30)
+        # Each area's analysis reaches the people who work in it, and each replacement reaches the
+        # designations that used the removed entry: Finance its cash-flow policies, Project
+        # Accountants and Tendering Managers the variation register, everyone listing Reports the
+        # quality and HSE analysis.
         for code, xmlid in (('quantity_surveyor', 'jakh_operations.menu_certificate_register'),
                             ('procurement', 'jakh_operations.menu_requisition_analysis'),
                             ('storekeeper', 'jakh_operations.menu_material_request_analysis'),
@@ -223,7 +247,127 @@ class TestReportsMenu(TransactionCase):
                             ('quality_hse', 'jakh_assurance.menu_document_reports'),
                             ('document_controller', 'jakh_assurance.menu_document_reports'),
                             ('project_accountant', 'jakh_operations.menu_forecast_analysis'),
-                            ('planner', 'jakh_operations.menu_allocation_analysis')):
+                            ('planner', 'jakh_operations.menu_allocation_analysis'),
+                            ('planner', 'jakh_operations.menu_site_diary_analysis'),
+                            ('accountant', 'jakh_operations.menu_cashflow_policies'),
+                            ('project_accountant', 'jakh_operations.menu_cashflow_policies'),
+                            ('project_accountant', 'jakh_operations.menu_variations'),
+                            ('tendering_manager', 'jakh_operations.menu_variations'),
+                            ('hr_manager', 'jakh_assurance.menu_case_analysis'),
+                            ('purchase_manager', 'jakh_assurance.menu_document_reports'),
+                            ('commercial_manager', 'jakh_operations.menu_budget_lines')):
             if code in users:
                 with self.subTest(designation=code, menu=xmlid):
                     self.assertIn(xmlid, self.visible(users[code]))
+        # Budget by cost type brings its parent WBS & Budgets, which these managers may read.
+        for code in ('commercial_manager', 'tendering_manager'):
+            if code in users:
+                self.assertIn('jakh_core.menu_wbs', self.visible(users[code]))
+                self.assertTrue(self.env['jakh.wbs'].with_user(users[code]).has_access('read'))
+
+    def test_customised_workspaces_keep_the_reports_that_moved(self):
+        """The upgrade adds the new homes of moved reports to workspaces customised with Reports."""
+        planner = self.person('planner', 'qa.reports.custom.planner')
+        preset = planner.jakh_access_preset_id
+        schedule = self.ref('jakh_operations.menu_schedule')
+        preset.with_user(self.administrator).write({'workspace_customized': True, 'workspace_menu_ids': [
+            Command.set([schedule.id, self.ref(REPORTS).id])]})
+        self.assertNotIn('jakh_operations.menu_forecasts', self.visible(planner))
+        untouched = self.person('quantity_surveyor', 'qa.reports.custom.qs').jakh_access_preset_id
+        untouched.with_user(self.administrator).write({'workspace_customized': True, 'workspace_menu_ids': [Command.set(schedule.ids)]})
+        self.assertIn(preset, self.env['jakh.access.preset']._jakh_keep_moved_reports())
+        self.assertIn(self.ref('jakh_operations.menu_forecasts'), preset.workspace_menu_ids)
+        self.assertEqual(untouched.workspace_menu_ids, schedule, 'Only workspaces that listed Reports change')
+        visible = self.visible(planner)
+        for xmlid in ('jakh_operations.menu_forecasts', 'jakh_operations.menu_budget_lines', 'jakh_assurance.menu_case_analysis'):
+            self.assertIn(xmlid, visible)
+        kept = preset.workspace_menu_ids
+        self.env['jakh.access.preset']._jakh_keep_moved_reports()
+        self.assertEqual(preset.workspace_menu_ids, kept, 'Running it again changes nothing')
+
+    def test_upgrade_moves_saved_filters_of_removed_screens_and_flags_current_forecasts(self):
+        """The 20.0.6.2.0 upgrade script, run on this database: favourites follow the replacement."""
+        variations = self.ref('jakh_operations.action_variations')
+        stand_in = self.env['ir.actions.act_window'].create({'name': 'Variation register', 'res_model': 'jakh.project.variation'})
+        self.env['ir.model.data'].create({'module': 'jakh_operations', 'name': 'action_variation_register',
+                                          'model': stand_in._name, 'res_id': stand_in.id})
+        favourite = self.env['ir.filters'].create({'name': 'Approved by project', 'model_id': 'jakh.project.variation',
+                                                   'action_id': stand_in.id, 'domain': "[('state', '=', 'approved')]"})
+        path = get_module_path('jakh_operations') + '/migrations/20.0.6.2.0/post-migrate.py'
+        spec = importlib.util.spec_from_file_location('jakh_operations_post_migrate_20_0_6_2_0', path)
+        script = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(script)
+        script.migrate(self.env.cr, '20.0.6.1.0')
+        self.env.invalidate_all()
+        self.assertEqual(favourite.action_id.id, variations.id)
+        stand_in.unlink()
+        self.assertTrue(favourite.exists(), 'Removing the old action no longer deletes the favourite')
+
+    def test_revisions_and_cumulative_updates_are_never_added_up(self):
+        """Forecast revisions and cumulative schedule updates are counted, not summed, on their data
+        screens; the money analysis reads the forecast the CVR uses."""
+        director = self.person('director', 'qa.reports.measures.director')
+        for model, fields in NOT_ADDED_UP.items():
+            Model = self.env[model].with_user(director)
+            described = Model.fields_get(attributes=['type', 'aggregator'])
+            for view_type in ('pivot', 'graph'):
+                with self.subTest(model=model, view=view_type):
+                    arch = etree.fromstring(Model.get_views([(False, view_type)])['views'][view_type]['arch'])
+                    hidden = {node.get('name') for node in arch.iter('field') if node.get('invisible') in ('1', 'True')}
+                    measures = {node.get('name') for node in arch.iter('field') if node.get('type') == 'measure'}
+                    offered = {name for name, field in described.items() if field['type'] in ('integer', 'float', 'monetary')
+                               and field.get('aggregator') and name not in hidden}
+                    self.assertFalse(set(fields) & (offered | measures))
+        analysis = self.ref('jakh_operations.action_forecast_analysis')
+        self.assertEqual(safe_eval(analysis.domain), [('is_current', '=', True)])
+        self.assertEqual({view.view_id for view in analysis.view_ids},
+                         {self.ref('jakh_operations.forecast_analysis_pivot'), self.ref('jakh_operations.forecast_analysis_graph')})
+        # Revenue and cost variations, our claims and the employer's, cash in and out stay apart.
+        for model, first in (('jakh.project.variation', 'variation_type'), ('jakh.claim', 'party'),
+                             ('jakh.project.cash.forecast', 'cash_direction')):
+            arch = etree.fromstring(self.env[model].with_user(director).get_views([(False, 'pivot')])['views']['pivot']['arch'])
+            rows = [node.get('name') for node in arch.iter('field') if node.get('type') == 'row']
+            columns = [node.get('name') for node in arch.iter('field') if node.get('type') == 'col']
+            self.assertEqual(rows[0], first, model)
+            self.assertIn('state', columns, model)
+        self.assertNotIn('graph', self.ref('jakh_operations.action_commitments_by_supplier').view_mode.split(','))
+
+    def test_project_scoped_procurement_reads_only_its_projects_in_purchase_analysis(self):
+        """Decision 16 opened native purchase analysis to procurement officers. An officer limited to
+        assigned projects sees there only their projects' orders and orders with no requisition,
+        as on the purchase orders themselves."""
+        manager = new_test_user(self.env, login='qa.reports.purchase.director', groups='jakh_core.group_manager',
+                                company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        vendor = self.env['res.partner'].create({'name': 'Synthetic analysis supplier'})
+        product = self.env['product.product'].create({'name': 'Synthetic analysis material', 'type': 'consu', 'purchase_ok': True})
+        orders, projects = [], self.env['project.project']
+        for code in ('A', 'B'):
+            project = self.env['project.project'].with_user(manager).create({
+                'name': 'Synthetic analysis project ' + code, 'company_id': self.company.id, 'user_id': manager.id})
+            wbs = self.env['jakh.wbs'].with_user(manager).create({
+                'name': 'Supply ' + code, 'code': 'PA-' + code, 'project_id': project.id, 'budget_amount': 1000})
+            wbs.action_release()
+            request = self.env['jakh.purchase.request'].with_user(manager).create({
+                'name': 'PA-RQ-' + code, 'project_id': project.id, 'wbs_id': wbs.id, 'supplier_id': vendor.id,
+                'material_plan_reference': 'Approved plan ' + code,
+                'line_ids': [Command.create({'name': 'Supply ' + code, 'product_id': product.id,
+                                             'uom_id': product.uom_id.id, 'quantity': 2})]})
+            self.env['jakh.purchase.request.cost'].with_user(manager).create({'line_id': request.line_ids.id, 'unit_price': 100})
+            request.action_submit(); request.action_approve(); request.action_release()
+            orders.append(request.purchase_order_id)
+            projects |= project
+        direct = self.env['purchase.order'].with_user(manager).create({'partner_id': vendor.id, 'company_id': self.company.id})
+        self.env['purchase.order.line'].with_user(manager).create({
+            'order_id': direct.id, 'name': 'Yard stock', 'product_id': product.id, 'uom_id': product.uom_id.id,
+            'product_qty': 1, 'price_unit': 10})
+        domain = [('order_id', 'in', [orders[0].id, orders[1].id, direct.id])]
+        scoped = self.person('procurement', 'qa.reports.purchase.scoped', projects=projects[0])
+        everyone = self.person('procurement', 'qa.reports.purchase.company')
+        self.assertIn('purchase.purchase_report', self.visible(scoped))
+        self.assertEqual(set(self.env['purchase.report'].with_user(scoped).search(domain).order_id.ids), {orders[0].id, direct.id})
+        self.assertEqual(set(self.env['purchase.order'].with_user(scoped).search([('id', 'in', [order.id for order in orders] + direct.ids)]).ids),
+                         {orders[0].id, direct.id}, 'The same orders as on the purchase orders screen')
+        [[total]] = self.env['purchase.report'].with_user(scoped)._read_group(domain, aggregates=['untaxed_total:sum'])
+        self.assertEqual(total, 210, 'Totals leave out the other project too')
+        self.assertEqual(set(self.env['purchase.report'].with_user(everyone).search(domain).order_id.ids),
+                         {orders[0].id, orders[1].id, direct.id})

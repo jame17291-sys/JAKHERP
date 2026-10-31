@@ -41,7 +41,7 @@
     <pivot string="Commitments by supplier"><field name="partner_id" type="row"/><field name="entry_type" type="col"/><field name="amount" type="measure"/></pivot></field></record>
   <!-- Cost ledger detail (31 October 2026, formerly Commitments by supplier): the cost facts of the
        project-control ledger, by supplier first; Group by gives cost source, cost type, month or machine. -->
-  <record id="action_commitments_by_supplier" model="ir.actions.act_window"><field name="name">Cost ledger detail</field><field name="res_model">jakh.project.control.entry</field><field name="view_mode">pivot,list,graph</field>
+  <record id="action_commitments_by_supplier" model="ir.actions.act_window"><field name="name">Cost ledger detail</field><field name="res_model">jakh.project.control.entry</field><field name="view_mode">pivot,list</field>
     <field name="view_id" ref="control_entry_pivot_supplier"/><field name="domain">[('entry_type', 'in', ('commitment', 'receipt', 'actual_cost'))]</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cost facts yet</p><p>What each supplier and subcontractor has been committed, has delivered and has been paid for through bills, per project. Group by cost source, cost type, month or machine for the other views of the same facts.</p></field></record>
   <record id="action_location_budgets_all" model="ir.actions.act_window"><field name="name">Building &amp; location budgets</field><field name="res_model">jakh.boq.location.budget</field><field name="view_mode">list,form</field></record>

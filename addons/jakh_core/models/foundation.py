@@ -1,5 +1,7 @@
 import json
 
+from lxml import etree
+
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
@@ -26,13 +28,16 @@ RENAMED_NATIVE_MENUS = (
     ('spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration', 'Dashboard configuration'),
 )
 # Native analytic margins can disagree with the CVR, so only finance designations see them
-# (owner decision 15, 31 October 2026): the Project reporting menus and the margin buttons on
-# a project. Engine ids from sale_project and sale_project_margin. workspace.py hides them at
-# run time as well, because an update of those upstream modules links their own group again.
+# (owner decision 15, 31 October 2026): the Project reporting menus, the margin tabs and the
+# margin buttons on a project. Engine ids from sale_project and sale_project_margin. workspace.py
+# hides the menus and tabs at run time as well, because an update of those upstream modules
+# links their own group again; Project._get_view wraps the buttons.
 FINANCE_ONLY_MARGIN_MENUS = ('sale_project.analytic_margins_menu_project',
                              'sale_project_margin.analytic_projected_margins_menu_project')
 FINANCE_ONLY_MARGIN_ACTIONS = ('sale_project.project_embedded_action_project_actual_margin',
                                'sale_project_margin.project_embedded_action_project_projected_margin')
+# The Real Costs and Estimated Costs buttons on the project form (methods of those modules).
+FINANCE_ONLY_MARGIN_BUTTONS = ('action_real_margin', 'action_estimated_margin')
 # Procurement officers read native purchase analysis (owner decision 16). Purchase users can
 # already read the report model; only its menus were limited to purchase managers.
 PROCUREMENT_ANALYSIS_MENUS = ('purchase.purchase_report_main', 'purchase.purchase_report')
@@ -169,6 +174,22 @@ class Project(models.Model):
     jakh_country = fields.Selection([('sa', 'Saudi Arabia'), ('ae', 'United Arab Emirates')], string='Operating jurisdiction')
     jakh_wbs_ids = fields.One2many('jakh.wbs', 'project_id', string='WBS / Cost Control')
     jakh_source_ref = fields.Char(copy=False, index=True)
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        """The native margin buttons on a project need Finance rights as well (owner decision 15).
+
+        Each button keeps its own groups inside a Finance wrapper, so both apply. Done when the
+        view loads, not by an inherited view, because sale_project is not a dependency here.
+        """
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'form':
+            names = ' or '.join("@name='%s'" % name for name in FINANCE_ONLY_MARGIN_BUTTONS)
+            for button in arch.xpath('//button[%s]' % names):
+                wrapper = etree.Element('t', groups='jakh_core.group_finance')
+                button.addprevious(wrapper)
+                wrapper.append(button)
+        return arch, view
 
 
 class AuditEvent(models.Model):

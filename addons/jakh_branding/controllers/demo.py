@@ -203,9 +203,9 @@ def _fresh_report_link(env, manifest, key):
         return None
     labels = {
         'cvr': env._('New CVR snapshot'),
-        'construction_report': env._('New BOQ and building snapshot'),
-        'cash_report': env._('New project cash snapshot'),
-        'financial_report': env._('New posted ledger snapshot'),
+        'construction_report': env._('New BOQ & building cost report snapshot'),
+        'cash_report': env._('New project cash flow snapshot'),
+        'financial_report': env._('New financial statements snapshot'),
     }
     return {'label': labels[key], 'url': '/jakh/action-' + xmlid}
 
@@ -254,9 +254,9 @@ def _stage_catalog(env):
          _('Document control and assurance records retain their project links and review history. Visibility follows the same permissions as the native modules.'),
          [link('document', _('Controlled document')), link('document_revision', _('Document revision')), link('assurance', _('Quality / HSE case'))]),
         stage('reports', _('8. Reports and management review'),
-         _('Open each available snapshot and review its company, currency, date and source basis. A New snapshot button opens native report criteria: select the active demo project, review the dates and explicitly Generate the report. For the posted ledger, select the demo company.'),
-         _('CVR, BOQ / building control, cash forecast and posted ledger reports use different bases. A synthetic result is not production or statutory acceptance evidence.'),
-         [link('cvr', _('CVR')), link('construction_report', _('BOQ and building report')), link('cash_report', _('Project cash report')), link('financial_report', _('Posted ledger report')), link('report_delivery', _('Saved report workbook')), link('threshold_policy', _('Threshold policy')), link('threshold_alert', _('Threshold alert')), link('report_schedule', _('Report schedule'))]),
+         _('Open each available snapshot and review its company, currency, date and source basis. A New snapshot button opens native report criteria: select the active demo project, review the dates and explicitly Generate the report. For the financial statements, select the demo company.'),
+         _('The CVR, BOQ & building cost report, Project cash flow and Financial statements use different bases. A synthetic result is not production or statutory acceptance evidence.'),
+         [link('cvr', _('CVR')), link('construction_report', _('BOQ & building cost report')), link('cash_report', _('Project cash flow')), link('financial_report', _('Financial statements')), link('report_delivery', _('Saved report workbook')), link('threshold_policy', _('Threshold policy')), link('threshold_alert', _('Threshold alert')), link('report_schedule', _('Report schedule'))]),
         stage('practice', _('9. Try the pending work'),
          _('Open the draft estimate to practise editing without changing the awarded estimate. For approvals, open My Approvals in the Modules column or a pending record below; review it and use the native action for your assigned role.'),
          _('The draft study and pending requisition, service entry, client certificate, document revision and assurance work are practice items. Your changes persist and dashboard counts may change.'),
