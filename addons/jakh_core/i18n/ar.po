@@ -5164,3 +5164,60 @@ msgstr "اعتمد لقطة تكلفة نهاية الشهر لكل مشروع �
 #: code:addons/jakh_core/models/budget_lines.py:0
 msgid "Only directors change budget lines; project managers and buyers may link their products."
 msgstr "يغيّر المديرون فقط بنود الموازنة؛ ويجوز لمديري المشاريع والمشترين ربط منتجاتها."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__jakh_is_prelims
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+msgid "Preliminaries"
+msgstr "الأعمال التمهيدية"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs__jakh_is_prelims
+msgid "Site establishment, staff, temporary works and other preliminaries. Costs charged here count as preliminaries."
+msgstr "تجهيز الموقع والطاقم والأعمال المؤقتة وغيرها من الأعمال التمهيدية. تُحتسب التكاليف المحمّلة هنا أعمالاً تمهيدية."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__prelims_charge_type
+msgid "Preliminaries charge"
+msgstr "نوع رسوم الأعمال التمهيدية"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs__prelims_charge_type
+msgid "Fixed: once, such as setting up the site. Time-related: for as long as the site runs, such as staff and cabins. Removal: at the end, such as clearing the site."
+msgstr "ثابتة: مرة واحدة، مثل تجهيز الموقع. مرتبطة بالمدة: طوال تشغيل الموقع، مثل الطاقم والكبائن. الإزالة: في النهاية، مثل إخلاء الموقع."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_charge_type__fixed
+msgid "Fixed charge"
+msgstr "رسوم ثابتة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_charge_type__time_related
+msgid "Time-related charge"
+msgstr "رسوم مرتبطة بالمدة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_charge_type__removal
+msgid "Removal charge"
+msgstr "رسوم الإزالة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__jakh_exclude_from_progress
+msgid "Leave out of progress"
+msgstr "استبعاد من نسبة الإنجاز"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs__jakh_exclude_from_progress
+msgid "Not measured for physical progress, such as preliminaries spread over time."
+msgstr "لا يُقاس ضمن الإنجاز الفعلي، مثل الأعمال التمهيدية الموزعة على المدة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/foundation.py:0
+msgid "Only a preliminaries WBS line has a preliminaries charge."
+msgstr "لا تُحدَّد رسوم الأعمال التمهيدية إلا لبند تمهيدي في هيكل تجزئة العمل."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
+msgid "Total"
+msgstr "الإجمالي"

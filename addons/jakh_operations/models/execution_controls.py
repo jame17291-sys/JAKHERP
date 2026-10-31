@@ -17,6 +17,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults as _has_server_defaults
+from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
 
 from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
 
@@ -219,6 +220,9 @@ class ProjectActualFeed(models.Model):
         ('jisr', 'Jisr approved labour feed'), ('plant', 'Plant/equipment feed'), ('verified', 'Verified manual feed'),
     ], required=True, default='jisr', tracking=True)
     actual_type = fields.Selection([('labour', 'Labour'), ('plant', 'Plant / equipment')], required=True, default='labour', tracking=True)
+    cost_type = fields.Selection(COST_TYPES, string='Cost type', tracking=True,
+                                 help='Where this cost is reported in the budget. Plant bookings take it from the machine\'s category, '
+                                      'such as preliminaries for site cabins. Empty: labour for labour, equipment for plant.')
     external_id = fields.Char(required=True, copy=False, index=True, tracking=True)
     source_reference = fields.Char(required=True, copy=False, tracking=True)
     payload_digest = fields.Char(copy=False, readonly=True, help='Checksum or immutable source payload reference; raw payroll data is not stored here.')

@@ -25,3 +25,13 @@ fixed_asset_disposal_finance,Finance prepares disposals,jakh.fixed.asset.disposa
 labour_charge_manager,Managers charge timesheet labour,jakh.labour.charge,jakh_core.group_manager,crud,
 labour_charge_pm,Project managers charge timesheet labour,jakh.labour.charge,jakh_core.group_project_manager,crud,
 labour_charge_finance,Finance charges timesheet labour,jakh.labour.charge,jakh_core.group_finance,crud,
+equipment_category_finance,Finance sets the default accounts of equipment categories,maintenance.equipment.category,jakh_core.group_finance,u,
+managed_readonly_maintenance_equipment_category,managed readonly maintenance equipment category,maintenance.equipment.category,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_capability_reader,Employees read equipment capabilities,jakh.equipment.capability,base.group_user,r,
+equipment_capability_manager,Equipment managers define equipment capabilities,jakh.equipment.capability,maintenance.group_equipment_manager,crud,
+equipment_capability_company,Equipment capabilities company scope,jakh.equipment.capability,,crud,"[('company_id', 'in', company_ids + [False])]"
+managed_readonly_jakh_equipment_capability,managed readonly jakh equipment capability,jakh.equipment.capability,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_capability_value_reader,Employees read machine capabilities,jakh.equipment.capability.value,base.group_user,r,
+equipment_capability_value_manager,Equipment managers record machine capabilities,jakh.equipment.capability.value,maintenance.group_equipment_manager,crud,
+equipment_capability_value_company,Machine capabilities company scope,jakh.equipment.capability.value,,crud,"[('company_id', 'in', company_ids + [False])]"
+managed_readonly_jakh_equipment_capability_value,managed readonly jakh equipment capability value,jakh.equipment.capability.value,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

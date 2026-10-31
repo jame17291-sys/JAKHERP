@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Product categories for site stores and plant (31 October 2026), from the plan's category tree.
+       Each says how stores follow its products and where their cost is reported; the owner may rename
+       or change them, and an upgrade keeps those changes. -->
+  <data noupdate="1">
+    <record id="product_category_site_supplies" model="product.category"><field name="name">Site supplies and tools</field></record>
+    <record id="product_category_scaffolding" model="product.category"><field name="name">Scaffolding and non-powered access</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">returnable</field><field name="jakh_cost_type">equipment</field></record>
+    <record id="product_category_formwork" model="product.category"><field name="name">Formwork, props and shoring</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">returnable</field><field name="jakh_cost_type">equipment</field></record>
+    <record id="product_category_formwork_plywood" model="product.category"><field name="name">Formwork plywood and timber</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">material</field></record>
+    <record id="product_category_trench_safety" model="product.category"><field name="name">Trench safety and road plates</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">returnable</field><field name="jakh_cost_type">equipment</field></record>
+    <record id="product_category_small_tools" model="product.category"><field name="name">Small power and hand tools</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">quantity_tool</field><field name="jakh_cost_type">equipment</field></record>
+    <record id="product_category_hoarding" model="product.category"><field name="name">Hoarding, fencing, gates and barriers</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">returnable</field><field name="jakh_cost_type">preliminaries</field></record>
+    <record id="product_category_hoarding_plywood" model="product.category"><field name="name">Plywood hoarding and signboards</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">preliminaries</field></record>
+    <record id="product_category_temporary_utilities" model="product.category"><field name="name">Temporary utility connections</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">service</field><field name="jakh_cost_type">preliminaries</field></record>
+    <record id="product_category_safety_supplies" model="product.category"><field name="name">Safety and first-aid supplies</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">preliminaries</field></record>
+    <record id="product_category_ppe" model="product.category"><field name="name">Personal protective equipment</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">preliminaries</field></record>
+    <record id="product_category_cleaning_services" model="product.category"><field name="name">Cleaning and waste services</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">service</field><field name="jakh_cost_type">preliminaries</field></record>
+    <record id="product_category_general_consumables" model="product.category"><field name="name">General consumables</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">material</field></record>
+    <record id="product_category_fuel" model="product.category"><field name="name">Fuel and lubricants</field><field name="parent_id" ref="product_category_site_supplies"/><field name="jakh_tracking_class">consumable</field><field name="jakh_cost_type">material</field></record>
+  </data>
+</odoo>

@@ -25,7 +25,16 @@ class ActualFeed(models.Model):
 
     _server_fields = {'state', 'accepted_by', 'accepted_at', 'account_move_id'}
 
-    @api.constrains('correction_of_id', 'effect', 'project_id', 'wbs_id', 'amount')
+    @api.model_create_multi
+    def create(self, values_list):
+        for values in values_list:
+            # A correction is reported where its original cost was.
+            original = values.get('correction_of_id', self.env.context.get('default_correction_of_id'))
+            if original and 'cost_type' not in values and not self.env.context.get('default_cost_type'):
+                values['cost_type'] = self.browse(original).cost_type
+        return super().create(values_list)
+
+    @api.constrains('correction_of_id', 'effect', 'project_id', 'wbs_id', 'amount', 'cost_type')
     def _check_correction(self):
         for row in self:
             if row.effect == 'credit':
@@ -35,7 +44,8 @@ class ActualFeed(models.Model):
                 if (original.project_id != row.project_id or original.wbs_id != row.wbs_id
                         or original.contract_line_id != row.contract_line_id or original.location_id != row.location_id
                         or original.discipline_id != row.discipline_id
-                        or original.actual_type != row.actual_type or not row.correction_reason):
+                        or original.actual_type != row.actual_type or original.cost_type != row.cost_type
+                        or not row.correction_reason):
                     raise ValidationError(_('A cost correction must preserve its project, WBS and resource type and explain the correction.'))
             elif row.correction_of_id:
                 raise ValidationError(_('Use the cost-correction effect when referencing an original cost.'))

@@ -80,6 +80,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    finance (Community has no asset module), straight-line monthly schedules prepared as draft entries
    that finance posts, disposal with gain or loss that retires the machine, net book value on the
    machine. Later: an internal hire rate per hour.
+5. **Plant, mobilisation and reports** (planned 31 October 2026, all default decisions accepted;
+   branch `plant-reports`). Requests for plant and tools by category, internal hire rates and charges,
+   transfers, hire-ins and off-hire, mobilisation and preliminaries, one report catalogue. Built so far:
+   S01 foundations (cost source and machine on new ledger facts, category cost types and tracking,
+   equipment categories and types with capabilities, preliminaries WBS lines). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

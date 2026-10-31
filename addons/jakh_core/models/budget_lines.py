@@ -14,6 +14,14 @@ COST_TYPES = [
     ('material', 'Material'), ('labour', 'Labour'), ('equipment', 'Equipment'), ('subcontract', 'Subcontract'),
     ('preliminaries', 'Preliminaries & site overheads'), ('overhead', 'Head office overhead'), ('other', 'Other'),
 ]
+# Where a cost comes from, beside what it is (31 October 2026): owned plant charged at an internal
+# rate, plant hired in, issued from stock, bought, and so on. Project-control facts carry it from
+# that date; older facts stay empty and reports derive their source from the source document.
+COST_SOURCES = [
+    ('internal_hire', 'Internal plant hire'), ('hire_in', 'Hired in'), ('lease', 'Leased'), ('borrowed', 'Borrowed'),
+    ('stock_issue', 'Issued from stock'), ('purchase', 'Purchased'), ('transport', 'Transport'), ('labour', 'Labour'),
+    ('subcontract', 'Subcontract'), ('loss', 'Loss or damage'), ('overhead', 'Overhead allocation'), ('other', 'Other'),
+]
 
 
 class WbsBudgetLine(models.Model):

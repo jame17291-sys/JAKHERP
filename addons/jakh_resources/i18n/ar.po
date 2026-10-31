@@ -435,6 +435,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__equipment_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_meter_reading_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__equipment_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__equipment
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_project_control_entry__equipment_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.control_entry_search_equipment
 msgid "Equipment"
 msgstr "المعدة"
 
@@ -522,6 +526,8 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -834,6 +840,8 @@ msgstr "القطعة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__uom_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__unit
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__unit
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -1802,3 +1810,821 @@ msgstr "المشاريع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__summary
 msgid "Summary"
 msgstr "الملخص"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_parent_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
+msgid "Belongs to"
+msgstr "ضمن الفئة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_parent_id
+msgid "Empty for a category, such as Lifting and material handling; the category for a type, such as Mobile cranes."
+msgstr "فارغ للفئة، مثل معدات الرفع والمناولة؛ والفئة التي يتبعها النوع، مثل الرافعات المتنقلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_type_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_form_jakh_plant
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
+msgid "Types"
+msgstr "الأنواع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_tracking_class
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_tracking_class
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
+msgid "Site tracking"
+msgstr "التتبع في الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_tracking_class
+msgid "How these machines are followed on site. Empty on a type: its category's."
+msgstr "طريقة متابعة هذه الآليات في الموقع. إن تُرك فارغاً في النوع: طريقة فئته."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_cost_type
+msgid "Cost type"
+msgstr "نوع التكلفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_cost_type
+msgid "Where project charges for these machines are reported, such as preliminaries for site cabins. Empty on a type: its category's; equipment when neither has one."
+msgstr "مكان إظهار رسوم المشاريع لهذه الآليات، مثل الأعمال التمهيدية لكبائن الموقع. إن تُرك فارغاً في النوع: نوع فئته؛ ومعدات إن لم يُحدَّد لأيٍّ منهما."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_skill_ids
+msgid "Operator licences"
+msgstr "رخص المشغّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_skill_ids
+msgid "Licences or certificates the operator must hold. A type also needs its category's."
+msgstr "الرخص أو الشهادات التي يجب أن يحملها المشغّل. ويحتاج النوع أيضاً إلى رخص فئته."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_capability_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_capability_value_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_form_jakh_plant
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_capabilities
+msgid "Capabilities"
+msgstr "القدرات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_capability_ids
+msgid "What describes a unit, such as lifting capacity in t. A type also has its category's."
+msgstr "ما يصف الوحدة، مثل سعة الرفع بالطن. ويرث النوع أيضاً قدرات فئته."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_expense_account_id
+msgid "Default cost account"
+msgstr "حساب التكلفة الافتراضي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_expense_account_id
+msgid "Used for these machines' project charges when their plant register entry has no cost account. Empty on a type: its category's."
+msgstr "يُستخدم لرسوم المشاريع لهذه الآليات عندما لا يحدد قيدها في سجل الآليات حساب تكلفة. إن تُرك فارغاً في النوع: حساب فئته."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_recovery_account_id
+msgid "Default recovery account"
+msgstr "حساب الاسترداد الافتراضي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_recovery_account_id
+msgid "Credited with the internal hire charged to projects when the plant register entry has no clearing account. An expense account, so recovered plant cost reduces plant cost instead of counting as revenue."
+msgstr "يُقيَّد دائناً بالتأجير الداخلي المحمّل على المشاريع عندما لا يحدد قيد سجل الآليات حساب مقاصة. وهو حساب مصروف، فتخفّض التكلفة المستردة تكلفة الآليات بدلاً من احتسابها إيراداً."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__heavy_plant
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__heavy_plant
+msgid "Heavy plant"
+msgstr "آليات ثقيلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__light_plant
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__light_plant
+msgid "Light plant"
+msgstr "آليات خفيفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__unique_tool
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__unique_tool
+msgid "Registered tool"
+msgstr "عدة مسجلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__temporary_facility
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__temporary_facility
+msgid "Temporary facility"
+msgstr "منشأة مؤقتة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__vehicle
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__vehicle
+msgid "Vehicle"
+msgstr "مركبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__instrument
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__instrument
+msgid "Instrument"
+msgstr "جهاز قياس"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__material
+msgid "Material"
+msgstr "المواد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__labour
+msgid "Labour"
+msgstr "العمالة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__subcontract
+msgid "Subcontract"
+msgstr "مقاولة من الباطن"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__preliminaries
+msgid "Preliminaries & site overheads"
+msgstr "الأعمال التمهيدية ومصاريف الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__overhead
+msgid "Head office overhead"
+msgstr "تكاليف عامة للمكتب الرئيسي"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__other
+msgid "Other"
+msgstr "غير ذلك"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_capability
+msgid "Equipment capability"
+msgstr "قدرة المعدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__category_id
+msgid "Category or type"
+msgstr "الفئة أو النوع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__capability_id
+msgid "Capability"
+msgstr "القدرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_capability__name
+msgid "For example: lifting capacity."
+msgstr "مثلاً: سعة الرفع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_capability__unit
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_capability_value__unit
+msgid "For example: t, m or kVA."
+msgstr "مثلاً: طن أو م أو ك.ف.أ."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_equipment_capability_value
+msgid "Capability of a machine"
+msgstr "قدرة الآلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability_value__value
+msgid "Value"
+msgstr "القيمة"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_equipment_capability_value_one_value
+msgid "A machine has one value per capability."
+msgstr "للآلة قيمة واحدة لكل قدرة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_capability_option_ids
+msgid "Capabilities of the category"
+msgstr "قدرات الفئة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_project_control_entry__equipment_id
+msgid "The machine this cost is for."
+msgstr "الآلة التي تخصها هذه التكلفة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "Equipment categories have two levels: a category and its types."
+msgstr "لفئات المعدات مستويان: الفئة وأنواعها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "A type must belong to the same company as its category."
+msgstr "يجب أن ينتمي النوع إلى شركة فئته نفسها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "Default plant accounts must be expense accounts."
+msgstr "يجب أن تكون حسابات الآليات الافتراضية حسابات مصروفات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "Choose a recovery account other than the cost account."
+msgstr "اختر حساب استرداد غير حساب التكلفة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "Only equipment managers change equipment categories; finance sets their default accounts."
+msgstr "يغيّر مديرو المعدات فقط فئات المعدات؛ ويحدد قسم المالية حساباتها الافتراضية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "A capability recorded on machines stays with its category. Add a new one instead."
+msgstr "تبقى القدرة المسجلة على الآليات مع فئتها. أضف قدرة جديدة بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+msgid "A capability value must be zero or more."
+msgstr "يجب أن تكون قيمة القدرة صفراً أو أكثر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/plant_categories.py:0
+#, python-format
+msgid "%(capability)s is not a capability of the category of %(machine)s."
+msgstr "%(capability)s ليست من قدرات فئة %(machine)s."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_form_jakh_plant
+msgid "Requesting and costing"
+msgstr "الطلب والتكلفة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_form_jakh_plant
+msgid "Default accounts"
+msgstr "الحسابات الافتراضية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_form_jakh_plant
+msgid "Empty for a category"
+msgstr "فارغ للفئة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
+msgid "Categories"
+msgstr "الفئات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_earthmoving
+msgid "Earthmoving and excavation"
+msgstr "معدات الحفر وتحريك التربة"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_earthmoving_weight
+#: model:jakh.equipment.capability,name:jakh_resources.capability_compaction_weight
+msgid "Operating weight"
+msgstr "الوزن التشغيلي"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_earthmoving_weight
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_dumpers_payload
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_compaction_weight
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_lifting_capacity
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_lifting_gear_wll
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_vehicles_payload
+msgid "t"
+msgstr "طن"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_excavators
+msgid "Excavators"
+msgstr "الحفارات"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_excavators_bucket
+msgid "Bucket capacity"
+msgstr "سعة الدلو"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_excavators_bucket
+msgid "m³"
+msgstr "م³"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_backhoe_loaders
+msgid "Backhoe loaders"
+msgstr "الحفارات اللوادر"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_wheel_loaders
+msgid "Wheel loaders"
+msgstr "اللوادر ذات العجلات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_skid_steers
+msgid "Skid steer loaders"
+msgstr "اللوادر الصغيرة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_dozers
+msgid "Dozers"
+msgstr "الجرافات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_graders
+msgid "Graders"
+msgstr "الممهدات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_dumpers
+msgid "Dumpers"
+msgstr "القلابات"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_dumpers_payload
+#: model:jakh.equipment.capability,name:jakh_resources.capability_vehicles_payload
+msgid "Payload"
+msgstr "الحمولة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_breakers
+msgid "Hydraulic breakers"
+msgstr "الكسارات الهيدروليكية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_compaction
+msgid "Compaction and paving"
+msgstr "معدات الدمك والرصف"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_rollers
+msgid "Rollers"
+msgstr "الهراسات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_plate_compactors
+msgid "Plate compactors"
+msgstr "الدكاكات الصفيحية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_rammers
+msgid "Rammers"
+msgstr "الدكاكات القافزة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_pavers
+msgid "Pavers"
+msgstr "فرّادات الأسفلت"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_lifting
+msgid "Lifting and material handling"
+msgstr "معدات الرفع والمناولة"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_lifting_capacity
+msgid "Lifting capacity"
+msgstr "سعة الرفع"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_lifting_reach
+msgid "Maximum reach"
+msgstr "أقصى مدى"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_lifting_reach
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_powered_access_height
+msgid "m"
+msgstr "م"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_mobile_cranes
+msgid "Mobile cranes"
+msgstr "الرافعات المتنقلة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_crawler_cranes
+msgid "Crawler cranes"
+msgstr "الرافعات الزاحفة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_tower_cranes
+msgid "Tower cranes"
+msgstr "الرافعات البرجية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_boom_trucks
+msgid "Boom trucks"
+msgstr "الشاحنات ذات الرافعة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_telehandlers
+msgid "Telehandlers"
+msgstr "الرافعات التلسكوبية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_forklifts
+msgid "Forklifts"
+msgstr "الرافعات الشوكية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_hoists
+msgid "Material and passenger hoists"
+msgstr "مصاعد المواد والأفراد"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_lifting_gear
+msgid "Lifting gear"
+msgstr "عُدد الرفع"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_lifting_gear_wll
+msgid "Working load limit"
+msgstr "حد الحمل الآمن"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_slings
+msgid "Slings"
+msgstr "حبال الرفع"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_shackles
+msgid "Shackles"
+msgstr "الشكّالات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_chain_hoists
+msgid "Chain hoists"
+msgstr "الروافع السلسلية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_powered_access
+msgid "Powered access"
+msgstr "منصات العمل الآلية"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_powered_access_height
+msgid "Working height"
+msgstr "ارتفاع العمل"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_powered_access_platform_load
+msgid "Platform capacity"
+msgstr "حمولة المنصة"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_powered_access_platform_load
+msgid "kg"
+msgstr "كغ"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_scissor_lifts
+msgid "Scissor lifts"
+msgstr "الرافعات المقصية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_boom_lifts
+msgid "Boom lifts"
+msgstr "الرافعات ذات الذراع"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_mast_lifts
+msgid "Mast lifts"
+msgstr "رافعات الصاري"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_non_powered_access
+msgid "Ladders and access towers"
+msgstr "السلالم وأبراج الوصول"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_ladders
+msgid "Ladders"
+msgstr "السلالم"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_access_towers
+msgid "Mobile access towers"
+msgstr "أبراج الوصول المتنقلة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_concrete
+msgid "Concrete and masonry equipment"
+msgstr "معدات الخرسانة والبناء"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_mixers
+msgid "Concrete mixers"
+msgstr "خلاطات الخرسانة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_concrete_pumps
+msgid "Concrete pumps"
+msgstr "مضخات الخرسانة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_vibrators
+msgid "Concrete vibrators"
+msgstr "هزازات الخرسانة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_power_floats
+msgid "Power floats"
+msgstr "آلات تنعيم الخرسانة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_floor_saws
+msgid "Floor saws"
+msgstr "مناشير الأرضيات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_core_drills
+msgid "Core drills"
+msgstr "مثاقب العينات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_rebar_machines
+msgid "Rebar cutters and benders"
+msgstr "آلات قص وثني حديد التسليح"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_power
+msgid "Power, air and lighting"
+msgstr "الطاقة والهواء المضغوط والإنارة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_generators
+msgid "Generators"
+msgstr "المولدات"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_generators_output
+msgid "Rated output"
+msgstr "القدرة المقننة"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_generators_output
+msgid "kVA"
+msgstr "ك.ف.أ"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_distribution_boards
+msgid "Distribution boards"
+msgstr "لوحات التوزيع الكهربائية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_compressors
+msgid "Compressors"
+msgstr "الضواغط"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_compressors_air
+msgid "Air delivery"
+msgstr "تدفق الهواء"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_compressors_air
+msgid "m³/min"
+msgstr "م³/دقيقة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_light_towers
+msgid "Light towers"
+msgstr "أبراج الإنارة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_fuel_tanks
+msgid "Fuel tanks"
+msgstr "خزانات الوقود"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_pumps
+msgid "Pumps and dewatering"
+msgstr "المضخات ونزح المياه"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_pumps_flow
+msgid "Flow rate"
+msgstr "معدل التدفق"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_pumps_flow
+msgid "m³/h"
+msgstr "م³/ساعة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_water_pumps
+msgid "Water pumps"
+msgstr "مضخات المياه"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_dewatering
+msgid "Dewatering systems"
+msgstr "أنظمة نزح المياه الجوفية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_climate
+msgid "Climate control for work"
+msgstr "التبريد والتهوية لمواقع العمل"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_spot_coolers
+msgid "Spot coolers"
+msgstr "المكيفات الموضعية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_fans
+msgid "Industrial fans"
+msgstr "المراوح الصناعية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_dehumidifiers
+msgid "Dehumidifiers"
+msgstr "مزيلات الرطوبة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_tools
+msgid "Power and hand tools"
+msgstr "العُدد الكهربائية واليدوية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_drills
+msgid "Drills"
+msgstr "المثاقب"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_grinders
+msgid "Grinders"
+msgstr "الجلاخات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_saws
+msgid "Saws"
+msgstr "المناشير"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_nailers
+msgid "Nailers"
+msgstr "مسدسات المسامير"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_welding_sets
+msgid "Welding sets"
+msgstr "ماكينات اللحام"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_torque_tools
+msgid "Torque tools"
+msgstr "مفاتيح العزم"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_survey
+msgid "Survey and test instruments"
+msgstr "أجهزة المساحة والاختبار"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_total_stations
+msgid "Total stations"
+msgstr "أجهزة المحطة الشاملة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_gnss
+msgid "GNSS receivers"
+msgstr "أجهزة استقبال الأقمار الصناعية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_levels
+msgid "Survey levels"
+msgstr "أجهزة الميزان المساحي"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_lasers
+msgid "Construction lasers"
+msgstr "أجهزة الليزر الإنشائية"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_cable_locators
+msgid "Cable locators"
+msgstr "أجهزة كشف الكابلات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_test_meters
+msgid "Test meters"
+msgstr "أجهزة القياس والاختبار"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_facilities
+msgid "Temporary facilities"
+msgstr "المنشآت المؤقتة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_cabins
+msgid "Site offices and cabins"
+msgstr "مكاتب وكبائن الموقع"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_containers
+msgid "Storage containers"
+msgstr "حاويات التخزين"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_welfare_units
+msgid "Welfare and toilet units"
+msgstr "وحدات الاستراحة ودورات المياه"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_guard_huts
+msgid "Guard huts"
+msgstr "أكشاك الحراسة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_water_tanks
+msgid "Water tanks"
+msgstr "خزانات المياه"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_vehicles
+msgid "Site vehicles and transport"
+msgstr "مركبات الموقع والنقل"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_pickups
+msgid "Pickups"
+msgstr "سيارات البيك أب"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_labour_buses
+msgid "Labour buses"
+msgstr "حافلات العمال"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,name:jakh_resources.capability_labour_buses_seats
+msgid "Seats"
+msgstr "عدد المقاعد"
+
+#. module: jakh_resources
+#: model:jakh.equipment.capability,unit:jakh_resources.capability_labour_buses_seats
+msgid "seats"
+msgstr "مقعد"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_water_tankers
+msgid "Water tankers"
+msgstr "صهاريج المياه"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_fuel_bowsers
+msgid "Fuel bowsers"
+msgstr "صهاريج الوقود"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_low_beds
+msgid "Low-bed trailers"
+msgstr "المقطورات المنخفضة"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_safety
+msgid "Safety and emergency equipment"
+msgstr "معدات السلامة والطوارئ"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_fall_arrest
+msgid "Fall-arrest equipment"
+msgstr "معدات الحماية من السقوط"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_gas_detectors
+msgid "Gas detectors"
+msgstr "أجهزة كشف الغاز"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_extinguishers
+msgid "Fire extinguishers"
+msgstr "طفايات الحريق"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_category_cleaning
+msgid "Cleaning and waste equipment"
+msgstr "معدات النظافة والنفايات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_sweepers
+msgid "Sweepers"
+msgstr "الكناسات"
+
+#. module: jakh_resources
+#: model:maintenance.equipment.category,name:jakh_resources.equipment_type_skips
+msgid "Skips"
+msgstr "حاويات النفايات"

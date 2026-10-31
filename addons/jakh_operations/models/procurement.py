@@ -193,6 +193,9 @@ class PurchaseRequest(models.Model):
                     partner=rec.supplier_id, notes=self.env._('Approved requisition cancelled before receipt or billing.'),
                     contract=cost.line_id.contract_line_id.contract_id, contract_line=cost.line_id.contract_line_id,
                     location=cost.line_id.location_id, discipline=cost.line_id.discipline_id,
+                    # The release nets against its commitment in each cost type and source.
+                    cost_type=cost.line_id.cost_type or False,
+                    cost_source=self.env['jakh.project.control.entry']._jakh_infer_cost_source('commitment', cost._name, cost),
                 )
             rec._transition(state='cancelled', reserved_amount=0)
         return True

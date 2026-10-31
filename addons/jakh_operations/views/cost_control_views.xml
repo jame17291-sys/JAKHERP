@@ -26,6 +26,9 @@
     <field name="binding_model_id" ref="jakh_core.model_jakh_wbs"/><field name="binding_view_types">list</field><field name="group_ids" eval="[(4, ref('jakh_core.group_manager'))]"/>
     <field name="state">code</field><field name="code">records.action_release_selected()</field></record>
 
+  <record id="product_category_form_cost_type" model="ir.ui.view"><field name="name">product.category.form.jakh.cost.type</field><field name="model">product.category</field><field name="inherit_id" ref="product.product_category_form_view"/><field name="arch" type="xml">
+    <xpath expr="//group[@name='first']" position="inside"><field name="jakh_cost_type"/><field name="jakh_tracking_class"/></xpath>
+  </field></record>
   <record id="request_form_cost_type" model="ir.ui.view"><field name="name">jakh.purchase.request.form.cost.type</field><field name="model">jakh.purchase.request</field><field name="inherit_id" ref="request_form"/><field name="arch" type="xml">
     <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="after"><field name="cost_type"/></xpath>
   </field></record>
@@ -69,12 +72,13 @@
     <search><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="partner_id"/><field name="source_key"/>
       <filter name="commitments" string="Commitments" domain="[('entry_type', '=', 'commitment')]"/><filter name="actuals" string="Actual costs" domain="[('entry_type', '=', 'actual_cost')]"/><filter name="receipts" string="Received" domain="[('entry_type', '=', 'receipt')]"/><filter name="revisions" string="Budget revisions" domain="[('entry_type', '=', 'budget_revision')]"/>
       <separator/><filter name="date" string="Date" date="date"/>
-      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/><filter name="group_entry_type" string="Entry type" context="{'group_by': 'entry_type'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/><filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/></group>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/><filter name="group_entry_type" string="Entry type" context="{'group_by': 'entry_type'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/><filter name="group_cost_source" string="Cost source" context="{'group_by': 'cost_source'}"/><filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/></group>
       <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
   <record id="budget_line_list_report" model="ir.ui.view"><field name="name">jakh.wbs.budget.line.list.report</field><field name="model">jakh.wbs.budget.line</field><field name="arch" type="xml">
     <list create="0" edit="0"><field name="project_id"/><field name="wbs_id"/><field name="cost_type"/><field name="name"/><field name="quantity"/><field name="uom_id"/><field name="unit_rate"/><field name="amount" sum="Total"/><field name="source" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="budget_line_search" model="ir.ui.view"><field name="name">jakh.wbs.budget.line.search</field><field name="model">jakh.wbs.budget.line</field><field name="arch" type="xml">
     <search><field name="name"/><field name="project_id"/><field name="wbs_id"/><field name="product_id"/><filter name="material" string="Material" domain="[('cost_type', '=', 'material')]"/><filter name="labour" string="Labour" domain="[('cost_type', '=', 'labour')]"/><filter name="equipment" string="Equipment" domain="[('cost_type', '=', 'equipment')]"/><filter name="subcontract" string="Subcontract" domain="[('cost_type', '=', 'subcontract')]"/>
+      <separator/><filter name="preliminaries" string="Preliminaries" domain="['|', ('cost_type', '=', 'preliminaries'), ('wbs_id.jakh_is_prelims', '=', True)]"/>
       <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_cost_type" string="Cost type" context="{'group_by': 'cost_type'}"/><filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/></group>
       <searchpanel><field name="project_id" enable_counters="1"/><field name="cost_type" select="multi" enable_counters="1"/></searchpanel></search></field></record>
   <record id="action_budget_lines" model="ir.actions.act_window"><field name="name">Budget by cost type</field><field name="res_model">jakh.wbs.budget.line</field><field name="view_mode">list,pivot</field>

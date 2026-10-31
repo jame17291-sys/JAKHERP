@@ -327,6 +327,8 @@ PLANNED = {
     'jakh.equipment.meter.reading': 'Plant: hour-meter readings',
     'jakh.maintenance.part': 'Plant: spare parts on repair requests',
     'jakh.fixed.asset': 'Plant: fixed asset register',
+    'jakh.equipment.capability': 'Plant: capabilities of equipment categories and types',
+    'jakh.equipment.capability.value': 'Plant: capabilities of each machine',
     'jakh.project.schedule.progress': 'Site: schedule progress',
     'jakh.payment.certificate': 'Measurements: client certificates',
     'jakh.payment.certificate.line': 'Measurements: certificate measurements',

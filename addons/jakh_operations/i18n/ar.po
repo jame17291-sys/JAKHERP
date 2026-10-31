@@ -1050,6 +1050,7 @@ msgstr "العملة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__date
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Date"
 msgstr "التاريخ"
 
@@ -2629,6 +2630,8 @@ msgstr "الصنف"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__project_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__project_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -7233,6 +7236,14 @@ msgstr "نوع المصدر"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_site_resource
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
@@ -7958,6 +7969,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__date
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Received"
 msgstr "مستلم"
 
@@ -8559,6 +8571,14 @@ msgstr "حركة المخزون"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
@@ -15192,6 +15212,13 @@ msgstr "الحرفة"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__equipment_line_ids
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -16222,6 +16249,11 @@ msgstr "غير مصنّف حسب نوع التكلفة"
 #. module: jakh_operations
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_cost_type
+#: model:ir.model.fields,field_description:jakh_operations.field_product_category__jakh_cost_type
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_actual_feed__cost_type
+#: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
@@ -16468,6 +16500,13 @@ msgstr "نوع القيد"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__material
 msgid "Material"
 msgstr "مواد"
 
@@ -17501,6 +17540,7 @@ msgstr "حمّل %s على أحد بنود هيكل تجزئة العمل الم
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_cost_allocations
 #: model:ir.ui.menu,name:jakh_operations.menu_cost_allocations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__overhead
 msgid "Overhead allocation"
 msgstr "توزيع التكاليف العامة"
 
@@ -18346,3 +18386,238 @@ msgstr "اسم الملف"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__summary
 msgid "Summary"
 msgstr "الملخص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_entry__cost_source
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+msgid "Cost source"
+msgstr "مصدر التكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_control_entry__cost_source
+msgid "Where the cost comes from: internal plant hire, hired in, issued from stock, purchased and so on. Recorded from 31 October 2026; earlier facts are left empty, and reports read their source document."
+msgstr "من أين تأتي التكلفة: تأجير داخلي للآليات، أو استئجار خارجي، أو صرف من المخزون، أو شراء، وغير ذلك. يُسجَّل اعتباراً من 31 أكتوبر 2026؛ وتبقى القيود الأقدم فارغة، وتقرأ التقارير مستندها المصدر."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__internal_hire
+msgid "Internal plant hire"
+msgstr "تأجير داخلي للآليات"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__hire_in
+msgid "Hired in"
+msgstr "استئجار خارجي"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__lease
+msgid "Leased"
+msgstr "إيجار طويل الأجل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__borrowed
+msgid "Borrowed"
+msgstr "استعارة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__stock_issue
+msgid "Issued from stock"
+msgstr "صرف من المخزون"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__purchase
+msgid "Purchased"
+msgstr "شراء"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__transport
+msgid "Transport"
+msgstr "نقل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__loss
+msgid "Loss or damage"
+msgstr "فقد أو تلف"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__other
+msgid "Other"
+msgstr "غير ذلك"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__preliminaries
+msgid "Preliminaries & site overheads"
+msgstr "الأعمال التمهيدية ومصاريف الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_purchase_request_line__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__purchase_order_line__jakh_cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_budget_revision__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_variation__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__overhead
+msgid "Head office overhead"
+msgstr "تكاليف عامة للمكتب الرئيسي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_product_category__jakh_cost_type
+msgid "Where products of this category are reported in project budgets. Empty: the parent category's, or material for goods and subcontract for services."
+msgstr "مكان إظهار منتجات هذه الفئة في موازنات المشاريع. إن تُرك فارغاً: نوع الفئة الأم، أو مواد للسلع ومقاولة من الباطن للخدمات."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_product_category__jakh_tracking_class
+msgid "Site tracking"
+msgstr "التتبع في الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_product_category__jakh_tracking_class
+msgid "Consumable: charged to the project when issued. Tool counted by quantity: charged once when assigned. Returnable: lent to a project and charged by quantity and days. Tracked by serial number: each item lent and followed on its own. Service: not stocked. Empty: the parent category's."
+msgstr "مستهلك: يُحمَّل على المشروع عند صرفه. عدة تُعدّ بالكمية: تُحمَّل مرة واحدة عند تخصيصها. قابل للإرجاع: يُعار للمشروع ويُحمَّل حسب الكمية والأيام. متتبَّع بالرقم التسلسلي: يُعار كل صنف ويُتابَع على حدة. خدمة: لا تُخزَّن. إن تُرك فارغاً: تتبع الفئة الأم."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_tracking_class__consumable
+msgid "Consumable"
+msgstr "مستهلك"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_tracking_class__quantity_tool
+msgid "Tool counted by quantity"
+msgstr "عدة تُعدّ بالكمية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_tracking_class__returnable
+msgid "Returnable"
+msgstr "قابل للإرجاع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_tracking_class__serialised
+msgid "Tracked by serial number"
+msgstr "متتبَّع بالرقم التسلسلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_tracking_class__service
+msgid "Service"
+msgstr "خدمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_actual_feed__cost_type
+msgid "Where this cost is reported in the budget. Plant bookings take it from the machine's category, such as preliminaries for site cabins. Empty: labour for labour, equipment for plant."
+msgstr "مكان إظهار هذه التكلفة في الموازنة. تأخذه حجوزات الآليات من فئة الآلة، مثل الأعمال التمهيدية لكبائن الموقع. إن تُرك فارغاً: عمالة للعمالة ومعدات للآليات."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_control.py:0
+msgid "Use a recognized cost source."
+msgstr "استخدم مصدر تكلفة معتمداً."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_control.py:0
+msgid "Project-control facts do not have the dimension %s."
+msgstr "لا تتضمن قيود ضبط المشروع البُعد %s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_control.py:0
+msgid "A replay cannot change the recorded dimensions of a cost fact."
+msgstr "لا يمكن لإعادة التنفيذ تغيير الأبعاد المسجلة لقيد التكلفة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_control.py:0
+msgid "A project-control dimension must name one record."
+msgstr "يجب أن يشير بُعد ضبط المشروع إلى سجل واحد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_control.py:0
+msgid "A project-control dimension must belong to the same legal entity as its fact."
+msgstr "يجب أن ينتمي بُعد ضبط المشروع إلى الكيان القانوني نفسه الذي ينتمي إليه القيد."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_line_search
+msgid "Preliminaries"
+msgstr "الأعمال التمهيدية"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_site_supplies
+msgid "Site supplies and tools"
+msgstr "مستلزمات وعُدد المواقع"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_scaffolding
+msgid "Scaffolding and non-powered access"
+msgstr "السقالات ووسائل الوصول غير الآلية"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_formwork
+msgid "Formwork, props and shoring"
+msgstr "القوالب والدعامات والتدعيم"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_formwork_plywood
+msgid "Formwork plywood and timber"
+msgstr "أبلكاش وأخشاب القوالب"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_trench_safety
+msgid "Trench safety and road plates"
+msgstr "تدعيم الخنادق وألواح الطرق"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_small_tools
+msgid "Small power and hand tools"
+msgstr "العُدد اليدوية والكهربائية الصغيرة"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_hoarding
+msgid "Hoarding, fencing, gates and barriers"
+msgstr "الأسوار المؤقتة والسياجات والبوابات والحواجز"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_hoarding_plywood
+msgid "Plywood hoarding and signboards"
+msgstr "أسوار الأبلكاش واللوحات الإرشادية"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_temporary_utilities
+msgid "Temporary utility connections"
+msgstr "توصيلات الخدمات المؤقتة"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_safety_supplies
+msgid "Safety and first-aid supplies"
+msgstr "مستلزمات السلامة والإسعافات الأولية"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_ppe
+msgid "Personal protective equipment"
+msgstr "معدات الوقاية الشخصية"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_cleaning_services
+msgid "Cleaning and waste services"
+msgstr "خدمات النظافة والتخلص من النفايات"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_general_consumables
+msgid "General consumables"
+msgstr "المستهلكات العامة"
+
+#. module: jakh_operations
+#: model:product.category,name:jakh_operations.product_category_fuel
+msgid "Fuel and lubricants"
+msgstr "الوقود والزيوت"

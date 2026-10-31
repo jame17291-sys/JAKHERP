@@ -34,3 +34,4 @@ from . import test_stores
 from . import test_cost_allocation
 from . import test_landed_costs
 from . import test_schedule_import
+from . import test_cost_source

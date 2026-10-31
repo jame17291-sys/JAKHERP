@@ -195,3 +195,12 @@ does not carry them.
 | A purchase-order line charged straight to a WBS line recorded its commitment, but its receipts and supplier bills never reached the project, so the CVR understated cost | Receipts and bills follow the same rules as requisition lines (company currency, stocked goods billed to inventory, expense accounts only); lines without a WBS line reach no project | `jakh_operations/models/cost_control.py` `_jakh_cost_target`, `project_control.py` |
 | Any internal user could publish a dashboard to a public link, carrying a copy of its figures to anyone with the link | Only dashboard administrators can publish; the Share button is hidden from everyone else; links published earlier by other users are closed on upgrade | `jakh_branding/models/dashboard_sharing.py`, `data/dashboard_sharing.xml` |
 | The "My approvals" inbox showed amounts, read with full rights, to people without financial-data rights (a site engineer saw the priced value of their own requisition) | The amount is sent only to users with financial-data rights | `jakh_core/models/approvals.py` `_row` |
+
+## Plant, mobilisation and reports (31 October 2026, branch `plant-reports`)
+
+The plan in `docs/PLANT.md` is built in slices on its own branch, each with native tests on a fresh
+synthetic database. Nothing here is released yet.
+
+| Slice | What is now in JAKH ERP | Where |
+|---|---|---|
+| S01 Foundations | Cost source on new ledger facts (old facts are never rewritten); the machine on plant facts, through a dimension hook dependent addons can use; cost type and site tracking on product categories, with stock issues costed by category and a preliminaries WBS line winning; equipment categories and types with tracking, cost type, operator licences, capabilities and finance-only default accounts (the plant register entry's own accounts win); a seeded category tree in English and Arabic; preliminaries flags on WBS lines and a Preliminaries filter on budget lines; jakh_resources declares Stock Maintenance, Employee Skills and HR Maintenance | `jakh_operations/models/project_control.py`, `cost_control.py`; `jakh_resources/models/plant_categories.py`; `jakh_core/models/foundation.py` |

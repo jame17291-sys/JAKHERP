@@ -27,6 +27,18 @@ class SiteResource(models.Model):
 
     _source_once = models.Constraint('UNIQUE(company_id,source_reference)', 'A site resource reference must be unique within its legal entity.')
 
+    def _jakh_cost_accounts(self):
+        """(journal, cost account, clearing account) for this resource's actual costs: its own finance
+        settings. jakh_resources fills the accounts left empty from the machine's category."""
+        self.ensure_one()
+        resource = self.sudo()
+        return resource.cost_journal_id, resource.expense_account_id, resource.clearing_account_id
+
+    def _jakh_cost_type(self):
+        """The budget cost type of this resource's actual costs. jakh_resources reads the machine's category."""
+        self.ensure_one()
+        return 'equipment' if self.kind == 'plant' else 'labour'
+
     def write(self, values):
         if set(values) & {'company_id', 'kind', 'source_reference'} and self.env['jakh.resource.assignment'].search_count([('resource_id', 'in', self.ids)]):
             raise UserError(_('A resource used by project allocations cannot change its legal entity, type or identity.'))
@@ -141,16 +153,16 @@ class ResourceAssignment(models.Model):
         rate = resource.sudo().hourly_rate
         if not self.actual_cost and rate:
             self.write({'actual_cost': self.currency_id.round(self.actual_hours * rate)})
+        journal, expense_account, clearing_account = resource._jakh_cost_accounts()
         feed = self.env['jakh.project.actual.feed'].create({
             'name': self.name, 'source_system': 'plant' if resource.kind == 'plant' else 'verified',
-            'actual_type': resource.kind, 'external_id': 'allocation:%s' % self.id,
+            'actual_type': resource.kind, 'cost_type': resource._jakh_cost_type(), 'external_id': 'allocation:%s' % self.id,
             'source_reference': self.completion_reference, 'project_id': self.project_id.id, 'wbs_id': self.wbs_id.id,
             'contract_line_id': self.contract_line_id.id, 'location_id': self.location_id.id,
             'discipline_id': self.discipline_id.id,
             'work_date': fields.Date.to_date(self.end_at), 'resource_reference': resource.source_reference,
             'quantity': self.actual_hours, 'unit_label': 'hours', 'amount': self.actual_cost,
-            'journal_id': resource.cost_journal_id.id, 'expense_account_id': resource.expense_account_id.id,
-            'offset_account_id': resource.clearing_account_id.id,
+            'journal_id': journal.id, 'expense_account_id': expense_account.id, 'offset_account_id': clearing_account.id,
         })
         feed.action_submit()
         self._transition(state='completed', actual_feed_id=feed.id)

@@ -17,14 +17,54 @@ from odoo.exceptions import AccessError, UserError
 from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
 
 COST_FACTS = ('commitment', 'receipt', 'actual_cost')
+# How site stores and plant follow a product (31 October 2026): consumables are charged when issued;
+# tools counted by quantity and returnables are lent to projects; serialised items are followed one by one.
+TRACKING_CLASSES = [
+    ('consumable', 'Consumable'), ('quantity_tool', 'Tool counted by quantity'), ('returnable', 'Returnable'),
+    ('serialised', 'Tracked by serial number'), ('service', 'Service'),
+]
 
 
-def product_cost_type(product):
-    """Default cost type for a product: goods are material; purchased services are mostly
+def product_cost_type(product, wbs=None, default=None):
+    """Default cost type for a product charged to a WBS line. A preliminaries WBS line wins: what is
+    charged to it is preliminaries. Otherwise the product category's cost type (or its parent's).
+    Without one, ``default`` if given, else goods are material and purchased services mostly
     subcontracted work. People change it per line (equipment hire, other services)."""
+    if wbs and wbs.jakh_is_prelims:
+        return 'preliminaries'
     if not product:
-        return 'other'
-    return 'material' if product.type == 'consu' else 'subcontract'
+        return default or 'other'
+    return product.categ_id._jakh_cost_type() or default or ('material' if product.type == 'consu' else 'subcontract')
+
+
+class ProductCategory(models.Model):
+    _inherit = 'product.category'
+
+    jakh_cost_type = fields.Selection(COST_TYPES, string='Cost type',
+                                      help='Where products of this category are reported in project budgets. Empty: the parent category\'s, '
+                                           'or material for goods and subcontract for services.')
+    jakh_tracking_class = fields.Selection(TRACKING_CLASSES, string='Site tracking',
+                                           help='Consumable: charged to the project when issued. Tool counted by quantity: charged once when '
+                                                'assigned. Returnable: lent to a project and charged by quantity and days. Tracked by serial '
+                                                'number: each item lent and followed on its own. Service: not stocked. Empty: the parent category\'s.')
+
+    def _jakh_cost_type(self):
+        """This category's cost type, or the nearest parent's."""
+        category = self[:1]
+        while category:
+            if category.jakh_cost_type:
+                return category.jakh_cost_type
+            category = category.parent_id
+        return False
+
+    def _jakh_tracking_class(self):
+        """This category's site tracking, or the nearest parent's."""
+        category = self[:1]
+        while category:
+            if category.jakh_tracking_class:
+                return category.jakh_tracking_class
+            category = category.parent_id
+        return False
 
 
 class ResCompany(models.Model):
@@ -53,7 +93,7 @@ class PurchaseRequestLine(models.Model):
     @api.depends('product_id')
     def _compute_cost_type(self):
         for line in self:
-            line.cost_type = line.cost_type or product_cost_type(line.product_id)
+            line.cost_type = line.cost_type or product_cost_type(line.product_id, line.request_id.wbs_id)
 
 
 class BudgetRevision(models.Model):
@@ -82,7 +122,7 @@ class PurchaseOrderLine(models.Model):
             if line.jakh_request_line_id:
                 line.jakh_cost_type = line.jakh_request_line_id.cost_type
             elif not line.jakh_cost_type:
-                line.jakh_cost_type = product_cost_type(line.product_id)
+                line.jakh_cost_type = product_cost_type(line.product_id, line.jakh_wbs_id)
 
     def _jakh_is_direct(self):
         self.ensure_one()

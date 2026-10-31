@@ -13,7 +13,7 @@ from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 
-from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
+from odoo.addons.jakh_core.models.budget_lines import COST_SOURCES, COST_TYPES
 from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
 
 
@@ -52,6 +52,9 @@ class ProjectControlEntry(models.Model):
     entry_type = fields.Selection(CONTROL_TYPES, required=True, readonly=True, index=True)
     cost_type = fields.Selection(COST_TYPES, readonly=True, index=True,
                                  help='Material, labour, equipment, subcontract, preliminaries or other, from the source document.')
+    cost_source = fields.Selection(COST_SOURCES, string='Cost source', readonly=True, index=True,
+                                   help='Where the cost comes from: internal plant hire, hired in, issued from stock, purchased and so on. '
+                                        'Recorded from 31 October 2026; earlier facts are left empty, and reports read their source document.')
     amount = fields.Monetary(required=True, readonly=True, groups='jakh_core.group_financial', help='Signed company-currency amount. Reversals are separate entries.')
     quantity = fields.Float(readonly=True, digits=(16, 6))
     date = fields.Date(required=True, readonly=True, index=True)
@@ -90,8 +93,12 @@ class ProjectControlEntry(models.Model):
     def _record(self, *, name, company, project, wbs, entry_type, amount, source_model,
                 source_id, source_key, entry_date=None, quantity=0, partner=False,
                 contract=False, contract_line=False, provenance='native', notes=False,
-                location=None, discipline=None, cost_type=None):
-        """Create an idempotent fact from an authorized server action only."""
+                location=None, discipline=None, cost_type=None, cost_source=None, dimensions=None):
+        """Create an idempotent fact from an authorized server action only.
+
+        ``cost_source`` is inferred from the source when not passed. ``dimensions`` gives values for
+        the extra dimensions that dependent modules add to facts (``_jakh_dimension_fields``), such
+        as the machine in jakh_resources; any left out are inferred from the source the same way."""
         if not all(math.isfinite(float(value)) for value in (amount, quantity)):
             raise ValidationError(self.env._('%(label)s must be a finite decimal.', label=self.env._('Signed amount')))
         if entry_type not in dict(CONTROL_TYPES):
@@ -102,6 +109,11 @@ class ProjectControlEntry(models.Model):
             raise AccessError(self.env._('Select the matching company, project and WBS before recording project control.'))
         if provenance not in ('native', 'integration'):
             raise ValidationError(self.env._('Use native workflow or validated integration provenance.'))
+        if cost_source and cost_source not in dict(COST_SOURCES):
+            raise ValidationError(self.env._('Use a recognized cost source.'))
+        dimensions = dict(dimensions or {})
+        if set(dimensions) - self._jakh_dimension_fields():
+            raise ValidationError(self.env._('Project-control facts do not have the dimension %s.', ', '.join(sorted(set(dimensions) - self._jakh_dimension_fields()))))
         if contract and contract.project_id != project:
             raise ValidationError(self.env._('The commercial contract must belong to the project-control project.'))
         if contract_line and (contract_line.contract_id != contract or contract_line.wbs_id != wbs):
@@ -139,7 +151,14 @@ class ProjectControlEntry(models.Model):
         from .construction_dimensions import check_dimensions
         check_dimensions(self, project, wbs, contract_line, location, discipline)
         if cost_type is None:
-            cost_type = self._jakh_infer_cost_type(entry_type, source_model, source)
+            cost_type = self._jakh_infer_cost_type(entry_type, source_model, source, wbs)
+        if cost_source is None:
+            cost_source = self._jakh_infer_cost_source(entry_type, source_model, source)
+        if source:
+            for field_name, value in self._jakh_infer_dimensions(entry_type, source_model, source).items():
+                if dimensions.get(field_name) is None:
+                    dimensions[field_name] = value
+        dimension_values = self._jakh_dimension_values(company, dimensions)
         # Existing workflow actions acquire their WBS/source lock first. This
         # company lock then freezes the currency basis against first-fact and
         # currency-change races without locking unrelated project history.
@@ -176,6 +195,10 @@ class ProjectControlEntry(models.Model):
                     or (existing.contract_id.id or False) != (contract.id if contract else False)
                     or existing.provenance != provenance):
                 raise ValidationError(self.env._('A replay cannot change the recorded counterparty, contract or provenance.'))
+            # Facts recorded before a dimension existed keep it empty; a replay never fills it in.
+            if any(value and existing[field_name].id and existing[field_name].id != value
+                   for field_name, value in dimension_values.items()):
+                raise ValidationError(self.env._('A replay cannot change the recorded dimensions of a cost fact.'))
             return existing
         values = {
             'name': name,
@@ -189,6 +212,8 @@ class ProjectControlEntry(models.Model):
             'discipline_id': discipline.id if discipline else False,
             'entry_type': entry_type,
             'cost_type': cost_type or False,
+            'cost_source': cost_source or False,
+            **dimension_values,
             'amount': normalized_amount,
             'quantity': normalized_quantity,
             'date': effective_date,
@@ -207,9 +232,39 @@ class ProjectControlEntry(models.Model):
         return entry
 
     @api.model
-    def _jakh_infer_cost_type(self, entry_type, source_model, source):
+    def _jakh_dimension_fields(self):
+        """Names of the optional many2one dimensions that dependent modules add to facts. Values
+        reach a fact only through ``_record(dimensions=...)`` or ``_jakh_infer_dimensions``."""
+        return set()
+
+    @api.model
+    def _jakh_infer_dimensions(self, entry_type, source_model, source):
+        """Dimension values a dependent module reads from a source document, as {field: record}."""
+        return {}
+
+    @api.model
+    def _jakh_dimension_values(self, company, dimensions):
+        """Database values for the extra dimensions, checked to be one record of the field's model in
+        the fact's legal entity (or shared between legal entities)."""
+        values = {}
+        for field_name, value in dimensions.items():
+            if value is None:
+                continue
+            comodel = self._fields[field_name].comodel_name
+            record = value if isinstance(value, models.BaseModel) else self.env[comodel].browse(value or [])
+            if record._name != comodel or len(record) > 1:
+                raise ValidationError(self.env._('A project-control dimension must name one record.'))
+            record = record.sudo().exists()
+            if record and 'company_id' in record._fields and record.company_id and record.company_id != company:
+                raise ValidationError(self.env._('A project-control dimension must belong to the same legal entity as its fact.'))
+            values[field_name] = record.id or False
+        return values
+
+    @api.model
+    def _jakh_infer_cost_type(self, entry_type, source_model, source, wbs=None):
         """The cost type of a cost fact, from its source document. Revenue, forecasts and
-        cash facts have none."""
+        cash facts have none. Stock issued from a store takes its product category's cost type,
+        except on a preliminaries WBS line, where it is preliminaries (that line wins)."""
         if entry_type not in ('commitment', 'receipt', 'actual_cost', 'budget_revision', 'variation_cost') or not source:
             return False
         source = source.sudo()
@@ -218,7 +273,7 @@ class ProjectControlEntry(models.Model):
         if source_model.startswith('jakh.subcontract.'):
             return 'subcontract'
         if source_model == 'jakh.project.actual.feed':
-            return {'labour': 'labour', 'plant': 'equipment'}.get(source.actual_type, 'other')
+            return source.cost_type or {'labour': 'labour', 'plant': 'equipment'}.get(source.actual_type, 'other')
         if source_model == 'jakh.purchase.request.cost':
             return source.line_id.cost_type or False
         if source_model == 'jakh.project.budget.revision':
@@ -227,8 +282,44 @@ class ProjectControlEntry(models.Model):
         if line:
             return line.jakh_cost_type or False
         if source_model == 'stock.move':
-            return 'material'
+            from .cost_control import product_cost_type
+            return product_cost_type(source.product_id, wbs, default='material')
         return False
+
+    @api.model
+    def _jakh_infer_cost_source(self, entry_type, source_model, source):
+        """Where a new cost fact's cost comes from, from its source document. Revenue, forecasts,
+        cash and budget facts have none. Facts recorded before 31 October 2026 stay empty: the ledger
+        is never rewritten, and reports derive their source from ``source_model``."""
+        if entry_type not in ('commitment', 'receipt', 'actual_cost', 'variation_cost') or not source:
+            return False
+        source = source.sudo()
+        if source_model == 'jakh.project.actual.feed':
+            return 'internal_hire' if source.actual_type == 'plant' else 'labour'
+        if source_model.startswith('jakh.subcontract.'):
+            return 'subcontract'
+        if source_model == 'jakh.project.variation':
+            return 'subcontract' if source.variation_type == 'subcontract' else 'other'
+        if source_model == 'jakh.cost.allocation.line':
+            return 'overhead'
+        if source_model == 'jakh.landed.cost.line':
+            return 'purchase'
+        if source_model == 'stock.move' and not source.purchase_line_id:
+            return 'stock_issue'
+        if source_model == 'jakh.purchase.request.cost':
+            line, cost_type = source.line_id, source.line_id.cost_type
+        elif source_model == 'purchase.order.line':
+            line, cost_type = source, source.jakh_cost_type
+        elif 'purchase_line_id' in source._fields and source.purchase_line_id:
+            line, cost_type = source.purchase_line_id, source.purchase_line_id.jakh_cost_type
+        else:
+            return 'other'
+        if cost_type == 'subcontract':
+            return 'subcontract'
+        # A plant service bought as equipment is a hire. Hire orders pass their source explicitly.
+        if cost_type == 'equipment' and line.product_id.type == 'service':
+            return 'hire_in'
+        return 'purchase'
 
     @api.model
     def _sum(self, wbs, entry_types, date_to=False):

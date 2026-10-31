@@ -72,9 +72,31 @@ class Wbs(models.Model):
     budget_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     forecast_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     state = fields.Selection([('draft', 'Draft'), ('released', 'Released')], default='draft', required=True, readonly=True, copy=False)
+    # Preliminaries as WBS lines of their own (31 October 2026). A preliminaries line decides the cost
+    # type of products charged to it: an item issued to it is preliminaries whatever its product
+    # category. Flagging changes only later facts; recorded facts keep their cost type.
+    jakh_is_prelims = fields.Boolean(string='Preliminaries', index=True, tracking=True,
+                                     help='Site establishment, staff, temporary works and other preliminaries. Costs charged here count as preliminaries.')
+    prelims_charge_type = fields.Selection([('fixed', 'Fixed charge'), ('time_related', 'Time-related charge'), ('removal', 'Removal charge')],
+                                           string='Preliminaries charge', compute='_compute_prelims_charge_type', store=True, readonly=False,
+                                           help='Fixed: once, such as setting up the site. Time-related: for as long as the site runs, such as '
+                                                'staff and cabins. Removal: at the end, such as clearing the site.')
+    jakh_exclude_from_progress = fields.Boolean(string='Leave out of progress', tracking=True,
+                                                help='Not measured for physical progress, such as preliminaries spread over time.')
 
     _code_unique = models.Constraint('UNIQUE(project_id, code)', 'WBS code must be unique within its project.')
     _budget_nonnegative = models.Constraint('CHECK(budget_amount >= 0 AND forecast_amount >= 0)', 'Budget and forecast cannot be negative.')
+
+    @api.depends('jakh_is_prelims')
+    def _compute_prelims_charge_type(self):
+        # Clearing the flag clears its charge.
+        for row in self:
+            row.prelims_charge_type = row.prelims_charge_type if row.jakh_is_prelims else False
+
+    @api.constrains('jakh_is_prelims', 'prelims_charge_type')
+    def _check_prelims(self):
+        if self.filtered(lambda row: row.prelims_charge_type and not row.jakh_is_prelims):
+            raise ValidationError(self.env._('Only a preliminaries WBS line has a preliminaries charge.'))
 
     @api.constrains('parent_id', 'project_id', 'company_id')
     def _check_structure(self):

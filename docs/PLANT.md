@@ -107,6 +107,50 @@ Fixed assets).
 - Later (4b): an internal hire rate per hour from depreciation plus repair parts, used as a
   booking's actual cost. Declining balance only if the owner asks.
 
+## Plant, mobilisation and reports plan (31 October 2026; branch `plant-reports`)
+
+A second plan builds on slices 1 to 4: requests for plant and tools by category, internal hire rates
+and periodic charges, transfers between sites, hire-ins, mobilisation and preliminaries, and one
+report catalogue. The owner accepted every default decision on 31 October 2026. Slices land in order.
+
+### S01 — Foundations (built 31 October)
+
+- **Where a cost comes from.** Every new project-control fact records its cost source beside its
+  cost type: internal plant hire, hired in, leased, borrowed, issued from stock, purchased, transport,
+  labour, subcontract, loss or damage, overhead allocation or other. It is inferred from the source
+  document when the workflow does not give it. Facts recorded before stay empty: the ledger is never
+  rewritten, and later reports derive their source from the source document.
+- **The machine on plant facts.** Facts can name the machine (`equipment_id`), added by this addon,
+  which jakh_operations does not depend on. Accepted plant charges from a booking name its machine;
+  other workflows pass it explicitly. jakh_operations offers any dependent addon the same way to add
+  a dimension to facts, without opening the ledger's write guard.
+- **Product categories** say where their products' cost is reported (cost type) and how stores follow
+  them: consumable (charged when issued), tool counted by quantity, returnable (lent and charged by
+  quantity and days), tracked by serial number, or service. A category without them takes its parent's.
+  Stock issued to a WBS line takes its category's cost type, except on a **preliminaries WBS line**,
+  which always wins: what is charged there is preliminaries.
+- **Equipment categories and types** (two levels, such as Lifting and material handling › Mobile
+  cranes): site tracking (heavy plant, light plant, registered tool, temporary facility, vehicle,
+  instrument), cost type (equipment; preliminaries for temporary facilities and site safety), operator
+  licences (employee skills), and capabilities with units (lifting capacity in t, reach in m, output in
+  kVA) recorded on each machine, so a request can ask for "a crane of at least 50 t". A type takes what
+  it leaves empty from its category. A plant booking's charge takes its cost type from the machine's
+  type, so a site cabin's hire is preliminaries.
+- **Default accounts, finance only.** A category or type may carry a default cost account and a
+  recovery account (both expense accounts, so recovered plant cost reduces plant cost instead of
+  counting as revenue). **Which wins:** the plant register entry's own cost account and clearing
+  account; where the entry leaves one empty, the machine's type, then its category. The cost journal
+  always comes from the plant register entry. Finance may change only these accounts on a category;
+  equipment managers change the rest and never see the accounts.
+- **Seeded** (Arabic and English, kept on upgrade): 16 equipment categories with 71 types and their
+  main capabilities, and 13 product categories under "Site supplies and tools", from the plan's category
+  tree. Owners may rename or extend them.
+- **Preliminaries WBS lines:** a WBS line can be flagged preliminaries, with its charge (fixed,
+  time-related or removal) and whether it is left out of physical progress. "Budget by cost type" has a
+  Preliminaries filter (preliminaries budget lines, and every line of a preliminaries WBS line).
+- jakh_resources now declares Stock Maintenance, Employee Skills and HR Maintenance, which it uses;
+  they were installed already, by auto-install.
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).
@@ -116,5 +160,6 @@ Fixed assets).
 
 ## Not in scope
 
-IoT or telematics feeds, predictive failure models, hired-in plant off-hire (a later slice if
-wanted), insurance and third-party inspection certificates (Phase 3's permit and expiry register).
+IoT or telematics feeds, predictive failure models, insurance and third-party inspection
+certificates (Phase 3's permit and expiry register). Hired-in plant and off-hire are now in scope,
+in the plant, mobilisation and reports plan above (owner decision, 31 October 2026).

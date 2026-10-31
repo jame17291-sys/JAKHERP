@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Equipment categories and types, their capabilities and default accounts (31 October 2026). -->
+    <record id="view_equipment_category_form_jakh_plant" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.form.jakh.plant</field><field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='note']/.." position="before">
+                <group>
+                    <group string="Requesting and costing">
+                        <field name="jakh_parent_id" options="{'no_create': True}" placeholder="Empty for a category"/>
+                        <field name="jakh_tracking_class"/>
+                        <field name="jakh_cost_type"/>
+                        <field name="jakh_skill_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Default accounts" groups="jakh_core.group_finance">
+                        <field name="jakh_expense_account_id" options="{'no_create': True}"/>
+                        <field name="jakh_recovery_account_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <group string="Capabilities">
+                    <field name="jakh_capability_ids" nolabel="1" colspan="2">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/><field name="name"/><field name="unit"/>
+                        </list>
+                    </field>
+                </group>
+                <group string="Types" invisible="jakh_parent_id">
+                    <field name="jakh_type_ids" nolabel="1" colspan="2" readonly="1">
+                        <list><field name="name"/><field name="jakh_tracking_class"/><field name="jakh_cost_type"/></list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_equipment_category_list_jakh_plant" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.list.jakh.plant</field><field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="jakh_parent_id" optional="show"/>
+                <field name="jakh_tracking_class" optional="show"/>
+                <field name="jakh_cost_type" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_equipment_category_search_jakh_plant" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.search.jakh.plant</field><field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_category_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="before">
+                <field name="jakh_parent_id"/>
+                <filter name="jakh_categories" string="Categories" domain="[('jakh_parent_id', '=', False)]"/>
+                <filter name="jakh_types" string="Types" domain="[('jakh_parent_id', '!=', False)]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter name="jakh_by_parent" string="Belongs to" context="{'group_by': 'jakh_parent_id'}"/>
+                <filter name="jakh_by_tracking" string="Site tracking" context="{'group_by': 'jakh_tracking_class'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_equipment_form_jakh_capabilities" model="ir.ui.view">
+        <field name="name">maintenance.equipment.form.jakh.capabilities</field><field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Capabilities" name="jakh_capabilities">
+                    <group><field name="jakh_tracking_class"/></group>
+                    <field name="jakh_capability_option_ids" invisible="1"/>
+                    <field name="jakh_capability_value_ids">
+                        <list editable="bottom">
+                            <field name="capability_id" options="{'no_create': True}" domain="[('id', 'in', parent.jakh_capability_option_ids)]"/>
+                            <field name="value"/><field name="unit"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="control_entry_search_equipment" model="ir.ui.view">
+        <field name="name">jakh.project.control.entry.search.equipment</field><field name="model">jakh.project.control.entry</field>
+        <field name="inherit_id" ref="jakh_operations.control_entry_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='wbs_id']" position="after"><field name="equipment_id"/></xpath>
+            <xpath expr="//filter[@name='group_cost_type']" position="after">
+                <filter name="group_equipment" string="Equipment" context="{'group_by': 'equipment_id'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="control_entry_list_equipment" model="ir.ui.view">
+        <field name="name">jakh.project.control.entry.list.equipment</field><field name="model">jakh.project.control.entry</field>
+        <field name="inherit_id" ref="jakh_operations.control_entry_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='cost_source']" position="after"><field name="equipment_id" optional="hide"/></xpath>
+        </field>
+    </record>
+</odoo>
