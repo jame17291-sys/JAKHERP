@@ -195,3 +195,22 @@ does not carry them.
 | A purchase-order line charged straight to a WBS line recorded its commitment, but its receipts and supplier bills never reached the project, so the CVR understated cost | Receipts and bills follow the same rules as requisition lines (company currency, stocked goods billed to inventory, expense accounts only); lines without a WBS line reach no project | `jakh_operations/models/cost_control.py` `_jakh_cost_target`, `project_control.py` |
 | Any internal user could publish a dashboard to a public link, carrying a copy of its figures to anyone with the link | Only dashboard administrators can publish; the Share button is hidden from everyone else; links published earlier by other users are closed on upgrade | `jakh_branding/models/dashboard_sharing.py`, `data/dashboard_sharing.xml` |
 | The "My approvals" inbox showed amounts, read with full rights, to people without financial-data rights (a site engineer saw the priced value of their own requisition) | The amount is sent only to users with financial-data rights | `jakh_core/models/approvals.py` `_row` |
+
+## On main after r15: portals, meeting recording and AI review (31 October 2026)
+
+Three features the owner asked for on 30 October. Each was built on its own branch, reviewed by
+independent reviewers from four angles with each finding checked against the code, fixed with
+tests, then merged. r15 stays pinned at `5dff807` and carries none of them.
+
+| Feature | What it does | Before it works in production | Guide |
+|---|---|---|---|
+| Consultant and owner portals (`jakh_portal` 20.0.2.0.0) | Project parties and portal contacts invited per project with an expiry; consultants answer RFIs, code submittals (A/B/C/D/R) and verify NCRs from "My court"; owners see a project overview built from that project's own certificates, invoices, retention, advance, guarantees and progress; a new internal "Contract administration" area (RFIs, submittals, ball in court, responses, parties) | A normal overlay release; existing client logins keep their access | `addons/jakh_portal` |
+| Meeting recording in video mode (`jakh_meeting`, new) | Consent from every participant before they are recorded, notice approved by a second administrator, project and company scope, 90-day retention with legal hold; off until every readiness check passes | An Odoo SFU server pinned to the bundled client (v1.3.3), the key mounted as a file, an internal upload listener, counsel review of the notice, release-tool changes, and a two-browser live check | `docs/MEETING-RECORDING.md` |
+| AI review on every screen (`jakh_ai`, new) | A button on every screen: fixed checks at once, then Claude writes a summary and ranks the risks from what the person's role can see; people sent as pseudonyms, personal data redacted, every number checked against the data; never approves or changes anything | A new base image carrying the pinned Anthropic SDK, a key (Settings or a mounted file), the switch on, an active subscription report (or valid demo access), and legal review of the disclosure; until then it runs checks only | `docs/AI-REVIEW.md` |
+
+Verified on the merged tree: portable suite 518 tests OK and all frontend suites; native tests on a
+fresh synthetic database with all thirteen addons, and a browser check on seeded demo data of the AI
+panel (English and Arabic), the consultant's "My court" and RFI pages, and the owner overview at
+phone width. Known follow-ups: the AI panel's check details still show pseudonyms and raw codes
+instead of names and plain words, the owner attention list says "1 items", and the View-as banner
+shows its label in the administrator's language.
