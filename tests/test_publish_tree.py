@@ -129,10 +129,11 @@ class TestPublicationCandidate(unittest.TestCase):
     def test_secret_patterns_report_no_values(self):
         github = 'ghp_' + 'A1' * 18
         openai = 'sk-' + 'proj-' + 'Ab_9' * 20
+        anthropic = 'sk-' + 'ant-' + 'api03-' + 'Zy_8' * 12
         private = '-----BEGIN ' + 'PRIVATE KEY-----'
         access = 'AKIA' + 'A1' * 8
         literal = 'db_password = ' + 'Ab9_' * 12
-        for value, category in [(github, 'github-token'), (openai, 'openai-token'),
+        for value, category in [(github, 'github-token'), (openai, 'openai-token'), (anthropic, 'anthropic-key'),
                                 (private, 'private-key'), (access, 'aws-access-key'),
                                 (literal, 'literal-credential')]:
             issues = publish.scan_content('deploy/config.py', value.encode())

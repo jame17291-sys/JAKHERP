@@ -6,14 +6,14 @@ import re
 
 ADDONS = frozenset({'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance',
                     'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer',
-                    'jakh_resources', 'jakh_portal', 'jakh_mcp', 'jakh_meeting'})
+                    'jakh_resources', 'jakh_portal', 'jakh_mcp', 'jakh_meeting', 'jakh_ai'})
 # Every maintained addon now ships its own native test package (jakh_workflow:
 # guided project set-up), so a silently unloaded addon cannot pass.
 TEST_PACKAGES = ADDONS
 SUMMARY = re.compile(r"(\d+) failed, (\d+) error\(s\) of (\d+) tests when loading database '([^']+)'")
 
 
-def check_log(text, *, database='jakh_staging_a', minimum_tests=233):
+def check_log(text, *, database='jakh_staging_a', minimum_tests=520):
     summaries = SUMMARY.findall(text)
     if len(summaries) != 1:
         raise ValueError('Exactly one completed native database test summary is required')

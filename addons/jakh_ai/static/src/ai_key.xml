@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_ai.Key">
+    <form class="jakh-ai-key p-3" t-on-submit="(ev) => this.save(ev)" autocomplete="off">
+      <p dir="auto" t-out="this.state.status"/>
+      <t t-if="!this.state.managed">
+        <label for="jakh_ai_key_input" class="form-label">Anthropic API key</label>
+        <input id="jakh_ai_key_input" type="password" class="form-control" autocomplete="off" spellcheck="false"
+               t-on-input="(ev) => this.onInput(ev)"/>
+        <p class="text-muted small mt-2">Saved for the whole system and used only by AI review. It is never shown again. A key owned by JAKH belongs in the platform key file instead.</p>
+        <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-primary" t-att-disabled="this.state.busy">Save key</button>
+          <button type="button" class="btn btn-secondary" t-on-click="() => this.cancel()">Cancel</button>
+        </div>
+      </t>
+    </form>
+  </t>
+</templates>

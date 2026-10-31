@@ -1,0 +1,119 @@
+// AI review panel: an end-side drawer, 420 px on desktop and full screen on phones.
+.o_main_navbar .jakh_ai_button {
+    flex: 0 0 auto;
+    .jakh_ai_trigger {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 36px;
+        padding: 5px 9px;
+        margin-inline: 3px;
+        border: 1px solid var(--jakh-line, #e0e7e6);
+        border-radius: 7px;
+        background: #fff;
+        color: var(--jakh-teal, #146e65);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        .oi { font-size: 18px; }
+        &:hover { background: #edf6f3; }
+        &:focus-visible { outline: 2px solid #146e65; outline-offset: 2px; }
+    }
+}
+
+.jakh-ai-panel {
+    position: fixed;
+    top: var(--jakh-ai-top, 46px);
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 420px;
+    max-width: 100vw;
+    z-index: 1055;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #1f2d2b;
+    border-inline-start: 1px solid var(--jakh-line, #e0e7e6);
+    box-shadow: 0 0 24px rgba(15, 45, 41, .14);      // no x-offset: right in both directions
+    overflow-wrap: anywhere;
+    .jakh-ai-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--jakh-line, #e0e7e6);
+        background: #f6faf9;
+        h2 { margin: 0; font-size: 16px; color: var(--jakh-teal, #146e65); }
+        .oi[data-icon="wand_stars"] { font-size: 22px; color: var(--jakh-teal, #146e65); }
+    }
+    .jakh-ai-head-title { display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
+    .jakh-ai-head-actions { display: flex; gap: 4px; flex: 0 0 auto; }
+    .jakh-ai-sub { margin: 2px 0 0; font-size: 12px; color: #5b6b68; }
+    .jakh-ai-body { flex: 1 1 auto; overflow-y: auto; padding: 12px 14px; }
+    .jakh-ai-status { font-size: 13px; color: #3b4b48; min-height: 1.2em; }
+    .jakh-ai-section { margin-bottom: 16px; h3 { font-size: 14px; margin: 0 0 6px; } }
+    .jakh-ai-note, .jakh-ai-disclosure {
+        border: 1px solid #f0d58c;
+        background: #fff9e6;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    .jakh-ai-disclosure { margin-bottom: 12px; }
+    .jakh-ai-glance { display: grid; grid-template-columns: minmax(0, 40%) minmax(0, 60%); gap: 2px 8px; margin: 0;
+        dt { font-weight: 500; color: #5b6b68; } dd { margin: 0; } }
+    .jakh-ai-list { padding-inline-start: 18px; margin-bottom: 6px; }
+    .jakh-ai-checks, .jakh-ai-findings { list-style: none; padding: 0; margin: 0; }
+    .jakh-ai-check, .jakh-ai-finding { padding: 8px 0; border-bottom: 1px solid #eef2f1; font-size: 13px; }
+    .jakh-ai-badge {
+        flex: 0 0 auto;
+        border-radius: 10px;
+        padding: 1px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        background: #e8eeed;
+        color: #34433f;
+    }
+    .jakh-ai-badge-critical { background: #b42318; color: #fff; }
+    .jakh-ai-badge-high { background: #f4a259; color: #3d2200; }
+    .jakh-ai-badge-medium { background: #fde68a; color: #3d3200; }
+    .jakh-ai-badge-low { background: #dbeafe; color: #1e3a5f; }
+    .jakh-ai-verdict { display: inline-block; margin-inline-end: 6px; border-radius: 10px; padding: 1px 8px; font-size: 12px;
+        font-weight: 600; background: #e8eeed; }
+    .jakh-ai-verdict-hold { background: #b42318; color: #fff; }
+    .jakh-ai-verdict-proceed_with_checks { background: #fde68a; }
+    .jakh-ai-verdict-no_issues_found { background: #d1fadf; }
+    .jakh-ai-headline { font-weight: 600; }
+    .jakh-ai-verify { color: #9a6700; }
+    .jakh-ai-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+    .jakh-ai-chip {
+        border: 1px solid #c9dbd7;
+        background: #f6faf9;
+        border-radius: 12px;
+        padding: 1px 8px;
+        font-size: 12px;
+        max-width: 100%;
+        text-align: start;
+        &:hover { background: #e3f1ed; }
+        &:focus-visible { outline: 2px solid #146e65; outline-offset: 1px; }
+    }
+    .jakh-ai-foot {
+        padding: 8px 14px;
+        border-top: 1px solid var(--jakh-line, #e0e7e6);
+        font-size: 12px;
+        color: #5b6b68;
+        background: #f6faf9;
+    }
+}
+
+.o_field_widget.jakh-ai-highlight {
+    outline: 3px solid #f4a259;
+    outline-offset: 2px;
+    transition: outline-color .3s;
+}
+
+@media (max-width: 767.98px) {
+    .o_main_navbar .jakh_ai_button .jakh_ai_trigger_text { display: none; }
+    .jakh-ai-panel { top: 0; width: 100vw; border: 0; box-shadow: none; }
+}
