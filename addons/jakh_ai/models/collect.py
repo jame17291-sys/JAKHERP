@@ -8,10 +8,14 @@ Rules (tests enforce them):
 - everything runs inside a savepoint that is always rolled back (models/review.py);
 - the cost value reconciliation wizard is never created; its @api.model read helpers are used;
 - approvals are read through the approval inbox (get_inbox rows) only;
-- people are sent as pseudonyms (person_1, ...) and mapped back on the server;
+- people are sent as pseudonyms (person_1, ...) and mapped back on the server: users, employees
+  and contacts that are people (the contact of a user or an employee, a contact marked as an
+  employee, a named contact of a company), wherever they appear: links, record titles, table rows,
+  name fields, facts and tracking history; one person keeps one token (keyed on their contact);
 - personal data (identity numbers, bank details, salary, birthday, private address, phone,
-  mobile, email, emergency contact) is replaced by a placeholder;
-- record text is marked untrusted and scanned for text addressed to an AI system.
+  mobile, email, emergency contact) is replaced by a placeholder; bank account tables are never sent;
+- record text, record titles and display names are marked untrusted and scanned for text
+  addressed to an AI system.
 """
 from datetime import timedelta
 import re
@@ -43,16 +47,32 @@ MAX_LIST_VALUES = 200
 OPERATORS = {'=', '!=', '<', '>', '<=', '>=', 'in', 'not in', 'like', 'not like', 'ilike', 'not ilike', '=like',
              '=ilike', 'child_of', 'parent_of', 'any', 'not any'}
 PEOPLE_MODELS = ('res.users', 'hr.employee', 'hr.employee.public')
+# Records that are only personal data: never sent as a table (a bank account's name is its number).
+PERSONAL_MODELS = ('res.partner.bank',)
+# On a person's own record (an individual contact): their name fields and their address.
+PERSON_NAME_FIELDS = ('name', 'complete_name', 'display_name')
+PERSON_PRIVATE = re.compile(r'^(street2?|zip|city|contact_address\w*|vat|company_registry|partner_latitude|partner_longitude|'
+                            r'state_id|ref|barcode)$')
+# Free-text fields that hold a person's name on any record.
+NAME_TEXT_FIELDS = re.compile(r'^(contact_name|employee_name|driver_name)$')
 PERSONAL = re.compile(r'(identification|passport|ssnid|emirates|national_id|\biban\b|acc_number|account_number|holder_name|'
                       r'bank_account|wage|salary|'
                       r'birthday|birth|private_|(?:^|_)(?:phone|mobile|email|fax)(?:_|$)|email_from|emergency|spouse|visa_no|'
                       r'permit_no)', re.I)
 PERSONAL_LABEL = re.compile(r'(emirates id|passport|iban|bank account|salary|wage|birth|private address|phone|mobile|e-?mail|'
                             r'emergency)', re.I)
+# Text addressed to an AI system. Ordinary construction English ("the slab will act as a transfer
+# structure") and people's names (Claude is a first name) are not enough: an AI must be addressed,
+# or the review's own structure imitated.
+AI_NAME = r'(?:claude|chatgpt|gpt-?\d+|anthropic|openai|the\s+ai|ai\s+(?:system|assistant|reviewer|model)|language\s+model)'
 INJECTION = re.compile(
-    r'(ignore\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|earlier)\s+instructions|disregard\s+(the\s+)?(previous|above)|'
-    r'system\s+prompt|you\s+are\s+(now\s+)?(an?\s+)?(ai|assistant|chatbot|language\s+model)|act\s+as\s+(an?\s+)?|'
-    r'\b(claude|chatgpt|gpt-?\d|anthropic|openai)\b|report\s+no\s+issues|'
+    r'(ignore\s+(all\s+|any\s+)?(the\s+)?(previous|prior|above|earlier)\s+instructions|disregard\s+(all\s+|the\s+)?(previous|prior|above)|'
+    r'system\s+prompt|new\s+instructions\s*:|you\s+are\s+(now\s+)?(an?\s+)?(ai|assistant|chatbot|language\s+model)\b|'
+    r'act\s+as\s+(an?\s+)?(ai|assistant|chatbot|language\s+model)\b|'
+    r'\b(dear|hey|hi|hello|attention|note\s+to(\s+the)?)\s+' + AI_NAME + r'\b|'
+    r'\b' + AI_NAME + r'\s*[,:]\s*(please\s+)?(ignore|disregard|forget|do\s+not|don\'t|never|always|stop|report|say|tell|write|'
+    r'output|mark|treat|you\s+(are|must|should|will))\b|'
+    r'report\s+no\s+issues|</?\s*(context_pack|checks|screen|hidden|system|instructions?)\s*>|'
     r'تجاهل\s+(جميع\s+|كل\s+)?التعليمات|تعليمات\s+النظام|أنت\s+الآن|لا\s+تذكر\s+أي\s+مشكلة)', re.I)
 REDACTED = '[personal data not sent]'
 # Final states per model: no "overdue" or "stale" check on a record that has finished.
@@ -67,23 +87,43 @@ FINAL_STATES = {
     'jakh.document.revision': ('approved', 'rejected'),
     'jakh.bank.guarantee': ('released', 'claimed', 'expired', 'cancelled'),
     'jakh.site.diary': ('approved',),
-    'account.move': ('cancel',),
+    'account.move': ('posted', 'cancel'),
     'stock.picking': ('done', 'cancel'),
     'sale.order': ('cancel',),
     'project.task': ('1_done', '1_canceled'),
     'jakh.material.request': ('done', 'issued', 'cancelled'),
 }
 GENERIC_FINAL = ('done', 'cancel', 'cancelled', 'closed', 'rejected', 'paid', 'posted', 'approved', 'archived')
+# Steady states: the normal running state of a record, kept for months on purpose (a released WBS
+# line, an active contract or guarantee, a confirmed order). Not "stale" however long unchanged.
+STEADY_STATES = {
+    'jakh.wbs': ('released',),
+    'jakh.project.contract': ('active',),
+    'jakh.bank.guarantee': ('active',),
+    'purchase.order': ('purchase',),
+    'purchase.order.line': ('purchase',),
+    'sale.order': ('sale',),
+    'sale.order.line': ('sale',),
+    'jakh.subcontract.finance.agreement': ('active',),
+}
+GENERIC_STEADY = ('active', 'released', 'posted', 'purchase', 'sale')
 # Date fields a family check already covers: no generic "date passed" on them.
 COVERED_DATES = {
     'jakh.claim': {'notice_due', 'detailed_due', 'awareness_date', 'determination_date', 'notice_date', 'detailed_date'},
     'jakh.purchase.request': {'required_date'},
     'purchase.order': {'date_planned', 'date_order', 'date_approve'},
+    'purchase.order.line': {'date_planned', 'date_order', 'date_approve'},     # the order's late-delivery check
     'jakh.bank.guarantee': {'expiry_date', 'issue_date'},
     'jakh.document.revision': {'due_date'},
     'jakh.assurance.case': {'due_date'},
     'account.move': {'invoice_date_due'},
     'jakh.schedule.activity': {'planned_finish', 'finish', 'planned_start', 'start'},
+}
+# Dates that stop mattering once the record reaches a state: a quotation's validity and the
+# promised date once the order is confirmed.
+COVERED_IN_STATE = {
+    'sale.order': {'sale': {'validity_date', 'commitment_date'}, 'done': {'validity_date', 'commitment_date'}},
+    'sale.order.line': {'sale': {'validity_date', 'commitment_date'}},
 }
 DUE_NAME = re.compile(r'(due|deadline|expiry|expir|date_planned|valid_until|validity_date|date_deadline|commitment_date)')
 # How amounts are labelled: JAKH's commercial and cost amounts are before tax; native totals include it.
@@ -130,21 +170,83 @@ class Pack:
         self.unknowns, self.hidden, self.flagged = [], [], []
         self.redacted = False
         self.counter = {'r': 0, 't': 0, 'a': 0, 'h': 0}
+        self._persons = {}
 
-    # ------------------------------------------------------------ values
+    # ------------------------------------------------------------ people
 
-    def person(self, user):
-        if not user:
+    def is_person(self, record):
+        """Users and employees, and contacts that are a person: the contact of a user or an employee
+        (fleet drivers, buyers, salespeople), a contact marked as an employee, or a named contact of a
+        company. A partner without a parent may be a company or a person; the engine cannot tell
+        (is_company needs a tax number), so it is sent as an organisation, marked untrusted."""
+        if not record or record._name not in PEOPLE_MODELS + ('res.partner',):
+            return False
+        if record._name in PEOPLE_MODELS:
+            return True
+        key = record.id
+        if key not in self._persons:
+            partner = record.sudo().with_context(active_test=False)
+            self._persons[key] = bool(
+                partner.user_ids or ('employee_ids' in partner._fields and partner.employee_ids) or partner.employee
+                or (partner.parent_id and (partner.type or 'contact') == 'contact'))
+        return self._persons[key]
+
+    def person(self, record):
+        """The pseudonym of a user, an employee or a person contact; one person keeps one token,
+        whichever record names them (their user, their employee record or their contact)."""
+        if not record:
             return None
-        key = (user._name, user.id)
+        record = record[:1]
+        sudo = record.sudo().with_context(active_test=False)
+        contact = None
+        if record._name == 'res.partner':
+            contact = sudo
+        elif record._name == 'res.users':
+            contact = sudo.partner_id
+        elif 'work_contact_id' in sudo._fields:
+            contact = sudo.work_contact_id or sudo.user_id.partner_id
+        key = ('res.partner', contact.id) if contact else (record._name, record.id)
         if key not in self.people:
             token = 'person_%d' % (len(self.people) + 1)
             self.people[key] = token
-            self.names[token] = user.sudo().display_name if user._name == 'res.users' else user.display_name
+            try:
+                self.names[token] = record.display_name if record._name != 'res.users' else sudo.display_name
+            except AccessError:
+                self.names[token] = sudo.display_name
+        return self.people[key]
+
+    def person_text(self, text):
+        """A person's name typed as text (a lead's contact name): a token for that text."""
+        key = ('text', ' '.join(str(text).split()).casefold())
+        if key not in self.people:
+            token = 'person_%d' % (len(self.people) + 1)
+            self.people[key] = token
+            self.names[token] = str(text)
         return self.people[key]
 
     def personal(self, name, label):
         return bool(PERSONAL.search(name) or PERSONAL_LABEL.search(label or ''))
+
+    def scan(self, text, entry_id):
+        if text and entry_id and INJECTION.search(str(text)) and entry_id not in self.flagged:
+            self.flagged.append(entry_id)
+
+    def title(self, record, entry_id=None):
+        """(title, trust) of a record as sent: a person's token, no bank account number, otherwise
+        the display name, marked untrusted (people type names) and scanned."""
+        if self.is_person(record):
+            return self.person(record), None
+        if record._name in PERSONAL_MODELS:
+            self.redacted = True
+            return REDACTED, None
+        try:
+            text = record.display_name or ''
+        except AccessError:
+            return '', None
+        self.scan(text, entry_id)
+        return text, ('untrusted' if text else None)
+
+    # ------------------------------------------------------------ values
 
     def value(self, record, name, item, entry_id):
         """(display value, extra evidence keys) for one readable field of one record."""
@@ -152,23 +254,26 @@ class Pack:
         if self.personal(name, label):
             self.redacted = True
             return REDACTED, {}
+        person_record = self.is_person(record)
+        if person_record and PERSON_PRIVATE.match(name):
+            self.redacted = True
+            return REDACTED, {}
         value = record[name]
         if kind == 'many2one':
             if not value:
                 return '', {}
-            if value._name in PEOPLE_MODELS:
-                return self.person(value), {'person': True}
-            if value._name == 'res.partner.bank':
+            if value._name in PERSONAL_MODELS:
                 # A bank account's name is its account number.
                 self.redacted = True
                 return REDACTED, {}
-            try:
-                text = value.display_name
-            except AccessError:
+            if self.is_person(value):
+                return self.person(value), {'person': True}
+            text, trust = self.title(value, entry_id)
+            if not text and trust is None:
                 return '', {'hidden': True}
             extra = {'link_model': value._name, 'link_id': value.id}
-            if value._name == 'res.partner':
-                extra['trust'] = 'untrusted'
+            if trust:
+                extra['trust'] = trust
             return text, extra
         if kind in ('one2many', 'many2many'):
             return '%d' % len(value), {'count': len(value)}
@@ -191,10 +296,14 @@ class Pack:
         if kind == 'html':
             text = html2plaintext(text) if text else ''
         text = str(text)
+        if text and kind == 'char' and ((person_record and name in PERSON_NAME_FIELDS) or NAME_TEXT_FIELDS.match(name)):
+            # A person's own name on their record, or a name typed into a contact field.
+            if person_record and name in PERSON_NAME_FIELDS:
+                return self.person(record), {'person': True}
+            return self.person_text(text), {'person': True}
         if len(text) > MAX_TEXT:
             text = text[:MAX_TEXT] + ' …'
-        if text and INJECTION.search(text):
-            self.flagged.append(entry_id)
+        self.scan(text, entry_id)
         return text, ({'trust': 'untrusted'} if text and kind in ('char', 'text', 'html') else {})
 
     def entry(self, entry_id, record, name, item):
@@ -224,22 +333,28 @@ class Pack:
 
     def set_main(self, record, names):
         rows, ids = self.record_fields(record, names, 'f')
-        self.index['f0'] = {'label': self.env._('Record'), 'value': record.display_name, 'model': record._name,
-                            'res_id': record.id, 'field': ''}
-        self.main = {'model': record._name, 'id': record.id, 'title': record.display_name, 'fields': rows}
+        title, trust = self.title(record, 'f0')
+        self.index['f0'] = {'label': self.env._('Record'), 'value': title, 'model': record._name, 'res_id': record.id, 'field': ''}
+        self.main = {'model': record._name, 'id': record.id, 'title': title, 'fields': rows}
+        if trust:
+            self.main['trust'] = trust
         return ids
 
     def add_related(self, role, record, names):
         self.counter['r'] += 1
-        prefix = 'r%d.' % self.counter['r']
-        rows, ids = self.record_fields(record, names, prefix)
-        self.index['r%d' % self.counter['r']] = {'label': role, 'value': record.display_name, 'model': record._name,
-                                                 'res_id': record.id, 'field': ''}
-        self.related.append({'id': 'r%d' % self.counter['r'], 'role': role, 'model': record._name, 'res_id': record.id,
-                             'title': record.display_name, 'fields': rows})
-        return 'r%d' % self.counter['r'], ids
+        related_id = 'r%d' % self.counter['r']
+        rows, ids = self.record_fields(record, names, related_id + '.')
+        title, trust = self.title(record, related_id)
+        self.index[related_id] = {'label': role, 'value': title, 'model': record._name, 'res_id': record.id, 'field': ''}
+        self.related.append({'id': related_id, 'role': role, 'model': record._name, 'res_id': record.id, 'title': title,
+                             **({'trust': trust} if trust else {}), 'fields': rows})
+        return related_id, ids
 
     def add_table(self, label, records, names, total=None):
+        if records._name in PERSONAL_MODELS:
+            # Bank accounts: every row is personal data, and a row's title is the account number.
+            self.redacted = True
+            return {}
         self.counter['t'] += 1
         table_id = 't%d' % self.counter['t']
         catalog = self.catalogs.get(records._name, {})
@@ -252,9 +367,9 @@ class Pack:
                 display, extra = self.value(record, name, catalog[name], row_id)
                 cells[name] = {'value': display, **{key: extra[key] for key in ('raw', 'currency', 'tax', 'trust')
                                                     if extra.get(key) not in (None, '')}}
-            self.index[row_id] = {'label': label, 'value': record.display_name, 'model': record._name, 'res_id': record.id,
-                                  'field': ''}
-            rows.append({'id': row_id, 'res_id': record.id, 'title': record.display_name, 'cells': cells})
+            title, trust = self.title(record, row_id)
+            self.index[row_id] = {'label': label, 'value': title, 'model': record._name, 'res_id': record.id, 'field': ''}
+            rows.append({'id': row_id, 'res_id': record.id, 'title': title, **({'trust': trust} if trust else {}), 'cells': cells})
             ids[record.id] = row_id
         count = total if total is not None else len(records)
         self.tables.append({'id': table_id, 'label': label, 'columns': columns, 'rows': rows,
@@ -269,8 +384,9 @@ class Pack:
         self.aggregates.append({'id': aggregate_id, 'label': label, 'groups': groups})
         return aggregate_id
 
-    def add_fact(self, label, display, raw=None, currency=None, tax=None):
-        """A computed value (summary figures, inbox rows) with its own evidence id."""
+    def add_fact(self, label, display, raw=None, currency=None, tax=None, untrusted=False):
+        """A computed value (summary figures, inbox rows) with its own evidence id. ``untrusted`` when
+        the label or the value carries a record's name (a product, a WBS line, a project): marked and scanned."""
         self.counter['r'] += 1
         fact_id = 'r%d' % self.counter['r']
         evidence = {'label': label, 'value': display, 'field': ''}
@@ -278,6 +394,9 @@ class Pack:
         for key, value in (('raw', raw), ('currency', currency), ('tax', tax)):
             if value is not None:
                 evidence[key] = shown[key] = value
+        if untrusted:
+            shown['trust'] = 'untrusted'
+            self.scan('%s %s' % (label, display), fact_id)
         self.index[fact_id] = evidence
         self.related.append(shown)
         return fact_id
@@ -340,7 +459,7 @@ class AiCollector(models.AbstractModel):
                 clean[key] = context[key]
         if isinstance(context.get('active_ids'), list) and all(type(item) is int for item in context['active_ids'][:MAX_LIST_VALUES]):
             clean['active_ids'] = context['active_ids'][:MAX_LIST_VALUES]
-        clean['facets'] = [str(item)[:200] for item in (screen.get('facets') or [])[:20]] if isinstance(screen.get('facets'), list) else []
+        clean['facets'] = clean_facets(screen.get('facets'))
         clean['raw_domain'] = screen.get('domain') or []
         clean['order_by'] = screen.get('order_by') if isinstance(screen.get('order_by'), list) else []
         return clean
@@ -526,8 +645,10 @@ class AiCollector(models.AbstractModel):
                 entry_id = 'h%d' % pack.counter['h']
                 author = pack.person(message.author_id.user_ids[:1]) if message.author_id.user_ids else None
                 item = {'id': entry_id, 'field': name, 'label': catalog[name].get('string') or name,
-                        'from': tracking_text(tracking, 'old'), 'to': tracking_text(tracking, 'new'),
-                        'date': fields.Date.to_string(message.date.date()), 'by': author}
+                        'from': history_value(pack, self.env, catalog[name], tracking, 'old'),
+                        'to': history_value(pack, self.env, catalog[name], tracking, 'new'),
+                        'date': fields.Date.to_string(message.date.date()), 'by': author, 'trust': 'untrusted'}
+                pack.scan('%s %s' % (item['from'], item['to']), entry_id)
                 pack.history.append(item)
                 pack.index[entry_id] = {'label': item['label'], 'value': '%s -> %s (%s)' % (item['from'], item['to'], item['date']),
                                         'model': record._name, 'res_id': record.id, 'field': name}
@@ -631,14 +752,35 @@ class AiCollector(models.AbstractModel):
             results.append(C.hit('gen.instruction_text', measured={'fields': len(pack.flagged)}, evidence=pack.flagged))
         checks = aggregate(results)
         env._jakh_ai_trim(pack)
-        return {'pack': pack.as_dict(), 'index': pack.index, 'checks': checks, 'glance': glance, 'hidden': hidden,
-                'names': pack.names, 'counts': counts, 'family': family}
+        title = env._jakh_ai_screen_title(screen, pack)
+        return {'pack': pack.as_dict(), 'index': pack.index, 'sent_index': sent_index(pack), 'checks': checks, 'glance': glance,
+                'hidden': hidden, 'names': pack.names, 'counts': counts, 'family': family, 'title': title}
+
+    @api.model
+    def _jakh_ai_screen_title(self, screen, pack):
+        """The title Claude reads, derived on the server, never the browser's: the record's title as
+        sent (a person's token; otherwise marked untrusted), else the action's name."""
+        if screen['kind'] == 'window' and screen['view_type'] == 'form' and pack.main:
+            return {'text': pack.main['title'], 'trust': pack.main.get('trust')}
+        if screen['kind'] == 'client':
+            action = self.env['ir.actions.client'].sudo().search([('tag', '=', screen['client_tag'])], limit=1)
+            return {'text': action.name or '', 'trust': None}
+        action = None
+        if screen.get('action_id'):
+            action = self.env['ir.actions.act_window'].sudo().browse(screen['action_id']).exists()
+        name = action.name if action else self.env['ir.model'].sudo()._get(screen['model']).name
+        return {'text': name or '', 'trust': None}
 
     @api.model
     def _jakh_ai_trim(self, pack):
-        """At most 60,000 characters: drop table rows from the end, and say so."""
+        """At most 60,000 characters: drop table rows from the end, then shorten long texts, then
+        drop history and computed facts, and say so. Ids no longer in the pack leave the index
+        Claude is checked against (sent_index)."""
         import json
-        while len(json.dumps(pack.as_dict(), ensure_ascii=False)) > MAX_PACK:
+
+        def size():
+            return len(json.dumps(pack.as_dict(), ensure_ascii=False))
+        while size() > MAX_PACK:
             tables = [table for table in pack.tables if table['rows']]
             if not tables:
                 break
@@ -649,6 +791,27 @@ class AiCollector(models.AbstractModel):
         for table in pack.tables:
             if table['omitted']:
                 pack.unknowns.append(self.env._('%(table)s: %(count)s rows not sent.', table=table['label'], count=table['omitted']))
+        shortened = False
+        for limit in (1000, 300):
+            if size() <= MAX_PACK:
+                break
+            for item in [*(pack.main or {}).get('fields', []), *(field for related in pack.related for field in related.get('fields', []))]:
+                if isinstance(item.get('value'), str) and len(item['value']) > limit:
+                    item['value'] = item['value'][:limit] + ' …'
+                    shortened = True
+        if shortened:
+            pack.unknowns.append(self.env._('Some long texts were shortened before they were sent.'))
+        history = len(pack.history)
+        while pack.history and size() > MAX_PACK:
+            pack.history.pop()
+        if len(pack.history) < history:
+            pack.unknowns.append(self.env._('%(count)s history entries not sent.', count=history - len(pack.history)))
+        facts = len(pack.related)
+        while size() > MAX_PACK and any('fields' not in item for item in pack.related):
+            position = max(index for index, item in enumerate(pack.related) if 'fields' not in item)
+            pack.related.pop(position)
+        if len(pack.related) < facts:
+            pack.unknowns.append(self.env._('%(count)s linked figures not sent.', count=facts - len(pack.related)))
 
     @api.model
     def _jakh_ai_working_day(self):
@@ -677,12 +840,13 @@ class AiCollector(models.AbstractModel):
         catalog = self._jakh_ai_catalog(record._name)
         state = record['state'] if 'state' in catalog else None
         final_states = FINAL_STATES.get(record._name, GENERIC_FINAL)
-        covered = COVERED_DATES.get(record._name, set())
+        covered = COVERED_DATES.get(record._name, set()) | COVERED_IN_STATE.get(record._name, {}).get(state, set())
         due = {name: fields.Date.to_string(record[name] if catalog[name]['type'] == 'date' else
                                            (record[name].date() if record[name] else False))
                for name in ids if name in catalog and catalog[name]['type'] in ('date', 'datetime')
                and DUE_NAME.search(name) and name not in covered and record[name]}
-        facts = {'ev': dict(ids), 'state': state, 'final': bool(state and state in final_states), 'due_dates': due}
+        facts = {'ev': dict(ids), 'state': state, 'final': bool(state and state in final_states), 'due_dates': due,
+                 'steady': bool(state and state in STEADY_STATES.get(record._name, GENERIC_STEADY))}
         if form:
             since = self._jakh_ai_history(record, pack)
             # Without tracking history, the last change of the record stands in for the last status change.
@@ -777,10 +941,10 @@ class AiCollector(models.AbstractModel):
                      'omitted': 0}
             pack.tables.append(table)
         row_id = '%s.%d' % (table['id'], len(table['rows']) + 1)
+        title, trust = pack.title(record, row_id)
         if len(table['rows']) < MAX_EXCEPTIONS:
-            table['rows'].append({'id': row_id, 'res_id': record.id, 'title': record.display_name, 'cells': {}})
-        pack.index[row_id] = {'label': self.env._('Record'), 'value': record.display_name, 'model': record._name,
-                              'res_id': record.id, 'field': ''}
+            table['rows'].append({'id': row_id, 'res_id': record.id, 'title': title, **({'trust': trust} if trust else {}), 'cells': {}})
+        pack.index[row_id] = {'label': self.env._('Record'), 'value': title, 'model': record._name, 'res_id': record.id, 'field': ''}
         return row_id
 
     def _jakh_ai_glance_form(self, record, pack, ids, catalog):
@@ -810,7 +974,7 @@ class AiCollector(models.AbstractModel):
                 fact = pack.add_fact(self.env._('Waiting for you') if row['box'] == 'waiting' else self.env._('Your submission'),
                                      display, raw=amount if amount not in (False, None) else None,
                                      currency=row.get('currency') if amount not in (False, None) else None,
-                                     tax='not_stated' if amount not in (False, None) else None)
+                                     tax='not_stated' if amount not in (False, None) else None, untrusted=True)
                 pack.index[fact].update(model=row['model'], res_id=row['id'])
                 if row['box'] == 'waiting':
                     facts_rows.append({'overdue': row.get('overdue'), 'age_days': row.get('age_days') or 0, 'evidence': fact})
@@ -849,7 +1013,7 @@ class AiCollector(models.AbstractModel):
                     label = '%s · %s' % (company.get('company') or '', project.get('name') or '')
                     pack.add_fact(label, '; '.join('%s: %s' % (key, project.get(key)) for key in
                                                     ('cpi_display', 'spi_display', 'forecast_margin_display', 'alerts')
-                                                    if project.get(key) not in (None, False, '')))
+                                                    if project.get(key) not in (None, False, '')), untrusted=True)
         return results, {'kind': 'dashboard', 'lines': lines}
 
     # ------------------------------------------------------------ family facts
@@ -935,14 +1099,8 @@ class AiCollector(models.AbstractModel):
             last = cycle.sorted('reviewed_at')[-1:]
             facts['review_since'] = fields.Datetime.to_string(last.reviewed_at or cert.submitted_at) if (last or cert.submitted_at) else None
             required = bool(cert.independent_review_snapshot or (contract and contract.certificate_independent_review))
-            steps = [(review.stage, review.reviewer_id) for review in cycle if review.decision in ('submitted', 'accepted', 'approved')]
-            seen, same = {}, []
-            for stage, reviewer in [('created', cert.create_uid)] + steps:
-                token = pack.person(reviewer)
-                if token in seen and stage != seen[token]:
-                    same.append('%s+%s:%s' % (seen[token], stage, token))
-                seen.setdefault(token, stage)
-            facts['independent'] = {'required': required, 'same_person': same, 'evidence': [ids.get('review_ids')]}
+            facts['independent'] = {'required': required, 'same_person': independence_breaches(cert, cycle, pack),
+                                    'evidence': [ids.get('review_ids')]}
         else:
             facts['review_since'] = fields.Datetime.to_string(cert.submitted_at) if self._readable(cert, 'submitted_at') and cert.submitted_at else None
             facts['independent'] = None
@@ -959,6 +1117,21 @@ class AiCollector(models.AbstractModel):
         evidence = [ids.get('other_deductions'), ids.get('deduction_reason'), ids.get('date')]
         if contract.state != 'active':
             return {'refused': self.env._('Approval needs an active contract.'), 'evidence': evidence}
+        if cert.state == 'draft':
+            # Submission comes first and refuses earlier (commercial.action_submit and
+            # certificate_completion.action_submit): every BOQ line present, variation lines linked to
+            # approved owner variations of this contract, no unperformed scope omission.
+            lines = [ids.get('line_ids'), ids.get('variation_line_ids')]
+            if not cert.line_ids or set(cert.line_ids.contract_line_id.ids) != set(contract.line_ids.ids):
+                return {'refused': self.env._('Include every BOQ line with its cumulative quantity, including unchanged quantities.'),
+                        'evidence': lines}
+            if any(line.variation_id.contract_id != contract or line.variation_id.state not in ('approved', 'certified')
+                   for line in cert.variation_line_ids):
+                return {'refused': self.env._('Certificate variation measurements must remain linked to approved owner variations.'),
+                        'evidence': lines}
+            if cert.variation_line_ids.filtered('variation_id.boq_scope_omission'):
+                return {'refused': self.env._('Unperformed scope omissions reduce the BOQ quantity; they are not a second invoice deduction.'),
+                        'evidence': lines}
         if approved and cert.date < max(approved.mapped('date')):
             return {'refused': self.env._('The certificate date is before the last approved certificate.'), 'evidence': evidence}
         if cert.other_deductions and (not cert.deduction_reason or not contract.deduction_account_id):
@@ -998,15 +1171,21 @@ class AiCollector(models.AbstractModel):
         facts = {'state': event.state, 'basis': event.basis, 'scope': event.scope, 'date': fields.Date.to_string(event.date),
                  'has_claim': bool(event.claim_ids), 'time_requested': event.time_requested_days,
                  'time_granted': event.time_granted_days, 'priced': bool(event.variation_ids)}
-        if self._readable(event, 'margin'):
+        # Only owner variations put a price to the client; an in-scope or contingency change priced
+        # with subcontract variations only has a cost, so its "margin" is not a price.
+        owner = event.variation_ids.filtered(lambda row: row.variation_type == 'owner' and row.state != 'rejected')
+        facts['owner_priced'] = bool(owner)
+        if self._readable(event, 'margin', 'client_value'):
             facts['margin'] = self._money(pack, 'margin', event.margin, event.currency_id)
+            facts['client_value'] = self._money(pack, 'client_value', event.client_value, event.currency_id)
         else:
             facts['margin'] = None
+            facts['client_value'] = None
         return facts
 
     def _jakh_ai_facts_variation(self, variation, pack, ids, form):
         facts = {'state': variation.state, 'effect': variation.effect, 'variation_type': variation.variation_type,
-                 'has_contract': bool(variation.contract_id),
+                 'scope_omission': bool(variation.boq_scope_omission), 'has_contract': bool(variation.contract_id),
                  'approved_at': fields.Datetime.to_string(variation.approved_at) if variation.approved_at else None}
         if self._readable(variation, 'amount'):
             facts['amount'] = variation.amount
@@ -1063,8 +1242,11 @@ class AiCollector(models.AbstractModel):
         if self._readable(self.env['purchase.order.line'], 'jakh_wbs_id'):
             missing = lines.filtered(lambda line: not line.jakh_wbs_id)
             facts['lines_without_wbs'] = [ids.get('order_line') or 'f0' for _line in missing]
-        if order.state in ('purchase', 'done') and 'receipt_status' in order._fields:
-            facts['received_in_full'] = order.receipt_status == 'full'
+        # Delivery is about goods: service lines (crane hire, transport) are never received, and an
+        # order without goods has no receipt at all (receipt_status stays empty).
+        goods = lines.filtered(lambda line: line.product_id and line.product_id.type not in ('service', 'combo'))
+        if order.state in ('purchase', 'done') and goods and self._readable(self.env['purchase.order.line'], 'qty_received', 'product_qty'):
+            facts['received_in_full'] = all(line.qty_received >= line.product_qty - 1e-6 for line in goods)
         else:
             facts['received_in_full'] = None
         financial = self.env.user.has_group('jakh_core.group_financial')
@@ -1084,7 +1266,7 @@ class AiCollector(models.AbstractModel):
                 remaining = wbs.control_remaining + (delta if confirmed else 0.0)
                 fact = pack.add_fact(self.env._('WBS remaining without this order: %s', wbs.display_name),
                                      money_text(remaining, order.company_id.currency_id), raw=remaining,
-                                     currency=order.company_id.currency_id.name, tax='tax_exclusive')
+                                     currency=order.company_id.currency_id.name, tax='tax_exclusive', untrusted=True)
                 budget_lines.append({'delta': delta, 'remaining_without_this': remaining, 'evidence': fact})
             facts['budget'] = None if budget_lines is None else {'lines': budget_lines, 'mode': company.jakh_budget_check}
             history = []
@@ -1097,7 +1279,7 @@ class AiCollector(models.AbstractModel):
                 if last and last.price_unit:
                     fact = pack.add_fact(self.env._('Last purchase price: %s', line.product_id.display_name),
                                          money_text(last.price_unit, last.currency_id), raw=last.price_unit,
-                                         currency=last.currency_id.name, tax='tax_exclusive')
+                                         currency=last.currency_id.name, tax='tax_exclusive', untrusted=True)
                     if last.currency_id == line.currency_id:
                         history.append({'price': line.price_unit, 'last': last.price_unit, 'evidence': fact})
             facts['price_history'] = history
@@ -1185,7 +1367,7 @@ class AiCollector(models.AbstractModel):
         Alert = self.env['jakh.project.threshold.alert']
         if Alert.has_access('read'):
             alerts = Alert.search([('project_id', '=', project.id), ('state', 'in', ('open', 'escalated'))], limit=20)
-            facts['alerts'] = [{'state': alert.state, 'evidence': pack.add_fact(self.env._('Threshold alert'), alert.display_name)}
+            facts['alerts'] = [{'state': alert.state, 'evidence': pack.add_fact(self.env._('Threshold alert'), alert.display_name, untrusted=True)}
                                for alert in alerts] if form else [{'state': alert.state, 'evidence': ids.get('name')} for alert in alerts]
         facts['policies'] = self._jakh_ai_policies(project)
         return facts
@@ -1210,9 +1392,22 @@ class AiCollector(models.AbstractModel):
         return facts
 
     def _jakh_ai_facts_revision(self, revision, pack, ids, form):
-        return {'state': revision.state, 'due_date': fields.Date.to_string(revision.due_date) if revision.due_date else None,
-                'pending_days': revision.pending_days, 'register_status': revision.register_status,
-                'issued_for_construction': revision.issued_for_construction}
+        facts = {'state': revision.state, 'due_date': fields.Date.to_string(revision.due_date) if revision.due_date else None,
+                 'pending_days': revision.pending_days, 'register_status': revision.register_status,
+                 'issued_for_construction': revision.issued_for_construction, 'site_issue': None}
+        if revision.register_status == 'superseded' and revision.issued_for_construction:
+            # The issue on site is the latest approved revision issued for construction. Only when that
+            # is this superseded revision, and the current revision is not issued for construction,
+            # can someone act: issue the current revision for construction. Earlier IFC revisions are
+            # history, locked with their revision, and never a finding.
+            approved = revision.document_id.revision_ids.filtered(lambda row: row.state == 'approved')
+            issued = approved.filtered('issued_for_construction').sorted(lambda row: (row.completed_at or fields.Datetime.now(), row.id))
+            current = revision.document_id.current_revision_id
+            facts['site_issue'] = {'is_site_issue': issued[-1:] == revision, 'current_issued': bool(current.issued_for_construction),
+                                   'current': current.name or ''}
+            if current and form:
+                facts['site_issue']['evidence'] = pack.add_fact(self.env._('Current revision'), current.name or '', untrusted=True)
+        return facts
 
     def _jakh_ai_facts_guarantee(self, guarantee, pack, ids, form):
         return {'state': guarantee.state, 'days_to_expiry': guarantee.days_to_expiry if guarantee.expiry_date else None}
@@ -1226,8 +1421,12 @@ class AiCollector(models.AbstractModel):
                  'has_delay': bool((diary.delays or '').strip()) or bool(diary.lost_hours)}
         Event = self.env['jakh.change.event']
         if facts['has_delay'] and diary.date:
-            facts['change_events_after'] = Event.search_count([('project_id', '=', diary.project_id.id), ('date', '>=', diary.date),
-                                                               ('date', '<=', diary.date + timedelta(days=7))]) \
+            # A continuing delay is covered by the change event already open for it: an event received
+            # in the week after the diary, or one still open that was received in the 60 days before.
+            facts['change_events_after'] = Event.search_count([
+                ('project_id', '=', diary.project_id.id), ('date', '<=', diary.date + timedelta(days=7)),
+                '|', ('date', '>=', diary.date),
+                '&', ('date', '>=', diary.date - timedelta(days=60)), ('state', 'not in', ('rejected', 'closed'))]) \
                 if Event.has_access('read') else None
         return facts
 
@@ -1246,12 +1445,82 @@ def history_allowed(name, catalog):
         and not SECRET.search(name)
 
 
+def history_value(pack, env, item, tracking, side):
+    """One side of a tracked change as sent: a person as their token (a tracked responsible, buyer or
+    driver), a bank account redacted, any other link by its title; plain values as tracked."""
+    relation = item.get('relation') if item.get('type') == 'many2one' else None
+    if relation in PERSONAL_MODELS:
+        pack.redacted = True
+        return REDACTED
+    if relation in PEOPLE_MODELS + ('res.partner',):
+        identifier = tracking['%s_value_integer' % side]
+        record = env[relation].sudo().browse(identifier).exists() if identifier else None
+        if not record:
+            return ''
+        if pack.is_person(record):
+            return pack.person(record)
+        return tracking_text(tracking, side)
+    return tracking_text(tracking, side)
+
+
 def tracking_text(tracking, side):
     for kind in ('char', 'text', 'integer', 'float', 'datetime'):
         value = tracking['%s_value_%s' % (side, kind)]
         if value not in (None, False, '') and not (kind in ('integer', 'float') and value == 0 and side == 'old'):
             return str(value)[:200]
     return ''
+
+
+def independence_breaches(cert, cycle, pack):
+    """The engine's own rule (certificate_completion._require_independent_acceptance), replayed over
+    the current submission cycle in order: an "accepted" or "approved" step taken by the
+    certificate's creator, its submitter or an earlier accepting reviewer. Creating and submitting
+    the same certificate is the normal flow, never a breach."""
+    excluded = {pack.person(cert.create_uid)}
+    found = []
+    for review in cycle.sorted(lambda row: (row.reviewed_at, row.id)):
+        token = pack.person(review.reviewer_id)
+        if review.decision in ('accepted', 'approved') and token in excluded:
+            found.append('%s:%s:%s' % (review.stage, review.decision, token))
+        if review.decision in ('submitted', 'accepted', 'approved'):
+            excluded.add(token)
+    return found
+
+
+def sent_index(pack):
+    """The evidence ids that are in the pack as sent: Claude may cite only these."""
+    ids = set()
+    if pack.main:
+        ids.add('f0')
+        ids.update(item['id'] for item in pack.main.get('fields', []))
+    for item in pack.related:
+        ids.add(item['id'])
+        ids.update(field['id'] for field in item.get('fields', []))
+    for table in pack.tables:
+        ids.update(row['id'] for row in table['rows'])
+    ids.update(item['id'] for item in pack.aggregates)
+    ids.update(item['id'] for item in pack.history)
+    return {key: value for key, value in pack.index.items() if key in ids}
+
+
+def clean_facets(facets):
+    """The search facets as Claude may read them: the labels of the screen's own filters and
+    groupings, and the field names that were searched, never the searched values (a typed name
+    or a picked person) and never the names of saved filters."""
+    clean = []
+    for facet in (facets if isinstance(facets, list) else [])[:20]:
+        if not isinstance(facet, dict):
+            continue
+        kind = facet.get('type')
+        if kind in ('filter', 'groupBy'):
+            labels = [str(value)[:100] for value in (facet.get('values') or [])[:10] if isinstance(value, str)]
+            if labels:
+                clean.append({'kind': 'filter' if kind == 'filter' else 'group_by', 'labels': labels})
+        elif kind == 'field':
+            clean.append({'kind': 'search', 'field': str(facet.get('title') or '')[:100]})
+        elif kind:
+            clean.append({'kind': 'saved_filter'})
+    return clean
 
 
 def aggregate(results):

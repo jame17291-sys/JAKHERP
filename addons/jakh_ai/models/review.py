@@ -34,9 +34,33 @@ STALE_RUNNING = timedelta(minutes=15)
 STALE_QUEUED = timedelta(hours=1)
 CACHE_HOURS = 24
 REGENERATE_MINUTES = 10
-# USD per million tokens (input, output, cache read, 5-minute cache write); claude-api skill, 6 October 2026.
-PRICES = {'claude-opus-5-5': (4.0, 20.0, 0.20, 5.0), 'claude-sonnet-5-5': (2.0, 10.0, 0.20, 2.5)}
+# USD per million tokens (input, output, cache read, 5-minute cache write): the claude-api skill's model
+# table (cached 6 October 2026). Input and output are the table's prices; cache reads are the stated
+# rate for Opus 5.5 and Sonnet 5.5 and 0.1x input elsewhere; 5-minute cache writes are 1.25x input.
+# The server-side fallback targets are priced too: a fallback attempt bills at the fallback model's rate.
+PRICES = {
+    'claude-opus-5-5': (4.0, 20.0, 0.20, 5.0),
+    'claude-sonnet-5-5': (2.0, 10.0, 0.20, 2.5),
+    'claude-opus-5': (5.0, 25.0, 0.50, 6.25),          # fallback target of Opus 5.5
+    'claude-opus-4-8': (5.0, 25.0, 0.50, 6.25),        # fallback target of Opus 5.5
+    'claude-sonnet-5': (2.0, 10.0, 0.20, 2.5),         # fallback target of Sonnet 5.5
+}
 US_ONLY_FACTOR = 1.1
+
+
+def estimate_cost(rows, requested_model, inference_geo=None):
+    """USD for the attempts of one call: each at the rate of the model that ran it (a fallback
+    attempt at the fallback model's rate), an unknown model at the requested model's rate, never 0."""
+    fallback_rate = PRICES.get(requested_model) or PRICES[provider_lib.DEFAULT_MODEL]
+    total = 0.0
+    for row in rows or []:
+        rate = PRICES.get(row.get('model') or requested_model) or fallback_rate
+        counts = (row.get('input', 0), row.get('output', 0), row.get('cache_read', 0), row.get('cache_write', 0))
+        total += sum(count * price for count, price in zip(counts, rate))
+    factor = US_ONLY_FACTOR if inference_geo == 'us' else 1.0
+    return round(total / 1_000_000 * factor, 6)
+
+
 AUDIT_KEYS = frozenset({'screen', 'family', 'model', 'view_type', 'records', 'checks_hit', 'findings', 'verdict', 'model_name',
                         'effort', 'tokens_in', 'tokens_out', 'cache_read', 'duration_ms', 'fingerprint', 'cached', 'fallback',
                         'refused', 'state', 'error'})
@@ -57,6 +81,8 @@ ERRORS = {
     'max_tokens': _lt('The AI answer was too long and was not used. The checks above are complete.'),
     'malformed': _lt('The AI answer could not be read and was not used. The checks above are complete.'),
     'rate_limited': _lt('The AI service is busy. The checks above are complete; try again in a few minutes.'),
+    'server_error': _lt('The AI service is busy. The checks above are complete; try again in a few minutes.'),
+    'connection': _lt('The AI service could not be reached. The checks above are complete; try again later.'),
     'provider_off': _lt('The AI part is not set up on this system: these are JAKH checks only.'),
     'expired': _lt('The review waited too long in the queue. Run it again.'),
 }
@@ -200,12 +226,15 @@ class AiReview(models.Model):
         return rows
 
     @api.model
-    def _jakh_ai_screen_block(self, screen, family, company, counts):
+    def _jakh_ai_screen_block(self, screen, family, company, counts, title=None):
+        """What Claude reads about the screen. The title is the server's (the record's title as sent,
+        marked untrusted, or the action's name), never the browser's; the filters are labels only."""
         user = self.env.user
         preset = user.sudo().jakh_access_preset_id
+        title = title or {}
         return {
             'key': '%s.%s' % (family, screen.get('view_type') or screen.get('client_tag')),
-            'title': screen.get('title') or '',
+            'title': title.get('text') or '', **({'title_trust': title['trust']} if title.get('trust') else {}),
             'purpose': self.env._(FAMILIES[family].purpose), 'decides': self.env._(FAMILIES[family].decides),
             'role': {'designation': preset.code or user.jakh_designation or '', 'name': preset.name or ''},
             'view_type': screen.get('view_type') or 'client', 'records': counts.get('records', 0),
@@ -308,7 +337,7 @@ class AiReview(models.Model):
         settings = A.params(self.env)
         effort = family_effort(family)
         lang = self.env.user.lang or 'en_US'
-        screen_block = self._jakh_ai_screen_block(clean, family, company, holder['counts'])
+        screen_block = self._jakh_ai_screen_block(clean, family, company, holder['counts'], holder.get('title'))
         model_checks = self._jakh_ai_model_checks(holder['checks'])
         fingerprint = hashlib.sha256(canonical({
             'pack': holder['pack'], 'checks': model_checks, 'hidden': holder['hidden'], 'screen': screen_block,
@@ -322,6 +351,13 @@ class AiReview(models.Model):
             self._jakh_ai_audit(previous, 'ai.review', {'screen': previous.screen_key, 'family': family, 'cached': True,
                                                       'fingerprint': fingerprint[:16], 'state': 'done'})
             return previous._jakh_ai_payload(cached=True, extra={'dirty': clean['dirty']})
+        # One paid call per person and data at a time: reopening the panel, pressing the hotkey again
+        # or "Run again" while a review of the same data is queued or running returns that review.
+        pending = Review.search([('origin_user_id', '=', origin.id), ('user_id', '=', self.env.user.id),
+                                 ('fingerprint', '=', fingerprint), ('state', 'in', ('queued', 'running'))],
+                                order='id desc', limit=1)
+        if pending:
+            return pending._jakh_ai_payload(extra={'dirty': clean['dirty'], 'in_flight': True})
         if regenerate:
             recent = Review.search([('origin_user_id', '=', origin.id), ('fingerprint', '=', fingerprint), ('cached', '=', False),
                                     ('state', '!=', 'checks_only'),
@@ -352,7 +388,8 @@ class AiReview(models.Model):
             'unknowns': holder['pack'].get('unknowns', []),
             # Kept only until the review is finished (cleared by the runner); never shown.
             'pack': holder['pack'] if queued else False, 'model_checks': model_checks if queued else False,
-            'index': holder['index'] if queued else False, 'names': holder['names'] if queued else False,
+            # Only the ids Claude receives: a table row trimmed from the pack cannot be cited.
+            'index': holder['sent_index'] if queued else False, 'names': holder['names'] if queued else False,
             'screen': screen_block if queued else False,
         })
         self._jakh_ai_audit(review, 'ai.review', {
@@ -457,21 +494,31 @@ class AiReview(models.Model):
         key = A.api_key(self.env)
         if settings['provider'] != 'anthropic' or not key or not provider_lib.sdk_available():
             return review._jakh_ai_finish({'state': 'checks_only', 'error_code': 'provider_off'})
+        # The budget again, just before the call: requests that passed while others were queued must
+        # not overrun it. Finished reviews count their tokens, other running ones an estimate.
+        if settings['monthly_tokens'] and A.tokens_this_month(self.env, review.company_id, pending=('running',),
+                                                              exclude=review) >= settings['monthly_tokens']:
+            return review._jakh_ai_finish({'state': 'checks_only', 'error_code': 'budget'})
         user_turn = P.user_turn(content.screen, content.pack, content.model_checks, content.hidden or [], review.lang,
                                 content.screen.get('today'))
         request_kwargs = provider_lib.request_kwargs(review.model_name or settings['model'], review.effort,
                                                      P.system_blocks(review.family), user_turn, P.schema(),
                                                      review.inference_geo or settings['geo'])
         outcome = review._jakh_ai_provider(key).review(**request_kwargs)
+        requested = request_kwargs['model']
         values = {'model_name': outcome.model or review.model_name, 'duration_ms': outcome.duration_ms,
                   'fallback_used': outcome.fallback_used, 'input_tokens': outcome.tokens['input'],
                   'output_tokens': outcome.tokens['output'], 'cache_read_tokens': outcome.tokens['cache_read'],
-                  'cache_write_tokens': outcome.tokens['cache_write'], 'error_code': outcome.error_code}
+                  'cache_write_tokens': outcome.tokens['cache_write'], 'error_code': outcome.error_code,
+                  # Each attempt at the rate of the model that ran it (a fallback at the fallback's rate).
+                  'estimated_cost': estimate_cost(outcome.usage_rows or [dict(outcome.tokens, model=outcome.model or requested)],
+                                                  requested, review.inference_geo)}
         result = None
         if outcome.status == 'done':
             try:
                 result, stats = verify(outcome.answer, content.index or {}, content.model_checks or [], review._jakh_ai_describe,
-                                       names=content.names or {}, sources=(content.screen, content.pack))
+                                       names=content.names or {}, sources=(content.screen, content.pack),
+                                       view_type=(content.screen or {}).get('view_type'))
                 values.update(state='done', verdict=result['verdict'], findings_count=len(result['findings']),
                               dropped_findings=stats['dropped_findings'], unverified_numbers=stats['unverified_numbers'])
             except VerificationError:
@@ -491,12 +538,11 @@ class AiReview(models.Model):
             return False
         review.invalidate_recordset(['state'])
         values = dict(values, finished_at=fields.Datetime.now())
-        tokens = (values.get('input_tokens', 0), values.get('output_tokens', 0), values.get('cache_read_tokens', 0),
-                  values.get('cache_write_tokens', 0))
-        price = PRICES.get(values.get('model_name') or review.model_name)
-        if price:
-            factor = US_ONLY_FACTOR if review.inference_geo == 'us' else 1.0
-            values['estimated_cost'] = round(sum(count * rate for count, rate in zip(tokens, price)) / 1_000_000 * factor, 6)
+        if 'estimated_cost' not in values and any(values.get(name) for name in ('input_tokens', 'output_tokens')):
+            values['estimated_cost'] = estimate_cost([{
+                'input': values.get('input_tokens', 0), 'output': values.get('output_tokens', 0),
+                'cache_read': values.get('cache_read_tokens', 0), 'cache_write': values.get('cache_write_tokens', 0)}],
+                review.model_name or provider_lib.DEFAULT_MODEL, review.inference_geo)
         review.write(values)
         content = review._content()
         content.write({'result': result or False, 'pack': False, 'model_checks': False, 'index': False, 'names': False,

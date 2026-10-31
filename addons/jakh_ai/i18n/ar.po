@@ -238,8 +238,8 @@ msgstr "استخدام المراجعة بالذكاء الاصطناعي"
 #. module: jakh_ai
 #. odoo-javascript
 #: code:addons/jakh_ai/static/src/ai_button.js:0
-msgid "AI review: a summary of this screen and what needs attention (Alt+Shift+A)"
-msgstr "مراجعة بالذكاء الاصطناعي: ملخص هذه الشاشة وما يحتاج إلى انتباه (Alt+Shift+A)"
+msgid "AI review: a summary of this screen and what needs attention (%(keys)s)"
+msgstr "مراجعة بالذكاء الاصطناعي: ملخص هذه الشاشة وما يحتاج إلى انتباه (%(keys)s)"
 
 #. module: jakh_ai
 #: model:ir.actions.act_window,name:jakh_ai.action_reviews model:ir.ui.menu,name:jakh_ai.menu_reviews
@@ -795,13 +795,13 @@ msgstr "التكلفة"
 
 #. module: jakh_ai
 #: model:ir.model.fields,help:jakh_ai.field_res_company__jakh_ai_materiality model:ir.model.fields,help:jakh_ai.field_res_config_settings__jakh_ai_materiality
-msgid "Cost or time impact at or above this amount is high severity."
-msgstr "الأثر على التكلفة أو المدة عند هذا المبلغ أو أكثر يُعدّ عالي الخطورة."
+msgid "The AI rates cost or time impact at or above this amount as high severity. The fixed checks use their own thresholds."
+msgstr "يعدّ الذكاء الاصطناعي الأثر على التكلفة أو المدة عند هذا المبلغ أو أكثر عالي الخطورة. تستخدم الفحوصات الثابتة حدودها الخاصة."
 
 #. module: jakh_ai
 #: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
-msgid "Cost or time impact at or above this amount or share is high severity in this company."
-msgstr "الأثر على التكلفة أو المدة عند هذا المبلغ أو هذه النسبة أو أكثر يُعدّ عالي الخطورة في هذه الشركة."
+msgid "The AI rates cost or time impact at or above this amount or share as high severity in this company. The fixed checks use their own thresholds."
+msgstr "يعدّ الذكاء الاصطناعي الأثر على التكلفة أو المدة عند هذا المبلغ أو هذه النسبة أو أكثر عالي الخطورة في هذه الشركة. تستخدم الفحوصات الثابتة حدودها الخاصة."
 
 #. module: jakh_ai
 #. odoo-python
@@ -2045,8 +2045,8 @@ msgstr "أمين المخزن"
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
-msgid "Superseded revision marked issued for construction"
-msgstr "مراجعة ملغاة ما زالت معلّمة كصادرة للتنفيذ"
+msgid "The latest construction issue is superseded and the current revision is not issued for construction"
+msgstr "آخر إصدار للتنفيذ مُستبدل، والمراجعة السارية غير صادرة للتنفيذ"
 
 #. module: jakh_ai
 #: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
@@ -2504,8 +2504,8 @@ msgstr "مع الذكاء الاصطناعي"
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
-msgid "Withdraw the superseded revision from site and issue the current one."
-msgstr "اسحب المراجعة الملغاة من الموقع وأصدر المراجعة الحالية."
+msgid "Issue the current revision for construction, or confirm on site which revision to build from."
+msgstr "أصدر المراجعة السارية للتنفيذ، أو أكّد في الموقع المراجعة التي يُنفَّذ العمل بموجبها."
 
 #. module: jakh_ai
 #. odoo-python
@@ -2578,3 +2578,69 @@ msgstr "بانتظارك"
 #: code:addons/jakh_ai/models/collect.py:0
 msgid "your submission"
 msgstr "ما قدّمته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Some long texts were shortened before they were sent."
+msgstr "اختُصرت بعض النصوص الطويلة قبل إرسالها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "%(count)s history entries not sent."
+msgstr "لم تُرسل %(count)s من إدخالات السجل."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "%(count)s linked figures not sent."
+msgstr "لم تُرسل %(count)s من الأرقام المرتبطة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Current revision"
+msgstr "المراجعة السارية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Include every BOQ line with its cumulative quantity, including unchanged quantities."
+msgstr "أدرج كل بند من جدول الكميات مع كميته التراكمية، بما في ذلك الكميات التي لم تتغير."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Certificate variation measurements must remain linked to approved owner variations."
+msgstr "يجب أن تبقى قياسات تغيير المستخلص مرتبطة بتغييرات مالك معتمدة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Unperformed scope omissions reduce the BOQ quantity; they are not a second invoice deduction."
+msgstr "يخفض حذف النطاق غير المنفّذ كمية البند، ولا يمثل خصماً إضافياً من الفاتورة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Omission credit above the cost saved"
+msgstr "قيمة خصم الحذف أعلى من التكلفة الموفَّرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check the omission credit against the cost actually saved."
+msgstr "قارن قيمة خصم الحذف بالتكلفة الموفَّرة فعلًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "JAKH default (the approved project policy alerts in the other direction)"
+msgstr "القيمة الافتراضية في JAKH (سياسة المشروع المعتمدة تنبّه في الاتجاه المعاكس)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI service could not be reached. The checks above are complete; try again later."
+msgstr "تعذّر الوصول إلى خدمة الذكاء الاصطناعي. الفحوصات أعلاه مكتملة؛ حاول مرة أخرى لاحقًا."

@@ -30,6 +30,10 @@ KEY_NAME = 'anthropic_api_key'
 # Changing the disclosure text means a new version: everybody accepts it again.
 DISCLOSURE_VERSION = '2026-11-01'
 KEEP_METADATA_DAYS = 180
+# Tokens a queued or running review is assumed to use until it finishes (about 8-15k uncached input,
+# 6k cached and 3-8k output: docs/AI-REVIEW.md "Cost"), so a burst of requests cannot pass the budget
+# test together before any of them has tokens.
+PENDING_ESTIMATE = 25_000
 
 ENABLED = 'jakh_ai.enabled'
 PROVIDER = 'jakh_ai.provider'
@@ -119,7 +123,7 @@ def ai_state(env, user, company, origin=None):
         return 'checks_only', 'provider_off'
     if used_today(env, origin) >= settings['daily_limit']:
         return 'checks_only', 'daily_limit'
-    if settings['monthly_tokens'] and tokens_this_month(env, company) >= settings['monthly_tokens']:
+    if settings['monthly_tokens'] and tokens_this_month(env, company, pending=('queued', 'running')) >= settings['monthly_tokens']:
         return 'checks_only', 'budget'
     return 'full', ''
 
@@ -133,10 +137,17 @@ def used_today(env, origin):
     ])
 
 
-def tokens_this_month(env, company):
-    today = fields.Date.context_today(env['jakh.ai.review'])
+def tokens_this_month(env, company, pending=(), exclude=None):
+    """Tokens the company used this month: recorded tokens (finished and failed calls), plus an
+    estimate for each review in a ``pending`` state (queued or running), other than ``exclude``."""
+    Review = env['jakh.ai.review'].sudo()
+    today = fields.Date.context_today(Review)
     start = fields.Datetime.to_datetime(today.replace(day=1))
-    rows = env['jakh.ai.review'].sudo()._read_group(
-        [('company_id', '=', company.id), ('create_date', '>=', start)],
-        aggregates=['input_tokens:sum', 'output_tokens:sum', 'cache_read_tokens:sum', 'cache_write_tokens:sum'])
-    return sum(value or 0 for value in rows[0]) if rows else 0
+    domain = [('company_id', '=', company.id), ('create_date', '>=', start)]
+    rows = Review._read_group(domain, aggregates=['input_tokens:sum', 'output_tokens:sum', 'cache_read_tokens:sum',
+                                                  'cache_write_tokens:sum'])
+    used = sum(value or 0 for value in rows[0]) if rows else 0
+    if pending:
+        waiting = Review.search_count(domain + [('state', 'in', tuple(pending))] + ([('id', '!=', exclude.id)] if exclude else []))
+        used += waiting * PENDING_ESTIMATE
+    return used

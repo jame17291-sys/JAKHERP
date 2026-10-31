@@ -35,10 +35,13 @@ REVIEWED_ADDITIONS = (
     'purchase.requisition', 'stock.move', 'account.bank.statement', 'maintenance.request',
     'fleet.vehicle', 'fleet.vehicle.log.services', 'fleet.vehicle.log.contract', 'jakh.fixed.asset',
 )
-# Never collected, even if a later edit adds them to a list above (tests enforce it).
+# Never collected, even if a later edit adds them to a list above (tests enforce it). The employee
+# directory and HR records (hr.employee.public: jakh_mcp offers it to assistants) are people, not
+# business records: every row title and name is a colleague's name, so it is a help screen here.
 FORBIDDEN_PREFIXES = ('ir.', 'res.users', 'res.groups', 'res.config', 'base.', 'bus.', 'mail.', 'jakh.ai.', 'jakh.mcp.',
                       'jakh.integration', 'jakh.access', 'auth.', 'website', 'jakh.website', 'jakh.enquiry',
-                      'payment.provider', 'payment.token', 'fetchmail.', 'iap.', 'res.users.apikeys', 'jakh.audit')
+                      'payment.provider', 'payment.token', 'fetchmail.', 'iap.', 'res.users.apikeys', 'jakh.audit',
+                      'hr.', 'res.partner.bank')
 ALLOWED_MODELS = tuple(name for name in dict.fromkeys(MCP_MODELS + REVIEWED_ADDITIONS)
                        if not name.startswith(FORBIDDEN_PREFIXES))
 

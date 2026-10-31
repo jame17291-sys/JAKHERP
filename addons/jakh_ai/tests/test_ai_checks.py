@@ -33,6 +33,7 @@ def find(results, check_id):
 
 IPC_OPEN = {'state': 'submitted', 'contract_state': 'active', 'independent': {'required': False, 'same_person': []},
             'review_since': day(-2), 'dry_run': {'amounts': {'net_before_tax': '100.00 AED (tax_exclusive)'}}}
+PRICED_OUT = {'state': 'priced', 'priced': True, 'owner_priced': True, 'scope': 'out', 'client_value': money(100)}
 WBS_CONTROL = {'budget': money(1000), 'variance': money(100), 'remaining': money(200), 'committed': money(800),
                'actual': money(300), 'forecast': money(900), 'forecast_approved': True}
 SUMMARY = {'cpi': 1.02, 'spi': 1.0, 'actual_cost': 500.0, 'planned_value': 600.0, 'revised_revenue': 1000.0,
@@ -55,6 +56,8 @@ CASES = [
     ('gen.stale_state', 'res.partner', {'state': 'draft', 'state_since': day(-40)}, {}, 'hit', 'low'),
     ('gen.stale_state', 'res.partner', {'state': 'draft', 'state_since': day(-4)}, {}, 'clear', None),
     ('gen.stale_state', 'res.partner', {'state': 'draft', 'state_since': None}, {}, 'not_evaluable', None),
+    # A steady running state (released WBS line, active contract, confirmed order) is never stale.
+    ('gen.stale_state', 'jakh.wbs', {'state': 'released', 'steady': True, 'state_since': day(-400)}, {}, 'not_evaluable', None),
     ('gen.instruction_text', 'res.partner', {'instruction_text': ['f5']}, {}, 'hit', 'medium'),
     ('gen.instruction_text', 'res.partner', {}, {}, 'clear', None),
     # Client certificates
@@ -79,9 +82,9 @@ CASES = [
     ('ipc.review_waiting', 'jakh.payment.certificate', {**IPC_OPEN, 'review_since': day(-9)}, {}, 'hit', 'medium'),
     ('ipc.review_waiting', 'jakh.payment.certificate', IPC_OPEN, {}, 'clear', None),
     ('ipc.review_waiting', 'jakh.payment.certificate', {**IPC_OPEN, 'review_since': None}, {}, 'not_evaluable', None),
-    ('ipc.independent_review', 'jakh.payment.certificate', {**IPC_OPEN, 'independent': {'required': True, 'same_person': ['created+finance']}},
+    ('ipc.independent_review', 'jakh.payment.certificate', {**IPC_OPEN, 'independent': {'required': True, 'same_person': ['finance:approved:person_1']}},
      {}, 'hit', 'high'),
-    ('ipc.independent_review', 'jakh.payment.certificate', {**IPC_OPEN, 'independent': {'required': False, 'same_person': ['created+finance']}},
+    ('ipc.independent_review', 'jakh.payment.certificate', {**IPC_OPEN, 'independent': {'required': False, 'same_person': ['finance:approved:person_1']}},
      {}, 'hit', 'low'),
     ('ipc.independent_review', 'jakh.payment.certificate', IPC_OPEN, {}, 'clear', None),
     ('ipc.independent_review', 'jakh.payment.certificate', {**IPC_OPEN, 'independent': None}, {}, 'not_evaluable', None),
@@ -101,9 +104,18 @@ CASES = [
     ('chg.scope_tbd', 'jakh.change.event', {'state': 'open', 'basis': '13.3.1', 'scope': 'tbd', 'date': day(-20)}, {}, 'hit', 'medium'),
     ('chg.scope_tbd', 'jakh.change.event', {'state': 'open', 'basis': '13.3.1', 'scope': 'out', 'date': day(-20)}, {}, 'clear', None),
     ('chg.scope_tbd', 'jakh.change.event', {'state': 'closed', 'scope': 'tbd'}, {}, 'not_evaluable', None),
-    ('chg.negative_margin', 'jakh.change.event', {'state': 'priced', 'priced': True, 'margin': money(-10)}, {}, 'hit', 'high'),
-    ('chg.negative_margin', 'jakh.change.event', {'state': 'priced', 'priced': True, 'margin': money(80)}, {}, 'clear', None),
-    ('chg.negative_margin', 'jakh.change.event', {'state': 'priced', 'priced': True, 'margin': None}, {}, 'not_evaluable', None),
+    ('chg.negative_margin', 'jakh.change.event', {**PRICED_OUT, 'margin': money(-10)}, {}, 'hit', 'high'),
+    ('chg.negative_margin', 'jakh.change.event', {**PRICED_OUT, 'margin': money(80)}, {}, 'clear', None),
+    ('chg.negative_margin', 'jakh.change.event', {**PRICED_OUT, 'margin': None}, {}, 'not_evaluable', None),
+    # An in-scope change priced with subcontract variations only: a cost, not an underpriced change.
+    ('chg.negative_margin', 'jakh.change.event', {**PRICED_OUT, 'scope': 'in', 'owner_priced': False, 'margin': money(-40000),
+                                                  'client_value': money(0)}, {}, 'not_evaluable', None),
+    ('chg.negative_margin', 'jakh.change.event', {**PRICED_OUT, 'scope': 'contingency', 'margin': money(-5)}, {}, 'not_evaluable', None),
+    # An omission whose credit is above the cost saved: margin lost, reported apart, low.
+    ('chg.negative_margin', 'jakh.change.event', {**PRICED_OUT, 'client_value': money(-100), 'margin': money(-20)}, {}, 'not_evaluable', None),
+    ('chg.omission_margin', 'jakh.change.event', {**PRICED_OUT, 'client_value': money(-100), 'margin': money(-20)}, {}, 'hit', 'low'),
+    ('chg.omission_margin', 'jakh.change.event', {**PRICED_OUT, 'client_value': money(-100), 'margin': money(5)}, {}, 'clear', None),
+    ('chg.omission_margin', 'jakh.change.event', {**PRICED_OUT, 'margin': money(-20)}, {}, 'not_evaluable', None),
     ('chg.time_gap', 'jakh.change.event', {'state': 'approved', 'time_requested': 6, 'time_granted': 4}, {}, 'hit', 'medium'),
     ('chg.time_gap', 'jakh.change.event', {'state': 'approved', 'time_requested': 6, 'time_granted': 6}, {}, 'clear', None),
     ('chg.time_gap', 'jakh.change.event', {'state': 'open', 'time_requested': 0}, {}, 'not_evaluable', None),
@@ -111,9 +123,14 @@ CASES = [
     ('var.priced_waiting', 'jakh.project.variation', {'state': 'priced', 'state_since': day(-20)}, {}, 'hit', 'medium'),
     ('var.priced_waiting', 'jakh.project.variation', {'state': 'priced', 'state_since': day(-2)}, {}, 'clear', None),
     ('var.priced_waiting', 'jakh.project.variation', {'state': 'draft'}, {}, 'not_evaluable', None),
-    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'approved_at': day(-40)}, {}, 'hit', 'medium'),
-    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'approved_at': day(-4)}, {}, 'clear', None),
-    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved'}, {}, 'not_evaluable', None),
+    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'variation_type': 'owner', 'approved_at': day(-40)}, {}, 'hit', 'medium'),
+    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'variation_type': 'owner', 'approved_at': day(-4)}, {}, 'clear', None),
+    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'variation_type': 'owner'}, {}, 'not_evaluable', None),
+    # Never certified by a client certificate: a subcontract variation and an unperformed scope omission.
+    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'variation_type': 'subcontract', 'approved_at': day(-400)},
+     {}, 'not_evaluable', None),
+    ('var.approved_not_certified', 'jakh.project.variation', {'state': 'approved', 'variation_type': 'owner', 'scope_omission': True,
+                                                              'approved_at': day(-400)}, {}, 'not_evaluable', None),
     ('var.cumulative_pct', 'jakh.project.variation', {'variation_type': 'owner', 'has_contract': True,
                                                        'cumulative': {'approved': 150, 'contract_value': 1000}}, {}, 'hit', 'medium'),
     ('var.cumulative_pct', 'jakh.project.variation', {'variation_type': 'owner', 'has_contract': True,
@@ -229,8 +246,12 @@ CASES = [
     ('doc.review_overdue', 'jakh.document.revision', {'state': 'submitted', 'due_date': day(-2)}, {}, 'hit', 'medium'),
     ('doc.review_overdue', 'jakh.document.revision', {'state': 'submitted', 'due_date': day(2)}, {}, 'clear', None),
     ('doc.review_overdue', 'jakh.document.revision', {'state': 'approved', 'due_date': day(-2)}, {}, 'not_evaluable', None),
-    ('doc.superseded_ifc', 'jakh.document.revision', {'register_status': 'superseded', 'issued_for_construction': True}, {}, 'hit', 'high'),
-    ('doc.superseded_ifc', 'jakh.document.revision', {'register_status': 'current', 'issued_for_construction': True}, {}, 'clear', None),
+    ('doc.superseded_ifc', 'jakh.document.revision', {'register_status': 'superseded', 'issued_for_construction': True,
+                                                       'site_issue': {'is_site_issue': True, 'current_issued': False, 'current': 'B'}}, {}, 'hit', 'high'),
+    # Rev A issued for construction, then rev B issued for construction: A is history, never a finding.
+    ('doc.superseded_ifc', 'jakh.document.revision', {'register_status': 'superseded', 'issued_for_construction': True,
+                                                       'site_issue': {'is_site_issue': False, 'current_issued': True, 'current': 'B'}}, {}, 'clear', None),
+    ('doc.superseded_ifc', 'jakh.document.revision', {'register_status': 'current', 'issued_for_construction': True}, {}, 'not_evaluable', None),
     ('bg.expiry', 'jakh.bank.guarantee', {'state': 'active', 'days_to_expiry': 5}, {}, 'hit', 'critical'),
     ('bg.expiry', 'jakh.bank.guarantee', {'state': 'active', 'days_to_expiry': 20}, {}, 'hit', 'high'),
     ('bg.expiry', 'jakh.bank.guarantee', {'state': 'active', 'days_to_expiry': 90}, {}, 'clear', None),
@@ -269,7 +290,7 @@ CASES = [
     ('sch.progress_unaccepted', 'jakh.project.schedule.progress', {'state': 'submitted', 'state_since': day(-2)}, {}, 'clear', None),
     ('sch.progress_unaccepted', 'jakh.project.schedule.progress', {'state': 'accepted'}, {}, 'not_evaluable', None),
 ]
-ALWAYS_EVALUABLE = {'gen.instruction_text', 'var.omission', 'doc.superseded_ifc'}
+ALWAYS_EVALUABLE = {'gen.instruction_text', 'var.omission'}
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -328,6 +349,15 @@ class TestAiChecks(TransactionCase):
                          ('clear', 0.85, 'project_policy', 'QA tight CPI'))
         # A metric without an approved policy keeps the code default.
         self.assertEqual(find(C.run('project.project', facts, ctx(policies=policy)), 'prj.spi')['source'], 'jakh_default')
+        # A policy that alerts in the other direction (margin above 25%: a front-loaded forecast?) answers
+        # another question: the code default applies, and the source says so. A healthy margin stays clear.
+        healthy = {'ev': {}, 'summary': {**SUMMARY, 'forecast_margin': 200.0}}       # 20%
+        other = {'forecast_margin_percent': {'threshold': 25, 'comparison': 'gt', 'name': 'QA front-loading watch'}}
+        margin = find(C.run('project.project', healthy, ctx(policies=other)), 'prj.margin')
+        self.assertEqual((margin['result'], margin['threshold'], margin['source'], margin['policy']),
+                         ('clear', 0, 'policy_other_direction', 'QA front-loading watch'))
+        below = {'forecast_margin_percent': {'threshold': 25, 'comparison': 'lt', 'name': 'QA tight margin'}}
+        self.assertEqual(find(C.run('project.project', healthy, ctx(policies=below)), 'prj.margin')['result'], 'hit')
         self.assertEqual(set(C.THRESHOLD_POLICY_METRICS.values()) - {'cpi', 'spi', 'forecast_margin_percent', 'commitment_percent',
                                                                      'unbilled_days', 'unbilled_amount', 'forecast_overrun_percent'}, set())
 

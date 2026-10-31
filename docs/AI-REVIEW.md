@@ -8,7 +8,8 @@ is not released, not live and not accepted on any customer system.
 ## What it does
 
 - **One button on every screen**, in the top bar beside the language switch ("AI review",
-  Arabic "مراجعة بالذكاء الاصطناعي"), hotkey Alt+Shift+A (Ctrl+Shift+A on a Mac). It works on
+  Arabic "مراجعة بالذكاء الاصطناعي"), hotkey Alt+Shift+A (Ctrl+Shift+A on a Mac; the hint and
+  `aria-keyshortcuts` say which). It works on
   forms, lists, kanban, pivot, graph, calendar, hierarchy and activity views (graph, pivot,
   activity and hierarchy are patched from `web.assets_backend_lazy`, where the engine loads them)
   and on the JAKH dashboard, home, area and My Approvals screens.
@@ -28,7 +29,8 @@ is not released, not live and not accepted on any customer system.
 
 ## For people
 
-1. Press the button. The panel opens on the end side of the screen (full screen on a phone).
+1. Press the button. The panel opens on the end side of the screen (full screen on a phone, where
+   it is a modal dialog). Focus moves to the panel; Escape closes it and returns focus.
 2. "At a glance" and "Checks" appear at once. Each check that needs attention shows what was
    measured, the threshold and where the threshold comes from (contract terms, an approved
    project threshold policy, a company setting, a JAKH system rule or a JAKH default), and what
@@ -38,9 +40,11 @@ is not released, not live and not accepted on any customer system.
 4. The AI summary arrives a few seconds to a few minutes later. Findings show a severity,
    category, title, evidence, why it matters, the next step, the role that should act, a date when
    the data has one, and "Needs verification" when a number in the text was not found in the data.
+   The headline and the unknowns carry the same mark when one of their numbers was not found.
 5. A form with unsaved changes is reviewed as saved; the panel says so.
 6. "Run again" asks again (at most once every 10 minutes for the same data); the same data within
-   24 hours gets the saved answer. "Copy" puts the headline, findings and a link on the clipboard.
+   24 hours gets the saved answer. While a review of the same data is queued or running, opening the
+   panel again or "Run again" returns that review: one paid call per person and data at a time. "Copy" puts the headline, findings and a link on the clipboard.
    Thumbs up and down record feedback on each finding.
 
 ## How Claude is asked to think
@@ -64,37 +68,49 @@ works; the date, the language and the data are in the user turn only.
 ## What the server checks in Claude's answer
 
 `addons/jakh_ai/lib/verifier.py`, in order: the schema; findings citing nothing, or an id that is
-not in the pack or the checks, are dropped; evidence values are filled in from the pack (Claude
-gives ids only, never values); numbers and dates in the text must appear in the data, else the
-finding is marked "Needs verification"; a high or critical check hit Claude left out is added as
-a "JAKH check" finding; findings are ranked by severity, money at risk and days left and capped at
-seven; "No issues found" while a high or critical hit stands becomes "Proceed with checks";
-`finding_key` is derived on the server; `person_N` pseudonyms are mapped back to names.
+not in the pack as sent (a table row trimmed for the size cap cannot be cited) or the checks, are
+dropped; evidence values are filled in from the pack (Claude gives ids only, never values); a
+finding is at least as severe as the most severe check hit it cites; numbers and dates in the
+title, the reason and the next step must appear in the data, else the finding is marked "Needs
+verification" (decimals such as a CPI of 0.72, percentages and amounts with a currency or a
+multiplier such as "3.4 million", "AED 1.2m" or "مليون" are always checked, at the precision the
+text uses; only small bare counts such as "3 lines" are not); the headline, the summary and the
+unknowns are checked the same way and the panel marks them; a high or critical check hit Claude
+left out is added as a "JAKH check" finding; findings are ranked by severity, money at risk and days
+left and capped at seven, and every finding that carries a high or critical check hit is kept
+whatever the cap; the verdict is "Hold" while a critical hit (or a certificate dry run that says
+approval will refuse) stands, never "No issues found" or "For information" while a high hit or a
+high finding stands, and "For information" only on lists and dashboards; `finding_key` is derived on
+the server; `person_N` pseudonyms are mapped back to names.
 
 ## Families
 
 | Family | Screens | Effort | Main checks |
 |---|---|---|---|
-| ipc | client payment certificates | high | what approval will compute or refuse (a dry run of `jakh_operations/services.py` `certificate_amounts` with exactly the inputs `action_approve` uses, `_jakh_measurement_limit` and `_jakh_recoverable_advance_cap`), quantities for roles without prices, contract in finance configuration, review stage waiting, independent review (a breach only when the contract requires it), approved but not invoiced, one low integrity check on approved certificates |
+| ipc | client payment certificates | high | what approval will compute or refuse (a dry run of `jakh_operations/services.py` `certificate_amounts` with exactly the inputs `action_approve` uses, `_jakh_measurement_limit` and `_jakh_recoverable_advance_cap`; on drafts the submission refusals come first: every BOQ line, variation lines on approved owner variations, no unperformed scope omission), quantities for roles without prices, contract in finance configuration, review stage waiting, independent review (the engine's own rule replayed over the current cycle: an acceptance or approval by the creator, the submitter or an earlier accepting reviewer; creating and submitting is the normal flow; a breach only when the contract requires it, otherwise reported low as the policy state), approved but not invoiced, one low integrity check on approved certificates |
 | claim | claims | high | time bar (critical on our claim, medium on the employer's; FIDIC 2017 periods labelled as JAKH defaults), records |
-| change | change events | high | notice only for a clause-20 basis or a disputed scope (medium), scope to be decided, negative margin, time gap |
-| variation | variations | high | priced waiting, approved not certified, approved variations as a share of the contract, omission |
+| change | change events | high | notice only for a clause-20 basis or a disputed scope (medium), scope to be decided, negative margin only for an out-of-scope or undecided change priced with owner variations (an in-scope or contingency change has a cost, not a price), an omission credit above the cost saved (low, margin lost), time gap |
+| variation | variations | high | priced waiting, approved owner variation not certified (subcontract variations and unperformed scope omissions are never certified by a client certificate), approved variations as a share of the contract, omission |
 | pr | purchase requisitions | medium | the approval's budget test as a dry run without the requisition's own reservation, WBS not released, need date passed, approved not ordered |
-| po | purchase orders | medium | direct WBS lines against the remaining budget without the order's own commitment, lines without a WBS line, late delivery, price above the last purchase, order after its bill |
+| po | purchase orders | medium | direct WBS lines against the remaining budget without the order's own commitment, lines without a WBS line, late delivery of goods (service lines are never received), price above the last purchase, order after its bill |
 | wbs | WBS lines, budget lines, forecasts | high | one finding for overrun, over-commitment and EAC basis together, no approved forecast, spend against accepted progress, draft line with cost, budget lines over budget |
 | project | projects, CVR, dashboard, home, area | high | CPI and SPI (undefined when there is no actual cost or planned value), forecast margin, commitments, missing progress, budget fallback, unbilled age, open alerts |
 | approvals | My Approvals | medium | overdue (from submission or the last decision plus the step's days to decide), oldest |
-| assurance | quality/HSE cases, documents, revisions, guarantees | medium | severe and overdue, resolved not verified, recurrence, review overdue, superseded revision issued for construction, guarantee expiry |
-| site | site diaries | medium | not submitted, working days without a diary (company working calendar and the reviewed UAE public holidays), delay without a change event |
+| assurance | quality/HSE cases, documents, revisions, guarantees | medium | severe and overdue, resolved not verified, recurrence, review overdue, the latest construction issue superseded while the current revision is not issued for construction (earlier IFC revisions are history, locked with their revision, never a finding), guarantee expiry |
+| site | site diaries | medium | not submitted, working days without a diary (company working calendar and the reviewed UAE public holidays), delay without a change event (none in the following week and none still open from the 60 days before) |
 | schedule | programme activities, imports, progress | medium | critical activity late, negative float, progress not accepted |
-| generic | every other allowlisted model | medium | dates passed (not on fields a family check covers, final states per model), approval overdue, activities overdue, no change for a long time, text addressed to an AI system |
+| generic | every other allowlisted model | medium | dates passed (not on fields a family check covers, not on dates that stop mattering in a state such as a confirmed order's quotation validity, final states per model: a posted invoice is final), approval overdue, activities overdue, no change for a long time (never in a steady state: a released WBS line, an active contract or guarantee, a confirmed order), text addressed to an AI system |
 | help | everything else | none | no data, no AI |
 
 **Thresholds** are code defaults (`THRESHOLDS` in `lib/checks.py`) plus approved
 `jakh.project.threshold.policy` rows of the same project, for these metrics only:
 `prj.cpi` ← `cpi`, `prj.spi` ← `spi`, `prj.margin` ← `forecast_margin_percent`,
-`prj.commitment` ← `commitment_percent`, `prj.unbilled` ← `unbilled_days`. There is no editable
-threshold table: policies already have draft, approval and audit. Every result names its source.
+`prj.commitment` ← `commitment_percent`, `prj.unbilled` ← `unbilled_days`. A policy applies only
+when its comparison is the check's direction (below for CPI, SPI and margin; above for commitment and
+unbilled days); a policy that alerts in the other direction answers another question, so the code
+default applies and the source says so. There is no editable threshold table: policies already have
+draft, approval and audit. Every result names its source. The company materiality is given to
+Claude for its own findings; the fixed checks use their own thresholds.
 
 ## For administrators (Settings, General, AI review; system administrators)
 
@@ -109,7 +125,7 @@ threshold table: policies already have draft, approval and audit. Every result n
 | AI reviews per person per day | 10 | Saved answers and checks-only reviews do not count. In View As on the demo it counts against the lead. |
 | Monthly token budget per company | 2,000,000 | 0 means no budget. Over a limit, people still get the checks. |
 | Days to keep AI results | 30 | Review metadata is kept 180 days. The data sent is never kept after the review. |
-| Materiality | 50,000 and 5% | Per company; high severity at or above it. |
+| Materiality | 50,000 and 5% | Per company; the AI rates impact at or above it as high severity. The fixed checks use their own thresholds. |
 
 **The key.** "Enter key" opens a small password dialog that calls `jakh.ai.admin.set_key`
 (system administrators only). The key goes straight into `jakh.ai.secret`, a table with no
@@ -135,13 +151,22 @@ estimated cost by month, company and person) for system administrators and audit
 **Audit (Business Audit).** `ai.review` when a review is requested (as the person), a second
 `ai.review.finished` written with the person as actor when the runner finishes (audit events are
 immutable, so the first cannot be completed), `ai.consent`, `ai.switched_on/off`,
-`ai.company_switched`, `ai.settings_changed` (setting names only), `ai.key_set`, `ai.key_removed`,
-`ai.connection_tested`. Details never contain record values.
+`ai.company_switched` (written when the company's switch is written, because Settings writes it
+when the settings record is created, before `set_values`), `ai.settings_changed` (setting names
+only), `ai.key_set`, `ai.key_removed`, `ai.connection_tested`. Details never contain record values.
 
 **Cron.** "JAKH AI reviews" runs when `request_review` triggers it and hourly for stale rows
 (running more than 15 minutes: failed; queued more than an hour: expired) and retention. Each
-call has an overall deadline of 6 minutes, streams with `max_tokens` 64,000 and has no larger
-retry; results are written only while the review is still running. With one cron worker, reviews
+call has an overall deadline of 6 minutes, enforced by a timer that closes the stream (adaptive
+thinking with the display omitted streams nothing but pings, which the SDK does not pass on), streams
+with `max_tokens` 64,000 and has no larger retry; results are written only while the review is
+still running. Just before the call the runner checks the company's monthly budget again (recorded
+tokens plus an estimate of 25,000 for each other running review) and finishes the review as checks
+only when it is used up; the request-time test also counts 25,000 for each queued or running review,
+so a burst of requests cannot pass it together. A call that fails after the stream opened records
+the tokens the API had already reported. Error codes: an error event inside the stream by its type
+(overloaded or API error: busy; rate limit), a body read timeout as a timeout, a dropped connection
+as a connection error, each with its own text for the person. With one cron worker, reviews
 run one at a time and share the worker with mail and reminders; measure before adding a worker
 (a `release.py` change and about 2.5 GB more memory).
 
@@ -150,20 +175,37 @@ run one at a time and share the worker with mail and reminders; measure before a
 - **What is sent**: what the person's role can see on the screen, collected as that person:
   field groups (prices, HR), record rules, company and project scope and designations apply; only
   fields in the person's own field catalogue (jakh_mcp `_field_catalog`), at most 60 fields, 3
-  tables of 50 rows, and 60,000 characters. Approvals are read through the approval inbox, which
-  hides amounts from people without price rights.
+  tables of 50 rows, and 60,000 characters for the whole pack (table rows first, then long texts,
+  history and computed figures are cut, and the unknowns say so). Approvals are read through the
+  approval inbox, which hides amounts from people without price rights. The screen title Claude
+  reads is the server's (the record's title as sent, or the action's name), never the browser's; of
+  the search the browser sends only the labels of the screen's own filters and groupings and the
+  names of the fields searched, never the searched text or a saved filter's name.
 - **Allowlist**: jakh_mcp's `MODELS` plus a reviewed list in `lib/registry.py`
   (`REVIEWED_ADDITIONS`: claims, change events, certificate reviews, contract cash documents,
   subcontract agreements and cash documents, budget lines, cost snapshots, forecasts, schedule
   activities and imports, material batches, tender clarifications, and native requisitions, stock
   moves, bank statements, maintenance requests and fleet records). Users, settings, security, mail
   servers, `ir.*`, integrations, tokens, website enquiries, `jakh.ai.*` and `jakh.mcp.*` are never
-  sent (tests enforce it).
-- **Never sent**: colleagues' names (sent as `person_1`, `person_2`… and mapped back on the
-  server), personal data (identity numbers, passports, bank accounts and IBANs, salary, birthday,
-  private address, phone, mobile, email, emergency contacts: replaced by "[personal data not
-  sent]"), attachments, chatter message bodies, secret-looking fields. Record text is marked
-  untrusted and scanned for text addressed to an AI system (reported as a security notice).
+  sent, and neither are the employee directory and HR records (`hr.*`; jakh_mcp offers
+  `hr.employee.public` to assistants, but every row of it is a colleague's name): those screens get
+  the help text (tests enforce it).
+- **Never sent**: colleagues' names, sent as `person_1`, `person_2`… and mapped back on the
+  server. That covers users and employees, and contacts that are people: the contact of a user or an
+  employee (a vehicle's driver, a buyer), a contact marked as an employee and a named contact of a
+  company; wherever they appear: links, record titles, table rows, their own name fields, a lead's
+  contact name, approval and activity facts and tracked changes. One person keeps one token
+  whichever record names them. A contact without a parent company is sent as an organisation
+  (the engine marks a company only when it has a tax number), marked untrusted. Personal data
+  (identity numbers, passports, bank accounts and IBANs, salary, birthday, private address, phone,
+  mobile, email, emergency contacts; and a person contact's own address) is replaced by "[personal
+  data not sent]"; a bank account table is never sent (a bank account's title is its number). Also
+  never sent: attachments, chatter message bodies, secret-looking fields.
+- **Untrusted text**: record text, record titles, table row titles and the names of linked records
+  are marked untrusted and scanned for text addressed to an AI system (reported as a security
+  notice); ordinary wording such as "acts as a support" or a person called Claude is not. Inside the
+  `<screen>`, `<context_pack>`, `<checks>` and `<hidden>` blocks, `<`, `>` and `&` are written as
+  JSON escapes, so record text cannot close a block or forge one.
 - **Tracking history** is sent only when the optional Discuss Tracking module is installed (it is
   not in the current runtime), filtered by that module's field-access check and by the person's
   field catalogue, so a tracked financial field never reaches a person without price rights.
@@ -208,7 +250,11 @@ the beta `server-side-fallback-2026-07-01`, Claude API only), a float-based `ant
 (never `httpx.Timeout`), one SDK retry, and the SDK's error classes most specific first. No
 temperature, top_p, top_k, budget_tokens, prefill, tools or citations. The answer is the text
 blocks joined in order (a fallback can split it), a fallback is detected through
-`usage.iterations`, tokens are summed over the iterations, and `response.model` is recorded.
+`usage.iterations`, tokens are summed over the iterations, and `response.model` is recorded. The
+estimated cost prices each iteration at the rate of the model that ran it (a fallback attempt at the
+fallback model's rate: Claude Opus 5 or Opus 4.8 at $5 / $25, Claude Sonnet 5 at $2 / $10, from the
+claude-api skill's model table; cache reads at 0.1x input and 5-minute cache writes at 1.25x input
+where the table states no rate), and an unknown model at the requested model's rate, never 0.
 
 ## Cost (owner decisions; estimates, not measured)
 
@@ -245,8 +291,11 @@ decision, as are a shared JAKH key's rate limits (one customer's burst affects t
 ## Not claimed
 
 - No live Claude call has been made: there is no key on any system and none was requested. The
-  provider is tested with a fake client; the evaluation harness (`scripts/ai_eval.py`, synthetic
-  cases in `tests/ai_eval/cases/`) has not been run because it costs money.
+  provider is tested with a fake client; the streaming error codes, the tokens of failed calls, the
+  fallback usage and the deadline during silent thinking were also replayed against `anthropic`
+  1.14.0 with a mock transport (31 October 2026, not part of the test suite). The evaluation harness
+  (`scripts/ai_eval.py`, synthetic cases in `tests/ai_eval/cases/`) has not been run because it
+  costs money.
 - No accuracy, recall or false-alarm figures; no claim that the review finds every issue.
 - No data-residency, compliance or legal statement; the disclosure needs legal review.
 - Not released, not on the demo, not on any customer system. Browser-checked once on a local

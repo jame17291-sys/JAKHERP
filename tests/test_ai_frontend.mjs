@@ -20,14 +20,15 @@ function loadContext({ companies = [1] } = {}) {
         user: { context: { allowed_company_ids: companies } }, EventTarget, CustomEvent: class extends Event {},
         JSON, Number, Array, String, Boolean,
     });
-    vm.runInContext(strip(read('ai_context.js')) + '\nglobalThis.api = { publishScreen, withdrawScreen, latestScreen, useJakhAiScreen, windowScreen, clientScreen, currentScreen, facetText, aiEvents, loadUiState };', context);
+    vm.runInContext(strip(read('ai_context.js')) + '\nglobalThis.api = { publishScreen, withdrawScreen, latestScreen, useJakhAiScreen, windowScreen, clientScreen, currentScreen, facetInfo, aiEvents, loadUiState };', context);
     return { api: context.api, hooks };
 }
 
 const formController = (dirty = true) => ({
     env: { config: { actionId: 42, actionXmlId: 'jakh_operations.action_claims', viewType: 'form', getDisplayName: () => 'Claims', breadcrumbs: [{ name: 'Claims' }, { name: 'CLM-0001' }] },
         searchModel: { resModel: 'jakh.claim', domain: [['state', '!=', 'withdrawn']], groupBy: [], orderBy: [{ name: 'id', asc: false }],
-            facets: [{ title: 'Status', values: ['Draft', 'Notice given'], separator: 'or' }] } },
+            facets: [{ type: 'filter', values: ['Draft', 'Notice given'], separator: 'or' },
+                { type: 'field', title: 'Responsible', values: ['Huda Saleh'] }, { type: 'favorite', values: ["Huda's claims"] }] } },
     model: { root: { resId: 7, data: { display_name: 'CLM-0001' }, isDirty: async () => dirty } },
     props: { context: { active_id: 3, active_model: 'project.project', secret: 'x' } },
 });
@@ -45,7 +46,9 @@ const formController = (dirty = true) => ({
     check(() => assert.equal(screen.model, 'jakh.claim'));
     check(() => assert.deepEqual(JSON.parse(JSON.stringify(screen.context)), { allowed_company_ids: [1, 2], active_id: 3, active_model: 'project.project' }));
     check(() => assert.ok(!('values' in screen) && !JSON.stringify(screen).includes('secret'), 'Only references are sent, never record values or other context keys'));
-    check(() => assert.equal(screen.facets[0], 'Status: Draft or Notice given'));
+    check(() => assert.deepEqual(plain(screen.facets[0]), { type: 'filter', values: ['Draft', 'Notice given'] }));
+    check(() => assert.deepEqual(plain(screen.facets.slice(1)), [{ type: 'field', title: 'Responsible' }, { type: 'favorite' }]));
+    check(() => assert.ok(!JSON.stringify(screen.facets).includes('Huda'), 'A searched name or a saved filter name is never sent'));
     hooks.unmounted.forEach((fn) => fn());
     check(() => assert.equal(api.latestScreen(), null, 'An unmounted screen withdraws itself'));
     // A controller inside a dialog never publishes.
@@ -74,15 +77,22 @@ const formController = (dirty = true) => ({
     const aiEvents = { dispatchEvent: (event) => events.push(event.type) };
     for (const mode of ['off', 'checks_only', 'full']) {
         const context = vm.createContext({
-            Component: class { env = {}; }, proxy: (value) => value, onWillStart: (fn) => starts.push(fn),
-            useHotkey: (key, fn) => hotkeys.push([key, fn]), _t: (text) => text, useService: () => ({}),
+            Component: class { env = {}; }, proxy: (value) => value, onWillStart: (fn) => starts.push(fn), isMacOS: () => false,
+            useHotkey: (key, fn) => hotkeys.push([key, fn]), useService: () => ({}),
+            _t: (text, values) => (values ? text.replace(/%\((\w+)\)s/g, (_m, key) => values[key]) : text),
             registry: { category: () => ({ add() {} }) }, aiEvents, loadUiState: async () => ({ mode }), CustomEvent: class { constructor(type) { this.type = type; } },
         });
-        vm.runInContext(strip(read('ai_button.js')) + '\nglobalThis.Button = JakhAiButton;', context);
+        vm.runInContext(strip(read('ai_button.js')) + '\nglobalThis.Button = JakhAiButton; globalThis.labels = hotkeyLabels;', context);
+        if (mode === 'off') {
+            // The engine maps "alt" to the Control key on a Mac: the hint says what to press there.
+            check(() => assert.deepEqual(plain(context.labels(true)), { text: 'Ctrl+Shift+A', aria: 'Control+Shift+A' }));
+            check(() => assert.deepEqual(plain(context.labels(false)), { text: 'Alt+Shift+A', aria: 'Alt+Shift+A' }));
+        }
         const button = new context.Button();
         button.setup();
         await starts.at(-1)();
         check(() => assert.equal(button.visible, mode !== 'off', `Button visible in ${mode}`));
+        check(() => assert.match(button.hint, /\(Alt\+Shift\+A\)$/));
         button.open();
     }
     check(() => assert.deepEqual(events, ['jakh-ai:open', 'jakh-ai:open'], 'Hidden button and hotkey do nothing when off'));
@@ -90,7 +100,7 @@ const formController = (dirty = true) => ({
 }
 
 // ---------------------------------------------------------------- ai_panel.js
-function loadPanel({ responses, element = null, lang = 'en_US' } = {}) {
+function loadPanel({ responses, element = null, lang = 'en_US', active = null, small = false } = {}) {
     const calls = [];
     const actions = [];
     const timers = [];
@@ -104,10 +114,11 @@ function loadPanel({ responses, element = null, lang = 'en_US' } = {}) {
             orm: { call: async (model, method, args, kwargs) => { calls.push([method, args, kwargs]); return responses[method].shift(); } },
             action: { doAction: (action) => actions.push(action) },
             bus_service: { subscribe: (type, fn) => { subscriptions[type] = fn; } },
+            ui: { isSmall: small },
         })[name],
         browser: { setTimeout: (fn, ms) => { timers.push([fn, ms]); return timers.length; }, clearTimeout: () => {}, location: { href: 'https://erp.example/odoo/claims/7' },
             navigator: { clipboard: { writeText: async (text) => calls.push(['clipboard', text]) } } },
-        document: { querySelector: () => element }, CSS: { escape: (value) => value },
+        document: { querySelector: () => element, activeElement: active }, CSS: { escape: (value) => value },
     });
     vm.runInContext(strip(read('ai_panel.js')) + '\nglobalThis.Panel = JakhAiPanel;', context);
     const panel = new context.Panel();
@@ -131,7 +142,7 @@ const doneResult = { verdict: 'hold', headline: 'Give the notice by 2026-11-05.'
     check(() => assert.equal(panel.statusLine, 'Checks done. AI review queued: 3 in line.', 'The queue position is shown'));
     check(() => assert.equal(panel.checksSummary, '2 checks: 1 need attention, 1 clear, 0 not evaluable', 'The checks show at once'));
     check(() => assert.equal(panel.state.payload.dirty, true));
-    check(() => assert.equal(timers[0][1], 3000, 'Polling is the fallback'));
+    check(() => assert.ok(timers.some(([, ms]) => ms === 3000), 'Polling is the fallback'));
     // The bus says the review changed: the panel refreshes without waiting for the timer.
     await subscriptions['jakh_ai.review']({ review_id: 9, state: 'running' });
     await timers.at(-1)[0]();
@@ -151,6 +162,21 @@ const doneResult = { verdict: 'hold', headline: 'Give the notice by 2026-11-05.'
     check(() => assert.ok(copied.includes('Give the notice by 2026-11-05.') && copied.includes('https://erp.example/odoo/claims/7')));
     panel.close();
     check(() => assert.equal(panel.state.open, false));
+}
+{
+    // Keyboard: focus moves to the panel heading on open, Escape closes, focus returns where it was.
+    const heading = { focused: false, focus() { this.focused = true; } };
+    const opener = { focused: false, focus() { this.focused = true; } };
+    const done = { review_id: 3, state: 'done', finished: true, checks: [], result: { ...doneResult, headline_unverified: true, unknowns_unverified: true } };
+    const { panel, timers } = loadPanel({ responses: { request_review: [done] }, element: heading, active: opener, small: true });
+    await panel.openPanel();
+    timers.filter(([, ms]) => ms === 0).forEach(([fn]) => fn());
+    check(() => assert.equal(heading.focused, true, 'Focus moves into the panel'));
+    check(() => assert.equal(panel.isNarrow, true, 'Full screen on a phone: a modal dialog'));
+    let stopped = false;
+    panel.onKeydown({ key: 'Escape', stopPropagation: () => { stopped = true; } });
+    check(() => assert.equal(panel.state.open, false, 'Escape closes the panel'));
+    check(() => assert.ok(stopped && opener.focused, 'Escape stays in the panel and focus returns to where it was'));
 }
 {
     // Consent: the disclosure shows, "I understand" records it and runs the review again; "Not now" keeps checks only.
@@ -182,7 +208,13 @@ check(() => assert.ok((panelXml.match(/<bdi /g) || []).length >= 8, 'Numbers, co
 check(() => assert.match(panelXml, /This review uses the saved record\. Your unsaved changes are not included\./));
 check(() => assert.match(panelXml, /AI never approves, posts, pays or changes anything\./));
 check(() => assert.match(panelXml, /role="dialog"/));
-check(() => assert.match(buttonXml, /aria-keyshortcuts="Alt\+Shift\+A"/));
+check(() => assert.match(buttonXml, /t-att-aria-keyshortcuts="this\.keys\.aria"/));
+check(() => assert.match(panelXml, /t-att-role="this\.isNarrow \? 'dialog' : 'complementary'"/));
+check(() => assert.match(panelXml, /t-on-keydown="\(ev\) => this\.onKeydown\(ev\)"/));
+check(() => assert.match(panelXml, /id="jakh-ai-title" tabindex="-1"/));
+check(() => assert.match(panelXml, /this\.result\.headline_unverified/), 'The headline flag is shown');
+check(() => assert.match(panelXml, /this\.result\.unknowns_unverified/), 'The unknowns flag is shown');
+check(() => assert.doesNotMatch(scss, /box-shadow: -\d/), 'No one-sided shadow that falls off-screen in RTL');
 check(() => assert.match(scss, /width: 420px/));
 check(() => assert.match(scss, /@media \(max-width: 767\.98px\)[\s\S]*width: 100vw/));
 check(() => assert.match(scss, /inset-inline-end: 0/), 'RTL-safe placement');

@@ -15,11 +15,23 @@ Request shape (claude-api skill, Opus 5.5 / Sonnet 5.5):
 - ``inference_geo`` is a top-level parameter (``us`` is priced higher than ``global``);
 - no temperature, top_p, top_k, budget_tokens, disabled thinking, prefill, tools, tool_choice or
   citations (citations cannot be combined with output_config.format).
+
+Operations:
+- the overall deadline is enforced by a timer that closes the stream, so it holds while adaptive
+  thinking streams nothing (display omitted: only pings, which the SDK does not yield);
+- a call that fails after the stream opened records the tokens the API already reported
+  (``current_message_snapshot``), so budgets and costs count what was billed;
+- errors map to stable codes: an error event inside a 200 stream by its error type (overloaded or
+  api error: server_error; rate limit: rate_limited), body read timeouts to timeout and dropped
+  connections to connection;
+- every attempt's usage is kept with the model that ran it (``usage_rows``), so a fallback-served
+  review is costed at the fallback model's rate.
 """
 from dataclasses import dataclass, field
 import importlib
 import importlib.util
 import json
+import threading
 import time
 
 MODELS = ('claude-opus-5-5', 'claude-sonnet-5-5')
@@ -53,6 +65,7 @@ class Outcome:
     tokens: dict = field(default_factory=lambda: {'input': 0, 'output': 0, 'cache_read': 0, 'cache_write': 0})
     request_id: str = ''
     duration_ms: int = 0
+    usage_rows: list = field(default_factory=list)      # one row per attempt: {model, input, output, cache_read, cache_write}
 
 
 def request_kwargs(model, effort, system_blocks, user_turn, schema, inference_geo):
@@ -70,28 +83,39 @@ def request_kwargs(model, effort, system_blocks, user_turn, schema, inference_ge
     }
 
 
-def _tokens(usage):
-    """Tokens summed over every attempt: with a fallback the top-level usage covers only the last one."""
+def _usage(usage, requested=''):
+    """(totals, fallback, rows): tokens summed over every attempt (with a fallback the top-level
+    usage covers only the last one), and one row per attempt with the model that ran it
+    (``fallback_message`` entries name the fallback model; ``message`` entries may name none: the
+    requested model)."""
     totals = {'input': 0, 'output': 0, 'cache_read': 0, 'cache_write': 0}
     if usage is None:
-        return totals, False
+        return totals, False, []
     iterations = getattr(usage, 'iterations', None) or []
-    rows = iterations or [usage]
     fallback = any(getattr(item, 'type', '') == 'fallback_message' for item in iterations)
-    for item in rows:
-        totals['input'] += getattr(item, 'input_tokens', 0) or 0
-        totals['output'] += getattr(item, 'output_tokens', 0) or 0
-        totals['cache_read'] += getattr(item, 'cache_read_input_tokens', 0) or 0
-        totals['cache_write'] += getattr(item, 'cache_creation_input_tokens', 0) or 0
+    rows = []
+    for item in iterations or [usage]:
+        row = {'model': (getattr(item, 'model', None) or requested) if iterations else requested,
+               'input': getattr(item, 'input_tokens', 0) or 0, 'output': getattr(item, 'output_tokens', 0) or 0,
+               'cache_read': getattr(item, 'cache_read_input_tokens', 0) or 0,
+               'cache_write': getattr(item, 'cache_creation_input_tokens', 0) or 0}
+        rows.append(row)
+        for key in totals:
+            totals[key] += row[key]
+    return totals, fallback, rows
+
+
+def _tokens(usage):
+    totals, fallback, _rows = _usage(usage)
     return totals, fallback
 
 
-def read_message(message, started):
+def read_message(message, started, requested=''):
     """Turn a final message into an Outcome: branch on stop_reason, join the text blocks in order."""
-    tokens, fallback = _tokens(getattr(message, 'usage', None))
+    tokens, fallback, rows = _usage(getattr(message, 'usage', None), requested or getattr(message, 'model', '') or '')
     outcome = Outcome(status='failed', model=getattr(message, 'model', '') or '', stop_reason=message.stop_reason or '',
                       fallback_used=fallback, tokens=tokens, request_id=getattr(message, '_request_id', '') or '',
-                      duration_ms=int((time.monotonic() - started) * 1000))
+                      duration_ms=int((time.monotonic() - started) * 1000), usage_rows=rows)
     if message.stop_reason == 'refusal':
         details = getattr(message, 'stop_details', None)     # informational only, and may be null
         outcome.status, outcome.error_code = 'refused', 'refusal:%s' % (getattr(details, 'category', None) or 'none')
@@ -137,41 +161,83 @@ class AnthropicProvider:
 
     def review(self, **request):
         started = time.monotonic()
-        limit = started + self.deadline
+        requested = request.get('model') or ''
+        expired = threading.Event()
+        holder = {}
+
+        def expire():
+            # The deadline passed: close the stream (or, before it opened, the client). The blocked
+            # read in the cron thread then fails and the call ends as a timeout.
+            expired.set()
+            target = holder.get('stream') or holder.get('client')
+            try:
+                target.close()
+            except Exception:      # noqa: BLE001 - closing is best effort; the loop checks the flag too
+                pass
+        timer = threading.Timer(max(0.0, self.deadline), expire)
+        timer.daemon = True
         try:
-            client = self._client()
+            holder['client'] = client = self._client()
+            timer.start()
             with client.beta.messages.stream(**request) as stream:
+                holder['stream'] = stream
                 for _event in stream:
-                    if time.monotonic() > limit:
+                    if expired.is_set():
                         raise DeadlineExceeded()
                 message = stream.get_final_message()
-            return read_message(message, started)
-        except DeadlineExceeded:
-            return Outcome(status='failed', error_code='timeout', duration_ms=int((time.monotonic() - started) * 1000))
+            return read_message(message, started, requested)
         except Exception as error:     # noqa: BLE001 - mapped to a stable code below, never re-raised to the cron
-            return Outcome(status='failed', error_code=self.error_code(error),
-                           duration_ms=int((time.monotonic() - started) * 1000))
+            code = 'timeout' if expired.is_set() or isinstance(error, DeadlineExceeded) else self.error_code(error)
+            snapshot = _snapshot(holder.get('stream'))
+            tokens, fallback, rows = _usage(getattr(snapshot, 'usage', None), requested)
+            return Outcome(status='failed', error_code=code, model=getattr(snapshot, 'model', '') or '', tokens=tokens,
+                           fallback_used=fallback, usage_rows=rows, duration_ms=int((time.monotonic() - started) * 1000))
+        finally:
+            timer.cancel()
+
+    def _errors(self):
+        """The SDK module whose error classes are matched, or None when only class names can be used."""
+        return self._sdk() if not self.client_factory else _fake_or_real_sdk()
 
     def error_code(self, error):
         """Most specific class first (the SDK's error chain); unknown errors keep no message text."""
-        try:
-            anthropic = self._sdk() if not self.client_factory else _fake_or_real_sdk()
-        except ImportError:
+        if isinstance(error, ImportError):
             return 'sdk_missing'
-        if anthropic is None:
-            return 'error:%s' % type(error).__name__
-        chain = (
-            ('AuthenticationError', 'auth'), ('PermissionDeniedError', 'permission'), ('NotFoundError', 'not_found'),
-            ('BadRequestError', 'bad_request'), ('RateLimitError', 'rate_limited'),
-        )
-        for name, code in chain:
-            if isinstance(error, getattr(anthropic, name)):
-                return code
-        if isinstance(error, anthropic.APIStatusError):
-            return 'server_error' if getattr(error, 'status_code', 0) >= 500 else 'api_error'
-        if isinstance(error, anthropic.APITimeoutError):      # a subclass of APIConnectionError: test it first
+        try:
+            anthropic = self._errors()
+        except ImportError:
+            anthropic = None            # matched by class names below
+        names = {klass.__name__ for klass in type(error).__mro__}
+        if anthropic is not None:
+            chain = (
+                ('AuthenticationError', 'auth'), ('PermissionDeniedError', 'permission'), ('NotFoundError', 'not_found'),
+                ('BadRequestError', 'bad_request'), ('RateLimitError', 'rate_limited'),
+            )
+            for name, code in chain:
+                if isinstance(error, getattr(anthropic, name)):
+                    return code
+            if isinstance(error, anthropic.APIStatusError):
+                # An error event inside a 200 stream comes as a bare APIStatusError(status 200): its
+                # error type says what happened.
+                kind = _error_type(error)
+                if kind in ('overloaded_error', 'api_error'):
+                    return 'server_error'
+                if kind == 'rate_limit_error':
+                    return 'rate_limited'
+                if kind == 'authentication_error':
+                    return 'auth'
+                if kind == 'permission_error':
+                    return 'permission'
+                return 'server_error' if (getattr(error, 'status_code', 0) or 0) >= 500 else 'api_error'
+            if isinstance(error, anthropic.APITimeoutError):      # a subclass of APIConnectionError: test it first
+                return 'timeout'
+            if isinstance(error, anthropic.APIConnectionError):
+                return 'connection'
+        # Transport errors raised while the body streams are not wrapped by the SDK: matched by the
+        # transport library's class names (timeouts first: they are transport errors too).
+        if names & {'TimeoutException', 'ReadTimeout', 'WriteTimeout', 'PoolTimeout', 'ConnectTimeout'}:
             return 'timeout'
-        if isinstance(error, anthropic.APIConnectionError):
+        if names & {'TransportError', 'NetworkError', 'RemoteProtocolError', 'ReadError', 'StreamClosed', 'ProtocolError'}:
             return 'connection'
         return 'error:%s' % type(error).__name__
 
@@ -193,3 +259,24 @@ def _fake_or_real_sdk():
     if sdk_available():
         return importlib.import_module('anthropic')
     return None
+
+
+def _snapshot(stream):
+    """The message as accumulated so far (its usage counts what was billed), or None before message_start."""
+    if stream is None:
+        return None
+    try:
+        return stream.current_message_snapshot
+    except (AssertionError, AttributeError):
+        return None
+
+
+def _error_type(error):
+    kind = getattr(error, 'type', None)
+    if isinstance(kind, str) and kind:
+        return kind
+    body = getattr(error, 'body', None)
+    if isinstance(body, dict):
+        inner = body.get('error') if isinstance(body.get('error'), dict) else body
+        return inner.get('type') or ''
+    return ''

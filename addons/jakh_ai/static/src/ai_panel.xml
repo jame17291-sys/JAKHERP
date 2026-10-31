@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
   <t t-name="jakh_ai.Panel">
-    <aside t-if="this.state.open" class="jakh-ai-panel" t-att-dir="this.dir" role="complementary" aria-labelledby="jakh-ai-title">
+    <aside t-if="this.state.open" class="jakh-ai-panel" t-att-dir="this.dir" t-att-role="this.isNarrow ? 'dialog' : 'complementary'"
+           t-att-aria-modal="this.isNarrow ? 'true' : false" aria-labelledby="jakh-ai-title" t-on-keydown="(ev) => this.onKeydown(ev)">
       <header class="jakh-ai-head">
         <div class="jakh-ai-head-title">
           <i class="oi" data-icon="wand_stars" aria-hidden="true"/>
           <div>
-            <h2 id="jakh-ai-title">AI review</h2>
+            <h2 id="jakh-ai-title" tabindex="-1">AI review</h2>
             <p class="jakh-ai-sub" dir="auto">
               <bdi t-if="this.payload.title" t-out="this.payload.title"/>
               <t t-if="this.payload.data_as_of"> · <span>Data as of</span> <bdi t-out="this.payload.data_as_of"/> UTC</t>
@@ -103,6 +104,7 @@
           <p class="jakh-ai-headline" dir="auto">
             <span class="jakh-ai-verdict" t-attf-class="jakh-ai-verdict-{{ this.result.verdict }}" t-out="this.labels.verdict[this.result.verdict]"/>
             <t t-out="this.result.headline"/>
+            <t t-if="this.result.headline_unverified"> · <span class="jakh-ai-verify" t-out="this.labels.confidence.needs_verification"/></t>
           </p>
           <ul class="jakh-ai-list">
             <li t-foreach="this.result.summary" t-as="line" t-key="line_index" dir="auto" t-out="line"/>
@@ -156,6 +158,7 @@
               <li t-foreach="this.result.unknowns" t-as="line" t-key="'r' + line_index" dir="auto" t-out="line"/>
             </t>
           </ul>
+          <p t-if="this.result and this.result.unknowns_unverified" class="jakh-ai-verify small" dir="auto" t-out="this.labels.confidence.needs_verification"/>
         </section>
       </div>
 

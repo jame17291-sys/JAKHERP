@@ -44,7 +44,7 @@
             <div><label for="jakh_ai_keep_days"/><field name="jakh_ai_keep_days" class="ms-2"/></div>
           </setting>
           <setting id="jakh_ai_materiality" string="Materiality" invisible="not jakh_ai_enabled"
-                   help="Cost or time impact at or above this amount or share is high severity in this company.">
+                   help="The AI rates cost or time impact at or above this amount or share as high severity in this company. The fixed checks use their own thresholds.">
             <div><field name="jakh_ai_currency_id" invisible="1"/><field name="jakh_ai_materiality"/></div>
             <div><field name="jakh_ai_materiality_percent"/> %</div>
           </setting>

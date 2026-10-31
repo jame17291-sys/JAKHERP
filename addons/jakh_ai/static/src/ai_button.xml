@@ -3,7 +3,7 @@
   <t t-name="jakh_ai.Button">
     <div t-if="this.visible" class="jakh_ai_button d-flex align-items-center">
       <button type="button" class="jakh_ai_trigger" t-on-click="() => this.open()" t-att-title="this.hint" t-att-aria-label="this.hint"
-              aria-keyshortcuts="Alt+Shift+A">
+              t-att-aria-keyshortcuts="this.keys.aria">
         <i class="oi" data-icon="wand_stars" aria-hidden="true"/>
         <span class="jakh_ai_trigger_text" t-out="this.label"/>
       </button>

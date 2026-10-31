@@ -40,10 +40,17 @@ export function useJakhAiScreen(owner, getter) {
     onWillUnmount(() => withdrawScreen(owner));
 }
 
-export function facetText(facet) {
-    const values = (facet.values || []).map((value) => String(value));
-    const text = values.join(` ${facet.separator || "|"} `);
-    return facet.title ? `${facet.title}: ${text}` : text;
+/** A search facet as a reference: the screen's own filter and grouping labels, and only the field
+ * name of a typed search (the searched text, often a person's name, is never sent). */
+export function facetInfo(facet) {
+    const type = String(facet?.type || "");
+    if (type === "filter" || type === "groupBy") {
+        return { type, values: (facet.values || []).slice(0, 10).map((value) => String(value)) };
+    }
+    if (type === "field") {
+        return { type, title: String(facet.title || "") };
+    }
+    return { type: type || "other" };
 }
 
 function plainDomain(domain) {
@@ -76,7 +83,7 @@ export async function windowScreen(component) {
         domain: plainDomain(searchModel?.domain),
         group_by: [...(searchModel?.groupBy || [])],
         order_by: (searchModel?.orderBy || []).map((term) => ({ name: term.name, asc: term.asc !== false })),
-        facets: (searchModel?.facets || []).map(facetText).slice(0, 20),
+        facets: (searchModel?.facets || []).slice(0, 20).map(facetInfo),
         context: {
             allowed_company_ids: companies(),
             ...(context.active_id ? { active_id: context.active_id } : {}),

@@ -49,6 +49,8 @@ export class JakhAiPanel extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.busService = useService("bus_service");
+        this.ui = useService("ui");
+        this.returnFocus = null;
         this.labels = labels();
         this.isRtl = (user.context.lang || "").startsWith("ar");
         this.state = proxy({
@@ -68,6 +70,19 @@ export class JakhAiPanel extends Component {
 
     get dir() {
         return this.isRtl ? "rtl" : "ltr";
+    }
+
+    /** On a phone the panel covers the screen: it is a modal dialog there, a side panel elsewhere. */
+    get isNarrow() {
+        return Boolean(this.ui?.isSmall);
+    }
+
+    onKeydown(ev) {
+        if (ev.key === "Escape") {
+            ev.stopPropagation();
+            ev.preventDefault?.();
+            this.close();
+        }
     }
 
     get payload() {
@@ -132,7 +147,10 @@ export class JakhAiPanel extends Component {
     }
 
     async openPanel() {
+        // Keyboard and screen-reader users land in the panel, and go back where they were on close.
+        this.returnFocus = document.activeElement || null;
         this.state.open = true;
+        browser.setTimeout(() => document.querySelector(".jakh-ai-panel #jakh-ai-title")?.focus?.(), 0);
         this.state.error = "";
         this.state.ui = await loadUiState(this.orm);
         await this.run(false);
@@ -141,6 +159,9 @@ export class JakhAiPanel extends Component {
     close() {
         this.state.open = false;
         this.stopPolling();
+        const target = this.returnFocus;
+        this.returnFocus = null;
+        target?.focus?.();
     }
 
     async run(regenerate) {

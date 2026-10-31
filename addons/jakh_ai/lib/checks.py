@@ -59,6 +59,8 @@ CATALOGUE = {
                       _lt('Decide whether the change is in or out of scope.')),
     'chg.negative_margin': ('change', 'high', 'commercial', 'quantity_surveyor', _lt('Change priced below its cost'),
                             _lt('Review the pricing of the variations before submitting the change to the client.')),
+    'chg.omission_margin': ('change', 'low', 'commercial', 'quantity_surveyor', _lt('Omission credit above the cost saved'),
+                            _lt('Check the omission credit against the cost actually saved.')),
     'chg.time_gap': ('change', 'medium', 'time', 'planner', _lt('Less time granted than asked'),
                      _lt('Check whether the shortfall needs a claim or a recovery plan.')),
     # Variations
@@ -132,8 +134,9 @@ CATALOGUE = {
                       _lt('Look for a common cause and a corrective action.')),
     'doc.review_overdue': ('assurance', 'medium', 'evidence', 'document_controller', _lt('Document review overdue'),
                            _lt('Chase the reviewer or escalate the review.')),
-    'doc.superseded_ifc': ('assurance', 'high', 'evidence', 'document_controller', _lt('Superseded revision marked issued for construction'),
-                           _lt('Withdraw the superseded revision from site and issue the current one.')),
+    'doc.superseded_ifc': ('assurance', 'high', 'evidence', 'document_controller',
+                           _lt('The latest construction issue is superseded and the current revision is not issued for construction'),
+                           _lt('Issue the current revision for construction, or confirm on site which revision to build from.')),
     'bg.expiry': ('assurance', 'high', 'contractual', 'finance', _lt('Guarantee expiring'),
                   _lt('Ask the bank to extend the guarantee, or release it if it is no longer needed.')),
     # Site diaries
@@ -192,6 +195,10 @@ THRESHOLD_POLICY_METRICS = {
     'prj.commitment': 'commitment_percent',
     'prj.unbilled': 'unbilled_days',
 }
+# The direction each check alerts in: "lt" below the threshold, "gt" above it. A policy that alerts
+# in the other direction (jakh.project.threshold.policy.comparison) answers another question, so the
+# code default applies and the source says why.
+CHECK_DIRECTION = {'prj.cpi': 'lt', 'prj.spi': 'lt', 'prj.margin': 'lt', 'prj.commitment': 'gt', 'prj.unbilled': 'gt'}
 
 SOURCES = {
     'jakh_default': _lt('JAKH default'),
@@ -200,6 +207,7 @@ SOURCES = {
     'project_policy': _lt('Approved project threshold policy'),
     'company_setting': _lt('Company setting'),
     'system_rule': _lt('JAKH system rule'),
+    'policy_other_direction': _lt('JAKH default (the approved project policy alerts in the other direction)'),
 }
 
 REASONS = {
@@ -221,10 +229,12 @@ class Context:
 
     def threshold(self, check_id):
         metric = THRESHOLD_POLICY_METRICS.get(check_id)
+        value = THRESHOLDS.get(check_id, (None, None))[0]
         if metric and metric in self.policies:
             policy = self.policies[metric]
+            if (policy.get('comparison') or 'gt') != CHECK_DIRECTION[check_id]:
+                return value, 'policy_other_direction', policy.get('name')
             return policy['threshold'], 'project_policy', policy.get('name')
-        value = THRESHOLDS.get(check_id, (None, None))[0]
         return value, 'jakh_default', None
 
 
@@ -326,7 +336,8 @@ def gen_activity_overdue(facts, ctx):
 
 
 def gen_stale_state(facts, ctx):
-    if facts.get('final') or not facts.get('state'):
+    if facts.get('final') or facts.get('steady') or not facts.get('state'):
+        # Finished, or a steady running state (released, active, confirmed): not "stale".
         return unknown('gen.stale_state', 'not_applicable')
     since = as_date(facts.get('state_since'))
     if not since:
@@ -509,15 +520,7 @@ def change(facts, ctx):
         age = days_between(received, ctx.today)
         found.append((hit if age > limit else clear)('chg.scope_tbd', measured={'days': age}, threshold=limit, source=source,
                                                       evidence=ev(facts, 'scope')))
-    margin = facts.get('margin')
-    if margin is None:
-        found.append(unknown('chg.negative_margin', 'not_visible'))
-    elif not facts.get('priced'):
-        found.append(unknown('chg.negative_margin', 'missing'))
-    elif raw(margin) < 0:
-        found.append(hit('chg.negative_margin', measured={'margin': margin}, evidence=ev(facts, 'margin'), amount=raw(margin)))
-    else:
-        found.append(clear('chg.negative_margin', measured={'margin': margin}))
+    found.extend(change_margin(facts))
     asked, granted = facts.get('time_requested'), facts.get('time_granted')
     if not asked:
         found.append(unknown('chg.time_gap', 'not_applicable'))
@@ -529,6 +532,34 @@ def change(facts, ctx):
     else:
         found.append(clear('chg.time_gap'))
     return found
+
+
+def change_margin(facts):
+    """Underpricing exists only where the client pays: an out-of-scope or undecided change priced
+    with owner variations. An in-scope or contingency change has a cost and no price, so its
+    "margin" is just the cost. A net omission's negative margin is margin lost on the credit
+    (chg.omission_margin), not underpricing."""
+    margin, value = facts.get('margin'), facts.get('client_value')
+    scope_priced = facts.get('scope') in ('out', 'tbd')
+    if not scope_priced:
+        return [unknown('chg.negative_margin', 'not_applicable', measured={'scope': facts.get('scope')}),
+                unknown('chg.omission_margin', 'not_applicable')]
+    if margin is None:
+        return [unknown('chg.negative_margin', 'not_visible'), unknown('chg.omission_margin', 'not_visible')]
+    if not facts.get('owner_priced'):
+        return [unknown('chg.negative_margin', 'missing'), unknown('chg.omission_margin', 'missing')]
+    if value is not None and raw(value) < 0:
+        found = [unknown('chg.negative_margin', 'not_applicable', measured={'effect': 'omission'})]
+        if raw(margin) < 0:
+            found.append(hit('chg.omission_margin', measured={'margin': margin, 'client_value': value}, evidence=ev(facts, 'margin'),
+                             amount=-raw(margin)))
+        else:
+            found.append(clear('chg.omission_margin', measured={'margin': margin}))
+        return found
+    omission = unknown('chg.omission_margin', 'not_applicable', measured={'effect': 'addition'})
+    if raw(margin) < 0:
+        return [hit('chg.negative_margin', measured={'margin': margin}, evidence=ev(facts, 'margin'), amount=-raw(margin)), omission]
+    return [clear('chg.negative_margin', measured={'margin': margin}), omission]
 
 
 # ---------------------------------------------------------------------- variations
@@ -547,7 +578,9 @@ def variation(facts, ctx):
         found.append((hit if age > limit else clear)('var.priced_waiting', measured={'days': age}, threshold=limit,
                                                       source=source, evidence=ev(facts, 'state')))
     approved = as_date(facts.get('approved_at'))
-    if state != 'approved':
+    if state != 'approved' or facts.get('variation_type') != 'owner' or facts.get('scope_omission'):
+        # Only a client payment certificate certifies, and only owner variations: a subcontract
+        # variation or an unperformed scope omission stays "approved" for good.
         found.append(unknown('var.approved_not_certified', 'not_applicable'))
     elif not approved:
         found.append(unknown('var.approved_not_certified', 'missing'))
@@ -771,7 +804,7 @@ def _index(check_id, value, ctx, measured_amount, evidence):
     if value is None:
         return unknown(check_id, 'not_visible')
     red, source, policy = ctx.threshold(check_id)
-    amber = AMBER.get(check_id) if source == 'jakh_default' else None
+    amber = AMBER.get(check_id) if source in ('jakh_default', 'policy_other_direction') else None
     measured = {'index': round(value, 4), 'red_below': red, **({'amber_below': amber} if amber else {})}
     if value < red:
         return hit(check_id, severity='high', measured=measured, threshold=red, source=source, policy=policy, evidence=evidence)
@@ -909,10 +942,19 @@ def document_revision(facts, ctx):
                          days_left=days_between(ctx.today, due)))
     else:
         found.append(clear('doc.review_overdue', days_left=days_between(ctx.today, due)))
-    if facts.get('register_status') == 'superseded' and facts.get('issued_for_construction'):
-        found.append(hit('doc.superseded_ifc', evidence=ev(facts, 'register_status', 'issued_for_construction')))
+    issue = facts.get('site_issue')
+    if facts.get('register_status') != 'superseded' or not facts.get('issued_for_construction'):
+        found.append(unknown('doc.superseded_ifc', 'not_applicable'))
+    elif issue is None:
+        found.append(unknown('doc.superseded_ifc', 'missing'))
+    elif issue.get('is_site_issue') and not issue.get('current_issued'):
+        # This superseded revision is still the latest issue for construction: the site builds from
+        # it until the current revision is issued for construction.
+        found.append(hit('doc.superseded_ifc', measured={'current_revision': issue.get('current')},
+                         evidence=ev(facts, 'register_status', 'issued_for_construction') + [issue.get('evidence')]))
     else:
-        found.append(clear('doc.superseded_ifc'))
+        # A later revision is issued for construction: this one is history, locked with its revision.
+        found.append(clear('doc.superseded_ifc', measured={'current_revision': issue.get('current')}))
     return found
 
 

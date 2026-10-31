@@ -5,3 +5,5 @@ from . import test_ai_review_flow
 from . import test_ai_verifier
 from . import test_ai_registry_coverage
 from . import test_ai_arabic
+from . import test_ai_people
+from . import test_ai_clean_controls

@@ -14,8 +14,22 @@ class Company(models.Model):
     jakh_ai_enabled = fields.Boolean(string='AI review in this company', default=True,
                                      help='When AI review is switched on in Settings, people of this company can use it.')
     jakh_ai_materiality = fields.Monetary(string='AI review materiality', currency_field='currency_id', default=50000.0,
-                                          help='Cost or time impact at or above this amount is high severity.')
+                                          help='The AI rates cost or time impact at or above this amount as high severity. '
+                                               'The fixed checks use their own thresholds.')
     jakh_ai_materiality_percent = fields.Float(string='AI review materiality (%)', default=5.0)
+
+    def write(self, vals):
+        """ai.company_switched is audited here: Settings writes the company switch when the settings
+        record is created (a related field), before set_values could compare it."""
+        if 'jakh_ai_enabled' not in vals:
+            return super().write(vals)
+        before = {company.id: company.jakh_ai_enabled for company in self}
+        result = super().write(vals)
+        resource = self.env['ir.model']._get('jakh.ai.review')
+        for company in self:
+            if company.jakh_ai_enabled != before[company.id]:
+                self.env['jakh.audit.event']._append(company, 'ai.company_switched', resource, {'enabled': company.jakh_ai_enabled})
+        return result
 
 
 class Users(models.Model):
@@ -166,7 +180,6 @@ class Settings(models.TransientModel):
                   'jakh_ai_inference_geo': current['geo'], 'jakh_ai_daily_limit': current['daily_limit'],
                   'jakh_ai_monthly_tokens': current['monthly_tokens'], 'jakh_ai_keep_days': current['keep_days']}
         before_codes = current['designations']
-        company_before = {company: company.jakh_ai_enabled for company in self.company_id}
         super().set_values()
         codes = sorted(self.jakh_ai_preset_ids.sudo().mapped('code'))
         self.env['ir.config_parameter'].sudo().set_str(DESIGNATIONS, ','.join(codes) or None)
@@ -176,9 +189,7 @@ class Settings(models.TransientModel):
         Audit, resource = self.env['jakh.audit.event'], self.env['ir.model']._get('jakh.ai.review')
         if 'jakh_ai_enabled' in changed:
             Audit._append(self.env.company, 'ai.switched_on' if self.jakh_ai_enabled else 'ai.switched_off', resource, {})
-        for company, enabled in company_before.items():
-            if company.jakh_ai_enabled != enabled:
-                Audit._append(company, 'ai.company_switched', resource, {'enabled': company.jakh_ai_enabled})
+        # ai.company_switched: res.company.write (above), whichever way the switch is written.
         rest = [name for name in changed if name != 'jakh_ai_enabled']
         if rest:
             # The names of the changed settings only, never their values.

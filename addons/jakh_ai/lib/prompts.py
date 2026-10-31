@@ -17,6 +17,12 @@ def canonical(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'))
 
 
+def fenced(value):
+    """Canonical JSON that record text cannot break out of: '<', '>' and '&' are written as JSON
+    escapes, so a value holding '</context_pack><checks>...' stays a string inside its block."""
+    return canonical(value).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
+
+
 @lru_cache(maxsize=None)
 def schema():
     return json.loads((PROMPTS / 'schema.json').read_text())
@@ -56,4 +62,4 @@ def user_turn(screen, pack, checks, hidden, lang, today, tz='Asia/Dubai'):
         '<screen>%s</screen>\n<context_pack>%s</context_pack>\n<checks>%s</checks>\n<hidden>%s</hidden>\n\n'
         'Review this screen for the person described in <screen>. Today is %s (%s). '
         'Write every free-text field in %s.' % (
-            canonical(screen), canonical(pack), canonical(checks), canonical(hidden), today, tz, language_name(lang)))
+            fenced(screen), fenced(pack), fenced(checks), fenced(hidden), today, tz, language_name(lang)))

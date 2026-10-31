@@ -34,7 +34,7 @@
     background: #fff;
     color: #1f2d2b;
     border-inline-start: 1px solid var(--jakh-line, #e0e7e6);
-    box-shadow: -8px 0 24px rgba(15, 45, 41, .12);
+    box-shadow: 0 0 24px rgba(15, 45, 41, .14);      // no x-offset: right in both directions
     overflow-wrap: anywhere;
     .jakh-ai-head {
         display: flex;
