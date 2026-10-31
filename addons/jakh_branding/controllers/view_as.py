@@ -40,7 +40,8 @@ class ViewAsController(http.Controller):
             origin = env.user
             _switch(demo)
             request.session[SESSION_KEY] = {'origin_uid': origin.id, 'demo_uid': demo.id, 'lead': origin.jakh_demo_lead,
-                                            'preset': env['jakh.view.as']._portal_labels()[code], 'preset_id': False}
+                                            'preset': env['jakh.view.as']._portal_labels()[code], 'preset_id': False,
+                                            'portal_code': code}
             return {'ok': True, 'redirect': PORTAL_PERSONAS[code][1]}
         preset = env['jakh.access.preset'].sudo().search([('code', '=', code), ('available', '=', True)], limit=1)
         if not preset:

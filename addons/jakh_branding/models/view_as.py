@@ -81,6 +81,12 @@ class ViewAs(models.AbstractModel):
                 'portal.subcontractor': self.env._('Subcontractor portal')}
 
     @api.model
+    def _viewing_label(self, viewing):
+        """The persona's name in the language of the page being shown: the label stored when View as
+        started is in the administrator's language (31 October 2026)."""
+        return self._portal_labels().get(viewing.get('portal_code')) or viewing.get('preset')
+
+    @api.model
     def _portal_user(self, login):
         user = self.env['res.users'].sudo().search([('login', '=', login)], limit=1)
         return user if user.jakh_view_as_demo and user.share else self.env['res.users']

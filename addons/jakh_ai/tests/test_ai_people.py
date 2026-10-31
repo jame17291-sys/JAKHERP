@@ -123,3 +123,17 @@ class TestAiPeople(AiCase):
         self.assertEqual(history_value(pack, self.env, driver, tracking, 'old'), pack.person(self.employee))
         bank = {'type': 'many2one', 'relation': 'res.partner.bank'}
         self.assertEqual(history_value(pack, self.env, bank, {'old_value_integer': 1}, 'old'), REDACTED)
+
+    def test_the_panel_shows_names_and_plain_words_for_check_details(self):
+        """Claude reads codes and pseudonyms; the person reads labels and names (31 October 2026)."""
+        Review = self.env['jakh.ai.review']
+        check = {'id': 'ipc.independent_review', 'result': 'hit', 'severity': 'low', 'source': 'contract',
+                 'measured': {'policy': 'not_required', 'same_person_steps': ['technical:accepted:person_2']}}
+        row = Review._jakh_ai_display_checks([check], {}, {'person_2': 'Huda Saleh Al Mansoori'})[0]
+        self.assertEqual(row['label'], 'Independent review of the certificate', 'The check keeps its own title')
+        self.assertEqual(row['measured'], {'Contract policy': 'Independent review not required',
+                                           'Steps taken by the same person': ['Technical review: Review accepted by Huda Saleh Al Mansoori']})
+        self.env['res.lang']._activate_lang('ar_001')
+        arabic = Review.with_context(lang='ar_001')._jakh_ai_display_checks([check], {}, {'person_2': 'Huda Saleh Al Mansoori'})[0]
+        self.assertNotIn('person_2', json.dumps(arabic['measured'], ensure_ascii=False))
+        self.assertNotIn('not_required', json.dumps(arabic['measured'], ensure_ascii=False))

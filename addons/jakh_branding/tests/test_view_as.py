@@ -119,6 +119,17 @@ class TestViewAs(HttpCase):
         self.assertEqual(self.session_info()['uid'], persona.id)
         self.assertNotIn('identity-check-last', page.session)
 
+    def test_the_banner_names_the_persona_in_the_page_language(self):
+        """The label stored at the switch is in the administrator's language; the banner is not."""
+        self.env['res.lang']._activate_lang('ar_001')
+        ViewAs = self.env['jakh.view.as']
+        viewing = {'portal_code': 'portal.client', 'preset': 'stored in the administrator language'}
+        self.assertEqual(ViewAs.with_context(lang='en_US')._viewing_label(viewing), 'Owner (client) portal')
+        arabic = ViewAs.with_context(lang='ar_001')._viewing_label(viewing)
+        self.assertNotIn('Owner', arabic)
+        self.assertNotEqual(arabic, viewing['preset'])
+        self.assertEqual(ViewAs._viewing_label({'preset': 'Site engineer'}), 'Site engineer', 'Internal personas keep their name')
+
     def test_portal_persona_never_takes_over_a_real_account(self):
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
         new_test_user(self.env, login='view-as.portal-subcontractor', groups='base.group_portal')

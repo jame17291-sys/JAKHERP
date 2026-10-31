@@ -373,7 +373,7 @@ def owner_overview(env, member):
             attention.append({'text': env._('Guarantee %(name)s expires on %(date)s', name=row['name'], date=row['expiry']), 'url': ''})
     late = _late_with_engineer(env, project)
     if late:
-        attention.append({'text': env._('%s items are overdue with the Engineer', late), 'url': '/my/jakh/projects/%s/rfis' % project.id})
+        attention.append({'text': env._('Overdue with the Engineer: %s', late), 'url': '/my/jakh/projects/%s/rfis' % project.id})
     photos, total, _months = photo_rows(env, project, limit=8)
     return {'header': header(env, member), 'tabs': tabs(env, member, 'overview'), 'owner': True, 'amounts': amounts,
             'figures': figures, 'guarantees': guarantees, 'progress': progress(env, project, contracts),

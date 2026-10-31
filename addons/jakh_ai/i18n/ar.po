@@ -1380,8 +1380,10 @@ msgid "Negative float"
 msgstr "فائض زمني سالب"
 
 #. module: jakh_ai
+#. odoo-python
 #. odoo-javascript
 #: code:addons/jakh_ai/static/src/ai_panel.xml:0
+#: code:addons/jakh_ai/lib/checks.py:0
 msgid "Next step"
 msgstr "الخطوة التالية"
 
@@ -2600,6 +2602,7 @@ msgstr "لم تُرسل %(count)s من الأرقام المرتبطة."
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/models/collect.py:0
+#: code:addons/jakh_ai/lib/checks.py:0
 msgid "Current revision"
 msgstr "المراجعة السارية"
 
@@ -2644,3 +2647,375 @@ msgstr "القيمة الافتراضية في JAKH (سياسة المشروع �
 #: code:addons/jakh_ai/models/review.py:0
 msgid "The AI service could not be reached. The checks above are complete; try again later."
 msgstr "تعذّر الوصول إلى خدمة الذكاء الاصطناعي. الفحوصات أعلاه مكتملة؛ حاول مرة أخرى لاحقًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Time asked"
+msgstr "المدة المطلوبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget check"
+msgstr "فحص الميزانية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Cases in the last 90 days"
+msgstr "الحالات خلال آخر 90 يومًا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Claim"
+msgstr "المطالبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Client value"
+msgstr "القيمة للعميل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Committed (% of budget)"
+msgstr "الملتزم به (% من الميزانية)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Covered by"
+msgstr "مشمول ضمن"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days"
+msgstr "الأيام"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days late"
+msgstr "أيام التأخير"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days left"
+msgstr "الأيام المتبقية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days since approval"
+msgstr "الأيام منذ الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days since the delay"
+msgstr "الأيام منذ التأخير"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days to expiry"
+msgstr "الأيام حتى الانتهاء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Lines charged straight to a WBS line"
+msgstr "البنود المحمّلة مباشرة على بند هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Effect"
+msgstr "الأثر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Escalated"
+msgstr "مُصعَّدة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Expected"
+msgstr "المتوقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Field"
+msgstr "الحقل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Fields"
+msgstr "الحقول"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Finish variance (days)"
+msgstr "انحراف الإنجاز (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "First supplier bill"
+msgstr "أول فاتورة مورد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Forecast basis"
+msgstr "أساس التوقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Time granted"
+msgstr "المدة الممنوحة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Lines"
+msgstr "البنود"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Lines over"
+msgstr "البنود المتجاوزة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Margin"
+msgstr "الهامش"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Older"
+msgstr "الأقدم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Oldest (days)"
+msgstr "الأقدم (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Order date"
+msgstr "تاريخ الطلب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Overdue"
+msgstr "متأخرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days pending"
+msgstr "أيام الانتظار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Percent"
+msgstr "النسبة المئوية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Contract policy"
+msgstr "سياسة العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Problems"
+msgstr "المشكلات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Progress (%)"
+msgstr "نسبة الإنجاز (%)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Received"
+msgstr "المستلم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approval would refuse"
+msgstr "سيرفض الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Remaining to commit"
+msgstr "المتبقي للالتزام"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Required date"
+msgstr "التاريخ المطلوب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Steps taken by the same person"
+msgstr "خطوات قام بها الشخص نفسه"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Scope"
+msgstr "النطاق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Spent (% of budget)"
+msgstr "المصروف (% من الميزانية)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Total float (days)"
+msgstr "الفائض الكلي (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Unpriced lines"
+msgstr "البنود غير المسعّرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Variance"
+msgstr "الانحراف"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Waiting"
+msgstr "قيد الانتظار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "WBS lines"
+msgstr "بنود هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "WBS lines over budget"
+msgstr "بنود هيكل تجزئة العمل المتجاوزة للميزانية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Independent review required"
+msgstr "المراجعة المستقلة مطلوبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Independent review not required"
+msgstr "المراجعة المستقلة غير مطلوبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Addition"
+msgstr "إضافة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Omission"
+msgstr "حذف"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "None"
+msgstr "لا شيء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Linked"
+msgstr "مرتبط"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "No"
+msgstr "لا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "%(stage)s: %(decision)s by %(person)s"
+msgstr "%(stage)s: %(decision)s بواسطة %(person)s"

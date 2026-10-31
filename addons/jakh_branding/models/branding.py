@@ -36,7 +36,7 @@ class Http(models.AbstractModel):
         preset = viewing and self.env['jakh.access.preset'].sudo().browse(viewing.get('preset_id') or 0).exists()
         result['jakh_view_as'] = {
             # The designation name follows the language of the person being viewed.
-            'active': bool(viewing), 'preset': viewing and (preset.name if preset else viewing.get('preset')),
+            'active': bool(viewing), 'preset': viewing and (preset.name if preset else self.env['jakh.view.as']._viewing_label(viewing)),
             'enabled': bool(not viewing and self.env.user._is_internal() and self.env['jakh.view.as']._allowed()),
             'lead': bool(viewing and viewing.get('lead')),   # the way back says "my account", not "admin"
         }

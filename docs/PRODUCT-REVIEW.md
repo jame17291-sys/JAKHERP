@@ -211,6 +211,13 @@ tests, then merged. r15 stays pinned at `5dff807` and carries none of them.
 Verified on the merged tree: portable suite 518 tests OK and all frontend suites; native tests on a
 fresh synthetic database with all thirteen addons, and a browser check on seeded demo data of the AI
 panel (English and Arabic), the consultant's "My court" and RFI pages, and the owner overview at
-phone width. Known follow-ups: the AI panel's check details still show pseudonyms and raw codes
-instead of names and plain words, the owner attention list says "1 items", and the View-as banner
-shows its label in the administrator's language.
+phone width. The browser check found three display issues, fixed the same day: the AI panel's check
+details now show names and plain words in the person's language instead of pseudonyms and codes,
+the owner's attention list says "Overdue with the Engineer: 1" instead of "1 items", and the View-as
+banner names the persona in the page's own language.
+
+Fixing the first exposed a wider Arabic defect: the engine loads a Python string's Arabic text only
+from catalogue entries marked `odoo-python`, and about 400 entries across eight modules lacked the
+mark, so Arabic users read those messages (errors, notices, labels raised in code) in English. All of
+them are marked now, and `tests/test_arabic_catalogs.py` fails when a translated Python string's
+entry is not.

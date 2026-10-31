@@ -219,6 +219,35 @@ REASONS = {
 }
 
 
+# What the person sees for a check's measured values (31 October 2026). Claude reads the keys and
+# codes; the panel shows these labels, in the person's language, with names instead of pseudonyms.
+MEASURED_LABELS = {
+    'asked': _lt('Time asked'), 'attachments': _lt('Attachments'), 'budget_check': _lt('Budget check'),
+    'cases_90_days': _lt('Cases in the last 90 days'), 'claim': _lt('Claim'), 'client_value': _lt('Client value'),
+    'commitment_percent': _lt('Committed (% of budget)'), 'covered_by': _lt('Covered by'),
+    'current_revision': _lt('Current revision'), 'date': _lt('Date'), 'days': _lt('Days'), 'days_late': _lt('Days late'),
+    'days_left': _lt('Days left'), 'days_since_approval': _lt('Days since approval'),
+    'days_since_delay': _lt('Days since the delay'), 'days_to_expiry': _lt('Days to expiry'),
+    'direct_wbs_lines': _lt('Lines charged straight to a WBS line'), 'effect': _lt('Effect'), 'escalated': _lt('Escalated'),
+    'expected': _lt('Expected'), 'field': _lt('Field'), 'fields': _lt('Fields'),
+    'finish_variance_days': _lt('Finish variance (days)'), 'first_bill': _lt('First supplier bill'),
+    'forecast_basis': _lt('Forecast basis'), 'granted': _lt('Time granted'), 'lines': _lt('Lines'),
+    'lines_over': _lt('Lines over'), 'margin': _lt('Margin'), 'next_step': _lt('Next step'), 'older': _lt('Older'),
+    'oldest_days': _lt('Oldest (days)'), 'open': _lt('Open'), 'order_date': _lt('Order date'), 'overdue': _lt('Overdue'),
+    'pending_days': _lt('Days pending'), 'percent': _lt('Percent'), 'policy': _lt('Contract policy'),
+    'problems': _lt('Problems'), 'progress_percent': _lt('Progress (%)'), 'received': _lt('Received'),
+    'refusal': _lt('Approval would refuse'), 'remaining_to_commit': _lt('Remaining to commit'),
+    'required_date': _lt('Required date'), 'same_person_steps': _lt('Steps taken by the same person'),
+    'scope': _lt('Scope'), 'spent_percent': _lt('Spent (% of budget)'), 'stage': _lt('Stage'), 'state': _lt('Status'),
+    'total_float_days': _lt('Total float (days)'), 'unpriced_lines': _lt('Unpriced lines'), 'variance': _lt('Variance'),
+    'waiting': _lt('Waiting'), 'wbs_lines': _lt('WBS lines'), 'wbs_lines_over': _lt('WBS lines over budget'),
+}
+MEASURED_VALUES = {
+    'required': _lt('Independent review required'), 'not_required': _lt('Independent review not required'),
+    'addition': _lt('Addition'), 'omission': _lt('Omission'), 'none': _lt('None'), 'linked': _lt('Linked'),
+}
+
+
 class Context:
     """Today's date, thresholds (code default or approved project policy) and the working calendar."""
 

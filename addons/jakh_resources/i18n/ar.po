@@ -1656,51 +1656,61 @@ msgid "Record hour-meter readings for your machines, or let completed bookings a
 msgstr "سجّل قراءات عدادات الساعات لمعداتك، أو دع الحجوزات المكتملة تضيف ساعاتها. تُخطط الصيانة حسب الساعات منها."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "Time is linked to project cost by the labour charge."
 msgstr "يُربط الوقت بتكلفة المشروع من خلال تحميل العمالة."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "This time is already charged to project cost. Record a correcting timesheet line instead."
 msgstr "هذا الوقت محمَّل بالفعل على تكلفة المشروع. سجّل بند جدول زمني تصحيحياً بدلاً من ذلك."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "%(hours)s hours on %(lines)s WBS lines are ready to charge."
 msgstr "%(hours)s ساعة على %(lines)s بنود من هيكل تجزئة العمل جاهزة للتحميل."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "%s hours have no WBS line and stay uncharged."
 msgstr "%s ساعة بلا بند هيكل تجزئة عمل وتبقى غير محمَّلة."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "%s hours have no cost: set the hourly cost of %s."
 msgstr "%s ساعة بلا تكلفة: حدّد تكلفة الساعة لـ %s."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "Finance must choose the labour cost journal, labour cost account and payroll clearing account first."
 msgstr "يجب أن تختار المالية أولاً يومية تكلفة العمالة وحساب تكلفة العمالة وحساب مقاصة الرواتب."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "There is no uncharged time with a WBS line and a cost up to %s."
 msgstr "لا يوجد وقت غير محمَّل له بند هيكل تجزئة عمل وتكلفة حتى %s."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "Timesheet labour %(wbs)s to %(date)s"
 msgstr "عمالة الجداول الزمنية %(wbs)s حتى %(date)s"
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "%s timesheet lines"
 msgstr "%s بنود جداول زمنية"
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "Labour charged"
 msgstr "العمالة المحمَّلة"
@@ -1774,21 +1784,25 @@ msgid "Hours"
 msgstr "الساعات"
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "%s is not released."
 msgstr "%s غير معتمد للتنفيذ."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "%s has no net time or cost to charge (corrections exceed the time)."
 msgstr "لا يوجد لـ %s وقت أو تكلفة صافية للتحميل (التصحيحات تتجاوز الوقت)."
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid "Some time was not charged"
 msgstr "لم يُحمَّل جزء من الوقت"
 
 #. module: jakh_resources
+#. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 msgid " and %s more"
 msgstr " و%s آخرين"

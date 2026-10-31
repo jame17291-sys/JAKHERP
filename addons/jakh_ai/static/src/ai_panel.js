@@ -334,7 +334,7 @@ export class JakhAiPanel extends Component {
 
     measuredText(check) {
         return Object.entries(check.measured || {})
-            .map(([key, value]) => `${key.replaceAll("_", " ")}: ${Array.isArray(value) ? value.join(", ") : value}`)
+            .map(([label, value]) => `${label}: ${Array.isArray(value) ? value.join(", ") : value}`)
             .join(" · ");
     }
 }

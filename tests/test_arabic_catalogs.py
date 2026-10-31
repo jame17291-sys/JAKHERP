@@ -58,7 +58,7 @@ class TestArabicCatalogs(unittest.TestCase):
 
     def test_python_literal_markers_have_native_catalog_entries(self):
         for module in sorted(path.parent for path in ADDONS.glob('*/__manifest__.py')):
-            messages = {entry.msgid for entry in polib.pofile(str(module / 'i18n/ar.po'))}
+            messages = {entry.msgid: entry for entry in polib.pofile(str(module / 'i18n/ar.po'))}
             for source in module.rglob('*.py'):
                 if 'tests' in source.relative_to(module).parts:
                     continue
@@ -73,6 +73,10 @@ class TestArabicCatalogs(unittest.TestCase):
                     message = node.args[0].value
                     if isinstance(message, str):
                         self.assertTrue(message in messages, f'{source}:{node.lineno}: Missing Arabic term: {message}')
+                        # The engine loads a Python string's translation only from entries marked
+                        # odoo-python; without it Arabic users read English (31 October 2026).
+                        self.assertIn('odoo-python', messages[message].comment or '',
+                                      f'{source}:{node.lineno}: Arabic term not marked odoo-python: {message}')
 
     def test_frontend_messages_use_native_javascript_catalog_markers(self):
         for module in ('jakh_core', 'jakh_branding', 'jakh_meeting', 'jakh_ai'):

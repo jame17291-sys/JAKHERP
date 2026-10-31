@@ -1161,6 +1161,7 @@ msgstr ""
 "العملاء."
 
 #. module: jakh_estimate
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate__opportunity_id
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "Opportunity"
@@ -3295,6 +3296,7 @@ msgstr ""
 "الاعتماد."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid ""
 "Arabic or other common headings (Item, Qty, Rate, البند, الوصف, الكمية, "
@@ -3327,6 +3329,7 @@ msgid "Download BOQ template"
 msgstr "تنزيل قالب جدول الكميات"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid ""
 "Group rows: Group = yes, with child rows naming their Parent code. Enter "
@@ -3336,6 +3339,7 @@ msgstr ""
 "لا معادلات."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid ""
 "Leave Product and Cost code empty to use the defaults chosen on the intake."
@@ -3344,6 +3348,7 @@ msgstr ""
 "الاستيراد."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid ""
 "One row per BOQ item from row 2. Required: Code, Description, Quantity and "
@@ -3550,31 +3555,37 @@ msgid "Cost of one unit of this resource."
 msgstr "تكلفة وحدة واحدة من هذا المورد."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "Allocated site indirects"
 msgstr "حصة التكاليف غير المباشرة للموقع"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "Only construction estimators and managers record the bid decision."
 msgstr "يسجّل قرار التقديم المقدّرون ومديرو الإنشاءات فقط."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "Q-%s"
 msgstr "س-%s"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "Write down the reasons for the bid decision on %s first."
 msgstr "اكتب أولاً أسباب قرار التقديم على %s."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "The bid bond of %s does not cover the bid validity. Extend or provide it before submission."
 msgstr "ضمان العطاء لـ %s لا يغطي مدة صلاحية العطاء. مدّده أو قدّمه قبل التقديم."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 #: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_bid_decision
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
@@ -3582,27 +3593,32 @@ msgid "Bid decision"
 msgstr "قرار التقديم"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "BOQ loaded"
 msgstr "تحميل جدول الكميات"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "Estimate approved"
 msgstr "اعتماد التقدير"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
 msgid "Tender submitted"
 msgstr "تقديم المناقصة"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "Won and handed over"
 msgstr "الترسية والتسليم"
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
 msgid "%s lines"
 msgstr "%s بنود"
@@ -3888,11 +3904,13 @@ msgid "Record each invitation with its deadline, decide to bid or not with reaso
 msgstr "سجّل كل دعوة بموعدها النهائي، وقرّر التقدم أو عدمه مع الأسباب، وتابع ضمان العطاء والاستيضاحات، ثم أعدّ منها تقدير جدول الكميات."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid "The CSV file must be UTF-8 or Windows-encoded text."
 msgstr "يجب أن يكون ملف CSV نصاً بترميز UTF-8 أو ترميز ويندوز."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid "%s is not a number."
 msgstr "%s ليس رقماً."
@@ -3914,6 +3932,7 @@ msgid "Questions to the client and their notices during tendering, with the answ
 msgstr "الأسئلة الموجهة إلى العميل وإشعاراته أثناء المناقصة، مع الردود والملاحق التي غيّرت مستندات المناقصة."
 
 #. module: jakh_estimate
+#. odoo-python
 #: code:addons/jakh_estimate/models/boq_intake.py:0
 msgid "The CSV file cannot be read: %s"
 msgstr "تعذّرت قراءة ملف CSV: %s"

@@ -112,8 +112,8 @@ msgstr "لدى %s حساب داخلي بالفعل؛ يستخدم الموظفو
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/controllers/views.py:0
-msgid "%s items are overdue with the Engineer"
-msgstr "%s بنود متأخرة لدى المهندس"
+msgid "Overdue with the Engineer: %s"
+msgstr "متأخرة لدى المهندس: %s"
 
 #. module: jakh_portal
 #. odoo-python

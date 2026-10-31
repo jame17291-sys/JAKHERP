@@ -7952,6 +7952,7 @@ msgstr ""
 "قبل الإغلاق النهائي."
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_integration_event__state__received
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_received
@@ -13088,11 +13089,13 @@ msgstr ""
 "العملية الداخلية للمستودع المصدر."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/material_workflow.py:0
 msgid "Select an active internal issue operation for this legal entity."
 msgstr "حدد عملية صرف داخلية نشطة لهذا الكيان القانوني."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/material_workflow.py:0
 msgid "The issue operation must belong to the source store warehouse."
 msgstr "يجب أن تتبع عملية الصرف مستودع المخزن المصدر."
@@ -13344,12 +13347,14 @@ msgid "Detailed calculation basis"
 msgstr "تفاصيل أساس الاحتساب"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid ""
 "Remaining costs and risk allowance must be finite, non-negative amounts."
 msgstr "يجب أن تكون التكاليف المتبقية ومخصص المخاطر مبالغ محددة وغير سالبة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid ""
 "Forecast final cost must equal posted actual cost plus remaining committed "
@@ -13359,6 +13364,7 @@ msgstr ""
 "التكلفة المتبقية للالتزامات والأعمال غير المتعاقد عليها ومخصص المخاطر."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid ""
 "Explain why remaining committed cost is below approved commitments less "
@@ -13369,11 +13375,13 @@ msgstr ""
 "التكلفة الفعلية المرحلة. طابق أرصدة المشتريات ومقاولي الباطن قبل الإرسال."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid "Only draft forecasts can be submitted."
 msgstr "يمكن إرسال التوقعات المسودة فقط."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid ""
 "This forecast has no submitted cost breakdown. Reject it and submit a "
@@ -13382,6 +13390,7 @@ msgstr ""
 "لا يتضمن هذا التوقع تفصيلاً مرسلاً للتكلفة. ارفضه وأرسل مراجعة مطابقة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid ""
 "Actual cost or commitments changed after submission. Reject this forecast "
@@ -13391,12 +13400,14 @@ msgstr ""
 "مطابقة جديدة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/forecast_reconciliation.py:0
 msgid ""
 "Forecast snapshots and workflow values cannot be supplied through defaults."
 msgstr "لا يمكن إدخال لقطات التوقع وقيم سير العمل من خلال القيم الافتراضية."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/certificate_completion.py:0
 msgid ""
 "This certificate requires independent approval. Its creator, submitter and "
@@ -13407,6 +13418,7 @@ msgstr ""
 "المراحل السابقة قبول هذه المرحلة. اطلب مراجعتها من مستخدم آخر مخول."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/certificate_completion.py:0
 msgid ""
 "Submit this certificate through its independent review policy before "
@@ -13563,6 +13575,7 @@ msgid "Uses measured construction billing"
 msgstr "يستخدم فوترة المقاولات بالمستخلصات"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/measured_billing.py:0
 msgid ""
 "Construction billing policy is derived from its contract links and cannot be"
@@ -13570,6 +13583,7 @@ msgid ""
 msgstr "تُستمد سياسة فوترة المقاولات من روابط العقود ولا يمكن تعيينها مباشرة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/measured_billing.py:0
 msgid ""
 "Bill this construction order through its linked JAKH contract certificates, "
@@ -13601,6 +13615,7 @@ msgid "Provisional revised budget"
 msgstr "ميزانية معدلة مؤقتة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/measured_billing.py:0
 msgid ""
 "Before linking this order to a measured JAKH contract, cancel its draft "
@@ -15357,11 +15372,13 @@ msgid "Workers on site (latest diary day)"
 msgstr "العمال في الموقع (آخر يوم في اليومية)"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "A submitted site receipt is locked. Stores can return it to site."
 msgstr "إيصال الموقع المرسل مقفل. يمكن للمخازن إعادته إلى الموقع."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Another person must validate the receipt you confirmed on site."
 msgstr "يجب أن يعتمد شخص آخر الإيصال الذي أكدته في الموقع."
@@ -15404,6 +15421,7 @@ msgid "Confirm a delivery on site"
 msgstr "أكّد استلام توريد في الموقع"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Create a new site receipt for another requisition."
 msgstr "أنشئ إيصال موقع جديدًا لطلب شراء آخر."
@@ -15440,11 +15458,13 @@ msgid "Direction"
 msgstr "الاتجاه"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Enter the delivery note number."
 msgstr "أدخل رقم إشعار التسليم."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Enter the quantity received for at least one item."
 msgstr "أدخل الكمية المستلمة لبند واحد على الأقل."
@@ -15583,26 +15603,31 @@ msgid "Leave empty for own staff; otherwise the subcontractor name."
 msgstr "اتركه فارغًا لموظفي الشركة؛ وإلا فاكتب اسم مقاول الباطن."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Nothing is waiting to be received for this requisition."
 msgstr "لا يوجد شيء بانتظار الاستلام لطلب الشراء هذا."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Only draft site receipts can be deleted."
 msgstr "لا يمكن حذف إلا إيصالات الموقع المسودة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Only stores can validate or return a site receipt."
 msgstr "لا يمكن إلا للمخازن اعتماد إيصال الموقع أو إعادته."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Open snags and defects"
 msgstr "الملاحظات والعيوب المفتوحة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Photograph the delivery note before submitting."
 msgstr "صوّر إشعار التسليم قبل الإرسال."
@@ -15639,6 +15664,7 @@ msgid "Received on"
 msgstr "تاريخ الاستلام"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Received quantities must be between zero and the quantity expected."
 msgstr "يجب أن تكون الكميات المستلمة بين الصفر والكمية المتوقعة."
@@ -15654,6 +15680,7 @@ msgid "Return to site"
 msgstr "إعادة إلى الموقع"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Returned to site for correction."
 msgstr "أُعيد إلى الموقع للتصحيح."
@@ -15684,11 +15711,13 @@ msgid "Site receipt item"
 msgstr "بند إيصال الموقع"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Site receipt items come from the open stock receipt."
 msgstr "تأتي بنود إيصال الموقع من إيصال المخزون المفتوح."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "Site receipt status and stock links are set by the workflow."
 msgstr "تُحدد حالة إيصال الموقع وروابط المخزون من خلال سير العمل."
@@ -15700,11 +15729,13 @@ msgid "Site receipts"
 msgstr "إيصالات الموقع"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Site receipts not yet sent to stores"
 msgstr "إيصالات موقع لم تُرسل إلى المخازن بعد"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 msgid "Site receipts waiting for stores"
 msgstr "إيصالات موقع بانتظار المخازن"
@@ -15720,6 +15751,7 @@ msgid "Submitted By"
 msgstr "أرسله"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/construction_dimensions.py:0
 msgid ""
 "Submitted action scope is locked; create a new action for a changed work "
@@ -15727,22 +15759,26 @@ msgid ""
 msgstr "نطاق الإجراء المرسل مقفل؛ أنشئ إجراءً جديدًا لنطاق عمل متغير."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid ""
 "The stock receipt changed after the site confirmation. Return it to site."
 msgstr "تغيّر إيصال المخزون بعد تأكيد الموقع. أعده إلى الموقع."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "The stock receipt could not be validated."
 msgstr "تعذر اعتماد إيصال المخزون."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "The stock receipt is no longer open."
 msgstr "لم يعد إيصال المخزون مفتوحًا."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/site_receipt.py:0
 msgid "This action is not valid in the current workflow state."
 msgstr "هذا الإجراء غير صالح في حالة سير العمل الحالية."
@@ -15838,6 +15874,7 @@ msgid "Drawings"
 msgstr "المخططات"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/drawings.py:0
 msgid "Drawings for %s"
 msgstr "مخططات %s"
@@ -15853,6 +15890,7 @@ msgid "Only superseded drawings"
 msgstr "مخططات مُستبدلة فقط"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/drawings.py:0
 msgid "Tagged BOQ items must belong to the drawing's project."
 msgstr "يجب أن تتبع بنود جدول الكميات الموسومة مشروع المخطط."
@@ -16205,33 +16243,39 @@ msgid "Forecast expected cash in and out of a project by date. Approved forecast
 msgstr "توقّع التدفقات النقدية الداخلة والخارجة للمشروع حسب التاريخ. تغذي التوقعات المعتمدة التدفق النقدي للمشروع والشركة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s."
 msgstr "%(line)s: إضافة %(amount)s على %(wbs)s تتجاوز ميزانيته المتبقية البالغة %(available)s."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Orders charged to a WBS line must be in company currency until an approved FX workflow is enabled."
 msgstr "يجب أن تكون الأوامر المحمّلة على بند هيكل تجزئة العمل بعملة الشركة حتى تفعيل سير عمل معتمد لأسعار الصرف."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Not by cost type"
 msgstr "غير مصنّف حسب نوع التكلفة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_cost_type
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_form_change
 msgid "Budget"
 msgstr "الميزانية"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_committed
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_committed
@@ -16239,27 +16283,32 @@ msgid "Committed"
 msgstr "الملتزم به"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Actual"
 msgstr "الفعلي"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_use_list
 msgid "Remaining"
 msgstr "المتبقي"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "%s already has a commitment on its WBS line. Cancel the order and place it again to charge another line."
 msgstr "لدى %s التزام على بند هيكل تجزئة العمل. ألغِ الأمر وأعد إصداره لتحميله على بند آخر."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Revise the budget or reduce the order."
 msgstr "راجع الميزانية أو خفّض الأمر."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Charge every line of %(order)s to a WBS line before confirming it: %(lines)s."
 msgstr "حمّل كل بند في %(order)s على بند في هيكل تجزئة العمل قبل تأكيده: %(lines)s."
@@ -16472,11 +16521,13 @@ msgid "Material"
 msgstr "مواد"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "Variations of %s"
 msgstr "تغييرات %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 #: code:addons/jakh_operations/models/stores.py:0
 #: code:addons/jakh_operations/models/schedule_import.py:0
@@ -16484,31 +16535,37 @@ msgid "New"
 msgstr "جديد"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "A change event with variations stays on its project."
 msgstr "يبقى حدث التغيير الذي له تغييرات على مشروعه."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "Claim time bar: %s"
 msgstr "مهلة المطالبة: %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "%(event)s cannot move from %(state)s here."
 msgstr "لا يمكن نقل %(event)s من حالة %(state)s هنا."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "%(claim)s: give the %(what)s by %(date)s or the claim may be time-barred (FIDIC 20.2)."
 msgstr "%(claim)s: قدّم %(what)s بحلول %(date)s وإلا قد تسقط المطالبة بالتقادم (فيديك 20.2)."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "notice"
 msgstr "الإخطار"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/change_control.py:0
 msgid "fully detailed claim"
 msgstr "المطالبة المفصلة"
@@ -17056,6 +17113,7 @@ msgid "Withdrawn"
 msgstr "مسحوبة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_snapshot.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_cost_snapshots
 #: model:ir.ui.menu,name:jakh_operations.menu_cost_snapshots
@@ -17063,11 +17121,13 @@ msgid "Cost snapshots"
 msgstr "لقطات التكلفة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_snapshot.py:0
 msgid "Approved snapshots cannot be deleted."
 msgstr "لا يمكن حذف اللقطات المعتمدة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_snapshot.py:0
 msgid "An approved snapshot is locked."
 msgstr "اللقطة المعتمدة مقفلة."
@@ -17217,46 +17277,55 @@ msgid "What each supplier and subcontractor has been committed, has delivered an
 msgstr "ما التُزم به لكل مورد ومقاول باطن، وما سلّمه، وما فُوتر له، لكل مشروع."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "Create the site store first."
 msgstr "أنشئ مخزن الموقع أولاً."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "Stock in %s"
 msgstr "المخزون في %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "%s store"
 msgstr "مخزن %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "Site store %(store)s created (code %(code)s)."
 msgstr "تم إنشاء مخزن الموقع %(store)s (الرمز %(code)s)."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "Material requests are linked to a site request when it is submitted."
 msgstr "تُربط طلبات المواد بطلب الموقع عند تقديمه."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "A submitted material request is changed through its individual requests."
 msgstr "يُعدَّل طلب المواد المقدَّم من خلال طلباته المنفردة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "Add at least one material to %s."
 msgstr "أضف مادة واحدة على الأقل إلى %s."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "%s material requests submitted."
 msgstr "تم تقديم %s طلبات مواد."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/stores.py:0
 msgid "Material requests of %s"
 msgstr "طلبات مواد %s"
@@ -17417,87 +17486,104 @@ msgid "Create the site store"
 msgstr "إنشاء مخزن الموقع"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Allocation status and journals are assigned by its actions."
 msgstr "تُحدَّد حالة التوزيع وقيوده من خلال إجراءاته."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Use the allocation actions."
 msgstr "استخدم إجراءات التوزيع."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "A posted allocation is reversed, never changed."
 msgstr "التوزيع المرحَّل يُعكس ولا يُعدَّل."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Only draft allocations can be deleted."
 msgstr "لا يمكن حذف إلا التوزيعات المسودة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "The allocation period ends before it starts."
 msgstr "تنتهي فترة التوزيع قبل أن تبدأ."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Allocate a positive amount."
 msgstr "وزّع مبلغاً موجباً."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Only a draft allocation can be recalculated."
 msgstr "لا يمكن إعادة احتساب إلا التوزيع المسودة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "No project has %s recorded between %s and %s."
 msgstr "لا يوجد مشروع مسجَّل له %s بين %s و%s."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "labour hours"
 msgstr "ساعات عمالة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "direct cost"
 msgstr "تكلفة مباشرة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Add the projects to share the overhead between."
 msgstr "أضف المشاريع التي ستُوزَّع عليها التكاليف العامة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Calculate the allocation before posting it."
 msgstr "احسب التوزيع قبل ترحيله."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "The project shares must add up to 100%."
 msgstr "يجب أن يكون مجموع حصص المشاريع 100%."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "The project amounts must add up to the amount to allocate. Recalculate the allocation."
 msgstr "يجب أن يساوي مجموع مبالغ المشاريع المبلغ المراد توزيعه. أعد احتساب التوزيع."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Select the journal, the project overhead account and a different overhead recovered account."
 msgstr "اختر اليومية وحساب التكاليف العامة للمشروع وحساباً مختلفاً للتكاليف العامة المستردة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Charge %s to one of its released WBS lines."
 msgstr "حمّل %s على أحد بنود هيكل تجزئة العمل المعتمدة له."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_cost_allocations
 #: model:ir.ui.menu,name:jakh_operations.menu_cost_allocations
@@ -17505,27 +17591,32 @@ msgid "Overhead allocation"
 msgstr "توزيع التكاليف العامة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Posted as %s."
 msgstr "رُحّل بالقيد %s."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Only a posted allocation can be reversed."
 msgstr "لا يمكن عكس إلا التوزيع المرحَّل."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Reversal of %s"
 msgstr "عكس %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Overhead allocation reversed"
 msgstr "تم عكس توزيع التكاليف العامة"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/cost_allocation.py:0
 msgid "Reversed by %s."
 msgstr "عُكس بالقيد %s."
@@ -17699,91 +17790,109 @@ msgid "Cost of one working hour charged to projects. Fills the actual cost of co
 msgstr "تكلفة ساعة العمل المحمَّلة على المشاريع. تملأ التكلفة الفعلية للتخصيصات المكتملة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Landed cost status and journals are assigned by its actions."
 msgstr "تُحدَّد حالة التكاليف الإضافية وقيودها من خلال إجراءاتها."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Use the landed cost actions."
 msgstr "استخدم إجراءات التكاليف الإضافية."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "A posted landed cost cannot change."
 msgstr "لا يمكن تعديل تكاليف إضافية مرحَّلة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "A posted landed cost cannot be deleted."
 msgstr "لا يمكن حذف تكاليف إضافية مرحَّلة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Only a draft landed cost can be recalculated."
 msgstr "لا يمكن إعادة احتساب إلا التكاليف الإضافية المسودة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "The selected purchase orders have no received goods."
 msgstr "لا توجد بضائع مستلمة في أوامر الشراء المختارة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "The received goods have no value or quantity to split by."
 msgstr "لا توجد قيمة أو كمية للبضائع المستلمة للتوزيع على أساسها."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Select the vendor bill lines of the charges."
 msgstr "اختر بنود فواتير المورد الخاصة بالتكاليف."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "The charges changed after the allocation was calculated. Recalculate it."
 msgstr "تغيّرت التكاليف بعد احتساب التوزيع. أعد احتسابه."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Select the journal for the landed cost entry."
 msgstr "اختر يومية قيد التكاليف الإضافية."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Some charges are already allocated by %s."
 msgstr "بعض التكاليف موزَّعة بالفعل في %s."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "%s has no WBS line. Set it on the purchase order line so the charge reaches a project."
 msgstr "لا يوجد بند هيكل تجزئة عمل لـ %s. حدّده في بند أمر الشراء لتصل التكلفة إلى المشروع."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Goods of %s left the store after the allocation was calculated. Recalculate it."
 msgstr "خرجت بضائع %s من المخزن بعد احتساب التوزيع. أعد احتسابه."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Configure the stock valuation and expense accounts of %s."
 msgstr "اضبط حسابي تقييم المخزون والمصروف لـ %s."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Landed cost"
 msgstr "تكاليف إضافية"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "A posted landed cost cannot be cancelled. Allocate a vendor credit note to correct it."
 msgstr "لا يمكن إلغاء تكاليف إضافية مرحَّلة. وزّع إشعاراً دائناً من المورد لتصحيحها."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Landed cost shares are calculated, not entered."
 msgstr "حصص التكاليف الإضافية تُحتسب ولا تُدخَل."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "Landed costs %s"
 msgstr "التكاليف الإضافية %s"
@@ -17896,86 +18005,103 @@ msgid "Spread freight, customs, insurance and handling bills over the received g
 msgstr "وزّع فواتير الشحن والجمارك والتأمين والمناولة على البضائع المستلمة في أوامر الشراء: إلى قيمة المخزون للبضائع المخزّنة، أو مباشرة إلى تكلفة المشروع لكل بند من هيكل تجزئة العمل."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "This is not a P6 XER export with a project and its WBS."
 msgstr "هذا ليس ملف XER مصدَّراً من P6 يحتوي مشروعاً وهيكل تجزئة عمله."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Schedule files with document type or entity declarations are not accepted."
 msgstr "لا تُقبل ملفات الجداول الزمنية التي تحتوي تعريفات نوع مستند أو كيانات."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "The schedule file is not valid XML: %s"
 msgstr "ملف الجدول الزمني ليس XML صالحاً: %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "This is not a P6 XML export with a project."
 msgstr "هذا ليس ملف XML مصدَّراً من P6 يحتوي مشروعاً."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "This is not an MS Project XML file."
 msgstr "هذا ليس ملف XML من MS Project."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Upload a P6 XER, P6 XML or MS Project XML file."
 msgstr "ارفع ملف XER أو XML من P6 أو ملف XML من MS Project."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Upload a schedule file no larger than 20 MiB."
 msgstr "ارفع ملف جدول زمني لا يتجاوز 20 ميغابايت."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "The schedule has more than %s activities."
 msgstr "يحتوي الجدول الزمني أكثر من %s نشاط."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "%(format)s schedule %(name)s: %(nodes)s WBS nodes, %(activities)s activities, %(critical)s critical."
 msgstr "جدول %(format)s %(name)s: %(nodes)s عقد هيكل تجزئة عمل، و%(activities)s نشاط، و%(critical)s حرجة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "%(matched)s WBS nodes match WBS lines of the project; %(missing)s do not."
 msgstr "%(matched)s عقد تطابق بنود هيكل تجزئة العمل للمشروع؛ و%(missing)s لا تطابق."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Not matched: %s"
 msgstr "غير مطابقة: %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "The file has no data date: enter it to prepare progress updates."
 msgstr "لا يحتوي الملف تاريخ بيانات: أدخله لإعداد تحديثات التقدم."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Only project managers create WBS lines. Clear \"Create missing WBS lines\" or ask them to apply the import."
 msgstr "ينشئ مديرو المشاريع فقط بنود هيكل تجزئة العمل. ألغِ تحديد «إنشاء بنود هيكل تجزئة العمل الناقصة» أو اطلب منهم تطبيق الاستيراد."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "An applied schedule import cannot change. Import the next schedule update instead."
 msgstr "لا يمكن تعديل استيراد جدول زمني مطبَّق. استورد تحديث الجدول التالي بدلاً من ذلك."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "%(activities)s activities in the schedule register; %(progress)s progress updates prepared."
 msgstr "%(activities)s نشاط في سجل الجدول الزمني؛ وأُعدّ %(progress)s تحديث تقدم."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "%(source)s %(date)s · %(wbs)s"
 msgstr "%(source)s %(date)s · %(wbs)s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_schedule_activities
 #: model:ir.ui.menu,name:jakh_operations.menu_schedule_activities
@@ -17984,11 +18110,13 @@ msgid "Schedule activities"
 msgstr "أنشطة الجدول الزمني"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Schedule of %s"
 msgstr "الجدول الزمني لـ %s"
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Import schedule"
 msgstr "استيراد الجدول الزمني"
@@ -18263,26 +18391,31 @@ msgid "Material budget lines come from the approved estimate's resources. Give a
 msgstr "تأتي بنود موازنة المواد من موارد التقدير المعتمد. اربط البند بمنتجه هنا لمقارنة الكمية الموازَنة بما صرفته المخازن لبند هيكل تجزئة العمل، بعد خصم المرتجعات."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "%s is not a line of a posted vendor bill of this company."
 msgstr "%s ليس بنداً في فاتورة مورد مرحَّلة لهذه الشركة."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "%s is already project cost. Bill freight and customs without a WBS line to spread them as landed costs."
 msgstr "%s محمَّل بالفعل كتكلفة مشروع. افصل فواتير الشحن والجمارك عن بنود هيكل تجزئة العمل لتوزيعها كتكاليف إضافية."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "The shares of a posted landed cost stay with its journal."
 msgstr "تبقى حصص التكاليف الإضافية المرحَّلة مع قيدها."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/landed_costs.py:0
 msgid "This journal belongs to an overhead allocation or a landed cost. Reverse the allocation, or allocate a vendor credit note, instead."
 msgstr "ينتمي هذا القيد إلى توزيع تكاليف عامة أو تكاليف إضافية. اعكس التوزيع، أو وزّع إشعاراً دائناً من المورد، بدلاً من ذلك."
 
 #. module: jakh_operations
+#. odoo-python
 #: code:addons/jakh_operations/models/schedule_import.py:0
 msgid "Check the file before applying it."
 msgstr "افحص الملف قبل تطبيقه."

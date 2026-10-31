@@ -1081,6 +1081,7 @@ msgid "Completed Document Turnaround"
 msgstr "مدة إنجاز مراجعات المستندات المكتملة"
 
 #. module: jakh_assurance
+#. odoo-python
 #: code:addons/jakh_assurance/models/assurance.py:0
 msgid "Add a photo of the fixed work before closing the snag."
 msgstr "أضف صورة للعمل بعد إصلاحه قبل إغلاق الملاحظة."
@@ -1142,6 +1143,7 @@ msgid "Snags & defects"
 msgstr "الملاحظات والعيوب"
 
 #. module: jakh_assurance
+#. odoo-python
 #: code:addons/jakh_assurance/models/assurance.py:0
 msgid "The location must belong to the selected project."
 msgstr "يجب أن يتبع الموقع المشروع المحدد."
@@ -1221,6 +1223,7 @@ msgid "Superseded"
 msgstr "مُستبدلة"
 
 #. module: jakh_assurance
+#. odoo-python
 #: code:addons/jakh_assurance/models/documents.py:0
 msgid "This revision has no file attached."
 msgstr "لا يوجد ملف مرفق بهذه المراجعة."
