@@ -1,8 +1,10 @@
 """Plant charges in the month-end project pack (plan R3, 1 November 2026).
 
 The pack (jakh_operations month_end.py) lists the internal hire charges of the month: plant bookings,
-returnable items on site and tools assigned, each with its quantity, amount and whether Finance has
-accepted it. Read with the reader's own access; the pack's roles all read amounts.
+returnable items on site and tools assigned, each with its quantity, amount and Finance's decision when
+the pack is prepared. Its total is what Finance accepted, the part in the project's actual cost: charges
+waiting for Finance or rejected are listed and not totalled. Read with the reader's own access; the
+pack's roles all read amounts.
 """
 from odoo import models
 
@@ -30,14 +32,17 @@ class CostSnapshot(models.Model):
                  'period_start': charge.period_start, 'period_end': charge.period_end,
                  'quantity': charge.quantity, 'standby_quantity': charge.standby_quantity, 'amount': charge.amount}
                 for charge in charges]
+        # Only accepted charges reach the ledger as actual cost: the total is theirs.
+        accepted = sum(charges.filtered(lambda charge: charge.state == 'accepted').mapped('amount'))
         kinds = {'period_start': 'date', 'period_end': 'date', 'quantity': 'number', 'standby_quantity': 'number', 'amount': 'money'}
         sections.append({
             'title': self.env._('Internal hire charges'),
-            'note': self.env._('Charges of the month for plant booked to the project and items lent to it, with what Finance has '
-                               'accepted. Plant hired in from suppliers is billed by them, not charged here.'),
+            'note': self.env._("Charges of the month for plant booked to the project and items lent to it, with Finance's decision "
+                               'when the pack was prepared. The total is what Finance accepted, which is in the actual cost; '
+                               'charges waiting for Finance or rejected are not totalled. Plant hired in from suppliers is billed '
+                               'by them, not charged here.'),
             'columns': [(key, labels[key], kinds.get(key, 'text')) for key in KEYS],
             'rows': rows,
-            'total': {**dict.fromkeys(KEYS, False), 'equipment_id': self.env._('Project total'),
-                      'amount': sum(row['amount'] for row in rows)} if rows else None,
+            'total': {**dict.fromkeys(KEYS, False), 'equipment_id': self.env._('Accepted by Finance'), 'amount': accepted} if rows else None,
         })
         return sections

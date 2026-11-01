@@ -5,14 +5,18 @@ months approved before keep their lines and start the trend; the month-end proje
 XLSX and one PDF to the approved snapshot; and the new reports reach the people they are for.
 Fresh synthetic database only."""
 import io
-from datetime import date
+from datetime import date, timedelta
 from zipfile import ZipFile
 
-from odoo import Command
+from lxml import etree
+
+from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
+from odoo.addons.jakh_core.models.access_setup import _APPLY_TOKEN
+from ..models.cost_snapshot import month_end
 from ..models.pdf_renderer import _chromium_binary
 from ..models.reporting_workflow import _totals
 
@@ -35,6 +39,8 @@ class TestMonthEnd(TransactionCase):
         cls.pm = user('pm', 'jakh_core.group_project_manager')
         cls.planner = user('planner', 'jakh_core.group_planner')
         cls.engineer = user('engineer', 'jakh_core.group_technical')
+        cls.procurement = user('procurement', 'jakh_core.group_procurement')
+        cls.estimator = user('estimator', 'jakh_core.group_estimator')
 
         def account(code, kind, reconcile=False):
             return cls.env['account.account'].create({'code': code, 'name': 'QA month end ' + kind, 'account_type': kind,
@@ -222,8 +228,15 @@ class TestMonthEnd(TransactionCase):
         workbook, sheets, strings, _images = self.sheets(self.env['ir.attachment'].with_user(self.finance).browse(
             int(action['url'].split('/')[3].split('?')[0])).raw)
         self.assertIn('WIP schedule', workbook)
-        for amount in (3360, 6000, 1360, 1000, 9360):
+        for amount in (3360, 6000, 1360, 1000, 2640):
             self.assertIn('<v>%s</v>' % amount, sheets['xl/worksheets/sheet1.xml'])
+        # Amounts to date of one project's two months are not two contracts: only the revenue earned in each month adds up.
+        for amount in (9360, 24000, 9000):
+            self.assertNotIn('<v>%s</v>' % amount, sheets['xl/worksheets/sheet1.xml'])
+        total = months.with_user(self.finance).sorted('period')._jakh_wip_section()['total']
+        self.assertEqual((total['project'], total['revenue_this_period'], total['contract_value'], total['earned_revenue'],
+                          total['over_billing']), ('Earned in these months', 6000, False, False, False))
+        self.assertIn('Earned in these months', strings)
         html = self.html('jakh_operations.report_wip_schedule', months)
         self.assertIn('WIP schedule', html)
         self.assertIn('6,000.00', html)
@@ -278,9 +291,12 @@ class TestMonthEnd(TransactionCase):
 
     def test_the_month_end_pack_attaches_to_the_approved_snapshot(self):
         september = self.september()
-        self.env['jakh.project.variation'].with_user(self.director).create({
-            'name': 'QA extra columns', 'project_id': self.project.id, 'wbs_id': self.frame.id, 'date': date(2026, 9, 12),
-            'description': 'Two more columns', 'quantity': 2, 'unit_price': 450, 'uom_id': self.env.ref('uom.product_uom_unit').id})
+        Variation = self.env['jakh.project.variation'].with_user(self.director)
+        unit = self.env.ref('uom.product_uom_unit').id
+        Variation.create({'name': 'QA extra columns', 'project_id': self.project.id, 'wbs_id': self.frame.id, 'date': date(2026, 9, 12),
+                          'description': 'Two more columns', 'quantity': 2, 'unit_price': 450, 'uom_id': unit})
+        Variation.create({'name': 'QA lintel omitted', 'project_id': self.project.id, 'wbs_id': self.frame.id, 'date': date(2026, 9, 14),
+                          'description': 'One lintel omitted', 'effect': 'omission', 'quantity': 1, 'unit_price': 450, 'uom_id': unit})
         wizard = self.env['jakh.month.end.pack'].with_user(self.pm).create({'project_id': self.project.id, 'period': date(2026, 9, 3)})
         self.assertFalse(wizard.snapshot_id)
         with self.assertRaises(UserError):
@@ -288,22 +304,30 @@ class TestMonthEnd(TransactionCase):
         with self.assertRaises(UserError):
             september.with_user(self.finance).action_prepare_pack()
         september.with_user(self.finance).action_approve()
+        # A commitment dated in September and recorded after its approval: the live CVR has it, the locked month does not.
+        self.fact('commitment', 400, 'late-commitment', date(2026, 9, 29), 'material', partner=self.supplier)
+        live = _totals(self.env['jakh.project.control.report'].with_user(self.pm)._calculation_rows(self.project, SEPTEMBER))
+        self.assertEqual((live['commitments'], september.committed), (3400, 3000))
         wizard.invalidate_recordset()
         self.assertEqual(wizard.snapshot_id, september)
         if _chromium_binary():
             wizard = wizard.with_context(force_report_rendering=True)
         wizard.action_prepare()
         pack_xlsx, pack_pdf = september.pack_xlsx_id, september.pack_pdf_id
-        self.assertEqual((pack_xlsx.res_model, pack_xlsx.res_id, pack_pdf.res_model, pack_pdf.res_id),
-                         (september._name, september.id, september._name, september.id))
+        self.assertEqual((pack_xlsx.res_model, pack_xlsx.res_id, pack_xlsx.res_field, pack_pdf.res_model, pack_pdf.res_id, pack_pdf.res_field),
+                         (september._name, september.id, 'pack_xlsx_id', september._name, september.id, 'pack_pdf_id'))
         self.assertEqual((september.pack_prepared_by, september.state), (self.pm, 'approved'))
         workbook, sheets, strings, images = self.sheets(pack_xlsx.with_user(self.finance).raw)
         for name in ('CVR', 'Month-end cost history', 'By cost type', 'WIP schedule', 'Earned value', 'Commitments by supplier',
                      'Variations', 'Project cash flow', 'Preliminaries recovery'):
             self.assertIn('name="%s"' % name, workbook)
         self.assertIn('<v>10000</v>', sheets['xl/worksheets/sheet1.xml'], 'The CVR total at the month end')
+        self.assertIn('<v>3000</v>', sheets['xl/worksheets/sheet1.xml'], 'Commitments as approved')
+        for name, sheet in sheets.items():
+            self.assertNotIn('<v>3400</v>', sheet, 'Every sheet reports the month as approved: %s' % name)
         self.assertIn('QA month end concrete supplier', strings)
         self.assertIn('QA extra columns', strings)
+        self.assertIn('As recorded when the month was approved', strings)
         self.assertTrue(images)
         # The PDF: a real one where the approved browser is installed; native tests otherwise render its HTML.
         document = bytes(pack_pdf.with_user(self.finance).raw)
@@ -313,22 +337,116 @@ class TestMonthEnd(TransactionCase):
             self.assertIn(b'Month-end project pack', document)
             self.assertIn(b'Preliminaries recovery', document)
         payload = september.with_user(self.finance)._jakh_pack_payload()
-        prelims = next(section for section in payload['sections'] if section['title'] == 'Preliminaries recovery')
-        self.assertEqual([(row['wbs'], row['actual_cost'], row['certified_revenue'], row['balance']) for row in prelims['rows']],
-                         [(self.prelims.display_name, 300, 200, -100)])
-        variations = next(section for section in payload['sections'] if section['title'] == 'Variations')
-        self.assertEqual([row['amount'] for row in variations['rows']], [900])
+        sections = {section['title']: section for section in payload['sections']}
+        cvr = sections['Project cost & forecast (CVR)']
+        self.assertEqual((cvr['total']['commitments'], cvr['total']['actual_cost'], cvr['total']['revised_budget']),
+                         (september.committed, september.actual, september.revised))
+        self.assertEqual([(row['supplier'], row['committed'], row['actual']) for row in sections['Commitments by supplier']['rows']],
+                         [('QA month end concrete supplier', 3000, 2500), ('No supplier', 0, 300)])
+        self.assertEqual([(row['wbs'], row['actual_cost'], row['certified_revenue'], row['balance'])
+                          for row in sections['Preliminaries recovery']['rows']], [(self.prelims.display_name, 300, 200, -100)])
+        # The register keeps its sign: an omission is negative, as stored and as the note says.
+        self.assertEqual([(row['name'], row['amount']) for row in sections['Variations']['rows']],
+                         [('QA extra columns', 900), ('QA lintel omitted', -450)])
+        # Six months of cash: the pack's month and the five after it.
+        self.assertEqual([row['period'] for row in sections['Project cash flow']['rows']],
+                         ['2026-09', '2026-10', '2026-11', '2026-12', '2027-01', '2027-02'])
         self.assertTrue(self.env['jakh.audit.event'].search([('operation', '=', 'cost_snapshot.pack_prepared'),
                                                              ('resource_id', '=', september.id), ('actor_id', '=', self.pm.id)]))
         self.assertEqual(september.with_user(self.finance).action_download_pack_xlsx()['url'], '/web/content/%s?download=true' % pack_xlsx.id)
-        # A second pack keeps the first among the snapshot's attachments and links the latest.
+        # Only the pack's roles and auditors read its files. The snapshot's other readers (people with financial data
+        # whose role opens neither the CVR, the variations nor the cash forecasts) neither list nor download them.
+        auditor = self.person('auditor', 'qa.monthend.auditor')
+        for user in (self.finance, self.director, auditor):
+            with self.subTest(reader=user.login):
+                (pack_xlsx | pack_pdf).with_user(user).check_access('read')
+        self.assertEqual(september.with_user(auditor).action_download_pack_pdf()['url'], '/web/content/%s?download=true' % pack_pdf.id)
+        for user in (self.planner, self.estimator, self.procurement):
+            with self.subTest(outsider=user.login):
+                Attachment = self.env['ir.attachment'].with_user(user)
+                self.assertFalse(Attachment.search([('res_model', '=', september._name), ('res_id', '=', september.id)]))
+                self.assertFalse(Attachment.search([('id', 'in', (pack_xlsx | pack_pdf).ids)]))
+                with self.assertRaises(AccessError):
+                    pack_xlsx.with_user(user).check_access('read')
+                with self.assertRaises(AccessError):
+                    september.with_user(user).action_download_pack_pdf()
+        for user in (self.planner, self.estimator):
+            self.assertTrue(september.with_user(user).has_access('read'), 'They read the month itself')
+        # A second pack keeps the first with the snapshot, as restricted, and links the latest.
         september.with_user(self.director).action_prepare_pack()
         self.assertNotEqual(september.pack_xlsx_id, pack_xlsx)
-        self.assertEqual(self.env['ir.attachment'].search_count([('res_model', '=', september._name), ('res_id', '=', september.id)]), 4)
+        self.assertEqual(self.env['ir.attachment'].search_count([('res_model', '=', september._name), ('res_id', '=', september.id),
+                                                                 ('res_field', 'in', ('pack_xlsx_id', 'pack_pdf_id'))]), 4)
         # Only the pack's roles prepare it, and only from the snapshot they may read.
         for user in (self.planner, self.engineer):
             with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
                 september.with_user(user).action_prepare_pack()
+        # A member of Finance whose business records are read-only prepares nothing, even through the server.
+        reader = new_test_user(self.env, login='qa.monthend.readonly', groups='jakh_core.group_finance', company_id=self.company.id,
+                               company_ids=[Command.set(self.company.ids)],
+                               context={'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True})
+        reader.with_context(_jakh_access_apply=_APPLY_TOKEN).write({'jakh_access_managed': True, 'jakh_access_readonly': True})
+        latest = september.pack_xlsx_id
+        with self.assertRaisesRegex(AccessError, 'read-only'), self.cr.savepoint():
+            september.with_user(reader).action_prepare_pack()
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['jakh.month.end.pack'].with_user(reader).create({'project_id': self.project.id, 'period': SEPTEMBER})
+        self.assertEqual(september.pack_xlsx_id, latest)
+
+    def test_the_wip_schedule_reconciles_to_the_cvr(self):
+        """K10 takes the CVR's forecast final cost and forecast margin, while the snapshot's WBS lines keep their own
+        forecast at completion. Amounts to date add up across projects at one month end; the WIP list and pivot add up
+        only the revenue earned in each month."""
+        self.september()
+        # Site set-up spends 2,300 of its 2,000 budget with no approved forecast: the CVR keeps its budget as forecast.
+        self.fact('actual_cost', 2000, 'prelims-overrun', date(2026, 9, 22), 'preliminaries', wbs=self.prelims)
+        september = self.Snapshot.with_user(self.finance)._take(self.project, SEPTEMBER)
+        cvr = _totals(self.env['jakh.project.control.report'].with_user(self.pm)._calculation_rows(self.project, SEPTEMBER))
+        self.assertEqual((cvr['forecast_final_cost'], cvr['forecast_margin'], cvr['actual_cost']), (10000, 2000, 4800))
+        self.assertEqual(september.forecast, 10300, 'The WBS lines keep their own forecast at completion')
+        # 4,800 of the CVR's 10,000 is 48%: 5,760 of the 12,000 contract earned; the estimated margin is the CVR's.
+        self.assertEqual((september.forecast_final_cost, september.estimated_margin, september.actual, september.percent_complete,
+                          september.earned_revenue, september.earned_margin), (10000, 2000, 4800, 48, 5760, 960))
+        # One month end across two projects: amounts to date add up.
+        annex_project = self.env['project.project'].with_user(self.director).create({
+            'name': 'QA month end annex', 'company_id': self.company.id, 'user_id': self.pm.id, 'privacy_visibility': 'employees'})
+        annex = self.env['jakh.wbs'].with_user(self.director).create({'name': 'Annex', 'code': 'QME-A1', 'project_id': annex_project.id,
+                                                                     'budget_amount': 1000})
+        annex.action_release()
+        self.env['jakh.project.control.entry'].with_user(self.director)._record(
+            name='QA month end annex cost', company=self.company, project=annex_project, wbs=annex, entry_type='actual_cost', amount=500,
+            source_model=annex._name, source_id=annex.id, source_key='qa-month-end:annex-cost', entry_date=date(2026, 9, 18),
+            cost_type='material')
+        annex_september = self.Snapshot.with_user(self.finance)._take(annex_project, SEPTEMBER)
+        total = (september | annex_september).with_user(self.finance)._jakh_wip_section()['total']
+        self.assertEqual((total['project'], total['contract_value'], total['forecast_final_cost'], total['actual'], total['earned_revenue'],
+                          total['revenue_this_period']), ('Total', 12000, 11000, 5300, 5760, 5760))
+        self.assertIsNone(september.with_user(self.finance)._jakh_wip_section()['total'])
+        # On screen the WIP list opens grouped by month end and sums only the revenue earned in the month; so does the pivot.
+        def summed(xmlid, attribute, value=None):
+            arch = etree.fromstring(self.env.ref(xmlid).arch)
+            return [node.get('name') for node in arch.iter('field') if node.get(attribute) and (value is None or node.get(attribute) == value)]
+        self.assertEqual(summed('jakh_operations.wip_schedule_list', 'sum'), ['revenue_this_period'])
+        self.assertEqual(summed('jakh_operations.wip_schedule_pivot', 'type', 'measure'), ['revenue_this_period'])
+        self.assertEqual(summed('jakh_operations.cost_snapshot_list', 'sum'), ['actual_movement', 'forecast_movement'])
+        self.assertIn("'search_default_group_period': 1", self.env.ref('jakh_operations.action_wip_schedule').context)
+
+    def test_projects_take_a_month_end_snapshot_from_their_action_menu(self):
+        """A project the monthly run missed (its WBS came later) gets last month's snapshot from the projects' Action
+        menu: Directors, Finance and project managers only."""
+        action = self.env.ref('jakh_operations.action_take_cost_snapshot')
+        self.assertEqual((action.binding_model_id.model, action.binding_view_types), ('project.project', 'list,form'))
+        self.assertEqual(action.group_ids, self.env.ref('jakh_core.group_manager') | self.env.ref('jakh_core.group_finance')
+                         | self.env.ref('jakh_core.group_project_manager'))
+        today = fields.Date.context_today(self.Snapshot)
+        last_month = date(today.year, today.month, 1) - timedelta(days=1)
+        context = {'active_model': 'project.project', 'active_ids': self.project.ids, 'active_id': self.project.id}
+        with self.assertRaises(AccessError):
+            action.with_user(self.engineer).with_context(context).run()
+        result = action.with_user(self.pm).with_context(context).run()
+        snapshot = self.Snapshot.search([('project_id', '=', self.project.id), ('period', '=', month_end(last_month))])
+        self.assertEqual((len(snapshot), snapshot.state, snapshot.history_detail), (1, 'draft', True))
+        self.assertEqual((result['res_model'], result['domain']), (snapshot._name, [('id', 'in', snapshot.ids)]))
 
     # ------------------------------------------------------------------ menus and catalogue
 

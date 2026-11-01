@@ -9721,11 +9721,11 @@ msgstr "%(yard)s يقع في %(store)s، مخزن موقع %(project)s: اختر
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/month_end_pack.py:0
-msgid "Charges of the month for plant booked to the project and items lent to it, with what Finance has accepted. Plant hired in from suppliers is billed by them, not charged here."
-msgstr "رسوم الشهر للمعدات المحجوزة للمشروع والمواد المعارة له، مع ما قبلته المالية. المعدات المستأجرة من الموردين يفوترها الموردون ولا تُحمَّل هنا."
+msgid "Charges of the month for plant booked to the project and items lent to it, with Finance's decision when the pack was prepared. The total is what Finance accepted, which is in the actual cost; charges waiting for Finance or rejected are not totalled. Plant hired in from suppliers is billed by them, not charged here."
+msgstr "رسوم الشهر للمعدات المحجوزة للمشروع والمواد المعارة له، مع قرار المالية عند إعداد الحزمة. الإجمالي هو ما قبلته المالية، وهو ضمن التكلفة الفعلية؛ ولا تُجمع الرسوم التي بانتظار المالية أو المرفوضة. المعدات المستأجرة من الموردين يفوترها الموردون ولا تُحمَّل هنا."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/month_end_pack.py:0
-msgid "Project total"
-msgstr "إجمالي المشروع"
+msgid "Accepted by Finance"
+msgstr "مقبول من المالية"

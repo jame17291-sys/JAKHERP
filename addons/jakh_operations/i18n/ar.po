@@ -4317,7 +4317,6 @@ msgstr "الميزانية الأصلية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__revised
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
-#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Revised budget"
 msgstr "الميزانية المعدلة"
@@ -4347,7 +4346,6 @@ msgstr "تعرّض تكلفة الاستلام"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__series__actual
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
-#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
@@ -4361,8 +4359,7 @@ msgstr "التكلفة الفعلية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_list
-#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__forecast_final_cost
 msgid "Forecast final cost"
 msgstr "التكلفة النهائية المتوقعة"
 
@@ -16435,7 +16432,6 @@ msgstr "الميزانية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__committed
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__committed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
-#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Committed"
 msgstr "الملتزم به"
@@ -17329,7 +17325,6 @@ msgstr "تغير التوقع"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__certified
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__certified
-#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 msgid "Certified value"
 msgstr "القيمة المعتمدة"
 
@@ -21658,8 +21653,8 @@ msgstr "عن هذا الجدول"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__percent_complete
-msgid "Actual cost to date divided by the forecast at completion, at most 100%."
-msgstr "التكلفة الفعلية حتى تاريخه مقسومة على التكلفة المتوقعة عند الإنجاز، وبحد أقصى 100%."
+msgid "Actual cost to date divided by the forecast final cost, at most 100%."
+msgstr "التكلفة الفعلية حتى تاريخه مقسومة على التكلفة النهائية المتوقعة، وبحد أقصى 100%."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__amount
@@ -21694,7 +21689,6 @@ msgstr "ما فُوتر بما يتجاوز الإيراد المكتسب: فو�
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__billed
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Billed to date"
 msgstr "المفوتر حتى تاريخه"
 
@@ -21740,14 +21734,13 @@ msgstr "نسبة الإنجاز (تكلفة إلى تكلفة، %)"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__contract_value
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Contract value"
 msgstr "قيمة العقد"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__estimated_margin
-msgid "Contract value minus the forecast at completion."
-msgstr "قيمة العقد ناقص التكلفة المتوقعة عند الإنجاز."
+msgid "Contract value minus the forecast final cost: the CVR forecast margin."
+msgstr "قيمة العقد ناقص التكلفة النهائية المتوقعة: الهامش المتوقع في تقرير CVR."
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__earned_revenue
@@ -21782,7 +21775,6 @@ msgstr "تسجل كل لقطة نهاية شهر مُعدّة منذ نوفمب�
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__earned_margin
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Earned margin to date"
 msgstr "الهامش المكتسب حتى تاريخه"
 
@@ -21798,15 +21790,14 @@ msgstr "القيمة المكتسبة مقسومة على القيمة المخ�
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__estimated_margin
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Estimated margin"
 msgstr "الهامش المقدّر"
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/month_end.py:0
-msgid "Every variation dated to the month end, with its status; omissions are negative."
-msgstr "كل تغيير مؤرخ حتى نهاية الشهر مع حالته؛ الحذوفات بالسالب."
+msgid "Every variation dated to the month end, with its status when the pack was prepared; omissions are negative."
+msgstr "كل تغيير مؤرخ حتى نهاية الشهر مع حالته عند إعداد الحزمة؛ الحذوفات بالسالب."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
@@ -21821,15 +21812,14 @@ msgstr "تصدير XLSX"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
-#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 msgid "Forecast"
 msgstr "التوقع"
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/month_end.py:0
-msgid "From the month of the pack for six months; the closing cash starts from zero."
-msgstr "من شهر الحزمة ولمدة ستة أشهر؛ يبدأ النقد الختامي من الصفر."
+msgid "Six months from the month of the pack, from the forecasts approved when it was prepared; the closing cash starts from zero."
+msgstr "ستة أشهر بدءًا من شهر الحزمة، من التوقعات المعتمدة عند إعدادها؛ يبدأ النقد الختامي من الصفر."
 
 #. module: jakh_operations
 #: model:ir.model,name:jakh_operations.model_jakh_cost_snapshot_type
@@ -21965,7 +21955,6 @@ msgstr "مفوتر بالزيادة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__over_billing
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Over-billing"
 msgstr "الفوترة الزائدة"
 
@@ -22087,14 +22076,13 @@ msgstr "تُسجَّل مع لقطات نهاية الشهر المُعدّة م
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__earned_revenue
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Revenue earned"
 msgstr "الإيراد المكتسب"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
-msgid "Revenue earned = contract value × the share of the forecast final cost spent (cost to cost). A management schedule from the project-control ledger, not a statutory revenue measurement."
-msgstr "الإيراد المكتسب = قيمة العقد × حصة ما أُنفق من التكلفة النهائية المتوقعة (تكلفة إلى تكلفة). جدول إداري من سجل رقابة المشروع، وليس قياسًا نظاميًا للإيراد."
+msgid "Revenue earned = contract value × the share of the CVR's forecast final cost spent (cost to cost). Where the forecast passes the contract value, the estimated margin is the whole expected loss and the earned margin to date only its share so far. A management schedule from the project-control ledger, not a statutory revenue measurement."
+msgstr "الإيراد المكتسب = قيمة العقد × حصة ما أُنفق من التكلفة النهائية المتوقعة في تقرير CVR (تكلفة إلى تكلفة). إذا تجاوزت التكلفة المتوقعة قيمة العقد، فالهامش المقدّر هو الخسارة المتوقعة كاملة، أما الهامش المكتسب حتى تاريخه فهو حصتها حتى الآن فقط. جدول إداري من سجل رقابة المشروع، وليس قياسًا نظاميًا للإيراد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -22161,7 +22149,6 @@ msgstr "مفوتر بالنقص"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__under_billing
-#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Under-billing"
 msgstr "الفوترة الناقصة"
 
@@ -22169,3 +22156,37 @@ msgstr "الفوترة الناقصة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 msgid "WIP and earned value"
 msgstr "الأعمال قيد التنفيذ والقيمة المكتسبة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "As recorded when the month was approved: facts dated in the month and recorded later are not included."
+msgstr "كما سُجّل عند اعتماد الشهر: لا تُدرج الوقائع المؤرخة في الشهر والمسجلة بعد ذلك."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__forecast_final_cost
+msgid "As the CVR shows it at the period end: the latest approved forecast of each WBS line, or its revised budget."
+msgstr "كما يظهرها تقرير CVR في نهاية الفترة: أحدث توقع معتمد لكل بند هيكل تجزئة العمل، أو ميزانيته المعدلة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__pack_basis
+msgid "CVR and suppliers as recorded"
+msgstr "تقرير CVR والموردون كما سُجّلوا"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Earned in these months"
+msgstr "المكتسب في هذه الأشهر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Recalculated when the pack was prepared: this month was approved before its CVR was recorded with it, so facts dated in the month and recorded since are included."
+msgstr "أُعيد احتسابه عند إعداد الحزمة: اعتُمد هذا الشهر قبل أن يُسجَّل تقرير CVR معه، لذا تُدرج الوقائع المؤرخة في الشهر والمسجلة منذ ذلك الحين."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "The forecast final cost is the CVR's. Amounts to date are totalled only for one month end; across months only the revenue earned in each month is. Where the forecast passes the contract value, the estimated margin is the whole expected loss, while the earned margin to date holds only its share so far."
+msgstr "التكلفة النهائية المتوقعة هي تلك الواردة في تقرير CVR. تُجمع المبالغ حتى تاريخه لنهاية شهر واحد فقط؛ وعبر الأشهر يُجمع الإيراد المكتسب في كل شهر فقط. إذا تجاوزت التكلفة المتوقعة قيمة العقد، فالهامش المقدّر هو الخسارة المتوقعة كاملة، بينما لا يحمل الهامش المكتسب حتى تاريخه إلا حصتها حتى الآن."

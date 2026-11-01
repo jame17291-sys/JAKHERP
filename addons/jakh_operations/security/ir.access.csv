@@ -534,6 +534,7 @@ month_end_pack_finance,Month-end pack Finance,jakh.month.end.pack,jakh_core.grou
 month_end_pack_pm,Month-end pack project manager,jakh.month.end.pack,jakh_core.group_project_manager,crud,
 month_end_pack_company,Month-end pack company restriction,jakh.month.end.pack,,crud,"[('company_id', 'in', company_ids)]"
 month_end_pack_owner,Month-end pack owner,jakh.month.end.pack,,crud,"[('create_uid', '=', user.id)]"
+managed_readonly_jakh_month_end_pack,managed readonly jakh month end pack,jakh.month.end.pack,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 material_batch_manager,Manager material batches,jakh.material.request.batch,jakh_core.group_manager,crud,
 material_batch_pm,PM material batches,jakh.material.request.batch,jakh_core.group_project_manager,crud,
 material_batch_procurement,Procurement material batches,jakh.material.request.batch,jakh_core.group_procurement,cru,

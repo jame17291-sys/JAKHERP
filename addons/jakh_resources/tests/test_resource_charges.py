@@ -225,7 +225,13 @@ class TestResourceCharges(TransactionCase):
         plant = next(section for section in sections if section['title'] == 'Internal hire charges')
         self.assertEqual([(row['equipment_id'], row['period_start'], row['quantity'], row['amount'], row['state']) for row in plant['rows']],
                          [(self.crane.name, date(2026, 9, 16), 0.5, 15500, 'Waiting for Finance')])
-        self.assertEqual(plant['total']['amount'], 15500)
+        # The total is what Finance accepted, the part in the project's actual cost: a charge still waiting is listed only.
+        self.assertEqual((plant['total']['equipment_id'], plant['total']['amount']), ('Accepted by Finance', 0))
+        self.Charges.search([('project_id', '=', self.project.id)]).feed_id.with_user(self.finance).action_accept()
+        self.env.invalidate_all()
+        plant = next(section for section in snapshot.with_user(self.pm)._jakh_pack_payload()['sections']
+                     if section['title'] == 'Internal hire charges')
+        self.assertEqual(([row['state'] for row in plant['rows']], plant['total']['amount']), (['Accepted'], 15500))
         for user in (self.plant, self.engineer):
             with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
                 snapshot.with_user(user).action_prepare_pack()

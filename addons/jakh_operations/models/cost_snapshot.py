@@ -8,9 +8,11 @@ From November 2026 (plan R3, critique 60 of the plant and reports plan) a snapsh
 when it is drafted or refreshed, and locks with its approval:
 - its cost by cost type, in a child table of its own (``jakh.cost.snapshot.type``), so the WBS
   lines keep their grain and earlier approved months compare as before;
-- its WIP schedule (K10): contract value, cost-to-cost percent complete, revenue earned against
-  billing, over- and under-billing;
-- its earned value (C06): planned value, earned value, CPI and SPI.
+- its WIP schedule (K10): contract value, cost-to-cost percent complete on the CVR's forecast final
+  cost, revenue earned against billing, over- and under-billing;
+- its earned value (C06): planned value, earned value, CPI and SPI;
+- the CVR rows and the ledger by supplier that its month-end pack reports, so a pack shows the month
+  as approved even when facts dated in it are recorded later.
 Snapshots approved before have none of these and are never rebuilt: the trend by cost type and the
 revenue earned in the month start from the first month after them (``trend_start``).
 """
@@ -34,6 +36,9 @@ TYPE_AMOUNTS = ('revised', 'committed', 'received', 'actual', 'certified', 'bill
 TYPE_FACTS = {'budget_revision': 'revised', 'commitment': 'committed', 'receipt': 'received', 'actual_cost': 'actual',
               'certified_revenue': 'certified', 'billed_revenue': 'billed'}
 TYPE_PREVIOUS = ('revised', 'committed', 'actual', 'certified')
+# Who reads a month-end pack and what it was built from: the roles that prepare it, and auditors. Each of them may
+# open every section a pack holds; the snapshot's other readers never read its files (plan R3 review, 1 November 2026).
+PACK_READERS = 'jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_project_manager,jakh_core.group_auditor'
 
 
 def month_end(day):
@@ -74,8 +79,13 @@ class CostSnapshot(models.Model):
                                       'the movement by cost type and the revenue earned this period start from this month.')
     contract_value = fields.Monetary(string='Contract value', readonly=True, groups=FINANCIAL,
                                      help='Original contract value plus approved owner variations to the period end, as the CVR shows it.')
+    # The CVR's forecast, which the WIP schedule uses so that it reconciles to the CVR. The WBS lines keep their own
+    # forecast at completion (with no approved forecast, the largest of budget, commitments and cost).
+    forecast_final_cost = fields.Monetary(string='Forecast final cost', readonly=True, groups=FINANCIAL,
+                                          help='As the CVR shows it at the period end: the latest approved forecast of each WBS line, '
+                                               'or its revised budget.')
     percent_complete = fields.Float(string='Complete (cost to cost, %)', readonly=True, digits=(16, 2), aggregator=None,
-                                    help='Actual cost to date divided by the forecast at completion, at most 100%.')
+                                    help='Actual cost to date divided by the forecast final cost, at most 100%.')
     earned_revenue = fields.Monetary(string='Revenue earned', readonly=True, groups=FINANCIAL,
                                      help='Contract value times the percent complete.')
     billed = fields.Monetary(string='Billed to date', readonly=True, groups=FINANCIAL,
@@ -85,7 +95,7 @@ class CostSnapshot(models.Model):
     under_billing = fields.Monetary(string='Under-billing', readonly=True, groups=FINANCIAL,
                                     help='Revenue earned and not yet billed: cost and estimated earnings in excess of billings.')
     estimated_margin = fields.Monetary(string='Estimated margin', readonly=True, groups=FINANCIAL,
-                                       help='Contract value minus the forecast at completion.')
+                                       help='Contract value minus the forecast final cost: the CVR forecast margin.')
     earned_margin = fields.Monetary(string='Earned margin to date', readonly=True, groups=FINANCIAL,
                                     help='Revenue earned minus actual cost.')
     revenue_this_period = fields.Monetary(string='Revenue earned this period', readonly=True, groups=FINANCIAL,
@@ -97,6 +107,9 @@ class CostSnapshot(models.Model):
                                           help='Earned value divided by actual cost; 0 while there is no actual cost.')
     schedule_performance_index = fields.Float(string='SPI', readonly=True, digits=(16, 4), aggregator=None,
                                               help='Earned value divided by planned value; 0 while there is no planned value.')
+    # The CVR rows and the ledger by supplier at the period end, recorded with the rest and locked by the approval, so the
+    # month-end pack reports the month as approved, never a later recalculation (plan R3 review). Not shown on screens.
+    pack_basis = fields.Json(string='CVR and suppliers as recorded', readonly=True, copy=False, prefetch=False, groups=PACK_READERS)
 
     _one_per_period = models.UniqueIndex('(project_id, period)', 'A project has one snapshot per period.')
 
@@ -152,7 +165,7 @@ class CostSnapshot(models.Model):
                     values['previous_' + key] = last[key] if last else 0.0
                 lines.append(values)
             data = {'previous_id': previous.id, 'line_ids': [(5, 0, 0)] + [(0, 0, values) for values in lines],
-                    **self._history_detail(project, period, previous, lines)}
+                    **self._history_detail(project, period, previous)}
             if snapshot:
                 snapshot.sudo().write(data)
             else:
@@ -161,9 +174,11 @@ class CostSnapshot(models.Model):
         return snapshots
 
     @api.model
-    def _history_detail(self, project, period, previous, lines):
+    def _history_detail(self, project, period, previous):
         """What a snapshot records beside its WBS lines (plan R3): its cost by cost type, WIP schedule and
-        earned value, from the same ledger at the period end. ``lines`` are its WBS line values."""
+        earned value, from the same ledger at the period end, and the CVR rows and supplier totals its month-end
+        pack reports. The WIP schedule takes the CVR's actual cost and forecast final cost, so it reconciles to the
+        CVR."""
         currency = project.company_id.currency_id
         trend_start = bool(previous) and not previous.history_detail
         before = {} if trend_start else {line.cost_type: line for line in previous.type_line_ids}
@@ -180,9 +195,10 @@ class CostSnapshot(models.Model):
             # A cost type the month before had and this month nets to nothing: its movement still shows.
             types.append({'cost_type': cost_type, **dict.fromkeys(TYPE_AMOUNTS, 0.0),
                           **{'previous_' + key: last[key] for key in TYPE_PREVIOUS}})
-        cvr = _totals(self.env['jakh.project.control.report'].sudo()._calculation_rows_many(project, period)[project.id])
-        actual = sum(Decimal(str(values['actual'])) for values in lines)
-        forecast = sum(Decimal(str(values['forecast'])) for values in lines)
+        rows = self.env['jakh.project.control.report'].sudo()._calculation_rows_many(project, period)[project.id]
+        cvr = _totals(rows)
+        actual = Decimal(str(cvr['actual_cost']))
+        forecast = Decimal(str(cvr['forecast_final_cost']))
         contract_value = Decimal(str(cvr['revised_revenue']))
         # Cost to cost: the share of the forecast final cost spent, never more than all of it.
         percent = min(Decimal(100), max(Decimal(0), actual * 100 / forecast)) if forecast > 0 else Decimal(0)
@@ -194,7 +210,8 @@ class CostSnapshot(models.Model):
             this_period = earned - (Decimal(str(previous.earned_revenue)) if previous else Decimal(0))
         return {
             'type_line_ids': [(5, 0, 0)] + [(0, 0, values) for values in types],
-            'history_detail': True, 'trend_start': trend_start,
+            'history_detail': True, 'trend_start': trend_start, 'forecast_final_cost': float(forecast),
+            'pack_basis': {'cvr': rows, 'suppliers': self._supplier_totals(project, period)},
             'contract_value': float(contract_value), 'percent_complete': float(round(percent, 2)), 'earned_revenue': float(earned),
             'billed': float(billed), 'over_billing': float(max(Decimal(0), billed - earned)),
             'under_billing': float(max(Decimal(0), earned - billed)), 'estimated_margin': float(contract_value - forecast),
@@ -203,6 +220,17 @@ class CostSnapshot(models.Model):
             'cost_performance_index': cvr['cost_performance_index'] or 0.0,
             'schedule_performance_index': cvr['schedule_performance_index'] or 0.0,
         }
+
+    @api.model
+    def _supplier_totals(self, project, period):
+        """[[supplier id or False, committed, received, actual cost]] of ``project`` to ``period``, from the ledger."""
+        index = {'commitment': 1, 'receipt': 2, 'actual_cost': 3}
+        found = {}
+        for partner, entry_type, amount in self.env['jakh.project.control.entry'].sudo()._read_group(
+                [('project_id', '=', project.id), ('date', '<=', period), ('entry_type', 'in', tuple(index))],
+                ['partner_id', 'entry_type'], ['amount:sum']):
+            found.setdefault(partner.id, [partner.id, 0.0, 0.0, 0.0])[index[entry_type]] += amount
+        return list(found.values())
 
     @api.model
     def _type_breakdown(self, project, period):

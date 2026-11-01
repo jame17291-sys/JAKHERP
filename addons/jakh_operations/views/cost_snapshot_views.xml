@@ -15,8 +15,8 @@
 
   <record id="cost_snapshot_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.list</field><field name="model">jakh.cost.snapshot</field><field name="arch" type="xml">
     <list create="0"><header><button name="%(action_month_end_pack)d" type="action" string="Month-end pack" display="always" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_project_manager"/></header>
-      <field name="period"/><field name="project_id"/><field name="revised" sum="Revised budget"/><field name="committed" sum="Committed" optional="hide"/><field name="actual" sum="Actual cost"/><field name="actual_movement" sum="Cost this period"/>
-      <field name="forecast" sum="Forecast"/><field name="forecast_movement" sum="Forecast change"/><field name="certified" sum="Certified value" optional="hide"/><field name="currency_id" column_invisible="1"/><field name="state" widget="badge" decoration-success="state == 'approved'"/></list></field></record>
+      <field name="period"/><field name="project_id"/><field name="revised"/><field name="committed" optional="hide"/><field name="actual"/><field name="actual_movement" sum="Cost this period"/>
+      <field name="forecast"/><field name="forecast_movement" sum="Forecast change"/><field name="certified" optional="hide"/><field name="currency_id" column_invisible="1"/><field name="state" widget="badge" decoration-success="state == 'approved'"/></list></field></record>
   <record id="cost_snapshot_pivot" model="ir.ui.view"><field name="name">jakh.cost.snapshot.pivot</field><field name="model">jakh.cost.snapshot</field><field name="arch" type="xml">
     <pivot string="Month-end cost history"><field name="project_id" type="row"/><field name="period" interval="month" type="col"/><field name="actual_movement" type="measure"/><field name="forecast_movement" type="measure"/></pivot></field></record>
   <record id="cost_snapshot_graph" model="ir.ui.view"><field name="name">jakh.cost.snapshot.graph</field><field name="model">jakh.cost.snapshot</field><field name="arch" type="xml">
@@ -53,12 +53,13 @@
               <field name="certified" sum="Certified revenue" optional="show"/><field name="billed" sum="Billed revenue" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field>
           </page>
           <page string="WIP and earned value" name="wip" invisible="not history_detail">
-            <group><group string="WIP schedule"><field name="contract_value"/><field name="forecast" string="Forecast final cost"/><field name="actual" string="Cost to date"/><field name="percent_complete"/>
+            <group><group string="WIP schedule"><field name="contract_value"/><field name="forecast_final_cost"/><field name="actual" string="Cost to date"/><field name="percent_complete"/>
                 <field name="earned_revenue"/><field name="billed"/><field name="over_billing"/><field name="under_billing"/><field name="estimated_margin"/><field name="earned_margin"/><field name="revenue_this_period"/></group>
               <group string="Earned value"><field name="planned_value"/><field name="earned_value"/><field name="cost_performance_index"/><field name="schedule_performance_index"/></group></group>
-            <p class="text-muted">Revenue earned = contract value × the share of the forecast final cost spent (cost to cost). A management schedule from the project-control ledger, not a statutory revenue measurement.</p>
+            <p class="text-muted">Revenue earned = contract value × the share of the CVR's forecast final cost spent (cost to cost). Where the forecast passes the contract value, the estimated margin is the whole expected loss and the earned margin to date only its share so far. A management schedule from the project-control ledger, not a statutory revenue measurement.</p>
           </page>
-          <page string="Month-end pack" name="pack" invisible="state != 'approved'">
+          <page string="Month-end pack" name="pack" invisible="state != 'approved'"
+                groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_project_manager,jakh_core.group_auditor">
             <group><field name="pack_prepared_at"/><field name="pack_prepared_by"/></group>
             <div invisible="not pack_xlsx_id"><field name="pack_xlsx_id" invisible="1"/><field name="pack_pdf_id" invisible="1"/>
               <button name="action_download_pack_xlsx" type="object" string="Download XLSX" class="btn-link" icon="fa-download"/>
@@ -86,6 +87,10 @@
   <!-- Opened from a month-end snapshot ("Movement by WBS line"); its menu merged into Month-end cost history (C05). -->
   <record id="action_cost_movement" model="ir.actions.act_window"><field name="name">Monthly cost movement</field><field name="res_model">jakh.cost.snapshot.line</field><field name="view_mode">list,pivot,graph</field>
     <field name="context">{'search_default_approved': 1, 'search_default_group_period': 1}</field></record>
+  <record id="action_take_cost_snapshot" model="ir.actions.server"><field name="name">Take month-end cost snapshot</field><field name="model_id" ref="project.model_project_project"/>
+    <field name="binding_model_id" ref="project.model_project_project"/><field name="binding_view_types">list,form</field>
+    <field name="group_ids" eval="[(4, ref('jakh_core.group_manager')), (4, ref('jakh_core.group_finance')), (4, ref('jakh_core.group_project_manager'))]"/>
+    <field name="state">code</field><field name="code">action = env['jakh.cost.snapshot'].action_take_for_projects(records.ids)</field></record>
 
   <record id="cost_snapshot_type_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.type.list</field><field name="model">jakh.cost.snapshot.type</field><field name="arch" type="xml">
     <list create="0" edit="0" delete="0"><field name="period"/><field name="project_id"/><field name="cost_type"/><field name="revised" sum="Revised budget"/><field name="revised_movement" sum="Budget change" optional="show"/>
@@ -104,16 +109,16 @@
 
   <!-- WIP schedule (K10): the snapshots' revenue earned against billing, month by month, locked with each approval. -->
   <record id="wip_schedule_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.wip.list</field><field name="model">jakh.cost.snapshot</field><field name="priority">30</field><field name="arch" type="xml">
-    <list string="WIP schedule" create="0" edit="0" delete="0">
+    <list string="WIP schedule" create="0" edit="0" delete="0" expand="1">
       <header><button name="action_export_wip_xlsx" type="object" string="Export WIP schedule"/><button name="action_print_wip_pdf" type="object" string="Print WIP schedule"/></header>
-      <field name="period"/><field name="project_id"/><field name="contract_value" sum="Contract value"/><field name="forecast" string="Forecast final cost" sum="Forecast final cost"/><field name="actual" string="Cost to date" sum="Cost to date"/>
-      <field name="percent_complete"/><field name="earned_revenue" sum="Revenue earned"/><field name="billed" sum="Billed to date"/><field name="over_billing" sum="Over-billing"/><field name="under_billing" sum="Under-billing"/>
-      <field name="estimated_margin" sum="Estimated margin" optional="show"/><field name="earned_margin" sum="Earned margin to date" optional="hide"/><field name="revenue_this_period" sum="Revenue earned this period" optional="show"/>
+      <field name="period"/><field name="project_id"/><field name="contract_value"/><field name="forecast_final_cost"/><field name="actual" string="Cost to date"/>
+      <field name="percent_complete"/><field name="earned_revenue"/><field name="billed"/><field name="over_billing"/><field name="under_billing"/>
+      <field name="estimated_margin" optional="show"/><field name="earned_margin" optional="hide"/><field name="revenue_this_period" sum="Revenue earned this period" optional="show"/>
       <field name="currency_id" column_invisible="1"/><field name="state" widget="badge" decoration-success="state == 'approved'"/></list></field></record>
   <record id="wip_schedule_pivot" model="ir.ui.view"><field name="name">jakh.cost.snapshot.wip.pivot</field><field name="model">jakh.cost.snapshot</field><field name="priority">30</field><field name="arch" type="xml">
-    <pivot string="WIP schedule"><field name="project_id" type="row"/><field name="period" interval="month" type="col"/><field name="earned_revenue" type="measure"/><field name="billed" type="measure"/><field name="over_billing" type="measure"/><field name="under_billing" type="measure"/></pivot></field></record>
+    <pivot string="WIP schedule"><field name="project_id" type="row"/><field name="period" interval="month" type="col"/><field name="revenue_this_period" type="measure"/></pivot></field></record>
   <record id="action_wip_schedule" model="ir.actions.act_window"><field name="name">WIP schedule</field><field name="res_model">jakh.cost.snapshot</field><field name="view_mode">list,pivot,form</field>
-    <field name="domain">[('history_detail', '=', True)]</field><field name="context">{'search_default_approved': 1}</field>
+    <field name="domain">[('history_detail', '=', True)]</field><field name="context">{'search_default_approved': 1, 'search_default_group_period': 1}</field>
     <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('wip_schedule_list')}), (0, 0, {'view_mode': 'pivot', 'view_id': ref('wip_schedule_pivot')}), (0, 0, {'view_mode': 'form', 'view_id': ref('cost_snapshot_form')})]"/>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No WIP schedule yet</p><p>Each month-end snapshot drafted from November 2026 records the project's revenue earned (cost to cost) against its billing. Finance approves the snapshot to lock the month.</p></field></record>
 

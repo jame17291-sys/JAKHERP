@@ -13,8 +13,16 @@
   lines, and what other modules add (plant charges, jakh_resources). Both files are attached to the
   approved snapshot of that month, which keeps the latest pair.
 
-Every section the pack reads beyond the snapshot uses the reader's own access; a section whose
-records the reader cannot open is left out with a note, never filled with elevated reads.
+The pack reports the month as approved: its CVR, supplier and preliminaries sections come from the CVR
+rows and supplier totals the snapshot recorded and locked with the rest (``pack_basis``), so a fact dated
+in the month and recorded after the approval changes none of its sheets. Registers with a status of their
+own (variations, the cash flow ahead, plant charges) are shown as they stand when the pack is prepared, and
+say so. Months approved before the snapshot recorded its CVR are recalculated, with a note.
+
+Every section the pack reads beyond the snapshot uses the preparer's own access; a section whose records
+the preparer cannot open is left out with a note, never filled with elevated reads. The files are read
+only by the pack's roles and auditors (``PACK_READERS``), who may open every section: they are attached
+through a field restricted to them, so the snapshot's other readers neither list nor download them.
 """
 from dateutil.relativedelta import relativedelta
 
@@ -24,8 +32,8 @@ from odoo.tools import SQL
 from odoo.tools.misc import format_date, formatLang
 
 from .construction_reporting import XLSX_FORMATS, _sections_workbook
-from .cost_snapshot import month_end
-from .procurement import FINANCIAL, form_action, require_role
+from .cost_snapshot import PACK_READERS, month_end
+from .procurement import FINANCIAL, form_action, refuse_read_only, require_role
 from .report_datasets import flush_fields
 from .reporting_workflow import _totals
 
@@ -42,8 +50,10 @@ MOVEMENT_AMOUNTS = ('revised', 'committed', 'committed_movement', 'actual', 'act
 MOVEMENT_PDF = ('wbs', 'revised', 'actual', 'actual_movement', 'forecast', 'forecast_movement', 'variance', 'certified')
 TYPE_COLUMNS = ('revised', 'revised_movement', 'committed', 'committed_movement', 'received', 'actual', 'actual_movement',
                 'certified', 'billed')
-WIP_AMOUNTS = ('contract_value', 'forecast', 'actual', 'earned_revenue', 'billed', 'over_billing', 'under_billing',
+WIP_AMOUNTS = ('contract_value', 'forecast_final_cost', 'actual', 'earned_revenue', 'billed', 'over_billing', 'under_billing',
                'estimated_margin', 'revenue_this_period')
+# The one WIP amount that is a movement of the month: the others are balances to date and never add up across months.
+WIP_FLOWS = ('revenue_this_period',)
 EARNED_VALUE = ('planned_value', 'earned_value', 'actual')
 WIP_PDF = ('project', 'period', 'contract_value', 'actual', 'percent_complete', 'earned_revenue', 'billed', 'over_billing',
            'under_billing')
@@ -156,8 +166,9 @@ class ProjectControlReport(models.TransientModel):
 class CostSnapshot(models.Model):
     _inherit = 'jakh.cost.snapshot'
 
-    pack_xlsx_id = fields.Many2one('ir.attachment', string='Month-end pack (XLSX)', readonly=True, copy=False)
-    pack_pdf_id = fields.Many2one('ir.attachment', string='Month-end pack (PDF)', readonly=True, copy=False)
+    # The files hang on these fields (``res_field``), so only the pack's readers list or download them.
+    pack_xlsx_id = fields.Many2one('ir.attachment', string='Month-end pack (XLSX)', readonly=True, copy=False, groups=PACK_READERS)
+    pack_pdf_id = fields.Many2one('ir.attachment', string='Month-end pack (PDF)', readonly=True, copy=False, groups=PACK_READERS)
     pack_prepared_at = fields.Datetime(string='Pack prepared on', readonly=True, copy=False)
     pack_prepared_by = fields.Many2one('res.users', string='Pack prepared by', readonly=True, copy=False)
 
@@ -212,13 +223,24 @@ class CostSnapshot(models.Model):
                    + [(key, labels[key], 'money') for key in WIP_AMOUNTS[:3]]
                    + [('percent_complete', labels['percent_complete'], 'percent')]
                    + [(key, labels[key], 'money') for key in WIP_AMOUNTS[3:]])
+        # Balances to date add up across projects at one month end only; across months only the revenue earned in each
+        # month does (a project's September and October are not two contracts).
+        total = None
+        if len(snapshots) > 1:
+            one_month = len(set(snapshots.mapped('period'))) == 1
+            total = {**dict.fromkeys(('period', 'percent_complete') + WIP_AMOUNTS, False),
+                     **{key: sum(snapshots.mapped(key)) for key in (WIP_AMOUNTS if one_month else WIP_FLOWS)}}
+            total['project'] = self.env._('Total') if one_month else self.env._('Earned in these months')
         return {'title': self.env._('WIP schedule'), 'pdf': WIP_PDF, 'columns': columns,
-                'note': self.env._('Revenue earned = contract value × the share of the forecast final cost spent (cost to cost). '
-                                   'Over-billing is billing beyond the revenue earned; under-billing is revenue earned not yet billed. '
-                                   'A management schedule from the project-control ledger, not a statutory revenue measurement.'),
-                'rows': rows,
-                'total': {'project': self.env._('Total'), 'period': False, 'percent_complete': False,
-                          **{key: sum(snapshots.mapped(key)) for key in WIP_AMOUNTS}} if len(snapshots) > 1 else None,
+                'note': '%s %s' % (
+                    self.env._('Revenue earned = contract value × the share of the forecast final cost spent (cost to cost). '
+                               'Over-billing is billing beyond the revenue earned; under-billing is revenue earned not yet billed. '
+                               'A management schedule from the project-control ledger, not a statutory revenue measurement.'),
+                    self.env._("The forecast final cost is the CVR's. Amounts to date are totalled only for one month end; across "
+                               'months only the revenue earned in each month is. Where the forecast passes the contract value, the '
+                               'estimated margin is the whole expected loss, while the earned margin to date holds only its share '
+                               'so far.')),
+                'rows': rows, 'total': total,
                 'empty': self.env._('Recorded with month-end snapshots drafted from November 2026.')}
 
     def _jakh_earned_value_section(self):
@@ -235,18 +257,24 @@ class CostSnapshot(models.Model):
                                    'CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value, above 1 is good.'),
                 'rows': rows, 'empty': self.env._('Recorded with month-end snapshots drafted from November 2026.')}
 
-    def _jakh_supplier_section(self):
-        """Commitments, receipts and actual cost by supplier to the month end, from the ledger."""
+    def _jakh_supplier_section(self, recorded=None):
+        """Commitments, receipts and actual cost by supplier to the month end: ``recorded`` (the totals the snapshot
+        locked, ``_supplier_totals``), or the ledger read now with the reader's own access."""
         self.ensure_one()
-        Entry = self.env['jakh.project.control.entry']
-        found = {}
-        for partner, entry_type, amount in Entry._read_group(
-                [('project_id', '=', self.project_id.id), ('date', '<=', self.period),
-                 ('entry_type', 'in', ('commitment', 'receipt', 'actual_cost'))], ['partner_id', 'entry_type'], ['amount:sum']):
-            row = found.setdefault(partner.id, {'supplier': partner.display_name or self.env._('No supplier'),
-                                                'committed': 0.0, 'received': 0.0, 'actual': 0.0})
-            row[{'commitment': 'committed', 'receipt': 'received', 'actual_cost': 'actual'}[entry_type]] += amount
-        rows = sorted(found.values(), key=lambda row: -row['committed'])
+        if recorded is None:
+            Entry = self.env['jakh.project.control.entry']
+            found = {}
+            for partner, entry_type, amount in Entry._read_group(
+                    [('project_id', '=', self.project_id.id), ('date', '<=', self.period),
+                     ('entry_type', 'in', ('commitment', 'receipt', 'actual_cost'))], ['partner_id', 'entry_type'], ['amount:sum']):
+                found.setdefault(partner.id, [partner.id, 0.0, 0.0, 0.0])[
+                    {'commitment': 1, 'receipt': 2, 'actual_cost': 3}[entry_type]] += amount
+            recorded = list(found.values())
+        # Names only, of suppliers the ledger already holds for this project.
+        names = {partner.id: partner.display_name for partner in self.env['res.partner'].sudo().browse(
+            [partner_id for partner_id, *_amounts in recorded if partner_id]).exists()}
+        rows = sorted(({'supplier': names.get(partner_id) or self.env._('No supplier'), 'committed': committed, 'received': received,
+                        'actual': actual} for partner_id, committed, received, actual in recorded), key=lambda row: -row['committed'])
         labels = _labels(self.env, 'jakh.cost.snapshot.type', ('committed', 'received', 'actual'))
         supplier = self.env._('Supplier')
         columns = [('supplier', supplier, 'text')] + [(key, labels[key], 'money') for key in ('committed', 'received', 'actual')]
@@ -260,26 +288,27 @@ class CostSnapshot(models.Model):
         keys = ('name', 'variation_type', 'effect', 'date', 'state', 'amount')
         labels = _labels(self.env, Variation._name, keys)
         choices = {key: _choices(self.env, Variation._name, key) for key in ('variation_type', 'effect', 'state')}
-        rows = [{'name': row.name, **{key: choices[key].get(row[key], '') for key in choices}, 'date': row.date,
-                 'amount': -row.amount if row.effect == 'omission' else row.amount}
+        # The amount is signed already: an omission or credit is negative.
+        rows = [{'name': row.name, **{key: choices[key].get(row[key], '') for key in choices}, 'date': row.date, 'amount': row.amount}
                 for row in Variation.search([('project_id', '=', self.project_id.id), ('date', '<=', self.period)], order='date, id')]
         columns = [(key, labels[key], {'date': 'date', 'amount': 'money'}.get(key, 'text')) for key in keys]
         return {'title': self.env._('Variations'), 'columns': columns, 'rows': rows,
-                'note': self.env._('Every variation dated to the month end, with its status; omissions are negative.')}
+                'note': self.env._('Every variation dated to the month end, with its status when the pack was prepared; omissions are '
+                                   'negative.')}
 
     def _jakh_cash_section(self):
-        """The approved project cash flow from the pack's month for six months."""
+        """The approved project cash flow for six months: the pack's month and the five after it."""
         self.ensure_one()
         Cash = self.env['jakh.project.cashflow.report']
         start = self.period.replace(day=1)
-        rows = Cash._calculation_rows(self.project_id, start, month_end(start + relativedelta(months=6)), 0)
+        rows = Cash._calculation_rows(self.project_id, start, month_end(start + relativedelta(months=5)), 0)
         keys = ('period', 'cash_in', 'cash_out', 'net_cash', 'closing_cash')
         labels = _labels(self.env, 'jakh.project.cashflow.report.line', keys)
         columns = [(key, labels[key], 'money' if key != 'period' else 'text') for key in keys]
         table = [{**row, 'period': row['period'].strftime('%Y-%m')} for row in rows]
         return {'title': self.env._('Project cash flow'), 'columns': columns, 'rows': table,
-                'note': '%s %s' % (Cash._basis_note(), self.env._('From the month of the pack for six months; the closing cash '
-                                                                  'starts from zero.'))}
+                'note': '%s %s' % (Cash._basis_note(), self.env._('Six months from the month of the pack, from the forecasts approved '
+                                                                  'when it was prepared; the closing cash starts from zero.'))}
 
     def _jakh_prelims_section(self, rows):
         """Preliminaries recovery, where the project has preliminaries WBS lines: what they cost against what
@@ -307,14 +336,29 @@ class CostSnapshot(models.Model):
                           **{key: sum(row[key] for row in table) for key in keys + ('balance',)}}}
 
     def _jakh_pack_sections(self):
-        """The month-end pack's sections, in order. Other modules add theirs (plant charges, jakh_resources)."""
+        """The month-end pack's sections, in order. Other modules add theirs (plant charges, jakh_resources).
+
+        The CVR, supplier and preliminaries sections report what the snapshot recorded when it was approved
+        (``pack_basis``), like its other sheets; a month approved before it recorded them is recalculated now."""
         self.ensure_one()
         Report = self.env['jakh.project.control.report']
-        rows = Report._calculation_rows(self.project_id, self.period)
-        sections = [Report._jakh_cvr_section(rows), self._jakh_movement_section()]
+        basis = self.pack_basis or {}
+        if 'cvr' in basis:
+            # The same governed calculation, as it stood at the approval; the preparer's role may read the CVR.
+            Report.check_access('read')
+            rows, suppliers = basis['cvr'], basis['suppliers']
+            as_recorded = self.env._('As recorded when the month was approved: facts dated in the month and recorded later are '
+                                     'not included.')
+        else:
+            rows, suppliers = Report._calculation_rows(self.project_id, self.period), None
+            as_recorded = self.env._('Recalculated when the pack was prepared: this month was approved before its CVR was recorded '
+                                     'with it, so facts dated in the month and recorded since are included.')
+        cvr = Report._jakh_cvr_section(rows)
+        cvr['note'] = '%s %s' % (as_recorded, cvr['note'])
+        sections = [cvr, self._jakh_movement_section()]
         if self.history_detail:
             sections += [self._jakh_type_section(), self._jakh_wip_section(), self._jakh_earned_value_section()]
-        for model, build in (('jakh.project.control.entry', self._jakh_supplier_section),
+        for model, build in (('jakh.project.control.entry', lambda: self._jakh_supplier_section(suppliers)),
                              ('jakh.project.variation', self._jakh_variation_section),
                              ('jakh.project.cash.forecast', self._jakh_cash_section)):
             sections.append(build() if self.env[model].has_access('read') else self._jakh_left_out(model))
@@ -386,18 +430,20 @@ class CostSnapshot(models.Model):
     def action_prepare_pack(self):
         """One multi-sheet XLSX and one PDF of the approved month, attached to this snapshot."""
         self.ensure_one()
+        refuse_read_only(self.env)
         payload = self._jakh_pack_payload()
         content = _sections_workbook(self.env, self.company_id, payload['metadata'], payload['sections'])
         document, kind = self.env['ir.actions.report']._render_qweb_pdf('jakh_operations.report_month_end_pack', self.ids)
         name = 'JAKH-month-end-pack-%s-%s' % (self.project_id.id, self.period.strftime('%Y-%m'))
-        # Attached to the approved snapshot as the server (readers of the snapshot read it; nobody writes snapshots).
-        # Native test runs render HTML instead of PDF; the name and type say which it is.
+        # Attached to the approved snapshot as the server (nobody writes snapshots), through the pack fields: only the
+        # pack's readers, who may open every section, list or download them (``res_field`` access follows the field's
+        # groups). Native test runs render HTML instead of PDF; the name and type say which it is.
         Attachment = self.env['ir.attachment'].sudo()
-        workbook = Attachment.create({'name': name + '.xlsx', 'raw': content, 'mimetype': XLSX_MIME,
-                                      'res_model': self._name, 'res_id': self.id, 'public': False})
+        workbook = Attachment.create({'name': name + '.xlsx', 'raw': content, 'mimetype': XLSX_MIME, 'res_model': self._name,
+                                      'res_id': self.id, 'res_field': 'pack_xlsx_id', 'public': False})
         pdf = Attachment.create({'name': name + ('.pdf' if kind == 'pdf' else '.html'), 'raw': document,
-                                 'mimetype': 'application/pdf' if kind == 'pdf' else 'text/html',
-                                 'res_model': self._name, 'res_id': self.id, 'public': False})
+                                 'mimetype': 'application/pdf' if kind == 'pdf' else 'text/html', 'res_model': self._name,
+                                 'res_id': self.id, 'res_field': 'pack_pdf_id', 'public': False})
         super(CostSnapshot, self.sudo()).write({'pack_xlsx_id': workbook.id, 'pack_pdf_id': pdf.id,
                                                 'pack_prepared_at': fields.Datetime.now(), 'pack_prepared_by': self.env.uid})
         self.env['jakh.audit.event']._append(self.company_id, 'cost_snapshot.pack_prepared', self, {
@@ -444,6 +490,7 @@ class MonthEndPack(models.TransientModel):
     def action_prepare(self):
         self.ensure_one()
         require_role(self.env, PACK_ROLES)
+        refuse_read_only(self.env)
         if not self.snapshot_id:
             raise UserError(_('Approve the month-end cost snapshot of %(project)s for %(month)s before preparing its pack.',
                               project=self.project_id.display_name, month=format_date(self.env, month_end(self.period))))

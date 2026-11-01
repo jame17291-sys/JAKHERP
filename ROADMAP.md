@@ -169,7 +169,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    month as XLSX and company-branded PDF; month-end cost by cost type in its own table, totalling the CVR, from the first
    month after those approved without it; Monthly cost movement merged into Month-end cost history; a WIP schedule of
    revenue earned against billing and an earned-value S-curve, locked with each month; a month-end project pack attached
-   to the approved month). Details: `docs/PLANT.md`.
+   to the approved month; review fixes: the pack reports the month as approved and only its roles and auditors read
+   it, omissions stay negative, plant charges totalled as accepted, the WIP schedule on the CVR's forecast and never
+   added month to month, and projects keep their "Take month-end cost snapshot" action). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 
