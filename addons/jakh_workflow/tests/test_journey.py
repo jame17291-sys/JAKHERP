@@ -10,7 +10,7 @@ class TestProjectJourney(TransactionCase):
         project = self.env['project.project'].with_user(manager).create({'name': 'Journey project', 'company_id': self.env.company.id})
         wbs = self.env['jakh.wbs'].with_user(manager).create({'name': 'Works', 'code': 'JRN-01', 'project_id': project.id, 'budget_amount': 100})
         steps = {step['key']: step for step in project.jakh_journey}
-        self.assertEqual(list(steps), ['tender', 'estimate', 'contract', 'budget', 'procurement', 'progress', 'cost'])
+        self.assertEqual(list(steps), ['tender', 'estimate', 'contract', 'mobilisation', 'budget', 'procurement', 'progress', 'cost'])
         self.assertEqual(steps['tender']['state'], 'done', 'A project without an estimate is a direct award')
         self.assertEqual(steps['estimate']['state'], 'current')
         wbs.action_release()

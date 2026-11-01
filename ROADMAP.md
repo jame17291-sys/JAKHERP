@@ -143,7 +143,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    rates; certificates propose each item's quantity, stop at the contract quantity and flag items that need a
    variation; a mobilisation cap that warns before completion; review fixes: charges keep the card they were priced
    with, overhead never billed on reimbursable items, milestone evidence locked and milestones certified only when
-   billed, no markups or mobilisation figures in text everyone reads). Details: `docs/PLANT.md`.
+   billed, no markups or mobilisation figures in text everyone reads); S12 mobilisation templates and plans (two seeded
+   templates with Dubai permit tasks to verify with the authority, plans approved by the project manager, Finance above a
+   band and a Director, one step that raises the equipment request without a second project manager review and draft
+   requisitions for what is bought, tasks that complete themselves from the store, guarantees, advance and team, a
+   sixth set-up step after activation that projects from before it show as not applicable). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

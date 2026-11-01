@@ -101,8 +101,8 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.14.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.11.0',
-                   'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.5.0', 'jakh_migration': '20.0.1.1.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.15.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.11.0',
+                   'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.6.0', 'jakh_migration': '20.0.1.1.0',
                    'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.13.0', 'jakh_portal': '20.0.2.0.0',
                    'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
@@ -151,9 +151,15 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.14.0', 'jakh_estimate': '20.0.2.4.0', 'j
 # jakh_resources 20.0.1.13.0) adds the contract milestone table and contract, contract line, certificate line and rate
 # card columns; existing contract lines take "Remeasured", so certificates propose nothing new for them. No business
 # table gains rows at upgrade.
+# S12 (mobilisation templates and plans; jakh_core 20.0.2.15.0, jakh_workflow 20.0.2.6.0, which now declares
+# jakh_resources) adds the template, plan, task and item tables, request and project columns and one sequence. Its
+# noupdate data load the two seeded templates into their new tables (2 templates, 34 tasks, 21 items), and its
+# migration marks every existing project as needing no mobilisation plan (a new column, no new rows). A company's
+# recommended plan rules are loaded with its first plan.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
                       'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',
-                      'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event')
+                      'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event',
+                      'jakh_mobilisation_template', 'jakh_mobilisation_template_task', 'jakh_mobilisation_template_item')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 # r15 keeps the live data as it is: no demo restore and no demo reload.

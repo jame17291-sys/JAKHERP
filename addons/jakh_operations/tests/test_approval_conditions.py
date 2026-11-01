@@ -149,14 +149,15 @@ class TestApprovalConditions(TransactionCase):
         Step = self.env['jakh.approval.step']
         offered = {code for code, _label in Step._selection_condition_code()}
         self.assertLessEqual({'requisition_direct', 'requisition_from_request'}, offered)
-        conditional = {'jakh.purchase.request', 'jakh.equipment.request'}
+        # Mobilisation plans (jakh_workflow, plan M3) skip the project manager's review of a plan they prepared.
+        conditional = {'jakh.purchase.request', 'jakh.equipment.request', 'jakh.mobilisation.plan'}
         for name in self.env['jakh.approval.rule']._fields['document_model'].get_values(self.env):
             with self.subTest(document=name):
                 document = self.env[name]
                 if name in conditional:
                     self.assertTrue(document._jakh_approval_conditions())
                     continue
-                self.assertEqual(document._jakh_approval_conditions(), [], 'Only requisitions and equipment requests offer conditions')
+                self.assertEqual(document._jakh_approval_conditions(), [], 'Only requisitions, equipment requests and mobilisation plans offer conditions')
                 self.assertTrue(document._jakh_approval_step_applies('requisition_direct'))
                 # Separation of duties excludes nobody but the submitter unless a document names who raised it.
                 self.assertFalse(document._jakh_approval_originators())

@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Mobilisation templates and plans (1 November 2026, plan M3): Projects & Budgets › Mobilisation. -->
+  <record id="mobilisation_template_list" model="ir.ui.view"><field name="name">jakh.mobilisation.template.list</field><field name="model">jakh.mobilisation.template</field><field name="arch" type="xml">
+    <list>
+      <field name="sequence" widget="handle"/><field name="name"/><field name="note" optional="show"/>
+      <field name="company_id" groups="base.group_multi_company" optional="show"/>
+    </list></field></record>
+  <record id="mobilisation_template_form" model="ir.ui.view"><field name="name">jakh.mobilisation.template.form</field><field name="model">jakh.mobilisation.template</field><field name="arch" type="xml">
+    <form>
+      <sheet>
+        <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+        <div class="oe_title"><h1><field name="name" placeholder="Template name"/></h1></div>
+        <group>
+          <group><field name="note"/></group>
+          <group><field name="company_id" groups="base.group_multi_company"/><field name="active" invisible="1"/></group>
+        </group>
+        <notebook>
+          <page string="Tasks" name="tasks">
+            <field name="task_ids">
+              <list editable="bottom">
+                <field name="sequence" widget="handle"/><field name="stage"/><field name="name"/><field name="responsible_group_id" options="{'no_create': True}"/>
+                <field name="check_code"/><field name="evidence_required"/><field name="verify_with_authority"/><field name="guidance" optional="hide"/>
+              </list>
+            </field>
+          </page>
+          <page string="Items" name="items">
+            <field name="item_ids">
+              <list editable="bottom">
+                <field name="sequence" widget="handle"/><field name="name"/><field name="kind" optional="show"/>
+                <field name="equipment_category_id" options="{'no_create': True}"/><field name="product_id" options="{'no_create': True}"/>
+                <field name="quantity"/><field name="prelims_heading"/><field name="charge_type"/><field name="months"/>
+                <field name="preferred_source" optional="show"/>
+              </list>
+            </field>
+          </page>
+        </notebook>
+      </sheet>
+    </form></field></record>
+  <record id="action_mobilisation_templates" model="ir.actions.act_window">
+    <field name="name">Mobilisation templates</field>
+    <field name="res_model">jakh.mobilisation.template</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No mobilisation templates</p>
+      <p>A template lists what has to happen before and while a site is set up, and what the site needs, for a kind of project. Plans start from one.</p></field>
+  </record>
+
+  <!-- A task in its own form: the team that does it gives its note, evidence and reference, and marks it. -->
+  <record id="mobilisation_task_form" model="ir.ui.view"><field name="name">jakh.mobilisation.task.form</field><field name="model">jakh.mobilisation.task</field><field name="arch" type="xml">
+    <form string="Mobilisation task">
+      <header>
+        <button name="action_mark_done" type="object" string="Mark done" class="btn-primary" invisible="state != 'todo' or effective_state == 'done'"/>
+        <button name="action_mark_na" type="object" string="Not applicable" invisible="state != 'todo'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_reopen" type="object" string="Reopen" invisible="state == 'todo'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <field name="effective_state" widget="statusbar"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h2><field name="name" readonly="plan_state != 'draft'"/></h2></div>
+        <div class="alert alert-warning" role="alert" invisible="not verify_with_authority">
+          Taken from secondary sources: confirm the current requirement, its issuer and its documents with the authority before relying on this task.
+        </div>
+        <group>
+          <group>
+            <field name="plan_id" readonly="1"/><field name="stage" readonly="plan_state != 'draft'"/>
+            <field name="responsible_group_id" readonly="plan_state != 'draft'" options="{'no_create': True}"/>
+            <field name="check_code" readonly="plan_state != 'draft'"/><field name="check_detail" invisible="not check_detail"/>
+          </group>
+          <group>
+            <field name="evidence_required" readonly="plan_state != 'draft'"/><field name="verify_with_authority" invisible="1"/>
+            <field name="done_by" invisible="not done_by"/><field name="done_on" invisible="not done_on"/>
+            <field name="state" invisible="1"/><field name="plan_state" invisible="1"/>
+          </group>
+        </group>
+        <group>
+          <field name="guidance" readonly="plan_state != 'draft'" invisible="not guidance and plan_state != 'draft'"/>
+          <field name="permit_reference" readonly="state != 'todo'" invisible="check_code not in ('site_permit', 'structure_permit', 'utilities')"/>
+          <field name="note" readonly="state != 'todo'"/>
+          <field name="attachment_ids" widget="many2many_binary" readonly="state != 'todo'"/>
+        </group>
+      </sheet>
+    </form></field></record>
+
+  <record id="mobilisation_plan_list" model="ir.ui.view"><field name="name">jakh.mobilisation.plan.list</field><field name="model">jakh.mobilisation.plan</field><field name="arch" type="xml">
+    <list>
+      <field name="name"/><field name="project_id"/><field name="mobilisation_date"/><field name="demobilisation_date" optional="show"/>
+      <field name="template_id" optional="hide"/><field name="progress" widget="progressbar"/>
+      <field name="currency_id" column_invisible="1"/>
+      <field name="estimated_cost" groups="jakh_core.group_financial" optional="show"/>
+      <field name="state" widget="badge" decoration-success="state in ('approved', 'mobilised')" decoration-info="state in ('to_approve', 'mobilising')"
+             decoration-muted="state in ('rejected', 'cancelled')"/>
+    </list></field></record>
+  <record id="mobilisation_plan_form" model="ir.ui.view"><field name="name">jakh.mobilisation.plan.form</field><field name="model">jakh.mobilisation.plan</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_load_template" type="object" string="Load the template" invisible="state != 'draft' or not template_id"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"
+                confirm="Replace this plan's tasks and items with the template's?"/>
+        <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+        <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'to_approve'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+        <button name="action_jakh_return" type="object" string="Return for changes" invisible="state != 'to_approve'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+        <button name="action_reject" type="object" string="Reject" invisible="state != 'to_approve'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+        <button name="action_create_requests" type="object" string="Create requests" class="btn-primary" invisible="state != 'approved'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="Raise one equipment and tool request for the machines and items, and draft requisitions for what is bought for the site?"/>
+        <button name="action_mark_mobilised" type="object" string="Mark mobilised" class="btn-primary" invisible="state != 'mobilising'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'to_approve', 'approved')"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager" confirm="Cancel this mobilisation plan?"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved,mobilising,mobilised"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+        <group>
+          <group>
+            <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="contract_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="template_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="wbs_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="mobilisation_date" readonly="state != 'draft'"/>
+            <field name="duration_months" readonly="state != 'draft'"/>
+            <field name="demobilisation_date" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+          </group>
+          <group>
+            <field name="progress" widget="progressbar"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="estimated_cost" groups="jakh_core.group_financial"/>
+            <field name="client_value" groups="jakh_core.group_financial"/>
+            <field name="submitted_by" invisible="not submitted_by"/><field name="submitted_at" invisible="not submitted_at"/>
+            <field name="approved_by" invisible="not approved_by"/><field name="approved_at" invisible="not approved_at"/>
+            <field name="requested_by" invisible="not requested_by"/><field name="requested_at" invisible="not requested_at"/>
+          </group>
+        </group>
+        <notebook>
+          <page string="Tasks" name="tasks">
+            <field name="task_ids" readonly="state != 'draft'">
+              <list editable="bottom">
+                <field name="sequence" widget="handle"/><field name="stage"/><field name="name"/>
+                <field name="responsible_group_id" options="{'no_create': True}" optional="show"/>
+                <field name="check_code" optional="show"/><field name="evidence_required" optional="hide"/>
+                <field name="verify_with_authority" optional="show"/>
+                <field name="check_detail" optional="show"/><field name="permit_reference" optional="hide"/>
+                <field name="state" column_invisible="1"/><field name="plan_state" column_invisible="1"/>
+                <field name="effective_state" widget="badge" decoration-success="effective_state == 'done'" decoration-muted="effective_state == 'na'"/>
+                <button name="action_open" type="object" string="Open task" icon="fa-folder-open-o" invisible="plan_state == 'draft' or not id"/>
+              </list>
+            </field>
+          </page>
+          <page string="Items" name="items">
+            <field name="item_ids" readonly="state != 'draft'">
+              <list editable="bottom">
+                <field name="sequence" widget="handle"/><field name="name"/><field name="kind" optional="show"/>
+                <field name="equipment_category_id" options="{'no_create': True}"/><field name="product_id" options="{'no_create': True}"/>
+                <field name="quantity"/><field name="prelims_heading" optional="show"/><field name="charge_type"/><field name="months" optional="show"/>
+                <field name="date_from" optional="hide"/><field name="date_to" optional="hide"/>
+                <field name="wbs_id" options="{'no_create': True}"/><field name="contract_line_id" options="{'no_create': True}" optional="hide"/>
+                <field name="preferred_source" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="unit_cost" groups="jakh_core.group_financial" optional="show"/>
+                <field name="estimated_cost" groups="jakh_core.group_financial" optional="show" sum="Estimated"/>
+                <field name="client_value" groups="jakh_core.group_financial" optional="hide"/>
+                <field name="chosen_source" optional="show"/>
+                <field name="status" widget="badge" decoration-success="status == 'fulfilled'" decoration-info="status == 'requested'"
+                       decoration-muted="status in ('cancelled', 'later')"/>
+              </list>
+            </field>
+          </page>
+          <page string="Requests" name="requests" invisible="state not in ('mobilising', 'mobilised')">
+            <group>
+              <field name="equipment_request_ids" invisible="not equipment_request_ids"/>
+              <field name="purchase_request_ids" invisible="not purchase_request_ids"/>
+            </group>
+          </page>
+          <page string="Notes" name="notes"><field name="note"/></page>
+        </notebook>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="mobilisation_plan_search" model="ir.ui.view"><field name="name">jakh.mobilisation.plan.search</field><field name="model">jakh.mobilisation.plan</field><field name="arch" type="xml">
+    <search>
+      <field name="name"/><field name="project_id"/>
+      <filter name="open" string="Open" domain="[('state', 'not in', ('mobilised', 'rejected', 'cancelled'))]"/>
+      <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'to_approve')]"/>
+      <filter name="mobilising" string="Mobilising" domain="[('state', '=', 'mobilising')]"/>
+      <separator/>
+      <filter name="mobilise_on" string="Mobilise on" date="mobilisation_date"/>
+      <group>
+        <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+      </group>
+    </search></field></record>
+  <record id="action_mobilisation_plans" model="ir.actions.act_window">
+    <field name="name">Mobilisation plans</field>
+    <field name="res_model">jakh.mobilisation.plan</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="mobilisation_plan_search"/>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No mobilisation plans yet</p>
+      <p>Plan how a site is set up from a template: permits, bonds, insurance, the store and utilities, and the cabins, welfare units and plant it needs. Once approved, its requests are raised in one step.</p></field>
+  </record>
+
+  <menuitem id="menu_mobilisation" name="Mobilisation" parent="jakh_core.menu_area_projects" sequence="7"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_auditor"/>
+  <menuitem id="menu_mobilisation_plans" name="Mobilisation plans" parent="menu_mobilisation" action="action_mobilisation_plans" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_auditor"/>
+  <menuitem id="menu_mobilisation_templates" name="Mobilisation templates" parent="menu_mobilisation" action="action_mobilisation_templates" sequence="20"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+
+  <!-- The project's plan, from the project form. -->
+  <record id="project_mobilisation_button" model="ir.ui.view"><field name="name">project.project.jakh.mobilisation</field><field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/><field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_jakh_mobilisation" type="object" class="oe_stat_button" icon="fa-truck" string="Mobilisation"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+      </xpath>
+    </field></record>
+
+  <!-- Requests say where they came from. -->
+  <record id="equipment_request_form_mobilisation" model="ir.ui.view"><field name="name">jakh.equipment.request.form.mobilisation</field><field name="model">jakh.equipment.request</field>
+    <field name="inherit_id" ref="jakh_resources.equipment_request_form"/><field name="arch" type="xml">
+      <xpath expr="//field[@name='diary_id']" position="after">
+        <field name="origin" invisible="origin == 'direct'"/>
+        <field name="mobilisation_plan_id" invisible="not mobilisation_plan_id" readonly="1"/>
+      </xpath>
+    </field></record>
+  <record id="equipment_request_search_mobilisation" model="ir.ui.view"><field name="name">jakh.equipment.request.search.mobilisation</field><field name="model">jakh.equipment.request</field>
+    <field name="inherit_id" ref="jakh_resources.equipment_request_search"/><field name="arch" type="xml">
+      <xpath expr="//filter[@name='urgent']" position="after">
+        <filter name="from_mobilisation" string="From a mobilisation plan" domain="[('origin', '=', 'mobilisation')]"/>
+      </xpath>
+    </field></record>
+</odoo>

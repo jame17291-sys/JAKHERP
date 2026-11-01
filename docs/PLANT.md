@@ -946,8 +946,74 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
 - **Not yet:** the contract BOQ Excel sheet does not carry the measurement columns; a client rate is one per rate card,
   not per contract; time-related items following progress use the physical progress of the project's measured
   lines, not a progress measure of their own; a quantity holds six decimals, so a reimbursable item's certified
-  amount can sit just below its cost plus markup; the preliminaries recovery reports (M6) and mobilisation plans
-  (M3) come later.
+  amount can sit just below its cost plus markup; the preliminaries recovery reports (M6) come later, and
+  mobilisation plans arrive in S12 below.
+
+### S12 — Mobilisation templates and plans (built 1 November, plan M3)
+
+- **Templates** (`jakh.mobilisation.template`, Projects & Budgets › Mobilisation › Mobilisation templates). A
+  template lists, for a kind of project, the tasks before and while a site is set up (pre-mobilisation, site
+  establishment, readiness, demobilisation), each with the team that does it, whether it needs evidence and how it
+  completes, and the items the site needs (an equipment category or type, an item lent to projects, or a product
+  bought for the site, with quantity, preliminaries heading, fixed, time-related or removal charge, months and
+  preferred source). Two are seeded for every company, in English and Arabic: "Villa / low-rise" and
+  "Multi-storey" (which adds a tower crane, a hoist and light towers). Tasks naming a Dubai permit or authority
+  (Dubai Municipality, DEWA, Dubai Civil Defence) come from secondary sources and are marked "verify with the
+  authority"; the form says so. Directors keep templates; project managers, planners, Finance, commercial staff
+  and the plant team read them.
+- **Plans** (`jakh.mobilisation.plan`, Mobilisation › Mobilisation plans; the project form's Mobilisation
+  button; the set-up checklist). One plan per project at a time (rejected and cancelled ones aside), numbered
+  MOB-. The project manager, a planner or a Director prepares it: mobilisation date, months on site
+  (demobilisation date from them), client contract, template ("Load the template" copies its tasks and items in
+  every installed language). Each item is charged to the project's preliminaries WBS line of its heading where
+  the project has a preliminaries section (design 2.6; plan M1), else to the plan's WBS line, may name the
+  client's BOQ item that recovers it, and carries an estimated internal cost (per unit and month for
+  time-related items; financial data, which the plant team never sees, decision 2).
+- **Approval** (design 2.5; binding sequence 44). The plan's own approval is a Construction Director's. The
+  recommended rules, loaded with a company's first plan when it has none (critique 14): up to 250,000 of
+  estimated internal cost, the project manager reviews (a new step condition skips this when the project
+  manager prepared the plan, so they are not asked to review their own work), then a Director approves; above
+  it, Finance reviews between them. Where rules exist and none applies, a Director who did not submit the plan
+  approves it. Approval, return and rejection are audited.
+- **Create requests** (critique 55). On an approved plan the project's manager or a Director raises, with their
+  own rights, in one step: one equipment and tool request for the machines and items lent to projects, raised
+  from the plan (origin "From a mobilisation plan", a server-only link) and submitted at once; its project
+  manager review is skipped by its step condition, now "Not raised from an approved mobilisation plan, nor a
+  low-value request for tools and items only", and what Fulfil raises for it counts as an approved need
+  (critique 12). Sourcing by the plant team and stores, the Director's capital step and the releasing project's
+  consent on transfers still run. What is bought for the site (consumables, services such as fees and
+  connections) becomes draft requisitions, one per WBS line, which procurement prices and submits under the
+  usual rules (a time-related item is requisitioned for its quantity times its months); services never go
+  through an equipment request, and permits are tasks. Removal items wait for demobilisation (M4). Each item
+  shows its progress (to request, requested, fulfilled, cancelled, at demobilisation) and the source chosen. The
+  plan is then mobilising, and the project's manager or a Director marks it mobilised once its tasks are done
+  or not applicable and its requested items fulfilled or cancelled.
+- **Tasks that complete themselves.** Site store created (the project's store), performance bond and advance
+  payment guarantee recorded (an issued guarantee of that kind on the project's contract, active or later),
+  advance invoiced (the advance on the contract invoiced) and project team assigned (applied on the set-up
+  checklist) are done once the record exists; they cannot be marked by hand, only marked not applicable. Other
+  tasks (insurance, permits, utilities, HSE plan, hoarding, induction) are marked done by the project manager, a
+  planner, a Director or the team the task names (Finance for insurance, say), with a file attached where the
+  task needs evidence, the file being the task's own; permit and connection tasks also need the reference. Their
+  evidence is then locked like a submitted site receipt's. The project manager or a Director marks a task not
+  applicable with the reason in its note, or reopens a marked task. Every marking is audited and noted on the
+  plan. Permits are not a register: the reference stays on the task until the permit and expiry register of
+  roadmap phase 3 exists.
+- **Set-up checklist and journey** (critique 53). The checklist gains a sixth step, "6. Mobilise", after
+  "5. Review & activate", since an advance is invoiced only on an active contract: done once the plan is approved
+  and its pre-mobilisation tasks are done or not applicable. The project journey shows Mobilisation after
+  Contract. Projects that exist at the upgrade (jakh_workflow 20.0.2.6.0 marks them, a new column only) and
+  projects a Director marks "No plan needed" show it as not applicable and count five steps, so their set-up
+  progress stays at 100%; a plan raised for one of them later counts again.
+- **Rights.** Plans and items: Directors, project managers and planners prepare them (only a Director deletes a draft
+  plan); Finance, commercial staff, the plant team and auditors read them, on projects they may read. Tasks:
+  Finance, commercial staff and the plant team give the evidence of the tasks their team does. Read-only users
+  change nothing. Projects & Budgets › Mobilisation is in the project manager, planner, commercial manager,
+  project accountant and plant manager workspaces; Directors see it as every menu.
+- **Not yet:** demobilisation from the plan, closeout guards and salvage-credit returns (M4); advance recovery
+  thresholds and guarantee alerts (M5); mobilisation reports M01 to M04 (M6; catalogue entries stay "later"); a
+  plan built from the estimate's itemised preliminaries lines (the template is the source today); the permit
+  and expiry register (roadmap phase 3).
 
 ## Decisions taken by default (the owner may change them)
 

@@ -1,0 +1,402 @@
+"""Mobilisation templates and plans (1 November 2026, plan M3; design 2.4 to 2.6; critique 53 and 55). Fresh synthetic
+database only.
+
+Two templates are seeded, their Dubai permit tasks marked "verify with the authority". A project manager prepares a
+plan from one, the items charged to the preliminaries WBS line of their heading; the plan is approved through the
+engine (the project manager's review is skipped for a plan they prepared, Finance reviews one above the band, a
+Director approves); "Create requests" raises one equipment and tool request whose project manager review is skipped
+by its condition, and draft requisitions for what is bought, never an equipment request for a service. Tasks
+complete themselves from the records that prove them (the site store, a guarantee, the team), the others are marked
+with their evidence by the team they name, and evidence is locked once marked. The set-up checklist's "Mobilise"
+step follows contract activation, and projects from before plans keep 100% set-up progress. The clock is frozen on
+2 November 2026."""
+import base64
+import importlib.util
+from datetime import date
+
+from freezegun import freeze_time
+from psycopg2 import IntegrityError
+
+from odoo import Command
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.modules.module import get_module_path
+from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import new_test_user
+from odoo.tools import mute_logger
+
+
+@freeze_time('2026-11-02 06:00:00')
+@tagged('post_install', '-at_install', 'jakh')
+class TestMobilisation(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env.company
+        context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
+        companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
+        user = lambda login, groups: new_test_user(cls.env, login='qa.mob.' + login, groups=groups, context=context, **companies)
+        cls.administrator = user('administrator', 'base.group_system')
+        cls.director = user('director', 'jakh_core.group_manager')
+        cls.director_two = user('director.two', 'jakh_core.group_manager')
+        cls.finance = user('finance', 'jakh_core.group_finance')
+        cls.pm = user('pm', 'jakh_core.group_project_manager')
+        cls.planner = user('planner', 'jakh_core.group_planner')
+        cls.plant = user('plant', 'jakh_core.group_plant')
+        cls.engineer = user('engineer', 'jakh_core.group_technical')
+        cls.company.write({'tz': 'Asia/Dubai', 'jakh_capex_threshold': 0, 'jakh_equipment_fast_limit': 0})
+        cls.project = cls.env['project.project'].with_user(cls.director).create({
+            'name': 'QA mobilisation villa', 'company_id': cls.company.id, 'privacy_visibility': 'employees', 'user_id': cls.pm.id})
+        cls.project.message_subscribe(partner_ids=cls.engineer.partner_id.ids)
+        Wbs = cls.env['jakh.wbs'].with_user(cls.director)
+        cls.lines = {}
+        for code, heading in (('QA-MOB-SE', 'site_establishment'), ('QA-MOB-TS', 'temporary_services'), ('QA-MOB-SC', 'security'),
+                              ('QA-MOB-CL', 'cleaning')):
+            cls.lines[heading] = Wbs.create({'name': 'QA ' + heading, 'code': code, 'project_id': cls.project.id, 'budget_amount': 500000,
+                                             'jakh_is_prelims': True, 'prelims_heading': heading, 'prelims_charge_type': 'time_related'})
+        cls.frame = Wbs.create({'name': 'QA mobilisation frame', 'code': 'QA-MOB-FR', 'project_id': cls.project.id, 'budget_amount': 500000})
+        Wbs.browse([line.id for line in cls.lines.values()] + [cls.frame.id]).action_release()
+        cls.villa = cls.env.ref('jakh_workflow.mobilisation_template_villa')
+        cls.tower = cls.env.ref('jakh_workflow.mobilisation_template_multi_storey')
+        consumables = cls.env['product.category'].create({'name': 'QA mobilisation consumables', 'jakh_tracking_class': 'consumable'})
+        returnables = cls.env['product.category'].create({'name': 'QA mobilisation returnables', 'jakh_tracking_class': 'returnable'})
+        cls.signboard = cls.env['product.product'].create({'name': 'QA project signboard', 'type': 'consu', 'categ_id': consumables.id,
+                                                           'standard_price': 900})
+        cls.fence = cls.env['product.product'].create({'name': 'QA fence panel', 'type': 'consu', 'is_storable': True,
+                                                       'categ_id': returnables.id, 'standard_price': 40})
+        cls.client = cls.env['res.partner'].create({'name': 'QA mobilisation client'})
+        cls.bank = cls.env['res.partner'].create({'name': 'QA mobilisation bank'})
+        cls.income = cls.env['account.account'].create({'name': 'QA mobilisation income', 'code': 'QAMOB901', 'account_type': 'income',
+                                                        'company_ids': [Command.set(cls.company.ids)]})
+        cls.sales = cls.env['account.journal'].create({'name': 'QA mobilisation sales', 'code': 'QMOB', 'type': 'sale',
+                                                       'company_id': cls.company.id, 'default_account_id': cls.income.id})
+        cls.unit = cls.env.ref('uom.product_uom_unit')
+
+    def plan(self, user=None, template=None, project=None, **values):
+        plan = self.env['jakh.mobilisation.plan'].with_user(user or self.pm).create({
+            'project_id': (project or self.project).id, 'template_id': (template or self.villa).id, 'mobilisation_date': date(2026, 11, 10),
+            'duration_months': 12, **values})
+        plan.action_load_template()
+        signboard = plan.item_ids.filtered(lambda item: item.charge_type == 'fixed' and item.kind == 'purchase')
+        signboard.write({'product_id': self.signboard.id})
+        return plan
+
+    def route(self, record):
+        return self.env['jakh.approval.request'].sudo().search([('res_model', '=', record._name), ('res_id', '=', record.id)],
+                                                                order='id desc', limit=1)
+
+    def person(self, code, login):
+        preset = self.env['jakh.access.preset'].search([('code', '=', code)], limit=1)
+        wizard = self.env['jakh.access.setup'].with_user(self.administrator).create({
+            'preset_id': preset.id, 'company_ids': [Command.set(self.company.ids)], 'company_id': self.company.id, 'name': login,
+            'login': login, 'project_scope': 'company', 'designation': code, 'lang': 'en_US', 'reason': 'Synthetic mobilisation acceptance'})
+        wizard.action_preview()
+        wizard.action_apply()
+        return wizard.target_user_id or self.env['res.users'].search([('login', '=', login)], limit=1)
+
+    def visible(self, user):
+        menus = self.env['ir.ui.menu'].with_user(user).load_menus(False)
+        return {menu['xmlid'] for key, menu in menus.items() if isinstance(key, int)}
+
+    def contract(self, project, wbs):
+        return self.env['jakh.project.contract'].with_user(self.director).create({
+            'name': 'QA mobilisation contract ' + project.name, 'project_id': project.id, 'partner_id': self.client.id,
+            'journal_id': self.sales.id, 'income_account_id': self.income.id,
+            'line_ids': [Command.create({'name': 'Concrete frame', 'code': 'QA-MOB-BOQ', 'wbs_id': wbs.id, 'uom_id': self.unit.id,
+                                         'quantity': 10, 'unit_price': 600})]})
+
+    def set_up(self, name):
+        """A project through the first five set-up steps: created, BOQ, released budget, team, active contract."""
+        setup = self.env['jakh.project.onboarding'].with_user(self.director).create({'path': 'direct', 'new_project_name': name,
+                                                                                      'client_id': self.client.id})
+        setup.action_step_project()
+        project = setup.project_id
+        wbs = self.env['jakh.wbs'].with_user(self.director).create({'name': 'Superstructure', 'code': 'QA-SET-' + name[-1],
+                                                                    'project_id': project.id, 'budget_amount': 5000})
+        contract = self.contract(project, wbs)
+        wbs.action_release()
+        setup.write({'team_line_ids': [Command.create({'role': 'project_manager', 'user_id': self.pm.id})]})
+        setup.action_apply_team()
+        contract.action_activate()
+        setup.invalidate_recordset()
+        return setup, project, wbs
+
+    def test_templates_are_seeded_with_permits_to_verify(self):
+        for template in (self.villa, self.tower):
+            with self.subTest(template=template.name):
+                codes = set(template.task_ids.mapped('check_code'))
+                self.assertLessEqual({'site_store', 'performance_bond', 'advance_guarantee', 'advance_invoiced', 'team_applied',
+                                      'insurance', 'site_permit', 'structure_permit', 'utilities', 'hse_plan'}, codes)
+                dubai = template.task_ids.filtered(lambda task: 'Dubai' in task.name or 'DEWA' in task.name)
+                self.assertTrue(dubai)
+                self.assertTrue(all(dubai.mapped('verify_with_authority')), 'Dubai permits come from secondary sources')
+                self.assertEqual(set(template.task_ids.mapped('stage')), {'pre_mobilisation', 'establishment', 'readiness', 'demobilisation'})
+                machines = template.item_ids.filtered(lambda item: item.kind == 'machine')
+                self.assertIn(self.env.ref('jakh_resources.equipment_type_cabins'), machines.equipment_category_id)
+                # Services are never machines or items lent: they are bought, or are tasks (critique 55).
+                self.assertFalse(template.item_ids.filtered(lambda item: item.kind == 'machine' and item.product_id))
+        self.assertIn(self.env.ref('jakh_resources.equipment_type_tower_cranes'), self.tower.item_ids.equipment_category_id)
+        self.assertNotIn(self.env.ref('jakh_resources.equipment_type_tower_cranes'), self.villa.item_ids.equipment_category_id)
+        # Directors keep templates; project managers read them.
+        self.assertTrue(self.villa.with_user(self.pm).task_ids)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.villa.with_user(self.pm).write({'name': 'QA renamed'})
+        self.villa.with_user(self.director).write({'note': 'QA villas and townhouses'})
+
+    def test_plan_approval_then_its_request_skips_the_pm_step(self):
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['jakh.mobilisation.plan'].with_user(self.engineer).create({'project_id': self.project.id, 'mobilisation_date': date(2026, 11, 10)})
+        plan = self.plan()
+        self.assertEqual(plan.name[:4], 'MOB-')
+        self.assertEqual(len(plan.task_ids), len(self.villa.task_ids))
+        items = {item.name: item for item in plan.item_ids}
+        # Each item is charged to the preliminaries line of its heading (design 2.6).
+        self.assertEqual(items['Site office cabin'].wbs_id, self.lines['site_establishment'])
+        self.assertEqual(items['Generator'].wbs_id, self.lines['temporary_services'])
+        self.assertEqual(items['Guard hut'].wbs_id, self.lines['security'])
+        self.assertEqual(items['Waste skip'].wbs_id, self.lines['cleaning'])
+        self.assertEqual((items['Site office cabin'].date_from, items['Site office cabin'].date_to), (date(2026, 11, 10), date(2027, 11, 9)))
+        self.assertEqual(items['Project signboard'].kind, 'purchase')
+        transport = items['Transport of site facilities back to the yard']
+        self.assertEqual((transport.charge_type, transport.status), ('removal', 'later'))
+        transport.wbs_id = self.lines['site_establishment']
+        items['Site office cabin'].unit_cost = 1500
+        self.assertEqual(plan.estimated_cost, 18000, '1 cabin x 1,500 a month x 12 months')
+        plan.action_submit()
+        self.assertEqual(plan.state, 'to_approve')
+        rules = self.env['jakh.approval.rule'].search([('document_model', '=', plan._name), ('company_id', '=', self.company.id)])
+        self.assertEqual(len(rules), 2, 'The recommended rules arrive with the first plan (critique 14)')
+        route = self.route(plan)
+        # The project manager prepared it, so their review is not needed; a Director approves.
+        self.assertEqual(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped').step_name, 'Project manager review')
+        self.assertEqual(route.step_id.name, 'Construction Director approval')
+        with self.assertRaises(UserError), self.cr.savepoint():
+            plan.write({'duration_months': 6})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            plan.with_user(self.pm).action_approve()
+        plan.with_user(self.director).action_approve()
+        self.assertEqual((plan.state, plan.approved_by), ('approved', self.director))
+        # One open plan per project.
+        with self.assertRaises(IntegrityError), mute_logger('odoo.sql_db'), self.cr.savepoint():
+            self.env['jakh.mobilisation.plan'].with_user(self.pm).create({'project_id': self.project.id}).flush_recordset()
+        # The project's manager or a Director raises the requests, not a planner.
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            plan.with_user(self.planner).action_create_requests()
+        plan.action_create_requests()
+        self.assertEqual(plan.state, 'mobilising')
+        request = plan.sudo().equipment_request_ids
+        self.assertEqual(len(request), 1)
+        self.assertEqual((request.origin, request.state, request.requested_by, request.mobilisation_plan_id),
+                         ('mobilisation', 'submitted', self.pm, plan))
+        machines = plan.item_ids.filtered(lambda item: item.kind == 'machine')
+        self.assertEqual(request.line_ids, machines.sudo().request_line_id)
+        self.assertEqual(set(machines.mapped('status')), {'requested'})
+        cabin = items['Site office cabin'].sudo().request_line_id
+        self.assertEqual((cabin.equipment_category_id, cabin.wbs_id, cabin.date_from, cabin.date_to),
+                         (self.env.ref('jakh_resources.equipment_type_cabins'), self.lines['site_establishment'], date(2026, 11, 10),
+                          date(2027, 11, 9)))
+        # Its project manager review is skipped by its condition: the plan's approvers approved the need.
+        request_route = self.route(request)
+        skipped = request_route.decision_ids.filtered(lambda decision: decision.decision == 'skipped')
+        self.assertEqual(skipped.step_name, 'Project manager review')
+        self.assertIn('mobilisation plan', skipped.comment)
+        self.assertEqual(request_route.step_id.name, 'Plant sourcing')
+        self.assertIn(self.plant, request_route._current_approvers())
+        self.assertTrue(request._jakh_need_reviewed())
+        # A request raised directly still goes to the project manager first.
+        direct = self.env['jakh.equipment.request'].with_user(self.engineer).create({
+            'project_id': self.project.id, 'required_date': date(2026, 11, 10), 'reason': 'QA direct cabin',
+            'line_ids': [Command.create({'equipment_category_id': self.env.ref('jakh_resources.equipment_type_cabins').id,
+                                         'wbs_id': self.frame.id, 'date_from': date(2026, 11, 10), 'date_to': date(2026, 12, 10)})]})
+        direct.action_submit()
+        self.assertEqual((direct.origin, self.route(direct).step_id.name), ('direct', 'Project manager review'))
+        self.assertFalse(direct._jakh_need_reviewed())
+        # Only the plan links a request to it: the link skips the review.
+        for user in (self.engineer, self.pm):
+            with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
+                self.env['jakh.equipment.request'].with_user(user).create({
+                    'project_id': self.project.id, 'reason': 'QA forged', 'mobilisation_plan_id': plan.id})
+        draft = self.env['jakh.equipment.request'].with_user(self.engineer).create({'project_id': self.project.id, 'reason': 'QA forged'})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            draft.write({'mobilisation_plan_id': plan.id})
+        # What is bought for the site goes to a draft requisition, never through an equipment request (critique 55).
+        signboard = items['Project signboard']
+        requisition = signboard.sudo().purchase_line_id.request_id
+        self.assertEqual((requisition.state, requisition.wbs_id, requisition.material_plan_reference, requisition.jakh_need_approved),
+                         ('draft', self.lines['site_establishment'], plan.name, False))
+        self.assertEqual((signboard.sudo().purchase_line_id.product_id, signboard.sudo().purchase_line_id.quantity), (self.signboard, 1))
+        self.assertEqual(plan.sudo().purchase_request_ids, requisition)
+        self.assertNotIn(self.signboard, request.line_ids.product_id)
+        self.assertEqual(transport.status, 'later', 'Removal items wait for demobilisation')
+        # Sourced and fulfilled lines show on the plan; it is mobilised once its tasks and items are done.
+        with self.assertRaisesRegex(UserError, 'Tasks still to do'), self.cr.savepoint():
+            plan.action_mark_mobilised()
+
+    def test_finance_reviews_a_plan_above_the_band(self):
+        other = self.env['project.project'].with_user(self.director).create({
+            'name': 'QA mobilisation tower', 'company_id': self.company.id, 'privacy_visibility': 'employees', 'user_id': self.pm.id})
+        line = self.env['jakh.wbs'].with_user(self.director).create({'name': 'QA tower establishment', 'code': 'QA-MOB-T1',
+                                                                    'project_id': other.id, 'budget_amount': 900000})
+        line.action_release()
+        plan = self.plan(user=self.planner, template=self.tower, project=other, wbs_id=line.id)
+        self.assertEqual(set(plan.item_ids.mapped('wbs_id')), {line}, 'Without a preliminaries section, items take the plan\'s WBS line')
+        crane = plan.item_ids.filtered(lambda item: item.equipment_category_id == self.env.ref('jakh_resources.equipment_type_tower_cranes'))
+        crane.with_user(self.planner).unit_cost = 30000
+        self.assertEqual(plan.estimated_cost, 360000)
+        plan.with_user(self.planner).action_submit()
+        route = self.route(plan)
+        self.assertEqual(route.rule_id.name, 'Mobilisation plans over 250,000')
+        # A planner prepared it, so the project manager reviews it, then Finance, then a Director.
+        self.assertEqual(route.step_id.name, 'Project manager review')
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            plan.with_user(self.finance).action_approve()
+        plan.with_user(self.pm).action_approve()
+        self.assertEqual(self.route(plan).step_id.name, 'Finance review')
+        plan.with_user(self.finance).action_approve()
+        self.assertEqual(plan.state, 'to_approve')
+        plan.with_user(self.director).action_approve()
+        self.assertEqual(plan.state, 'approved')
+        # The plant team reads what sites will need, never the amounts (decision 2).
+        self.assertNotIn('estimated_cost', plan.with_user(self.plant).fields_get())
+        self.assertNotIn('unit_cost', self.env['jakh.mobilisation.item'].with_user(self.plant).fields_get())
+        self.assertTrue(plan.with_user(self.plant).item_ids)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            plan.with_user(self.plant).action_cancel()
+
+    def test_tasks_complete_themselves_from_real_records(self):
+        plan = self.plan()
+        tasks = {task.check_code: task for task in plan.task_ids}
+        store = tasks['site_store']
+        self.assertEqual(store.effective_state, 'todo')
+        with self.assertRaisesRegex(UserError, 'completes itself'), self.cr.savepoint():
+            store.action_mark_done()
+        self.project.with_user(self.pm).action_jakh_create_store()
+        store.invalidate_recordset()
+        self.assertEqual(store.effective_state, 'done', 'The site store created completes the task')
+        self.assertIn(self.project.jakh_warehouse_id.name, store.check_detail)
+        # A performance bond recorded and activated by Finance completes its task.
+        contract = self.contract(self.project, self.frame)
+        bond = self.env['jakh.bank.guarantee'].with_user(self.finance).create({
+            'name': 'QA-PB-1', 'kind': 'performance', 'direction': 'issued', 'partner_id': self.client.id, 'bank_id': self.bank.id,
+            'contract_id': contract.id, 'amount': 5000, 'issue_date': date(2026, 11, 1), 'expiry_date': date(2027, 12, 31)})
+        tasks['performance_bond'].invalidate_recordset()
+        self.assertEqual(tasks['performance_bond'].effective_state, 'todo', 'A draft guarantee is not recorded yet')
+        bond.action_activate()
+        tasks['performance_bond'].invalidate_recordset()
+        self.assertEqual(tasks['performance_bond'].effective_state, 'done')
+        # The team applied on the set-up checklist completes its task.
+        setup = self.env['jakh.project.onboarding'].with_user(self.director).create({'path': 'direct', 'project_id': self.project.id,
+            'team_line_ids': [Command.create({'role': 'project_manager', 'user_id': self.pm.id})]})
+        setup.action_apply_team()
+        tasks['team_applied'].invalidate_recordset()
+        self.assertEqual(tasks['team_applied'].effective_state, 'done')
+        # Insurance is marked by Finance, whose job it is, with its evidence; an engineer cannot.
+        insurance = tasks['insurance']
+        self.assertEqual(insurance.responsible_group_id, self.env.ref('jakh_core.group_finance'))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            insurance.with_user(self.engineer).action_mark_done()
+        with self.assertRaisesRegex(UserError, 'Attach the evidence'), self.cr.savepoint():
+            insurance.with_user(self.finance).action_mark_done()
+        policy = self.env['ir.attachment'].with_user(self.finance).create({
+            'name': 'QA policy.pdf', 'datas': base64.b64encode(b'QA policy schedule'), 'res_model': insurance._name, 'res_id': insurance.id})
+        insurance.with_user(self.finance).write({'attachment_ids': [Command.link(policy.id)], 'note': 'QA all-risks policy'})
+        insurance.with_user(self.finance).action_mark_done()
+        self.assertEqual((insurance.state, insurance.effective_state, insurance.done_by), ('done', 'done', self.finance))
+        self.assertTrue(self.env['jakh.audit.event'].sudo().search_count([('resource_model', '=', insurance._name),
+                                                                          ('resource_id', '=', insurance.id), ('operation', '=', 'mobilisation_task.done')]))
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            policy.with_user(self.finance).unlink()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            insurance.with_user(self.finance).write({'note': 'QA changed'})
+        # A permit keeps its reference until the permit register exists.
+        permit = tasks['site_permit']
+        self.assertTrue(permit.verify_with_authority)
+        scan = self.env['ir.attachment'].with_user(self.pm).create({
+            'name': 'QA permit.pdf', 'datas': base64.b64encode(b'QA permit'), 'res_model': permit._name, 'res_id': permit.id})
+        permit.with_user(self.pm).write({'attachment_ids': [Command.link(scan.id)]})
+        with self.assertRaisesRegex(UserError, 'reference'), self.cr.savepoint():
+            permit.with_user(self.pm).action_mark_done()
+        permit.with_user(self.pm).write({'permit_reference': 'QA-DM-2026-001'})
+        permit.with_user(self.pm).action_mark_done()
+        # The project manager marks a task not applicable, with the reason, and can reopen it; Finance cannot.
+        hse = tasks['hse_plan']
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            hse.with_user(self.finance).action_mark_na()
+        with self.assertRaisesRegex(UserError, 'why'), self.cr.savepoint():
+            hse.with_user(self.pm).action_mark_na()
+        hse.with_user(self.pm).write({'note': 'QA the client waived it for a single villa'})
+        hse.with_user(self.pm).action_mark_na()
+        self.assertEqual(hse.effective_state, 'na')
+        hse.with_user(self.pm).action_reopen()
+        self.assertEqual(hse.state, 'todo')
+        hse.with_user(self.pm).action_mark_na()
+        plan.invalidate_recordset()
+        open_tasks = plan.task_ids.filtered(lambda task: task.stage != 'demobilisation' and task.effective_state != 'na')
+        done = open_tasks.filtered(lambda task: task.effective_state == 'done')
+        self.assertEqual(plan.progress, round(100 * len(done) / len(open_tasks)))
+        self.assertFalse(plan.pre_mobilisation_done, 'Bond, store and team done; the advance and its guarantee are not')
+
+    def test_mobilise_follows_contract_activation(self):
+        setup, project, wbs = self.set_up('QA set-up tower B')
+        self.assertEqual((setup.step_activate, setup.step_mobilise, setup.progress), ('done', 'todo', 83))
+        steps = [step['key'] for step in project.jakh_journey]
+        self.assertEqual(steps[steps.index('contract') + 1], 'mobilisation', 'Mobilisation follows the contract (critique 53)')
+        self.assertEqual({step['key']: step for step in project.jakh_journey}['mobilisation']['state'], 'todo')
+        self.assertEqual(setup.action_step_mobilise()['context'], {'default_project_id': project.id})
+        plan = self.env['jakh.mobilisation.plan'].with_user(self.pm).create({
+            'project_id': project.id, 'mobilisation_date': date(2026, 11, 15), 'duration_months': 6,
+            'task_ids': [Command.create({'name': 'QA hoarding permit', 'stage': 'pre_mobilisation'}),
+                         Command.create({'name': 'QA site cleared', 'stage': 'demobilisation'})]})
+        self.assertEqual(setup.action_step_mobilise()['res_id'], plan.id)
+        plan.action_submit()
+        plan.with_user(self.director).action_approve()
+        setup.invalidate_recordset()
+        self.assertEqual(setup.step_mobilise, 'todo', 'Approved, its pre-mobilisation tasks still to do')
+        plan.task_ids.filtered(lambda task: task.stage == 'pre_mobilisation').with_user(self.pm).action_mark_done()
+        setup.invalidate_recordset()
+        self.assertEqual((setup.step_mobilise, setup.progress), ('done', 100))
+        project.invalidate_recordset(['jakh_journey'])
+        self.assertEqual({step['key']: step for step in project.jakh_journey}['mobilisation']['state'], 'done')
+        self.assertEqual(project.with_user(self.pm).action_jakh_journey('mobilisation')['res_id'], plan.id)
+
+    def test_old_projects_keep_full_setup_progress(self):
+        setup, project, wbs = self.set_up('QA set-up villa C')
+        self.assertEqual(setup.progress, 83)
+        # The upgrade marks projects from before mobilisation plans as needing none.
+        path = get_module_path('jakh_workflow') + '/migrations/20.0.2.6.0/post-migrate.py'
+        spec = importlib.util.spec_from_file_location('jakh_workflow_mobilisation_migration', path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, '20.0.2.5.0')
+        self.env.invalidate_all()
+        self.assertTrue(project.jakh_mobilisation_na)
+        self.assertEqual((setup.step_mobilise, setup.progress), ('na', 100), 'Old projects keep 100% set-up progress')
+        journey = {step['key']: step for step in project.jakh_journey}
+        self.assertEqual((journey['mobilisation']['state'], journey['mobilisation']['detail']), ('done', 'Not applicable'))
+        # A plan raised for an old project counts again.
+        plan = self.env['jakh.mobilisation.plan'].with_user(self.pm).create({'project_id': project.id, 'mobilisation_date': date(2026, 11, 15)})
+        setup.invalidate_recordset()
+        self.assertEqual((setup.step_mobilise, setup.progress), ('todo', 83))
+        plan.action_cancel()
+        setup.invalidate_recordset()
+        self.assertEqual(setup.step_mobilise, 'na')
+        # A Director, not the project manager, records that a new project needs no plan.
+        new_setup, new_project, _wbs = self.set_up('QA set-up shop D')
+        self.assertEqual(new_setup.step_mobilise, 'todo')
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            new_project.with_user(self.pm).action_jakh_mobilisation_not_needed()
+        new_setup.action_mobilisation_not_needed()
+        new_setup.invalidate_recordset()
+        self.assertEqual((new_setup.step_mobilise, new_setup.progress), ('na', 100))
+
+    def test_menus_reach_their_designations(self):
+        menu = self.env.ref('jakh_workflow.menu_mobilisation')
+        self.assertEqual(menu.parent_id, self.env.ref('jakh_core.menu_area_projects'))
+        for code in ('project_manager', 'planner', 'plant_manager', 'project_accountant', 'commercial_manager', 'director'):
+            with self.subTest(designation=code):
+                visible = self.visible(self.person(code, 'qa.mob.menu.' + code))
+                self.assertIn('jakh_workflow.menu_mobilisation_plans', visible)
+        for code in ('storekeeper', 'site_engineer'):
+            with self.subTest(designation=code):
+                self.assertNotIn('jakh_workflow.menu_mobilisation_plans', self.visible(self.person(code, 'qa.mob.menu.' + code)))
+        self.assertIn('jakh_workflow.menu_mobilisation_templates', self.visible(self.person('director', 'qa.mob.menu.director.two')))
+        self.assertEqual(self.project.with_user(self.pm).action_jakh_mobilisation()['res_model'], 'jakh.mobilisation.plan')

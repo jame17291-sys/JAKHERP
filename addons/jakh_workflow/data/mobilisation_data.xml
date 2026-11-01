@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Plan M3: numbers of mobilisation plans. -->
+  <data noupdate="1">
+    <record id="seq_mobilisation_plan" model="ir.sequence"><field name="name">Mobilisation plan</field><field name="code">jakh.mobilisation.plan</field><field name="prefix">MOB-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+  </data>
+</odoo>
