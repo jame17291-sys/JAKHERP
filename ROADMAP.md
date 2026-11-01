@@ -161,7 +161,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    (material returns of reusables charged in full credited at an assessed value Finance approves, where the company's
    policy says so; "Start demobilisation" listing the site's bookings, hire-ins, returnable items and store stock, each
    following its records, a return transfer to the yard in one step and the removal items raised; final closure
-   refused while anything is left on the site or a demobilisation task is still to do). Details: `docs/PLANT.md`.
+   refused while anything is left on the site or a demobilisation task is still to do; review fixes: nobody who set,
+   submitted, approved or decided a step of the value approves its credit, read-only users decide nothing and Finance
+   gets a to-do; a site store is one project's own, never the yard's, left only once empty, and nothing is scrapped
+   from it (what was wasted is charged on a material request); labour crews named only to readers of labour bookings;
+   each machine once on the return transfer, in the plan's company). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

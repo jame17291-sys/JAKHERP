@@ -12,6 +12,14 @@ def require_role(env, names):
         raise AccessError(env._('Your JAKH role cannot perform this action.'))
 
 
+def refuse_read_only(env):
+    """Managed users whose business records are read-only change nothing, not even through a server method that writes
+    as superuser once their role is checked: such methods call this first (plan M4)."""
+    user = env.user
+    if user.jakh_access_managed and user.jakh_access_readonly:
+        raise AccessError(env._('Your access to business records is read-only.'))
+
+
 def form_action(record):
     """Open a native record without the pre-Odoo-20 formview helper."""
     record.ensure_one()

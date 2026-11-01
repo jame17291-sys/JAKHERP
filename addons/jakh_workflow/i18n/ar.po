@@ -3340,8 +3340,8 @@ msgstr "البند"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
-msgid "What is still on the site, from its bookings, hire-ins, returnable items and store. Each line follows its records: machines and items go back on a transfer, hire-ins are off-hired and closed, store stock is moved or written off by stores. The plan is demobilised, and the project can be closed, once nothing is left and its demobilisation tasks are done."
-msgstr "ما بقي في الموقع، من حجوزاته واستئجاراته الخارجية ومواده القابلة للإرجاع ومخزنه. يتبع كل بند سجلاته: تعود الآليات والمواد على عملية نقل، ويُنهى الاستئجار الخارجي ويُغلق، وينقل أمناء المخازن مخزون المخزن أو يشطبونه. تكتمل الخطة بالتسريح، ويمكن إغلاق المشروع، عندما لا يبقى شيء وتُنجز مهام التسريح."
+msgid "What is still on the site, from its bookings, hire-ins, returnable items and store. Each line follows its records: machines and items go back on a transfer, hire-ins are off-hired and closed, store stock is moved or returned by stores, and what was used up or wasted is charged to the project on a material request (nothing is scrapped from a site store). The plan is demobilised, and the project can be closed, once nothing is left and its demobilisation tasks are done."
+msgstr "ما بقي في الموقع، من حجوزاته واستئجاراته الخارجية ومواده القابلة للإرجاع ومخزنه. يتبع كل بند سجلاته: تعود الآليات والمواد على عملية نقل، ويُنهى الاستئجار الخارجي ويُغلق، وينقل أمناء المخازن مخزون المخزن أو يعيدونه إلى المورّد، ويُحمَّل ما استُهلك أو هُدر على المشروع بطلب مواد (لا يُتلف شيء من مخزن الموقع). تكتمل الخطة بالتسريح، ويمكن إغلاق المشروع، عندما لا يبقى شيء وتُنجز مهام التسريح."
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__kind
@@ -3357,3 +3357,44 @@ msgstr "ما كان في الموقع عند إدراج البند."
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__status_detail
 msgid "Where it stands"
 msgstr "الوضع الحالي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__labour
+msgid "Labour crew"
+msgstr "طاقم العمالة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_line__labour
+msgid "The booking of a labour crew, not of a machine."
+msgstr "حجز طاقم عمالة، لا آلية."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Charge to the project"
+msgstr "التحميل على المشروع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Charge store stock to the project: machines and items lent go back on a transfer."
+msgstr "حمّل مخزون المخزن على المشروع: تعود الآليات والمواد المعارة على عملية نقل."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Nothing of %s is left in the site store."
+msgstr "لم يبقَ شيء من %s في مخزن الموقع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "%(product)s left at demobilisation"
+msgstr "%(product)s المتبقي عند التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Used up or wasted, left in the site store at demobilisation of %s."
+msgstr "مستهلك أو مهدر، بقي في مخزن الموقع عند تسريح %s."

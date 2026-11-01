@@ -6,11 +6,15 @@ still worth and why, the project manager approves the return, and Finance (not w
 approves that value. Until then nothing is taken back into the store and nothing is credited; after it, the native
 return is valued at the assessed share, so its journal, the store's stock value and the project's ledger credit all
 carry it. A return at issue cost is unchanged, Finance may reject the assessed value, and people without financial
-data never see the amounts."""
+data never see the amounts. Nobody who set the value (on creating or editing the draft), submitted, approved or
+decided a step of the return approves its credit (critique 4); Finance is told by a to-do, and read-only members of
+Finance decide nothing."""
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+
+from odoo.addons.jakh_core.models.access_setup import _APPLY_TOKEN
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -173,6 +177,9 @@ class TestSalvageReturns(TransactionCase):
         document.with_user(self.director).action_approve()
         document.with_user(self.finance).action_reject_salvage()
         self.assertEqual(document.state, 'rejected')
+        # A rejected value is not shown as waiting for Finance any more, and Finance's to-dos are closed.
+        self.assertEqual(document.salvage_status, 'rejected')
+        self.assertFalse(document.sudo().salvage_activity_ids)
         with self.assertRaises(UserError), self.cr.savepoint():
             document.with_user(self.director).action_prepare_picking()
         self.assertFalse(self.fact(document.picking_ids.move_ids))
@@ -190,6 +197,60 @@ class TestSalvageReturns(TransactionCase):
         self.company.jakh_salvage_credit = False
         with self.assertRaisesRegex(ValidationError, 'not the policy'), self.cr.savepoint():
             self.returned(1, valuation='assessed', recoverable_percent=50)
+
+    def test_nobody_who_set_or_decided_the_value_approves_its_credit(self):
+        self.company.jakh_salvage_credit = True
+        reader = new_test_user(self.env, login='qa.salvage.reader', groups='jakh_core.group_finance', company_id=self.company.id,
+                               company_ids=[Command.set(self.company.ids)],
+                               context={'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True})
+        reader.with_context(_jakh_access_apply=_APPLY_TOKEN).write({'jakh_access_managed': True, 'jakh_access_readonly': True})
+        # Stores raise the return at 30%; a Director, who is Finance too, raises the share to 90% while it is a draft.
+        document = self.returned(4, user=self.storekeeper, valuation='assessed', recoverable_percent=30,
+                                 assessment_note='QA panels scratched')
+        self.assertEqual(document.assessor_ids, self.storekeeper)
+        document.with_user(self.director).write({'recoverable_percent': 90})
+        self.assertEqual(document.assessor_ids, self.storekeeper | self.director)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            document.with_user(self.director).write({'assessor_ids': [Command.set([])]})
+        document.with_user(self.storekeeper).action_submit()
+        document.with_user(self.pm).action_approve()
+        self.assertEqual((document.assessed_by, document.approved_by), (self.storekeeper, self.pm))
+        # Finance is told: a to-do for each member who may approve it, not for whoever set the value, nor a read-only one.
+        told = document.sudo().salvage_activity_ids.user_id
+        self.assertTrue(told)
+        self.assertIn(self.finance, told)
+        self.assertIn(self.controller, told)
+        self.assertFalse(told & (self.director | self.storekeeper | self.pm | reader))
+        # The Director set the value: neither submitting nor approving the return, they still do not approve its credit.
+        with self.assertRaisesRegex(AccessError, 'another member of Finance'), self.cr.savepoint():
+            document.with_user(self.director).action_approve_salvage()
+        # A managed read-only member of Finance neither approves nor rejects it.
+        for action in ('action_approve_salvage', 'action_reject_salvage'):
+            with self.subTest(action=action), self.assertRaisesRegex(AccessError, 'read-only'), self.cr.savepoint():
+                getattr(document.with_user(reader), action)()
+        document.with_user(self.finance).action_approve_salvage()
+        self.assertEqual(document.salvage_status, 'approved')
+        self.assertFalse(document.sudo().salvage_activity_ids)
+        self.assertFalse(self.env['mail.activity'].search([('res_model', '=', document._name), ('res_id', '=', document.id)]))
+        # A company rule whose first step a Director decides: the Director approved no return as its approver of record,
+        # yet decided a step of its route, so another member of Finance approves its credit.
+        group = lambda xmlid: self.env.ref(xmlid).id
+        self.env['jakh.approval.rule'].with_user(self.director).create({
+            'name': 'QA returns', 'document_model': 'jakh.material.return', 'step_ids': [
+                Command.create({'name': 'Director review', 'sequence': 1, 'approver_kind': 'group', 'group_id': group('jakh_core.group_manager')}),
+                Command.create({'name': 'Project manager approval', 'sequence': 2, 'approver_kind': 'group',
+                                'group_id': group('jakh_core.group_project_manager')})]})
+        routed = self.returned(2, user=self.storekeeper, valuation='assessed', recoverable_percent=50, assessment_note='QA fair')
+        routed.with_user(self.storekeeper).action_submit()
+        routed.with_user(self.director).action_approve()
+        self.assertEqual(routed.state, 'submitted')
+        routed.with_user(self.pm).action_approve()
+        self.assertEqual((routed.state, routed.approved_by, routed.assessor_ids), ('approved', self.pm, self.storekeeper))
+        self.assertNotIn(self.director, routed.sudo().salvage_activity_ids.user_id)
+        with self.assertRaisesRegex(AccessError, 'another member of Finance'), self.cr.savepoint():
+            routed.with_user(self.director).action_approve_salvage()
+        routed.with_user(self.controller).action_approve_salvage()
+        self.assertEqual(routed.salvage_approved_by, self.controller)
 
     def test_salvage_credits_reach_finance(self):
         def person(code, login):

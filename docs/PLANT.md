@@ -1136,21 +1136,30 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   return may credit the project "At assessed value" instead of "At issue cost": it says the share of the issue cost
   the items are still worth ("Value recovered (%)", above 0 and at most 100) and, in its assessment, their condition
   and how that was judged. The project manager approves the return as before; then Finance approves the salvage
-  credit (Finance & Accounting › Accounting › Salvage credits, or the return's own button), never the person who
-  assessed it or approved the return. Until Finance approves, the store cannot take the items back and nothing is
-  credited. After it, the native return move is valued at that share of its issue's value, so its stock journal, the
+  credit (Finance & Accounting › Accounting › Salvage credits, or the return's own button), never anyone who set its
+  value or assessment (creating the return or editing its draft: "Value set by"), submitted it, approved it or decided
+  a step of its approval route (critique 4); managed read-only users neither approve nor reject it. When the return is
+  approved, each member of Finance who may approve its credit gets a to-do, closed once one of them decides. Until
+  Finance approves, the store cannot take the items back and nothing is credited. After it, the native return move is valued at that share of its issue's value, so its stock journal, the
   store's stock value (average and FIFO cost; a standard-cost product's own valuation stays at its standard price, as
   for any receipt in this engine) and the project's credit in the ledger all carry the assessed value; the rest of
   the issue cost stays with the project. The credit nets against its issue's cost type and source. Finance may
-  reject the value instead: the return is rejected, and a new one is raised at issue cost or assessed again. Each
+  reject the value instead: the return is rejected ("Not credited"), and a new one is raised at issue cost or assessed again. Each
   step is audited; the return's history names the share, never the amount, since stores read it. People with
   financial data see the issue cost of the quantity and the credit; Finance now reads material returns and the site
   demand behind them.
 - **What is still on a site** (`project._jakh_open_on_site`, jakh_operations, jakh_resources and jakh_workflow): the
-  site store's stock, the items lent to the project (its returnable items on site), bookings still allocated or in
+  site store's stock (its internal locations, less the items lent to any project and the plant yard), the items lent
+  to the project (its returnable items on site), bookings still allocated or in
   draft, hire-ins not closed or cancelled (the bookings of their hired units go with them: the off-hire ends them),
   transfers from or to the project not received or cancelled, and the demobilisation tasks of an approved
   mobilisation plan still to do. Read as superuser, in words with quantities and statuses, never amounts.
+- **A site store is one project's own.** A project's "Site store" is never another project's (stores two older
+  projects already share stay until one leaves), never the warehouse of the plant yard (nor is the yard chosen inside
+  a site store), and is changed or cleared only once it holds nothing, so stock is never left in a store no project
+  answers for. Nothing is scrapped from a site store or a project's returnable items: stock bought for a project is
+  charged to it only when issued, so what was used up or wasted is issued to its WBS line on a material request (the
+  project carries its cost), and lent items lost or damaged are written off as such.
 - **Final closure (design 2.3 closeout row).** A final account is approved and closed only when that list is empty:
   the refusal names what is left ("Clear the site before final closure: Returnable items on site: 30 Units of
   scaffold tube; Transfer TRF-0004: In transit; ..."), the first eight and how many more. Allocated bookings were
@@ -1168,15 +1177,21 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   transfer" (the plant team, the project's manager or a Director, with their own rights) raises one draft transfer
   back to the yard for the machines still booked and the items no transfer holds yet (by serial or lot number where
   tracked), with the haulage charged to this project (decision 8); it may be pointed at another project before it is
-  sent for consent. Hired units go back to their supplier at the off-hire, not to the yard; labour crews' bookings are
-  completed by the project manager; store stock is moved, returned or scrapped by stores with native stock
-  operations. "Check the site again" lists what turned up since. The plan is demobilised once the site is cleared
+  sent for consent. It lists each machine once (a machine booked to the project twice is one line) and is the plan's
+  company's, whichever company the caller works in. Hired units go back to their supplier at the off-hire, not to the
+  yard; labour crews' bookings are completed by the project manager; store stock is moved to the yard or another store,
+  or returned to its supplier, by stores with native stock operations, and what was used up or wasted is charged to
+  the project: "Charge to the project" on its line opens a material request for the quantity left, from its store
+  (project managers, Directors and procurement raise it; it is approved and issued as any material request). "Check
+  the site again" lists what turned up since. Listing and preparing the transfer lock the plan, so two people at once
+  never list a thing twice. The plan is demobilised once the site is cleared
   (the closure list above, its demobilisation tasks included) and its removal items are not still waiting.
 - **Plan states.** Demobilising and Demobilised follow Mobilised; both count as approved for the set-up checklist and
   for requests raised from the plan.
 - **Rights.** No ACL widened for plant or stores. Demobilisation lines are read by the plan's readers (Directors,
-  project managers, planners, Finance, commercial staff, the plant team, Quality / HSE, auditors) and written by the
-  server only. The salvage credits menu is Finance's (project accountants through Finance & Accounting) and
+  project managers, planners, Finance and auditors all of them; the plant team all but labour crews' bookings, as it
+  reads plant bookings only; commercial staff and Quality / HSE, who read neither bookings nor hire-ins, the lines of
+  items and store stock only) and written by the server only. The salvage credits menu is Finance's (project accountants through Finance & Accounting) and
   auditors'.
 - **Not yet:** a store-stock line does not raise the stock move for stores (they use native operations); demobilising
   a project with no mobilisation plan has no demobilisation list, though final closure still checks its site; removal

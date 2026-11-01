@@ -21398,3 +21398,65 @@ msgstr "من قدّم الإرجاع بالقيمة المقدّرة."
 #: code:addons/jakh_operations/models/material_workflow.py:0
 msgid "You assessed or approved %s: another member of Finance approves its salvage credit."
 msgstr "أنت من قيّم %s أو اعتمده: يعتمد قيد القيمة المستردة عضو آخر في المالية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement.py:0
+msgid "Your access to business records is read-only."
+msgstr "صلاحيتك على سجلات العمل للقراءة فقط."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__assessor_ids
+msgid "Value set by"
+msgstr "حدّد القيمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__assessor_ids
+msgid "Who set the credit, the value recovered or the assessment of this return, or submitted it at assessed value: none of them approves its salvage credit."
+msgstr "من حدّد طريقة القيد أو القيمة المستردة أو تقييم هذا الإرجاع، أو قدّمه بالقيمة المقدّرة: لا يعتمد أيٌّ منهم قيد القيمة المستردة الخاص به."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__salvage_activity_ids
+msgid "Salvage credit to-dos"
+msgstr "مهام قيد القيمة المستردة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__salvage_status__rejected
+msgid "Not credited"
+msgstr "لم يُقيَّد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Approve the salvage credit"
+msgstr "اعتمد قيد القيمة المستردة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "%s was approved at assessed value: Finance approves its salvage credit before the store takes the items back."
+msgstr "اعتُمد %s بالقيمة المقدّرة: تعتمد المالية قيد القيمة المستردة الخاص به قبل أن يستلم المخزن المواد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "%(store)s is the site store of %(project)s: each project has its own site store."
+msgstr "%(store)s هو مخزن موقع %(project)s: لكل مشروع مخزن موقعه الخاص."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "%(store)s still holds stock of %(project)s: move it, return it to its supplier or issue it on a material request before the project changes its site store."
+msgstr "ما زال %(store)s يحوي مخزونًا لـ %(project)s: انقله أو أعده إلى مورّده أو اصرفه بطلب مواد قبل أن يغيّر المشروع مخزن موقعه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_closeout.py:0
+msgid "%(location)s holds items lent to %(project)s: those lost or damaged are written off as such (Lost or damaged items), not scrapped."
+msgstr "يحوي %(location)s مواد معارة إلى %(project)s: يُشطب المفقود أو التالف منها بصفته تلك (المواد المفقودة أو التالفة)، ولا يُتلف."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_closeout.py:0
+msgid "%(location)s is the site store of %(project)s: issue what was used up or wasted there to its WBS line on a material request, so the project carries its cost, or move it to the yard or another store. Nothing is scrapped from a site store."
+msgstr "%(location)s هو مخزن موقع %(project)s: اصرف ما استُهلك أو هُدر فيه على بند هيكل تجزئة العمل الخاص به بطلب مواد ليتحمّل المشروع تكلفته، أو انقله إلى الساحة أو إلى مخزن آخر. لا يُتلف شيء من مخزن الموقع."

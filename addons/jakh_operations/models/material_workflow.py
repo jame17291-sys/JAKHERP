@@ -6,14 +6,20 @@ credited at its assessed value instead of its issue cost: the return says what s
 worth and why, the project manager approves the return, and Finance approves that value before the items are taken
 back. The native return move is then valued at that share of the issue's value, so its stock journal, the store's
 stock value and the project's credit in the ledger all carry the assessed value; the rest of the issue cost stays
-with the project. Nothing is credited before Finance approves.
+with the project. Nothing is credited before Finance approves. Separation of duties (critique 4): nobody who set the
+value or the assessment (on creating the return or editing its draft), submitted it, approved it or decided a step of
+its approval route approves its salvage credit, and managed read-only users neither approve nor reject it. Once the
+return is approved, each member of Finance who may approve the credit gets a to-do, closed when one of them decides.
 """
 import math
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
-from .procurement import FINANCIAL, form_action, lock_records, require_role
+from .procurement import FINANCIAL, form_action, lock_records, refuse_read_only, require_role
 from .construction_dimensions import check_dimensions
+
+# What sets the value a return credits the project with (plan M4): whoever writes it does not approve its salvage credit.
+ASSESSMENT = ('valuation', 'recoverable_percent', 'assessment_note')
 
 
 # Only native/private stock workflow calls can carry these Python identities.
@@ -541,9 +547,16 @@ class MaterialReturn(models.Model):
                                   help='At assessed value: the condition of the items and how their value was assessed.')
     assessed_by = fields.Many2one('res.users', string='Assessed by', readonly=True, copy=False,
                                   help='Who submitted the return at assessed value.')
+    assessor_ids = fields.Many2many('res.users', 'jakh_material_return_assessor_rel', 'material_return_id', 'user_id',
+                                    string='Value set by', readonly=True, copy=False,
+                                    help='Who set the credit, the value recovered or the assessment of this return, or submitted it at '
+                                         'assessed value: none of them approves its salvage credit.')
+    salvage_activity_ids = fields.Many2many('mail.activity', 'jakh_material_return_salvage_activity_rel', 'material_return_id',
+                                            'activity_id', string='Salvage credit to-dos', readonly=True, copy=False)
     salvage_approved_by = fields.Many2one('res.users', string='Salvage credit approved by', readonly=True, copy=False)
     salvage_approved_at = fields.Datetime(string='Salvage credit approved on', readonly=True, copy=False)
-    salvage_status = fields.Selection([('none', 'Not needed'), ('to_approve', 'Waiting for Finance'), ('approved', 'Approved by Finance')],
+    salvage_status = fields.Selection([('none', 'Not needed'), ('to_approve', 'Waiting for Finance'), ('approved', 'Approved by Finance'),
+                                       ('rejected', 'Not credited')],
                                       string='Salvage credit', compute='_compute_salvage_status', store=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     issue_value = fields.Monetary(string='Issue cost of the quantity', compute='_compute_values', compute_sudo=True, groups=FINANCIAL,
@@ -552,13 +565,16 @@ class MaterialReturn(models.Model):
                                    help='At issue cost, the issue cost of the quantity; at assessed value, its assessed share.')
     _server_fields = {'state', 'approved_by', 'approved_at', 'picking_ids', 'material_request_id',
                       'project_id', 'company_id', 'contract_line_id', 'location_id', 'wbs_id', 'product_id', 'uom_id',
-                      'assessed_by', 'salvage_approved_by', 'salvage_approved_at', 'salvage_status', 'issue_value', 'credit_value'}
+                      'assessed_by', 'salvage_approved_by', 'salvage_approved_at', 'salvage_status', 'issue_value', 'credit_value',
+                      'assessor_ids', 'salvage_activity_ids'}
     _jakh_audit_fields = ('name', 'quantity', 'reason', 'evidence_attachment_ids', 'valuation', 'recoverable_percent', 'assessment_note')
 
-    @api.depends('valuation', 'salvage_approved_at')
+    @api.depends('valuation', 'salvage_approved_at', 'state')
     def _compute_salvage_status(self):
         for row in self:
-            row.salvage_status = 'none' if row.valuation != 'assessed' else 'approved' if row.salvage_approved_at else 'to_approve'
+            # A rejected return (by its project manager, or its value by Finance) credits nothing.
+            row.salvage_status = ('none' if row.valuation != 'assessed' else 'approved' if row.salvage_approved_at
+                                  else 'rejected' if row.state == 'rejected' else 'to_approve')
 
     @api.depends('issue_move_id', 'quantity', 'valuation', 'recoverable_percent')
     def _compute_values(self):
@@ -580,6 +596,10 @@ class MaterialReturn(models.Model):
                 raise ValidationError(_('A material return needs a finite positive quantity.'))
         records = super().create(values_list)
         records.project_id._jakh_assert_open()
+        # Its creator set its value when it starts at assessed value or with a share or assessment of its own, given or
+        # taken from the caller's defaults (plan M4). A return created at issue cost names nobody yet.
+        records.filtered(lambda record: record.valuation == 'assessed' or record.assessment_note
+                         or record.recoverable_percent != 100)._jakh_add_assessor()
         return records
 
     def write(self, values):
@@ -591,7 +611,15 @@ class MaterialReturn(models.Model):
             raise UserError(_('Submitted material returns are immutable.'))
         if 'quantity' in values and not math.isfinite(float(values['quantity'] or 0)):
             raise ValidationError(_('A material return needs a finite positive quantity.'))
-        return super().write(values)
+        result = super().write(values)
+        if set(values) & set(ASSESSMENT):
+            self._jakh_add_assessor()
+        return result
+
+    def _jakh_add_assessor(self):
+        """Record the current user among those who set the value of these draft returns."""
+        if self:
+            super(MaterialReturn, self).write({'assessor_ids': [Command.link(self.env.uid)]})
 
     def unlink(self):
         if self.filtered(lambda row: row.state != 'draft'):
@@ -621,6 +649,42 @@ class MaterialReturn(models.Model):
             if not company.jakh_salvage_credit:
                 raise ValidationError(_('Returns at assessed value are not the policy of %s: Finance allows them in Purchase settings '
                                         '(Salvage credit on material returns).', company.name))
+
+    def _jakh_salvage_excluded(self):
+        """Who may not approve the salvage credit of this return (critique 4): whoever set its value or assessment,
+        submitted it or approved it, and whoever decided a step of its approval route, or submitted it there."""
+        self.ensure_one()
+        row = self.sudo()
+        requests = self.env['jakh.approval.request'].sudo().search([('res_model', '=', self._name), ('res_id', '=', self.id)])
+        decisions = requests.decision_ids.filtered(lambda decision: decision.decision != 'skipped')
+        return (row.assessor_ids | row.assessed_by | row.approved_by | requests.submitted_by_id
+                | decisions.user_id | decisions.acting_for_id)
+
+    def _jakh_salvage_todos(self):
+        """A to-do for each member of Finance who may approve the salvage credit of this approved return and read it: My
+        Approvals lists the return's own route only, so Finance would not otherwise know it waits (plan M4)."""
+        self.ensure_one()
+        _ = self.env._
+        excluded = self._jakh_salvage_excluded()
+        finance = self.env.ref('jakh_core.group_finance').sudo().all_user_ids.filtered(
+            lambda user: user.active and not user.share and self.company_id in user.company_ids
+            and not (user.jakh_access_managed and user.jakh_access_readonly)) - excluded
+        activities = self.env['mail.activity']
+        for user in finance.sorted('id'):
+            if not self.with_user(user).has_access('read'):
+                continue
+            activities |= self.sudo().activity_schedule(
+                'mail.mail_activity_data_todo', user_id=user.id, summary=_('Approve the salvage credit'),
+                note=_('%s was approved at assessed value: Finance approves its salvage credit before the store takes the items back.',
+                       self.name))
+        super(MaterialReturn, self.sudo()).write({'salvage_activity_ids': [Command.set(activities.ids)]})
+
+    def _jakh_close_salvage_todos(self):
+        """Finance decided the salvage credit: its to-dos are closed."""
+        for row in self.sudo():
+            todos = row.salvage_activity_ids.exists()
+            super(MaterialReturn, row).write({'salvage_activity_ids': [Command.clear()]})
+            todos.unlink()
 
     def _jakh_check_salvage_approved(self):
         """Nothing returned at assessed value is credited before Finance approves that value."""
@@ -656,7 +720,7 @@ class MaterialReturn(models.Model):
                 if not (row.assessment_note or '').strip():
                     raise UserError(_('Say in the assessment what condition the items are in and how their value was assessed.'))
                 # Whoever assessed the value does not approve it (plan M4).
-                super(MaterialReturn, row).write({'assessed_by': self.env.uid})
+                super(MaterialReturn, row).write({'assessed_by': self.env.uid, 'assessor_ids': [Command.link(self.env.uid)]})
             row._transition(state='submitted')
         return True
 
@@ -681,23 +745,26 @@ class MaterialReturn(models.Model):
             if row.valuation == 'assessed':
                 row.message_post(body=_('Approved at assessed value: Finance approves its salvage credit before its items are taken '
                                         'back into the store.'))
+                row._jakh_salvage_todos()
         return True
 
     def action_approve_salvage(self):
         """Finance approves the assessed value of an approved return (decision 9): only then is it taken back into the
         store and the project credited, at that value. Finance reads returns only, so the approval is written as
-        superuser once its role and the separation of duties are checked."""
+        superuser once its role, read-only access and the separation of duties are checked."""
         require_role(self.env, ['group_finance'])
+        refuse_read_only(self.env)
         for row in self:
             # Finance reads returns: the lock checks read access.
             lock_records(row, budget=True); row.project_id._jakh_assert_open()
             if row.valuation != 'assessed' or row.state != 'approved' or row.salvage_approved_at:
                 raise UserError(_('Finance approves the salvage credit of an approved return at assessed value, once.'))
-            if self.env.user in (row.assessed_by | row.approved_by):
+            if self.env.user in row._jakh_salvage_excluded():
                 raise AccessError(_('You assessed or approved %s: another member of Finance approves its salvage credit.', row.name))
             row._jakh_check_salvage_policy()
             now = fields.Datetime.now()
             super(MaterialReturn, row.sudo()).write({'salvage_approved_by': self.env.uid, 'salvage_approved_at': now})
+            row._jakh_close_salvage_todos()
             self.env['jakh.audit.event']._append(row.company_id, 'material_return.salvage_approved', row, {
                 'issue_move_id': row.issue_move_id.id, 'quantity': row.quantity, 'recoverable_percent': row.recoverable_percent,
                 'credit_value': row.sudo().credit_value})
@@ -710,6 +777,7 @@ class MaterialReturn(models.Model):
         """Finance does not accept the assessed value: the return is rejected, and a new one is raised at issue cost or
         assessed again."""
         require_role(self.env, ['group_finance'])
+        refuse_read_only(self.env)
         for row in self:
             lock_records(row, budget=True)
             if row.valuation != 'assessed' or row.state != 'approved' or row.salvage_approved_at:
@@ -717,6 +785,7 @@ class MaterialReturn(models.Model):
             if row.picking_ids.filtered(lambda pick: pick.state not in ('done', 'cancel')):
                 raise UserError(_('Cancel the return transfer of %s first.', row.name))
             super(MaterialReturn, row.sudo()).write({'state': 'rejected'})
+            row._jakh_close_salvage_todos()
             self.env['jakh.audit.event']._append(row.company_id, 'material_return.salvage_rejected', row, {
                 'issue_move_id': row.issue_move_id.id, 'quantity': row.quantity, 'recoverable_percent': row.recoverable_percent})
             row.sudo().message_post(body=_('Salvage credit rejected by %s: raise a new return, at issue cost or assessed again.',

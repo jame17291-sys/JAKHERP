@@ -6,13 +6,16 @@ machines booked to it, its hire-ins, the items lent to it and its store's stock.
 transfer, off-hire requested, gone); the return transfer takes the machines and items back to the yard; the plan's
 removal items are raised; and the plan is demobilised only once the site is cleared and its demobilisation tasks are
 done. Final closure of the project waits for the same: returnable items still on site, a transfer still open or a
-demobilisation task still to do keep the final account from being approved. The clock is frozen on 2 November 2026."""
+demobilisation task still to do keep the final account from being approved. A site store is one project's own: it is
+left or changed only once empty, never the plant yard's warehouse, and nothing is scrapped from it (what was wasted is
+charged to the project on a material request). Lines name a labour crew only to those who read labour bookings. The
+clock is frozen on 2 November 2026."""
 from datetime import date, datetime, time, timedelta
 
 from freezegun import freeze_time
 
 from odoo import Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -41,6 +44,8 @@ class TestDemobilisation(TransactionCase):
         cls.plant_two = user('plant.two', 'jakh_core.group_plant')
         cls.buyer = user('buyer', 'jakh_core.group_procurement')
         cls.engineer = user('engineer', 'jakh_core.group_technical')
+        cls.commercial = user('commercial', 'jakh_core.group_commercial')
+        cls.quality = user('quality', 'jakh_core.group_quality')
         cls.calendar = cls.env['resource.calendar'].create({
             'name': 'QA demobilisation site week', 'company_id': cls.company.id,
             'attendance_ids': [Command.clear()] + [Command.create({'dayofweek': str(day), 'duration_hours': 8, 'hour_from': 0, 'hour_to': 0})
@@ -197,6 +202,10 @@ class TestDemobilisation(TransactionCase):
         lines = plan.sudo().demob_line_ids
         lines.invalidate_recordset()
         return {(line.kind, line.name): line for line in lines}
+
+    def route(self, record):
+        return self.env['jakh.approval.request'].sudo().search([('res_model', '=', record._name), ('res_id', '=', record.id)],
+                                                                order='id desc', limit=1)
 
     # Tests.
 
@@ -365,3 +374,138 @@ class TestDemobilisation(TransactionCase):
         self.lend(self.project, 5)
         kinds = [item['kind'] for item in self.project._jakh_open_on_site()]
         self.assertEqual(kinds, ['stock', 'returnable', 'booking', 'hire'])
+
+    def test_a_site_store_is_one_projects_own(self):
+        store = self.project.jakh_warehouse_id
+        Quant = self.env['stock.quant']
+        Quant._update_available_quantity(self.cement, store.lot_stock_id, 25)
+        # Its project does not leave it, or move to another store, while it holds stock: that stock would be left behind.
+        empty = self.env['stock.warehouse'].create({'name': 'QA demob empty store', 'code': 'QDME', 'company_id': self.company.id})
+        for value in (False, empty.id):
+            with self.subTest(store=value), self.assertRaisesRegex(UserError, 'still holds stock'), self.cr.savepoint():
+                self.project.with_user(self.director).write({'jakh_warehouse_id': value})
+        # Another project never takes it, and no site store is the plant yard's warehouse, nor the yard in a site store.
+        other = self.env['project.project'].with_user(self.director).create({
+            'name': 'QA demob neighbour', 'company_id': self.company.id, 'privacy_visibility': 'employees', 'user_id': self.pm.id})
+        with self.assertRaisesRegex(ValidationError, 'each project has its own site store'), self.cr.savepoint():
+            other.with_user(self.director).write({'jakh_warehouse_id': store.id})
+        with self.assertRaisesRegex(ValidationError, 'holds the plant yard'), self.cr.savepoint():
+            other.with_user(self.director).write({'jakh_warehouse_id': self.warehouse.id})
+        with self.assertRaisesRegex(ValidationError, 'outside every project'), self.cr.savepoint():
+            self.company.write({'jakh_plant_yard_location_id': store.lot_stock_id.id})
+        # Nothing is scrapped from it, nor from the items lent to the project: the project would never carry that cost.
+        for location in (store.lot_stock_id, self.project.jakh_returnable_location_id):
+            scrap = self.env['stock.move'].create({
+                'product_id': self.cement.id, 'product_uom_qty': 5, 'uom_id': self.cement.uom_id.id, 'company_id': self.company.id,
+                'location_id': location.id, 'location_dest_id': self.company.scrap_location_id.id})
+            with self.subTest(location=location.name), self.assertRaisesRegex(UserError, 'not scrapped|Nothing is scrapped'), \
+                    self.cr.savepoint():
+                scrap._action_scrap()
+        # What was wasted is charged to the project on a material request, from its demobilisation line.
+        plan = self.plan(self.project)
+        plan.action_create_requests()
+        plan.action_start_demobilisation()
+        line = self.lines(plan)['stock', self.cement.display_name]
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            line.with_user(self.plant).action_charge_to_project()
+        context = line.with_user(self.pm).action_charge_to_project()['context']
+        self.assertEqual((context['default_project_id'], context['default_product_id'], context['default_quantity'],
+                          context['default_source_location_id']), (self.project.id, self.cement.id, 25, store.lot_stock_id.id))
+        consumption = self.env['stock.location'].create({'name': 'QA demob wasted on site', 'usage': 'inventory', 'company_id': self.company.id})
+        demand = self.env['jakh.material.request'].with_user(self.pm).with_context(context).create({
+            'wbs_id': self.prelims.id, 'consumption_location_id': consumption.id})
+        self.assertEqual((demand.project_id, demand.product_id, demand.quantity, demand.source_location_id, demand.state),
+                         (self.project, self.cement, 25, store.lot_stock_id, 'draft'))
+        # An older store two projects share: items lent to one are never the other's store stock, and either may leave it.
+        self.env.cr.execute('UPDATE project_project SET jakh_warehouse_id = %s WHERE id = %s', [store.id, other.id])
+        other.invalidate_recordset(['jakh_warehouse_id'])
+        Quant._update_available_quantity(self.tube, other._jakh_returnable_location(), 6)
+        self.assertEqual([item['label'] for item in self.project._jakh_open_on_site() if item['kind'] in ('stock', 'returnable')],
+                         ['Site store: 25 Units of QA demob cement bag'])
+        self.assertEqual([(item['kind'], item['quantity']) for item in other._jakh_open_on_site()], [('stock', 25), ('returnable', 6)])
+        other.with_user(self.director).write({'jakh_warehouse_id': False})
+        self.assertFalse(other.jakh_warehouse_id)
+        # Once empty, the project may move to another store.
+        Quant._update_available_quantity(self.cement, store.lot_stock_id, -25)
+        self.project.with_user(self.director).write({'jakh_warehouse_id': empty.id})
+        self.assertEqual(self.project.jakh_warehouse_id, empty)
+
+    def test_labour_crews_are_named_only_to_their_readers(self):
+        crew = self.env['jakh.site.resource'].create({'name': 'QA demob shuttering crew', 'kind': 'labour', 'source_reference': 'QA-DMB-CREW'})
+        crew_booking = self.env['jakh.resource.assignment'].with_user(self.director).create({
+            'name': 'QA demob crew booking', 'resource_id': crew.id, 'project_id': self.project.id, 'wbs_id': self.frame.id,
+            'start_at': dubai(date(2026, 10, 1), 7), 'end_at': dubai(date(2026, 12, 31), 18), 'site_reference': 'QA plot'})
+        crew_booking.action_approve()
+        self.book(self.digger, dubai(date(2026, 10, 1), 7), dubai(date(2027, 3, 31), 18))
+        self.env['stock.quant']._update_available_quantity(self.cement, self.project.jakh_warehouse_id.lot_stock_id, 4)
+        plan = self.plan(self.project)
+        plan.action_create_requests()
+        plan.action_start_demobilisation()
+        lines = plan.sudo().demob_line_ids
+        crew_line = lines.filtered(lambda line: line.sudo().assignment_id == crew_booking)
+        self.assertTrue(crew_line.labour)
+        Line = self.env['jakh.demobilisation.line']
+        visible = lambda user: Line.with_user(user).search([('plan_id', '=', plan.id)])
+        self.assertEqual(visible(self.pm), lines)
+        self.assertEqual(visible(self.director), lines)
+        # The plant team reads plant bookings only; commercial staff and Quality / HSE read no booking: items and stock only.
+        self.assertEqual(visible(self.plant), lines - crew_line)
+        for user in (self.commercial, self.quality):
+            with self.subTest(user=user.login):
+                self.assertEqual(visible(user), lines.filtered(lambda line: line.kind in ('returnable', 'stock')))
+                self.assertTrue(plan.with_user(user).demob_line_ids)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            crew_line.with_user(self.plant).action_open()
+        self.assertNotIn(crew.display_name, plan.with_user(self.plant).demob_line_ids.mapped('name'))
+
+    def test_the_return_transfer_lists_each_machine_once_in_the_plans_company(self):
+        # The excavator is booked to the project twice, back to back.
+        first = self.book(self.digger, dubai(date(2026, 10, 1), 7), dubai(date(2026, 12, 31), 18))
+        second = self.book(self.digger, dubai(date(2027, 1, 1), 7), dubai(date(2027, 3, 31), 18))
+        plan = self.plan(self.project)
+        plan.action_create_requests()
+        plan.action_start_demobilisation()
+        self.assertEqual(plan.sudo().demob_line_ids.assignment_id, first | second)
+        # A Director working in another company prepares it: the transfer is the plan's company's, the machine listed once.
+        sister = self.env['res.company'].create({'name': 'QA demob sister company'})
+        self.director.write({'company_ids': [Command.link(sister.id)]})
+        action = plan.with_user(self.director).with_context(allowed_company_ids=[sister.id, self.company.id],
+                                                             default_company_id=sister.id).action_prepare_return_transfer()
+        transfer = self.env['jakh.equipment.transfer'].browse(action['res_id'])
+        self.assertEqual((transfer.company_id, transfer.line_ids.equipment_id, len(transfer.line_ids)), (self.company, self.digger, 1))
+        transfer.with_user(self.plant).write({'transport_mode': 'supplier'})
+        transfer.with_user(self.plant).action_submit()
+        self.assertEqual(transfer.state, 'submitted')
+
+    def test_removal_machines_are_requested_at_demobilisation(self):
+        plan = self.env['jakh.mobilisation.plan'].with_user(self.pm).create({
+            'project_id': self.project.id, 'mobilisation_date': date(2026, 10, 1), 'duration_months': 6, 'wbs_id': self.prelims.id})
+        low_bed = self.env['jakh.mobilisation.item'].with_user(self.pm).create({
+            'plan_id': plan.id, 'name': 'QA low-bed taking the cabins away', 'charge_type': 'removal', 'quantity': 1,
+            'equipment_category_id': self.env.ref('jakh_resources.equipment_type_low_beds').id, 'prelims_heading': 'site_establishment',
+            'wbs_id': self.prelims.id, 'unit_cost': 900})
+        self.assertEqual(low_bed.kind, 'machine')
+        plan.action_submit()
+        plan.with_user(self.director).action_approve()
+        plan.action_create_requests()
+        self.assertEqual(low_bed.status, 'later')
+        self.assertFalse(low_bed.sudo().request_line_id)
+        plan.action_start_demobilisation()
+        # One equipment request from demobilisation day for a month, submitted with its need approved on the plan.
+        line = low_bed.sudo().request_line_id
+        request = line.request_id
+        self.assertEqual((request.origin, request.mobilisation_plan_id, request.state, request.required_date),
+                         ('mobilisation', plan, 'submitted', date(2026, 11, 2)))
+        self.assertEqual((line.equipment_category_id, line.date_from, line.date_to, line.wbs_id),
+                         (self.env.ref('jakh_resources.equipment_type_low_beds'), date(2026, 11, 2), date(2026, 12, 1), self.prelims))
+        self.assertIn('Demobilisation of mobilisation plan', request.reason)
+        # Its progress is read anew (a computed field without dependencies keeps its value within one transaction).
+        low_bed.invalidate_recordset(['status'])
+        self.assertEqual(low_bed.status, 'requested')
+        route = self.route(request)
+        self.assertEqual(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped').step_name, 'Project manager review')
+        self.assertEqual(route.step_id.name, 'Plant sourcing')
+        self.assertTrue(request._jakh_need_reviewed())
+        # It waits: the plan is not demobilised until it is fulfilled or cancelled.
+        with self.assertRaisesRegex(UserError, 'Removal items not fulfilled yet: QA low-bed taking the cabins away'), self.cr.savepoint():
+            plan.action_mark_demobilised()

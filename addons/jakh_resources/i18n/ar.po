@@ -9704,3 +9704,15 @@ msgstr "الاستئجار الخارجي %(hire)s من %(supplier)s: %(state)s"
 #: code:addons/jakh_resources/models/site_closeout.py:0
 msgid "Transfer %(transfer)s: %(state)s"
 msgstr "النقل %(transfer)s: %(state)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/site_closeout.py:0
+msgid "%s holds the plant yard: a project's site store is a warehouse of its own."
+msgstr "يحوي %s ساحة المعدات: مخزن موقع المشروع مستودع خاص به."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/site_closeout.py:0
+msgid "%(yard)s is in %(store)s, the site store of %(project)s: choose a plant yard outside every project's site store."
+msgstr "%(yard)s يقع في %(store)s، مخزن موقع %(project)s: اختر ساحة معدات خارج مخازن مواقع المشاريع كلها."

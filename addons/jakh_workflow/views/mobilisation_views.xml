@@ -187,7 +187,7 @@
             </field>
           </page>
           <page string="Demobilisation" name="demobilisation" invisible="state not in ('demobilising', 'demobilised')">
-            <div class="alert alert-info" role="status" invisible="state != 'demobilising'">What is still on the site, from its bookings, hire-ins, returnable items and store. Each line follows its records: machines and items go back on a transfer, hire-ins are off-hired and closed, store stock is moved or written off by stores. The plan is demobilised, and the project can be closed, once nothing is left and its demobilisation tasks are done.</div>
+            <div class="alert alert-info" role="status" invisible="state != 'demobilising'">What is still on the site, from its bookings, hire-ins, returnable items and store. Each line follows its records: machines and items go back on a transfer, hire-ins are off-hired and closed, store stock is moved or returned by stores, and what was used up or wasted is charged to the project on a material request (nothing is scrapped from a site store). The plan is demobilised, and the project can be closed, once nothing is left and its demobilisation tasks are done.</div>
             <field name="demob_open_count" invisible="1"/>
             <field name="demob_line_ids" readonly="1">
               <list create="false" edit="false" delete="false">
@@ -196,6 +196,9 @@
                 <field name="transfer_id" optional="show"/><field name="status_detail"/>
                 <field name="status" widget="badge" decoration-success="status == 'done'" decoration-info="status == 'under_way'"/>
                 <button name="action_open" type="object" string="Open the record" icon="fa-folder-open-o"/>
+                <button name="action_charge_to_project" type="object" string="Charge to the project" icon="fa-file-text-o"
+                        invisible="kind != 'stock' or status == 'done'"
+                        groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement"/>
               </list>
             </field>
           </page>

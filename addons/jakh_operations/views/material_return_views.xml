@@ -26,6 +26,7 @@
           <field name="issue_value" groups="jakh_core.group_financial"/>
           <field name="credit_value" groups="jakh_core.group_financial"/>
           <field name="assessed_by" invisible="not assessed_by"/>
+          <field name="assessor_ids" widget="many2many_tags" invisible="not assessor_ids"/>
           <field name="salvage_approved_by" invisible="not salvage_approved_by"/><field name="salvage_approved_at" invisible="not salvage_approved_at"/>
         </group>
         <field name="assessment_note" readonly="state != 'draft'" invisible="valuation != 'assessed'" colspan="2"/>

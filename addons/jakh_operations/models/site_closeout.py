@@ -9,11 +9,19 @@ demobilisation lines.
 Each item says what is left in words (quantities and statuses, never amounts) and names what it is about: its kind,
 and the record, or the product and location with the quantity held. The list is read as superuser: whoever closes a
 project or demobilises a site may not read every store and booking, and the words carry no money.
+
+The site store is the project's own warehouse (stores.py): one project's only, changed or cleared only once it holds
+nothing, and never the warehouse of the plant yard (jakh_resources). Its stock is what sits in its internal locations
+less the items lent to any project ("Returnable items on site", which are counted as the project's returnable items
+only on that project) and less the plant yard. Nothing is scrapped from a site store: what is used up or wasted there
+is issued to its WBS line on a material request, so the project carries its cost (stock is charged to a project only
+when issued); lent items lost or damaged are written off as such (jakh_resources).
 """
 from datetime import UTC
 from zoneinfo import ZoneInfo
 
 from odoo import models
+from odoo.exceptions import UserError
 
 # The kinds of what is still on a site, in the order the closure refusal lists them.
 SITE_KINDS = ('stock', 'returnable', 'booking', 'hire', 'transfer', 'task')
@@ -39,8 +47,9 @@ class Project(models.Model):
     _inherit = 'project.project'
 
     def _jakh_site_locations(self):
-        """(store locations, returnable locations) of the project: its site store's internal locations, less those for
-        returnable items, which sit beside its stock (critique 33)."""
+        """(store locations, returnable locations) of the project: its site store's internal locations, less every
+        location for items lent to a project, which sit beside its stock (critique 33); and its own returnable items'
+        location, wherever it is."""
         self.ensure_one()
         project = self.sudo()
         Location = self.env['stock.location'].sudo()
@@ -49,6 +58,10 @@ class Project(models.Model):
             returnable = Location.search([('id', 'child_of', project.jakh_returnable_location_id.id)])
         if project.jakh_warehouse_id:
             store = Location.search([('id', 'child_of', project.jakh_warehouse_id.view_location_id.id), ('usage', '=', 'internal')])
+            # Items lent to another project whose store an older project shares are that project's, not this store's.
+            lent = store.filtered('jakh_returnable_project_id')
+            if lent:
+                store -= Location.search([('id', 'child_of', lent.ids)])
         return store - returnable, returnable
 
     def _jakh_open_on_site(self):
@@ -81,3 +94,28 @@ class Project(models.Model):
                       end=booking.end_at.replace(tzinfo=UTC).astimezone(zone).strftime('%Y-%m-%d %H:%M'))
             items.append({'kind': 'booking', 'label': label, 'record': booking, 'product': False, 'quantity': 0.0, 'location': False})
         return items
+
+
+class StockMove(models.Model):
+    _inherit = 'stock.move'
+
+    def _action_scrap(self):
+        """Nothing is scrapped from a project's site store or its returnable items (plan M4). Stock bought for a project
+        is charged to it only when issued, so native scrap would take it away at the company's cost and the project's
+        CVR would never show it: what is used up or wasted is issued to its WBS line on a material request instead."""
+        moves = self.sudo()
+        sites = self.env['project.project'].sudo().with_context(active_test=False).search(
+            [('jakh_warehouse_id', 'in', moves.location_id.warehouse_id.ids)]) if moves.location_id.warehouse_id else self.env['project.project']
+        for move in moves:
+            location = move.location_id
+            if location.jakh_returnable_project_id:
+                raise UserError(self.env._('%(location)s holds items lent to %(project)s: those lost or damaged are written off as such '
+                                           '(Lost or damaged items), not scrapped.', location=location.display_name,
+                                           project=location.jakh_returnable_project_id.display_name))
+            project = sites.filtered(lambda site: site.jakh_warehouse_id == location.warehouse_id)[:1]
+            if project:
+                raise UserError(self.env._('%(location)s is the site store of %(project)s: issue what was used up or wasted there to its '
+                                           'WBS line on a material request, so the project carries its cost, or move it to the yard or '
+                                           'another store. Nothing is scrapped from a site store.', location=location.display_name,
+                                           project=project.display_name))
+        return super()._action_scrap()

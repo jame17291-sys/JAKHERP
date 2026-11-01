@@ -9,10 +9,12 @@ demobilisation lines:
 - hire-ins to off-hire: the plant team requests the off-hire and records the collection, and the hire-in is closed
   once its bills are in;
 - items lent to the project to return to the yard on a transfer;
-- what is left in the site store: stores move it to the yard or another store, return it to its supplier or scrap it
-  with the native stock operations. A reusable charged to the project in full comes back through a material return,
-  credited at its issue cost or, where the company's policy allows it, at its assessed value once Finance approves it
-  (the salvage credit of decision 9, jakh_operations).
+- what is left in the site store: stores move it to the yard or another store, or return it to its supplier, with the
+  native stock operations; what was used up or wasted is issued to its WBS line on a material request ("Charge to the
+  project" on its line), so the project carries its cost. Nothing is scrapped from a site store (jakh_operations
+  refuses it): stock bought for a project is charged to it only when issued. A reusable charged to the project in full
+  comes back through a material return, credited at its issue cost or, where the company's policy allows it, at its
+  assessed value once Finance approves it (the salvage credit of decision 9, jakh_operations).
 Each line shows how far it has got from those records, never from a box ticked by hand: To do, Under way (on a
 transfer, off-hire requested) or Done. "Prepare the return transfer" raises one draft transfer back to the yard for the
 machines and items no transfer holds yet, which the plant team or the project manager then sends for consent; its
@@ -28,7 +30,11 @@ demobilised once nothing is left on the site: the check final closure makes, so 
 is cleared and its demobilisation tasks are done.
 
 Rights (decision 3): nobody gains rights. Lines are written by the server; the return transfer is raised with the
-caller's own rights (the plant team, project managers and Directors prepare transfers).
+caller's own rights (the plant team, project managers and Directors prepare transfers). A line names a booking or a
+hire-in only to those who read them: the plant team reads no labour crew's line (it reads plant bookings only), and
+commercial staff and Quality / HSE, who read neither bookings nor hire-ins, read the lines of items and store stock
+only (access rows on the lines, whose names are computed as superuser). Listing and preparing the return transfer lock
+the plan, so two people checking the site at once never list a thing twice.
 """
 from datetime import timedelta
 
@@ -40,6 +46,7 @@ from odoo.tools.misc import clean_context
 
 from odoo.addons.jakh_operations.models.procurement import form_action, lock_records, require_role
 from odoo.addons.jakh_operations.models.site_closeout import quantity_words, site_summary
+from odoo.addons.jakh_operations.models.stores import REQUESTERS as MATERIAL_REQUESTERS
 from odoo.addons.jakh_resources.models.diary_plant import refuse_read_only
 from odoo.addons.jakh_resources.models.plant import BOOKING_READERS
 from odoo.addons.jakh_resources.models.site_closeout import OPEN_TRANSFERS
@@ -84,7 +91,8 @@ class MobilisationPlan(models.Model):
                 values = {'plan_id': plan.id, 'kind': kind, 'quantity': item['quantity']}
                 if kind == 'booking':
                     booking = item['record']
-                    values.update(assignment_id=booking.id, equipment_id=booking.resource_id.equipment_id.id)
+                    values.update(assignment_id=booking.id, equipment_id=booking.resource_id.equipment_id.id,
+                                  labour=booking.resource_id.kind != 'plant')
                     key = (kind, booking.id)
                 elif kind == 'hire':
                     values.update(hire_order_id=item['record'].id)
@@ -145,7 +153,8 @@ class MobilisationPlan(models.Model):
         require_role(self.env, EDITORS)
         refuse_read_only(self.env)
         for plan in self:
-            plan.check_access('read')
+            # Locked, so two checks at once never list a thing twice.
+            lock_records(plan, budget=True)
             if plan.state != 'demobilising':
                 raise UserError(self.env._('Check the site of a plan that is demobilising.'))
             added = plan._jakh_list_demobilisation()
@@ -163,17 +172,24 @@ class MobilisationPlan(models.Model):
         plan = self.with_context(clean_context(self.env.context))
         if not (self.env.user.has_group('jakh_core.group_plant') or plan._jakh_is_project_manager()):
             raise AccessError(_('The plant team, the project\'s manager or a Director sends the site back to the yard.'))
+        lock_records(plan, budget=True)
         if plan.state != 'demobilising':
             raise UserError(_('Prepare the return transfer of a plan that is demobilising.'))
         plan.project_id._jakh_assert_open()
         plan._jakh_list_demobilisation()
-        rows = []
+        # Each machine, and each item by serial or lot number, once: a machine booked twice to the project is one row.
+        rows, listed = [], set()
         for line in plan.sudo().demob_line_ids:
-            rows += line._jakh_transfer_rows()
+            for row in line._jakh_transfer_rows():
+                key = (row.get('equipment_id'), row.get('product_id'), row.get('lot_id'))
+                if key not in listed:
+                    listed.add(key)
+                    rows.append(row)
         if not rows:
             raise UserError(_('No machine or item on the site waits for a transfer: they are on transfers already, or back.'))
-        transfer = self.env['jakh.equipment.transfer'].create({
-            'from_project_id': plan.project_id.id, 'planned_at': fields.Datetime.now(),
+        # The plan's company, whichever company the caller works in, and no defaults from the caller's screen.
+        transfer = plan.env['jakh.equipment.transfer'].create({
+            'company_id': plan.company_id.id, 'from_project_id': plan.project_id.id, 'planned_at': fields.Datetime.now(),
             'condition_out': _('Demobilisation of mobilisation plan %s.', plan.name),
             'line_ids': [Command.create(row) for row in rows]})
         plan.message_post(body=_('Return transfer %(transfer)s prepared by %(user)s for %(count)s machines and items.',
@@ -213,6 +229,8 @@ class DemobilisationLine(models.Model):
     project_id = fields.Many2one(related='plan_id.project_id', store=True, string='Project')
     company_id = fields.Many2one(related='plan_id.company_id', store=True, string='Company')
     kind = fields.Selection(DEMOB_KINDS, string='What to do', required=True, readonly=True)
+    # Lines of labour crews' bookings are read only by those who read labour bookings (access rows).
+    labour = fields.Boolean(string='Labour crew', readonly=True, help='The booking of a labour crew, not of a machine.')
     name = fields.Char(string='What', compute='_compute_name', compute_sudo=True)
     # A booking deleted in draft, or a hire-in never made, leaves its line done (the link is cleared).
     assignment_id = fields.Many2one('jakh.resource.assignment', string='Booking', readonly=True, ondelete='set null',
@@ -350,6 +368,30 @@ class DemobilisationLine(models.Model):
             return rows
         left = held - sum(moving.mapped('quantity'))
         return [{'product_id': self.product_id.id, 'quantity': left}] if left > 0 and not self.uom_id.is_zero(left) else []
+
+    def action_charge_to_project(self):
+        """What is left in the site store and was used up or wasted is issued to its WBS line on a material request, so the
+        project carries its cost (nothing is scrapped from a site store): a new request for the product, the quantity
+        left and the store holding it. Whoever raises site material requests chooses the WBS line, BOQ item and building,
+        and where it was consumed; it is then approved and issued as any material request."""
+        self.ensure_one()
+        self.check_access('read')
+        require_role(self.env, MATERIAL_REQUESTERS)
+        refuse_read_only(self.env)
+        line = self.sudo()
+        if line.kind != 'stock':
+            raise UserError(self.env._('Charge store stock to the project: machines and items lent go back on a transfer.'))
+        held, quants = line._jakh_held()
+        if not line.product_id or line.uom_id.is_zero(held):
+            raise UserError(self.env._('Nothing of %s is left in the site store.', line.name or '-'))
+        source = quants.location_id if len(quants.location_id) == 1 else line.project_id.jakh_warehouse_id.lot_stock_id
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.material.request', 'view_mode': 'form', 'views': [(False, 'form')],
+                'target': 'current', 'name': self.env._('Charge to the project'),
+                'context': {'default_project_id': line.project_id.id, 'default_product_id': line.product_id.id,
+                            'default_quantity': held, 'default_source_location_id': source.id,
+                            'default_name': self.env._('%(product)s left at demobilisation', product=line.name),
+                            'default_reason': self.env._('Used up or wasted, left in the site store at demobilisation of %s.',
+                                                         line.plan_id.name)}}
 
     def action_open(self):
         """What the line is about: the transfer taking it away, its booking or hire-in, or the stock it holds."""

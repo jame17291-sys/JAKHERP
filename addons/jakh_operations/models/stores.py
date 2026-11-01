@@ -51,6 +51,37 @@ class Project(models.Model):
         if self.filtered(lambda project: project.jakh_returnable_wbs_id and project.jakh_returnable_wbs_id.project_id != project):
             raise ValidationError(_('Choose a WBS line of this project for its returnable items.'))
 
+    @api.constrains('jakh_warehouse_id')
+    def _check_site_store(self):
+        """A site store is one project's (plan M4): what it holds is that project's to clear before demobilisation and final
+        closure. Stores older projects already share stay as they are until one of them leaves."""
+        Project = self.sudo().with_context(active_test=False)
+        for project in self.filtered('jakh_warehouse_id'):
+            other = Project.search([('jakh_warehouse_id', '=', project.jakh_warehouse_id.id), ('id', '!=', project.id)], limit=1)
+            if other:
+                raise ValidationError(_('%(store)s is the site store of %(project)s: each project has its own site store.',
+                                        store=project.jakh_warehouse_id.display_name, project=other.display_name))
+
+    def write(self, values):
+        if 'jakh_warehouse_id' in values:
+            for project in self.filtered(lambda project: project.jakh_warehouse_id.id != (values['jakh_warehouse_id'] or False)):
+                project._jakh_check_store_empty()
+        return super().write(values)
+
+    def _jakh_check_store_empty(self):
+        """A project's site store is changed or cleared only once it holds nothing (plan M4), so stock is never left in a
+        store no project answers for. A store the project shares with another (older data) stays with that one."""
+        self.ensure_one()
+        project = self.sudo()
+        store = project.jakh_warehouse_id
+        if not store or project.with_context(active_test=False).search_count(
+                [('jakh_warehouse_id', '=', store.id), ('id', '!=', project.id)], limit=1):
+            return
+        locations, _returnable = self._jakh_site_locations()
+        if locations and self.env['stock.quant'].sudo().search_count([('location_id', 'in', locations.ids), ('quantity', '>', 0)], limit=1):
+            raise UserError(_('%(store)s still holds stock of %(project)s: move it, return it to its supplier or issue it on a material '
+                              'request before the project changes its site store.', store=store.display_name, project=project.display_name))
+
     def action_jakh_create_store(self):
         require_role(self.env, ['group_manager', 'group_project_manager', 'group_storekeeper'])
         return self._jakh_create_store()

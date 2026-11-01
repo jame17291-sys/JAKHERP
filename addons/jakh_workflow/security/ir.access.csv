@@ -80,9 +80,9 @@ demobilisation_line_manager,Directors read what demobilisation clears,jakh.demob
 demobilisation_line_pm,Project managers read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_project_manager,r,
 demobilisation_line_planner,Planners read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_planner,r,
 demobilisation_line_finance,Finance reads what demobilisation clears,jakh.demobilisation.line,jakh_core.group_finance,r,
-demobilisation_line_commercial,Commercial staff read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_commercial,r,
-demobilisation_line_plant,Plant team reads what demobilisation clears,jakh.demobilisation.line,jakh_core.group_plant,r,
-demobilisation_line_quality,Quality and HSE read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_quality,r,
+demobilisation_line_commercial,Commercial staff read the items and store stock demobilisation clears,jakh.demobilisation.line,jakh_core.group_commercial,r,"[('kind', 'in', ('returnable', 'stock'))]"
+demobilisation_line_plant,Plant team reads what demobilisation clears except labour crews,jakh.demobilisation.line,jakh_core.group_plant,r,"['|', ('kind', '!=', 'booking'), ('labour', '=', False)]"
+demobilisation_line_quality,Quality and HSE read the items and store stock demobilisation clears,jakh.demobilisation.line,jakh_core.group_quality,r,"[('kind', 'in', ('returnable', 'stock'))]"
 auditor_read_jakh_demobilisation_line,auditor read jakh demobilisation line,jakh.demobilisation.line,jakh_core.group_auditor,r,
 demobilisation_line_company,Demobilisation lines company scope,jakh.demobilisation.line,,crud,"[('company_id', 'in', company_ids)]"
 demobilisation_line_parent,Demobilisation lines follow their plan,jakh.demobilisation.line,,crud,"[('plan_id', 'access', 'read')]"
