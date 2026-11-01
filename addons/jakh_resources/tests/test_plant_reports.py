@@ -4,7 +4,14 @@ and while its inspection is valid, on every path that allocates; other plant nee
 rate goes to the plant-repairs location with no project; utilisation comes from approved site diaries; the plant team
 reads hours and units, never amounts; recovery against ownership cost and cost by machine are for financial roles;
 custody and the recharge log list what projects hold and were charged; the reports reach their designations under
-their menu names."""
+their menu names.
+
+The review fixes add: a certificate renewed as a new hr_skills row continues it; a lifting type naming no licence is
+booked with a warning and listed in the plant role centre, and a company lifting machine is never worked by "the
+supplier's operator"; the operator of an approved request line is named in the line's own dialog; fuel issues are
+read on readable projects only, are fuel from a company store, and keep their stock moves; leased plant shows no
+over (under) recovery; the recharge log tells accepted charges from those waiting for Finance and its accepted
+amounts are the ledger's internal hire cost; the menus match the access rows."""
 import importlib.util
 from datetime import date, datetime, time, timedelta
 
@@ -13,7 +20,7 @@ from freezegun import freeze_time
 from odoo import Command
 from odoo.exceptions import AccessError, UserError
 from odoo.modules.module import get_module_path
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools.safe_eval import safe_eval
 
@@ -153,15 +160,18 @@ class TestPlantReports(TransactionCase):
         return {entry['code'] for section in sections for entry in section['entries']}
 
     def stock_setup(self):
-        """Perpetual valuation, the plant-repairs consumption location, diesel and a spare part in the main store."""
-        category = self.env['product.category'].create({
-            'name': 'QA reports fuel and parts', 'jakh_tracking_class': 'consumable', 'property_valuation': 'real_time',
-            'property_cost_method': 'standard', 'property_stock_valuation_account_id': self.inventory.id,
-            'property_account_expense_categ_id': self.repairs_expense.id})
+        """Perpetual valuation, the plant-repairs consumption location, diesel (under Fuel and lubricants) and a spare
+        part in the main store."""
+        valuation = {'jakh_tracking_class': 'consumable', 'property_valuation': 'real_time', 'property_cost_method': 'standard',
+                     'property_stock_valuation_account_id': self.inventory.id, 'property_account_expense_categ_id': self.repairs_expense.id}
+        Category = self.env['product.category']
+        fuel = Category.create({'name': 'QA reports diesel', 'parent_id': self.env.ref('jakh_operations.product_category_fuel').id,
+                                **valuation})
+        parts = Category.create({'name': 'QA reports spare parts', **valuation})
         Product = self.env['product.product']
-        diesel = Product.create({'name': 'QA diesel', 'type': 'consu', 'is_storable': True, 'standard_price': 3, 'categ_id': category.id})
+        diesel = Product.create({'name': 'QA diesel', 'type': 'consu', 'is_storable': True, 'standard_price': 3, 'categ_id': fuel.id})
         filter_ = Product.create({'name': 'QA crane hydraulic filter', 'type': 'consu', 'is_storable': True, 'standard_price': 25,
-                                  'categ_id': category.id})
+                                  'categ_id': parts.id})
         warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.company.id)], limit=1)
         warehouse.int_type_id.write({'active': True})
         self.env['stock.location'].create({'name': 'QA reports plant repairs', 'usage': 'inventory', 'company_id': self.company.id,
@@ -198,6 +208,33 @@ class TestPlantReports(TransactionCase):
         short.with_user(self.pm).action_approve()
         self.assertEqual(short.state, 'approved')
         short.with_user(self.pm).action_cancel()
+        # A renewal is a new hr_skills row: from the day after the old certificate ends, it continues it (review fix);
+        # a day without a certificate between them still refuses.
+        renewing = self.operator('QA operator renewing in November', date(2025, 11, 11), date(2026, 11, 10))
+        Skill = self.env['hr.employee.skill']
+        renewal = {'employee_id': renewing.id, 'skill_type_id': self.certificates.id, 'skill_id': self.crane_licence.id,
+                   'skill_level_id': self.certificates.skill_level_ids.id}
+        gap = Skill.create({**renewal, 'valid_from': date(2026, 11, 12), 'valid_to': date(2027, 11, 11)})
+        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+            self.booking(self.crane, operator_mode='own', operator_employee_id=renewing.id).with_user(self.pm).action_approve()
+        gap.unlink()
+        Skill.create({**renewal, 'valid_from': date(2026, 11, 11), 'valid_to': date(2027, 11, 10)})
+        renewed = self.booking(self.crane, operator_mode='own', operator_employee_id=renewing.id)
+        renewed.with_user(self.pm).action_approve()
+        self.assertEqual(renewed.state, 'approved')
+        renewed.with_user(self.pm).action_cancel()
+        # A lifting type naming no licence cannot be checked: booked, with a warning in its history; but a company lifting
+        # machine is never worked by the supplier's operator, licences or not (review fix).
+        towers = self.env.ref('jakh_resources.equipment_type_tower_cranes')
+        self.assertFalse(towers._jakh_skills())
+        tower = self.machine('QA reports tower crane', towers)
+        with self.assertRaisesRegex(UserError, 'company plant'), self.cr.savepoint():
+            self.booking(tower, operator_mode='supplier').with_user(self.pm).action_approve()
+        unchecked = self.booking(tower)
+        unchecked.with_user(self.pm).action_approve()
+        self.assertEqual(unchecked.state, 'approved')
+        self.assertIn('name no operator licence', ' '.join(unchecked.message_ids.mapped('body')))
+        unchecked.with_user(self.pm).action_cancel()
         booking = self.booking(self.crane, operator_mode='own', operator_employee_id=self.certified.id)
         booking.with_user(self.pm).action_approve()
         self.assertEqual((booking.state, booking.operator_employee_id), ('approved', self.certified))
@@ -240,6 +277,27 @@ class TestPlantReports(TransactionCase):
         line.with_user(self.plant).write({'operator_employee_id': self.certified.id})
         line.with_user(self.plant)._jakh_check_sourcing()
         self.assertEqual(line._jakh_operator_values(), {'operator_mode': 'own', 'operator_employee_id': self.certified.id})
+        # Approved, the plant team (who reads the request and writes its lines) names another operator in the line's own
+        # dialog until the line is fulfilled; nothing else changes there. Fulfil books the unit with that operator.
+        request.with_user(self.pm).action_submit()
+        request.with_user(self.director).action_approve()
+        request.with_user(self.plant).action_approve()
+        self.assertEqual(request.state, 'approved')
+        self.assertFalse(request.with_user(self.plant).has_access('write'))
+        action = line.with_user(self.plant).action_jakh_open()
+        self.assertEqual((action['res_model'], action['res_id'], action['target']), (line._name, line.id, 'new'))
+        with Form(line.with_user(self.plant), view=action['views'][0][0]) as dialog:
+            self.assertTrue(dialog._get_modifier('date_to', 'readonly'))
+            self.assertFalse(dialog._get_modifier('operator_employee_id', 'readonly'))
+            dialog.operator_employee_id = self.certified_two
+        self.assertEqual(line.operator_employee_id, self.certified_two)
+        with self.assertRaisesRegex(UserError, 'decided'), self.cr.savepoint():
+            line.with_user(self.plant).write({'date_to': date(2026, 11, 25)})
+        request.with_user(self.plant).action_fulfil()
+        fulfilled = line.sudo().assignment_ids
+        self.assertEqual((fulfilled.state, fulfilled.operator_mode, fulfilled.operator_employee_id), ('approved', 'own', self.certified_two))
+        with self.assertRaisesRegex(UserError, 'decided'), self.cr.savepoint():
+            line.with_user(self.plant).write({'operator_employee_id': self.certified.id})
 
     # ------------------------------------------------------------------ Q05 utilisation from approved diaries
 
@@ -275,15 +333,21 @@ class TestPlantReports(TransactionCase):
 
     def test_recovery_against_ownership_cost_is_for_financial_roles_only(self):
         diesel, filter_, warehouse = self.stock_setup()
-        # Internal hire at 1,000 a day, two months charged and accepted by Finance.
+        # Internal hire at 1,000 a day, two months charged and accepted by Finance; a leased crane (decision 12) too.
         self.card(resource_id=self.crane.jakh_resource_ids.id, includes_fuel=True)
         booking = self.booking(self.crane, start=dubai(date(2026, 9, 1)), end=dubai(date(2026, 12, 31)), operator_mode='own',
                                operator_employee_id=self.certified.id)
         booking.with_user(self.pm).action_approve()
+        leased = self.machine('QA reports leased crane')
+        leased.jakh_resource_ids.write({'ownership': 'leased', 'owner_partner_id': self.supplier.id})
+        self.card(resource_id=leased.jakh_resource_ids.id)
+        leased_booking = self.booking(leased, start=dubai(date(2026, 9, 1)), end=dubai(date(2026, 12, 31)), operator_mode='own',
+                                      operator_employee_id=self.certified_two.id)
+        leased_booking.with_user(self.pm).action_approve()
         self.env['jakh.resource.charge'].with_user(self.plant).action_jakh_prepare_charges()
         charges = booking.charge_ids
         self.assertEqual(len(charges), 2)
-        charges.feed_id.with_user(self.finance).action_accept()
+        (charges | leased_booking.charge_ids).feed_id.with_user(self.finance).action_accept()
         self.env.invalidate_all()
         # Fuel inside its rate: stores issue it to the plant-repairs location, with no project fact (critique 42).
         Fuel = self.env['jakh.plant.fuel.issue']
@@ -291,11 +355,35 @@ class TestPlantReports(TransactionCase):
         facts_before = self.Entry.search_count([])
         with self.assertRaises(AccessError), self.cr.savepoint():
             issue.with_user(self.plant).action_jakh_issue()
+        # Only fuel, and only from the yard or a company store: never other stock, nor a project's site store (review fix).
+        not_fuel = Fuel.with_user(self.stores).create({'equipment_id': self.crane.id, 'product_id': filter_.id, 'quantity': 1})
+        with self.assertRaisesRegex(UserError, 'is not fuel'), self.cr.savepoint():
+            not_fuel.with_user(self.stores).action_jakh_issue()
+        self.project.with_user(self.director).action_jakh_create_store()
+        from_site = Fuel.with_user(self.stores).create({'equipment_id': self.crane.id, 'product_id': diesel.id, 'quantity': 10,
+                                                        'location_id': self.project.jakh_warehouse_id.lot_stock_id.id})
+        with self.assertRaisesRegex(UserError, 'site store'), self.cr.savepoint():
+            from_site.with_user(self.stores).action_jakh_issue()
+        (not_fuel | from_site).with_user(self.stores).unlink()
         issue.with_user(self.stores).action_jakh_issue()
         self.assertEqual((issue.state, issue.project_id, issue.sudo().cost, issue.issued_by), ('issued', self.project, 600, self.stores))
         self.assertEqual(self.Entry.search_count([]), facts_before)
         self.assertEqual(issue.sudo().move_id.location_dest_id.jakh_plant_repairs, True)
         self.assertNotIn('cost', Fuel.with_user(self.plant).fields_get())
+        # Its move keeps the issue Q06 counts as fuel: a stock user cannot move the link (review fix).
+        for value in (False, issue.id):
+            with self.subTest(value=value), self.assertRaises(AccessError), self.cr.savepoint():
+                issue.sudo().move_id.with_user(self.stores).write({'jakh_fuel_issue_id': value})
+        # The issue names the project the machine was booked to: only stores, the plant team, Finance, Directors and
+        # auditors read issues, on projects they may read, as the where-is withholds the name (review fix).
+        self.assertEqual(Fuel.with_user(self.plant).search([('equipment_id', '=', self.crane.id)]), issue)
+        for user in (self.engineer, self.pm):
+            with self.subTest(user=user.login), self.assertRaises(AccessError):
+                Fuel.with_user(user).search([])
+        self.assertNotIn('jakh_fuel_issue_ids', self.env['maintenance.equipment'].with_user(self.engineer).fields_get())
+        villas_stores = self.person('storekeeper', 'qa.plantrep.stores.villas', projects=self.other)
+        self.assertFalse(Fuel.with_user(villas_stores).search([('equipment_id', '=', self.crane.id)]))
+        self.assertFalse(self.crane.with_user(villas_stores).jakh_fuel_issue_ids)
         # A rate without fuel leaves it with the project, and hired units are fuelled under their hire.
         self.card(resource_id=self.crane_two.jakh_resource_ids.id, includes_fuel=False)
         self.booking(self.crane_two, operator_mode='own', operator_employee_id=self.certified.id).with_user(self.pm).action_approve()
@@ -326,7 +414,15 @@ class TestPlantReports(TransactionCase):
         posted = asset.line_ids.filtered(lambda line: line.state == 'posted')
         self.assertTrue(posted)
         Recovery = self.env['jakh.plant.recovery']
+        # Leased plant: its lease payments are not linked to the machine, so no over (under) recovery is shown for it,
+        # rather than all it recovers (review fix).
+        leased_rows = Recovery.with_user(self.finance).search([('equipment_id', '=', leased.id)])
+        self.assertEqual(sum(leased_rows.mapped('recovered_amount')), sum(leased_booking.charge_ids.mapped('amount')))
+        self.assertTrue(leased_rows and not any(leased_rows.mapped('cost_complete')))
+        [(leased_net,)] = Recovery.with_user(self.finance)._read_group([('equipment_id', '=', leased.id)], aggregates=['net_recovery:sum'])
+        self.assertFalse(leased_net)
         rows = Recovery.with_user(self.finance).search([('equipment_id', '=', self.crane.id)])
+        self.assertTrue(all(rows.mapped('cost_complete')))
         recovered = {row.date: row.recovered_amount for row in rows if row.recovered_amount}
         self.assertEqual(recovered, {charge.posting_date.replace(day=1): charge.amount for charge in charges})
         november = rows.filtered(lambda row: row.date == date(2026, 11, 1))
@@ -341,10 +437,25 @@ class TestPlantReports(TransactionCase):
         # Plant cost by machine (Q07): the ledger's facts that name the machine, for people with financial data.
         action = self.env['ir.actions.act_window']._for_xml_id('jakh_resources.action_plant_cost_by_machine')
         facts = self.Entry.with_user(self.pm).search(safe_eval(action['domain']) + [('entry_type', '=', 'actual_cost')])
-        self.assertEqual(set(facts.mapped('equipment_id')), {self.crane})
-        self.assertAlmostEqual(sum(facts.mapped('amount')), sum(charges.mapped('amount')), places=2)
+        self.assertEqual(set(facts.mapped('equipment_id')), {self.crane, leased})
+        self.assertAlmostEqual(sum(facts.mapped('amount')), sum((charges | leased_booking.charge_ids).mapped('amount')), places=2)
         with self.assertRaises(AccessError):
             self.Entry.with_user(self.plant).search(safe_eval(action['domain']))
+        # C07 tells accepted charges from those waiting for Finance: the accepted ones are, per project, the ledger's
+        # internal hire cost; the role centre counts them by the day they posted (review fix).
+        self.env['jakh.resource.charge'].with_user(self.plant).action_jakh_prepare_charges()
+        waiting = self.env['jakh.resource.charge'].sudo().search([('state', '=', 'prepared')])
+        self.assertTrue(waiting)
+        Log = self.env['jakh.plant.recharge.log'].with_user(self.finance)
+        logged = Log.search([('kind', '=', 'charge'), ('project_id', '=', self.project.id)])
+        self.assertEqual(set(logged.filtered(lambda row: row.charge_state == 'prepared').charge_id), set(waiting))
+        accepted = logged.filtered(lambda row: row.charge_state == 'accepted')
+        ledger = self.Entry.search([('project_id', '=', self.project.id), ('entry_type', '=', 'actual_cost'),
+                                    ('cost_source', '=', 'internal_hire')])
+        self.assertAlmostEqual(sum(accepted.mapped('amount')), sum(ledger.mapped('amount')), places=2)
+        self.assertAlmostEqual(sum(accepted.mapped('amount')), sum((charges | leased_booking.charge_ids).mapped('amount')), places=2)
+        kpis = {kpi['key']: kpi['value'] for kpi in self.env['jakh.dashboard'].with_user(self.finance)._jakh_plant_hire_kpis('year')}
+        self.assertAlmostEqual(kpis['hire_charged'], sum(accepted.mapped('amount')), places=2)
 
     # ------------------------------------------------------------------ role centre, menus and catalogue
 
@@ -365,6 +476,13 @@ class TestPlantReports(TransactionCase):
         self.assertIn('hire_charged', {kpi['key'] for kpi in self.env['jakh.dashboard'].with_user(self.finance)._jakh_plant_hire_kpis('month')})
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
         self.assertEqual((reminders['Requests waiting for sourcing'], reminders['Lifting equipment inspections lapsing within 30 days']), (1, 1))
+        # Lifting machine types naming no operator licence are listed, so the plant team sets them up (decision 14 checks
+        # nothing without them); lifting gear has no operator, and mobile cranes name theirs.
+        unlicensed = next(reminder for reminder in centre['reminders'] if reminder['label'] == 'Lifting equipment types naming no operator licence')
+        listed = self.env['maintenance.equipment.category'].search(unlicensed['domain'])
+        self.assertIn(self.env.ref('jakh_resources.equipment_type_tower_cranes'), listed)
+        self.assertFalse((self.cranes | self.env.ref('jakh_resources.equipment_type_slings')) & listed)
+        self.assertEqual(unlicensed['count'], len(listed))
         labels = [row['label'] for row in centre['reports']]
         self.assertLessEqual({'Plant utilisation and idle', 'Hire-ins', 'Equipment and tool requests', 'Tool and returnable custody'}, set(labels))
         # The reports reach their designations; recovery and cost by machine only people with financial data.
@@ -373,8 +491,9 @@ class TestPlantReports(TransactionCase):
         expected = {
             'plant_manager': {'utilisation', 'custody', 'recharge_log'},
             'project_manager': {'utilisation', 'cost_by_machine', 'custody', 'recharge_log'},
-            'planner': {'utilisation'},
-            'project_accountant': {'recovery', 'cost_by_machine', 'recharge_log'},
+            # The menus follow the access rows (review fix): planners read their projects' custody, Finance utilisation.
+            'planner': {'utilisation', 'custody'},
+            'project_accountant': {'utilisation', 'recovery', 'cost_by_machine', 'recharge_log'},
             'storekeeper': {'custody'},
             'inventory_manager': {'custody'},
         }

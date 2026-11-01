@@ -68,9 +68,10 @@ HIRE_INS = 'jakh_resources.menu_hire_orders'
 # sites will need, and Quality / HSE gives the evidence of the HSE plan, induction and fire-safety tasks.
 MOBILISATION = 'jakh_workflow.menu_mobilisation'
 # Plant & Equipment › Analysis (1 November 2026, plan E7): plant managers, project managers and planners reach the whole
-# folder. Project accountants (Finance) read recovery against ownership cost, cost by machine and the recharge and transfer
-# log; storekeepers and inventory managers the custody of tools and returnable items. Fuel issued to plant sits under
-# Inventory › Operations, which the stores workspaces show.
+# folder. Project accountants (Finance) read utilisation and idle, recovery against ownership cost, cost by machine and the
+# recharge and transfer log; storekeepers and inventory managers the custody of tools and returnable items. Fuel issued to
+# plant sits under Inventory › Operations, which the stores workspaces show.
+PLANT_UTILISATION = 'jakh_resources.menu_plant_utilisation'
 PLANT_RECOVERY = 'jakh_resources.menu_plant_recovery'
 PLANT_COST_BY_MACHINE = 'jakh_resources.menu_plant_cost_by_machine'
 RECHARGE_LOG = 'jakh_resources.menu_plant_recharge_log'
@@ -155,7 +156,7 @@ DEFAULT_WORKSPACES = {
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',
                            'jakh_operations.menu_project_contracts', 'jakh_core.menu_wbs', 'jakh_operations.menu_actual_feeds',
                            'jakh_resources.menu_labour_charge', RATE_CARDS, HIRE_CHARGES, WRITE_OFFS, WRITE_DOWNS, HIRE_INS, MOBILISATION,
-                           PLANT_RECOVERY, PLANT_COST_BY_MACHINE, RECHARGE_LOG,
+                           PLANT_UTILISATION, PLANT_RECOVERY, PLANT_COST_BY_MACHINE, RECHARGE_LOG,
                            'jakh_operations.menu_cost_allocations',
                            'jakh_operations.menu_landed_costs', 'jakh_operations.menu_variations', PROJECTS_ANALYSIS, COMMERCIAL_ANALYSIS,
                            SITE_ANALYSIS, REPORTS),

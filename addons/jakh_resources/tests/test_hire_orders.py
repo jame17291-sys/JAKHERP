@@ -74,13 +74,13 @@ class TestHireOrders(TransactionCase):
 
     # Helpers.
 
-    def requisition(self, first, last, basis='day', acquisition='hire', units=1, minimum=0.0):
+    def requisition(self, first, last, basis='day', acquisition='hire', units=1, minimum=0.0, **terms):
         return self.env['jakh.purchase.request'].with_user(self.pm).create({
             'name': 'QA crane hire', 'project_id': self.project.id, 'wbs_id': self.wbs.id, 'required_date': first,
             'material_plan_reference': 'QA lifting plan', 'supplier_id': self.supplier.id,
             'line_ids': [Command.create({'name': 'QA 50 t crane', 'product_id': self.crane_hire.id, 'uom_id': self.crane_hire.uom_id.id,
                                          'jakh_acquisition': acquisition, 'hire_units': units, 'hire_from': first, 'hire_to': last,
-                                         'hire_rate_basis': basis, 'minimum_hire_quantity': minimum})]})
+                                         'hire_rate_basis': basis, 'minimum_hire_quantity': minimum, **terms})]})
 
     def order(self, requisition, price):
         """Procurement prices and submits it, a Director approves it, procurement orders and confirms it."""
@@ -517,6 +517,38 @@ class TestHireOrders(TransactionCase):
                                                              ('operation', '=', 'hire_order.closed')])
         self.assertEqual((event.actor_id, json.loads(event.details)['reason']), (self.finance, 'QA supplier waived three days'))
         self.assertTrue(hire.sudo().purchase_line_id._jakh_hire_closed())
+
+    def test_lifting_hire_ins_carry_their_operator(self):
+        """Review fix (plan E7, decision 14): a dry-hired crane goes on hire only with our certified operator, and its
+        booking never switches to "the supplier's operator", whose certificates nobody checks; a wet hire is worked by
+        the supplier's. The plant role centre counts machines on hire, not items hired."""
+        certificates = self.env['hr.skill.type'].create({
+            'name': 'QA hire lifting certificates', 'is_certification': True,
+            'skill_ids': [Command.create({'name': 'QA hire crane licence'})],
+            'skill_level_ids': [Command.create({'name': 'QA certified', 'level_progress': 100, 'default_level': True})]})
+        self.cranes.jakh_skill_ids = certificates.skill_ids
+        operator = self.env['hr.employee'].create({'name': 'QA hired crane operator', 'company_id': self.company.id})
+        self.env['hr.employee.skill'].create({'employee_id': operator.id, 'skill_type_id': certificates.id,
+                                              'skill_id': certificates.skill_ids.id, 'skill_level_id': certificates.skill_level_ids.id,
+                                              'valid_from': date(2026, 1, 1), 'valid_to': date(2027, 12, 31)})
+        dry = self.hire()
+        self.assertFalse(dry.operator_included)
+        with self.assertRaisesRegex(UserError, 'Lifting equipment'), self.cr.savepoint():
+            self.on_hire(dry)
+        dry.with_user(self.plant).write({'operator_employee_id': operator.id})
+        booking = self.on_hire(dry).assignment_ids
+        self.assertEqual((booking.state, booking.operator_mode, booking.operator_employee_id), ('approved', 'own', operator))
+        with self.assertRaisesRegex(UserError, 'dry hire'), self.cr.savepoint():
+            booking.with_user(self.pm).write({'operator_mode': 'supplier', 'operator_employee_id': False})
+        self.assertEqual(booking.operator_mode, 'own')
+        wet = self.hire(operator_included=True)
+        wet_booking = self.on_hire(wet).assignment_ids
+        self.assertEqual((wet_booking.state, wet_booking.operator_mode, wet_booking.operator_employee_id.id), ('approved', 'supplier', False))
+        # 400 props hired without a machine type are items on the hire-in, not units on hire.
+        self.on_hire(self.hire(units=400, price=1), machine=False)
+        plant_manager = self.person('plant_manager', 'qa.hire.centre.plant')
+        kpis = {kpi['key']: kpi['value'] for kpi in self.env['jakh.dashboard'].with_user(plant_manager)._jakh_plant_hire_kpis('month')}
+        self.assertEqual(kpis['units_on_hire'], 2)
 
     def test_a_lease_never_runs_over_twelve_months(self):
         # Twelve calendar months over 29 February are not more than 12 months (decision 12); a day more is.

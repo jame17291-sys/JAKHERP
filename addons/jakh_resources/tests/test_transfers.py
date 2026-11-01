@@ -23,7 +23,7 @@ from freezegun import freeze_time
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
 
@@ -789,15 +789,69 @@ class TestTransfers(TransactionCase):
         transfer.with_user(self.pm_b).action_accept()
         with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
             transfer.with_user(self.plant_two).action_plant_approve()
-        # Empty on the line: the operator of the booking it releases.
-        transfer.line_ids.with_user(self.plant).write({'operator_mode': False, 'operator_employee_id': False})
+        # Waiting for consent, the operator changes on the transfer's own form (review fix); empty on the line, the
+        # operator of the booking it releases. Nothing else on its lines changes then.
+        with Form(transfer.with_user(self.plant)) as form:
+            self.assertFalse(form._get_modifier('line_ids', 'readonly'))
+            with form.line_ids.edit(0) as row:
+                row.operator_employee_id = self.env['hr.employee']
+                row.operator_mode = False
+        self.assertEqual((transfer.state, transfer.line_ids.operator_mode), ('submitted', False))
+        with self.assertRaisesRegex(UserError, 'Only a draft transfer'), self.cr.savepoint():
+            transfer.with_user(self.plant).write({'line_ids': [Command.update(transfer.line_ids.id, {'booked_until': dubai(date(2027, 2, 1))})]})
         transfer.with_user(self.plant_two).action_plant_approve()
         transfer.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
         transfer.with_user(self.plant).action_dispatch()
+        # In transit, the operator still changes on the form, and arrival checks it again: a lapsing licence is refused.
+        with Form(transfer.with_user(self.plant)) as form:
+            with form.line_ids.edit(0) as row:
+                row.operator_mode = 'own'
+                row.operator_employee_id = lapsing
+        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+            transfer.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 17))})
+            transfer.with_user(self.plant).action_receive()
+        self.assertEqual(transfer.state, 'in_transit')
+        with Form(transfer.with_user(self.plant)) as form:
+            with form.line_ids.edit(0) as row:
+                row.operator_employee_id = certified
         transfer.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 17))})
         transfer.with_user(self.plant).action_receive()
         booking_b = transfer.line_ids.assignment_in_id
         self.assertEqual((booking_b.state, booking_b.operator_mode, booking_b.operator_employee_id), ('approved', 'own', certified))
+
+    def test_custody_is_due_back_by_the_loans_still_on_site(self):
+        """Review fix: a loan without "Due back by" (every transfer before 1 November 2026) that came back, or that is
+        still on site beside a dated loan, no longer hides when the items are due; the log dates moves on the
+        company's local days."""
+        self.store()
+        Custody = self.env['jakh.plant.custody'].with_user(self.plant)
+
+        def move(lines, day, hour=8, source=None, target=None):
+            transfer = self.transfer(lines, source=source, target=target, transport_mode='supplier', planned=dubai(day, hour))
+            self.consent(transfer)
+            transfer.with_user(self.plant).write({'dispatched_at': dubai(day, hour)})
+            transfer.with_user(self.plant).action_dispatch()
+            transfer.with_user(self.plant).write({'received_at': dubai(day, hour + 4)})
+            transfer.with_user(self.plant).action_receive()
+            self.env.invalidate_all()
+            return transfer
+
+        def row():
+            return Custody.search([('project_id', '=', self.site_b.id), ('product_id', '=', self.tube.id)])
+        move([{'product_id': self.tube.id, 'quantity': 20}], date(2026, 9, 1), target=self.site_b)
+        # Sent back at 02:00 in Dubai, 22:00 the day before in UTC: the log shows the local day.
+        back = move([{'product_id': self.tube.id, 'quantity': 20}], date(2026, 9, 20), hour=2, source=self.site_b)
+        log = self.env['jakh.plant.recharge.log'].with_user(self.plant).search([('transfer_id', '=', back.id)])
+        self.assertEqual(log.mapped('date'), [date(2026, 9, 20)])
+        move([{'product_id': self.tube.id, 'quantity': 15, 'return_due': date(2026, 10, 31)}], date(2026, 10, 5), target=self.site_b)
+        self.assertEqual((row().on_site, row().received, row().returned, row().due_back, row().overdue),
+                         (15, 35, 20, date(2026, 10, 31), True))
+        # An undated loan arriving beside it leaves the dated items due.
+        move([{'product_id': self.tube.id, 'quantity': 5}], date(2026, 10, 10), target=self.site_b)
+        self.assertEqual((row().on_site, row().due_back, row().overdue), (20, date(2026, 10, 31), True))
+        # Fifteen come back: what stays is taken to be the latest loan, which is not dated.
+        move([{'product_id': self.tube.id, 'quantity': 15}], date(2026, 10, 20), source=self.site_b)
+        self.assertEqual((row().on_site, row().due_back, row().overdue), (5, False, False))
 
     def test_custody_and_the_recharge_log_follow_the_transfers(self):
         """Tool and returnable custody (Q09) and the internal recharge and transfer log (C07), plan E7: quantities for

@@ -17,13 +17,20 @@ history. Naming another operator on an allocated booking is checked the same way
 Every path that allocates checks it: by hand, Fulfil of an equipment request (whose sourcing names the operator),
 a transfer between sites (at approval and at arrival) and a hire-in put on hire.
 
+Whose operator. A unit the company owns or leases, or hires dry (its hire-in leaves the operator out), is
+worked by our operator: a lifting machine of that kind is never booked with "the supplier's operator", whether or
+not its licences are set up. Licences. Decision 14 checks certificates against the licences a lifting type or
+category names; one that names none cannot be checked, so its booking says so in its history and the plant role
+centre lists those lifting types until the plant team sets their licences. A certificate renewed in hr_skills is a
+new row: rows of one licence that meet or overlap count as one span, so a renewal continues the certificate.
+
 Inspections (critique 38). Lifting equipment may record the date its third-party inspection is valid until; a
 booking running past it is refused. The date is optional for now: the inspection and permit register of roadmap
 Phase 3 will hold the certificates and make them required. Until then a lifting machine without the date is not
 checked. Lifting gear (slings, shackles) has no operator, so its category names no licence; a crane's names the
 licences the company requires, which it sets up in Employees (skills of a certification type).
 """
-from datetime import UTC, timedelta
+from datetime import UTC, date, timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -36,11 +43,14 @@ from .plant import OPERATOR_MODES
 OPERATOR_FIELDS = {'operator_mode', 'operator_employee_id', 'operator_assignment_id'}
 # Units whose operator is ours: the supplier's operator works only a unit the company does not own or lease.
 COMPANY_UNITS = ('owned', 'leased')
+# Equipment worked by an operator: lifting machines of these classes need one, lifting gear and tools do not.
+OPERATED_CLASSES = ('heavy_plant', 'light_plant', 'vehicle')
 
 
-def operator_check(env, machine, categories, mode, employee, first, last, ownership, inspected_until=False):
+def operator_check(env, machine, categories, mode, employee, first, last, ownership, inspected_until=False, dry_hire=False):
     """(refusal, warning) for booking ``machine`` (of ``categories``, its type and category) from ``first`` to
-    ``last`` (local days) with this operator. Lifting equipment refuses; other plant needing licences warns."""
+    ``last`` (local days) with this operator. Lifting equipment refuses; other plant needing licences warns. A unit
+    the company owns or leases, or hires dry (``dry_hire``), is worked by our operator."""
     _ = env._
     categories = categories.sudo()
     lifting = any(category._jakh_is_lifting() for category in categories)
@@ -51,15 +61,25 @@ def operator_check(env, machine, categories, mode, employee, first, last, owners
     skills = env['hr.skill']
     for category in categories:
         skills |= category._jakh_skills()
-    if not skills:
+    # A lifting machine is worked by an operator whether or not its licences are set up; lifting gear is not.
+    operated = lifting and any(category._jakh_is_operated() for category in categories)
+    if not skills and not operated:
         return False, False
-    licences = ', '.join(skills.mapped('name'))
-    problem = False
     if mode == 'supplier':
+        if lifting and dry_hire:
+            return _('%(machine)s is hired without its operator (dry hire), so its operator is ours: name them. Record an agency\'s '
+                     'operator as an employee (of type contractor) with their certificates.', machine=machine), False
         if lifting and ownership in COMPANY_UNITS:
             return _('%(machine)s is company plant, so its operator is ours: name them. Record an agency\'s operator as an employee '
                      '(of type contractor) with their certificates.', machine=machine), False
         return False, False
+    if not skills:
+        # Nothing to check the operator against: decision 14 needs the licences set up (the plant role centre lists
+        # lifting types that name none).
+        return False, _('Lifting equipment: %(machine)s\'s type and category name no operator licence, so its operator\'s '
+                        'certificates are not checked. The plant team sets the licences on the equipment category.', machine=machine)
+    licences = ', '.join(skills.mapped('name'))
+    problem = False
     if mode != 'own':
         problem = _('%(machine)s needs an operator holding %(licences)s, and none is named.', machine=machine, licences=licences)
     elif not employee:
@@ -79,19 +99,35 @@ def operator_check(env, machine, categories, mode, employee, first, last, owners
     return False, problem
 
 
+def certified_spans(rows):
+    """The days ``rows`` (one licence's hr.employee.skill rows) cover, as sorted (first, last) spans: a renewal that
+    starts by the day after the previous certificate ends continues it. An open start or end is date.min or
+    date.max."""
+    spans = []
+    for start, end in sorted((row.valid_from or date.min, row.valid_to or date.max) for row in rows):
+        if spans and (spans[-1][1] == date.max or start <= spans[-1][1] + timedelta(days=1)):
+            spans[-1] = (spans[-1][0], max(spans[-1][1], end))
+        else:
+            spans.append((start, end))
+    return spans
+
+
 def certificate_gaps(env, employee, skills, first, last):
-    """The licences of ``skills`` that ``employee`` does not hold valid from ``first`` to ``last``, as text: the
-    licence alone, or with the day its latest certificate lapses or starts."""
+    """The licences of ``skills`` that ``employee`` does not hold valid every day from ``first`` to ``last``, as text:
+    the licence alone, or with the day its certificate lapses or starts. Renewals count together (certified_spans)."""
     _ = env._
     held = env['hr.employee.skill'].sudo().search([('employee_id', '=', employee.id), ('skill_id', 'in', skills.ids)])
     gaps = []
     for skill in skills:
-        rows = held.filtered(lambda row, skill=skill: row.skill_id == skill)
-        if any((not row.valid_from or row.valid_from <= first) and (not row.valid_to or row.valid_to >= last) for row in rows):
+        spans = certified_spans(held.filtered(lambda row, skill=skill: row.skill_id == skill))
+        if any(start <= first and end >= last for start, end in spans):
             continue
-        lapsed = [row.valid_to for row in rows if row.valid_to and row.valid_to < last]
-        later = [row.valid_from for row in rows if row.valid_from and row.valid_from > first]
-        if later and not lapsed:
+        current = [end for start, end in spans if start <= first <= end]
+        later = [start for start, end in spans if start > first]
+        lapsed = [end for start, end in spans if end < first]
+        if current:
+            gaps.append(_('%(licence)s, valid until %(day)s', licence=skill.name, day=format_date(env, current[0])))
+        elif later:
             gaps.append(_('%(licence)s, valid from %(day)s', licence=skill.name, day=format_date(env, min(later))))
         elif lapsed:
             gaps.append(_('%(licence)s, valid until %(day)s', licence=skill.name, day=format_date(env, max(lapsed))))
@@ -112,6 +148,17 @@ class EquipmentCategory(models.Model):
         """The type, or its category, is lifting equipment."""
         category = self[:1].sudo()
         return bool(category.jakh_lifting or category.jakh_parent_id.jakh_lifting)
+
+    def _jakh_is_operated(self):
+        """A machine someone drives or works (heavy or light plant, a vehicle), not gear, a tool or a facility."""
+        return self[:1]._jakh_tracking_class() in OPERATED_CLASSES
+
+    @api.model
+    def _jakh_lifting_without_licence(self):
+        """Lifting machine types and categories (of every company the user reads) that name no operator licence, so
+        decision 14 cannot check their operators' certificates (plant role centre)."""
+        lifting = self.search(['|', ('jakh_lifting', '=', True), ('jakh_parent_id.jakh_lifting', '=', True)])
+        return lifting.filtered(lambda category: category._jakh_is_operated() and not category._jakh_skills())
 
 
 class MaintenanceEquipment(models.Model):
@@ -175,8 +222,10 @@ class ResourceAssignment(models.Model):
         if resource.kind != 'plant' or not equipment or not booking.start_at or not booking.end_at:
             return False, False
         first, last = booking._jakh_local_days(since)
+        hire = resource.jakh_hire_order_id
         return operator_check(self.env, equipment.display_name, equipment.category_id, booking.operator_mode or 'none',
-                              booking.operator_employee_id, first, last, resource.ownership, equipment.jakh_inspection_valid_until)
+                              booking.operator_employee_id, first, last, resource.ownership, equipment.jakh_inspection_valid_until,
+                              dry_hire=bool(hire) and not hire.operator_included)
 
     def _jakh_allocate(self, check_budget=True):
         # Every path that allocates checks the operator: by hand, Fulfil, a transfer's arrival and a hire put on hire.

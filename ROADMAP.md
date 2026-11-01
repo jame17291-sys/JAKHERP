@@ -154,7 +154,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    an operator holding valid licences and within its recorded inspection date; fuel inside the rate issued to the
    plant-repairs location; utilisation from approved site diaries, recovery against ownership cost, cost by machine,
    tool and returnable custody and the recharge and transfer log; plant role-centre KPIs, money for financial roles
-   only). Details: `docs/PLANT.md`.
+   only; review fixes: certificate renewals continue a licence, dry-hired and company lifting machines never worked
+   by the supplier's operator, lifting types without licences listed, operators changed on the transfer form and the
+   request line's dialog, fuel issues read on readable projects only, leased plant without a net recovery, due dates
+   from the loans still on site, the recharge log's charge status). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

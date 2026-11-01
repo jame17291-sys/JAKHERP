@@ -142,6 +142,11 @@
                        decoration-muted="line_state == 'cancelled'"/>
                 <field name="request_state" column_invisible="1"/><field name="fulfilled" column_invisible="1"/>
                 <field name="cancelled" column_invisible="1"/>
+                <!-- The plant team and stores read the request and write its lines: they source a line, and name the
+                     operator of an approved machine line until it is fulfilled, in the line's own dialog. -->
+                <button name="action_jakh_open" type="object" string="Source or name the operator" icon="fa-pencil-square-o"
+                        invisible="request_state not in ('submitted', 'approved') or fulfilled or cancelled"
+                        groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>
                 <button name="action_jakh_fulfil" type="object" string="Fulfil" icon="fa-check"
                         invisible="request_state != 'approved' or fulfilled or cancelled"
                         groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>

@@ -149,9 +149,13 @@ auditor_read_jakh_hire_order,auditor read jakh hire order,jakh.hire.order,jakh_c
 hire_order_company,Hire-ins company scope,jakh.hire.order,,crud,"[('company_id', 'in', company_ids)]"
 hire_order_project,Hire-ins project scope,jakh.hire.order,,crud,"[('project_id', 'access', 'read')]"
 managed_readonly_jakh_hire_order,managed readonly jakh hire order,jakh.hire.order,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
-plant_fuel_issue_reader,Employees read fuel issued to plant,jakh.plant.fuel.issue,base.group_user,r,
+plant_fuel_issue_plant,Plant team reads fuel issued to plant,jakh.plant.fuel.issue,jakh_core.group_plant,r,
+plant_fuel_issue_finance,Finance reads fuel issued to plant,jakh.plant.fuel.issue,jakh_core.group_finance,r,
+plant_fuel_issue_manager,Directors read fuel issued to plant,jakh.plant.fuel.issue,jakh_core.group_manager,r,
+auditor_read_jakh_plant_fuel_issue,auditor read jakh plant fuel issue,jakh.plant.fuel.issue,jakh_core.group_auditor,r,
 plant_fuel_issue_stores,Stores record and issue fuel to plant,jakh.plant.fuel.issue,stock.group_stock_user,crud,
 plant_fuel_issue_company,Fuel issued to plant company scope,jakh.plant.fuel.issue,,crud,"[('company_id', 'in', company_ids)]"
+plant_fuel_issue_project,Fuel issued to plant project scope,jakh.plant.fuel.issue,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
 managed_readonly_jakh_plant_fuel_issue,managed readonly jakh plant fuel issue,jakh.plant.fuel.issue,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 plant_utilisation_manager,Directors read plant utilisation,jakh.plant.utilisation,jakh_core.group_manager,r,
 plant_utilisation_pm,Project managers read the plant utilisation of their projects,jakh.plant.utilisation,jakh_core.group_project_manager,r,

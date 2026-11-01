@@ -108,7 +108,9 @@
     <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
     <field name="arch" type="xml">
       <xpath expr="//notebook" position="inside">
-        <page string="Fuel issued" name="jakh_fuel" invisible="not jakh_fuel_issue_ids">
+        <!-- Stores, the plant team, Finance, Directors and auditors read fuel issues, on projects they may read. -->
+        <page string="Fuel issued" name="jakh_fuel" invisible="not jakh_fuel_issue_ids"
+              groups="stock.group_stock_user,jakh_core.group_plant,jakh_core.group_finance,jakh_core.group_manager,jakh_core.group_auditor">
           <field name="jakh_fuel_issue_ids" readonly="1">
             <list><field name="name"/><field name="issued_at"/><field name="product_id"/><field name="quantity"/><field name="uom_id"/>
               <field name="project_id"/><field name="state"/></list>

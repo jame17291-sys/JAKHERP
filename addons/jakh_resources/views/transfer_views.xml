@@ -71,8 +71,10 @@
         </group>
         <notebook>
           <page string="Machines and items" name="lines">
-            <!-- Approved, only the hours worked before leaving are entered, up to dispatch. -->
-            <field name="line_ids" readonly="state not in ('draft', 'approved')" create="state == 'draft'" delete="state == 'draft'">
+            <!-- Approved, only the hours worked before leaving are entered, up to dispatch; the operator on the receiving
+                 project changes until arrival (each column says when it changes). -->
+            <field name="line_ids" readonly="state not in ('draft', 'submitted', 'approved', 'in_transit')" create="state == 'draft'"
+                   delete="state == 'draft'">
               <list editable="bottom">
                 <field name="sequence" widget="handle" readonly="parent.state != 'draft'"/>
                 <field name="equipment_id" domain="[('jakh_registered', '=', True)]" options="{'no_create': True}" readonly="parent.state != 'draft'"/>

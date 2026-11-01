@@ -1037,21 +1037,31 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   (wet hire). Our operator is an employee (an agency's operator is recorded as an employee of type contractor,
   with their certificates); the booking may also name the labour crew booking that costs the operator's time, since
   an operator is labour and never inside the machine's rate. Equipment requests carry the operator the plant team
-  names when it sources a machine (and may still name or change until the line is fulfilled), transfers between
-  sites carry the releasing booking's operator unless a line names another (changeable until arrival), and dry
-  hire-ins carry the operator named on the hire-in or its request; wet hire is the supplier's operator.
+  names when it sources a machine (and may still name or change until the line is fulfilled, in the line's own
+  dialog: "Source or name the operator" on the request's lines, since the plant team and stores read the request
+  and write its lines), transfers between sites carry the releasing booking's operator unless a line names another
+  (changeable on the transfer's form while it waits for consent, is approved or is in transit; arrival checks it
+  again), and dry hire-ins carry the operator named on the hire-in or its request; wet hire is the supplier's
+  operator.
 - **Lifting equipment needs a certified operator (owner decision 14, critique 38).** A type or category marked
   "Lifting equipment" (seeded for Lifting and material handling and for Lifting gear; the upgrade marks both) is
   booked only when our operator holds each operator licence its type and category name (hr_skills skills,
   usually of a certification type), valid from the booking's first day to its last, or when the supplier's operator
-  works a unit the company does not own or lease. A lifting machine that needs licences is never booked without an
-  operator, and a company crane is never booked with "the supplier's operator". Every path that allocates checks it:
+  works a unit the company does not own or lease under wet hire. A certificate renewed in hr_skills is a new row:
+  rows of one licence that meet or overlap count as one span, so an operator whose renewal starts the day after the
+  old certificate ends is valid across it; a day without a certificate is not. A lifting machine that needs licences
+  is never booked without an operator, and a lifting machine the company owns or leases, or hires dry (its hire-in
+  leaves the operator out), is never booked with "the supplier's operator", whether or not its licences are set up.
+  Every path that allocates checks it:
   allocating by hand, Fulfil of a request (the sourcing step checks it first, for each unit or for the type hired),
   a transfer (at the last consent and again on arrival) and a hire-in put on hire. Another operator named on an
   allocated booking is checked from that day and audited. For other plant a missing or lapsed licence is a
   warning in the booking's history. The licences are the company's to set up (Employees: skills of a
-  certification type; then the category form): until a lifting type names one, its bookings are not checked for
-  certificates. Lifting gear has no operator, so its category names none.
+  certification type; then the category form): until a lifting machine type names one, its bookings cannot be
+  checked for certificates, so each booking says so in its history and the plant role centre lists those types
+  ("Lifting equipment types naming no operator licence"); the seeded lifting categories name none, so decision 14
+  blocks nothing until the plant team sets them. Lifting machines are heavy or light plant and vehicles; lifting
+  gear (a registered tool) has no operator, so its category names none and is not listed.
 - **Inspections (critique 38).** Lifting equipment records the day its third-party inspection is valid until (on
   the machine's Capabilities tab); a booking running past it is refused. The date is optional: the inspection
   and permit register of roadmap Phase 3 will hold the certificates and make them required. The plant role centre
@@ -1061,7 +1071,12 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   consumption location of slice 3: one valued stock move, no project or WBS line, no ledger fact. The issue names
   the project the machine was booked to, for information. Fuel a project pays for (a rate card without fuel) stays
   on the site material request, so the issue is refused then; hired-in and borrowed machines are fuelled under
-  their hire terms and refused too. Everyone reads the quantities; people with financial data the cost.
+  their hire terms and refused too. Only products of the seeded Fuel and lubricants category (or its children) are
+  issued, from the yard or a company store, never from a project's site store or returnable items on site, and the
+  issue's stock move keeps its link (Q06 counts those moves as fuel). Stores, the plant team, Finance, Directors and
+  auditors read the issues, on projects they may read, since an issue names the project the machine was booked to,
+  which the where-is withholds from others; the machine's "Fuel issued" tab follows the same rights. People with
+  financial data read the cost.
 - **Client-caused standby and claims (critique 46)** was finished in S06: a diary line's client-caused standby is
   linked to its claim, or the project manager gets a to-do. Plant utilisation shows those hours apart.
 - **Reports (Plant & Equipment › Analysis; design 3.4).**
@@ -1070,35 +1085,48 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
     worked hours and idle hours by cause (no work, breakdown, standby, client). Utilisation is worked hours over the
     hours the diaries record, summed before dividing, so a category weighs each machine by its hours; days no
     approved diary covers are not counted. Hours only: the plant team, Directors, project managers and planners
-    (their projects), Finance and auditors read it.
+    (their projects), Finance and auditors read it, and its menu shows to each of them.
   - Q06 Plant recovery vs ownership cost (`jakh.plant.recovery`): per machine and month, the internal hire Finance
     accepted (in the month it posted, corrections included) against the posted depreciation of its fixed asset,
     the repair parts issued to its maintenance requests (less returns) and its fuel inside the rate. It reads those
     documents, not the plant cost centre's analytic lines, so entries from before the cost centre count too.
-    Finance, Directors and auditors only; never the plant team or project managers (decision 2, critique 17).
+    Months are the company's local months. Over (under) recovery is shown for owned plant only: a leased unit's
+    lease payments (decision 12) and a hired-in unit's hire are billed on purchase orders that name no machine, so
+    they are not in its ownership cost, and its net is left empty ("Ownership cost complete" is off) rather than
+    shown as all recovered; the "Owned plant" filter keeps the comparable rows. Finance, Directors and auditors
+    only; never the plant team or project managers (decision 2, critique 17).
   - Q07 Plant cost by machine: the project-control ledger's commitments, receipts and actual costs that name a
     machine (facts from 31 October 2026), by machine and project, for people with financial data on the projects
     they may read.
   - Q09 Tool and returnable custody (`jakh.plant.custody`): per project and item lent to it, what is on site, what
     came and went on transfers, what was lost or damaged (write-offs Finance approved), and the day it is due back:
     item lines of transfers now carry "Due back by" (from the request line's last day when a request raised them).
-    Items still on site after it are overdue. The plant team, stores, Directors, Finance and auditors see every
-    project; project managers and planners their own.
+    Returns are not matched to receipts, so the loans still on site are taken to be the latest receipts that make
+    up the quantity there now; the earliest of their "Due back by" days is when the items are due, and receipts
+    without one (every transfer before this slice) set none. Items still on site after it are overdue. The plant
+    team, stores, Directors, Finance and auditors see every project; project managers and planners their own.
   - C07 Internal recharge and transfer log (`jakh.plant.recharge.log`): per project, every internal hire charge
-    Finance did not reject (machines and items), what moved in and out on transfers, and the haulage it paid for.
-    Amounts are for people with financial data; the plant team sees quantities and dates.
+    Finance did not reject (machines and items) with its status, what moved in and out on transfers (on the
+    company's local days), and the haulage it paid for. Charges Finance accepted are, per project, the ledger's
+    internal hire cost (as the CVR counts it); those waiting for Finance are not yet, and the filters tell them
+    apart. Amounts are for people with financial data; the plant team sees quantities and dates.
   - The catalogue's C07, Q05, Q06, Q07 and Q09 are built (status standard) under their menu names; Q01, Q02, Q03,
     Q04 and Q08 were built earlier. Migration jakh_resources 20.0.1.14.0 renews their stored Arabic.
-- **Plant role centre.** Utilisation from approved site diaries over the last 30 days (a gauge), units on hire,
-  hire-ins past their last day and requests waiting for the plant team's sourcing; reminders for those and for
-  lifting inspections lapsing within 30 days; shortcuts to the plant reports under their menu names. Internal hire
-  charged and hired-in plant received show only to people with financial data (decision 2).
+- **Plant role centre.** Utilisation from approved site diaries over the last 30 days (a gauge), machines on hire
+  (units of hire-ins with a machine type; items such as props hired are counted on their hire-in), hire-ins past
+  their last day and requests waiting for the plant team's sourcing; reminders for those, for lifting inspections
+  lapsing within 30 days and for lifting machine types naming no operator licence; shortcuts to the plant reports
+  under their menu names. Internal hire charged (charges Finance accepted, by the day they posted, as the ledger
+  counts them) and hired-in plant received show only to people with financial data (decision 2).
 - **Workspaces.** Plant & Equipment › Analysis was already in the plant manager, project manager and planner
-  workspaces; project accountants also see recovery, cost by machine and the log; storekeepers and inventory
-  managers see custody; Fuel issued to plant is under Inventory, in the stores workspaces.
+  workspaces; planners also see custody; project accountants see utilisation, recovery, cost by machine and the
+  log; storekeepers and inventory managers see custody; Fuel issued to plant is under Inventory, in the stores
+  workspaces. Each report's menu shows to the roles its access rows let read it.
 - **Not yet:** a booking or request that names an agency operator who is not an employee; one operator booked on
   two machines at once is not refused; utilisation against the working calendar rather than recorded diary hours;
-  a plant spreadsheet dashboard (R4, D3); the inspection register itself (Phase 3).
+  a plant spreadsheet dashboard (R4, D3); the inspection register itself (Phase 3); lease and hire payments per
+  machine in Q06 (their orders name no machine); a hand-registered hired-in unit with no hire-in is taken as wet
+  hire when its booking names the supplier's operator.
 
 ## Decisions taken by default (the owner may change them)
 

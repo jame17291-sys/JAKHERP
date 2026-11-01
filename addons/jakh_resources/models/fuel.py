@@ -10,9 +10,12 @@ recorded. The issue names the project the machine was booked to then, for inform
 Fuel a project pays for (a booking whose rate card leaves fuel out) goes through the site material request as
 before, so an issue is refused while such a booking holds the machine. Hired-in and borrowed machines are fuelled
 under their hire terms (by the supplier, or by the project on a material request), never by the plant cost
-centre, so they are refused too. Stores (stock users) record and issue fuel; everyone reads the quantities, and
-people with financial data the cost. "Plant recovery vs ownership cost" (Q06) counts it with depreciation and
-repair parts.
+centre, so they are refused too. Only fuel and lubricants (the seeded category and its children) are issued,
+from the yard or a company store: never from a project's site store, whose stock that project bought, nor from
+returnable items on site. Stores (stock users) record and issue fuel; the plant team, Finance, Directors and
+auditors read the issues, on projects they may read (an issue names the project the machine was booked to, which
+the where-is withholds from people who may not read it); people with financial data read the cost. "Plant
+recovery vs ownership cost" (Q06) counts it with depreciation and repair parts.
 """
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -25,6 +28,15 @@ from .plant import BOOKING_READERS, HOLDING_STATES
 from .transfers import reserve_items
 
 STORES = 'stock.group_stock_user'
+# Who reads fuel issues (their access rows; a project rule limits them to projects they may read).
+FUEL_READERS = 'stock.group_stock_user,jakh_core.group_plant,jakh_core.group_finance,jakh_core.group_manager,jakh_core.group_auditor'
+FUEL_CATEGORY = 'jakh_operations.product_category_fuel'
+
+
+def fuel_domain(env):
+    """Products issued as fuel: storable, of the seeded Fuel and lubricants category or a child of it."""
+    category = env.ref(FUEL_CATEGORY, raise_if_not_found=False)
+    return [('is_storable', '=', True)] + ([('categ_id', 'child_of', category.id)] if category else [])
 
 
 class PlantFuelIssue(models.Model):
@@ -41,11 +53,12 @@ class PlantFuelIssue(models.Model):
                                    domain="[('jakh_registered', '=', True)]", tracking=True,
                                    help='A company-owned or leased machine of the plant register whose rate includes fuel.')
     product_id = fields.Many2one('product.product', string='Fuel', required=True, check_company=True, tracking=True,
-                                 domain=[('is_storable', '=', True)])
+                                 domain=lambda self: fuel_domain(self.env), help='Of the Fuel and lubricants product category.')
     uom_id = fields.Many2one(related='product_id.uom_id', string='Unit')
     quantity = fields.Float(string='Quantity', required=True, default=1, digits='Product Unit', tracking=True)
-    location_id = fields.Many2one('stock.location', string='Issue from', check_company=True, domain=[('usage', '=', 'internal')],
-                                  groups=STORES, help="Empty: the company's main warehouse stock.")
+    location_id = fields.Many2one('stock.location', string='Issue from', check_company=True,
+                                  domain=[('usage', '=', 'internal'), ('jakh_returnable_project_id', '=', False)], groups=STORES,
+                                  help="Empty: the company's main warehouse stock. Never a project's site store.")
     note = fields.Text(string='Note')
     state = fields.Selection([('draft', 'Draft'), ('issued', 'Issued')], string='Status', default='draft', required=True, readonly=True,
                              tracking=True, copy=False)
@@ -109,6 +122,11 @@ class PlantFuelIssue(models.Model):
         if resource.ownership not in COMPANY_UNITS:
             raise UserError(_('%s is not company plant: it is fuelled under its hire terms, by the supplier or by the project on a site '
                               'material request.', machine))
+        product = self.sudo().product_id
+        category = self.env.ref(FUEL_CATEGORY, raise_if_not_found=False)
+        if category and not (product.categ_id.parent_path or '').startswith(category.sudo().parent_path):
+            raise UserError(_('%s is not fuel: only products of the Fuel and lubricants category are issued to plant here. Other stock '
+                              'goes on a site material request or a maintenance request.', product.display_name))
         rate = booking.sudo().rate_id
         if rate and not rate.includes_fuel:
             raise UserError(_('%(machine)s is booked to %(project)s at a rate without fuel: the project pays for its fuel, so issue it on a '
@@ -135,7 +153,8 @@ class PlantFuelIssue(models.Model):
             product = issue.product_id.with_company(company)
             if product.valuation != 'real_time' or not product._get_product_accounts().get('stock_valuation'):
                 raise UserError(_('%s needs perpetual stock valuation with an inventory account.', product.display_name))
-            source = issue.sudo().location_id or self.env['stock.warehouse'].sudo().search([('company_id', '=', company.id)], limit=1).lot_stock_id
+            source = issue.sudo().location_id or issue._jakh_main_stock(company)
+            issue._jakh_check_source(source)
             move = self.env['stock.move'].sudo().with_company(company).create({
                 'product_id': product.id, 'product_uom_qty': issue.quantity, 'uom_id': product.uom_id.id, 'location_id': source.id,
                 'location_dest_id': repairs.id, 'company_id': company.id, 'origin': issue.name, 'reference': issue.name,
@@ -151,8 +170,28 @@ class PlantFuelIssue(models.Model):
                 'assignment_id': booking.id, 'move_id': move.id, 'cost': abs(move.value)})
             self.env['jakh.audit.event']._append(company, 'plant_fuel.issued', issue, {
                 'machine': issue.equipment_id.id, 'quantity': issue.quantity, 'booking': booking.id, 'move': move.id})
-            issue.message_post(body=_('Issued by %(user)s from %(place)s.', user=self.env.user.name, place=source.display_name))
+            # Posted as superuser for the storekeeper: a project rule may hide the issue once it names a project they
+            # may not read.
+            issue.sudo().message_post(body=_('Issued by %(user)s from %(place)s.', user=self.env.user.name, place=source.display_name),
+                                      author_id=self.env.user.partner_id.id)
         return True
+
+    def _jakh_main_stock(self, company):
+        """The company's main warehouse stock: its first warehouse that is no project's site store."""
+        stores = self.env['project.project'].sudo().with_context(active_test=False).search([('jakh_warehouse_id', '!=', False)])
+        return self.env['stock.warehouse'].sudo().search([('company_id', '=', company.id), ('id', 'not in', stores.jakh_warehouse_id.ids)],
+                                                         limit=1).lot_stock_id
+
+    def _jakh_check_source(self, source):
+        """Fuel leaves the yard or a company store: a project's site store holds what that project bought, and
+        returnable items on site are company items lent to it."""
+        self.ensure_one()
+        source = source.sudo()
+        site_store = source.warehouse_id and self.env['project.project'].sudo().with_context(active_test=False).search_count(
+            [('jakh_warehouse_id', '=', source.warehouse_id.id)], limit=1)
+        if source.jakh_returnable_project_id or site_store:
+            raise UserError(self.env._('%s is a project\'s site store: issue fuel to plant from the yard or a company store.',
+                                       source.display_name))
 
 
 class StockMove(models.Model):
@@ -166,8 +205,14 @@ class StockMove(models.Model):
             raise AccessError(self.env._('Fuel issues move their fuel themselves.'))
         return super().create(values_list)
 
+    def write(self, values):
+        # Plant recovery vs ownership cost (Q06) counts the moves of fuel issues as fuel.
+        if 'jakh_fuel_issue_id' in values and not self.env.su:
+            raise AccessError(self.env._('A stock move keeps the fuel issue it was made for.'))
+        return super().write(values)
+
 
 class MaintenanceEquipment(models.Model):
     _inherit = 'maintenance.equipment'
 
-    jakh_fuel_issue_ids = fields.One2many('jakh.plant.fuel.issue', 'equipment_id', string='Fuel issued')
+    jakh_fuel_issue_ids = fields.One2many('jakh.plant.fuel.issue', 'equipment_id', string='Fuel issued', groups=FUEL_READERS)

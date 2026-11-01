@@ -10,17 +10,24 @@ All read-only SQL reports, under Plant & Equipment › Analysis, with the record
   internal hire Finance accepted (by the day it posted, corrections included); ownership cost is the depreciation
   posted on the machine's fixed asset, the repair parts issued to its maintenance requests (less returns) and the
   fuel issued to it inside its rate. It reads those documents, not the plant cost centre's analytic lines, so
-  entries posted before the cost centre existed count too. Money only: Finance, Directors and auditors read it,
-  never the plant team (decision 2, critique 17).
+  entries posted before the cost centre existed count too. Only owned plant gets an over (under) recovery: the
+  lease payments of a leased unit (decision 12) and the hire of a hired-in one are billed on purchase orders that
+  name no machine, so they are not in its ownership cost and its net is left empty rather than shown as all
+  recovered. Months are the company's local months. Money only: Finance, Directors and auditors read it, never the
+  plant team (decision 2, critique 17).
 - Plant cost by machine (Q07) is the project-control ledger's facts that name a machine (from 31 October 2026),
   for people with financial data: an action, not a report model.
 - Tool and returnable custody (Q09, ``jakh.plant.custody``): one row per project and item lent to it: on site now
   (its returnable location), received and returned on transfers, lost and damaged (write-offs Finance approved),
-  and the day it is due back (the latest "Due back by" of the transfers that brought it, when each has one).
-  Items still on site after that day are overdue. Quantities only.
+  and the day it is due back: the earliest "Due back by" of the loans still on site. Returns are not matched to
+  receipts, so the loans still on site are taken to be the latest receipts that make up the quantity there now;
+  receipts without a "Due back by" (transfers before 1 November 2026 among them) set no day. Items still on site
+  after that day are overdue. Quantities only.
 - Internal recharge and transfer log (C07, ``jakh.plant.recharge.log``): what each project was charged by internal
-  hire (machines and items, every charge Finance did not reject), what moved in and out of it on transfers, and the
-  haulage it paid for. Amounts are for people with financial data; the plant team sees quantities and dates.
+  hire (machines and items, every charge Finance did not reject, with its status: accepted charges are the
+  project-control ledger's internal hire cost, those waiting for Finance are not yet), what moved in and out of
+  it on transfers (on the company's local days), and the haulage it paid for. Amounts are for people with
+  financial data; the plant team sees quantities and dates.
 """
 from odoo import api, fields, models
 from odoo.tools import SQL
@@ -33,6 +40,8 @@ from .plant_categories import EQUIPMENT_TRACKING_CLASSES
 from .resource_charges import CHARGE_BASES
 
 FINANCIAL = 'jakh_core.group_financial'
+# The company's local time zone, for days and months of moments stored in UTC (the UAE when none is set).
+LOCAL_ZONE = SQL("COALESCE(company.tz, 'Asia/Dubai')")
 LOG_KINDS = [('charge', 'Internal hire charge'), ('transfer_out', 'Transferred out'), ('transfer_in', 'Transferred in'),
              ('transport', 'Haulage')]
 
@@ -130,6 +139,7 @@ class PlantRecovery(models.Model):
         'maintenance.equipment': ['category_id'],
         'maintenance.equipment.category': ['jakh_parent_id'],
         'jakh.site.resource': ['equipment_id', 'ownership'],
+        'res.company': ['tz'],
     }
 
     date = fields.Date(string='Month', readonly=True)
@@ -148,9 +158,15 @@ class PlantRecovery(models.Model):
     fuel_amount = fields.Monetary(string='Fuel inside the rate', readonly=True, groups=FINANCIAL,
                                   help='Stock value of the fuel issued to it for the plant cost centre.')
     ownership_cost = fields.Monetary(string='Ownership cost', readonly=True, groups=FINANCIAL,
-                                     help='Depreciation, repair parts and fuel inside the rate.')
+                                     help='Depreciation, repair parts and fuel inside the rate. Lease and hire payments are not '
+                                          'included: their orders name no machine.')
+    cost_complete = fields.Boolean(string='Ownership cost complete', readonly=True,
+                                   help='Owned plant. Leased and hired-in plant are billed on purchase orders that name no machine, so '
+                                        'their lease or hire payments are not in the ownership cost.')
     net_recovery = fields.Monetary(string='Over (under) recovery', readonly=True, groups=FINANCIAL,
-                                   help='Recovered less ownership cost: above zero, the rates recover more than the machine costs.')
+                                   help='Owned plant: recovered less ownership cost; above zero, the rates recover more than the machine '
+                                        'costs. Empty for leased and hired-in plant, whose lease or hire payments are not in its '
+                                        'ownership cost.')
 
     @property
     def _table_sql(self):
@@ -169,18 +185,22 @@ class PlantRecovery(models.Model):
                  WHERE asset.equipment_id IS NOT NULL AND entry.state = 'posted'
                  GROUP BY 1, 2, 3
             ), repairs AS (
-                SELECT part.equipment_id, move.company_id, date_trunc('month', move.date)::date AS month,
+                SELECT part.equipment_id, move.company_id,
+                       date_trunc('month', move.date AT TIME ZONE 'UTC' AT TIME ZONE %(zone)s)::date AS month,
                        SUM(CASE WHEN destination.usage = 'inventory' THEN ABS(COALESCE(move.value, 0))
                                 ELSE -ABS(COALESCE(move.value, 0)) END) AS amount
                   FROM stock_move move
+                  JOIN res_company company ON company.id = move.company_id
                   JOIN jakh_maintenance_part part ON part.id = move.jakh_maintenance_part_id
                   JOIN stock_location destination ON destination.id = move.location_dest_id
                  WHERE move.state = 'done' AND part.equipment_id IS NOT NULL
                  GROUP BY 1, 2, 3
             ), fuel AS (
-                SELECT issue.equipment_id, move.company_id, date_trunc('month', move.date)::date AS month,
+                SELECT issue.equipment_id, move.company_id,
+                       date_trunc('month', move.date AT TIME ZONE 'UTC' AT TIME ZONE %(zone)s)::date AS month,
                        SUM(ABS(COALESCE(move.value, 0))) AS amount
                   FROM stock_move move
+                  JOIN res_company company ON company.id = move.company_id
                   JOIN jakh_plant_fuel_issue issue ON issue.id = move.jakh_fuel_issue_id
                  WHERE move.state = 'done'
                  GROUP BY 1, 2, 3
@@ -197,8 +217,10 @@ class PlantRecovery(models.Model):
                    COALESCE(recovered.amount, 0) AS recovered_amount, COALESCE(depreciation.amount, 0) AS depreciation_amount,
                    COALESCE(repairs.amount, 0) AS repairs_amount, COALESCE(fuel.amount, 0) AS fuel_amount,
                    COALESCE(depreciation.amount, 0) + COALESCE(repairs.amount, 0) + COALESCE(fuel.amount, 0) AS ownership_cost,
-                   COALESCE(recovered.amount, 0) - COALESCE(depreciation.amount, 0) - COALESCE(repairs.amount, 0)
-                       - COALESCE(fuel.amount, 0) AS net_recovery
+                   COALESCE(resource.ownership, 'owned') = 'owned' AS cost_complete,
+                   CASE WHEN COALESCE(resource.ownership, 'owned') = 'owned'
+                        THEN COALESCE(recovered.amount, 0) - COALESCE(depreciation.amount, 0) - COALESCE(repairs.amount, 0)
+                             - COALESCE(fuel.amount, 0) END AS net_recovery
               FROM months
               JOIN maintenance_equipment machine ON machine.id = months.equipment_id
               LEFT JOIN maintenance_equipment_category kind ON kind.id = machine.category_id
@@ -210,7 +232,7 @@ class PlantRecovery(models.Model):
               LEFT JOIN repairs ON repairs.equipment_id = months.equipment_id AND repairs.company_id = months.company_id
                                AND repairs.month = months.month
               LEFT JOIN fuel ON fuel.equipment_id = months.equipment_id AND fuel.company_id = months.company_id AND fuel.month = months.month
-        )""", to_flush=flush_fields(self))
+        )""", zone=LOCAL_ZONE, to_flush=flush_fields(self))
 
 
 class PlantCustody(models.Model):
@@ -241,7 +263,8 @@ class PlantCustody(models.Model):
     damaged = fields.Float(string='Damaged', readonly=True, digits='Product Unit',
                            help='Damaged beyond fair wear, approved by Finance. Damaged items stay on site until they are returned.')
     due_back = fields.Date(string='Due back by', readonly=True,
-                           help='The latest "Due back by" of the transfers that brought the item, when each of them has one.')
+                           help='The earliest "Due back by" of the loans still on site: the latest transfers that brought the item, '
+                                'as many as make up the quantity on site. Transfers without one set no day.')
     overdue = fields.Boolean(string='Overdue', readonly=True, help='Still on site after the day it was due back.')
 
     @property
@@ -253,12 +276,24 @@ class PlantCustody(models.Model):
                   FROM stock_quant quant
                  WHERE quant.jakh_returnable_project_id IS NOT NULL
                  GROUP BY 1, 2, 3
-            ), received AS (
-                SELECT transfer.to_project_id AS project_id, line.product_id, transfer.company_id, SUM(line.quantity) AS quantity,
-                       CASE WHEN BOOL_OR(line.return_due IS NULL) THEN NULL ELSE MAX(line.return_due) END AS due_back
+            ), receipts AS (
+                -- Each item line received by the project, with the quantity received after it (newer).
+                SELECT transfer.to_project_id AS project_id, line.product_id, transfer.company_id, line.quantity, line.return_due,
+                       SUM(line.quantity) OVER (PARTITION BY transfer.to_project_id, line.product_id, transfer.company_id
+                                                ORDER BY transfer.received_at DESC, line.id DESC) - line.quantity AS newer
                   FROM jakh_equipment_transfer_line line
                   JOIN jakh_equipment_transfer transfer ON transfer.id = line.transfer_id
                  WHERE line.product_id IS NOT NULL AND transfer.state = 'received' AND transfer.to_project_id IS NOT NULL
+            ), received AS (
+                SELECT project_id, product_id, company_id, SUM(quantity) AS quantity FROM receipts GROUP BY 1, 2, 3
+            ), due AS (
+                -- The loans still on site are the latest receipts that make up the quantity there now (returns are not
+                -- matched to receipts); the earliest of their "Due back by" days is when items are due back.
+                SELECT receipt.project_id, receipt.product_id, receipt.company_id, MIN(receipt.return_due) AS due_back
+                  FROM receipts receipt
+                  JOIN site ON site.project_id = receipt.project_id AND site.product_id = receipt.product_id
+                           AND site.company_id = receipt.company_id
+                 WHERE receipt.return_due IS NOT NULL AND receipt.newer < site.quantity
                  GROUP BY 1, 2, 3
             ), returned AS (
                 SELECT transfer.from_project_id AS project_id, line.product_id, transfer.company_id, SUM(line.quantity) AS quantity
@@ -287,8 +322,8 @@ class PlantCustody(models.Model):
                      ORDER BY LENGTH(ancestor.parent_path) DESC LIMIT 1) AS tracking_class,
                    COALESCE(site.quantity, 0) AS on_site, COALESCE(received.quantity, 0) AS received,
                    COALESCE(returned.quantity, 0) AS returned, COALESCE(written.lost, 0) AS lost, COALESCE(written.damaged, 0) AS damaged,
-                   received.due_back,
-                   COALESCE(site.quantity, 0) > 0 AND received.due_back IS NOT NULL AND received.due_back < %(today)s AS overdue
+                   due.due_back,
+                   COALESCE(site.quantity, 0) > 0 AND due.due_back IS NOT NULL AND due.due_back < %(today)s AS overdue
               FROM items
               JOIN product_product product ON product.id = items.product_id
               JOIN product_template template ON template.id = product.product_tmpl_id
@@ -297,6 +332,7 @@ class PlantCustody(models.Model):
                             AND site.company_id = items.company_id
               LEFT JOIN received ON received.project_id = items.project_id AND received.product_id = items.product_id
                                 AND received.company_id = items.company_id
+              LEFT JOIN due ON due.project_id = items.project_id AND due.product_id = items.product_id AND due.company_id = items.company_id
               LEFT JOIN returned ON returned.project_id = items.project_id AND returned.product_id = items.product_id
                                 AND returned.company_id = items.company_id
               LEFT JOIN written ON written.project_id = items.project_id AND written.product_id = items.product_id
@@ -317,6 +353,7 @@ class PlantRechargeLog(models.Model):
                                     'transport_project_id', 'transport_purchase_line_id'],
         'jakh.equipment.transfer.line': ['transfer_id', 'equipment_id', 'product_id', 'quantity'],
         'purchase.order.line': ['price_subtotal'],
+        'res.company': ['tz'],
     }
 
     kind = fields.Selection(LOG_KINDS, string='What', readonly=True)
@@ -334,6 +371,9 @@ class PlantRechargeLog(models.Model):
     basis = fields.Selection(CHARGE_BASES, string='Rate basis', readonly=True)
     amount = fields.Monetary(string='Amount', readonly=True, groups=FINANCIAL,
                              help='Charges: what the project was charged. Haulage: the haulier\'s order line it pays for.')
+    charge_state = fields.Selection([('prepared', 'Waiting for Finance'), ('accepted', 'Accepted')], string='Charge status', readonly=True,
+                                    help='Accepted charges are the internal hire cost in the project-control ledger and the CVR; those '
+                                         'waiting for Finance are not yet.')
     charge_id = fields.Many2one('jakh.resource.charge', string='Internal hire charge', readonly=True)
     transfer_id = fields.Many2one('jakh.equipment.transfer', string='Transfer', readonly=True)
 
@@ -343,30 +383,35 @@ class PlantRechargeLog(models.Model):
             SELECT charge.id::bigint * 10 + 1 AS id, 'charge' AS kind, charge.period_end AS date, charge.company_id, charge.project_id,
                    NULL::integer AS other_project_id, charge.wbs_id, charge.equipment_id, charge.product_id,
                    COALESCE(charge.quantity, 0) + COALESCE(charge.standby_quantity, 0) AS quantity, charge.basis,
-                   charge.amount, charge.id AS charge_id, NULL::integer AS transfer_id
+                   charge.amount, charge.state AS charge_state, charge.id AS charge_id, NULL::integer AS transfer_id
               FROM jakh_resource_charge charge
              WHERE charge.state != 'rejected'
             UNION ALL
-            SELECT line.id::bigint * 10 + 2, 'transfer_out', transfer.dispatched_at::date, transfer.company_id,
-                   transfer.from_project_id, transfer.to_project_id, NULL::integer, line.equipment_id, line.product_id,
-                   CASE WHEN line.equipment_id IS NOT NULL THEN 1 ELSE line.quantity END, NULL, NULL::numeric, NULL::integer, transfer.id
+            SELECT line.id::bigint * 10 + 2, 'transfer_out', (transfer.dispatched_at AT TIME ZONE 'UTC' AT TIME ZONE %(zone)s)::date,
+                   transfer.company_id, transfer.from_project_id, transfer.to_project_id, NULL::integer, line.equipment_id, line.product_id,
+                   CASE WHEN line.equipment_id IS NOT NULL THEN 1 ELSE line.quantity END, NULL, NULL::numeric, NULL, NULL::integer,
+                   transfer.id
               FROM jakh_equipment_transfer_line line
               JOIN jakh_equipment_transfer transfer ON transfer.id = line.transfer_id
+              JOIN res_company company ON company.id = transfer.company_id
              WHERE transfer.state IN ('in_transit', 'received') AND transfer.from_project_id IS NOT NULL
             UNION ALL
-            SELECT line.id::bigint * 10 + 3, 'transfer_in', transfer.received_at::date, transfer.company_id,
-                   transfer.to_project_id, transfer.from_project_id, transfer.to_wbs_id, line.equipment_id, line.product_id,
-                   CASE WHEN line.equipment_id IS NOT NULL THEN 1 ELSE line.quantity END, NULL, NULL::numeric, NULL::integer, transfer.id
+            SELECT line.id::bigint * 10 + 3, 'transfer_in', (transfer.received_at AT TIME ZONE 'UTC' AT TIME ZONE %(zone)s)::date,
+                   transfer.company_id, transfer.to_project_id, transfer.from_project_id, transfer.to_wbs_id, line.equipment_id,
+                   line.product_id, CASE WHEN line.equipment_id IS NOT NULL THEN 1 ELSE line.quantity END, NULL, NULL::numeric, NULL,
+                   NULL::integer, transfer.id
               FROM jakh_equipment_transfer_line line
               JOIN jakh_equipment_transfer transfer ON transfer.id = line.transfer_id
+              JOIN res_company company ON company.id = transfer.company_id
              WHERE transfer.state = 'received' AND transfer.to_project_id IS NOT NULL
             UNION ALL
-            SELECT transfer.id::bigint * 10 + 4, 'transport', transfer.dispatched_at::date, transfer.company_id,
-                   transfer.transport_project_id,
+            SELECT transfer.id::bigint * 10 + 4, 'transport', (transfer.dispatched_at AT TIME ZONE 'UTC' AT TIME ZONE %(zone)s)::date,
+                   transfer.company_id, transfer.transport_project_id,
                    CASE WHEN transfer.transport_project_id = transfer.to_project_id THEN transfer.from_project_id
                         ELSE transfer.to_project_id END,
-                   NULL::integer, NULL::integer, NULL::integer, NULL::numeric, NULL, haulage.price_subtotal, NULL::integer, transfer.id
+                   NULL::integer, NULL::integer, NULL::integer, NULL::numeric, NULL, haulage.price_subtotal, NULL, NULL::integer, transfer.id
               FROM jakh_equipment_transfer transfer
+              JOIN res_company company ON company.id = transfer.company_id
               JOIN purchase_order_line haulage ON haulage.id = transfer.transport_purchase_line_id
              WHERE transfer.state IN ('in_transit', 'received') AND transfer.transport_project_id IS NOT NULL
-        )""", to_flush=flush_fields(self))
+        )""", zone=LOCAL_ZONE, to_flush=flush_fields(self))

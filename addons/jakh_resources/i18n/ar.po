@@ -961,7 +961,6 @@ msgstr "صرف القطع من"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_maintenance_request__jakh_parts_location_id
-#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__location_id
 msgid "Empty: the company's main warehouse stock."
 msgstr "فارغ: مخزون المستودع الرئيسي للشركة."
 
@@ -3867,6 +3866,7 @@ msgstr "يضيف سطر يومية الموقع ساعاته إلى العداد
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__state__accepted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__charge_state__accepted
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Accepted"
 msgstr "مقبول"
@@ -4553,6 +4553,7 @@ msgstr "بند هيكل تجزئة العمل"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__state__prepared
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__charge_state__prepared
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_search
 msgid "Waiting for Finance"
 msgstr "بانتظار المالية"
@@ -9001,8 +9002,8 @@ msgstr "تالف بما يتجاوز الاستهلاك العادي، بموا�
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__ownership_cost
-msgid "Depreciation, repair parts and fuel inside the rate."
-msgstr "الإهلاك وقطع الإصلاح والوقود المشمول في السعر."
+msgid "Depreciation, repair parts and fuel inside the rate. Lease and hire payments are not included: their orders name no machine."
+msgstr "الإهلاك وقطع الإصلاح والوقود المشمول في السعر. لا تشمل دفعات الإيجار والاستئجار: أوامرها لا تسمّي آلة."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__return_due
@@ -9140,8 +9141,8 @@ msgstr "الفحص صالح حتى"
 
 #. module: jakh_resources
 #: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_recovery
-msgid "Internal hire Finance accepted for each machine, against its posted depreciation, repair parts and fuel inside its rate, by month."
-msgstr "التأجير الداخلي الذي قبلته المالية لكل آلة، مقابل إهلاكها المرحّل وقطع إصلاحها ووقودها المشمول في سعرها، حسب الشهر."
+msgid "Internal hire Finance accepted for each machine, against its posted depreciation, repair parts and fuel inside its rate, by month. Over (under) recovery is shown for owned plant only: lease and hire payments are not linked to a machine."
+msgstr "التأجير الداخلي الذي قبلته المالية لكل آلة، مقابل إهلاكها المرحّل وقطع إصلاحها ووقودها المشمول في سعرها، حسب الشهر. تظهر زيادة (نقص) الاسترداد للآليات المملوكة فقط: دفعات الإيجار والاستئجار غير مرتبطة بآلة."
 
 #. module: jakh_resources
 #. odoo-python
@@ -9409,8 +9410,8 @@ msgstr "يُسترد من العميل عبر سجل المطالبات."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__net_recovery
-msgid "Recovered less ownership cost: above zero, the rates recover more than the machine costs."
-msgstr "المسترد ناقص تكلفة الملكية: فوق الصفر، تسترد الأسعار أكثر مما تكلفه الآلة."
+msgid "Owned plant: recovered less ownership cost; above zero, the rates recover more than the machine costs. Empty for leased and hired-in plant, whose lease or hire payments are not in its ownership cost."
+msgstr "الآليات المملوكة: المسترد ناقص تكلفة الملكية؛ فوق الصفر، تسترد الأسعار أكثر مما تكلفه الآلة. فارغ للآليات المؤجرة طويل الأجل والمستأجرة خارجيًا، إذ لا تدخل دفعات إيجارها أو استئجارها في تكلفة ملكيتها."
 
 #. module: jakh_resources
 #. odoo-python
@@ -9483,8 +9484,8 @@ msgstr "حجز طاقم العمالة الذي يكلّف وقت المشغّل
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__due_back
-msgid "The latest \"Due back by\" of the transfers that brought the item, when each of them has one."
-msgstr "آخر \"موعد إرجاع\" لعمليات النقل التي أحضرت المادة، عندما يكون لكل منها موعد."
+msgid "The earliest \"Due back by\" of the loans still on site: the latest transfers that brought the item, as many as make up the quantity on site. Transfers without one set no day."
+msgstr "أقرب \"موعد إرجاع\" للإعارات التي ما زالت في الموقع: أحدث عمليات النقل التي أحضرت المادة، بقدر ما يكوّن الكمية الموجودة في الموقع. عمليات النقل التي لا موعد لها لا تحدد يومًا."
 
 #. module: jakh_resources
 #. odoo-python
@@ -9572,8 +9573,8 @@ msgstr "ما يحتفظ به كل مشروع من الأدوات والمواد 
 
 #. module: jakh_resources
 #: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_recharge_log
-msgid "What each project was charged by internal hire, what moved in and out of it on transfers between sites, and the haulage it paid for. Past charges never move: a machine is charged to the project that held it on each day."
-msgstr "ما حُمّل على كل مشروع بالتأجير الداخلي، وما نُقل منه وإليه بين المواقع، والنقل البري الذي دفعه. لا تنتقل الرسوم السابقة أبدًا: تُحمّل الآلة على المشروع الذي احتفظ بها في كل يوم."
+msgid "What each project was charged by internal hire, what moved in and out of it on transfers between sites, and the haulage it paid for. Past charges never move: a machine is charged to the project that held it on each day. Only charges Finance accepted are in the project's cost; the others wait for Finance."
+msgstr "ما حُمّل على كل مشروع بالتأجير الداخلي، وما نُقل منه وإليه بين المواقع، والنقل البري الذي دفعه. لا تنتقل الرسوم السابقة أبدًا: تُحمّل الآلة على المشروع الذي احتفظ بها في كل يوم. لا تدخل في تكلفة المشروع إلا الرسوم التي قبلتها المالية؛ وتنتظر الرسوم الأخرى المالية."
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recharge_log__other_project_id
@@ -9604,3 +9605,90 @@ msgstr "ساعات عمل كل آلة وتوقفها وانتظارها من ي�
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__lost
 msgid "Written off as lost, approved by Finance."
 msgstr "شُطب لأنه مفقود، بموافقة المالية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__location_id
+msgid "Empty: the company's main warehouse stock. Never a project's site store."
+msgstr "فارغ: مخزون المستودع الرئيسي للشركة. وليس مخزن موقع مشروع أبدًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__product_id
+msgid "Of the Fuel and lubricants product category."
+msgstr "من فئة منتجات الوقود والزيوت."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__charge_state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+msgid "Charge status"
+msgstr "حالة الرسم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recharge_log__charge_state
+msgid "Accepted charges are the internal hire cost in the project-control ledger and the CVR; those waiting for Finance are not yet."
+msgstr "الرسوم المقبولة هي تكلفة التأجير الداخلي في سجل مراقبة المشروع وفي تقرير التكلفة والقيمة؛ أما التي تنتظر المالية فليست كذلك بعد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+msgid "Charges accepted by Finance"
+msgstr "رسوم قبلتها المالية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+msgid "Charges waiting for Finance"
+msgstr "رسوم بانتظار المالية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_search
+msgid "Owned plant"
+msgstr "الآليات المملوكة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__cost_complete
+msgid "Ownership cost complete"
+msgstr "تكلفة الملكية مكتملة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__cost_complete
+msgid "Owned plant. Leased and hired-in plant are billed on purchase orders that name no machine, so their lease or hire payments are not in the ownership cost."
+msgstr "الآليات المملوكة. تُفوتر الآليات المؤجرة طويل الأجل والمستأجرة خارجيًا على أوامر شراء لا تسمّي آلة، فلا تدخل دفعات إيجارها أو استئجارها في تكلفة الملكية."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+msgid "Source or name the operator"
+msgstr "حدّد المصدر أو سمِّ المشغّل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(machine)s is hired without its operator (dry hire), so its operator is ours: name them. Record an agency's operator as an employee (of type contractor) with their certificates."
+msgstr "%(machine)s مستأجرة دون مشغّلها (استئجار بلا مشغّل)، فمشغّلها منّا: سمِّه. سجّل مشغّل شركة التوريد موظفًا (من نوع مقاول) مع شهاداته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "Lifting equipment: %(machine)s's type and category name no operator licence, so its operator's certificates are not checked. The plant team sets the licences on the equipment category."
+msgstr "معدات رفع: لا يسمّي نوع %(machine)s ولا فئتها أي رخصة مشغّل، فلا تُفحص شهادات مشغّلها. يحدد فريق الآليات الرخص في فئة المعدات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%s is not fuel: only products of the Fuel and lubricants category are issued to plant here. Other stock goes on a site material request or a maintenance request."
+msgstr "%s ليس وقودًا: لا تُصرف هنا للآليات إلا منتجات فئة الوقود والزيوت. أما المخزون الآخر فيُصرف بطلب مواد للموقع أو بطلب صيانة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%s is a project's site store: issue fuel to plant from the yard or a company store."
+msgstr "%s مخزن موقع لمشروع: اصرف الوقود للآليات من الساحة أو من مخزن للشركة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "A stock move keeps the fuel issue it was made for."
+msgstr "تحتفظ حركة المخزون بصرف الوقود الذي أُنشئت له."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Lifting equipment types naming no operator licence"
+msgstr "أنواع معدات الرفع التي لا تسمّي رخصة مشغّل"

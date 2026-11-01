@@ -7,11 +7,14 @@ Timekeeper share the hr family; each sees only the parts its native groups
 cover, so a project-scoped timekeeper sees attendance and its projects' time.
 
 The plant centre (1 November 2026, plan E7) also shows utilisation from approved
-site diaries over the last 30 days, units on hire, hire-ins past their last day
-and equipment requests waiting for the plant team's sourcing: quantities, which
-the plant team reads (owner decision 2). Money (internal hire charged, hired-in
-plant received) shows only to people with financial data, through the field
-groups that gate the amounts.
+site diaries over the last 30 days, machines on hire (hire-ins of items such as
+props are counted on the hire-in, not here), hire-ins past their last day and
+equipment requests waiting for the plant team's sourcing: quantities, which the
+plant team reads (owner decision 2). Money (internal hire Finance accepted, by
+the day it posted, as the CVR counts it; hired-in plant received) shows only to
+people with financial data, through the field groups that gate the amounts. A
+reminder lists lifting machine types that name no operator licence, whose
+operators' certificates cannot be checked (decision 14).
 """
 from dateutil.relativedelta import relativedelta
 
@@ -189,7 +192,8 @@ class Dashboard(models.AbstractModel):
                  'fleet.fleet_vehicle_log_services_action'),
                 (self.env._('Vehicle contracts expired or due within 30 days'), 'fleet.vehicle.log.contract',
                  ['|', ('state', '=', 'expired'), '&', ('state', '=', 'open'), ('expiration_date', '<=', soon)],
-                 'fleet.fleet_vehicle_log_contract_action')] + self._jakh_plant_reminders(), scope),
+                 'fleet.fleet_vehicle_log_contract_action')] + self._jakh_plant_reminders(), scope)
+            + self._jakh_lifting_licence_reminder(),
             'reports': self._jakh_reports([
                 (self.env._('Maintenance requests'), REQUESTS),
                 (self.env._('Equipment register'), 'maintenance.hr_equipment_action'),
@@ -207,9 +211,11 @@ class Dashboard(models.AbstractModel):
         """Units on hire, hire-ins past their last day and requests waiting for sourcing (quantities); internal hire
         charged and hired-in plant received for people with financial data only (decision 2)."""
         _ = self.env._
-        on_hire = self._jakh_scope() + [('state', '=', 'on_hire')]
+        # Machines: a hire-in of items (props, no machine type) counts its items, not units.
+        on_hire = self._jakh_scope() + [('state', '=', 'on_hire'), ('equipment_category_id', '!=', False)]
         overdue = self._jakh_hires_past_their_last_day()
-        charged = self._jakh_scope() + [('state', '!=', 'rejected')]
+        # As the ledger counts it: charges Finance accepted, on the day they posted.
+        charged = self._jakh_scope() + [('state', '=', 'accepted')]
         received = self._jakh_scope() + [('entry_type', '=', 'receipt'), ('cost_source', 'in', ['hire_in', 'lease', 'borrowed'])]
         kpis = []
         if self._jakh_readable('jakh.hire.order', 'units'):
@@ -220,7 +226,7 @@ class Dashboard(models.AbstractModel):
         kpis.append(self._jakh_count_balance('requests_to_source', _('Requests waiting for sourcing'), 'jakh.equipment.request',
                                              self._jakh_requests_to_source(), 'jakh_resources.action_equipment_requests'))
         if self._jakh_readable('jakh.resource.charge', 'amount'):
-            kpis.append(self._jakh_flow('hire_charged', _('Internal hire charged'), 'jakh.resource.charge', charged, 'period_end',
+            kpis.append(self._jakh_flow('hire_charged', _('Internal hire charged'), 'jakh.resource.charge', charged, 'posting_date',
                                         'amount', 'jakh_resources.action_resource_charges', period))
         if self._jakh_readable('jakh.project.control.entry', 'amount', 'cost_source'):
             kpis.append(self._jakh_flow('hire_in_received', _('Hired-in plant received'), 'jakh.project.control.entry', received,
@@ -263,6 +269,17 @@ class Dashboard(models.AbstractModel):
             (_('Lifting equipment inspections lapsing within 30 days'), 'maintenance.equipment', inspections,
              'maintenance.hr_equipment_action'),
         ]
+
+    @api.model
+    def _jakh_lifting_licence_reminder(self):
+        """Lifting machine types and categories naming no operator licence (decision 14 cannot check their operators).
+        Seeded categories are shared by every company, so this reminder is not limited to the active company's."""
+        if not self._jakh_readable('maintenance.equipment.category'):
+            return []
+        missing = self.env['maintenance.equipment.category']._jakh_lifting_without_licence()
+        domain = [('id', 'in', missing.ids)]
+        label = self.env._('Lifting equipment types naming no operator licence')
+        return self._jakh_reminders([(label, 'maintenance.equipment.category', domain, 'maintenance.hr_equipment_category_action')])
 
     @api.model
     def _jakh_plant_shortcuts(self):

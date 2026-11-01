@@ -1109,6 +1109,16 @@ class EquipmentRequestLine(models.Model):
                 if not line.supplier_id:
                     raise UserError(_('Name the supplier of %s: a company purchase goes to them.', name))
 
+    def action_jakh_open(self):
+        """The line in its own dialog, saved on its own (plan E7): the plant team and stores read the request but write
+        its lines, so they source a line there while the request waits for approval, and name the operator of an
+        approved machine line until it is fulfilled. What else may change is checked on the line."""
+        self.ensure_one()
+        self.check_access('read')
+        return {'type': 'ir.actions.act_window', 'name': self.display_name, 'res_model': self._name, 'res_id': self.id,
+                'view_mode': 'form', 'views': [(self.env.ref('jakh_resources.equipment_request_line_form').id, 'form')],
+                'target': 'new', 'context': {'form_view_initial_mode': 'edit'}}
+
     def _jakh_check_operator(self):
         """Lifting equipment is booked only with an operator holding valid licences, and while its inspection is
         valid (plan E7, decision 14): checked when the line is sourced, for each unit chosen, or for the type asked
@@ -1120,13 +1130,15 @@ class EquipmentRequestLine(models.Model):
         internal = line.source in ('own_fleet', 'transfer')
         units = line.source_resource_ids if internal else self.env['jakh.site.resource']
         targets = [(unit.equipment_id.display_name or unit.display_name, line.equipment_category_id | unit.equipment_id.category_id,
-                    unit.ownership, unit.equipment_id.jakh_inspection_valid_until) for unit in units]
+                    unit.ownership, unit.equipment_id.jakh_inspection_valid_until,
+                    bool(unit.jakh_hire_order_id) and not unit.jakh_hire_order_id.operator_included) for unit in units]
         if not internal:
-            # Hired, leased or borrowed: the supplier's unit, whose inspection the hire contract covers.
-            targets = [(line.display_name, line.equipment_category_id, 'hired_in', False)]
-        for machine, categories, ownership, inspected in targets:
+            # Hired, leased or borrowed: the supplier's unit, whose inspection the hire contract covers; "the supplier's
+            # operator" asks for wet hire.
+            targets = [(line.display_name, line.equipment_category_id, 'hired_in', False, False)]
+        for machine, categories, ownership, inspected, dry_hire in targets:
             refusal, _warning = operator_check(self.env, machine, categories, line.operator_mode, line.operator_employee_id,
-                                               line.date_from, line.date_to, ownership, inspected)
+                                               line.date_from, line.date_to, ownership, inspected, dry_hire=dry_hire)
             if refusal:
                 raise UserError(refusal)
 

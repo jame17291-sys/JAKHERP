@@ -234,9 +234,11 @@ class EquipmentTransfer(models.Model):
                 return self._jakh_link_transport(values)
             require_role(self.env, TRANSFER_ROLES)
             # Approved: the dispatch time, the condition and the hours worked before leaving (on the lines) are
-            # entered up to dispatch.
-            editable = {'draft': None, 'approved': {'dispatched_at', 'condition_out', 'line_ids', 'transport_purchase_line_id'},
-                        'in_transit': {'received_at', 'condition_in', 'transport_purchase_line_id'},
+            # entered up to dispatch. Until arrival the lines' operator changes too (plan E7): the lines' own write
+            # says which of their fields change in each state, and lines are added or removed in draft only.
+            editable = {'draft': None, 'submitted': {'line_ids'},
+                        'approved': {'dispatched_at', 'condition_out', 'line_ids', 'transport_purchase_line_id'},
+                        'in_transit': {'received_at', 'condition_in', 'line_ids', 'transport_purchase_line_id'},
                         'received': {'transport_purchase_line_id'}}
             for transfer in self:
                 allowed = editable.get(transfer.state, set())
