@@ -30,7 +30,7 @@
                 groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_close" type="object" string="Close" invisible="state != 'collected'"
                 groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"
-                confirm="Close the hire-in? Its last days on hire are recorded, and nothing is billed on it after this."/>
+                confirm="Close the hire-in? Its last days on hire are recorded and what it did not use is no longer committed."/>
         <button name="action_jakh_extend" type="object" string="Raise extension requisition" invisible="state not in ('draft', 'on_hire')"
                 groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_jakh_record_exposure" type="object" string="Record days on hire to today"
@@ -68,6 +68,8 @@
             <field name="off_hire_requested_at"/><field name="off_hire_requested_by"/>
             <field name="collected_at" readonly="state != 'off_hire_requested'"/><field name="collected_by"/>
             <field name="closed_at"/><field name="closed_by"/>
+            <field name="close_reason" invisible="state not in ('collected', 'closed')" readonly="state != 'collected'"
+                   groups="jakh_core.group_financial"/>
           </group>
           <group string="Days on hire and bills">
             <field name="on_hire_quantity"/><field name="billed_quantity"/>

@@ -15,10 +15,12 @@ a zero internal rate, booked to the hire's project and WBS line until the hire's
 entered on site diaries and located on the where-is, and it is never charged by internal hire on top of the
 supplier's bill. Items hired without a machine type are followed on the hire-in only.
 
-Off hire. The supplier's off-hire reference and the moment the hire stops are entered when off-hire is
-requested: the bookings end then and are completed (the unit shows "Hired in, not booked" until it is
-collected). Collected, the units leave the plant and maintenance registers (archived). Closed, the hire-in
-is done: its bills are in.
+Off hire. The supplier's off-hire reference and the moment the hire stops (now, or earlier) are entered when
+off-hire is requested: the bookings end then and are completed (the unit shows "Hired in, not booked" until it
+is collected). A moment typed on the form counts only once the off-hire is requested. Collected (at or after
+the off-hire), the units leave the plant and maintenance registers (archived). Closed, the hire-in is done:
+its posted bills cover its days on hire, or Finance closes it with the reason they do not (a supplier who
+waived days, say). Its orders are not cancelled after that.
 
 Extensions (critique 22). A hire runs longer only on a new requisition, raised from the hire-in for the days
 after its last one: procurement prices it and it is approved like any requisition. When its purchase order is
@@ -31,14 +33,19 @@ in the project-control ledger (a ``receipt`` fact, as goods received are): only 
 run is appended, and it is never reversed when the supplier bills (bills are actual cost, shown beside it).
 There is no accrual journal in this version: the ledger is not the general ledger, and the profit and loss
 waits for the bill. Days count as internal rates count (decision 6: working days and hours on the company
-calendar without its public holidays, a month as the calendar month or 26 working days); the minimum per unit
-counts once the hire is off. Days beyond the last term are priced at its rate; an extension's days at its own.
+calendar without its public holidays, a month as the calendar month or 26 working days), frozen when the order
+is confirmed as a booking's are when it is allocated, so a later change of calendar or month convention does
+not restate past months; the minimum per unit counts once the hire is off. Days beyond the last term are priced
+at its rate; an extension's days at its own. A later day already recorded (Finance, between runs) is never gone
+back on.
 
 Bills (critique 45). Every posted supplier bill on a hire-in's order lines is checked against its days on hire:
 billed beyond the off-hire reference, or beyond both the days on hire and the hire ordered before off-hire,
 the hire-in is flagged ("Bills to check"), the project's manager gets a to-do and a draft bill shows the
-warning before it is posted. Data quality (Z09) lists flagged hire-ins and confirmed plant-hire order lines
-charged to a project without a hire-in.
+warning before it is posted. Their rate, taxes and supplier must be the order's (jakh_operations refuses the
+bill otherwise), so days are what is checked. Data quality (Z09) lists flagged hire-ins and confirmed order
+lines charged to a project that the ledger reports as hired in (an equipment service, not haulage) without
+a hire-in.
 
 Reminders. A daily run gives the project's manager and the Plant & Equipment Manager (the plant team) a to-do
 when a hire-in on hire is due to end within the company's reminder days, or has passed its last day, and when
@@ -60,9 +67,10 @@ from odoo.tools.float_utils import float_compare, float_round
 from odoo.tools.misc import clean_context, format_date
 
 from odoo.addons.jakh_core.workflow import has_server_defaults
-from odoo.addons.jakh_operations.models.hire_terms import ACQUISITIONS, HIRE_FUEL, TIME_BASED, LONG_LEASE_DAYS, local_days
+from odoo.addons.jakh_operations.models.hire_terms import (ACQUISITIONS, HIRE_FUEL, TIME_BASED, local_days, over_twelve_months,
+                                                           unit_digits)
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, form_action, lock_records, require_role
-from odoo.addons.jakh_operations.models.resource_workflow import RATE_BASES, SERVER_BOOKING
+from odoo.addons.jakh_operations.models.resource_workflow import MONTH_COUNTS, RATE_BASES, SERVER_BOOKING
 
 from .diary_plant import refuse_read_only
 from .plant import BOOKING_READERS
@@ -84,11 +92,18 @@ STATES = [('draft', 'Waiting for the unit'), ('on_hire', 'On hire'), ('off_hire_
           ('collected', 'Collected'), ('closed', 'Closed'), ('cancelled', 'Cancelled')]
 # Hire-ins whose days on hire the month-end run records.
 EXPOSED_STATES = ('on_hire', 'off_hire_requested', 'collected')
+# Hire-ins whose off-hire was requested: their off-hire moment stops the hire. Before, a moment typed on the form does not.
+OFF_STATES = ('off_hire_requested', 'collected', 'closed')
+# Who closes a hire-in whose posted bills do not cover its days on hire, with the reason.
+BILL_WAIVERS = ['group_finance']
 BILL_CHECKS = [('ok', 'Matches the days on hire'), ('ahead', 'Billed beyond the days on hire'),
                ('after_off_hire', 'Billed after the off-hire reference')]
 # Hired units are owned by the supplier: at a zero internal rate, never charged on top of the supplier's bill.
 OWNERSHIP_BY_ACQUISITION = {'hire': 'hired_in', 'lease': 'hired_in', 'borrow': 'borrowed'}
 DEFAULT_REMINDER_DAYS = 3
+# Cancelling an order through its requisition, or a requisition through its order, applies the hire-in rules once. A Python
+# object, so no client context can carry it.
+_HIRE_CANCEL = object()
 
 
 class HireOrder(models.Model):
@@ -132,6 +147,11 @@ class HireOrder(models.Model):
     unit_rate = fields.Monetary(string='Rate', readonly=True, groups=FINANCIAL, aggregator=False,
                                 help='The supplier\'s rate per unit of the rate basis, from the order line. An extension has its own.')
     minimum_quantity = fields.Float(string='Minimum per unit', readonly=True, digits=(16, 4))
+    # The day count is frozen when the order is confirmed (decision 6), as a booking's is when it is allocated: a
+    # company that changes its working calendar or its month convention later does not restate past months.
+    rate_calendar_id = fields.Many2one('resource.calendar', string='Working calendar', readonly=True, copy=False, ondelete='restrict')
+    rate_month_count = fields.Selection(MONTH_COUNTS, string='Month rates count', readonly=True, copy=False)
+    rate_tz = fields.Char(string='Day count time zone', readonly=True, copy=False)
     hire_from = fields.Date(string='Hired from', compute='_compute_period', store=True,
                             help='First day of the hire ordered.')
     hire_to = fields.Date(string='Hired until', compute='_compute_period', store=True,
@@ -158,6 +178,9 @@ class HireOrder(models.Model):
     collected_by = fields.Many2one('res.users', string='Collection recorded by', readonly=True, copy=False)
     closed_at = fields.Datetime(string='Closed on', readonly=True, copy=False)
     closed_by = fields.Many2one('res.users', string='Closed by', readonly=True, copy=False)
+    close_reason = fields.Text(string='Reason to close without full bills', copy=False, tracking=True, groups=FINANCIAL,
+                               help='Finance closes a hire-in whose posted bills do not cover its days on hire (a supplier who waived '
+                                    'days, say) only with this reason.')
     state = fields.Selection(STATES, string='Status', required=True, default='draft', readonly=True, tracking=True, index=True, copy=False)
     on_hire_quantity = fields.Float(string='On hire to date', compute='_compute_on_hire_quantity', digits=(16, 2),
                                     help='Units times the days (or hours, weeks, months) on hire up to today or the off-hire, in the '
@@ -180,12 +203,14 @@ class HireOrder(models.Model):
     # Set by the server only: from the order line, by the actions, or by the bill check.
     _server_fields = {'name', 'company_id', 'project_id', 'wbs_id', 'partner_id', 'product_id', 'purchase_line_id', 'request_id',
                       'equipment_request_line_id', 'acquisition', 'units', 'operator_included', 'fuel_by', 'rate_basis', 'unit_rate',
-                      'minimum_quantity', 'on_hire_by', 'off_hire_requested_at', 'off_hire_requested_by', 'collected_by', 'closed_at',
-                      'closed_by', 'state', 'exposure_date', 'billed_quantity', 'billed_amount', 'bill_check', 'bill_excess', 'bill_note'}
+                      'minimum_quantity', 'rate_calendar_id', 'rate_month_count', 'rate_tz', 'on_hire_by', 'off_hire_requested_at',
+                      'off_hire_requested_by', 'collected_by', 'closed_at', 'closed_by', 'state', 'exposure_date', 'billed_quantity',
+                      'billed_amount', 'bill_check', 'bill_excess', 'bill_note'}
     # What people enter, by status: the rest follows from the order and the actions.
     _jakh_editable_fields = {'draft': {'equipment_category_id', 'unit_reference', 'on_hire_at', 'extend_to'},
                  'on_hire': {'unit_reference', 'off_hire_at', 'off_hire_reference', 'extend_to'},
-                 'off_hire_requested': {'collected_at'}}
+                 'off_hire_requested': {'collected_at'},
+                 'collected': {'close_reason'}}
 
     @api.depends('acquisition')
     def _compute_is_lease(self):
@@ -225,7 +250,8 @@ class HireOrder(models.Model):
     def write(self, values):
         if not self.env.su:
             refuse_read_only(self.env)
-            require_role(self.env, HIRE_ROLES)
+            # The reason to close without full bills is Finance's; the rest is entered by the plant team and project managers.
+            require_role(self.env, BILL_WAIVERS if set(values) == {'close_reason'} else HIRE_ROLES)
             if set(values) & self._server_fields:
                 raise AccessError(self.env._('The status, terms and figures of a hire-in are set by its actions.'))
             for hire in self:
@@ -285,6 +311,12 @@ class HireOrder(models.Model):
         self.ensure_one()
         return datetime.now(self._jakh_zone()).date()
 
+    def _jakh_off_hire(self):
+        """The moment the hire stops, once its off-hire is requested. A moment typed on the form before that does
+        not stop the hire: the unit is still on hire and booked."""
+        self.ensure_one()
+        return self.off_hire_at if self.state in OFF_STATES else False
+
     def _jakh_term_rows(self, until=None):
         """What each term of the hire is on hire for, up to ``until`` (a naive UTC moment; the off-hire when it
         comes first, or with no ``until``): one dict per order line with its rate basis, the units times the
@@ -295,11 +327,14 @@ class HireOrder(models.Model):
         terms = hire._jakh_terms()
         if not hire.on_hire_at or not terms:
             return []
-        off = hire.off_hire_at and (until is None or hire.off_hire_at <= until)
-        stop = hire.off_hire_at if off else (until or fields.Datetime.now())
+        off_at = hire._jakh_off_hire()
+        off = off_at and (until is None or off_at <= until)
+        stop = off_at if off else (until or fields.Datetime.now())
         start, end = hire._jakh_day_start(hire.on_hire_at), hire._jakh_day_end(stop)
-        probe = self.env['jakh.resource.assignment'].sudo().new({'project_id': hire.project_id.id})
+        probe = hire._jakh_day_count()
         currency = hire.company_id.currency_id
+        # Counted to the decimals of the order and bill lines, which receive and bill these quantities.
+        digits = unit_digits(self.env)
         rows = []
         for index, term in enumerate(terms):
             source = term.jakh_request_line_id
@@ -308,12 +343,21 @@ class HireOrder(models.Model):
             finish = end if index == len(terms) - 1 else min(end, own_end)
             basis = source.hire_rate_basis or hire.rate_basis or 'day'
             per_unit = probe._jakh_period_quantity(begin, finish, basis) if finish > begin else 0.0
-            quantity = float_round(per_unit * hire.units, precision_digits=4)
+            quantity = float_round(per_unit * hire.units, precision_digits=digits)
             if off and quantity:
-                quantity = max(quantity, float_round((source.minimum_hire_quantity or 0.0) * hire.units, precision_digits=4))
+                quantity = max(quantity, float_round((source.minimum_hire_quantity or 0.0) * hire.units, precision_digits=digits))
             rows.append({'term': term, 'basis': basis, 'quantity': quantity, 'rate': term.price_unit,
                          'amount': currency.round(quantity * term.price_unit), 'ordered': term.product_qty})
         return rows
+
+    def _jakh_day_count(self):
+        """An unsaved booking that counts the hire's days as they were counted when its order was confirmed."""
+        self.ensure_one()
+        hire = self.sudo()
+        values = {'project_id': hire.project_id.id}
+        if hire.rate_month_count:
+            values.update(rate_calendar_id=hire.rate_calendar_id.id, rate_tz=hire.rate_tz, rate_month_count=hire.rate_month_count)
+        return self.env['jakh.resource.assignment'].sudo().new(values)
 
     def _jakh_unit_label(self, basis):
         _ = self.env._
@@ -328,6 +372,9 @@ class HireOrder(models.Model):
         recorded = self.browse()
         for hire in self.sudo():
             if hire.state not in EXPOSED_STATES or not hire.on_hire_at:
+                continue
+            if hire.exposure_date and hire.exposure_date > as_of:
+                # Recorded to a later day already (Finance, before the monthly run): never gone back on.
                 continue
             hire = hire.with_company(hire.company_id)
             until = local_days(hire.company_id, as_of, as_of)[1]
@@ -383,10 +430,11 @@ class HireOrder(models.Model):
         """The days on hire are what each term received: its order line's received quantity follows them up to now or the
         off-hire, as service entries set a subcontract's, so bills and final closure read them."""
         now = fields.Datetime.now()
+        digits = unit_digits(self.env)
         for hire in self.sudo().filtered('on_hire_at'):
             for row in hire._jakh_term_rows(now):
                 term = row['term']
-                if float_compare(term.qty_received_manual, row['quantity'], precision_digits=4):
+                if float_compare(term.qty_received_manual, row['quantity'], precision_digits=digits):
                     term.write({'qty_received_manual': row['quantity']})
 
     def _jakh_release_unused(self):
@@ -433,41 +481,55 @@ class HireOrder(models.Model):
         """(check, billed quantity, billed amount, quantity billed beyond, note) for the posted bills on the hire's
         order lines, and ``extra`` bill lines not posted yet. After off-hire, a term may be billed up to its days on
         hire to the off-hire (at least its minimum); before, up to the greater of its days on hire to date and the
-        quantity ordered, so bills in advance within the hire ordered pass."""
+        quantity ordered, so bills in advance within the hire ordered pass. Bills keep the order's rate (jakh_operations
+        refuses them otherwise), so the days billed are what is checked, to the decimals of bill lines."""
         self.ensure_one()
         _ = self.env._
         hire = self.sudo()
-        currency = hire.company_id.currency_id
+        digits = unit_digits(self.env)
         lines = hire._jakh_bill_lines()
         if extra:
             lines |= extra.filtered(lambda line: line.purchase_line_id in hire._jakh_terms())
-        rows = hire._jakh_term_rows(None if hire.off_hire_at else fields.Datetime.now()) if hire.on_hire_at else []
+        off_at = hire._jakh_off_hire()
+        rows = hire._jakh_term_rows(None if off_at else fields.Datetime.now()) if hire.on_hire_at else []
         by_term = {row['term'].id: row for row in rows}
-        billed_quantity = billed_amount = excess = excess_amount = 0.0
+        billed_quantity = billed_amount = excess = 0.0
         notes = []
         for term in hire._jakh_terms():
             mine = lines.filtered(lambda line: line.purchase_line_id == term)
             sign = lambda line: -1 if line.move_id.move_type == 'in_refund' else 1
             quantity = sum(sign(line) * line.quantity for line in mine)
-            amount = sum(mine.mapped('balance'))
             billed_quantity += quantity
-            billed_amount += amount
+            billed_amount += sum(mine.mapped('balance'))
             row = by_term.get(term.id, {'quantity': 0.0, 'basis': hire.rate_basis, 'ordered': term.product_qty})
-            limit = row['quantity'] if hire.off_hire_at else max(row['quantity'], row['ordered'])
-            over = float_round(quantity - limit, precision_digits=4)
-            over_amount = currency.round(amount - limit * term.price_unit)
-            if over > 0 or currency.compare_amounts(over_amount, 0.0) > 0:
-                excess += max(over, 0.0)
-                excess_amount += max(over_amount, 0.0)
-                notes.append('%g %s' % (max(over, 0.0), hire._jakh_unit_label(row['basis'])))
+            limit = row['quantity'] if off_at else max(row['quantity'], row['ordered'])
+            over = float_round(quantity - limit, precision_digits=digits)
+            if over > 0:
+                excess += over
+                notes.append('%g %s' % (over, hire._jakh_unit_label(row['basis'])))
         if not notes:
             return 'ok', billed_quantity, billed_amount, 0.0, False
-        if hire.off_hire_at:
+        if off_at:
             note = _('%(hire)s: %(excess)s billed after the off-hire reference %(reference)s of %(day)s.', hire=hire.name,
-                     excess=', '.join(notes), reference=hire.off_hire_reference or '', day=format_date(self.env, hire._jakh_local_date(hire.off_hire_at)))
+                     excess=', '.join(notes), reference=hire.off_hire_reference or '', day=format_date(self.env, hire._jakh_local_date(off_at)))
             return 'after_off_hire', billed_quantity, billed_amount, excess, note
         note = _('%(hire)s: %(excess)s billed beyond both the days on hire and the hire ordered.', hire=hire.name, excess=', '.join(notes))
         return 'ahead', billed_quantity, billed_amount, excess, note
+
+    def _jakh_unbilled_terms(self):
+        """'billed/days unit' for each term whose posted bills (net of credits) do not cover its days on hire to the
+        off-hire (at least its minimum), to the decimals of bill lines."""
+        self.ensure_one()
+        hire = self.sudo()
+        digits = unit_digits(self.env)
+        bills = hire._jakh_bill_lines()
+        short = []
+        for row in hire._jakh_term_rows():
+            mine = bills.filtered(lambda line: line.purchase_line_id == row['term'])
+            billed = sum((-1 if line.move_id.move_type == 'in_refund' else 1) * line.quantity for line in mine)
+            if float_compare(billed, row['quantity'], precision_digits=digits) < 0:
+                short.append('%g/%g %s' % (billed, row['quantity'], hire._jakh_unit_label(row['basis'])))
+        return short
 
     def _jakh_refresh_bill_check(self, notify=False):
         """Store the bill check. ``notify``: a hire-in newly flagged tells its project's manager with a to-do."""
@@ -566,6 +628,9 @@ class HireOrder(models.Model):
             moment = hire.off_hire_at or now
             if moment <= hire.on_hire_at:
                 raise UserError(_('%s goes off hire after it went on hire.', hire.name))
+            if moment > now:
+                # The hire stops when the supplier's off-hire is called, not before: until then the unit is on hire and booked.
+                raise UserError(_('Request the off-hire of %s when the hire stops, not before.', hire.name))
             reason = _('Off hire on %(hire)s, reference %(reference)s', hire=hire.name, reference=reference)
             for booking in hire._jakh_bookings().filtered(lambda row: row.state == 'approved'):
                 if booking.start_at >= moment:
@@ -615,8 +680,8 @@ class HireOrder(models.Model):
             if hire.state != 'off_hire_requested':
                 raise UserError(_('Record the collection of a unit whose off-hire was requested.'))
             moment = hire.collected_at or now
-            if moment > now or moment < hire.on_hire_at:
-                raise UserError(_('Record a collection that has happened, after the unit went on hire.'))
+            if moment > now or moment < hire.off_hire_at:
+                raise UserError(_('Record a collection that has happened, at or after the unit\'s off-hire.'))
             resources = hire.sudo().with_context(active_test=False).resource_ids
             resources.equipment_id.write({'active': False})
             resources.write({'active': False})
@@ -627,7 +692,9 @@ class HireOrder(models.Model):
         return True
 
     def action_close(self):
-        """The supplier's bills are in: close the hire-in, its last days on hire recorded."""
+        """The supplier's bills are in: close the hire-in, its last days on hire recorded and what its terms did not use
+        released. Its posted bills must cover its days on hire; Finance closes one they do not cover only with a reason.
+        Final closure of the project then counts its order lines complete."""
         require_role(self.env, CLOSERS)
         refuse_read_only(self.env)
         _ = self.env._
@@ -635,11 +702,18 @@ class HireOrder(models.Model):
             hire._jakh_check_open()
             if hire.state != 'collected':
                 raise UserError(_('Close a hire-in once its unit is collected and its bills are in.'))
+            short = hire._jakh_unbilled_terms()
+            reason = (hire.sudo().close_reason or '').strip() if short else ''
+            if short and not (reason and any(self.env.user.has_group('jakh_core.' + group) for group in BILL_WAIVERS)):
+                raise UserError(_('%(hire)s: the supplier\'s posted bills do not cover its days on hire yet (billed/on hire: %(short)s). '
+                                  'Close it when they do, or Finance closes it with the reason to close without full bills.',
+                                  hire=hire.name, short=', '.join(short)))
             hire._jakh_record_exposure(hire._jakh_today())
             hire._jakh_refresh_bill_check()
             hire._jakh_release_unused()
             super(HireOrder, hire.sudo()).write({'state': 'closed', 'closed_at': fields.Datetime.now(), 'closed_by': self.env.user.id})
-            self.env['jakh.audit.event']._append(hire.company_id, 'hire_order.closed', hire, {'bill_check': hire.bill_check})
+            self.env['jakh.audit.event']._append(hire.company_id, 'hire_order.closed', hire, {
+                'bill_check': hire.bill_check, **({'unbilled': short, 'reason': reason} if short else {})})
             hire.message_post(body=_('Closed by %s.', self.env.user.name))
         return True
 
@@ -661,7 +735,7 @@ class HireOrder(models.Model):
                 raise UserError(_('Enter the new last day of %s, after its current last day.', hire.name))
             if record._jakh_open_extension():
                 raise UserError(_('%s is being extended already: its extension requisition is not confirmed yet.', hire.name))
-            if hire.acquisition == 'lease' and (hire.extend_to - record.hire_from).days + 1 > LONG_LEASE_DAYS:
+            if hire.acquisition == 'lease' and over_twelve_months(record.hire_from, hire.extend_to):
                 raise UserError(_('Extended to %s, the lease would run over 12 months: a lease that long is bought through the company '
                                   'route and charged by internal hire (decision 12).', format_date(self.env, hire.extend_to)))
             original = record.purchase_line_id.jakh_request_line_id
@@ -700,7 +774,9 @@ class HireOrder(models.Model):
 
     def _jakh_check_extension(self, requisition):
         """An extension asks for the same product, units, WBS line and supplier, for the days right after the hire's
-        last day, while the hire waits for its unit or is on hire."""
+        last day, while the hire waits for its unit or is on hire. A lease, extended, still runs 12 months at most
+        (decision 12): checked here, at submission, approval and order, since its last day is entered on the
+        requisition."""
         self.ensure_one()
         _ = self.env._
         hire = self.sudo()
@@ -717,6 +793,9 @@ class HireOrder(models.Model):
                               'same WBS line, from the day after its last day (%(day)s).', requisition=request.name, hire=hire.name,
                               product=hire.product_id.display_name, supplier=hire.partner_id.display_name,
                               day=format_date(self.env, hire.hire_to)))
+        if hire.acquisition == 'lease' and over_twelve_months(hire.hire_from, lines.hire_to):
+            raise UserError(_('Extended to %s, the lease would run over 12 months: a lease that long is bought through the company '
+                              'route and charged by internal hire (decision 12).', format_date(self.env, lines.hire_to)))
 
     def _jakh_add_term(self, line):
         """An extension's order line was confirmed: the hire's last day moves, and units on hire are booked for the extra days."""
@@ -743,6 +822,9 @@ class HireOrder(models.Model):
         source = line.jakh_request_line_id
         requisition = source.request_id
         request_line = source.jakh_equipment_request_line_id
+        # The day count in force now is frozen on the hire-in.
+        probe = self.env['jakh.resource.assignment'].sudo().new({'project_id': requisition.project_id.id})
+        calendar, zone = probe._jakh_calendar()
         hire = self.sudo().create({
             'company_id': line.order_id.company_id.id, 'project_id': requisition.project_id.id, 'wbs_id': requisition.wbs_id.id,
             'partner_id': line.order_id.partner_id.id, 'product_id': line.product_id.id, 'purchase_line_id': line.id,
@@ -750,7 +832,8 @@ class HireOrder(models.Model):
             'equipment_category_id': request_line.equipment_category_id.id if request_line.kind == 'machine' else False,
             'acquisition': source.jakh_acquisition, 'units': source.hire_units, 'operator_included': source.operator_included,
             'fuel_by': source.fuel_by, 'rate_basis': source.hire_rate_basis, 'unit_rate': line.price_unit,
-            'minimum_quantity': source.minimum_hire_quantity})
+            'minimum_quantity': source.minimum_hire_quantity, 'rate_calendar_id': calendar.id, 'rate_tz': zone.key,
+            'rate_month_count': '26_days' if probe._jakh_month_26_days() else 'calendar'})
         line.write({'jakh_hire_order_id': hire.id})
         self.env['jakh.audit.event']._append(hire.company_id, 'hire_order.created', hire, {'order_line': line.id})
         hire.message_post(body=self.env._('Hire-in for %(order)s, confirmed by %(user)s. The plant team puts it on hire when the unit '
@@ -828,6 +911,23 @@ class PurchaseRequest(models.Model):
             requisition.sudo().jakh_hire_order_id._jakh_check_extension(requisition)
         return super().action_submit()
 
+    def action_approve(self):
+        # Its lines can still change while it is submitted: an extension is checked again before it commits.
+        for requisition in self.filtered(lambda row: row.jakh_hire_order_id and row.state == 'submitted'):
+            requisition.sudo().jakh_hire_order_id._jakh_check_extension(requisition)
+        return super().action_approve()
+
+    def action_cancel(self):
+        # Cancelling a released requisition cancels its order without the order's own button: the hire-in rules of
+        # that button apply here too.
+        if self.env.context.get('_jakh_hire_cancel') is _HIRE_CANCEL:
+            return super().action_cancel()
+        orders = self.sudo().purchase_order_id.filtered(lambda order: order.state != 'cancel')
+        prepared = orders._jakh_hire_cancel_check()
+        result = super(PurchaseRequest, self.with_context(_jakh_hire_cancel=_HIRE_CANCEL)).action_cancel()
+        orders._jakh_hire_cancelled(prepared)
+        return result
+
 
 class PurchaseRequestLine(models.Model):
     _inherit = 'jakh.purchase.request.line'
@@ -880,35 +980,64 @@ class PurchaseOrder(models.Model):
                 Hire._jakh_create_from_line(line)
         return result
 
-    def button_cancel(self):
-        """A hire-in waiting for its unit is cancelled with its order. One on hire is taken off hire, not cancelled; the
-        order of an extension may be cancelled while its days have not started (or start after the off-hire), and its
-        bookings with it."""
+    def _jakh_hire_cancel_check(self):
+        """Refuse cancelling the order of a hire-in's days that ran, or of a closed hire-in, whose release already
+        netted what its terms did not use (cancelling would release it again). Returns what cancelling then does:
+        (hire lines, bookings of days that never came to drop, [(booking, moment, reason)] to end early when they
+        run into a cancelled extension's days)."""
         _ = self.env._
         now = fields.Datetime.now()
-        extra_bookings = self.env['jakh.resource.assignment'].sudo()
-        for line in self.sudo().order_line.filtered('jakh_hire_order_id'):
+        drop = self.env['jakh.resource.assignment'].sudo()
+        shorten = []
+        lines = self.sudo().order_line.filtered(lambda line: line.jakh_hire_order_id and line.order_id.state != 'cancel')
+        for line in lines:
             hire = line.jakh_hire_order_id
             if hire.state in ('draft', 'cancelled'):
                 continue
+            if hire.state == 'closed':
+                raise UserError(_('%s is closed: what its orders did not use is released already, so they are not cancelled any more.',
+                                  hire.name))
             source = line.jakh_request_line_id
             start = local_days(hire.company_id, source.hire_from, source.hire_from)[0] if source.hire_from else now
-            started = start <= now and not (hire.off_hire_at and start >= hire.off_hire_at)
+            off_at = hire._jakh_off_hire()
+            started = start <= now and not (off_at and start >= off_at)
             if line == hire.purchase_line_id or started:
                 raise UserError(_('%(hire)s is %(state)s: request its off-hire rather than cancel the order of its days.', hire=hire.name,
                                   state=dict(STATES)[hire.state]))
-            extra_bookings |= hire._jakh_bookings().filtered(lambda booking: booking.state == 'approved' and booking.start_at >= start)
-        lines = self.sudo().order_line.filtered('jakh_hire_order_id')
-        result = super().button_cancel()
+            for booking in hire._jakh_bookings().filtered(lambda booking: booking.state == 'approved' and booking.end_at > start):
+                if booking.start_at >= start:
+                    drop |= booking
+                else:
+                    # Put on hire after the extension was confirmed, the unit was booked in one through its days.
+                    shorten.append((booking, start, _('Extension of %s cancelled', hire.name)))
+        return lines, drop, shorten
+
+    def _jakh_hire_cancelled(self, prepared):
+        """After cancelling: drop and shorten the bookings of days that never came, and cancel hire-ins whose own order went."""
+        _ = self.env._
+        lines, drop, shorten = prepared
         Hire = self.env['jakh.hire.order']
-        for booking in extra_bookings:
+        for booking in drop.filtered(lambda booking: booking.state == 'approved'):
             Hire._jakh_drop_booking(booking)
+        for booking, moment, reason in shorten:
+            if booking.state == 'approved' and booking.start_at < moment < booking.end_at:
+                booking.sudo()._jakh_close_at(moment, reason)
         for hire in lines.jakh_hire_order_id:
             if hire.state == 'draft' and hire.purchase_line_id in lines:
                 super(HireOrder, hire).write({'state': 'cancelled'})
                 hire.message_post(body=_('Cancelled with %s.', hire.purchase_line_id.order_id.name))
             elif hire.state != 'cancelled':
                 hire.message_post(body=_('An extension order was cancelled: the hire ends on %s.', format_date(self.env, hire.hire_to)))
+
+    def button_cancel(self):
+        """A hire-in waiting for its unit is cancelled with its order. One on hire is taken off hire, not cancelled; the
+        order of an extension may be cancelled while its days have not started (or start after the off-hire), and its
+        bookings with it; a closed hire-in's orders are not cancelled. Cancelling its requisition does the same."""
+        if self.env.context.get('_jakh_hire_cancel') is _HIRE_CANCEL:
+            return super().button_cancel()
+        prepared = self._jakh_hire_cancel_check()
+        result = super(PurchaseOrder, self.with_context(_jakh_hire_cancel=_HIRE_CANCEL)).button_cancel()
+        self._jakh_hire_cancelled(prepared)
         return result
 
     def action_jakh_hire_orders(self):
@@ -1028,13 +1157,15 @@ class ResourceAssignment(models.Model):
 class DataQualityIssue(models.Model):
     _inherit = 'jakh.data.quality.issue'
     _depends = {
-        'jakh.hire.order': ['company_id', 'project_id', 'wbs_id', 'name', 'bill_check', 'billed_amount', 'off_hire_at', 'on_hire_at',
+        'jakh.hire.order': ['company_id', 'project_id', 'wbs_id', 'name', 'bill_check', 'billed_amount', 'off_hire_at', 'on_hire_at', 'state',
                             'create_date'],
         'purchase.order.line': ['order_id', 'company_id', 'jakh_wbs_id', 'jakh_cost_type', 'jakh_hire_order_id', 'product_id',
-                                'price_subtotal'],
+                                'price_subtotal', 'jakh_request_line_id'],
         'purchase.order': ['state', 'date_order', 'name', 'jakh_company_purchase'],
+        'jakh.purchase.request.line': ['jakh_acquisition'],
         'product.product': ['product_tmpl_id'],
-        'product.template': ['type'],
+        'product.template': ['type', 'categ_id'],
+        'product.category': ['parent_path', 'jakh_cost_type', 'jakh_is_transport'],
     }
 
     kind = fields.Selection(selection_add=[('hire_bill_to_check', 'Hire-in billed beyond its days on hire'),
@@ -1043,13 +1174,17 @@ class DataQualityIssue(models.Model):
     @api.model
     def _jakh_quality_queries(self):
         # Critique 45 and 59: bills checked against the days on hire, and plant hired outside the hire-in control
-        # (ordered from 1 November 2026, when hire-ins began).
+        # (ordered from 1 November 2026, when hire-ins began). Plant hire is what the ledger reports as hired in
+        # (ProjectControlEntry._jakh_purchase_cost_source): a service of the equipment cost type that is not haulage,
+        # judged by its product category's own cost type on a preliminaries line (critique 29), and not hired,
+        # leased or borrowed through a requisition, whose confirmed order makes a hire-in.
         return super()._jakh_quality_queries() + [
             SQL("""SELECT hire.id::bigint * 100 + 6, 'hire_bill_to_check', hire.company_id, hire.project_id, hire.wbs_id,
-                          COALESCE(hire.off_hire_at, hire.on_hire_at, hire.create_date)::date, hire.name::varchar,
+                          COALESCE(CASE WHEN hire.state IN %s THEN hire.off_hire_at END, hire.on_hire_at, hire.create_date)::date,
+                          hire.name::varchar,
                           'jakh.hire.order'::varchar, hire.id, hire.billed_amount
                      FROM jakh_hire_order hire
-                    WHERE hire.bill_check <> 'ok'"""),
+                    WHERE hire.bill_check <> 'ok'""", OFF_STATES),
             SQL("""SELECT line.id::bigint * 100 + 7, 'hire_without_order', line.company_id, wbs.project_id, line.jakh_wbs_id,
                           po.date_order::date, po.name::varchar, 'purchase.order'::varchar, po.id, line.price_subtotal
                      FROM purchase_order_line line
@@ -1057,9 +1192,18 @@ class DataQualityIssue(models.Model):
                      JOIN jakh_wbs wbs ON wbs.id = line.jakh_wbs_id
                      JOIN product_product variant ON variant.id = line.product_id
                      JOIN product_template template ON template.id = variant.product_tmpl_id
-                    WHERE po.state IN ('purchase', 'done') AND line.jakh_hire_order_id IS NULL AND line.jakh_cost_type = 'equipment'
-                      AND template.type = 'service' AND NOT COALESCE(po.jakh_company_purchase, FALSE)
-                      AND po.date_order >= %s""", HIRE_INS_FROM),
+                     JOIN product_category category ON category.id = template.categ_id
+                LEFT JOIN jakh_purchase_request_line request_line ON request_line.id = line.jakh_request_line_id
+                    WHERE po.state IN ('purchase', 'done') AND line.jakh_hire_order_id IS NULL AND template.type = 'service'
+                      AND NOT COALESCE(po.jakh_company_purchase, FALSE) AND po.date_order >= %s
+                      AND COALESCE(request_line.jakh_acquisition, 'purchase') = 'purchase'
+                      AND NOT EXISTS (SELECT 1 FROM product_category haulage
+                                       WHERE haulage.jakh_is_transport AND category.parent_path LIKE haulage.parent_path || '%%')
+                      AND CASE WHEN COALESCE(line.jakh_cost_type, 'preliminaries') = 'preliminaries'
+                               THEN (SELECT own.jakh_cost_type FROM product_category own
+                                      WHERE own.jakh_cost_type IS NOT NULL AND category.parent_path LIKE own.parent_path || '%%'
+                                      ORDER BY length(own.parent_path) DESC LIMIT 1)
+                               ELSE line.jakh_cost_type END = 'equipment'""", HIRE_INS_FROM),
         ]
 
 

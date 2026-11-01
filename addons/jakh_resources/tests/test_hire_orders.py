@@ -11,6 +11,7 @@ longer only on a new requisition; a lease over 12 months is refused, a shorter o
 project manager and the plant team are reminded to off-hire and to have units collected. The clock is frozen on
 1 December 2026, 09:00 in Dubai: November's month-end run is due."""
 import importlib.util
+import json
 from datetime import date, datetime, time, timedelta
 
 from freezegun import freeze_time
@@ -108,13 +109,14 @@ class TestHireOrders(TransactionCase):
         hire.with_user(user or self.plant).write({'off_hire_at': dubai(day), 'off_hire_reference': reference})
         hire.with_user(user or self.plant).action_request_off_hire()
 
-    def bill(self, hire, quantity, refund=False, post=True, line=None, reverses=None):
+    def bill(self, hire, quantity, refund=False, post=True, line=None, reverses=None, price=None):
         line = line or hire.sudo().purchase_line_id
         move = self.env['account.move'].create({
             'move_type': 'in_refund' if refund else 'in_invoice', 'partner_id': self.supplier.id, 'invoice_date': date(2026, 12, 1),
             'journal_id': self.purchases.id, 'reversed_entry_id': reverses.id if reverses else False,
             'invoice_line_ids': [Command.create({'name': line.name, 'purchase_line_id': line.id, 'product_id': line.product_id.id,
-                                                 'account_id': self.expense.id, 'quantity': quantity, 'price_unit': line.price_unit,
+                                                 'account_id': self.expense.id, 'quantity': quantity,
+                                                 'price_unit': line.price_unit if price is None else price,
                                                  'tax_ids': [Command.clear()]})]})
         if post:
             move.action_post()
@@ -185,7 +187,8 @@ class TestHireOrders(TransactionCase):
         self.assertEqual((self.wbs.control_received, self.wbs.control_actual, self.wbs.control_committed), (24000, 24000, 24000))
 
         # Still on site after its last day, then off hire from 10 December: December's run appends those days only.
-        self.off_hire(hire, date(2026, 12, 10), 'QA OFF-1001')
+        with freeze_time('2026-12-10 06:00:00'):
+            self.off_hire(hire, date(2026, 12, 10), 'QA OFF-1001')
         self.assertEqual((hire.state, booking.state), ('off_hire_requested', 'completed'))
         with freeze_time('2027-01-01 05:00:00'):
             self.Hire._cron_jakh_hire_exposure()
@@ -314,7 +317,8 @@ class TestHireOrders(TransactionCase):
                          [(dubai(date(2026, 11, 3)), dubai(date(2026, 12, 1)), 'approved'),
                           (dubai(date(2026, 12, 1)), dubai(date(2026, 12, 16)), 'approved')])
         # Off hire from 14 December: the extension's days are priced at its own rate.
-        self.off_hire(hire, date(2026, 12, 14), 'QA OFF-2')
+        with freeze_time('2026-12-14 06:00:00'):
+            self.off_hire(hire, date(2026, 12, 14), 'QA OFF-2')
         self.assertEqual([(row.end_at, row.state) for row in bookings], [(dubai(date(2026, 12, 1)), 'completed'),
                                                                            (dubai(date(2026, 12, 14)), 'completed')])
         with freeze_time('2027-01-01 05:00:00'):
@@ -417,6 +421,180 @@ class TestHireOrders(TransactionCase):
         self.assertFalse(order.order_line.jakh_hire_order_id)
         issues = self.env['jakh.data.quality.issue'].with_user(self.finance).search([('kind', '=', 'hire_without_order')])
         self.assertEqual(issues.filtered(lambda issue: issue.res_id == order.id).res_model, 'purchase.order')
+        # Haulage that moves plant is transport, as the ledger reports it, not plant hire; plant hired onto a preliminaries
+        # line is plant hire, judged by its product's own cost type (critique 29).
+        prelims = self.env['jakh.wbs'].with_user(self.director).create({'name': 'QA hire site set-up', 'code': 'QA-HIR-P',
+                                                                       'project_id': self.project.id, 'budget_amount': 100000,
+                                                                       'jakh_is_prelims': True})
+        prelims.action_release()
+        haulage = self.env['product.product'].create({'name': 'QA low-bed haulage', 'type': 'service',
+                                                      'categ_id': self.env.ref('jakh_operations.product_category_haulage').id})
+        moves = self.env['purchase.order'].with_user(self.buyer).create({
+            'partner_id': self.supplier.id, 'company_id': self.company.id,
+            'order_line': [Command.create({'product_id': haulage.id, 'product_qty': 1, 'price_unit': 2500, 'jakh_wbs_id': self.wbs.id,
+                                           'tax_ids': [Command.clear()]}),
+                           Command.create({'product_id': self.crane_hire.id, 'product_qty': 5, 'price_unit': 900, 'jakh_wbs_id': prelims.id,
+                                           'tax_ids': [Command.clear()]})]})
+        moves.with_user(self.buyer).button_confirm()
+        self.assertEqual(moves.order_line.mapped('jakh_cost_type'), ['equipment', 'preliminaries'])
+        issues = self.env['jakh.data.quality.issue'].with_user(self.finance).search([('kind', '=', 'hire_without_order'),
+                                                                                     ('res_id', '=', moves.id)])
+        self.assertEqual((len(issues), issues.wbs_id), (1, prelims))
+
+    def test_part_week_quantities_are_ordered_and_billed_to_the_order_lines_decimals(self):
+        # 13 working days from 3 to 17 November at a weekly rate: 13/6 weeks, counted to the two decimals order and bill
+        # lines keep, so the order is confirmed with exactly the quantity approved.
+        requisition = self.requisition(date(2026, 11, 3), date(2026, 11, 17), basis='week')
+        self.assertEqual(requisition.line_ids.quantity, 2.17)
+        order = self.order(requisition, 6000)
+        self.assertEqual((order.state, order.order_line.product_qty), ('purchase', 2.17))
+        commitment = self.Entry.search([('source_model', '=', 'jakh.purchase.request.cost'), ('source_id', 'in', requisition.cost_ids.ids)])
+        self.assertEqual(commitment.amount, 13020)
+        hire = order.order_line.jakh_hire_order_id
+        self.on_hire(hire)
+        self.off_hire(hire, date(2026, 11, 18), 'QA OFF-W')
+        self.assertEqual(hire.sudo().purchase_line_id.qty_received, 2.17)
+        # The supplier bills the 2.17 weeks: they match the days on hire.
+        bill = self.bill(hire, 2.17)
+        hire.invalidate_recordset()
+        self.assertEqual((hire.bill_check, hire.billed_quantity), ('ok', 2.17))
+        # Bills keep the order's rate and taxes, and credits correct a posted bill, never more than it billed (as
+        # subcontract bills do; days beyond the days on hire are flagged on the hire-in).
+        with self.assertRaisesRegex(UserError, 'rate and taxes'), self.cr.savepoint():
+            self.bill(hire, 1, price=9000)
+        with self.assertRaisesRegex(UserError, 'credit linked'), self.cr.savepoint():
+            self.bill(hire, 1, refund=True)
+        with self.assertRaisesRegex(UserError, 'cannot credit more'), self.cr.savepoint():
+            self.bill(hire, 3, refund=True, reverses=bill)
+
+    def test_an_off_hire_stops_the_hire_once_requested(self):
+        hire = self.hire()
+        self.on_hire(hire)
+        # A time typed on the form, not requested: the unit is still on hire and booked, and every day counts.
+        hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 11, 20)), 'off_hire_reference': 'QA OFF-TYPED'})
+        # Finance records the days on hire to today, 1 December; November's run then comes and never goes back on them.
+        hire.with_user(self.finance).action_jakh_record_exposure()
+        self.Hire._cron_jakh_hire_exposure()
+        self.assertEqual([(row.quantity, row.amount, row.date) for row in self.receipts(hire)], [(25, 25000, date(2026, 12, 1))])
+        self.bill(hire, 24)
+        hire.invalidate_recordset()
+        self.assertEqual(hire.bill_check, 'ok')
+        # The off-hire is requested when the hire stops, not before, and the unit is collected at or after it.
+        hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 12, 4))})
+        with self.assertRaisesRegex(UserError, 'not before'), self.cr.savepoint():
+            hire.with_user(self.plant).action_request_off_hire()
+        hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 11, 28))})
+        hire.with_user(self.plant).action_request_off_hire()
+        hire.with_user(self.plant).write({'collected_at': dubai(date(2026, 11, 27))})
+        with self.assertRaisesRegex(UserError, 'off-hire'), self.cr.savepoint():
+            hire.with_user(self.plant).action_collect()
+        hire.with_user(self.plant).write({'collected_at': dubai(date(2026, 11, 28), 15)})
+        hire.with_user(self.plant).action_collect()
+        self.assertEqual(hire.state, 'collected')
+
+    def test_a_hire_in_closes_once_its_bills_cover_its_days_on_hire(self):
+        hire = self.hire()
+        self.on_hire(hire)
+        self.off_hire(hire, date(2026, 11, 20), 'QA OFF-C')
+        hire.with_user(self.plant).write({'collected_at': dubai(date(2026, 11, 21))})
+        hire.with_user(self.plant).action_collect()
+        # Nothing billed yet: nobody closes it, Finance included, so final closure never counts an unbilled hire complete.
+        for user in (self.pm, self.finance):
+            with self.subTest(user=user.login), self.assertRaisesRegex(UserError, 'do not cover'), self.cr.savepoint():
+                hire.with_user(user).action_close()
+        self.bill(hire, 12)
+        with self.assertRaisesRegex(UserError, '12/15 days'), self.cr.savepoint():
+            hire.with_user(self.pm).action_close()
+        # The supplier waived three days: Finance alone gives the reason and closes it.
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            hire.with_user(self.pm).write({'close_reason': 'QA supplier waived three days'})
+        hire.with_user(self.finance).write({'close_reason': 'QA supplier waived three days'})
+        with self.assertRaisesRegex(UserError, 'do not cover'), self.cr.savepoint():
+            hire.with_user(self.pm).action_close()
+        hire.with_user(self.finance).action_close()
+        self.assertEqual(hire.state, 'closed')
+        event = self.env['jakh.audit.event'].sudo().search([('resource_model', '=', hire._name), ('resource_id', '=', hire.id),
+                                                             ('operation', '=', 'hire_order.closed')])
+        self.assertEqual((event.actor_id, json.loads(event.details)['reason']), (self.finance, 'QA supplier waived three days'))
+        self.assertTrue(hire.sudo().purchase_line_id._jakh_hire_closed())
+
+    def test_a_lease_never_runs_over_twelve_months(self):
+        # Twelve calendar months over 29 February are not more than 12 months (decision 12); a day more is.
+        leap = self.requisition(date(2027, 3, 1), date(2028, 2, 29), basis='month', acquisition='lease')
+        self.assertEqual(leap.line_ids.quantity, 12)
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.requisition(date(2027, 3, 1), date(2028, 3, 1), basis='month', acquisition='lease')
+        # A six-month lease extended by a month: the extension's last day, entered on its requisition, cannot take the
+        # lease past 12 months, at submission or at approval.
+        lease = self.hire(date(2026, 12, 1), date(2027, 5, 31), price=30000, basis='month', acquisition='lease')
+        lease.with_user(self.pm).write({'extend_to': date(2027, 6, 30)})
+        lease.with_user(self.pm).action_jakh_extend()
+        extension = lease.sudo().extension_ids
+        line = extension.line_ids
+        line.with_user(self.pm).write({'hire_to': date(2028, 5, 31)})
+        self.env['jakh.purchase.request.cost'].with_user(self.buyer).create({'line_id': line.id, 'unit_price': 30000})
+        with self.assertRaisesRegex(UserError, 'over 12 months'), self.cr.savepoint():
+            extension.with_user(self.buyer).action_submit()
+        line.with_user(self.pm).write({'hire_to': date(2027, 6, 30)})
+        extension.with_user(self.buyer).action_submit()
+        line.with_user(self.pm).write({'hire_to': date(2027, 12, 31)})
+        with self.assertRaisesRegex(UserError, 'over 12 months'), self.cr.savepoint():
+            extension.with_user(self.director).action_approve()
+        self.assertEqual(extension.state, 'submitted')
+
+    def test_a_cancelled_extension_frees_its_days_and_a_closed_hire_keeps_its_orders(self):
+        # Extended while it waits for its unit; the unit arrives and is booked once through the extension's days.
+        hire = self.hire(date(2026, 11, 3), date(2026, 12, 5))
+        extend = lambda last, price: self.order_extension(hire, last, price)
+        first = extend(date(2026, 12, 15), 1200)
+        resource = self.on_hire(hire)
+        booking = resource.assignment_ids
+        self.assertEqual(booking.end_at, dubai(date(2026, 12, 16)))
+        # Its order cancelled before its days start: the booking ends where the hire now ends.
+        first.with_user(self.director).button_cancel()
+        hire.invalidate_recordset()
+        self.assertEqual((hire.hire_to, booking.state, booking.end_at), (date(2026, 12, 5), 'approved', dubai(date(2026, 12, 6))))
+        # Extended again, then off hire on 25 November and collected; billed for its 19 days on hire and closed.
+        second = extend(date(2026, 12, 15), 1200)
+        self.off_hire(hire, date(2026, 11, 25), 'QA OFF-X')
+        hire.with_user(self.plant).write({'collected_at': dubai(date(2026, 11, 26))})
+        hire.with_user(self.plant).action_collect()
+        self.bill(hire, 19)
+        hire.with_user(self.finance).action_close()
+        self.wbs.invalidate_recordset()
+        self.assertEqual(self.wbs.control_committed, 19000, 'What the hire and its extension did not use is released')
+        # Its orders are not cancelled any more, by the order or by its requisition: that would release them twice.
+        with self.assertRaisesRegex(UserError, 'is closed'), self.cr.savepoint():
+            second.with_user(self.director).button_cancel()
+        with self.assertRaisesRegex(UserError, 'is closed'), self.cr.savepoint():
+            second.sudo().jakh_request_id.with_user(self.pm).action_cancel()
+        self.wbs.invalidate_recordset()
+        self.assertEqual(self.wbs.control_committed, 19000)
+
+    def test_the_day_count_is_frozen_with_the_order(self):
+        # A month rate over 3 to 30 November: 28 of its 30 days.
+        hire = self.hire(date(2026, 11, 3), date(2026, 11, 30), price=26000, basis='month')
+        self.assertEqual(hire.sudo().rate_month_count, 'calendar')
+        self.on_hire(hire)
+        self.Hire._cron_jakh_hire_exposure()
+        self.assertEqual([(row.quantity, row.amount) for row in self.receipts(hire)], [(0.93, 24180)])
+        # The company counts 26-day months from now on: the hire keeps the count its order was confirmed with.
+        self.company.jakh_plant_month_26_days = True
+        self.Hire._cron_jakh_hire_exposure()
+        self.assertEqual(len(self.receipts(hire)), 1)
+
+    def order_extension(self, hire, last, price):
+        """The hire-in's extension to ``last``, priced, approved and its order confirmed."""
+        hire.with_user(self.pm).write({'extend_to': last})
+        hire.with_user(self.pm).action_jakh_extend()
+        extension = hire.sudo().extension_ids.filtered(lambda requisition: requisition.state == 'draft')
+        self.env['jakh.purchase.request.cost'].with_user(self.buyer).create({'line_id': extension.line_ids.id, 'unit_price': price})
+        extension.with_user(self.buyer).action_submit()
+        extension.with_user(self.director).action_approve()
+        extension.with_user(self.buyer).action_release()
+        order = extension.sudo().purchase_order_id
+        order.with_user(self.buyer).button_confirm()
+        return order
 
     def test_upgrade_renews_the_arabic_of_the_hire_in_report(self):
         self.env['res.lang']._activate_lang('ar_001')

@@ -128,8 +128,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    documents are cancelled); S09 hire-ins and off-hire (requisition hire terms that price the supplier's
    rate per day, week or month, hire-ins from confirmed orders put on and off hire by the plant team,
    hired machines at a zero internal rate on diaries and the where-is, extensions on new requisitions,
-   month-end days on hire as received cost exposure, bills checked against the days on hire, off-hire
-   reminders, leases over 12 months refused on projects). Details: `docs/PLANT.md`.
+   month-end days on hire as received cost exposure frozen to the day count of the order, bills that keep
+   the order's rate and are checked against the days on hire, off-hire requested when the hire stops,
+   hire-ins closed once billed (or by Finance with a reason) and their orders kept after that, off-hire
+   reminders, leases over 12 calendar months refused on projects and on their extensions). Details:
+   `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

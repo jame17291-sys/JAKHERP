@@ -741,13 +741,16 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   (decision 6: working hours and days on the company calendar without its public holidays; a month the calendar
   month, or 26 working days where the company counts so). The price procurement gives is the supplier's rate per
   unit of that basis, so the commitment approved is the rate times the period, and the order and the supplier's
-  bills count the same days. Procurement sets the rate basis and minimum with the price (Restricted pricing).
+  bills count the same days. Quantities are counted to the two decimals order and bill lines keep (13 working
+  days at a weekly rate on the six-day week: 2.17 weeks), so the order is confirmed with exactly the approved
+  quantity. Procurement sets the rate basis and minimum with the price (Restricted pricing).
   Fulfil of an equipment request fills the terms the request approved (a rate per day that procurement may
   change); what the request approved (units, dates, operator, fuel) stays as approved.
 - **Leases** (decision 12, critique 41). A lease of up to 12 months is hired like any hire, with the lease flag,
   and reported as leased. A lease of more than 12 months is refused on a project requisition: an equipment
   request buys it through the company route, charged to no project, and it reaches projects by internal hire with
-  the lease cost on the plant cost centre. No right-of-use accounting is claimed.
+  the lease cost on the plant cost centre. Months are calendar months: a lease from 1 March to 29 February is 12
+  months. No right-of-use accounting is claimed.
 - **Hire-ins** (`jakh.hire.order`, numbered HIR-; Plant & Equipment › Requests › Hire-ins). Confirming the order
   of such a line makes a hire-in: the supplier, units, hire dates, rate basis, the supplier's rate (people with
   financial data only), minimum, wet or dry and fuel. When the unit arrives the plant team (or the project's
@@ -756,17 +759,22 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   or borrowed), at a zero internal rate, booked to the hire's project and WBS line until the hire's last day: site
   diaries name it, the where-is locates it, and internal hire never charges it on top of the supplier's bill.
   Items hired without a machine type are followed on the hire-in only. The off-hire is requested with the
-  supplier's off-hire reference and the moment the hire stops: the bookings end then and are completed (the unit
-  shows "Hired in, not booked" until collected). Collected, its machines leave the plant and maintenance registers.
-  Closed (the project manager, Finance or a Director) once the bills are in, what its terms committed beyond what
-  they cost (the bills, or the days on hire when more) is released against their commitment, and final closure of
-  the project counts its order lines complete.
+  supplier's off-hire reference and the moment the hire stops, now or earlier, never later: the bookings end then
+  and are completed (the unit shows "Hired in, not booked" until collected). A moment typed on the form counts
+  only once the off-hire is requested. Collected (at or after the off-hire), its machines leave the plant and
+  maintenance registers. Closed (the project manager, Finance or a Director) once its posted bills cover its days
+  on hire, or by Finance with the reason they do not (a supplier who waived days, say), what its terms committed
+  beyond what they cost (the bills, or the days on hire when more) is released against their commitment, and final
+  closure of the project counts its order lines complete. A closed hire-in's orders are not cancelled any more,
+  through the order or its requisition, since that would release them twice.
 - **Extensions** (critique 22). A hire runs longer only on a new requisition, raised from the hire-in ("Extend
   until", then "Raise extension requisition") for the days after its last day: one line of the same product and
   units, on the same WBS line and supplier, starting the day after the last day; procurement prices it and it is
   approved like any requisition. Confirming its order moves the hire's last day, and units on hire are booked for
   the extra days. The original requisition, order and commitment never change. A lease cannot be extended past 12
-  months.
+  months: the extension's last day, entered on its requisition, is checked when it is submitted, approved and
+  ordered. An extension cancelled before its days start (through its order or its requisition) frees them: a
+  booking that runs into them ends where the hire now ends.
 - **Month-end figures** (critique 23). On the first of each month a scheduled run records each hire-in's days on
   hire up to the end of the month that ended, at its terms' rates (an extension's days at the extension's rate,
   days after the last term at the last rate, the minimum once off hire), as received cost exposure in the
@@ -774,15 +782,21 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   the supplier and the machine. Only the change since the last run is appended, and it is never reversed when the
   supplier bills: bills are actual cost, shown beside it, so received less billed is the hire's unbilled days.
   There is no accrual journal in this version: the profit and loss waits for the bill. Finance or a Director may
-  record the days on hire to today between runs. The order line's received quantity follows the days on hire.
+  record the days on hire to today between runs; the monthly run never goes back on a later day already recorded.
+  The day count (calendar, time zone, calendar or 26-day month) is frozen when the order is confirmed, as a
+  booking's is when it is allocated, so a later change of company settings does not restate past months. The
+  order line's received quantity follows the days on hire.
 - **Bills checked against the days on hire** (critique 45). Hire lines are not subcontract work: they are checked
-  on their hire-in instead of by service entries. Every posted supplier bill on a hire-in's order lines is compared
-  with its days on hire: after the off-hire, a term may be billed up to its days on hire to the off-hire (at least
-  its minimum); before it, up to the greater of its days on hire so far and the days ordered, so bills in advance
-  within the hire ordered pass. Billed beyond, the hire-in is flagged (Bills to check), the project's manager gets
-  a to-do, a draft bill shows the warning before it is posted, and Data quality (Z09) lists it. Z09 also lists
-  plant hire (an equipment service) ordered straight onto a project's WBS line from 1 November 2026 outside the
-  hire-in control.
+  on their hire-in instead of by service entries. Their bills keep the commercial terms a subcontract bill keeps:
+  the order's supplier, company and currency, its product, unit, rate and taxes, a positive quantity, and credits
+  linked to the posted bill they correct, never crediting more. Every posted supplier bill on a hire-in's order
+  lines is compared with its days on hire: after the off-hire, a term may be billed up to its days on hire to the
+  off-hire (at least its minimum); before it, up to the greater of its days on hire so far and the days ordered,
+  so bills in advance within the hire ordered pass. Billed beyond, the hire-in is flagged (Bills to check), the
+  project's manager gets a to-do, a draft bill shows the warning before it is posted, and Data quality (Z09) lists
+  it. Z09 also lists plant hire ordered onto a project's WBS line from 1 November 2026 outside the hire-in
+  control: what the ledger reports as hired in, an equipment service that is not haulage (a transport category),
+  judged by its product's own cost type on a preliminaries line.
 - **Off-hire reminders.** A daily run gives the project's manager and the Plant & Equipment Manager (the plant
   team) a to-do when a hire-in on hire ends within the company's reminder days (three by default, Purchase settings
   › Internal plant hire › Hire-ins) or has passed its last day, and when a unit off hire is not collected that many

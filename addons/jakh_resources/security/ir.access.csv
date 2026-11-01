@@ -142,7 +142,7 @@ managed_readonly_jakh_equipment_request_capability,managed readonly jakh equipme
 hire_order_plant,Plant team puts hire-ins on and off hire,jakh.hire.order,jakh_core.group_plant,ru,
 hire_order_manager,Directors follow hire-ins,jakh.hire.order,jakh_core.group_manager,ru,
 hire_order_pm,Project managers follow the hire-ins of their projects,jakh.hire.order,jakh_core.group_project_manager,ru,
-hire_order_finance,Finance reads hire-ins and closes them,jakh.hire.order,jakh_core.group_finance,r,
+hire_order_finance,Finance reads hire-ins and closes them (writes only the reason to close without full bills),jakh.hire.order,jakh_core.group_finance,ru,
 hire_order_procurement,Procurement reads hire-ins,jakh.hire.order,jakh_core.group_procurement,r,
 hire_order_planner,Planners read hire-ins,jakh.hire.order,jakh_core.group_planner,r,
 auditor_read_jakh_hire_order,auditor read jakh hire order,jakh.hire.order,jakh_core.group_auditor,r,

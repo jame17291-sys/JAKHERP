@@ -62,6 +62,7 @@ from odoo.tools.misc import clean_context
 
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.addons.jakh_operations.models.cost_control import TRACKING_CLASSES, BudgetExceeded
+from odoo.addons.jakh_operations.models.hire_terms import over_twelve_months
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_records, require_role
 from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
 
@@ -86,8 +87,6 @@ SOURCES_BY_KIND = {'machine': ('own_fleet', 'transfer', 'borrow', 'hire', 'lease
 # Sources that need the reason internal options were rejected, and those bought as a service on a requisition.
 EXTERNAL = ('hire', 'lease', 'purchase')
 FEES = ('borrow', 'hire', 'lease')
-# A lease longer than this is charged like owned plant (decision 12): bought through the company route.
-LONG_LEASE_DAYS = 365
 STATES = [('draft', 'Draft'), ('submitted', 'Waiting for approval'), ('approved', 'Approved'), ('done', 'Fulfilled'),
           ('rejected', 'Rejected'), ('cancelled', 'Cancelled')]
 OPERATOR_MODES = [('none', 'No operator'), ('own', 'Our operator'), ('supplier', 'The supplier\'s operator')]
@@ -1049,8 +1048,9 @@ class EquipmentRequestLine(models.Model):
     _jakh_may_fulfil = _jakh_may_source
 
     def _jakh_long_lease(self):
+        """A lease over 12 calendar months is charged like owned plant (decision 12): bought through the company route."""
         self.ensure_one()
-        return (self.date_to - self.date_from).days + 1 > LONG_LEASE_DAYS
+        return over_twelve_months(self.date_from, self.date_to)
 
     def _jakh_route(self):
         """What fulfilling the line creates: a booking, a transfer, a requisition or a company purchase."""

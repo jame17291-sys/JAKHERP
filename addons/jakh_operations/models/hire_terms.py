@@ -16,19 +16,33 @@ keeps its need as the request approved it.
 
 A lease longer than 12 months is not hired through a project (decision 12, critique 41): it is bought
 through the company route of an equipment request and charged to projects by internal hire, so a
-requisition line refuses it. A hire is extended by a new requisition, never by amending this one
+requisition line refuses it. Twelve months are calendar months, so a lease over 29 February is not
+refused for its extra day. A hire is extended by a new requisition, never by amending this one
 (critique 22): jakh_resources links the extension to its hire-in.
+
+Quantities are counted to the decimals of purchase order and bill lines (the "Product Unit" precision,
+two by default): a week or part-month rate gives 13/6 weeks as 2.17, so the order line keeps exactly the
+quantity the requisition approved and bills compare with the days on hire like for like.
 
 Cost source (critique 23): a line's commitment, the month-end exposure of its hire-in and its supplier's
 bills all report the source the line says: hired in, leased or borrowed.
+
+Bills: a hire is not subcontract work, so its bills are not matched to service entries; its hire-in checks
+their quantity against the days on hire (jakh_resources). They keep the commercial terms of their order line
+as a subcontract bill does: the order's supplier, company and currency, its product, unit, rate and taxes,
+and credits linked to the bill they correct.
 """
+from collections import defaultdict
 from datetime import UTC, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
-from odoo import api, fields, models, _
-from odoo.exceptions import AccessError, ValidationError
-from odoo.tools.float_utils import float_round
+from dateutil.relativedelta import relativedelta
 
+from odoo import api, fields, models, _
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tools.float_utils import float_compare, float_round
+
+from .procurement import lock_records
 from .resource_workflow import RATE_BASES
 
 ACQUISITIONS = [('purchase', 'Purchase'), ('hire', 'Hire'), ('lease', 'Lease of up to 12 months'), ('borrow', 'Borrowing fee')]
@@ -37,12 +51,22 @@ TIME_BASED = ('hire', 'lease', 'borrow')
 # Where their cost comes from: their commitment, receipts (month-end exposure) and bills report it.
 ACQUISITION_COST_SOURCES = {'hire': 'hire_in', 'lease': 'lease', 'borrow': 'borrowed'}
 HIRE_FUEL = [('company', 'The company'), ('supplier', 'The supplier'), ('na', 'Not applicable')]
-# A lease longer than this is bought through the company route and charged by internal hire (decision 12).
-LONG_LEASE_DAYS = 365
 # The need of a hire line, which a requisition raised for an approved request keeps as approved.
 HIRE_NEED_FIELDS = {'jakh_acquisition', 'hire_units', 'hire_from', 'hire_to', 'operator_included', 'fuel_by'}
 # What the quantity of a hire line follows.
 HIRE_QUANTITY_FIELDS = HIRE_NEED_FIELDS | {'hire_rate_basis', 'minimum_hire_quantity', 'product_id'}
+
+
+def over_twelve_months(first, last):
+    """Whether a period from ``first`` to ``last`` (whole days) runs over 12 calendar months. A lease that long is
+    bought through the company route and charged by internal hire (decision 12); one from 1 March to the last day
+    of February is 12 months, in a leap year too."""
+    return last + timedelta(days=1) > first + relativedelta(months=12)
+
+
+def unit_digits(env):
+    """Decimals of quantities on purchase order and bill lines: hire quantities are counted to them."""
+    return env['decimal.precision'].precision_get('Product Unit')
 
 
 def local_days(company, first, last):
@@ -97,7 +121,8 @@ class PurchaseRequestLine(models.Model):
         if not (self._jakh_time_based() and self.hire_from and self.hire_to and self.hire_rate_basis and self.hire_to >= self.hire_from):
             return None
         per_unit = max(self._jakh_hire_planned(), self.minimum_hire_quantity or 0.0)
-        return float_round(per_unit * (self.hire_units or 0.0), precision_digits=4)
+        # Counted to the order line's decimals, so its order is confirmed with exactly the approved quantity.
+        return float_round(per_unit * (self.hire_units or 0.0), precision_digits=unit_digits(self.env))
 
     @api.onchange('jakh_acquisition', 'hire_units', 'hire_from', 'hire_to', 'hire_rate_basis', 'minimum_hire_quantity')
     def _onchange_hire_terms(self):
@@ -149,7 +174,7 @@ class PurchaseRequestLine(models.Model):
             if line.hire_to < line.hire_from or (line.hire_units or 0.0) <= 0 or (line.minimum_hire_quantity or 0.0) < 0:
                 raise ValidationError(_('A hire ends on or after its first day, for a positive number of units and a minimum that is not '
                                         'negative.'))
-            if line.jakh_acquisition == 'lease' and (line.hire_to - line.hire_from).days + 1 > LONG_LEASE_DAYS:
+            if line.jakh_acquisition == 'lease' and over_twelve_months(line.hire_from, line.hire_to):
                 raise ValidationError(_('A lease of more than 12 months is charged like owned plant (decision 12): it is bought through the '
                                         'company route of an equipment request, not on a project requisition.'))
 
@@ -169,7 +194,60 @@ class PurchaseOrderLine(models.Model):
     _inherit = 'purchase.order.line'
 
     def _jakh_hire_closed(self):
-        """Whether this line hires, leases or borrows for a hire-in that is closed: off hire, collected and billed.
-        jakh_resources, which keeps hire-ins, answers; without it, never."""
+        """Whether this line hires, leases or borrows for a hire-in that is closed: off hire, collected and billed
+        for its days on hire (or closed by Finance with the reason it is not). jakh_resources, which keeps
+        hire-ins, answers; without it, never."""
         self.ensure_one()
         return False
+
+    def _jakh_time_based_lines(self):
+        """Lines of requisition orders that hire, lease or borrow."""
+        return self.filtered(lambda line: line.sudo().jakh_request_line_id.jakh_acquisition in TIME_BASED)
+
+
+class AccountMove(models.Model):
+    _inherit = 'account.move'
+
+    def _check_jakh_hire_bill_match(self):
+        """A bill of a hire, a lease or a borrowing keeps the commercial terms of its order line, as a subcontract bill
+        does: the order's supplier, company and currency, its product, unit, rate and taxes, a positive quantity,
+        and credits linked to the original posted bill, never crediting more than it billed. Its quantity is not
+        matched to service entries: its hire-in flags what is billed beyond the days on hire (critique 45)."""
+        incoming = self.filtered(lambda move: move.move_type in ('in_invoice', 'in_refund') and move.state != 'posted')
+        lines = incoming.invoice_line_ids.filtered(lambda line: line.purchase_line_id._jakh_time_based_lines())
+        if not lines:
+            return
+        lock_records(lines.purchase_line_id, touch=True)
+        credits = defaultdict(float)
+        for line in lines:
+            purchase = line.purchase_line_id.sudo()
+            move = line.move_id
+            if (purchase.order_id.state not in ('purchase', 'done') or move.company_id != purchase.company_id
+                    or move.partner_id.commercial_partner_id != purchase.order_id.partner_id.commercial_partner_id
+                    or move.currency_id != purchase.currency_id):
+                raise UserError(_('A bill for a hire, lease or borrowing keeps its confirmed order\'s supplier, company and currency.'))
+            if (line.product_id != purchase.product_id or line.product_uom_id != purchase.uom_id
+                    or abs(line.price_unit - purchase.price_unit) > 0.000001 or line.discount
+                    or set(line.tax_ids.ids) != set(purchase.tax_ids.ids) or line.quantity <= 0):
+                raise UserError(_('A bill for a hire, lease or borrowing bills the product and unit of its order line at the order\'s '
+                                  'rate and taxes, for a positive quantity. What it bills beyond the days on hire is flagged on the '
+                                  'hire-in.'))
+            if move.move_type == 'in_refund':
+                original = move.reversed_entry_id
+                if (not original or original.state != 'posted' or original.move_type != 'in_invoice'
+                        or original.company_id != move.company_id
+                        or original.partner_id.commercial_partner_id != move.partner_id.commercial_partner_id):
+                    raise UserError(_('Correct the bill of a hire, lease or borrowing with a credit linked to the supplier\'s original '
+                                      'posted bill.'))
+                credits[(original, purchase)] += line.quantity
+        for (original, purchase), quantity in credits.items():
+            billed = sum(original.invoice_line_ids.filtered(lambda line: line.purchase_line_id == purchase).mapped('quantity'))
+            earlier = self.env['account.move.line'].sudo().search([
+                ('purchase_line_id', '=', purchase.id), ('parent_state', '=', 'posted'),
+                ('move_id.move_type', '=', 'in_refund'), ('move_id.reversed_entry_id', '=', original.id)])
+            if float_compare(quantity + sum(earlier.mapped('quantity')), billed, precision_digits=unit_digits(self.env)) > 0:
+                raise UserError(_('A credit for a hire, lease or borrowing cannot credit more than the supplier\'s original posted bill.'))
+
+    def _post(self, soft=True):
+        self._check_jakh_hire_bill_match()
+        return super()._post(soft=soft)

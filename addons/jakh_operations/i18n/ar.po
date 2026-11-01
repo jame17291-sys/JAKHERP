@@ -20483,3 +20483,27 @@ msgstr "الوحدة التي يُحسب بها سعر المورد: ساعة أ
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__operator_included
 msgid "With operator (wet hire)"
 msgstr "مع مشغّل (استئجار بمشغّل)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "A bill for a hire, lease or borrowing keeps its confirmed order's supplier, company and currency."
+msgstr "تحتفظ فاتورة الاستئجار أو الإيجار أو رسوم الاستعارة بمورد أمر الشراء المؤكد وشركته وعملته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "A bill for a hire, lease or borrowing bills the product and unit of its order line at the order's rate and taxes, for a positive quantity. What it bills beyond the days on hire is flagged on the hire-in."
+msgstr "تُفوتر فاتورة الاستئجار أو الإيجار أو رسوم الاستعارة منتج سطر أمر الشراء ووحدته بسعر الأمر وضرائبه، بكمية موجبة. وما تفوتره بما يتجاوز أيام الاستئجار يُعلَّم على الاستئجار الخارجي."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "Correct the bill of a hire, lease or borrowing with a credit linked to the supplier's original posted bill."
+msgstr "صحّح فاتورة الاستئجار أو الإيجار أو رسوم الاستعارة بإشعار دائن مرتبط بفاتورة المورد الأصلية المرحّلة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/hire_terms.py:0
+msgid "A credit for a hire, lease or borrowing cannot credit more than the supplier's original posted bill."
+msgstr "لا يجوز أن يتجاوز الإشعار الدائن للاستئجار أو الإيجار أو رسوم الاستعارة فاتورة المورد الأصلية المرحّلة."

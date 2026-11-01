@@ -8056,8 +8056,8 @@ msgstr "أغلق الاستئجار الخارجي بعد استرجاع وحد�
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
-msgid "Close the hire-in? Its last days on hire are recorded, and nothing is billed on it after this."
-msgstr "إغلاق الاستئجار الخارجي؟ تُسجَّل آخر أيام استئجاره، ولا يُفوتر عليه شيء بعد ذلك."
+msgid "Close the hire-in? Its last days on hire are recorded and what it did not use is no longer committed."
+msgstr "إغلاق الاستئجار الخارجي؟ تُسجَّل آخر أيام استئجاره، وما لم يستخدمه لا يبقى ملتزمًا به."
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__closed
@@ -8515,8 +8515,8 @@ msgstr "مستلم وغير مفوتر"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/hire_orders.py:0
-msgid "Record a collection that has happened, after the unit went on hire."
-msgstr "سجّل استرجاعًا تم فعلًا، بعد بدء استئجار الوحدة."
+msgid "Record a collection that has happened, at or after the unit's off-hire."
+msgstr "سجّل استرجاعًا تم فعلًا، عند إنهاء استئجار الوحدة أو بعده."
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
@@ -8695,3 +8695,62 @@ msgstr "أشهر"
 #: code:addons/jakh_resources/models/hire_orders.py:0
 msgid "weeks"
 msgstr "أسابيع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%s is closed: what its orders did not use is released already, so they are not cancelled any more."
+msgstr "%s مغلق: ما لم تستخدمه أوامره أُفرج عنه بالفعل، لذا لم تعد تُلغى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Request the off-hire of %s when the hire stops, not before."
+msgstr "اطلب إنهاء استئجار %s عند توقف الاستئجار، لا قبل ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "%(hire)s: the supplier's posted bills do not cover its days on hire yet (billed/on hire: %(short)s). Close it when they do, or Finance closes it with the reason to close without full bills."
+msgstr "%(hire)s: فواتير المورد المرحّلة لا تغطي أيام استئجاره بعد (المفوتر/المستأجر: %(short)s). أغلقه عندما تغطيها، أو تغلقه المالية مع سبب الإغلاق دون فواتير كاملة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hire_orders.py:0
+msgid "Extension of %s cancelled"
+msgstr "أُلغي تمديد %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__close_reason
+msgid "Reason to close without full bills"
+msgstr "سبب الإغلاق دون فواتير كاملة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__close_reason
+msgid "Finance closes a hire-in whose posted bills do not cover its days on hire (a supplier who waived days, say) only with this reason."
+msgstr "لا تغلق المالية استئجارًا خارجيًا لا تغطي فواتيره المرحّلة أيام استئجاره (كمورد تنازل عن أيام مثلًا) إلا بهذا السبب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rate_calendar_id
+msgid "Working calendar"
+msgstr "تقويم العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rate_month_count
+msgid "Month rates count"
+msgstr "احتساب الأسعار الشهرية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rate_tz
+msgid "Day count time zone"
+msgstr "المنطقة الزمنية لاحتساب الأيام"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_month_count__calendar
+msgid "The calendar month"
+msgstr "الشهر التقويمي"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_month_count__26_days
+msgid "26 working days"
+msgstr "26 يوم عمل"
