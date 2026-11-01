@@ -326,14 +326,15 @@ def calculate_estimate(payload, *, translate=_identity):
                 basis = line['cost_total'] / line['total_quantity']
             if allocated and line['total_quantity']:
                 basis += allocated / line['total_quantity']
-            factor = (1 + overhead / HUNDRED) * (1 + profit / HUNDRED) * (1 + line['item_markup_percent'] / HUNDRED) * (1 + header / HUNDRED)
-            sell_rate = basis * factor
+            # Multiplied in this order, as before itemised preliminaries, so a pool's rates keep every digit.
+            sell_rate = basis * (1 + overhead / HUNDRED) * (1 + profit / HUNDRED) * (1 + line['item_markup_percent'] / HUNDRED) * (1 + header / HUNDRED)
             sell = _round(line['total_quantity'] * sell_rate, decimals)
             if line['cost_total'] > MAX_AMOUNT or sell > MAX_AMOUNT:
                 raise ValueError(_('Line amount exceeds the supported monetary range.'))
             line.update(sell_total=sell, selling_unit_rate=sell_rate, margin=sell - line['budget_total'], cost_minor=int(line['cost_total'].scaleb(decimals)), sell_minor=int(sell.scaleb(decimals)))
             sell_total += sell
-            indirect_sell += allocated * factor
+            if itemised:
+                indirect_sell += allocated * (1 + overhead / HUNDRED) * (1 + profit / HUNDRED) * (1 + line['item_markup_percent'] / HUNDRED) * (1 + header / HUNDRED)
         for parent in groups:
             children = [line for line in leaves if line['parent_uuid'] == parent['id']]
             parent.update(indirect_allocated=sum((line['indirect_allocated'] for line in children), ZERO),

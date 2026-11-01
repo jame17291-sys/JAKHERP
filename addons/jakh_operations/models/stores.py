@@ -178,7 +178,8 @@ class MaterialRequestBatch(models.Model):
     project_id = fields.Many2one('project.project', required=True, index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     wbs_id = fields.Many2one('jakh.wbs', string='WBS line', required=True, check_company=True, domain="[('project_id', '=', project_id), ('state', '=', 'released')]")
-    # Optional on a preliminaries WBS line only (critique 54 of the plant plan); each request checks it.
+    # Optional on a preliminaries WBS line only (critique 54 of the plant plan), unless it carries a BOQ item
+    # (a priced preliminaries item: filled in when it is the only one); each request checks it.
     wbs_is_prelims = fields.Boolean(related='wbs_id.jakh_is_prelims', string='Preliminaries WBS line')
     contract_line_id = fields.Many2one('jakh.project.contract.line', string='BOQ item', check_company=True,
                                        domain="[('wbs_id', '=', wbs_id)]")
@@ -220,7 +221,13 @@ class MaterialRequestBatch(models.Model):
         for values in values_list:
             if values.get('name', _('New')) in (_('New'), 'New', False):
                 values['name'] = self.env['ir.sequence'].next_by_code('jakh.material.request.batch') or _('New')
+            self.env['jakh.wbs']._jakh_default_boq_item(values)
         return super().create(values_list)
+
+    @api.onchange('wbs_id')
+    def _onchange_wbs_boq_item(self):
+        for batch in self.filtered(lambda batch: batch.wbs_id and not batch.contract_line_id):
+            batch.contract_line_id = self.env['jakh.wbs']._jakh_default_boq_item({'wbs_id': batch.wbs_id.id}).get('contract_line_id', False)
 
     def write(self, values):
         require_role(self.env, REQUESTERS)
@@ -232,6 +239,9 @@ class MaterialRequestBatch(models.Model):
     def _check_dimensions(self):
         if self.filtered(lambda batch: not (batch.contract_line_id and batch.location_id) and not batch.wbs_id.jakh_is_prelims):
             raise ValidationError(_('Give the BOQ item and the building or zone. Only a preliminaries WBS line may go without them.'))
+        for batch in self.filtered(lambda batch: not batch.contract_line_id and batch.wbs_id.jakh_is_prelims and batch.wbs_id._jakh_boq_items()):
+            raise ValidationError(_('Give the BOQ item: %s carries an item of the client\'s BOQ, and what is charged to it belongs to that item.',
+                                    batch.wbs_id.display_name))
 
     def action_submit(self):
         Request = self.env['jakh.material.request']

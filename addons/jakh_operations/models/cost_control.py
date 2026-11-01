@@ -32,22 +32,31 @@ class BudgetExceeded(UserError):
 
 
 def product_cost_type(product, wbs=None, default=None):
-    """Default cost type for a product charged to a WBS line. A preliminaries WBS line wins: what is
-    charged to it is preliminaries. Otherwise the product category's cost type (or its parent's).
-    Without one, ``default`` if given, else goods are material and purchased services mostly
-    subcontracted work. People change it per line (equipment hire, other services)."""
+    """Default cost type for a product charged to a WBS line: the product category's cost type (or its
+    parent's). Without one, ``default`` if given, else goods are material and purchased services mostly
+    subcontracted work. People change it per line (equipment hire, other services).
+
+    A preliminaries WBS line wins over the category (critique 29): what is charged to it takes a cost
+    type that line budgets, so its budget and its costs meet by cost type (1 November 2026, review of
+    plan M1). That is the product's own cost type when the line budgets it, else the line's only budgeted
+    cost type, else preliminaries (a line without budget lines, or one that budgets several other types)."""
+    own = (product.categ_id._jakh_cost_type() or default or ('material' if product.type == 'consu' else 'subcontract')
+           if product else default or 'other')
     if wbs and wbs.jakh_is_prelims:
-        return 'preliminaries'
-    if not product:
-        return default or 'other'
-    return product.categ_id._jakh_cost_type() or default or ('material' if product.type == 'consu' else 'subcontract')
+        budgeted = set(wbs.sudo().budget_line_ids.mapped('cost_type'))
+        if own in budgeted:
+            return own
+        return budgeted.pop() if len(budgeted) == 1 else 'preliminaries'
+    return own
 
 
 def line_cost_type(product, wbs, current=False):
     """The cost type a requisition or purchase-order line takes, keeping one a person chose. A value
     the product defaults to on some WBS line (its own cost type, or preliminaries) is a default, so it
     follows the line's product and WBS line, whichever is picked first; any other value stays. A line
-    still being entered has no product yet and waits for one."""
+    still being entered has no product yet and waits for one. A cost type a preliminaries line gave from
+    its budget (equipment on a mechanical plant line, say) stays like a chosen one if the line then
+    moves to another WBS line."""
     if not product:
         return current
     if current and current not in (product_cost_type(product), 'preliminaries'):
@@ -124,7 +133,7 @@ class PurchaseRequestLine(models.Model):
 
     # Flagging a WBS line as preliminaries later changes the lines still being prepared; approved
     # quantities keep the cost type their commitment was recorded with.
-    @api.depends('product_id', 'request_id.wbs_id.jakh_is_prelims')
+    @api.depends('product_id', 'request_id.wbs_id.jakh_is_prelims', 'request_id.wbs_id.budget_line_ids.cost_type')
     def _compute_cost_type(self):
         for line in self:
             if line.cost_type and line.request_id.state not in ('draft', 'submitted'):
@@ -153,7 +162,7 @@ class PurchaseOrderLine(models.Model):
             if line.jakh_request_line_id:
                 line.jakh_wbs_id = line.jakh_request_line_id.request_id.wbs_id
 
-    @api.depends('jakh_request_line_id.cost_type', 'product_id', 'jakh_wbs_id.jakh_is_prelims')
+    @api.depends('jakh_request_line_id.cost_type', 'product_id', 'jakh_wbs_id.jakh_is_prelims', 'jakh_wbs_id.budget_line_ids.cost_type')
     def _compute_jakh_cost_type(self):
         for line in self:
             if line.jakh_request_line_id:
@@ -300,6 +309,25 @@ class Wbs(models.Model):
     control_spent_percent = fields.Float(string='% spent', compute='_compute_control', compute_sudo=True, groups='jakh_core.group_financial')
     cost_breakdown_html = fields.Html(string='By cost type', compute='_compute_control', compute_sudo=True, sanitize=False,
                                       groups='jakh_core.group_financial')
+
+    def _jakh_boq_items(self):
+        """The client's BOQ items (contract lines) on this WBS line. A preliminaries line that carries one, such as
+        a priced preliminaries item, charges its costs to that item (critique 48 of the plant plan); a heading line
+        of the preliminaries section carries none."""
+        self.ensure_one()
+        return self.env['jakh.project.contract.line'].sudo().search([('wbs_id', '=', self.id)]) if self.id else \
+            self.env['jakh.project.contract.line']
+
+    @api.model
+    def _jakh_default_boq_item(self, values):
+        """A request on a preliminaries line that carries exactly one BOQ item names it when it names none, so its
+        cost reaches that item (review of plan M1). ``values`` are create values, filled in place."""
+        if values.get('wbs_id') and not values.get('contract_line_id'):
+            wbs = self.browse(values['wbs_id'])
+            items = wbs._jakh_boq_items() if wbs.jakh_is_prelims else self.env['jakh.project.contract.line']
+            if len(items) == 1:
+                values['contract_line_id'] = items.id
+        return values
 
     def _jakh_posting_lines(self):
         """The lines that carry this line's budget and cost: the line itself, or for a summary line the lines

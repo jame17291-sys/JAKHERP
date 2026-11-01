@@ -192,6 +192,16 @@ class TestCosting(unittest.TestCase):
         self.assertNotIn('prelims', before)
         self.assertNotIn('prelims_mode', before)
         self.assertEqual(sum(row['budget_total'] for row in before['lines']), before['budget_total'])
+        # The values the calculation gave before itemised preliminaries existed (5235cec), to the last digit of
+        # the exact selling rate a snapshot keeps.
+        expected = {'a': ('29.38', '2029.38', '2759.15', '137.9572524', '729.77'),
+                    'b': ('0.62', '42.62', '57.95', '9.657691999999999999999999999999999999999999999999999999999999999', '15.33')}
+        for row in before['lines']:
+            with self.subTest(line=row['id']):
+                self.assertEqual(tuple(costing.json_value(row[key]) for key in ('indirect_allocated', 'budget_total', 'sell_total',
+                                                                                'selling_unit_rate', 'margin')), expected[row['id']])
+        self.assertEqual(tuple(costing.json_value(before[key]) for key in ('indirect_amount', 'cost_total', 'budget_total', 'sell_total', 'margin')),
+                         ('30.00', '2042.00', '2072.00', '2817.10', '745.10'))
         with self.assertRaisesRegex(ValueError, 'itemised'):
             costing.calculate_estimate({**payload, 'prelims': self._itemised()['prelims']})
 

@@ -824,19 +824,29 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   rates in proportion to their direct cost as before. A line shows what it costs and what it sells for (its share of
   its BOQ item, or of the part of the rates that recovers preliminaries). Unit costs and amounts are financial data.
 - **Pool estimates are unchanged.** An indirect cost pool estimate sends nothing new to the costing service, so its
-  calculation, its saved versions and its handover (the "Allocated site indirects" budget line on every WBS line)
-  are exactly as before, and a test proves it. New studies choose itemised preliminaries on the form.
+  calculation (every digit of its exact selling rates included), its saved versions and its handover (flat WBS lines,
+  the "Allocated site indirects" budget line on every one) are exactly as before; a test holds the figures the
+  calculation gave before itemised preliminaries existed. New studies choose itemised preliminaries on the form.
 - **Versions and audit** (critique 50). The preliminaries lines, the mode and the duration are in every saved study
   version and in the approved snapshot handover reads; version comparisons list preliminaries added, removed and
-  changed; the lines are audited like BOQ lines and lock with the approved study; a revision copies them with their
-  link to the priced item.
+  changed, and a version's added, removed and changed counts include them; the lines are audited like BOQ lines and
+  lock with the approved study; a revision copies them with their link to the priced item. A priced item that lines
+  recover through cannot be deleted (alone or by a save of the study) until they are recovered another way.
 - **Handover** (critique 48). With itemised preliminaries the project's WBS gets a section "Preliminaries & site
   establishment" (code PRELIMS, in every installed language): a summary line with one line per heading for the
   lines spread into rates (PRELIMS.03 Site establishment and so on), each with a budget line per preliminaries line
   (quantity × months at the unit cost, of its cost type), and the client's priced preliminaries items, whose WBS
   lines sit in the section with their own budget lines. Their contract lines therefore share WBS lines with the cost
   facts charged to them, which preliminaries recovery and reimbursable billing (M2, M6) need. No site indirects are
-  spread over the measured lines: their budget is their direct cost. All of these lines are flagged preliminaries.
+  spread over the measured lines: their budget is their direct cost. All of these lines are flagged preliminaries,
+  and the heading lines are left out of physical progress (no schedule measures them; the dashboard and portfolio
+  weigh the measured lines and the priced items). The client's BOQ groups (bills or sections) are kept (design
+  2.3): each becomes a summary line over the lines handed over under it, and each contract line keeps its group's
+  name as its BOQ section. A group whose items are all priced preliminaries items, which sit in the preliminaries
+  section, makes none. The approved study keeps exact selling rates (a priced item of 264,750 over 18 months sells
+  at 16,179.1666... a month with 10% overhead); contract lines hold six decimals, so handover and contract
+  activation compare the study's quantities, rates and award costs at the precision each contract-line field holds
+  (before, a rate that did not divide refused the handover, for a pool's spread indirects too).
 - **Summary lines** (critique 52). The preliminaries section is a summary line (a draft line without budget may be
   marked one): it holds no budget of its own, it is never released (release its lines; releasing several at once
   skips it) and nothing is charged to it: the ledger refuses a fact on it, except a reversal of a fact recorded
@@ -848,11 +858,25 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
 - **Old projects stay as they are** (critique 51). Released WBS lines keep their parent and budget, so handed-over
   projects keep "Allocated site indirects" on every line and no section; the reports take both: a pool project's
   preliminaries are its budget lines of that cost type, an itemised one's are its preliminaries section.
+- **Cost types on preliminaries lines** (critique 29). A preliminaries WBS line wins over the product category, and
+  what is issued, requisitioned or ordered onto it takes a cost type that line budgets, so its budget and its costs
+  meet by cost type: the product's own cost type when the line budgets it (hoarding as material beside the cabins
+  of site establishment), else the line's only budgeted type (a crane hire on a mechanical plant line budgeted as
+  equipment), else preliminaries (a line without a breakdown, or one that budgets several other types). Plant
+  bookings and timesheets keep their own types (equipment or the machine category's, labour), which the
+  estimator's cost types for plant and staff meet. A cost type a person chose on a requisition or order line stays;
+  one a preliminaries line gave stays too if the line then moves to another WBS line, so correct it there.
 - **Site material on preliminaries** (critique 54). A material request, or a request for several materials, on a
-  preliminaries WBS line needs no BOQ item and no building or zone (hoarding, cabins, temporary services serve the
-  whole site); everywhere else both stay required.
-- **Not yet:** BOQ groups kept as parent WBS lines (design 2.3) are left out, so a pool handover stays exactly as it
-  was; contract measurement methods, mobilisation plans and preliminaries recovery reports are M2, M3 and M6.
+  preliminaries WBS line needs no building or zone (hoarding, cabins, temporary services serve the whole site), and
+  no BOQ item unless the line carries one: on the line of a client's priced preliminaries item the request names
+  that item (filled in when the line carries only that one), so its cost reaches the item (critique 48).
+  Everywhere else both stay required.
+- **AI review.** A summary line is never released, charged or forecast itself: the review treats it as steady and
+  does not report it as a draft line with cost or without a forecast; the lines under it are reviewed themselves.
+- **Not yet:** a pool handover stays flat (no groups kept), as before; contract measurement methods, mobilisation
+  plans and preliminaries recovery reports are M2, M3 and M6. Postings are refused on summary lines only: lines
+  with sub-lines from an Excel or schedule import keep their own budget and cost, as before (critique 52 read
+  narrowly, for the integrator or owner to confirm).
 
 ## Decisions taken by default (the owner may change them)
 

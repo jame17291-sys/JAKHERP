@@ -193,6 +193,11 @@ CASES = [
     ('wbs.draft_with_cost', 'jakh.wbs', {'state': 'draft', 'control': {**WBS_CONTROL, 'committed': money(0), 'actual': money(0)}},
      {}, 'clear', None),
     ('wbs.draft_with_cost', 'jakh.wbs', {'state': 'released', 'control': WBS_CONTROL}, {}, 'not_evaluable', None),
+    # A summary line (the preliminaries section, a BOQ group) stays a draft and shows the cost of the released lines
+    # under it, which carry the forecasts (plan M1).
+    ('wbs.draft_with_cost', 'jakh.wbs', {'state': 'draft', 'summary': True, 'control': WBS_CONTROL}, {}, 'not_evaluable', None),
+    ('wbs.no_forecast', 'jakh.wbs', {'state': 'draft', 'summary': True, 'control': {**WBS_CONTROL, 'forecast_approved': False}}, {},
+     'not_evaluable', None),
     ('bl.over_budget', 'jakh.wbs', {'state': 'released', 'control': WBS_CONTROL, 'budget_lines': [{'over_budget': True}]}, {}, 'hit', 'medium'),
     ('bl.over_budget', 'jakh.wbs', {'state': 'released', 'control': WBS_CONTROL, 'budget_lines': [{'over_budget': False}]}, {}, 'clear', None),
     ('bl.over_budget', 'jakh.wbs', {'state': 'released', 'control': WBS_CONTROL, 'budget_lines': None}, {}, 'not_evaluable', None),

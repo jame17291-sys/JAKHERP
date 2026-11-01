@@ -3553,8 +3553,8 @@ msgstr "حصة هذا البند من التكاليف غير المباشرة �
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__budget_total
-msgid "The cost budget this line hands to the project: direct cost plus its indirect share."
-msgstr "ميزانية التكلفة التي يسلّمها هذا البند للمشروع: التكلفة المباشرة زائد حصته من غير المباشرة."
+msgid "The cost budget this line hands to the project: direct cost plus its indirect share with an indirect cost pool; direct cost only with itemised preliminaries, whose budget is on the preliminaries section."
+msgstr "ميزانية التكلفة التي يسلّمها هذا البند للمشروع: التكلفة المباشرة زائد حصته من غير المباشرة مع إجمالي التكاليف غير المباشرة؛ والتكلفة المباشرة وحدها مع الأعمال التمهيدية المفصّلة، التي تقع ميزانيتها في قسم الأعمال التمهيدية."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__resource_type
@@ -4457,3 +4457,9 @@ msgstr "ما يحتاجه الموقع للعمل، حسب العنوان. ال�
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "With itemised preliminaries the indirect cost pool is the total of the preliminaries spread into rates: change those lines instead."
 msgstr "مع الأعمال التمهيدية المفصّلة يكون إجمالي التكاليف غير المباشرة مجموع الأعمال التمهيدية الموزعة على الأسعار: عدّل تلك البنود بدلاً من ذلك."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/estimate.py:0
+msgid "Preliminaries lines %s are recovered through a BOQ item that is no longer in the study: recover them through another priced item, or spread them into the rates."
+msgstr "بنود الأعمال التمهيدية %s تُسترد من خلال بند في جدول الكميات لم يعد في الدراسة: استردها من خلال بند مسعّر آخر، أو وزعها على الأسعار."

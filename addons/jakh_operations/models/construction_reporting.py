@@ -115,6 +115,9 @@ class ConstructionControl(models.AbstractModel):
         accounting_access = self.env['account.move'].has_access('read')
         unbilled_by_project = self._unbilled_rows_many(projects, as_of) if accounting_access else {}
         receipts_by_project = self._collections_many(projects, as_of)
+        # Lines left out of progress (preliminaries spread over time, such as the heading lines an itemised
+        # handover makes) carry no schedule activity: physical progress weighs the measured lines only.
+        unmeasured = set(self.env['jakh.wbs'].sudo().search([('project_id', 'in', projects.ids), ('jakh_exclude_from_progress', '=', True)]).ids)
         summaries = {}
         for project in projects:
             rows = rows_by_project[project.id]
@@ -124,7 +127,7 @@ class ConstructionControl(models.AbstractModel):
             missing = []
             for row in rows:
                 weight = _number(row['original_budget'])
-                if weight <= 0:
+                if weight <= 0 or row['wbs_id'] in unmeasured:
                     continue
                 total_weight += weight
                 status = latest[project.id].get(row['wbs_id'])

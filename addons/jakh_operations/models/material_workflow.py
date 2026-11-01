@@ -56,7 +56,9 @@ class MaterialRequest(models.Model):
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
     # Site-wide preliminaries (cabins, hoarding, temporary services) belong to no BOQ item and no building:
-    # on a preliminaries WBS line both are optional (1 November 2026, critique 54 of the plant plan).
+    # on a preliminaries WBS line both are optional (1 November 2026, critique 54 of the plant plan), except
+    # the BOQ item of a line that carries one (a client's priced preliminaries item), which is filled in when
+    # the line carries only that one and required otherwise (critique 48).
     wbs_is_prelims = fields.Boolean(related='wbs_id.jakh_is_prelims', string='Preliminaries WBS line')
     contract_line_id = fields.Many2one('jakh.project.contract.line', check_company=True, ondelete='restrict')
     location_id = fields.Many2one('jakh.project.location', check_company=True, ondelete='restrict')
@@ -109,9 +111,15 @@ class MaterialRequest(models.Model):
             for name in ('quantity', 'issue_quantity'):
                 if name in values and not math.isfinite(float(values[name] or 0)):
                     raise ValidationError(_('Site quantities must be finite numbers.'))
+            self.env['jakh.wbs']._jakh_default_boq_item(values)
         records = super().create(values_list)
         records.project_id._jakh_assert_open()
         return records
+
+    @api.onchange('wbs_id')
+    def _onchange_wbs_boq_item(self):
+        for row in self.filtered(lambda row: row.wbs_id and not row.contract_line_id):
+            row.contract_line_id = self.env['jakh.wbs']._jakh_default_boq_item({'wbs_id': row.wbs_id.id}).get('contract_line_id', False)
 
     def write(self, values):
         if set(values) & self._server_fields:
@@ -138,6 +146,9 @@ class MaterialRequest(models.Model):
             check_dimensions(row, row.project_id, row.wbs_id, row.contract_line_id, row.location_id, row.discipline_id)
             if not (row.contract_line_id and row.location_id) and not row.wbs_id.jakh_is_prelims:
                 raise ValidationError(_('Give the BOQ item and the building or zone. Only a preliminaries WBS line may go without them.'))
+            if not row.contract_line_id and row.wbs_id.jakh_is_prelims and row.wbs_id._jakh_boq_items():
+                raise ValidationError(_('Give the BOQ item: %s carries an item of the client\'s BOQ, and what is charged to it belongs to that item.',
+                                        row.wbs_id.display_name))
             if row.quantity <= 0 or row.issue_quantity < 0 or not row.product_id.is_storable:
                 raise ValidationError(_('Site material demand requires a positive quantity of a stocked product.'))
             if row.source_location_id.usage != 'internal' or row.consumption_location_id.usage != 'inventory':

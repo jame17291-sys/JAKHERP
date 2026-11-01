@@ -10754,10 +10754,14 @@ msgstr "هامش الربح المتوقع / قيمة العقد المعدّل�
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__original_budget_total
 msgid ""
-"Frozen direct cost plus allocated indirect cost; not the selling price."
+"Frozen direct cost plus allocated indirect cost (an indirect cost pool), or "
+"direct cost only with itemised preliminaries, whose budget is on the "
+"preliminaries section of the WBS; not the selling price."
 msgstr ""
-"التكلفة المباشرة المثبّتة مضافاً إليها التكلفة غير المباشرة الموزّعة؛ وليست "
-"سعر البيع."
+"التكلفة المباشرة المثبّتة مضافاً إليها التكلفة غير المباشرة الموزّعة (مع "
+"إجمالي التكاليف غير المباشرة)، أو التكلفة المباشرة وحدها مع الأعمال "
+"التمهيدية المفصّلة التي تقع ميزانيتها في قسم الأعمال التمهيدية من هيكل تجزئة "
+"العمل؛ وليست سعر البيع."
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request__state__done
@@ -20538,3 +20542,20 @@ msgstr "البند الأصل في هيكل تجزئة العمل"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_control_report_line__parent_wbs_id
 msgid "The line this line sits under, such as the preliminaries section that totals it."
 msgstr "البند الذي يقع تحته هذا البند، مثل قسم الأعمال التمهيدية الذي يجمعه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Give the BOQ item: %s carries an item of the client's BOQ, and what is charged to it belongs to that item."
+msgstr "حدد بند جدول الكميات: %s يحمل بنداً من جدول كميات العميل، وما يُحمَّل عليه يخص ذلك البند."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__boq_section
+msgid "BOQ section"
+msgstr "قسم جدول الكميات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__boq_section
+msgid "The bill or section of the client's BOQ this item is in."
+msgstr "الجدول أو القسم من جدول كميات العميل الذي يقع فيه هذا البند."

@@ -136,7 +136,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    time-related or removal, priced as BOQ items or spread into rates, in study versions; a preliminaries
    WBS section holding the client's priced items, no site indirects spread over measured lines; summary
    WBS lines that take no cost and roll up; site material requests on preliminaries without a BOQ item or
-   building; pool estimates unchanged). Details: `docs/PLANT.md`.
+   building; pool estimates unchanged; review fixes: costs on preliminaries lines in the cost types they budget, priced
+   preliminaries items kept on material requests, BOQ groups kept in itemised handovers, exact rates compared at the
+   contract's six decimals). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

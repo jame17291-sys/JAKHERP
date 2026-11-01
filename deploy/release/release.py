@@ -144,8 +144,8 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.13.0', 'jakh_estimate': '20.0.2.4.0', 'j
 # columns, one sequence and two scheduled runs, and clears one catalogue entry's stored Arabic. No business table
 # gains rows at upgrade: hire-ins are made when hire orders are confirmed, their facts by the month-end run.
 # S10 (preliminaries; jakh_core 20.0.2.13.0, jakh_estimate 20.0.2.4.0, jakh_operations 20.0.6.10.0, jakh_workflow
-# 20.0.2.4.0) adds the estimate preliminaries table and estimate, WBS and report columns (existing estimates take
-# the indirect cost pool; no existing WBS line is a summary line), and lets two material request
+# 20.0.2.4.0) adds the estimate preliminaries table and estimate, WBS, contract line and report columns (existing
+# estimates take the indirect cost pool; no existing WBS line is a summary line), and lets two material request
 # columns be empty. jakh_estimate now declares maintenance, installed since r4. No business table gains rows.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
                       'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',

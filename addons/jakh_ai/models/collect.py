@@ -1293,6 +1293,10 @@ class AiCollector(models.AbstractModel):
 
     def _jakh_ai_facts_wbs(self, wbs, pack, ids, form):
         facts = {'state': wbs.state, 'control': None, 'progress_percent': None, 'budget_lines': None}
+        if wbs.jakh_is_summary:
+            # A summary line (the preliminaries section, a BOQ group) is a draft forever by design: never released,
+            # charged or forecast itself; its figures are its sub-lines' totals, each reviewed on its own.
+            facts.update(summary=True, steady=True)
         if self._readable(wbs, 'control_budget', 'control_variance', 'control_remaining', 'control_committed', 'control_actual'):
             currency = wbs.currency_id
             forecast = self.env['jakh.project.forecast'].search_count([('wbs_id', '=', wbs.id), ('state', '=', 'approved')]) \

@@ -78,6 +78,18 @@ class TestEstimatePrelims(TransactionCase):
         cabins = self._prelim(estimate)
         self.assertEqual(mobilise.boq_line_id, priced)
         self.assertEqual(priced.cost_amount, 400, 'the priced item costs what its preliminaries lines cost')
+        # The priced item cannot go while lines recover through it, alone or by a save of the study; a save that deletes
+        # both together passes.
+        with self.assertRaisesRegex(UserError, 'no longer in the study'), self.cr.savepoint():
+            priced.unlink()
+        with self.assertRaisesRegex(UserError, 'no longer in the study'), self.cr.savepoint():
+            estimate.write({'line_ids': [Command.delete(priced.id)]})
+        other = self._estimate(prelims_mode='itemised', line_ids=[self._line('P9', 'Mobilisation', 1, 0), self._line('W1', 'Works', 10, 100)])
+        item = other.line_ids.filtered(lambda line: line.code == 'P9')
+        dropped = self._prelim(other, heading='mobilisation', name='Mobilise', charge_type='fixed', quantity=1, unit_cost=400,
+                               recovery='boq_item', boq_line_uuid=item.line_uuid)
+        other.write({'line_ids': [Command.delete(item.id)], 'prelim_ids': [Command.delete(dropped.id)]})
+        self.assertEqual((other.line_ids.mapped('code'), other.prelim_ids), (['W1'], self.env['jakh.estimate.prelim']))
         with self.assertRaisesRegex(UserError, 'duration'), self.cr.savepoint():
             estimate.action_submit()
         events = self.env['jakh.audit.event'].sudo().search([('resource_model', '=', 'jakh.estimate.prelim'), ('resource_id', '=', cabins.id)])
@@ -91,6 +103,9 @@ class TestEstimatePrelims(TransactionCase):
         estimate.action_save_version()
         latest = estimate.version_ids.sorted('number')[-1]
         self.assertEqual(latest.comparison_json['prelims']['modified'][0]['changed_fields'], ['unit_cost'])
+        # A version that changed only preliminaries counts that change (critique 50).
+        self.assertEqual((latest.added_count, latest.removed_count, latest.modified_count), (0, 0, 1))
+        self.assertEqual(estimate.version_ids.sorted('number')[0].added_count, 4, 'two BOQ lines and two preliminaries lines')
         self.assertIn('Modified preliminaries: Site cabins', latest.comparison_text)
         estimate.action_submit()
         estimate.with_user(self.manager).action_approve()

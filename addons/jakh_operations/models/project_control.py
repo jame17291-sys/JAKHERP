@@ -285,7 +285,8 @@ class ProjectControlEntry(models.Model):
     def _jakh_infer_cost_type(self, entry_type, source_model, source, wbs=None):
         """The cost type of a cost fact, from its source document. Revenue, forecasts and
         cash facts have none. Stock issued from a store takes its product category's cost type,
-        except on a preliminaries WBS line, where it is preliminaries (that line wins)."""
+        except on a preliminaries WBS line, which wins: a cost type that line budgets
+        (product_cost_type)."""
         if entry_type not in ('commitment', 'receipt', 'actual_cost', 'budget_revision', 'variation_cost') or not source:
             return False
         source = source.sudo()
@@ -348,9 +349,10 @@ class ProjectControlEntry(models.Model):
     @api.model
     def _jakh_purchase_cost_source(self, line, cost_type):
         """Cost source of a requisition or purchase-order line: what is bought, not where it is
-        reported. A preliminaries WBS line reports everything charged to it as preliminaries
-        (critique 29), so such a line is judged by its product's own cost type: a generator hired for
-        site establishment is still hired in, and guarding is still a subcontract."""
+        reported. A preliminaries WBS line decides the cost type of what is charged to it (critique 29),
+        so a line typed preliminaries is judged by its product's own cost type: a generator hired for site
+        establishment is still hired in, and guarding is still a subcontract. Any other type, chosen or the
+        one a preliminaries line budgets (equipment for mechanical plant, say), is judged as it is."""
         from .cost_control import product_cost_type
         product = line.product_id
         if product.categ_id._jakh_is_transport():

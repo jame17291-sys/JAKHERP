@@ -265,10 +265,24 @@ class JakhEstimate(models.Model):
             self._ensure_mutable()
             if 'company_id' in values and any(record.line_ids or record.version_ids for record in self):
                 raise UserError(_('Create a new company estimate rather than moving a study with lines or history.'))
-        result = super().write(values)
+        # A form saves BOQ lines before preliminaries lines: a priced item deleted in the same save as the lines it
+        # recovers is checked once both are saved.
+        result = super(JakhEstimate, self.with_context(jakh_priced_items_checked_after=True) if 'line_ids' in values else self).write(values)
+        if {'line_ids', 'prelim_ids'}.intersection(values):
+            self._jakh_check_priced_items()
         if {'prelims_mode', 'duration_months', 'currency_id', 'prelim_ids'}.intersection(values):
             self._jakh_sync_prelims_pool()
         return result
+
+    def _jakh_check_priced_items(self):
+        """Every preliminaries line recovered as a priced BOQ item names an item of the study (review of plan M1):
+        deleting the item would silently drop those lines from the study's cost and price."""
+        for estimate in self.sudo():
+            uuids = set(estimate.line_ids.mapped('line_uuid'))
+            orphans = estimate.prelim_ids.filtered(lambda prelim: prelim.boq_line_uuid and prelim.boq_line_uuid not in uuids)
+            if orphans:
+                raise UserError(_('Preliminaries lines %s are recovered through a BOQ item that is no longer in the study: recover them '
+                                  'through another priced item, or spread them into the rates.', ', '.join(orphans.mapped('name'))))
 
     def unlink(self):
         self._ensure_mutable()
@@ -422,8 +436,9 @@ class JakhEstimate(models.Model):
     def _jakh_prelims_wbs(self, project, snapshot, codes):
         """With itemised preliminaries, the preliminaries section of the WBS (1 November 2026, plan M1): a summary
         line 'Preliminaries & site establishment' holding the client's priced preliminaries items and one line per
-        heading for the preliminaries spread into rates, with their budget lines. Returns the section and, for each
-        priced item, the preliminaries lines it recovers."""
+        heading for the preliminaries spread into rates, with their budget lines. The heading lines are left out of
+        physical progress: no schedule measures them. Returns the section and, for each priced item, the
+        preliminaries lines it recovers."""
         Wbs = self.env['jakh.wbs'].with_context(lang='en_US')
         prelims = snapshot.get('prelims') or []
         linked = {}
@@ -456,6 +471,7 @@ class JakhEstimate(models.Model):
             charges = {item['charge_type'] for item in items}
             wbs = Wbs.create({'name': dict(PRELIMS_HEADINGS)[heading], 'code': free('%s.%02d' % (section.code, headings.index(heading) + 1)),
                               'project_id': project.id, 'sequence': 1, 'parent_id': section.id, 'jakh_is_prelims': True,
+                              'jakh_exclude_from_progress': True,
                               'prelims_heading': heading, 'prelims_charge_type': charges.pop() if len(charges) == 1 else False,
                               'cost_code_id': records.cost_code_id.id if len(records.cost_code_id) == 1 else False,
                               'budget_amount': float(sum(Decimal(item['cost_total']) for item in items)), 'state': 'draft'})
@@ -463,6 +479,20 @@ class JakhEstimate(models.Model):
                 env['jakh.wbs']._fields['prelims_heading']._description_selection(env))[heading])
             Line.create([self._jakh_prelim_budget_line(item, wbs, 10 + index) for index, item in enumerate(items)])
         return section, linked
+
+    def _jakh_group_wbs(self, project, snapshot, linked):
+        """With itemised preliminaries, each BOQ group (a bill or section of the client's BOQ) becomes a summary WBS
+        line over the lines handed over under it, so the cost report groups measured work by bill (design 2.3, review
+        of plan M1). A group whose items are all priced preliminaries items, which sit in the preliminaries section,
+        makes none. Returns the summary line of each group. A pool hands over flat, as before."""
+        line_map = {line.line_uuid: line for line in self.line_ids}
+        values = []
+        for group in (item for item in snapshot['lines'] if item.get('is_group')):
+            if any(item.get('parent_uuid') == group['id'] and not item.get('is_group') and item['id'] not in linked
+                   for item in snapshot['lines']):
+                values.append({'name': group['description'], 'code': group['code'], 'project_id': project.id, 'jakh_is_summary': True,
+                               'budget_amount': 0, 'state': 'draft', 'jakh_estimate_line_id': line_map[group['id']].id})
+        return {wbs.jakh_estimate_line_id.line_uuid: wbs for wbs in self.env['jakh.wbs'].create(values)}
 
     def action_handover(self):
         self.ensure_one()
@@ -494,6 +524,7 @@ class JakhEstimate(models.Model):
         itemised = snapshot.get('prelims_mode') == 'itemised'
         section, linked = (self._jakh_prelims_wbs(project, snapshot, {item['code'] for item in snapshot['lines']}) if itemised
                            else (self.env['jakh.wbs'], {}))
+        groups = self._jakh_group_wbs(project, snapshot, linked) if itemised else {}
         wbs_values = []
         for item in snapshot['lines']:
             if item.get('is_group'):
@@ -505,6 +536,8 @@ class JakhEstimate(models.Model):
                 charges = {prelim['charge_type'] for prelim in linked[item['id']]}
                 values.update(parent_id=section.id, sequence=1, jakh_is_prelims=True, prelims_heading=headings.pop() if len(headings) == 1 else False,
                               prelims_charge_type=charges.pop() if len(charges) == 1 else False)
+            elif item.get('parent_uuid') in groups:
+                values['parent_id'] = groups[item['parent_uuid']].id
             wbs_values.append(values)
         wbs_rows = self.env['jakh.wbs'].create(wbs_values)
         # The estimator's resource build-up becomes the budget breakdown by cost type.
@@ -514,7 +547,8 @@ class JakhEstimate(models.Model):
                 items[wbs.jakh_estimate_line_id.line_uuid], wbs, linked.get(wbs.jakh_estimate_line_id.line_uuid, ()), itemised)])
         super(JakhEstimate, self).write({'state': 'handed_over', 'sale_order_id': sale_order.id, 'project_id': project.id})
         self.env['jakh.audit.event']._append(self.company_id, 'estimate.handed_over', self, {'version_id': self.approved_version_id.id, 'sale_order_id': sale_order.id, 'project_id': project.id,
-                                                                                             **({'prelims_section_id': section.id} if section else {})})
+                                                                                             **({'prelims_section_id': section.id} if section else {}),
+                                                                                             **({'group_wbs_ids': [wbs.id for wbs in groups.values()]} if groups else {})})
         self.message_post(body=_('Approved study handed over to draft quotation %s and project %s. WBS budgets remain draft.', sale_order.name, project.name))
         return _window('sale.order', sale_order.id, _('Draft quotation'))
 
@@ -585,7 +619,8 @@ class JakhEstimateLine(models.Model):
     sell_amount = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL)
     selling_unit_rate = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), groups=FINANCIAL, help='Selling rate per unit: (direct unit cost + indirect share) × overhead × profit × item markup × header markup.')
     indirect_allocated = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL, help="This line's share of the study's indirect cost, in proportion to its direct cost.")
-    budget_total = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL, help='The cost budget this line hands to the project: direct cost plus its indirect share.')
+    budget_total = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL, help='The cost budget this line hands to the project: direct cost plus its indirect share with an indirect cost pool; '
+                                        'direct cost only with itemised preliminaries, whose budget is on the preliminaries section.')
 
     _unique_code = models.Constraint('UNIQUE(estimate_id, code)', 'BOQ codes must be unique within the study.')
     _unique_uuid = models.Constraint('UNIQUE(estimate_id, line_uuid)', 'Stable line IDs must be unique within the study.')
@@ -658,7 +693,11 @@ class JakhEstimateLine(models.Model):
         self.mapped('estimate_id')._ensure_mutable()
         if any(row.estimate_id.line_ids.filtered(lambda child: child.parent_uuid == row.line_uuid and child not in self) for row in self):
             raise UserError(_('Remove or reassign child BOQ allocations before deleting a parent group.'))
-        return super().unlink()
+        estimates = self.mapped('estimate_id')
+        result = super().unlink()
+        if not self.env.context.get('jakh_priced_items_checked_after'):
+            estimates._jakh_check_priced_items()
+        return result
 
 
 class JakhEstimatePrelim(models.Model):
@@ -965,7 +1004,11 @@ class JakhEstimateVersion(models.Model):
     @api.model
     def _create_snapshot(self, estimate, label, snapshot, comparison):
         estimate._check_editor()
-        return super(JakhEstimateVersion, self).create({'name': label, 'number': len(estimate.version_ids) + 1, 'estimate_id': estimate.id, 'currency_id': estimate.currency_id.id, 'snapshot_json': snapshot, 'comparison_json': comparison, 'added_count': len(comparison.get('added', [])), 'removed_count': len(comparison.get('removed', [])), 'modified_count': len(comparison.get('modified', [])), 'cost_amount': float(snapshot['cost_total']), 'sell_amount': float(snapshot['sell_total']), 'created_by_id': self.env.uid})
+
+        def count(kind):
+            # BOQ lines and preliminaries lines alike: preliminaries are version evidence too (critique 50).
+            return len(comparison.get(kind, [])) + len((comparison.get('prelims') or {}).get(kind, []))
+        return super(JakhEstimateVersion, self).create({'name': label, 'number': len(estimate.version_ids) + 1, 'estimate_id': estimate.id, 'currency_id': estimate.currency_id.id, 'snapshot_json': snapshot, 'comparison_json': comparison, 'added_count': count('added'), 'removed_count': count('removed'), 'modified_count': count('modified'), 'cost_amount': float(snapshot['cost_total']), 'sell_amount': float(snapshot['sell_total']), 'created_by_id': self.env.uid})
 
     @api.model_create_multi
     def create(self, values_list):

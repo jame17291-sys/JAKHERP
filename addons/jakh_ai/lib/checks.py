@@ -245,6 +245,7 @@ MEASURED_LABELS = {
 MEASURED_VALUES = {
     'required': _lt('Independent review required'), 'not_required': _lt('Independent review not required'),
     'addition': _lt('Addition'), 'omission': _lt('Omission'), 'none': _lt('None'), 'linked': _lt('Linked'),
+    'sub_lines': _lt('The lines under it'),
 }
 
 
@@ -788,7 +789,10 @@ def wbs(facts, ctx):
             found.append(unknown('wbs.no_forecast', 'not_applicable', measured={'covered_by': 'wbs.cost_position'}))
         else:
             found.append(clear('wbs.cost_position', measured={'variance': control['variance']}))
-            if approved:
+            if facts.get('summary'):
+                # Forecasts are approved on the lines under a summary line, never on the summary line itself.
+                found.append(unknown('wbs.no_forecast', 'not_applicable', measured={'covered_by': 'sub_lines'}))
+            elif approved:
                 found.append(clear('wbs.no_forecast'))
             elif raw(control['committed']) or raw(control['actual']):
                 found.append(hit('wbs.no_forecast', evidence=ev(facts, 'control_forecast')))
@@ -806,7 +810,10 @@ def wbs(facts, ctx):
             found.append((hit if gap > limit else clear)('wbs.spend_vs_progress',
                                                           measured={'spent_percent': round(spent, 2), 'progress_percent': progress},
                                                           threshold=limit, source=source, evidence=ev(facts, 'control_actual')))
-        if facts.get('state') == 'draft' and (raw(control['committed']) or raw(control['actual'])):
+        if facts.get('summary'):
+            # A summary line stays a draft and shows its sub-lines' cost, which is charged to released sub-lines.
+            found.append(unknown('wbs.draft_with_cost', 'not_applicable', measured={'covered_by': 'sub_lines'}))
+        elif facts.get('state') == 'draft' and (raw(control['committed']) or raw(control['actual'])):
             found.append(hit('wbs.draft_with_cost', evidence=ev(facts, 'state', 'control_committed')))
         elif facts.get('state') == 'draft':
             found.append(clear('wbs.draft_with_cost'))
