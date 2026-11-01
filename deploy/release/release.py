@@ -101,8 +101,8 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.18.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.14.0',
-                   'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.7.0', 'jakh_migration': '20.0.1.1.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.19.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.15.0',
+                   'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.8.0', 'jakh_migration': '20.0.1.1.0',
                    'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.16.0', 'jakh_portal': '20.0.2.0.0',
                    'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
@@ -170,6 +170,11 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.18.0', 'jakh_estimate': '20.0.2.4.0', 'j
 # lines; existing snapshots get no cost-type, WIP or earned-value values, and drafts get them when next refreshed) and
 # one SQL report view, and removes the Monthly cost movement menu (its action stays). No business table gains rows at
 # upgrade: month-end packs are attached when someone prepares them.
+# S16 (advance recovery thresholds, advance guarantees and the mobilisation and preliminaries reports; jakh_core
+# 20.0.2.19.0, jakh_operations 20.0.6.15.0, jakh_workflow 20.0.2.8.0, jakh_ai 20.0.1.2.0) adds contract and guarantee
+# columns (existing contracts take no thresholds, so their certificates recover exactly as before; existing advance
+# guarantees name no advance until Finance links them), four SQL report views, menus and catalogue entries. No business
+# table gains rows at upgrade.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
                       'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',
                       'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event',

@@ -67,6 +67,12 @@ HIRE_INS = 'jakh_resources.menu_hire_orders'
 # from templates, Finance reviews the larger ones and reads them with commercial managers, the plant team sees what
 # sites will need, and Quality / HSE gives the evidence of the HSE plan, induction and fire-safety tasks.
 MOBILISATION = 'jakh_workflow.menu_mobilisation'
+# Mobilisation reports (1 November 2026, plan M6): Mobilisation status, Mobilisation assets by source and cost and Demobilisation
+# returns, off-hire and write-offs sit in Mobilisation; stores reach the returns there too. Preliminaries recovery is a cost
+# report (Reports › Project cost & forecast), which quantity surveyors read without the Reports area. Advance recovery and
+# guarantee balance (plan M5) sits in Commercial › Analysis.
+DEMOBILISATION_RETURNS = 'jakh_workflow.menu_demobilisation_returns'
+PRELIMS_RECOVERY = 'jakh_operations.menu_prelims_recovery'
 # Plant & Equipment › Analysis (1 November 2026, plan E7): plant managers, project managers and planners reach the whole
 # folder. Project accountants (Finance) read utilisation and idle, recovery against ownership cost, cost by machine and the
 # recharge and transfer log; storekeepers and inventory managers the custody of tools and returnable items. Fuel issued to
@@ -112,14 +118,14 @@ DEFAULT_WORKSPACES = {
                           'jakh_portal.menu_client_responses', 'jakh_operations.menu_project_control_report',
                           'jakh_operations.menu_cost_by_type', 'jakh_operations.menu_commitments_by_supplier',
                           'jakh_operations.menu_construction_reports', 'jakh_operations.menu_cost_snapshots',
-                          'jakh_operations.menu_location_budgets', COMMERCIAL_ANALYSIS),
+                          'jakh_operations.menu_location_budgets', PRELIMS_RECOVERY, COMMERCIAL_ANALYSIS),
     'site_engineer': ('jakh_operations.menu_purchase_requests', 'jakh_operations.menu_site_receipts',
                       'jakh_operations.menu_site_diaries', 'jakh_assurance.menu_snags', 'jakh_assurance.menu_cases',
                       'jakh_assurance.menu_documents', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
     'technical_engineer': ('jakh_estimate.menu_estimates', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries',
                            'jakh_operations.menu_purchase_requests', EQUIPMENT_REQUESTS) + _CONTRACT_ADMIN,
-    'storekeeper': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS, CUSTODY),
-    'inventory_manager': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS, CUSTODY, SITE_ANALYSIS, REPORTS),
+    'storekeeper': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS, CUSTODY, DEMOBILISATION_RETURNS),
+    'inventory_manager': _STORES + (RETURNABLES_ON_SITE, EQUIPMENT_REQUESTS, CUSTODY, DEMOBILISATION_RETURNS, SITE_ANALYSIS, REPORTS),
     'procurement': _PROCUREMENT,
     'purchase_manager': _PROCUREMENT + (SITE_ANALYSIS, REPORTS),
     'subcontractor_manager': ('jakh_operations.menu_subcontract_finance',

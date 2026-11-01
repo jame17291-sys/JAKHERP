@@ -1,34 +1,36 @@
 <odoo>
   <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
-       Mobilisation and preliminaries reports, still to be built.
-       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Mobilisation and preliminaries reports (plan M6, 1 November 2026). Preliminaries recovery (M03) lives with the
+       cost reports of jakh_operations.
        Names equal the menu or native action they open: one name per report. -->
   <record id="report_m01" model="jakh.report.catalogue">
     <field name="code">M01</field><field name="name">Mobilisation status</field><field name="section">mobilisation</field>
     <field name="purpose">Where each project's mobilisation plan stands.</field>
     <field name="audience">Project managers, Director</field>
-    <field name="display">kanban,list</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_mobilisation_status"/><field name="display">kanban,list,form</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
   <record id="report_m02" model="jakh.report.catalogue">
     <field name="code">M02</field><field name="name">Mobilisation assets by source and cost</field><field name="section">mobilisation</field>
     <field name="purpose">What each mobilisation brings to site, where from and at what cost.</field>
     <field name="audience">Project managers, plant team</field>
-    <field name="display">pivot</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_mobilisation_assets"/><field name="display">pivot,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+    <field name="kpi_notes" type="html"><p>Source: what the plant team or stores chose when they sourced the request; until then the item is not sourced yet. What is bought for the site goes on requisitions.</p><p>Estimated internal cost is the plan's estimate, shown to people with financial data only; what the raised documents committed is in the cost reports, by cost source.</p></field>
   </record>
   <record id="report_m03" model="jakh.report.catalogue">
     <field name="code">M03</field><field name="name">Preliminaries recovery</field><field name="section">mobilisation</field>
     <field name="purpose">Fixed and time-related preliminaries: cost against what the client has paid for them.</field>
     <field name="audience">Quantity surveyors, project managers, Director</field>
-    <field name="display">pivot,list</field><field name="exports">xlsx</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="jakh_operations.menu_prelims_recovery"/><field name="display">pivot,list,graph</field><field name="exports">xlsx</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+    <field name="kpi_notes" type="html"><p>Certified less cost = certified revenue − actual cost of the preliminaries WBS lines. Lines with the client's preliminaries item are certified against their cost.</p><p>Preliminaries priced into the rates of measured work, and those spread over the BOQ on older projects, show their cost only. The figures add up to the CVR and the project-control ledger.</p></field>
   </record>
   <record id="report_m04" model="jakh.report.catalogue">
     <field name="code">M04</field><field name="name">Demobilisation returns, off-hire and write-offs</field><field name="section">mobilisation</field>
     <field name="purpose">What came back from site, what went off hire and what was written off.</field>
     <field name="audience">Project managers, stores</field>
-    <field name="display">list</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_demobilisation_returns"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
   </record>
 </odoo>

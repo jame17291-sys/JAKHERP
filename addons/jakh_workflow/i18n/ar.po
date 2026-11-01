@@ -77,6 +77,8 @@ msgstr "أنشئ العقود المرتبطة بدراسة التكاليف م�
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request_line__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -138,6 +140,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request_line__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -168,6 +172,9 @@ msgstr "بند قياس جدول كميات العقد"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__project_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__project_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -344,6 +351,8 @@ msgstr "العميل"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__company_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__company_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -642,6 +651,8 @@ msgstr "مهندس التخطيط"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__progress
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__status
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__status
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__status
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Progress"
 msgstr "التقدم"
 
@@ -962,6 +973,8 @@ msgstr "%s قيود تكلفة"
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,name:jakh_workflow.report_m01
+#: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_status
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_status
 msgid "Mobilisation status"
 msgstr "حالة التجهيز"
 
@@ -977,6 +990,10 @@ msgstr "مديرو المشاريع، مدير الإنشاءات"
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,name:jakh_workflow.report_m02
+#: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_assets
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_asset
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_assets
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_pivot
 msgid "Mobilisation assets by source and cost"
 msgstr "أصول التجهيز حسب المصدر والتكلفة"
 
@@ -1007,6 +1024,9 @@ msgstr "مهندسو حصر الكميات، مديرو المشاريع، مد�
 
 #. module: jakh_workflow
 #: model:jakh.report.catalogue,name:jakh_workflow.report_m04
+#: model:ir.actions.act_window,name:jakh_workflow.action_demobilisation_returns
+#: model:ir.model,name:jakh_workflow.model_jakh_demobilisation_return
+#: model:ir.ui.menu,name:jakh_workflow.menu_demobilisation_returns
 msgid "Demobilisation returns, off-hire and write-offs"
 msgstr "مرتجعات فك التجهيز وإنهاء الاستئجار والشطب"
 
@@ -1115,6 +1135,8 @@ msgstr "6. التعبئة والحشد"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__own_fleet
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__own_fleet
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__own_fleet
 msgid "A company unit"
 msgstr "وحدة للشركة"
 
@@ -1224,6 +1246,7 @@ msgstr "اعتمد خطة بانتظار الاعتماد."
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -1250,6 +1273,7 @@ msgstr "مؤرشف"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__later
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__later
 msgid "At demobilisation"
 msgstr "عند إخلاء الموقع"
 
@@ -1306,6 +1330,8 @@ msgstr "أرفق جدول الوثيقة أو شهادة شركة التأمين
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__borrow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__borrow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__borrow
 msgid "Borrow"
 msgstr "استعارة"
 
@@ -1313,6 +1339,9 @@ msgstr "استعارة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__kind__purchase
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__kind__purchase
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__kind__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__kind__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__site_purchase
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Bought for the site"
 msgstr "يُشترى للموقع"
 
@@ -1329,6 +1358,8 @@ msgstr "إلغاء خطة التعبئة والحشد هذه؟"
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__cancelled
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__cancelled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -1342,6 +1373,7 @@ msgstr "ألغاه %s."
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__charge_type
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__charge_type
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__charge_type
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__charge_type
 msgid "Charge"
 msgstr "نوع الرسوم"
 
@@ -1385,11 +1417,13 @@ msgstr "اختر القالب أولًا."
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__cleaning
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__cleaning
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__cleaning
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__cleaning
 msgid "Cleaning"
 msgstr "التنظيف"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__contract_line_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__contract_line_id
 msgid "Client BOQ item"
 msgstr "بند جدول كميات العميل"
 
@@ -1445,6 +1479,7 @@ msgstr "تُنجز تلقائيًا عند تطبيق الفريق في قائم
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__completion
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__completion
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__completion
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__completion
 msgid "Completion and post-completion"
 msgstr "الإنجاز وما بعد الإنجاز"
 
@@ -1464,6 +1499,7 @@ msgstr "سريان تأمين جميع أخطار المقاول والمسؤو�
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__control_protection
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__control_protection
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__control_protection
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__control_protection
 msgid "Control and protection"
 msgstr "الضبط والحماية"
 
@@ -1475,6 +1511,7 @@ msgstr "إنشاء الطلبات"
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__currency_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1487,6 +1524,7 @@ msgstr "العملة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__stage__demobilisation
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demob_line_ids
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__demobilisation
 msgid "Demobilisation"
 msgstr "التسريح وإخلاء الموقع"
 
@@ -1522,6 +1560,7 @@ msgstr "منجزة عند تحديدها كمنجزة، أو عند وجود ا�
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1529,6 +1568,7 @@ msgstr "مسودة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__employer_requirements
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__employer_requirements
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__employer_requirements
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__employer_requirements
 msgid "Employer's requirements"
 msgstr "متطلبات صاحب العمل"
 
@@ -1546,6 +1586,7 @@ msgstr "طلبات المعدات والأدوات"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__equipment_category_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__equipment_category_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__equipment_category_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__equipment_category_id
 msgid "Equipment category or type"
 msgstr "فئة المعدات أو نوعها"
 
@@ -1557,6 +1598,8 @@ msgstr "المقدّر"
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__estimated_cost
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__estimated_cost
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__estimated_cost
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_list
 msgid "Estimated internal cost"
 msgstr "التكلفة الداخلية التقديرية"
 
@@ -1581,6 +1624,7 @@ msgstr "يتطلب دليلًا"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__fees_charges
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__fees_charges
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__fees_charges
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__fees_charges
 msgid "Fees and charges"
 msgstr "الرسوم والأتعاب"
 
@@ -1594,6 +1638,7 @@ msgstr "مراجعة المالية"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__charge_type__fixed
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__charge_type__fixed
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__charge_type__fixed
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__charge_type__fixed
 msgid "Fixed charge"
 msgstr "رسوم ثابتة"
 
@@ -1611,6 +1656,7 @@ msgstr "تم العثور على"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__date_from
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__date_from
 msgid "From"
 msgstr "من"
 
@@ -1627,6 +1673,7 @@ msgstr "من يومية موقع"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__fulfilled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__fulfilled
 msgid "Fulfilled"
 msgstr "منفّذ"
 
@@ -1683,6 +1730,8 @@ msgstr "تقديم خطة الصحة والسلامة والبيئة للعمي�
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__hire
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__hire
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__hire
 msgid "Hire"
 msgstr "استئجار"
 
@@ -1697,6 +1746,7 @@ msgstr "سريان التأمين"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__insurances_bonds
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__insurances_bonds
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__insurances_bonds
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__insurances_bonds
 msgid "Insurances, bonds and guarantees"
 msgstr "التأمينات والسندات والضمانات"
 
@@ -1755,6 +1805,8 @@ msgstr "رقمه من الجهة المختصة. سيحفظ سجل التصار�
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__kind
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__kind
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__kind
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__kind
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Kind"
 msgstr "النوع"
 
@@ -1763,6 +1815,8 @@ msgstr "النوع"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__lease
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__lease
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__lease
 msgid "Lease"
 msgstr "إيجار"
 
@@ -1793,6 +1847,8 @@ msgstr "حُمّلت مع أول خطة تعبئة وحشد، إذ لم يكن �
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__kind__machine
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__kind__machine
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__equipment_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__equipment_id
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__kind__machine
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1800,6 +1856,7 @@ msgstr "الآلة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__management_staff
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__management_staff
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__management_staff
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__management_staff
 msgid "Management and staff"
 msgstr "الإدارة والموظفون"
 
@@ -1845,6 +1902,7 @@ msgstr "تاريخ التحديد"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__mechanical_plant
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__mechanical_plant
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__mechanical_plant
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__mechanical_plant
 msgid "Mechanical plant"
 msgstr "المعدات الميكانيكية"
 
@@ -1861,6 +1919,7 @@ msgstr "المباني المتوسطة والعالية الارتفاع مع �
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__mobilisation
 #: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.project_mobilisation_button
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__mobilisation
 msgid "Mobilisation"
 msgstr "التعبئة والحشد"
 
@@ -1888,6 +1947,9 @@ msgstr "حدد %s التعبئة والحشد كغير منطبقة."
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__plan_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__plan_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__plan_id
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Mobilisation plan"
 msgstr "خطة التعبئة والحشد"
 
@@ -1923,11 +1985,13 @@ msgstr "قوالب التعبئة والحشد"
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__mobilisation_date
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__mobilisation_date
 msgid "Mobilise on"
 msgstr "التعبئة في"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__mobilised
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__mobilised
 msgid "Mobilised"
 msgstr "مكتملة التعبئة"
 
@@ -1940,6 +2004,7 @@ msgstr "اكتملت التعبئة."
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__mobilising
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__mobilising
 msgid "Mobilising"
 msgstr "قيد التعبئة"
 
@@ -1947,6 +2012,7 @@ msgstr "قيد التعبئة"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__months
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__months
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__months
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__months
 msgid "Months"
 msgstr "الأشهر"
 
@@ -1986,6 +2052,7 @@ msgstr "لا حاجة لخطة تعبئة وحشد، بقرار من %s."
 
 #. module: jakh_workflow
 #: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_plans
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_status
 msgid "No mobilisation plans yet"
 msgstr "لا توجد خطط تعبئة وحشد بعد"
 
@@ -2109,6 +2176,7 @@ msgstr "خطط لتجهيز الموقع انطلاقًا من قالب: الت�
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__plan_state
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__plan_state
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__plan_state
 msgid "Plan status"
 msgstr "حالة الخطة"
 
@@ -2117,6 +2185,8 @@ msgstr "حالة الخطة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__yard_store
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__yard_store
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__yard_store
 msgid "Plant yard stock"
 msgstr "مخزون ساحة الآليات"
 
@@ -2141,6 +2211,7 @@ msgstr "مهام ما قبل التعبئة وتجهيز الموقع والجا
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__preferred_source
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__preferred_source
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__preferred_source
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__preferred_source
 msgid "Preferred source"
 msgstr "المصدر المفضل"
 
@@ -2154,6 +2225,8 @@ msgstr "المصدر المفضل: %s"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__prelims_heading
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__prelims_heading
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__prelims_heading
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__prelims_heading
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Preliminaries heading"
 msgstr "عنوان الأعمال التمهيدية"
 
@@ -2167,6 +2240,7 @@ msgstr "أعدّها شخص غير مدير المشروع"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__product_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__product_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__product_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__product_id
 msgid "Product"
 msgstr "المنتج"
 
@@ -2201,6 +2275,8 @@ msgstr "المشروع وجدول الكميات والموازنة والفري
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__purchase
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__purchase
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__purchase
 msgid "Purchase"
 msgstr "شراء"
 
@@ -2208,6 +2284,8 @@ msgstr "شراء"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__quantity
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__quantity
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -2270,6 +2348,7 @@ msgstr "ارفض خطة بانتظار الاعتماد."
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__rejected
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__rejected
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -2283,6 +2362,7 @@ msgstr "مرفوض."
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__charge_type__removal
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__charge_type__removal
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__charge_type__removal
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__charge_type__removal
 msgid "Removal charge"
 msgstr "رسوم الإزالة"
 
@@ -2303,6 +2383,7 @@ msgstr "بند الطلب"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__requested
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__requested
 msgid "Requested"
 msgstr "مطلوب"
 
@@ -2346,6 +2427,7 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__safety_environment
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__safety_environment
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__safety_environment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__safety_environment
 msgid "Safety and environmental protection"
 msgstr "السلامة وحماية البيئة"
 
@@ -2353,6 +2435,7 @@ msgstr "السلامة وحماية البيئة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__security
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__security
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__security
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__security
 msgid "Security"
 msgstr "الأمن والحراسة"
 
@@ -2370,6 +2453,7 @@ msgstr "أُعيد إلى المسودة لإجراء تغييرات."
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__sequence
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__sequence
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
@@ -2402,6 +2486,7 @@ msgstr "إخلاء الموقع وتسليمه"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__stage__establishment
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__site_establishment
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__stage__establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__site_establishment
 msgid "Site establishment"
 msgstr "تجهيز الموقع"
 
@@ -2465,6 +2550,7 @@ msgstr "تصاريح تجهيز الموقع والحفر والتدعيم (بل
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__site_records
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__site_records
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__site_records
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__site_records
 msgid "Site records"
 msgstr "سجلات الموقع"
 
@@ -2472,6 +2558,7 @@ msgstr "سجلات الموقع"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__site_services
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__site_services
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__site_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__site_services
 msgid "Site services"
 msgstr "خدمات الموقع"
 
@@ -2499,6 +2586,8 @@ msgstr "مخزن الموقع والضمانات وفاتورة الدفعة ا�
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__chosen_source
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__source
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Source"
 msgstr "المصدر"
 
@@ -2513,6 +2602,8 @@ msgstr "المرحلة"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__state
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__effective_state
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__status
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -2671,6 +2762,7 @@ msgstr "توصيل الكهرباء والمياه المؤقتة (هيئة كه
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__temporary_services
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__temporary_services
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__temporary_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__temporary_services
 msgid "Temporary services"
 msgstr "الخدمات المؤقتة"
 
@@ -2698,6 +2790,7 @@ msgstr "توصيل المرافق المؤقتة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__temporary_works
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__temporary_works
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__temporary_works
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__temporary_works
 msgid "Temporary works"
 msgstr "الأعمال المؤقتة"
 
@@ -2780,11 +2873,13 @@ msgstr "قيمة بنود جدول كميات العميل التي تُسترد
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__charge_type__time_related
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__charge_type__time_related
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__charge_type__time_related
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__charge_type__time_related
 msgid "Time-related charge"
 msgstr "رسوم مرتبطة بالمدة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__planned
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__planned
 msgid "To request"
 msgstr "للطلب"
 
@@ -2792,6 +2887,7 @@ msgstr "للطلب"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__kind__item
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__kind__item
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__kind__item
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__kind__item
 msgid "Tool or item lent"
 msgstr "عدّة أو مادة معارة"
 
@@ -2810,6 +2906,8 @@ msgstr "اعتماد تركيب الرافعة البرجية وفحصها من 
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__transfer
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__transfer
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__transfer
 msgid "Transfer from another project"
 msgstr "نقل من مشروع آخر"
 
@@ -2821,6 +2919,7 @@ msgstr "نقل منشآت الموقع إلى الساحة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__date_to
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__date_to
 msgid "Until"
 msgstr "حتى"
 
@@ -2844,12 +2943,15 @@ msgstr "الفلل والمنازل المتلاصقة والمباني المن
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__wbs_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__wbs_id
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__to_approve
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__to_approve
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__to_approve
 msgid "Waiting for approval"
 msgstr "بانتظار الاعتماد"
 
@@ -3156,6 +3258,7 @@ msgstr "مهمة تسريح في %(plan)s: %(task)s"
 
 #. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__demobilised
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__demobilised
 msgid "Demobilised"
 msgstr "مكتملة التسريح"
 
@@ -3177,11 +3280,13 @@ msgstr "اكتمل التسريح: أُخلي الموقع."
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__demobilising
 msgid "Demobilising"
 msgstr "قيد التسريح"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__hire_order_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__hire_order_id
 msgid "Hire-in"
 msgstr "الاستئجار الخارجي"
 
@@ -3198,6 +3303,7 @@ msgstr "استئجار خارجي يجب إنهاؤه"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__product_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__product_id
 msgid "Item or product"
 msgstr "المادة أو المنتج"
 
@@ -3320,6 +3426,7 @@ msgstr "النقل الذي يأخذه من الموقع."
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__transfer_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__transfer_id
 msgid "Transfer"
 msgstr "النقل"
 
@@ -3335,6 +3442,8 @@ msgstr "الوحدة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__kind
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
 msgid "What"
 msgstr "البند"
 
@@ -3398,3 +3507,222 @@ msgstr "%(product)s المتبقي عند التسريح"
 #: code:addons/jakh_workflow/demobilisation.py:0
 msgid "Used up or wasted, left in the site store at demobilisation of %s."
 msgstr "مستهلك أو مهدر، بقي في مخزن الموقع عند تسريح %s."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_status_kanban
+msgid "<span>Mobilise on</span>"
+msgstr "<span>التعبئة في</span>"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_status_kanban
+msgid "<span>items not fulfilled</span>"
+msgstr "<span>بنود لم تُلبَّ</span>"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_status_kanban
+msgid "<span>tasks to do</span>"
+msgstr "<span>مهام قيد الإنجاز</span>"
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m03
+msgid "Certified less cost = certified revenue − actual cost of the preliminaries WBS lines. Lines with the client's preliminaries item are certified against their cost."
+msgstr "المستخلص ناقص التكلفة = الإيراد المستخلص − التكلفة الفعلية لبنود هيكل تجزئة العمل للأعمال التمهيدية. والبنود التي لها بند أعمال تمهيدية لدى العميل يُستخلص لها مقابل تكلفتها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__charged
+msgid "Charged"
+msgstr "محمّلة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__collected
+msgid "Collected"
+msgstr "استرجعها المورد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__damaged
+msgid "Damaged beyond fair wear"
+msgstr "تالف بما يتجاوز الاستهلاك العادي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__date
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__at_demobilisation
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "During demobilisation"
+msgstr "أثناء التسريح وإخلاء الموقع"
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m02
+msgid "Estimated internal cost is the plan's estimate, shown to people with financial data only; what the raised documents committed is in the cost reports, by cost source."
+msgstr "التكلفة الداخلية التقديرية هي تقدير الخطة، ولا تظهر إلا لمن لديهم صلاحية البيانات المالية؛ أما ما التزمت به المستندات المنشأة فيظهر في تقارير التكلفة حسب مصدر التكلفة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__in_transit
+msgid "In transit"
+msgstr "قيد النقل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__item_id
+msgid "Item"
+msgstr "البند"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__item_open_count
+msgid "Items not fulfilled"
+msgstr "بنود لم تُلبَّ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__item_open_count
+msgid "Items still to request, or requested and not fulfilled yet. Removal items wait for demobilisation."
+msgstr "بنود لم تُطلب بعد، أو طُلبت ولم تُلبَّ بعد. وتنتظر بنود الإزالة التسريح وإخلاء الموقع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__lost
+msgid "Lost"
+msgstr "مفقود"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Lost or damaged"
+msgstr "مفقود أو تالف"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Machines"
+msgstr "الآليات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__quantity
+msgid "Machines count one each; items their quantity; hire-ins their units."
+msgstr "تُحسب كل آلية واحدة، والمواد بكميتها، والاستئجار الخارجي بعدد وحداته."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_assets
+msgid "No mobilisation items yet"
+msgstr "لا توجد بنود تعبئة بعد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Not fulfilled"
+msgstr "لم تُلبَّ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__not_sourced
+msgid "Not sourced yet"
+msgstr "لم يُحدد مصدرها بعد"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_demobilisation_returns
+msgid "Nothing has left a site yet"
+msgstr "لم يغادر أي موقع شيء بعد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__off_hire
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Off hire"
+msgstr "إنهاء الاستئجار"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__off_hire_requested
+msgid "Off-hire requested"
+msgstr "طُلب إنهاء الاستئجار"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__at_demobilisation
+msgid "On or after the day the project's demobilisation started."
+msgstr "في يوم بدء التسريح وإخلاء موقع المشروع أو بعده."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__task_open_count
+msgid "Pre-mobilisation, site establishment and readiness tasks not done or marked not applicable."
+msgstr "مهام ما قبل التعبئة وتجهيز الموقع والجاهزية التي لم تُنجز ولم يُؤشَّر عليها بأنها لا تنطبق."
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m03
+msgid "Preliminaries priced into the rates of measured work, and those spread over the BOQ on older projects, show their cost only. The figures add up to the CVR and the project-control ledger."
+msgstr "الأعمال التمهيدية المسعّرة ضمن أسعار الأعمال المقاسة، والموزعة على جدول الكميات في المشاريع الأقدم، تظهر تكلفتها فقط. وتتطابق الأرقام مع تقرير CVR ودفتر رقابة المشروع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__received
+msgid "Received"
+msgstr "مستلم"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__transfer
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Sent from the site"
+msgstr "أُرسلت من الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__destination_project_id
+msgid "Sent to"
+msgstr "أُرسلت إلى"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__lot_id
+msgid "Serial or lot number"
+msgstr "الرقم التسلسلي أو رقم الدفعة"
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m02
+msgid "Source: what the plant team or stores chose when they sourced the request; until then the item is not sourced yet. What is bought for the site goes on requisitions."
+msgstr "المصدر: ما اختاره فريق الآليات أو المخازن عند تحديد مصدر الطلب؛ وحتى ذلك الحين لم يُحدد مصدر البند بعد. وما يُشترى للموقع يُطلب بطلبات شراء."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__partner_id
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__task_open_count
+msgid "Tasks to do"
+msgstr "مهام قيد الإنجاز"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__date
+msgid "The day it left the site, went off hire or was written off, in the company's time zone."
+msgstr "يوم مغادرته الموقع أو إنهاء استئجاره أو شطبه، بتوقيت الشركة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__destination_project_id
+msgid "The project a transfer took it to. Empty: the plant yard."
+msgstr "المشروع الذي نقله إليه النقل. فارغ: ساحة الآليات."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_asset__source
+msgid "The source chosen when the request was sourced; bought for the site on a requisition; or not sourced yet, when the preferred source is the plan's hint."
+msgstr "المصدر المختار عند تحديد مصدر الطلب؛ أو مشترى للموقع بطلب شراء؛ أو لم يُحدد مصدره بعد، وعندها يكون المصدر المفضل اقتراح الخطة."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Tools and items lent"
+msgstr "العدد والمواد المعارة"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_demobilisation_returns
+msgid "What came back from each site on transfers, what went off hire and what was written off as lost or damaged, with whether it happened during the project's demobilisation."
+msgstr "ما عاد من كل موقع بالنقل، وما أُنهي استئجاره، وما شُطب لفقده أو تلفه، مع بيان ما إذا حدث ذلك أثناء التسريح وإخلاء موقع المشروع."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_assets
+msgid "What each mobilisation plan brings to site: machines, tools and items lent, and what is bought for the site, where each comes from and its estimated internal cost."
+msgstr "ما تجلبه كل خطة تعبئة إلى الموقع: الآليات، والعدد والمواد المعارة، وما يُشترى للموقع، ومصدر كل منها وتكلفته الداخلية التقديرية."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_status
+msgid "Where each project's mobilisation stands: its plan's status, the tasks done and still to do, and the items not fulfilled yet."
+msgstr "أين وصلت تعبئة كل مشروع: حالة خطتها، والمهام المنجزة والباقية، والبنود التي لم تُلبَّ بعد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__writeoff_id
+msgid "Write-off"
+msgstr "الشطب"

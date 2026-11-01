@@ -1,0 +1,45 @@
+<odoo>
+  <!-- Preliminaries recovery (M03, 1 November 2026, plan M6): what preliminaries cost against what the client was certified for
+       them. Its figures are the cost analysis's, so they add up to the CVR and the ledger. -->
+  <record id="prelims_recovery_pivot" model="ir.ui.view"><field name="name">jakh.prelims.recovery.pivot</field><field name="model">jakh.prelims.recovery</field><field name="arch" type="xml">
+    <pivot string="Preliminaries recovery"><field name="project_id" type="row"/><field name="charge_type" type="col"/>
+      <field name="budget" type="measure"/><field name="actual" type="measure"/><field name="certified" type="measure"/><field name="balance" type="measure"/></pivot></field></record>
+  <record id="prelims_recovery_list" model="ir.ui.view"><field name="name">jakh.prelims.recovery.list</field><field name="model">jakh.prelims.recovery</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0">
+      <header><button name="action_export_xlsx" type="object" string="Export XLSX" display="always"/></header>
+      <field name="date"/><field name="project_id"/><field name="wbs_id"/><field name="parent_wbs_id" optional="hide"/>
+      <field name="prelims_heading" optional="show"/><field name="charge_type"/><field name="recovered_through" optional="show"/>
+      <field name="contract_line_id" optional="show"/><field name="measurement_method" optional="hide"/>
+      <field name="cost_type" optional="hide"/><field name="cost_source" optional="hide"/><field name="currency_id" column_invisible="1"/>
+      <field name="budget" sum="Revised budget"/><field name="commitment" sum="Committed" optional="show"/><field name="receipt" sum="Received" optional="hide"/>
+      <field name="actual" sum="Actual cost"/><field name="certified" sum="Certified revenue"/><field name="billed" sum="Billed revenue" optional="show"/>
+      <field name="balance" sum="Certified less cost" decoration-danger="balance &lt; 0"/>
+    </list></field></record>
+  <record id="prelims_recovery_graph" model="ir.ui.view"><field name="name">jakh.prelims.recovery.graph</field><field name="model">jakh.prelims.recovery</field><field name="arch" type="xml">
+    <graph string="Preliminaries recovery" type="bar"><field name="charge_type"/><field name="actual" type="measure"/><field name="certified" type="measure"/></graph></field></record>
+  <record id="prelims_recovery_search" model="ir.ui.view"><field name="name">jakh.prelims.recovery.search</field><field name="model">jakh.prelims.recovery</field><field name="arch" type="xml">
+    <search><field name="project_id"/><field name="wbs_id"/><field name="contract_line_id"/>
+      <filter name="fixed" string="Fixed" domain="[('charge_type', '=', 'fixed')]"/>
+      <filter name="time_related" string="Time-related" domain="[('charge_type', '=', 'time_related')]"/>
+      <filter name="removal" string="Removal" domain="[('charge_type', '=', 'removal')]"/>
+      <separator/>
+      <filter name="boq_item" string="Recovered through the client's item" domain="[('recovered_through', '=', 'boq_item')]"/>
+      <filter name="in_rates" string="Recovered through measured rates" domain="[('recovered_through', 'in', ('rates', 'spread'))]"/>
+      <separator/><filter name="date" string="Month" date="date"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="group_wbs" string="WBS line" context="{'group_by': 'wbs_id'}"/>
+        <filter name="group_charge" string="Charge" context="{'group_by': 'charge_type'}"/>
+        <filter name="group_heading" string="Preliminaries heading" context="{'group_by': 'prelims_heading'}"/>
+        <filter name="group_route" string="Recovered through" context="{'group_by': 'recovered_through'}"/>
+        <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/></group>
+      <searchpanel><field name="project_id" enable_counters="1"/><field name="charge_type" select="multi" enable_counters="1"/></searchpanel>
+    </search></field></record>
+  <record id="action_prelims_recovery" model="ir.actions.act_window"><field name="name">Preliminaries recovery</field>
+    <field name="res_model">jakh.prelims.recovery</field><field name="view_mode">pivot,list,graph</field>
+    <field name="search_view_id" ref="prelims_recovery_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No preliminaries yet</p>
+      <p>Fixed, time-related and removal preliminaries: their budget and cost against what the client was certified and billed for them. Preliminaries priced as the client's own items are certified against their cost; those priced into the rates of measured work, or spread over the BOQ on older projects, show their cost only. The figures add up to the cost report (CVR).</p></field>
+  </record>
+  <menuitem id="menu_prelims_recovery" name="Preliminaries recovery" parent="jakh_core.menu_reports_cost" action="action_prelims_recovery" sequence="45"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+</odoo>

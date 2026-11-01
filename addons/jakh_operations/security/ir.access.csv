@@ -618,3 +618,13 @@ contract_milestone_company,Contract milestone company restriction,jakh.contract.
 contract_milestone_parent,Contract milestone item restriction,jakh.contract.line.milestone,,crud,"[('contract_line_id', 'access', 'read')]"
 managed_readonly_jakh_contract_line_milestone,managed readonly jakh contract line milestone,jakh.contract.line.milestone,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_contract_line_milestone,auditor read jakh contract line milestone,jakh.contract.line.milestone,jakh_core.group_auditor,r,
+advance_recovery_manager,Directors read advance recovery and guarantee balance,jakh.advance.recovery,jakh_core.group_manager,r,
+advance_recovery_finance,Finance reads advance recovery and guarantee balance,jakh.advance.recovery,jakh_core.group_finance,r,
+advance_recovery_commercial,Commercial staff read advance recovery and guarantee balance,jakh.advance.recovery,jakh_core.group_commercial,r,
+auditor_read_jakh_advance_recovery,auditor read jakh advance recovery,jakh.advance.recovery,jakh_core.group_auditor,r,
+advance_recovery_company,Advance recovery company restriction,jakh.advance.recovery,,r,"[('company_id', 'in', company_ids)]"
+advance_recovery_project,Advance recovery project restriction,jakh.advance.recovery,,r,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+prelims_recovery_financial,Preliminaries recovery readers,jakh.prelims.recovery,jakh_core.group_financial,r,
+auditor_read_jakh_prelims_recovery,auditor read jakh prelims recovery,jakh.prelims.recovery,jakh_core.group_auditor,r,
+prelims_recovery_company,Preliminaries recovery company restriction,jakh.prelims.recovery,,r,"[('company_id', 'in', company_ids)]"
+prelims_recovery_project,Preliminaries recovery project restriction,jakh.prelims.recovery,,r,"[('project_id', 'access', 'read')]"

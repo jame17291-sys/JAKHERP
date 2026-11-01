@@ -136,8 +136,9 @@
     <field name="code">K05</field><field name="name">Advance recovery and guarantee balance</field><field name="section">commercial</field>
     <field name="purpose">Advances paid and recovered, and the guarantees that still cover them.</field>
     <field name="audience">Finance, commercial team</field>
-    <field name="display">list,graph</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_advance_recovery"/><field name="display">list,graph,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+    <field name="kpi_notes" type="html"><p>Recovered = what approved certificates deducted, shared over a contract's advances oldest first. Not yet recovered = advance − recovered: what its guarantee may be reduced to.</p><p>Recovery starts and ends at the contract's thresholds (shares of the original contract value); with none set, every certificate recovers at the recovery rate. A guarantee expiring within 28 days while its advance is not recovered needs extending.</p></field>
   </record>
   <record id="report_k06" model="jakh.report.catalogue">
     <field name="code">K06</field><field name="name">Guarantees &amp; bonds</field><field name="section">commercial</field>

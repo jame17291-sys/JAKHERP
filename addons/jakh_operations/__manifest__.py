@@ -1,7 +1,7 @@
 {
     'name': 'JAKH Contracting Operations',
     'description': 'Connected contracting operations: approved project budgets, subcontract service acceptance, posted resource costs, controlled advances and retention, reporting and final accounts.',
-    'version': '20.0.6.14.0',
+    'version': '20.0.6.15.0',
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account'],
@@ -21,7 +21,7 @@
         'data/construction_reporting_cron.xml',
         'views/process_navigation_views.xml',
         'views/forecast_reconciliation_views.xml',
-        'views/excel_views.xml', 'views/search_views.xml', 'views/cost_control_views.xml', 'data/change_control_data.xml', 'views/change_control_views.xml', 'views/cost_snapshot_views.xml', 'report/month_end_templates.xml', 'data/stores_data.xml', 'data/site_categories.xml', 'views/stores_views.xml', 'views/cost_allocation_views.xml', 'views/landed_cost_views.xml', 'views/schedule_views.xml', 'views/analysis_views.xml', 'views/report_dataset_views.xml', 'data/report_catalogue.xml', 'views/contract_measurement_views.xml',
+        'views/excel_views.xml', 'views/search_views.xml', 'views/cost_control_views.xml', 'data/change_control_data.xml', 'views/change_control_views.xml', 'views/cost_snapshot_views.xml', 'report/month_end_templates.xml', 'data/stores_data.xml', 'data/site_categories.xml', 'views/stores_views.xml', 'views/cost_allocation_views.xml', 'views/landed_cost_views.xml', 'views/schedule_views.xml', 'views/analysis_views.xml', 'views/report_dataset_views.xml', 'views/advance_recovery_views.xml', 'views/prelims_recovery_views.xml', 'data/report_catalogue.xml', 'views/contract_measurement_views.xml',
     ],
     'application': False,
     'installable': True,

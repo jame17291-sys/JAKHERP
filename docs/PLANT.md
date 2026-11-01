@@ -1265,7 +1265,65 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
 - **Catalogue.** C01 and C05 export XLSX and PDF; C06 and K10 are built and listed.
 - **Not yet:** the CVR is still one project at a time, without cost type and source columns or a comparison with the
   previous month and the estimate; scheduled delivery of packs (R5); the preliminaries section is not the full M03
-  preliminaries recovery report (M6); the WIP schedule has no separate column for a loss provision.
+  preliminaries recovery report (M6, built in S16 below); the WIP schedule has no separate column for a loss provision.
+
+### S16 — Advance thresholds, guarantee alerts and the mobilisation and preliminaries reports (built 1 November, plans M5 and M6)
+
+- **Advance recovery thresholds (M5).** The client contract's finance policy gains "Recovery starts at (%)" and
+  "Recovered in full by (%)", shares of the original contract value (the BOQ at award). Recovery runs at the recovery
+  rate on the part of the certified gross above the start point, and the certificate that takes the certified gross to
+  the end point recovers what is left of the advance, as far as its period gross allows after retention and other
+  deductions (the rest at the next certificate), FIDIC-style. Both empty, the default, every certificate recovers at the
+  rate exactly as before (tested on the same certificates against the old formula); existing contracts take no
+  thresholds. They are finance policy: set in draft, frozen once Finance approves the contract, which refuses a start
+  point without a rate or an end point, or an end point without the advance account and ceiling. The calculation stays
+  in the pure `services.certificate_amounts`; certificate approval and the AI review's dry run pass the contract's
+  thresholds (`_jakh_recovery_terms`). An advance not received still authorises no recovery.
+- **Advance payment guarantees name their advance.** An issued advance payment guarantee has "Advance payment": Finance
+  or a Director links it, also once the guarantee is live (audited). The advance shows what approved certificates
+  recovered from it (a contract's recovery is shared over its advances, oldest first) and what is not yet recovered,
+  and lists its guarantees; the guarantee shows its advance not yet recovered (what it may be reduced to) and by how
+  much it can be reduced. A guarantee that names no advance counts its contract's advances together, and data quality
+  (Z09) lists it so Finance links it. 28 days before a live advance guarantee expires while its advance is not fully
+  recovered, the daily guarantee run gives its responsible person a to-do and notes it on the guarantee (percentages
+  only), once per expiry date: an extension by the bank resets it. The guarantee form warns too, and the CFO's and the
+  commercial role centres count such guarantees.
+- **Advance recovery and guarantee balance (K05; Commercial › Analysis).** One row per advance (approved or invoiced, or
+  waiting for approval) with whether the client paid it, what was recovered and what is outstanding, its live guarantees'
+  cover and first expiry, what the cover may be reduced by and a status (recovered, covered, expiring within 28 days,
+  cover below the outstanding advance, no live guarantee); plus one row per live advance guarantee that names no
+  advance, so totals by contract hold both. List, graph and pivot; Finance, Directors, commercial staff and auditors;
+  amounts are financial data. The CFO's and the commercial role centres link it under its menu name.
+- **Preliminaries recovery (M03; Reports › Project cost & forecast).** What preliminaries cost against what the client
+  was certified and billed for them, by project, WBS line, preliminaries heading, charge (fixed, time-related, removal)
+  and month, over the cost analysis dataset (C02), so it adds up to the CVR and the project-control ledger (tested on
+  the ledger's facts, the certificate's revenue and the CVR). A preliminaries WBS line holding the client's priced
+  preliminaries item (critique 48) is certified against its cost ("Certified less cost"); a heading line whose
+  preliminaries are priced into the rates shows its cost only; and on projects whose estimate kept an indirect cost
+  pool, older ones among them (critique 51), the "Allocated site indirects" budget lines and preliminaries-typed costs
+  of every WBS line are listed as spread over the BOQ, cost only. Pivot, list and graph; "Export XLSX" writes the rows
+  selected (or all those the reader sees) by project and WBS line to a one-off workbook. People with financial data
+  and auditors read it; quantity surveyors reach it without the Reports area.
+- **Mobilisation status (M01), Mobilisation assets by source and cost (M02) and Demobilisation returns, off-hire and
+  write-offs (M04)**, in Projects & Budgets › Mobilisation:
+  - M01: the mobilisation plans (not rejected or cancelled) as a board by status, with progress, tasks to do and items
+    not fulfilled; and as a list.
+  - M02 (`jakh.mobilisation.asset`): each plan item with its kind, heading, charge, source (as the plant team or stores
+    sourced its request; bought for the site; or not sourced yet, with the plan's preferred source beside it), progress
+    and estimated internal cost (the plan's estimate; financial data only, so the plant team sees quantities). What the
+    raised documents committed is in the cost reports by cost source.
+  - M04 (`jakh.demobilisation.return`): what left each project on transfers (machines, and items by serial or lot
+    number, to another project or the yard), the hire-ins taken off hire and the items written off as lost or damaged
+    (waiting for approval or charged), on the company's local days, marked when it happened once the project's
+    demobilisation had started. Quantities only: stores read it beside project managers, the plant team, planners,
+    Finance, Directors and auditors; storekeepers and inventory managers reach it in their workspace.
+- **Catalogue.** K05, M01, M02, M03 and M04 are built and listed, with their measures and conventions; their names,
+  purposes and audiences are unchanged, so no Arabic migration was needed.
+- **Not yet:** mobilisation and preliminaries dashboard tiles (R4); M02 does not show what the documents raised from an
+  item committed or cost (the cost reports do, by cost source); M04 does not list store stock moved, returned to its
+  supplier or charged to the project at demobilisation (the native stock operations and material requests hold it); a
+  guarantee is not reduced automatically (the bank amends it, and Finance records the amendment as today); the
+  month-end pack's preliminaries section stays the simple one from the CVR rows.
 
 ## Decisions taken by default (the owner may change them)
 

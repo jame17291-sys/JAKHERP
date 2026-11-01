@@ -9,7 +9,8 @@ done. Final closure of the project waits for the same: returnable items still on
 demobilisation task still to do keep the final account from being approved. A site store is one project's own: it is
 left or changed only once empty, never the plant yard's warehouse, and nothing is scrapped from it (what was wasted is
 charged to the project on a material request). Lines name a labour crew only to those who read labour bookings. The
-clock is frozen on 2 November 2026."""
+mobilisation reports (plan M6: status, assets by source and cost, demobilisation returns) read the same plans and site
+records. The clock is frozen on 2 November 2026."""
 from datetime import date, datetime, time, timedelta
 
 from freezegun import freeze_time
@@ -18,6 +19,7 @@ from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 
 def dubai(day, hour=0):
@@ -509,3 +511,97 @@ class TestDemobilisation(TransactionCase):
         # It waits: the plan is not demobilised until it is fulfilled or cancelled.
         with self.assertRaisesRegex(UserError, 'Removal items not fulfilled yet: QA low-bed taking the cabins away'), self.cr.savepoint():
             plan.action_mark_demobilised()
+
+    def test_mobilisation_reports_follow_the_plan_and_the_site(self):
+        """Plan M6: Mobilisation status (M01), Mobilisation assets by source and cost (M02) and Demobilisation returns,
+        off-hire and write-offs (M04) read the plan and the site's own records, and reach the people they are for."""
+        self.lend(self.project, 40)
+        hire = self.hire_in()
+        plan = self.env['jakh.mobilisation.plan'].with_user(self.pm).create({
+            'project_id': self.project.id, 'mobilisation_date': date(2026, 10, 1), 'duration_months': 6, 'wbs_id': self.prelims.id})
+        Item = self.env['jakh.mobilisation.item'].with_user(self.pm)
+        common = {'plan_id': plan.id, 'prelims_heading': 'site_establishment', 'wbs_id': self.prelims.id}
+        excavator = Item.create({**common, 'name': 'QA excavator', 'equipment_category_id': self.excavators.id, 'unit_cost': 1000})
+        cement = Item.create({**common, 'name': 'QA cement', 'product_id': self.cement.id, 'quantity': 10, 'charge_type': 'fixed',
+                              'unit_cost': 20})
+        skip = Item.create({**common, 'name': 'QA skip taken away', 'product_id': self.skip_removal.id, 'charge_type': 'removal',
+                            'unit_cost': 900})
+        self.env['jakh.mobilisation.task'].with_user(self.pm).create({'plan_id': plan.id, 'stage': 'pre_mobilisation', 'name': 'QA permit'})
+        plan.action_submit()
+        plan.with_user(self.director).action_approve()
+        # M01: where the plan stands, with its tasks to do and the items not fulfilled (the removal item waits).
+        status = self.env.ref('jakh_workflow.action_mobilisation_status')
+        Plan = self.env['jakh.mobilisation.plan'].with_user(self.pm)
+        self.assertIn(plan, Plan.search(safe_eval(status.domain)))
+        self.assertEqual((plan.task_open_count, plan.item_open_count), (1, 2))
+        self.assertTrue(Plan.get_views([(self.ref('jakh_workflow.mobilisation_status_kanban'), 'kanban')])['views']['kanban']['arch'])
+        plan.action_create_requests()
+        # M02: each item, where it comes from and its estimated internal cost, which adds up to the plan's.
+        Asset = self.env['jakh.mobilisation.asset'].with_user(self.pm)
+        rows = {row.item_id: row for row in Asset.search([('plan_id', '=', plan.id)])}
+        self.assertEqual(set(rows), {excavator, cement, skip})
+        self.assertEqual((rows[excavator].kind, rows[excavator].source, rows[excavator].status), ('machine', 'not_sourced', 'requested'))
+        self.assertEqual((rows[cement].kind, rows[cement].source, rows[cement].status), ('purchase', 'site_purchase', 'requested'))
+        self.assertEqual((rows[skip].charge_type, rows[skip].status), ('removal', 'later'))
+        self.assertEqual([rows[item].estimated_cost for item in (excavator, cement, skip)], [6000, 200, 900])
+        self.assertEqual(sum(row.estimated_cost for row in rows.values()), plan.estimated_cost)
+        (excavator | cement | skip).invalidate_recordset(['status', 'chosen_source'])
+        self.assertEqual([rows[item].status for item in (excavator, cement, skip)], [item.status for item in (excavator, cement, skip)])
+        # The plant team reads what comes from where, never its cost (decision 2).
+        plant_rows = self.env['jakh.mobilisation.asset'].with_user(self.plant).search([('plan_id', '=', plan.id)])
+        self.assertEqual(len(plant_rows), 3)
+        self.assertNotIn('estimated_cost', self.env['jakh.mobilisation.asset'].with_user(self.plant).fields_get())
+        # M04: off hire before demobilisation, two tubes lost, and thirty back to the yard once demobilisation started.
+        hire.with_user(self.plant).write({'off_hire_at': dubai(date(2026, 11, 1), 8), 'off_hire_reference': 'QA-OFF-9'})
+        hire.with_user(self.plant).action_request_off_hire()
+        writeoff = self.env['jakh.returnable.writeoff'].with_user(self.plant).create({
+            'project_id': self.project.id, 'wbs_id': self.prelims.id, 'product_id': self.tube.id, 'quantity': 2, 'kind': 'lost',
+            'reason': 'QA tubes missing at the stock count'})
+        writeoff.action_submit()
+        plan.action_start_demobilisation()
+        back = self.consent(self.env['jakh.equipment.transfer'].with_user(self.plant).create({
+            'from_project_id': self.project.id, 'planned_at': fields.Datetime.now(), 'transport_mode': 'supplier',
+            'line_ids': [Command.create({'product_id': self.tube.id, 'quantity': 30})]}))
+        back.with_user(self.plant).action_dispatch()
+        back.with_user(self.plant).action_receive()
+        Returns = self.env['jakh.demobilisation.return'].with_user(self.pm)
+        rows = {row.kind: row for row in Returns.search([('project_id', '=', self.project.id)])}
+        self.assertEqual(set(rows), {'transfer', 'off_hire', 'lost'}, 'The tubes lent to the site arrived; they did not leave it')
+        self.assertEqual((rows['transfer'].product_id, rows['transfer'].quantity, rows['transfer'].status, rows['transfer'].transfer_id),
+                         (self.tube, 30, 'received', back))
+        self.assertFalse(rows['transfer'].destination_project_id, 'Back to the plant yard')
+        self.assertEqual((rows['transfer'].plan_id, rows['transfer'].at_demobilisation), (plan, True))
+        self.assertEqual((rows['off_hire'].hire_order_id, rows['off_hire'].partner_id, rows['off_hire'].status, rows['off_hire'].quantity),
+                         (hire, self.supplier, 'off_hire_requested', 1))
+        self.assertEqual((rows['off_hire'].date, rows['off_hire'].at_demobilisation), (date(2026, 11, 1), False))
+        self.assertEqual((rows['lost'].writeoff_id, rows['lost'].quantity, rows['lost'].status), (writeoff, 2, 'to_approve'))
+        # Stores read it (quantities only); commercial staff do not.
+        store = new_test_user(self.env, login='qa.demob.store', groups='jakh_core.group_storekeeper',
+                              context={'no_reset_password': True, 'mail_create_nolog': True})
+        self.assertEqual(len(self.env['jakh.demobilisation.return'].with_user(store).search([('project_id', '=', self.project.id)])), 3)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['jakh.demobilisation.return'].with_user(self.commercial).search([])
+        # The three reports are live in the catalogue, in Projects & Budgets › Mobilisation, and reach their audiences.
+        for code, menu in (('M01', 'menu_mobilisation_status'), ('M02', 'menu_mobilisation_assets'), ('M04', 'menu_demobilisation_returns')):
+            entry = self.env['jakh.report.catalogue'].search([('code', '=', code)])
+            self.assertEqual((entry.status, entry.home_menu_id), ('standard', self.env.ref('jakh_workflow.' + menu)))
+            self.assertEqual(entry.home_menu_id.parent_id, self.env.ref('jakh_workflow.menu_mobilisation'))
+        administrator = new_test_user(self.env, login='qa.demob.administrator', groups='base.group_system',
+                                      context={'no_reset_password': True, 'mail_create_nolog': True})
+
+        def hub(code):
+            preset = self.env['jakh.access.preset'].search([('code', '=', code)], limit=1)
+            login = 'qa.demob.hub.' + code
+            wizard = self.env['jakh.access.setup'].with_user(administrator).create({
+                'preset_id': preset.id, 'company_ids': [Command.set(self.company.ids)], 'company_id': self.company.id, 'name': login,
+                'login': login, 'project_scope': 'company', 'designation': code, 'lang': 'en_US', 'reason': 'Synthetic report acceptance'})
+            wizard.action_preview()
+            wizard.action_apply()
+            person = wizard.target_user_id or self.env['res.users'].search([('login', '=', login)], limit=1)
+            return {entry['code'] for section in self.env['jakh.report.catalogue'].with_user(person).get_catalogue()
+                    for entry in section['entries']}
+        self.assertLessEqual({'M01', 'M02', 'M04'}, hub('project_manager'))
+        self.assertLessEqual({'M01', 'M02', 'M04'}, hub('plant_manager'))
+        storekeeper = hub('storekeeper')
+        self.assertIn('M04', storekeeper)
+        self.assertFalse({'M01', 'M02', 'M03'} & storekeeper)

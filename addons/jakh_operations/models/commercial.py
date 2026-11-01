@@ -254,7 +254,8 @@ class PaymentCertificate(models.Model):
                     for line in cert.variation_line_ids], previous.cumulative_gross or 0,
                     contract.retention_percent, contract.retention_cap, sum(approved.mapped('retention_amount')),
                     contract.recovery_percent, contract._jakh_recoverable_advance_cap(), sum(approved.mapped('recovery_amount')),
-                    cert.other_deductions, cert.currency_id.decimal_places, translate=self.env._)
+                    cert.other_deductions, cert.currency_id.decimal_places, translate=self.env._,
+                    **contract._jakh_recovery_terms())
             except ValueError as exc:
                 raise UserError(str(exc))
             contract._transition(revision=contract.revision + 1)

@@ -216,6 +216,12 @@ class Dashboard(models.AbstractModel):
         today = self._jakh_today()
         in_week = fields.Date.to_string(fields.Date.context_today(self) + relativedelta(days=7))
         in_month = fields.Date.to_string(fields.Date.context_today(self) + relativedelta(days=30))
+        from .advance_recovery import ADVANCE_ALERT_DAYS  # imported here: advance_recovery loads after this module
+        in_alert = fields.Date.to_string(fields.Date.context_today(self) + relativedelta(days=ADVANCE_ALERT_DAYS))
+        # Plan M5: an advance payment guarantee that lapses before its advance is recovered (advance_recovery.py). Built
+        # before the translated labels, so the code extractor takes none of its field names for text.
+        advance_due = [('kind', '=', 'advance'), ('direction', '=', 'issued'), ('state', '=', 'active'), ('expiry_date', '<=', in_alert),
+                       ('advance_unrecovered', '=', True)]
         return {
             'certificates_submitted': (self.env._('Certificates waiting for approval'), 'jakh.payment.certificate', [('state', '=', 'submitted')], 'jakh_operations.action_payment_certificates'),
             'certificates_approved': (self.env._('Approved certificates not yet invoiced'), 'jakh.payment.certificate', [('state', '=', 'approved')], 'jakh_operations.action_payment_certificates'),
@@ -234,6 +240,8 @@ class Dashboard(models.AbstractModel):
             'final_accounts': (self.env._('Final accounts waiting for approval'), 'jakh.project.final.account', [('state', '=', 'submitted')], 'jakh_operations.action_project_final_accounts'),
             'actual_feeds': (self.env._('Labour and plant actuals to accept'), 'jakh.project.actual.feed', [('state', '=', 'submitted')], 'jakh_operations.action_actual_feeds'),
             'guarantees_expiring': (self.env._('Guarantees expiring within 30 days'), 'jakh.bank.guarantee', [('state', '=', 'active'), ('expiry_date', '<=', in_month)], 'jakh_operations.action_bank_guarantees'),
+            'advance_guarantees': (self.env._('Advance guarantees expiring before their advance is recovered'), 'jakh.bank.guarantee',
+                                   advance_due, 'jakh_operations.action_bank_guarantees'),
         }
 
     @api.model
@@ -314,12 +322,13 @@ class Dashboard(models.AbstractModel):
         return {
             'kpis': kpis, 'gauges': [gauge for gauge in gauges if gauge], 'chart': self._jakh_cash_projection(),
             'reminders': self._jakh_reminders(self._jakh_pick([
-                'invoices_overdue', 'bills_overdue', 'certificates_approved', 'guarantees_expiring', 'retention_releases',
-                'budget_revisions', 'final_accounts', 'cost_alerts']), self._jakh_scope()),
+                'invoices_overdue', 'bills_overdue', 'certificates_approved', 'guarantees_expiring', 'advance_guarantees',
+                'retention_releases', 'budget_revisions', 'final_accounts', 'cost_alerts']), self._jakh_scope()),
             'reports': self._jakh_reports([
                 (self.env._('Company cash flow'), 'jakh_operations.action_company_cashflow'),
                 (self.env._('Financial statements'), 'jakh_operations.action_financial_report'),
                 (self.env._('Project cash flow'), 'jakh_operations.action_cashflow_report'),
+                (self.env._('Advance recovery and guarantee balance'), 'jakh_operations.action_advance_recovery'),
                 (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports'),
                 (self.env._('Final accounts & closeout'), 'jakh_operations.action_project_final_accounts')]),
             'notice': self.env._('Active company only, in its currency. DSO and DPO use open balances against the last 90 days of posted invoices and bills.'),

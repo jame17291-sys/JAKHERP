@@ -219,11 +219,12 @@ class Dashboard(models.AbstractModel):
             'chart': self._jakh_cost_billing_chart(period),
             'reminders': self._jakh_reminders(self._jakh_delivery_pick([
                 'certificates_draft', 'certificates_submitted', 'certificates_approved', 'variations_draft', 'variations_submitted',
-                'variations_priced', 'subcontract_certificates', 'final_accounts_draft', 'final_accounts']), scope),
+                'variations_priced', 'subcontract_certificates', 'final_accounts_draft', 'final_accounts', 'advance_guarantees']), scope),
             'reports': self._jakh_reports([
                 (self.env._('Payment certificates'), 'jakh_operations.action_payment_certificates'),
                 (self.env._('Variations'), 'jakh_operations.action_variations'),
                 (self.env._('Unbilled certificates'), 'jakh_operations.action_unbilled_reports'),
+                (self.env._('Advance recovery and guarantee balance'), 'jakh_operations.action_advance_recovery'),
                 (self.env._('BOQ revisions'), 'jakh_operations.action_boq_revisions'),
                 (self.env._('Final accounts & closeout'), 'jakh_operations.action_project_final_accounts'),
                 (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports')]),

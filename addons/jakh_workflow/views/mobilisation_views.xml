@@ -237,8 +237,9 @@
       <p>Plan how a site is set up from a template: permits, bonds, insurance, the store and utilities, and the cabins, welfare units and plant it needs. Once approved, its requests are raised in one step.</p></field>
   </record>
 
+  <!-- Stores reach Demobilisation returns, off-hire and write-offs (plan M6) in it. -->
   <menuitem id="menu_mobilisation" name="Mobilisation" parent="jakh_core.menu_area_projects" sequence="7"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_quality,jakh_core.group_auditor"/>
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_quality,jakh_core.group_storekeeper,jakh_core.group_auditor"/>
   <menuitem id="menu_mobilisation_plans" name="Mobilisation plans" parent="menu_mobilisation" action="action_mobilisation_plans" sequence="10"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_quality,jakh_core.group_auditor"/>
   <menuitem id="menu_mobilisation_templates" name="Mobilisation templates" parent="menu_mobilisation" action="action_mobilisation_templates" sequence="20"

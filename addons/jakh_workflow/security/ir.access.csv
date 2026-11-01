@@ -87,3 +87,21 @@ auditor_read_jakh_demobilisation_line,auditor read jakh demobilisation line,jakh
 demobilisation_line_company,Demobilisation lines company scope,jakh.demobilisation.line,,crud,"[('company_id', 'in', company_ids)]"
 demobilisation_line_parent,Demobilisation lines follow their plan,jakh.demobilisation.line,,crud,"[('plan_id', 'access', 'read')]"
 managed_readonly_jakh_demobilisation_line,managed readonly jakh demobilisation line,jakh.demobilisation.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_asset_manager,Directors read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_manager,r,
+mobilisation_asset_pm,Project managers read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_project_manager,r,
+mobilisation_asset_planner,Planners read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_planner,r,
+mobilisation_asset_finance,Finance reads mobilisation assets,jakh.mobilisation.asset,jakh_core.group_finance,r,
+mobilisation_asset_commercial,Commercial staff read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_commercial,r,
+mobilisation_asset_plant,Plant team reads mobilisation assets (quantities),jakh.mobilisation.asset,jakh_core.group_plant,r,
+auditor_read_jakh_mobilisation_asset,auditor read jakh mobilisation asset,jakh.mobilisation.asset,jakh_core.group_auditor,r,
+mobilisation_asset_company,Mobilisation assets company scope,jakh.mobilisation.asset,,r,"[('company_id', 'in', company_ids)]"
+mobilisation_asset_project,Mobilisation assets project scope,jakh.mobilisation.asset,,r,"[('project_id', 'access', 'read')]"
+demobilisation_return_manager,Directors read demobilisation returns,jakh.demobilisation.return,jakh_core.group_manager,r,
+demobilisation_return_pm,Project managers read demobilisation returns,jakh.demobilisation.return,jakh_core.group_project_manager,r,
+demobilisation_return_planner,Planners read demobilisation returns,jakh.demobilisation.return,jakh_core.group_planner,r,
+demobilisation_return_finance,Finance reads demobilisation returns,jakh.demobilisation.return,jakh_core.group_finance,r,
+demobilisation_return_plant,Plant team reads demobilisation returns,jakh.demobilisation.return,jakh_core.group_plant,r,
+demobilisation_return_stores,Stores read demobilisation returns (quantities),jakh.demobilisation.return,jakh_core.group_storekeeper,r,
+auditor_read_jakh_demobilisation_return,auditor read jakh demobilisation return,jakh.demobilisation.return,jakh_core.group_auditor,r,
+demobilisation_return_company,Demobilisation returns company scope,jakh.demobilisation.return,,r,"[('company_id', 'in', company_ids)]"
+demobilisation_return_project,Demobilisation returns project scope,jakh.demobilisation.return,,r,"[('project_id', 'access', 'read')]"

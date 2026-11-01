@@ -410,6 +410,7 @@ msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشرا
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot__state__approved
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -577,6 +578,7 @@ msgstr "ألغِ طلب الشراء المعتمد بدلاً من حذف بن�
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__cancelled
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -710,6 +712,9 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__company_id
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -726,6 +731,7 @@ msgstr ""
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/commercial.py:0
+#: code:addons/jakh_operations/models/advance_recovery.py:0
 msgid "Configure the advance control account and approved recovery ceiling."
 msgstr "هيّئ حساب مراقبة الدفعة المقدمة والحد المعتمد لاستردادها."
 
@@ -1077,6 +1083,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__currency_id
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1100,6 +1109,8 @@ msgstr "العملة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__date
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__date
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1235,6 +1246,8 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1291,6 +1304,7 @@ msgstr "خصم موثّق"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1568,6 +1582,8 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -2740,6 +2756,10 @@ msgstr "الصنف"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3230,6 +3250,7 @@ msgstr "تقديم الكميات"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_request_batch__state__submitted
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__submitted
 msgid "Submitted"
 msgstr "مقدّم للاعتماد"
 
@@ -4318,6 +4339,8 @@ msgstr "الميزانية الأصلية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__budget
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Revised budget"
 msgstr "الميزانية المعدلة"
 
@@ -4347,6 +4370,8 @@ msgstr "تعرّض تكلفة الاستلام"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__actual
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -4406,6 +4431,8 @@ msgstr "الإيراد المعدل"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__certified
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__certified
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Certified revenue"
 msgstr "الإيراد المستخلص"
 
@@ -4418,6 +4445,8 @@ msgstr "الإيراد المستخلص"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__billed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__billed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Billed revenue"
 msgstr "الإيراد المفوتر"
 
@@ -7296,6 +7325,7 @@ msgstr "الحركة النقدية الاستثمارية"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_contract_cash_document__state__invoiced
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__invoiced
 msgid "Invoice created"
 msgstr "تم إنشاء الفاتورة"
 
@@ -7406,6 +7436,8 @@ msgstr "نوع المصدر"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__labour
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__labour
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
@@ -7466,6 +7498,8 @@ msgstr "مدة الاستعادة المقاسة (دقائق)"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__period
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__date
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
 msgid "Month"
 msgstr "الشهر"
 
@@ -7487,6 +7521,7 @@ msgstr "سير عمل النظام"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.integration_event_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
 msgid "Needs attention"
 msgstr "يحتاج إلى متابعة"
 
@@ -8150,6 +8185,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__received
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__receipt
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Received"
 msgstr "مستلم"
 
@@ -8749,6 +8786,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__state
 #: code:addons/jakh_operations/models/month_end.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__status
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -8771,6 +8810,8 @@ msgstr "حركة المخزون"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__subcontract
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__subcontract
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
@@ -10268,6 +10309,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__contract_line_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__contract_line_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__contract_line_id
 msgid "BOQ item"
 msgstr "بند جدول الكميات"
 
@@ -15238,6 +15280,8 @@ msgstr "الضمانات والكفالات"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__contract_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__contract_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
 msgid "Client contract"
 msgstr "عقد العميل"
 
@@ -15330,6 +15374,7 @@ msgstr "الحرفة"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__equipment
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__name
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__equipment
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -15921,6 +15966,7 @@ msgstr "يوجد بالفعل لهذا المشروع يومية موقع لذل
 #. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_list
 #: code:addons/jakh_operations/models/month_end.py:0
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -16099,6 +16145,7 @@ msgstr "تاريخ المستخلص (شهرياً)"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_contract
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__partner_id
 msgid "Client"
 msgstr "العميل"
 
@@ -16393,6 +16440,7 @@ msgstr "يجب أن تكون الأوامر المحمّلة على بند هي�
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__unallocated
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__unallocated
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__unallocated
 msgid "Not by cost type"
 msgstr "غير مصنّف حسب نوع التكلفة"
 
@@ -16409,6 +16457,7 @@ msgstr "غير مصنّف حسب نوع التكلفة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__cost_type
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__cost_type
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
@@ -16433,6 +16482,8 @@ msgstr "الميزانية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__committed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__commitment
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Committed"
 msgstr "الملتزم به"
 
@@ -16527,6 +16578,8 @@ msgstr "اختياري: نوع التكلفة الذي تغيّره هذه ال�
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_data_quality_issue__wbs_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__wbs_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__wbs_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
@@ -16676,6 +16729,7 @@ msgstr "نوع القيد"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__material
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__material
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__material
 msgid "Material"
 msgstr "مواد"
 
@@ -17751,6 +17805,7 @@ msgstr "حمّل %s على أحد بنود هيكل تجزئة العمل الم
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__overhead
 #: model:jakh.report.catalogue,name:jakh_operations.report_c10
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__overhead
 msgid "Overhead allocation"
 msgstr "توزيع التكاليف العامة"
 
@@ -18349,6 +18404,7 @@ msgstr "المدة (أيام)"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__percent_complete
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__percent_complete
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__measurement_method__percent_complete
 msgid "% complete"
 msgstr "% الإنجاز"
 
@@ -18655,6 +18711,7 @@ msgstr "الملخص"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__cost_source
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__cost_source
 msgid "Cost source"
 msgstr "مصدر التكلفة"
 
@@ -18667,6 +18724,7 @@ msgstr "من أين تأتي التكلفة: تأجير داخلي للآليا�
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__internal_hire
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__internal_hire
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__internal_hire
 msgid "Internal plant hire"
 msgstr "تأجير داخلي للآليات"
 
@@ -18674,6 +18732,7 @@ msgstr "تأجير داخلي للآليات"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__hire_in
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__hire_in
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__hired_in
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__hire_in
 msgid "Hired in"
 msgstr "استئجار خارجي"
 
@@ -18681,6 +18740,7 @@ msgstr "استئجار خارجي"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__lease
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__lease
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__leased
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__lease
 msgid "Leased"
 msgstr "إيجار طويل الأجل"
 
@@ -18688,30 +18748,35 @@ msgstr "إيجار طويل الأجل"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__borrowed
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__borrowed
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_site_resource__ownership__borrowed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__borrowed
 msgid "Borrowed"
 msgstr "استعارة"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__stock_issue
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__stock_issue
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__stock_issue
 msgid "Issued from stock"
 msgstr "صرف من المخزون"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__purchase
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__purchase
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__purchase
 msgid "Purchased"
 msgstr "شراء"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__transport
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__transport
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__transport
 msgid "Transport"
 msgstr "نقل"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_control_entry__cost_source__loss
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__loss
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__loss
 msgid "Loss or damage"
 msgstr "فقد أو تلف"
 
@@ -18727,6 +18792,8 @@ msgstr "فقد أو تلف"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__other
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__other
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_source__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__other
 msgid "Other"
 msgstr "غير ذلك"
 
@@ -18740,6 +18807,7 @@ msgstr "غير ذلك"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__preliminaries
 msgid "Preliminaries & site overheads"
 msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
@@ -18753,6 +18821,7 @@ msgstr "الأعمال التمهيدية ومصاريف الموقع"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__overhead
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__overhead
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__overhead
 msgid "Head office overhead"
 msgstr "تكاليف عامة للمكتب الرئيسي"
 
@@ -19440,7 +19509,15 @@ msgid "Finance, commercial team"
 msgstr "المالية، الفريق التجاري"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:jakh.report.catalogue,name:jakh_operations.report_k05
+#: code:addons/jakh_operations/models/role_centre.py:0
+#: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_advance_recovery
+#: model:ir.model,name:jakh_operations.model_jakh_advance_recovery
+#: model:ir.ui.menu,name:jakh_operations.menu_advance_recovery
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_pivot
 msgid "Advance recovery and guarantee balance"
 msgstr "استرداد الدفعات المقدمة ورصيد الضمانات"
 
@@ -20728,6 +20805,7 @@ msgstr "بند أعمال تمهيدية في هيكل تجزئة العمل"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__parent_wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__parent_wbs_id
 msgid "Parent WBS line"
 msgstr "البند الأصل في هيكل تجزئة العمل"
 
@@ -20986,6 +21064,7 @@ msgstr "تاريخ إدراجه أول مرة في مستخلص"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__prelims_charge_type__fixed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__charge_type__fixed
 msgid "Fixed charge"
 msgstr "رسوم ثابتة"
 
@@ -21075,6 +21154,7 @@ msgstr "لا توجد نسبة إنجاز مقبولة لبند هيكل تجز�
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__lump_sum
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__measurement_method__lump_sum
 msgid "Lump sum by milestones"
 msgstr "مبلغ مقطوع حسب المعالم الرئيسية"
 
@@ -21087,6 +21167,7 @@ msgstr "الهامش (%)"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__measurement_method
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__measurement_method
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__measurement_method
 msgid "Measured by"
 msgstr "طريقة القياس"
 
@@ -21223,16 +21304,19 @@ msgstr "اقتُرحت الكميات مجدداً حسب طريقة قياس ك
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__reimbursable
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__measurement_method__reimbursable
 msgid "Reimbursable"
 msgstr "قابل للاسترداد"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__remeasured
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__measurement_method__remeasured
 msgid "Remeasured"
 msgstr "إعادة القياس"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__prelims_charge_type__removal
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__charge_type__removal
 msgid "Removal charge"
 msgstr "رسوم الإزالة"
 
@@ -21286,11 +21370,14 @@ msgstr "توقف الاقتراح عند كمية العقد: يحتاج إدر�
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__time_related
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__measurement_method__time_related
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
 msgid "Time-related"
 msgstr "مرتبط بالمدة"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__prelims_charge_type__time_related
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__charge_type__time_related
 msgid "Time-related charge"
 msgstr "رسوم مرتبطة بالمدة"
 
@@ -21718,6 +21805,8 @@ msgstr "الإيراد المستخلص والمفوتر على بنود الأ�
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__balance
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Certified less cost"
 msgstr "المستخلص ناقص التكلفة"
 
@@ -21733,7 +21822,9 @@ msgid "Complete (cost to cost, %)"
 msgstr "نسبة الإنجاز (تكلفة إلى تكلفة، %)"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__contract_value
+#: code:addons/jakh_operations/services.py:0
 msgid "Contract value"
 msgstr "قيمة العقد"
 
@@ -21807,6 +21898,7 @@ msgstr "تصدير جدول الأعمال قيد التنفيذ"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_workflow_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_list
 msgid "Export XLSX"
 msgstr "تصدير XLSX"
 
@@ -22002,6 +22094,12 @@ msgstr "الفوترة المرحلة للمشروع حتى نهاية الفت�
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/month_end.py:0
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_prelims_recovery
+#: model:ir.model,name:jakh_operations.model_jakh_prelims_recovery
+#: model:ir.ui.menu,name:jakh_operations.menu_prelims_recovery
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_pivot
 msgid "Preliminaries recovery"
 msgstr "استرداد الأعمال التمهيدية"
 
@@ -22190,3 +22288,486 @@ msgstr "أُعيد احتسابه عند إعداد الحزمة: اعتُمد �
 #: code:addons/jakh_operations/models/month_end.py:0
 msgid "The forecast final cost is the CVR's. Amounts to date are totalled only for one month end; across months only the revenue earned in each month is. Where the forecast passes the contract value, the estimated margin is the whole expected loss, while the earned margin to date holds only its share so far."
 msgstr "التكلفة النهائية المتوقعة هي تلك الواردة في تقرير CVR. تُجمع المبالغ حتى تاريخه لنهاية شهر واحد فقط؛ وعبر الأشهر يُجمع الإيراد المكتسب في كل شهر فقط. إذا تجاوزت التكلفة المتوقعة قيمة العقد، فالهامش المقدّر هو الخسارة المتوقعة كاملة، بينما لا يحمل الهامش المكتسب حتى تاريخه إلا حصتها حتى الآن."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__advance
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__line__advance
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_list
+msgid "Advance"
+msgstr "الدفعة المقدمة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/role_centre.py:0
+msgid "Advance guarantees expiring before their advance is recovered"
+msgstr "ضمانات دفعات مقدمة تنتهي قبل استرداد دفعتها"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__not_approved
+msgid "Advance not approved yet"
+msgstr "الدفعة المقدمة غير معتمدة بعد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__advance_unrecovered
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_search_advance
+msgid "Advance not fully recovered"
+msgstr "الدفعة المقدمة غير مستردة بالكامل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__advance_outstanding
+msgid "Advance not yet recovered"
+msgstr "الدفعة المقدمة غير المستردة بعد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__cash_document_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__cash_document_id
+msgid "Advance payment"
+msgstr "الدفعة المقدمة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/advance_recovery.py:0
+msgid "Advance payment guarantee %(name)s expires on %(date)s while %(percent)s%% of its advance is not recovered yet: ask the bank to extend it."
+msgstr "ينتهي ضمان الدفعة المقدمة %(name)s في %(date)s ولم يُسترد بعد %(percent)s%% من دفعته المقدمة: اطلب من البنك تمديده."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_data_quality_issue__kind__advance_guarantee_unlinked
+msgid "Advance payment guarantee that names no advance"
+msgstr "ضمان دفعة مقدمة لا يحدد دفعته المقدمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__guarantee_ids
+msgid "Advance payment guarantees"
+msgstr "ضمانات الدفعة المقدمة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/advance_recovery.py:0
+#: code:addons/jakh_operations/services.py:0
+msgid "Advance recovery must end above the point where it starts."
+msgstr "يجب أن ينتهي استرداد الدفعة المقدمة عند نقطة أعلى من نقطة بدئه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract__recovery_start_percent
+msgid "Advance recovery starts once the certified gross passes this share of the original contract value; only the part above it bears the recovery rate. 0: from the first certificate."
+msgstr "يبدأ استرداد الدفعة المقدمة متى تجاوز إجمالي المستخلص هذه النسبة من قيمة العقد الأصلية، ولا تُطبَّق نسبة الاسترداد إلا على ما يزيد عليها. 0: من أول شهادة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/advance_recovery.py:0
+msgid "Advance recovery thresholds are percentages of the original contract value, from 0 to 100."
+msgstr "حدود استرداد الدفعة المقدمة نسب مئوية من قيمة العقد الأصلية، من 0 إلى 100."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__advance_state
+msgid "Advance status"
+msgstr "حالة الدفعة المقدمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__advance_alerted
+msgid "Alerted before expiry"
+msgstr "نُبِّه قبل الانتهاء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__advance_reducible_by
+msgid "Can be reduced by"
+msgstr "يمكن تخفيضه بمقدار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_prelims_recovery__balance
+msgid "Certified revenue minus actual cost: above zero, the client has been certified more than the preliminaries cost so far."
+msgstr "الإيراد المستخلص ناقص التكلفة الفعلية: إذا زاد على الصفر فقد استُخلص للعميل حتى الآن أكثر مما كلّفته الأعمال التمهيدية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__charge_type
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Charge"
+msgstr "نوع الرسوم"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__cleaning
+msgid "Cleaning"
+msgstr "التنظيف"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__recovered_through__boq_item
+msgid "Client's preliminaries item"
+msgstr "بند الأعمال التمهيدية لدى العميل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_prelims_recovery__recovered_through
+msgid "Client's preliminaries item: certified for it, against its cost. Measured rates: the client pays for it inside the rates of measured work, so no certified value shows here."
+msgstr "بند الأعمال التمهيدية لدى العميل: يُستخلص له مقابل تكلفته. أسعار الأعمال المقاسة: يدفع العميل قيمته ضمن أسعار الأعمال المقاسة، فلا تظهر هنا قيمة مستخلصة."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__completion
+msgid "Completion and post-completion"
+msgstr "الإنجاز وما بعد الإنجاز"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__control_protection
+msgid "Control and protection"
+msgstr "الضبط والحماية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__covered
+msgid "Covered"
+msgstr "مغطّى"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__demobilisation
+msgid "Demobilisation"
+msgstr "التسريح وإخلاء الموقع"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_advance_recovery
+msgid "Each client advance, what certificates have recovered from it, what is still outstanding and the live advance payment guarantees that secure it. A guarantee may be reduced to the advance not yet recovered; one that expires within 28 days while the advance is not recovered needs extending."
+msgstr "كل دفعة مقدمة من العميل، وما استردته الشهادات منها، وما بقي منها، وضمانات الدفعة المقدمة السارية التي تضمنها. يجوز تخفيض الضمان إلى الدفعة المقدمة غير المستردة بعد، ويلزم تمديد الضمان الذي ينتهي خلال 28 يوماً قبل استرداد دفعته."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__employer_requirements
+msgid "Employer's requirements"
+msgstr "متطلبات صاحب العمل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
+msgid "Export the preliminaries of one company at a time."
+msgstr "صدّر الأعمال التمهيدية لشركة واحدة في كل مرة."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__fees_charges
+msgid "Fees and charges"
+msgstr "الرسوم والأتعاب"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Fixed"
+msgstr "ثابتة"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_prelims_recovery
+msgid "Fixed, time-related and removal preliminaries: their budget and cost against what the client was certified and billed for them. Preliminaries priced as the client's own items are certified against their cost; those priced into the rates of measured work, or spread over the BOQ on older projects, show their cost only. The figures add up to the cost report (CVR)."
+msgstr "الأعمال التمهيدية الثابتة والمرتبطة بالمدة وأعمال الإزالة: موازنتها وتكلفتها مقابل ما استُخلص للعميل وما فُوتر له عنها. ما سُعّر منها بنوداً للعميل يُستخلص مقابل تكلفته، وما سُعّر ضمن أسعار الأعمال المقاسة أو وُزّع على جدول الكميات في المشاريع الأقدم تظهر تكلفته فقط. وتتطابق الأرقام مع تقرير التكلفة (CVR)."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_prelims_recovery__charge_type
+msgid "Fixed: charged once. Time-related: for each month on site. Removal: at demobilisation."
+msgstr "ثابتة: تُحمَّل مرة واحدة. مرتبطة بالمدة: عن كل شهر في الموقع. إزالة: عند التسريح وإخلاء الموقع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/advance_recovery.py:0
+msgid "Give the advance recovery rate, or the point by which the advance is recovered in full."
+msgstr "حدد نسبة استرداد الدفعة المقدمة، أو النقطة التي تُسترد عندها الدفعة المقدمة بالكامل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__guarantee_id
+msgid "Guarantee"
+msgstr "الضمان"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__short
+msgid "Guarantee below the outstanding advance"
+msgstr "الضمان أقل من الدفعة المقدمة المتبقية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__reducible_by
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_list
+msgid "Guarantee can be reduced by"
+msgstr "يمكن تخفيض الضمان بمقدار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__guarantee_amount
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_list
+msgid "Guarantee cover"
+msgstr "تغطية الضمان"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_advance_recovery__reducible_by
+msgid "Guarantee cover above the advance not yet recovered."
+msgstr "تغطية الضمان الزائدة على الدفعة المقدمة غير المستردة بعد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__expiry_date
+msgid "Guarantee expires"
+msgstr "ينتهي الضمان في"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__expiring
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
+msgid "Guarantee expires within 28 days"
+msgstr "ينتهي الضمان خلال 28 يوماً"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__unlinked
+msgid "Guarantee names no advance"
+msgstr "الضمان لا يحدد دفعة مقدمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__line__unlinked
+msgid "Guarantee naming no advance"
+msgstr "ضمان لا يحدد دفعة مقدمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__insurances_bonds
+msgid "Insurances, bonds and guarantees"
+msgstr "التأمينات والسندات والضمانات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/advance_recovery.py:0
+msgid "Link the guarantee to an advance of its own client contract."
+msgstr "اربط الضمان بدفعة مقدمة من عقد العميل الخاص به."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_advance_recovery__guarantee_amount
+msgid "Live advance payment guarantees that secure the advance."
+msgstr "ضمانات الدفعة المقدمة السارية التي تضمن الدفعة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__guarantee_count
+msgid "Live guarantees"
+msgstr "الضمانات السارية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__management_staff
+msgid "Management and staff"
+msgstr "الإدارة والموظفون"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__recovered_through__rates
+msgid "Measured rates, own WBS line"
+msgstr "أسعار الأعمال المقاسة، ببند هيكل تجزئة عمل مستقل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__recovered_through__spread
+msgid "Measured rates, spread over the BOQ"
+msgstr "أسعار الأعمال المقاسة، موزعة على جدول الكميات"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__mechanical_plant
+msgid "Mechanical plant"
+msgstr "المعدات الميكانيكية"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__mobilisation
+msgid "Mobilisation"
+msgstr "التعبئة والحشد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_advance_recovery
+msgid "No advances yet"
+msgstr "لا توجد دفعات مقدمة بعد"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__unguarded
+msgid "No live guarantee"
+msgstr "لا يوجد ضمان سارٍ"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_prelims_recovery
+msgid "No preliminaries yet"
+msgstr "لا توجد أعمال تمهيدية بعد"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__charge_type__unset
+msgid "Not set"
+msgstr "غير محدد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__outstanding
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__outstanding_amount
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
+msgid "Not yet recovered"
+msgstr "غير المسترد بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/advance_recovery.py:0
+msgid "Only an advance payment guarantee issued for us secures an advance."
+msgstr "لا يضمن الدفعة المقدمة إلا ضمان دفعة مقدمة صادر لصالحنا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__paid
+msgid "Paid by the client"
+msgstr "دفعها العميل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
+msgid "Preliminaries WBS lines with everything on them, and preliminaries spread over the BOQ. Lines recovered through measured rates have no certified value of their own: the client pays for them inside the rates of measured work."
+msgstr "بنود هيكل تجزئة العمل للأعمال التمهيدية بكل ما عليها، والأعمال التمهيدية الموزعة على جدول الكميات. البنود المستردة عبر أسعار الأعمال المقاسة ليست لها قيمة مستخلصة خاصة بها: يدفع العميل قيمتها ضمن أسعار الأعمال المقاسة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__prelims_heading
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Preliminaries heading"
+msgstr "عنوان الأعمال التمهيدية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__recovered
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__recovered
+#: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_list
+msgid "Recovered"
+msgstr "المسترد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__recovered_percent
+msgid "Recovered (%)"
+msgstr "المسترد (%)"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_k05
+msgid "Recovered = what approved certificates deducted, shared over a contract's advances oldest first. Not yet recovered = advance − recovered: what its guarantee may be reduced to."
+msgstr "المسترد = ما خصمته الشهادات المعتمدة، موزعاً على الدفعات المقدمة للعقد بدءاً بالأقدم. غير المسترد بعد = الدفعة المقدمة − المسترد: وهو ما يجوز تخفيض ضمانها إليه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_advance_recovery__recovered
+msgid "Recovered by approved certificates, shared over the contract's advances oldest first."
+msgstr "ما استردته الشهادات المعتمدة، موزعاً على الدفعات المقدمة للعقد بدءاً بالأقدم."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__recovered_amount
+msgid "Recovered by certificates"
+msgstr "المسترد بالشهادات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__recovery_complete_percent
+msgid "Recovered in full by (%)"
+msgstr "تُسترد بالكامل عند (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__recovered_through
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Recovered through"
+msgstr "طريقة الاسترداد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Recovered through measured rates"
+msgstr "مستردة عبر أسعار الأعمال المقاسة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Recovered through the client's item"
+msgstr "مستردة عبر بند العميل"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/services.py:0
+msgid "Recovery end"
+msgstr "نهاية الاسترداد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/services.py:0
+msgid "Recovery start"
+msgstr "بداية الاسترداد"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_k05
+msgid "Recovery starts and ends at the contract's thresholds (shares of the original contract value); with none set, every certificate recovers at the recovery rate. A guarantee expiring within 28 days while its advance is not recovered needs extending."
+msgstr "يبدأ الاسترداد وينتهي عند حدود العقد (نسب من قيمة العقد الأصلية)؛ وإن لم تُحدد، تسترد كل شهادة بنسبة الاسترداد. ويلزم تمديد الضمان الذي ينتهي خلال 28 يوماً قبل استرداد دفعته."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__recovery_start_percent
+msgid "Recovery starts at (%)"
+msgstr "يبدأ الاسترداد عند (%)"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+msgid "Removal"
+msgstr "إزالة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__line
+msgid "Row"
+msgstr "البند"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__safety_environment
+msgid "Safety and environmental protection"
+msgstr "السلامة وحماية البيئة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__security
+msgid "Security"
+msgstr "الأمن والحراسة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__site_establishment
+msgid "Site establishment"
+msgstr "تجهيز الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__site_records
+msgid "Site records"
+msgstr "سجلات الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__site_services
+msgid "Site services"
+msgstr "خدمات الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__temporary_services
+msgid "Temporary services"
+msgstr "الخدمات المؤقتة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__prelims_heading__temporary_works
+msgid "Temporary works"
+msgstr "الأعمال المؤقتة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_contract_cash_document__outstanding_amount
+msgid "The advance less what certificates recovered from it."
+msgstr "الدفعة المقدمة ناقص ما استردته الشهادات منها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_bank_guarantee__cash_document_id
+msgid "The advance this guarantee secures. Its advance not yet recovered is what the guarantee may be reduced to. Finance or a Director links it."
+msgstr "الدفعة المقدمة التي يضمنها هذا الضمان. يجوز تخفيض الضمان إلى ما لم يُسترد بعد من دفعته. تربطه المالية أو مدير إنشاءات."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract__recovery_complete_percent
+msgid "The certificate that takes the certified gross to this share of the original contract value recovers what is left of the advance, as far as its period gross allows. 0: recovery runs at its rate until the advance is recovered."
+msgstr "الشهادة التي يبلغ بها إجمالي المستخلص هذه النسبة من قيمة العقد الأصلية تسترد ما تبقى من الدفعة المقدمة، بقدر ما يسمح به إجمالي فترتها. 0: يستمر الاسترداد بنسبته حتى تُسترد الدفعة المقدمة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_advance_recovery__expiry_date
+msgid "The first expiry of its live guarantees."
+msgstr "أقرب تاريخ انتهاء لضماناتها السارية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_bank_guarantee__advance_reducible_by
+msgid "The guarantee amount above the advance not yet recovered."
+msgstr "مبلغ الضمان الزائد على الدفعة المقدمة غير المستردة بعد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_advance_recovery__guarantee_id
+msgid "The live guarantee that expires first."
+msgstr "الضمان الساري الذي ينتهي أولاً."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_bank_guarantee__advance_outstanding
+msgid "The secured advance less what certificates recovered from it: what the guarantee may be reduced to. A guarantee that names no advance counts the contract's advances together."
+msgstr "الدفعة المقدمة المضمونة ناقص ما استردته الشهادات منها: وهو ما يجوز تخفيض الضمان إليه. والضمان الذي لا يحدد دفعة مقدمة يحتسب الدفعات المقدمة للعقد مجتمعة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/prelims_recovery.py:0
+msgid "There are no preliminaries costs or budgets to export."
+msgstr "لا توجد تكاليف أو موازنات للأعمال التمهيدية لتصديرها."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form_advance
+msgid "This guarantee expires within 28 days while its advance is not fully recovered: ask the bank to extend it."
+msgstr "ينتهي هذا الضمان خلال 28 يوماً ولم تُسترد دفعته المقدمة بالكامل: اطلب من البنك تمديده."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_contract_cash_document__recovered_amount
+msgid "What approved certificates recovered from this advance: their recovery is shared over the contract's advances, oldest first."
+msgstr "ما استردته الشهادات المعتمدة من هذه الدفعة المقدمة: يوزَّع استردادها على الدفعات المقدمة للعقد بدءاً بالأقدم."

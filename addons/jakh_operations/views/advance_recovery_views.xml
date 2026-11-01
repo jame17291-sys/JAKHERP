@@ -1,0 +1,85 @@
+<odoo>
+  <!-- Advance recovery thresholds and advance payment guarantees (1 November 2026, plan M5). -->
+  <record id="contract_form_advance_thresholds" model="ir.ui.view"><field name="name">jakh.project.contract.form.advance.thresholds</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="contract_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='advance_cap']" position="after">
+      <field name="recovery_start_percent" readonly="state != 'draft'"/>
+      <field name="recovery_complete_percent" readonly="state != 'draft'"/>
+    </xpath>
+  </field></record>
+
+  <record id="cash_document_form_recovery" model="ir.ui.view"><field name="name">jakh.contract.cash.document.form.recovery</field><field name="model">jakh.contract.cash.document</field><field name="inherit_id" ref="cash_document_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='settled']" position="after">
+      <field name="recovered_amount" invisible="kind != 'advance' or state in ('draft', 'cancelled')"/>
+      <field name="outstanding_amount" invisible="kind != 'advance' or state == 'cancelled'"/>
+    </xpath>
+    <xpath expr="//sheet" position="inside">
+      <field name="guarantee_ids" invisible="kind != 'advance' or not guarantee_ids" readonly="1">
+        <list create="0" delete="0"><field name="name"/><field name="bank_id"/><field name="amount"/><field name="currency_id" column_invisible="1"/>
+          <field name="expiry_date"/><field name="advance_reducible_by"/><field name="state" widget="badge"/></list>
+      </field>
+    </xpath>
+  </field></record>
+
+  <record id="bank_guarantee_form_advance" model="ir.ui.view"><field name="name">jakh.bank.guarantee.form.advance</field><field name="model">jakh.bank.guarantee</field><field name="inherit_id" ref="bank_guarantee_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='contract_id']" position="after">
+      <field name="cash_document_id" invisible="kind != 'advance' or direction != 'issued'" options="{'no_create': True}"
+             groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+    </xpath>
+    <xpath expr="//field[@name='amount']" position="after">
+      <field name="advance_outstanding" invisible="kind != 'advance' or direction != 'issued'"/>
+      <field name="advance_reducible_by" invisible="kind != 'advance' or direction != 'issued'"/>
+    </xpath>
+    <xpath expr="//sheet/group" position="before">
+      <field name="advance_unrecovered" invisible="1"/>
+      <div class="alert alert-warning" role="alert" invisible="kind != 'advance' or state != 'active' or not advance_unrecovered or days_to_expiry &gt; 28">
+        This guarantee expires within 28 days while its advance is not fully recovered: ask the bank to extend it.
+      </div>
+    </xpath>
+  </field></record>
+  <record id="bank_guarantee_search_advance" model="ir.ui.view"><field name="name">jakh.bank.guarantee.search.advance</field><field name="model">jakh.bank.guarantee</field><field name="inherit_id" ref="bank_guarantee_search"/><field name="arch" type="xml">
+    <xpath expr="//filter[@name='expiring']" position="after">
+      <filter name="advance_unrecovered" string="Advance not fully recovered" domain="[('kind', '=', 'advance'), ('advance_unrecovered', '=', True)]"/>
+    </xpath>
+  </field></record>
+
+  <!-- Advance recovery and guarantee balance (K05): each advance, what was recovered and the guarantees that still secure it. -->
+  <record id="advance_recovery_list" model="ir.ui.view"><field name="name">jakh.advance.recovery.list</field><field name="model">jakh.advance.recovery</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0" decoration-danger="status in ('unguarded', 'short')" decoration-warning="status == 'expiring'"
+          decoration-muted="status in ('recovered', 'not_approved')">
+      <field name="date"/><field name="project_id"/><field name="contract_id" optional="show"/><field name="partner_id" optional="hide"/>
+      <field name="cash_document_id"/><field name="line" optional="hide"/><field name="advance_state" optional="hide"/><field name="paid" optional="show"/>
+      <field name="currency_id" column_invisible="1"/>
+      <field name="advance" sum="Advance"/><field name="recovered" sum="Recovered"/><field name="outstanding" sum="Not yet recovered"/>
+      <field name="recovered_percent" optional="show"/>
+      <field name="guarantee_id" optional="show"/><field name="guarantee_amount" sum="Guarantee cover"/><field name="expiry_date"/>
+      <field name="reducible_by" sum="Guarantee can be reduced by" optional="show"/>
+      <field name="status" widget="badge" decoration-success="status in ('covered', 'recovered')" decoration-warning="status in ('expiring', 'unlinked')"
+             decoration-danger="status in ('unguarded', 'short')"/>
+    </list></field></record>
+  <record id="advance_recovery_graph" model="ir.ui.view"><field name="name">jakh.advance.recovery.graph</field><field name="model">jakh.advance.recovery</field><field name="arch" type="xml">
+    <graph string="Advance recovery and guarantee balance" type="bar"><field name="contract_id"/>
+      <field name="outstanding" type="measure"/><field name="guarantee_amount" type="measure"/></graph></field></record>
+  <record id="advance_recovery_pivot" model="ir.ui.view"><field name="name">jakh.advance.recovery.pivot</field><field name="model">jakh.advance.recovery</field><field name="arch" type="xml">
+    <pivot string="Advance recovery and guarantee balance"><field name="project_id" type="row"/><field name="status" type="col"/>
+      <field name="advance" type="measure"/><field name="recovered" type="measure"/><field name="outstanding" type="measure"/>
+      <field name="guarantee_amount" type="measure"/></pivot></field></record>
+  <record id="advance_recovery_search" model="ir.ui.view"><field name="name">jakh.advance.recovery.search</field><field name="model">jakh.advance.recovery</field><field name="arch" type="xml">
+    <search><field name="project_id"/><field name="contract_id"/><field name="cash_document_id"/><field name="guarantee_id"/>
+      <filter name="outstanding_only" string="Not yet recovered" domain="[('outstanding', '&gt;', 0)]"/>
+      <filter name="attention" string="Needs attention" domain="[('status', 'in', ('unguarded', 'expiring', 'short', 'unlinked'))]"/>
+      <filter name="expiring" string="Guarantee expires within 28 days" domain="[('status', '=', 'expiring')]"/>
+      <separator/><filter name="date" string="Date" date="date"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="group_contract" string="Client contract" context="{'group_by': 'contract_id'}"/>
+        <filter name="group_status" string="Status" context="{'group_by': 'status'}"/></group>
+    </search></field></record>
+  <record id="action_advance_recovery" model="ir.actions.act_window"><field name="name">Advance recovery and guarantee balance</field>
+    <field name="res_model">jakh.advance.recovery</field><field name="view_mode">list,graph,pivot</field>
+    <field name="search_view_id" ref="advance_recovery_search"/>
+    <field name="context">{'search_default_outstanding_only': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No advances yet</p>
+      <p>Each client advance, what certificates have recovered from it, what is still outstanding and the live advance payment guarantees that secure it. A guarantee may be reduced to the advance not yet recovered; one that expires within 28 days while the advance is not recovered needs extending.</p></field>
+  </record>
+  <menuitem id="menu_advance_recovery" name="Advance recovery and guarantee balance" parent="menu_commercial_analysis" action="action_advance_recovery"
+            sequence="20" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+</odoo>
