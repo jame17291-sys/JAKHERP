@@ -21,7 +21,7 @@ plan approves it. A company with no rule for plans gets the recommended ones wit
 - what is bought for the site (consumables, services such as fees and utility connections) becomes draft
   requisitions, one per WBS line, which procurement prices and submits under the usual rules. Services never
   go through an equipment request (critique 55), and permits are tasks;
-- removal items wait for demobilisation (plan M4).
+- removal items wait for demobilisation, which raises them (plan M4, demobilisation.py).
 
 Tasks complete themselves from the records that prove them, where such records exist: the site store created,
 a performance bond or advance payment guarantee recorded, the advance invoiced, the project team assigned on
@@ -74,9 +74,11 @@ AUTO_CHECKS = ('site_store', 'performance_bond', 'advance_guarantee', 'advance_i
 # Tasks that keep a permit or connection reference, for the permit and expiry register of roadmap phase 3.
 PERMIT_CHECKS = ('site_permit', 'structure_permit', 'utilities')
 KINDS = [('machine', 'Machine'), ('item', 'Tool or item lent'), ('purchase', 'Bought for the site')]
+# Demobilising and demobilised since 1 November 2026 (plan M4, demobilisation.py).
 PLAN_STATES = [('draft', 'Draft'), ('to_approve', 'Waiting for approval'), ('approved', 'Approved'), ('mobilising', 'Mobilising'),
-               ('mobilised', 'Mobilised'), ('rejected', 'Rejected'), ('cancelled', 'Cancelled')]
-APPROVED = ('approved', 'mobilising', 'mobilised')
+               ('mobilised', 'Mobilised'), ('demobilising', 'Demobilising'), ('demobilised', 'Demobilised'), ('rejected', 'Rejected'),
+               ('cancelled', 'Cancelled')]
+APPROVED = ('approved', 'mobilising', 'mobilised', 'demobilising', 'demobilised')
 CLOSED = ('rejected', 'cancelled')
 TASK_STATES = [('todo', 'To do'), ('done', 'Done'), ('na', 'Not applicable')]
 ITEM_STATUS = [('planned', 'To request'), ('requested', 'Requested'), ('fulfilled', 'Fulfilled'), ('cancelled', 'Cancelled'),
@@ -526,28 +528,33 @@ class MobilisationPlan(models.Model):
             plan.message_post(body=_('Requests raised by %(user)s: %(documents)s.', user=user.name, documents=names))
         return True
 
-    def _jakh_raise_request(self, items):
+    def _jakh_raise_request(self, items, dates=None):
         """One equipment and tool request for ``items``, raised from the plan and submitted: its need was approved
-        on the plan, so its project manager's review is skipped (its step condition)."""
+        on the plan, so its project manager's review is skipped (its step condition). ``dates`` maps an item to the
+        (first, last) day it is asked for, at demobilisation; otherwise its own dates."""
         self.ensure_one()
         _ = self.env._
+        dates = dates or {}
+        reason = (_('Demobilisation of mobilisation plan %s.', self.name) if dates
+                  else _('Site establishment of mobilisation plan %s.', self.name))
         request = self.env['jakh.equipment.request'].create({
             'project_id': self.project_id.id, 'wbs_id': (self.wbs_id or items[:1].wbs_id).id,
-            'required_date': min(items.mapped('date_from')),
-            'reason': _('Site establishment of mobilisation plan %s.', self.name)})
+            'required_date': min(dates[item][0] if item in dates else item.date_from for item in items),
+            'reason': reason})
         # The link is the request's origin, and the approved need skips the need review: only the server sets them. The
         # request goes straight to approval, so its lines stay the plan's until it is sent back to draft.
         request.sudo().write({'mobilisation_plan_id': self.id, 'plan_need_approved': True})
         Line = self.env['jakh.equipment.request.line']
         for item in items:
-            line = Line.create(item._jakh_request_line_values(request))
+            line = Line.create(item._jakh_request_line_values(request, dates.get(item)))
             super(MobilisationItem, item.sudo()).write({'request_line_id': line.id})
         request.action_submit()
         request.message_post(body=_('Raised from mobilisation plan %s, whose approvers approved what it needs.', self.name))
         return request
 
-    def _jakh_raise_requisitions(self, items):
-        """Draft requisitions for what is bought for the site, one per WBS line; procurement prices and submits them."""
+    def _jakh_raise_requisitions(self, items, required=None):
+        """Draft requisitions for what is bought for the site, one per WBS line; procurement prices and submits them.
+        ``required``: the day they are needed, at demobilisation; otherwise the items' first day."""
         self.ensure_one()
         groups = defaultdict(lambda: self.env['jakh.mobilisation.item'])
         for item in items:
@@ -558,7 +565,7 @@ class MobilisationPlan(models.Model):
         for wbs, group in groups.items():
             requisition = Requisition.create({
                 'name': '%s · %s' % (self.name, wbs.code or wbs.name), 'project_id': self.project_id.id, 'wbs_id': wbs.id,
-                'required_date': min(group.mapped('date_from')), 'material_plan_reference': self.name})
+                'required_date': required or min(group.mapped('date_from')), 'material_plan_reference': self.name})
             for item in group:
                 line = Line.create(item._jakh_requisition_line_values(requisition))
                 super(MobilisationItem, item.sudo()).write({'purchase_line_id': line.id})
@@ -945,11 +952,12 @@ class MobilisationItem(models.Model):
             parts.append(_('Preferred source: %s', labels('preferred_source')[self.preferred_source]))
         return ' · '.join(parts)
 
-    def _jakh_request_line_values(self, request):
+    def _jakh_request_line_values(self, request, dates=None):
         self.ensure_one()
+        first, last = dates or (self.date_from, self.date_to)
         return {'request_id': request.id, 'sequence': self.sequence, 'equipment_category_id': self.equipment_category_id.id,
                 'product_id': self.product_id.id if self.kind == 'item' else False, 'quantity': self.quantity,
-                'date_from': self.date_from, 'date_to': self.date_to, 'wbs_id': self.wbs_id.id, 'specification': self._jakh_specification(),
+                'date_from': first, 'date_to': last, 'wbs_id': self.wbs_id.id, 'specification': self._jakh_specification(),
                 'operator_mode': self.operator_mode, 'fuel_by': self.fuel_by}
 
     def _jakh_requisition_line_values(self, requisition):

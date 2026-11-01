@@ -9692,3 +9692,15 @@ msgstr "تحتفظ حركة المخزون بصرف الوقود الذي أُن
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Lifting equipment types naming no operator licence"
 msgstr "أنواع معدات الرفع التي لا تسمّي رخصة مشغّل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/site_closeout.py:0
+msgid "Hire-in %(hire)s of %(supplier)s: %(state)s"
+msgstr "الاستئجار الخارجي %(hire)s من %(supplier)s: %(state)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/site_closeout.py:0
+msgid "Transfer %(transfer)s: %(state)s"
+msgstr "النقل %(transfer)s: %(state)s"

@@ -1057,6 +1057,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -11037,6 +11038,7 @@ msgstr "إرجاع المواد"
 #: model:ir.actions.act_window,name:jakh_operations.action_material_returns
 #: model:ir.ui.menu,name:jakh_operations.menu_material_returns
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
 msgid "Material returns"
 msgstr "إرجاع المواد"
 
@@ -21134,3 +21136,265 @@ msgstr "القيمة من التكلفة"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_payment_certificate_line__proposed_quantity
 msgid "What the certificate proposed by how the item is measured; the cumulative quantity may differ."
 msgstr "ما اقترحه المستخلص حسب طريقة قياس البند؛ وقد تختلف الكمية التراكمية عنه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_closeout.py:0
+msgid "%(items)s; and %(count)s more"
+msgstr "%(items)s؛ و%(count)s أخرى"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "A return at assessed value recovers part of its issue cost: more than 0 and at most 100 percent."
+msgstr "الإرجاع بالقيمة المقدّرة يسترد جزءًا من تكلفة الصرف: أكثر من 0 وبحد أقصى 100 بالمئة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_return_form
+msgid "Approve salvage credit"
+msgstr "اعتماد قيد القيمة المستردة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Approved at assessed value: Finance approves its salvage credit before its items are taken back into the store."
+msgstr "اعتُمد بالقيمة المقدّرة: تعتمد المالية قيد القيمة المستردة قبل إعادة مواده إلى المخزن."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__salvage_status__approved
+msgid "Approved by Finance"
+msgstr "اعتمدته المالية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__assessed_by
+msgid "Assessed by"
+msgstr "المُقيِّم"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Assessed value: %(percent)s%% of the issue value, approved by Finance on %(document)s"
+msgstr "القيمة المقدّرة: %(percent)s%% من قيمة الصرف، اعتمدتها المالية في %(document)s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__assessment_note
+msgid "Assessment"
+msgstr "التقييم"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__valuation__assessed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+msgid "At assessed value"
+msgstr "بالقيمة المقدّرة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__assessment_note
+msgid "At assessed value: the condition of the items and how their value was assessed."
+msgstr "بالقيمة المقدّرة: حالة المواد وكيف قُدّرت قيمتها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__recoverable_percent
+msgid "At assessed value: the share of the issue cost the returned items are still worth. The project is credited with it, and the store takes them back at that value."
+msgstr "بالقيمة المقدّرة: نسبة تكلفة الصرف التي ما زالت المواد المرتجعة تساويها. يُقيَّد هذا المبلغ لصالح المشروع، ويستلمها المخزن بتلك القيمة."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__valuation__issue_cost
+msgid "At issue cost"
+msgstr "بتكلفة الصرف"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__credit_value
+msgid "At issue cost, the issue cost of the quantity; at assessed value, its assessed share."
+msgstr "بتكلفة الصرف: تكلفة صرف الكمية؛ بالقيمة المقدّرة: حصتها المقدّرة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__valuation
+msgid "At issue cost: the project gets back what the issue cost it. At assessed value: a reusable bought for the project and charged to it in full comes back at the share of its issue cost it is still worth, once Finance approves it (where the company's policy allows it)."
+msgstr "بتكلفة الصرف: يسترد المشروع ما كلّفه الصرف. بالقيمة المقدّرة: المادة القابلة لإعادة الاستخدام المشتراة للمشروع والمحمّلة عليه كاملة تُرجع بنسبة تكلفة صرفها التي ما زالت تساويها، بعد اعتماد المالية (حيث تسمح سياسة الشركة بذلك)."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_closeout.py:0
+msgid "Booking %(booking)s of %(resource)s: %(state)s, ending %(end)s"
+msgstr "الحجز %(booking)s لـ %(resource)s: %(state)s، ينتهي في %(end)s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Cancel the return transfer of %s first."
+msgstr "ألغِ تحويل الإرجاع الخاص بـ %s أولًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/closeout_workflow.py:0
+msgid "Clear the site before final closure: %s."
+msgstr "أخلِ الموقع قبل الإغلاق النهائي: %s."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__valuation
+msgid "Credit the project"
+msgstr "القيد لصالح المشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__credit_value
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_return_form
+msgid "Credit to the project"
+msgstr "المبلغ المقيّد لصالح المشروع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Finance approves the salvage credit of %s before its items are taken back into the store."
+msgstr "تعتمد المالية قيد القيمة المستردة لـ %s قبل إعادة مواده إلى المخزن."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Finance approves the salvage credit of an approved return at assessed value, once."
+msgstr "تعتمد المالية قيد القيمة المستردة لإرجاع معتمد بالقيمة المقدّرة، مرة واحدة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Finance rejects the salvage credit of an approved return at assessed value that it has not approved."
+msgstr "ترفض المالية قيد القيمة المستردة لإرجاع معتمد بالقيمة المقدّرة لم تعتمده بعد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__issue_value
+msgid "Issue cost of the quantity"
+msgstr "تكلفة صرف الكمية"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_salvage_credits
+msgid "No returns at assessed value"
+msgstr "لا توجد مرتجعات بالقيمة المقدّرة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__salvage_status__none
+msgid "Not needed"
+msgstr "غير لازم"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_return_form
+msgid "Reject salvage credit"
+msgstr "رفض قيد القيمة المستردة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_return_form
+msgid "Reject this return? A new one is raised at issue cost or assessed again."
+msgstr "رفض هذا الإرجاع؟ يُنشأ إرجاع جديد بتكلفة الصرف أو بتقييم جديد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_closeout.py:0
+msgid "Returnable items on site: %(quantity)s %(unit)s of %(product)s"
+msgstr "المواد القابلة للإرجاع في الموقع: %(quantity)s %(unit)s من %(product)s"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_return_form
+msgid "Returned at assessed value: Finance approves the salvage credit before the items are taken back into the store and the project is credited."
+msgstr "مرتجع بالقيمة المقدّرة: تعتمد المالية قيد القيمة المستردة قبل إعادة المواد إلى المخزن والقيد لصالح المشروع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Returns at assessed value are not the policy of %s: Finance allows them in Purchase settings (Salvage credit on material returns)."
+msgstr "الإرجاع بالقيمة المقدّرة ليس من سياسة %s: تسمح به المالية من إعدادات المشتريات (قيد القيمة المستردة عند إرجاع المواد)."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_salvage_credits
+msgid "Reusables bought for a project and charged to it in full may come back at the value they are assessed to keep. Finance approves that value before the store takes them back and the project is credited."
+msgstr "المواد القابلة لإعادة الاستخدام المشتراة لمشروع والمحمّلة عليه كاملة يمكن أن تُرجع بالقيمة المقدّر بقاؤها لها. تعتمد المالية تلك القيمة قبل أن يستلمها المخزن ويُقيَّد المبلغ لصالح المشروع."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_res_company__jakh_salvage_credit
+#: model:ir.model.fields,help:jakh_operations.field_res_config_settings__jakh_salvage_credit
+msgid "Reusables bought for one project are charged to it in full when issued. On: a material return may credit the project at the value the items are assessed to keep, which Finance approves, instead of their issue cost (decision 9). Off: returns are credited at issue cost."
+msgstr "المواد القابلة لإعادة الاستخدام المشتراة لمشروع واحد تُحمَّل عليه كاملة عند صرفها. عند التفعيل: يمكن أن يقيّد إرجاع المواد لصالح المشروع القيمة المقدّر بقاؤها للمواد، والتي تعتمدها المالية، بدل تكلفة صرفها (القرار 9). عند الإيقاف: تُقيَّد المرتجعات بتكلفة الصرف."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+msgid "Reusables bought for one project are charged to it in full. On: a material return may credit the project at the value the items are assessed to keep, which Finance approves, instead of their issue cost."
+msgstr "المواد القابلة لإعادة الاستخدام المشتراة لمشروع واحد تُحمَّل عليه كاملة. عند التفعيل: يمكن أن يقيّد إرجاع المواد لصالح المشروع القيمة المقدّر بقاؤها للمواد، والتي تعتمدها المالية، بدل تكلفة صرفها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__salvage_status
+msgid "Salvage credit"
+msgstr "قيد القيمة المستردة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__salvage_approved_by
+msgid "Salvage credit approved by"
+msgstr "اعتمد قيد القيمة المستردة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Salvage credit approved by %(user)s at %(percent)s%% of the issue cost."
+msgstr "اعتمد %(user)s قيد القيمة المستردة بنسبة %(percent)s%% من تكلفة الصرف."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__salvage_approved_at
+msgid "Salvage credit approved on"
+msgstr "تاريخ اعتماد قيد القيمة المستردة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_company__jakh_salvage_credit
+#: model:ir.model.fields,field_description:jakh_operations.field_res_config_settings__jakh_salvage_credit
+msgid "Salvage credit on material returns"
+msgstr "قيد القيمة المستردة عند إرجاع المواد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Salvage credit rejected by %s: raise a new return, at issue cost or assessed again."
+msgstr "رفض %s قيد القيمة المستردة: أنشئ إرجاعًا جديدًا بتكلفة الصرف أو بتقييم جديد."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_salvage_credits
+#: model:ir.ui.menu,name:jakh_operations.menu_salvage_credits
+msgid "Salvage credits"
+msgstr "قيود القيمة المستردة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
+msgid "Salvage credits to approve"
+msgstr "قيود القيمة المستردة بانتظار الاعتماد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "Say in the assessment what condition the items are in and how their value was assessed."
+msgstr "اذكر في التقييم حالة المواد وكيف قُدّرت قيمتها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_closeout.py:0
+msgid "Site store: %(quantity)s %(unit)s of %(product)s"
+msgstr "مخزن الموقع: %(quantity)s %(unit)s من %(product)s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__recoverable_percent
+msgid "Value recovered (%)"
+msgstr "القيمة المستردة (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_return__salvage_status__to_approve
+msgid "Waiting for Finance"
+msgstr "بانتظار المالية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__issue_value
+msgid "What the returned quantity cost the project when it was issued."
+msgstr "ما كلّفته الكمية المرتجعة للمشروع عند صرفها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_return__assessed_by
+msgid "Who submitted the return at assessed value."
+msgstr "من قدّم الإرجاع بالقيمة المقدّرة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid "You assessed or approved %s: another member of Finance approves its salvage credit."
+msgstr "أنت من قيّم %s أو اعتمده: يعتمد قيد القيمة المستردة عضو آخر في المالية."

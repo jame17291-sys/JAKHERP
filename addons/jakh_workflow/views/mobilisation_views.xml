@@ -89,8 +89,8 @@
       <field name="template_id" optional="hide"/><field name="progress" widget="progressbar"/>
       <field name="currency_id" column_invisible="1"/>
       <field name="estimated_cost" groups="jakh_core.group_financial" optional="show"/>
-      <field name="state" widget="badge" decoration-success="state in ('approved', 'mobilised')" decoration-info="state in ('to_approve', 'mobilising')"
-             decoration-muted="state in ('rejected', 'cancelled')"/>
+      <field name="state" widget="badge" decoration-success="state in ('approved', 'mobilised', 'demobilised')"
+             decoration-info="state in ('to_approve', 'mobilising', 'demobilising')" decoration-muted="state in ('rejected', 'cancelled')"/>
     </list></field></record>
   <record id="mobilisation_plan_form" model="ir.ui.view"><field name="name">jakh.mobilisation.plan.form</field><field name="model">jakh.mobilisation.plan</field><field name="arch" type="xml">
     <form>
@@ -111,9 +111,19 @@
                 confirm="Raise one equipment and tool request for the machines and items, and draft requisitions for what is bought for the site?"/>
         <button name="action_mark_mobilised" type="object" string="Mark mobilised" class="btn-primary" invisible="state != 'mobilising'"
                 groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <!-- Demobilisation (1 November 2026, plan M4). -->
+        <button name="action_start_demobilisation" type="object" string="Start demobilisation" invisible="state not in ('mobilising', 'mobilised')"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="List what is on the site to clear, and raise the removal items?"/>
+        <button name="action_prepare_return_transfer" type="object" string="Prepare the return transfer" class="btn-primary"
+                invisible="state != 'demobilising'" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_plant"/>
+        <button name="action_refresh_demobilisation" type="object" string="Check the site again" invisible="state != 'demobilising'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+        <button name="action_mark_demobilised" type="object" string="Mark demobilised" invisible="state != 'demobilising'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'to_approve', 'approved')"
                 groups="jakh_core.group_manager,jakh_core.group_project_manager" confirm="Cancel this mobilisation plan?"/>
-        <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved,mobilising,mobilised"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,to_approve,approved,mobilising,mobilised,demobilising,demobilised"/>
       </header>
       <sheet>
         <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
@@ -136,6 +146,9 @@
             <field name="submitted_by" invisible="not submitted_by"/><field name="submitted_at" invisible="not submitted_at"/>
             <field name="approved_by" invisible="not approved_by"/><field name="approved_at" invisible="not approved_at"/>
             <field name="requested_by" invisible="not requested_by"/><field name="requested_at" invisible="not requested_at"/>
+            <field name="demobilisation_started_by" invisible="not demobilisation_started_by"/>
+            <field name="demobilisation_started_at" invisible="not demobilisation_started_at"/>
+            <field name="demobilised_by" invisible="not demobilised_by"/><field name="demobilised_at" invisible="not demobilised_at"/>
           </group>
         </group>
         <notebook>
@@ -173,7 +186,20 @@
               </list>
             </field>
           </page>
-          <page string="Requests" name="requests" invisible="state not in ('mobilising', 'mobilised')">
+          <page string="Demobilisation" name="demobilisation" invisible="state not in ('demobilising', 'demobilised')">
+            <div class="alert alert-info" role="status" invisible="state != 'demobilising'">What is still on the site, from its bookings, hire-ins, returnable items and store. Each line follows its records: machines and items go back on a transfer, hire-ins are off-hired and closed, store stock is moved or written off by stores. The plan is demobilised, and the project can be closed, once nothing is left and its demobilisation tasks are done.</div>
+            <field name="demob_open_count" invisible="1"/>
+            <field name="demob_line_ids" readonly="1">
+              <list create="false" edit="false" delete="false">
+                <field name="kind"/><field name="name"/><field name="equipment_id" optional="hide"/>
+                <field name="quantity" optional="hide"/><field name="remaining_quantity" optional="show"/><field name="uom_id" optional="show"/>
+                <field name="transfer_id" optional="show"/><field name="status_detail"/>
+                <field name="status" widget="badge" decoration-success="status == 'done'" decoration-info="status == 'under_way'"/>
+                <button name="action_open" type="object" string="Open the record" icon="fa-folder-open-o"/>
+              </list>
+            </field>
+          </page>
+          <page string="Requests" name="requests" invisible="state not in ('mobilising', 'mobilised', 'demobilising', 'demobilised')">
             <group>
               <field name="equipment_request_ids" invisible="not equipment_request_ids"/>
               <field name="purchase_request_ids" invisible="not purchase_request_ids"/>
@@ -187,9 +213,10 @@
   <record id="mobilisation_plan_search" model="ir.ui.view"><field name="name">jakh.mobilisation.plan.search</field><field name="model">jakh.mobilisation.plan</field><field name="arch" type="xml">
     <search>
       <field name="name"/><field name="project_id"/>
-      <filter name="open" string="Open" domain="[('state', 'not in', ('mobilised', 'rejected', 'cancelled'))]"/>
+      <filter name="open" string="Open" domain="[('state', 'not in', ('mobilised', 'demobilised', 'rejected', 'cancelled'))]"/>
       <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'to_approve')]"/>
       <filter name="mobilising" string="Mobilising" domain="[('state', '=', 'mobilising')]"/>
+      <filter name="demobilising" string="Demobilising" domain="[('state', '=', 'demobilising')]"/>
       <separator/>
       <filter name="mobilise_on" string="Mobilise on" date="mobilisation_date"/>
       <group>

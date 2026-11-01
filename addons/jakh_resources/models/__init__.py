@@ -17,6 +17,7 @@ from . import equipment_requests
 from . import hire_orders
 from . import reimbursable_plant
 from . import fuel
+from . import site_closeout
 # The where-is report reads the transfer tables, so its view is created after them; the plant reports read the
 # charge, transfer, write-off, asset, repair-part and fuel tables.
 from . import whereabouts

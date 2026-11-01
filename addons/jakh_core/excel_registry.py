@@ -303,6 +303,7 @@ EXCLUDED = {
     'jakh.returnable.writedown.line': 'Items of a monthly write-down of returnable stock',
     'jakh.equipment.request.capability': 'Capabilities asked for on an equipment request line, entered with the line',
     'jakh.hire.order': 'Hire-ins, made when a hire purchase order is confirmed and moved on by their actions',
+    'jakh.demobilisation.line': 'Demobilisation lines, listed from the site by their mobilisation plan',
     'jakh.plant.utilisation': 'Report of plant hours from approved site diaries',
     'jakh.plant.recovery': 'Report of internal hire recovered against plant ownership cost',
     'jakh.plant.custody': 'Report of tools and returnable items each project holds',

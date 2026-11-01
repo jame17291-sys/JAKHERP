@@ -96,6 +96,12 @@
           <field name="jakh_plant_month_26_days"/>
         </setting>
       </block>
+      <!-- Salvage credit (1 November 2026, plan M4; decision 9): Finance's policy for reusables charged in full. -->
+      <block title="Material returns" name="jakh_material_returns" groups="jakh_core.group_finance">
+        <setting help="Reusables bought for one project are charged to it in full. On: a material return may credit the project at the value the items are assessed to keep, which Finance approves, instead of their issue cost.">
+          <field name="jakh_salvage_credit"/>
+        </setting>
+      </block>
     </xpath>
   </field></record>
 

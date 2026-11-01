@@ -157,7 +157,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    only; review fixes: certificate renewals continue a licence, dry-hired and company lifting machines never worked
    by the supplier's operator, lifting types without licences listed, operators changed on the transfer form and the
    request line's dialog, fuel issues read on readable projects only, leased plant without a net recovery, due dates
-   from the loans still on site, the recharge log's charge status). Details: `docs/PLANT.md`.
+   from the loans still on site, the recharge log's charge status); S14 salvage credit, demobilisation and closeout
+   (material returns of reusables charged in full credited at an assessed value Finance approves, where the company's
+   policy says so; "Start demobilisation" listing the site's bookings, hire-ins, returnable items and store stock, each
+   following its records, a return transfer to the yard in one step and the removal items raised; final closure
+   refused while anything is left on the site or a demobilisation task is still to do). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

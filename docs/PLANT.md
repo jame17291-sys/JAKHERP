@@ -993,7 +993,7 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   and stores, the Director's capital step and the releasing project's consent on transfers still run. What is bought for the site (consumables, services such as fees and
   connections) becomes draft requisitions, one per WBS line, which procurement prices and submits under the
   usual rules (a time-related item is requisitioned for its quantity times its months); services never go
-  through an equipment request, and permits are tasks. Removal items wait for demobilisation (M4). Each item
+  through an equipment request, and permits are tasks. Removal items wait for demobilisation (M4, S14 below). Each item
   shows its progress (to request, requested, fulfilled, cancelled, at demobilisation) and the source chosen. The
   plan is then mobilising, and the project's manager or a Director marks it mobilised once its tasks are done
   or not applicable and its requested items fulfilled or cancelled. What a plan raised (its request and
@@ -1026,8 +1026,8 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   team does. Read-only users change nothing. Projects & Budgets › Mobilisation is in the project manager,
   planner, commercial manager, project accountant, plant manager and Quality & HSE officer workspaces; Directors
   see it as every menu.
-- **Not yet:** demobilisation from the plan, closeout guards and salvage-credit returns (M4); advance recovery
-  thresholds and guarantee alerts (M5); mobilisation reports M01 to M04 (M6; catalogue entries stay "later"); a
+- **Not yet:** advance recovery thresholds and guarantee alerts (M5); (demobilisation from the plan, closeout
+  guards and salvage-credit returns came with S14 below); mobilisation reports M01 to M04 (M6; catalogue entries stay "later"); a
   plan built from the estimate's itemised preliminaries lines (the template is the source today); the permit
   and expiry register (roadmap phase 3).
 
@@ -1127,6 +1127,61 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   a plant spreadsheet dashboard (R4, D3); the inspection register itself (Phase 3); lease and hire payments per
   machine in Q06 (their orders name no machine); a hand-registered hired-in unit with no hire-in is taken as wet
   hire when its booking names the supplier's operator.
+
+### S14 — Salvage credit, demobilisation and closeout (built 1 November, plan M4)
+
+- **Salvage credit on material returns (owner decision 9; design 2.3).** A reusable bought for one project
+  (hoarding panels, formwork) is issued to it and charged in full. Where Finance sets the company's policy (Purchase
+  settings › Material returns › "Salvage credit on material returns", Finance only, off by default), a material
+  return may credit the project "At assessed value" instead of "At issue cost": it says the share of the issue cost
+  the items are still worth ("Value recovered (%)", above 0 and at most 100) and, in its assessment, their condition
+  and how that was judged. The project manager approves the return as before; then Finance approves the salvage
+  credit (Finance & Accounting › Accounting › Salvage credits, or the return's own button), never the person who
+  assessed it or approved the return. Until Finance approves, the store cannot take the items back and nothing is
+  credited. After it, the native return move is valued at that share of its issue's value, so its stock journal, the
+  store's stock value (average and FIFO cost; a standard-cost product's own valuation stays at its standard price, as
+  for any receipt in this engine) and the project's credit in the ledger all carry the assessed value; the rest of
+  the issue cost stays with the project. The credit nets against its issue's cost type and source. Finance may
+  reject the value instead: the return is rejected, and a new one is raised at issue cost or assessed again. Each
+  step is audited; the return's history names the share, never the amount, since stores read it. People with
+  financial data see the issue cost of the quantity and the credit; Finance now reads material returns and the site
+  demand behind them.
+- **What is still on a site** (`project._jakh_open_on_site`, jakh_operations, jakh_resources and jakh_workflow): the
+  site store's stock, the items lent to the project (its returnable items on site), bookings still allocated or in
+  draft, hire-ins not closed or cancelled (the bookings of their hired units go with them: the off-hire ends them),
+  transfers from or to the project not received or cancelled, and the demobilisation tasks of an approved
+  mobilisation plan still to do. Read as superuser, in words with quantities and statuses, never amounts.
+- **Final closure (design 2.3 closeout row).** A final account is approved and closed only when that list is empty:
+  the refusal names what is left ("Clear the site before final closure: Returnable items on site: 30 Units of
+  scaffold tube; Transfer TRF-0004: In transit; ..."), the first eight and how many more. Allocated bookings were
+  refused before with a general message; they are named now.
+- **Start demobilisation (design 2.4).** On a mobilising or mobilised plan, the project's manager or a Director
+  starts demobilisation: the plan lists the site's bookings, hire-ins, returnable items and store stock as
+  demobilisation lines (Plan › Demobilisation tab; `jakh.demobilisation.line`, written by the server only), and
+  raises its removal items: machines and items lent to projects on one equipment and tool request needed from that
+  day for their months (a month when none), whose need the plan's approvers approved; products bought on draft
+  requisitions needed that day; a removal item naming no product (transport back to the yard) is noted in the
+  plan's history for procurement or the return transfer's haulage order. Each line follows its records: a booking is
+  done once completed or cancelled (a machine's transfer dispatch completes it), under way while a transfer from the
+  project lists its machine; a hire-in is under way once its off-hire is requested and done once closed; items and
+  stock are done when none is left there, items under way while a transfer takes them. "Prepare the return
+  transfer" (the plant team, the project's manager or a Director, with their own rights) raises one draft transfer
+  back to the yard for the machines still booked and the items no transfer holds yet (by serial or lot number where
+  tracked), with the haulage charged to this project (decision 8); it may be pointed at another project before it is
+  sent for consent. Hired units go back to their supplier at the off-hire, not to the yard; labour crews' bookings are
+  completed by the project manager; store stock is moved, returned or scrapped by stores with native stock
+  operations. "Check the site again" lists what turned up since. The plan is demobilised once the site is cleared
+  (the closure list above, its demobilisation tasks included) and its removal items are not still waiting.
+- **Plan states.** Demobilising and Demobilised follow Mobilised; both count as approved for the set-up checklist and
+  for requests raised from the plan.
+- **Rights.** No ACL widened for plant or stores. Demobilisation lines are read by the plan's readers (Directors,
+  project managers, planners, Finance, commercial staff, the plant team, Quality / HSE, auditors) and written by the
+  server only. The salvage credits menu is Finance's (project accountants through Finance & Accounting) and
+  auditors'.
+- **Not yet:** a store-stock line does not raise the stock move for stores (they use native operations); demobilising
+  a project with no mobilisation plan has no demobilisation list, though final closure still checks its site; removal
+  machines and items raised at demobilisation start from the day it starts, not from the plan's demobilisation date;
+  salvage credit is per return, with no list of reusables expected back.
 
 ## Decisions taken by default (the owner may change them)
 

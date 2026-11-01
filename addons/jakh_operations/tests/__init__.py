@@ -39,3 +39,4 @@ from . import test_reports_menu
 from . import test_report_catalogue
 from . import test_approval_conditions
 from . import test_contract_measurement
+from . import test_salvage_returns

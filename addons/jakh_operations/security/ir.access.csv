@@ -8,6 +8,7 @@ boq_location_detail_parent,BOQ location allocation scope,jakh.boq.location.budge
 material_return_manager,Manager material returns,jakh.material.return,jakh_core.group_manager,crud,
 material_return_pm,PM material returns,jakh.material.return,jakh_core.group_project_manager,cru,
 material_return_procurement,Procurement material returns,jakh.material.return,jakh_core.group_procurement,cru,
+material_return_finance,Finance reads material returns and approves salvage credits,jakh.material.return,jakh_core.group_finance,r,
 material_return_company,Material return company,jakh.material.return,,crud,"[('company_id', 'in', company_ids)]"
 material_return_parent,Material return demand,jakh.material.return,,crud,"[('material_request_id', 'access', 'read')]"
 material_pm_picking_read,PM site issue evidence,stock.picking,jakh_core.group_project_manager,r,"[('jakh_material_request_id', 'access', 'read')]"
@@ -49,6 +50,7 @@ variation_measure_technical,Technical variation measurements,jakh.payment.certif
 material_pm,PM material demand,jakh.material.request,jakh_core.group_project_manager,crud,
 material_manager,Manager material demand,jakh.material.request,jakh_core.group_manager,crud,
 material_procurement,Procurement material demand,jakh.material.request,jakh_core.group_procurement,cru,
+material_finance,Finance reads the site demand behind material returns,jakh.material.request,jakh_core.group_finance,r,
 material_company,Material demand company scope,jakh.material.request,,crud,"[('company_id', 'in', company_ids)]"
 material_project,Material demand project scope,jakh.material.request,,crud,"[('project_id', 'access', 'read')]"
 construction_report_financial,Construction report finance,jakh.construction.report,jakh_core.group_financial,crud,
