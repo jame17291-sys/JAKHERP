@@ -20,7 +20,7 @@ class Project(models.Model):
             lead = estimate.opportunity_id
             contracts = env['jakh.project.contract'].sudo().search([('project_id', '=', project.id)])
             active = contracts.filtered(lambda contract: contract.state == 'active')
-            wbs = env['jakh.wbs'].sudo().search([('project_id', '=', project.id)])
+            wbs = env['jakh.wbs'].sudo().search([('project_id', '=', project.id), ('jakh_is_summary', '=', False)])
             released = wbs.filtered(lambda row: row.state == 'released')
             requests = env['jakh.purchase.request'].sudo().search_count([('project_id', '=', project.id), ('state', 'in', ('approved', 'released'))])
             certificates = env['jakh.payment.certificate'].sudo().search_count([('contract_id', 'in', contracts.ids), ('state', 'in', ('approved', 'invoiced'))])

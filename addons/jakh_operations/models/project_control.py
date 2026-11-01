@@ -110,6 +110,10 @@ class ProjectControlEntry(models.Model):
             raise ValidationError(self.env._('Project-control entries require a source identity and idempotency key.'))
         if company not in self.env.companies or project.company_id != company or wbs.project_id != project:
             raise AccessError(self.env._('Select the matching company, project and WBS before recording project control.'))
+        if wbs.sudo().jakh_is_summary and not reverses:
+            # A summary line's figures are its sub-lines' totals (critique 52 of the plant plan). A reversal still
+            # nets against a fact recorded before the line was made a summary line.
+            raise ValidationError(self.env._('%s is a summary line: charge the line under it that the cost belongs to.', wbs.display_name))
         if provenance not in ('native', 'integration'):
             raise ValidationError(self.env._('Use native workflow or validated integration provenance.'))
         if cost_source and cost_source not in dict(COST_SOURCES):
@@ -885,6 +889,7 @@ class ProjectControlReportLine(models.TransientModel):
     company_id = fields.Many2one(related='wizard_id.company_id', string='Company')
     currency_id = fields.Many2one(related='company_id.currency_id')
     wbs_id = fields.Many2one('jakh.wbs', required=True, string='WBS')
+    parent_wbs_id = fields.Many2one('jakh.wbs', string='Parent WBS line', help='The line this line sits under, such as the preliminaries section that totals it.')
     original_budget = fields.Monetary(string='Original budget')
     revised_budget = fields.Monetary(string='Revised budget')
     commitments = fields.Monetary(string='Commitments')

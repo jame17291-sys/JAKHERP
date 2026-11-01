@@ -178,9 +178,11 @@ class MaterialRequestBatch(models.Model):
     project_id = fields.Many2one('project.project', required=True, index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     wbs_id = fields.Many2one('jakh.wbs', string='WBS line', required=True, check_company=True, domain="[('project_id', '=', project_id), ('state', '=', 'released')]")
-    contract_line_id = fields.Many2one('jakh.project.contract.line', string='BOQ item', required=True, check_company=True,
+    # Optional on a preliminaries WBS line only (critique 54 of the plant plan); each request checks it.
+    wbs_is_prelims = fields.Boolean(related='wbs_id.jakh_is_prelims', string='Preliminaries WBS line')
+    contract_line_id = fields.Many2one('jakh.project.contract.line', string='BOQ item', check_company=True,
                                        domain="[('wbs_id', '=', wbs_id)]")
-    location_id = fields.Many2one('jakh.project.location', string='Building / zone', required=True, check_company=True)
+    location_id = fields.Many2one('jakh.project.location', string='Building / zone', check_company=True)
     discipline_id = fields.Many2one('jakh.discipline', check_company=True)
     required_date = fields.Date(required=True, default=fields.Date.context_today)
     source_location_id = fields.Many2one('stock.location', string='Issue from', required=True, check_company=True,
@@ -225,6 +227,11 @@ class MaterialRequestBatch(models.Model):
         if self.filtered('request_ids') and set(values) - {'message_main_attachment_id'}:
             raise AccessError(_('A submitted material request is changed through its individual requests.'))
         return super().write(values)
+
+    @api.constrains('wbs_id', 'contract_line_id', 'location_id')
+    def _check_dimensions(self):
+        if self.filtered(lambda batch: not (batch.contract_line_id and batch.location_id) and not batch.wbs_id.jakh_is_prelims):
+            raise ValidationError(_('Give the BOQ item and the building or zone. Only a preliminaries WBS line may go without them.'))
 
     def action_submit(self):
         Request = self.env['jakh.material.request']

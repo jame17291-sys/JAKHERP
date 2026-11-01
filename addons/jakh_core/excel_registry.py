@@ -319,6 +319,7 @@ PLANNED = {
     'jakh.estimate.building': 'Tendering: repeated building quantities',
     'jakh.estimate.quantity.override': 'Tendering: per-building quantity overrides',
     'jakh.estimate.resource': 'Tendering: resource build-ups per BOQ line',
+    'jakh.estimate.prelim': 'Tendering: itemised preliminaries',
     'jakh.project.variation': 'Contracts: variations',
     'jakh.project.budget.revision': 'Contracts: budget revisions',
     'jakh.contract.boq.revision': 'Contracts: post-award BOQ revisions',

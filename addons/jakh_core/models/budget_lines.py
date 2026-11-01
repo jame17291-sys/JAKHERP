@@ -10,6 +10,9 @@ budget revisions.
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
+# The preliminaries headings are defined beside the WBS model and offered here with the cost types.
+from .foundation import PRELIMS_HEADINGS  # noqa: F401
+
 COST_TYPES = [
     ('material', 'Material'), ('labour', 'Labour'), ('equipment', 'Equipment'), ('subcontract', 'Subcontract'),
     ('preliminaries', 'Preliminaries & site overheads'), ('overhead', 'Head office overhead'), ('other', 'Other'),
@@ -58,6 +61,12 @@ class WbsBudgetLine(models.Model):
             if line.quantity and line.unit_rate:
                 line.amount = line.currency_id.round(line.quantity * line.unit_rate) if line.currency_id else line.quantity * line.unit_rate
 
+    @api.constrains('wbs_id')
+    def _check_posting_line(self):
+        # The budget of a summary line is the budget of the lines under it (critique 52 of the plant plan).
+        for line in self.sudo().filtered('wbs_id.jakh_is_summary'):
+            raise ValidationError(self.env._('%s is a summary line: budget the lines under it.', line.wbs_id.display_name))
+
     def _check_editable(self, wbs=None):
         if self.env.context.get('jakh_budget_line_system'):
             return
@@ -103,6 +112,13 @@ class Wbs(models.Model):
         for row in self:
             row.breakdown_amount = sum(row.budget_line_ids.mapped('amount'))
             row.breakdown_difference = row.budget_amount - row.breakdown_amount
+
+    @api.constrains('jakh_is_summary', 'budget_amount')
+    def _check_summary_budget(self):
+        for row in self.sudo().filtered('jakh_is_summary'):
+            if row.budget_amount or row.budget_line_ids:
+                raise ValidationError(self.env._('%s holds a budget: a summary line holds none of its own, '
+                                                 'its budget is the total of the lines under it.', row.display_name))
 
     @api.constrains('budget_line_ids', 'budget_amount')
     def _check_breakdown(self):

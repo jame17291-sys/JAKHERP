@@ -301,31 +301,50 @@ class Wbs(models.Model):
     cost_breakdown_html = fields.Html(string='By cost type', compute='_compute_control', compute_sudo=True, sanitize=False,
                                       groups='jakh_core.group_financial')
 
+    def _jakh_posting_lines(self):
+        """The lines that carry this line's budget and cost: the line itself, or for a summary line the lines
+        under it, at any depth, that are not summary lines themselves (critique 52 of the plant plan)."""
+        self.ensure_one()
+        if not self.id or not self.jakh_is_summary:
+            return self
+        return self.search([('id', 'child_of', self.id), ('jakh_is_summary', '=', False)])
+
     def _compute_control(self):
         Entry = self.env['jakh.project.control.entry'].sudo()
+        # A summary line shows the totals of the lines under it.
+        members = {row: row._jakh_posting_lines() for row in self}
+        lines = self.browse(set().union(*(set(lines.ids) for lines in members.values()))) if members else self
         totals = {}
         for wbs, entry_type, cost_type, amount in Entry._read_group(
-                [('wbs_id', 'in', self.ids), ('entry_type', 'in', COST_FACTS + ('budget_revision',))],
+                [('wbs_id', 'in', lines.ids), ('entry_type', 'in', COST_FACTS + ('budget_revision',))],
                 ['wbs_id', 'entry_type', 'cost_type'], ['amount:sum']):
             totals[(wbs.id, entry_type, cost_type or False)] = amount
         labels = dict(self.env['jakh.wbs.budget.line']._fields['cost_type']._description_selection(self.env))
         for row in self:
+            group = members[row]
             def total(entry_type, cost_type=None):
                 return sum(value for (wbs_id, kind, kind_type), value in totals.items()
-                           if wbs_id == row.id and kind == entry_type and (cost_type is None or kind_type == cost_type))
-            budget = row.budget_amount + total('budget_revision')
+                           if wbs_id in group.ids and kind == entry_type and (cost_type is None or kind_type == cost_type))
+            budget = sum(group.mapped('budget_amount')) + total('budget_revision')
             committed, received, actual = total('commitment'), total('receipt'), total('actual_cost')
-            forecast = Entry._latest_forecast(row) if row.id else Entry.browse()
-            eac = forecast.amount if forecast else max(budget, committed, actual)
+            eac = 0.0
+            for line in group:
+                forecast = Entry._latest_forecast(line) if line.id else Entry.browse()
+                line_budget = line.budget_amount + sum(value for (wbs_id, kind, _type), value in totals.items()
+                                                       if wbs_id == line.id and kind == 'budget_revision')
+                line_total = {kind: sum(value for (wbs_id, entry_kind, _type), value in totals.items() if wbs_id == line.id and entry_kind == kind)
+                              for kind in ('commitment', 'actual_cost')}
+                eac += forecast.amount if forecast else max(line_budget, line_total['commitment'], line_total['actual_cost'])
             row.control_budget, row.control_committed, row.control_received, row.control_actual = budget, committed, received, actual
             row.control_forecast, row.control_variance, row.control_remaining = eac, budget - eac, budget - committed
             row.control_spent_percent = (actual / budget * 100) if budget else 0.0
-            types = [key for key, _label in COST_TYPES if row.budget_line_ids.filtered(lambda line: line.cost_type == key)
+            types = [key for key, _label in COST_TYPES if group.budget_line_ids.filtered(lambda line: line.cost_type == key)
                      or any(total(kind, key) for kind in COST_FACTS + ('budget_revision',))]
             fmt = row.currency_id.format if row.currency_id else str
             rows = []
             for key in types + [False]:
-                planned = sum(row.budget_line_ids.filtered(lambda line: line.cost_type == key).mapped('amount')) if key else row.breakdown_difference
+                planned = (sum(group.budget_line_ids.filtered(lambda line: line.cost_type == key).mapped('amount')) if key
+                           else sum(group.mapped('breakdown_difference')))
                 planned += total('budget_revision', key)
                 values = [planned, total('commitment', key), total('receipt', key), total('actual_cost', key)]
                 if key is False and not any(values):
@@ -341,8 +360,8 @@ class Wbs(models.Model):
                 header, Markup('').join(rows))) if rows else False
 
     def action_release_selected(self):
-        """Release several draft WBS lines at once (managers)."""
-        return self.filtered(lambda row: row.state == 'draft').action_release()
+        """Release several draft WBS lines at once (managers). Summary lines are never released."""
+        return self.filtered(lambda row: row.state == 'draft' and not row.jakh_is_summary).action_release()
 
     def _jakh_check_budget(self, delta, label, document, remedy, note_amounts=True):
         """Refuse or report a new commitment of ``delta`` that takes this line over its revised budget,

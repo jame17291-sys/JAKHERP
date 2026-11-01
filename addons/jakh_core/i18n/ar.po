@@ -115,6 +115,7 @@ msgstr "لا يمكن حذف أحداث سجل التدقيق."
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_list
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__amount
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
 msgid "Budget"
 msgstr "الميزانية"
 
@@ -5906,3 +5907,154 @@ msgstr "لا أحد يستطيع أن يقرر «%(step)s» من %(document)s: �
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "You raised %s, so someone else must decide it."
 msgstr "أنت من أنشأ %s، لذا يجب أن يقرره شخص آخر."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/budget_lines.py:0
+msgid "%s holds a budget: a summary line holds none of its own, its budget is the total of the lines under it."
+msgstr "%s يحمل ميزانية: البند التجميعي لا يحمل ميزانية خاصة به، وميزانيته هي مجموع البنود التي تحته."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/budget_lines.py:0
+msgid "%s is a summary line: budget the lines under it."
+msgstr "%s بند تجميعي: ضع الميزانية على البنود التي تحته."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/foundation.py:0
+msgid "%s is a summary line: release the lines under it. It holds no budget and nothing is charged to it."
+msgstr "%s بند تجميعي: اعتمد البنود التي تحته. لا يحمل ميزانية ولا تُحمَّل عليه أي تكلفة."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs__jakh_is_summary
+msgid "A heading for the lines under it, such as the preliminaries section. It holds no budget of its own and nothing is charged to it: its figures are the totals of the lines under it."
+msgstr "عنوان للبنود التي تحته، مثل قسم الأعمال التمهيدية. لا يحمل ميزانية خاصة به ولا تُحمَّل عليه أي تكلفة: أرقامه هي مجاميع البنود التي تحته."
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__cleaning
+msgid "Cleaning"
+msgstr "التنظيف"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__completion
+msgid "Completion and post-completion"
+msgstr "الإنجاز وما بعد الإنجاز"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__control_protection
+msgid "Control and protection"
+msgstr "الضبط والحماية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__demobilisation
+msgid "Demobilisation"
+msgstr "التسريح وإخلاء الموقع"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__employer_requirements
+msgid "Employer's requirements"
+msgstr "متطلبات صاحب العمل"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__fees_charges
+msgid "Fees and charges"
+msgstr "الرسوم والأتعاب"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__insurances_bonds
+msgid "Insurances, bonds and guarantees"
+msgstr "التأمينات والسندات والضمانات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+msgid "Lines that carry cost"
+msgstr "البنود التي تحمل التكلفة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__management_staff
+msgid "Management and staff"
+msgstr "الإدارة والموظفون"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__mechanical_plant
+msgid "Mechanical plant"
+msgstr "المعدات الميكانيكية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__mobilisation
+msgid "Mobilisation"
+msgstr "التعبئة والحشد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/foundation.py:0
+msgid "Only a preliminaries WBS line has a preliminaries heading."
+msgstr "بند الأعمال التمهيدية في هيكل تجزئة العمل وحده له عنوان أعمال تمهيدية."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__prelims_heading
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+msgid "Preliminaries heading"
+msgstr "عنوان الأعمال التمهيدية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__safety_environment
+msgid "Safety and environmental protection"
+msgstr "السلامة وحماية البيئة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__security
+msgid "Security"
+msgstr "الأمن والحراسة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__site_establishment
+msgid "Site establishment"
+msgstr "تجهيز الموقع"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__site_records
+msgid "Site records"
+msgstr "سجلات الموقع"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__site_services
+msgid "Site services"
+msgstr "خدمات الموقع"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__child_ids
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
+msgid "Sub-lines"
+msgstr "البنود الفرعية"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__jakh_is_summary
+msgid "Summary line"
+msgstr "بند تجميعي"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+msgid "Summary lines"
+msgstr "البنود التجميعية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__temporary_services
+msgid "Temporary services"
+msgstr "الخدمات المؤقتة"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__temporary_works
+msgid "Temporary works"
+msgstr "الأعمال المؤقتة"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_wbs__prelims_heading
+msgid "The preliminaries heading this line budgets, such as site establishment or management and staff."
+msgstr "عنوان الأعمال التمهيدية الذي يضع هذا البند ميزانيته، مثل تجهيز الموقع أو الإدارة والموظفين."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
+msgid "This summary line holds no budget of its own and nothing is charged to it. Its figures are the totals of the lines below."
+msgstr "لا يحمل هذا البند التجميعي ميزانية خاصة به ولا تُحمَّل عليه أي تكلفة. أرقامه هي مجاميع البنود أدناه."

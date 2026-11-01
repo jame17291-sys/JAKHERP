@@ -3,7 +3,21 @@ import json
 from lxml import etree
 
 from odoo import Command, api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+# Preliminaries headings (1 November 2026, plan M1), in the order of NRM2 work section 1 (main
+# contractor's cost items), with the employer's requirements first and mobilisation and
+# demobilisation last. Estimate preliminaries lines use them, and so do the preliminaries WBS
+# lines a handover creates, one per heading.
+PRELIMS_HEADINGS = [
+    ('employer_requirements', "Employer's requirements"), ('management_staff', 'Management and staff'),
+    ('site_establishment', 'Site establishment'), ('temporary_services', 'Temporary services'), ('security', 'Security'),
+    ('safety_environment', 'Safety and environmental protection'), ('control_protection', 'Control and protection'),
+    ('mechanical_plant', 'Mechanical plant'), ('temporary_works', 'Temporary works'), ('site_records', 'Site records'),
+    ('completion', 'Completion and post-completion'), ('cleaning', 'Cleaning'), ('fees_charges', 'Fees and charges'),
+    ('site_services', 'Site services'), ('insurances_bonds', 'Insurances, bonds and guarantees'),
+    ('mobilisation', 'Mobilisation'), ('demobilisation', 'Demobilisation'),
+]
 
 # Native apps on the JAKH home screen or inside a JAKH area, with contracting names.
 # (menu, name, sequence, area): an area of None makes the app a home-screen app of its own.
@@ -90,6 +104,14 @@ class Wbs(models.Model):
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     parent_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
+    # Summary lines (1 November 2026, critique 52 of the plant plan): a heading such as the preliminaries section
+    # handover creates. It holds no budget of its own, it is never released and nothing is charged to it; its
+    # figures are the totals of the lines under it. Lines with sub-lines from an Excel or schedule import keep
+    # their own budget and cost as before; older projects have no summary lines.
+    child_ids = fields.One2many('jakh.wbs', 'parent_id', string='Sub-lines')
+    jakh_is_summary = fields.Boolean(string='Summary line', index=True, tracking=True,
+                                     help='A heading for the lines under it, such as the preliminaries section. It holds no budget of '
+                                          'its own and nothing is charged to it: its figures are the totals of the lines under it.')
     cost_code_id = fields.Many2one('jakh.cost.code', check_company=True, ondelete='restrict')
     budget_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     forecast_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
@@ -105,6 +127,9 @@ class Wbs(models.Model):
                                                 'staff and cabins. Removal: at the end, such as clearing the site.')
     jakh_exclude_from_progress = fields.Boolean(string='Leave out of progress', tracking=True,
                                                 help='Not measured for physical progress, such as preliminaries spread over time.')
+    prelims_heading = fields.Selection(PRELIMS_HEADINGS, string='Preliminaries heading', compute='_compute_prelims_heading',
+                                       store=True, readonly=False,
+                                       help='The preliminaries heading this line budgets, such as site establishment or management and staff.')
 
     _code_unique = models.Constraint('UNIQUE(project_id, code)', 'WBS code must be unique within its project.')
     _budget_nonnegative = models.Constraint('CHECK(budget_amount >= 0 AND forecast_amount >= 0)', 'Budget and forecast cannot be negative.')
@@ -115,10 +140,17 @@ class Wbs(models.Model):
         for row in self:
             row.prelims_charge_type = row.prelims_charge_type if row.jakh_is_prelims else False
 
-    @api.constrains('jakh_is_prelims', 'prelims_charge_type')
+    @api.depends('jakh_is_prelims')
+    def _compute_prelims_heading(self):
+        for row in self:
+            row.prelims_heading = row.prelims_heading if row.jakh_is_prelims else False
+
+    @api.constrains('jakh_is_prelims', 'prelims_charge_type', 'prelims_heading')
     def _check_prelims(self):
         if self.filtered(lambda row: row.prelims_charge_type and not row.jakh_is_prelims):
             raise ValidationError(self.env._('Only a preliminaries WBS line has a preliminaries charge.'))
+        if self.filtered(lambda row: row.prelims_heading and not row.jakh_is_prelims):
+            raise ValidationError(self.env._('Only a preliminaries WBS line has a preliminaries heading.'))
 
     @api.constrains('parent_id', 'project_id', 'company_id')
     def _check_structure(self):
@@ -145,7 +177,7 @@ class Wbs(models.Model):
     def write(self, vals):
         if 'state' in vals:
             raise AccessError(self.env._('Use the WBS release action to change its state.'))
-        if any(row.state == 'released' for row in self) and set(vals) & {'code', 'project_id', 'parent_id', 'cost_code_id', 'budget_amount'}:
+        if any(row.state == 'released' for row in self) and set(vals) & {'code', 'project_id', 'parent_id', 'cost_code_id', 'budget_amount', 'jakh_is_summary'}:
             raise ValidationError(self.env._('A released WBS is locked. Budget changes require a later controlled revision.'))
         return super().write(vals)
 
@@ -158,7 +190,12 @@ class Wbs(models.Model):
         self.check_access('write')
         if not self.env.user.has_group('jakh_core.group_manager'):
             raise AccessError(self.env._('A construction manager must release the WBS.'))
-        for row in self:
+        # A summary line is never released; releasing a project's lines together releases the others.
+        summary = self.filtered('jakh_is_summary')
+        if summary and summary == self:
+            raise UserError(self.env._('%s is a summary line: release the lines under it. It holds no budget and nothing is charged to it.',
+                                       ', '.join(summary.mapped('display_name'))))
+        for row in self - summary:
             self.env.cr.execute('SELECT id FROM jakh_wbs WHERE id = %s FOR UPDATE', [row.id])
             row.invalidate_recordset(['state'])
             if row.state == 'released':

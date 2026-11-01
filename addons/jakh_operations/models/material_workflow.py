@@ -55,8 +55,11 @@ class MaterialRequest(models.Model):
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
-    contract_line_id = fields.Many2one('jakh.project.contract.line', required=True, check_company=True, ondelete='restrict')
-    location_id = fields.Many2one('jakh.project.location', required=True, check_company=True, ondelete='restrict')
+    # Site-wide preliminaries (cabins, hoarding, temporary services) belong to no BOQ item and no building:
+    # on a preliminaries WBS line both are optional (1 November 2026, critique 54 of the plant plan).
+    wbs_is_prelims = fields.Boolean(related='wbs_id.jakh_is_prelims', string='Preliminaries WBS line')
+    contract_line_id = fields.Many2one('jakh.project.contract.line', check_company=True, ondelete='restrict')
+    location_id = fields.Many2one('jakh.project.location', check_company=True, ondelete='restrict')
     discipline_id = fields.Many2one('jakh.discipline', check_company=True, ondelete='restrict')
     product_id = fields.Many2one('product.product', required=True, check_company=True, ondelete='restrict')
     uom_id = fields.Many2one(related='product_id.uom_id', readonly=True)
@@ -133,6 +136,8 @@ class MaterialRequest(models.Model):
     def _check_scope(self):
         for row in self:
             check_dimensions(row, row.project_id, row.wbs_id, row.contract_line_id, row.location_id, row.discipline_id)
+            if not (row.contract_line_id and row.location_id) and not row.wbs_id.jakh_is_prelims:
+                raise ValidationError(_('Give the BOQ item and the building or zone. Only a preliminaries WBS line may go without them.'))
             if row.quantity <= 0 or row.issue_quantity < 0 or not row.product_id.is_storable:
                 raise ValidationError(_('Site material demand requires a positive quantity of a stocked product.'))
             if row.source_location_id.usage != 'internal' or row.consumption_location_id.usage != 'inventory':

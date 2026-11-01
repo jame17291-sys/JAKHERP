@@ -131,8 +131,12 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    month-end days on hire as received cost exposure frozen to the day count of the order, bills that keep
    the order's rate and are checked against the days on hire, off-hire requested when the hire stops,
    hire-ins closed once billed (or by Finance with a reason) and their orders kept after that, off-hire
-   reminders, leases over 12 calendar months refused on projects and on their extensions). Details:
-   `docs/PLANT.md`.
+   reminders, leases over 12 calendar months refused on projects and on their extensions); S10
+   preliminaries in the estimate and at handover (itemised preliminaries by NRM heading, fixed,
+   time-related or removal, priced as BOQ items or spread into rates, in study versions; a preliminaries
+   WBS section holding the client's priced items, no site indirects spread over measured lines; summary
+   WBS lines that take no cost and roll up; site material requests on preliminaries without a BOQ item or
+   building; pool estimates unchanged). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

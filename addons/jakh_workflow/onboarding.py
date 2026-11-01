@@ -70,7 +70,8 @@ class ProjectOnboarding(models.Model):
             project = row._jakh_project()
             contracts = row._jakh_contracts()
             # Statuses only; budget amounts are read server-side and never shown here.
-            wbs = self.env['jakh.wbs'].sudo().search([('project_id', '=', project.id)]) if project else self.env['jakh.wbs']
+            # Summary lines (the preliminaries section) are never released: their sub-lines are.
+            wbs = self.env['jakh.wbs'].sudo().search([('project_id', '=', project.id), ('jakh_is_summary', '=', False)]) if project else self.env['jakh.wbs']
             done = {
                 'project': bool(project),
                 'boq': bool(contracts.line_ids) or bool(row.path == 'tender' and row.estimate_id.line_ids),

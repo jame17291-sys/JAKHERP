@@ -19820,6 +19820,8 @@ msgstr "قيمة العقد المعدلة ناقص التكلفة المتوق�
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_cost_analysis__is_prelims
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_request__wbs_is_prelims
+#: model:ir.model.fields,help:jakh_operations.field_jakh_material_request_batch__wbs_is_prelims
 msgid "Site establishment, staff, temporary works and other preliminaries. Costs charged here count as preliminaries."
 msgstr "تجهيز الموقع والطاقم والأعمال المؤقتة وغيرها من الأعمال التمهيدية. تُحتسب التكاليف المحمّلة هنا أعمالاً تمهيدية."
 
@@ -20507,3 +20509,32 @@ msgstr "صحّح فاتورة الاستئجار أو الإيجار أو رسو
 #: code:addons/jakh_operations/models/hire_terms.py:0
 msgid "A credit for a hire, lease or borrowing cannot credit more than the supplier's original posted bill."
 msgstr "لا يجوز أن يتجاوز الإشعار الدائن للاستئجار أو الإيجار أو رسوم الاستعارة فاتورة المورد الأصلية المرحّلة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_control.py:0
+msgid "%s is a summary line: charge the line under it that the cost belongs to."
+msgstr "%s بند تجميعي: حمّل التكلفة على البند الذي تحته والذي تخصه التكلفة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+#: code:addons/jakh_operations/models/stores.py:0
+msgid "Give the BOQ item and the building or zone. Only a preliminaries WBS line may go without them."
+msgstr "حدد بند جدول الكميات والمبنى أو المنطقة. وحده بند الأعمال التمهيدية في هيكل تجزئة العمل يمكن أن يخلو منهما."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__wbs_is_prelims
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__wbs_is_prelims
+msgid "Preliminaries WBS line"
+msgstr "بند أعمال تمهيدية في هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__parent_wbs_id
+msgid "Parent WBS line"
+msgstr "البند الأصل في هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_control_report_line__parent_wbs_id
+msgid "The line this line sits under, such as the preliminaries section that totals it."
+msgstr "البند الذي يقع تحته هذا البند، مثل قسم الأعمال التمهيدية الذي يجمعه."
