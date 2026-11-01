@@ -5,11 +5,13 @@ Two templates are seeded, their Dubai permit tasks marked "verify with the autho
 plan from one, the items charged to the preliminaries WBS line of their heading; the plan is approved through the
 engine (the project manager's review is skipped for a plan they prepared, Finance reviews one above the band, a
 Director approves); "Create requests" raises one equipment and tool request whose project manager review is skipped
-by its condition, and draft requisitions for what is bought, never an equipment request for a service. Tasks
-complete themselves from the records that prove them (the site store, a guarantee, the team), the others are marked
-with their evidence by the team they name, and evidence is locked once marked. The set-up checklist's "Mobilise"
-step follows contract activation, and projects from before plans keep 100% set-up progress. The clock is frozen on
-2 November 2026."""
+by its condition, and draft requisitions for what is bought, never an equipment request for a service. Every item is
+costed before submission, so a plan never skips Finance's review by leaving its costs out. A plan's request sent back
+to draft loses its exemption, and what a plan raised is cancelled, never deleted. Tasks complete themselves from the
+records that prove them (the site store, a guarantee, the team, from a direct or a tender set-up), the others are
+marked with their evidence by the team they name (Quality / HSE included), and evidence is locked once marked. The
+set-up checklist's "Mobilise" step follows contract activation, projects from before plans keep 100% set-up progress,
+and only a Director's button marks a project as needing no plan. The clock is frozen on 2 November 2026."""
 import base64
 import importlib.util
 from datetime import date
@@ -43,6 +45,7 @@ class TestMobilisation(TransactionCase):
         cls.planner = user('planner', 'jakh_core.group_planner')
         cls.plant = user('plant', 'jakh_core.group_plant')
         cls.engineer = user('engineer', 'jakh_core.group_technical')
+        cls.quality = user('quality', 'jakh_core.group_quality')
         cls.company.write({'tz': 'Asia/Dubai', 'jakh_capex_threshold': 0, 'jakh_equipment_fast_limit': 0})
         cls.project = cls.env['project.project'].with_user(cls.director).create({
             'name': 'QA mobilisation villa', 'company_id': cls.company.id, 'privacy_visibility': 'employees', 'user_id': cls.pm.id})
@@ -79,6 +82,19 @@ class TestMobilisation(TransactionCase):
         signboard = plan.item_ids.filtered(lambda item: item.charge_type == 'fixed' and item.kind == 'purchase')
         signboard.write({'product_id': self.signboard.id})
         return plan
+
+    def approve(self, plan):
+        """Cost every item, charge the removal item, submit the plan as its preparer and approve it as a Director."""
+        for item in plan.item_ids.filtered(lambda item: not item.unit_cost):
+            item.unit_cost = 100
+        plan.item_ids.filtered(lambda item: not item.wbs_id).wbs_id = self.lines['site_establishment']
+        plan.action_submit()
+        plan.with_user(self.director).action_approve()
+        return plan
+
+    def evidence(self, task, user, name='QA evidence.pdf'):
+        return self.env['ir.attachment'].with_user(user).create({'name': name, 'datas': base64.b64encode(b'QA evidence'),
+                                                                 'res_model': task._name, 'res_id': task.id})
 
     def route(self, record):
         return self.env['jakh.approval.request'].sudo().search([('res_model', '=', record._name), ('res_id', '=', record.id)],
@@ -161,6 +177,10 @@ class TestMobilisation(TransactionCase):
         transport.wbs_id = self.lines['site_establishment']
         items['Site office cabin'].unit_cost = 1500
         self.assertEqual(plan.estimated_cost, 18000, '1 cabin x 1,500 a month x 12 months')
+        # Every item is costed first: the estimated internal cost decides whether Finance reviews the plan.
+        with self.assertRaisesRegex(UserError, 'estimated unit cost of Welfare and toilet units'), self.cr.savepoint():
+            plan.action_submit()
+        (plan.item_ids - items['Site office cabin']).write({'unit_cost': 100})
         plan.action_submit()
         self.assertEqual(plan.state, 'to_approve')
         rules = self.env['jakh.approval.rule'].search([('document_model', '=', plan._name), ('company_id', '=', self.company.id)])
@@ -240,11 +260,23 @@ class TestMobilisation(TransactionCase):
         plan = self.plan(user=self.planner, template=self.tower, project=other, wbs_id=line.id)
         self.assertEqual(set(plan.item_ids.mapped('wbs_id')), {line}, 'Without a preliminaries section, items take the plan\'s WBS line')
         crane = plan.item_ids.filtered(lambda item: item.equipment_category_id == self.env.ref('jakh_resources.equipment_type_tower_cranes'))
-        crane.with_user(self.planner).unit_cost = 30000
-        self.assertEqual(plan.estimated_cost, 360000)
+        # Without its costs the plan would route below the band and skip Finance: it is not submitted.
+        with self.assertRaisesRegex(UserError, 'estimated unit cost'), self.cr.savepoint():
+            plan.with_user(self.planner).action_submit()
+        # The crane is hired wet. Its 18 months stop at the plan's 12, in its dates and its cost alike.
+        crane.with_user(self.planner).write({'unit_cost': 30000, 'months': 18, 'operator_mode': 'supplier', 'fuel_by': 'supplier'})
+        self.assertEqual(crane.date_to, plan.demobilisation_date)
+        self.assertEqual(crane.estimated_cost, 360000, '30,000 a month for the plan\'s 12 months')
+        others = plan.item_ids - crane
+        others.with_user(self.planner).write({'unit_cost': 10})
+        self.assertEqual(plan.estimated_cost, 360000 + sum(others.mapped('estimated_cost')))
         plan.with_user(self.planner).action_submit()
         route = self.route(plan)
-        self.assertEqual(route.rule_id.name, 'Mobilisation plans over 250,000')
+        self.assertEqual(route.rule_id.name, 'Mobilisation plans with Finance review')
+        # The rule's name is posted in the plan's history, which the plant team reads: it names no amount (decision 2).
+        bodies = ' '.join(str(message.body) for message in plan.sudo().message_ids)
+        self.assertIn('Mobilisation plans with Finance review', bodies)
+        self.assertNotIn('250,000', bodies)
         # A planner prepared it, so the project manager reviews it, then Finance, then a Director.
         self.assertEqual(route.step_id.name, 'Project manager review')
         with self.assertRaises(AccessError), self.cr.savepoint():
@@ -261,6 +293,63 @@ class TestMobilisation(TransactionCase):
         self.assertTrue(plan.with_user(self.plant).item_ids)
         with self.assertRaises(AccessError), self.cr.savepoint():
             plan.with_user(self.plant).action_cancel()
+        # The machine's operator and fuel reach its request line, so the hire is not priced dry.
+        plan.with_user(self.pm).action_create_requests()
+        line = crane.sudo().request_line_id
+        self.assertEqual((line.operator_mode, line.fuel_by), ('supplier', 'supplier'))
+
+    def test_a_plan_request_sent_back_is_reviewed_again(self):
+        plan = self.approve(self.plan())
+        plan.action_create_requests()
+        request = plan.sudo().equipment_request_ids
+        self.assertTrue(request._jakh_from_approved_plan())
+        self.assertEqual(self.route(request).step_id.name, 'Plant sourcing')
+        # The plant team sends it back for changes: in draft its lines may change, so the plan's exemption goes.
+        request.with_user(self.plant).action_jakh_return()
+        self.assertEqual((request.state, request.plan_need_approved, request.origin), ('draft', False, 'mobilisation'))
+        self.assertFalse(request._jakh_from_approved_plan())
+        self.assertTrue(request.message_ids.filtered(lambda message: 'reviews it when it is submitted again' in str(message.body)))
+        # What the plan raised is cancelled, never deleted, so the plan shows what became of each item.
+        cabin = plan.item_ids.filtered(lambda item: item.name == 'Site office cabin')
+        with self.assertRaisesRegex(UserError, 'cancel it rather than delete it'), self.cr.savepoint():
+            cabin.sudo().request_line_id.with_user(self.pm).unlink()
+        with self.assertRaisesRegex(UserError, 'cancel it rather than delete it'), self.cr.savepoint():
+            request.with_user(self.pm).unlink()
+        # An engineer on the project asks for more and submits it again: its need is reviewed this time, and Fulfil
+        # does not treat it as approved by the plan.
+        request.with_user(self.engineer).write({'line_ids': [Command.create({
+            'equipment_category_id': self.env.ref('jakh_resources.equipment_type_generators').id, 'quantity': 2, 'wbs_id': self.frame.id,
+            'date_from': date(2026, 11, 10), 'date_to': date(2027, 5, 9)})]})
+        request.with_user(self.engineer).action_submit()
+        route = self.route(request)
+        self.assertEqual(route.step_id.name, 'Project manager review')
+        self.assertFalse(route.decision_ids.filtered(lambda decision: decision.decision == 'skipped' and decision.step_name == 'Project manager review'))
+        self.assertFalse(request._jakh_need_reviewed())
+        # The draft requisition the plan raised is cancelled too, not deleted: its item shows it.
+        signboard = plan.item_ids.filtered(lambda item: item.kind == 'purchase' and item.charge_type == 'fixed')
+        requisition = signboard.sudo().purchase_line_id.request_id
+        for record in (requisition, signboard.sudo().purchase_line_id):
+            with self.subTest(model=record._name), self.assertRaisesRegex(UserError, 'cancel it rather than delete it'), self.cr.savepoint():
+                record.with_user(self.director).unlink()
+        requisition.with_user(self.director).action_cancel()
+        signboard.invalidate_recordset(['status'])
+        self.assertEqual(signboard.status, 'cancelled')
+        self.assertEqual(set(plan.item_ids.filtered(lambda item: item.kind == 'machine').mapped('status')), {'requested'})
+
+    def test_open_tasks_are_removed_with_their_evidence(self):
+        plan = self.plan()
+        hoarding = plan.task_ids.filtered(lambda task: task.check_code == 'none' and task.evidence_required)[:1]
+        scan = self.evidence(hoarding, self.pm)
+        hoarding.write({'attachment_ids': [Command.link(scan.id)]})
+        plan.write({'task_ids': [Command.delete(hoarding.id)]})
+        self.assertFalse(hoarding.exists())
+        self.assertFalse(scan.exists())
+        # Loading the template again replaces open tasks, their evidence with them.
+        permit = plan.task_ids.filtered(lambda task: task.check_code == 'site_permit')
+        self.evidence(permit, self.pm)
+        plan.action_load_template()
+        self.assertEqual(len(plan.task_ids), len(self.villa.task_ids))
+        self.assertFalse(self.env['ir.attachment'].sudo().search_count([('res_model', '=', permit._name), ('res_id', '=', permit.id)]))
 
     def test_tasks_complete_themselves_from_real_records(self):
         plan = self.plan()
@@ -289,6 +378,22 @@ class TestMobilisation(TransactionCase):
         setup.action_apply_team()
         tasks['team_applied'].invalidate_recordset()
         self.assertEqual(tasks['team_applied'].effective_state, 'done')
+        # A set-up started from a won tender reaches its project through the estimate handed over, not its own field.
+        tender = self.env['project.project'].with_user(self.director).create({
+            'name': 'QA mobilisation tender', 'company_id': self.company.id, 'privacy_visibility': 'employees', 'user_id': self.pm.id})
+        estimate = self.env['jakh.estimate'].with_user(self.director).create({'title': 'QA mobilisation tender study',
+                                                                               'partner_id': self.client.id, 'company_id': self.company.id})
+        estimate.flush_recordset()
+        self.env.cr.execute('UPDATE jakh_estimate SET project_id = %s WHERE id = %s', [tender.id, estimate.id])
+        estimate.invalidate_recordset(['project_id'])
+        team = self.plan(project=tender).task_ids.filtered(lambda task: task.check_code == 'team_applied')
+        tender_setup = self.env['jakh.project.onboarding'].with_user(self.director).create({
+            'path': 'tender', 'estimate_id': estimate.id, 'team_line_ids': [Command.create({'role': 'project_manager', 'user_id': self.pm.id})]})
+        self.assertFalse(tender_setup.project_id)
+        self.assertEqual(team.effective_state, 'todo')
+        tender_setup.action_apply_team()
+        team.invalidate_recordset()
+        self.assertEqual(team.effective_state, 'done')
         # Insurance is marked by Finance, whose job it is, with its evidence; an engineer cannot.
         insurance = tasks['insurance']
         self.assertEqual(insurance.responsible_group_id, self.env.ref('jakh_core.group_finance'))
@@ -329,6 +434,21 @@ class TestMobilisation(TransactionCase):
         hse.with_user(self.pm).action_reopen()
         self.assertEqual(hse.state, 'todo')
         hse.with_user(self.pm).action_mark_na()
+        # Quality / HSE gives the evidence of the site induction it is named for, from the task's own form.
+        induction = plan.task_ids.filtered(lambda task: task.responsible_group_id == self.env.ref('jakh_core.group_quality')
+                                           and task.check_code == 'none')[:1]
+        self.assertEqual(induction.with_user(self.quality).action_open()['res_id'], induction.id)
+        talk = self.evidence(induction, self.quality, 'QA toolbox talk.pdf')
+        induction.with_user(self.quality).write({'attachment_ids': [Command.link(talk.id)], 'note': 'QA induction held'})
+        induction.with_user(self.quality).action_mark_done()
+        self.assertEqual((induction.state, induction.done_by), ('done', self.quality))
+        self.assertTrue(plan.with_user(self.quality).item_ids)
+        self.assertNotIn('unit_cost', self.env['jakh.mobilisation.item'].with_user(self.quality).fields_get())
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            insurance.with_user(self.quality).write({'note': 'QA not mine'})
+        # Marked tasks keep their evidence: the template is loaded again only once they are reopened.
+        with self.assertRaisesRegex(UserError, 'reopen it'), self.cr.savepoint():
+            plan.action_load_template()
         plan.invalidate_recordset()
         open_tasks = plan.task_ids.filtered(lambda task: task.stage != 'demobilisation' and task.effective_state != 'na')
         done = open_tasks.filtered(lambda task: task.effective_state == 'done')
@@ -384,14 +504,25 @@ class TestMobilisation(TransactionCase):
         self.assertEqual(new_setup.step_mobilise, 'todo')
         with self.assertRaises(AccessError), self.cr.savepoint():
             new_project.with_user(self.pm).action_jakh_mobilisation_not_needed()
+        # Only that button sets the flag, as a Director's audited decision: nobody writes it directly.
+        for user in (self.pm, self.director):
+            with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
+                new_project.with_user(user).write({'jakh_mobilisation_na': True})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['project.project'].with_user(self.director).create({'name': 'QA flagged project', 'jakh_mobilisation_na': True})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['project.project'].with_user(self.director).with_context(default_jakh_mobilisation_na=False).create({'name': 'QA flagged'})
+        self.assertEqual(new_setup.step_mobilise, 'todo')
         new_setup.action_mobilisation_not_needed()
         new_setup.invalidate_recordset()
         self.assertEqual((new_setup.step_mobilise, new_setup.progress), ('na', 100))
+        self.assertTrue(self.env['jakh.audit.event'].sudo().search_count([
+            ('resource_model', '=', new_project._name), ('resource_id', '=', new_project.id), ('operation', '=', 'mobilisation.not_needed')]))
 
     def test_menus_reach_their_designations(self):
         menu = self.env.ref('jakh_workflow.menu_mobilisation')
         self.assertEqual(menu.parent_id, self.env.ref('jakh_core.menu_area_projects'))
-        for code in ('project_manager', 'planner', 'plant_manager', 'project_accountant', 'commercial_manager', 'director'):
+        for code in ('project_manager', 'planner', 'plant_manager', 'project_accountant', 'commercial_manager', 'quality_hse', 'director'):
             with self.subTest(designation=code):
                 visible = self.visible(self.person(code, 'qa.mob.menu.' + code))
                 self.assertIn('jakh_workflow.menu_mobilisation_plans', visible)

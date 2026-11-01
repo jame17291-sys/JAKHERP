@@ -968,48 +968,64 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   every installed language). Each item is charged to the project's preliminaries WBS line of its heading where
   the project has a preliminaries section (design 2.6; plan M1), else to the plan's WBS line, may name the
   client's BOQ item that recovers it, and carries an estimated internal cost (per unit and month for
-  time-related items; financial data, which the plant team never sees, decision 2).
+  time-related items; financial data, which the plant team never sees, decision 2). Every item needs its
+  estimated unit cost before the plan is submitted, since that cost decides whether Finance reviews the plan. An
+  item's months stop at the plan's, in its dates, its estimated cost and its requisition alike. A machine also
+  says who operates it (no operator, our operator, the supplier's) and who fuels it; its request line takes both,
+  so a crane hired from the plan is not priced dry (the seeded tower crane and hoist: our operator, no fuel).
 - **Approval** (design 2.5; binding sequence 44). The plan's own approval is a Construction Director's. The
   recommended rules, loaded with a company's first plan when it has none (critique 14): up to 250,000 of
   estimated internal cost, the project manager reviews (a new step condition skips this when the project
   manager prepared the plan, so they are not asked to review their own work), then a Director approves; above
-  it, Finance reviews between them. Where rules exist and none applies, a Director who did not submit the plan
-  approves it. Approval, return and rejection are audited.
+  it, Finance reviews between them. The rules are named "Mobilisation plans" and "Mobilisation plans with
+  Finance review": the engine posts the rule's name in the plan's history, which the plant team reads, so the
+  names carry no amount. Where rules exist and none applies, a Director who did not submit the plan approves it.
+  Approval, return and rejection are audited.
 - **Create requests** (critique 55). On an approved plan the project's manager or a Director raises, with their
   own rights, in one step: one equipment and tool request for the machines and items lent to projects, raised
   from the plan (origin "From a mobilisation plan", a server-only link) and submitted at once; its project
   manager review is skipped by its step condition, now "Not raised from an approved mobilisation plan, nor a
   low-value request for tools and items only", and what Fulfil raises for it counts as an approved need
-  (critique 12). Sourcing by the plant team and stores, the Director's capital step and the releasing project's
-  consent on transfers still run. What is bought for the site (consumables, services such as fees and
+  (critique 12). That holds only while it asks for what the plan approved: it goes from the plan straight to
+  approval, where its lines cannot change, and once it is sent back to draft (its lines may then change) it
+  loses the exemption (a server-only flag, cleared with a note and an audit event), so the project manager
+  reviews it when it is submitted again and Fulfil treats it as any other request. Sourcing by the plant team
+  and stores, the Director's capital step and the releasing project's consent on transfers still run. What is bought for the site (consumables, services such as fees and
   connections) becomes draft requisitions, one per WBS line, which procurement prices and submits under the
   usual rules (a time-related item is requisitioned for its quantity times its months); services never go
   through an equipment request, and permits are tasks. Removal items wait for demobilisation (M4). Each item
   shows its progress (to request, requested, fulfilled, cancelled, at demobilisation) and the source chosen. The
   plan is then mobilising, and the project's manager or a Director marks it mobilised once its tasks are done
-  or not applicable and its requested items fulfilled or cancelled.
+  or not applicable and its requested items fulfilled or cancelled. What a plan raised (its request and
+  requisitions, and their lines) is cancelled on its own document, never deleted, so each item shows what
+  became of it and the plan is never left waiting for an item that lost its request.
 - **Tasks that complete themselves.** Site store created (the project's store), performance bond and advance
   payment guarantee recorded (an issued guarantee of that kind on the project's contract, active or later),
   advance invoiced (the advance on the contract invoiced) and project team assigned (applied on the set-up
-  checklist) are done once the record exists; they cannot be marked by hand, only marked not applicable. Other
+  checklist, whether it was started for the project or from the won tender handed over to it) are done once the
+  record exists; they cannot be marked by hand, only marked not applicable. Other
   tasks (insurance, permits, utilities, HSE plan, hoarding, induction) are marked done by the project manager, a
-  planner, a Director or the team the task names (Finance for insurance, say), with a file attached where the
+  planner, a Director or the team the task names (Finance for insurance, Quality / HSE for the HSE plan,
+  induction and fire safety), with a file attached where the
   task needs evidence, the file being the task's own; permit and connection tasks also need the reference. Their
   evidence is then locked like a submitted site receipt's. The project manager or a Director marks a task not
   applicable with the reason in its note, or reopens a marked task. Every marking is audited and noted on the
-  plan. Permits are not a register: the reference stays on the task until the permit and expiry register of
+  plan. A marked task is reopened before it is removed or the template is loaded again; an open task removed
+  takes its evidence with it. Permits are not a register: the reference stays on the task until the permit and expiry register of
   roadmap phase 3 exists.
 - **Set-up checklist and journey** (critique 53). The checklist gains a sixth step, "6. Mobilise", after
   "5. Review & activate", since an advance is invoiced only on an active contract: done once the plan is approved
   and its pre-mobilisation tasks are done or not applicable. The project journey shows Mobilisation after
   Contract. Projects that exist at the upgrade (jakh_workflow 20.0.2.6.0 marks them, a new column only) and
   projects a Director marks "No plan needed" show it as not applicable and count five steps, so their set-up
-  progress stays at 100%; a plan raised for one of them later counts again.
+  progress stays at 100%; a plan raised for one of them later counts again. Only the upgrade and that button
+  (audited) set the flag: nobody writes it on a project directly.
 - **Rights.** Plans and items: Directors, project managers and planners prepare them (only a Director deletes a draft
-  plan); Finance, commercial staff, the plant team and auditors read them, on projects they may read. Tasks:
-  Finance, commercial staff and the plant team give the evidence of the tasks their team does. Read-only users
-  change nothing. Projects & Budgets › Mobilisation is in the project manager, planner, commercial manager,
-  project accountant and plant manager workspaces; Directors see it as every menu.
+  plan); Finance, commercial staff, the plant team, Quality / HSE and auditors read them, on projects they may
+  read. Tasks: Finance, commercial staff, the plant team and Quality / HSE give the evidence of the tasks their
+  team does. Read-only users change nothing. Projects & Budgets › Mobilisation is in the project manager,
+  planner, commercial manager, project accountant, plant manager and Quality & HSE officer workspaces; Directors
+  see it as every menu.
 - **Not yet:** demobilisation from the plan, closeout guards and salvage-credit returns (M4); advance recovery
   thresholds and guarantee alerts (M5); mobilisation reports M01 to M04 (M6; catalogue entries stay "later"); a
   plan built from the estimate's itemised preliminaries lines (the template is the source today); the permit

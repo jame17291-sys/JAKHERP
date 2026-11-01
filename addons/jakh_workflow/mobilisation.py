@@ -7,16 +7,17 @@ that name a Dubai permit come from secondary sources and are marked "verify with
 A project has one mobilisation plan at a time (rejected and cancelled plans aside). Its project manager, a
 planner or a Director prepares it from a template: the dates and duration, the tasks, and the items, each with
 the WBS line it is charged to (the preliminaries line of its heading when the project has a preliminaries
-section, design 2.6), the client's BOQ item that recovers it and an estimated internal cost (financial data).
-Approval runs through the engine (sequence 44): the project manager reviews a plan someone else prepared,
-Finance reviews one above the amount band, and a Construction Director approves, which is the plan's own
-approval. Where no rule applies, a Director who did not submit the plan approves it. A company with no rule for
-plans gets the recommended ones with its first plan (critique 14).
+section, design 2.6), the client's BOQ item that recovers it and an estimated internal cost (financial data),
+which every item needs before the plan is submitted. Approval runs through the engine (sequence 44): the project
+manager reviews a plan someone else prepared, Finance reviews one above the amount band, and a Construction
+Director approves, which is the plan's own approval. Where no rule applies, a Director who did not submit the
+plan approves it. A company with no rule for plans gets the recommended ones with its first plan (critique 14).
 
 "Create requests" (the project's manager or a Director, on an approved plan):
 - machines and items lent to projects become one equipment and tool request, raised from the plan and
-  submitted at once. Its project manager's review is skipped by its step condition, since the plan's approvers
-  approved the need; sourcing, the Director's capital step and the releasing project's consent still run;
+  submitted at once, with each machine's operator and fuel. Its project manager's review is skipped by its step
+  condition, since the plan's approvers approved the need; sourcing, the Director's capital step and the
+  releasing project's consent still run. Sent back to draft, its lines may change, so it loses that exemption;
 - what is bought for the site (consumables, services such as fees and utility connections) becomes draft
   requisitions, one per WBS line, which procurement prices and submits under the usual rules. Services never
   go through an equipment request (critique 55), and permits are tasks;
@@ -48,7 +49,7 @@ from odoo.addons.jakh_core.models.foundation import PRELIMS_HEADINGS
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_records, require_role
 from odoo.addons.jakh_resources.models.diary_plant import refuse_read_only
-from odoo.addons.jakh_resources.models.equipment_requests import REQUISITION_READERS, SOURCES
+from odoo.addons.jakh_resources.models.equipment_requests import FUEL, OPERATOR_MODES, REQUISITION_READERS, SOURCES
 from odoo.addons.jakh_resources.models.equipment_requests import EquipmentRequest as BaseEquipmentRequest
 from odoo.addons.jakh_resources.models.transfers import ITEM_CLASSES
 
@@ -139,6 +140,10 @@ class MobilisationItemBase(models.AbstractModel):
     months = fields.Integer(string='Months', help='Months on site. Empty: the whole mobilisation.')
     preferred_source = fields.Selection(SOURCES, string='Preferred source',
                                         help='A hint for the plant team and stores, who choose the source when they source the request.')
+    # A machine's operator and fuel are part of its need: the request line takes them, and so does a hire requisition.
+    operator_mode = fields.Selection(OPERATOR_MODES, string='Operator', required=True, default='none',
+                                     help='Our operator is labour, booked and costed through timesheets; under wet hire, the supplier\'s.')
+    fuel_by = fields.Selection(FUEL, string='Fuel by', required=True, default='company')
 
     @api.depends('equipment_category_id', 'product_id')
     def _compute_kind(self):
@@ -370,6 +375,7 @@ class MobilisationPlan(models.Model):
             template = plan.template_id
             if not template:
                 raise UserError(self.env._('Choose the template first.'))
+            # Marked tasks are refused here (reopen them first); open tasks take their evidence with them.
             plan.task_ids.unlink()
             plan.item_ids.unlink()
             for row in template.task_ids:
@@ -386,6 +392,7 @@ class MobilisationPlan(models.Model):
                     'plan_id': plan.id, 'sequence': row.sequence, 'name': row.name, 'equipment_category_id': row.equipment_category_id.id,
                     'product_id': row.product_id.id, 'quantity': row.quantity, 'prelims_heading': row.prelims_heading,
                     'charge_type': row.charge_type, 'months': row.months, 'preferred_source': row.preferred_source,
+                    'operator_mode': row.operator_mode, 'fuel_by': row.fuel_by,
                     'wbs_id': wbs.id, 'contract_line_id': contract_line.id if contract_line else False})
                 copy_translations(row, item, ('name',))
             plan.message_post(body=self.env._('Tasks and items loaded from template %s.', template.name))
@@ -405,6 +412,10 @@ class MobilisationPlan(models.Model):
                 raise UserError(_('Charge %s to a released WBS line of the project.', item.name))
             if item.kind == 'purchase' and not item.product_id and item.charge_type != 'removal':
                 raise UserError(_('Choose the product to buy for %s, or make it a task.', item.name))
+            # The estimated internal cost decides whether Finance reviews the plan, so no item goes uncosted.
+            if self.currency_id.compare_amounts(item.sudo().unit_cost, 0) <= 0:
+                raise UserError(_('Give the estimated unit cost of %s: the plan\'s approval route depends on its estimated internal cost.',
+                                  item.name))
 
     def action_submit(self):
         require_role(self.env, EDITORS)
@@ -524,8 +535,9 @@ class MobilisationPlan(models.Model):
             'project_id': self.project_id.id, 'wbs_id': (self.wbs_id or items[:1].wbs_id).id,
             'required_date': min(items.mapped('date_from')),
             'reason': _('Site establishment of mobilisation plan %s.', self.name)})
-        # The link is the request's origin, which skips the need review: only the server sets it.
-        request.sudo().write({'mobilisation_plan_id': self.id})
+        # The link is the request's origin, and the approved need skips the need review: only the server sets them. The
+        # request goes straight to approval, so its lines stay the plan's until it is sent back to draft.
+        request.sudo().write({'mobilisation_plan_id': self.id, 'plan_need_approved': True})
         Line = self.env['jakh.equipment.request.line']
         for item in items:
             line = Line.create(item._jakh_request_line_values(request))
@@ -667,7 +679,10 @@ class MobilisationTask(models.Model):
                 ('project_id', '=', project.id), ('kind', '=', 'advance'), ('state', '=', 'invoiced')], limit=1)
             return advance and _('Advance %s invoiced', advance.name)
         if self.check_code == 'team_applied':
-            setup = self.env['jakh.project.onboarding'].sudo().search([('project_id', '=', project.id), ('team_applied', '=', True)], limit=1)
+            # A set-up started from a won tender reaches its project through the estimate handed over (_jakh_project).
+            setup = self.env['jakh.project.onboarding'].sudo().search([
+                ('team_applied', '=', True), '|', ('project_id', '=', project.id),
+                '&', ('project_id', '=', False), ('estimate_id.project_id', '=', project.id)], limit=1)
             return setup and _('Team assigned on the set-up checklist')
         return False
 
@@ -705,6 +720,11 @@ class MobilisationTask(models.Model):
             require_role(self.env, EDITORS)
             if self.plan_id.filtered(lambda plan: plan.state != 'draft'):
                 raise UserError(self.env._('Tasks are removed from a draft mobilisation plan.'))
+        marked = self.filtered(lambda task: task.state != 'todo')
+        if marked:
+            raise UserError(self.env._('“%s” is marked: reopen it before removing it, so its evidence goes with it.', marked[0].name))
+        # Its evidence goes first, while the controlled-file check still finds the open task it belongs to.
+        self.env['ir.attachment'].sudo().search([('res_model', '=', self._name), ('res_id', 'in', self.ids)]).unlink()
         return super().unlink()
 
     def action_open(self):
@@ -818,10 +838,12 @@ class MobilisationItem(models.Model):
     estimated_cost = fields.Monetary(string='Estimated internal cost', compute='_compute_estimated_cost', store=True, groups=FINANCIAL)
     client_value = fields.Monetary(string='Client value', compute='_compute_client_value', groups=FINANCIAL,
                                    help="The value of the client's BOQ item that recovers it.")
+    # What the plan raised is cancelled on its own document, never deleted: the item then shows it cancelled. A link
+    # that vanished would put the item back to "To request" on a plan that raises nothing again.
     request_line_id = fields.Many2one('jakh.equipment.request.line', string='Request line', readonly=True, copy=False,
-                                      index='btree_not_null', ondelete='set null', groups=REQUEST_READERS)
+                                      index='btree_not_null', ondelete='restrict', groups=REQUEST_READERS)
     purchase_line_id = fields.Many2one('jakh.purchase.request.line', string='Requisition line', readonly=True, copy=False,
-                                       index='btree_not_null', ondelete='set null', groups=REQUISITION_READERS)
+                                       index='btree_not_null', ondelete='restrict', groups=REQUISITION_READERS)
     status = fields.Selection(ITEM_STATUS, string='Progress', compute='_compute_status', compute_sudo=True)
     chosen_source = fields.Selection(SOURCES, string='Source', compute='_compute_status', compute_sudo=True,
                                      help='The source the plant team or stores chose on the request.')
@@ -838,9 +860,11 @@ class MobilisationItem(models.Model):
             item.date_from, item.date_to = start, end
 
     def _jakh_months(self):
-        """Months on site for the cost estimate: its own, or the plan's."""
+        """Months on site for the cost estimate and a requisition: its own, at most the plan's (its dates stop at the
+        plan's end), or the plan's."""
         self.ensure_one()
-        return self.months or self.plan_id.duration_months
+        months = self.plan_id.duration_months
+        return min(self.months, months) if self.months and months else self.months or months
 
     @api.depends('quantity', 'unit_cost', 'charge_type', 'months', 'plan_id.duration_months')
     def _compute_estimated_cost(self):
@@ -925,7 +949,8 @@ class MobilisationItem(models.Model):
         self.ensure_one()
         return {'request_id': request.id, 'sequence': self.sequence, 'equipment_category_id': self.equipment_category_id.id,
                 'product_id': self.product_id.id if self.kind == 'item' else False, 'quantity': self.quantity,
-                'date_from': self.date_from, 'date_to': self.date_to, 'wbs_id': self.wbs_id.id, 'specification': self._jakh_specification()}
+                'date_from': self.date_from, 'date_to': self.date_to, 'wbs_id': self.wbs_id.id, 'specification': self._jakh_specification(),
+                'operator_mode': self.operator_mode, 'fuel_by': self.fuel_by}
 
     def _jakh_requisition_line_values(self, requisition):
         """A product bought for the site: its quantity, times its months when it is time-related (a monthly service)."""
@@ -936,19 +961,33 @@ class MobilisationItem(models.Model):
                 'uom_id': self.product_id.uom_id.id, 'quantity': quantity, 'contract_line_id': contract_line.id}
 
 
+def refuse_raised_unlink(env, field, documents):
+    """What a mobilisation plan raised is cancelled, never deleted, so its items show what became of them."""
+    item = env['jakh.mobilisation.item'].sudo().search([(field, 'in', documents.ids)], limit=1)
+    if item:
+        document = getattr(item, field.split('.')[0]).request_id
+        raise UserError(env._('%(document)s holds what mobilisation plan %(plan)s raised: cancel it rather than delete it or its lines, so '
+                              'the plan shows what became of each item.', document=document.display_name, plan=item.plan_id.name))
+
+
 class EquipmentRequest(models.Model):
     """Requests raised from a mobilisation plan: their need was approved on the plan by its project manager and a
     Construction Director, so the request's project manager review is skipped by its condition and what Fulfil
-    raises for them does not ask the project manager again."""
+    raises for them does not ask the project manager again. That holds only for the need the plan approved: once
+    the request goes back to draft its lines may change, so the project manager reviews it when it is submitted
+    again, and Fulfil asks them again too."""
     _inherit = 'jakh.equipment.request'
 
     mobilisation_plan_id = fields.Many2one('jakh.mobilisation.plan', string='Mobilisation plan', readonly=True, copy=False,
                                            index='btree_not_null', ondelete='restrict')
     origin = fields.Selection([('direct', 'Raised directly'), ('diary', 'From a site diary'), ('mobilisation', 'From a mobilisation plan')],
                               string='Origin', compute='_compute_origin', store=True)
+    plan_need_approved = fields.Boolean(string='Need approved on its plan', readonly=True, copy=False,
+                                        help='Raised and submitted by its mobilisation plan, as the plan\'s approvers approved it. Cleared '
+                                             'when the request goes back to draft: the project manager then reviews it again.')
 
-    # Only the plan sets its link: it skips the project manager's review.
-    _server_fields = BaseEquipmentRequest._server_fields | {'mobilisation_plan_id'}
+    # Only the plan sets its link and its approved need: they skip the project manager's review.
+    _server_fields = BaseEquipmentRequest._server_fields | {'mobilisation_plan_id', 'plan_need_approved'}
 
     @api.depends('mobilisation_plan_id', 'diary_id')
     def _compute_origin(self):
@@ -956,8 +995,27 @@ class EquipmentRequest(models.Model):
             request.origin = 'mobilisation' if request.mobilisation_plan_id else 'diary' if request.diary_id else 'direct'
 
     def _jakh_from_approved_plan(self):
+        """Whether the request still asks for exactly what its approved plan raised: it went straight from the plan
+        to approval, so nobody could change its lines."""
         self.ensure_one()
-        return self.sudo().mobilisation_plan_id.state in APPROVED
+        request = self.sudo()
+        return request.plan_need_approved and request.mobilisation_plan_id.state in APPROVED
+
+    def action_return_to_draft(self):
+        changed = self.filtered(lambda request: request.sudo().plan_need_approved)
+        result = super().action_return_to_draft()
+        for request in changed:
+            request.sudo().write({'plan_need_approved': False})
+            self.env['jakh.audit.event']._append(request.company_id, 'equipment_request.plan_need_cleared', request,
+                                                 {'plan': request.sudo().mobilisation_plan_id.id})
+            request.message_post(body=self.env._('Back in draft, its lines may change: the project manager reviews it when it is submitted '
+                                                 'again, although it was raised from mobilisation plan %s.',
+                                                 request.sudo().mobilisation_plan_id.name))
+        return result
+
+    def unlink(self):
+        refuse_raised_unlink(self.env, 'request_line_id.request_id', self)
+        return super().unlink()
 
     def _jakh_approval_conditions(self):
         conditions = super()._jakh_approval_conditions()
@@ -974,6 +1032,30 @@ class EquipmentRequest(models.Model):
         return self._jakh_from_approved_plan() or super()._jakh_need_reviewed()
 
 
+class EquipmentRequestLine(models.Model):
+    _inherit = 'jakh.equipment.request.line'
+
+    def unlink(self):
+        refuse_raised_unlink(self.env, 'request_line_id', self)
+        return super().unlink()
+
+
+class PurchaseRequest(models.Model):
+    _inherit = 'jakh.purchase.request'
+
+    def unlink(self):
+        refuse_raised_unlink(self.env, 'purchase_line_id.request_id', self)
+        return super().unlink()
+
+
+class PurchaseRequestLine(models.Model):
+    _inherit = 'jakh.purchase.request.line'
+
+    def unlink(self):
+        refuse_raised_unlink(self.env, 'purchase_line_id', self)
+        return super().unlink()
+
+
 class ApprovalRule(models.Model):
     _inherit = 'jakh.approval.rule'
 
@@ -986,9 +1068,11 @@ class ApprovalRule(models.Model):
                                          'condition_code': 'mobilisation_pm_review', 'due_days': 2})
         director = lambda: Command.create({'sequence': 3, 'name': _('Construction Director approval'), 'approver_kind': 'group',
                                            'group_id': group(MANAGER), 'due_days': 2})
+        # The engine posts the rule's name in the plan's history, which the plant team reads: the names carry no amount
+        # (decision 2), the rules' bands do.
         rules['jakh.mobilisation.plan'] = [
-            {'name': _('Mobilisation plans up to 250,000'), 'sequence': 10, 'amount_max': 250000, 'step_ids': [review(), director()]},
-            {'name': _('Mobilisation plans over 250,000'), 'sequence': 20, 'amount_min': 250000.01, 'step_ids': [
+            {'name': _('Mobilisation plans'), 'sequence': 10, 'amount_max': 250000, 'step_ids': [review(), director()]},
+            {'name': _('Mobilisation plans with Finance review'), 'sequence': 20, 'amount_min': 250000.01, 'step_ids': [
                 review(), Command.create({'sequence': 2, 'name': _('Finance review'), 'approver_kind': 'group', 'group_id': group(FINANCE),
                                           'due_days': 2}), director()]},
         ]
@@ -1010,6 +1094,19 @@ class Project(models.Model):
         string='No mobilisation plan', readonly=True, copy=False,
         help='Set for projects that existed before mobilisation plans (1 November 2026), and by a Director for a project that needs '
              'none. The set-up checklist then shows mobilisation as not applicable, unless the project has a plan.')
+
+    # Only the upgrade and a Director's "No plan needed" (audited, as superuser) set the flag that skips the set-up step.
+    @api.model_create_multi
+    def create(self, values_list):
+        if not self.env.su and (has_server_defaults(self.env, {'jakh_mobilisation_na'})
+                                or any('jakh_mobilisation_na' in values for values in values_list)):
+            raise AccessError(self.env._('A Construction Director records that a project needs no mobilisation plan, with its button.'))
+        return super().create(values_list)
+
+    def write(self, values):
+        if 'jakh_mobilisation_na' in values and not self.env.su:
+            raise AccessError(self.env._('A Construction Director records that a project needs no mobilisation plan, with its button.'))
+        return super().write(values)
 
     def _jakh_mobilisation_plan(self):
         """The project's current plan (rejected and cancelled ones aside), read as superuser for statuses."""

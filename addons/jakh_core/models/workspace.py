@@ -64,8 +64,8 @@ EQUIPMENT_REQUESTS = 'jakh_resources.menu_equipment_requests'
 # supplier's bills against the days on hire, and planners see what is hired.
 HIRE_INS = 'jakh_resources.menu_hire_orders'
 # Projects & Budgets › Mobilisation (1 November 2026, plan M3): project managers and planners prepare mobilisation plans
-# from templates, Finance reviews the larger ones and reads them with commercial managers, and the plant team sees what
-# sites will need.
+# from templates, Finance reviews the larger ones and reads them with commercial managers, the plant team sees what
+# sites will need, and Quality / HSE gives the evidence of the HSE plan, induction and fire-safety tasks.
 MOBILISATION = 'jakh_workflow.menu_mobilisation'
 # Reports that left the Reports area on 31 October 2026, and the screens that replaced its removed
 # duplicates (Variation register, Quality / HSE Reporting, Posted Ledger). Every designation that
@@ -141,7 +141,7 @@ DEFAULT_WORKSPACES = {
     'planner': ('project.menu_main_pm', MOBILISATION, 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
                 'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, DIARY_PLANT_HOURS,
                 EQUIPMENT_REQUESTS, HIRE_INS, PROJECTS_ANALYSIS, PLANT_ANALYSIS, SITE_ANALYSIS, REPORTS),
-    'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', REPORTS),
+    'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', MOBILISATION, REPORTS),
     'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
                             'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',

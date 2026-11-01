@@ -49,6 +49,7 @@ mobilisation_plan_planner,Planners prepare mobilisation plans,jakh.mobilisation.
 mobilisation_plan_finance,Finance reads and reviews mobilisation plans,jakh.mobilisation.plan,jakh_core.group_finance,r,
 mobilisation_plan_commercial,Commercial staff read mobilisation plans,jakh.mobilisation.plan,jakh_core.group_commercial,r,
 mobilisation_plan_plant,Plant team reads mobilisation plans,jakh.mobilisation.plan,jakh_core.group_plant,r,
+mobilisation_plan_quality,Quality and HSE read mobilisation plans,jakh.mobilisation.plan,jakh_core.group_quality,r,
 auditor_read_jakh_mobilisation_plan,auditor read jakh mobilisation plan,jakh.mobilisation.plan,jakh_core.group_auditor,r,
 mobilisation_plan_company,Mobilisation plans company scope,jakh.mobilisation.plan,,crud,"[('company_id', 'in', company_ids)]"
 mobilisation_plan_project,Mobilisation plans project scope,jakh.mobilisation.plan,,crud,"[('project_id', 'access', 'read')]"
@@ -59,6 +60,7 @@ mobilisation_task_planner,Planners keep mobilisation tasks,jakh.mobilisation.tas
 mobilisation_task_finance,Finance gives the evidence of its mobilisation tasks,jakh.mobilisation.task,jakh_core.group_finance,ru,
 mobilisation_task_commercial,Commercial staff give the evidence of their mobilisation tasks,jakh.mobilisation.task,jakh_core.group_commercial,ru,
 mobilisation_task_plant,Plant team gives the evidence of its mobilisation tasks,jakh.mobilisation.task,jakh_core.group_plant,ru,
+mobilisation_task_quality,Quality and HSE give the evidence of their mobilisation tasks,jakh.mobilisation.task,jakh_core.group_quality,ru,
 auditor_read_jakh_mobilisation_task,auditor read jakh mobilisation task,jakh.mobilisation.task,jakh_core.group_auditor,r,
 mobilisation_task_company,Mobilisation tasks company scope,jakh.mobilisation.task,,crud,"[('company_id', 'in', company_ids)]"
 mobilisation_task_parent,Mobilisation tasks follow their plan,jakh.mobilisation.task,,crud,"[('plan_id', 'access', 'read')]"
@@ -69,6 +71,7 @@ mobilisation_item_planner,Planners list what mobilisation needs,jakh.mobilisatio
 mobilisation_item_finance,Finance reads what mobilisation needs,jakh.mobilisation.item,jakh_core.group_finance,r,
 mobilisation_item_commercial,Commercial staff read what mobilisation needs,jakh.mobilisation.item,jakh_core.group_commercial,r,
 mobilisation_item_plant,Plant team reads what mobilisation needs,jakh.mobilisation.item,jakh_core.group_plant,r,
+mobilisation_item_quality,Quality and HSE read what mobilisation needs,jakh.mobilisation.item,jakh_core.group_quality,r,
 auditor_read_jakh_mobilisation_item,auditor read jakh mobilisation item,jakh.mobilisation.item,jakh_core.group_auditor,r,
 mobilisation_item_company,Mobilisation items company scope,jakh.mobilisation.item,,crud,"[('company_id', 'in', company_ids)]"
 mobilisation_item_parent,Mobilisation items follow their plan,jakh.mobilisation.item,,crud,"[('plan_id', 'access', 'read')]"

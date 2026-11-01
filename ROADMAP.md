@@ -147,7 +147,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    templates with Dubai permit tasks to verify with the authority, plans approved by the project manager, Finance above a
    band and a Director, one step that raises the equipment request without a second project manager review and draft
    requisitions for what is bought, tasks that complete themselves from the store, guarantees, advance and team, a
-   sixth set-up step after activation that projects from before it show as not applicable). Details: `docs/PLANT.md`.
+   sixth set-up step after activation that projects from before it show as not applicable; review fixes: a plan's request
+   sent back to draft is reviewed again, every item costed before submission, what a plan raised cancelled and never
+   deleted, the team task found from a tender set-up, the no-plan flag set only by a Director's button, Quality / HSE
+   tasks reachable). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

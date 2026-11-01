@@ -31,6 +31,7 @@
                 <field name="equipment_category_id" options="{'no_create': True}"/><field name="product_id" options="{'no_create': True}"/>
                 <field name="quantity"/><field name="prelims_heading"/><field name="charge_type"/><field name="months"/>
                 <field name="preferred_source" optional="show"/>
+                <field name="operator_mode" optional="show" invisible="kind != 'machine'"/><field name="fuel_by" optional="hide" invisible="kind != 'machine'"/>
               </list>
             </field>
           </page>
@@ -161,6 +162,7 @@
                 <field name="date_from" optional="hide"/><field name="date_to" optional="hide"/>
                 <field name="wbs_id" options="{'no_create': True}"/><field name="contract_line_id" options="{'no_create': True}" optional="hide"/>
                 <field name="preferred_source" optional="hide"/>
+                <field name="operator_mode" optional="show" invisible="kind != 'machine'"/><field name="fuel_by" optional="hide" invisible="kind != 'machine'"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="unit_cost" groups="jakh_core.group_financial" optional="show"/>
                 <field name="estimated_cost" groups="jakh_core.group_financial" optional="show" sum="Estimated"/>
@@ -206,9 +208,9 @@
   </record>
 
   <menuitem id="menu_mobilisation" name="Mobilisation" parent="jakh_core.menu_area_projects" sequence="7"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_auditor"/>
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_quality,jakh_core.group_auditor"/>
   <menuitem id="menu_mobilisation_plans" name="Mobilisation plans" parent="menu_mobilisation" action="action_mobilisation_plans" sequence="10"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_auditor"/>
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_plant,jakh_core.group_quality,jakh_core.group_auditor"/>
   <menuitem id="menu_mobilisation_templates" name="Mobilisation templates" parent="menu_mobilisation" action="action_mobilisation_templates" sequence="20"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
 

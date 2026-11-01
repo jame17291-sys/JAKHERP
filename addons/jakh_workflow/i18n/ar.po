@@ -72,6 +72,10 @@ msgstr "أنشئ العقود المرتبطة بدراسة التكاليف م�
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request_line__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request_line__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -128,6 +132,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request_line__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request_line__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1869,22 +1877,12 @@ msgid "Mobilisation plan"
 msgstr "خطة التعبئة والحشد"
 
 #. module: jakh_workflow
+#. odoo-python
 #: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_plans
 #: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_plans
+#: code:addons/jakh_workflow/mobilisation.py:0
 msgid "Mobilisation plans"
 msgstr "خطط التعبئة والحشد"
-
-#. module: jakh_workflow
-#. odoo-python
-#: code:addons/jakh_workflow/mobilisation.py:0
-msgid "Mobilisation plans over 250,000"
-msgstr "خطط التعبئة والحشد فوق 250,000"
-
-#. module: jakh_workflow
-#. odoo-python
-#: code:addons/jakh_workflow/mobilisation.py:0
-msgid "Mobilisation plans up to 250,000"
-msgstr "خطط التعبئة والحشد حتى 250,000"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
@@ -1993,6 +1991,9 @@ msgstr "لا حاجة لخطة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__state__na
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_mobilise__na
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__fuel_by__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__fuel_by__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__fuel_by__na
 msgid "Not applicable"
 msgstr "لا ينطبق"
 
@@ -2902,3 +2903,125 @@ msgstr "تُنجز «%(task)s» تلقائيًا عندما يتحقق ما يل
 #: code:addons/jakh_workflow/mobilisation.py:0
 msgid "“%(task)s”: %(state)s by %(user)s."
 msgstr "«%(task)s»: %(state)s بواسطة %(user)s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%(document)s holds what mobilisation plan %(plan)s raised: cancel it rather than delete it or its lines, so the plan shows what became of each item."
+msgstr "يضم %(document)s ما أنشأته خطة التعبئة والحشد %(plan)s: ألغِه بدلًا من حذفه أو حذف بنوده، لتُظهر الخطة ما آل إليه كل بند."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "A Construction Director records that a project needs no mobilisation plan, with its button."
+msgstr "يسجّل مدير الإنشاءات أن المشروع لا يحتاج إلى خطة تعبئة وحشد، بالزر المخصص لذلك."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Back in draft, its lines may change: the project manager reviews it when it is submitted again, although it was raised from mobilisation plan %s."
+msgstr "عاد إلى المسودة وقد تتغير بنوده: لذلك يراجعه مدير المشروع عند تقديمه مرة أخرى، مع أنه أُنشئ من خطة التعبئة والحشد %s."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_equipment_request
+msgid "Equipment and tool request"
+msgstr "طلب معدات وأدوات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__fuel_by
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__fuel_by
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__fuel_by
+msgid "Fuel by"
+msgstr "الوقود على"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Give the estimated unit cost of %s: the plan's approval route depends on its estimated internal cost."
+msgstr "أدخل التكلفة التقديرية للوحدة لـ %s: يتوقف مسار اعتماد الخطة على تكلفتها الداخلية التقديرية."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_equipment_request_line
+msgid "Machine or item on an equipment and tool request"
+msgstr "آلة أو مادة في طلب معدات وأدوات"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Mobilisation plans with Finance review"
+msgstr "خطط التعبئة والحشد مع مراجعة المالية"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__plan_need_approved
+msgid "Need approved on its plan"
+msgstr "الاحتياج معتمد في خطته"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__operator_mode__none
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__operator_mode__none
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__operator_mode__none
+msgid "No operator"
+msgstr "بدون مشغّل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__operator_mode
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__operator_mode
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__operator_mode
+msgid "Operator"
+msgstr "المشغّل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__operator_mode__own
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__operator_mode__own
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__operator_mode__own
+msgid "Our operator"
+msgstr "مشغّلنا"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__operator_mode
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__operator_mode
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__operator_mode
+msgid "Our operator is labour, booked and costed through timesheets; under wet hire, the supplier's."
+msgstr "مشغّلنا عمالة تُحجز وتُكلَّف عبر الجداول الزمنية؛ وفي الاستئجار مع المشغّل يكون مشغّل المورد."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_purchase_request
+msgid "Project purchase requisition"
+msgstr "طلب شراء للمشروع"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_purchase_request_line
+msgid "Project requested quantity"
+msgstr "الكمية المطلوبة للمشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_equipment_request__plan_need_approved
+msgid "Raised and submitted by its mobilisation plan, as the plan's approvers approved it. Cleared when the request goes back to draft: the project manager then reviews it again."
+msgstr "أنشأته خطة التعبئة والحشد وقدّمته كما اعتمده معتمدو الخطة. يُلغى عند إعادة الطلب إلى المسودة: فيراجعه مدير المشروع مرة أخرى."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__fuel_by__company
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__fuel_by__company
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__fuel_by__company
+msgid "The company"
+msgstr "الشركة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__fuel_by__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__fuel_by__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__fuel_by__supplier
+msgid "The supplier"
+msgstr "المورد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__operator_mode__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__operator_mode__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__operator_mode__supplier
+msgid "The supplier's operator"
+msgstr "مشغّل المورد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "“%s” is marked: reopen it before removing it, so its evidence goes with it."
+msgstr "حُددت حالة «%s»: أعد فتحها قبل حذفها، لتُحذف أدلتها معها."
