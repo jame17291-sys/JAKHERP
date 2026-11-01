@@ -50,6 +50,27 @@ def _percent(numerator, denominator):
     return float(_number(numerator) * 100 / _number(denominator)) if denominator > 0 else None
 
 
+def physical_progress(rows, latest, unmeasured):
+    """(physical progress in %, or None; WBS line ids without accepted progress; total weight) of one project's
+    CVR ``rows``: the latest accepted progress of each line (``latest``: {wbs id: status}) weighted by its
+    original budget, leaving out the ``unmeasured`` WBS line ids. Missing progress is not silently treated as 0%
+    or excluded from a total."""
+    weighted = Decimal(0)
+    total_weight = Decimal(0)
+    missing = []
+    for row in rows:
+        weight = _number(row['original_budget'])
+        if weight <= 0 or row['wbs_id'] in unmeasured:
+            continue
+        total_weight += weight
+        status = latest.get(row['wbs_id'])
+        if status:
+            weighted += weight * _number(status.progress_percent)
+        else:
+            missing.append(row['wbs_id'])
+    return (float(weighted / total_weight) if total_weight > 0 and not missing else None), missing, total_weight
+
+
 def _location_building(location):
     """Use actual location ancestry; never infer a building from a WBS label."""
     seen = set()
@@ -122,21 +143,7 @@ class ConstructionControl(models.AbstractModel):
         for project in projects:
             rows = rows_by_project[project.id]
             totals = _totals(rows)
-            weighted = Decimal(0)
-            total_weight = Decimal(0)
-            missing = []
-            for row in rows:
-                weight = _number(row['original_budget'])
-                if weight <= 0 or row['wbs_id'] in unmeasured:
-                    continue
-                total_weight += weight
-                status = latest[project.id].get(row['wbs_id'])
-                if status:
-                    weighted += weight * _number(status.progress_percent)
-                else:
-                    missing.append(row['wbs_id'])
-            # Missing progress is not silently treated as 0% or excluded from a total.
-            physical = float(weighted / total_weight) if total_weight > 0 and not missing else None
+            physical, missing, total_weight = physical_progress(rows, latest[project.id], unmeasured)
             unbilled = unbilled_by_project.get(project.id, [])
             totals.update({
                 'physical_percent': physical,
@@ -152,6 +159,21 @@ class ConstructionControl(models.AbstractModel):
             })
             summaries[project.id] = totals
         return summaries
+
+    @api.model
+    def _physical_percent(self, project, as_of, unmeasured=()):
+        """The accepted physical progress of one ``project`` at ``as_of``, measured as ``_summaries`` measures it
+        but also leaving out the ``unmeasured`` WBS line ids; None while a measured line has none. The caller
+        scopes the project."""
+        as_of = fields.Date.to_date(as_of)
+        rows = self.env['jakh.project.control.report']._calculation_rows_many(project, as_of)[project.id]
+        latest = {}
+        for status in self.env['jakh.project.schedule.progress'].search([
+                ('project_id', '=', project.id), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of)], order='as_of_date desc,id desc'):
+            latest.setdefault(status.wbs_id.id, status)
+        excluded = set(unmeasured) | set(self.env['jakh.wbs'].sudo().search([
+            ('project_id', '=', project.id), ('jakh_exclude_from_progress', '=', True)]).ids)
+        return physical_progress(rows, latest, excluded)[0]
 
     @api.model
     def _collections(self, project, as_of):

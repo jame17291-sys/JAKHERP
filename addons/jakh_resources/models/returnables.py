@@ -271,7 +271,7 @@ class ResourceCharge(models.Model):
         charge = Charge.create({
             'company_id': company.id, 'project_id': project.id, 'wbs_id': wbs.id, 'kind': 'returnable', 'product_id': product.id,
             'stock_location_id': location.id, 'period_start': start, 'period_end': end, 'basis': rate.basis, 'quantity_source': 'period',
-            'quantity': quantity, 'unit_rate': rate.unit_rate, 'amount': amount, 'cost_type': product_cost_type(product, wbs),
+            'quantity': quantity, 'unit_rate': rate.unit_rate, 'rate_id': rate.id, 'amount': amount, 'cost_type': product_cost_type(product, wbs),
             'cost_source': 'internal_hire', 'prepared_by': self.env.uid, 'prepared_at': fields.Datetime.now()})
         charge._jakh_post()
         return charge

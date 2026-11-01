@@ -20681,8 +20681,38 @@ msgstr "تاريخ التحقق"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/contract_measurement.py:0
-msgid "Actual cost to date plus %(markup)s%% markup: %(percent)s%% of the item's value."
-msgstr "التكلفة الفعلية حتى تاريخه مضافاً إليها هامش %(markup)s%%: %(percent)s%% من قيمة البند."
+msgid "Actual cost to date with its markup, over the item's rate."
+msgstr "التكلفة الفعلية حتى تاريخه مضافاً إليها هامشها، مقسومة على سعر البند."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "It is past its duration; approved variations cover the extension."
+msgstr "تجاوز مدته؛ وتغطي أوامر التغيير المعتمدة التمديد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "It is above the item's value; approved variations cover the difference."
+msgstr "تتجاوز قيمة البند؛ وتغطي أوامر التغيير المعتمدة الفرق."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Attach the evidence to the milestone itself: a file that belongs to another record is not locked with it."
+msgstr "أرفق الدليل بالمعلم الرئيسي نفسه: الملف الذي يخص سجلاً آخر لا يُقفل معه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "A submitted certificate includes this milestone: return the certificate for correction before reopening it."
+msgstr "يتضمن مستخلص مقدَّم هذا المعلم الرئيسي: أعد المستخلص للتصحيح قبل إعادة فتح المعلم."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Mobilisation certified to date is above the contract's cap before completion."
+msgstr "ما أُدرج في المستخلصات حتى تاريخه للتعبئة والحشد يتجاوز الحد الأقصى في العقد قبل الإنجاز."
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__reimbursable_markup_percent

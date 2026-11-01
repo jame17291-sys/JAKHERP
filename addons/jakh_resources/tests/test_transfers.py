@@ -723,3 +723,39 @@ class TestTransfers(TransactionCase):
             user = self.env['res.users'].search([('login', '=', login)])
             sections = self.env['jakh.report.catalogue'].with_user(user).get_catalogue()
             self.assertIn('Q08', {entry['code'] for section in sections for entry in section['entries']})
+
+    def test_reimbursable_items_bill_the_card_they_were_charged_with(self):
+        """A reimbursable contract item bills items on loan at the client rate of the card each month was charged with
+        (plan M2): retiring that card, the way Finance changes a rate, or approving another from the same day re-prices
+        nothing already charged."""
+        card = self.card(product_category_id=self.scaffolding.id, basis='day', unit_rate=2, client_rate=3)
+        self.lend(drills=0)
+        location = self.site_b.jakh_returnable_location_id
+        self.Charges.with_user(self.plant).action_jakh_prepare_charges()
+        september = self.Charges.search([('product_id', '=', self.tube.id), ('stock_location_id', '=', location.id),
+                                         ('period_start', '=', date(2026, 9, 1))])
+        self.assertEqual((september.quantity, september.amount, september.rate_id), (720, 1440, card))
+        self.assertNotIn('rate_id', self.Charges.with_user(self.plant).fields_get())
+        september.feed_id.with_user(self.finance).action_accept()
+        income = self.env['account.account'].create({'name': 'QA site B revenue', 'code': 'QTR906', 'account_type': 'income',
+                                                     'company_ids': [Command.set(self.company.ids)]})
+        sales = self.env['account.journal'].create({'name': 'QA site B sales', 'code': 'QTRS', 'type': 'sale', 'company_id': self.company.id,
+                                                    'default_account_id': income.id})
+        contract = self.env['jakh.project.contract'].with_user(self.director).create({
+            'name': 'QA site B reimbursable', 'project_id': self.site_b.id, 'partner_id': self.haulier.id, 'journal_id': sales.id,
+            'income_account_id': income.id,
+            'line_ids': [Command.create({'code': 'QA-B-RB', 'name': 'Reimbursable access scaffold', 'wbs_id': self.prelims_b.id, 'quantity': 1,
+                                         'unit_price': 100000, 'uom_id': self.tube.uom_id.id, 'measurement_method': 'reimbursable',
+                                         'reimbursable_markup_percent': 10})]})
+        contract.action_activate()
+        certificate = self.env['jakh.payment.certificate'].with_user(self.director).create({
+            'name': 'QA site B certificate', 'contract_id': contract.id, 'date': date(2026, 9, 30)})
+        certificate.action_prepare_lines()
+        row = certificate.line_ids
+        # 720 item days at the client's 3 a day, without markup.
+        self.assertEqual((row.sudo().proposed_value, row.cumulative_quantity), (2160, 0.0216))
+        card.with_user(self.finance).action_retire()
+        self.card(product_category_id=self.scaffolding.id, basis='month', unit_rate=40, client_rate=90, date_from=date(2026, 8, 1))
+        certificate.action_propose_quantities()
+        self.assertEqual((row.sudo().proposed_value, row.cumulative_quantity), (2160, 0.0216))
+        self.assertNotIn('no client rate', row.proposal_basis)

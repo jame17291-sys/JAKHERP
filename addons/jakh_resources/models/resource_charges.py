@@ -125,6 +125,11 @@ class ResourceCharge(models.Model):
                                          'rates already charge every day on site.')
     unit_rate = fields.Monetary(string='Rate', readonly=True, groups=FINANCIAL, aggregator=False)
     standby_rate = fields.Monetary(string='Standby rate', readonly=True, groups=FINANCIAL, aggregator=False)
+    # The card the charge was priced with, kept so a reimbursable contract item bills it at that card's client rate
+    # whatever cards are approved or retired later (1 November 2026, plan M2).
+    rate_id = fields.Many2one('jakh.equipment.rate', string='Internal rate card', readonly=True, ondelete='restrict', groups=FINANCIAL,
+                              help='The approved card the charge was priced with: the booking\'s card frozen at allocation, or for '
+                                   'returnable items their category\'s card in force on the charge\'s first day.')
     amount = fields.Monetary(string='Amount', readonly=True, groups=FINANCIAL)
     amount_by_finance = fields.Boolean(string='Amount set by Finance', readonly=True,
                                        help='The booking\'s actual cost Finance set with a reason, charged once for the whole booking.')
@@ -212,7 +217,7 @@ class ResourceCharge(models.Model):
             'quantity_source': row['quantity_source'], 'quantity': row['quantity'], 'minimum_added': row['minimum_added'],
             'worked_hours': row['worked_hours'], 'idle_hours': row['idle_hours'], 'standby_hours': row['standby_hours'],
             'standby_quantity': row['standby_quantity'], 'unit_rate': booking.unit_rate, 'standby_rate': booking.standby_rate,
-            'amount': row['amount'], 'amount_by_finance': row.get('amount_by_finance', False),
+            'rate_id': booking.sudo().rate_id.id, 'amount': row['amount'], 'amount_by_finance': row.get('amount_by_finance', False),
             # A correction is reported where its original was, whatever the machine's category says now.
             'cost_type': correction_of.cost_type if correction_of else resource._jakh_cost_type(),
             'cost_source': correction_of.cost_source if correction_of else booking._jakh_cost_source(),

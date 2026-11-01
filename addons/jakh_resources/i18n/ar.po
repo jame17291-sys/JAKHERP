@@ -3559,8 +3559,14 @@ msgstr "التأمين"
 #. module: jakh_resources
 #: model:ir.model,name:jakh_resources.model_jakh_equipment_rate
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__rate_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__rate_id
 msgid "Internal rate card"
 msgstr "بطاقة سعر داخلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_charge__rate_id
+msgid "The approved card the charge was priced with: the booking's card frozen at allocation, or for returnable items their category's card in force on the charge's first day."
+msgstr "البطاقة المعتمدة التي سُعّر بها الرسم: بطاقة الحجز المثبّتة عند التخصيص، أو للمواد المرتجعة بطاقة فئتها السارية في أول يوم من الرسم."
 
 #. module: jakh_resources
 #. odoo-python

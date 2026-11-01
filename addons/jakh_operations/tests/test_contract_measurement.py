@@ -1,8 +1,11 @@
 """Contract measurement methods (1 November 2026, plan M2; critique 49). Fresh synthetic database only: each method
-proposes its cumulative quantity on a certificate (milestones achieved, months elapsed or physical progress, accepted
-progress, actual cost plus markup); a proposal never passes the contract quantity and says when the item needs a
-variation; the QS can still change it within the existing checks; milestones are set in Finance configuration,
-confirmed with evidence and frozen once certified; mobilisation above the contract's cap warns before completion."""
+proposes its cumulative quantity on a certificate (milestones achieved, months elapsed or the physical progress of the
+lines a schedule measures, accepted progress, actual cost plus markup without allocated overhead, rounded down); a
+proposal never passes the contract quantity and says when the item needs a variation, until approved variations cover
+it, without amounts or markups; the QS can still change it within the existing checks; milestones are set in Finance
+configuration, confirmed with evidence that is then locked, certified only when a certificate bills them, and not
+reopened while a submitted certificate waits; mobilisation above the contract's cap warns before completion, with its
+figures for financial users only."""
 from datetime import date
 
 from odoo import Command
@@ -64,11 +67,11 @@ class TestContractMeasurement(TransactionCase):
         certificate.with_user(self.finance).action_approve()
         self.assertEqual(certificate.state, 'approved')
 
-    def _fact(self, wbs, amount, key, day, contract_line=None):
+    def _fact(self, wbs, amount, key, day, contract_line=None, **values):
         return self.env['jakh.project.control.entry'].with_user(self.director)._record(
             name='QA cost ' + key, company=self.company, project=wbs.project_id, wbs=wbs, entry_type='actual_cost', amount=amount,
             source_model=wbs._name, source_id=wbs.id, source_key='qa-measure:' + key, entry_date=day,
-            contract=contract_line.contract_id if contract_line else False, contract_line=contract_line or False)
+            contract=contract_line.contract_id if contract_line else False, contract_line=contract_line or False, **values)
 
     def _progress(self, wbs, percent, day):
         status = self.env['jakh.project.schedule.progress'].with_user(self.director).create({
@@ -77,6 +80,14 @@ class TestContractMeasurement(TransactionCase):
         status.action_submit()
         status.action_accept()
         return status
+
+    def _confirm(self, milestone, day):
+        """The project manager records the day and evidence of a milestone, and the QS confirms it achieved."""
+        milestone.with_user(self.pm).write({'achieved_on': day, 'evidence_note': 'QA site photographs'})
+        attachment = self.env['ir.attachment'].with_user(self.pm).create({'name': 'QA photo.jpg', 'raw': b'synthetic',
+                                                                          'res_model': milestone._name, 'res_id': milestone.id})
+        milestone.with_user(self.pm).write({'evidence_ids': [Command.set(attachment.ids)]})
+        milestone.with_user(self.qs).action_confirm_achieved()
 
     def test_lump_sum_proposes_the_milestones_achieved(self):
         wbs = self._wbs('QA-LS')
@@ -106,15 +117,21 @@ class TestContractMeasurement(TransactionCase):
         first.with_user(self.pm).write({'achieved_on': date(2026, 10, 10)})
         with self.assertRaisesRegex(UserError, 'evidence'), self.cr.savepoint():
             first.with_user(self.pm).action_confirm_achieved()
-        evidence = self.env['ir.attachment'].with_user(self.pm).create({'name': 'QA cabins handover.pdf', 'raw': b'synthetic',
-                                                                        'res_model': first._name, 'res_id': first.id})
+        # A file of another record is not locked with the milestone, so it cannot be its evidence.
+        letter = self.env['ir.attachment'].with_user(self.director).create({'name': 'QA project letter.pdf', 'raw': b'synthetic',
+                                                                            'res_model': self.project._name, 'res_id': self.project.id})
+        first.with_user(self.pm).write({'evidence_ids': [Command.set(letter.ids)]})
+        with self.assertRaisesRegex(UserError, 'milestone itself'), self.cr.savepoint():
+            first.with_user(self.pm).action_confirm_achieved()
+        # A file uploaded before it was linked to anything becomes the milestone's own when it is confirmed.
+        evidence = self.env['ir.attachment'].with_user(self.pm).create({'name': 'QA cabins handover.pdf', 'raw': b'synthetic'})
         first.with_user(self.pm).write({'evidence_ids': [Command.set(evidence.ids)]})
         with self.assertRaises(AccessError), self.cr.savepoint():
             first.with_user(self.engineer).action_confirm_achieved()
         with self.assertRaises(AccessError), self.cr.savepoint():
             first.with_user(self.pm).write({'state': 'achieved'})
         first.with_user(self.pm).action_confirm_achieved()
-        self.assertEqual((first.state, first.achieved_by), ('achieved', self.pm))
+        self.assertEqual((first.state, first.achieved_by, evidence.res_model, evidence.res_id), ('achieved', self.pm, first._name, first.id))
         with self.assertRaises(UserError), self.cr.savepoint():
             first.with_user(self.pm).write({'achieved_on': date(2026, 10, 11)})
         # The certificate proposes the share achieved by its date; the QS can still change it, but not the proposal.
@@ -128,28 +145,57 @@ class TestContractMeasurement(TransactionCase):
             row.with_user(self.qs).write({'proposed_quantity': 1})
         certificate.with_user(self.qs).action_propose_quantities()
         self.assertEqual(row.cumulative_quantity, 0.3)
-        self._approve(certificate)
+        # Confirmed evidence is locked: its files cannot be deleted or replaced, by the project manager or anyone.
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            evidence.with_user(self.pm).unlink()
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            evidence.with_user(self.pm).write({'raw': b'replaced'})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self.env['ir.attachment'].with_user(self.pm).create({'name': 'QA late photo.jpg', 'raw': b'synthetic',
+                                                                 'res_model': first._name, 'res_id': first.id})
+        # While the certificate that bills it waits for approval, the milestone cannot be reopened.
+        certificate.with_user(self.qs).action_submit()
+        with self.assertRaisesRegex(UserError, 'return the certificate for correction'), self.cr.savepoint():
+            first.with_user(self.pm).action_reopen()
+        # A milestone confirmed after the certificate was prepared is not billed by it, so its approval leaves it achieved.
+        self._confirm(second, date(2026, 10, 20))
+        certificate.with_user(self.finance).action_approve()
+        self.assertEqual(certificate.state, 'approved')
         self.assertEqual((first.state, first.certified_on, first.certificate_id), ('certified', date(2026, 10, 31), certificate))
-        self.assertEqual((second.state, third.state), ('planned', 'planned'))
+        self.assertEqual((second.state, second.certificate_id, third.state), ('achieved', self.env['jakh.payment.certificate'], 'planned'))
         with self.assertRaises(UserError), self.cr.savepoint():
             first.with_user(self.pm).action_reopen()
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            evidence.with_user(self.pm).unlink()
         events = self.env['jakh.audit.event'].search([('resource_model', '=', first._name), ('resource_id', '=', first.id)])
         self.assertEqual(set(events.mapped('operation')), {'contract_milestone.achieved', 'contract_milestone.certified'})
-        # A milestone achieved earlier but confirmed after the first certificate is proposed on the next one; a
-        # confirmation can be undone until a certificate certifies it.
-        for milestone in (second, third):
-            milestone.with_user(self.pm).write({'achieved_on': date(2026, 10, 25), 'evidence_note': 'QA site photographs'})
-            attachment = self.env['ir.attachment'].with_user(self.pm).create({'name': 'QA photo.jpg', 'raw': b'synthetic',
-                                                                              'res_model': milestone._name, 'res_id': milestone.id})
-            milestone.with_user(self.pm).write({'evidence_ids': [Command.set(attachment.ids)]})
-            milestone.with_user(self.qs).action_confirm_achieved()
+        # A confirmation can be undone until a certificate certifies it, and its evidence corrected again.
+        self._confirm(third, date(2026, 10, 25))
         third.with_user(self.pm).action_reopen()
         self.assertEqual((third.state, third.achieved_by), ('planned', self.env['res.users']))
+        third.evidence_ids.with_user(self.pm).unlink()
+        self.assertFalse(third.evidence_ids)
+        # The next certificate proposes what was achieved; where the QS certifies less (the Engineer has not accepted
+        # its evidence), the milestone it leaves out stays achieved.
         later = self._certificate(contract, date(2026, 11, 1))
         self.assertEqual((later.line_ids.cumulative_quantity, later.line_ids.proposal_basis),
                          (0.8, '2 of 3 milestones achieved: 80% of the item.'))
+        later.line_ids.with_user(self.qs).write({'cumulative_quantity': 0.3})
         self._approve(later)
-        self.assertEqual((second.state, second.certified_on, third.state), ('certified', date(2026, 11, 1), 'planned'))
+        self.assertEqual((second.state, second.certificate_id), ('achieved', self.env['jakh.payment.certificate']))
+        last = self._certificate(contract, date(2026, 11, 1))
+        self.assertEqual(last.line_ids.cumulative_quantity, 0.8)
+        self._approve(last)
+        self.assertEqual((second.state, second.certified_on, second.certificate_id, third.state),
+                         ('certified', date(2026, 11, 1), last, 'planned'))
+        # Milestones of a contract still in Finance configuration go with their evidence.
+        draft = self._contract([{'code': 'LS2', 'name': 'Second establishment', 'wbs_id': wbs.id, 'quantity': 1, 'unit_price': 100,
+                                 'measurement_method': 'lump_sum'}])
+        planned = Milestone.with_user(self.qs).create({'contract_line_id': draft.line_ids.id, 'name': 'QA planned', 'percent': 100})
+        photo = self.env['ir.attachment'].with_user(self.qs).create({'name': 'QA plan.jpg', 'raw': b'synthetic',
+                                                                     'res_model': planned._name, 'res_id': planned.id})
+        planned.with_user(self.qs).unlink()
+        self.assertFalse(photo.exists())
 
     def test_time_related_follows_months_elapsed_or_progress_and_stops_at_its_duration(self):
         self.assertEqual(months_elapsed(date(2026, 1, 1), date(2026, 3, 31)), 3)
@@ -175,19 +221,44 @@ class TestContractMeasurement(TransactionCase):
         self.assertIn('through a variation', row.proposal_basis)
         self._approve(later)
         self.assertTrue(later.message_ids.filtered(lambda message: 'Items that need a variation to certify more: TR.' in message.body))
-        # Where the contract says so, time-related items follow the project's physical progress instead.
+        # Once an approved owner variation on the item covers the extension, it no longer asks for one: three months
+        # past its duration at 10,000 a month, the variation certified through its own line.
+        def extend(months, day):
+            extension = self.env['jakh.project.variation'].with_user(self.director).create({
+                'name': 'QA extension of time', 'variation_type': 'owner', 'project_id': self.project.id, 'wbs_id': wbs.id,
+                'contract_id': contract.id, 'contract_line_id': contract.line_ids.id, 'quantity': months, 'unit_price': 10000,
+                'uom_id': self.unit.id, 'date': day, 'description': 'QA months of site staff.'})
+            extension.action_submit()
+            extension.with_user(self.qs).action_price()
+            extension.with_user(self.finance).action_approve()
+
+        extend(2, date(2026, 10, 15))
+        short = self._certificate(contract, date(2026, 10, 31))
+        self.assertTrue(short.line_ids.needs_variation, 'two months do not cover three')
+        extend(1, date(2026, 10, 20))
+        short.with_user(self.qs).action_propose_quantities()
+        self.assertEqual((short.line_ids.cumulative_quantity, short.line_ids.needs_variation, short.variation_warning), (12, False, False))
+        self.assertIn('approved variations cover the extension', short.line_ids.proposal_basis)
+        # Where the contract says so, time-related items follow the project's physical progress instead, measured on
+        # the lines a schedule measures: not the item's own line, nor a preliminaries line.
         project = self._project('QA measured progress')
         staff = self._wbs('QA-TP', budget=1000, project=project)
+        works = self._wbs('QA-TW', budget=3000, project=project)
+        self._wbs('QA-TE', budget=500, project=project, jakh_is_prelims=True, prelims_charge_type='fixed')
         by_progress = self._contract([{'code': 'TP', 'name': 'Site staff by progress', 'wbs_id': staff.id, 'quantity': 12, 'unit_price': 1000,
-                                       'measurement_method': 'time_related'}], project=project, time_related_basis='progress')
+                                       'measurement_method': 'time_related'},
+                                      {'code': 'TW', 'name': 'Frame', 'wbs_id': works.id, 'quantity': 10, 'unit_price': 300}],
+                                     project=project, time_related_basis='progress')
         by_progress.action_activate()
         waiting = self._certificate(by_progress, date(2026, 10, 31))
-        self.assertEqual(waiting.line_ids.cumulative_quantity, 0)
-        self.assertIn('no complete physical progress', waiting.line_ids.proposal_basis)
-        self._progress(staff, 40, date(2026, 10, 15))
+        row = waiting.line_ids.filtered(lambda line: line.contract_line_id.code == 'TP')
+        self.assertEqual(row.cumulative_quantity, 0)
+        self.assertIn('no complete physical progress', row.proposal_basis)
+        self._progress(works, 40, date(2026, 10, 15))
         waiting.with_user(self.qs).action_propose_quantities()
-        self.assertEqual((waiting.line_ids.cumulative_quantity, waiting.line_ids.proposal_basis),
-                         (4.8, 'Physical progress of the project: 40%.'))
+        self.assertEqual((row.cumulative_quantity, row.proposal_basis), (4.8, 'Physical progress of the project: 40%.'))
+        # The dashboard's measure still waits for every budgeted line.
+        self.assertIsNone(self.env['jakh.construction.control'].sudo()._summaries(project, date(2026, 10, 31))[project.id]['physical_percent'])
 
     def test_percent_complete_follows_the_accepted_progress_of_its_wbs_line(self):
         wbs = self._wbs('QA-PC')
@@ -226,27 +297,41 @@ class TestContractMeasurement(TransactionCase):
         # The item is alone on its WBS line: cost there that names no item is its cost too.
         self._fact(wbs, 2000, 'rb-2', date(2026, 9, 20))
         self._fact(wbs, 700, 'rb-later', date(2026, 10, 5))
-        # A site engineer prepares the certificate without reading what it is worth.
+        # Head-office overhead allocated to the line is never billed to the client.
+        self._fact(wbs, 50000, 'rb-overhead', date(2026, 9, 25), cost_type='overhead')
+        # A contract still in Finance configuration with an item on the same line does not change what this one bills.
+        self._contract([{'code': 'RX', 'name': 'Draft item on the same line', 'wbs_id': wbs.id, 'quantity': 1, 'unit_price': 100}])
+        # A site engineer prepares the certificate without reading what it is worth, nor its markup.
         certificate = self._certificate(contract, date(2026, 9, 30), user=self.engineer)
         row = certificate.line_ids
         self.assertEqual((row.cumulative_quantity, row.needs_variation), (0.55, False))
-        self.assertEqual(row.proposal_basis, "Actual cost to date plus 10% markup: 55% of the item's value.")
+        self.assertEqual(row.with_user(self.engineer).proposal_basis, "Actual cost to date with its markup, over the item's rate.")
         self.assertEqual(row.with_user(self.qs).proposed_value, 5500)
         self.assertNotIn('proposed_value', row.with_user(self.engineer).fields_get())
         self._approve(certificate)
-        # Cost and markup past the item's value: the proposal stops at the contract quantity and asks for a variation.
+        # Cost and markup past the item's value: the proposal stops at the contract quantity and asks for a variation,
+        # without saying by how much.
         self._fact(wbs, 6000, 'rb-3', date(2026, 10, 20))
         later = self._certificate(contract, date(2026, 10, 31))
         row = later.line_ids
         self.assertEqual((row.cumulative_quantity, row.needs_variation, later.variation_warning), (1, True, 'RB'))
         self.assertEqual(row.sudo().proposed_value, 12870)
-        self.assertIn('128.7% of the item', row.proposal_basis)
         self.assertIn('needs a variation', row.proposal_basis)
+        self.assertNotIn('%', row.proposal_basis)
         # The existing check still refuses more than the contract quantity.
         row.with_user(self.qs).write({'cumulative_quantity': 1.2})
         later.with_user(self.qs).action_submit()
         with self.assertRaises(UserError), self.cr.savepoint():
             later.with_user(self.finance).action_approve()
+        # A quantity holds six decimals: it is rounded down, so the client is never billed above cost plus markup.
+        lump = self._wbs('QA-RD', budget=3000000)
+        sum_contract = self._contract([{'code': 'RD', 'name': 'Reimbursable provisional sum', 'wbs_id': lump.id, 'quantity': 1,
+                                        'unit_price': 2000000, 'measurement_method': 'reimbursable'}])
+        sum_contract.action_activate()
+        self._fact(lump, 1234567.89, 'rd-1', date(2026, 10, 10), contract_line=sum_contract.line_ids)
+        rounded = self._certificate(sum_contract, date(2026, 10, 31)).line_ids
+        self.assertEqual((rounded.cumulative_quantity, rounded.sudo().proposed_value), (0.617283, 1234567.89))
+        self.assertLessEqual(rounded.cumulative_quantity * 2000000, 1234567.89)
 
     def test_activation_checks_and_terms_fixed_once_active(self):
         wbs = self._wbs('QA-AC')
@@ -294,9 +379,12 @@ class TestContractMeasurement(TransactionCase):
                    'before completion.')
         self.assertEqual(certificate.with_user(self.qs).mobilisation_warning, warning)
         self.assertNotIn('mobilisation_warning', certificate.with_user(self.engineer).fields_get())
-        # A warning, not a block: the certificate goes on, and its history says so.
+        # A warning, not a block: the certificate goes on, and its history says so without the figures, which everyone
+        # who reads the certificate (site engineers too) reads.
         self._approve(certificate)
-        self.assertEqual(len(certificate.message_ids.filtered(lambda message: '16.67% of the revised contract value' in message.body)), 2)
+        notes = certificate.sudo().message_ids.mapped('body')
+        self.assertEqual(len([body for body in notes if 'Mobilisation certified to date is above the contract' in body]), 2)
+        self.assertFalse([body for body in notes if '16.67' in body or '10%' in body])
         # From completion (an approved final account) it no longer warns.
         account = self.env['jakh.project.final.account'].with_user(self.director).create({
             'name': 'QA final account', 'contract_id': contract.id, 'reason': 'QA completion'})

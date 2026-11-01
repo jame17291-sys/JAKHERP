@@ -141,7 +141,9 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    contract's six decimals); S11 contract measurement methods (remeasured, lump sum by milestones with evidence,
    time-related by months or progress, % complete, reimbursable at cost plus markup with owned plant at client
    rates; certificates propose each item's quantity, stop at the contract quantity and flag items that need a
-   variation; a mobilisation cap that warns before completion). Details: `docs/PLANT.md`.
+   variation; a mobilisation cap that warns before completion; review fixes: charges keep the card they were priced
+   with, overhead never billed on reimbursable items, milestone evidence locked and milestones certified only when
+   billed, no markups or mobilisation figures in text everyone reads). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

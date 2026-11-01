@@ -1,7 +1,8 @@
 """Company plant on reimbursable contract items (1 November 2026, plan M2; critique 49). Fresh synthetic database only:
 a reimbursable item bills owned plant at the client rate of the internal rate card its charge was priced with, without
 markup; internal cost rates are never billed, so a charge whose card has no client rate is left out and named; other
-cost takes the markup; a credit correction lowers the bill; client rates are financial data on the card."""
+cost takes the markup; a credit correction lowers the bill, and so does Finance's own credit of a charge's feed, in proportion;
+client rates are financial data on the card, which each charge keeps."""
 from datetime import date, datetime, time, timedelta
 
 from odoo import Command
@@ -121,3 +122,22 @@ class TestReimbursablePlant(TransactionCase):
         expected = 1100 + round(sum(crane.charge_ids.filtered(lambda charge: charge.state == 'accepted').mapped('quantity')) * 40000, 2)
         self.assertAlmostEqual(row.sudo().proposed_value, expected, places=2)
         self.assertLess(row.sudo().proposed_value, 21100)
+        # Finance's own credit of a fifth of the crane's September cost (a feed correction, with no charge of its own)
+        # takes a fifth of that charge's client value off the bill: 4,000 of 20,000.
+        september = crane.sudo().charge_ids.filtered(lambda charge: charge.period_start.month == 9 and not charge.correction_of_id)
+        original = september.feed_id
+        before = row.sudo().proposed_value
+        correction = self.env['jakh.project.actual.feed'].with_user(self.finance).create({
+            'name': 'QA credit ' + original.name, 'source_system': 'plant', 'actual_type': 'plant', 'cost_type': original.cost_type,
+            'external_id': 'QA-RBP-CREDIT', 'source_reference': 'QA-RBP-CREDIT', 'project_id': original.project_id.id,
+            'wbs_id': original.wbs_id.id, 'work_date': original.work_date, 'resource_reference': original.resource_reference, 'quantity': 1,
+            'amount': round(september.amount / 5, 2), 'journal_id': original.journal_id.id, 'expense_account_id': original.expense_account_id.id,
+            'offset_account_id': original.offset_account_id.id, 'effect': 'credit', 'correction_of_id': original.id,
+            'correction_reason': 'QA crane off site for some days'})
+        correction.with_user(self.finance).action_submit()
+        correction.with_user(self.finance).action_accept()
+        certificate.with_user(self.qs).action_propose_quantities()
+        self.assertAlmostEqual(row.sudo().proposed_value, before - 4000, places=2)
+        self.assertIn('1 plant charges have no client rate', row.proposal_basis)
+        # Each charge keeps the card it was priced with.
+        self.assertEqual(crane.sudo().charge_ids.mapped('rate_id'), card)

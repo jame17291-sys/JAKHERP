@@ -6,34 +6,44 @@ A contract line is measured one of five ways:
 - lump sum by milestones: the share of the line's milestones achieved by the certificate date, each one
   confirmed with its evidence;
 - time-related: the months elapsed since the line's start date over its duration, or the project's physical
-  progress where the contract says its time-related lines follow progress;
+  progress where the contract says its time-related lines follow progress (measured without the lines no
+  schedule measures: preliminaries, and lines whose items are paid by time or by cost);
 - % complete: the accepted schedule progress of the line's WBS line;
-- reimbursable: the actual cost posted to the line, plus its markup. Plant the company owns or leases is billed
-  at the client rate its internal rate card agrees (jakh_resources), never at the internal cost rate, and a
-  plant charge without a client rate is not billed.
+- reimbursable: the actual cost posted to the line, plus its markup; head-office overhead allocated to the
+  project is never billed. Plant the company owns or leases is billed at the client rate of the internal rate
+  card its charge was priced with (jakh_resources), never at the internal cost rate, and a plant charge without
+  a client rate is not billed. The quantity is rounded down to the six decimals it holds, so the client is
+  never billed above cost plus markup.
 
 Preparing a certificate proposes the cumulative quantity of every line that is not remeasured, and "Propose
 quantities" proposes them again while the certificate is a draft. The QS can still change them, within the
 existing checks: never below what was certified before, never above the contract quantity. A certificate
 cannot pass the contract quantity (services.certificate_amounts), so a proposal stops there and says the line
 needs a variation: a reimbursable line whose cost and markup pass the line's value, or a time-related line past
-its duration, which an extension of time extends only through a variation (critique 49).
+its duration, which an extension of time extends only through a variation (critique 49), until approved owner
+variations on the line cover what it passes. How a quantity was proposed is said without amounts, markups or
+cost ratios, which are financial data (the proposed value).
 
 Milestones are set while the contract is in Finance configuration and total 100% of a lump-sum line. The project
-manager, the QS or a Director confirms one achieved with its evidence; the certificate approval that first
-certifies it records the day, and from then on it does not change.
+manager, the QS or a Director confirms one achieved with its evidence, its own files, which are then locked. The
+approval of a certificate certifies the milestones its quantity bills (those certified before first, then each
+achieved by its date in order, while the billed share covers it), records the day, and from then on the
+milestone does not change. A confirmation can be reopened until then, but not while a submitted certificate
+dated on or after its day waits for approval.
 
 A contract may cap mobilisation: while its final account is not approved, a certificate whose mobilisation
-lines pass that share of the revised contract value carries a warning, on the certificate and in its history.
-It does not block the certificate.
+lines pass that share of the revised contract value carries a warning with the figures on the certificate
+(financial data) and, without them, in its history. It does not block the certificate.
 """
 import math
 from datetime import timedelta
+from decimal import ROUND_DOWN, Decimal
 
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.addons.jakh_assurance.models.documents import claim_photos
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.tools.float_utils import float_compare, float_round
 
@@ -201,7 +211,7 @@ class ContractLineMeasurement(models.Model):
                                     total=len(milestones), percent=_number(share * 100)))
         elif method == 'time_related' and line.contract_id.time_related_basis == 'progress':
             project = line.contract_id.project_id
-            percent = self.env['jakh.construction.control'].sudo()._summaries(project, as_of)[project.id]['physical_percent']
+            percent = self.env['jakh.construction.control'].sudo()._physical_percent(project, as_of, line._jakh_unscheduled_wbs())
             if percent is None:
                 notes.append(self.env._('The project has no complete physical progress at this date: measure it, or accept progress '
                                         'for every line.'))
@@ -216,8 +226,11 @@ class ContractLineMeasurement(models.Model):
                 quantity = limit * elapsed / line.duration_months
                 notes.append(self.env._('%(elapsed)s of %(duration)s months.', elapsed=_number(elapsed), duration=_number(line.duration_months)))
                 if float_compare(elapsed, line.duration_months, precision_digits=4) > 0:
-                    needs_variation = True
-                    notes.append(self.env._('It is past its duration: an extension of time is certified through a variation.'))
+                    if line._jakh_variations_cover((quantity - limit) * line.unit_price, as_of):
+                        notes.append(self.env._('It is past its duration; approved variations cover the extension.'))
+                    else:
+                        needs_variation = True
+                        notes.append(self.env._('It is past its duration: an extension of time is certified through a variation.'))
         elif method == 'percent_complete':
             status = self.env['jakh.project.schedule.progress'].sudo().search([
                 ('wbs_id', '=', line.wbs_id.id), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of)],
@@ -233,14 +246,16 @@ class ContractLineMeasurement(models.Model):
             if line.unit_price <= 0:
                 notes.append(self.env._('It has no rate to certify its cost against.'))
             else:
-                quantity = value / line.unit_price
-                line_value = limit * line.unit_price
-                notes.append(self.env._('Actual cost to date plus %(markup)s%% markup: %(percent)s%% of the item\'s value.',
-                                        markup=_number(line.reimbursable_markup_percent),
-                                        percent=_number(value / line_value * 100) if line_value else '-'))
+                # Down to the six decimals a quantity holds: the client is never billed above cost plus markup.
+                quantity = float((Decimal(str(value)) / Decimal(str(line.unit_price))).quantize(Decimal('0.000001'), rounding=ROUND_DOWN))
+                # The markup and how far cost runs past the value are financial data (proposed_value), not said here.
+                notes.append(self.env._('Actual cost to date with its markup, over the item\'s rate.'))
                 if float_compare(quantity, limit, precision_digits=6) > 0:
-                    needs_variation = True
-                    notes.append(self.env._('It is above the item\'s value: certifying more needs a variation.'))
+                    if line._jakh_variations_cover(value - limit * line.unit_price, as_of):
+                        notes.append(self.env._('It is above the item\'s value; approved variations cover the difference.'))
+                    else:
+                        needs_variation = True
+                        notes.append(self.env._('It is above the item\'s value: certifying more needs a variation.'))
             if unbilled:
                 notes.append(self.env._('%s plant charges have no client rate and are not billed: internal cost rates never are.', len(unbilled)))
         if quantity is None:
@@ -253,14 +268,38 @@ class ContractLineMeasurement(models.Model):
         return {'quantity': float_round(quantity, precision_digits=6), 'basis': ' '.join(notes),
                 'needs_variation': needs_variation, 'value': value}
 
+    def _jakh_unscheduled_wbs(self):
+        """WBS line ids of this item's project that no schedule measures, which the physical progress time-related
+        items follow leaves out: preliminaries lines, and lines whose items of this contract are all paid by time
+        or by cost (time-related or reimbursable), such as the item's own."""
+        self.ensure_one()
+        contract = self.sudo().contract_id
+        prelims = self.env['jakh.wbs'].sudo().search([('project_id', '=', contract.project_id.id), ('jakh_is_prelims', '=', True)])
+        by_time_or_cost = contract.line_ids.filtered(lambda item: item.measurement_method in ('time_related', 'reimbursable'))
+        return set(prelims.ids) | set((by_time_or_cost.wbs_id - (contract.line_ids - by_time_or_cost).wbs_id).ids)
+
+    def _jakh_variations_cover(self, excess, as_of):
+        """Whether owner variations adding to this item, approved and dated by ``as_of``, cover ``excess``: what its
+        time or its cost and markup pass its value by. They are certified through their own certificate lines."""
+        self.ensure_one()
+        line = self.sudo()
+        added = self.env['jakh.project.variation'].sudo().search([
+            ('contract_id', '=', line.contract_id.id), ('contract_line_id', '=', line.id), ('variation_type', '=', 'owner'),
+            ('effect', '=', 'addition'), ('state', 'in', ['approved', 'certified']), ('date', '<=', as_of)])
+        return bool(added) and line.currency_id.compare_amounts(sum(added.mapped('amount')), excess) >= 0
+
     def _jakh_reimbursable_facts(self, as_of):
         """Actual cost posted to this line up to ``as_of``: facts naming it, and facts on its WBS line naming no item
-        when it is the only contract item there (a client's priced preliminaries item has its own WBS line)."""
+        when it is the only item of an active contract there (a client's priced preliminaries item has its own WBS
+        line). Head-office overhead allocated to the project (cost_allocation.py) is never reimbursable cost."""
         self.ensure_one()
         line = self.sudo()
         domain = [('company_id', '=', line.company_id.id), ('project_id', '=', line.contract_id.project_id.id),
-                  ('entry_type', '=', 'actual_cost'), ('date', '<=', as_of)]
-        alone = self.sudo().search_count([('wbs_id', '=', line.wbs_id.id)]) == 1
+                  ('entry_type', '=', 'actual_cost'), ('date', '<=', as_of),
+                  ('cost_type', '!=', 'overhead'), ('cost_source', '!=', 'overhead')]
+        # Lines of draft or closed contracts on the project do not change what an active contract bills.
+        alone = self.sudo().search_count([('wbs_id', '=', line.wbs_id.id), '|', ('contract_id', '=', line.contract_id.id),
+                                          ('contract_id.state', '=', 'active')]) == 1
         if alone:
             domain += ['|', ('contract_line_id', '=', line.id), '&', ('wbs_id', '=', line.wbs_id.id), ('contract_line_id', '=', False)]
         else:
@@ -329,6 +368,8 @@ class ContractLineMilestone(models.Model):
     def unlink(self):
         require_role(self.env, MILESTONE_EDITORS)
         lock_editable(self.contract_id, ('draft',), _('Milestones are set while the contract is in Finance configuration.'))
+        # Its evidence goes first, while the controlled-file check still finds the planned milestone it belongs to.
+        self.env['ir.attachment'].sudo().search([('res_model', '=', self._name), ('res_id', 'in', self.ids)]).unlink()
         return super().unlink()
 
     @api.constrains('percent', 'contract_line_id')
@@ -362,6 +403,12 @@ class ContractLineMilestone(models.Model):
                 raise UserError(_('Give the day the milestone was achieved; it cannot be a future day.'))
             if not row.evidence_ids:
                 raise UserError(_('Attach the evidence that the milestone was achieved.'))
+            # Files uploaded before the milestone was saved become its own, so the lock on its evidence applies to them;
+            # a file that belongs to another record is not locked with the milestone and cannot be its evidence.
+            claim_photos(row, 'evidence_ids')
+            if row.sudo().evidence_ids.filtered(lambda file: (file.res_model, file.res_id) != (row._name, row.id)):
+                raise UserError(_('Attach the evidence to the milestone itself: a file that belongs to another record is not locked '
+                                  'with it.'))
             row._transition('achieved', state='achieved', achieved_by=self.env.uid, confirmed_at=fields.Datetime.now())
             # Project managers read the contract; the note in its history keeps them as its author.
             row.contract_id.sudo().message_post(body=self.env._('Milestone %(milestone)s of %(item)s confirmed achieved on %(day)s.',
@@ -369,20 +416,42 @@ class ContractLineMilestone(models.Model):
         return True
 
     def action_reopen(self):
-        """Undo a confirmation before a certificate certifies the milestone."""
+        """Undo a confirmation before a certificate certifies the milestone, and while no submitted certificate that
+        may bill it waits for approval."""
         require_role(self.env, ['group_manager', 'group_project_manager'])
         for row in self:
             lock_records(row)
+            # Certificate approval locks the contract too, so a reopening and an approval never cross.
+            lock_records(row.contract_id.sudo())
             if row.state != 'achieved':
                 raise UserError(_('Only a milestone confirmed and not yet certified can be reopened.'))
+            if self.env['jakh.payment.certificate.line'].sudo().search_count([
+                    ('contract_line_id', '=', row.contract_line_id.id), ('certificate_id.state', '=', 'submitted'),
+                    ('certificate_id.date', '>=', row.achieved_on)]):
+                raise UserError(_('A submitted certificate includes this milestone: return the certificate for correction before '
+                                  'reopening it.'))
             row._transition('reopened', state='planned', achieved_by=False, confirmed_at=False)
             row.contract_id.sudo().message_post(body=self.env._('Milestone %(milestone)s of %(item)s reopened.', milestone=row.name,
                                                          item=row.contract_line_id.code))
         return True
 
-    def _jakh_certify(self, certificate):
-        """The approval of ``certificate`` certifies the milestones achieved by its date (server side)."""
-        for row in self.filtered(lambda milestone: milestone.state == 'achieved' and milestone.achieved_on <= certificate.date):
+    def _jakh_certify(self, certificate, quantity):
+        """The approval of ``certificate`` certifies the milestones of one item that its cumulative ``quantity`` of
+        the item bills (server side): those certified before count first, then each one achieved by its date, in
+        order, while the share billed covers it. A milestone it does not bill (confirmed after it was prepared, or
+        left out by the QS) stays achieved for a later certificate."""
+        item = self.contract_line_id
+        if not item:
+            return
+        item.ensure_one()
+        limit = item._jakh_measurement_limit(certificate.date)
+        billed = quantity / limit * 100 if limit > 0 else 0.0
+        covered = sum(self.filtered(lambda row: row.state == 'certified').mapped('percent'))
+        achieved = self.filtered(lambda row: row.state == 'achieved' and row.achieved_on <= certificate.date)
+        for row in achieved.sorted(lambda row: (row.sequence, row.id)):
+            if float_compare(covered + row.percent, billed, precision_digits=2) > 0:
+                continue
+            covered += row.percent
             row._transition('certified', state='certified', certified_on=certificate.date, certificate_id=certificate.id)
 
 
@@ -459,8 +528,8 @@ class PaymentCertificateMeasurement(models.Model):
         waiting = self.filtered(lambda row: row.state not in ('approved', 'invoiced'))
         result = super().action_approve()
         for certificate in waiting.filtered(lambda row: row.state == 'approved'):
-            milestones = certificate.line_ids.contract_line_id.filtered(lambda line: line.measurement_method == 'lump_sum').milestone_ids
-            milestones.sudo()._jakh_certify(certificate)
+            for line in certificate.line_ids.filtered(lambda row: row.contract_line_id.measurement_method == 'lump_sum'):
+                line.contract_line_id.milestone_ids.sudo()._jakh_certify(certificate, line.cumulative_quantity)
             certificate._jakh_post_warnings()
         return result
 
@@ -469,9 +538,10 @@ class PaymentCertificateMeasurement(models.Model):
             notes = []
             if certificate.variation_warning:
                 notes.append(self.env._('Items that need a variation to certify more: %s.', certificate.variation_warning))
-            warning = certificate._jakh_mobilisation_warning()
-            if warning:
-                notes.append(warning)
+            # Everyone who reads the certificate reads its history: the share and the cap stay on the certificate,
+            # where only financial users see them.
+            if certificate._jakh_mobilisation_warning():
+                notes.append(self.env._('Mobilisation certified to date is above the contract\'s cap before completion.'))
             if notes:
                 certificate.message_post(body=' '.join(notes))
 
@@ -508,3 +578,12 @@ class MeasurementProposal(models.Model):
             'proposal_basis': proposal['basis'] or False, 'needs_variation': proposal['needs_variation']})
         # The value is financial data; the engineer preparing the certificate proposes it without reading it.
         return super(MeasurementProposal, self.sudo()).write({'proposed_value': proposal['value']})
+
+
+class MilestoneEvidence(models.Model):
+    _inherit = 'ir.attachment'
+
+    def _jakh_controlled_attachment_states(self):
+        # A milestone's evidence files are locked once it is confirmed achieved, and for good once a certificate
+        # certifies it; reopening a confirmation unlocks them (the same lock as site receipts and diaries).
+        return {**super()._jakh_controlled_attachment_states(), 'jakh.contract.line.milestone': ('planned',)}
