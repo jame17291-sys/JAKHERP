@@ -759,3 +759,78 @@ class TestTransfers(TransactionCase):
         certificate.action_propose_quantities()
         self.assertEqual((row.sudo().proposed_value, row.cumulative_quantity), (2160, 0.0216))
         self.assertNotIn('no client rate', row.proposal_basis)
+
+    def test_the_receiving_booking_keeps_a_certified_operator(self):
+        """Lifting equipment moves with its operator (plan E7, decision 14): checked when the transfer is approved and
+        again on arrival; a line names another operator, or takes the one of the booking it releases."""
+        certificates = self.env['hr.skill.type'].create({
+            'name': 'QA transfer lifting certificates', 'is_certification': True,
+            'skill_ids': [Command.create({'name': 'QA transfer crane licence'})],
+            'skill_level_ids': [Command.create({'name': 'QA certified', 'level_progress': 100, 'default_level': True})]})
+        self.cranes.jakh_skill_ids = certificates.skill_ids
+
+        def operator(name, valid_to):
+            employee = self.env['hr.employee'].create({'name': name, 'company_id': self.company.id})
+            self.env['hr.employee.skill'].create({'employee_id': employee.id, 'skill_type_id': certificates.id,
+                                                  'skill_id': certificates.skill_ids.id, 'skill_level_id': certificates.skill_level_ids.id,
+                                                  'valid_from': date(2026, 1, 1), 'valid_to': valid_to})
+            return employee
+        certified, lapsing = operator('QA transfer crane operator', date(2027, 12, 31)), operator('QA transfer operator lapsing', date(2026, 11, 30))
+        self.card(category_id=self.cranes.id)
+        booking_a = self.env['jakh.resource.assignment'].with_user(self.pm_a).create({
+            'name': 'QA hire with operator', 'resource_id': self.crane.jakh_resource_ids.id, 'project_id': self.site_a.id,
+            'wbs_id': self.wbs_a.id, 'start_at': dubai(date(2026, 8, 1)), 'end_at': dubai(date(2027, 1, 1)), 'site_reference': 'QA plot',
+            'operator_mode': 'own', 'operator_employee_id': certified.id})
+        booking_a.action_approve()
+        transfer = self.transfer([{'equipment_id': self.crane.id, 'booked_until': dubai(date(2027, 1, 1)), 'operator_mode': 'own',
+                                   'operator_employee_id': lapsing.id}], self.site_a, self.site_b, self.wbs_b)
+        transfer.with_user(self.plant).action_submit()
+        transfer.with_user(self.pm_a).action_release()
+        transfer.with_user(self.pm_b).action_accept()
+        with self.assertRaisesRegex(UserError, 'valid until'), self.cr.savepoint():
+            transfer.with_user(self.plant_two).action_plant_approve()
+        # Empty on the line: the operator of the booking it releases.
+        transfer.line_ids.with_user(self.plant).write({'operator_mode': False, 'operator_employee_id': False})
+        transfer.with_user(self.plant_two).action_plant_approve()
+        transfer.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 15))})
+        transfer.with_user(self.plant).action_dispatch()
+        transfer.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 17))})
+        transfer.with_user(self.plant).action_receive()
+        booking_b = transfer.line_ids.assignment_in_id
+        self.assertEqual((booking_b.state, booking_b.operator_mode, booking_b.operator_employee_id), ('approved', 'own', certified))
+
+    def test_custody_and_the_recharge_log_follow_the_transfers(self):
+        """Tool and returnable custody (Q09) and the internal recharge and transfer log (C07), plan E7: quantities for
+        the plant team, amounts for people with financial data."""
+        self.store()
+        loan = self.transfer([{'product_id': self.tube.id, 'quantity': 40, 'return_due': date(2026, 10, 31)}], target=self.site_b,
+                             transport_mode='supplier', planned=dubai(date(2026, 9, 10), 8))
+        self.consent(loan)
+        loan.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 9, 10), 8)})
+        loan.with_user(self.plant).action_dispatch()
+        loan.with_user(self.plant).write({'received_at': dubai(date(2026, 9, 10), 14)})
+        loan.with_user(self.plant).action_receive()
+        back = self.transfer([{'product_id': self.tube.id, 'quantity': 10}], source=self.site_b, transport_mode='supplier',
+                             planned=dubai(date(2026, 10, 1), 8))
+        self.consent(back)
+        back.with_user(self.plant).write({'dispatched_at': dubai(date(2026, 10, 1), 8)})
+        back.with_user(self.plant).action_dispatch()
+        back.with_user(self.plant).write({'received_at': dubai(date(2026, 10, 1), 12)})
+        back.with_user(self.plant).action_receive()
+        Custody = self.env['jakh.plant.custody']
+        for user in (self.plant, self.pm_b):
+            row = Custody.with_user(user).search([('project_id', '=', self.site_b.id), ('product_id', '=', self.tube.id)])
+            with self.subTest(user=user.login):
+                self.assertEqual((row.on_site, row.received, row.returned, row.due_back, row.overdue),
+                                 (30, 40, 10, date(2026, 10, 31), True))
+        # Due back later, the items on site are not overdue.
+        loan.line_ids.sudo().return_due = date(2026, 12, 31)
+        self.env.invalidate_all()
+        self.assertFalse(Custody.with_user(self.plant).search([('project_id', '=', self.site_b.id), ('product_id', '=', self.tube.id)]).overdue)
+        Log = self.env['jakh.plant.recharge.log']
+        rows = Log.with_user(self.plant).search([('project_id', '=', self.site_b.id), ('product_id', '=', self.tube.id)])
+        self.assertEqual(sorted((row.kind, row.quantity, row.date) for row in rows),
+                         [('transfer_in', 40, date(2026, 9, 10)), ('transfer_out', 10, date(2026, 10, 1))])
+        self.assertNotIn('amount', Log.with_user(self.plant).fields_get())
+        self.assertIn('amount', Log.with_user(self.finance).fields_get())
+        self.assertFalse(Log.with_user(self.engineer).has_access('read'))

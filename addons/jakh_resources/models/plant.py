@@ -15,6 +15,8 @@ HOLDING_STATES = ('approved', 'completed')
 # The roles that may read plant register entries and bookings (jakh_operations' access rows).
 BOOKING_READERS = ('jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,'
                    'jakh_core.group_plant,jakh_core.group_planner,jakh_core.group_auditor')
+# Who works a machine: requests, bookings, transfers and hire-ins say it (plans E4 and E7).
+OPERATOR_MODES = [('none', 'No operator'), ('own', 'Our operator'), ('supplier', 'The supplier\'s operator')]
 
 
 class SiteResource(models.Model):

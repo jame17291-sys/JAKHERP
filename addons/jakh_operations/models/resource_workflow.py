@@ -210,6 +210,9 @@ class ResourceAssignment(models.Model):
     actual_cost_reason = fields.Text(string='Reason for the actual cost', readonly=True, copy=False, groups=FINANCIAL, tracking=True)
     _server_fields = {'state', 'approved_by', 'actual_feed_id', 'rate_basis', 'unit_rate', 'standby_rate', 'minimum_quantity',
                       'planned_quantity', 'actual_cost_override', 'rate_calendar_id', 'rate_month_count', 'rate_tz'}
+    # What still changes on an allocated booking: its completion evidence (Finance's cost aside). jakh_resources adds
+    # its operator (plan E7), which it checks again when it changes.
+    _jakh_allocated_fields = {'actual_hours', 'completion_reference'}
 
     def _jakh_server_booking(self):
         return self.env.context.get('_jakh_server_booking') is SERVER_BOOKING
@@ -235,7 +238,7 @@ class ResourceAssignment(models.Model):
             raise AccessError(_('Use the controlled allocation actions.'))
         if self.filtered(lambda row: row.state in ('completed', 'cancelled')):
             raise UserError(_('Completed or cancelled allocations are immutable.'))
-        if self.filtered(lambda row: row.state == 'approved') and set(values) - {'actual_hours', 'completion_reference'} - FINANCE_COST_FIELDS:
+        if self.filtered(lambda row: row.state == 'approved') and set(values) - self._jakh_allocated_fields - FINANCE_COST_FIELDS:
             raise UserError(_('Cancel and replace an approved allocation before changing its resource, timing or scope.'))
         if set(values) & FINANCE_COST_FIELDS and not self.env.su:
             # The amount and its reason go together: a reason alone would make the current amount Finance's.

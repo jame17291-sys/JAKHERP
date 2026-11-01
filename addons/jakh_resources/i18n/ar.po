@@ -549,6 +549,11 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -858,6 +863,9 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -877,6 +885,8 @@ msgstr "القطعة"
 #: code:addons/jakh_resources/models/equipment_requests.py:0
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__unit
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__uom_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__uom_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__uom_id
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -898,11 +908,14 @@ msgstr "حرّكتها المخازن"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__issued_quantity
 #: model_terms:ir.ui.view,arch_db:jakh_resources.search_jakh_maintenance_part
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_fuel_issue__state__issued
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
 msgid "Issued"
 msgstr "المصروف"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__returned_quantity
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__returned
 msgid "Returned"
 msgstr "المُرجَع"
 
@@ -926,6 +939,7 @@ msgstr "الكمية غير المستخدمة التي تستردها المخ�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__acquisition_value
 #: model_terms:ir.ui.view,arch_db:jakh_resources.actual_feed_timesheets
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charged_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__cost
 msgid "Cost"
 msgstr "التكلفة"
 
@@ -947,6 +961,7 @@ msgstr "صرف القطع من"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_maintenance_request__jakh_parts_location_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__location_id
 msgid "Empty: the company's main warehouse stock."
 msgstr "فارغ: مخزون المستودع الرئيسي للشركة."
 
@@ -979,12 +994,18 @@ msgstr "إرجاع القطع غير المستخدمة"
 #: model:ir.actions.act_window,name:jakh_resources.action_equipment_parts
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_parts
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__repairs_amount
 msgid "Repair parts"
 msgstr "قطع الإصلاح"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_list
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -1077,6 +1098,7 @@ msgstr "المخازن هي التي تصرف قطع الإصلاح وتسترد
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/parts.py:0
+#: code:addons/jakh_resources/models/fuel.py:0
 msgid ""
 "Finance must set up the plant repairs consumption location with an expense "
 "account, and the stock journal."
@@ -1202,6 +1224,14 @@ msgstr "الاسم"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__equipment_id
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__kind__machine
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__equipment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__equipment_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Machine"
 msgstr "الآلة"
 
@@ -1281,6 +1311,7 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__request_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -1293,6 +1324,7 @@ msgstr "الحالة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writeoff__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_fuel_issue__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1361,6 +1393,11 @@ msgstr "الأصل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__period_start
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__period_start
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Month"
 msgstr "الشهر"
 
@@ -1368,12 +1405,17 @@ msgstr "الشهر"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__date
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Date"
 msgstr "التاريخ"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__amount
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_depreciation
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__depreciation_amount
 msgid "Depreciation"
 msgstr "الإهلاك"
 
@@ -1934,6 +1976,9 @@ msgstr "الأنواع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__tracking_class
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__tracking_class
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__tracking_class
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__tracking_class
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__tracking_class
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_search
 msgid "Site tracking"
 msgstr "التتبع في الموقع"
 
@@ -2001,6 +2046,7 @@ msgstr "يُقيَّد دائناً بالتأجير الداخلي المحمّ
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__heavy_plant
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__heavy_plant
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__heavy_plant
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__heavy_plant
 msgid "Heavy plant"
 msgstr "آليات ثقيلة"
 
@@ -2008,6 +2054,7 @@ msgstr "آليات ثقيلة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__light_plant
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__light_plant
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__light_plant
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__light_plant
 msgid "Light plant"
 msgstr "آليات خفيفة"
 
@@ -2015,6 +2062,7 @@ msgstr "آليات خفيفة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__unique_tool
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__unique_tool
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__unique_tool
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__unique_tool
 msgid "Registered tool"
 msgstr "عدة مسجلة"
 
@@ -2022,6 +2070,7 @@ msgstr "عدة مسجلة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__temporary_facility
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__temporary_facility
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__temporary_facility
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__temporary_facility
 msgid "Temporary facility"
 msgstr "منشأة مؤقتة"
 
@@ -2029,6 +2078,7 @@ msgstr "منشأة مؤقتة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__vehicle
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__vehicle
 msgid "Vehicle"
 msgstr "مركبة"
 
@@ -2036,6 +2086,7 @@ msgstr "مركبة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_tracking_class__instrument
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__instrument
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__instrument
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__instrument
 msgid "Instrument"
 msgstr "جهاز قياس"
 
@@ -2753,18 +2804,12 @@ msgstr "حاويات النفايات"
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_c07
+#: model:ir.actions.act_window,name:jakh_resources.action_plant_recharge_log
+#: model:ir.model,name:jakh_resources.model_jakh_plant_recharge_log
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_recharge_log
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_pivot
 msgid "Internal recharge and transfer log"
 msgstr "سجل إعادة التحميل الداخلي والنقل"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_c07
-msgid "Plant and tool charges between projects and the yard, with their transfers."
-msgstr "رسوم الآليات والأدوات بين المشاريع والساحة مع عمليات نقلها."
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,audience:jakh_resources.report_c07
-msgid "Project managers, Finance, plant team"
-msgstr "مديرو المشاريع، المالية، فريق الآليات والمعدات"
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_p05
@@ -2815,6 +2860,7 @@ msgstr "كل آلة وأداة مسجلة ومكانها الحالي."
 #: model:ir.ui.menu,name:jakh_resources.menu_equipment_requests
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_pivot
 #: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_equipment_requests
+#: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Equipment and tool requests"
 msgstr "طلبات المعدات والأدوات"
 
@@ -2827,47 +2873,6 @@ msgstr "طلبات الآليات والأدوات من المواقع وكيف�
 #: model:jakh.report.catalogue,audience:jakh_resources.report_q02
 msgid "Plant team, project managers, engineers"
 msgstr "فريق الآليات والمعدات، مديرو المشاريع، المهندسون"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,name:jakh_resources.report_q05
-msgid "Utilisation and idle by category, unit and project"
-msgstr "الاستخدام والتعطل حسب الفئة والوحدة والمشروع"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_q05
-msgid "Working, idle and standby hours of plant."
-msgstr "ساعات عمل الآليات وتعطلها وانتظارها."
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,audience:jakh_resources.report_q05
-msgid "Plant team, Director"
-msgstr "فريق الآليات والمعدات، مدير الإنشاءات"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,name:jakh_resources.report_q06
-msgid "Internal hire charges and recovery vs ownership cost"
-msgstr "رسوم الاستئجار الداخلي واستردادها مقابل تكلفة الملكية"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_q06
-msgid "What plant charged to projects against what it costs to own."
-msgstr "ما حمّلته الآليات على المشاريع مقابل تكلفة امتلاكها."
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,audience:jakh_resources.report_q06
-#: model:jakh.report.catalogue,audience:jakh_resources.report_q07
-msgid "Plant team, Finance"
-msgstr "فريق الآليات والمعدات، المالية"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,name:jakh_resources.report_q07
-msgid "Plant cost by machine across projects"
-msgstr "تكلفة الآليات حسب الآلة عبر المشاريع"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_q07
-msgid "Cost charged by each machine to each project."
-msgstr "التكلفة التي حمّلتها كل آلة على كل مشروع."
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_q08
@@ -2885,21 +2890,6 @@ msgstr "الآليات والأدوات المنقولة بين المشاريع
 #: model:jakh.report.catalogue,audience:jakh_resources.report_q08
 msgid "Plant team, project managers"
 msgstr "فريق الآليات والمعدات، مديرو المشاريع"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,name:jakh_resources.report_q09
-msgid "Tool and returnable custody, overdue, lost and damaged"
-msgstr "عهدة الأدوات والمواد المرتجعة والمتأخرة والمفقودة والتالفة"
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_q09
-msgid "Who holds tools and returnables, and what is overdue, lost or damaged."
-msgstr "من يحتفظ بالأدوات والمواد المرتجعة، وما هو متأخر أو مفقود أو تالف."
-
-#. module: jakh_resources
-#: model:jakh.report.catalogue,audience:jakh_resources.report_q09
-msgid "Stores, project managers"
-msgstr "المخازن، مديرو المشاريع"
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,name:jakh_resources.report_q10
@@ -3037,6 +3027,10 @@ msgstr "نشطة"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__category_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__category_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__category_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Category"
 msgstr "الفئة"
 
@@ -3050,6 +3044,9 @@ msgstr "فئة نوع الآلية، مثل معدات الرفع والمناو
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__type_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
 #: code:addons/jakh_resources/models/equipment_requests.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__type_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Type"
 msgstr "النوع"
 
@@ -3077,6 +3074,9 @@ msgstr "تُحجز للمشاريع من خلال قيدها في سجل الآ�
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_ownership
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
 #: code:addons/jakh_resources/models/equipment_requests.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__ownership
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__ownership
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_search
 msgid "Ownership"
 msgstr "الملكية"
 
@@ -3089,6 +3089,8 @@ msgstr "من قيدها في سجل الآليات."
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__owned
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__owned
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recovery__ownership__owned
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__ownership__owned
 msgid "Company-owned"
 msgstr "مملوكة للشركة"
 
@@ -3096,6 +3098,8 @@ msgstr "مملوكة للشركة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__leased
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__leased
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__lease
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recovery__ownership__leased
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__ownership__leased
 msgid "Leased"
 msgstr "إيجار طويل الأجل"
 
@@ -3103,6 +3107,8 @@ msgstr "إيجار طويل الأجل"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__hired_in
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__hired_in
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__hire_in
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recovery__ownership__hired_in
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__ownership__hired_in
 msgid "Hired in"
 msgstr "استئجار خارجي"
 
@@ -3110,18 +3116,24 @@ msgstr "استئجار خارجي"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__borrowed
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__borrowed
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__borrowed
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recovery__ownership__borrowed
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__ownership__borrowed
 msgid "Borrowed"
 msgstr "استعارة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__client_free_issue
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__client_free_issue
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recovery__ownership__client_free_issue
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__ownership__client_free_issue
 msgid "Client free issue"
 msgstr "توريد مجاني من العميل"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__ownership__subcontractor
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_ownership__subcontractor
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recovery__ownership__subcontractor
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__ownership__subcontractor
 msgid "Subcontractor's"
 msgstr "ملك مقاول الباطن"
 
@@ -3200,6 +3212,12 @@ msgstr "مُكهّنة"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__project_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__project_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3214,6 +3232,7 @@ msgstr "مشروع الحجز الذي يشغل الآلية."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__assignment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__assignment_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__assignment_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__assignment_id
 msgid "Booking"
 msgstr "الحجز"
 
@@ -3504,6 +3523,9 @@ msgstr "تحدد المالية السعر الذي تُحمَّل به المش
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_fuel
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__product_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
 msgid "Fuel"
 msgstr "الوقود"
 
@@ -3612,6 +3634,7 @@ msgstr "لا يمكن حذف إلا بطاقات الأسعار المسودة �
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__cost_ownership
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__ownership_cost
 msgid "Ownership cost"
 msgstr "تكلفة الملكية"
 
@@ -3619,6 +3642,7 @@ msgstr "تكلفة الملكية"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__day
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__day
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__day
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__basis__day
 msgid "Per day"
 msgstr "لكل يوم"
 
@@ -3626,6 +3650,7 @@ msgstr "لكل يوم"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__hour
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__hour
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__hour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__basis__hour
 msgid "Per hour"
 msgstr "لكل ساعة"
 
@@ -3633,6 +3658,7 @@ msgstr "لكل ساعة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__month
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__month
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__month
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__basis__month
 msgid "Per month"
 msgstr "لكل شهر"
 
@@ -3640,6 +3666,7 @@ msgstr "لكل شهر"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__basis__week
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__week
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__week
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__basis__week
 msgid "Per week"
 msgstr "لكل أسبوع"
 
@@ -3661,6 +3688,7 @@ msgstr "السعر"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__basis
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rate_basis
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__basis
 msgid "Rate basis"
 msgstr "وحدة السعر"
 
@@ -3857,6 +3885,7 @@ msgstr "المضاف لبلوغ الحد الأدنى"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__amount
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -3890,6 +3919,7 @@ msgstr "يومية موقع معتمدة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__breakdown
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__breakdown
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__breakdown
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__idle_cause__breakdown
 msgid "Breakdown"
 msgstr "عطل"
 
@@ -3915,6 +3945,7 @@ msgstr "تاريخ تأكيد السبب"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__client
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__client
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__idle_cause__client
 msgid "Caused by the client"
 msgstr "بسبب العميل"
 
@@ -4098,6 +4129,7 @@ msgstr "تُؤكَّد أسباب التوقف من شاشة «ساعات الآ
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__idle_hours
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__idle_hours
 msgid "Idle hours"
 msgstr "ساعات التوقف"
 
@@ -4125,6 +4157,8 @@ msgstr "تأجير داخلي من %(start)s إلى %(end)s"
 
 #. module: jakh_resources
 #: model:ir.model,name:jakh_resources.model_jakh_resource_charge
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__charge_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__kind__charge
 msgid "Internal hire charge"
 msgstr "رسم تأجير داخلي"
 
@@ -4136,6 +4170,7 @@ msgstr "رسم تأجير داخلي"
 #: model:ir.ui.menu,name:jakh_resources.menu_resource_charges
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_assignment_form_charges
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_pivot
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
 msgid "Internal hire charges"
 msgstr "رسوم التأجير الداخلي"
 
@@ -4208,6 +4243,7 @@ msgstr "عدم وجود عمل والأعطال تبقى على قسم الآل�
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__no_work
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__no_work
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__no_work
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__idle_cause__no_work
 msgid "No work for it"
 msgstr "لا عمل لها"
 
@@ -4232,6 +4268,9 @@ msgstr "ساعات توقف الآلة وحدها لها سبب يُؤكَّد."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__operator_employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__operator_employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__operator_mode
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__operator_mode
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__operator_mode
+#: model_terms:ir.ui.view,arch_db:jakh_resources.resource_assignment_form_operator
 msgid "Operator"
 msgstr "المشغّل"
 
@@ -4307,6 +4346,8 @@ msgstr "الكميات"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnables_on_site_list
 #: code:addons/jakh_resources/models/equipment_requests.py:0
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__quantity
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__quantity
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -4358,6 +4399,7 @@ msgstr "اذكر سبب توقف %(machine)s."
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__diary_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__diary_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__diary_id
 msgid "Site diary"
 msgstr "يومية موقع"
 
@@ -4397,6 +4439,7 @@ msgstr "انتظار يُحمَّل بسعر الانتظار: للآليات ا
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__standby_hours
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__standby_hours
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__standby_hours
 msgid "Standby hours"
 msgstr "ساعات الانتظار"
 
@@ -4504,6 +4547,7 @@ msgstr "نقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__wbs_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__wbs_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__wbs_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__wbs_id
 msgid "WBS line"
 msgstr "بند هيكل تجزئة العمل"
 
@@ -4517,6 +4561,7 @@ msgstr "بانتظار المالية"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__waiting
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__waiting
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__waiting
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__idle_cause__waiting
 msgid "Waiting for materials, access or instructions"
 msgstr "انتظار المواد أو الوصول أو التعليمات"
 
@@ -4524,6 +4569,7 @@ msgstr "انتظار المواد أو الوصول أو التعليمات"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_diary_cause_change__idle_cause__weather
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__idle_cause__weather
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_site_diary_equipment__idle_cause__weather
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__idle_cause__weather
 msgid "Weather"
 msgstr "الطقس"
 
@@ -4547,6 +4593,8 @@ msgstr "عندما تسمّي يومية الموقع آلة من سجل الآ�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__idle_cause
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_site_diary_equipment__idle_cause
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__idle_cause
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 msgid "Why idle"
 msgstr "سبب التوقف"
 
@@ -4566,6 +4614,7 @@ msgstr "سبب اختيار هذا السبب حين يختلف عمّا سُج�
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.diary_plant_hours_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__worked_hours
 msgid "Worked hours"
 msgstr "ساعات العمل"
 
@@ -5028,6 +5077,7 @@ msgstr "الموافقة"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__consumable
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__consumable
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_custody__tracking_class__consumable
 msgid "Consumable"
 msgstr "مستهلك"
 
@@ -5046,6 +5096,7 @@ msgstr "تالف بما يتجاوز الاستهلاك العادي"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__uom_id
 #: model:ir.model.fields,help:jakh_resources.field_jakh_returnable_writeoff__uom_id
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__uom_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__uom_id
 msgid "Default unit of measure used for all stock operations."
 msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
 
@@ -5186,6 +5237,9 @@ msgstr "يُحمَّل النقل الوارد على المشروع المست�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown_line__product_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__product_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnables_on_site_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__product_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__product_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_search
 msgid "Item"
 msgstr "المادة"
 
@@ -5245,6 +5299,7 @@ msgstr "أدرج كل آلة مرة واحدة في النقل."
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writeoff__kind__lost
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__lost
 msgid "Lost"
 msgstr "مفقود"
 
@@ -5339,6 +5394,7 @@ msgstr "يحتاج موافقة المشروع المُسلِّم"
 #: code:addons/jakh_resources/models/transfers.py:0
 #: code:addons/jakh_resources/models/equipment_requests.py:0
 #: code:addons/jakh_resources/models/hire_orders.py:0
+#: code:addons/jakh_resources/models/fuel.py:0
 msgid "New"
 msgstr "جديد"
 
@@ -5378,11 +5434,13 @@ msgstr "لا شيء لتخفيض قيمته: لا يوجد مخزون قابل �
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__name
 msgid "Number"
 msgstr "الرقم"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__assignment
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__basis__assignment
 msgid "Once, when assigned"
 msgstr "مرة واحدة، عند التخصيص"
 
@@ -5512,6 +5570,7 @@ msgstr "استلم نقلًا قيد النقل."
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__received_amount
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_list
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__received
 msgid "Received"
 msgstr "المستلم"
 
@@ -5584,6 +5643,7 @@ msgstr "الطلبات"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__returnable
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__returnable
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_custody__tracking_class__returnable
 msgid "Returnable"
 msgstr "قابل للإرجاع"
 
@@ -5648,6 +5708,7 @@ msgstr "أُعيد إلى المسودة؛ ومُسحت موافقاته."
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__service
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__service
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_custody__tracking_class__service
 msgid "Service"
 msgstr "خدمة"
 
@@ -5663,6 +5724,7 @@ msgstr "حصة الآلة (%)"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__move_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__move_id
 msgid "Stock move"
 msgstr "حركة المخزون"
 
@@ -5918,6 +5980,7 @@ msgstr "الحد الأقصى لرسوم تخصيص العدد (لكل وحدة)
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__quantity_tool
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__quantity_tool
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_custody__tracking_class__quantity_tool
 msgid "Tool counted by quantity"
 msgstr "عدة تُعدّ بالكمية"
 
@@ -5956,11 +6019,13 @@ msgstr "تُحمَّل العدد المعدودة بالكمية مرة واح�
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__serialised
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__serialised
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_custody__tracking_class__serialised
 msgid "Tracked by serial number"
 msgstr "متتبَّع بالرقم التسلسلي"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__transfer_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__transfer_id
 msgid "Transfer"
 msgstr "النقل"
 
@@ -6484,6 +6549,7 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -6565,6 +6631,7 @@ msgstr "على الأقل"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -6739,6 +6806,7 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -6747,6 +6815,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -6772,6 +6841,11 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -6829,12 +6903,14 @@ msgstr "التكلفة الخارجية"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -6918,6 +6994,7 @@ msgstr "التنفيذ"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -6938,6 +7015,11 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -6956,6 +7038,7 @@ msgstr "أيقونة تدل على نشاط استثنائي."
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
 
@@ -6964,6 +7047,8 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_sms_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
 
@@ -6985,6 +7070,7 @@ msgstr "الاستئجار الداخلي"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7016,6 +7102,7 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7024,6 +7111,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_capability__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7071,12 +7159,14 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -7145,6 +7235,8 @@ msgstr "لا توجد طلبات معدات أو أدوات بعد"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__operator_mode__none
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__operator_mode__none
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_assignment__operator_mode__none
 msgid "No operator"
 msgstr "بدون مشغّل"
 
@@ -7186,24 +7278,28 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراء"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
@@ -7269,6 +7365,9 @@ msgstr "المشغّل: %s"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__operator_mode__own
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__operator_employee_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__operator_mode__own
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_assignment__operator_mode__own
 msgid "Our operator"
 msgstr "مشغّلنا"
 
@@ -7356,6 +7455,7 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -7421,6 +7521,7 @@ msgstr "إعادة لإجراء تغييرات"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -7570,6 +7671,8 @@ msgstr "المورد"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__operator_mode__supplier
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__operator_mode__supplier
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_assignment__operator_mode__supplier
 msgid "The supplier's operator"
 msgstr "مشغّل المورد"
 
@@ -7612,6 +7715,7 @@ msgstr "بنود النقل"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__transfer_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
 msgid "Transfers"
 msgstr "عمليات النقل"
 
@@ -8255,11 +8359,13 @@ msgid "Hire-in for %(order)s, confirmed by %(user)s. The plant team puts it on h
 msgstr "استئجار خارجي لـ %(order)s، أكّده %(user)s. يبدأ فريق الآليات والمعدات الاستئجار عند وصول الوحدة."
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.actions.act_window,name:jakh_resources.action_hire_orders
 #: model:ir.ui.menu,name:jakh_resources.menu_hire_orders
 #: model:jakh.report.catalogue,name:jakh_resources.report_q04
 #: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_order_form_hire_orders
 #: model_terms:ir.ui.view,arch_db:jakh_resources.purchase_settings_hire_reminders
+#: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Hire-ins"
 msgstr "الاستئجار الخارجي"
 
@@ -8780,3 +8886,721 @@ msgstr "ما يُطالَب به العميل لكل وحدة من أساس ال
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__client_rate
 msgid "What the client is billed per unit of the rate basis where a contract item is reimbursable, as the contract agrees it. Empty: the plant is not billed on reimbursable items; the internal rate never is."
 msgstr "ما يُطالَب به العميل لكل وحدة من أساس السعر حيث يكون بند العقد قابلاً للاسترداد، كما يتفق عليه العقد. فارغ: لا يُطالَب بالمعدات على البنود القابلة للاسترداد؛ والسعر الداخلي لا يُطالَب به أبداً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(licence)s, valid from %(day)s"
+msgstr "%(licence)s، صالحة من %(day)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(licence)s, valid until %(day)s"
+msgstr "%(licence)s، صالحة حتى %(day)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%(machine)s is booked to %(project)s at a rate without fuel: the project pays for its fuel, so issue it on a site material request."
+msgstr "%(machine)s محجوزة لمشروع %(project)s بسعر لا يشمل الوقود: المشروع يدفع وقودها، فاصرفه بطلب مواد للموقع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(machine)s is company plant, so its operator is ours: name them. Record an agency's operator as an employee (of type contractor) with their certificates."
+msgstr "%(machine)s من آليات الشركة، فمشغّلها منّا: سمِّه. سجّل مشغّل شركة التوريد موظفًا (من نوع مقاول) مع شهاداته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(machine)s is lifting equipment whose inspection is valid until %(day)s, before the booking ends on %(last)s. Record its new inspection on the machine, or book it only until then."
+msgstr "%(machine)s من معدات الرفع وفحصها صالح حتى %(day)s، قبل انتهاء الحجز في %(last)s. سجّل فحصها الجديد على الآلة، أو احجزها حتى ذلك اليوم فقط."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(machine)s is worked by our operator, who is not named yet. Name the operator, who must hold %(licences)s."
+msgstr "يشغّل %(machine)s مشغّلٌ منّا لم يُسمَّ بعد. سمِّ المشغّل، ويجب أن يحمل %(licences)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(machine)s needs an operator holding %(licences)s, and none is named."
+msgstr "تحتاج %(machine)s إلى مشغّل يحمل %(licences)s، ولم يُسمَّ أحد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "%(operator)s does not hold %(licences)s valid from %(first)s to %(last)s, which %(machine)s needs. Renew the certificate in Employees, name another operator, or book the machine only while it is valid."
+msgstr "لا يحمل %(operator)s %(licences)s صالحة من %(first)s إلى %(last)s، وهي مطلوبة لـ %(machine)s. جدّد الشهادة في الموظفين، أو سمِّ مشغّلًا آخر، أو احجز الآلة فقط ما دامت صالحة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%s is issued already."
+msgstr "صُرف %s من قبل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%s is not company plant: it is fuelled under its hire terms, by the supplier or by the project on a site material request."
+msgstr "%s ليست من آليات الشركة: يُزوَّد وقودها وفق شروط استئجارها، من المورد أو من المشروع بطلب مواد للموقع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%s is not in the plant register: fuel is issued to registered plant only."
+msgstr "%s ليست في سجل الآليات: يُصرف الوقود للآليات المسجلة فقط."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "%s needs perpetual stock valuation with an inventory account."
+msgstr "يحتاج %s إلى تقييم مخزون دائم بحساب مخزون."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__equipment_id
+msgid "A company-owned or leased machine of the plant register whose rate includes fuel."
+msgstr "آلة مملوكة للشركة أو مستأجرة إيجارًا طويل الأجل من سجل الآليات، يشمل سعرها الوقود."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__project_id
+msgid "Booked to"
+msgstr "محجوزة لمشروع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__received
+msgid "Brought to the project on transfers."
+msgstr "ما وصل إلى المشروع بعمليات النقل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recharge_log__quantity
+msgid "Charges: the quantity of their rate basis (standby included). Transfers: the units or items moved."
+msgstr "الرسوم: كمية وحدة السعر (شاملة الانتظار). النقل: الوحدات أو المواد المنقولة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recharge_log__amount
+msgid "Charges: what the project was charged. Haulage: the haulier's order line it pays for."
+msgstr "الرسوم: ما حُمّل على المشروع. النقل البري: بند أمر الناقل الذي يدفعه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_lifting
+msgid "Cranes, hoists and lifting gear: a booking is refused while its operator does not hold the operator licences below, valid over the booking, or the machine's inspection has lapsed. A type of a lifting category is lifting equipment too."
+msgstr "الرافعات والرافعات الشوكية وعُدد الرفع: يُرفض الحجز ما دام مشغّلها لا يحمل رخص المشغّل أدناه صالحة طوال الحجز، أو انتهت صلاحية فحص الآلة. نوع فئة الرفع من معدات الرفع أيضًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__damaged
+msgid "Damaged"
+msgstr "تالف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__damaged
+msgid "Damaged beyond fair wear, approved by Finance. Damaged items stay on site until they are returned."
+msgstr "تالف بما يتجاوز الاستهلاك العادي، بموافقة المالية. تبقى المواد التالفة في الموقع حتى إرجاعها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__ownership_cost
+msgid "Depreciation, repair parts and fuel inside the rate."
+msgstr "الإهلاك وقطع الإصلاح والوقود المشمول في السعر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__return_due
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__due_back
+msgid "Due back by"
+msgstr "موعد الإرجاع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q06
+msgid "Finance, Director"
+msgstr "المالية، مدير الإنشاءات"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q07
+msgid "Finance, project managers, Director"
+msgstr "المالية، مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__operator_employee_id
+msgid "For dry hire: who works the units, from the equipment request or named before they go on hire. Lifting equipment goes on hire only with an operator holding valid licences."
+msgstr "للاستئجار دون مشغّل: من يشغّل الوحدات، من طلب المعدات أو يُسمّى قبل بدء الاستئجار. لا تبدأ معدات الرفع الاستئجار إلا مع مشغّل يحمل رخصًا صالحة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__return_due
+msgid "For items lent to a project: the day they are due back. Tool and returnable custody lists items still on site after it as overdue."
+msgstr "للمواد المعارة لمشروع: يوم إرجاعها. تُدرج عهدة الأدوات والمواد القابلة للإرجاع المواد الباقية في الموقع بعده متأخرةً."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment__jakh_inspection_valid_until
+msgid "For lifting equipment: the day its third-party inspection certificate is valid until. A booking running past it is refused. Optional until the inspection and permit register (roadmap Phase 3) holds the certificates."
+msgstr "لمعدات الرفع: اليوم الذي تبقى فيه شهادة الفحص من طرف ثالث صالحة. يُرفض الحجز الذي يتجاوزه. اختياري إلى أن يحفظ سجل الفحوص والتصاريح (المرحلة 3 من خارطة الطريق) الشهادات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__other_project_id
+msgid "From or to project"
+msgstr "من المشروع أو إليه"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_fuel_issues
+msgid "Fuel for company plant whose internal rate includes it: stores issue it to the plant-repairs consumption location, so the plant cost centre pays for it and the project pays through the rate. Fuel a project pays for goes on a site material request."
+msgstr "وقود آليات الشركة التي يشمله سعرها الداخلي: تصرفه المخازن إلى موقع استهلاك إصلاح الآليات، فيدفعه مركز تكلفة الآليات ويدفعه المشروع عبر السعر. الوقود الذي يدفعه المشروع يُصرف بطلب مواد للموقع."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__fuel_amount
+msgid "Fuel inside the rate"
+msgstr "الوقود المشمول في السعر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_stock_move__jakh_fuel_issue_id
+msgid "Fuel issue"
+msgstr "صرف وقود"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_fuel_issue_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_form_jakh_fuel
+msgid "Fuel issued"
+msgstr "الوقود المصروف"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_plant_fuel_issues
+#: model:ir.model,name:jakh_resources.model_jakh_plant_fuel_issue
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_fuel_issues
+msgid "Fuel issued to plant"
+msgstr "الوقود المصروف للآليات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Fuel issues are numbered and issued by their action."
+msgstr "تُرقَّم عمليات صرف الوقود وتُصرف بإجرائها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Fuel issues move their fuel themselves."
+msgstr "تنقل عمليات صرف الوقود وقودها بنفسها."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__kind__transport
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+msgid "Haulage"
+msgstr "النقل البري"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Hire-ins past their last day"
+msgstr "عمليات استئجار تجاوزت آخر يوم لها"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Hired-in plant received"
+msgstr "الآليات المستأجرة المستلمة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_form
+msgid "Hour meter at fuelling, the fuel bowser or the tank it came from..."
+msgstr "عدّاد الساعات عند التزود بالوقود، أو صهريج الوقود أو الخزان الذي جاء منه..."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__recorded_hours
+msgid "Hours recorded"
+msgstr "الساعات المسجلة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
+msgid "Idle"
+msgstr "متوقفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_utilisation__standby_hours
+msgid "Idle for weather, waiting or the client: charged at the standby rate to machines charged by the hour."
+msgstr "التوقف بسبب الطقس أو الانتظار أو العميل: يُحمّل بسعر الانتظار على الآليات التي تُحمّل بالساعة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__breakdown_hours
+msgid "Idle, breakdown"
+msgstr "توقف، عطل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__no_work_hours
+msgid "Idle, no work"
+msgstr "توقف، لا عمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__on_site
+msgid "In the project's returnable location now."
+msgstr "في موقع المواد القابلة للإرجاع الخاص بالمشروع الآن."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_inspection_valid_until
+msgid "Inspection valid until"
+msgstr "الفحص صالح حتى"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_recovery
+msgid "Internal hire Finance accepted for each machine, against its posted depreciation, repair parts and fuel inside its rate, by month."
+msgstr "التأجير الداخلي الذي قبلته المالية لكل آلة، مقابل إهلاكها المرحّل وقطع إصلاحها ووقودها المشمول في سعرها، حسب الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Internal hire charged"
+msgstr "التأجير الداخلي المحمّل"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_c07
+msgid "Internal hire charged to each project, plant and items moved in and out of it between sites and the yard, and the haulage it paid for."
+msgstr "التأجير الداخلي المحمّل على كل مشروع، والآليات والمواد المنقولة منه وإليه بين المواقع والساحة، والنقل البري الذي دفعه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__recovered_amount
+msgid "Internal hire charged to projects and accepted by Finance, in the month it posted."
+msgstr "التأجير الداخلي المحمّل على المشاريع والمقبول من المالية، في شهر ترحيله."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q06
+msgid "Internal hire charges accepted for each machine against its depreciation, repair parts and fuel inside its rate, by month."
+msgstr "رسوم التأجير الداخلي المقبولة لكل آلة مقابل إهلاكها وقطع إصلاحها ووقودها المشمول في سعرها، حسب الشهر."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_form
+msgid "Issue"
+msgstr "الصرف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Issue a quantity above zero."
+msgstr "اصرف كمية أكبر من الصفر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__location_id
+msgid "Issue from"
+msgstr "الصرف من"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_form
+msgid "Issue fuel"
+msgstr "صرف الوقود"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__issued_by
+msgid "Issued by"
+msgstr "صُرف بواسطة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Issued by %(user)s from %(place)s."
+msgstr "صرفه %(user)s من %(place)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Issued fuel keeps its machine, fuel and quantity."
+msgstr "يحتفظ الوقود المصروف بآلته ووقوده وكميته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Issued fuel stays as the record of the issue."
+msgstr "يبقى الوقود المصروف سجلًا للصرف."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__issued_at
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
+msgid "Issued on"
+msgstr "صُرف في"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Items have no operator."
+msgstr "لا مشغّل للمواد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment__jakh_lifting
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_lifting
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_equipment_category_search_jakh_plant
+msgid "Lifting equipment"
+msgstr "معدات رفع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Lifting equipment inspections lapsing within 30 days"
+msgstr "فحوص معدات الرفع التي تنتهي خلال 30 يومًا"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "Lifting equipment: %s"
+msgstr "معدات رفع: %s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_search
+msgid "Lost or damaged"
+msgstr "مفقود أو تالف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/transfers.py:0
+msgid "Name an operator only when our operator works the machine."
+msgstr "سمِّ مشغّلًا فقط عندما يشغّل مشغّلنا الآلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "Name an operator only when the booking says our operator works the machine."
+msgstr "سمِّ مشغّلًا فقط عندما يذكر الحجز أن مشغّلنا يشغّل الآلة."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_utilisation
+msgid "No approved site diary names a machine yet"
+msgstr "لا توجد يومية موقع معتمدة تذكر آلة بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_cost_by_machine
+msgid "No cost names a machine yet"
+msgstr "لا توجد تكلفة تذكر آلة بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_fuel_issues
+msgid "No fuel issued to plant yet"
+msgstr "لم يُصرف وقود للآليات بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_recharge_log
+msgid "No internal hire charges or transfers yet"
+msgstr "لا توجد رسوم تأجير داخلي أو عمليات نقل بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_recovery
+msgid "No plant recovery or ownership cost yet"
+msgstr "لا يوجد استرداد للآليات أو تكلفة ملكية بعد"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_custody
+msgid "No tools or returnable items lent to projects yet"
+msgstr "لا توجد أدوات أو مواد قابلة للإرجاع معارة للمشاريع بعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__on_site
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_search
+msgid "On site"
+msgstr "في الموقع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "Operator changed by %(user)s: %(operator)s."
+msgstr "غيّر %(user)s المشغّل: %(operator)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__operator_assignment_id
+msgid "Operator crew booking"
+msgstr "حجز طاقم المشغّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__operator_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__operator_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_assignment__operator_employee_id
+msgid "Operator named"
+msgstr "المشغّل المسمّى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_assignment__operator_mode
+msgid "Our operator is labour, costed through timesheets or a crew booking; under wet hire, the supplier's. Lifting equipment needing licences is not booked without an operator."
+msgstr "مشغّلنا عمالة، تُكلَّف عبر الجداول الزمنية أو حجز طاقم؛ وفي الاستئجار مع مشغّل، مشغّل المورد. لا تُحجز معدات الرفع التي تحتاج رخصًا دون مشغّل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__operator_employee_id
+msgid "Our operator on the receiving project."
+msgstr "مشغّلنا في المشروع المستلم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request_line__operator_employee_id
+msgid "Our operator, named by the plant team when it sources the machine. Lifting equipment is booked only with an operator holding the licences its type needs, valid for the dates."
+msgstr "مشغّلنا، يسمّيه فريق الآليات والمعدات عند تحديد مصدر الآلة. لا تُحجز معدات الرفع إلا مع مشغّل يحمل الرخص التي يحتاجها نوعها، صالحة للتواريخ."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_assignment__operator_employee_id
+msgid "Our operator. For lifting equipment they must hold the licences its type and category name, valid over the booking."
+msgstr "مشغّلنا. لمعدات الرفع يجب أن يحمل الرخص التي يحددها نوعها وفئتها، صالحة طوال الحجز."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__net_recovery
+msgid "Over (under) recovery"
+msgstr "زيادة (نقص) الاسترداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__overdue
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_search
+msgid "Overdue"
+msgstr "متأخرة"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_plant_cost_by_machine
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_cost_by_machine
+#: model:jakh.report.catalogue,name:jakh_resources.report_q07
+#: model_terms:ir.ui.view,arch_db:jakh_resources.control_entry_pivot_machine
+msgid "Plant cost by machine"
+msgstr "تكلفة الآليات حسب الآلة"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_plant_recovery
+#: model:ir.model,name:jakh_resources.model_jakh_plant_recovery
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_recovery
+#: model:jakh.report.catalogue,name:jakh_resources.report_q06
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_graph
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_pivot
+msgid "Plant recovery vs ownership cost"
+msgstr "استرداد الآليات مقابل تكلفة الملكية"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q05
+msgid "Plant team, Director, project managers and planners (own projects)"
+msgstr "فريق الآليات والمعدات، مدير الإنشاءات، مديرو المشاريع والمخططون (لمشاريعهم)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Plant utilisation (approved site diaries, 30 days)"
+msgstr "استخدام الآليات (يوميات الموقع المعتمدة، 30 يومًا)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_plant_utilisation
+#: model:ir.model,name:jakh_resources.model_jakh_plant_utilisation
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_utilisation
+#: model:jakh.report.catalogue,name:jakh_resources.report_q05
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_graph
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_pivot
+msgid "Plant utilisation and idle"
+msgstr "استخدام الآليات والتوقف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__depreciation_amount
+msgid "Posted depreciation of the machine's fixed asset."
+msgstr "الإهلاك المرحّل للأصل الثابت الخاص بالآلة."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_c07
+msgid "Project managers, Finance, plant team (quantities only)"
+msgstr "مديرو المشاريع، المالية، فريق الآليات والمعدات (الكميات فقط)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__recovered_amount
+msgid "Recovered by internal hire"
+msgstr "المسترد بالتأجير الداخلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_utilisation__client_hours
+msgid "Recovered from the client through the claims register."
+msgstr "يُسترد من العميل عبر سجل المطالبات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__net_recovery
+msgid "Recovered less ownership cost: above zero, the rates recover more than the machine costs."
+msgstr "المسترد ناقص تكلفة الملكية: فوق الصفر، تسترد الأسعار أكثر مما تكلفه الآلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Requests waiting for sourcing"
+msgstr "طلبات بانتظار تحديد المصدر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__returned
+msgid "Sent from the project on transfers."
+msgstr "ما أُرسل من المشروع بعمليات النقل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__client_hours
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
+msgid "Standby caused by the client"
+msgstr "انتظار بسبب العميل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_utilisation__no_work_hours
+msgid "Stays with the plant department (decision 7)."
+msgstr "يبقى على قسم الآليات (القرار 7)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_utilisation__breakdown_hours
+msgid "Stays with the plant department."
+msgstr "يبقى على قسم الآليات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__overdue
+msgid "Still on site after the day it was due back."
+msgstr "ما زالت في الموقع بعد يوم إرجاعها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__fuel_amount
+msgid "Stock value of the fuel issued to it for the plant cost centre."
+msgstr "قيمة المخزون للوقود المصروف لها على مركز تكلفة الآليات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__cost
+msgid "Stock value of the fuel issued."
+msgstr "قيمة المخزون للوقود المصروف."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recovery__repairs_amount
+msgid "Stock value of the parts issued to its maintenance requests, less returns."
+msgstr "قيمة المخزون للقطع المصروفة لطلبات صيانتها، ناقص المرتجعات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "Stores issue fuel to plant."
+msgstr "تصرف المخازن الوقود للآليات."
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,audience:jakh_resources.report_q09
+msgid "Stores, project managers, plant team"
+msgstr "المخازن، مديرو المشاريع، فريق الآليات والمعدات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fuel.py:0
+msgid "The fuel could not be issued."
+msgstr "تعذر صرف الوقود."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_resource_assignment__operator_assignment_id
+msgid "The labour crew booking that costs the operator's time on this project, if any."
+msgstr "حجز طاقم العمالة الذي يكلّف وقت المشغّل في هذا المشروع، إن وُجد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__due_back
+msgid "The latest \"Due back by\" of the transfers that brought the item, when each of them has one."
+msgstr "آخر \"موعد إرجاع\" لعمليات النقل التي أحضرت المادة، عندما يكون لكل منها موعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/operators.py:0
+msgid "The operator's crew booking is a labour crew booking of the same project."
+msgstr "حجز طاقم المشغّل هو حجز طاقم عمالة للمشروع نفسه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__project_id
+msgid "The project the machine was booked to when the fuel was issued. Information only: the plant cost centre pays for the fuel, and the project through the rate."
+msgstr "المشروع الذي كانت الآلة محجوزة له عند صرف الوقود. للمعلومات فقط: يدفع مركز تكلفة الآليات الوقود، ويدفعه المشروع عبر السعر."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
+msgid "To issue"
+msgstr "للصرف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_plant_custody
+#: model:ir.model,name:jakh_resources.model_jakh_plant_custody
+#: model:ir.ui.menu,name:jakh_resources.menu_plant_custody
+#: model:jakh.report.catalogue,name:jakh_resources.report_q09
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_custody_pivot
+msgid "Tool and returnable custody"
+msgstr "عهدة الأدوات والمواد القابلة للإرجاع"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q09
+msgid "Tools and returnable items each project holds, what came back, and what is overdue, lost or damaged."
+msgstr "الأدوات والمواد القابلة للإرجاع التي يحتفظ بها كل مشروع، وما عاد منها، وما تأخر أو فُقد أو تلف."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__kind__transfer_in
+msgid "Transferred in"
+msgstr "منقول إليه"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__kind__transfer_out
+msgid "Transferred out"
+msgstr "منقول منه"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_search
+msgid "Under-recovered"
+msgstr "استرداد ناقص"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/role_centre.py:0
+msgid "Units on hire"
+msgstr "وحدات قيد الاستئجار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__utilisation
+msgid "Utilisation (%)"
+msgstr "الاستخدام (%)"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q05
+msgid "Utilisation and idle by category, unit and project: worked, idle and standby hours of each machine from approved site diaries."
+msgstr "الاستخدام والتوقف حسب الفئة والوحدة والمشروع: ساعات عمل كل آلة وتوقفها وانتظارها من يوميات الموقع المعتمدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__kind
+#: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+msgid "What"
+msgstr "البيان"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_q07
+msgid "What each machine committed, received and cost on each project, across projects, from the project-control ledger."
+msgstr "ما التزمت به كل آلة وما استُلم وما كلفته في كل مشروع، عبر المشاريع، من دفتر ضبط المشاريع."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_cost_by_machine
+msgid "What each machine committed, received and cost on each project, from the project-control ledger: internal hire charges, hire-in days and bills. Facts name their machine from 31 October 2026."
+msgstr "ما التزمت به كل آلة وما استُلم وما كلفته في كل مشروع، من دفتر ضبط المشاريع: رسوم التأجير الداخلي وأيام الاستئجار الخارجي وفواتيره. تذكر الوقائع آلتها منذ 31 أكتوبر 2026."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_custody
+msgid "What each project holds of the tools and returnable items lent to it, what came back, what was lost or damaged, and what is overdue: still on site after the day it was due back."
+msgstr "ما يحتفظ به كل مشروع من الأدوات والمواد القابلة للإرجاع المعارة له، وما عاد، وما فُقد أو تلف، وما تأخر: باقٍ في الموقع بعد يوم إرجاعه."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_recharge_log
+msgid "What each project was charged by internal hire, what moved in and out of it on transfers between sites, and the haulage it paid for. Past charges never move: a machine is charged to the project that held it on each day."
+msgstr "ما حُمّل على كل مشروع بالتأجير الداخلي، وما نُقل منه وإليه بين المواقع، والنقل البري الذي دفعه. لا تنتقل الرسوم السابقة أبدًا: تُحمّل الآلة على المشروع الذي احتفظ بها في كل يوم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_recharge_log__other_project_id
+msgid "Where a transfer came from or went to. Empty: the plant yard."
+msgstr "من أين جاء النقل أو إلى أين ذهب. فارغ: ساحة الآليات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_transfer_line__operator_mode
+msgid "Who works the machine on the receiving project. Empty: the operator of the booking that releases it. Lifting equipment is booked only with an operator holding valid licences."
+msgstr "من يشغّل الآلة في المشروع المستلم. فارغ: مشغّل الحجز الذي يُنهيه النقل. لا تُحجز معدات الرفع إلا مع مشغّل يحمل رخصًا صالحة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_utilisation__utilisation
+msgid "Worked hours over the hours recorded on approved site diaries. Totals divide the summed hours."
+msgstr "ساعات العمل مقسومة على الساعات المسجلة في يوميات الموقع المعتمدة. الإجماليات تقسم مجموع الساعات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_utilisation__recorded_hours
+msgid "Worked plus idle hours on the approved site diary."
+msgstr "ساعات العمل مضافًا إليها ساعات التوقف في يومية الموقع المعتمدة."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_plant_utilisation
+msgid "Worked, idle and standby hours of each machine from approved site diaries, by category, unit and project. Utilisation is worked hours over the hours the diaries record."
+msgstr "ساعات عمل كل آلة وتوقفها وانتظارها من يوميات الموقع المعتمدة، حسب الفئة والوحدة والمشروع. الاستخدام هو ساعات العمل مقسومة على الساعات التي تسجلها اليوميات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_plant_custody__lost
+msgid "Written off as lost, approved by Finance."
+msgstr "شُطب لأنه مفقود، بموافقة المالية."

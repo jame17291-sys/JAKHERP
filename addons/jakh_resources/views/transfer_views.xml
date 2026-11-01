@@ -84,6 +84,11 @@
                 <field name="booked_until" invisible="product_id" readonly="parent.state != 'draft'"/>
                 <field name="capacity_percent" invisible="product_id" optional="hide" readonly="parent.state != 'draft'"/>
                 <field name="actual_hours_out" invisible="product_id" optional="show" readonly="parent.state not in ('draft', 'approved')"/>
+                <field name="operator_mode" invisible="product_id" optional="show"
+                       readonly="parent.state not in ('draft', 'submitted', 'approved', 'in_transit')"/>
+                <field name="operator_employee_id" invisible="product_id or operator_mode != 'own'" optional="show" options="{'no_create': True}"
+                       readonly="parent.state not in ('draft', 'submitted', 'approved', 'in_transit')"/>
+                <field name="return_due" invisible="equipment_id" optional="show" readonly="parent.state != 'draft'"/>
                 <field name="assignment_out_id" optional="show"/><field name="assignment_in_id" optional="show"/>
               </list>
             </field>

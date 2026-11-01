@@ -547,7 +547,7 @@ class TestJakhResources(TransactionCase):
         self.assertEqual(kpis['fleet_costs']['value'], 500)
         # Planned share and the chart measure completed work by its close date.
         gauges = {gauge['key']: gauge['value'] for gauge in centre['gauges']}
-        self.assertEqual(gauges, {'availability': 50, 'planned_share': 100})
+        self.assertEqual(gauges, {'availability': 50, 'planned_share': 100, 'utilisation': None})
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
         self.assertEqual(reminders['Open breakdowns'], 1)
         self.assertEqual(reminders['Vehicle services to complete'], 1)

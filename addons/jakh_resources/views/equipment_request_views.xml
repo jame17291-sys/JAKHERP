@@ -35,6 +35,8 @@
           <field name="date_from" readonly="request_state != 'draft'"/><field name="date_to" readonly="request_state != 'draft'"/>
           <field name="wbs_id" options="{'no_create': True}" readonly="request_state != 'draft'"/>
           <field name="operator_mode" invisible="kind != 'machine'" readonly="request_state != 'draft'"/>
+          <field name="operator_employee_id" invisible="kind != 'machine' or operator_mode != 'own'" options="{'no_create': True}"
+                 readonly="request_state not in ('draft', 'submitted', 'approved') or fulfilled or cancelled"/>
           <field name="fuel_by" invisible="kind != 'machine'" readonly="request_state != 'draft'"/>
         </group>
         <group string="Where it comes from">

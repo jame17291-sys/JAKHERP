@@ -150,7 +150,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    sixth set-up step after activation that projects from before it show as not applicable; review fixes: a plan's request
    sent back to draft is reviewed again, every item costed before submission, what a plan raised cancelled and never
    deleted, the team task found from a tender set-up, the no-plan flag set only by a Director's button, Quality / HSE
-   tasks reachable). Details: `docs/PLANT.md`.
+   tasks reachable); S13 operators and plant reports (bookings name their operator; lifting equipment booked only with
+   an operator holding valid licences and within its recorded inspection date; fuel inside the rate issued to the
+   plant-repairs location; utilisation from approved site diaries, recovery against ownership cost, cost by machine,
+   tool and returnable custody and the recharge and transfer log; plant role-centre KPIs, money for financial roles
+   only). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

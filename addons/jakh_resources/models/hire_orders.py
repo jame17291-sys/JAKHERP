@@ -55,6 +55,10 @@ Rights (decision 3). Nobody gains rights on bookings, the plant register, mainte
 or the ledger: the server checks the caller's role (plant team, project managers, Directors; Finance closes),
 writes as superuser and records the real user on the hire-in, the requisition and the audit trail. The plant
 team sees quantities and dates, never rates or amounts (decision 2).
+
+Operators (1 November 2026, plan E7). Wet hire is worked by the supplier's operator; dry hire by ours, named on the
+hire-in (from its equipment request) before the units go on hire. Lifting equipment goes on hire only with an
+operator holding valid licences (operators.py).
 """
 import logging
 from datetime import UTC, datetime, time, timedelta
@@ -142,6 +146,11 @@ class HireOrder(models.Model):
                                                  'followed on the hire-in only.')
     unit_reference = fields.Char(string='Supplier\'s unit reference', help='Fleet or plate number of the unit, kept on its machine.')
     operator_included = fields.Boolean(string='With operator (wet hire)', readonly=True)
+    # Dry hire: our operator works the units (plan E7). Lifting equipment goes on hire only with an operator holding
+    # valid licences; the project manager may name another on each booking later.
+    operator_employee_id = fields.Many2one('hr.employee', string='Our operator', check_company=True, tracking=True,
+                                           help='For dry hire: who works the units, from the equipment request or named before they go '
+                                                'on hire. Lifting equipment goes on hire only with an operator holding valid licences.')
     fuel_by = fields.Selection(HIRE_FUEL, string='Fuel by', readonly=True)
     rate_basis = fields.Selection(RATE_BASES, string='Rate basis', readonly=True)
     unit_rate = fields.Monetary(string='Rate', readonly=True, groups=FINANCIAL, aggregator=False,
@@ -207,7 +216,7 @@ class HireOrder(models.Model):
                       'off_hire_requested_by', 'collected_by', 'closed_at', 'closed_by', 'state', 'exposure_date', 'billed_quantity',
                       'billed_amount', 'bill_check', 'bill_excess', 'bill_note'}
     # What people enter, by status: the rest follows from the order and the actions.
-    _jakh_editable_fields = {'draft': {'equipment_category_id', 'unit_reference', 'on_hire_at', 'extend_to'},
+    _jakh_editable_fields = {'draft': {'equipment_category_id', 'unit_reference', 'on_hire_at', 'extend_to', 'operator_employee_id'},
                  'on_hire': {'unit_reference', 'off_hire_at', 'off_hire_reference', 'extend_to'},
                  'off_hire_requested': {'collected_at'},
                  'collected': {'close_reason'}}
@@ -552,12 +561,17 @@ class HireOrder(models.Model):
         return self.env['jakh.resource.assignment'].sudo().search([('resource_id', 'in', resources.ids)], order='start_at, id')
 
     def _jakh_book(self, resource, start, end):
-        """Book a hired unit to the hire's project and WBS line, at its zero internal rate: it commits nothing."""
+        """Book a hired unit to the hire's project and WBS line, at its zero internal rate: it commits nothing. Wet hire
+        is worked by the supplier's operator; dry hire by ours, the one its last booking named, else the hire-in's."""
         self.ensure_one()
         Booking = self.env['jakh.resource.assignment'].sudo().with_context(_jakh_server_booking=SERVER_BOOKING)
+        last = Booking.search([('resource_id', '=', resource.id), ('state', 'in', ('approved', 'completed'))], order='end_at desc', limit=1)
+        operator = last.operator_employee_id or self.sudo().operator_employee_id
+        mode = 'supplier' if self.operator_included else 'own' if operator else 'none'
         booking = Booking.create({'name': '%s · %s' % (self.name, resource.name), 'resource_id': resource.id,
                                   'project_id': self.project_id.id, 'wbs_id': self.wbs_id.id, 'start_at': start, 'end_at': end,
-                                  'capacity_percent': 100, 'site_reference': self.name})
+                                  'capacity_percent': 100, 'site_reference': self.name, 'operator_mode': mode,
+                                  'operator_employee_id': operator.id if mode == 'own' else False})
         booking._jakh_allocate()
         return booking
 
@@ -831,6 +845,8 @@ class HireOrder(models.Model):
             'request_id': requisition.id, 'equipment_request_line_id': request_line.id,
             'equipment_category_id': request_line.equipment_category_id.id if request_line.kind == 'machine' else False,
             'acquisition': source.jakh_acquisition, 'units': source.hire_units, 'operator_included': source.operator_included,
+            'operator_employee_id': (request_line.operator_employee_id.id if request_line.operator_mode == 'own'
+                                     and not source.operator_included else False),
             'fuel_by': source.fuel_by, 'rate_basis': source.hire_rate_basis, 'unit_rate': line.price_unit,
             'minimum_quantity': source.minimum_hire_quantity, 'rate_calendar_id': calendar.id, 'rate_tz': zone.key,
             'rate_month_count': '26_days' if probe._jakh_month_26_days() else 'calendar'})

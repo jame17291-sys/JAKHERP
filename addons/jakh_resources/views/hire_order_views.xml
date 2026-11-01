@@ -47,7 +47,9 @@
             <field name="units"/>
             <field name="equipment_category_id" readonly="state != 'draft'" options="{'no_create': True}"/>
             <field name="unit_reference" readonly="state not in ('draft', 'on_hire')"/>
-            <field name="operator_included"/><field name="fuel_by"/>
+            <field name="operator_included"/>
+            <field name="operator_employee_id" invisible="operator_included" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="fuel_by"/>
             <field name="company_id" groups="base.group_multi_company"/>
           </group>
           <group string="Terms">

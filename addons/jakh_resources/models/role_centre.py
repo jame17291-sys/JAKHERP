@@ -5,6 +5,13 @@ jakh_operations/models/role_centre*.py). Every figure is read with the user's
 own permissions (no sudo), for the active company only. HR Manager and
 Timekeeper share the hr family; each sees only the parts its native groups
 cover, so a project-scoped timekeeper sees attendance and its projects' time.
+
+The plant centre (1 November 2026, plan E7) also shows utilisation from approved
+site diaries over the last 30 days, units on hire, hire-ins past their last day
+and equipment requests waiting for the plant team's sourcing: quantities, which
+the plant team reads (owner decision 2). Money (internal hire charged, hired-in
+plant received) shows only to people with financial data, through the field
+groups that gate the amounts.
 """
 from dateutil.relativedelta import relativedelta
 
@@ -14,6 +21,7 @@ TIMESHEETS = [('project_id', '!=', False)]
 LEAVE_PENDING = [('state', 'in', ['confirm', 'validate1'])]
 OPEN_REQUEST = [('state', 'not in', ['done', 'cancelled'])]
 REQUESTS = 'maintenance.hr_equipment_request_action'
+UTILISATION_DAYS = 30
 
 
 class Dashboard(models.AbstractModel):
@@ -130,6 +138,7 @@ class Dashboard(models.AbstractModel):
                                      scope + [('state', '=', 'done')], 'close_date', None, REQUESTS, period),
                      self._jakh_count_balance('open_requests', self.env._('Open maintenance requests'), 'maintenance.request',
                                               OPEN_REQUEST, REQUESTS)]
+        kpis += self._jakh_plant_hire_kpis(period)
         kpis.append(self._jakh_count_balance('vehicles', self.env._('Vehicles'), 'fleet.vehicle', [], 'fleet.fleet_vehicle_action'))
         if self._jakh_readable('fleet.vehicle.log.services', 'amount'):
             kpis.append(self._jakh_flow('fleet_costs', self.env._('Fleet service costs'), 'fleet.vehicle.log.services',
@@ -144,6 +153,9 @@ class Dashboard(models.AbstractModel):
             gauges.append(self._jakh_gauge('availability', self.env._('Plant available (no open breakdown)'),
                                            self._jakh_ratio((equipment - down) * 100, equipment), 95, 100, 'percent', 'high',
                                            'maintenance.hr_equipment_action', scope))
+        utilisation = self._jakh_plant_utilisation_gauge()
+        if utilisation:
+            gauges.append(utilisation)
         if requests:
             # Completed work by its close date: record creation times would put
             # imported or migrated maintenance history all in one month.
@@ -177,13 +189,87 @@ class Dashboard(models.AbstractModel):
                  'fleet.fleet_vehicle_log_services_action'),
                 (self.env._('Vehicle contracts expired or due within 30 days'), 'fleet.vehicle.log.contract',
                  ['|', ('state', '=', 'expired'), '&', ('state', '=', 'open'), ('expiration_date', '<=', soon)],
-                 'fleet.fleet_vehicle_log_contract_action')], scope),
+                 'fleet.fleet_vehicle_log_contract_action')] + self._jakh_plant_reminders(), scope),
             'reports': self._jakh_reports([
                 (self.env._('Maintenance requests'), REQUESTS),
                 (self.env._('Equipment register'), 'maintenance.hr_equipment_action'),
                 (self.env._('Maintenance analysis'), 'maintenance.maintenance_request_action_reports'),
                 (self.env._('Vehicles'), 'fleet.fleet_vehicle_action'),
                 (self.env._('Fleet costs'), 'fleet.fleet_costs_reporting_action'),
-                (self.env._('Vehicle contracts'), 'fleet.fleet_vehicle_log_contract_action')]),
+                (self.env._('Vehicle contracts'), 'fleet.fleet_vehicle_log_contract_action')] + self._jakh_plant_shortcuts()),
             'notice': self.env._('Plant, equipment and vehicles of the active company. Plant availability counts equipment without an open breakdown request; fleet costs are recorded service costs.'),
         }
+
+    # Plant reports and hire-ins (plan E7).
+
+    @api.model
+    def _jakh_plant_hire_kpis(self, period):
+        """Units on hire, hire-ins past their last day and requests waiting for sourcing (quantities); internal hire
+        charged and hired-in plant received for people with financial data only (decision 2)."""
+        _ = self.env._
+        on_hire = self._jakh_scope() + [('state', '=', 'on_hire')]
+        overdue = self._jakh_hires_past_their_last_day()
+        charged = self._jakh_scope() + [('state', '!=', 'rejected')]
+        received = self._jakh_scope() + [('entry_type', '=', 'receipt'), ('cost_source', 'in', ['hire_in', 'lease', 'borrowed'])]
+        kpis = []
+        if self._jakh_readable('jakh.hire.order', 'units'):
+            kpis += [self._jakh_balance('units_on_hire', _('Units on hire'), 'jakh.hire.order', on_hire, 'units',
+                                        'jakh_resources.action_hire_orders', unit='count'),
+                     self._jakh_count_balance('overdue_off_hires', _('Hire-ins past their last day'), 'jakh.hire.order', overdue,
+                                              'jakh_resources.action_hire_orders')]
+        kpis.append(self._jakh_count_balance('requests_to_source', _('Requests waiting for sourcing'), 'jakh.equipment.request',
+                                             self._jakh_requests_to_source(), 'jakh_resources.action_equipment_requests'))
+        if self._jakh_readable('jakh.resource.charge', 'amount'):
+            kpis.append(self._jakh_flow('hire_charged', _('Internal hire charged'), 'jakh.resource.charge', charged, 'period_end',
+                                        'amount', 'jakh_resources.action_resource_charges', period))
+        if self._jakh_readable('jakh.project.control.entry', 'amount', 'cost_source'):
+            kpis.append(self._jakh_flow('hire_in_received', _('Hired-in plant received'), 'jakh.project.control.entry', received,
+                                        'date', 'amount', 'jakh_operations.action_control_entries', period))
+        return kpis
+
+    @api.model
+    def _jakh_hires_past_their_last_day(self):
+        return [('state', '=', 'on_hire'), ('hire_to', '<', fields.Date.to_string(fields.Date.context_today(self)))]
+
+    @api.model
+    def _jakh_requests_to_source(self):
+        """Equipment and tool requests waiting for approval with a machine line the plant team has not sourced."""
+        return [('state', '=', 'submitted'),
+                ('line_ids', 'any', [('kind', '=', 'machine'), ('sourced_by', '=', False), ('cancelled', '=', False)])]
+
+    @api.model
+    def _jakh_plant_utilisation_gauge(self):
+        """Worked hours over the hours approved site diaries recorded, over the last 30 days."""
+        if not self._jakh_readable('jakh.plant.utilisation', 'worked_hours', 'recorded_hours'):
+            return None
+        since = fields.Date.to_string(fields.Date.context_today(self) - relativedelta(days=UTILISATION_DAYS))
+        domain = self._jakh_scope() + [('date', '>=', since)]
+        value = self.env['jakh.plant.utilisation']._jakh_utilisation(domain)
+        return self._jakh_gauge('utilisation', self.env._('Plant utilisation (approved site diaries, 30 days)'), value, 70, 100,
+                                'percent', 'high', 'jakh_resources.action_plant_utilisation', domain)
+
+    @api.model
+    def _jakh_plant_reminders(self):
+        _ = self.env._
+        soon = fields.Date.to_string(fields.Date.context_today(self) + relativedelta(days=30))
+        lifting = ['|', ('jakh_lifting', '=', True), ('jakh_parent_id.jakh_lifting', '=', True)]
+        inspections = [('category_id', 'any', lifting), ('jakh_inspection_valid_until', '!=', False),
+                       ('jakh_inspection_valid_until', '<=', soon)]
+        overdue = self._jakh_hires_past_their_last_day()
+        to_source = self._jakh_requests_to_source()
+        return [
+            (_('Hire-ins past their last day'), 'jakh.hire.order', overdue, 'jakh_resources.action_hire_orders'),
+            (_('Requests waiting for sourcing'), 'jakh.equipment.request', to_source, 'jakh_resources.action_equipment_requests'),
+            (_('Lifting equipment inspections lapsing within 30 days'), 'maintenance.equipment', inspections,
+             'maintenance.hr_equipment_action'),
+        ]
+
+    @api.model
+    def _jakh_plant_shortcuts(self):
+        """Plant reports the user may open, under their menu names (one name per report)."""
+        _ = self.env._
+        rows = [(_('Plant utilisation and idle'), 'jakh_resources.action_plant_utilisation', 'jakh.plant.utilisation'),
+                (_('Hire-ins'), 'jakh_resources.action_hire_orders', 'jakh.hire.order'),
+                (_('Equipment and tool requests'), 'jakh_resources.action_equipment_requests', 'jakh.equipment.request'),
+                (_('Tool and returnable custody'), 'jakh_resources.action_plant_custody', 'jakh.plant.custody')]
+        return [(label, action) for label, action, model in rows if self._jakh_readable(model)]

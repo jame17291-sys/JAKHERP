@@ -64,6 +64,12 @@ loans from the yard: its transfers from other projects ask every consent. The co
 for the transfer as raised: sent back to draft, it asks every consent again. The plant team or stores raise it
 through the request's Fulfil, which checks their role (decision 3); a transfer raised for a request is
 cancelled, not deleted, so the request knows.
+
+Operators and items due back (1 November 2026, plan E7). The receiving booking of a machine takes the operator
+its line names, else the releasing booking's; the operator may change until arrival. Lifting equipment is checked
+at the last consent and again on arrival (operators.py). Item lines say when the items are due back (from the
+request line's last day when a request raised them): Tool and returnable custody lists items still on site after
+it as overdue.
 """
 from collections import defaultdict
 from datetime import datetime
@@ -80,7 +86,7 @@ from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_recor
 from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
 
 from .diary_plant import refuse_read_only
-from .plant import HOLDING_STATES
+from .plant import HOLDING_STATES, OPERATOR_MODES
 
 # Fulfilling an approved equipment and tool request raises transfers for the plant team or stores, after its
 # own role check (plan E4): this object in the context under '_jakh_server_transfer' skips only the role check
@@ -492,7 +498,19 @@ class EquipmentTransfer(models.Model):
         return self.env['jakh.resource.assignment'].sudo().new({
             'name': '%s · %s' % (self.name, line.equipment_id.name), 'resource_id': line.sudo().resource_id.id,
             'project_id': self.to_project_id.id, 'wbs_id': self.to_wbs_id.id, 'start_at': start, 'end_at': line.booked_until,
-            'capacity_percent': line.capacity_percent, 'site_reference': self.name})
+            'capacity_percent': line.capacity_percent, 'site_reference': self.name, **self._jakh_operator_values(line, start)})
+
+    def _jakh_operator_values(self, line, moment):
+        """Who operates ``line``'s machine on the receiving project (plan E7): the line's operator, else the operator of
+        the releasing booking that held it at ``moment`` (or ended at dispatch)."""
+        self.ensure_one()
+        line = line.sudo()
+        if line.operator_mode:
+            mode, employee = line.operator_mode, line.operator_employee_id
+        else:
+            held = line.assignment_out_id or self._jakh_outgoing(line, min(moment, self.dispatched_at or moment))[:1]
+            mode, employee = held.operator_mode or 'none', held.operator_employee_id
+        return {'operator_mode': mode, 'operator_employee_id': employee.id if mode == 'own' else False}
 
     def _jakh_pending_on(self, wbs):
         """What the other approved transfers onto ``wbs`` will commit when they arrive: the cost their approval
@@ -544,7 +562,7 @@ class EquipmentTransfer(models.Model):
         if self.to_project_id:
             for line in self.line_ids.filtered('equipment_id'):
                 booking = self._jakh_planned_booking(line, self.planned_at)
-                obstacle = booking.resource_id._jakh_booking_obstacle()
+                obstacle = booking.resource_id._jakh_booking_obstacle() or booking._jakh_operator_issue()[0]
                 if obstacle:
                     raise UserError(obstacle)
                 if booking.with_context(jakh_transfer_id=self.id)._jakh_over_capacity(exclude=self._jakh_outgoing(line, self.planned_at)):
@@ -671,7 +689,8 @@ class EquipmentTransfer(models.Model):
                     booking = Booking.create({
                         'name': '%s · %s' % (transfer.name, line.equipment_id.name), 'resource_id': line.sudo().resource_id.id,
                         'project_id': transfer.to_project_id.id, 'wbs_id': transfer.to_wbs_id.id, 'start_at': moment,
-                        'end_at': line.booked_until, 'capacity_percent': line.capacity_percent, 'site_reference': transfer.name})
+                        'end_at': line.booked_until, 'capacity_percent': line.capacity_percent, 'site_reference': transfer.name,
+                        **transfer._jakh_operator_values(line, moment)})
                     # The budget check ran when the transfer was approved (critique 40); only what costs more than it
                     # checked, from an earlier arrival or a higher rate, is checked again now.
                     more = transfer.company_id.currency_id.round(transfer._jakh_booking_cost(booking) - line.sudo().checked_cost)
@@ -807,6 +826,16 @@ class EquipmentTransferLine(models.Model):
     booked_until = fields.Datetime(string='Booked until',
                                    help='When the receiving project\'s booking of the machine ends.')
     capacity_percent = fields.Float(string='Share of the machine (%)', default=100)
+    # Who works the machine on the receiving project (plan E7): empty, the releasing booking's operator.
+    operator_mode = fields.Selection(OPERATOR_MODES, string='Operator',
+                                     help='Who works the machine on the receiving project. Empty: the operator of the booking that '
+                                          'releases it. Lifting equipment is booked only with an operator holding valid licences.')
+    operator_employee_id = fields.Many2one('hr.employee', string='Operator named', check_company=True,
+                                           help='Our operator on the receiving project.')
+    # For items lent to a project (plan E7): Tool and returnable custody lists them overdue after this day.
+    return_due = fields.Date(string='Due back by',
+                             help='For items lent to a project: the day they are due back. Tool and returnable custody lists items '
+                                  'still on site after it as overdue.')
     actual_hours_out = fields.Float(string='Hours worked before leaving', digits=(16, 2),
                                     help='For a machine charged by the hour: the hours it worked on the releasing project that no '
                                          'approved site diary records. Entered up to dispatch.')
@@ -829,7 +858,7 @@ class EquipmentTransferLine(models.Model):
         for line in self:
             line.resource_id = line.equipment_id.jakh_resource_ids.filtered('active')[:1]
 
-    @api.constrains('equipment_id', 'product_id', 'quantity', 'capacity_percent', 'lot_id')
+    @api.constrains('equipment_id', 'product_id', 'quantity', 'capacity_percent', 'lot_id', 'operator_mode', 'operator_employee_id')
     def _check_line(self):
         _ = self.env._
         for line in self:
@@ -843,6 +872,10 @@ class EquipmentTransferLine(models.Model):
             check_tracked_item(line.product_id, line.lot_id, line.quantity)
             if line.equipment_id and not 0 < line.capacity_percent <= 100:
                 raise ValidationError(_('Book a share of the machine between zero and 100%.'))
+            if line.operator_employee_id and line.operator_mode != 'own':
+                raise ValidationError(_('Name an operator only when our operator works the machine.'))
+            if line.product_id and line.operator_mode:
+                raise ValidationError(_('Items have no operator.'))
 
     @api.model_create_multi
     def create(self, values_list):
@@ -853,9 +886,12 @@ class EquipmentTransferLine(models.Model):
 
     def write(self, values):
         if not self.env.su:
+            operator = {'operator_mode', 'operator_employee_id'}
             for transfer in self.transfer_id:
-                # Approved, only the hours worked before leaving are entered, up to dispatch.
-                if transfer.state != 'draft' and not (transfer.state == 'approved' and set(values) <= {'actual_hours_out'}):
+                # Approved, only the hours worked before leaving are entered, up to dispatch; the operator on the receiving
+                # project may still change until arrival, which checks it again (plan E7).
+                allowed = {'submitted': operator, 'approved': {'actual_hours_out'} | operator, 'in_transit': operator}.get(transfer.state, set())
+                if transfer.state != 'draft' and not set(values) <= allowed:
                     raise UserError(self.env._('Only a draft transfer changes.'))
         return super().write(values)
 

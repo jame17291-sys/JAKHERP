@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Plant reports (1 November 2026, plan E7; design 3.4 Q05, Q06, Q07, Q09 and C07; owner decision 2). Plant & Equipment
+       › Analysis. The plant team reads quantities (utilisation, custody, the log without amounts); recovery and cost by
+       machine are for people with financial data only. -->
+
+  <!-- Q05 Plant utilisation and idle: approved site diaries. -->
+  <record id="plant_utilisation_list" model="ir.ui.view">
+    <field name="name">jakh.plant.utilisation.list</field><field name="model">jakh.plant.utilisation</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="date"/><field name="project_id"/><field name="equipment_id"/><field name="category_id" optional="show"/>
+        <field name="type_id" optional="hide"/><field name="ownership" optional="hide"/>
+        <field name="worked_hours" sum="Total"/><field name="idle_hours" sum="Total"/><field name="idle_cause" optional="show"/>
+        <field name="standby_hours" sum="Total" optional="show"/><field name="recorded_hours" sum="Total" optional="hide"/>
+        <field name="utilisation"/>
+      </list>
+    </field>
+  </record>
+  <record id="plant_utilisation_pivot" model="ir.ui.view">
+    <field name="name">jakh.plant.utilisation.pivot</field><field name="model">jakh.plant.utilisation</field>
+    <field name="arch" type="xml">
+      <pivot string="Plant utilisation and idle">
+        <field name="category_id" type="row"/><field name="date" interval="month" type="col"/>
+        <field name="utilisation" type="measure"/><field name="worked_hours" type="measure"/><field name="idle_hours" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="plant_utilisation_graph" model="ir.ui.view">
+    <field name="name">jakh.plant.utilisation.graph</field><field name="model">jakh.plant.utilisation</field>
+    <field name="arch" type="xml">
+      <graph string="Plant utilisation and idle" type="bar" stacked="1">
+        <field name="date" interval="month"/><field name="worked_hours" type="measure"/><field name="no_work_hours" type="measure"/>
+        <field name="breakdown_hours" type="measure"/><field name="standby_hours" type="measure"/>
+      </graph>
+    </field>
+  </record>
+  <record id="plant_utilisation_search" model="ir.ui.view">
+    <field name="name">jakh.plant.utilisation.search</field><field name="model">jakh.plant.utilisation</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="equipment_id"/><field name="project_id"/><field name="category_id"/><field name="type_id"/>
+        <filter name="idle" string="Idle" domain="[('idle_hours', '>', 0)]"/>
+        <filter name="client" string="Standby caused by the client" domain="[('idle_cause', '=', 'client')]"/>
+        <separator/><filter name="date" string="Date" date="date"/>
+        <group>
+          <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+          <filter name="group_type" string="Type" context="{'group_by': 'type_id'}"/>
+          <filter name="group_machine" string="Machine" context="{'group_by': 'equipment_id'}"/>
+          <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+          <filter name="group_cause" string="Why idle" context="{'group_by': 'idle_cause'}"/>
+          <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_plant_utilisation" model="ir.actions.act_window">
+    <field name="name">Plant utilisation and idle</field>
+    <field name="res_model">jakh.plant.utilisation</field>
+    <field name="view_mode">pivot,graph,list</field>
+    <field name="search_view_id" ref="plant_utilisation_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No approved site diary names a machine yet</p><p>Worked, idle and standby hours of each machine from approved site diaries, by category, unit and project. Utilisation is worked hours over the hours the diaries record.</p></field>
+  </record>
+  <menuitem id="menu_plant_utilisation" name="Plant utilisation and idle" parent="jakh_operations.menu_plant_analysis" action="action_plant_utilisation"
+            sequence="20" groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_auditor"/>
+
+  <!-- Q06 Plant recovery vs ownership cost: Finance, Directors and auditors. -->
+  <record id="plant_recovery_list" model="ir.ui.view">
+    <field name="name">jakh.plant.recovery.list</field><field name="model">jakh.plant.recovery</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="date"/><field name="equipment_id"/><field name="category_id" optional="show"/><field name="ownership" optional="hide"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="recovered_amount" sum="Total"/><field name="depreciation_amount" sum="Total" optional="show"/>
+        <field name="repairs_amount" sum="Total" optional="show"/><field name="fuel_amount" sum="Total" optional="show"/>
+        <field name="ownership_cost" sum="Total"/><field name="net_recovery" sum="Total"/>
+      </list>
+    </field>
+  </record>
+  <record id="plant_recovery_pivot" model="ir.ui.view">
+    <field name="name">jakh.plant.recovery.pivot</field><field name="model">jakh.plant.recovery</field>
+    <field name="arch" type="xml">
+      <pivot string="Plant recovery vs ownership cost">
+        <field name="equipment_id" type="row"/><field name="date" interval="year" type="col"/>
+        <field name="recovered_amount" type="measure"/><field name="ownership_cost" type="measure"/><field name="net_recovery" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="plant_recovery_graph" model="ir.ui.view">
+    <field name="name">jakh.plant.recovery.graph</field><field name="model">jakh.plant.recovery</field>
+    <field name="arch" type="xml">
+      <graph string="Plant recovery vs ownership cost" type="bar">
+        <field name="date" interval="month"/><field name="recovered_amount" type="measure"/><field name="ownership_cost" type="measure"/>
+      </graph>
+    </field>
+  </record>
+  <record id="plant_recovery_search" model="ir.ui.view">
+    <field name="name">jakh.plant.recovery.search</field><field name="model">jakh.plant.recovery</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="equipment_id"/><field name="category_id"/><field name="type_id"/>
+        <filter name="under" string="Under-recovered" domain="[('net_recovery', '&lt;', 0)]"/>
+        <separator/><filter name="date" string="Month" date="date"/>
+        <group>
+          <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+          <filter name="group_machine" string="Machine" context="{'group_by': 'equipment_id'}"/>
+          <filter name="group_ownership" string="Ownership" context="{'group_by': 'ownership'}"/>
+          <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_plant_recovery" model="ir.actions.act_window">
+    <field name="name">Plant recovery vs ownership cost</field>
+    <field name="res_model">jakh.plant.recovery</field>
+    <field name="view_mode">pivot,graph,list</field>
+    <field name="search_view_id" ref="plant_recovery_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No plant recovery or ownership cost yet</p><p>Internal hire Finance accepted for each machine, against its posted depreciation, repair parts and fuel inside its rate, by month.</p></field>
+  </record>
+  <menuitem id="menu_plant_recovery" name="Plant recovery vs ownership cost" parent="jakh_operations.menu_plant_analysis" action="action_plant_recovery"
+            sequence="30" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+
+  <!-- Q07 Plant cost by machine: the project-control ledger's facts that name a machine. -->
+  <record id="control_entry_pivot_machine" model="ir.ui.view">
+    <field name="name">jakh.project.control.entry.pivot.machine</field><field name="model">jakh.project.control.entry</field>
+    <field name="priority">40</field>
+    <field name="arch" type="xml">
+      <pivot string="Plant cost by machine">
+        <field name="equipment_id" type="row"/><field name="project_id" type="col"/><field name="amount" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="action_plant_cost_by_machine" model="ir.actions.act_window">
+    <field name="name">Plant cost by machine</field>
+    <field name="res_model">jakh.project.control.entry</field>
+    <field name="view_mode">pivot,list,graph</field>
+    <field name="view_id" ref="control_entry_pivot_machine"/>
+    <field name="domain">[('equipment_id', '!=', False), ('entry_type', 'in', ('commitment', 'receipt', 'actual_cost'))]</field>
+    <field name="context">{'search_default_actuals': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No cost names a machine yet</p><p>What each machine committed, received and cost on each project, from the project-control ledger: internal hire charges, hire-in days and bills. Facts name their machine from 31 October 2026.</p></field>
+  </record>
+  <menuitem id="menu_plant_cost_by_machine" name="Plant cost by machine" parent="jakh_operations.menu_plant_analysis"
+            action="action_plant_cost_by_machine" sequence="40"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+
+  <!-- Q09 Tool and returnable custody. -->
+  <record id="plant_custody_list" model="ir.ui.view">
+    <field name="name">jakh.plant.custody.list</field><field name="model">jakh.plant.custody</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" decoration-danger="overdue">
+        <field name="project_id"/><field name="product_id"/><field name="tracking_class" optional="show"/>
+        <field name="on_site" sum="Total"/><field name="uom_id"/><field name="received" optional="show"/><field name="returned" optional="show"/>
+        <field name="lost" optional="show"/><field name="damaged" optional="show"/><field name="due_back"/>
+        <field name="overdue" widget="boolean"/>
+      </list>
+    </field>
+  </record>
+  <record id="plant_custody_pivot" model="ir.ui.view">
+    <field name="name">jakh.plant.custody.pivot</field><field name="model">jakh.plant.custody</field>
+    <field name="arch" type="xml">
+      <pivot string="Tool and returnable custody">
+        <field name="product_id" type="row"/><field name="project_id" type="col"/><field name="on_site" type="measure"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="plant_custody_search" model="ir.ui.view">
+    <field name="name">jakh.plant.custody.search</field><field name="model">jakh.plant.custody</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="project_id"/><field name="product_id"/>
+        <filter name="on_site" string="On site" domain="[('on_site', '>', 0)]"/>
+        <filter name="overdue" string="Overdue" domain="[('overdue', '=', True)]"/>
+        <filter name="lost_or_damaged" string="Lost or damaged" domain="['|', ('lost', '>', 0), ('damaged', '>', 0)]"/>
+        <group>
+          <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+          <filter name="group_item" string="Item" context="{'group_by': 'product_id'}"/>
+          <filter name="group_tracking" string="Site tracking" context="{'group_by': 'tracking_class'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_plant_custody" model="ir.actions.act_window">
+    <field name="name">Tool and returnable custody</field>
+    <field name="res_model">jakh.plant.custody</field>
+    <field name="view_mode">list,pivot</field>
+    <field name="search_view_id" ref="plant_custody_search"/>
+    <field name="context">{'search_default_on_site': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No tools or returnable items lent to projects yet</p><p>What each project holds of the tools and returnable items lent to it, what came back, what was lost or damaged, and what is overdue: still on site after the day it was due back.</p></field>
+  </record>
+  <menuitem id="menu_plant_custody" name="Tool and returnable custody" parent="jakh_operations.menu_plant_analysis" action="action_plant_custody"
+            sequence="50"
+            groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+
+  <!-- C07 Internal recharge and transfer log. -->
+  <record id="plant_recharge_log_list" model="ir.ui.view">
+    <field name="name">jakh.plant.recharge.log.list</field><field name="model">jakh.plant.recharge.log</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0">
+        <field name="date"/><field name="kind"/><field name="project_id"/><field name="other_project_id" optional="show"/>
+        <field name="wbs_id" optional="hide"/><field name="equipment_id"/><field name="product_id" optional="show"/>
+        <field name="quantity"/><field name="basis" optional="show"/>
+        <field name="currency_id" column_invisible="1"/><field name="amount" sum="Total" groups="jakh_core.group_financial"/>
+        <field name="transfer_id" optional="show"/><field name="charge_id" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="plant_recharge_log_pivot" model="ir.ui.view">
+    <field name="name">jakh.plant.recharge.log.pivot</field><field name="model">jakh.plant.recharge.log</field>
+    <field name="arch" type="xml">
+      <pivot string="Internal recharge and transfer log">
+        <field name="project_id" type="row"/><field name="kind" type="col"/>
+        <field name="amount" type="measure" groups="jakh_core.group_financial"/>
+      </pivot>
+    </field>
+  </record>
+  <record id="plant_recharge_log_search" model="ir.ui.view">
+    <field name="name">jakh.plant.recharge.log.search</field><field name="model">jakh.plant.recharge.log</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="project_id"/><field name="equipment_id"/><field name="product_id"/><field name="transfer_id"/>
+        <filter name="charges" string="Internal hire charges" domain="[('kind', '=', 'charge')]"/>
+        <filter name="transfers" string="Transfers" domain="[('kind', 'in', ('transfer_out', 'transfer_in'))]"/>
+        <filter name="transport" string="Haulage" domain="[('kind', '=', 'transport')]"/>
+        <separator/><filter name="date" string="Date" date="date"/>
+        <group>
+          <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+          <filter name="group_kind" string="What" context="{'group_by': 'kind'}"/>
+          <filter name="group_machine" string="Machine" context="{'group_by': 'equipment_id'}"/>
+          <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_plant_recharge_log" model="ir.actions.act_window">
+    <field name="name">Internal recharge and transfer log</field>
+    <field name="res_model">jakh.plant.recharge.log</field>
+    <field name="view_mode">list,pivot</field>
+    <field name="search_view_id" ref="plant_recharge_log_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No internal hire charges or transfers yet</p><p>What each project was charged by internal hire, what moved in and out of it on transfers between sites, and the haulage it paid for. Past charges never move: a machine is charged to the project that held it on each day.</p></field>
+  </record>
+  <menuitem id="menu_plant_recharge_log" name="Internal recharge and transfer log" parent="jakh_operations.menu_plant_analysis"
+            action="action_plant_recharge_log" sequence="60"
+            groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+</odoo>

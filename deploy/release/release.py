@@ -101,9 +101,9 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.15.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.11.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.16.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.12.0',
                    'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.6.0', 'jakh_migration': '20.0.1.1.0',
-                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.13.0', 'jakh_portal': '20.0.2.0.0',
+                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.14.0', 'jakh_portal': '20.0.2.0.0',
                    'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
 # migrations create (a new table): one per cost type of the approved estimate for a handed-over
@@ -156,6 +156,11 @@ MODULE_VERSIONS = {'jakh_core': '20.0.2.15.0', 'jakh_estimate': '20.0.2.4.0', 'j
 # noupdate data load the two seeded templates into their new tables (2 templates, 34 tasks, 21 items), and its
 # migration marks every existing project as needing no mobilisation plan (a new column, no new rows). A company's
 # recommended plan rules are loaded with its first plan.
+# S13 (operators, plant reports and the plant role centre; jakh_core 20.0.2.16.0, jakh_operations 20.0.6.12.0,
+# jakh_resources 20.0.1.14.0) adds the fuel issue table and booking, request line, transfer line, hire-in,
+# equipment and category columns, four SQL report views and one sequence; existing bookings take "No operator".
+# Its migration marks the two seeded lifting categories as lifting equipment (changed rows, no new ones) and clears
+# the stored Arabic of five catalogue entries. No business table gains rows at upgrade.
 INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
                       'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',
                       'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event',

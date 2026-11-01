@@ -149,3 +149,39 @@ auditor_read_jakh_hire_order,auditor read jakh hire order,jakh.hire.order,jakh_c
 hire_order_company,Hire-ins company scope,jakh.hire.order,,crud,"[('company_id', 'in', company_ids)]"
 hire_order_project,Hire-ins project scope,jakh.hire.order,,crud,"[('project_id', 'access', 'read')]"
 managed_readonly_jakh_hire_order,managed readonly jakh hire order,jakh.hire.order,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_fuel_issue_reader,Employees read fuel issued to plant,jakh.plant.fuel.issue,base.group_user,r,
+plant_fuel_issue_stores,Stores record and issue fuel to plant,jakh.plant.fuel.issue,stock.group_stock_user,crud,
+plant_fuel_issue_company,Fuel issued to plant company scope,jakh.plant.fuel.issue,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_plant_fuel_issue,managed readonly jakh plant fuel issue,jakh.plant.fuel.issue,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_utilisation_manager,Directors read plant utilisation,jakh.plant.utilisation,jakh_core.group_manager,r,
+plant_utilisation_pm,Project managers read the plant utilisation of their projects,jakh.plant.utilisation,jakh_core.group_project_manager,r,
+plant_utilisation_plant,Plant team reads plant utilisation (hours only),jakh.plant.utilisation,jakh_core.group_plant,r,
+plant_utilisation_planner,Planners read the plant utilisation of their projects,jakh.plant.utilisation,jakh_core.group_planner,r,
+plant_utilisation_finance,Finance reads plant utilisation,jakh.plant.utilisation,jakh_core.group_finance,r,
+auditor_read_jakh_plant_utilisation,auditor read jakh plant utilisation,jakh.plant.utilisation,jakh_core.group_auditor,r,
+plant_utilisation_company,Plant utilisation company scope,jakh.plant.utilisation,,r,"[('company_id', 'in', company_ids)]"
+plant_utilisation_project,Plant utilisation project scope,jakh.plant.utilisation,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_utilisation,managed readonly jakh plant utilisation,jakh.plant.utilisation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_recovery_manager,Directors read plant recovery against ownership cost,jakh.plant.recovery,jakh_core.group_manager,r,
+plant_recovery_finance,Finance reads plant recovery against ownership cost,jakh.plant.recovery,jakh_core.group_finance,r,
+auditor_read_jakh_plant_recovery,auditor read jakh plant recovery,jakh.plant.recovery,jakh_core.group_auditor,r,
+plant_recovery_company,Plant recovery company scope,jakh.plant.recovery,,r,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_plant_recovery,managed readonly jakh plant recovery,jakh.plant.recovery,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_custody_plant,Plant team reads tool and returnable custody,jakh.plant.custody,jakh_core.group_plant,r,
+plant_custody_stores,Stores read tool and returnable custody,jakh.plant.custody,jakh_core.group_storekeeper,r,
+plant_custody_manager,Directors read tool and returnable custody,jakh.plant.custody,jakh_core.group_manager,r,
+plant_custody_pm,Project managers read the tools and items their projects hold,jakh.plant.custody,jakh_core.group_project_manager,r,
+plant_custody_planner,Planners read the tools and items their projects hold,jakh.plant.custody,jakh_core.group_planner,r,
+plant_custody_finance,Finance reads tool and returnable custody,jakh.plant.custody,jakh_core.group_finance,r,
+auditor_read_jakh_plant_custody,auditor read jakh plant custody,jakh.plant.custody,jakh_core.group_auditor,r,
+plant_custody_company,Tool and returnable custody company scope,jakh.plant.custody,,r,"[('company_id', 'in', company_ids)]"
+plant_custody_project,Tool and returnable custody project scope,jakh.plant.custody,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_custody,managed readonly jakh plant custody,jakh.plant.custody,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_recharge_log_manager,Directors read the internal recharge and transfer log,jakh.plant.recharge.log,jakh_core.group_manager,r,
+plant_recharge_log_pm,Project managers read the recharges and transfers of their projects,jakh.plant.recharge.log,jakh_core.group_project_manager,r,
+plant_recharge_log_finance,Finance reads the internal recharge and transfer log,jakh.plant.recharge.log,jakh_core.group_finance,r,
+plant_recharge_log_plant,Plant team reads the internal recharge and transfer log (quantities),jakh.plant.recharge.log,jakh_core.group_plant,r,
+auditor_read_jakh_plant_recharge_log,auditor read jakh plant recharge log,jakh.plant.recharge.log,jakh_core.group_auditor,r,
+plant_recharge_log_company,Internal recharge and transfer log company scope,jakh.plant.recharge.log,,r,"[('company_id', 'in', company_ids)]"
+plant_recharge_log_project,Internal recharge and transfer log project scope,jakh.plant.recharge.log,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_recharge_log,managed readonly jakh plant recharge log,jakh.plant.recharge.log,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

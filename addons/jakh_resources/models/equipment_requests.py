@@ -49,6 +49,11 @@ Fulfil runs for the whole request or line by line; a refusal names the line. Lin
 that cannot be fulfilled are cancelled by the requester, the project's manager or a Director, and the request
 is done once every line is fulfilled or cancelled. When a document Fulfil raised is cancelled (a transfer, a
 requisition, a company purchase or a booking), its lines are open again, to fulfil again or cancel.
+
+Operators (1 November 2026, plan E7; decision 14). The plant team names our operator when it sources a machine
+(and may still name or change them until the line is fulfilled); bookings and transfers Fulfil raises carry the
+operator, and the hire-in of a dry hire does. Lifting equipment is sourced only with an operator holding valid
+licences and while its inspection is valid (operators.py).
 """
 from collections import defaultdict
 from contextlib import contextmanager
@@ -67,7 +72,8 @@ from odoo.addons.jakh_operations.models.procurement import FINANCIAL, lock_recor
 from odoo.addons.jakh_operations.models.resource_workflow import SERVER_BOOKING
 
 from .diary_plant import local_day, refuse_read_only
-from .plant import BOOKING_READERS, HOLDING_STATES
+from .operators import operator_check
+from .plant import BOOKING_READERS, HOLDING_STATES, OPERATOR_MODES
 from .transfers import ITEM_CLASSES, SERVER_TRANSFER
 
 MANAGER, PLANT, STORES = 'jakh_core.group_manager', 'jakh_core.group_plant', 'jakh_core.group_storekeeper'
@@ -89,7 +95,6 @@ EXTERNAL = ('hire', 'lease', 'purchase')
 FEES = ('borrow', 'hire', 'lease')
 STATES = [('draft', 'Draft'), ('submitted', 'Waiting for approval'), ('approved', 'Approved'), ('done', 'Fulfilled'),
           ('rejected', 'Rejected'), ('cancelled', 'Cancelled')]
-OPERATOR_MODES = [('none', 'No operator'), ('own', 'Our operator'), ('supplier', 'The supplier\'s operator')]
 FUEL = [('company', 'The company'), ('supplier', 'The supplier'), ('na', 'Not applicable')]
 
 
@@ -452,7 +457,8 @@ class EquipmentRequest(models.Model):
                     booking = Booking.create({
                         'name': '%s · %s' % (self.name, unit.name), 'resource_id': unit.id, 'project_id': self.project_id.id,
                         'wbs_id': line.wbs_id.id, 'start_at': start, 'end_at': end, 'capacity_percent': 100,
-                        'site_reference': self.name, 'request_line_id': line.id, 'created_from_request_by': self.env.user.id})
+                        'site_reference': self.name, 'request_line_id': line.id, 'created_from_request_by': self.env.user.id,
+                        **line._jakh_operator_values()})
                     line._jakh_allocate(booking)
                     booking.message_post(body=_('Booked for %(request)s by %(user)s.', request=self.name, user=self.env.user.name))
                     made.append(booking)
@@ -672,6 +678,11 @@ class EquipmentRequestLine(models.Model):
     date_to = fields.Date(string='Until', required=True, default=fields.Date.context_today)
     operator_mode = fields.Selection(OPERATOR_MODES, string='Operator', required=True, default='none',
                                      help='Our operator is labour, booked and costed through timesheets; under wet hire, the supplier\'s.')
+    # Named by the plant team when it sources the machine (plan E7), or later until the line is fulfilled: lifting
+    # equipment is booked only with an operator holding valid licences (decision 14).
+    operator_employee_id = fields.Many2one('hr.employee', string='Operator named', check_company=True, copy=False,
+                                           help='Our operator, named by the plant team when it sources the machine. Lifting equipment is '
+                                                'booked only with an operator holding the licences its type needs, valid for the dates.')
     fuel_by = fields.Selection(FUEL, string='Fuel by', required=True, default='company')
     wbs_id = fields.Many2one('jakh.wbs', string='WBS line', required=True, check_company=True,
                              domain="[('project_id', '=', project_id), ('state', '=', 'released')]",
@@ -725,7 +736,7 @@ class EquipmentRequestLine(models.Model):
     _server_fields = {'sourced_by', 'sourced_at', 'fulfilled', 'fulfilled_by', 'fulfilled_at', 'purchase_request_id', 'purchase_line_id',
                       'availability_snapshot', 'cancelled'}
     _source_fields = {'source', 'source_resource_ids', 'source_project_id', 'lot_ids', 'supplier_id', 'purchase_product_id',
-                      'rejected_internal_reason'}
+                      'rejected_internal_reason', 'operator_employee_id'}
 
     @api.depends('equipment_category_id', 'product_id')
     def _compute_kind(self):
@@ -796,7 +807,10 @@ class EquipmentRequestLine(models.Model):
         need = changed - sourcing - price
         for line in self:
             state = line.request_id.state
-            if state not in ('draft', 'submitted'):
+            # The operator may still be named or changed until the line is fulfilled: a certificate lapsing before then
+            # would otherwise leave the line unfulfillable (plan E7).
+            operator_only = changed and changed <= {'operator_employee_id'} and not line.fulfilled and not line.cancelled
+            if state not in ('draft', 'submitted') and not (state == 'approved' and operator_only):
                 raise UserError(_('%s is decided: its lines no longer change.', line.request_id.name))
             if need and (state != 'draft' or not any(user.has_group('jakh_core.' + name) for name in REQUESTERS)):
                 raise UserError(_('Only the need of a draft request changes; its sources are chosen by the plant team and stores.'))
@@ -1078,6 +1092,8 @@ class EquipmentRequestLine(models.Model):
                 raise UserError(_('Say why no company unit, yard stock or transfer meets %s before it is hired, leased or bought.', name))
             if line.kind == 'machine' and source in ('own_fleet', 'transfer'):
                 line._jakh_check_units()
+            if line.kind == 'machine':
+                line._jakh_check_operator()
             if source == 'transfer' and not line.source_project_id:
                 raise UserError(_('Name the project %s is transferred from.', name))
             if line.kind == 'item' and source in ('yard_store', 'transfer'):
@@ -1092,6 +1108,27 @@ class EquipmentRequestLine(models.Model):
                     raise UserError(_('Choose the product %s is bought or leased as.', name))
                 if not line.supplier_id:
                     raise UserError(_('Name the supplier of %s: a company purchase goes to them.', name))
+
+    def _jakh_check_operator(self):
+        """Lifting equipment is booked only with an operator holding valid licences, and while its inspection is
+        valid (plan E7, decision 14): checked when the line is sourced, for each unit chosen, or for the type asked
+        for when the machines are hired, leased or borrowed."""
+        self.ensure_one()
+        line = self.sudo()
+        if line.source == 'purchase' or line._jakh_route() == 'company':
+            return
+        internal = line.source in ('own_fleet', 'transfer')
+        units = line.source_resource_ids if internal else self.env['jakh.site.resource']
+        targets = [(unit.equipment_id.display_name or unit.display_name, line.equipment_category_id | unit.equipment_id.category_id,
+                    unit.ownership, unit.equipment_id.jakh_inspection_valid_until) for unit in units]
+        if not internal:
+            # Hired, leased or borrowed: the supplier's unit, whose inspection the hire contract covers.
+            targets = [(line.display_name, line.equipment_category_id, 'hired_in', False)]
+        for machine, categories, ownership, inspected in targets:
+            refusal, _warning = operator_check(self.env, machine, categories, line.operator_mode, line.operator_employee_id,
+                                               line.date_from, line.date_to, ownership, inspected)
+            if refusal:
+                raise UserError(refusal)
 
     def _jakh_check_units(self):
         self.ensure_one()
@@ -1175,18 +1212,28 @@ class EquipmentRequestLine(models.Model):
             raise UserError(_('%(wbs)s has not enough budget left for %(unit)s. Ask the project manager to revise the budget.',
                               wbs=booking.wbs_id.display_name, unit=booking.resource_id.display_name)) from None
 
+    def _jakh_operator_values(self):
+        """The operator a booking or transfer line takes from the line (plan E7)."""
+        self.ensure_one()
+        line = self.sudo()
+        return {'operator_mode': line.operator_mode,
+                'operator_employee_id': line.operator_employee_id.id if line.operator_mode == 'own' else False}
+
     def _jakh_transfer_lines(self):
-        """Transfer line values for the line: each unit, or the items (each serial number on its own line)."""
+        """Transfer line values for the line: each unit with its operator, or the items (each serial number on its own
+        line), due back on the line's last day."""
         self.ensure_one()
         line = self.sudo()
         if line.kind == 'machine':
             end = line._jakh_window()[1]
-            return [{'equipment_id': unit.equipment_id.id, 'booked_until': end, 'capacity_percent': 100, 'request_line_id': line.id}
-                    for unit in line.source_resource_ids]
+            return [{'equipment_id': unit.equipment_id.id, 'booked_until': end, 'capacity_percent': 100, 'request_line_id': line.id,
+                     **line._jakh_operator_values()} for unit in line.source_resource_ids]
         product = line.product_id
         if product.tracking == 'serial':
-            return [{'product_id': product.id, 'lot_id': lot.id, 'quantity': 1, 'request_line_id': line.id} for lot in line.lot_ids]
-        return [{'product_id': product.id, 'lot_id': line.lot_ids[:1].id, 'quantity': line.quantity, 'request_line_id': line.id}]
+            return [{'product_id': product.id, 'lot_id': lot.id, 'quantity': 1, 'request_line_id': line.id, 'return_due': line.date_to}
+                    for lot in line.lot_ids]
+        return [{'product_id': product.id, 'lot_id': line.lot_ids[:1].id, 'quantity': line.quantity, 'request_line_id': line.id,
+                 'return_due': line.date_to}]
 
     def _jakh_requisition_line(self, location):
         """Requisition line values for hire, a lease of up to 12 months or a borrowing fee (plan E6): the units and
