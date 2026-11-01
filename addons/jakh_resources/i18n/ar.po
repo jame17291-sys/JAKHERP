@@ -8754,3 +8754,23 @@ msgstr "الشهر التقويمي"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_month_count__26_days
 msgid "26 working days"
 msgstr "26 يوم عمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__client_rate
+msgid "Client rate"
+msgstr "سعر العميل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__client_standby_rate
+msgid "Client standby rate"
+msgstr "سعر الانتظار للعميل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__client_standby_rate
+msgid "What the client is billed per unit of the rate basis for standby charged on reimbursable items."
+msgstr "ما يُطالَب به العميل لكل وحدة من أساس السعر عن الانتظار المحتسب على البنود القابلة للاسترداد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_rate__client_rate
+msgid "What the client is billed per unit of the rate basis where a contract item is reimbursable, as the contract agrees it. Empty: the plant is not billed on reimbursable items; the internal rate never is."
+msgstr "ما يُطالَب به العميل لكل وحدة من أساس السعر حيث يكون بند العقد قابلاً للاسترداد، كما يتفق عليه العقد. فارغ: لا يُطالَب بالمعدات على البنود القابلة للاسترداد؛ والسعر الداخلي لا يُطالَب به أبداً."

@@ -7,3 +7,4 @@ from . import test_resource_charges
 from . import test_transfers
 from . import test_equipment_requests
 from . import test_hire_orders
+from . import test_reimbursable_plant

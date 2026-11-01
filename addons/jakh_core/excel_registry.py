@@ -324,6 +324,7 @@ PLANNED = {
     'jakh.project.budget.revision': 'Contracts: budget revisions',
     'jakh.contract.boq.revision': 'Contracts: post-award BOQ revisions',
     'jakh.contract.boq.revision.line': 'Contracts: post-award BOQ revision items',
+    'jakh.contract.line.milestone': 'Contracts: milestones of lump-sum contract items',
     'jakh.boq.location.budget': 'Contracts: building budget allocations',
     'jakh.boq.location.budget.line': 'Contracts: building quantities and budgets',
     'jakh.project.forecast': 'Contracts: forecast final cost',

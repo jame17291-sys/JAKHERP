@@ -14,6 +14,7 @@ from . import transfers
 from . import returnables
 from . import equipment_requests
 from . import hire_orders
+from . import reimbursable_plant
 # The where-is report reads the transfer tables, so its view is created after them.
 from . import whereabouts
 from . import role_centre

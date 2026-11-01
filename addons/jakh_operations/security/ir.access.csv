@@ -591,3 +591,13 @@ data_quality_project,Data-quality exception project restriction,jakh.data.qualit
 vat_summary_finance,VAT summary finance,jakh.vat.return.summary,jakh_core.group_finance,r,
 auditor_read_jakh_vat_return_summary,auditor read jakh vat return summary,jakh.vat.return.summary,jakh_core.group_auditor,r,
 vat_summary_company,VAT summary company restriction,jakh.vat.return.summary,,r,"[('company_id', 'in', company_ids)]"
+contract_milestone_financial_read,Financial contract milestones,jakh.contract.line.milestone,jakh_core.group_financial,r,
+contract_milestone_technical,Technical contract milestones,jakh.contract.line.milestone,jakh_core.group_technical,r,"[('contract_id', 'access', 'read')]"
+contract_milestone_manager,Manager contract milestones,jakh.contract.line.milestone,jakh_core.group_manager,crud,
+contract_milestone_finance,Finance contract milestones,jakh.contract.line.milestone,jakh_core.group_finance,crud,
+contract_milestone_commercial,Commercial contract milestones,jakh.contract.line.milestone,jakh_core.group_commercial,crud,
+contract_milestone_pm,PM confirms contract milestones,jakh.contract.line.milestone,jakh_core.group_project_manager,ru,
+contract_milestone_company,Contract milestone company restriction,jakh.contract.line.milestone,,crud,"[('company_id', 'in', company_ids)]"
+contract_milestone_parent,Contract milestone item restriction,jakh.contract.line.milestone,,crud,"[('contract_line_id', 'access', 'read')]"
+managed_readonly_jakh_contract_line_milestone,managed readonly jakh contract line milestone,jakh.contract.line.milestone,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_contract_line_milestone,auditor read jakh contract line milestone,jakh.contract.line.milestone,jakh_core.group_auditor,r,

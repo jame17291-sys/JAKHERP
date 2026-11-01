@@ -328,6 +328,8 @@ class TestPrelimsHandover(TransactionCase):
         line = contract.line_ids.filtered(lambda row: row.code == 'S1')
         self.assertEqual((line.unit_price, line.quantity, line.original_cost_total), (16179.166667, 18, 264750))
         self.assertEqual(line.unit_price, float_round(float(item['selling_unit_rate']), precision_digits=6))
+        # The item runs for its lines' months (plan M2); the QS chooses how it is measured before Finance approves the contract.
+        self.assertEqual((line.prelims_charge_type, line.duration_months, line.measurement_method), ('time_related', 18, 'remeasured'))
         income = self.env['account.account'].create({'name': 'Synthetic preliminaries income', 'code': 'PRL903', 'account_type': 'income',
                                                      'company_ids': [Command.set(self.company.ids)]})
         journal = self.env['account.journal'].create({'name': 'Synthetic preliminaries sales', 'code': 'PRLS', 'type': 'sale',

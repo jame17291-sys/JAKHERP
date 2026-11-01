@@ -29,7 +29,8 @@ from odoo.addons.jakh_operations.models.resource_workflow import RATE_BASES, Res
 
 FINANCIAL = 'jakh_core.group_financial'
 KEYS = ('resource_id', 'category_id', 'product_category_id')
-MONEY = ('unit_rate', 'standby_rate', 'cost_ownership', 'cost_depreciation', 'cost_repairs', 'cost_insurance', 'cost_fuel')
+MONEY = ('unit_rate', 'standby_rate', 'client_rate', 'client_standby_rate', 'cost_ownership', 'cost_depreciation', 'cost_repairs',
+         'cost_insurance', 'cost_fuel')
 # Who owns a unit decides whether type and category cards apply to it (decision 12: leases are charged like owned plant).
 CARD_OWNERSHIP = ('owned', 'leased')
 # The reason kept with an actual cost typed on a booking before the upgrade (stored data, in English like the ledger's notes).
@@ -59,6 +60,15 @@ class EquipmentRate(models.Model):
     unit_rate = fields.Monetary(string='Rate', required=True, groups=FINANCIAL, tracking=True, help='Charged per unit of the rate basis.')
     standby_rate = fields.Monetary(string='Standby rate', groups=FINANCIAL, tracking=True,
                                    help='Charged per unit of the rate basis for standby the client or the job causes.')
+    # What a client is billed for this plant on reimbursable contract items (1 November 2026, plan M2; critique 49): internal
+    # cost rates are never billed, so plant without a client rate is not billed there.
+    client_rate = fields.Monetary(string='Client rate', groups=FINANCIAL, tracking=True,
+                                  help='What the client is billed per unit of the rate basis where a contract item is reimbursable, as '
+                                       'the contract agrees it. Empty: the plant is not billed on reimbursable items; the internal rate '
+                                       'never is.')
+    client_standby_rate = fields.Monetary(string='Client standby rate', groups=FINANCIAL, tracking=True,
+                                          help='What the client is billed per unit of the rate basis for standby charged on reimbursable '
+                                               'items.')
     minimum_quantity = fields.Float(string='Minimum quantity', digits=(16, 2), tracking=True,
                                     help='A booking is charged at least this quantity of the rate basis.')
     includes_fuel = fields.Boolean(string='Fuel included', tracking=True, help='The rate covers fuel, which the plant cost centre then pays.')

@@ -43,13 +43,22 @@ class Estimate(models.Model):
             # Itemised handovers keep the BOQ groups (review of plan M1): each item names its group as its section.
             sections = ({item['id']: item['description'] for item in snapshot['lines'] if item.get('is_group')}
                         if snapshot.get('prelims_mode') == 'itemised' else {})
+            # A client's priced preliminaries item that recovers time-related lines runs for their months (plan M2): the QS
+            # chooses how it is measured and its start date before Finance approves the contract.
+            prelims = {}
+            for prelim in snapshot.get('prelims') or []:
+                if prelim.get('recovery') == 'boq_item':
+                    prelims.setdefault(prelim['boq_line_uuid'], []).append(prelim)
             lines = []
             for item in snapshot['lines']:
                 if item.get('is_group'):
                     continue
                 line = line_map[item['id']]
+                timed = prelims.get(item['id']) or []
                 lines.append(Command.create({
                     **({'boq_section': sections[item['parent_uuid']]} if item.get('parent_uuid') in sections else {}),
+                    **({'duration_months': max(float(prelim.get('effective_months') or 0) for prelim in timed)}
+                       if timed and all(prelim['charge_type'] == 'time_related' for prelim in timed) else {}),
                     'code': item['code'], 'name': item['description'],
                     'quantity': float(item['total_quantity']), 'unit_price': float(item['selling_unit_rate']),
                     'uom_id': line.uom_id.id, 'wbs_id': wbs_map[line.id].id,

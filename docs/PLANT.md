@@ -878,6 +878,62 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   with sub-lines from an Excel or schedule import keep their own budget and cost, as before (critique 52 read
   narrowly, for the integrator or owner to confirm).
 
+### S11 — Contract measurement methods (built 1 November, plan M2)
+
+- **How each contract item is measured** (design 2.3). A contract item (`jakh.project.contract.line`) is measured one
+  of five ways: remeasured (the default, and every item that existed before: the QS measures it), lump sum by
+  milestones, time-related, % complete or reimbursable. An item also carries its preliminaries charge (fixed,
+  time-related or removal, taken from its preliminaries WBS line), whether it is a mobilisation item (set for items on
+  a mobilisation WBS line), a start date and a duration in months for time-related items, and a markup for
+  reimbursable ones (financial data). The QS sets them with the contract's other terms through "Measurement" on each
+  BOQ line, before Finance approves the contract; from then on they are fixed like the rest of the BOQ. Finance
+  approval checks them: a lump sum's milestones total 100%, a time-related item has its start date and duration
+  (unless the contract follows progress), a reimbursable item has a rate, and only lump sums have milestones. A
+  client's priced time-related preliminaries item takes its duration from the study at handover; the QS chooses how
+  it is measured.
+- **What certificates propose.** Preparing a certificate proposes the cumulative quantity of every item that is not
+  remeasured, with how it was proposed (in words and percentages, without amounts), and "Propose quantities" proposes
+  them again while the certificate is a draft (after a milestone is confirmed, or the date changed); remeasured items
+  keep what the QS entered. A lump sum proposes the share of its milestones achieved by the certificate date; a
+  time-related item the months from its start date to the end of the certificate date over its duration (calendar
+  months, the month under way by its days), or, where the contract says its time-related items follow progress, the
+  accepted physical progress of the project (the dashboard's measure); % complete the accepted schedule progress of
+  its WBS line; a reimbursable item its actual cost to the certificate date plus its markup, over its rate. Its
+  actual cost is the posted actual cost facts naming it, and those on its WBS line naming no item when it is the only
+  contract item there (a client's priced preliminaries item has its own WBS line, critique 48). The QS can still
+  change every quantity, within the existing checks.
+- **Never past the contract quantity** (critique 49). A certificate cannot pass the contract quantity
+  (`services.certificate_amounts`), so a proposal stops there and the item is flagged "Needs a variation": a
+  reimbursable item whose cost and markup pass its value, a time-related item past its duration (an extension of
+  time extends it only through a variation). The certificate lists such items and says so in its history at
+  submission and approval. A proposal never goes below what was certified before: a reduction goes through a
+  variation or a credit, as before.
+- **Plant on reimbursable items is billed at client rates** (critique 49). Internal rate cards gain an optional
+  client rate and client standby rate (Finance, financial data, approved with the card). Plant the company owns or
+  leases reaches a reimbursable item at internal cost rates, which are never billed: it is billed at the client rate
+  of the card its charge was priced with (the booking's card, frozen at allocation; for returnable items, their
+  category's card in force on the charge's first day), by the charge's own quantity, so a credit lowers the bill,
+  and without markup. A charge whose card has no client rate, a cost Finance set for a whole booking, one-off tool
+  charges, Finance's own feed corrections and plant feeds from before monthly charges are left out, and the proposal
+  says how many.
+- **Milestones** (`jakh.contract.line.milestone`). Set in Finance configuration by the QS, Finance or a Director
+  (name and share of the item); the project manager, the QS or a Director confirms one achieved with its date (not
+  in the future) and evidence (attachments and a note); a confirmation can be reopened by the project manager or a
+  Director until a certificate includes it; the approval of the first certificate dated on or after its day records
+  that certificate and its date, and the milestone no longer changes. Every confirmation, reopening and certification
+  is audited and noted on the contract. Rights: read with the contract (financial roles, engineers on their projects,
+  auditors); project managers confirm; read-only users change nothing. No menu: the milestones are reached from the
+  contract's BOQ ("Measurement", then "Confirm achieved milestones").
+- **Mobilisation cap.** A contract may cap mobilisation (Finance policy, a share of the revised contract value; zero
+  is no cap). While its final account is not approved, a certificate whose mobilisation items are certified above
+  the cap shows a warning (financial data) and notes it in its history at submission and approval. It does not
+  block the certificate.
+- **Existing contracts** keep "Remeasured" on every item, so their certificates propose nothing new; the contract's
+  time-related items follow months elapsed by default. No data migration.
+- **Not yet:** the contract BOQ Excel sheet does not carry the measurement columns; a client rate is one per rate card,
+  not per contract; time-related items following progress use the whole project's physical progress, not a
+  progress measure of their own; the preliminaries recovery reports (M6) and mobilisation plans (M3) come later.
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).

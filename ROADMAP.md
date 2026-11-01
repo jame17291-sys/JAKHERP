@@ -138,7 +138,10 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    WBS lines that take no cost and roll up; site material requests on preliminaries without a BOQ item or
    building; pool estimates unchanged; review fixes: costs on preliminaries lines in the cost types they budget, priced
    preliminaries items kept on material requests, BOQ groups kept in itemised handovers, exact rates compared at the
-   contract's six decimals). Details: `docs/PLANT.md`.
+   contract's six decimals); S11 contract measurement methods (remeasured, lump sum by milestones with evidence,
+   time-related by months or progress, % complete, reimbursable at cost plus markup with owned plant at client
+   rates; certificates propose each item's quantity, stop at the contract quantity and flag items that need a
+   variation; a mobilisation cap that warns before completion). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

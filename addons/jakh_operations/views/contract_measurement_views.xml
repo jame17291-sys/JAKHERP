@@ -1,0 +1,106 @@
+<odoo>
+  <!-- How each contract item is measured and what certificates propose (1 November 2026, plan M2; critique 49). -->
+  <record id="contract_form_measurement" model="ir.ui.view"><field name="name">jakh.project.contract.form.measurement</field><field name="model">jakh.project.contract</field><field name="inherit_id" ref="contract_form"/><field name="arch" type="xml">
+    <xpath expr="//field[@name='line_ids']/list/field[@name='uom_id']" position="after">
+      <field name="measurement_method" optional="show"/>
+      <field name="is_mobilisation" optional="hide"/>
+    </xpath>
+    <xpath expr="//field[@name='line_ids']/list" position="inside">
+      <button name="action_open_measurement" type="object" string="Measurement" icon="fa-sliders"/>
+    </xpath>
+    <xpath expr="//field[@name='deduction_tax_ids']" position="after">
+      <field name="time_related_basis" readonly="state != 'draft'"/>
+      <field name="mobilisation_cap_percent" readonly="state != 'draft'"/>
+    </xpath>
+  </field></record>
+
+  <record id="contract_line_measurement_form" model="ir.ui.view"><field name="name">jakh.project.contract.line.measurement.form</field><field name="model">jakh.project.contract.line</field><field name="arch" type="xml">
+    <form string="How the item is measured">
+      <sheet>
+        <field name="contract_state" invisible="1"/>
+        <group>
+          <group string="Contract item">
+            <field name="code" readonly="1"/><field name="name" readonly="1"/><field name="wbs_id" readonly="1"/>
+            <field name="quantity" readonly="1"/><field name="uom_id" readonly="1"/>
+          </group>
+          <group string="Measured by">
+            <field name="measurement_method" readonly="contract_state != 'draft'"/>
+            <field name="prelims_charge_type" readonly="contract_state != 'draft'"/>
+            <field name="is_mobilisation" readonly="contract_state != 'draft'"/>
+            <field name="start_date" readonly="contract_state != 'draft'" invisible="measurement_method != 'time_related'"/>
+            <field name="duration_months" readonly="contract_state != 'draft'" invisible="measurement_method != 'time_related'"/>
+            <field name="reimbursable_markup_percent" readonly="contract_state != 'draft'" invisible="measurement_method != 'reimbursable'"
+                   groups="jakh_core.group_financial"/>
+          </group>
+        </group>
+        <div class="alert alert-info" role="status">Certificates propose this item's cumulative quantity by how it is measured. The QS can change it, never below what was certified before nor above the contract quantity: past that, the item needs a variation. Set how it is measured before Finance approves the contract.</div>
+        <group string="Milestones" invisible="measurement_method != 'lump_sum'">
+          <field name="milestone_percent"/>
+          <field name="milestone_ids" nolabel="1" colspan="2" readonly="contract_state != 'draft'">
+            <list editable="bottom">
+              <field name="sequence" widget="handle"/><field name="name"/><field name="percent"/>
+              <field name="achieved_on" readonly="1"/><field name="state" widget="badge"/><field name="certified_on" optional="show"/>
+            </list>
+          </field>
+          <button name="action_open_milestones" type="object" string="Confirm achieved milestones" class="btn-secondary" invisible="contract_state != 'active'"/>
+        </group>
+      </sheet>
+    </form>
+  </field></record>
+
+  <record id="contract_milestone_list" model="ir.ui.view"><field name="name">jakh.contract.line.milestone.list</field><field name="model">jakh.contract.line.milestone</field><field name="arch" type="xml">
+    <list create="false" decoration-success="state == 'certified'" decoration-info="state == 'achieved'">
+      <field name="contract_id" optional="show"/><field name="contract_line_id"/><field name="name"/><field name="percent"/>
+      <field name="achieved_on"/><field name="achieved_by" optional="show"/><field name="certified_on" optional="show"/><field name="state" widget="badge"/>
+    </list>
+  </field></record>
+  <record id="contract_milestone_form" model="ir.ui.view"><field name="name">jakh.contract.line.milestone.form</field><field name="model">jakh.contract.line.milestone</field><field name="arch" type="xml">
+    <form string="Milestone" create="false">
+      <header>
+        <button name="action_confirm_achieved" type="object" string="Confirm achieved" class="btn-primary" invisible="state != 'planned' or contract_state != 'active'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_commercial"/>
+        <button name="action_reopen" type="object" string="Reopen" invisible="state != 'achieved'" groups="jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="The milestone goes back to planned and is no longer proposed on certificates. Reopen it?"/>
+        <field name="state" widget="statusbar"/>
+      </header>
+      <sheet>
+        <field name="contract_state" invisible="1"/>
+        <group>
+          <group string="Milestone">
+            <field name="contract_id" readonly="1"/><field name="contract_line_id" readonly="1"/>
+            <field name="name" readonly="contract_state != 'draft'"/><field name="percent" readonly="contract_state != 'draft'"/>
+          </group>
+          <group string="Achieved">
+            <field name="achieved_on" readonly="state != 'planned'"/>
+            <field name="achieved_by"/><field name="confirmed_at"/>
+            <field name="certified_on"/><field name="certificate_id"/>
+          </group>
+        </group>
+        <group string="Evidence">
+          <field name="evidence_ids" widget="many2many_binary" readonly="state != 'planned'"/>
+          <field name="evidence_note" readonly="state != 'planned'"/>
+        </group>
+      </sheet>
+    </form>
+  </field></record>
+
+  <record id="certificate_form_measurement" model="ir.ui.view"><field name="name">jakh.payment.certificate.form.measurement</field><field name="model">jakh.payment.certificate</field><field name="inherit_id" ref="certificate_form"/><field name="arch" type="xml">
+    <xpath expr="//button[@name='action_prepare_lines']" position="after">
+      <button name="action_propose_quantities" type="object" string="Propose quantities" invisible="state != 'draft' or not line_ids"/>
+    </xpath>
+    <xpath expr="//field[@name='line_ids']" position="before">
+      <div class="alert alert-warning" role="status" invisible="not variation_warning">Items that need a variation to certify more: <field name="variation_warning" class="oe_inline"/></div>
+      <div class="alert alert-warning" role="status" groups="jakh_core.group_financial" invisible="not mobilisation_warning"><field name="mobilisation_warning"/></div>
+    </xpath>
+    <xpath expr="//field[@name='line_ids']/list/field[@name='contract_line_id']" position="after">
+      <field name="measurement_method" optional="show"/>
+    </xpath>
+    <xpath expr="//field[@name='line_ids']/list/field[@name='cumulative_quantity']" position="after">
+      <field name="proposed_quantity" optional="show"/>
+      <field name="needs_variation" optional="show"/>
+      <field name="proposal_basis" optional="hide"/>
+      <field name="currency_id" column_invisible="1"/>
+      <field name="proposed_value" optional="hide" groups="jakh_core.group_financial"/>
+    </xpath>
+  </field></record>
+</odoo>

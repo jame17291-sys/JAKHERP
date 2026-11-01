@@ -700,6 +700,7 @@ msgstr "الرمز"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -745,6 +746,7 @@ msgstr "هيّئ حساب مراقبة المحتجزات وحدّها الأق�
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_contract_cash_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_payment_certificate
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__contract_id
 msgid "Contract"
 msgstr "العقد"
 
@@ -897,6 +899,7 @@ msgstr "أنشئ أوامر الشراء المرتبطة من خلال طلب �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -955,6 +958,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1052,6 +1056,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1205,6 +1210,7 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1529,6 +1535,7 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1846,6 +1853,7 @@ msgstr "التسمية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1904,6 +1912,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_unbilled_report_line__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -2671,6 +2680,7 @@ msgstr "الصنف"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.data_quality_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__project_id
 msgid "Project"
 msgstr "المشروع"
 
@@ -8632,6 +8642,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__status
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__status
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -11343,6 +11354,7 @@ msgstr "نسبة الإنجاز الفعلي"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_control_document
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract__time_related_basis__progress
 msgid "Physical progress"
 msgstr "نسبة الإنجاز الفعلي"
 
@@ -16912,6 +16924,7 @@ msgstr "تحديد كمسعّر"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.change_event_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_milestone_form
 msgid "Reopen"
 msgstr "إعادة فتح"
 
@@ -18184,6 +18197,7 @@ msgstr "المدة (أيام)"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__percent_complete
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__percent_complete
 msgid "% complete"
 msgstr "% الإنجاز"
 
@@ -18200,6 +18214,8 @@ msgstr "حرج"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__milestone
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__name
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_milestone_form
 msgid "Milestone"
 msgstr "معلم رئيسي"
 
@@ -18329,6 +18345,8 @@ msgstr "متأخر الإنجاز"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_activity_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__milestone_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
 msgid "Milestones"
 msgstr "المعالم الرئيسية"
 
@@ -18427,6 +18445,7 @@ msgstr "الطلب"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__sequence
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
@@ -20559,3 +20578,529 @@ msgstr "قسم جدول الكميات"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__boq_section
 msgid "The bill or section of the client's BOQ this item is in."
 msgstr "الجدول أو القسم من جدول كميات العميل الذي يقع فيه هذا البند."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%(achieved)s of %(total)s milestones achieved: %(percent)s%% of the item."
+msgstr "تحقق %(achieved)s من %(total)s من المعالم الرئيسية: %(percent)s%% من البند."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%(elapsed)s of %(duration)s months."
+msgstr "%(elapsed)s من %(duration)s شهراً."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%s has milestones: measure it as a lump sum by milestones, or remove them."
+msgstr "للبند %s معالم رئيسية: قِسه مبلغاً مقطوعاً حسب المعالم الرئيسية، أو احذفها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%s is a lump sum by milestones: its milestones must total 100%%."
+msgstr "البند %s مبلغ مقطوع حسب المعالم الرئيسية: يجب أن يبلغ مجموع معالمه الرئيسية 100%%."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%s is reimbursable: it needs a rate, which its cost and markup are certified against."
+msgstr "البند %s قابل للاسترداد: يحتاج إلى سعر تُعتمد تكلفته وهامشه في المستخلص مقابله."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%s is time-related: give its start date and its duration in months."
+msgstr "البند %s مرتبط بالمدة: أدخل تاريخ بدايته ومدته بالأشهر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "%s plant charges have no client rate and are not billed: internal cost rates never are."
+msgstr "لا يوجد سعر للعميل لعدد %s من رسوم المعدات، فلا تُطالَب بها: أسعار التكلفة الداخلية لا يُطالَب بها أبداً."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "A confirmed milestone keeps its date and evidence. Reopen it to correct them."
+msgstr "يحتفظ المعلم الرئيسي المؤكد بتاريخه وإثباته. أعد فتحه لتصحيحهما."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "A duration and a markup cannot be negative; a markup is at most 1000%."
+msgstr "لا يجوز أن تكون المدة أو الهامش سالبين؛ والهامش 1000% على الأكثر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "A milestone is a share of its item above zero and at most 100%."
+msgstr "المعلم الرئيسي حصة من بنده أكبر من صفر و100% على الأكثر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "A milestone is confirmed and certified by its own actions."
+msgstr "يُؤكَّد المعلم الرئيسي ويُدرج في المستخلص بإجراءاته الخاصة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "A milestone stays with its contract item."
+msgstr "يبقى المعلم الرئيسي مع بند العقد الخاص به."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_payment_certificate_line__proposed_value
+msgid "A reimbursable item's actual cost plus markup and plant at client rates, before the cap."
+msgstr "التكلفة الفعلية للبند القابل للاسترداد مضافاً إليها الهامش والمعدات بأسعار العميل، قبل الحد الأقصى."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__start_date
+msgid "A time-related item is certified by the months from this day."
+msgstr "يُدرج البند المرتبط بالمدة في المستخلص بعدد الأشهر من هذا اليوم."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Accepted progress of its WBS line: %s%%."
+msgstr "نسبة الإنجاز المقبولة لبند هيكل تجزئة العمل الخاص به: %s%%."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_contract_line_milestone__state__achieved
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_milestone_form
+msgid "Achieved"
+msgstr "تحقق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__achieved_on
+msgid "Achieved on"
+msgstr "تاريخ التحقق"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Actual cost to date plus %(markup)s%% markup: %(percent)s%% of the item's value."
+msgstr "التكلفة الفعلية حتى تاريخه مضافاً إليها هامش %(markup)s%%: %(percent)s%% من قيمة البند."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__reimbursable_markup_percent
+msgid "Added to the actual cost a reimbursable item is certified for. Plant billed at a client rate takes no markup."
+msgstr "يُضاف إلى التكلفة الفعلية التي يُدرج بها البند القابل للاسترداد في المستخلص. لا يُضاف هامش إلى المعدات المطالَب بها بسعر العميل."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Attach the evidence that the milestone was achieved."
+msgstr "أرفق ما يثبت تحقق المعلم الرئيسي."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Below what was certified before, which it keeps: a reduction goes through a variation or a credit."
+msgstr "أقل مما أُدرج في المستخلصات السابقة، فيبقى على ما كان: يتم التخفيض عبر أمر تغيير أو إشعار دائن."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
+msgid "Certificates propose this item's cumulative quantity by how it is measured. The QS can change it, never below what was certified before nor above the contract quantity: past that, the item needs a variation. Set how it is measured before Finance approves the contract."
+msgstr "تقترح المستخلصات الكمية التراكمية لهذا البند حسب طريقة قياسه. يمكن لمهندس حصر الكميات تغييرها، دون أن تقل عما أُدرج سابقاً أو تتجاوز كمية العقد: وبعد ذلك يحتاج البند إلى أمر تغيير. حدّد طريقة القياس قبل أن تعتمد المالية العقد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Confirm a planned milestone of an active contract."
+msgstr "أكّد معلماً رئيسياً مخططاً لعقد ساري."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_milestone_form
+msgid "Confirm achieved"
+msgstr "تأكيد التحقق"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
+msgid "Confirm achieved milestones"
+msgstr "تأكيد المعالم الرئيسية المتحققة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__achieved_by
+msgid "Confirmed by"
+msgstr "أكّده"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__confirmed_at
+msgid "Confirmed on"
+msgstr "تاريخ التأكيد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__contract_line_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
+msgid "Contract item"
+msgstr "بند العقد"
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_contract_line_milestone
+msgid "Contract line milestone"
+msgstr "معلم رئيسي لبند العقد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__contract_state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__contract_state
+msgid "Contract status"
+msgstr "حالة العقد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__is_mobilisation
+msgid "Counted against the contract's mobilisation cap. Set for items on a mobilisation WBS line."
+msgstr "يُحتسب ضمن الحد الأقصى للتعبئة والحشد في العقد. يُحدَّد للبنود الواقعة على بند تعبئة وحشد في هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__duration_months
+msgid "Duration (months)"
+msgstr "المدة (بالأشهر)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__evidence_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_milestone_form
+msgid "Evidence"
+msgstr "الإثبات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__evidence_note
+msgid "Evidence note"
+msgstr "ملاحظة الإثبات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__certificate_id
+msgid "First certified by"
+msgstr "أُدرج أول مرة في المستخلص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__certified_on
+msgid "First certified on"
+msgstr "تاريخ إدراجه أول مرة في مستخلص"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__prelims_charge_type__fixed
+msgid "Fixed charge"
+msgstr "رسوم ثابتة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__prelims_charge_type
+msgid "Fixed, time-related or removal: taken from its preliminaries WBS line."
+msgstr "ثابتة أو مرتبطة بالمدة أو رسوم إزالة: تؤخذ من بند الأعمال التمهيدية في هيكل تجزئة العمل."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Give its start date and duration to propose it."
+msgstr "أدخل تاريخ بدايته ومدته لاقتراح كميته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Give the day the milestone was achieved; it cannot be a future day."
+msgstr "أدخل يوم تحقق المعلم الرئيسي؛ ولا يجوز أن يكون يوماً مستقبلياً."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "How %s is measured"
+msgstr "طريقة قياس %s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_payment_certificate_line__measurement_method
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__measurement_method
+msgid "How certificates propose this item's cumulative quantity. Remeasured: the QS measures it. Lump sum by milestones: the share of its milestones achieved. Time-related: the months elapsed over its duration, or the project's physical progress where the contract says so. % complete: the accepted progress of its WBS line. Reimbursable: its actual cost plus its markup."
+msgstr "كيف تقترح المستخلصات الكمية التراكمية لهذا البند. إعادة القياس: يقيسها مهندس حصر الكميات. مبلغ مقطوع حسب المعالم الرئيسية: حصة معالمه الرئيسية المتحققة. مرتبط بالمدة: الأشهر المنقضية من مدته، أو نسبة الإنجاز الفعلي للمشروع حيث ينص العقد على ذلك. % الإنجاز: نسبة الإنجاز المقبولة لبند هيكل تجزئة العمل الخاص به. قابل للاسترداد: تكلفته الفعلية مضافاً إليها هامشه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__proposal_basis
+msgid "How it was proposed"
+msgstr "كيف اقتُرحت"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
+msgid "How the item is measured"
+msgstr "طريقة قياس البند"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_contract_line_milestone__state__certified
+msgid "In a certificate"
+msgstr "مُدرج في مستخلص"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "It has no rate to certify its cost against."
+msgstr "لا يوجد له سعر تُعتمد تكلفته مقابله."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "It is above the item's value: certifying more needs a variation."
+msgstr "تتجاوز قيمة البند: يحتاج إدراج المزيد في المستخلص إلى أمر تغيير."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "It is past its duration: an extension of time is certified through a variation."
+msgstr "تجاوز مدته: يُدرج تمديد المدة في المستخلص عبر أمر تغيير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__variation_warning
+msgid "Items that need a variation"
+msgstr "البنود التي تحتاج إلى أمر تغيير"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_form_measurement
+msgid "Items that need a variation to certify more:"
+msgstr "البنود التي تحتاج إلى أمر تغيير لإدراج المزيد في المستخلص:"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Items that need a variation to certify more: %s."
+msgstr "البنود التي تحتاج إلى أمر تغيير لإدراج المزيد في المستخلص: %s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Its WBS line has no accepted progress at this date."
+msgstr "لا توجد نسبة إنجاز مقبولة لبند هيكل تجزئة العمل الخاص به في هذا التاريخ."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__lump_sum
+msgid "Lump sum by milestones"
+msgstr "مبلغ مقطوع حسب المعالم الرئيسية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__reimbursable_markup_percent
+msgid "Markup (%)"
+msgstr "الهامش (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__measurement_method
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__measurement_method
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_line_measurement_form
+msgid "Measured by"
+msgstr "طريقة القياس"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_form_measurement
+msgid "Measurement"
+msgstr "القياس"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Milestone %(milestone)s of %(item)s confirmed achieved on %(day)s."
+msgstr "تأكد تحقق المعلم الرئيسي %(milestone)s للبند %(item)s بتاريخ %(day)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Milestone %(milestone)s of %(item)s reopened."
+msgstr "أُعيد فتح المعلم الرئيسي %(milestone)s للبند %(item)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Milestones are set while the contract is in Finance configuration."
+msgstr "تُحدَّد المعالم الرئيسية أثناء الإعداد المالي للعقد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Milestones of %s"
+msgstr "المعالم الرئيسية للبند %s"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__milestone_percent
+msgid "Milestones total (%)"
+msgstr "مجموع المعالم الرئيسية (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__mobilisation_warning
+msgid "Mobilisation cap"
+msgstr "الحد الأقصى للتعبئة والحشد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__mobilisation_cap_percent
+msgid "Mobilisation cap (%)"
+msgstr "الحد الأقصى للتعبئة والحشد (%)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Mobilisation certified to date is %(share)s%% of the revised contract value, above the contract's cap of %(cap)s%% before completion."
+msgstr "ما أُدرج في المستخلصات حتى تاريخه للتعبئة والحشد يبلغ %(share)s%% من قيمة العقد المعدّلة، متجاوزاً الحد الأقصى في العقد البالغ %(cap)s%% قبل الإنجاز."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__is_mobilisation
+msgid "Mobilisation item"
+msgstr "بند تعبئة وحشد"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract__time_related_basis__time
+msgid "Months elapsed"
+msgstr "الأشهر المنقضية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract__time_related_basis
+msgid "Months elapsed: a time-related line is certified by the months since its start date over its duration. Physical progress: by the accepted physical progress of the project, where the contract says so."
+msgstr "الأشهر المنقضية: يُدرج البند المرتبط بالمدة في المستخلص بنسبة الأشهر منذ تاريخ بدايته إلى مدته. نسبة الإنجاز الفعلي: بنسبة الإنجاز الفعلي المقبولة للمشروع، حيث ينص العقد على ذلك."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__needs_variation
+msgid "Needs a variation"
+msgstr "يحتاج إلى أمر تغيير"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Only a milestone confirmed and not yet certified can be reopened."
+msgstr "لا يُعاد فتح إلا معلم رئيسي مؤكد لم يُدرج بعد في مستخلص."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Only an item measured as a lump sum by milestones has milestones to confirm."
+msgstr "البند الذي يُقاس مبلغاً مقطوعاً حسب المعالم الرئيسية وحده له معالم رئيسية تُؤكَّد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_contract_line_milestone__evidence_ids
+msgid "Photos, handover records or the Engineer's letter that show it was achieved."
+msgstr "صور أو محاضر تسليم أو خطاب المهندس تثبت تحققه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Physical progress of the project: %s%%."
+msgstr "نسبة الإنجاز الفعلي للمشروع: %s%%."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_contract_line_milestone__state__planned
+msgid "Planned"
+msgstr "مخطط"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__prelims_charge_type
+msgid "Preliminaries charge"
+msgstr "رسوم الأعمال التمهيدية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_form_measurement
+msgid "Propose quantities"
+msgstr "اقتراح الكميات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Propose quantities on a draft certificate with its BOQ prepared."
+msgstr "اقترح الكميات على مسودة مستخلص أُعدّ جدول كمياته."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Proposed quantities are set by the certificate proposal only."
+msgstr "تُحدَّد الكميات المقترحة من اقتراح المستخلص فقط."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__proposed_quantity
+msgid "Proposed quantity"
+msgstr "الكمية المقترحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "Quantities proposed again by how each item is measured."
+msgstr "اقتُرحت الكميات مجدداً حسب طريقة قياس كل بند."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__reimbursable
+msgid "Reimbursable"
+msgstr "قابل للاسترداد"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__remeasured
+msgid "Remeasured"
+msgstr "إعادة القياس"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__prelims_charge_type__removal
+msgid "Removal charge"
+msgstr "رسوم الإزالة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__percent
+msgid "Share of the item (%)"
+msgstr "الحصة من البند (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__start_date
+msgid "Start date"
+msgstr "تاريخ البداية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_milestone_form
+msgid "The milestone goes back to planned and is no longer proposed on certificates. Reopen it?"
+msgstr "يعود المعلم الرئيسي إلى مخطط ولا يُقترح بعد ذلك في المستخلصات. هل تريد إعادة فتحه؟"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "The milestones of an item total at most 100%."
+msgstr "مجموع المعالم الرئيسية للبند 100% على الأكثر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "The mobilisation cap is a percentage between zero and 100."
+msgstr "الحد الأقصى للتعبئة والحشد نسبة بين صفر و100."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract_line__duration_months
+msgid "The months a time-related item runs. Past them, certifying more needs a variation."
+msgstr "عدد الأشهر التي يستمر فيها البند المرتبط بالمدة. بعد انقضائها يحتاج إدراج المزيد في المستخلص إلى أمر تغيير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_project_contract__mobilisation_cap_percent
+msgid "The most the mobilisation lines may be certified before completion, as a share of the revised contract value. A certificate above it carries a warning until the final account is approved. Zero: no cap."
+msgstr "أقصى ما يجوز إدراجه في المستخلصات لبنود التعبئة والحشد قبل الإنجاز، كنسبة من قيمة العقد المعدّلة. يحمل المستخلص الذي يتجاوزه تحذيراً حتى اعتماد الحساب الختامي. صفر: لا حد أقصى."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/contract_measurement.py:0
+msgid "The project has no complete physical progress at this date: measure it, or accept progress for every line."
+msgstr "لا توجد نسبة إنجاز فعلي كاملة للمشروع في هذا التاريخ: قِسه، أو اقبل نسبة الإنجاز لكل بند."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_payment_certificate_line__needs_variation
+msgid "The proposal stopped at the contract quantity: certifying more needs an approved variation."
+msgstr "توقف الاقتراح عند كمية العقد: يحتاج إدراج المزيد في المستخلص إلى أمر تغيير معتمد."
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__measurement_method__time_related
+msgid "Time-related"
+msgstr "مرتبط بالمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_contract_line__prelims_charge_type__time_related
+msgid "Time-related charge"
+msgstr "رسوم مرتبطة بالمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__time_related_basis
+msgid "Time-related lines follow"
+msgstr "تتبع البنود المرتبطة بالمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__proposed_value
+msgid "Value from cost"
+msgstr "القيمة من التكلفة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_payment_certificate_line__proposed_quantity
+msgid "What the certificate proposed by how the item is measured; the cumulative quantity may differ."
+msgstr "ما اقترحه المستخلص حسب طريقة قياس البند؛ وقد تختلف الكمية التراكمية عنه."

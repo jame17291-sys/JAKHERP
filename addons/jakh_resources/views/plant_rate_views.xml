@@ -4,7 +4,7 @@
   <record id="equipment_rate_list" model="ir.ui.view"><field name="name">jakh.equipment.rate.list</field><field name="model">jakh.equipment.rate</field><field name="arch" type="xml">
     <list decoration-muted="state in ('retired', 'rejected')" decoration-info="state in ('draft', 'submitted')">
       <field name="resource_id" optional="show"/><field name="category_id" optional="show"/><field name="product_category_id" optional="hide"/>
-      <field name="basis"/><field name="currency_id" column_invisible="1"/><field name="unit_rate"/><field name="standby_rate" optional="show"/>
+      <field name="basis"/><field name="currency_id" column_invisible="1"/><field name="unit_rate"/><field name="standby_rate" optional="show"/><field name="client_rate" optional="hide"/>
       <field name="minimum_quantity" optional="show"/><field name="date_from"/><field name="date_to"/>
       <field name="company_id" optional="hide" groups="base.group_multi_company"/><field name="state" widget="badge"/>
     </list></field></record>
@@ -32,6 +32,8 @@
             <field name="basis" readonly="state not in ('draft', 'rejected')"/>
             <field name="unit_rate" readonly="state not in ('draft', 'rejected')"/>
             <field name="standby_rate" readonly="state not in ('draft', 'rejected')"/>
+            <field name="client_rate" readonly="state not in ('draft', 'rejected')"/>
+            <field name="client_standby_rate" readonly="state not in ('draft', 'rejected')"/>
             <field name="minimum_quantity" readonly="state not in ('draft', 'rejected')"/>
             <field name="includes_fuel" readonly="state not in ('draft', 'rejected')"/>
           </group>
