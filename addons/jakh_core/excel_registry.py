@@ -243,6 +243,8 @@ OTHER_IMPORTERS = {
 EXCLUDED = {
     'jakh.cost.snapshot': 'Month-end snapshot built from the project-control ledger',
     'jakh.cost.snapshot.line': 'Lines of a month-end snapshot',
+    'jakh.cost.snapshot.type': 'Cost by cost type of a month-end snapshot, recorded with it',
+    'jakh.earned.value': 'Report of planned value, earned value and actual cost from month-end snapshots',
     'jakh.landed.cost.line': 'Shares calculated by a landed cost allocation',
     'jakh.schedule.activity': 'Imported from the P6 or MS Project schedule',
     'jakh.schedule.import': 'The schedule file import itself',

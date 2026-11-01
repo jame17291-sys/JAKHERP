@@ -13,7 +13,9 @@ approved is charged when they are; diary lines follow the booking that holds the
 users change nothing; Finance's corrections of a charge lower the booking's cost and commitment; a unit
 returned early is not charged after its return; internal hire credits a recovery account; a machine is
 on diaries at most 24 hours a day; what Finance rejects stays rejected; the day count is frozen."""
+import io
 from datetime import date, datetime, time, timedelta
+from zipfile import ZipFile
 
 from dateutil.relativedelta import relativedelta
 
@@ -210,6 +212,27 @@ class TestResourceCharges(TransactionCase):
         booking.with_user(self.pm).action_prepare_actual()
         self.prepare()
         self.assertEqual(len(booking.charge_ids), 2)
+
+    def test_the_month_end_pack_lists_the_months_plant_charges(self):
+        """Plan R3: the month-end project pack has a sheet of the month's internal hire charges, with amounts for the
+        pack's roles only; the plant team gains no right to prepare or read it."""
+        self.card(category_id=self.cranes.id, basis='month', unit_rate=31000)
+        self.book(self.crane, dubai(date(2026, 9, 16)), dubai(date(2026, 10, 31)))
+        self.prepare()
+        snapshot = self.env['jakh.cost.snapshot'].with_user(self.finance)._take(self.project, date(2026, 9, 30))
+        snapshot.action_approve()
+        sections = snapshot.with_user(self.pm)._jakh_pack_payload()['sections']
+        plant = next(section for section in sections if section['title'] == 'Internal hire charges')
+        self.assertEqual([(row['equipment_id'], row['period_start'], row['quantity'], row['amount'], row['state']) for row in plant['rows']],
+                         [(self.crane.name, date(2026, 9, 16), 0.5, 15500, 'Waiting for Finance')])
+        self.assertEqual(plant['total']['amount'], 15500)
+        for user in (self.plant, self.engineer):
+            with self.subTest(user=user.login), self.assertRaises(AccessError), self.cr.savepoint():
+                snapshot.with_user(user).action_prepare_pack()
+        snapshot.with_user(self.pm).action_prepare_pack()
+        with ZipFile(io.BytesIO(bytes(snapshot.pack_xlsx_id.raw))) as archive:
+            self.assertIn('name="Internal hire charges"', archive.read('xl/workbook.xml').decode())
+            self.assertIn('QA charged crane', archive.read('xl/sharedStrings.xml').decode())
 
     def test_hourly_machines_charge_approved_diary_hours_and_confirmed_standby(self):
         self.card(resource_id=self.crane.jakh_resource_ids.id, basis='hour', unit_rate=200, standby_rate=50)

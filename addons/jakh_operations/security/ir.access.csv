@@ -520,6 +520,20 @@ cost_snapshot_line_reader,Cost snapshot line readers,jakh.cost.snapshot.line,jak
 auditor_read_cost_snapshot_line,Auditor cost snapshot line read,jakh.cost.snapshot.line,jakh_core.group_auditor,r,
 cost_snapshot_line_company,Cost snapshot line company restriction,jakh.cost.snapshot.line,,crud,"[('company_id', 'in', company_ids)]"
 cost_snapshot_line_project,Cost snapshot line project restriction,jakh.cost.snapshot.line,,crud,"[('project_id', 'access', 'read')]"
+cost_snapshot_type_reader,Cost snapshot cost type readers,jakh.cost.snapshot.type,jakh_core.group_financial,r,
+auditor_read_cost_snapshot_type,Auditor cost snapshot cost type read,jakh.cost.snapshot.type,jakh_core.group_auditor,r,
+cost_snapshot_type_company,Cost snapshot cost type company restriction,jakh.cost.snapshot.type,,crud,"[('company_id', 'in', company_ids)]"
+cost_snapshot_type_project,Cost snapshot cost type project restriction,jakh.cost.snapshot.type,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_cost_snapshot_type,managed readonly jakh cost snapshot type,jakh.cost.snapshot.type,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+earned_value_reader,Earned value readers,jakh.earned.value,jakh_core.group_financial,r,
+auditor_read_earned_value,Auditor earned value read,jakh.earned.value,jakh_core.group_auditor,r,
+earned_value_company,Earned value company restriction,jakh.earned.value,,crud,"[('company_id', 'in', company_ids)]"
+earned_value_project,Earned value project restriction,jakh.earned.value,,crud,"[('project_id', 'access', 'read')]"
+month_end_pack_manager,Month-end pack Director,jakh.month.end.pack,jakh_core.group_manager,crud,
+month_end_pack_finance,Month-end pack Finance,jakh.month.end.pack,jakh_core.group_finance,crud,
+month_end_pack_pm,Month-end pack project manager,jakh.month.end.pack,jakh_core.group_project_manager,crud,
+month_end_pack_company,Month-end pack company restriction,jakh.month.end.pack,,crud,"[('company_id', 'in', company_ids)]"
+month_end_pack_owner,Month-end pack owner,jakh.month.end.pack,,crud,"[('create_uid', '=', user.id)]"
 material_batch_manager,Manager material batches,jakh.material.request.batch,jakh_core.group_manager,crud,
 material_batch_pm,PM material batches,jakh.material.request.batch,jakh_core.group_project_manager,crud,
 material_batch_procurement,Procurement material batches,jakh.material.request.batch,jakh_core.group_procurement,cru,

@@ -942,31 +942,78 @@ class ConstructionPdf(models.AbstractModel):
 
 def _company_workbook(env, company, title, metadata, headers, rows):
     """Presentation only: callers supply the existing governed calculations."""
+    return _sections_workbook(env, company, metadata, [{
+        'title': title, 'sheet': env._('Report'), 'rows': rows,
+        'columns': [(column, header, 'money') for column, header in enumerate(headers)],
+    }])
+
+
+# Number formats of the cell kinds a section column names; text and dates are written as text.
+XLSX_FORMATS = {'money': '#,##0.00', 'number': '#,##0.00', 'percent': '0.00"%"', 'index': '0.0000'}
+
+
+def _sheet_name(title, used):
+    """A unique worksheet name: at most 31 characters and none of the characters Excel refuses."""
+    base = ''.join(' ' if char in '[]:*?/\\' else char for char in title).strip()[:31] or 'Sheet'
+    name, number = base, 1
+    while name.lower() in used:
+        number += 1
+        name = '%s %s' % (base[:31 - len(str(number)) - 1], number)
+    used.add(name.lower())
+    return name
+
+
+def _sections_workbook(env, company, metadata, sections):
+    """One company-branded sheet per section (plan R3, 1 November 2026); presentation only.
+
+    ``metadata``: (label, value) rows above each table. Each section: ``title``, optional ``sheet``
+    (the sheet name, else the title), ``columns`` [(key, label, kind)], ``rows`` (dicts by key, or
+    lists by position), optional ``total`` (one more row) and ``note``. Kinds: text, date, money,
+    number, percent, index; a row's ``_kinds`` overrides a column's kind for that row. Numbers stay
+    numbers, so totals can be checked in the spreadsheet; None reads "Undefined"."""
     output = io.BytesIO()
     workbook = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
-    sheet = workbook.add_worksheet(env._('Report')[:31])
-    if (env.context.get('lang') or env.user.lang or '').startswith('ar'):
-        sheet.right_to_left()
+    rtl = (env.context.get('lang') or env.user.lang or '').startswith('ar')
     heading = workbook.add_format({'bold': True, 'bg_color': '#dcebe8', 'border': 1})
-    number = workbook.add_format({'num_format': '#,##0.00'})
-    sheet.merge_range(0, 0, 0, max(3, len(headers) - 1), title, heading)
-    if company.logo:
-        sheet.insert_image('H2', 'company-logo.png', {'image_data': io.BytesIO(bytes(company.logo)), 'x_scale': 0.4, 'y_scale': 0.4})
-    for index, row in enumerate(metadata, 2):
-        for column, value in enumerate(row):
-            sheet.write_string(index, column, str(value))
-    start = len(metadata) + 4
-    for column, value in enumerate(headers):
-        sheet.write_string(start, column, value, heading)
-    for index, row in enumerate(rows, start + 1):
-        for column, value in enumerate(row):
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                sheet.write_number(index, column, value, number)
-            else:
+    formats = {kind: workbook.add_format({'num_format': pattern}) for kind, pattern in XLSX_FORMATS.items()}
+    bold = {kind: workbook.add_format({'num_format': pattern, 'bold': True}) for kind, pattern in XLSX_FORMATS.items()}
+    strong = workbook.add_format({'bold': True})
+    used = set()
+    for position, section in enumerate(sections):
+        columns = section['columns']
+        sheet = workbook.add_worksheet(_sheet_name(section.get('sheet') or section['title'], used))
+        if rtl:
+            sheet.right_to_left()
+        sheet.merge_range(0, 0, 0, max(3, len(columns) - 1), section['title'], heading)
+        if position == 0 and company.logo:
+            # Odoo 20 BinaryValue exposes raw bytes, never legacy base64.
+            sheet.insert_image('H2', 'company-logo.png', {'image_data': io.BytesIO(bytes(company.logo)), 'x_scale': 0.4, 'y_scale': 0.4})
+        about = list(metadata) + ([(env._('About this table'), section['note'])] if section.get('note') else [])
+        for index, row in enumerate(about, 2):
+            for column, value in enumerate(row):
                 sheet.write_string(index, column, str(value))
-    sheet.freeze_panes(start + 1, 1)
-    sheet.autofilter(start, 0, max(start, start + len(rows)), len(headers) - 1)
-    sheet.set_column(0, len(headers) - 1, 24)
+        start = len(about) + 4
+        for column, (_key, label, _kind) in enumerate(columns):
+            sheet.write_string(start, column, label, heading)
+        table = list(section['rows']) + ([section['total']] if section.get('total') else [])
+        for index, row in enumerate(table, start + 1):
+            total = section.get('total') is not None and index == start + len(table)
+            kinds = row.get('_kinds', {}) if isinstance(row, dict) else {}
+            for column, (key, _label, kind) in enumerate(columns):
+                value = row.get(key) if isinstance(row, dict) else row[column]
+                kind = kinds.get(key, kind)
+                if isinstance(value, (int, float, Decimal)) and not isinstance(value, bool) and kind in XLSX_FORMATS:
+                    sheet.write_number(index, column, float(value), (bold if total else formats)[kind])
+                elif isinstance(value, (int, float)) and not isinstance(value, bool):
+                    sheet.write_number(index, column, value, (bold if total else formats)['money'])
+                elif value is None and kind in XLSX_FORMATS:
+                    sheet.write_string(index, column, env._('Undefined'))
+                else:
+                    sheet.write_string(index, column, '' if value is None or value is False else str(value), strong if total else None)
+        sheet.freeze_panes(start + 1, 1)
+        sheet.autofilter(start, 0, max(start, start + len(section['rows'])), max(0, len(columns) - 1))
+        sheet.set_column(0, max(0, len(columns) - 1), 20)
+        sheet.set_column(0, 0, 32)
     workbook.close()
     return output.getvalue()
 

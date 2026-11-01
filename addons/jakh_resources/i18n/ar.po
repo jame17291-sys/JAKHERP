@@ -4171,6 +4171,7 @@ msgstr "رسم تأجير داخلي"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_assignment_form_charges
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_pivot
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
+#: code:addons/jakh_resources/models/month_end_pack.py:0
 msgid "Internal hire charges"
 msgstr "رسوم التأجير الداخلي"
 
@@ -9716,3 +9717,15 @@ msgstr "يحوي %s ساحة المعدات: مخزن موقع المشروع م
 #: code:addons/jakh_resources/models/site_closeout.py:0
 msgid "%(yard)s is in %(store)s, the site store of %(project)s: choose a plant yard outside every project's site store."
 msgstr "%(yard)s يقع في %(store)s، مخزن موقع %(project)s: اختر ساحة معدات خارج مخازن مواقع المشاريع كلها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/month_end_pack.py:0
+msgid "Charges of the month for plant booked to the project and items lent to it, with what Finance has accepted. Plant hired in from suppliers is billed by them, not charged here."
+msgstr "رسوم الشهر للمعدات المحجوزة للمشروع والمواد المعارة له، مع ما قبلته المالية. المعدات المستأجرة من الموردين يفوترها الموردون ولا تُحمَّل هنا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/month_end_pack.py:0
+msgid "Project total"
+msgstr "إجمالي المشروع"

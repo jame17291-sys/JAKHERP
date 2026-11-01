@@ -7,6 +7,11 @@
       <xpath expr="//field[@name='scope_note']" position="before">
         <group string="Project performance"><field name="total_cpi_display"/><field name="total_spi_display"/></group>
       </xpath>
+      <!-- Plan R3 (1 November 2026): the CVR as an XLSX workbook and a company-branded PDF. -->
+      <xpath expr="//header/button[@name='action_pivot']" position="after">
+        <button name="action_export_xlsx" type="object" string="Export XLSX"/>
+        <button name="action_print_pdf" type="object" string="Print PDF"/>
+      </xpath>
       <xpath expr="//field[@name='cost_performance_index']" position="replace"><field name="cost_performance_display"/></xpath>
       <xpath expr="//field[@name='schedule_performance_index']" position="replace"><field name="schedule_performance_display"/></xpath>
     </field>

@@ -165,7 +165,11 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    submitted, approved or decided a step of the value approves its credit, read-only users decide nothing and Finance
    gets a to-do; a site store is one project's own, never the yard's, left only once empty, and nothing is scrapped
    from it (what was wasted is charged on a material request); labour crews named only to readers of labour bookings;
-   each machine once on the return transfer, in the plan's company). Details: `docs/PLANT.md`.
+   each machine once on the return transfer, in the plan's company); S15 exports and month-end history (the CVR and each
+   month as XLSX and company-branded PDF; month-end cost by cost type in its own table, totalling the CVR, from the first
+   month after those approved without it; Monthly cost movement merged into Month-end cost history; a WIP schedule of
+   revenue earned against billing and an earned-value S-curve, locked with each month; a month-end project pack attached
+   to the approved month). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 

@@ -36,6 +36,11 @@ JAKH_REPORTS = frozenset({
     'jakh_operations.construction_control_document',
     'jakh_operations.project_cash_forecast_document',
     'jakh_operations.financial_control_document',
+    # Plan R3 (1 November 2026): the CVR, month-end cost history, month-end project pack and WIP schedule.
+    'jakh_operations.project_control_document',
+    'jakh_operations.cost_snapshot_document',
+    'jakh_operations.month_end_pack_document',
+    'jakh_operations.wip_schedule_document',
 })
 ENGINE = 'jakh_chromium'
 CSP = ("default-src 'none'; script-src 'none'; connect-src 'none'; object-src 'none'; "
@@ -349,6 +354,6 @@ class IrActionsReport(models.Model):
         report = self._get_report(report_ref)
         if output_format == 'pdf' and report.report_name in self._jakh_governed_reports():
             # Native PDF merge writers inject their vendor name in metadata.
-            # Rebrand these three JAKH exports only, never native invoice semantics.
+            # Rebrand these JAKH exports only, never native invoice semantics.
             content = _jakh_pdf_bytes([content])
         return content, output_format

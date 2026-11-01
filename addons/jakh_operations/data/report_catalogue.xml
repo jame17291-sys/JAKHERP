@@ -36,7 +36,7 @@
     <field name="code">C01</field><field name="name">Project cost &amp; forecast (CVR)</field><field name="section">project_cost</field>
     <field name="purpose">Budget, commitments, actual cost, forecast and margin by WBS line for one project at a date.</field>
     <field name="audience">Project managers, quantity surveyors, Director, Finance, planners, auditors</field>
-    <field name="home_menu_id" ref="menu_project_control_report"/><field name="display">form,pivot,graph</field>
+    <field name="home_menu_id" ref="menu_project_control_report"/><field name="display">form,pivot,graph</field><field name="exports">xlsx,pdf</field>
     <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
   </record>
   <record id="report_c02" model="jakh.report.catalogue">
@@ -65,15 +65,16 @@
     <field name="code">C05</field><field name="name">Month-end cost history</field><field name="section">project_cost</field>
     <field name="purpose">Each month's approved cost snapshot of every project and its movement against the month before.</field>
     <field name="audience">Project managers, quantity surveyors, Finance</field>
-    <field name="home_menu_id" ref="menu_cost_snapshots"/><field name="display">list,form</field>
+    <field name="home_menu_id" ref="menu_cost_snapshots"/><field name="display">list,pivot,graph,form</field><field name="exports">xlsx,pdf</field>
     <field name="level">project</field><field name="frequency">monthly</field><field name="status">standard</field><field name="plan_status">merge</field>
   </record>
   <record id="report_c06" model="jakh.report.catalogue">
     <field name="code">C06</field><field name="name">Earned value and S-curve</field><field name="section">project_cost</field>
     <field name="purpose">Planned value, earned value and actual cost over time from the month-end snapshots.</field>
     <field name="audience">Project managers, planners</field>
-    <field name="display">graph</field>
-    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_earned_value"/><field name="display">graph,pivot,list</field>
+    <field name="level">project</field><field name="frequency">monthly</field><field name="status">standard</field><field name="plan_status">build</field>
+    <field name="kpi_notes" type="html"><p>Planned and earned value from the latest accepted schedule progress of each WBS line at the month end; actual cost from the ledger. All three are to date, so the months draw an S-curve.</p><p>CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value; above 1 is good. Recorded with month-end snapshots from November 2026.</p></field>
   </record>
   <record id="report_c08" model="jakh.report.catalogue">
     <field name="code">C08</field><field name="name">Labour &amp; plant actual feeds</field><field name="section">project_cost</field>
@@ -170,8 +171,9 @@
     <field name="code">K10</field><field name="name">WIP schedule</field><field name="section">commercial</field>
     <field name="purpose">Earned revenue against billing each month: over- and under-billing.</field>
     <field name="audience">CFO, Finance</field>
-    <field name="display">list</field><field name="exports">xlsx,pdf</field>
-    <field name="level">company</field><field name="frequency">monthly</field><field name="status">later</field><field name="plan_status">build</field>
+    <field name="home_menu_id" ref="menu_wip_schedule"/><field name="display">list,pivot</field><field name="exports">xlsx,pdf</field>
+    <field name="level">company</field><field name="frequency">monthly</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>Percent complete = actual cost ÷ forecast at completion (cost to cost), at most 100%. Revenue earned = contract value × percent complete.</p><p>Over-billing = billed beyond revenue earned; under-billing = revenue earned not yet billed. Locked with the month's approved snapshot; a management schedule, not a statutory revenue measurement.</p></field>
   </record>
   <record id="report_f01" model="jakh.report.catalogue">
     <field name="code">F01</field><field name="name">Financial statements</field><field name="section">cash_finance</field>

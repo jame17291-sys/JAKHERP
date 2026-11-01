@@ -1198,6 +1198,60 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   machines and items raised at demobilisation start from the day it starts, not from the plan's demobilisation date;
   salvage credit is per return, with no list of reusables expected back.
 
+### S15 — Exports and month-end history (built 1 November, plan R3)
+
+- **CVR exports (C01).** The CVR form gains "Export XLSX" and "Print PDF". Both recalculate the CVR rows
+  (`_calculation_rows`) under the reader's own rights: one sheet "CVR" with every WBS line (forecast source, original
+  and revised budget, commitments, received exposure, actual cost, forecast final cost and to complete, revised,
+  certified and billed revenue, forecast margin, planned and earned value, CPI and SPI) and a project total row; the
+  PDF (company layout, governed renderer) shows the columns that fit A4 landscape. Its title is the report's one name,
+  "Project cost & forecast (CVR)". Arabic workbooks and pages run right to left. The XLSX writer of
+  `construction_reporting.py` now writes any number of sheets (`_sections_workbook`); the single-sheet exports use it.
+- **Month-end cost history (C05) by cost type, in a table of its own (critique 60).** Each snapshot drafted or
+  refreshed from now on records its cost by cost type in `jakh.cost.snapshot.type` (revised budget, committed,
+  received, actual, certified and billed, with the change since the month before), on the CVR's basis: each WBS
+  budget split by its budget lines, the rest "Not by cost type", and the ledger facts to the month end by the cost
+  type each carries (a requisition released before 31 October takes its commitment's, as in C02). The rows total the
+  snapshot's WBS lines and the CVR at that date (tested). The WBS lines keep their grain and nothing is backfilled:
+  snapshots approved before have no cost-type rows, and the first month drafted after them is marked "Trend starts
+  here", with no movement by cost type of its own. Cost-type rows are written only with their snapshot and are
+  locked by its approval, even for the server. The snapshot's totals are now stored, so the history lists, pivots
+  and charts them by month. Monthly cost movement merged into Month-end cost history: its menu is gone, and a
+  snapshot's "Movement by WBS line" and "Movement by cost type" buttons open the project's months. A snapshot exports
+  its movement by WBS line, cost by type, WIP schedule and earned value as one XLSX (kept apart from the snapshot's own
+  attachments, for the person exporting) and one PDF.
+- **WIP schedule (K10; Reports › Commercial & cash).** Each snapshot records the project's contract value (original
+  plus approved owner variations, as the CVR shows it), its percent complete cost to cost (actual cost ÷ the snapshot's
+  forecast at completion, at most 100%), the revenue earned (contract value × percent complete), billing to date
+  (posted billed revenue), over-billing and under-billing, the estimated and earned margins, and the revenue earned
+  this month (not counted in the month a trend starts). Locked with the month's approval. The list opens on approved
+  months; "Export WIP schedule" and "Print WIP schedule" give the selected months (one company) as one XLSX and one
+  PDF. It is a management schedule from the project-control ledger, not a statutory revenue measurement. Finance,
+  Directors and auditors reach the menu.
+- **Earned value and S-curve (C06; Reports › Project cost & forecast).** Each snapshot also records planned and earned
+  value (the latest accepted schedule progress of each WBS line at the month end), CPI and SPI. `jakh.earned.value`
+  turns them, with actual cost, into three series a month, cumulative, so one line chart of a project draws its
+  S-curve. Project managers, planners, Finance, Directors and auditors reach it; amounts are financial data.
+- **Month-end project pack.** From an approved snapshot ("Prepare month-end pack") or from Month-end cost history ›
+  "Month-end pack" (choose a project and a month), Directors, Finance and project managers prepare one XLSX workbook
+  and one PDF of the month, both attached to that approved snapshot (which links the latest; earlier packs stay among
+  its attachments): the CVR at the month end, the month's movement by WBS line, cost by type, WIP schedule, earned
+  value, commitments, receipts and actual cost by supplier, variations dated to the month end (omissions negative),
+  the approved project cash flow from that month for six months, preliminaries recovery where the project has
+  preliminaries WBS lines (certified and billed revenue against cost on those lines; preliminaries priced into
+  measured rates are recovered elsewhere and are not counted), and the month's internal hire charges (jakh_resources:
+  plant bookings, returnable items and tools, with what Finance accepted). A draft month is refused: approval locks
+  what the pack reports. Each section is read with the preparer's own rights; one their role cannot open is named
+  and left out. Preparing it is audited and noted on the snapshot.
+- **Rights.** Cost-type rows and the earned-value report are read by people with financial data and auditors, on
+  projects they may read; nobody writes them. The plant team reads none of it (decision 2). The four PDFs print
+  through the governed renderer only.
+- **Catalogue.** C01 and C05 export XLSX and PDF; C06 and K10 are built and listed.
+- **Not yet:** the CVR is still one project at a time, without cost type and source columns or a comparison with the
+  previous month and the estimate; scheduled delivery of packs (R5); a pack once prepared is not refreshed when the
+  ledger later gains facts dated in that month (prepare it again); the preliminaries section is not the full M03
+  preliminaries recovery report (M6).
+
 ## Decisions taken by default (the owner may change them)
 
 1. A machine with an open breakdown cannot be allocated (refuse, not warn).

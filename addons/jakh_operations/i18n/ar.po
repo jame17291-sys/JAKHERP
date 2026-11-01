@@ -130,6 +130,7 @@ msgstr "الحساب"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_needaction
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_needaction
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -408,6 +409,7 @@ msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشرا
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -451,6 +453,7 @@ msgstr "وقت الاعتماد"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__approved_by
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__approved_by
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__approved_by
 msgid "Approved By"
 msgstr "اعتمده"
 
@@ -523,6 +526,7 @@ msgstr "مرفق"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -701,6 +705,11 @@ msgstr "الرمز"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__company_id
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -900,6 +909,9 @@ msgstr "أنشئ أوامر الشراء المرتبطة من خلال طلب �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__create_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__create_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -959,6 +971,9 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__create_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__create_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1058,6 +1073,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_resource__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate_line__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__currency_id
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1212,6 +1231,10 @@ msgstr "لا يمكن أن تتجاوز الخصومات إجمالي الفتر
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__display_name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__display_name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1267,6 +1290,7 @@ msgstr "خصم موثّق"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_schedule_import__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_allocation__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1365,6 +1389,7 @@ msgstr "تقرير مالي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_follower_ids
 msgid "Followers"
 msgstr "المتابعين"
 
@@ -1396,6 +1421,7 @@ msgstr "المتابعين"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعين (الشركاء)"
 
@@ -1455,6 +1481,7 @@ msgstr "لا يمكن تعديل صفوف دفتر الأستاذ المُنشأ
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__has_message
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__has_message
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__has_message
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -1537,6 +1564,10 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1626,6 +1657,7 @@ msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__message_needaction
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_needaction
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
@@ -1684,6 +1716,8 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك �
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_has_sms_error
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_has_sms_error
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_has_error
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فقد حدث خطأ في تسليم بعض الرسائل."
 
@@ -1750,6 +1784,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_is_follower
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_is_follower
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_is_follower
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -1855,6 +1890,9 @@ msgstr "التسمية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__write_uid
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__write_uid
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1914,6 +1952,9 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__write_date
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__write_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -1931,6 +1972,7 @@ msgstr "تُنشأ نتائج تقرير دفتر الأستاذ من بنود �
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__line_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__line_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__line_ids
 msgid "Line"
 msgstr "البند"
 
@@ -2034,6 +2076,7 @@ msgstr "لا يمكن نقل القياسات بين المستخلصات."
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_has_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_has_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
@@ -2065,6 +2108,7 @@ msgstr "خطأ في تسليم الرسائل"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -2144,6 +2188,7 @@ msgstr "الموعد النهائي لنشاطاتي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -2316,6 +2361,7 @@ msgstr "غير مستحق"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -2347,6 +2393,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -2378,6 +2425,7 @@ msgstr "عدد الأخطاء"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__message_needaction_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_needaction_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_needaction_counter
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
@@ -2409,6 +2457,7 @@ msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_payment_certificate__message_has_error_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_entry__message_has_error_counter
 #: model:ir.model.fields,help:jakh_operations.field_jakh_subcontract_service_reversal__message_has_error_counter
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل الحادث بها خطأ في التسليم"
 
@@ -2682,6 +2731,15 @@ msgstr "الصنف"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.data_quality_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__project_id
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -2787,6 +2845,7 @@ msgstr "لا يمكن نقل بنود الكميات بين طلبات الشر�
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__rating_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__rating_ids
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__rating_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -2998,6 +3057,7 @@ msgstr "الإصدار"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 
@@ -3072,6 +3132,8 @@ msgstr "الرصيد بإشارته"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__state
 msgid "State"
 msgstr "الحالة"
 
@@ -3178,11 +3240,13 @@ msgid "Submitted and approved measurements are immutable."
 msgstr "لا يمكن تعديل القياسات المقدّمة أو المعتمدة."
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__supplier_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.subcontract_finance_agreement_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Supplier"
 msgstr "المورد"
 
@@ -3896,6 +3960,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_pivot
 #: model:jakh.report.catalogue,name:jakh_operations.report_k01
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Variations"
 msgstr "التغييرات"
 
@@ -4036,6 +4101,8 @@ msgstr "جدول محوري / مخطط"
 #: model:ir.ui.menu,name:jakh_operations.menu_project_control_report
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
 #: model:jakh.report.catalogue,name:jakh_operations.report_c01
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.actions.report,name:jakh_operations.report_project_control
 msgid "Project cost & forecast (CVR)"
 msgstr "تكلفة المشروع وتوقعاته (CVR)"
 
@@ -4246,6 +4313,12 @@ msgstr "الميزانية الأصلية"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__budget
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__revised
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__revised
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Revised budget"
 msgstr "الميزانية المعدلة"
 
@@ -4269,6 +4342,13 @@ msgstr "تعرّض تكلفة الاستلام"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_cost_override__actual_cost
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__actual
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__actual
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__series__actual
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Actual cost"
 msgstr "التكلفة الفعلية"
 
@@ -4281,6 +4361,8 @@ msgstr "التكلفة الفعلية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.forecast_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
 msgid "Forecast final cost"
 msgstr "التكلفة النهائية المتوقعة"
 
@@ -4324,6 +4406,9 @@ msgstr "الإيراد المعدل"
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__certified
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__certified
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Certified revenue"
 msgstr "الإيراد المستخلص"
 
@@ -4334,6 +4419,8 @@ msgstr "الإيراد المستخلص"
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__billed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__billed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 msgid "Billed revenue"
 msgstr "الإيراد المفوتر"
 
@@ -4993,6 +5080,8 @@ msgstr "جاهزية الإنتاج"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_progress_list
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__planned_value
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__series__planned
 msgid "Planned value"
 msgstr "القيمة المخططة"
 
@@ -5004,6 +5093,10 @@ msgstr "القيمة المخططة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.schedule_progress_list
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__earned_value
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__series__earned
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 msgid "Earned value"
 msgstr "القيمة المكتسبة"
 
@@ -5013,6 +5106,7 @@ msgstr "القيمة المكتسبة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__cpi
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__cost_performance_index
 msgid "CPI"
 msgstr "مؤشر أداء التكلفة"
 
@@ -5022,6 +5116,7 @@ msgstr "مؤشر أداء التكلفة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_line_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__spi
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__schedule_performance_index
 msgid "SPI"
 msgstr "مؤشر أداء الجدول الزمني"
 
@@ -6859,6 +6954,7 @@ msgstr "تنزيل CSV"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.financial_report_workflow_form
 #: model_terms:ir.ui.view,arch_db:jakh_operations.report_delivery_workflow_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 msgid "Download XLSX"
 msgstr "تنزيل XLSX"
 
@@ -7098,6 +7194,7 @@ msgstr "وقت الإنشاء"
 #: code:addons/jakh_operations/models/construction_reporting.py:0
 #: code:addons/jakh_operations/models/reporting_workflow.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_financial_report__generated_at
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Generated at"
 msgstr "وقت الإنشاء"
 
@@ -7311,6 +7408,7 @@ msgstr "نوع المصدر"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__labour
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__labour
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
@@ -7370,6 +7468,7 @@ msgstr "مدة الاستعادة المقاسة (دقائق)"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.vat_summary_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__period
 msgid "Month"
 msgstr "الشهر"
 
@@ -7974,6 +8073,7 @@ msgstr "أداء المشروع"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/reporting_workflow.py:0
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Project total"
 msgstr "إجمالي المشروع"
 
@@ -8051,6 +8151,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__receipt
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__received
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 msgid "Received"
 msgstr "مستلم"
 
@@ -8225,6 +8327,7 @@ msgstr "يستبدل التنبؤ"
 #: code:addons/jakh_operations/models/construction_reporting.py:0
 #: code:addons/jakh_operations/models/reporting_workflow.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_delivery__run_on
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Report date"
 msgstr "تاريخ التقرير"
 
@@ -8565,6 +8668,8 @@ msgstr "موارد الموقع"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_delivery__snapshot
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__snapshot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__snapshot_id
 msgid "Snapshot"
 msgstr "نسخة محفوظة"
 
@@ -8619,6 +8724,7 @@ msgstr ""
 "التنبؤ."
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__invoice_state
 #: model_terms:ir.ui.view,arch_db:jakh_operations.service_reversal_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ses_search
@@ -8644,6 +8750,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_ledger_reconciliation__status
 #: model_terms:ir.ui.view,arch_db:jakh_operations.ledger_reconciliation_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_line_milestone__state
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -8665,6 +8773,7 @@ msgstr "حركة المخزون"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__subcontract
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__subcontract
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__subcontract
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
 
@@ -9178,6 +9287,7 @@ msgstr "فرق التسوية غير المصنف"
 #: code:addons/jakh_operations/models/construction_reporting.py:0
 #: code:addons/jakh_operations/models/reporting_workflow.py:0
 #: code:addons/jakh_operations/tests/test_reporting_workflow.py:0
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Undefined"
 msgstr "غير محدد"
 
@@ -15222,6 +15332,7 @@ msgstr "الحرفة"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__equipment
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__equipment
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__name
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -15410,6 +15521,7 @@ msgstr "الضمان البنكي"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -15809,7 +15921,9 @@ msgid "This project already has a site diary for that date."
 msgstr "يوجد بالفعل لهذا المشروع يومية موقع لذلك التاريخ."
 
 #. module: jakh_operations
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_operations.bank_guarantee_list
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -16281,6 +16395,7 @@ msgstr "يجب أن تكون الأوامر المحمّلة على بند هي�
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__unallocated
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__unallocated
 msgid "Not by cost type"
 msgstr "غير مصنّف حسب نوع التكلفة"
 
@@ -16295,6 +16410,8 @@ msgstr "غير مصنّف حسب نوع التكلفة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cost_analysis__cost_type
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__cost_type
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_search
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
@@ -16315,6 +16432,11 @@ msgstr "الميزانية"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_analysis_list
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__committed_cost
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__committed
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__committed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Committed"
 msgstr "الملتزم به"
 
@@ -16442,6 +16564,7 @@ msgstr "التكلفة المرحّلة: المواد المصروفة والف�
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_forecast
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__forecast
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__forecast
 msgid "Forecast at completion"
 msgstr "التكلفة المتوقعة عند الإنجاز"
 
@@ -16452,6 +16575,7 @@ msgstr "آخر توقع معتمد؛ وبدونه الأكبر بين الميز
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__control_variance
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
 msgid "Variance"
 msgstr "الانحراف"
 
@@ -16476,7 +16600,11 @@ msgid "% spent"
 msgstr "نسبة الصرف"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs__cost_breakdown_html
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__type_line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
 msgid "By cost type"
 msgstr "حسب نوع التكلفة"
 
@@ -16551,6 +16679,7 @@ msgstr "نوع القيد"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__material
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__material
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__material
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__material
 msgid "Material"
 msgstr "مواد"
 
@@ -17165,7 +17294,11 @@ msgid "Month-end cost snapshot line"
 msgstr "بند لقطة تكلفة نهاية الشهر"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__period
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__period
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__period
 msgid "Period end"
 msgstr "نهاية الفترة"
 
@@ -17177,32 +17310,48 @@ msgstr "مقارنة بـ"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__actual_movement
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__actual_movement
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__actual_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Cost this period"
 msgstr "تكلفة هذه الفترة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__forecast_movement
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__forecast_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 msgid "Forecast change"
 msgstr "تغير التوقع"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__certified
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__certified
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
 msgid "Certified value"
 msgstr "القيمة المعتمدة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__previous_forecast
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
 msgid "Previous forecast"
 msgstr "التوقع السابق"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__committed_movement
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__committed_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
 msgid "Committed this period"
 msgstr "الملتزم به هذه الفترة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__certified_movement
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__certified_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
 msgid "Certified this period"
 msgstr "المعتمد هذه الفترة"
 
@@ -17240,11 +17389,15 @@ msgstr "اعتماد اللقطة"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_allocation_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_search
 msgid "Period"
 msgstr "الفترة"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_search
 msgid "Approved months"
 msgstr "الأشهر المعتمدة"
 
@@ -17255,7 +17408,6 @@ msgstr "تجاوز متوقع"
 
 #. module: jakh_operations
 #: model:ir.actions.act_window,name:jakh_operations.action_cost_movement
-#: model:ir.ui.menu,name:jakh_operations.menu_cost_movement
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_pivot
 msgid "Monthly cost movement"
 msgstr "حركة التكلفة الشهرية"
@@ -17266,7 +17418,9 @@ msgid "Take month-end cost snapshot"
 msgstr "التقاط لقطة تكلفة نهاية الشهر"
 
 #. module: jakh_operations
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_operations.control_entry_pivot_supplier
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Commitments by supplier"
 msgstr "الالتزامات حسب المورد"
 
@@ -18577,6 +18731,7 @@ msgstr "فقد أو تلف"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__other
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_source__other
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__other
 msgid "Other"
 msgstr "غير ذلك"
 
@@ -18589,6 +18744,7 @@ msgstr "غير ذلك"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__preliminaries
 msgid "Preliminaries & site overheads"
 msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
@@ -18601,6 +18757,7 @@ msgstr "الأعمال التمهيدية ومصاريف الموقع"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__product_category__jakh_cost_type__overhead
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__cost_type__overhead
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_cost_analysis__cost_type__overhead
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__overhead
 msgid "Head office overhead"
 msgstr "تكاليف عامة للمكتب الرئيسي"
 
@@ -18916,6 +19073,7 @@ msgstr "سجل مستخلصات الدفع"
 #: model:ir.ui.menu,name:jakh_operations.menu_cashflow_report
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_cash_forecast_document
 #: model:jakh.report.catalogue,name:jakh_operations.report_f02
+#: code:addons/jakh_operations/models/month_end.py:0
 msgid "Project cash flow"
 msgstr "التدفق النقدي للمشروع"
 
@@ -19164,6 +19322,11 @@ msgstr "مديرو المشاريع، مهندسو حصر الكميات، مخ�
 #: model:ir.actions.act_window,name:jakh_operations.action_cost_snapshots
 #: model:ir.ui.menu,name:jakh_operations.menu_cost_snapshots
 #: code:addons/jakh_operations/models/cost_snapshot.py:0
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.actions.report,name:jakh_operations.report_cost_snapshot
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_pivot
 msgid "Month-end cost history"
 msgstr "سجل التكلفة في نهاية الشهر"
 
@@ -19174,6 +19337,11 @@ msgstr "لقطة التكلفة المعتمدة لكل مشروع في كل ش�
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,name:jakh_operations.report_c06
+#: model:ir.actions.act_window,name:jakh_operations.action_earned_value
+#: model:ir.model,name:jakh_operations.model_jakh_earned_value
+#: model:ir.ui.menu,name:jakh_operations.menu_earned_value
+#: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_pivot
 msgid "Earned value and S-curve"
 msgstr "القيمة المكتسبة ومنحنى S"
 
@@ -19317,7 +19485,16 @@ msgid "Final account and closeout status of each project."
 msgstr "حالة الحساب الختامي والإغلاق لكل مشروع."
 
 #. module: jakh_operations
+#. odoo-python
 #: model:jakh.report.catalogue,name:jakh_operations.report_k10
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_wip_schedule
+#: model:ir.actions.report,name:jakh_operations.report_wip_schedule
+#: model:ir.ui.menu,name:jakh_operations.menu_wip_schedule
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_pivot
 msgid "WIP schedule"
 msgstr "جدول الأعمال قيد التنفيذ"
 
@@ -21460,3 +21637,535 @@ msgstr "يحوي %(location)s مواد معارة إلى %(project)s: يُشطب
 #: code:addons/jakh_operations/models/site_closeout.py:0
 msgid "%(location)s is the site store of %(project)s: issue what was used up or wasted there to its WBS line on a material request, so the project carries its cost, or move it to the yard or another store. Nothing is scrapped from a site store."
 msgstr "%(location)s هو مخزن موقع %(project)s: اصرف ما استُهلك أو هُدر فيه على بند هيكل تجزئة العمل الخاص به بطلب مواد ليتحمّل المشروع تكلفته، أو انقله إلى الساحة أو إلى مخزن آخر. لا يُتلف شيء من مخزن الموقع."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "%(status)s by %(person)s"
+msgstr "%(status)s بواسطة %(person)s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "A WIP schedule covers one company: select the months of one company."
+msgstr "يغطي جدول الأعمال قيد التنفيذ شركة واحدة: اختر أشهر شركة واحدة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_reporting.py:0
+msgid "About this table"
+msgstr "عن هذا الجدول"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__percent_complete
+msgid "Actual cost to date divided by the forecast at completion, at most 100%."
+msgstr "التكلفة الفعلية حتى تاريخه مقسومة على التكلفة المتوقعة عند الإنجاز، وبحد أقصى 100%."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__amount
+msgid "Amount to date"
+msgstr "المبلغ حتى تاريخه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_month_end_pack__period
+msgid "Any day of the month: the pack reports its month end."
+msgstr "أي يوم من الشهر: تعرض الحزمة نهاية ذلك الشهر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Approve the month-end cost snapshot of %(project)s for %(month)s before preparing its pack."
+msgstr "اعتمد لقطة تكلفة نهاية الشهر للمشروع %(project)s عن %(month)s قبل إعداد حزمته."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_form
+msgid "Approve this month's cost snapshot first: the pack reports an approved, locked month."
+msgstr "اعتمد لقطة تكلفة هذا الشهر أولًا: تعرض الحزمة شهرًا معتمدًا ومقفلًا."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_month_end_pack__snapshot_id
+msgid "Approved snapshot"
+msgstr "اللقطة المعتمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__over_billing
+msgid "Billed beyond the revenue earned: billings in excess of cost and estimated earnings."
+msgstr "ما فُوتر بما يتجاوز الإيراد المكتسب: فواتير تزيد على التكلفة والأرباح المقدّرة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__billed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Billed to date"
+msgstr "المفوتر حتى تاريخه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__revised_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_list
+msgid "Budget change"
+msgstr "تغير الميزانية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "By WBS line"
+msgstr "حسب بند هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_c06
+msgid "CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value; above 1 is good. Recorded with month-end snapshots from November 2026."
+msgstr "مؤشر أداء التكلفة = القيمة المكتسبة ÷ التكلفة الفعلية، ومؤشر أداء الجدول الزمني = القيمة المكتسبة ÷ القيمة المخططة؛ ما فوق 1 جيد. تُسجَّل مع لقطات نهاية الشهر منذ نوفمبر 2026."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Certified and billed revenue on the preliminaries WBS lines against their cost. Preliminaries priced into the rates of measured work are recovered on those lines and are not counted here."
+msgstr "الإيراد المستخلص والمفوتر على بنود الأعمال التمهيدية في هيكل تجزئة العمل مقابل تكلفتها. الأعمال التمهيدية المسعّرة ضمن أسعار الأعمال المقاسة تُسترد على تلك البنود ولا تُحتسب هنا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Certified less cost"
+msgstr "المستخلص ناقص التكلفة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Compared with %(month)s."
+msgstr "مقارنةً بـ %(month)s."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__percent_complete
+msgid "Complete (cost to cost, %)"
+msgstr "نسبة الإنجاز (تكلفة إلى تكلفة، %)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__contract_value
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Contract value"
+msgstr "قيمة العقد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__estimated_margin
+msgid "Contract value minus the forecast at completion."
+msgstr "قيمة العقد ناقص التكلفة المتوقعة عند الإنجاز."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__earned_revenue
+msgid "Contract value times the percent complete."
+msgstr "قيمة العقد مضروبة في نسبة الإنجاز."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Cost to date"
+msgstr "التكلفة حتى تاريخه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__history_detail
+msgid "Cost type, WIP and earned value"
+msgstr "نوع التكلفة والأعمال قيد التنفيذ والقيمة المكتسبة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_earned_value__amount
+msgid "Cumulative to the period end, so the months draw an S-curve."
+msgstr "تراكمي حتى نهاية الفترة، فترسم الأشهر منحنى S."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Download PDF"
+msgstr "تنزيل PDF"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_wip_schedule
+msgid "Each month-end snapshot drafted from November 2026 records the project's revenue earned (cost to cost) against its billing. Finance approves the snapshot to lock the month."
+msgstr "تسجل كل لقطة نهاية شهر مُعدّة منذ نوفمبر 2026 الإيراد المكتسب للمشروع (تكلفة إلى تكلفة) مقابل فوترته. تعتمد المالية اللقطة لإقفال الشهر."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__earned_margin
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Earned margin to date"
+msgstr "الهامش المكتسب حتى تاريخه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__cost_performance_index
+msgid "Earned value divided by actual cost; 0 while there is no actual cost."
+msgstr "القيمة المكتسبة مقسومة على التكلفة الفعلية؛ 0 ما دامت لا توجد تكلفة فعلية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__schedule_performance_index
+msgid "Earned value divided by planned value; 0 while there is no planned value."
+msgstr "القيمة المكتسبة مقسومة على القيمة المخططة؛ 0 ما دامت لا توجد قيمة مخططة."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__estimated_margin
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Estimated margin"
+msgstr "الهامش المقدّر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Every variation dated to the month end, with its status; omissions are negative."
+msgstr "كل تغيير مؤرخ حتى نهاية الشهر مع حالته؛ الحذوفات بالسالب."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Export WIP schedule"
+msgstr "تصدير جدول الأعمال قيد التنفيذ"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_workflow_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Export XLSX"
+msgstr "تصدير XLSX"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
+msgid "Forecast"
+msgstr "التوقع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "From the month of the pack for six months; the closing cash starts from zero."
+msgstr "من شهر الحزمة ولمدة ستة أشهر؛ يبدأ النقد الختامي من الصفر."
+
+#. module: jakh_operations
+#: model:ir.model,name:jakh_operations.model_jakh_cost_snapshot_type
+msgid "Month-end cost by cost type"
+msgstr "تكلفة نهاية الشهر حسب نوع التكلفة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
+msgid "Month-end cost by cost type is recorded with its snapshot and locked with its approval."
+msgstr "تُسجَّل تكلفة نهاية الشهر حسب نوع التكلفة مع لقطتها وتُقفل باعتمادها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_snapshot.py:0
+msgid "Month-end cost by cost type is recorded with its snapshot."
+msgstr "تُسجَّل تكلفة نهاية الشهر حسب نوع التكلفة مع لقطتها."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_list
+msgid "Month-end pack"
+msgstr "حزمة نهاية الشهر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__pack_pdf_id
+msgid "Month-end pack (PDF)"
+msgstr "حزمة نهاية الشهر (PDF)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__pack_xlsx_id
+msgid "Month-end pack (XLSX)"
+msgstr "حزمة نهاية الشهر (XLSX)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Month-end pack prepared: %(files)s."
+msgstr "أُعدّت حزمة نهاية الشهر: %(files)s."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.actions.act_window,name:jakh_operations.action_month_end_pack
+#: model:ir.actions.report,name:jakh_operations.report_month_end_pack
+#: model:ir.model,name:jakh_operations.model_jakh_month_end_pack
+#: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_document
+#: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_form
+msgid "Month-end project pack"
+msgstr "حزمة المشروع لنهاية الشهر"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_type_movement
+msgid "Month-end snapshots record their cost by cost type from November 2026. The trend starts with the first month drafted after the last month approved without them."
+msgstr "تسجل لقطات نهاية الشهر تكلفتها حسب نوع التكلفة منذ نوفمبر 2026. يبدأ الاتجاه بأول شهر يُعدّ بعد آخر شهر اعتُمد بدونها."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Movement by WBS line"
+msgstr "الحركة حسب بند هيكل تجزئة العمل"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_cost_type_movement
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_graph
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_type_pivot
+msgid "Movement by cost type"
+msgstr "الحركة حسب نوع التكلفة"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_wip_schedule
+msgid "No WIP schedule yet"
+msgstr "لا يوجد جدول أعمال قيد التنفيذ بعد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "No approved month before this one: the movement is the whole amount to date."
+msgstr "لا يوجد شهر معتمد قبل هذا الشهر: الحركة هي كامل المبلغ حتى تاريخه."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_cost_type_movement
+msgid "No cost types recorded yet"
+msgstr "لم تُسجَّل أنواع تكلفة بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_earned_value
+msgid "No earned value recorded yet"
+msgstr "لم تُسجَّل قيمة مكتسبة بعد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "No pack yet: Prepare month-end pack attaches one XLSX and one PDF of this month here."
+msgstr "لا توجد حزمة بعد: يرفق «إعداد حزمة نهاية الشهر» ملف XLSX وملف PDF لهذا الشهر هنا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "No supplier"
+msgstr "بلا مورد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot_type__cost_type
+msgid "Not by cost type: budget its budget lines do not break down, revisions and costs without a cost type, and revenue."
+msgstr "غير مصنّف حسب نوع التكلفة: الميزانية التي لا تفصّلها بنود الميزانية، والتعديلات والتكاليف بلا نوع تكلفة، والإيرادات."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Not included: your role cannot open these records."
+msgstr "غير مُدرج: لا يستطيع دورك فتح هذه السجلات."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Nothing to show for this month."
+msgstr "لا شيء لعرضه لهذا الشهر."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_form
+msgid "One XLSX workbook and one PDF of the month: the CVR at the month end, the month's movement, cost by type, WIP and earned value, commitments by supplier, variations, the project cash flow ahead, preliminaries recovery and plant charges. Both are attached to the month's approved snapshot."
+msgstr "مصنف XLSX واحد وملف PDF واحد للشهر: تقرير التكلفة والتوقعات في نهاية الشهر، وحركة الشهر، والتكلفة حسب النوع، والأعمال قيد التنفيذ والقيمة المكتسبة، والالتزامات حسب المورد، والتغييرات، والتدفق النقدي القادم للمشروع، واسترداد الأعمال التمهيدية، ورسوم المعدات. يُرفق كلاهما باللقطة المعتمدة للشهر."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__contract_value
+msgid "Original contract value plus approved owner variations to the period end, as the CVR shows it."
+msgstr "قيمة العقد الأصلية مضافًا إليها تغييرات المالك المعتمدة حتى نهاية الفترة، كما يعرضها تقرير التكلفة والتوقعات."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
+msgid "Over-billed"
+msgstr "مفوتر بالزيادة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__over_billing
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Over-billing"
+msgstr "الفوترة الزائدة"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_k10
+msgid "Over-billing = billed beyond revenue earned; under-billing = revenue earned not yet billed. Locked with the month's approved snapshot; a management schedule, not a statutory revenue measurement."
+msgstr "الفوترة الزائدة = ما فُوتر بما يتجاوز الإيراد المكتسب؛ الفوترة الناقصة = إيراد مكتسب لم يُفوتر بعد. يُقفل مع اللقطة المعتمدة للشهر؛ جدول إداري وليس قياسًا نظاميًا للإيراد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__pack_prepared_by
+msgid "Pack prepared by"
+msgstr "أعدّ الحزمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__pack_prepared_at
+msgid "Pack prepared on"
+msgstr "تاريخ إعداد الحزمة"
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_k10
+msgid "Percent complete = actual cost ÷ forecast at completion (cost to cost), at most 100%. Revenue earned = contract value × percent complete."
+msgstr "نسبة الإنجاز = التكلفة الفعلية ÷ التكلفة المتوقعة عند الإنجاز (تكلفة إلى تكلفة)، وبحد أقصى 100%. الإيراد المكتسب = قيمة العقد × نسبة الإنجاز."
+
+#. module: jakh_operations
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_operations.report_c06
+msgid "Planned and earned value from the latest accepted schedule progress of each WBS line at the month end; actual cost from the ledger. All three are to date, so the months draw an S-curve."
+msgstr "القيمة المخططة والمكتسبة من آخر تقدم مقبول في الجدول الزمني لكل بند من هيكل تجزئة العمل في نهاية الشهر؛ والتكلفة الفعلية من السجل. الثلاثة تراكمية حتى تاريخه، فترسم الأشهر منحنى S."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Planned and earned value from the latest accepted schedule progress of each WBS line; CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value, above 1 is good."
+msgstr "القيمة المخططة والمكتسبة من آخر تقدم مقبول في الجدول الزمني لكل بند من هيكل تجزئة العمل؛ مؤشر أداء التكلفة = القيمة المكتسبة ÷ التكلفة الفعلية، ومؤشر أداء الجدول الزمني = القيمة المكتسبة ÷ القيمة المخططة، وما فوق 1 جيد."
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_earned_value
+msgid "Planned value, earned value and actual cost of each project at every month end, from the month-end snapshots drafted from November 2026. Choose one project to read its S-curve."
+msgstr "القيمة المخططة والقيمة المكتسبة والتكلفة الفعلية لكل مشروع في نهاية كل شهر، من لقطات نهاية الشهر المُعدّة منذ نوفمبر 2026. اختر مشروعًا واحدًا لقراءة منحنى S الخاص به."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__billed
+msgid "Posted billing of the project to the period end, as the CVR shows it."
+msgstr "الفوترة المرحلة للمشروع حتى نهاية الفترة، كما يعرضها تقرير التكلفة والتوقعات."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Preliminaries recovery"
+msgstr "استرداد الأعمال التمهيدية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Prepare month-end pack"
+msgstr "إعداد حزمة نهاية الشهر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Prepare the month-end pack first."
+msgstr "أعدّ حزمة نهاية الشهر أولًا."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Prepare the month-end pack from an approved snapshot: approval locks the month it reports."
+msgstr "أعدّ حزمة نهاية الشهر من لقطة معتمدة: الاعتماد يقفل الشهر الذي تعرضه."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.month_end_pack_form
+msgid "Prepare the pack"
+msgstr "إعداد الحزمة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__previous_actual
+msgid "Previous Actual"
+msgstr "الفعلي السابق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__previous_certified
+msgid "Previous Certified"
+msgstr "المستخلص السابق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__previous_committed
+msgid "Previous Committed"
+msgstr "الملتزم به السابق"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__previous_revised
+msgid "Previous Revised"
+msgstr "المعدل السابق"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_workflow_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Print PDF"
+msgstr "طباعة PDF"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Print WIP schedule"
+msgstr "طباعة جدول الأعمال قيد التنفيذ"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_control_document
+msgid "Project cost &amp; forecast (CVR)"
+msgstr "تكلفة المشروع وتوقعاته (CVR)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__history_detail
+msgid "Recorded with its cost by cost type, WIP schedule and earned value. Snapshots drafted before November 2026 have none."
+msgstr "سُجّلت مع تكلفتها حسب نوع التكلفة وجدول الأعمال قيد التنفيذ والقيمة المكتسبة. اللقطات المُعدّة قبل نوفمبر 2026 لا تتضمنها."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Recorded with month-end snapshots drafted from November 2026."
+msgstr "تُسجَّل مع لقطات نهاية الشهر المُعدّة منذ نوفمبر 2026."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__earned_revenue
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Revenue earned"
+msgstr "الإيراد المكتسب"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "Revenue earned = contract value × the share of the forecast final cost spent (cost to cost). A management schedule from the project-control ledger, not a statutory revenue measurement."
+msgstr "الإيراد المكتسب = قيمة العقد × حصة ما أُنفق من التكلفة النهائية المتوقعة (تكلفة إلى تكلفة). جدول إداري من سجل رقابة المشروع، وليس قياسًا نظاميًا للإيراد."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Revenue earned = contract value × the share of the forecast final cost spent (cost to cost). Over-billing is billing beyond the revenue earned; under-billing is revenue earned not yet billed. A management schedule from the project-control ledger, not a statutory revenue measurement."
+msgstr "الإيراد المكتسب = قيمة العقد × حصة ما أُنفق من التكلفة النهائية المتوقعة (تكلفة إلى تكلفة). الفوترة الزائدة هي ما فُوتر بما يتجاوز الإيراد المكتسب؛ والفوترة الناقصة إيراد مكتسب لم يُفوتر بعد. جدول إداري من سجل رقابة المشروع، وليس قياسًا نظاميًا للإيراد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__under_billing
+msgid "Revenue earned and not yet billed: cost and estimated earnings in excess of billings."
+msgstr "إيراد مكتسب لم يُفوتر بعد: تكلفة وأرباح مقدّرة تزيد على الفواتير."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__revenue_this_period
+msgid "Revenue earned less what the month before had earned. Not counted in the month where the trend starts."
+msgstr "الإيراد المكتسب ناقص ما اكتسبه الشهر السابق. لا يُحتسب في الشهر الذي يبدأ فيه الاتجاه."
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__earned_margin
+msgid "Revenue earned minus actual cost."
+msgstr "الإيراد المكتسب ناقص التكلفة الفعلية."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__revenue_this_period
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Revenue earned this period"
+msgstr "الإيراد المكتسب هذه الفترة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+msgid "Select the months to put in the WIP schedule."
+msgstr "اختر الأشهر التي تُدرج في جدول الأعمال قيد التنفيذ."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_earned_value__series
+#: model_terms:ir.ui.view,arch_db:jakh_operations.earned_value_search
+msgid "Series"
+msgstr "السلسلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot__trend_start
+#: model:ir.model.fields,help:jakh_operations.field_jakh_cost_snapshot_type__trend_start
+msgid "The month before was approved before cost types, WIP and earned value were recorded: the movement by cost type and the revenue earned this period start from this month."
+msgstr "اعتُمد الشهر السابق قبل تسجيل أنواع التكلفة والأعمال قيد التنفيذ والقيمة المكتسبة: تبدأ الحركة حسب نوع التكلفة والإيراد المكتسب هذه الفترة من هذا الشهر."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/month_end.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "The month before was approved before costs were recorded by cost type: the trend by cost type starts this month, with no movement of its own."
+msgstr "اعتُمد الشهر السابق قبل تسجيل التكاليف حسب نوع التكلفة: يبدأ الاتجاه حسب نوع التكلفة هذا الشهر، دون حركة خاصة به."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__trend_start
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__trend_start
+msgid "Trend starts here"
+msgstr "يبدأ الاتجاه هنا"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_search
+msgid "Under-billed"
+msgstr "مفوتر بالنقص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__under_billing
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wip_schedule_list
+msgid "Under-billing"
+msgstr "الفوترة الناقصة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_form
+msgid "WIP and earned value"
+msgstr "الأعمال قيد التنفيذ والقيمة المكتسبة"
