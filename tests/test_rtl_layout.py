@@ -32,10 +32,17 @@ class TestNativeRtlLayout(unittest.TestCase):
         for name, relative in {
             'theme': 'addons/jakh_core/static/src/theme.scss',
             'sidebar': 'addons/jakh_branding/static/src/sidebar.scss',
+            'readability': 'addons/jakh_branding/static/src/readability.scss',
+            'construction_overview': 'addons/jakh_operations/static/src/construction_overview.scss',
+            'home': 'addons/jakh_core/static/src/home.scss',
         }.items():
             css = sass.compile(filename=str(PACKAGE / relative), output_style='expanded')
-            cls.source_rules[name] = tuple(compiled_rules(css))
-            cls.rtl_rules[name] = tuple(compiled_rules(cls.convert(css)))
+            converted = cls.convert(css)
+            # Font registrations have no directional geometry. Keep compiling
+            # them, but pass only layout rules to this deliberately small parser.
+            layout_css = lambda value: re.sub(r'@font-face\s*\{[^}]*\}', '', value)
+            cls.source_rules[name] = tuple(compiled_rules(layout_css(css)))
+            cls.rtl_rules[name] = tuple(compiled_rules(layout_css(converted)))
 
     @staticmethod
     def convert(css):

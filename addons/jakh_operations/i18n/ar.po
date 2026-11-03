@@ -15390,6 +15390,8 @@ msgstr "الحرفة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary_equipment__name
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot_type__cost_type__equipment
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_prelims_recovery__cost_type__equipment
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:0
 msgid "Equipment"
 msgstr "المعدات"
 
@@ -22942,3 +22944,340 @@ msgstr "اعتمد لقطة نهاية الشهر السابق قبل جدولة
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_schedule__recipient_preset_ids
 msgid "Recipient designations"
 msgstr "المسميات الوظيفية للمستلمين"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:52
+msgid "A clear view of budgets, cost and forecast across your projects."
+msgstr "نظرة واضحة على الميزانيات والتكاليف والتوقعات في مشاريعك."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:53
+msgid "Keep each project budget, commitment and actual cost in view."
+msgstr "تابع ميزانية كل مشروع والتزاماته وتكلفته الفعلية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:54
+msgid "See recorded machine hours and where time is being used."
+msgstr "اطّلع على ساعات الآليات المسجلة وكيفية استخدام الوقت."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:55
+msgid "See what is on hand, where it is stored and what is reserved."
+msgstr "اطّلع على المخزون المتاح وموقع تخزينه والكميات المحجوزة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:56
+msgid "Follow certified work, billing and project cost together."
+msgstr "تابع الأعمال المعتمدة والفوترة وتكلفة المشروع معاً."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:57
+msgid "Keep inspections, actions and follow-up work in view."
+msgstr "تابع الفحوصات والإجراءات وأعمال المتابعة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:60
+msgid ""
+"Machine hours appear here when your site team links equipment to approved "
+"site diaries."
+msgstr ""
+"تظهر ساعات الآليات هنا عندما يربط فريق الموقع المعدات باليوميات المعتمدة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:61
+msgid ""
+"Stock appears here after receipts and inventory movements are recorded."
+msgstr "يظهر المخزون هنا بعد تسجيل الاستلامات وحركات المخزون."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:62
+msgid "Inspections and site actions appear here as your team records them."
+msgstr "تظهر الفحوصات وإجراءات الموقع هنا عندما يسجلها فريقك."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:27
+#: code:addons/jakh_operations/models/construction_overview.py:30
+#: code:addons/jakh_operations/models/construction_overview.py:34
+msgid "This dashboard is not available."
+msgstr "لوحة المتابعة هذه غير متاحة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:114
+msgid "Your figures will appear as approved project records are added."
+msgstr "تظهر الأرقام عند إضافة سجلات المشروع المعتمدة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:115
+msgid "Product and location"
+msgstr "المنتج والموقع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:116
+msgid "Actions by type"
+msgstr "الإجراءات حسب النوع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:117
+msgid "Portfolio figures follow the hourly refresh."
+msgstr "تتبع أرقام المحفظة التحديث كل ساعة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:117
+msgid "Based on the records you can access in the selected company."
+msgstr "بناءً على السجلات المصرح لك بها في الشركة المحددة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:49
+msgid "This dashboard is organised by stock location."
+msgstr "لوحة المتابعة هذه منظّمة حسب موقع المخزون."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:64
+msgid "Records"
+msgstr "السجلات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:79
+#: code:addons/jakh_operations/models/construction_overview.py:85
+msgid "Unassigned"
+msgstr "غير محدد"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:95
+msgid "Stock lines"
+msgstr "بنود المخزون"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:96
+msgid "Locations"
+msgstr "المواقع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:97
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:102
+msgid "Open actions"
+msgstr "الإجراءات المفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:115
+msgid "Action type"
+msgstr "نوع الإجراء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:116
+msgid "Recorded hours by equipment"
+msgstr "الساعات المسجلة حسب المعدة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:46
+msgid "This project is not available in this dashboard."
+msgstr "هذا المشروع غير متاح في لوحة المتابعة هذه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:91
+msgid "hours"
+msgstr "ساعة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:116
+msgid "Stock lines by location"
+msgstr "بنود المخزون حسب الموقع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/construction_overview.py:116
+msgid "Project comparison"
+msgstr "مقارنة المشاريع"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.js:43
+msgid "We could not load this overview. Please try again."
+msgstr "تعذر تحميل النظرة العامة. يرجى المحاولة مرة أخرى."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.js:82
+msgid "Open records: %s"
+msgstr "فتح السجلات: %s"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:14
+msgid "Let's try that again"
+msgstr "لنحاول مرة أخرى"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:15
+msgid "Try again"
+msgstr "حاول مرة أخرى"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:17
+msgid "Getting your overview ready…"
+msgstr "جارٍ إعداد النظرة العامة…"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:17
+msgid "Bringing your project information together."
+msgstr "نجمع معلومات مشاريعك في مكان واحد."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:34
+msgid "Your accessible records"
+msgstr "السجلات المصرح لك بها"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:35
+msgid "All available projects"
+msgstr "جميع المشاريع المتاحة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:36
+msgid "Refreshing…"
+msgstr "جارٍ التحديث…"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:36
+msgid "Updated"
+msgstr "آخر تحديث"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:38
+msgid "Key figures"
+msgstr "المؤشرات الرئيسية"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:42
+msgid "View contributing records"
+msgstr "عرض السجلات المكوّنة للمؤشر"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:47
+msgid "A clear start for your next update"
+msgstr "بداية واضحة لتحديثك القادم"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:48
+msgid "Open source records"
+msgstr "فتح السجلات المصدرية"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:52
+msgid "At a glance"
+msgstr "نظرة سريعة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:60
+msgid "There are records here, with no activity in these measures yet."
+msgstr "توجد سجلات هنا، ولم يُسجل نشاط لهذه المؤشرات بعد."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:63
+msgid "The detail behind the figures"
+msgstr "التفاصيل وراء الأرقام"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:63
+msgid "Everything in one place"
+msgstr "كل التفاصيل في مكان واحد"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:63
+msgid "Find in this overview"
+msgstr "ابحث في هذه النظرة العامة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:63
+msgid "Find a record…"
+msgstr "ابحث عن سجل…"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:64
+msgid "Open records"
+msgstr "فتح السجلات"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:65
+msgid "No matching records. Try another name."
+msgstr "لا توجد سجلات مطابقة. جرّب اسماً آخر."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:68
+msgid "Page"
+msgstr "صفحة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:68
+msgid "of"
+msgstr "من"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:68
+msgid "Previous"
+msgstr "السابق"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:68
+msgid "Next"
+msgstr "التالي"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/construction_overview.xml:71
+msgid "Spreadsheet detail"
+msgstr "تفاصيل جدول البيانات"

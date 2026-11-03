@@ -14,6 +14,7 @@ patch(DashboardLoader.prototype, {
                 return await super._loadDashboardData(dashboardId);
             }
             dashboard.translationNamespace = result.translation_namespace;
+            dashboard.jakhCode = result.jakh_construction_code;
             dashboard.model = this._createSpreadsheetModel(result.snapshot, result.revisions, this.getModelConfig(result));
             dashboard.status = Status.Loaded;
             dashboard.isSample = false;

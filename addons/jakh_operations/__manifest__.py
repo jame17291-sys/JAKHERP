@@ -1,12 +1,12 @@
 {
     'name': 'JAKH Contracting Operations',
     'description': 'Connected contracting operations: approved project budgets, subcontract service acceptance, posted resource costs, controlled advances and retention, reporting and final accounts.',
-    'version': '20.0.6.16.0',
+    'version': '20.0.6.17.0',
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account', 'spreadsheet_dashboard'],
     'external_dependencies': {'python': ['websocket']},
-    'assets': {'spreadsheet.o_spreadsheet': ['jakh_operations/static/src/construction_dashboards.js']},
+    'assets': {'spreadsheet.o_spreadsheet': ['jakh_operations/static/src/construction_dashboards.js', 'jakh_operations/static/src/construction_overview.js', 'jakh_operations/static/src/construction_overview.xml', 'jakh_operations/static/src/construction_overview.scss']},
     'data': [
         'security/ir.access.csv', 'views/areas_views.xml', 'views/operations_views.xml',
         'views/project_control_views.xml', 'views/execution_control_views.xml',

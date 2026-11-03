@@ -1,0 +1,10 @@
+{
+  "addons/jakh_operations/static/src/construction_overview.scss": "bedbdac1568c3732b19a59ba3b22414886dbbf88b40f991e85f8e434c45bfdb2",
+  "addons/jakh_operations/static/src/construction_overview.js": "a61465a6ddb4281a664d39b0baaee2a5087347cc37a1a89835dd2212f0a7ac0b",
+  "addons/jakh_operations/static/src/construction_overview.xml": "fc968efea957f60ab0699edf22002ff88d4ace0500223434f168d5b1774cd1de",
+  "addons/jakh_operations/models/construction_overview.py": "817365d81a8d66276ed1971a438d98d456f6eb71644639ba314110bcc4c9cd06",
+  "addons/jakh_branding/static/src/readability.scss": "c382037216d1a10ba51dfb158c8ffb6471cfa1c72b83ccec18399abe0d78ca37",
+  "addons/jakh_core/static/src/home.js": "a13ccccef1f1b59959776a8ddb6019fbd44a558c930759f18bb22a3860679568",
+  "addons/jakh_core/static/src/home.xml": "a83e487b5d527c69f07d5bf5ca3c7c390af7d184a52c35a03ae43813ffbc78b7",
+  "addons/jakh_core/static/src/home.scss": "ee526ab66c43c9c64886f7b049c9193bdb4a2624bef660d4ce8dab22b54fcdfc"
+}

@@ -1,6 +1,7 @@
 """Scheduled snapshots use each recipient's rights and cannot be forged or shared across people."""
 import json
-from odoo import Command
+from datetime import timedelta
+from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
@@ -93,3 +94,66 @@ class TestReportDistribution(TransactionCase):
             self.assertIn(('company_id', '=', other.id), pivot['domain'])
         self.assertIn('EUR', result['snapshot']['formats']['10'])
         self.assertIn('EUR', result['snapshot']['sheets'][0]['cells']['B2'])
+
+    def test_readable_overview_matches_dataset_and_current_company(self):
+        Dashboard = self.env['spreadsheet.dashboard'].with_user(self.director)
+        dashboard = self.env.ref('jakh_operations.dashboard_d2')
+        result = Dashboard.get_jakh_construction_overview(dashboard.id, self.project.id)
+        expected = self.env['jakh.project.cost.analysis'].with_user(self.director)._read_group(
+            [('project_id', '=', self.project.id), ('company_id', '=', self.company.id)], [], ['budget:sum'])[0][0]
+        self.assertEqual(result['totals']['budget'], expected)
+        self.assertEqual(result['totals']['budget'], 100)
+        self.assertEqual(result['company_id'], self.company.id)
+        self.assertIn(('project_id', '=', self.project.id), result['rows'][0]['domain'])
+        other = self.env['res.company'].create({'name': 'QA overview second company', 'currency_id': self.env.ref('base.EUR').id})
+        self.director.company_ids = [Command.link(other.id)]
+        second = Dashboard.with_context(allowed_company_ids=[other.id, self.company.id])
+        result = second.get_jakh_construction_overview(dashboard.id)
+        self.assertEqual(result['currency'], 'EUR')
+        self.assertEqual(result['rows'], [])
+        with self.assertRaises(AccessError):
+            second.get_jakh_construction_overview(dashboard.id, self.project.id)
+        for invalid in [False, '7', 0, -1]:
+            with self.assertRaises(AccessError):
+                Dashboard.get_jakh_construction_overview(invalid)
+
+    def test_readable_overview_respects_plant_designation(self):
+        plant = self.recipient('overviewplant', 'plant_manager')
+        Dashboard = self.env['spreadsheet.dashboard'].with_user(plant)
+        with self.assertRaises(AccessError):
+            Dashboard.get_jakh_construction_overview(self.env.ref('jakh_operations.dashboard_d1').id)
+        data = Dashboard.get_jakh_construction_overview(self.env.ref('jakh_resources.dashboard_d3').id)
+        self.assertFalse(data['monetary'])
+        self.assertEqual({c['key'] for c in data['columns']}, {'worked_hours', 'idle_hours', 'recorded_hours'})
+        self.assertNotIn('D1', {d['code'] for d in data['navigation']})
+        self.assertTrue(data['empty_note'])
+
+    def test_stock_overview_does_not_add_incompatible_units(self):
+        location = self.env['stock.location'].create({'name': 'QA overview store', 'usage': 'internal', 'company_id': self.company.id})
+        products = self.env['product.product'].create([
+            {'name': 'QA overview pieces', 'is_storable': True},
+            {'name': 'QA overview kilograms', 'is_storable': True, 'uom_id': self.env.ref('uom.product_uom_kgm').id},
+        ])
+        for product in products:
+            self.env['stock.quant']._update_available_quantity(product, location, 7)
+        data = self.env['spreadsheet.dashboard'].with_user(self.director).get_jakh_construction_overview(
+            self.env.ref('jakh_operations.dashboard_d4').id)
+        self.assertEqual(data['totals'], {})
+        rows = [r for r in data['rows'] if r['name'] in products.mapped('display_name')]
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(len({r['unit'] for r in rows}), 2)
+        self.assertEqual([r['values']['quantity'] for r in rows], [7, 7])
+        self.assertNotEqual(rows[0]['domain'], rows[1]['domain'])
+
+    def test_assurance_overdue_card_is_a_subset_of_open_actions(self):
+        for delta in [-2, 2]:
+            self.env['jakh.assurance.case'].with_user(self.director).create({
+                'name': 'QA overview follow-up ' + str(delta), 'project_id': self.project.id,
+                'due_date': fields.Date.today() + timedelta(days=delta), 'description': '<p>Synthetic follow-up</p>'})
+        data = self.env['spreadsheet.dashboard'].with_user(self.director).get_jakh_construction_overview(
+            self.env.ref('jakh_operations.dashboard_d6').id, self.project.id)
+        cards = {k['key']: k for k in data['kpis']}
+        self.assertEqual(cards['overdue']['value'], 1)
+        self.assertEqual(cards['open']['value'], 2)
+        self.assertIn(('state', 'not in', ['closed', 'cancelled']), cards['overdue']['domain'])
+        self.assertTrue(any(term[0] == 'due_date' for term in cards['overdue']['domain']))

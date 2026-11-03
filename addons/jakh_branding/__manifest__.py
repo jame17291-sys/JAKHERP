@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Platform Branding',
-    'version': '20.0.1.13.0',
+    'version': '20.0.1.14.0',
     'category': 'Construction',
     'summary': 'JAKH identity across sign-in, platform UI, portal and notifications',
     'author': 'JAKH',
@@ -34,6 +34,7 @@
             'jakh_branding/static/src/sidebar.js',
             'jakh_branding/static/src/sidebar.xml',
             'jakh_branding/static/src/sidebar.scss',
+            'jakh_branding/static/src/readability.scss',
             'jakh_branding/static/src/language_switch.js',
             'jakh_branding/static/src/language_switch.xml',
             'jakh_branding/static/src/language_switch.scss',

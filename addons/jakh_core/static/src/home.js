@@ -134,7 +134,7 @@ const CATALOGUE_LABELS = {
  * opens its own menu or action; the hub never copies a report. */
 export class JakhReportHub extends JakhArea {
     static template = "jakh_core.ReportHub";
-    state = proxy({ query: "", sections: [], loading: true, error: "" });
+    state = proxy({ query: "", sections: [], loading: true, error: "", section: "all" });
 
     setup() {
         super.setup();
@@ -154,7 +154,8 @@ export class JakhReportHub extends JakhArea {
     }
 
     get shown() {
-        return filterCatalogue(this.state.sections, this.state.query);
+        return filterCatalogue(this.state.sections, this.state.query)
+            .filter(section => this.state.section === "all" || section.key === this.state.section);
     }
 
     get count() {
@@ -163,6 +164,7 @@ export class JakhReportHub extends JakhArea {
 
     /** Pages in the Reports menu the catalogue does not list yet, so the hub never hides a way in. */
     get others() {
+        if (this.state.section !== "all") return [];
         const entries = this.state.sections.flatMap((section) => section.entries);
         const menus = new Set(entries.map((entry) => entry.menu_id));
         const actions = new Set(entries.map((entry) => entry.opens));
@@ -174,6 +176,7 @@ export class JakhReportHub extends JakhArea {
 
     label(code) { return CATALOGUE_LABELS[code] || code; }
     onInput(ev) { this.state.query = ev.target.value; }
+    chooseSection(key) { this.state.section = key; }
 
     openEntry(entry) {
         if (entry.action_id) return this.action.doAction(entry.action_id);

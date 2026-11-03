@@ -1,0 +1,95 @@
+// Shared JAKH interface: the native widgets, actions and access rules stay in
+// place. These styles organise their hierarchy and give the content room.
+body.o_web_client.jakh-sidebar-enabled {
+    --jakh-sidebar: #fff;
+    --jakh-sidebar-active: #e8f3ee;
+    --jakh-page: #f4f7f8;
+    --jakh-line: #e0e8ea;
+    .jakh_sidebar { background: #fff; color: #576f78; border-inline-end-color: #e1e8eb; }
+    .jakh_sidebar_brand { color: #1d6258; padding-block: 27px 23px; strong { font-size: 20px; letter-spacing: -.6px; } small { color: #82979d; font-size: 11px; } a, button { color: #567e77; } }
+    .jakh_sidebar_section_label { color: #8c9fa5; font-size: 10px; letter-spacing: 1.1px; margin-top: 9px; }
+    .jakh_sidebar_link { color: #5a727a; border-radius: 9px; min-height: 42px; margin-block: 2px; font-size: 13px; font-weight: 500; .oi { color: #90a5ab; font-size: 19px; }
+        &:hover { background: #f2f7f5; color: #24695d; }
+        &.is-active { color: #1d6b5b; border-inline-start-color: #3b8c78; background: #e8f3ee; font-weight: 650; .oi { color: #3b8c78; } }
+        &.is-ancestor { color: #2f6c60; > .oi { color: #5b9c8d; } }
+    }
+    .jakh_sidebar_children { border-color: #e3ece8; .jakh_sidebar_link { font-size: 12px; min-height: 37px; } }
+    .jakh_sidebar_footer { color: #8a9ea5; border-color: #e9eef0; font-size: 10px; a { color: #63877f; } }
+    .o_main_navbar { box-shadow: 0 1px 0 #edf1f2; padding-inline: 22px; }
+    .o_control_panel { padding: 17px 24px 15px; border-bottom: 1px solid #e2eaed; gap: 12px;
+        .breadcrumb { font-size: 14px; line-height: 1.5; .active { font-weight: 600; color: #29464f; } }
+        .o_searchview { border-color: #dce6e9; border-radius: 10px; background: #f8fafb; padding: 6px 11px; }
+    }
+    .btn { border-radius: 8px; }
+    .btn-primary { box-shadow: 0 2px 4px rgba(26, 86, 74, .08); }
+    .o_content .o_list_renderer { background: #f4f7f8; padding: 16px 20px;
+        .o_list_table { background: white; border: 1px solid #e0e8eb; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+        .o_list_table thead th { background: #f6f9fa; font-size: 12px; font-weight: 600; color: #617b84; padding-block: 14px; border-bottom: 1px solid #e5edef; }
+        .o_data_row td { padding-block: 14px; border-bottom: 1px solid #eef3f4; font-size: 13px; vertical-align: middle; }
+        .o_data_row:hover td { background: #f4f9f6; }
+        .o_data_row .o_field_monetary, .o_data_row .o_list_number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        tfoot td { background: #eef6f2; color: #346e60; padding-block: 13px; font-variant-numeric: tabular-nums; }
+    }
+    .o_search_panel { background: #fff; border-inline-end: 1px solid #e2eaed; padding: 24px 18px;
+        .o_search_panel_section_header { color: #6e858d; font-size: 11px; margin-bottom: 12px; }
+        .o_search_panel_category_value, .o_search_panel_filter_value { padding-block: 6px; border-radius: 7px; font-size: 12px; }
+    }
+    .o_form_view {
+        .o_form_sheet_bg { background: #f4f7f8; padding: 20px 25px 28px; min-width: 0; flex-grow: 1; }
+        .o_form_sheet { border: 1px solid #e1e9ec; border-radius: 15px; padding: 28px 32px; box-shadow: 0 3px 14px rgba(36, 66, 73, .025); max-width: 1220px; min-width: 0; }
+        .o_form_sheet h1 { font-size: 28px; font-weight: 650; letter-spacing: -.6px; color: #24454d; line-height: 1.3; margin-block: 6px 20px; }
+        .o_form_sheet h2 { font-size: 21px; font-weight: 550; color: #41666b; }
+        .o_form_label { color: #6d858d; font-size: 12px; font-weight: 500; }
+        .o_field_widget { font-size: 13px; }
+        .o_inner_group { row-gap: 10px; margin-bottom: 24px; }
+        .o_horizontal_separator { font-size: 12px; color: #4d7e72; letter-spacing: .04em; margin-block: 24px 18px; }
+        .o_form_statusbar { background: #fff; padding: 12px 23px; border-bottom: 1px solid #e1e9eb; min-height: 59px;
+            .o_statusbar_buttons .btn { font-size: 12px; min-height: 34px; padding-inline: 13px; }
+            .o_arrow_button { font-size: 11px; }
+        }
+        .o_notebook .nav-tabs { border-bottom-color: #e3ecee; gap: 8px; margin-block: 10px 21px;
+            .nav-link { border: 0; border-bottom: 2px solid transparent; color: #789099; border-radius: 0; padding: 12px 13px; font-size: 13px; font-weight: 550; }
+            .nav-link.active { border-bottom-color: #3d8d78; color: #296d5d; background: transparent; }
+        }
+        .o_notebook .o_list_renderer { padding: 0; }
+        .oe_button_box { margin-bottom: 16px; .oe_stat_button { border-radius: 8px; margin: 3px; color: #4d7474; } }
+        .o_input { border-radius: 5px; }
+    }
+    .o_kanban_renderer { padding: 22px; gap: 16px; .o_kanban_record { border-radius: 12px; border-color: #e0e8ea; box-shadow: 0 2px 6px rgba(36, 66, 73, .025); } }
+    .jakh-dashboard { background: #f4f7f8; max-width: none; }
+    .jakh-dashboard-heading h1 { font-size: 30px; letter-spacing: -.8px; }
+    .jakh-role-kpi { border-radius: 15px; border-color: #e1e9eb; padding: 20px; box-shadow: 0 3px 12px rgba(36, 66, 73, .025); }
+    .jakh-gauge { border-radius: 15px; border-color: #e1e9eb; svg { max-width: 135px; } }
+    .jakh-role-panel { border-radius: 15px; border-color: #e1e9eb; padding: 24px; }
+}
+@media (min-width: 1200px) {
+    body.o_web_client.jakh-sidebar-enabled .o_form_view .o-mail-Form-chatter.o-aside:not(.o-full-width) {
+        width: 310px; max-width: 310px; flex: 0 0 310px; background: #f8fafb; padding-inline: 14px; border-inline-start: 1px solid #e2eaed;
+        .o-mail-Chatter-topbar { flex-wrap: wrap; gap: 3px; .btn { font-size: 11px; } }
+    }
+}
+@media (min-width: 1450px) { body.o_web_client.jakh-sidebar-enabled .jakh-role-centre .jakh-kpi-grid { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); } }
+@media (max-width: 767px) {
+    body.o_web_client.jakh-sidebar-enabled {
+        .o_control_panel { padding: 12px 14px; }
+        .o_content .o_list_renderer { padding: 10px; }
+        .o_form_view .o_form_sheet_bg { padding: 10px; }
+        .o_form_view .o_form_sheet { padding: 18px 17px; border-radius: 12px; }
+        .o_form_view .o_form_sheet h1 { font-size: 24px; }
+        .o_form_view .o_form_statusbar { padding: 9px 12px; }
+    }
+}
+
+// Use the bundled, OFL-licensed Arabic face; no external font request or duplicate font distribution.
+@font-face { font-family: 'JAKH Arabic'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JAKH Arabic'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Medium.ttf') format('truetype'); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'JAKH Arabic'; src: url('/web/static/fonts/google/Tajawal/Tajawal-Bold.ttf') format('truetype'); font-weight: 650 900; font-style: normal; font-display: swap; }
+body.o_web_client.jakh-sidebar-enabled.o_rtl {
+    font-family: 'JAKH Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    .jakh-overview-eyebrow, .jakh_sidebar_section_label { letter-spacing: 0; }
+    .jakh-overview h1 { letter-spacing: 0; line-height: 1.4; }
+}
+body.o_web_client.jakh-sidebar-enabled .o_form_view .o_form_sheet {
+    h1 .o_field_widget, h1 .o_input { font-size: inherit; font-weight: inherit; line-height: inherit; }
+    .oe_title { margin-bottom: 20px; }
+}

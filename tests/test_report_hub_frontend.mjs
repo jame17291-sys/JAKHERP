@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const navSource=readFileSync(new URL('../addons/jakh_core/static/src/navigation.js',import.meta.url),'utf8');
+const nav=await import(`data:text/javascript;base64,${Buffer.from(navSource).toString('base64')}`);
+const source=readFileSync(new URL('../addons/jakh_core/static/src/home.js',import.meta.url),'utf8');
+const ctx={...nav,Component:class{},proxy:x=>x,signal:{ref:()=>()=>{}},useProps:()=>({}),standardActionServiceProps:{},registry:{category:()=>({add:()=>{}})},patch:()=>{},WebClient:class{},_t:x=>x};
+vm.createContext(ctx);vm.runInContext(source.replace(/^import .*;$/gm,'').replace(/export /g,'')+'\nthis.Hub=JakhReportHub;',ctx);
+const hub=new ctx.Hub();hub.state.sections=[{key:'finance',label:'Finance',entries:[{name:'Budget',purpose:'Track cost',audience:'Managers'}]},{key:'plant',label:'Plant',entries:[{name:'Machine hours',purpose:'Equipment use',audience:'Plant managers'}]}];
+assert.equal(hub.shown.length,2);assert.equal(hub.count,2);
+hub.chooseSection('plant');assert.equal(hub.shown.length,1);assert.equal(hub.shown[0].key,'plant');
+hub.onInput({target:{value:'Budget'}});assert.equal(hub.shown.length,0,'search stays inside chosen topic');
+hub.chooseSection('all');assert.equal(hub.shown[0].key,'finance','returning to all restores the matching report');
+let action;hub.action={doAction:id=>action=id};hub.openEntry({action_id:814});assert.equal(action,814,'catalogue opens the existing native action');
+console.log('Report hub topic/search composition, reset and native action routing passed');

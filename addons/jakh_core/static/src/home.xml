@@ -1,6 +1,7 @@
 <templates xml:space="preserve">
   <t t-name="jakh_core.Home">
     <main class="jakh-home o_action" tabindex="-1">
+      <header class="jakh-home-welcome"><p class="jakh-home-eyebrow">Your JAKH workspace</p><h1>Your work starts here.</h1><p>Choose an area to get started, or find a document below.</p></header>
       <div class="jakh-home-search" role="search">
         <i class="oi" data-icon="search" aria-hidden="true"/>
         <input t-ref="this.input" type="search" class="form-control" placeholder="Search apps, menus and documents"
@@ -32,6 +33,7 @@
           t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
           <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
           <span class="jakh-home-label" t-out="entry.app.name"/>
+          <i class="oi jakh-home-card-arrow" data-icon="arrow_forward" aria-hidden="true"/>
         </button>
       </nav>
     </main>
@@ -41,7 +43,7 @@
     <main class="jakh-area o_action" tabindex="-1">
       <header t-if="this.area" class="jakh-area-heading">
         <span class="jakh-home-icon"><i class="oi" t-att-data-icon="this.iconFor(this.area)" aria-hidden="true"/></span>
-        <h1 t-out="this.area.name"/>
+        <div><h1 t-out="this.area.name"/><p class="jakh-area-intro">Choose what you need to do next.</p></div>
       </header>
       <p t-if="!this.area or !this.sections.length" class="text-muted">Nothing in this area is open to you yet. Your administrator decides what each job title sees.</p>
       <div class="jakh-area-grid">
@@ -69,7 +71,7 @@
         <span class="jakh-home-icon"><i class="oi" data-icon="bar_chart" aria-hidden="true"/></span>
         <div>
           <h1 t-if="this.area" t-out="this.area.name"/>
-          <p class="jakh-hub-intro">Every report you can open, by subject. Each one opens where it lives.</p>
+          <p class="jakh-hub-intro">Find the answer you need. Explore by topic or search below.</p>
         </div>
       </header>
       <div class="jakh-home-search jakh-hub-search" role="search">
@@ -77,6 +79,10 @@
         <input type="search" class="form-control" placeholder="Search reports by name, purpose or who uses them"
           aria-label="Search reports" t-att-value="this.state.query" t-on-input="this.onInput"/>
       </div>
+      <nav class="jakh-hub-topics" aria-label="Report topics">
+        <button type="button" t-att-class="this.state.section === 'all' ? 'is-active' : ''" t-att-aria-pressed="this.state.section === 'all'" t-on-click="() => this.chooseSection('all')">All reports <small t-out="this.count"/></button>
+        <button t-foreach="this.state.sections" t-as="topic" t-key="topic.key" type="button" t-att-class="this.state.section === topic.key ? 'is-active' : ''" t-att-aria-pressed="this.state.section === topic.key" t-on-click="() => this.chooseSection(topic.key)"><t t-out="topic.label"/><small t-out="topic.entries.length"/></button>
+      </nav>
       <p t-if="this.state.loading" class="text-muted jakh-hub-note" role="status">Loading your reports…</p>
       <p t-elif="this.state.error" class="text-danger jakh-hub-note" role="alert" t-out="this.state.error"/>
       <p t-elif="!this.count and !this.others.length" class="text-muted jakh-hub-note">No report is open to you yet. Your administrator decides what each job title sees.</p>

@@ -7,6 +7,8 @@ certificate.
 
 The interrupted Claude plant/report work has been continued: S16 fixes and S17 are now in the maintained source. Read [the completed continuation and verification record](handover/continuation-2026-11-03/README.md). The [original stopping-point archive](handover/continuity-2026-11-03/RESUME.md) is retained for provenance. This source update is not a live deployment.
 
+The local demo also has the [readability redesign and replacement video handoff](handover/readability-2026-11-03/README.md): six construction overviews, refreshed shared layouts, Arabic typography and a fully recaptured walkthrough.
+
 ## Start here on another laptop
 
 ```sh

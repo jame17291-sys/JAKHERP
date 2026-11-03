@@ -6058,3 +6058,45 @@ msgstr "عنوان الأعمال التمهيدية الذي يضع هذا ال
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
 msgid "This summary line holds no budget of its own and nothing is charged to it. Its figures are the totals of the lines below."
 msgstr "لا يحمل هذا البند التجميعي ميزانية خاصة به ولا تُحمَّل عليه أي تكلفة. أرقامه هي مجاميع البنود أدناه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:4
+msgid "Your JAKH workspace"
+msgstr "مساحة عملك في JAKH"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:4
+msgid "Your work starts here."
+msgstr "عملك يبدأ من هنا."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:4
+msgid "Choose an area to get started, or find a document below."
+msgstr "اختر مجالاً للبدء، أو ابحث عن مستند أدناه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:46
+msgid "Choose what you need to do next."
+msgstr "اختر ما تريد القيام به الآن."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:74
+msgid "Find the answer you need. Explore by topic or search below."
+msgstr "اعثر على الإجابة التي تحتاجها. تصفّح حسب الموضوع أو ابحث أدناه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:82
+msgid "Report topics"
+msgstr "مواضيع التقارير"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:83
+msgid "All reports"
+msgstr "جميع التقارير"

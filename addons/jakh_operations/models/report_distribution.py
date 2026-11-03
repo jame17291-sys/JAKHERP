@@ -193,6 +193,7 @@ class ConstructionDashboard(models.Model):
         if not dashboard.jakh_construction_code:
             return False
         result = json.loads(dashboard._get_serialized_readonly_dashboard())
+        result['jakh_construction_code'] = dashboard.jakh_construction_code
         snapshot = result['snapshot']
         company = self.env.company
         for source in [*snapshot.get('pivots', {}).values(), *snapshot.get('lists', {}).values()]:
@@ -205,6 +206,9 @@ class ConstructionDashboard(models.Model):
             if sheet['id'] != 'data':
                 sheet['name'] = dashboard.name
                 sheet['cells']['A1'] = dashboard.name
+                # The optional spreadsheet detail must also keep monetary
+                # columns readable; native defaults are too narrow for AED.
+                sheet['cols'] = {'0': {'size': 300}, **{str(i): {'size': 190} for i in range(1, 6)}}
             sheet['cells']['B2'] = company.display_name + ' (' + company.currency_id.name + ')'
             sheet.setdefault('formats', {})['B3'] = 11
             for cell in ('A5', 'C5', 'E5', 'G5'):

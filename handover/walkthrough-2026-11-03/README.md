@@ -1,5 +1,7 @@
 # Full ERP regression and recorded walkthrough — 3 November 2026
 
+Historical capture record. The videos and visual-spacing findings below are superseded by [the readability redesign and fully recaptured media](../readability-2026-11-03/README.md). Original test/continuity evidence is retained for provenance.
+
 Reviewed source: `c57dd695e8f3025df2712a753b758a829c1b8ad5`. No application implementation or production deployment changed in this task.
 
 The full new-database native run passed 845 tests across all 13 maintained addons, with zero failures, errors or skips. It includes the connected opportunity-to-settled-final-account test, real synthetic accounting posts/payments, CVR/ledger reconciliation, scheduled-report action execution, closure and negative checks. All 522 portable tests (with the reviewed RTL compiler) and 12 frontend suites passed. The first sandboxed portable attempt could not bind eight localhost HTTP fixtures; the entire permitted rerun passed.
