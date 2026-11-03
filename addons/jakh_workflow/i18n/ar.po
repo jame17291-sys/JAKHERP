@@ -64,6 +64,21 @@ msgstr "أنشئ العقود المرتبطة بدراسة التكاليف م�
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract__display_name
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract_line__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request_line__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request_line__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__display_name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -112,6 +127,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract__id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract_line__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request_line__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_purchase_request_line__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -137,6 +167,14 @@ msgstr "بند قياس جدول كميات العقد"
 
 #. module: jakh_workflow
 #: code:addons/jakh_workflow/process_navigation:0
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__project_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__project_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__project_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__project_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -226,31 +264,37 @@ msgstr "يعيّن المدير أو مدير المشروع فريق المشر
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_needaction
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط الأنشطة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_state
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -267,6 +311,7 @@ msgstr "تطبيق الفريق"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -301,6 +346,13 @@ msgstr "العميل"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__company_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -318,12 +370,26 @@ msgstr "أنشئ المشروع أولًا."
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__create_uid
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__create_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__create_date
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__create_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -333,6 +399,10 @@ msgstr "أنشئ في"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_budget__done
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_project__done
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_team__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__effective_state__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__state__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_mobilise__done
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__status__done
 msgid "Done"
 msgstr "منجز"
 
@@ -361,11 +431,13 @@ msgstr "تُكمل المالية إعداد العقد وتفعّله."
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -384,27 +456,33 @@ msgstr ""
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__has_message
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_exception_icon
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة تشير إلى نشاط استثنائي."
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_needaction
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_has_error
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_has_sms_error
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__message_has_error
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
 
@@ -416,6 +494,7 @@ msgstr "استورد جدول كميات العقد من إكسل أو أدخل�
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_is_follower
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -427,32 +506,50 @@ msgstr "عدد دفعات الاستيراد المرتبطة"
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__write_uid
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__write_uid
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__write_date
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding_team__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__write_date
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_type_icon
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة Material Symbols مثل checklist"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_has_error
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطي"
 
@@ -469,41 +566,49 @@ msgstr "إعداد مشروع جديد"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_summary
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_type_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_needaction_counter
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراءً"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__message_has_error_counter
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
@@ -544,6 +649,10 @@ msgstr "مهندس التخطيط"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__progress
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__status
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__status
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__status
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
 msgid "Progress"
 msgstr "التقدم"
 
@@ -592,15 +701,6 @@ msgid "Project team"
 msgstr "فريق المشروع"
 
 #. module: jakh_workflow
-#: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
-msgid ""
-"Project, BOQ, budget, team, then review and activate. Each step shows who "
-"does it and opens the right screen."
-msgstr ""
-"المشروع، ثم جدول الكميات، ثم الموازنة، ثم الفريق، ثم المراجعة والتفعيل. "
-"تُبيّن كل خطوة من ينفذها وتفتح الشاشة المناسبة."
-
-#. module: jakh_workflow
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding_team__role__quality
 msgid "Quality & HSE"
 msgstr "الجودة والصحة والسلامة"
@@ -612,11 +712,13 @@ msgstr "مهندس الكميات"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__rating_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__activity_user_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -627,13 +729,9 @@ msgstr "الدور"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسالة النصية"
-
-#. module: jakh_workflow
-#: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
-msgid "Set up a project in five steps"
-msgstr "أعدّ مشروعًا في خمس خطوات"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.project_onboarding_button
@@ -652,6 +750,7 @@ msgstr "نقطة البداية"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_state
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -765,11 +864,16 @@ msgstr "لا يوجد عقد للتفعيل بعد."
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_budget__todo
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_project__todo
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_team__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__effective_state__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__state__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_mobilise__todo
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__status__open
 msgid "To do"
 msgstr "قيد التنفيذ"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,help:jakh_workflow.field_jakh_project_onboarding__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
 
@@ -866,3 +970,2769 @@ msgstr "%s مستخلصات"
 #: code:addons/jakh_workflow/journey.py:0
 msgid "%s cost entries"
 msgstr "%s قيود تكلفة"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m01
+#: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_status
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_status
+msgid "Mobilisation status"
+msgstr "حالة التجهيز"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m01
+msgid "Where each project's mobilisation plan stands."
+msgstr "موقف خطة التجهيز لكل مشروع."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m01
+msgid "Project managers, Director"
+msgstr "مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m02
+#: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_assets
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_asset
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_assets
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_pivot
+msgid "Mobilisation assets by source and cost"
+msgstr "أصول التجهيز حسب المصدر والتكلفة"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m02
+msgid "What each mobilisation brings to site, where from and at what cost."
+msgstr "ما يجلبه كل تجهيز إلى الموقع ومن أين وبأي تكلفة."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m02
+msgid "Project managers, plant team"
+msgstr "مديرو المشاريع، فريق الآليات والمعدات"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m03
+msgid "Preliminaries recovery"
+msgstr "استرداد الأعمال التمهيدية"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m03
+msgid "Fixed and time-related preliminaries: cost against what the client has paid for them."
+msgstr "الأعمال التمهيدية الثابتة والمرتبطة بالمدة: التكلفة مقابل ما دفعه العميل عنها."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m03
+msgid "Quantity surveyors, project managers, Director"
+msgstr "مهندسو حصر الكميات، مديرو المشاريع، مدير الإنشاءات"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,name:jakh_workflow.report_m04
+#: model:ir.actions.act_window,name:jakh_workflow.action_demobilisation_returns
+#: model:ir.model,name:jakh_workflow.model_jakh_demobilisation_return
+#: model:ir.ui.menu,name:jakh_workflow.menu_demobilisation_returns
+msgid "Demobilisation returns, off-hire and write-offs"
+msgstr "مرتجعات فك التجهيز وإنهاء الاستئجار والشطب"
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,purpose:jakh_workflow.report_m04
+msgid "What came back from site, what went off hire and what was written off."
+msgstr "ما عاد من الموقع وما انتهى استئجاره وما شُطب."
+
+#. module: jakh_workflow
+#: model:jakh.report.catalogue,audience:jakh_workflow.report_m04
+msgid "Project managers, stores"
+msgstr "مديرو المشاريع، المخازن"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%(plan)s: %(state)s, pre-mobilisation tasks done."
+msgstr "%(plan)s: %(state)s، ومهام ما قبل التعبئة منجزة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%(plan)s: %(state)s."
+msgstr "%(plan)s: %(state)s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%(plan)s: %(state)s; pre-mobilisation tasks still to do."
+msgstr "%(plan)s: %(state)s؛ ومهام ما قبل التعبئة لم تُنجز بعد."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s cannot be on site for fewer than zero months."
+msgstr "لا يمكن أن يبقى %s في الموقع أقل من صفر شهر."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s ends on or after its first day."
+msgstr "ينتهي %s في يومه الأول أو بعده."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s has a mobilisation plan: cancel it first."
+msgstr "لدى %s خطة تعبئة وحشد: ألغها أولًا."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s has raised its requests: cancel them on their own documents."
+msgstr "أنشأت %s طلباتها: ألغها من مستنداتها."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s is already marked."
+msgstr "سبق تحديد حالة %s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s is closed: its tasks no longer change."
+msgstr "%s مغلقة: لم تعد مهامها تتغير."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s is marked: reopen it to change its evidence."
+msgstr "حُددت حالة %s: أعد فتحها لتغيير أدلتها."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s is not marked."
+msgstr "لم تُحدد حالة %s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s names an equipment category or a product, not both."
+msgstr "يحدد %s فئة معدات أو منتجًا، لا كليهما."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s needs a positive quantity, and whole machines."
+msgstr "يحتاج %s إلى كمية موجبة، وآلات كاملة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%s waits in its approval route: return or reject it there."
+msgstr "%s بانتظار مسار اعتماده: أعده أو ارفضه من هناك."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_mobilise
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "6. Mobilise"
+msgstr "6. التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__own_fleet
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__own_fleet
+msgid "A company unit"
+msgstr "وحدة للشركة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__evidence_required
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task_base__evidence_required
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_task__evidence_required
+msgid "A file must be attached before the task is marked done."
+msgstr "يجب إرفاق ملف قبل تحديد المهمة كمنجزة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__preferred_source
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__preferred_source
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__preferred_source
+msgid "A hint for the plant team and stores, who choose the source when they source the request."
+msgstr "تلميح لفريق الآليات والمخازن، الذين يختارون المصدر عند تحديد مصادر الطلب."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__equipment_category_id
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__equipment_category_id
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__equipment_category_id
+msgid "A machine: a category, such as Temporary facilities, or a type, such as Site offices and cabins."
+msgstr "آلة: فئة، مثل المنشآت المؤقتة، أو نوع، مثل مكاتب وكبائن الموقع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "A mobilisation plan is for at least one month on site."
+msgstr "خطة التعبئة والحشد لمدة شهر واحد على الأقل في الموقع."
+
+#. module: jakh_workflow
+#: model:ir.model.constraint,message:jakh_workflow.constraint_jakh_mobilisation_plan_one_open_plan
+msgid "A project has one mobilisation plan at a time: cancel the other one first."
+msgstr "للمشروع خطة تعبئة وحشد واحدة في كل مرة: ألغِ الخطة الأخرى أولًا."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "A task is marked through its buttons."
+msgstr "تُحدد حالة المهمة من خلال أزرارها."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_templates
+msgid "A template lists what has to happen before and while a site is set up, and what the site needs, for a kind of project. Plans start from one."
+msgstr "يسرد القالب ما يجب أن يتم قبل تجهيز الموقع وأثناءه، وما يحتاجه الموقع، لنوع من المشاريع. تبدأ الخطط من قالب."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__active
+msgid "Active"
+msgstr "نشط"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Add the tasks and items of %s, or load them from a template."
+msgstr "أضف مهام وبنود %s، أو حمّلها من قالب."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Advance %s invoiced"
+msgstr "فُوترت الدفعة المقدمة %s"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__advance_invoiced
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__advance_invoiced
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__advance_invoiced
+msgid "Advance invoiced"
+msgstr "الدفعة المقدمة المفوترة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_advance_guarantee
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_advance_guarantee
+msgid "Advance payment guarantee issued"
+msgstr "إصدار ضمان الدفعة المقدمة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__advance_guarantee
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__advance_guarantee
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__advance_guarantee
+msgid "Advance payment guarantee recorded"
+msgstr "تسجيل ضمان الدفعة المقدمة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_advance
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_advance
+msgid "Advance payment invoiced"
+msgstr "فوترة الدفعة المقدمة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__product_id
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__product_id
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__product_id
+msgid "An item lent to projects (returnable, serial-numbered or a tool), or a product bought for the site. Empty on a template: the plan names it."
+msgstr "مادة تُعار للمشاريع (مُرتجعة أو برقم تسلسلي أو عدّة)، أو منتج يُشترى للموقع. فارغ في القالب: تحدده الخطة."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Approve"
+msgstr "اعتماد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Approve a plan waiting for approval."
+msgstr "اعتمد خطة بانتظار الاعتماد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__approved_by
+msgid "Approved by"
+msgstr "اعتمده"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__approved_at
+msgid "Approved on"
+msgstr "تاريخ الاعتماد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Approved. The project manager raises its requests."
+msgstr "تم الاعتماد. ينشئ مدير المشروع طلباتها."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_template_form
+msgid "Archived"
+msgstr "مؤرشف"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__later
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__later
+msgid "At demobilisation"
+msgstr "عند إخلاء الموقع"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_hoarding
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_hoarding
+msgid "Attach photographs."
+msgstr "أرفق الصور."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_induction
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_induction
+msgid "Attach the attendance sheet."
+msgstr "أرفق كشف الحضور."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Attach the evidence of “%s”."
+msgstr "أرفق دليل «%s»."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Attach the evidence to the task itself: a file that belongs to another record is not locked with it."
+msgstr "أرفق الدليل بالمهمة نفسها: الملف الذي يخص سجلًا آخر لا يُقفل معها."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_setting_out
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_setting_out
+msgid "Attach the handover record of the control points."
+msgstr "أرفق محضر تسليم نقاط التحكم."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_handback
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_handback
+msgid "Attach the handover record."
+msgstr "أرفق محضر التسليم."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_hse
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_hse
+msgid "Attach the plan and the client's acceptance."
+msgstr "أرفق الخطة وقبول العميل."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_insurance
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_insurance
+msgid "Attach the policy schedule or the insurer's certificate."
+msgstr "أرفق جدول الوثيقة أو شهادة شركة التأمين."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__borrow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__borrow
+msgid "Borrow"
+msgstr "استعارة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__kind__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__kind__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__kind__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__kind__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__site_purchase
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Bought for the site"
+msgstr "يُشترى للموقع"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Cancel this mobilisation plan?"
+msgstr "إلغاء خطة التعبئة والحشد هذه؟"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__cancelled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__cancelled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__cancelled
+msgid "Cancelled"
+msgstr "ملغى"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Cancelled by %s."
+msgstr "ألغاه %s."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__charge_type
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__charge_type
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__charge_type
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__charge_type
+msgid "Charge"
+msgstr "نوع الرسوم"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Charge %s to a WBS line of the plan's project."
+msgstr "حمّل %s على بند هيكل تجزئة عمل من مشروع الخطة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Charge %s to a released WBS line of the project."
+msgstr "حمّل %s على بند هيكل تجزئة عمل معتمد من المشروع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Choose a WBS line of the plan's project."
+msgstr "اختر بند هيكل تجزئة عمل من مشروع الخطة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Choose a contract of the plan's project."
+msgstr "اختر عقدًا من مشروع الخطة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Choose the product to buy for %s, or make it a task."
+msgstr "اختر المنتج الذي يُشترى لـ %s، أو اجعله مهمة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Choose the template first."
+msgstr "اختر القالب أولًا."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__cleaning
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__cleaning
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__cleaning
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__cleaning
+msgid "Cleaning"
+msgstr "التنظيف"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__contract_line_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__contract_line_id
+msgid "Client BOQ item"
+msgstr "بند جدول كميات العميل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__contract_id
+msgid "Client contract"
+msgstr "عقد العميل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__client_value
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__client_value
+msgid "Client value"
+msgstr "القيمة للعميل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__check_code
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__check_code
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__check_code
+msgid "Completed by"
+msgstr "يُنجز عن طريق"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_advance_guarantee
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_advance_guarantee
+msgid "Completes itself when Finance records the advance payment guarantee on the client contract."
+msgstr "تُنجز تلقائيًا عندما تسجل المالية ضمان الدفعة المقدمة على عقد العميل."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_bond
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_bond
+msgid "Completes itself when Finance records the performance bond on the client contract (Bank guarantees and bonds)."
+msgstr "تُنجز تلقائيًا عندما تسجل المالية ضمان حسن التنفيذ على عقد العميل (الضمانات البنكية والسندات)."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_advance
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_advance
+msgid "Completes itself when the advance on the active contract is invoiced."
+msgstr "تُنجز تلقائيًا عند فوترة الدفعة المقدمة على العقد الساري."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_store
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_store
+msgid "Completes itself when the project's site store is created."
+msgstr "تُنجز تلقائيًا عند إنشاء مخزن موقع المشروع."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_team
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_team
+msgid "Completes itself when the team is applied on the set-up checklist."
+msgstr "تُنجز تلقائيًا عند تطبيق الفريق في قائمة الإعداد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__completion
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__completion
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__completion
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__completion
+msgid "Completion and post-completion"
+msgstr "الإنجاز وما بعد الإنجاز"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Construction Director approval"
+msgstr "اعتماد مدير الإنشاءات"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_insurance
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_insurance
+msgid "Contractor's all-risks and third-party insurance in place"
+msgstr "سريان تأمين جميع أخطار المقاول والمسؤولية تجاه الغير"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__control_protection
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__control_protection
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__control_protection
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__control_protection
+msgid "Control and protection"
+msgstr "الضبط والحماية"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Create requests"
+msgstr "إنشاء الطلبات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__currency_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__demobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__demobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__stage__demobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__stage__demobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__demobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__stage__demobilisation
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demob_line_ids
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__demobilisation
+msgid "Demobilisation"
+msgstr "التسريح وإخلاء الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demobilisation_date
+msgid "Demobilise by"
+msgstr "إخلاء الموقع بحلول"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Demobilise on or after the mobilisation date."
+msgstr "يكون إخلاء الموقع في تاريخ التعبئة أو بعده."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__name
+msgid "Description"
+msgstr "الوصف"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__responsible_group_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__responsible_group_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__responsible_group_id
+msgid "Done by"
+msgstr "يتولاها"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__effective_state
+msgid "Done when marked done, or when the record that proves it exists."
+msgstr "منجزة عند تحديدها كمنجزة، أو عند وجود السجل الذي يثبتها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__employer_requirements
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__employer_requirements
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__employer_requirements
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__employer_requirements
+msgid "Employer's requirements"
+msgstr "متطلبات صاحب العمل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template__company_id
+msgid "Empty: every company uses it."
+msgstr "فارغ: تستخدمه كل الشركات."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__equipment_request_ids
+msgid "Equipment and tool requests"
+msgstr "طلبات المعدات والأدوات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__equipment_category_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__equipment_category_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__equipment_category_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__equipment_category_id
+msgid "Equipment category or type"
+msgstr "فئة المعدات أو نوعها"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Estimated"
+msgstr "المقدّر"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__estimated_cost
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__estimated_cost
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__estimated_cost
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_list
+msgid "Estimated internal cost"
+msgstr "التكلفة الداخلية التقديرية"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__unit_cost
+msgid "Estimated unit cost"
+msgstr "تكلفة الوحدة التقديرية"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__attachment_ids
+msgid "Evidence"
+msgstr "الأدلة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__evidence_required
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__evidence_required
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__evidence_required
+msgid "Evidence needed"
+msgstr "يتطلب دليلًا"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__fees_charges
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__fees_charges
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__fees_charges
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__fees_charges
+msgid "Fees and charges"
+msgstr "الرسوم والأتعاب"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Finance review"
+msgstr "مراجعة المالية"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__charge_type__fixed
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__charge_type__fixed
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__charge_type__fixed
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__charge_type__fixed
+msgid "Fixed charge"
+msgstr "رسوم ثابتة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__charge_type
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__charge_type
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__charge_type
+msgid "Fixed: once. Time-related: for its months on site. Removal: at demobilisation."
+msgstr "ثابتة: مرة واحدة. مرتبطة بالمدة: لأشهرها في الموقع. إزالة: عند إخلاء الموقع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__check_detail
+msgid "Found"
+msgstr "تم العثور على"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__date_from
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__date_from
+msgid "From"
+msgstr "من"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_equipment_request__origin__mobilisation
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.equipment_request_search_mobilisation
+msgid "From a mobilisation plan"
+msgstr "من خطة تعبئة وحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_equipment_request__origin__diary
+msgid "From a site diary"
+msgstr "من يومية موقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__fulfilled
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__fulfilled
+msgid "Fulfilled"
+msgstr "منفّذ"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_generator
+msgid "Generator"
+msgstr "مولد كهربائي"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_generator
+msgid "Generators"
+msgstr "المولدات"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Give the permit or connection reference of “%s”."
+msgstr "أدخل رقم التصريح أو التوصيل لـ «%s»."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Guarantee %s"
+msgstr "الضمان %s"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_guard
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_guard
+msgid "Guard hut"
+msgstr "كشك حراسة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__guidance
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__guidance
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__guidance
+msgid "Guidance"
+msgstr "إرشادات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__hse_plan
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__hse_plan
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__hse_plan
+msgid "HSE plan accepted"
+msgstr "قبول خطة الصحة والسلامة والبيئة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_hse
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_hse
+msgid "HSE plan submitted to the client and accepted"
+msgstr "تقديم خطة الصحة والسلامة والبيئة للعميل وقبولها"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__hire
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__hire
+msgid "Hire"
+msgstr "استئجار"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__insurance
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__insurance
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__insurance
+msgid "Insurance in place"
+msgstr "سريان التأمين"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__insurances_bonds
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__insurances_bonds
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__insurances_bonds
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__insurances_bonds
+msgid "Insurances, bonds and guarantees"
+msgstr "التأمينات والسندات والضمانات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__unit_cost
+msgid "Internal cost per unit and month for a time-related item, per unit otherwise."
+msgstr "التكلفة الداخلية لكل وحدة وشهر للبند المرتبط بالمدة، ولكل وحدة في غير ذلك."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_item
+msgid "Item of a mobilisation plan"
+msgstr "بند خطة تعبئة وحشد"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_template_item
+msgid "Item of a mobilisation template"
+msgstr "بند قالب تعبئة وحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__item_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__item_ids
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_template_form
+msgid "Items"
+msgstr "البنود"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Items are added to a draft mobilisation plan."
+msgstr "تُضاف البنود إلى خطة تعبئة وحشد في حالة المسودة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Items are removed from a draft mobilisation plan."
+msgstr "تُحذف البنود من خطة تعبئة وحشد في حالة المسودة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Items not fulfilled yet: %s."
+msgstr "بنود لم تُنفّذ بعد: %s."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__wbs_id
+msgid "Items whose heading has no preliminaries WBS line of its own are charged here."
+msgstr "تُحمّل هنا البنود التي ليس لعنوانها بند هيكل تجزئة عمل تمهيدي خاص به."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__permit_reference
+msgid "Its number from the authority. The permit and expiry register (roadmap phase 3) will hold permits; until then the reference stays here."
+msgstr "رقمه من الجهة المختصة. سيحفظ سجل التصاريح وتواريخ انتهائها (المرحلة 3 من خارطة الطريق) التصاريح؛ وحتى ذلك الحين يبقى الرقم هنا."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__kind
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__kind
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__kind
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__kind
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Kind"
+msgstr "النوع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__lease
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__lease
+msgid "Lease"
+msgstr "إيجار"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_lights
+msgid "Light towers"
+msgstr "أبراج الإنارة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Load a template into a draft plan."
+msgstr "حمّل قالبًا في خطة في حالة المسودة."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Load the template"
+msgstr "تحميل القالب"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Loaded with the first mobilisation plan, as %s had no rule for them. Change or archive it to route plans otherwise."
+msgstr "حُمّلت مع أول خطة تعبئة وحشد، إذ لم يكن لدى %s قاعدة لها. غيّرها أو أرشفها لتوجيه الخطط بطريقة أخرى."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__kind__machine
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__kind__machine
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__kind__machine
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__equipment_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__equipment_id
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__kind__machine
+msgid "Machine"
+msgstr "الآلة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__management_staff
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__management_staff
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__management_staff
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__management_staff
+msgid "Management and staff"
+msgstr "الإدارة والموظفون"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Mark a mobilising plan mobilised."
+msgstr "حدد خطة قيد التعبئة كمكتملة التعبئة."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
+msgid "Mark done"
+msgstr "تحديد كمنجزة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Mark mobilised"
+msgstr "تحديد كمكتملة التعبئة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__state
+msgid "Marked"
+msgstr "الحالة المحددة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__done_by
+msgid "Marked by"
+msgstr "حددها"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__none
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__none
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__none
+msgid "Marked by hand"
+msgstr "تُحدد يدويًا"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__done_on
+msgid "Marked on"
+msgstr "تاريخ التحديد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__mechanical_plant
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__mechanical_plant
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__mechanical_plant
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__mechanical_plant
+msgid "Mechanical plant"
+msgstr "المعدات الميكانيكية"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template,note:jakh_workflow.mobilisation_template_multi_storey
+msgid "Mid-rise and high-rise buildings with a tower crane and a hoist."
+msgstr "المباني المتوسطة والعالية الارتفاع مع رافعة برجية ومصعد إنشائي."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/journey.py:0
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__mobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__mobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__mobilisation
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.project_mobilisation_button
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__mobilisation
+msgid "Mobilisation"
+msgstr "التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__demobilisation_date
+msgid "Mobilisation date plus its months; change it if the site closes on another day."
+msgstr "تاريخ التعبئة مضافًا إليه أشهرها؛ غيّره إذا أُغلق الموقع في يوم آخر."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_item_base
+msgid "Mobilisation item fields"
+msgstr "حقول بنود التعبئة والحشد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Mobilisation marked not applicable by %s."
+msgstr "حدد %s التعبئة والحشد كغير منطبقة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_plan
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__mobilisation_plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__plan_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__plan_id
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Mobilisation plan"
+msgstr "خطة التعبئة والحشد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_plans
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_plans
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Mobilisation plans"
+msgstr "خطط التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
+msgid "Mobilisation task"
+msgstr "مهمة التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_task_base
+msgid "Mobilisation task fields"
+msgstr "حقول مهام التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_template
+msgid "Mobilisation template"
+msgstr "قالب التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.actions.act_window,name:jakh_workflow.action_mobilisation_templates
+#: model:ir.ui.menu,name:jakh_workflow.menu_mobilisation_templates
+msgid "Mobilisation templates"
+msgstr "قوالب التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__mobilisation_date
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__mobilisation_date
+msgid "Mobilise on"
+msgstr "التعبئة في"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__mobilised
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__mobilised
+msgid "Mobilised"
+msgstr "مكتملة التعبئة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Mobilised."
+msgstr "اكتملت التعبئة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__mobilising
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__mobilising
+msgid "Mobilising"
+msgstr "قيد التعبئة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__months
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__months
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__months
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__months
+msgid "Months"
+msgstr "الأشهر"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__duration_months
+msgid "Months on site"
+msgstr "الأشهر في الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__months
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__months
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__months
+msgid "Months on site. Empty: the whole mobilisation."
+msgstr "الأشهر في الموقع. فارغ: طوال مدة التعبئة."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template,name:jakh_workflow.mobilisation_template_multi_storey
+msgid "Multi-storey"
+msgstr "متعدد الطوابق"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_project_project__jakh_mobilisation_na
+msgid "No mobilisation plan"
+msgstr "بلا خطة تعبئة وحشد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "No mobilisation plan needed, as %s decided."
+msgstr "لا حاجة لخطة تعبئة وحشد، بقرار من %s."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_plans
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_status
+msgid "No mobilisation plans yet"
+msgstr "لا توجد خطط تعبئة وحشد بعد"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_templates
+msgid "No mobilisation templates"
+msgstr "لا توجد قوالب تعبئة وحشد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "No plan needed"
+msgstr "لا حاجة لخطة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/journey.py:0
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__effective_state__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__state__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_project_onboarding__step_mobilise__na
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__fuel_by__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__fuel_by__na
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__fuel_by__na
+msgid "Not applicable"
+msgstr "لا ينطبق"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Not applicable: this project needs no mobilisation plan."
+msgstr "لا ينطبق: لا يحتاج هذا المشروع إلى خطة تعبئة وحشد."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Not raised from an approved mobilisation plan, nor a low-value request for tools and items only"
+msgstr "لم يُنشأ من خطة تعبئة وحشد معتمدة، وليس طلبًا منخفض القيمة للعدد والمواد فقط"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__note
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Notes"
+msgstr "الملاحظات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__name
+msgid "Number"
+msgstr "الرقم"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Only a draft mobilisation plan can be deleted; cancel the others."
+msgstr "لا يمكن حذف إلا خطة تعبئة وحشد في حالة المسودة؛ ألغِ الخطط الأخرى."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Only a draft mobilisation plan changes; send it back to draft first."
+msgstr "لا تتغير إلا خطة تعبئة وحشد في حالة المسودة؛ أعدها إلى المسودة أولًا."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Only a plan waiting for approval goes back to draft."
+msgstr "لا تعود إلى المسودة إلا خطة بانتظار الاعتماد."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+msgid "Open"
+msgstr "المفتوحة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Open task"
+msgstr "فتح المهمة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Open the mobilisation plan"
+msgstr "فتح خطة التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__origin
+msgid "Origin"
+msgstr "الأصل"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_hoist
+msgid "Passenger and material hoist"
+msgstr "مصعد إنشائي للركاب والمواد"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_bond
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_bond
+msgid "Performance bond issued to the client"
+msgstr "إصدار ضمان حسن التنفيذ للعميل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__performance_bond
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__performance_bond
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__performance_bond
+msgid "Performance bond recorded"
+msgstr "تسجيل ضمان حسن التنفيذ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__permit_reference
+msgid "Permit or connection reference"
+msgstr "رقم التصريح أو التوصيل"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_plans
+msgid "Plan how a site is set up from a template: permits, bonds, insurance, the store and utilities, and the cabins, welfare units and plant it needs. Once approved, its requests are raised in one step."
+msgstr "خطط لتجهيز الموقع انطلاقًا من قالب: التصاريح والضمانات والتأمين والمخزن والمرافق، والكبائن ووحدات الاستراحة والآليات التي يحتاجها. بعد الاعتماد، تُنشأ طلباتها بخطوة واحدة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__plan_state
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__plan_state
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__plan_state
+msgid "Plan status"
+msgstr "حالة الخطة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__yard_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__yard_store
+msgid "Plant yard stock"
+msgstr "مخزون ساحة الآليات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__stage__pre_mobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__stage__pre_mobilisation
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__stage__pre_mobilisation
+msgid "Pre-mobilisation"
+msgstr "ما قبل التعبئة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__pre_mobilisation_done
+msgid "Pre-mobilisation done"
+msgstr "اكتمال ما قبل التعبئة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__progress
+msgid "Pre-mobilisation, site establishment and readiness tasks done or not applicable."
+msgstr "مهام ما قبل التعبئة وتجهيز الموقع والجاهزية المنجزة أو غير المنطبقة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__preferred_source
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__preferred_source
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__preferred_source
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__preferred_source
+msgid "Preferred source"
+msgstr "المصدر المفضل"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Preferred source: %s"
+msgstr "المصدر المفضل: %s"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__prelims_heading
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__prelims_heading
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__prelims_heading
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__prelims_heading
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Preliminaries heading"
+msgstr "عنوان الأعمال التمهيدية"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Prepared by someone other than the project manager"
+msgstr "أعدّها شخص غير مدير المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__product_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__product_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__product_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Project manager review"
+msgstr "مراجعة مدير المشروع"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_signboard
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_signboard
+msgid "Project signboard"
+msgstr "لوحة المشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__team_applied
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__team_applied
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__team_applied
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_team
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_team
+msgid "Project team assigned"
+msgstr "تعيين فريق المشروع"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
+msgid "Project, BOQ, budget, team, review and activate, then mobilise. Each step shows who does it and opens the right screen."
+msgstr "المشروع وجدول الكميات والموازنة والفريق والمراجعة والتفعيل، ثم التعبئة والحشد. تُظهر كل خطوة من يتولاها وتفتح الشاشة المناسبة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__purchase
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__purchase
+msgid "Purchase"
+msgstr "شراء"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Raise one equipment and tool request for the machines and items, and draft requisitions for what is bought for the site?"
+msgstr "إنشاء طلب معدات وأدوات واحد للآلات والمواد، وطلبات شراء مسودة لما يُشترى للموقع؟"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Raise the requests of an approved mobilisation plan."
+msgstr "أنشئ طلبات خطة تعبئة وحشد معتمدة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_equipment_request__origin__direct
+msgid "Raised directly"
+msgstr "أُنشئ مباشرة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Raised for mobilisation plan %(plan)s by %(user)s. Procurement prices it and submits it for approval."
+msgstr "أنشأه %(user)s لخطة التعبئة والحشد %(plan)s. تسعّره المشتريات وتقدّمه للاعتماد."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Raised from mobilisation plan %s, whose approvers approved what it needs."
+msgstr "أُنشئ من خطة التعبئة والحشد %s، التي اعتمد معتمدوها ما يحتاجه."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__stage__readiness
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__stage__readiness
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__stage__readiness
+msgid "Readiness"
+msgstr "الجاهزية"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Record that this project needs no mobilisation plan?"
+msgstr "تسجيل أن هذا المشروع لا يحتاج إلى خطة تعبئة وحشد؟"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Recover %s through a BOQ item of the plan's project."
+msgstr "استرد %s من خلال بند جدول كميات من مشروع الخطة."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Reject a plan waiting for approval."
+msgstr "ارفض خطة بانتظار الاعتماد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__rejected
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__rejected
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Rejected."
+msgstr "مرفوض."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__charge_type__removal
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__charge_type__removal
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__charge_type__removal
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__charge_type__removal
+msgid "Removal charge"
+msgstr "رسوم الإزالة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Replace this plan's tasks and items with the template's?"
+msgstr "استبدال مهام وبنود هذه الخطة بمهام وبنود القالب؟"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__request_line_id
+msgid "Request line"
+msgstr "بند الطلب"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__requested
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__requested
+msgid "Requested"
+msgstr "مطلوب"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Requests"
+msgstr "الطلبات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__requested_by
+msgid "Requests raised by"
+msgstr "أنشأ الطلبات"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Requests raised by %(user)s: %(documents)s."
+msgstr "أنشأ %(user)s الطلبات: %(documents)s."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__requested_at
+msgid "Requests raised on"
+msgstr "تاريخ إنشاء الطلبات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__purchase_line_id
+msgid "Requisition line"
+msgstr "بند طلب الشراء"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__purchase_request_ids
+msgid "Requisitions"
+msgstr "طلبات الشراء"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Return for changes"
+msgstr "إعادة لإجراء تغييرات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__safety_environment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__safety_environment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__safety_environment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__safety_environment
+msgid "Safety and environmental protection"
+msgstr "السلامة وحماية البيئة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__security
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__security
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__security
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__security
+msgid "Security"
+msgstr "الأمن والحراسة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Sent back to draft for changes."
+msgstr "أُعيد إلى المسودة لإجراء تغييرات."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__sequence
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__sequence
+msgid "Sequence"
+msgstr "التسلسل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_project_project__jakh_mobilisation_na
+msgid "Set for projects that existed before mobilisation plans (1 November 2026), and by a Director for a project that needs none. The set-up checklist then shows mobilisation as not applicable, unless the project has a plan."
+msgstr "يُحدد للمشاريع القائمة قبل خطط التعبئة والحشد (1 نوفمبر 2026)، ومن قبل المدير لمشروع لا يحتاج إلى خطة. تُظهر قائمة الإعداد عندئذ التعبئة والحشد كغير منطبقة، ما لم تكن للمشروع خطة."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_project_onboarding
+msgid "Set up a project in six steps"
+msgstr "أعدّ مشروعًا في ست خطوات"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_setting_out
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_setting_out
+msgid "Setting-out points and survey control handed over"
+msgstr "تسليم نقاط التوقيع ونقاط التحكم المساحية"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_handback
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_handback
+msgid "Site cleared and handed back"
+msgstr "إخلاء الموقع وتسليمه"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__site_establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__site_establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__stage__establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__stage__establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__site_establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__stage__establishment
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__site_establishment
+msgid "Site establishment"
+msgstr "تجهيز الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Site establishment of mobilisation plan %s."
+msgstr "تجهيز الموقع لخطة التعبئة والحشد %s."
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_fire
+msgid "Site fire safety arrangements approved (Dubai Civil Defence)"
+msgstr "اعتماد ترتيبات السلامة من الحريق في الموقع (الدفاع المدني بدبي)"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_hoarding
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_hoarding
+msgid "Site hoarding, gates and project signboard installed"
+msgstr "تركيب سياج الموقع والبوابات ولوحة المشروع"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_induction
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_induction
+msgid "Site induction and first toolbox talk held"
+msgstr "عقد التعريف بالموقع وأول اجتماع توعية للسلامة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_office
+msgid "Site office cabin"
+msgstr "كبينة مكتب الموقع"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_office
+msgid "Site office cabins"
+msgstr "كبائن مكاتب الموقع"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_welfare
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_welfare
+msgid "Site offices, welfare and toilet units in place"
+msgstr "تركيب مكاتب الموقع ووحدات الاستراحة ودورات المياه"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_site_permit
+msgid "Site preparation and excavation permit (Dubai Municipality)"
+msgstr "تصريح تجهيز الموقع والحفر (بلدية دبي)"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__site_permit
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__site_permit
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__site_permit
+msgid "Site preparation permit"
+msgstr "تصريح تجهيز الموقع"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_site_permit
+msgid "Site preparation, excavation and shoring permits (Dubai Municipality)"
+msgstr "تصاريح تجهيز الموقع والحفر والتدعيم (بلدية دبي)"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__site_records
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__site_records
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__site_records
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__site_records
+msgid "Site records"
+msgstr "سجلات الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__site_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__site_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__site_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__site_services
+msgid "Site services"
+msgstr "خدمات الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Site store %s"
+msgstr "مخزن الموقع %s"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__site_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__site_store
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__site_store
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_store
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_store
+msgid "Site store created"
+msgstr "إنشاء مخزن الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__check_code
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task_base__check_code
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_task__check_code
+msgid "Site store, guarantees, the advance invoice and the project team complete their task themselves once the record exists. Other tasks are marked by hand."
+msgstr "مخزن الموقع والضمانات وفاتورة الدفعة المقدمة وفريق المشروع تُنجز مهامها تلقائيًا بمجرد وجود السجل. وتُحدد المهام الأخرى يدويًا."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__chosen_source
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__source
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Source"
+msgstr "المصدر"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__stage
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__stage
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__stage
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__state
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__effective_state
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__status
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__step_mobilise_note
+msgid "Step Mobilise Note"
+msgstr "ملاحظة خطوة التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_container
+msgid "Storage container"
+msgstr "حاوية تخزين"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_container
+msgid "Storage containers"
+msgstr "حاويات التخزين"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Submit"
+msgstr "تقديم"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Submit a draft mobilisation plan."
+msgstr "قدّم خطة تعبئة وحشد في حالة المسودة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__submitted_by
+msgid "Submitted by"
+msgstr "قدّمه"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Submitted for approval."
+msgstr "قُدّم للاعتماد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__submitted_at
+msgid "Submitted on"
+msgstr "تاريخ التقديم"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_crane
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_fire
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_site_permit
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_structure_permit
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_multi_storey_task_utilities
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_site_permit
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_structure_permit
+#: model:jakh.mobilisation.template.task,guidance:jakh_workflow.mobilisation_template_villa_task_utilities
+msgid "Taken from secondary sources: confirm the current permit, its issuer and its documents with the authority before relying on this task. Record the reference and attach the permit."
+msgstr "مأخوذة من مصادر ثانوية: تأكد من التصريح الحالي وجهة إصداره ومستنداته لدى الجهة المختصة قبل الاعتماد على هذه المهمة. سجّل الرقم وأرفق التصريح."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__verify_with_authority
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task_base__verify_with_authority
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_task__verify_with_authority
+msgid "Taken from secondary sources: confirm the current requirement, its issuer and its documents with the authority before relying on it."
+msgstr "مأخوذة من مصادر ثانوية: تأكد من المتطلب الحالي وجهة إصداره ومستنداته لدى الجهة المختصة قبل الاعتماد عليه."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_task_form
+msgid "Taken from secondary sources: confirm the current requirement, its issuer and its documents with the authority before relying on this task."
+msgstr "مأخوذة من مصادر ثانوية: تأكد من المتطلب الحالي وجهة إصداره ومستنداته لدى الجهة المختصة قبل الاعتماد على هذه المهمة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__name
+msgid "Task"
+msgstr "المهمة"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_task
+msgid "Task of a mobilisation plan"
+msgstr "مهمة خطة تعبئة وحشد"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_mobilisation_template_task
+msgid "Task of a mobilisation template"
+msgstr "مهمة قالب تعبئة وحشد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__task_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__task_ids
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_template_form
+msgid "Tasks"
+msgstr "المهام"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Tasks and items loaded from template %s."
+msgstr "حُمّلت المهام والبنود من القالب %s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Tasks are added to a draft mobilisation plan."
+msgstr "تُضاف المهام إلى خطة تعبئة وحشد في حالة المسودة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Tasks are removed from a draft mobilisation plan."
+msgstr "تُحذف المهام من خطة تعبئة وحشد في حالة المسودة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__progress
+msgid "Tasks done (%)"
+msgstr "المهام المنجزة (%)"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Tasks still to do: %s."
+msgstr "مهام لم تُنجز بعد: %s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Team assigned on the set-up checklist"
+msgstr "عُيّن الفريق في قائمة الإعداد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__template_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__template_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__template_id
+msgid "Template"
+msgstr "القالب"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_template_form
+msgid "Template name"
+msgstr "اسم القالب"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_disconnect
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_disconnect
+msgid "Temporary connections disconnected and final utility bills settled"
+msgstr "فصل التوصيلات المؤقتة وتسوية فواتير المرافق النهائية"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_utilities
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_utilities
+msgid "Temporary electricity and water connected (DEWA), or generators and water tanks in place"
+msgstr "توصيل الكهرباء والمياه المؤقتة (هيئة كهرباء ومياه دبي)، أو تركيب المولدات وخزانات المياه"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__temporary_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__temporary_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__temporary_services
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__temporary_services
+msgid "Temporary services"
+msgstr "الخدمات المؤقتة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__structure_permit
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__structure_permit
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__structure_permit
+msgid "Temporary structures permit"
+msgstr "تصريح المنشآت المؤقتة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_structure_permit
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_villa_task_structure_permit
+msgid "Temporary structures permit for site offices and hoarding"
+msgstr "تصريح المنشآت المؤقتة لمكاتب الموقع والسياج"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task__check_code__utilities
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_task_base__check_code__utilities
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_task__check_code__utilities
+msgid "Temporary utilities connected"
+msgstr "توصيل المرافق المؤقتة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__prelims_heading__temporary_works
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__prelims_heading__temporary_works
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__prelims_heading__temporary_works
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__prelims_heading__temporary_works
+msgid "Temporary works"
+msgstr "الأعمال المؤقتة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__contract_line_id
+msgid "The client's priced item that recovers it, if any."
+msgstr "بند العميل المسعّر الذي يسترده، إن وجد."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "The items of a draft mobilisation plan change."
+msgstr "تتغير بنود خطة التعبئة والحشد في حالة المسودة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__wbs_id
+msgid "The preliminaries line of its heading where the project has one; its cost is charged here."
+msgstr "بند الأعمال التمهيدية لعنوانه إن كان للمشروع بند كهذا؛ وتُحمّل تكلفته هنا."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "The project manager prepares the mobilisation plan; a Director approves it."
+msgstr "يُعدّ مدير المشروع خطة التعبئة والحشد؛ ويعتمدها المدير."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "The project manager, a planner, a Director or the team it names marks “%s”."
+msgstr "يحدد حالة «%s» مدير المشروع أو مخطط أو المدير أو الفريق الذي تحدده."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "The project's manager or a Director does this on %s."
+msgstr "يتولى مدير المشروع أو المدير ذلك على %s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "The requests of an item are raised by its plan."
+msgstr "تُنشئ الخطة طلبات بنودها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__chosen_source
+msgid "The source the plant team or stores chose on the request."
+msgstr "المصدر الذي اختاره فريق الآليات أو المخازن في الطلب."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "The status of a mobilisation plan is set by its actions."
+msgstr "تُحدد حالة خطة التعبئة والحشد من خلال إجراءاتها."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "The tasks of a draft mobilisation plan change; mark the others done or not applicable."
+msgstr "تتغير مهام خطة التعبئة والحشد في حالة المسودة؛ حدد الأخرى كمنجزة أو غير منطبقة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__responsible_group_id
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task_base__responsible_group_id
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_task__responsible_group_id
+msgid "The team whose job it is. The project manager, a planner or a Director may also mark it."
+msgstr "الفريق المختص بها. ويمكن أيضًا لمدير المشروع أو المخطط أو المدير تحديد حالتها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__client_value
+msgid "The value of the client's BOQ item that recovers it."
+msgstr "قيمة بند جدول كميات العميل الذي يسترده."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__client_value
+msgid "The value of the client's BOQ items the items are recovered through."
+msgstr "قيمة بنود جدول كميات العميل التي تُسترد البنود من خلالها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__charge_type__time_related
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__charge_type__time_related
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__charge_type__time_related
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__charge_type__time_related
+msgid "Time-related charge"
+msgstr "رسوم مرتبطة بالمدة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__status__planned
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__status__planned
+msgid "To request"
+msgstr "للطلب"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__kind__item
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__kind__item
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__kind__item
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__kind__item
+msgid "Tool or item lent"
+msgstr "عدّة أو مادة معارة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_crane
+msgid "Tower crane"
+msgstr "رافعة برجية"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.task,name:jakh_workflow.mobilisation_template_multi_storey_task_crane
+msgid "Tower crane erection approved and inspected by a third party"
+msgstr "اعتماد تركيب الرافعة البرجية وفحصها من طرف ثالث"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__chosen_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__preferred_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__preferred_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__preferred_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__preferred_source__transfer
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__transfer
+msgid "Transfer from another project"
+msgstr "نقل من مشروع آخر"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_demob_transport
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_demob_transport
+msgid "Transport of site facilities back to the yard"
+msgstr "نقل منشآت الموقع إلى الساحة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__date_to
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__date_to
+msgid "Until"
+msgstr "حتى"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__verify_with_authority
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task_base__verify_with_authority
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_task__verify_with_authority
+msgid "Verify with the authority"
+msgstr "تحقق لدى الجهة المختصة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template,name:jakh_workflow.mobilisation_template_villa
+msgid "Villa / low-rise"
+msgstr "فيلا / مبانٍ منخفضة"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template,note:jakh_workflow.mobilisation_template_villa
+msgid "Villas, townhouses and low-rise buildings on one plot, without a tower crane."
+msgstr "الفلل والمنازل المتلاصقة والمباني المنخفضة على قطعة أرض واحدة، دون رافعة برجية."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__wbs_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__wbs_id
+msgid "WBS line"
+msgstr "بند هيكل تجزئة العمل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__to_approve
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__to_approve
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__to_approve
+msgid "Waiting for approval"
+msgstr "بانتظار الاعتماد"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_skip
+msgid "Waste skip"
+msgstr "حاوية مخلفات"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_skip
+msgid "Waste skips"
+msgstr "حاويات المخلفات"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_tank
+msgid "Water tank"
+msgstr "خزان مياه"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_tank
+msgid "Water tanks"
+msgstr "خزانات المياه"
+
+#. module: jakh_workflow
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_multi_storey_item_welfare
+#: model:jakh.mobilisation.template.item,name:jakh_workflow.mobilisation_template_villa_item_welfare
+msgid "Welfare and toilet units"
+msgstr "وحدات الاستراحة ودورات المياه"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_task__note
+msgid "What was done, or why the task does not apply."
+msgstr "ما تم إنجازه، أو سبب عدم انطباق المهمة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template__note
+msgid "When to use it"
+msgstr "متى يُستخدم"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Write in the note why “%s” does not apply."
+msgstr "اكتب في الملاحظة سبب عدم انطباق «%s»."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "You submitted %s, so another Construction Director approves it."
+msgstr "أنت قدّمت %s، لذلك يعتمدها مدير إنشاءات آخر."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "nothing to request"
+msgstr "لا شيء للطلب"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "“%(task)s” completes itself once this is true: %(check)s. Mark it not applicable if it is not used on this project."
+msgstr "تُنجز «%(task)s» تلقائيًا عندما يتحقق ما يلي: %(check)s. حددها كغير منطبقة إن لم تُستخدم في هذا المشروع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "“%(task)s”: %(state)s by %(user)s."
+msgstr "«%(task)s»: %(state)s بواسطة %(user)s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "%(document)s holds what mobilisation plan %(plan)s raised: cancel it rather than delete it or its lines, so the plan shows what became of each item."
+msgstr "يضم %(document)s ما أنشأته خطة التعبئة والحشد %(plan)s: ألغِه بدلًا من حذفه أو حذف بنوده، لتُظهر الخطة ما آل إليه كل بند."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "A Construction Director records that a project needs no mobilisation plan, with its button."
+msgstr "يسجّل مدير الإنشاءات أن المشروع لا يحتاج إلى خطة تعبئة وحشد، بالزر المخصص لذلك."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Back in draft, its lines may change: the project manager reviews it when it is submitted again, although it was raised from mobilisation plan %s."
+msgstr "عاد إلى المسودة وقد تتغير بنوده: لذلك يراجعه مدير المشروع عند تقديمه مرة أخرى، مع أنه أُنشئ من خطة التعبئة والحشد %s."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_equipment_request
+msgid "Equipment and tool request"
+msgstr "طلب معدات وأدوات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__fuel_by
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__fuel_by
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__fuel_by
+msgid "Fuel by"
+msgstr "الوقود على"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Give the estimated unit cost of %s: the plan's approval route depends on its estimated internal cost."
+msgstr "أدخل التكلفة التقديرية للوحدة لـ %s: يتوقف مسار اعتماد الخطة على تكلفتها الداخلية التقديرية."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_equipment_request_line
+msgid "Machine or item on an equipment and tool request"
+msgstr "آلة أو مادة في طلب معدات وأدوات"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Mobilisation plans with Finance review"
+msgstr "خطط التعبئة والحشد مع مراجعة المالية"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_equipment_request__plan_need_approved
+msgid "Need approved on its plan"
+msgstr "الاحتياج معتمد في خطته"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__operator_mode__none
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__operator_mode__none
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__operator_mode__none
+msgid "No operator"
+msgstr "بدون مشغّل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item__operator_mode
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_item_base__operator_mode
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_template_item__operator_mode
+msgid "Operator"
+msgstr "المشغّل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__operator_mode__own
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__operator_mode__own
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__operator_mode__own
+msgid "Our operator"
+msgstr "مشغّلنا"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item__operator_mode
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_item_base__operator_mode
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_template_item__operator_mode
+msgid "Our operator is labour, booked and costed through timesheets; under wet hire, the supplier's."
+msgstr "مشغّلنا عمالة تُحجز وتُكلَّف عبر الجداول الزمنية؛ وفي الاستئجار مع المشغّل يكون مشغّل المورد."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_purchase_request
+msgid "Project purchase requisition"
+msgstr "طلب شراء للمشروع"
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_purchase_request_line
+msgid "Project requested quantity"
+msgstr "الكمية المطلوبة للمشروع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_equipment_request__plan_need_approved
+msgid "Raised and submitted by its mobilisation plan, as the plan's approvers approved it. Cleared when the request goes back to draft: the project manager then reviews it again."
+msgstr "أنشأته خطة التعبئة والحشد وقدّمته كما اعتمده معتمدو الخطة. يُلغى عند إعادة الطلب إلى المسودة: فيراجعه مدير المشروع مرة أخرى."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__fuel_by__company
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__fuel_by__company
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__fuel_by__company
+msgid "The company"
+msgstr "الشركة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__fuel_by__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__fuel_by__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__fuel_by__supplier
+msgid "The supplier"
+msgstr "المورد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item__operator_mode__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_item_base__operator_mode__supplier
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_template_item__operator_mode__supplier
+msgid "The supplier's operator"
+msgstr "مشغّل المورد"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "“%s” is marked: reopen it before removing it, so its evidence goes with it."
+msgstr "حُددت حالة «%s»: أعد فتحها قبل حذفها، لتُحذف أدلتها معها."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "%(quantity)s %(unit)s in the site store"
+msgstr "%(quantity)s %(unit)s في مخزن الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "%(quantity)s %(unit)s on site"
+msgstr "%(quantity)s %(unit)s في الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "%(quantity)s %(unit)s on site, on transfer %(transfer)s"
+msgstr "%(quantity)s %(unit)s في الموقع، على النقل %(transfer)s"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "%s more things found on the site."
+msgstr "وُجد %s من البنود الإضافية في الموقع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__assignment_id
+msgid "Booking"
+msgstr "الحجز"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Booking removed"
+msgstr "حُذف الحجز"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__kind__booking
+msgid "Booking to end"
+msgstr "حجز يجب إنهاؤه"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Check the site again"
+msgstr "تفقّد الموقع مجددًا"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Check the site of a plan that is demobilising."
+msgstr "تفقّد موقع خطة قيد التسريح."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_line__uom_id
+msgid "Default unit of measure used for all stock operations."
+msgstr "وحدة القياس الافتراضية المستخدمة لجميع عمليات المخزون."
+
+#. module: jakh_workflow
+#: model:ir.model,name:jakh_workflow.model_jakh_demobilisation_line
+msgid "Demobilisation line"
+msgstr "بند التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Demobilisation lines are listed from the site by their plan."
+msgstr "تُدرج خطةُ التعبئة بنودَ التسريح من الموقع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Demobilisation lines follow the records they list."
+msgstr "تتبع بنود التسريح السجلات التي تدرجها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__demob_open_count
+msgid "Demobilisation lines not done yet."
+msgstr "بنود التسريح التي لم تُنجز بعد."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Demobilisation lines stay with their plan."
+msgstr "تبقى بنود التسريح مع خطتها."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+#: code:addons/jakh_workflow/mobilisation.py:0
+msgid "Demobilisation of mobilisation plan %s."
+msgstr "التسريح وإخلاء الموقع لخطة التعبئة والحشد %s."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demobilisation_started_by
+msgid "Demobilisation started by"
+msgstr "بدأ التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Demobilisation started by %(user)s: %(count)s things on the site to clear."
+msgstr "بدأ %(user)s التسريح: %(count)s من البنود في الموقع يجب إخلاؤها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demobilisation_started_at
+msgid "Demobilisation started on"
+msgstr "تاريخ بدء التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Demobilisation task of %(plan)s: %(task)s"
+msgstr "مهمة تسريح في %(plan)s: %(task)s"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_plan__state__demobilised
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__demobilised
+msgid "Demobilised"
+msgstr "مكتملة التسريح"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demobilised_by
+msgid "Demobilised by"
+msgstr "أكمل التسريح"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demobilised_at
+msgid "Demobilised on"
+msgstr "تاريخ اكتمال التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Demobilised: the site is cleared."
+msgstr "اكتمل التسريح: أُخلي الموقع."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_search
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__plan_state__demobilising
+msgid "Demobilising"
+msgstr "قيد التسريح"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__hire_order_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__hire_order_id
+msgid "Hire-in"
+msgstr "الاستئجار الخارجي"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Hire-in removed"
+msgstr "حُذف الاستئجار الخارجي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__kind__hire
+msgid "Hire-in to off-hire"
+msgstr "استئجار خارجي يجب إنهاؤه"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__product_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__product_id
+msgid "Item or product"
+msgstr "المادة أو المنتج"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__kind__returnable
+msgid "Items to return"
+msgstr "مواد يجب إرجاعها"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "List what is on the site to clear, and raise the removal items?"
+msgstr "إدراج ما في الموقع لإخلائه، وإنشاء طلبات بنود الإزالة؟"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__quantity
+msgid "Listed quantity"
+msgstr "الكمية المُدرجة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Mark a demobilising plan demobilised."
+msgstr "حدد خطة قيد التسريح كمكتملة التسريح."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Mark demobilised"
+msgstr "تحديد كمكتملة التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "No machine or item on the site waits for a transfer: they are on transfers already, or back."
+msgstr "لا توجد آلة أو مادة في الموقع بانتظار النقل: فهي على عمليات نقل بالفعل، أو أُعيدت."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "No product is named for %s: procurement raises it, or it goes on the return transfer's haulage order."
+msgstr "لم يُحدد منتج لـ %s: تُنشئ المشتريات طلبه، أو يُضاف إلى أمر نقل الإرجاع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Nothing left on the site"
+msgstr "لم يبقَ شيء في الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "On transfer %(transfer)s: %(state)s"
+msgstr "على النقل %(transfer)s: %(state)s"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Open the record"
+msgstr "فتح السجل"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Prepare the return transfer"
+msgstr "إعداد نقل الإرجاع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Prepare the return transfer of a plan that is demobilising."
+msgstr "أعدّ نقل الإرجاع لخطة قيد التسريح."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Removal items not fulfilled yet: %s."
+msgstr "بنود إزالة لم تُنفّذ بعد: %s."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Return transfer %(transfer)s prepared by %(user)s for %(count)s machines and items."
+msgstr "أعدّ %(user)s نقل الإرجاع %(transfer)s لـ %(count)s من الآليات والمواد."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Start demobilisation"
+msgstr "بدء التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Start demobilisation on a plan that is mobilising or mobilised."
+msgstr "ابدأ التسريح في خطة قيد التعبئة أو مكتملة التعبئة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__remaining_quantity
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__demob_open_count
+msgid "Still on site"
+msgstr "المتبقي في الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__kind__stock
+msgid "Store stock to clear"
+msgstr "مخزون في المخزن يجب إخلاؤه"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "The plant team, the project's manager or a Director sends the site back to the yard."
+msgstr "يعيد فريق الآليات أو مدير المشروع أو المدير معدات الموقع إلى الساحة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "The site is not cleared yet: %s."
+msgstr "لم يُخلَ الموقع بعد: %s."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_line__transfer_id
+msgid "The transfer taking it away from the site."
+msgstr "النقل الذي يأخذه من الموقع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__transfer_id
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__transfer_id
+msgid "Transfer"
+msgstr "النقل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_line__status__under_way
+msgid "Under way"
+msgstr "جارٍ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__uom_id
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__name
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__kind
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "What"
+msgstr "البند"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "What is still on the site, from its bookings, hire-ins, returnable items and store. Each line follows its records: machines and items go back on a transfer, hire-ins are off-hired and closed, store stock is moved or returned by stores, and what was used up or wasted is charged to the project on a material request (nothing is scrapped from a site store). The plan is demobilised, and the project can be closed, once nothing is left and its demobilisation tasks are done."
+msgstr "ما بقي في الموقع، من حجوزاته واستئجاراته الخارجية ومواده القابلة للإرجاع ومخزنه. يتبع كل بند سجلاته: تعود الآليات والمواد على عملية نقل، ويُنهى الاستئجار الخارجي ويُغلق، وينقل أمناء المخازن مخزون المخزن أو يعيدونه إلى المورّد، ويُحمَّل ما استُهلك أو هُدر على المشروع بطلب مواد (لا يُتلف شيء من مخزن الموقع). تكتمل الخطة بالتسريح، ويمكن إغلاق المشروع، عندما لا يبقى شيء وتُنجز مهام التسريح."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__kind
+msgid "What to do"
+msgstr "المطلوب"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_line__quantity
+msgid "What was on the site when the line was listed."
+msgstr "ما كان في الموقع عند إدراج البند."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__status_detail
+msgid "Where it stands"
+msgstr "الوضع الحالي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_line__labour
+msgid "Labour crew"
+msgstr "طاقم العمالة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_line__labour
+msgid "The booking of a labour crew, not of a machine."
+msgstr "حجز طاقم عمالة، لا آلية."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_plan_form
+msgid "Charge to the project"
+msgstr "التحميل على المشروع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Charge store stock to the project: machines and items lent go back on a transfer."
+msgstr "حمّل مخزون المخزن على المشروع: تعود الآليات والمواد المعارة على عملية نقل."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Nothing of %s is left in the site store."
+msgstr "لم يبقَ شيء من %s في مخزن الموقع."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "%(product)s left at demobilisation"
+msgstr "%(product)s المتبقي عند التسريح"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/demobilisation.py:0
+msgid "Used up or wasted, left in the site store at demobilisation of %s."
+msgstr "مستهلك أو مهدر، بقي في مخزن الموقع عند تسريح %s."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_status_kanban
+msgid "<span>Mobilise on</span>"
+msgstr "<span>التعبئة في</span>"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_status_kanban
+msgid "<span>items not fulfilled</span>"
+msgstr "<span>بنود لم تُلبَّ</span>"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_status_kanban
+msgid "<span>tasks to do</span>"
+msgstr "<span>مهام قيد الإنجاز</span>"
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m03
+msgid "Certified less cost = certified revenue − actual cost of the preliminaries WBS lines. Lines with the client's preliminaries item are certified against their cost."
+msgstr "المستخلص ناقص التكلفة = الإيراد المستخلص − التكلفة الفعلية لبنود هيكل تجزئة العمل للأعمال التمهيدية. والبنود التي لها بند أعمال تمهيدية لدى العميل يُستخلص لها مقابل تكلفتها."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__charged
+msgid "Charged"
+msgstr "محمّلة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__closed
+msgid "Closed"
+msgstr "مغلق"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__collected
+msgid "Collected"
+msgstr "استرجعها المورد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__damaged
+msgid "Damaged beyond fair wear"
+msgstr "تالف بما يتجاوز الاستهلاك العادي"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__date
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__at_demobilisation
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "During demobilisation"
+msgstr "أثناء التسريح وإخلاء الموقع"
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m02
+msgid "Estimated internal cost is the plan's estimate, shown to people with financial data only; what the raised documents committed is in the cost reports, by cost source."
+msgstr "التكلفة الداخلية التقديرية هي تقدير الخطة، ولا تظهر إلا لمن لديهم صلاحية البيانات المالية؛ أما ما التزمت به المستندات المنشأة فيظهر في تقارير التكلفة حسب مصدر التكلفة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__in_transit
+msgid "In transit"
+msgstr "قيد النقل"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__item_id
+msgid "Item"
+msgstr "البند"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__item_open_count
+msgid "Items not fulfilled"
+msgstr "بنود لم تُلبَّ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__item_open_count
+msgid "Items still to request, or requested and not fulfilled yet. Removal items wait for demobilisation."
+msgstr "بنود لم تُطلب بعد، أو طُلبت ولم تُلبَّ بعد. وتنتظر بنود الإزالة التسريح وإخلاء الموقع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__lost
+msgid "Lost"
+msgstr "مفقود"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Lost or damaged"
+msgstr "مفقود أو تالف"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Machines"
+msgstr "الآليات"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__quantity
+msgid "Machines count one each; items their quantity; hire-ins their units."
+msgstr "تُحسب كل آلية واحدة، والمواد بكميتها، والاستئجار الخارجي بعدد وحداته."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_assets
+msgid "No mobilisation items yet"
+msgstr "لا توجد بنود تعبئة بعد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Not fulfilled"
+msgstr "لم تُلبَّ"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_mobilisation_asset__source__not_sourced
+msgid "Not sourced yet"
+msgstr "لم يُحدد مصدرها بعد"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_demobilisation_returns
+msgid "Nothing has left a site yet"
+msgstr "لم يغادر أي موقع شيء بعد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__off_hire
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Off hire"
+msgstr "إنهاء الاستئجار"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__off_hire_requested
+msgid "Off-hire requested"
+msgstr "طُلب إنهاء الاستئجار"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__at_demobilisation
+msgid "On or after the day the project's demobilisation started."
+msgstr "في يوم بدء التسريح وإخلاء موقع المشروع أو بعده."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_plan__task_open_count
+msgid "Pre-mobilisation, site establishment and readiness tasks not done or marked not applicable."
+msgstr "مهام ما قبل التعبئة وتجهيز الموقع والجاهزية التي لم تُنجز ولم يُؤشَّر عليها بأنها لا تنطبق."
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m03
+msgid "Preliminaries priced into the rates of measured work, and those spread over the BOQ on older projects, show their cost only. The figures add up to the CVR and the project-control ledger."
+msgstr "الأعمال التمهيدية المسعّرة ضمن أسعار الأعمال المقاسة، والموزعة على جدول الكميات في المشاريع الأقدم، تظهر تكلفتها فقط. وتتطابق الأرقام مع تقرير CVR ودفتر رقابة المشروع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__status__received
+msgid "Received"
+msgstr "مستلم"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__transfer
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+msgid "Sent from the site"
+msgstr "أُرسلت من الموقع"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__destination_project_id
+msgid "Sent to"
+msgstr "أُرسلت إلى"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__lot_id
+msgid "Serial or lot number"
+msgstr "الرقم التسلسلي أو رقم الدفعة"
+
+#. module: jakh_workflow
+#: model_terms:jakh.report.catalogue,kpi_notes:jakh_workflow.report_m02
+msgid "Source: what the plant team or stores chose when they sourced the request; until then the item is not sourced yet. What is bought for the site goes on requisitions."
+msgstr "المصدر: ما اختاره فريق الآليات أو المخازن عند تحديد مصدر الطلب؛ وحتى ذلك الحين لم يُحدد مصدر البند بعد. وما يُشترى للموقع يُطلب بطلبات شراء."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__partner_id
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__task_open_count
+msgid "Tasks to do"
+msgstr "مهام قيد الإنجاز"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__date
+msgid "The day it left the site, went off hire or was written off, in the company's time zone."
+msgstr "يوم مغادرته الموقع أو إنهاء استئجاره أو شطبه، بتوقيت الشركة."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_demobilisation_return__destination_project_id
+msgid "The project a transfer took it to. Empty: the plant yard."
+msgstr "المشروع الذي نقله إليه النقل. فارغ: ساحة الآليات."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,help:jakh_workflow.field_jakh_mobilisation_asset__source
+msgid "The source chosen when the request was sourced; bought for the site on a requisition; or not sourced yet, when the preferred source is the plan's hint."
+msgstr "المصدر المختار عند تحديد مصدر الطلب؛ أو مشترى للموقع بطلب شراء؛ أو لم يُحدد مصدره بعد، وعندها يكون المصدر المفضل اقتراح الخطة."
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.mobilisation_asset_search
+msgid "Tools and items lent"
+msgstr "العدد والمواد المعارة"
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_demobilisation_returns
+msgid "What came back from each site on transfers, what went off hire and what was written off as lost or damaged, with whether it happened during the project's demobilisation."
+msgstr "ما عاد من كل موقع بالنقل، وما أُنهي استئجاره، وما شُطب لفقده أو تلفه، مع بيان ما إذا حدث ذلك أثناء التسريح وإخلاء موقع المشروع."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_assets
+msgid "What each mobilisation plan brings to site: machines, tools and items lent, and what is bought for the site, where each comes from and its estimated internal cost."
+msgstr "ما تجلبه كل خطة تعبئة إلى الموقع: الآليات، والعدد والمواد المعارة، وما يُشترى للموقع، ومصدر كل منها وتكلفته الداخلية التقديرية."
+
+#. module: jakh_workflow
+#: model_terms:ir.actions.act_window,help:jakh_workflow.action_mobilisation_status
+msgid "Where each project's mobilisation stands: its plan's status, the tasks done and still to do, and the items not fulfilled yet."
+msgstr "أين وصلت تعبئة كل مشروع: حالة خطتها، والمهام المنجزة والباقية، والبنود التي لم تُلبَّ بعد."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__writeoff_id
+msgid "Write-off"
+msgstr "الشطب"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__material_return
+msgid "Material returned"
+msgstr "المواد المرتجعة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__store_transfer
+msgid "Site stock sent out"
+msgstr "مخزون مرسل من الموقع"

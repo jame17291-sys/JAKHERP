@@ -9,6 +9,7 @@ from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -154,6 +155,49 @@ class TestReportingWorkflow(TransactionCase):
         self.assertEqual(early['earned_value'], 50)
         self.assertEqual(early['actual_cost'], 0)
         self.assertEqual(early['forecast_final_cost'], 5100)
+
+    def test_cost_forecast_analysis_counts_each_wbs_line_once_like_the_cvr(self):
+        """Cost forecast analysis (31 October 2026) adds up only the forecast the CVR uses per WBS line,
+        never earlier revisions, drafts or rejected forecasts."""
+        second, unforecast = self.env['jakh.wbs'].with_user(self.manager).create([
+            {'name': 'Analysis package', 'code': 'RPT-A2', 'project_id': self.project.id, 'budget_amount': 4000},
+            {'name': 'Analysis package without forecast', 'code': 'RPT-A3', 'project_id': self.project.id, 'budget_amount': 700},
+        ])
+        (second | unforecast).action_release()
+        revisions = [self._forecast(self.wbs, date, amount) for date, amount in
+                     (('2026-01-05', 1000), ('2026-02-05', 1050), ('2026-03-05', 1100))]
+        self._forecast(second, '2026-03-01', 4500)
+        # Approved later but dated earlier: the CVR keeps the later-dated forecast, and so does the flag.
+        late = self._forecast(second, '2026-02-01', 4200)
+        rejected = self.env['jakh.project.forecast'].with_user(self.manager).create({
+            'wbs_id': second.id, 'as_of_date': '2026-03-10', 'forecast_final_cost': 9000,
+            'remaining_uncommitted_cost': 9000, 'basis': 'Rejected revision.'})
+        rejected.action_submit()
+        rejected.action_reject()
+        self.env['jakh.project.forecast'].with_user(self.manager).create({
+            'wbs_id': second.id, 'as_of_date': '2026-03-12', 'forecast_final_cost': 9900,
+            'remaining_uncommitted_cost': 9900, 'basis': 'Draft revision.'})
+        action = self.env.ref('jakh_operations.action_forecast_analysis')
+        Forecast = self.env['jakh.project.forecast'].with_user(self.manager)
+        domain = safe_eval(action.domain) + [('project_id', '=', self.project.id)]
+        self.assertEqual(sorted(Forecast.search(domain).mapped('forecast_final_cost')), [1100, 4500])
+        self.assertFalse((revisions[0] | revisions[1] | late | rejected).filtered('is_current'))
+        [[analysis_total]] = Forecast._read_group(domain, aggregates=['forecast_final_cost:sum'])
+        report = self.env['jakh.project.control.report'].with_user(self.manager).create({
+            'project_id': self.project.id, 'as_of_date': '2026-03-31',
+        })
+        report.action_generate()
+        lines = report.line_ids
+        forecast_lines = lines.filtered(lambda line: line.forecast_basis == 'approved')
+        self.assertEqual(forecast_lines.wbs_id, self.wbs | second)
+        self.assertEqual(analysis_total, sum(forecast_lines.mapped('forecast_final_cost')))
+        self.assertEqual(sum(lines.mapped('forecast_final_cost')), analysis_total + 700,
+                         'The CVR adds the revised budget of the line without a forecast')
+        # The upgrade sets the flag the same way on forecasts approved before it existed.
+        self.env.cr.execute('UPDATE jakh_project_forecast SET is_current = NULL WHERE project_id = %s', [self.project.id])
+        self.env.invalidate_all()
+        Forecast._jakh_mark_current(self.wbs | second | unforecast)
+        self.assertEqual(sorted(Forecast.search(domain).mapped('forecast_final_cost')), [1100, 4500])
 
     def test_same_date_schedule_correction_is_latest_status_not_extra_progress(self):
         self._progress(self.wbs, '2026-01-15', 300, 250, 'report-p6-status')

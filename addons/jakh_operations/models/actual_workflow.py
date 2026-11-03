@@ -25,7 +25,22 @@ class ActualFeed(models.Model):
 
     _server_fields = {'state', 'accepted_by', 'accepted_at', 'account_move_id'}
 
-    @api.constrains('correction_of_id', 'effect', 'project_id', 'wbs_id', 'amount')
+    @api.model_create_multi
+    def create(self, values_list):
+        for values in values_list:
+            # A correction is reported where its original cost was. The form sends an empty cost
+            # type for a new feed, so an empty one is filled as well as a missing one.
+            original = values.get('correction_of_id', self.env.context.get('default_correction_of_id'))
+            if original and not values.get('cost_type', self.env.context.get('default_cost_type')):
+                values['cost_type'] = self.browse(original).cost_type
+        return super().create(values_list)
+
+    @api.onchange('correction_of_id')
+    def _onchange_correction_of_id(self):
+        if self.correction_of_id:
+            self.cost_type = self.correction_of_id.cost_type
+
+    @api.constrains('correction_of_id', 'effect', 'project_id', 'wbs_id', 'amount', 'cost_type')
     def _check_correction(self):
         for row in self:
             if row.effect == 'credit':
@@ -35,10 +50,25 @@ class ActualFeed(models.Model):
                 if (original.project_id != row.project_id or original.wbs_id != row.wbs_id
                         or original.contract_line_id != row.contract_line_id or original.location_id != row.location_id
                         or original.discipline_id != row.discipline_id
-                        or original.actual_type != row.actual_type or not row.correction_reason):
-                    raise ValidationError(_('A cost correction must preserve its project, WBS and resource type and explain the correction.'))
+                        or original.actual_type != row.actual_type or original.cost_type != row.cost_type
+                        or not row.correction_reason):
+                    raise ValidationError(_('A cost correction must preserve its project, WBS line, resource type and cost type, and explain the correction.'))
             elif row.correction_of_id:
                 raise ValidationError(_('Use the cost-correction effect when referencing an original cost.'))
+
+    def _jakh_booking(self):
+        """The booking whose actual cost this feed carries, read as superuser (empty for other feeds);
+        a correction's is its original's. jakh_resources also finds the booking of an internal hire charge."""
+        self.ensure_one()
+        feed = self.sudo()
+        feed = feed.correction_of_id or feed
+        return self.env['jakh.resource.assignment'].sudo().search([('actual_feed_id', '=', feed.id)], limit=1)
+
+    def _jakh_offset_analytic(self):
+        """The analytic distribution of the journal's credit line, or False. jakh_resources puts internal
+        hire recovered on an expense account on the plant cost centre (critique 27 of the plant plan)."""
+        self.ensure_one()
+        return False
 
     def _check_finance_configuration(self):
         self.ensure_one()
@@ -86,6 +116,7 @@ class ActualFeed(models.Model):
                                     if row.project_id.account_id and row.source_system != 'timesheet' else False,
                                     'debit': max(signed, 0), 'credit': max(-signed, 0)}),
                     Command.create({'name': row.name, 'account_id': row.offset_account_id.id,
+                                    'analytic_distribution': row._jakh_offset_analytic(),
                                     'debit': max(-signed, 0), 'credit': max(signed, 0)}),
                 ],
             })
@@ -176,6 +207,7 @@ class ActualCostMove(models.Model):
                 source_key='%s:%s:actual_cost' % (row._name, row.id), entry_date=move.date,
                 quantity=row.quantity if row.effect == 'debit' else -row.quantity,
                 provenance='integration' if row.source_system != 'verified' else 'native', notes=row.source_reference,
+                reverses='%s:%s:actual_cost' % (row._name, row.correction_of_id.id) if row.effect == 'credit' else None,
             )
             entry._attach_posting(line)
         return result

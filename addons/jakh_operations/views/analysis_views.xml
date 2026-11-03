@@ -1,0 +1,68 @@
+<odoo>
+  <!-- Analysis sub-menus (31 October 2026). Each area keeps its pivots and graphs over its own
+       documents in an Analysis sub-menu, which the area page shows as a card. The Reports area
+       holds only cross-module and period reports. Each entry opens the same views as the area's
+       data screen, analysis first; money measures need financial rights, so plant and stores
+       people see quantities only. A sub-menu with nothing the user can open stays hidden. -->
+  <menuitem id="menu_projects_analysis" name="Analysis" parent="jakh_core.menu_area_projects" sequence="90"/>
+  <menuitem id="menu_commercial_analysis" name="Analysis" parent="menu_area_commercial" sequence="90"/>
+  <menuitem id="menu_procurement_analysis" name="Analysis" parent="jakh_core.menu_area_procurement" sequence="90"/>
+  <menuitem id="menu_subcontracts_analysis" name="Analysis" parent="menu_area_subcontracts" sequence="90"/>
+  <menuitem id="menu_stores_analysis" name="Analysis" parent="jakh_core.menu_area_stores" sequence="90"/>
+  <menuitem id="menu_plant_analysis" name="Analysis" parent="menu_area_plant" sequence="90"/>
+
+  <!-- Projects & Budgets. A forecast is a revision: only the latest approved one of each WBS line
+       counts, as in the CVR, so the totals equal the CVR's forecast final cost of the lines that
+       have a forecast (the CVR takes the revised budget for the others). -->
+  <record id="forecast_analysis_pivot" model="ir.ui.view"><field name="name">jakh.project.forecast.analysis.pivot</field><field name="model">jakh.project.forecast</field><field name="priority">20</field><field name="arch" type="xml">
+    <pivot string="Cost forecast analysis"><field name="project_id" type="row"/><field name="wbs_id" type="row"/><field name="forecast_final_cost" type="measure" groups="jakh_core.group_financial"/></pivot></field></record>
+  <record id="forecast_analysis_graph" model="ir.ui.view"><field name="name">jakh.project.forecast.analysis.graph</field><field name="model">jakh.project.forecast</field><field name="priority">20</field><field name="arch" type="xml">
+    <graph string="Cost forecast analysis" type="bar"><field name="project_id"/><field name="forecast_final_cost" type="measure" groups="jakh_core.group_financial"/></graph></field></record>
+  <record id="action_forecast_analysis" model="ir.actions.act_window"><field name="name">Cost forecast analysis</field><field name="res_model">jakh.project.forecast</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="domain">[('is_current', '=', True)]</field>
+    <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'pivot', 'view_id': ref('forecast_analysis_pivot')}), (0, 0, {'sequence': 2, 'view_mode': 'graph', 'view_id': ref('forecast_analysis_graph')})]"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No approved cost forecasts yet</p><p>Forecast final cost by project and WBS line: the latest approved forecast of each line, which the cost report (CVR) uses. Earlier revisions stay under Cost forecasts. Lines without an approved forecast are not listed; the CVR counts them at their revised budget.</p></field></record>
+  <menuitem id="menu_forecast_analysis" name="Cost forecast analysis" parent="menu_projects_analysis" action="action_forecast_analysis" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <record id="action_actual_feed_analysis" model="ir.actions.act_window"><field name="name">Labour &amp; plant cost analysis</field><field name="res_model">jakh.project.actual.feed</field><field name="view_mode">graph,pivot,list,form</field>
+    <field name="domain">[('state', '=', 'accepted')]</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No accepted labour or plant cost yet</p><p>Accepted labour and plant actuals by month, project and cost type: what has reached job cost.</p></field></record>
+  <menuitem id="menu_actual_feed_analysis" name="Labour &amp; plant cost analysis" parent="menu_projects_analysis" action="action_actual_feed_analysis" sequence="20"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
+
+  <!-- Commercial -->
+  <record id="action_certificate_register" model="ir.actions.act_window"><field name="name">Payment certificate register</field><field name="res_model">jakh.payment.certificate</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No payment certificates yet</p><p>Certified value, retention, advance recovery and net amount by contract and month.</p></field></record>
+  <menuitem id="menu_certificate_register" name="Payment certificate register" parent="menu_commercial_analysis" action="action_certificate_register" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+
+  <!-- Procurement -->
+  <record id="action_requisition_analysis" model="ir.actions.act_window"><field name="name">Requisition analysis</field><field name="res_model">jakh.purchase.request</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No requisitions yet</p><p>Requisitions by project, status and required month, with the budget they reserve.</p></field></record>
+  <menuitem id="menu_requisition_analysis" name="Requisition analysis" parent="menu_procurement_analysis" action="action_requisition_analysis" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_finance"/>
+
+  <!-- Subcontracts -->
+  <record id="action_service_entry_analysis" model="ir.actions.act_window"><field name="name">Service entry analysis</field><field name="res_model">jakh.subcontract.service.entry</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No subcontract service entries yet</p><p>Work recorded against subcontract orders by subcontractor, project and month.</p></field></record>
+  <menuitem id="menu_service_entry_analysis" name="Service entry analysis" parent="menu_subcontracts_analysis" action="action_service_entry_analysis" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_finance,jakh_core.group_commercial_reviewer"/>
+
+  <!-- Stores & Inventory -->
+  <record id="action_material_request_analysis" model="ir.actions.act_window"><field name="name">Material request analysis</field><field name="res_model">jakh.material.request</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No material requests yet</p><p>Requested quantities by product, project, status and required month.</p></field></record>
+  <menuitem id="menu_material_request_analysis" name="Material request analysis" parent="menu_stores_analysis" action="action_material_request_analysis" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+
+  <!-- Plant & Equipment -->
+  <record id="action_allocation_analysis" model="ir.actions.act_window"><field name="name">Allocation analysis</field><field name="res_model">jakh.resource.assignment</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No plant or labour bookings yet</p><p>Booked machines and crews by project and month, with the hours they worked.</p></field></record>
+  <menuitem id="menu_allocation_analysis" name="Allocation analysis" parent="menu_plant_analysis" action="action_allocation_analysis" sequence="10"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner,jakh_core.group_plant"/>
+
+  <!-- Site, Quality & HSE (the sub-menu belongs to jakh_assurance) -->
+  <record id="action_site_diary_analysis" model="ir.actions.act_window"><field name="name">Site diary analysis</field><field name="res_model">jakh.site.diary</field><field name="view_mode">pivot,graph,list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No site diaries yet</p><p>Manpower, equipment on site and hours lost by project and month, from the site diaries.</p></field></record>
+  <menuitem id="menu_site_diary_analysis" name="Site diary analysis" parent="jakh_assurance.menu_site_analysis" action="action_site_diary_analysis" sequence="30"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_planner,jakh_core.group_quality,jakh_core.group_auditor"/>
+</odoo>

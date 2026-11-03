@@ -1,18 +1,23 @@
-"""Guided project set-up: Project → BOQ → Budget → Team → Review & activate.
+"""Guided project set-up: Project → BOQ → Budget → Team → Review & activate → Mobilise.
 
 A checklist, not a shortcut. Each step's status comes from the real records,
 and each button opens the existing action for the person whose job it is
 (estimator, director, finance, administrator), who then acts with their own
 rights. Nothing here elevates access or bypasses an approval.
+
+Mobilise (1 November 2026, plan M3) comes after activation, since an advance is invoiced only on an active
+contract (critique 53). It is done once the mobilisation plan is approved and its pre-mobilisation tasks are
+done. Projects that existed before it, or that a Director marked as needing no plan, show it as not
+applicable and count only the other five steps, so their set-up progress stays at 100%.
 """
 from odoo import _, api, Command, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
-STEPS = ('project', 'boq', 'budget', 'team', 'activate')
+STEPS = ('project', 'boq', 'budget', 'team', 'activate', 'mobilise')
 TEAM_ROLES = [('project_manager', 'Project manager'), ('quantity_surveyor', 'Quantity surveyor'),
               ('site_engineer', 'Site engineer'), ('storekeeper', 'Storekeeper'), ('planner', 'Planner'),
               ('quality', 'Quality & HSE')]
-STATUS = [('todo', 'To do'), ('done', 'Done')]
+STATUS = [('todo', 'To do'), ('done', 'Done'), ('na', 'Not applicable')]
 
 
 class ProjectOnboarding(models.Model):
@@ -37,11 +42,13 @@ class ProjectOnboarding(models.Model):
     step_budget = fields.Selection(STATUS, compute='_compute_steps', string='3. Budget')
     step_team = fields.Selection(STATUS, compute='_compute_steps', string='4. Team')
     step_activate = fields.Selection(STATUS, compute='_compute_steps', string='5. Review & activate')
+    step_mobilise = fields.Selection(STATUS, compute='_compute_steps', string='6. Mobilise')
     step_project_note = fields.Char(compute='_compute_steps')
     step_boq_note = fields.Char(compute='_compute_steps')
     step_budget_note = fields.Char(compute='_compute_steps')
     step_team_note = fields.Char(compute='_compute_steps')
     step_activate_note = fields.Char(compute='_compute_steps')
+    step_mobilise_note = fields.Char(compute='_compute_steps')
     progress = fields.Integer(compute='_compute_steps')
 
     @api.depends('project_id.name', 'estimate_id.name', 'new_project_name')
@@ -70,7 +77,8 @@ class ProjectOnboarding(models.Model):
             project = row._jakh_project()
             contracts = row._jakh_contracts()
             # Statuses only; budget amounts are read server-side and never shown here.
-            wbs = self.env['jakh.wbs'].sudo().search([('project_id', '=', project.id)]) if project else self.env['jakh.wbs']
+            # Summary lines (the preliminaries section) are never released: their sub-lines are.
+            wbs = self.env['jakh.wbs'].sudo().search([('project_id', '=', project.id), ('jakh_is_summary', '=', False)]) if project else self.env['jakh.wbs']
             done = {
                 'project': bool(project),
                 'boq': bool(contracts.line_ids) or bool(row.path == 'tender' and row.estimate_id.line_ids),
@@ -92,10 +100,16 @@ class ProjectOnboarding(models.Model):
                 'activate': (_('The contract is active.') if done['activate'] else
                              _('Finance completes the contract set-up and activates it.')),
             }
+            mobilise, notes['mobilise'] = (project._jakh_mobilisation_status() if project else
+                                           ('todo', _('The project manager prepares the mobilisation plan; a Director approves it.')))
+            statuses = {step: 'done' if done[step] else 'todo' for step in STEPS if step != 'mobilise'}
+            statuses['mobilise'] = mobilise
             for step in STEPS:
-                row['step_' + step] = 'done' if done[step] else 'todo'
+                row['step_' + step] = statuses[step]
                 row['step_%s_note' % step] = notes[step]
-            row.progress = round(100 * sum(done.values()) / len(STEPS))
+            # A step that does not apply (mobilisation of a project from before it) is not counted.
+            counted = [status for status in statuses.values() if status != 'na']
+            row.progress = round(100 * counted.count('done') / len(counted))
 
     # ---------------------------------------------------------------- step buttons
 
@@ -181,6 +195,24 @@ class ProjectOnboarding(models.Model):
         if not contract:
             raise ValidationError(_('There is no contract to activate yet.'))
         return self._jakh_form(contract)
+
+    def action_step_mobilise(self):
+        """The project's mobilisation plan, or a new one for it."""
+        self.ensure_one()
+        project = self._jakh_project()
+        if not project:
+            raise ValidationError(_('Create the project first.'))
+        return project.action_jakh_mobilisation()
+
+    def action_mobilisation_not_needed(self):
+        """A Director records that the project needs no mobilisation plan."""
+        self.ensure_one()
+        project = self._jakh_project()
+        if not project:
+            raise ValidationError(_('Create the project first.'))
+        project.action_jakh_mobilisation_not_needed()
+        self.message_post(body=_('Mobilisation marked not applicable by %s.', self.env.user.name))
+        return True
 
     def _jakh_form(self, record):
         record.check_access('read')

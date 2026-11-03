@@ -1,5 +1,7 @@
 # Resume JAKH ERP from another laptop
 
+**Later checkpoint, 3 November:** the interrupted S16 fixes and S17 source were continued and verified at `5fda543`. Read [the completed continuation](../continuation-2026-11-03/README.md) first. The original design and critique have now been recovered in full. The stopping point and missing-file notes below describe the earlier backup audit, not the latest development state.
+
 Checkpoint: 3 November 2026 (Asia/Dubai). This is a development backup and handoff, not a release approval.
 
 ## Exact stopping point

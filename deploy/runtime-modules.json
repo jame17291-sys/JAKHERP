@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "languages": ["ar_001", "en_US"],
-  "basis": "Preserved operational inventory plus native Saudi accounting dependencies verified in the isolated construction-completion pilot on 2026-10-14. Includes both UAE and KSA foundations; country configuration is not statutory acceptance. Release r4 adds the resource apps (employees, time off, attendance, timesheets, maintenance, fleet, purchase agreements) and jakh_resources, listed in deploy/r4-new-modules.json. Refresh the installed inventory before deploying changes.",
+  "basis": "Preserved operational inventory plus native Saudi accounting dependencies verified in the isolated construction-completion pilot on 2026-10-14. Includes both UAE and KSA foundations; country configuration is not statutory acceptance. Release r4 adds the resource apps (employees, time off, attendance, timesheets, maintenance, fleet, purchase agreements) and jakh_resources, listed in deploy/r4-new-modules.json. The plant and reports plan (31 October 2026) adds board (My Dashboard) for the next base image; no JAKH module depends on it. Refresh the installed inventory before deploying changes.",
   "installedModules": [
     "account", "account_debit_note", "account_edi_ubl_cii", "account_fleet", "account_payment", "account_qr_code_sepa",
     "analytic", "api_doc", "auth_passkey", "auth_passkey_portal", "auth_signup", "auth_totp",
     "auth_totp_mail", "auth_totp_portal", "barcodes", "barcodes_gs1_nomenclature", "base", "base_address_extended",
     "base_geolocalize", "base_import", "base_import_module", "base_install_request", "base_report_wkhtmltox", "base_setup",
-    "bus", "calendar", "calendar_sms", "contacts", "crm", "crm_iap_enrich",
+    "board", "bus", "calendar", "calendar_sms", "contacts", "crm", "crm_iap_enrich",
     "crm_iap_mine", "crm_mail_plugin", "crm_sale_project", "crm_sms", "digest", "fleet",
     "fleet_maintenance", "google_gmail", "hr", "hr_attendance", "hr_calendar", "hr_fleet",
     "hr_holidays", "hr_holidays_attendance", "hr_maintenance", "hr_skills", "hr_timesheet", "hr_timesheet_attendance",

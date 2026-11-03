@@ -170,7 +170,7 @@ class TestEndToEndContracting(TransactionCase):
             'resource_id': plant.id, 'project_id': project.id, 'wbs_id': wbs.id, 'site_reference': 'E2E Site',
             'contract_line_id': contract.line_ids.id, 'location_id': building.id, 'discipline_id': discipline.id,
             'start_at': start, 'end_at': start + timedelta(hours=8)})
-        allocation.action_approve(); allocation.write({'actual_hours': 8, 'actual_cost': 80, 'completion_reference': 'Verified shift return'})
+        allocation.action_approve(); allocation.write({'actual_hours': 8, 'actual_cost': 80, 'actual_cost_reason': 'E2E agreed shift cost', 'completion_reference': 'Verified shift return'})
         allocation.action_prepare_actual(); allocation.actual_feed_id.action_accept()
 
         progress = inbox.ingest_source({'version': 1, 'kind': 'p6', 'external_id': 'E2E-P6-1', 'company_id': self.company.id,

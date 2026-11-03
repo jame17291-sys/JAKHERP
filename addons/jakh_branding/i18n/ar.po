@@ -790,8 +790,8 @@ msgstr "عرض السعر الذي تمت ترسيته"
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
-msgid "BOQ and building report"
-msgstr "تقرير جدول الكميات والمباني"
+msgid "BOQ & building cost report"
+msgstr "تقرير تكلفة جدول الكميات والمباني"
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
@@ -814,13 +814,13 @@ msgstr "تقرير التكلفة والقيمة"
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
 msgid ""
-"CVR, BOQ / building control, cash forecast and posted ledger reports use "
-"different bases. A synthetic result is not production or statutory "
-"acceptance evidence."
+"The CVR, BOQ & building cost report, Project cash flow and Financial "
+"statements use different bases. A synthetic result is not production or "
+"statutory acceptance evidence."
 msgstr ""
-"تستند تقارير التكلفة والقيمة وضبط جدول الكميات والمباني والتوقع النقدي "
-"والأستاذ المرحّل إلى أسس مختلفة. لا تمثل النتيجة الاصطناعية دليلاً على قبول "
-"الإنتاج أو القبول النظامي."
+"تستند تقارير التكلفة والقيمة، وتقرير تكلفة جدول الكميات والمباني، والتدفق "
+"النقدي للمشروع، والقوائم المالية إلى أسس مختلفة. لا تمثل النتيجة الاصطناعية "
+"دليلاً على قبول الإنتاج أو القبول النظامي."
 
 #. module: jakh_branding
 #. odoo-python
@@ -992,8 +992,8 @@ msgstr "فاتورة مورّد المواد"
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
-msgid "New BOQ and building snapshot"
-msgstr "لقطة جديدة لجدول الكميات والمباني"
+msgid "New BOQ & building cost report snapshot"
+msgstr "لقطة جديدة لتقرير تكلفة جدول الكميات والمباني"
 
 #. module: jakh_branding
 #. odoo-python
@@ -1004,14 +1004,14 @@ msgstr "لقطة جديدة لتقرير التكلفة والقيمة"
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
-msgid "New posted ledger snapshot"
-msgstr "لقطة جديدة للأستاذ المرحّل"
+msgid "New financial statements snapshot"
+msgstr "لقطة جديدة للقوائم المالية"
 
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
-msgid "New project cash snapshot"
-msgstr "لقطة نقدية جديدة للمشروع"
+msgid "New project cash flow snapshot"
+msgstr "لقطة جديدة للتدفق النقدي للمشروع"
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
@@ -1035,11 +1035,11 @@ msgid ""
 "Open each available snapshot and review its company, currency, date and "
 "source basis. A New snapshot button opens native report criteria: select the"
 " active demo project, review the dates and explicitly Generate the report. "
-"For the posted ledger, select the demo company."
+"For the financial statements, select the demo company."
 msgstr ""
 "افتح كل لقطة متاحة وراجع شركتها وعملتها وتاريخها وأساس مصادرها. يفتح زر "
 "اللقطة الجديدة معايير التقرير الأصلية: حدد المشروع التجريبي النشط وراجع "
-"التواريخ ثم أنشئ التقرير صراحة. بالنسبة إلى الأستاذ المرحّل، حدد الشركة "
+"التواريخ ثم أنشئ التقرير صراحة. بالنسبة إلى القوائم المالية، حدد الشركة "
 "التجريبية."
 
 #. module: jakh_branding
@@ -1181,14 +1181,14 @@ msgstr "تخصيص المعدات"
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
-msgid "Posted ledger report"
-msgstr "تقرير الأستاذ المرحّل"
+msgid "Financial statements"
+msgstr "القوائم المالية"
 
 #. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
-msgid "Project cash report"
-msgstr "التقرير النقدي للمشروع"
+msgid "Project cash flow"
+msgstr "التدفق النقدي للمشروع"
 
 #. module: jakh_branding
 #. odoo-python
@@ -1249,7 +1249,7 @@ msgstr "ملف التقرير المحفوظ"
 #. odoo-python
 #: code:addons/jakh_branding/controllers/demo.py:0
 msgid "Schedule progress"
-msgstr "تقدم الجدول الزمني"
+msgstr "تقدم البرنامج الزمني"
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
@@ -1331,7 +1331,7 @@ msgid ""
 "connection."
 msgstr ""
 "يربط العرض تكاليف العمالة والمعدات الفعلية المسجلة بأدوات ضبط المشروع. يمثل "
-"تقدم الجدول الزمني لقطة اصطناعية مستوردة وليس اتصالاً مباشراً بخدمة "
+"تقدم البرنامج الزمني لقطة اصطناعية مستوردة وليس اتصالاً مباشراً بخدمة "
 "Primavera."
 
 #. module: jakh_branding

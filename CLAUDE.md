@@ -7,6 +7,13 @@ works from several devices: commit and push finished, verified work as part of
 each task so the next device starts from it. Read this file, `AGENTS.md`,
 `handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
 
+## Latest continuation checkpoint (3 November 2026)
+
+Read `handover/continuation-2026-11-03/README.md` and `verification.json` for the resumed S16/S17 source work
+(`5fda543`), tests and upgrade rehearsal. The original design and critique were recovered in full under
+`handover/recovered-design-2026-11-03/`. This work is source-only; use CURRENT-RELEASE for recorded live facts,
+and never treat a main-branch merge as deployment.
+
 ## Working with GitHub
 
 - Start every session with `git pull --ff-only`. Never reset, force-push or

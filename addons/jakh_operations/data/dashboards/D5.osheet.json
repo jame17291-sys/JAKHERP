@@ -1,0 +1,205 @@
+{
+  "version": "19.3.10",
+  "sheets": [
+    {
+      "id": "dashboard",
+      "name": "Commercial & cash",
+      "colNumber": 12,
+      "rowNumber": 90,
+      "cells": {
+        "A1": "=_t(\"Commercial & cash\")",
+        "A2": "=_t(\"Your permitted records only\")",
+        "A20": "=PIVOT(1,50,true,true)"
+      },
+      "figures": [
+        {
+          "id": "D5.osheet-as-of",
+          "tag": "chart",
+          "col": 0,
+          "row": 0,
+          "width": 310,
+          "height": 75,
+          "offset": {
+            "x": 0,
+            "y": 60
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "As of"
+            },
+            "keyValue": "Data!B3",
+            "humanize": false,
+            "chartId": "D5.osheet-as-of",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D5-certified",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Certified"
+            },
+            "keyValue": "Data!A5",
+            "humanize": true,
+            "chartId": "D5-certified",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D5-billed",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 330,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Billed"
+            },
+            "keyValue": "Data!C5",
+            "humanize": true,
+            "chartId": "D5-billed",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D5-actual",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 300
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Actual"
+            },
+            "keyValue": "Data!E5",
+            "humanize": true,
+            "chartId": "D5-actual",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        }
+      ],
+      "merges": [],
+      "cols": {
+        "0": {
+          "size": 280
+        }
+      },
+      "rows": {},
+      "backgroundColor": "#F9FAFB",
+      "areGridLinesVisible": false,
+      "formats": {
+        "B3": 11
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "isVisible": false,
+      "colNumber": 10,
+      "rowNumber": 30,
+      "cells": {
+        "B3": "=NOW()",
+        "A5": "=PIVOT.VALUE(1,\"certified\")",
+        "C5": "=PIVOT.VALUE(1,\"billed\")",
+        "E5": "=PIVOT.VALUE(1,\"actual\")"
+      },
+      "styles": {},
+      "formats": {
+        "B3": 11
+      },
+      "figures": [],
+      "merges": []
+    }
+  ],
+  "pivots": {
+    "1": {
+      "type": "ODOO",
+      "id": "1",
+      "formulaId": "1",
+      "model": "jakh.project.cost.analysis",
+      "name": "Commercial & cash",
+      "domain": [],
+      "context": {},
+      "fieldMatching": {
+        "project": {
+          "chain": "project_id",
+          "type": "many2one"
+        }
+      },
+      "measures": [
+        {
+          "id": "certified",
+          "fieldName": "certified"
+        },
+        {
+          "id": "billed",
+          "fieldName": "billed"
+        },
+        {
+          "id": "actual",
+          "fieldName": "actual"
+        }
+      ],
+      "rows": [
+        {
+          "fieldName": "project_id"
+        }
+      ],
+      "columns": []
+    }
+  },
+  "pivotNextId": 2,
+  "globalFilters": [
+    {
+      "id": "project",
+      "type": "relation",
+      "label": "Project",
+      "modelName": "project.project",
+      "defaultValueDisplayNames": []
+    }
+  ],
+  "lists": {},
+  "listNextId": 1,
+  "styles": {},
+  "formats": {
+    "11": "yyyy-mm-dd hh:mm"
+  },
+  "borders": {},
+  "settings": {},
+  "revisionId": "START_REVISION"
+}

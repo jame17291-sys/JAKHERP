@@ -25,3 +25,167 @@ fixed_asset_disposal_finance,Finance prepares disposals,jakh.fixed.asset.disposa
 labour_charge_manager,Managers charge timesheet labour,jakh.labour.charge,jakh_core.group_manager,crud,
 labour_charge_pm,Project managers charge timesheet labour,jakh.labour.charge,jakh_core.group_project_manager,crud,
 labour_charge_finance,Finance charges timesheet labour,jakh.labour.charge,jakh_core.group_finance,crud,
+equipment_category_finance,Finance sets the default accounts of equipment categories,maintenance.equipment.category,jakh_core.group_finance,u,
+managed_readonly_maintenance_equipment_category,managed readonly maintenance equipment category,maintenance.equipment.category,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_capability_reader,Employees read equipment capabilities,jakh.equipment.capability,base.group_user,r,
+equipment_capability_manager,Equipment managers define equipment capabilities,jakh.equipment.capability,maintenance.group_equipment_manager,crud,
+equipment_capability_company,Equipment capabilities company scope,jakh.equipment.capability,,crud,"[('company_id', 'in', company_ids + [False])]"
+managed_readonly_jakh_equipment_capability,managed readonly jakh equipment capability,jakh.equipment.capability,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_capability_value_reader,Employees read machine capabilities,jakh.equipment.capability.value,base.group_user,r,
+equipment_capability_value_manager,Equipment managers record machine capabilities,jakh.equipment.capability.value,maintenance.group_equipment_manager,crud,
+equipment_capability_value_company,Machine capabilities company scope,jakh.equipment.capability.value,,crud,"[('company_id', 'in', company_ids + [False])]"
+managed_readonly_jakh_equipment_capability_value,managed readonly jakh equipment capability value,jakh.equipment.capability.value,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_whereabouts_plant,Plant team sees where every machine is,jakh.equipment.whereabouts,jakh_core.group_plant,r,"['|', ('project_withheld', '=', False), ('booked_project_id', 'not any', [('id', 'access', 'read')])]"
+equipment_whereabouts_director,Directors see where every machine is,jakh.equipment.whereabouts,jakh_core.group_manager,r,"['|', ('project_withheld', '=', False), ('booked_project_id', 'not any', [('id', 'access', 'read')])]"
+equipment_whereabouts_pm,Project managers see the machines on their projects,jakh.equipment.whereabouts,jakh_core.group_project_manager,r,"[('project_id', 'access', 'read')]"
+equipment_whereabouts_planner,Planners see the machines on their projects,jakh.equipment.whereabouts,jakh_core.group_planner,r,"[('project_id', 'access', 'read')]"
+auditor_read_jakh_equipment_whereabouts,auditor read jakh equipment whereabouts,jakh.equipment.whereabouts,jakh_core.group_auditor,r,"['|', ('project_withheld', '=', False), ('booked_project_id', 'not any', [('id', 'access', 'read')])]"
+equipment_whereabouts_company,Equipment where-is company restriction,jakh.equipment.whereabouts,,r,"[('company_id', 'in', company_ids + [False])]"
+equipment_whereabouts_project,Equipment where-is project restriction,jakh.equipment.whereabouts,,r,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+equipment_rate_finance,Finance keeps and approves internal rate cards,jakh.equipment.rate,jakh_core.group_finance,crud,
+equipment_rate_reader,People with financial data read internal rate cards,jakh.equipment.rate,jakh_core.group_financial,r,
+auditor_read_jakh_equipment_rate,auditor read jakh equipment rate,jakh.equipment.rate,jakh_core.group_auditor,r,
+equipment_rate_company,Internal rate cards company scope,jakh.equipment.rate,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_equipment_rate,managed readonly jakh equipment rate,jakh.equipment.rate,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+resource_charge_manager,Directors read internal hire charges,jakh.resource.charge,jakh_core.group_manager,r,
+resource_charge_pm,Project managers read the internal hire charges of their projects,jakh.resource.charge,jakh_core.group_project_manager,r,
+resource_charge_finance,Finance reads internal hire charges,jakh.resource.charge,jakh_core.group_finance,r,
+resource_charge_plant,Plant team reads internal hire charges (quantities),jakh.resource.charge,jakh_core.group_plant,r,
+auditor_read_jakh_resource_charge,auditor read jakh resource charge,jakh.resource.charge,jakh_core.group_auditor,r,
+resource_charge_company,Internal hire charges company scope,jakh.resource.charge,,r,"[('company_id', 'in', company_ids)]"
+resource_charge_project,Internal hire charges project scope,jakh.resource.charge,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_resource_charge,managed readonly jakh resource charge,jakh.resource.charge,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+diary_hours_manager,Directors read plant hours from site diaries,jakh.equipment.diary.hours,jakh_core.group_manager,r,
+diary_hours_pm,Project managers read the plant hours of their projects,jakh.equipment.diary.hours,jakh_core.group_project_manager,r,
+diary_hours_plant,Plant team reads plant hours from site diaries,jakh.equipment.diary.hours,jakh_core.group_plant,r,
+diary_hours_planner,Planners read plant hours from site diaries,jakh.equipment.diary.hours,jakh_core.group_planner,r,
+diary_hours_finance,Finance reads the plant hours behind charges,jakh.equipment.diary.hours,jakh_core.group_finance,r,
+auditor_read_jakh_equipment_diary_hours,auditor read jakh equipment diary hours,jakh.equipment.diary.hours,jakh_core.group_auditor,r,
+diary_hours_company,Plant hours from site diaries company scope,jakh.equipment.diary.hours,,r,"[('company_id', 'in', company_ids)]"
+diary_hours_project,Plant hours from site diaries project scope,jakh.equipment.diary.hours,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_diary_hours,managed readonly jakh equipment diary hours,jakh.equipment.diary.hours,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+diary_cause_change_manager,Directors decide idle causes,jakh.diary.cause.change,jakh_core.group_manager,crud,
+diary_cause_change_pm,Project managers decide idle causes,jakh.diary.cause.change,jakh_core.group_project_manager,crud,
+diary_cause_change_plant,Plant team decides idle causes,jakh.diary.cause.change,jakh_core.group_plant,crud,
+managed_readonly_jakh_diary_cause_change,managed readonly jakh diary cause change,jakh.diary.cause.change,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+early_return_manager,Directors record early returns,jakh.resource.early.return,jakh_core.group_manager,crud,
+early_return_pm,Project managers record early returns,jakh.resource.early.return,jakh_core.group_project_manager,crud,
+managed_readonly_jakh_resource_early_return,managed readonly jakh resource early return,jakh.resource.early.return,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_transfer_plant,Plant team prepares transfers between sites,jakh.equipment.transfer,jakh_core.group_plant,cru,
+equipment_transfer_manager,Directors prepare and consent to transfers between sites,jakh.equipment.transfer,jakh_core.group_manager,crud,
+equipment_transfer_pm,Project managers prepare and consent to transfers of their projects,jakh.equipment.transfer,jakh_core.group_project_manager,crud,
+equipment_transfer_finance,Finance reads transfers between sites,jakh.equipment.transfer,jakh_core.group_finance,r,
+auditor_read_jakh_equipment_transfer,auditor read jakh equipment transfer,jakh.equipment.transfer,jakh_core.group_auditor,r,
+equipment_transfer_company,Transfers between sites company scope,jakh.equipment.transfer,,crud,"[('company_id', 'in', company_ids)]"
+equipment_transfer_project,Transfers between sites project scope,jakh.equipment.transfer,,crud,"['|', ('from_project_id', 'access', 'read'), ('to_project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_transfer,managed readonly jakh equipment transfer,jakh.equipment.transfer,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_transfer_line_plant,Plant team lists what a transfer moves,jakh.equipment.transfer.line,jakh_core.group_plant,crud,
+equipment_transfer_line_manager,Directors list what a transfer moves,jakh.equipment.transfer.line,jakh_core.group_manager,crud,
+equipment_transfer_line_pm,Project managers list what a transfer moves,jakh.equipment.transfer.line,jakh_core.group_project_manager,crud,
+equipment_transfer_line_finance,Finance reads what transfers move,jakh.equipment.transfer.line,jakh_core.group_finance,r,
+auditor_read_jakh_equipment_transfer_line,auditor read jakh equipment transfer line,jakh.equipment.transfer.line,jakh_core.group_auditor,r,
+equipment_transfer_line_company,Transfer lines company scope,jakh.equipment.transfer.line,,crud,"[('company_id', 'in', company_ids)]"
+equipment_transfer_line_project,Transfer lines project scope,jakh.equipment.transfer.line,,crud,"['|', ('transfer_id.from_project_id', 'access', 'read'), ('transfer_id.to_project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_transfer_line,managed readonly jakh equipment transfer line,jakh.equipment.transfer.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+returnable_writeoff_plant,Plant team records and confirms lost or damaged returnable items,jakh.returnable.writeoff,jakh_core.group_plant,cru,
+returnable_writeoff_manager,Directors record and confirm lost or damaged returnable items,jakh.returnable.writeoff,jakh_core.group_manager,crud,
+returnable_writeoff_pm,Project managers record lost or damaged returnable items,jakh.returnable.writeoff,jakh_core.group_project_manager,crud,
+returnable_writeoff_finance,Finance assesses and approves write-offs of returnable items,jakh.returnable.writeoff,jakh_core.group_finance,ru,
+auditor_read_jakh_returnable_writeoff,auditor read jakh returnable writeoff,jakh.returnable.writeoff,jakh_core.group_auditor,r,
+returnable_writeoff_company,Write-offs of returnable items company scope,jakh.returnable.writeoff,,crud,"[('company_id', 'in', company_ids)]"
+returnable_writeoff_project,Write-offs of returnable items project scope,jakh.returnable.writeoff,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_returnable_writeoff,managed readonly jakh returnable writeoff,jakh.returnable.writeoff,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+returnable_writedown_finance,Finance posts the write-down of returnable stock,jakh.returnable.writedown,jakh_core.group_finance,r,
+returnable_writedown_manager,Directors read the write-down of returnable stock,jakh.returnable.writedown,jakh_core.group_manager,r,
+auditor_read_jakh_returnable_writedown,auditor read jakh returnable writedown,jakh.returnable.writedown,jakh_core.group_auditor,r,
+returnable_writedown_company,Write-downs of returnable stock company scope,jakh.returnable.writedown,,r,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_returnable_writedown,managed readonly jakh returnable writedown,jakh.returnable.writedown,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+returnable_writedown_line_finance,Finance reads the items of a write-down,jakh.returnable.writedown.line,jakh_core.group_finance,r,
+returnable_writedown_line_manager,Directors read the items of a write-down,jakh.returnable.writedown.line,jakh_core.group_manager,r,
+auditor_read_jakh_returnable_writedown_line,auditor read jakh returnable writedown line,jakh.returnable.writedown.line,jakh_core.group_auditor,r,
+returnable_writedown_line_company,Write-down items company scope,jakh.returnable.writedown.line,,r,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_returnable_writedown_line,managed readonly jakh returnable writedown line,jakh.returnable.writedown.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+product_category_finance,Finance sets the useful life of returnable items,product.category,jakh_core.group_finance,u,
+equipment_request_technical,Site and technical engineers raise equipment and tool requests on their projects,jakh.equipment.request,jakh_core.group_technical,cru,"['|', '|', ('project_id.user_id', '=', user.id), ('project_id.message_partner_ids', 'in', [user.partner_id.id]), ('project_id', 'in', user.jakh_allowed_project_ids.ids if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else [])]"
+equipment_request_pm,Project managers raise and review equipment and tool requests,jakh.equipment.request,jakh_core.group_project_manager,cru,
+equipment_request_manager,Directors raise and approve equipment and tool requests,jakh.equipment.request,jakh_core.group_manager,crud,
+equipment_request_plant,Plant team reads equipment and tool requests it sources,jakh.equipment.request,jakh_core.group_plant,r,
+equipment_request_stores,Stores read equipment and tool requests they source,jakh.equipment.request,jakh_core.group_storekeeper,r,
+equipment_request_finance,Finance reads equipment and tool requests,jakh.equipment.request,jakh_core.group_finance,r,
+equipment_request_planner,Planners read equipment and tool requests,jakh.equipment.request,jakh_core.group_planner,r,
+auditor_read_jakh_equipment_request,auditor read jakh equipment request,jakh.equipment.request,jakh_core.group_auditor,r,
+equipment_request_company,Equipment and tool requests company scope,jakh.equipment.request,,crud,"[('company_id', 'in', company_ids)]"
+equipment_request_project,Equipment and tool requests project scope,jakh.equipment.request,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_request,managed readonly jakh equipment request,jakh.equipment.request,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_request_line_technical,Engineers list what their requests need,jakh.equipment.request.line,jakh_core.group_technical,crud,"[('request_id', 'access', 'write')]"
+equipment_request_line_pm,Project managers list what requests need,jakh.equipment.request.line,jakh_core.group_project_manager,crud,
+equipment_request_line_manager,Directors list and source what requests need,jakh.equipment.request.line,jakh_core.group_manager,crud,
+equipment_request_line_plant,Plant team sources machines on requests,jakh.equipment.request.line,jakh_core.group_plant,ru,
+equipment_request_line_stores,Stores source tools and items on requests,jakh.equipment.request.line,jakh_core.group_storekeeper,ru,
+equipment_request_line_finance,Finance reads what requests need,jakh.equipment.request.line,jakh_core.group_finance,r,
+equipment_request_line_planner,Planners read what requests need,jakh.equipment.request.line,jakh_core.group_planner,r,
+auditor_read_jakh_equipment_request_line,auditor read jakh equipment request line,jakh.equipment.request.line,jakh_core.group_auditor,r,
+equipment_request_line_company,Request lines company scope,jakh.equipment.request.line,,crud,"[('company_id', 'in', company_ids)]"
+equipment_request_line_parent,Request lines follow their request,jakh.equipment.request.line,,crud,"[('request_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_request_line,managed readonly jakh equipment request line,jakh.equipment.request.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+equipment_request_capability_technical,Engineers say what capabilities a machine needs,jakh.equipment.request.capability,jakh_core.group_technical,crud,"[('line_id', 'access', 'write')]"
+equipment_request_capability_pm,Project managers say what capabilities a machine needs,jakh.equipment.request.capability,jakh_core.group_project_manager,crud,
+equipment_request_capability_manager,Directors say what capabilities a machine needs,jakh.equipment.request.capability,jakh_core.group_manager,crud,
+equipment_request_capability_plant,Plant team reads the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_plant,r,
+equipment_request_capability_stores,Stores read the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_storekeeper,r,
+equipment_request_capability_finance,Finance reads the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_finance,r,
+equipment_request_capability_planner,Planners read the capabilities asked for,jakh.equipment.request.capability,jakh_core.group_planner,r,
+auditor_read_jakh_equipment_request_capability,auditor read jakh equipment request capability,jakh.equipment.request.capability,jakh_core.group_auditor,r,
+equipment_request_capability_company,Capabilities asked for company scope,jakh.equipment.request.capability,,crud,"[('company_id', 'in', company_ids)]"
+equipment_request_capability_parent,Capabilities asked for follow their request line,jakh.equipment.request.capability,,crud,"[('line_id', 'access', 'read')]"
+managed_readonly_jakh_equipment_request_capability,managed readonly jakh equipment request capability,jakh.equipment.request.capability,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+hire_order_plant,Plant team puts hire-ins on and off hire,jakh.hire.order,jakh_core.group_plant,ru,
+hire_order_manager,Directors follow hire-ins,jakh.hire.order,jakh_core.group_manager,ru,
+hire_order_pm,Project managers follow the hire-ins of their projects,jakh.hire.order,jakh_core.group_project_manager,ru,
+hire_order_finance,Finance reads hire-ins and closes them (writes only the reason to close without full bills),jakh.hire.order,jakh_core.group_finance,ru,
+hire_order_procurement,Procurement reads hire-ins,jakh.hire.order,jakh_core.group_procurement,r,
+hire_order_planner,Planners read hire-ins,jakh.hire.order,jakh_core.group_planner,r,
+auditor_read_jakh_hire_order,auditor read jakh hire order,jakh.hire.order,jakh_core.group_auditor,r,
+hire_order_company,Hire-ins company scope,jakh.hire.order,,crud,"[('company_id', 'in', company_ids)]"
+hire_order_project,Hire-ins project scope,jakh.hire.order,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_hire_order,managed readonly jakh hire order,jakh.hire.order,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_fuel_issue_plant,Plant team reads fuel issued to plant,jakh.plant.fuel.issue,jakh_core.group_plant,r,
+plant_fuel_issue_finance,Finance reads fuel issued to plant,jakh.plant.fuel.issue,jakh_core.group_finance,r,
+plant_fuel_issue_manager,Directors read fuel issued to plant,jakh.plant.fuel.issue,jakh_core.group_manager,r,
+auditor_read_jakh_plant_fuel_issue,auditor read jakh plant fuel issue,jakh.plant.fuel.issue,jakh_core.group_auditor,r,
+plant_fuel_issue_stores,Stores record and issue fuel to plant,jakh.plant.fuel.issue,stock.group_stock_user,crud,
+plant_fuel_issue_company,Fuel issued to plant company scope,jakh.plant.fuel.issue,,crud,"[('company_id', 'in', company_ids)]"
+plant_fuel_issue_project,Fuel issued to plant project scope,jakh.plant.fuel.issue,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_fuel_issue,managed readonly jakh plant fuel issue,jakh.plant.fuel.issue,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_utilisation_manager,Directors read plant utilisation,jakh.plant.utilisation,jakh_core.group_manager,r,
+plant_utilisation_pm,Project managers read the plant utilisation of their projects,jakh.plant.utilisation,jakh_core.group_project_manager,r,
+plant_utilisation_plant,Plant team reads plant utilisation (hours only),jakh.plant.utilisation,jakh_core.group_plant,r,
+plant_utilisation_planner,Planners read the plant utilisation of their projects,jakh.plant.utilisation,jakh_core.group_planner,r,
+plant_utilisation_finance,Finance reads plant utilisation,jakh.plant.utilisation,jakh_core.group_finance,r,
+auditor_read_jakh_plant_utilisation,auditor read jakh plant utilisation,jakh.plant.utilisation,jakh_core.group_auditor,r,
+plant_utilisation_company,Plant utilisation company scope,jakh.plant.utilisation,,r,"[('company_id', 'in', company_ids)]"
+plant_utilisation_project,Plant utilisation project scope,jakh.plant.utilisation,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_utilisation,managed readonly jakh plant utilisation,jakh.plant.utilisation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_recovery_manager,Directors read plant recovery against ownership cost,jakh.plant.recovery,jakh_core.group_manager,r,
+plant_recovery_finance,Finance reads plant recovery against ownership cost,jakh.plant.recovery,jakh_core.group_finance,r,
+auditor_read_jakh_plant_recovery,auditor read jakh plant recovery,jakh.plant.recovery,jakh_core.group_auditor,r,
+plant_recovery_company,Plant recovery company scope,jakh.plant.recovery,,r,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_plant_recovery,managed readonly jakh plant recovery,jakh.plant.recovery,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_custody_plant,Plant team reads tool and returnable custody,jakh.plant.custody,jakh_core.group_plant,r,
+plant_custody_stores,Stores read tool and returnable custody,jakh.plant.custody,jakh_core.group_storekeeper,r,
+plant_custody_manager,Directors read tool and returnable custody,jakh.plant.custody,jakh_core.group_manager,r,
+plant_custody_pm,Project managers read the tools and items their projects hold,jakh.plant.custody,jakh_core.group_project_manager,r,
+plant_custody_planner,Planners read the tools and items their projects hold,jakh.plant.custody,jakh_core.group_planner,r,
+plant_custody_finance,Finance reads tool and returnable custody,jakh.plant.custody,jakh_core.group_finance,r,
+auditor_read_jakh_plant_custody,auditor read jakh plant custody,jakh.plant.custody,jakh_core.group_auditor,r,
+plant_custody_company,Tool and returnable custody company scope,jakh.plant.custody,,r,"[('company_id', 'in', company_ids)]"
+plant_custody_project,Tool and returnable custody project scope,jakh.plant.custody,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_custody,managed readonly jakh plant custody,jakh.plant.custody,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+plant_recharge_log_manager,Directors read the internal recharge and transfer log,jakh.plant.recharge.log,jakh_core.group_manager,r,
+plant_recharge_log_pm,Project managers read the recharges and transfers of their projects,jakh.plant.recharge.log,jakh_core.group_project_manager,r,
+plant_recharge_log_finance,Finance reads the internal recharge and transfer log,jakh.plant.recharge.log,jakh_core.group_finance,r,
+plant_recharge_log_plant,Plant team reads the internal recharge and transfer log (quantities),jakh.plant.recharge.log,jakh_core.group_plant,r,
+auditor_read_jakh_plant_recharge_log,auditor read jakh plant recharge log,jakh.plant.recharge.log,jakh_core.group_auditor,r,
+plant_recharge_log_company,Internal recharge and transfer log company scope,jakh.plant.recharge.log,,r,"[('company_id', 'in', company_ids)]"
+plant_recharge_log_project,Internal recharge and transfer log project scope,jakh.plant.recharge.log,,r,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_plant_recharge_log,managed readonly jakh plant recharge log,jakh.plant.recharge.log,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

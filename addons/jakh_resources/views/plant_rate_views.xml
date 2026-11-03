@@ -1,0 +1,98 @@
+<odoo>
+  <!-- Internal rate cards (31 October 2026, plan E2): Finance keeps and approves them, project managers read them,
+       the plant team does not see them (quantities only, decision 2). -->
+  <record id="equipment_rate_list" model="ir.ui.view"><field name="name">jakh.equipment.rate.list</field><field name="model">jakh.equipment.rate</field><field name="arch" type="xml">
+    <list decoration-muted="state in ('retired', 'rejected')" decoration-info="state in ('draft', 'submitted')">
+      <field name="resource_id" optional="show"/><field name="category_id" optional="show"/><field name="product_category_id" optional="hide"/>
+      <field name="basis"/><field name="currency_id" column_invisible="1"/><field name="unit_rate"/><field name="standby_rate" optional="show"/><field name="client_rate" optional="hide"/>
+      <field name="minimum_quantity" optional="show"/><field name="date_from"/><field name="date_to"/>
+      <field name="company_id" optional="hide" groups="base.group_multi_company"/><field name="state" widget="badge"/>
+    </list></field></record>
+  <record id="equipment_rate_form" model="ir.ui.view"><field name="name">jakh.equipment.rate.form</field><field name="model">jakh.equipment.rate</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_submit" type="object" string="Submit for approval" class="btn-primary" invisible="state not in ('draft', 'rejected')" groups="jakh_core.group_finance"/>
+        <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'" groups="jakh_core.group_finance"/>
+        <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="jakh_core.group_finance"/>
+        <button name="action_return_to_draft" type="object" string="Back to draft" invisible="state not in ('submitted', 'rejected')" groups="jakh_core.group_finance"/>
+        <button name="action_retire" type="object" string="Retire" invisible="state != 'approved'" groups="jakh_core.group_finance"
+                confirm="Bookings already allocated keep this rate; new bookings no longer take it. Retire it?"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+      </header>
+      <sheet>
+        <group>
+          <group string="What it prices">
+            <field name="resource_id" readonly="state not in ('draft', 'rejected')" invisible="category_id or product_category_id"/>
+            <field name="category_id" readonly="state not in ('draft', 'rejected')" invisible="resource_id or product_category_id"/>
+            <field name="product_category_id" readonly="state not in ('draft', 'rejected')" invisible="resource_id or category_id"/>
+            <field name="company_id" readonly="state not in ('draft', 'rejected')" groups="base.group_multi_company"/>
+          </group>
+          <group string="Rate">
+            <field name="currency_id" invisible="1"/>
+            <field name="basis" readonly="state not in ('draft', 'rejected')"/>
+            <field name="unit_rate" readonly="state not in ('draft', 'rejected')"/>
+            <field name="standby_rate" readonly="state not in ('draft', 'rejected')"/>
+            <field name="client_rate" readonly="state not in ('draft', 'rejected')"/>
+            <field name="client_standby_rate" readonly="state not in ('draft', 'rejected')"/>
+            <field name="minimum_quantity" readonly="state not in ('draft', 'rejected')"/>
+            <field name="includes_fuel" readonly="state not in ('draft', 'rejected')"/>
+          </group>
+          <group string="In force">
+            <field name="date_from" readonly="state not in ('draft', 'rejected')"/>
+            <field name="date_to" readonly="state not in ('draft', 'rejected')"/>
+          </group>
+          <group string="Approval">
+            <field name="submitted_by"/><field name="approved_by"/><field name="approved_at"/>
+          </group>
+        </group>
+        <notebook>
+          <page string="What the rate recovers" name="breakdown">
+            <p class="text-muted">Information only: how the rate was built. Projects are charged the rate.</p>
+            <group>
+              <field name="cost_ownership" readonly="state not in ('draft', 'rejected')"/>
+              <field name="cost_depreciation" readonly="state not in ('draft', 'rejected')"/>
+              <field name="cost_repairs" readonly="state not in ('draft', 'rejected')"/>
+              <field name="cost_insurance" readonly="state not in ('draft', 'rejected')"/>
+              <field name="cost_fuel" readonly="state not in ('draft', 'rejected')"/>
+            </group>
+          </page>
+          <page string="Notes" name="notes"><field name="note"/></page>
+        </notebook>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="equipment_rate_search" model="ir.ui.view"><field name="name">jakh.equipment.rate.search</field><field name="model">jakh.equipment.rate</field><field name="arch" type="xml">
+    <search>
+      <field name="resource_id"/><field name="category_id"/><field name="product_category_id"/>
+      <filter name="in_force" string="In force today"
+              domain="[('state', '=', 'approved'), ('date_from', '&lt;=', context_today().strftime('%Y-%m-%d')), '|', ('date_to', '=', False), ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+      <separator/>
+      <filter name="draft" string="Draft" domain="[('state', 'in', ('draft', 'rejected'))]"/>
+      <filter name="submitted" string="Waiting for approval" domain="[('state', '=', 'submitted')]"/>
+      <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+      <filter name="retired" string="Retired" domain="[('state', '=', 'retired')]"/>
+      <group>
+        <filter name="group_category" string="Equipment type or category" context="{'group_by': 'category_id'}"/>
+        <filter name="group_basis" string="Rate basis" context="{'group_by': 'basis'}"/>
+        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+      </group>
+    </search></field></record>
+  <record id="action_equipment_rates" model="ir.actions.act_window">
+    <field name="name">Internal rate cards</field>
+    <field name="res_model">jakh.equipment.rate</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="equipment_rate_search"/>
+    <field name="context">{'search_default_in_force': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No internal rate cards yet</p>
+      <p>Finance sets the rate projects are charged for company plant, per equipment category, type or machine, from a date. A booking freezes the rate in force when it is allocated.</p></field>
+  </record>
+  <menuitem id="menu_plant_setup" name="Set-up" parent="jakh_operations.menu_area_plant" sequence="80"/>
+  <menuitem id="menu_equipment_rates" name="Internal rate cards" parent="menu_plant_setup" action="action_equipment_rates" sequence="10"
+            groups="jakh_core.group_finance,jakh_core.group_project_manager,jakh_core.group_auditor"/>
+
+  <!-- The booking names the card whose terms it froze. -->
+  <record id="resource_assignment_form_rate" model="ir.ui.view"><field name="name">jakh.resource.assignment.form.rate</field><field name="model">jakh.resource.assignment</field>
+    <field name="inherit_id" ref="jakh_operations.resource_assignment_form"/><field name="arch" type="xml">
+      <xpath expr="//group[@name='rate_amounts']/field[@name='unit_rate']" position="before"><field name="rate_id"/></xpath>
+    </field></record>
+</odoo>

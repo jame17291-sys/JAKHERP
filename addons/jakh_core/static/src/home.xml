@@ -63,6 +63,58 @@
     </main>
   </t>
 
+  <t t-name="jakh_core.ReportHub">
+    <main class="jakh-area jakh-hub o_action" tabindex="-1">
+      <header class="jakh-area-heading">
+        <span class="jakh-home-icon"><i class="oi" data-icon="bar_chart" aria-hidden="true"/></span>
+        <div>
+          <h1 t-if="this.area" t-out="this.area.name"/>
+          <p class="jakh-hub-intro">Every report you can open, by subject. Each one opens where it lives.</p>
+        </div>
+      </header>
+      <div class="jakh-home-search jakh-hub-search" role="search">
+        <i class="oi" data-icon="search" aria-hidden="true"/>
+        <input type="search" class="form-control" placeholder="Search reports by name, purpose or who uses them"
+          aria-label="Search reports" t-att-value="this.state.query" t-on-input="this.onInput"/>
+      </div>
+      <p t-if="this.state.loading" class="text-muted jakh-hub-note" role="status">Loading your reports…</p>
+      <p t-elif="this.state.error" class="text-danger jakh-hub-note" role="alert" t-out="this.state.error"/>
+      <p t-elif="!this.count and !this.others.length" class="text-muted jakh-hub-note">No report is open to you yet. Your administrator decides what each job title sees.</p>
+      <p t-elif="!this.shown.length and !this.others.length" class="text-muted jakh-hub-note">No report matches. Try a shorter word.</p>
+      <div class="jakh-hub-sections">
+        <section t-foreach="this.shown" t-as="section" t-key="section.key" class="jakh-hub-section">
+          <h2><span t-out="section.label"/><small t-out="section.entries.length"/></h2>
+          <ul class="jakh-hub-list">
+            <li t-foreach="section.entries" t-as="entry" t-key="entry.code" class="jakh-hub-entry" t-att-data-code="entry.code">
+              <div class="jakh-hub-text">
+                <h3><span class="jakh-hub-code" t-out="entry.code"/><span t-out="entry.name"/></h3>
+                <p t-if="entry.purpose" class="jakh-hub-purpose" t-out="entry.purpose"/>
+                <p class="jakh-hub-meta">
+                  <span t-if="entry.audience"><strong>Who uses it:</strong> <t t-out="entry.audience"/></span>
+                  <span><strong>Where it lives:</strong> <t t-out="entry.where"/></span>
+                </p>
+                <ul class="jakh-hub-chips" aria-label="Shown as">
+                  <li t-foreach="entry.display" t-as="code" t-key="code" t-out="this.label(code)"/>
+                  <li t-foreach="entry.exports" t-as="code" t-key="code" class="jakh-hub-file" t-out="this.label(code)"/>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary jakh-hub-open" t-on-click="() => this.openEntry(entry)">Open<span class="visually-hidden"> <t t-out="entry.name"/></span></button>
+            </li>
+          </ul>
+        </section>
+        <section t-if="!this.state.loading and this.others.length" class="jakh-hub-section jakh-hub-others">
+          <h2><span>More in Reports</span><small t-out="this.others.length"/></h2>
+          <ul class="jakh-hub-list">
+            <li t-foreach="this.others" t-as="menu" t-key="menu.id" class="jakh-hub-entry">
+              <div class="jakh-hub-text"><h3 t-out="menu.name"/></div>
+              <button type="button" class="btn btn-secondary jakh-hub-open" t-on-click="() => this.open(menu)">Open<span class="visually-hidden"> <t t-out="menu.name"/></span></button>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </t>
+
   <t t-name="jakh_core.SearchButton">
     <button type="button" class="jakh-search-button" t-on-click="() => this.open()" title="Search menus and documents" aria-label="Search menus and documents">
       <i class="oi" data-icon="search" aria-hidden="true"/><span class="jakh-search-label">Search</span><kbd t-out="this.shortcut"/>

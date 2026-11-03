@@ -13,6 +13,8 @@ GUARANTEE_ROLES = ['group_manager', 'group_finance', 'group_commercial']
 DIARY_ROLES = ['group_manager', 'group_project_manager', 'group_technical', 'group_planner', 'group_quality']
 DIARY_APPROVERS = ['group_manager', 'group_project_manager']
 REMINDER_DAYS = 30
+# An in-process capability; RPC callers cannot forge workflow transitions with JSON context.
+_GUARANTEE_TRANSITION = object()
 
 
 class BankGuarantee(models.Model):
@@ -87,16 +89,16 @@ class BankGuarantee(models.Model):
         return super().create(values_list)
 
     def write(self, values):
-        if set(values) & self._server_fields and self.env.context.get('_jakh_guarantee_transition') is not True:
+        if set(values) & self._server_fields and self.env.context.get('_jakh_guarantee_transition') is not _GUARANTEE_TRANSITION:
             raise AccessError(_('Use the guarantee actions to change its status.'))
-        if self.env.context.get('_jakh_guarantee_transition') is not True:
+        if self.env.context.get('_jakh_guarantee_transition') is not _GUARANTEE_TRANSITION:
             require_role(self.env, GUARANTEE_ROLES)
             if self.filtered(lambda row: row.state != 'draft') and set(values) - self._live_fields:
                 raise UserError(_('An active or closed guarantee keeps its terms. Change only the expiry (a bank extension), the responsible person or notes.'))
             if 'expiry_date' in values and self.filtered(lambda row: row.state not in ('draft', 'active')):
                 raise UserError(_('Only an active guarantee can be extended.'))
         result = super().write(values)
-        if 'expiry_date' in values and self.env.context.get('_jakh_guarantee_transition') is not True:
+        if 'expiry_date' in values and self.env.context.get('_jakh_guarantee_transition') is not _GUARANTEE_TRANSITION:
             for row in self.filtered(lambda row: row.state == 'active'):
                 row._transition(expiry_reminded=False)
                 self.env['jakh.audit.event']._append(row.company_id, 'guarantee.extended', row, {'expiry_date': str(row.expiry_date)})
@@ -109,7 +111,7 @@ class BankGuarantee(models.Model):
 
     def _transition(self, **values):
         self.check_access('write')
-        result = self.with_context(_jakh_guarantee_transition=True).write(values)
+        result = self.with_context(_jakh_guarantee_transition=_GUARANTEE_TRANSITION).write(values)
         if 'state' in values:
             for row in self:
                 self.env['jakh.audit.event']._append(row.company_id, 'guarantee.' + row.state, row,

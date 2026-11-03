@@ -168,9 +168,14 @@ class LandedCost(models.Model):
                 account = accounts['stock_valuation'] if line.treatment == 'stock' else accounts['expense']
                 if not account:
                     raise UserError(_('Configure the stock valuation and expense accounts of %s.', product.display_name))
+                # Project cost carries the project's analytic account, as the bills of project orders do
+                # (_prepare_account_move_line), so the ledger-to-accounts reconciliation matches it.
+                analytic = False
+                if line.treatment == 'cost':
+                    project_account = line.wbs_id.project_id.account_id
+                    analytic = {str(project_account.id): 100} if project_account else line.purchase_line_id.analytic_distribution
                 items.append(item('%s · %s' % (data.description, line.purchase_line_id.display_name), account, line.amount,
-                                  product_id=product.id, jakh_landed_line_id=line.id,
-                                  analytic_distribution=line.purchase_line_id.analytic_distribution if line.treatment == 'cost' else False))
+                                  product_id=product.id, jakh_landed_line_id=line.id, analytic_distribution=analytic))
             move = self.env['account.move'].sudo().create({'move_type': 'entry', 'journal_id': data.journal_id.id, 'date': data.date,
                                                            'ref': '%s %s' % (data.name, data.description), 'company_id': data.company_id.id,
                                                            'line_ids': items})

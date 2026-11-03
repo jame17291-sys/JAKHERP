@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Transfers between sites (31 October 2026, plan E5): machines and returnable items move between projects and the
+       yard. Consent is taken on the transfer: the releasing project's manager, the receiving project's manager and the
+       plant team, a Director standing in (critique 10). Dispatch ends the releasing booking, arrival starts the
+       receiving one; the days in transit are charged to neither project. -->
+  <record id="equipment_transfer_list" model="ir.ui.view"><field name="name">jakh.equipment.transfer.list</field><field name="model">jakh.equipment.transfer</field><field name="arch" type="xml">
+    <list decoration-muted="state == 'cancelled'" decoration-info="state == 'submitted'" decoration-warning="state == 'in_transit'">
+      <field name="name"/><field name="from_project_id"/><field name="to_project_id"/><field name="planned_at"/>
+      <field name="dispatched_at" optional="show"/><field name="received_at" optional="show"/>
+      <field name="transport_mode" optional="hide"/><field name="transport_project_id" optional="hide"/>
+      <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+      <field name="state" widget="badge" decoration-success="state == 'received'" decoration-info="state in ('submitted', 'approved')"
+             decoration-warning="state == 'in_transit'"/>
+    </list></field></record>
+  <record id="equipment_transfer_form" model="ir.ui.view"><field name="name">jakh.equipment.transfer.form</field><field name="model">jakh.equipment.transfer</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_submit" type="object" string="Submit for consent" class="btn-primary" invisible="state != 'draft'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_release" type="object" string="Release (releasing project)" class="btn-primary"
+                invisible="state != 'submitted' or not needs_release or released_by" groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_accept" type="object" string="Accept (receiving project)" class="btn-primary"
+                invisible="state != 'submitted' or not needs_acceptance or accepted_by" groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_plant_approve" type="object" string="Approve (plant team)" class="btn-primary"
+                invisible="state != 'submitted' or not needs_plant_approval or plant_approved_by" groups="jakh_core.group_plant,jakh_core.group_manager"/>
+        <button name="action_return_to_draft" type="object" string="Send back to draft" invisible="state != 'submitted'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_dispatch" type="object" string="Dispatch" class="btn-primary" invisible="state != 'approved'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="The releasing bookings end now (or at the dispatch time entered) and are charged up to then. Dispatch?"/>
+        <button name="action_receive" type="object" string="Receive" class="btn-primary" invisible="state != 'in_transit'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="The receiving bookings start now (or at the arrival time entered). Receive?"/>
+        <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'submitted', 'approved')"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_cancel" type="object" string="Cancel in transit" invisible="state != 'in_transit'"
+                groups="jakh_core.group_plant,jakh_core.group_manager"
+                confirm="The machines and items go to the plant yard, booked to no project. Cancel the transfer?"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,in_transit,received"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+        <group>
+          <group string="From and to">
+            <field name="from_project_id" readonly="state != 'draft'" placeholder="The plant yard"/>
+            <field name="to_project_id" readonly="state != 'draft'" placeholder="The plant yard"/>
+            <field name="to_wbs_id" readonly="state != 'draft'" invisible="not to_project_id" required="to_project_id"/>
+            <field name="planned_at" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+          </group>
+          <group string="Transport">
+            <field name="transport_mode" readonly="state != 'draft'"/>
+            <field name="transport_charge_to" readonly="state != 'draft'" invisible="transport_mode != 'haulier'"/>
+            <field name="transport_project_id" invisible="transport_mode != 'haulier'"/>
+            <field name="transport_purchase_line_id" invisible="transport_mode != 'haulier'" readonly="state == 'cancelled'"
+                   groups="jakh_core.group_financial" options="{'no_create': True}"/>
+          </group>
+          <group string="Consent">
+            <field name="submitted_by"/>
+            <field name="request_id" invisible="not request_id"/><field name="request_consented" invisible="not request_id"/>
+            <field name="needs_release" invisible="1"/><field name="needs_acceptance" invisible="1"/><field name="needs_plant_approval" invisible="1"/>
+            <field name="released_by" invisible="not needs_release"/><field name="released_at" invisible="not needs_release"/>
+            <field name="accepted_by" invisible="not needs_acceptance"/><field name="accepted_at" invisible="not needs_acceptance"/>
+            <field name="plant_approved_by" invisible="not needs_plant_approval"/><field name="plant_approved_at" invisible="not needs_plant_approval"/>
+          </group>
+          <group string="Movement">
+            <field name="dispatched_at" readonly="state != 'approved'"/><field name="dispatched_by"/>
+            <field name="received_at" readonly="state != 'in_transit'"/><field name="received_by"/>
+          </group>
+        </group>
+        <notebook>
+          <page string="Machines and items" name="lines">
+            <!-- Approved, only the hours worked before leaving are entered, up to dispatch; the operator on the receiving
+                 project changes until arrival (each column says when it changes). -->
+            <field name="line_ids" readonly="state not in ('draft', 'submitted', 'approved', 'in_transit')" create="state == 'draft'"
+                   delete="state == 'draft'">
+              <list editable="bottom">
+                <field name="sequence" widget="handle" readonly="parent.state != 'draft'"/>
+                <field name="equipment_id" domain="[('jakh_registered', '=', True)]" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="product_id" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="lot_id" invisible="equipment_id" optional="show" options="{'no_create': True}" readonly="parent.state != 'draft'"/>
+                <field name="quantity" invisible="equipment_id" readonly="parent.state != 'draft'"/>
+                <field name="uom_id" invisible="equipment_id" optional="show"/>
+                <field name="tracking_class" optional="hide"/>
+                <field name="booked_until" invisible="product_id" readonly="parent.state != 'draft'"/>
+                <field name="capacity_percent" invisible="product_id" optional="hide" readonly="parent.state != 'draft'"/>
+                <field name="actual_hours_out" invisible="product_id" optional="show" readonly="parent.state not in ('draft', 'approved')"/>
+                <field name="operator_mode" invisible="product_id" optional="show"
+                       readonly="parent.state not in ('draft', 'submitted', 'approved', 'in_transit')"/>
+                <field name="operator_employee_id" invisible="product_id or operator_mode != 'own'" optional="show" options="{'no_create': True}"
+                       readonly="parent.state not in ('draft', 'submitted', 'approved', 'in_transit')"/>
+                <field name="return_due" invisible="equipment_id" optional="show" readonly="parent.state != 'draft'"/>
+                <field name="assignment_out_id" optional="show"/><field name="assignment_in_id" optional="show"/>
+              </list>
+            </field>
+          </page>
+          <page string="Condition" name="condition">
+            <group>
+              <field name="condition_out" readonly="state not in ('draft', 'approved')"/>
+              <field name="condition_in" readonly="state != 'in_transit'"/>
+            </group>
+          </page>
+        </notebook>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="equipment_transfer_search" model="ir.ui.view"><field name="name">jakh.equipment.transfer.search</field><field name="model">jakh.equipment.transfer</field><field name="arch" type="xml">
+    <search>
+      <field name="name"/><field name="from_project_id"/><field name="to_project_id"/>
+      <filter name="waiting" string="Waiting for consent" domain="[('state', '=', 'submitted')]"/>
+      <filter name="approved" string="To dispatch" domain="[('state', '=', 'approved')]"/>
+      <filter name="in_transit" string="In transit" domain="[('state', '=', 'in_transit')]"/>
+      <filter name="received" string="Received" domain="[('state', '=', 'received')]"/>
+      <filter name="no_haulage" string="Haulage not linked" groups="jakh_core.group_financial"
+              domain="[('transport_mode', '=', 'haulier'), ('transport_purchase_line_id', '=', False), ('state', 'not in', ('draft', 'cancelled'))]"/>
+      <separator/>
+      <filter name="planned" string="Planned arrival" date="planned_at"/>
+      <group>
+        <filter name="group_from" string="From project" context="{'group_by': 'from_project_id'}"/>
+        <filter name="group_to" string="To project" context="{'group_by': 'to_project_id'}"/>
+        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+      </group>
+    </search></field></record>
+  <record id="action_equipment_transfers" model="ir.actions.act_window">
+    <field name="name">Transfers between sites</field>
+    <field name="res_model">jakh.equipment.transfer</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="equipment_transfer_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No transfers yet</p>
+      <p>Move machines and returnable items between projects, from the yard or back to it. The releasing project's manager, the receiving project's manager and the plant team consent on the transfer. Dispatch ends the releasing booking; arrival starts the receiving one. Days in transit are charged to neither project.</p></field>
+  </record>
+
+  <!-- Items lent to projects and held at their returnable items on site: company stock outside the site store. -->
+  <record id="returnables_on_site_list" model="ir.ui.view"><field name="name">stock.quant.jakh.returnables.on.site</field><field name="model">stock.quant</field><field name="priority">90</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0">
+      <field name="jakh_returnable_project_id"/><field name="product_id"/><field name="product_categ_id" optional="show"/>
+      <field name="quantity" sum="Quantity"/><field name="uom_id" optional="show"/>
+      <field name="location_id" optional="hide"/><field name="company_id" optional="hide" groups="base.group_multi_company"/>
+    </list></field></record>
+  <record id="returnables_on_site_search" model="ir.ui.view"><field name="name">stock.quant.jakh.returnables.on.site.search</field><field name="model">stock.quant</field><field name="priority">90</field><field name="arch" type="xml">
+    <search>
+      <field name="jakh_returnable_project_id"/><field name="product_id"/>
+      <group>
+        <filter name="group_project" string="Project" context="{'group_by': 'jakh_returnable_project_id'}"/>
+        <filter name="group_product" string="Item" context="{'group_by': 'product_id'}"/>
+      </group>
+    </search></field></record>
+  <record id="action_returnables_on_site" model="ir.actions.act_window">
+    <field name="name">Returnable items on site</field>
+    <field name="res_model">stock.quant</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="returnables_on_site_list"/>
+    <field name="search_view_id" ref="returnables_on_site_search"/>
+    <!-- Opened through action_returnables_on_site_open, which shows the plant team, stores, Directors, Finance and
+         auditors every project's items; anyone else sees those of the projects they may read. -->
+    <field name="domain">[('jakh_returnable_project_id', 'access', 'read'), ('quantity', '!=', 0)]</field>
+    <field name="context">{'search_default_group_project': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No items on loan</p>
+      <p>Scaffold, props, fence panels and tools lent to projects by transfers. They stay company stock outside the site store, so material requests never issue them, and they are charged by quantity and days.</p></field>
+  </record>
+
+  <record id="action_returnables_on_site_open" model="ir.actions.server"><field name="name">Returnable items on site</field>
+    <field name="model_id" ref="stock.model_stock_quant"/><field name="state">code</field>
+    <field name="code">action = model.action_jakh_returnables_on_site()</field></record>
+
+  <!-- Returnable items lost or damaged on site (decision 11): the plant team confirms, Finance approves the cost. -->
+  <record id="returnable_writeoff_list" model="ir.ui.view"><field name="name">jakh.returnable.writeoff.list</field><field name="model">jakh.returnable.writeoff</field><field name="arch" type="xml">
+    <list decoration-muted="state == 'rejected'">
+      <field name="name"/><field name="project_id"/><field name="product_id"/><field name="quantity"/><field name="kind"/>
+      <field name="currency_id" column_invisible="1"/><field name="amount" groups="jakh_core.group_financial" sum="Charged"/>
+      <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state in ('submitted', 'confirmed')"/>
+    </list></field></record>
+  <record id="returnable_writeoff_form" model="ir.ui.view"><field name="name">jakh.returnable.writeoff.form</field><field name="model">jakh.returnable.writeoff</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_confirm" type="object" string="Confirm (plant team)" class="btn-primary" invisible="state != 'submitted'"
+                groups="jakh_core.group_plant,jakh_core.group_manager"/>
+        <button name="action_approve" type="object" string="Approve and charge" class="btn-primary" invisible="state != 'confirmed'"
+                groups="jakh_core.group_finance"/>
+        <button name="action_reject" type="object" string="Reject" invisible="state not in ('submitted', 'confirmed')"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_finance"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,confirmed,done"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+        <group>
+          <group>
+            <field name="project_id" readonly="state != 'draft'"/><field name="wbs_id" readonly="state != 'draft'"/>
+            <field name="product_id" readonly="state != 'draft'"/>
+            <field name="lot_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="quantity" readonly="state != 'draft'"/>
+            <field name="uom_id"/><field name="kind" readonly="state != 'draft'"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+          </group>
+          <group>
+            <field name="currency_id" invisible="1"/>
+            <field name="assessed_cost" groups="jakh_core.group_financial" invisible="kind != 'damaged'"
+                   readonly="state not in ('draft', 'submitted', 'confirmed')"/>
+            <field name="amount" groups="jakh_core.group_financial" invisible="state != 'done'"/>
+            <field name="feed_id" groups="jakh_core.group_financial" invisible="not feed_id"/>
+            <field name="submitted_by"/><field name="confirmed_by"/><field name="confirmed_at"/>
+            <field name="approved_by"/><field name="approved_at"/>
+          </group>
+        </group>
+        <group><field name="reason" readonly="state != 'draft'"/></group>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="returnable_writeoff_search" model="ir.ui.view"><field name="name">jakh.returnable.writeoff.search</field><field name="model">jakh.returnable.writeoff</field><field name="arch" type="xml">
+    <search>
+      <field name="name"/><field name="project_id"/><field name="product_id"/>
+      <filter name="to_confirm" string="To confirm" domain="[('state', '=', 'submitted')]"/>
+      <filter name="to_approve" string="To approve" domain="[('state', '=', 'confirmed')]"/>
+      <filter name="done" string="Charged" domain="[('state', '=', 'done')]"/>
+      <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/></group>
+    </search></field></record>
+  <record id="action_returnable_writeoffs" model="ir.actions.act_window">
+    <field name="name">Lost or damaged items</field>
+    <field name="res_model">jakh.returnable.writeoff</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="returnable_writeoff_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No lost or damaged items</p>
+      <p>Items lent to a project and lost, or damaged beyond fair wear, are charged to that project: their stock value when lost, their assessed repair cost when damaged. The plant team confirms what happened and Finance approves the cost.</p></field>
+  </record>
+
+  <!-- Monthly write-down of returnable stock over each category's useful life (decision 10): Finance posts it. -->
+  <record id="returnable_writedown_list" model="ir.ui.view"><field name="name">jakh.returnable.writedown.list</field><field name="model">jakh.returnable.writedown</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0">
+      <header>
+        <button name="action_jakh_prepare" type="object" string="Prepare last month's write-down" class="btn-primary" display="always"
+                groups="jakh_core.group_finance"/>
+      </header>
+      <field name="period_start"/><field name="name"/><field name="currency_id" column_invisible="1"/><field name="amount" sum="Write-down"/>
+      <field name="posted_by" optional="show"/><field name="company_id" optional="hide" groups="base.group_multi_company"/>
+      <field name="state" widget="badge" decoration-success="state == 'posted'" decoration-info="state == 'draft'"/>
+    </list></field></record>
+  <record id="returnable_writedown_form" model="ir.ui.view"><field name="name">jakh.returnable.writedown.form</field><field name="model">jakh.returnable.writedown</field><field name="arch" type="xml">
+    <form create="0" edit="0" delete="0">
+      <header>
+        <button name="action_post" type="object" string="Post" class="btn-primary" invisible="state != 'draft'" groups="jakh_core.group_finance"/>
+        <button name="action_prepare_again" type="object" string="Prepare again" invisible="state != 'draft'" groups="jakh_core.group_finance"/>
+        <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'" groups="jakh_core.group_finance"/>
+        <field name="state" widget="statusbar"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="name"/></h1></div>
+        <group>
+          <group><field name="period_start"/><field name="period_end"/><field name="company_id" groups="base.group_multi_company"/></group>
+          <group><field name="currency_id" invisible="1"/><field name="amount"/><field name="prepared_by"/><field name="posted_by"/>
+            <field name="posted_at"/><field name="account_move_id"/></group>
+        </group>
+        <field name="line_ids">
+          <list><field name="product_id"/><field name="useful_life_months"/><field name="months_before"/><field name="months_left"/><field name="quantity"/>
+            <field name="unit_cost_before"/><field name="unit_cost_after"/><field name="currency_id" column_invisible="1"/>
+            <field name="amount" sum="Write-down"/></list>
+        </field>
+        <group invisible="not note"><field name="note"/></group>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="action_returnable_writedowns" model="ir.actions.act_window">
+    <field name="name">Write-down of returnable items</field>
+    <field name="res_model">jakh.returnable.writedown</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No write-downs yet</p>
+      <p>Each month, returnable stock loses its unit cost divided by the months left of its category's useful life. The monthly run prepares the write-down; Finance posts it, which lowers the items' cost and posts the same amount from stock to the write-down account.</p></field>
+  </record>
+
+  <menuitem id="menu_plant_requests" name="Requests" parent="jakh_operations.menu_area_plant" sequence="8"/>
+  <menuitem id="menu_equipment_transfers" name="Transfers between sites" parent="menu_plant_requests" action="action_equipment_transfers" sequence="20"
+            groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_returnables_on_site" name="Returnable items on site" parent="jakh_operations.menu_plant_registers" action="action_returnables_on_site_open"
+            sequence="30"
+            groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_storekeeper,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_returnable_writeoffs" name="Lost or damaged items" parent="jakh_operations.menu_plant_registers" action="action_returnable_writeoffs"
+            sequence="40"
+            groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_returnable_writedowns" name="Write-down of returnable items" parent="menu_plant_charges" action="action_returnable_writedowns"
+            sequence="30" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+
+  <!-- Finance's settings for items lent to projects, and the plant yard. -->
+  <record id="purchase_settings_returnables" model="ir.ui.view"><field name="name">res.config.settings.jakh.returnables</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="jakh_operations.purchase_settings_budget"/><field name="arch" type="xml">
+      <xpath expr="//block[@name='jakh_plant_hire']" position="inside">
+        <setting string="Plant yard" help="Where machines and items transferred back to the yard are held, and where loans to projects leave from.">
+          <field name="jakh_plant_yard_location_id"/>
+        </setting>
+        <setting string="Returnable items charged to projects" groups="jakh_core.group_finance"
+                 help="The journal, the project cost account and the recovery (expense) account of internal hire charges for items lent to projects, and of damage charged to them.">
+          <div class="content-group">
+            <div class="row"><label for="jakh_returnable_journal_id" class="col-lg-4 o_light_label"/><field name="jakh_returnable_journal_id"/></div>
+            <div class="row"><label for="jakh_returnable_expense_account_id" class="col-lg-4 o_light_label"/><field name="jakh_returnable_expense_account_id"/></div>
+            <div class="row"><label for="jakh_returnable_recovery_account_id" class="col-lg-4 o_light_label"/><field name="jakh_returnable_recovery_account_id"/></div>
+          </div>
+        </setting>
+        <setting string="Tools assigned to projects" groups="jakh_core.group_finance"
+                 help="Tools counted by quantity are charged once when they arrive on a project: a share of their unit cost per item, at most the cap.">
+          <div class="content-group">
+            <div class="row"><label for="jakh_tool_assignment_percent" class="col-lg-4 o_light_label"/><field name="jakh_tool_assignment_percent"/></div>
+            <div class="row"><label for="jakh_tool_assignment_cap" class="col-lg-4 o_light_label"/><field name="jakh_tool_assignment_cap"/></div>
+          </div>
+        </setting>
+        <setting string="Lost items and write-down" groups="jakh_core.group_finance"
+                 help="Where lost items are written off to (a location with an expense valuation account), and the expense account of the monthly write-down of returnable stock.">
+          <div class="content-group">
+            <div class="row"><label for="jakh_returnable_loss_location_id" class="col-lg-4 o_light_label"/><field name="jakh_returnable_loss_location_id"/></div>
+            <div class="row"><label for="jakh_returnable_writedown_account_id" class="col-lg-4 o_light_label"/><field name="jakh_returnable_writedown_account_id"/></div>
+          </div>
+        </setting>
+      </xpath>
+    </field></record>
+
+  <!-- The useful life of returnable items, which Finance sets per product category (decision 10). -->
+  <record id="product_category_form_useful_life" model="ir.ui.view"><field name="name">product.category.form.jakh.useful.life</field><field name="model">product.category</field>
+    <field name="inherit_id" ref="jakh_operations.product_category_form_cost_type"/><field name="arch" type="xml">
+      <xpath expr="//field[@name='jakh_is_transport']" position="after">
+        <field name="jakh_useful_life_months" groups="jakh_core.group_finance"/>
+      </xpath>
+    </field></record>
+
+  <!-- Internal hire charges also charge items lent to projects. -->
+  <record id="resource_charge_list_items" model="ir.ui.view"><field name="name">jakh.resource.charge.list.items</field><field name="model">jakh.resource.charge</field>
+    <field name="inherit_id" ref="resource_charge_list"/><field name="arch" type="xml">
+      <xpath expr="//field[@name='equipment_id']" position="before"><field name="kind" optional="show"/></xpath>
+      <xpath expr="//field[@name='equipment_id']" position="after"><field name="product_id" optional="show"/></xpath>
+    </field></record>
+  <record id="resource_charge_form_items" model="ir.ui.view"><field name="name">jakh.resource.charge.form.items</field><field name="model">jakh.resource.charge</field>
+    <field name="inherit_id" ref="resource_charge_form"/><field name="arch" type="xml">
+      <xpath expr="//field[@name='assignment_id']" position="before"><field name="kind"/></xpath>
+      <xpath expr="//field[@name='equipment_id']" position="after">
+        <field name="product_id" invisible="not product_id"/><field name="stock_location_id" invisible="not stock_location_id"/>
+        <field name="transfer_line_id" invisible="not transfer_line_id"/>
+      </xpath>
+    </field></record>
+  <record id="resource_charge_search_items" model="ir.ui.view"><field name="name">jakh.resource.charge.search.items</field><field name="model">jakh.resource.charge</field>
+    <field name="inherit_id" ref="resource_charge_search"/><field name="arch" type="xml">
+      <xpath expr="//filter[@name='corrections']" position="before">
+        <filter name="items" string="Items lent to projects" domain="[('kind', '!=', 'hire')]"/>
+      </xpath>
+    </field></record>
+</odoo>

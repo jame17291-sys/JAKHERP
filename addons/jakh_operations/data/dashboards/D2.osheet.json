@@ -1,0 +1,235 @@
+{
+  "version": "19.3.10",
+  "sheets": [
+    {
+      "id": "dashboard",
+      "name": "Project control",
+      "colNumber": 12,
+      "rowNumber": 90,
+      "cells": {
+        "A1": "=_t(\"Project control\")",
+        "A2": "=_t(\"Your permitted records only\")",
+        "A20": "=PIVOT(1,50,true,true)"
+      },
+      "figures": [
+        {
+          "id": "D2.osheet-as-of",
+          "tag": "chart",
+          "col": 0,
+          "row": 0,
+          "width": 310,
+          "height": 75,
+          "offset": {
+            "x": 0,
+            "y": 60
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "As of"
+            },
+            "keyValue": "Data!B3",
+            "humanize": false,
+            "chartId": "D2.osheet-as-of",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D2-budget",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Budget"
+            },
+            "keyValue": "Data!A5",
+            "humanize": true,
+            "chartId": "D2-budget",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D2-commitment",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 330,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Commitment"
+            },
+            "keyValue": "Data!C5",
+            "humanize": true,
+            "chartId": "D2-commitment",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D2-actual",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 300
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Actual"
+            },
+            "keyValue": "Data!E5",
+            "humanize": true,
+            "chartId": "D2-actual",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D2-certified",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 330,
+            "y": 300
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Certified"
+            },
+            "keyValue": "Data!G5",
+            "humanize": true,
+            "chartId": "D2-certified",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        }
+      ],
+      "merges": [],
+      "cols": {
+        "0": {
+          "size": 280
+        }
+      },
+      "rows": {},
+      "backgroundColor": "#F9FAFB",
+      "areGridLinesVisible": false,
+      "formats": {
+        "B3": 11
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "isVisible": false,
+      "colNumber": 10,
+      "rowNumber": 30,
+      "cells": {
+        "B3": "=NOW()",
+        "A5": "=PIVOT.VALUE(1,\"budget\")",
+        "C5": "=PIVOT.VALUE(1,\"commitment\")",
+        "E5": "=PIVOT.VALUE(1,\"actual\")",
+        "G5": "=PIVOT.VALUE(1,\"certified\")"
+      },
+      "styles": {},
+      "formats": {
+        "B3": 11
+      },
+      "figures": [],
+      "merges": []
+    }
+  ],
+  "pivots": {
+    "1": {
+      "type": "ODOO",
+      "id": "1",
+      "formulaId": "1",
+      "model": "jakh.project.cost.analysis",
+      "name": "Project control",
+      "domain": [],
+      "context": {},
+      "fieldMatching": {
+        "project": {
+          "chain": "project_id",
+          "type": "many2one"
+        }
+      },
+      "measures": [
+        {
+          "id": "budget",
+          "fieldName": "budget"
+        },
+        {
+          "id": "commitment",
+          "fieldName": "commitment"
+        },
+        {
+          "id": "actual",
+          "fieldName": "actual"
+        },
+        {
+          "id": "certified",
+          "fieldName": "certified"
+        }
+      ],
+      "rows": [
+        {
+          "fieldName": "project_id"
+        }
+      ],
+      "columns": []
+    }
+  },
+  "pivotNextId": 2,
+  "globalFilters": [
+    {
+      "id": "project",
+      "type": "relation",
+      "label": "Project",
+      "modelName": "project.project",
+      "defaultValueDisplayNames": []
+    }
+  ],
+  "lists": {},
+  "listNextId": 1,
+  "styles": {},
+  "formats": {
+    "11": "yyyy-mm-dd hh:mm"
+  },
+  "borders": {},
+  "settings": {},
+  "revisionId": "START_REVISION"
+}

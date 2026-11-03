@@ -75,8 +75,8 @@
   <menuitem id="menu_schedule_activities" name="Schedule activities" parent="menu_schedule" action="action_schedule_activities" sequence="1"/>
   <menuitem id="menu_schedule_imports" name="Schedule imports (P6 / MS Project)" parent="menu_schedule" action="action_schedule_imports" sequence="2"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
-  <!-- Progress from P6 or MS Project now sits with the schedule. -->
-  <menuitem id="menu_schedule_progress" name="Progress updates" parent="menu_schedule" action="action_schedule_progress" sequence="3"
+  <!-- Progress from P6 or MS Project sits with the schedule; this is its only menu definition. -->
+  <menuitem id="menu_schedule_progress" name="Schedule progress" parent="menu_schedule" action="action_schedule_progress" sequence="3"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_planner"/>
 
   <record id="project_schedule" model="ir.ui.view"><field name="name">project.project.jakh.schedule</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/><field name="arch" type="xml">

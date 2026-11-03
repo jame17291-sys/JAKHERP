@@ -1,0 +1,69 @@
+<odoo>
+  <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
+       Approvals, the business audit, dashboards and the native reports of the apps JAKH is built on.
+       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Names equal the menu or native action they open: one name per report. -->
+  <record id="report_f03" model="jakh.report.catalogue">
+    <field name="code">F03</field><field name="name">Invoice Analysis</field><field name="section">cash_finance</field>
+    <field name="purpose">Invoiced amounts by customer, supplier, product and month. Cashflow Analysis and Analytic Report sit beside it.</field>
+    <field name="audience">Finance</field>
+    <field name="home_menu_id" ref="account.menu_action_account_invoice_report_all"/><field name="display">pivot,graph,list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_p02" model="jakh.report.catalogue">
+    <field name="code">P02</field><field name="name">Purchase Analysis</field><field name="section">procurement</field>
+    <field name="purpose">Ordered, received and billed quantities and amounts by supplier and product.</field>
+    <field name="audience">Procurement</field>
+    <field name="home_menu_id" ref="purchase.purchase_report"/><field name="display">pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_s04" model="jakh.report.catalogue">
+    <field name="code">S04</field><field name="name">Moves Analysis</field><field name="section">stores</field>
+    <field name="purpose">Stock moves by product, location and date; valuation sits beside it.</field>
+    <field name="audience">Stores, Finance</field>
+    <field name="home_menu_id" ref="stock.stock_move_menu"/><field name="display">pivot,graph,list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_t03" model="jakh.report.catalogue">
+    <field name="code">T03</field><field name="name">Pipeline Analysis</field><field name="section">tender</field>
+    <field name="purpose">Opportunities by stage, owner and expected value.</field>
+    <field name="audience">Business development</field>
+    <field name="home_menu_id" ref="crm.crm_opportunity_report_menu"/><field name="display">pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_z02" model="jakh.report.catalogue">
+    <field name="code">Z02</field><field name="name">Saved Dashboards</field><field name="section">system</field>
+    <field name="purpose">Dashboards published for your job title.</field>
+    <field name="audience">Each job title</field>
+    <field name="action_ref">spreadsheet_dashboard.ir_actions_dashboard_action</field><field name="display">spreadsheet</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_z03" model="jakh.report.catalogue">
+    <field name="code">Z03</field><field name="name">My Dashboard</field><field name="section">system</field>
+    <field name="purpose">Your own page of lists, pivots and graphs added from any screen.</field>
+    <field name="audience">Everyone</field>
+    <field name="action_ref">board.open_board_my_dash_action</field><field name="display">board</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_z05" model="jakh.report.catalogue">
+    <field name="code">Z05</field><field name="name">Approval history</field><field name="section">system</field>
+    <field name="purpose">Approval requests and how long each step waited.</field>
+    <field name="audience">Director, administrators</field>
+    <field name="home_menu_id" ref="menu_approval_requests"/><field name="display">list,pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
+  </record>
+  <record id="report_z06" model="jakh.report.catalogue">
+    <field name="code">Z06</field><field name="name">Business Audit</field><field name="section">system</field>
+    <field name="purpose">Who did what to which business record, and when.</field>
+    <field name="audience">Auditors</field>
+    <field name="home_menu_id" ref="menu_audit"/><field name="display">list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_z07" model="jakh.report.catalogue">
+    <field name="code">Z07</field><field name="name">Report usage</field><field name="section">system</field>
+    <field name="purpose">Which reports are opened, by whom and how often.</field>
+    <field name="audience">Administrators</field>
+    <field name="display">pivot</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+</odoo>

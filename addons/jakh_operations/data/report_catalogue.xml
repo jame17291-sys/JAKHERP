@@ -1,0 +1,335 @@
+<odoo>
+  <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
+       The project-control, commercial, finance, procurement, stores and subcontract reports, and the reports hub's own datasets and controls.
+       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Names equal the menu or native action they open: one name per report. -->
+  <record id="report_e01" model="jakh.report.catalogue">
+    <field name="code">E01</field><field name="name">Portfolio health</field><field name="section">executive</field>
+    <field name="purpose">Budget, cost, forecast, contract value, margin, fade and indices of every active project, refreshed every hour.</field>
+    <field name="audience">Director, CFO, project managers (own projects)</field>
+    <field name="home_menu_id" ref="menu_portfolio_summary"/><field name="display">list,pivot</field>
+    <field name="level">company</field><field name="frequency">hourly</field><field name="status">standard</field><field name="plan_status">improve</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>Forecast margin = revised contract value − forecast at completion. Fade = forecast margin − original margin; negative is worse than tendered.</p><p>CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value; above 1 is good. Figures as of the last hourly refresh.</p></field>
+  </record>
+  <record id="report_e02" model="jakh.report.catalogue">
+    <field name="code">E02</field><field name="name">Project exceptions</field><field name="section">executive</field>
+    <field name="purpose">Open and escalated breaches of the approved project threshold rules.</field>
+    <field name="audience">Project managers, Director</field>
+    <field name="home_menu_id" ref="menu_project_threshold_alerts"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">move</field>
+  </record>
+  <record id="report_e03" model="jakh.report.catalogue">
+    <field name="code">E03</field><field name="name">Executive dashboard</field><field name="section">executive</field>
+    <field name="purpose">One certified dashboard of the portfolio for the directors.</field>
+    <field name="audience">Director, CFO</field>
+    <field name="display">spreadsheet</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_e04" model="jakh.report.catalogue">
+    <field name="code">E04</field><field name="name">Backlog and revenue forecast</field><field name="section">executive</field>
+    <field name="purpose">Contract value still to be earned and when it is expected.</field>
+    <field name="audience">Director, CFO</field>
+    <field name="display">pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_c01" model="jakh.report.catalogue">
+    <field name="code">C01</field><field name="name">Project cost &amp; forecast (CVR)</field><field name="section">project_cost</field>
+    <field name="purpose">Budget, commitments, actual cost, forecast and margin by WBS line for one project at a date.</field>
+    <field name="audience">Project managers, quantity surveyors, Director, Finance, planners, auditors</field>
+    <field name="home_menu_id" ref="menu_project_control_report"/><field name="display">form,pivot,graph</field><field name="exports">xlsx,pdf</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
+  </record>
+  <record id="report_c02" model="jakh.report.catalogue">
+    <field name="code">C02</field><field name="name">Budget vs committed vs actual by cost type</field><field name="section">project_cost</field>
+    <field name="purpose">Revised budget, committed, received and actual cost by project, WBS line, BOQ item, cost type, cost source and month.</field>
+    <field name="audience">Project managers, quantity surveyors, Finance</field>
+    <field name="home_menu_id" ref="menu_cost_by_type"/><field name="display">pivot,graph,list</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">merge</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>Revised budget = WBS budget + approved budget revisions, as in the CVR. Budget its budget lines do not break down, revisions without a cost type and revenue sit under "Not by cost type", so totals equal the CVR.</p><p>Costs recorded before 31 October 2026 show the cost source read from their source document.</p></field>
+  </record>
+  <record id="report_c03" model="jakh.report.catalogue">
+    <field name="code">C03</field><field name="name">Cost ledger detail</field><field name="section">project_cost</field>
+    <field name="purpose">Each commitment and cost fact, by supplier, source and machine.</field>
+    <field name="audience">Finance, quantity surveyors</field>
+    <field name="home_menu_id" ref="menu_commitments_by_supplier"/><field name="display">pivot,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">merge</field>
+  </record>
+  <record id="report_c04" model="jakh.report.catalogue">
+    <field name="code">C04</field><field name="name">BOQ &amp; building cost report</field><field name="section">project_cost</field>
+    <field name="purpose">Cost, progress and billing by BOQ item, building and location.</field>
+    <field name="audience">Project managers, quantity surveyors, planners</field>
+    <field name="home_menu_id" ref="menu_construction_reports"/><field name="display">form</field><field name="exports">xlsx,pdf</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">keep</field>
+  </record>
+  <record id="report_c05" model="jakh.report.catalogue">
+    <field name="code">C05</field><field name="name">Month-end cost history</field><field name="section">project_cost</field>
+    <field name="purpose">Each month's approved cost snapshot of every project and its movement against the month before.</field>
+    <field name="audience">Project managers, quantity surveyors, Finance</field>
+    <field name="home_menu_id" ref="menu_cost_snapshots"/><field name="display">list,pivot,graph,form</field><field name="exports">xlsx,pdf</field>
+    <field name="level">project</field><field name="frequency">monthly</field><field name="status">standard</field><field name="plan_status">merge</field>
+  </record>
+  <record id="report_c06" model="jakh.report.catalogue">
+    <field name="code">C06</field><field name="name">Earned value and S-curve</field><field name="section">project_cost</field>
+    <field name="purpose">Planned value, earned value and actual cost over time from the month-end snapshots.</field>
+    <field name="audience">Project managers, planners</field>
+    <field name="home_menu_id" ref="menu_earned_value"/><field name="display">graph,pivot,list</field>
+    <field name="level">project</field><field name="frequency">monthly</field><field name="status">standard</field><field name="plan_status">build</field>
+    <field name="kpi_notes" type="html"><p>Planned and earned value from the latest accepted schedule progress of each WBS line at the month end; actual cost from the ledger. All three are to date, so the months draw an S-curve.</p><p>CPI = earned value ÷ actual cost and SPI = earned value ÷ planned value; above 1 is good. Recorded with month-end snapshots from November 2026.</p></field>
+  </record>
+  <record id="report_c08" model="jakh.report.catalogue">
+    <field name="code">C08</field><field name="name">Labour &amp; plant actual feeds</field><field name="section">project_cost</field>
+    <field name="purpose">Accepted labour and plant cost charged to each project and WBS line.</field>
+    <field name="audience">Finance, project managers</field>
+    <field name="home_menu_id" ref="menu_actual_feeds"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_c09" model="jakh.report.catalogue">
+    <field name="code">C09</field><field name="name">Building &amp; location budgets</field><field name="section">project_cost</field>
+    <field name="purpose">Reviewed budgets by building and location.</field>
+    <field name="audience">Project managers, quantity surveyors</field>
+    <field name="home_menu_id" ref="menu_location_budgets"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_c10" model="jakh.report.catalogue">
+    <field name="code">C10</field><field name="name">Overhead allocation</field><field name="section">project_cost</field>
+    <field name="purpose">Overheads charged to projects and how they were shared.</field>
+    <field name="audience">Finance</field>
+    <field name="home_menu_id" ref="menu_cost_allocations"/><field name="display">list,form</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_c11" model="jakh.report.catalogue">
+    <field name="code">C11</field><field name="name">Project-control audit</field><field name="section">project_cost</field>
+    <field name="purpose">Every project-control fact with its source document, for audit.</field>
+    <field name="audience">Auditors, Finance</field>
+    <field name="home_menu_id" ref="menu_control_entries"/><field name="display">list,pivot,graph</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">keep</field>
+  </record>
+  <record id="report_k01" model="jakh.report.catalogue">
+    <field name="code">K01</field><field name="name">Variations</field><field name="section">commercial</field>
+    <field name="purpose">The variation register: instructed, priced and approved variations and their value.</field>
+    <field name="audience">Quantity surveyors, project managers, Director</field>
+    <field name="home_menu_id" ref="menu_variations"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">merge</field>
+  </record>
+  <record id="report_k02" model="jakh.report.catalogue">
+    <field name="code">K02</field><field name="name">Unbilled certificates</field><field name="section">commercial</field>
+    <field name="purpose">Approved certificates not yet invoiced, and their age.</field>
+    <field name="audience">Commercial team, Finance</field>
+    <field name="home_menu_id" ref="menu_unbilled_reports"/><field name="display">form</field><field name="exports">xlsx,pdf</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">keep</field>
+  </record>
+  <record id="report_k03" model="jakh.report.catalogue">
+    <field name="code">K03</field><field name="name">Payment certificate register</field><field name="section">commercial</field>
+    <field name="purpose">Certified value, retention, advance recovery and net amount by contract and month.</field>
+    <field name="audience">Commercial team, Finance</field>
+    <field name="home_menu_id" ref="menu_certificate_register"/><field name="display">pivot,graph,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_k04" model="jakh.report.catalogue">
+    <field name="code">K04</field><field name="name">Retention receivable and payable</field><field name="section">commercial</field>
+    <field name="purpose">Retention held by clients and held from subcontractors, and when it is due.</field>
+    <field name="audience">Finance, commercial team</field>
+    <field name="display">pivot</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_k05" model="jakh.report.catalogue">
+    <field name="code">K05</field><field name="name">Advance recovery and guarantee balance</field><field name="section">commercial</field>
+    <field name="purpose">Advances paid and recovered, and the guarantees that still cover them.</field>
+    <field name="audience">Finance, commercial team</field>
+    <field name="home_menu_id" ref="menu_advance_recovery"/><field name="display">list,graph,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+    <field name="kpi_notes" type="html"><p>Recovered = what approved certificates deducted, shared over a contract's advances oldest first. Not yet recovered = advance − recovered: what its guarantee may be reduced to.</p><p>Recovery starts and ends at the contract's thresholds (shares of the original contract value); with none set, every certificate recovers at the recovery rate. A guarantee expiring within 28 days while its advance is not recovered needs extending.</p></field>
+  </record>
+  <record id="report_k06" model="jakh.report.catalogue">
+    <field name="code">K06</field><field name="name">Guarantees &amp; bonds</field><field name="section">commercial</field>
+    <field name="purpose">Bank guarantees and bonds with their expiry dates.</field>
+    <field name="audience">Finance, commercial team</field>
+    <field name="home_menu_id" ref="menu_bank_guarantees"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
+  </record>
+  <record id="report_k07" model="jakh.report.catalogue">
+    <field name="code">K07</field><field name="name">Claims</field><field name="section">commercial</field>
+    <field name="purpose">The claims and extension-of-time register.</field>
+    <field name="audience">Quantity surveyors, project managers</field>
+    <field name="home_menu_id" ref="menu_claims"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_k08" model="jakh.report.catalogue">
+    <field name="code">K08</field><field name="name">Change events</field><field name="section">commercial</field>
+    <field name="purpose">Possible changes logged before they become variations or claims.</field>
+    <field name="audience">Quantity surveyors</field>
+    <field name="home_menu_id" ref="menu_change_events"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_k09" model="jakh.report.catalogue">
+    <field name="code">K09</field><field name="name">Final accounts &amp; closeout</field><field name="section">commercial</field>
+    <field name="purpose">Final account and closeout status of each project.</field>
+    <field name="audience">Commercial team, Finance</field>
+    <field name="home_menu_id" ref="menu_project_final_accounts"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_k10" model="jakh.report.catalogue">
+    <field name="code">K10</field><field name="name">WIP schedule</field><field name="section">commercial</field>
+    <field name="purpose">Earned revenue against billing each month: over- and under-billing.</field>
+    <field name="audience">CFO, Finance</field>
+    <field name="home_menu_id" ref="menu_wip_schedule"/><field name="display">list,pivot</field><field name="exports">xlsx,pdf</field>
+    <field name="level">company</field><field name="frequency">monthly</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>Percent complete = actual cost ÷ forecast at completion (cost to cost), at most 100%. Revenue earned = contract value × percent complete.</p><p>Over-billing = billed beyond revenue earned; under-billing = revenue earned not yet billed. Locked with the month's approved snapshot; a management schedule, not a statutory revenue measurement.</p></field>
+  </record>
+  <record id="report_f01" model="jakh.report.catalogue">
+    <field name="code">F01</field><field name="name">Financial statements</field><field name="section">cash_finance</field>
+    <field name="purpose">Trial balance, ledger, profit and loss, balance sheet, ageing and company cash flow.</field>
+    <field name="audience">Finance, auditors, Director</field>
+    <field name="home_menu_id" ref="menu_financial_report"/><field name="display">form</field><field name="exports">csv,xlsx,pdf</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">merge</field>
+  </record>
+  <record id="report_f02" model="jakh.report.catalogue">
+    <field name="code">F02</field><field name="name">Project cash flow</field><field name="section">cash_finance</field>
+    <field name="purpose">Cash in and out of a project, forecast and actual.</field>
+    <field name="audience">Project managers, Finance</field>
+    <field name="home_menu_id" ref="menu_cashflow_report"/><field name="display">form</field><field name="exports">xlsx,pdf</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
+  </record>
+  <record id="report_f04" model="jakh.report.catalogue">
+    <field name="code">F04</field><field name="name">Rolling 13-week company cash forecast</field><field name="section">cash_finance</field>
+    <field name="purpose">Company cash expected week by week for the next quarter.</field>
+    <field name="audience">CFO</field>
+    <field name="display">graph,list</field>
+    <field name="level">company</field><field name="frequency">weekly</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_f05" model="jakh.report.catalogue">
+    <field name="code">F05</field><field name="name">VAT summary by return box</field><field name="section">cash_finance</field>
+    <field name="purpose">Posted amounts and VAT by box of the UAE VAT return, as working figures for the accountant; not a filing.</field>
+    <field name="audience">Finance</field>
+    <field name="home_menu_id" ref="menu_vat_summary"/><field name="display">pivot,list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>Amounts come from the tax tags on posted journal items and are signed as the return shows them. Check them against the return before filing outside JAKH.</p></field>
+  </record>
+  <record id="report_p01" model="jakh.report.catalogue">
+    <field name="code">P01</field><field name="name">Requisition analysis</field><field name="section">procurement</field>
+    <field name="purpose">Requisitions by project, status and required month, with the budget they reserve.</field>
+    <field name="audience">Procurement, project managers</field>
+    <field name="home_menu_id" ref="menu_requisition_analysis"/><field name="display">pivot,graph,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_p03" model="jakh.report.catalogue">
+    <field name="code">P03</field><field name="name">Open commitments and overdue deliveries</field><field name="section">procurement</field>
+    <field name="purpose">Ordered but not yet received, and deliveries past their date.</field>
+    <field name="audience">Procurement, project managers</field>
+    <field name="display">list,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_p04" model="jakh.report.catalogue">
+    <field name="code">P04</field><field name="name">Landed costs</field><field name="section">procurement</field>
+    <field name="purpose">Freight, duty and other costs added to received goods.</field>
+    <field name="audience">Finance, procurement</field>
+    <field name="home_menu_id" ref="menu_landed_costs"/><field name="display">list,form</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_p06" model="jakh.report.catalogue">
+    <field name="code">P06</field><field name="name">Supplier performance</field><field name="section">procurement</field>
+    <field name="purpose">Delivery on time, quality and price of each supplier.</field>
+    <field name="audience">Procurement, Director</field>
+    <field name="display">pivot</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_s01" model="jakh.report.catalogue">
+    <field name="code">S01</field><field name="name">Site store stock by project</field><field name="section">stores</field>
+    <field name="purpose">Stock held at each project's site store, including returnables on loan.</field>
+    <field name="audience">Storekeepers, project managers</field>
+    <field name="display">pivot,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_s02" model="jakh.report.catalogue">
+    <field name="code">S02</field><field name="name">Material issues to projects</field><field name="section">stores</field>
+    <field name="purpose">Quantity and value of material issued to each project and WBS line, by product.</field>
+    <field name="audience">Project managers, quantity surveyors</field>
+    <field name="display">pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_s03" model="jakh.report.catalogue">
+    <field name="code">S03</field><field name="name">Material budget against issues</field><field name="section">stores</field>
+    <field name="purpose">Budgeted material against what has been issued to each project.</field>
+    <field name="audience">Project managers, procurement, stores</field>
+    <field name="home_menu_id" ref="menu_material_use"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">keep</field>
+  </record>
+  <record id="report_s06" model="jakh.report.catalogue">
+    <field name="code">S06</field><field name="name">Slow-moving stock and count variance</field><field name="section">stores</field>
+    <field name="purpose">Stock that has not moved and differences found at counts.</field>
+    <field name="audience">Stores, Finance</field>
+    <field name="display">pivot</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_q03" model="jakh.report.catalogue">
+    <field name="code">Q03</field><field name="name">Labour &amp; plant allocation</field><field name="section">plant</field>
+    <field name="purpose">The bookings plan: which crews and machines are allocated to which project, and when.</field>
+    <field name="audience">Plant team, project managers</field>
+    <field name="home_menu_id" ref="menu_resource_assignments"/><field name="display">calendar,list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
+  </record>
+  <record id="report_u01" model="jakh.report.catalogue">
+    <field name="code">U01</field><field name="name">Subcontract service entries</field><field name="section">subcontracts</field>
+    <field name="purpose">Accepted subcontract work by subcontractor, project and month.</field>
+    <field name="audience">Commercial team</field>
+    <field name="home_menu_id" ref="menu_ses"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_u02" model="jakh.report.catalogue">
+    <field name="code">U02</field><field name="name">Subcontractor account statement</field><field name="section">subcontracts</field>
+    <field name="purpose">Each subcontractor's certified, paid, retained and recovered amounts.</field>
+    <field name="audience">Commercial team, Finance</field>
+    <field name="display">pivot</field><field name="exports">pdf</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_u03" model="jakh.report.catalogue">
+    <field name="code">U03</field><field name="name">Supplier certificates</field><field name="section">subcontracts</field>
+    <field name="purpose">Payment certificates of subcontractors and suppliers.</field>
+    <field name="audience">Commercial team, Finance</field>
+    <field name="home_menu_id" ref="menu_subcontract_payment_certificates"/><field name="display">list,form</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_u04" model="jakh.report.catalogue">
+    <field name="code">U04</field><field name="name">Subcontractor compliance expiry</field><field name="section">subcontracts</field>
+    <field name="purpose">Licences, insurances and approvals of subcontractors that are expiring.</field>
+    <field name="audience">Commercial team</field>
+    <field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_h01" model="jakh.report.catalogue">
+    <field name="code">H01</field><field name="name">Schedule progress</field><field name="section">site_quality</field>
+    <field name="purpose">Accepted progress and earned value by WBS line from the schedule.</field>
+    <field name="audience">Planners, project managers</field>
+    <field name="home_menu_id" ref="menu_schedule_progress"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_h02" model="jakh.report.catalogue">
+    <field name="code">H02</field><field name="name">Site diary analysis</field><field name="section">site_quality</field>
+    <field name="purpose">Manpower, equipment on site and hours lost by project and month, from the site diaries.</field>
+    <field name="audience">Project managers, planners</field>
+    <field name="home_menu_id" ref="menu_site_diary_analysis"/><field name="display">pivot,graph,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_z01" model="jakh.report.catalogue">
+    <field name="code">Z01</field><field name="name">Scheduled reports</field><field name="section">system</field>
+    <field name="purpose">Reports generated on a schedule and their deliveries in JAKH.</field>
+    <field name="audience">Project managers, Finance</field>
+    <field name="home_menu_id" ref="menu_report_schedules"/><field name="display">list,form</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
+  </record>
+  <record id="report_z08" model="jakh.report.catalogue">
+    <field name="code">Z08</field><field name="name">Ledger-to-accounts reconciliation</field><field name="section">system</field>
+    <field name="purpose">Cost posted to each project's analytic account against actual cost in project control, by month.</field>
+    <field name="audience">Finance, auditors</field>
+    <field name="home_menu_id" ref="menu_ledger_reconciliation"/><field name="display">list,pivot</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+    <field name="kpi_notes" type="html"><p>Difference = posted to the project account − project-control actual cost, leaving out labour charged from timesheets. Positive: posted cost that project control does not have.</p></field>
+  </record>
+  <record id="report_z09" model="jakh.report.catalogue">
+    <field name="code">Z09</field><field name="name">Data-quality exceptions</field><field name="section">system</field>
+    <field name="purpose">Records cost reports cannot classify, such as costs without a cost type.</field>
+    <field name="audience">Finance, auditors, Director</field>
+    <field name="home_menu_id" ref="menu_data_quality"/><field name="display">list</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field><field name="owner_group_id" ref="jakh_core.group_finance"/>
+  </record>
+</odoo>

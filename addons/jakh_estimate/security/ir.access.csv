@@ -84,3 +84,13 @@ tender_clarification_sales,Tender clarifications for sales,jakh.tender.clarifica
 tender_clarification_estimator,Tender clarifications for estimators,jakh.tender.clarification,jakh_core.group_estimator,crud,
 tender_clarification_reader,Tender clarification readers,jakh.tender.clarification,jakh_core.group_financial,r,
 tender_clarification_company,Tender clarification company restriction,jakh.tender.clarification,,crud,"[('company_id', 'in', company_ids + [False])]"
+prelim_company,Preliminaries company boundary,jakh.estimate.prelim,,crud,"[('company_id', 'in', company_ids)]"
+prelim_manager,Preliminaries manager,jakh.estimate.prelim,jakh_core.group_manager,crud,
+prelim_estimator,Preliminaries estimator,jakh.estimate.prelim,jakh_core.group_estimator,crud,
+prelim_financial_read,Preliminaries financial read,jakh.estimate.prelim,jakh_core.group_financial,r,
+prelim_technical_read,Preliminaries technical read,jakh.estimate.prelim,jakh_core.group_technical,r,
+prelim_quality_read,Preliminaries quality read,jakh.estimate.prelim,jakh_core.group_quality,r,
+managed_readonly_jakh_estimate_prelim,managed readonly jakh estimate prelim,jakh.estimate.prelim,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_estimate_prelim,auditor read jakh estimate prelim,jakh.estimate.prelim,jakh_core.group_auditor,r,
+commercial_jakh_estimate_prelim,commercial jakh estimate prelim,jakh.estimate.prelim,jakh_core.group_commercial,crud,
+managed_parent_jakh_estimate_prelim,managed parent jakh estimate prelim,jakh.estimate.prelim,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"

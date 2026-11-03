@@ -345,7 +345,7 @@ class TestConstructionReporting(TransactionCase):
         self.assertEqual(values['payloads'][report.id]['totals']['actual_cost'], 275)
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_construction_control', report.ids)
-        self.assertIn(b'JAKH Construction Control', html)
+        self.assertIn(b'<h2>BOQ & building cost report</h2>', html, 'The PDF carries the report name')
         self.assertIn(b'275', html)
         with self.assertRaises(AccessError):
             self.env['report.jakh_operations.construction_control_document'].with_user(self.technical)._get_report_values(report.ids)
@@ -405,12 +405,12 @@ class TestConstructionReporting(TransactionCase):
             self.assertTrue(any(name.startswith('xl/media/image') for name in archive.namelist()))
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_project_cash_forecast', report.ids)
-        self.assertIn(b'JAKH Project Cash Forecast', html)
+        self.assertIn(b'Project cash flow', html, 'The PDF carries the report name')
         self.assertIn(b'800', html)
         financial = self.env['jakh.financial.report'].with_user(self.manager).create({'company_id': self.company.id})
         html, _format = self.env['ir.actions.report'].with_user(self.manager)._render_qweb_html(
             'jakh_operations.report_financial_control', financial.ids)
-        self.assertIn(b'JAKH Posted Financial Report', html)
+        self.assertIn(b'Financial statements', html, 'The PDF carries the report name')
         self.assertEqual(sum(financial.line_ids.mapped('balance')), 0)
         with self.assertRaises(AccessError):
             self.env['report.jakh_operations.financial_control_document'].with_user(self.technical)._get_report_values(financial.ids)

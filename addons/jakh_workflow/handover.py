@@ -1,8 +1,26 @@
-from decimal import Decimal, InvalidOperation
+from decimal import InvalidOperation
 
 from odoo import api, fields, models, Command
 from odoo.exceptions import AccessError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
+from odoo.tools.float_utils import float_compare
+
+# Contract-line values that must equal the frozen approved study, compared as each field stores them.
+APPROVED_VALUES = {'quantity': 'total_quantity', 'unit_price': 'selling_unit_rate', 'original_direct_unit_cost': 'unit_cost',
+                   'original_cost_total': 'cost_total', 'original_budget_total': 'budget_total'}
+
+
+def same_as_approved(line_model, name, value, approved, currency):
+    """Whether ``value`` of the contract-line field ``name`` is the approved study's value ``approved`` as that
+    field stores it. The study keeps exact decimals (a rate such as 264,750 / 18 months has 64 digits), a contract
+    line six decimals, or the currency's for amounts, so they are compared at the field's own precision
+    (1 November 2026, review of plan M1)."""
+    if isinstance(value, bool) or isinstance(approved, bool):
+        raise ValueError(value)
+    field = line_model._fields[name]
+    if field.type == 'monetary':
+        return not currency.compare_amounts(float(value), float(approved))
+    return not float_compare(float(value), float(approved), precision_digits=field.get_digits(line_model.env)[1])
 
 
 class Estimate(models.Model):
@@ -21,12 +39,26 @@ class Estimate(models.Model):
         if not existing:
             line_map = {line.line_uuid: line for line in self.line_ids}
             wbs_map = {row.jakh_estimate_line_id.id: row for row in self.project_id.jakh_wbs_ids}
+            snapshot = self.approved_version_id.snapshot_json
+            # Itemised handovers keep the BOQ groups (review of plan M1): each item names its group as its section.
+            sections = ({item['id']: item['description'] for item in snapshot['lines'] if item.get('is_group')}
+                        if snapshot.get('prelims_mode') == 'itemised' else {})
+            # A client's priced preliminaries item that recovers time-related lines runs for their months (plan M2): the QS
+            # chooses how it is measured and its start date before Finance approves the contract.
+            prelims = {}
+            for prelim in snapshot.get('prelims') or []:
+                if prelim.get('recovery') == 'boq_item':
+                    prelims.setdefault(prelim['boq_line_uuid'], []).append(prelim)
             lines = []
-            for item in self.approved_version_id.snapshot_json['lines']:
+            for item in snapshot['lines']:
                 if item.get('is_group'):
                     continue
                 line = line_map[item['id']]
+                timed = prelims.get(item['id']) or []
                 lines.append(Command.create({
+                    **({'boq_section': sections[item['parent_uuid']]} if item.get('parent_uuid') in sections else {}),
+                    **({'duration_months': max(float(prelim.get('effective_months') or 0) for prelim in timed)}
+                       if timed and all(prelim['charge_type'] == 'time_related' for prelim in timed) else {}),
                     'code': item['code'], 'name': item['description'],
                     'quantity': float(item['total_quantity']), 'unit_price': float(item['selling_unit_rate']),
                     'uom_id': line.uom_id.id, 'wbs_id': wbs_map[line.id].id,
@@ -77,12 +109,11 @@ class Contract(models.Model):
                 raise ValidationError(self.env._('Commercial BOQ must match the approved estimate.'))
             for line in row.line_ids:
                 original = approved[line.code]
-                if Decimal(str(line.quantity)) != Decimal(str(original['total_quantity'])) or Decimal(str(line.unit_price)) != Decimal(str(original['selling_unit_rate'])):
+                matches = {name: same_as_approved(line, name, line[name], original.get(key, original['cost_total']), row.currency_id)
+                           for name, key in APPROVED_VALUES.items()}
+                if not (matches['quantity'] and matches['unit_price']):
                     raise ValidationError(self.env._('Commercial quantities and rates must match the approved study; changes require a controlled revision.'))
-                if line.source_line_uuid != original['id'] or any(Decimal(str(line[name])) != Decimal(str(value)) for name, value in {
-                    'original_direct_unit_cost': original['unit_cost'], 'original_cost_total': original['cost_total'],
-                    'original_budget_total': original.get('budget_total', original['cost_total']),
-                }.items()):
+                if line.source_line_uuid != original['id'] or not all(matches.values()):
                     raise ValidationError(self.env._('Award direct cost, cost budget and BOQ identity must match the frozen approved study.'))
         return super().action_activate()
 
@@ -102,15 +133,10 @@ class ContractLine(models.Model):
             item = approved.get(values.get('source_line_uuid'))
             if not item or values.get('code') != item['code']:
                 raise ValidationError(self.env._('Source-linked contract items must preserve an approved BOQ identity.'))
-            for name, expected in {
-                'original_direct_unit_cost': item['unit_cost'], 'original_cost_total': item['cost_total'],
-                'original_budget_total': item.get('budget_total', item['cost_total']),
-                'quantity': item['total_quantity'], 'unit_price': item['selling_unit_rate'],
-            }.items():
-                raw = values.get(name)
+            for name, key in APPROVED_VALUES.items():
                 try:
-                    valid = not isinstance(raw, bool) and Decimal(str(raw)) == Decimal(str(expected))
-                except (InvalidOperation, ValueError, TypeError):
+                    valid = same_as_approved(self, name, values.get(name), item.get(key, item['cost_total']), contract.currency_id)
+                except (InvalidOperation, ValueError, TypeError, OverflowError):
                     valid = False
                 if not valid:
                     raise ValidationError(self.env._('Source-linked contract prices and award costs must come from the frozen approved study.'))

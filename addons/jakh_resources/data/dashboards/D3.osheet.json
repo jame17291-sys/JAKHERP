@@ -1,0 +1,192 @@
+{
+  "version": "19.3.10",
+  "sheets": [
+    {
+      "id": "dashboard",
+      "name": "Plant & equipment",
+      "colNumber": 12,
+      "rowNumber": 90,
+      "cells": {
+        "A1": "=_t(\"Plant & equipment\")",
+        "A2": "=_t(\"Your permitted records only\")",
+        "A20": "=PIVOT(1,50,true,true)"
+      },
+      "figures": [
+        {
+          "id": "D3.osheet-as-of",
+          "tag": "chart",
+          "col": 0,
+          "row": 0,
+          "width": 310,
+          "height": 75,
+          "offset": {
+            "x": 0,
+            "y": 60
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "As of"
+            },
+            "keyValue": "Data!B3",
+            "humanize": false,
+            "chartId": "D3.osheet-as-of",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D3-worked_hours",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Worked Hours"
+            },
+            "keyValue": "Data!A5",
+            "humanize": true,
+            "chartId": "D3-worked_hours",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D3-idle_hours",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 330,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Idle Hours"
+            },
+            "keyValue": "Data!C5",
+            "humanize": true,
+            "chartId": "D3-idle_hours",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D3-recorded_hours",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 300
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Recorded Hours"
+            },
+            "keyValue": "Data!E5",
+            "humanize": true,
+            "chartId": "D3-recorded_hours",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        }
+      ],
+      "merges": [],
+      "cols": {
+        "0": {
+          "size": 280
+        }
+      },
+      "rows": {},
+      "backgroundColor": "#F9FAFB",
+      "areGridLinesVisible": false,
+      "formats": {
+        "B3": 11
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "isVisible": false,
+      "colNumber": 10,
+      "rowNumber": 30,
+      "cells": {
+        "B3": "=NOW()",
+        "A5": "=PIVOT.VALUE(1,\"worked_hours\")",
+        "C5": "=PIVOT.VALUE(1,\"idle_hours\")",
+        "E5": "=PIVOT.VALUE(1,\"recorded_hours\")"
+      },
+      "styles": {},
+      "formats": {
+        "B3": 11
+      },
+      "figures": [],
+      "merges": []
+    }
+  ],
+  "pivots": {
+    "1": {
+      "type": "ODOO",
+      "id": "1",
+      "formulaId": "1",
+      "model": "jakh.plant.utilisation",
+      "name": "Plant & equipment",
+      "domain": [],
+      "context": {},
+      "fieldMatching": {},
+      "measures": [
+        {
+          "id": "worked_hours",
+          "fieldName": "worked_hours"
+        },
+        {
+          "id": "idle_hours",
+          "fieldName": "idle_hours"
+        },
+        {
+          "id": "recorded_hours",
+          "fieldName": "recorded_hours"
+        }
+      ],
+      "rows": [
+        {
+          "fieldName": "equipment_id"
+        }
+      ],
+      "columns": []
+    }
+  },
+  "pivotNextId": 2,
+  "globalFilters": [],
+  "lists": {},
+  "listNextId": 1,
+  "styles": {},
+  "formats": {
+    "11": "yyyy-mm-dd hh:mm"
+  },
+  "borders": {},
+  "settings": {},
+  "revisionId": "START_REVISION"
+}

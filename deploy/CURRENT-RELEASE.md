@@ -1,5 +1,7 @@
 # Current source and hosted-release handover
 
+**Source checkpoint, 3 November 2026:** the interrupted plant/report branch was continued at `5fda543`, including S16 fixes, S17 dashboards/distribution and the new-demo examples. See [the continuation and verification record](../handover/continuation-2026-11-03/README.md). This is not a deployment: r15 remains pinned to the release commit below, and no live service was changed by this continuation.
+
 Updated 31 October 2026. Each section is dated and says whether it is live or only
 prepared; its facts were recorded at that time and are not a fresh server observation.
 

@@ -50,6 +50,27 @@ def _percent(numerator, denominator):
     return float(_number(numerator) * 100 / _number(denominator)) if denominator > 0 else None
 
 
+def physical_progress(rows, latest, unmeasured):
+    """(physical progress in %, or None; WBS line ids without accepted progress; total weight) of one project's
+    CVR ``rows``: the latest accepted progress of each line (``latest``: {wbs id: status}) weighted by its
+    original budget, leaving out the ``unmeasured`` WBS line ids. Missing progress is not silently treated as 0%
+    or excluded from a total."""
+    weighted = Decimal(0)
+    total_weight = Decimal(0)
+    missing = []
+    for row in rows:
+        weight = _number(row['original_budget'])
+        if weight <= 0 or row['wbs_id'] in unmeasured:
+            continue
+        total_weight += weight
+        status = latest.get(row['wbs_id'])
+        if status:
+            weighted += weight * _number(status.progress_percent)
+        else:
+            missing.append(row['wbs_id'])
+    return (float(weighted / total_weight) if total_weight > 0 and not missing else None), missing, total_weight
+
+
 def _location_building(location):
     """Use actual location ancestry; never infer a building from a WBS label."""
     seen = set()
@@ -115,25 +136,14 @@ class ConstructionControl(models.AbstractModel):
         accounting_access = self.env['account.move'].has_access('read')
         unbilled_by_project = self._unbilled_rows_many(projects, as_of) if accounting_access else {}
         receipts_by_project = self._collections_many(projects, as_of)
+        # Lines left out of progress (preliminaries spread over time, such as the heading lines an itemised
+        # handover makes) carry no schedule activity: physical progress weighs the measured lines only.
+        unmeasured = set(self.env['jakh.wbs'].sudo().search([('project_id', 'in', projects.ids), ('jakh_exclude_from_progress', '=', True)]).ids)
         summaries = {}
         for project in projects:
             rows = rows_by_project[project.id]
             totals = _totals(rows)
-            weighted = Decimal(0)
-            total_weight = Decimal(0)
-            missing = []
-            for row in rows:
-                weight = _number(row['original_budget'])
-                if weight <= 0:
-                    continue
-                total_weight += weight
-                status = latest[project.id].get(row['wbs_id'])
-                if status:
-                    weighted += weight * _number(status.progress_percent)
-                else:
-                    missing.append(row['wbs_id'])
-            # Missing progress is not silently treated as 0% or excluded from a total.
-            physical = float(weighted / total_weight) if total_weight > 0 and not missing else None
+            physical, missing, total_weight = physical_progress(rows, latest[project.id], unmeasured)
             unbilled = unbilled_by_project.get(project.id, [])
             totals.update({
                 'physical_percent': physical,
@@ -149,6 +159,21 @@ class ConstructionControl(models.AbstractModel):
             })
             summaries[project.id] = totals
         return summaries
+
+    @api.model
+    def _physical_percent(self, project, as_of, unmeasured=()):
+        """The accepted physical progress of one ``project`` at ``as_of``, measured as ``_summaries`` measures it
+        but also leaving out the ``unmeasured`` WBS line ids; None while a measured line has none. The caller
+        scopes the project."""
+        as_of = fields.Date.to_date(as_of)
+        rows = self.env['jakh.project.control.report']._calculation_rows_many(project, as_of)[project.id]
+        latest = {}
+        for status in self.env['jakh.project.schedule.progress'].search([
+                ('project_id', '=', project.id), ('state', '=', 'accepted'), ('as_of_date', '<=', as_of)], order='as_of_date desc,id desc'):
+            latest.setdefault(status.wbs_id.id, status)
+        excluded = set(unmeasured) | set(self.env['jakh.wbs'].sudo().search([
+            ('project_id', '=', project.id), ('jakh_exclude_from_progress', '=', True)]).ids)
+        return physical_progress(rows, latest, excluded)[0]
 
     @api.model
     def _collections(self, project, as_of):
@@ -422,7 +447,8 @@ class ConstructionReport(models.TransientModel):
     _check_company_auto = True
 
     name = fields.Char(compute='_compute_name', string='Report', readonly=True)
-    report_type = fields.Selection([('cost', 'BOQ and building cost'), ('unbilled', 'Approved unbilled certificates')], required=True, default='cost')
+    # The report names used everywhere: menu, role-centre shortcut, PDF and XLSX title (31 October 2026).
+    report_type = fields.Selection([('cost', 'BOQ & building cost report'), ('unbilled', 'Unbilled certificates')], required=True, default='cost')
     project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
@@ -469,12 +495,16 @@ class ConstructionReport(models.TransientModel):
     @api.depends_context('lang')
     def _compute_name(self):
         for report in self:
-            title = (dict(self._fields['report_type']._description_selection(self.env))['unbilled'] if report.report_type == 'unbilled'
-                     else self.env._('Construction control'))
+            title = report._report_title()
             report.name = (self.env._('%(report)s · %(project)s · %(date)s') % {
                 'report': title, 'project': report.project_id.display_name,
                 'date': format_date(self.env, report.as_of_date) if report.as_of_date else '',
             }) if report.project_id else title
+
+    def _report_title(self):
+        """The report's one name, in the user's language: its type label."""
+        self.ensure_one()
+        return dict(self._fields['report_type']._description_selection(self.env))[self.report_type or 'cost']
 
     @api.onchange('project_id', 'report_type', 'as_of_date', 'wbs_id', 'contract_line_id', 'location_id', 'discipline_id')
     def _onchange_report_criteria(self):
@@ -658,12 +688,12 @@ class ConstructionReport(models.TransientModel):
         self.ensure_one(); self.check_access('read')
         output = io.BytesIO()
         workbook = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
-        sheet = workbook.add_worksheet(self.env._('Construction control')[:31])
+        sheet = workbook.add_worksheet(self._report_title()[:31])
         if (self.env.context.get('lang') or self.env.user.lang or '').startswith('ar'):
             sheet.right_to_left()
         header = workbook.add_format({'bold': True, 'bg_color': '#dcebe8', 'border': 1})
         money = workbook.add_format({'num_format': '#,##0.00'})
-        sheet.merge_range('A1:F1', self.env._('JAKH Construction Control'), header)
+        sheet.merge_range('A1:F1', self._report_title(), header)
         metadata = [(self.env._('Company'), payload['company']), (self.env._('Project'), payload['project']),
                     (self.env._('Currency'), payload['currency']), (self.env._('Report date'), payload['as_of']),
                     (self.env._('Generated at'), payload['generated_at']), (self.env._('Calculation basis'), payload['basis'])]
@@ -729,8 +759,8 @@ class ConstructionReport(models.TransientModel):
 class ConstructionReportSchedule(models.Model):
     _inherit = 'jakh.report.schedule'
 
-    report_type = fields.Selection(selection_add=[('construction_cost', 'BOQ and building cost snapshot'),
-                                                  ('unbilled', 'Approved unbilled certificate snapshot')],
+    report_type = fields.Selection(selection_add=[('construction_cost', 'BOQ & building cost report snapshot'),
+                                                  ('unbilled', 'Unbilled certificates snapshot')],
                                    ondelete={'construction_cost': 'set default', 'unbilled': 'set default'})
 
     def _snapshot(self, as_of=False):
@@ -912,31 +942,78 @@ class ConstructionPdf(models.AbstractModel):
 
 def _company_workbook(env, company, title, metadata, headers, rows):
     """Presentation only: callers supply the existing governed calculations."""
+    return _sections_workbook(env, company, metadata, [{
+        'title': title, 'sheet': env._('Report'), 'rows': rows,
+        'columns': [(column, header, 'money') for column, header in enumerate(headers)],
+    }])
+
+
+# Number formats of the cell kinds a section column names; text and dates are written as text.
+XLSX_FORMATS = {'money': '#,##0.00', 'number': '#,##0.00', 'percent': '0.00"%"', 'index': '0.0000'}
+
+
+def _sheet_name(title, used):
+    """A unique worksheet name: at most 31 characters and none of the characters Excel refuses."""
+    base = ''.join(' ' if char in '[]:*?/\\' else char for char in title).strip()[:31] or 'Sheet'
+    name, number = base, 1
+    while name.lower() in used:
+        number += 1
+        name = '%s %s' % (base[:31 - len(str(number)) - 1], number)
+    used.add(name.lower())
+    return name
+
+
+def _sections_workbook(env, company, metadata, sections):
+    """One company-branded sheet per section (plan R3, 1 November 2026); presentation only.
+
+    ``metadata``: (label, value) rows above each table. Each section: ``title``, optional ``sheet``
+    (the sheet name, else the title), ``columns`` [(key, label, kind)], ``rows`` (dicts by key, or
+    lists by position), optional ``total`` (one more row) and ``note``. Kinds: text, date, money,
+    number, percent, index; a row's ``_kinds`` overrides a column's kind for that row. Numbers stay
+    numbers, so totals can be checked in the spreadsheet; None reads "Undefined"."""
     output = io.BytesIO()
     workbook = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
-    sheet = workbook.add_worksheet(env._('Report')[:31])
-    if (env.context.get('lang') or env.user.lang or '').startswith('ar'):
-        sheet.right_to_left()
+    rtl = (env.context.get('lang') or env.user.lang or '').startswith('ar')
     heading = workbook.add_format({'bold': True, 'bg_color': '#dcebe8', 'border': 1})
-    number = workbook.add_format({'num_format': '#,##0.00'})
-    sheet.merge_range(0, 0, 0, max(3, len(headers) - 1), title, heading)
-    if company.logo:
-        sheet.insert_image('H2', 'company-logo.png', {'image_data': io.BytesIO(bytes(company.logo)), 'x_scale': 0.4, 'y_scale': 0.4})
-    for index, row in enumerate(metadata, 2):
-        for column, value in enumerate(row):
-            sheet.write_string(index, column, str(value))
-    start = len(metadata) + 4
-    for column, value in enumerate(headers):
-        sheet.write_string(start, column, value, heading)
-    for index, row in enumerate(rows, start + 1):
-        for column, value in enumerate(row):
-            if isinstance(value, (int, float)) and not isinstance(value, bool):
-                sheet.write_number(index, column, value, number)
-            else:
+    formats = {kind: workbook.add_format({'num_format': pattern}) for kind, pattern in XLSX_FORMATS.items()}
+    bold = {kind: workbook.add_format({'num_format': pattern, 'bold': True}) for kind, pattern in XLSX_FORMATS.items()}
+    strong = workbook.add_format({'bold': True})
+    used = set()
+    for position, section in enumerate(sections):
+        columns = section['columns']
+        sheet = workbook.add_worksheet(_sheet_name(section.get('sheet') or section['title'], used))
+        if rtl:
+            sheet.right_to_left()
+        sheet.merge_range(0, 0, 0, max(3, len(columns) - 1), section['title'], heading)
+        if position == 0 and company.logo:
+            # Odoo 20 BinaryValue exposes raw bytes, never legacy base64.
+            sheet.insert_image('H2', 'company-logo.png', {'image_data': io.BytesIO(bytes(company.logo)), 'x_scale': 0.4, 'y_scale': 0.4})
+        about = list(metadata) + ([(env._('About this table'), section['note'])] if section.get('note') else [])
+        for index, row in enumerate(about, 2):
+            for column, value in enumerate(row):
                 sheet.write_string(index, column, str(value))
-    sheet.freeze_panes(start + 1, 1)
-    sheet.autofilter(start, 0, max(start, start + len(rows)), len(headers) - 1)
-    sheet.set_column(0, len(headers) - 1, 24)
+        start = len(about) + 4
+        for column, (_key, label, _kind) in enumerate(columns):
+            sheet.write_string(start, column, label, heading)
+        table = list(section['rows']) + ([section['total']] if section.get('total') else [])
+        for index, row in enumerate(table, start + 1):
+            total = section.get('total') is not None and index == start + len(table)
+            kinds = row.get('_kinds', {}) if isinstance(row, dict) else {}
+            for column, (key, _label, kind) in enumerate(columns):
+                value = row.get(key) if isinstance(row, dict) else row[column]
+                kind = kinds.get(key, kind)
+                if isinstance(value, (int, float, Decimal)) and not isinstance(value, bool) and kind in XLSX_FORMATS:
+                    sheet.write_number(index, column, float(value), (bold if total else formats)[kind])
+                elif isinstance(value, (int, float)) and not isinstance(value, bool):
+                    sheet.write_number(index, column, value, (bold if total else formats)['money'])
+                elif value is None and kind in XLSX_FORMATS:
+                    sheet.write_string(index, column, env._('Undefined'))
+                else:
+                    sheet.write_string(index, column, '' if value is None or value is False else str(value), strong if total else None)
+        sheet.freeze_panes(start + 1, 1)
+        sheet.autofilter(start, 0, max(start, start + len(section['rows'])), max(0, len(columns) - 1))
+        sheet.set_column(0, max(0, len(columns) - 1), 20)
+        sheet.set_column(0, 0, 32)
     workbook.close()
     return output.getvalue()
 
@@ -964,8 +1041,8 @@ class CashForecastPresentation(models.TransientModel):
         headers = [self.env._('Month'), self.env._('Cash in'), self.env._('Cash out'), self.env._('Net cash'), self.env._('Closing cash')]
         rows = [[str(row['period']), row['cash_in'], row['cash_out'], row['net_cash'], row['closing_cash']] for row in payload['rows']]
         attachment = self.env['ir.attachment'].create({
-            'name': 'JAKH-cash-forecast-%s.xlsx' % self.date_to,
-            'raw': _company_workbook(self.env, self.company_id, self.env._('Project cash forecast'), metadata, headers, rows),
+            'name': 'JAKH-project-cash-flow-%s.xlsx' % self.date_to,
+            'raw': _company_workbook(self.env, self.company_id, self.env._('Project cash flow'), metadata, headers, rows),
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
             'res_model': self._name, 'res_id': self.id, 'public': False,
         })

@@ -1,0 +1,146 @@
+<odoo>
+  <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
+       Plant, equipment, tools and labour reports, and the native maintenance, fleet, timesheet and time-off reports.
+       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Names equal the menu or native action they open: one name per report. -->
+  <record id="report_c07" model="jakh.report.catalogue">
+    <field name="code">C07</field><field name="name">Internal recharge and transfer log</field><field name="section">project_cost</field>
+    <field name="purpose">Internal hire charged to each project, plant and items moved in and out of it between sites and the yard, and the haulage it paid for.</field>
+    <field name="audience">Project managers, Finance, plant team (quantities only)</field>
+    <field name="home_menu_id" ref="menu_plant_recharge_log"/><field name="display">list,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_p05" model="jakh.report.catalogue">
+    <field name="code">P05</field><field name="name">Purchase Agreements</field><field name="section">procurement</field>
+    <field name="purpose">Blanket orders and rate agreements with suppliers, for purchases and hire.</field>
+    <field name="audience">Procurement</field>
+    <field name="home_menu_id" ref="purchase_requisition.menu_purchase_requisition_pro_mgt"/><field name="display">list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_s05" model="jakh.report.catalogue">
+    <field name="code">S05</field><field name="name">Repair parts to issue</field><field name="section">stores</field>
+    <field name="purpose">Spare parts requested for repairs and waiting to be issued.</field>
+    <field name="audience">Stores</field>
+    <field name="home_menu_id" ref="menu_requests_parts_to_issue"/><field name="display">list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_q01" model="jakh.report.catalogue">
+    <field name="code">Q01</field><field name="name">Equipment register and where-is</field><field name="section">plant</field>
+    <field name="purpose">Every machine and registered tool and where it is now.</field>
+    <field name="audience">Plant team, Director, auditors, project managers and planners (own projects)</field>
+    <field name="home_menu_id" ref="menu_equipment_whereabouts"/><field name="display">list,kanban,pivot</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q02" model="jakh.report.catalogue">
+    <field name="code">Q02</field><field name="name">Equipment and tool requests</field><field name="section">plant</field>
+    <field name="purpose">Requests for plant and tools from site and how they were met.</field>
+    <field name="audience">Plant team, stores, project managers, engineers</field>
+    <field name="home_menu_id" ref="menu_equipment_requests"/><field name="display">list,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q04" model="jakh.report.catalogue">
+    <field name="code">Q04</field><field name="name">Hire-ins</field><field name="section">plant</field>
+    <field name="purpose">On-hire register: plant hired in on site, off-hire due and overdue, and supplier bills checked against the days on hire.</field>
+    <field name="audience">Plant team, procurement, project managers, Finance</field>
+    <field name="home_menu_id" ref="menu_hire_orders"/><field name="display">list,calendar</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q05" model="jakh.report.catalogue">
+    <field name="code">Q05</field><field name="name">Plant utilisation and idle</field><field name="section">plant</field>
+    <field name="purpose">Utilisation and idle by category, unit and project: worked, idle and standby hours of each machine from approved site diaries.</field>
+    <field name="audience">Plant team, Director, project managers and planners (own projects)</field>
+    <field name="home_menu_id" ref="menu_plant_utilisation"/><field name="display">pivot,graph,list</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q06" model="jakh.report.catalogue">
+    <field name="code">Q06</field><field name="name">Plant recovery vs ownership cost</field><field name="section">plant</field>
+    <field name="purpose">Internal hire charges accepted for each machine against its depreciation, repair parts and fuel inside its rate, by month.</field>
+    <field name="audience">Finance, Director</field>
+    <field name="home_menu_id" ref="menu_plant_recovery"/><field name="display">pivot,graph,list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q07" model="jakh.report.catalogue">
+    <field name="code">Q07</field><field name="name">Plant cost by machine</field><field name="section">plant</field>
+    <field name="purpose">What each machine committed, received and cost on each project, across projects, from the project-control ledger.</field>
+    <field name="audience">Finance, project managers, Director</field>
+    <field name="home_menu_id" ref="menu_plant_cost_by_machine"/><field name="display">pivot,list,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q08" model="jakh.report.catalogue">
+    <field name="code">Q08</field><field name="name">Transfers between sites</field><field name="section">plant</field>
+    <field name="purpose">Plant and tools moved between projects and the yard.</field>
+    <field name="audience">Plant team, project managers</field>
+    <field name="home_menu_id" ref="menu_equipment_transfers"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q09" model="jakh.report.catalogue">
+    <field name="code">Q09</field><field name="name">Tool and returnable custody</field><field name="section">plant</field>
+    <field name="purpose">Tools and returnable items each project holds, what came back, and what is overdue, lost or damaged.</field>
+    <field name="audience">Stores, project managers, plant team</field>
+    <field name="home_menu_id" ref="menu_plant_custody"/><field name="display">list,pivot</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">build</field>
+  </record>
+  <record id="report_q10" model="jakh.report.catalogue">
+    <field name="code">Q10</field><field name="name">Avoidable rentals</field><field name="section">plant</field>
+    <field name="purpose">Plant hired in while own units of the same kind stood idle.</field>
+    <field name="audience">Director, plant team</field>
+    <field name="display">list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_q11" model="jakh.report.catalogue">
+    <field name="code">Q11</field><field name="name">Maintenance Requests Analysis</field><field name="section">plant</field>
+    <field name="purpose">Maintenance requests by equipment, team and type.</field>
+    <field name="audience">Plant team</field>
+    <field name="home_menu_id" ref="maintenance.maintenance_request_reporting"/><field name="display">pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_q12" model="jakh.report.catalogue">
+    <field name="code">Q12</field><field name="name">Meter readings</field><field name="section">plant</field>
+    <field name="purpose">Hour and distance meter readings and services coming due.</field>
+    <field name="audience">Plant team</field>
+    <field name="home_menu_id" ref="menu_meter_readings"/><field name="display">list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_q13" model="jakh.report.catalogue">
+    <field name="code">Q13</field><field name="name">Fixed assets</field><field name="section">plant</field>
+    <field name="purpose">Plant held as fixed assets and its depreciation.</field>
+    <field name="audience">Finance</field>
+    <field name="home_menu_id" ref="menu_fixed_assets"/><field name="display">list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_q14" model="jakh.report.catalogue">
+    <field name="code">Q14</field><field name="name">Costs Analysis</field><field name="section">plant</field>
+    <field name="purpose">Fleet vehicle costs and odometers by vehicle and month.</field>
+    <field name="audience">Fleet</field>
+    <field name="home_menu_id" ref="fleet.menu_fleet_reporting_costs"/><field name="display">pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_l01" model="jakh.report.catalogue">
+    <field name="code">L01</field><field name="name">Timesheets by Project</field><field name="section">people</field>
+    <field name="purpose">Hours booked to each project and task.</field>
+    <field name="audience">Project managers, HR</field>
+    <field name="home_menu_id" ref="hr_timesheet.timesheet_menu_report_timesheet_by_project"/><field name="display">pivot,graph,list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+  <record id="report_l02" model="jakh.report.catalogue">
+    <field name="code">L02</field><field name="name">Labour charged to projects</field><field name="section">people</field>
+    <field name="purpose">Timesheet labour charged to each project and WBS line, with its hours and cost, and whether Finance accepted it.</field>
+    <field name="audience">Finance, project managers</field>
+    <field name="home_menu_id" ref="menu_labour_charged"/><field name="display">list,pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_l03" model="jakh.report.catalogue">
+    <field name="code">L03</field><field name="name">Manpower histogram</field><field name="section">people</field>
+    <field name="purpose">Planned and actual manpower on site over time.</field>
+    <field name="audience">Project managers, planners</field>
+    <field name="display">graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+  <record id="report_l04" model="jakh.report.catalogue">
+    <field name="code">L04</field><field name="name">Time Off by Type</field><field name="section">people</field>
+    <field name="purpose">Time off taken and planned by type and employee; attendance sits beside it.</field>
+    <field name="audience">HR</field>
+    <field name="home_menu_id" ref="hr_holidays.menu_hr_holidays_summary_all"/><field name="display">pivot,graph,list</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
+  </record>
+</odoo>

@@ -16,3 +16,92 @@ onboarding_team_finance,Finance project set-up team,jakh.project.onboarding.team
 onboarding_team_scope,Project set-up team scope,jakh.project.onboarding.team,,crud,"[('onboarding_id', 'access', 'read')]"
 managed_readonly_jakh_project_onboarding_team,managed readonly jakh project onboarding team,jakh.project.onboarding.team,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_project_onboarding_team,auditor read jakh project onboarding team,jakh.project.onboarding.team,jakh_core.group_auditor,r,
+mobilisation_template_manager,Directors keep mobilisation templates,jakh.mobilisation.template,jakh_core.group_manager,crud,
+mobilisation_template_pm,Project managers read mobilisation templates,jakh.mobilisation.template,jakh_core.group_project_manager,r,
+mobilisation_template_planner,Planners read mobilisation templates,jakh.mobilisation.template,jakh_core.group_planner,r,
+mobilisation_template_finance,Finance reads mobilisation templates,jakh.mobilisation.template,jakh_core.group_finance,r,
+mobilisation_template_commercial,Commercial staff read mobilisation templates,jakh.mobilisation.template,jakh_core.group_commercial,r,
+mobilisation_template_plant,Plant team reads mobilisation templates,jakh.mobilisation.template,jakh_core.group_plant,r,
+auditor_read_jakh_mobilisation_template,auditor read jakh mobilisation template,jakh.mobilisation.template,jakh_core.group_auditor,r,
+mobilisation_template_company,Mobilisation templates company scope,jakh.mobilisation.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+managed_readonly_jakh_mobilisation_template,managed readonly jakh mobilisation template,jakh.mobilisation.template,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_template_task_manager,Directors keep mobilisation template tasks,jakh.mobilisation.template.task,jakh_core.group_manager,crud,
+mobilisation_template_task_pm,Project managers read mobilisation template tasks,jakh.mobilisation.template.task,jakh_core.group_project_manager,r,
+mobilisation_template_task_planner,Planners read mobilisation template tasks,jakh.mobilisation.template.task,jakh_core.group_planner,r,
+mobilisation_template_task_finance,Finance reads mobilisation template tasks,jakh.mobilisation.template.task,jakh_core.group_finance,r,
+mobilisation_template_task_commercial,Commercial staff read mobilisation template tasks,jakh.mobilisation.template.task,jakh_core.group_commercial,r,
+mobilisation_template_task_plant,Plant team reads mobilisation template tasks,jakh.mobilisation.template.task,jakh_core.group_plant,r,
+auditor_read_jakh_mobilisation_template_task,auditor read jakh mobilisation template task,jakh.mobilisation.template.task,jakh_core.group_auditor,r,
+mobilisation_template_task_parent,Mobilisation template tasks follow their template,jakh.mobilisation.template.task,,crud,"[('template_id', 'access', 'read')]"
+managed_readonly_jakh_mobilisation_template_task,managed readonly jakh mobilisation template task,jakh.mobilisation.template.task,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_template_item_manager,Directors keep mobilisation template items,jakh.mobilisation.template.item,jakh_core.group_manager,crud,
+mobilisation_template_item_pm,Project managers read mobilisation template items,jakh.mobilisation.template.item,jakh_core.group_project_manager,r,
+mobilisation_template_item_planner,Planners read mobilisation template items,jakh.mobilisation.template.item,jakh_core.group_planner,r,
+mobilisation_template_item_finance,Finance reads mobilisation template items,jakh.mobilisation.template.item,jakh_core.group_finance,r,
+mobilisation_template_item_commercial,Commercial staff read mobilisation template items,jakh.mobilisation.template.item,jakh_core.group_commercial,r,
+mobilisation_template_item_plant,Plant team reads mobilisation template items,jakh.mobilisation.template.item,jakh_core.group_plant,r,
+auditor_read_jakh_mobilisation_template_item,auditor read jakh mobilisation template item,jakh.mobilisation.template.item,jakh_core.group_auditor,r,
+mobilisation_template_item_parent,Mobilisation template items follow their template,jakh.mobilisation.template.item,,crud,"[('template_id', 'access', 'read')]"
+managed_readonly_jakh_mobilisation_template_item,managed readonly jakh mobilisation template item,jakh.mobilisation.template.item,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_plan_manager,Directors prepare and approve mobilisation plans,jakh.mobilisation.plan,jakh_core.group_manager,crud,
+mobilisation_plan_pm,Project managers prepare mobilisation plans,jakh.mobilisation.plan,jakh_core.group_project_manager,cru,
+mobilisation_plan_planner,Planners prepare mobilisation plans,jakh.mobilisation.plan,jakh_core.group_planner,cru,
+mobilisation_plan_finance,Finance reads and reviews mobilisation plans,jakh.mobilisation.plan,jakh_core.group_finance,r,
+mobilisation_plan_commercial,Commercial staff read mobilisation plans,jakh.mobilisation.plan,jakh_core.group_commercial,r,
+mobilisation_plan_plant,Plant team reads mobilisation plans,jakh.mobilisation.plan,jakh_core.group_plant,r,
+mobilisation_plan_quality,Quality and HSE read mobilisation plans,jakh.mobilisation.plan,jakh_core.group_quality,r,
+auditor_read_jakh_mobilisation_plan,auditor read jakh mobilisation plan,jakh.mobilisation.plan,jakh_core.group_auditor,r,
+mobilisation_plan_company,Mobilisation plans company scope,jakh.mobilisation.plan,,crud,"[('company_id', 'in', company_ids)]"
+mobilisation_plan_project,Mobilisation plans project scope,jakh.mobilisation.plan,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_mobilisation_plan,managed readonly jakh mobilisation plan,jakh.mobilisation.plan,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_task_manager,Directors keep mobilisation tasks,jakh.mobilisation.task,jakh_core.group_manager,crud,
+mobilisation_task_pm,Project managers keep mobilisation tasks,jakh.mobilisation.task,jakh_core.group_project_manager,crud,
+mobilisation_task_planner,Planners keep mobilisation tasks,jakh.mobilisation.task,jakh_core.group_planner,crud,
+mobilisation_task_finance,Finance gives the evidence of its mobilisation tasks,jakh.mobilisation.task,jakh_core.group_finance,ru,
+mobilisation_task_commercial,Commercial staff give the evidence of their mobilisation tasks,jakh.mobilisation.task,jakh_core.group_commercial,ru,
+mobilisation_task_plant,Plant team gives the evidence of its mobilisation tasks,jakh.mobilisation.task,jakh_core.group_plant,ru,
+mobilisation_task_quality,Quality and HSE give the evidence of their mobilisation tasks,jakh.mobilisation.task,jakh_core.group_quality,ru,
+auditor_read_jakh_mobilisation_task,auditor read jakh mobilisation task,jakh.mobilisation.task,jakh_core.group_auditor,r,
+mobilisation_task_company,Mobilisation tasks company scope,jakh.mobilisation.task,,crud,"[('company_id', 'in', company_ids)]"
+mobilisation_task_parent,Mobilisation tasks follow their plan,jakh.mobilisation.task,,crud,"[('plan_id', 'access', 'read')]"
+managed_readonly_jakh_mobilisation_task,managed readonly jakh mobilisation task,jakh.mobilisation.task,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_item_manager,Directors list what mobilisation needs,jakh.mobilisation.item,jakh_core.group_manager,crud,
+mobilisation_item_pm,Project managers list what mobilisation needs,jakh.mobilisation.item,jakh_core.group_project_manager,crud,
+mobilisation_item_planner,Planners list what mobilisation needs,jakh.mobilisation.item,jakh_core.group_planner,crud,
+mobilisation_item_finance,Finance reads what mobilisation needs,jakh.mobilisation.item,jakh_core.group_finance,r,
+mobilisation_item_commercial,Commercial staff read what mobilisation needs,jakh.mobilisation.item,jakh_core.group_commercial,r,
+mobilisation_item_plant,Plant team reads what mobilisation needs,jakh.mobilisation.item,jakh_core.group_plant,r,
+mobilisation_item_quality,Quality and HSE read what mobilisation needs,jakh.mobilisation.item,jakh_core.group_quality,r,
+auditor_read_jakh_mobilisation_item,auditor read jakh mobilisation item,jakh.mobilisation.item,jakh_core.group_auditor,r,
+mobilisation_item_company,Mobilisation items company scope,jakh.mobilisation.item,,crud,"[('company_id', 'in', company_ids)]"
+mobilisation_item_parent,Mobilisation items follow their plan,jakh.mobilisation.item,,crud,"[('plan_id', 'access', 'read')]"
+managed_readonly_jakh_mobilisation_item,managed readonly jakh mobilisation item,jakh.mobilisation.item,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+demobilisation_line_manager,Directors read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_manager,r,
+demobilisation_line_pm,Project managers read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_project_manager,r,
+demobilisation_line_planner,Planners read what demobilisation clears,jakh.demobilisation.line,jakh_core.group_planner,r,
+demobilisation_line_finance,Finance reads what demobilisation clears,jakh.demobilisation.line,jakh_core.group_finance,r,
+demobilisation_line_commercial,Commercial staff read the items and store stock demobilisation clears,jakh.demobilisation.line,jakh_core.group_commercial,r,"[('kind', 'in', ('returnable', 'stock'))]"
+demobilisation_line_plant,Plant team reads what demobilisation clears except labour crews,jakh.demobilisation.line,jakh_core.group_plant,r,"['|', ('kind', '!=', 'booking'), ('labour', '=', False)]"
+demobilisation_line_quality,Quality and HSE read the items and store stock demobilisation clears,jakh.demobilisation.line,jakh_core.group_quality,r,"[('kind', 'in', ('returnable', 'stock'))]"
+auditor_read_jakh_demobilisation_line,auditor read jakh demobilisation line,jakh.demobilisation.line,jakh_core.group_auditor,r,
+demobilisation_line_company,Demobilisation lines company scope,jakh.demobilisation.line,,crud,"[('company_id', 'in', company_ids)]"
+demobilisation_line_parent,Demobilisation lines follow their plan,jakh.demobilisation.line,,crud,"[('plan_id', 'access', 'read')]"
+managed_readonly_jakh_demobilisation_line,managed readonly jakh demobilisation line,jakh.demobilisation.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+mobilisation_asset_manager,Directors read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_manager,r,
+mobilisation_asset_pm,Project managers read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_project_manager,r,
+mobilisation_asset_planner,Planners read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_planner,r,
+mobilisation_asset_finance,Finance reads mobilisation assets,jakh.mobilisation.asset,jakh_core.group_finance,r,
+mobilisation_asset_commercial,Commercial staff read mobilisation assets,jakh.mobilisation.asset,jakh_core.group_commercial,r,
+mobilisation_asset_plant,Plant team reads mobilisation assets (quantities),jakh.mobilisation.asset,jakh_core.group_plant,r,
+auditor_read_jakh_mobilisation_asset,auditor read jakh mobilisation asset,jakh.mobilisation.asset,jakh_core.group_auditor,r,
+mobilisation_asset_company,Mobilisation assets company scope,jakh.mobilisation.asset,,r,"[('company_id', 'in', company_ids)]"
+mobilisation_asset_project,Mobilisation assets project scope,jakh.mobilisation.asset,,r,"[('project_id', 'access', 'read')]"
+demobilisation_return_manager,Directors read demobilisation returns,jakh.demobilisation.return,jakh_core.group_manager,r,
+demobilisation_return_pm,Project managers read demobilisation returns,jakh.demobilisation.return,jakh_core.group_project_manager,r,
+demobilisation_return_planner,Planners read demobilisation returns,jakh.demobilisation.return,jakh_core.group_planner,r,
+demobilisation_return_finance,Finance reads demobilisation returns,jakh.demobilisation.return,jakh_core.group_finance,r,
+demobilisation_return_plant,Plant team reads demobilisation returns,jakh.demobilisation.return,jakh_core.group_plant,r,
+demobilisation_return_stores,Stores read demobilisation returns (quantities),jakh.demobilisation.return,jakh_core.group_storekeeper,r,
+auditor_read_jakh_demobilisation_return,auditor read jakh demobilisation return,jakh.demobilisation.return,jakh_core.group_auditor,r,
+demobilisation_return_company,Demobilisation returns company scope,jakh.demobilisation.return,,r,"[('company_id', 'in', company_ids)]"
+demobilisation_return_project,Demobilisation returns project scope,jakh.demobilisation.return,,r,"[('project_id', 'access', 'read')]"

@@ -146,12 +146,12 @@ class Dashboard(models.AbstractModel):
                 'requisitions_submitted', 'certificates_submitted', 'escalated_alerts', 'guarantees_expiring', 'cases_overdue']),
                 self._jakh_scope()),
             'reports': self._jakh_reports([
-                (self.env._('Construction control report'), 'jakh_operations.action_construction_reports'),
-                (self.env._('Project cost and forecast'), 'jakh_operations.action_project_control_report'),
+                (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports'),
+                (self.env._('Project cost & forecast (CVR)'), 'jakh_operations.action_project_control_report'),
                 (self.env._('Company cash flow'), 'jakh_operations.action_company_cashflow'),
                 (self.env._('Estimate analysis'), 'jakh_estimate.action_estimate_analysis'),
                 (self.env._('Tender pipeline'), 'jakh_core.action_crm'),
-                (self.env._('Final accounts'), 'jakh_operations.action_project_final_accounts')]),
+                (self.env._('Final accounts & closeout'), 'jakh_operations.action_project_final_accounts')]),
             'notice': self.env._('Active company only, in its currency. CPI and SPI use accepted earned value, planned value and posted actual cost to date.'),
         }
 
@@ -180,12 +180,12 @@ class Dashboard(models.AbstractModel):
             'chart': self._jakh_earned_value_chart(period),
             'reminders': self._jakh_reminders(self._jakh_delivery_pick(reminder_keys), self._jakh_scope()),
             'reports': self._jakh_reports([
-                (self.env._('Construction control report'), 'jakh_operations.action_construction_reports'),
-                (self.env._('Project cost and forecast'), 'jakh_operations.action_project_control_report'),
-                (self.env._('P6 schedule progress'), 'jakh_operations.action_schedule_progress'),
+                (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports'),
+                (self.env._('Project cost & forecast (CVR)'), 'jakh_operations.action_project_control_report'),
+                (self.env._('Schedule progress'), 'jakh_operations.action_schedule_progress'),
                 (self.env._('Site diaries'), 'jakh_operations.action_site_diaries'),
                 (self.env._('Project exceptions'), 'jakh_operations.action_project_threshold_alerts'),
-                (self.env._('Work breakdown structure'), 'jakh_core.action_wbs')]),
+                (self.env._('WBS & Budgets'), 'jakh_core.action_wbs')]),
             'notice': self.env._('Projects you can access in the active company. Earned value and progress come from accepted progress updates only.'),
         }
 
@@ -219,14 +219,15 @@ class Dashboard(models.AbstractModel):
             'chart': self._jakh_cost_billing_chart(period),
             'reminders': self._jakh_reminders(self._jakh_delivery_pick([
                 'certificates_draft', 'certificates_submitted', 'certificates_approved', 'variations_draft', 'variations_submitted',
-                'variations_priced', 'subcontract_certificates', 'final_accounts_draft', 'final_accounts']), scope),
+                'variations_priced', 'subcontract_certificates', 'final_accounts_draft', 'final_accounts', 'advance_guarantees']), scope),
             'reports': self._jakh_reports([
                 (self.env._('Payment certificates'), 'jakh_operations.action_payment_certificates'),
                 (self.env._('Variations'), 'jakh_operations.action_variations'),
-                (self.env._('Unbilled work'), 'jakh_operations.action_unbilled_reports'),
-                (self.env._('Contract BOQ revisions'), 'jakh_operations.action_boq_revisions'),
-                (self.env._('Final accounts'), 'jakh_operations.action_project_final_accounts'),
-                (self.env._('Construction control report'), 'jakh_operations.action_construction_reports')]),
+                (self.env._('Unbilled certificates'), 'jakh_operations.action_unbilled_reports'),
+                (self.env._('Advance recovery and guarantee balance'), 'jakh_operations.action_advance_recovery'),
+                (self.env._('BOQ revisions'), 'jakh_operations.action_boq_revisions'),
+                (self.env._('Final accounts & closeout'), 'jakh_operations.action_project_final_accounts'),
+                (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports')]),
             'notice': self.env._('Active contracts in the active company. Contract value is the approved BOQ value plus approved owner variations.'),
         }
 
@@ -282,9 +283,9 @@ class Dashboard(models.AbstractModel):
             'reminders': self._jakh_reminders(self._jakh_delivery_pick(reminder_keys), scope),
             'reports': self._jakh_reports([
                 (self.env._('Tender pipeline'), 'jakh_core.action_crm'),
-                (self.env._('Estimates'), 'jakh_estimate.action_estimate'),
+                (self.env._('BOQ estimates'), 'jakh_estimate.action_estimate'),
                 (self.env._('Estimate analysis'), 'jakh_estimate.action_estimate_analysis'),
-                (self.env._('Estimate versions'), 'jakh_estimate.action_estimate_versions'),
-                (self.env._('BOQ intake'), 'jakh_estimate.action_boq_intake')]),
+                (self.env._('Study versions'), 'jakh_estimate.action_estimate_versions'),
+                (self.env._('BOQ workbook intake'), 'jakh_estimate.action_boq_intake')]),
             'notice': self.env._('Opportunities and estimates in the active company. Win rate counts tenders won or lost in the last 12 months.'),
         }

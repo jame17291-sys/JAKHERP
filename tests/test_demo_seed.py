@@ -324,6 +324,21 @@ class TransactionBoundaryTests(unittest.TestCase):
                 self.assertTrue(node.args and isinstance(node.args[0], ast.Constant))
                 self.assertTrue(node.args[0].value.lstrip().upper().startswith('SELECT '))
 
+    def test_seeded_booking_actual_costs_carry_finance_reason(self):
+        # Only Finance (the Director in the seeds) changes a booking's actual cost, and always with the
+        # reason in the same write (plan E2); a seed without it aborts and rolls the scenario back.
+        checked = 0
+        for path in sorted((PACKAGE / 'scripts').glob('seed_*.py')):
+            for node in ast.walk(ast.parse(path.read_text())):
+                if not isinstance(node, ast.Dict):
+                    continue
+                keys = {key.value for key in node.keys if isinstance(key, ast.Constant)}
+                if 'actual_cost' in keys and 'actual_hours' in keys:
+                    checked += 1
+                    with self.subTest(script=path.name, line=node.lineno):
+                        self.assertIn('actual_cost_reason', keys)
+        self.assertGreaterEqual(checked, 2, 'The construction and sales seeds both cost a plant shift')
+
 
 if __name__ == '__main__':
     unittest.main()

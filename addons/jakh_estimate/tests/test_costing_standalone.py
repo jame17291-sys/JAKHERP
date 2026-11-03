@@ -166,6 +166,95 @@ class TestCosting(unittest.TestCase):
             costing.compare_versions(valid, {'lines': [line(quantity=-1)]}, translate=translate)
         self.assertEqual(str(error.exception), 'كمية جدول الكميات خارج النطاق المدعوم.')
 
+    # Itemised preliminaries (1 November 2026, plan M1).
+    def _itemised(self, **changes):
+        lines = [line(id='a', code='A', quantity=10, unit_cost=100, item_markup_percent=0),
+                 line(id='b', code='B', quantity=5, unit_cost=200, item_markup_percent=0),
+                 line(id='p', code='P1', description='Mobilisation and demobilisation', quantity=1, unit_cost=0, item_markup_percent=0)]
+        prelims = [
+            {'id': 'cabins', 'heading': 'site_establishment', 'description': 'Site cabins', 'charge_type': 'time_related', 'uom': 'month',
+             'quantity': 2, 'unit_cost': 50, 'months': 0, 'cost_type': 'preliminaries', 'recovery': 'rates'},
+            {'id': 'pm', 'heading': 'management_staff', 'description': 'Project manager', 'charge_type': 'time_related', 'uom': 'week',
+             'quantity': 1, 'unit_cost': 12, 'months': 6, 'cost_type': 'labour', 'recovery': 'rates'},
+            {'id': 'mob', 'heading': 'mobilisation', 'description': 'Mobilise', 'charge_type': 'fixed', 'uom': 'item',
+             'quantity': 1, 'unit_cost': 500, 'cost_type': 'preliminaries', 'recovery': 'boq_item', 'boq_line_uuid': 'p'},
+            {'id': 'demob', 'heading': 'demobilisation', 'description': 'Demobilise', 'charge_type': 'removal', 'uom': 'item',
+             'quantity': 1, 'unit_cost': 300, 'cost_type': 'preliminaries', 'recovery': 'boq_item', 'boq_line_uuid': 'p'},
+        ]
+        return {'lines': lines, 'overhead_percent': 10, 'indirect_amount': 99, 'prelims_mode': 'itemised', 'duration_months': 10,
+                'prelims': prelims, **changes}
+
+    def test_pool_mode_is_exactly_the_existing_calculation(self):
+        payload = {'lines': [line(id='a', code='A'), line(id='b', code='B', quantity=3, unit_cost=7)], 'indirect_amount': 30,
+                   'overhead_percent': 10, 'profit_percent': 20, 'unit_count': 2}
+        before = costing.calculate_estimate(payload)
+        self.assertEqual(costing.calculate_estimate({**payload, 'prelims_mode': 'pool'}), before)
+        self.assertNotIn('prelims', before)
+        self.assertNotIn('prelims_mode', before)
+        self.assertEqual(sum(row['budget_total'] for row in before['lines']), before['budget_total'])
+        # The values the calculation gave before itemised preliminaries existed (5235cec), to the last digit of
+        # the exact selling rate a snapshot keeps.
+        expected = {'a': ('29.38', '2029.38', '2759.15', '137.9572524', '729.77'),
+                    'b': ('0.62', '42.62', '57.95', '9.657691999999999999999999999999999999999999999999999999999999999', '15.33')}
+        for row in before['lines']:
+            with self.subTest(line=row['id']):
+                self.assertEqual(tuple(costing.json_value(row[key]) for key in ('indirect_allocated', 'budget_total', 'sell_total',
+                                                                                'selling_unit_rate', 'margin')), expected[row['id']])
+        self.assertEqual(tuple(costing.json_value(before[key]) for key in ('indirect_amount', 'cost_total', 'budget_total', 'sell_total', 'margin')),
+                         ('30.00', '2042.00', '2072.00', '2817.10', '745.10'))
+        with self.assertRaisesRegex(ValueError, 'itemised'):
+            costing.calculate_estimate({**payload, 'prelims': self._itemised()['prelims']})
+
+    def test_itemised_preliminaries_cost_budget_and_sell(self):
+        result = costing.calculate_estimate(self._itemised())
+        prelims = {row['id']: row for row in result['prelims']}
+        lines = {row['id']: row for row in result['lines']}
+        # 2 cabins x 50 a month for the 10-month duration; a manager at 12 a week for 6 months of 52 weeks a year.
+        self.assertEqual((prelims['cabins']['cost_total'], prelims['pm']['cost_total']), (Decimal('1000.00'), Decimal('312.00')))
+        self.assertEqual(prelims['cabins']['effective_months'], Decimal('10'))
+        # The typed pool is ignored: the indirect amount is the preliminaries spread into rates.
+        self.assertEqual(result['indirect_amount'], Decimal('1312.00'))
+        self.assertEqual(lines['p']['cost_total'], Decimal('800.00'))
+        self.assertEqual(lines['p']['indirect_allocated'], 0)
+        self.assertEqual((lines['a']['indirect_allocated'], lines['b']['indirect_allocated']), (Decimal('656.00'), Decimal('656.00')))
+        # Each line's budget is its direct cost; the preliminaries are budgeted on their own.
+        self.assertEqual([lines[key]['budget_total'] for key in 'abp'], [Decimal('1000.00'), Decimal('1000.00'), Decimal('800.00')])
+        self.assertEqual(result['budget_total'], Decimal('4112.00'))
+        self.assertEqual(result['cost_total'] + result['indirect_amount'], result['budget_total'])
+        self.assertEqual(lines['a']['sell_total'], Decimal('1821.60'))
+        self.assertEqual(lines['p']['sell_total'], Decimal('880.00'))
+        self.assertEqual((prelims['mob']['sell_total'], prelims['demob']['sell_total']), (Decimal('550.00'), Decimal('330.00')))
+        self.assertEqual((prelims['cabins']['sell_total'], prelims['pm']['sell_total']), (Decimal('1100.00'), Decimal('343.20')))
+        self.assertEqual(result['margin'], result['sell_total'] - result['budget_total'])
+        snapshot = json.loads(json.dumps(costing.json_value(result)))
+        again = costing.calculate_estimate(snapshot)
+        self.assertEqual((again['sell_total'], again['budget_total']), (result['sell_total'], result['budget_total']))
+        self.assertEqual(costing.compare_versions(snapshot, snapshot)['prelims'], {'added': [], 'removed': [], 'modified': []})
+        changed = self._itemised(duration_months=12)
+        changed['prelims'][0]['quantity'] = 3
+        comparison = costing.compare_versions(snapshot, changed)
+        self.assertEqual(comparison['prelims']['modified'][0]['changed_fields'], ['quantity'])
+        self.assertEqual(comparison['headers']['duration_months'], {'before': Decimal('10'), 'after': Decimal('12')})
+        pool = costing.compare_versions({'lines': snapshot['lines']}, snapshot)
+        self.assertEqual(pool['headers']['prelims_mode'], {'before': 'pool', 'after': 'itemised'})
+        self.assertEqual(len(pool['prelims']['added']), 4)
+
+    def test_itemised_preliminaries_are_validated(self):
+        def broken(index, **changes):
+            payload = self._itemised()
+            payload['prelims'][index].update(changes)
+            return payload
+        resourced = self._itemised()
+        resourced['lines'][2]['resources'] = [{'type': 'material', 'description': 'Fence', 'quantity': 1, 'unit_cost': 1}]
+        for payload in [broken(0, uom='item'), broken(2, uom='month'), broken(2, boq_line_uuid=''), broken(0, boq_line_uuid='a'),
+                        broken(2, boq_line_uuid='unknown'), broken(0, heading='unknown'), broken(0, cost_type='overhead'),
+                        broken(1, id='cabins'), broken(0, quantity=-1), resourced, self._itemised(prelims_mode='mixed')]:
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                costing.calculate_estimate(payload)
+        # Without months or a duration a time-related line costs nothing yet; the estimate checks it at submission.
+        undated = costing.calculate_estimate(self._itemised(duration_months=0))
+        self.assertEqual(undated['prelims'][0]['cost_total'], 0)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)

@@ -5,7 +5,7 @@ Odoo Community foundation. This repository is the maintained source handover;
 it is not a copy of a laptop, a live hosting service or a production-compliance
 certificate.
 
-For the interrupted Claude work, first read [the 3 November continuation checkpoint](handover/continuity-2026-11-03/RESUME.md). The newest unfinished development is on `plant-reports`, with S16 review fixes and S17 still pending.
+The interrupted Claude plant/report work has been continued: S16 fixes and S17 are now in the maintained source. Read [the completed continuation and verification record](handover/continuation-2026-11-03/README.md). The [original stopping-point archive](handover/continuity-2026-11-03/RESUME.md) is retained for provenance. This source update is not a live deployment.
 
 ## Start here on another laptop
 

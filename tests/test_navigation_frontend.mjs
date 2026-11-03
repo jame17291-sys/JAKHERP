@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source = fs.readFileSync(new URL('../addons/jakh_core/static/src/navigation.js', import.meta.url), 'utf8');
-const { getModuleEntries, getSectionEntries, getFirstActionMenu, hasUniqueBranchAction, iconForMenu, normalizeSearch, searchMenus } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const { filterCatalogue, getModuleEntries, getSectionEntries, getFirstActionMenu, hasUniqueBranchAction, iconForMenu, normalizeSearch, searchMenus } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const leaf = (id, actionID, name = `Menu ${id}`, xmlid = '') => ({ id, actionID, name, xmlid, childrenTree: [] });
 // Since 30 October 2026 every area is an app (root menu) of its own.
 const dashboard = leaf(2, 604, 'Dashboard', 'jakh_core.menu_dashboard');
@@ -68,4 +68,19 @@ assert.equal(hasUniqueBranchAction(calendarSettings, [calendarSettings, otherBra
 assert.equal(hasUniqueBranchAction(otherBranch, [calendarSettings, otherBranch]), true, 'Every unique branch remains reachable without a corresponding leaf');
 const sidebarTemplate = fs.readFileSync(new URL('../addons/jakh_branding/static/src/sidebar.xml', import.meta.url), 'utf8');
 assert.match(sidebarTemplate, /<li t-if="this\.hasUniqueBranchAction\(menu\)"/, 'Recursive sidebar template uses the duplicate guard');
-console.log('Area navigation: 43 assertions passed.');
+// Reports hub search (R2, 31 October 2026): every word must appear in the entry or its subject.
+const catalogue = [
+    { key: 'project_cost', label: 'Project cost and forecast', entries: [
+        { code: 'C01', name: 'Project cost & forecast (CVR)', purpose: 'Budget, commitments and margin', audience: 'Project managers', where: 'Reports › Project cost & forecast' },
+        { code: 'C02', name: 'Budget vs committed vs actual by cost type', purpose: 'Revised budget by cost type', audience: 'Finance', where: 'Reports' }] },
+    { key: 'commercial', label: 'Commercial', entries: [
+        { code: 'K01', name: 'التغييرات', purpose: 'سجل التغييرات المعتمدة', audience: 'مهندسو حصر الكميات', where: 'التجاري' }] },
+];
+assert.equal(filterCatalogue(catalogue, ''), catalogue, 'An empty search keeps every section');
+assert.deepEqual(filterCatalogue(catalogue, 'cost type').map((section) => section.entries.map(({ code }) => code)), [['C02']]);
+assert.deepEqual(filterCatalogue(catalogue, 'c01').map(({ key }) => key), ['project_cost'], 'Codes match');
+assert.deepEqual(filterCatalogue(catalogue, 'commercial')[0].entries.map(({ code }) => code), ['K01'], 'The subject matches its entries');
+assert.deepEqual(filterCatalogue(catalogue, 'المعتمده').map(({ key }) => key), ['commercial'], 'Arabic letter variants fold');
+assert.deepEqual(filterCatalogue(catalogue, 'finance margin'), [], 'Every word must match the same entry');
+assert.equal(catalogue[0].entries.length, 2, 'Filtering does not change the loaded catalogue');
+console.log('Area navigation: 50 assertions passed.');

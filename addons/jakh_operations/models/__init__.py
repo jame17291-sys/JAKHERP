@@ -31,6 +31,7 @@ from . import site_controls
 from . import site_receipt
 from . import drawings
 from . import cost_control
+from . import hire_terms
 from . import change_control
 from . import cost_snapshot
 from . import approval_bindings
@@ -38,3 +39,12 @@ from . import stores
 from . import cost_allocation
 from . import landed_costs
 from . import schedule_import
+from . import report_datasets
+from . import report_controls
+from . import month_end
+from . import contract_measurement
+from . import site_closeout
+from . import advance_recovery
+from . import prelims_recovery
+
+from . import report_distribution

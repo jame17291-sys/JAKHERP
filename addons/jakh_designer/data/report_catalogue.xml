@@ -1,0 +1,13 @@
+<odoo>
+  <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
+       The Report Builder.
+       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Names equal the menu or native action they open: one name per report. -->
+  <record id="report_z04" model="jakh.report.catalogue">
+    <field name="code">Z04</field><field name="name">Report Builder</field><field name="section">system</field>
+    <field name="purpose">Build a list or Excel report over any model you may read.</field>
+    <field name="audience">Administrators</field>
+    <field name="home_menu_id" ref="menu_report_builder"/><field name="display">list</field><field name="exports">xlsx</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+</odoo>

@@ -247,6 +247,25 @@ class TestAiCleanControls(AiCase):
         holder = self.collect(self.manager, self.list_screen('jakh.wbs', [('id', '=', draft.id)]))
         self.assertIn('gen.stale_state', self.hits(holder))
 
+    def test_a_summary_line_is_steady_and_its_lines_carry_the_cost(self):
+        # A summary WBS line (the preliminaries section or a BOQ group of an itemised handover, plan M1) is never
+        # released or forecast: its figures are the totals of the released lines under it, which are reviewed themselves.
+        Wbs = self.env['jakh.wbs'].with_user(self.manager)
+        section = Wbs.create({'name': 'QA AI preliminaries', 'code': 'QAI-P', 'project_id': self.project.id, 'jakh_is_summary': True})
+        cabins = Wbs.create({'name': 'QA AI site cabins', 'code': 'QAI-P1', 'project_id': self.project.id, 'parent_id': section.id,
+                             'budget_amount': 500})
+        cabins.action_release()
+        self.env['jakh.project.control.entry'].sudo()._record(
+            name='QA AI cabins', company=self.company, project=self.project, wbs=cabins, entry_type='commitment', amount=200,
+            source_model='jakh.wbs', source_id=cabins.id, source_key='qa-ai-summary:cabins')
+        self.age(section, 'write_date', 90)
+        holder = self.collect(self.manager, self.form_screen(section))
+        self.assertEqual(section.control_committed, 200)
+        self.assertFalse({'wbs.draft_with_cost', 'wbs.no_forecast', 'gen.stale_state'} & self.hits(holder))
+        self.assertEqual(self.check(holder, 'wbs.draft_with_cost')['reason'], 'not_applicable')
+        # The line that carries the cost is still asked for its forecast.
+        self.assertIn('wbs.no_forecast', self.hits(self.collect(self.manager, self.form_screen(cabins))))
+
     def test_a_confirmed_sale_order_validity_date_is_not_overdue(self):
         if 'sale.order' not in self.env:
             self.skipTest('sale is not installed')

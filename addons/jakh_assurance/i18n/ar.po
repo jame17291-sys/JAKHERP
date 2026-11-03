@@ -233,11 +233,6 @@ msgid "Completed At"
 msgstr "وقت إتمام المراجعة"
 
 #. module: jakh_assurance
-#: model:ir.actions.act_window,name:jakh_assurance.action_document_turnaround
-msgid "Completed Review Turnaround"
-msgstr "مدة المراجعة المكتملة"
-
-#. module: jakh_assurance
 #: model:ir.model,name:jakh_assurance.model_jakh_document_revision
 msgid "Controlled Document Revision"
 msgstr "مراجعة مستند خاضعة للرقابة"
@@ -338,16 +333,6 @@ msgstr "المستند"
 #: model:ir.ui.menu,name:jakh_assurance.menu_documents
 msgid "Document Control & Specifications"
 msgstr "ضبط المستندات والمواصفات"
-
-#. module: jakh_assurance
-#: model:ir.actions.act_window,name:jakh_assurance.action_revisions
-msgid "Document Lifecycle & Turnaround"
-msgstr "دورة حياة المستندات ومدد الإنجاز"
-
-#. module: jakh_assurance
-#: model:ir.ui.menu,name:jakh_assurance.menu_document_reports
-msgid "Document Lifecycle Reporting"
-msgstr "تقارير دورة حياة المستندات"
 
 #. module: jakh_assurance
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
@@ -716,6 +701,7 @@ msgstr "مرجع جهة أو كود معتمد للمشروع؛ وليس شها�
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_cases
 #: model:ir.ui.menu,name:jakh_assurance.menu_cases
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h03
 msgid "Quality & HSE Actions"
 msgstr "إجراءات الجودة والصحة والسلامة والبيئة"
 
@@ -726,13 +712,9 @@ msgstr "إجراء جودة أو صحة وسلامة وبيئة"
 
 #. module: jakh_assurance
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_pivot
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_graph
 msgid "Quality / HSE Actions"
 msgstr "إجراءات الجودة والصحة والسلامة والبيئة"
-
-#. module: jakh_assurance
-#: model:ir.ui.menu,name:jakh_assurance.menu_quality_reports
-msgid "Quality / HSE Reporting"
-msgstr "تقارير الجودة والصحة والسلامة والبيئة"
 
 #. module: jakh_assurance
 #. odoo-python
@@ -801,11 +783,6 @@ msgstr "المستخدم المسؤول"
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_search
 msgid "Reviewer"
 msgstr "المراجع"
-
-#. module: jakh_assurance
-#: model:ir.ui.menu,name:jakh_assurance.menu_revisions
-msgid "Reviews & Turnaround"
-msgstr "المراجعات ومدد الإنجاز"
 
 #. module: jakh_assurance
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__name
@@ -1077,6 +1054,7 @@ msgstr "مدة انتظار المراجعة (بالأيام)"
 
 #. module: jakh_assurance
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_graph
 msgid "Completed Document Turnaround"
 msgstr "مدة إنجاز مراجعات المستندات المكتملة"
 
@@ -1139,6 +1117,7 @@ msgstr "ملاحظة / عيب"
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_snags
 #: model:ir.ui.menu,name:jakh_assurance.menu_snags
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h05
 msgid "Snags & defects"
 msgstr "الملاحظات والعيوب"
 
@@ -1240,6 +1219,7 @@ msgstr "الاستحقاق"
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_cases
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_case_analysis
 msgid "No quality or HSE actions yet"
 msgstr "لا توجد إجراءات جودة أو سلامة بعد"
 
@@ -1257,3 +1237,77 @@ msgstr "لا توجد مستندات مضبوطة بعد"
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_documents
 msgid "Register drawings, specifications and method statements, and keep their revisions and approvals in one place."
 msgstr "سجّل المخططات والمواصفات وبيانات الطرق، واحتفظ بمراجعاتها واعتماداتها في مكان واحد."
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_case_analysis
+msgid "Actions, observations and snags by type, status and project, including closed ones."
+msgstr "الإجراءات والملاحظات وعيوب التشطيب حسب النوع والحالة والمشروع، بما فيها المغلقة."
+
+#. module: jakh_assurance
+#: model:ir.ui.menu,name:jakh_assurance.menu_site_analysis
+msgid "Analysis"
+msgstr "التحليل"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_revisions
+#: model:ir.ui.menu,name:jakh_assurance.menu_revisions
+msgid "Document revisions"
+msgstr "إصدارات المستندات"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_case_analysis
+#: model:ir.ui.menu,name:jakh_assurance.menu_case_analysis
+msgid "Quality & HSE analysis"
+msgstr "تحليل الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_document_turnaround
+#: model:ir.ui.menu,name:jakh_assurance.menu_document_reports
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h04
+msgid "Review turnaround"
+msgstr "زمن المراجعة"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h03
+msgid "Inspections, non-conformances, incidents and their corrective actions."
+msgstr "الفحوصات وحالات عدم المطابقة والحوادث والإجراءات التصحيحية."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h03
+msgid "Quality & HSE"
+msgstr "الجودة والصحة والسلامة"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h04
+msgid "How long document reviews take, by document type and reviewer."
+msgstr "المدة التي تستغرقها مراجعة المستندات حسب نوع المستند والمراجع."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h04
+msgid "Document control"
+msgstr "مراقبة المستندات"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h05
+msgid "Open snags and defects by project, location and trade."
+msgstr "الملاحظات والعيوب المفتوحة حسب المشروع والموقع والتخصص."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h05
+msgid "Quality, project managers"
+msgstr "الجودة، مديرو المشاريع"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h06
+msgid "HSE statistics"
+msgstr "إحصاءات الصحة والسلامة والبيئة"
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,purpose:jakh_assurance.report_h06
+msgid "Man-hours, lost-time injuries and incident rates on a stated base."
+msgstr "ساعات العمل وإصابات العمل المضيعة للوقت ومعدلات الحوادث على أساس معلن."
+
+#. module: jakh_assurance
+#: model:jakh.report.catalogue,audience:jakh_assurance.report_h06
+msgid "Quality & HSE, Director"
+msgstr "الجودة والصحة والسلامة، مدير الإنشاءات"

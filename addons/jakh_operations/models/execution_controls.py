@@ -17,8 +17,14 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults as _has_server_defaults
+from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
 
 from .procurement import REPORT_READ_ROLES, FINANCIAL, form_action, lock_records, require_role
+
+# Feeds a server flow prepares for people whose role does not create feeds, such as the plant team's
+# internal hire charges (decision 3 of the plant plan): the flow checks its caller and passes this
+# object in the context, which no client request can carry.
+SERVER_FEED = object()
 
 
 def _finite_input(values, names):
@@ -106,6 +112,9 @@ class SubcontractServiceEntry(models.Model):
             _require_project_scope(row)
             if row.purchase_line_id.product_id.type != 'service':
                 raise ValidationError(_('A subcontract service entry can be used only for a service product.'))
+            from .hire_terms import TIME_BASED
+            if request_line.jakh_acquisition in TIME_BASED:
+                raise ValidationError(_('A hire, lease or borrowing is accepted by its days on hire on its hire-in, not by a service entry.'))
             if row.quantity <= 0:
                 raise ValidationError(_('A subcontract service entry requires a positive accepted quantity.'))
 
@@ -219,6 +228,9 @@ class ProjectActualFeed(models.Model):
         ('jisr', 'Jisr approved labour feed'), ('plant', 'Plant/equipment feed'), ('verified', 'Verified manual feed'),
     ], required=True, default='jisr', tracking=True)
     actual_type = fields.Selection([('labour', 'Labour'), ('plant', 'Plant / equipment')], required=True, default='labour', tracking=True)
+    cost_type = fields.Selection(COST_TYPES, string='Cost type', tracking=True,
+                                 help='Where this cost is reported in the budget. Plant bookings take it from the machine\'s category, '
+                                      'such as preliminaries for site cabins. Empty: labour for labour, equipment for plant.')
     external_id = fields.Char(required=True, copy=False, index=True, tracking=True)
     source_reference = fields.Char(required=True, copy=False, tracking=True)
     payload_digest = fields.Char(copy=False, readonly=True, help='Checksum or immutable source payload reference; raw payroll data is not stored here.')
@@ -242,7 +254,8 @@ class ProjectActualFeed(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
+        if self.env.context.get('_jakh_server_feed') is not SERVER_FEED:
+            require_role(self.env, ['group_manager', 'group_project_manager', 'group_finance'])
         if (_has_server_defaults(self.env, self._server_fields)
                 or any(set(values) & self._server_fields or values.get('state', 'draft') != 'draft' for values in values_list)):
             raise AccessError(_('Actual-cost feed workflow values are assigned by server actions.'))
@@ -284,6 +297,19 @@ class ProjectActualFeed(models.Model):
                 'source_system': row.source_system, 'external_id': row.external_id, 'amount': row.amount,
             })
         return result
+
+    def _jakh_post_on(self, day):
+        """Move a validated feed to ``day``, the first day of the next open accounting period, before it
+        is accepted: a cost dated in a locked period posts in the next open one. For server flows only,
+        which decide the day; audited for the real user."""
+        for row in self.filtered(lambda feed: feed.work_date != day):
+            if row.state not in ('draft', 'submitted'):
+                raise UserError(_('Only a feed not accepted yet can move to the next open period.'))
+            previous = row.work_date
+            super(ProjectActualFeed, row.sudo()).write({'work_date': day})
+            self.env['jakh.audit.event']._append(row.company_id, 'actual_feed.moved_to_open_period', row, {
+                'from': fields.Date.to_string(previous), 'to': fields.Date.to_string(day)})
+        return True
 
     def action_submit(self):
         for row in self:
@@ -555,7 +581,7 @@ class ProjectCashflowReport(models.TransientModel):
     @api.depends('project_id')
     def _compute_name(self):
         for row in self:
-            row.name = self.env._('Project cash forecast · %s') % (row.project_id.name or '')
+            row.name = self.env._('Project cash flow · %s') % (row.project_id.name or '')
 
     @api.model_create_multi
     def create(self, values_list):

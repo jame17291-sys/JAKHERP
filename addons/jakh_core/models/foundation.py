@@ -1,7 +1,23 @@
 import json
 
-from odoo import api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from lxml import etree
+
+from odoo import Command, api, fields, models
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+# Preliminaries headings (1 November 2026, plan M1), in the order of NRM2 work section 1 (main
+# contractor's cost items), with the employer's requirements first and mobilisation and
+# demobilisation last. Estimate preliminaries lines use them, and so do the preliminaries WBS
+# lines a handover creates, one per heading.
+PRELIMS_HEADINGS = [
+    ('employer_requirements', "Employer's requirements"), ('management_staff', 'Management and staff'),
+    ('site_establishment', 'Site establishment'), ('temporary_services', 'Temporary services'), ('security', 'Security'),
+    ('safety_environment', 'Safety and environmental protection'), ('control_protection', 'Control and protection'),
+    ('mechanical_plant', 'Mechanical plant'), ('temporary_works', 'Temporary works'), ('site_records', 'Site records'),
+    ('completion', 'Completion and post-completion'), ('cleaning', 'Cleaning'), ('fees_charges', 'Fees and charges'),
+    ('site_services', 'Site services'), ('insurances_bonds', 'Insurances, bonds and guarantees'),
+    ('mobilisation', 'Mobilisation'), ('demobilisation', 'Demobilisation'),
+]
 
 # Native apps on the JAKH home screen or inside a JAKH area, with contracting names.
 # (menu, name, sequence, area): an area of None makes the app a home-screen app of its own.
@@ -14,11 +30,31 @@ NATIVE_APPS = (
     ('contacts.menu_contacts', 'Contacts', 85, None), ('mail.menu_root_discuss', 'Team Discussions', 86, None),
     ('calendar.mail_menu_calendar', 'Calendar', 87, None), ('project_todo.menu_todo_todos', 'My Tasks', 88, None),
 )
-# Technical native tools kept inside Settings & Administration.
+# Technical native tools kept inside Settings & Administration. Saved-dashboard set-up left
+# Reports on 31 October 2026: the Reports area holds reports, not configuration.
 ADMINISTRATION_APPS = (
     ('base.menu_administration', 80), ('base.menu_management', 81), ('utm.menu_link_tracker_root', 82),
-    ('base.menu_tests', 83),
+    ('base.menu_tests', 83), ('spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration', 84),
 )
+# Native menus shown under a contracting name of their own (menu, name). This addon's ar.po
+# supplies the Arabic name.
+RENAMED_NATIVE_MENUS = (
+    ('spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration', 'Dashboard configuration'),
+)
+# Native analytic margins can disagree with the CVR, so only finance designations see them
+# (owner decision 15, 31 October 2026): the Project reporting menus, the margin tabs and the
+# margin buttons on a project. Engine ids from sale_project and sale_project_margin. workspace.py
+# hides the menus and tabs at run time as well, because an update of those upstream modules
+# links their own group again; Project._get_view wraps the buttons.
+FINANCE_ONLY_MARGIN_MENUS = ('sale_project.analytic_margins_menu_project',
+                             'sale_project_margin.analytic_projected_margins_menu_project')
+FINANCE_ONLY_MARGIN_ACTIONS = ('sale_project.project_embedded_action_project_actual_margin',
+                               'sale_project_margin.project_embedded_action_project_projected_margin')
+# The Real Costs and Estimated Costs buttons on the project form (methods of those modules).
+FINANCE_ONLY_MARGIN_BUTTONS = ('action_real_margin', 'action_estimated_margin')
+# Procurement officers read native purchase analysis (owner decision 16). Purchase users can
+# already read the report model; only its menus were limited to purchase managers.
+PROCUREMENT_ANALYSIS_MENUS = ('purchase.purchase_report_main', 'purchase.purchase_report')
 
 
 class CostCode(models.Model):
@@ -68,13 +104,53 @@ class Wbs(models.Model):
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     parent_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
+    # Summary lines (1 November 2026, critique 52 of the plant plan): a heading such as the preliminaries section
+    # handover creates. It holds no budget of its own, it is never released and nothing is charged to it; its
+    # figures are the totals of the lines under it. Lines with sub-lines from an Excel or schedule import keep
+    # their own budget and cost as before; older projects have no summary lines.
+    child_ids = fields.One2many('jakh.wbs', 'parent_id', string='Sub-lines')
+    jakh_is_summary = fields.Boolean(string='Summary line', index=True, tracking=True,
+                                     help='A heading for the lines under it, such as the preliminaries section. It holds no budget of '
+                                          'its own and nothing is charged to it: its figures are the totals of the lines under it.')
     cost_code_id = fields.Many2one('jakh.cost.code', check_company=True, ondelete='restrict')
     budget_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     forecast_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     state = fields.Selection([('draft', 'Draft'), ('released', 'Released')], default='draft', required=True, readonly=True, copy=False)
+    # Preliminaries as WBS lines of their own (31 October 2026). A preliminaries line decides the cost
+    # type of products charged to it: an item issued to it is preliminaries whatever its product
+    # category. Flagging changes only later facts; recorded facts keep their cost type.
+    jakh_is_prelims = fields.Boolean(string='Preliminaries', index=True, tracking=True,
+                                     help='Site establishment, staff, temporary works and other preliminaries. Costs charged here count as preliminaries.')
+    prelims_charge_type = fields.Selection([('fixed', 'Fixed charge'), ('time_related', 'Time-related charge'), ('removal', 'Removal charge')],
+                                           string='Preliminaries charge', compute='_compute_prelims_charge_type', store=True, readonly=False,
+                                           help='Fixed: once, such as setting up the site. Time-related: for as long as the site runs, such as '
+                                                'staff and cabins. Removal: at the end, such as clearing the site.')
+    jakh_exclude_from_progress = fields.Boolean(string='Leave out of progress', tracking=True,
+                                                help='Not measured for physical progress, such as preliminaries spread over time.')
+    prelims_heading = fields.Selection(PRELIMS_HEADINGS, string='Preliminaries heading', compute='_compute_prelims_heading',
+                                       store=True, readonly=False,
+                                       help='The preliminaries heading this line budgets, such as site establishment or management and staff.')
 
     _code_unique = models.Constraint('UNIQUE(project_id, code)', 'WBS code must be unique within its project.')
     _budget_nonnegative = models.Constraint('CHECK(budget_amount >= 0 AND forecast_amount >= 0)', 'Budget and forecast cannot be negative.')
+
+    @api.depends('jakh_is_prelims')
+    def _compute_prelims_charge_type(self):
+        # Clearing the flag clears its charge.
+        for row in self:
+            row.prelims_charge_type = row.prelims_charge_type if row.jakh_is_prelims else False
+
+    @api.depends('jakh_is_prelims')
+    def _compute_prelims_heading(self):
+        for row in self:
+            row.prelims_heading = row.prelims_heading if row.jakh_is_prelims else False
+
+    @api.constrains('jakh_is_prelims', 'prelims_charge_type', 'prelims_heading')
+    def _check_prelims(self):
+        if self.filtered(lambda row: row.prelims_charge_type and not row.jakh_is_prelims):
+            raise ValidationError(self.env._('Only a preliminaries WBS line has a preliminaries charge.'))
+        if self.filtered(lambda row: row.prelims_heading and not row.jakh_is_prelims):
+            raise ValidationError(self.env._('Only a preliminaries WBS line has a preliminaries heading.'))
 
     @api.constrains('parent_id', 'project_id', 'company_id')
     def _check_structure(self):
@@ -101,7 +177,7 @@ class Wbs(models.Model):
     def write(self, vals):
         if 'state' in vals:
             raise AccessError(self.env._('Use the WBS release action to change its state.'))
-        if any(row.state == 'released' for row in self) and set(vals) & {'code', 'project_id', 'parent_id', 'cost_code_id', 'budget_amount'}:
+        if any(row.state == 'released' for row in self) and set(vals) & {'code', 'project_id', 'parent_id', 'cost_code_id', 'budget_amount', 'jakh_is_summary'}:
             raise ValidationError(self.env._('A released WBS is locked. Budget changes require a later controlled revision.'))
         return super().write(vals)
 
@@ -114,7 +190,12 @@ class Wbs(models.Model):
         self.check_access('write')
         if not self.env.user.has_group('jakh_core.group_manager'):
             raise AccessError(self.env._('A construction manager must release the WBS.'))
-        for row in self:
+        # A summary line is never released; releasing a project's lines together releases the others.
+        summary = self.filtered('jakh_is_summary')
+        if summary and summary == self:
+            raise UserError(self.env._('%s is a summary line: release the lines under it. It holds no budget and nothing is charged to it.',
+                                       ', '.join(summary.mapped('display_name'))))
+        for row in self - summary:
             self.env.cr.execute('SELECT id FROM jakh_wbs WHERE id = %s FOR UPDATE', [row.id])
             row.invalidate_recordset(['state'])
             if row.state == 'released':
@@ -130,6 +211,22 @@ class Project(models.Model):
     jakh_country = fields.Selection([('sa', 'Saudi Arabia'), ('ae', 'United Arab Emirates')], string='Operating jurisdiction')
     jakh_wbs_ids = fields.One2many('jakh.wbs', 'project_id', string='WBS / Cost Control')
     jakh_source_ref = fields.Char(copy=False, index=True)
+
+    @api.model
+    def _get_view(self, view_id=None, view_type='form', **options):
+        """The native margin buttons on a project need Finance rights as well (owner decision 15).
+
+        Each button keeps its own groups inside a Finance wrapper, so both apply. Done when the
+        view loads, not by an inherited view, because sale_project is not a dependency here.
+        """
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type == 'form':
+            names = ' or '.join("@name='%s'" % name for name in FINANCE_ONLY_MARGIN_BUTTONS)
+            for button in arch.xpath('//button[%s]' % names):
+                wrapper = etree.Element('t', groups='jakh_core.group_finance')
+                button.addprevious(wrapper)
+                wrapper.append(button)
+        return arch, view
 
 
 class AuditEvent(models.Model):
@@ -175,7 +272,8 @@ class ModuleMenu(models.Model):
         administration = self.env.ref('jakh_core.menu_administration')
         reports = self.env.ref('jakh_core.menu_reports')
         # Native apps are apps of their own on the JAKH home screen, with contracting names.
-        # Configure upstream menus, never patch upstream code or weaken their groups.
+        # Configure upstream menus, never patch upstream code. Their groups change only by an
+        # owner decision (15: margins for finance only; 16: purchase analysis for procurement).
         for xmlid, name, sequence, area in NATIVE_APPS:
             menu = self.env.ref(xmlid, raise_if_not_found=False)
             if menu:
@@ -189,11 +287,36 @@ class ModuleMenu(models.Model):
         saved_reports = self.env.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', raise_if_not_found=False)
         if saved_reports:
             saved_reports.with_context(lang='en_US').write({'parent_id': reports.id, 'name': 'Saved Dashboards', 'sequence': 60})
+        # My Dashboard (board) once the base image carries it: first in Saved Dashboards. No JAKH
+        # module depends on board; while it is missing, nothing here or in the catalogue refers to it.
+        my_dashboard = self.env.ref('board.menu_board_my_dash', raise_if_not_found=False)
+        if my_dashboard and saved_reports:
+            my_dashboard.write({'parent_id': saved_reports.id, 'sequence': 5})
         # Technical native tools sit in Settings & Administration.
         for xmlid, sequence in ADMINISTRATION_APPS:
             menu = self.env.ref(xmlid, raise_if_not_found=False)
             if menu:
                 menu.write({'parent_id': administration.id, 'sequence': sequence})
+        translated = [code for code, _name in self.env['res.lang'].get_installed() if code != 'en_US']
+        for xmlid, name in RENAMED_NATIVE_MENUS:
+            menu = self.env.ref(xmlid, raise_if_not_found=False)
+            if menu and menu.with_context(lang='en_US').name != name:
+                menu.with_context(lang='en_US').write({'name': name})
+                if translated:
+                    # Upstream translations describe the replaced name; this addon's ar.po
+                    # supplies the new one when translations load.
+                    menu.update_field_translations('name', dict.fromkeys(translated, False))
+        finance = self.env.ref('jakh_core.group_finance')
+        for xmlid in FINANCE_ONLY_MARGIN_MENUS:
+            if menu := self.env.ref(xmlid, raise_if_not_found=False):
+                menu.write({'group_ids': [Command.set(finance.ids)]})
+        for xmlid in FINANCE_ONLY_MARGIN_ACTIONS:
+            if action := self.env.ref(xmlid, raise_if_not_found=False):
+                action.write({'groups_ids': [Command.set(finance.ids)]})
+        procurement = self.env.ref('jakh_core.group_procurement')
+        for xmlid in PROCUREMENT_ANALYSIS_MENUS:
+            if menu := self.env.ref(xmlid, raise_if_not_found=False):
+                menu.write({'group_ids': [Command.link(procurement.id)]})
         # Before 30 October 2026 every other native app root was folded into Administration.
         # Give those back their own place on the home screen: nothing installed is hidden.
         admin_xmlids = {xmlid for xmlid, _sequence in ADMINISTRATION_APPS}

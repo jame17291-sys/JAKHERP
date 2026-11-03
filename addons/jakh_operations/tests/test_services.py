@@ -26,6 +26,38 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual(result['recovery_amount'], Decimal('20.00'))
         self.assertEqual(result['net_before_tax'], Decimal('560.00'))
 
+    def test_advance_recovery_starts_and_ends_at_the_thresholds(self):
+        """Plan M5: on a 1,000 contract with a 200 advance at 25%, recovery starts once 10% is certified and the
+        certificate that reaches 80% recovers the rest; with no thresholds every period recovers at the rate."""
+        def run(cumulative_grosses, **terms):
+            recovered, previous, amounts = Decimal(0), 0, []
+            for gross in cumulative_grosses:
+                result = services.certificate_amounts(
+                    [{'cumulative_quantity': gross, 'prior_quantity': previous, 'contract_quantity': 1000, 'unit_price': 1}],
+                    previous, 0, 0, 0, 25, 200, recovered, **terms)
+                amounts.append(result['recovery_amount'])
+                recovered += result['recovery_amount']
+                previous = gross
+            return amounts
+        steps = (50, 300, 700, 800, 900)
+        thresholds = {'contract_value': 1000, 'recovery_start_percent': 10, 'recovery_complete_percent': 80}
+        self.assertEqual(run(steps, **thresholds), [Decimal(0), Decimal('50.00'), Decimal('100.00'), Decimal('50.00'), Decimal(0)])
+        # The defaults change nothing: exactly the rate on each period, up to the advance.
+        today = [Decimal('12.50'), Decimal('62.50'), Decimal('100.00'), Decimal('25.00'), Decimal(0)]
+        self.assertEqual(run(steps), today)
+        self.assertEqual(run(steps, contract_value=1000), today)
+        self.assertEqual(run(steps, contract_value=1000, recovery_start_percent=0, recovery_complete_percent=0), today)
+        # Past the end point the rest is recovered as far as the period allows after retention, then at the next one.
+        result = services.certificate_amounts([{'cumulative_quantity': 800, 'prior_quantity': 750, 'contract_quantity': 1000,
+                                                'unit_price': 1}], 750, 10, 1000, 0, 25, 200, 100, **thresholds)
+        self.assertEqual((result['retention_amount'], result['recovery_amount']), (Decimal('5.00'), Decimal('45.00')))
+        self.assertEqual(result['net_before_tax'], Decimal('0.00'))
+        for terms in ({'recovery_start_percent': 50, 'recovery_complete_percent': 40}, {'recovery_start_percent': 101},
+                      {'recovery_complete_percent': 120}):
+            with self.subTest(terms=terms), self.assertRaises(ValueError):
+                services.certificate_amounts([{'cumulative_quantity': 1, 'prior_quantity': 0, 'contract_quantity': 1, 'unit_price': 1}],
+                                             0, 0, 0, 0, 25, 200, 0, contract_value=1000, **terms)
+
     def test_reduced_or_excess_measurements_and_overdeductions_fail(self):
         for measured in (39, 101):
             with self.assertRaises(ValueError):

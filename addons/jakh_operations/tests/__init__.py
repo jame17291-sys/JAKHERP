@@ -34,3 +34,14 @@ from . import test_stores
 from . import test_cost_allocation
 from . import test_landed_costs
 from . import test_schedule_import
+from . import test_cost_source
+from . import test_reports_menu
+from . import test_report_catalogue
+from . import test_approval_conditions
+from . import test_contract_measurement
+from . import test_salvage_returns
+from . import test_month_end
+from . import test_advance_recovery
+from . import test_prelims_recovery
+
+from . import test_report_distribution

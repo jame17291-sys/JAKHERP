@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Plan E6: numbers of hire-ins, the month-end days on hire and the daily off-hire reminders. -->
+  <data noupdate="1">
+    <record id="seq_hire_order" model="ir.sequence"><field name="name">Hire-in</field><field name="code">jakh.hire.order</field><field name="prefix">HIR-</field><field name="padding">4</field><field name="company_id" eval="False"/></record>
+    <!-- On the first of each month, record each hire-in's days on hire to the end of the month that ended as received cost. -->
+    <record id="cron_hire_exposure" model="ir.cron">
+      <field name="name">JAKH: record days on hire of hire-ins</field>
+      <field name="model_id" ref="model_jakh_hire_order"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_jakh_hire_exposure()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">months</field>
+      <field name="nextcall" eval="(DateTime.now().replace(day=1, hour=3, minute=0, second=0) + relativedelta(months=1)).strftime('%Y-%m-%d %H:%M:%S')"/>
+      <field name="active" eval="True"/>
+    </record>
+    <!-- Every day: to-dos for hire-ins due to end or past their last day, and units off hire not collected. -->
+    <record id="cron_hire_reminders" model="ir.cron">
+      <field name="name">JAKH: off-hire reminders</field>
+      <field name="model_id" ref="model_jakh_hire_order"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_jakh_hire_reminders()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">days</field>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

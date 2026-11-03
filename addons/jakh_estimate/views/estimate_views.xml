@@ -80,8 +80,10 @@
                             <field name="company_id" readonly="state != 'draft'" groups="base.group_multi_company"/>
                             <field name="currency_id" readonly="state != 'draft'" groups="jakh_core.group_financial"/>
                             <field name="unit_count" readonly="state != 'draft'"/>
+                            <field name="duration_months" readonly="state != 'draft'"/>
+                            <field name="prelims_mode" readonly="state != 'draft'" widget="radio"/>
                             <field name="header_markup_percent" readonly="state != 'draft'" groups="jakh_core.group_financial"/>
-                            <field name="indirect_amount" readonly="state != 'draft'" groups="jakh_core.group_financial"/>
+                            <field name="indirect_amount" readonly="state != 'draft' or prelims_mode == 'itemised'" groups="jakh_core.group_financial"/>
                             <field name="unallocated_indirect_amount" groups="jakh_core.group_financial" invisible="not unallocated_indirect_amount"/>
                             <field name="overhead_percent" readonly="state != 'draft'" groups="jakh_core.group_financial"/>
                             <field name="profit_percent" readonly="state != 'draft'" groups="jakh_core.group_financial"/>
@@ -126,6 +128,32 @@
                                 </form>
                             </field>
                             <group class="oe_subtotal_footer" groups="jakh_core.group_financial"><field name="cost_amount"/><field name="budget_amount"/><field name="sell_amount"/><field name="margin_amount"/></group>
+                        </page>
+                        <page string="Preliminaries" name="prelims" invisible="prelims_mode != 'itemised'">
+                            <p class="text-muted">What the site needs to run, by heading. A priced BOQ item costs what its lines cost; the rest are spread into the measured lines' rates. After award each heading becomes a line of the preliminaries section of the WBS, with its own budget.</p>
+                            <field name="prelim_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="heading"/>
+                                    <field name="name"/>
+                                    <field name="charge_type"/>
+                                    <field name="uom" readonly="charge_type != 'time_related'"/>
+                                    <field name="quantity"/>
+                                    <field name="months" invisible="charge_type != 'time_related'" optional="show"/>
+                                    <field name="effective_months" optional="hide"/>
+                                    <field name="unit_cost" groups="jakh_core.group_financial"/>
+                                    <field name="cost_type" optional="show"/>
+                                    <field name="cost_code_id" optional="hide"/>
+                                    <field name="product_id" optional="hide"/>
+                                    <field name="equipment_category_id" optional="hide"/>
+                                    <field name="recovery"/>
+                                    <field name="boq_line_id" domain="[('estimate_id', '=', parent.id), ('is_group', '=', False)]" required="recovery == 'boq_item'" readonly="recovery != 'boq_item'"/>
+                                    <field name="boq_line_uuid" column_invisible="True"/>
+                                    <field name="currency_id" column_invisible="True" groups="jakh_core.group_financial"/>
+                                    <field name="cost_total" groups="jakh_core.group_financial" sum="Cost"/>
+                                    <field name="sell_total" groups="jakh_core.group_financial" optional="show" sum="Sells for"/>
+                                </list>
+                            </field>
                         </page>
                         <page string="Building quantities" name="buildings">
                             <p class="text-muted">Unlisted buildings use the per-building BOQ quantity. A listed override replaces that quantity for its building; zero is a valid omitted item.</p>

@@ -43,8 +43,11 @@ def _quantity(value):
 
 
 def _materials(lines):
-    # Never let a substituted service product on a bill bypass material control.
-    return lines.filtered(lambda line: line.jakh_request_line_id and not line._jakh_service_lines())
+    # Never let a substituted service product on a bill bypass material control. Hire, leases and borrowing are
+    # checked against their days on hire instead (plan E6).
+    from .hire_terms import TIME_BASED
+    return lines.filtered(lambda line: line.jakh_request_line_id and not line._jakh_service_lines()
+                          and line.jakh_request_line_id.jakh_acquisition not in TIME_BASED)
 
 
 def _material_bill(moves):

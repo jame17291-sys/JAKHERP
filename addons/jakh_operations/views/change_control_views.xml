@@ -41,7 +41,11 @@
       <separator/><filter name="date" string="Received" date="date"/>
       <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_basis" string="Contract basis" context="{'group_by': 'basis'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group>
       <searchpanel><field name="project_id" enable_counters="1"/><field name="state" select="multi" enable_counters="1"/></searchpanel></search></field></record>
-  <record id="action_change_events" model="ir.actions.act_window"><field name="name">Change events</field><field name="res_model">jakh.change.event</field><field name="view_mode">list,form,pivot</field><field name="context">{'search_default_open': 1}</field>
+  <record id="change_event_pivot" model="ir.ui.view"><field name="name">jakh.change.event.pivot</field><field name="model">jakh.change.event</field><field name="arch" type="xml">
+    <pivot string="Change events"><field name="project_id" type="row"/><field name="state" type="col"/><field name="rom_revenue" type="measure" groups="jakh_core.group_financial"/><field name="rom_cost" type="measure" groups="jakh_core.group_financial"/><field name="time_requested_days" type="measure"/></pivot></field></record>
+  <record id="change_event_graph" model="ir.ui.view"><field name="name">jakh.change.event.graph</field><field name="model">jakh.change.event</field><field name="arch" type="xml">
+    <graph string="Change events" type="bar" stacked="1"><field name="date" interval="month"/><field name="origin"/></graph></field></record>
+  <record id="action_change_events" model="ir.actions.act_window"><field name="name">Change events</field><field name="res_model">jakh.change.event</field><field name="view_mode">list,form,pivot,graph</field><field name="context">{'search_default_open': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record a change when it arrives</p><p>Log each site instruction, RFI answer, drawing revision or client letter as a change event, then price it as owner and subcontract variations with their time impact.</p></field></record>
 
   <record id="variation_form_change" model="ir.ui.view"><field name="name">jakh.project.variation.form.change</field><field name="model">jakh.project.variation</field><field name="inherit_id" ref="variation_form"/><field name="arch" type="xml">
@@ -56,9 +60,6 @@
     <xpath expr="//field[@name='name']" position="after"><field name="change_event_id" optional="show"/><field name="basis" optional="show"/></xpath>
     <xpath expr="//field[@name='amount']" position="after"><field name="estimated_cost" groups="jakh_core.group_financial" optional="show" sum="Estimated cost"/><field name="margin" groups="jakh_core.group_financial" optional="hide" sum="Margin"/><field name="time_requested_days" optional="hide"/></xpath>
   </field></record>
-  <record id="action_variation_register" model="ir.actions.act_window"><field name="name">Variation register</field><field name="res_model">jakh.project.variation</field><field name="view_mode">list,pivot,graph,form</field>
-    <field name="context">{'group_by': ['project_id', 'state']}</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No variations yet</p><p>Every owner and subcontract variation by project and status, with value, estimated cost, margin and time asked.</p></field></record>
 
   <record id="claim_list" model="ir.ui.view"><field name="name">jakh.claim.list</field><field name="model">jakh.claim</field><field name="arch" type="xml">
     <list decoration-danger="deadline_status == 'late'" decoration-warning="deadline_status == 'soon'"><field name="name"/><field name="title"/><field name="project_id"/><field name="party"/><field name="awareness_date"/><field name="notice_due"/><field name="notice_date" optional="show"/><field name="detailed_due"/><field name="detailed_date" optional="show"/>
@@ -78,7 +79,11 @@
       <filter name="open" string="Open" domain="[('state', 'in', ('draft', 'notified', 'submitted'))]"/><filter name="ours" string="Our claims" domain="[('party', '=', 'contractor')]"/><filter name="employer" string="Employer's claims" domain="[('party', '=', 'employer')]"/>
       <group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_state" string="Status" context="{'group_by': 'state'}"/></group>
       <searchpanel><field name="project_id" enable_counters="1"/><field name="state" select="multi" enable_counters="1"/></searchpanel></search></field></record>
-  <record id="action_claims" model="ir.actions.act_window"><field name="name">Claims</field><field name="res_model">jakh.claim</field><field name="view_mode">list,form</field><field name="context">{'search_default_open': 1}</field>
+  <record id="claim_pivot" model="ir.ui.view"><field name="name">jakh.claim.pivot</field><field name="model">jakh.claim</field><field name="arch" type="xml">
+    <pivot string="Claims"><field name="party" type="row"/><field name="project_id" type="row"/><field name="state" type="col"/><field name="amount_claimed" type="measure" groups="jakh_core.group_financial"/><field name="amount_agreed" type="measure" groups="jakh_core.group_financial"/><field name="eot_claimed_days" type="measure"/><field name="eot_granted_days" type="measure"/></pivot></field></record>
+  <record id="claim_graph" model="ir.ui.view"><field name="name">jakh.claim.graph</field><field name="model">jakh.claim</field><field name="arch" type="xml">
+    <graph string="Claims" type="bar" stacked="1"><field name="project_id"/><field name="party"/><field name="eot_claimed_days" type="measure"/></graph></field></record>
+  <record id="action_claims" model="ir.actions.act_window"><field name="name">Claims</field><field name="res_model">jakh.claim</field><field name="view_mode">list,form,pivot,graph</field><field name="context">{'search_default_open': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No claims</p><p>Register a claim when you become aware of the event: JAKH shows the 28-day notice and 84-day detailed-claim time bars and reminds the responsible person.</p></field></record>
 
   <record id="wbs_form_pending_changes" model="ir.ui.view"><field name="name">jakh.wbs.form.pending.changes</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="wbs_form_cost_control"/><field name="arch" type="xml">
@@ -89,8 +94,7 @@
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_technical,jakh_core.group_auditor"/>
   <menuitem id="menu_claims" name="Claims" parent="menu_area_commercial" action="action_claims" sequence="16"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
-  <menuitem id="menu_variation_register" name="Variation register" parent="jakh_core.menu_reports" action="action_variation_register" sequence="18"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>
+  <!-- The variation register is Commercial › Variations with its pivot and graph (31 October 2026). -->
   <!-- Excel buttons here, after the lists they extend (excel_views.xml loads first). -->
   <record id="change_event_list_excel" model="ir.ui.view">
     <field name="name">jakh.change.event.list.excel</field>

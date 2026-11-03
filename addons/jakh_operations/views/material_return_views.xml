@@ -1,19 +1,45 @@
 <odoo>
   <record id="material_request_return_form" model="ir.ui.view"><field name="name">jakh.material.request.return.form</field><field name="model">jakh.material.request</field><field name="inherit_id" ref="jakh_operations.material_request_form"/><field name="arch" type="xml"><xpath expr="//header/field[@name='state']" position="before"><button name="action_prepare_return" type="object" string="Request material return" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper" invisible="state not in ('approved','done') or issued_quantity == 0"/></xpath></field></record>
-  <record id="material_return_list" model="ir.ui.view"><field name="name">jakh.material.return.list</field><field name="model">jakh.material.return</field><field name="arch" type="xml"><list><field name="name"/><field name="material_request_id"/><field name="project_id"/><field name="issue_move_id"/><field name="quantity"/><field name="state" widget="badge"/><field name="approved_by"/><field name="approved_at"/></list></field></record>
+  <record id="material_return_list" model="ir.ui.view"><field name="name">jakh.material.return.list</field><field name="model">jakh.material.return</field><field name="arch" type="xml"><list><field name="name"/><field name="material_request_id"/><field name="project_id"/><field name="issue_move_id"/><field name="quantity"/><field name="valuation" optional="hide"/><field name="salvage_status" optional="show" invisible="salvage_status == 'none'"/><field name="state" widget="badge"/><field name="approved_by"/><field name="approved_at"/></list></field></record>
   <record id="material_return_form" model="ir.ui.view">
     <field name="name">jakh.material.return.form</field><field name="model">jakh.material.return</field><field name="arch" type="xml"><form><header>
       <button name="action_submit" type="object" string="Submit return" class="btn-primary" invisible="state != 'draft'"/>
       <button name="action_approve" type="object" string="Approve return" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_project_manager" invisible="state != 'submitted'"/>
       <button name="action_prepare_picking" type="object" string="Create / open return transfer" groups="jakh_core.group_manager,jakh_core.group_procurement,jakh_core.group_storekeeper" invisible="state not in ('approved','done')"/>
       <button name="action_reject" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_project_manager" invisible="state != 'submitted'"/>
+      <button name="action_approve_salvage" type="object" string="Approve salvage credit" class="btn-primary" groups="jakh_core.group_finance"
+              invisible="state != 'approved' or salvage_status != 'to_approve'"/>
+      <button name="action_reject_salvage" type="object" string="Reject salvage credit" groups="jakh_core.group_finance"
+              invisible="state != 'approved' or salvage_status != 'to_approve'" confirm="Reject this return? A new one is raised at issue cost or assessed again."/>
       <field name="state" widget="statusbar"/>
     </header><sheet><div class="alert alert-info" role="status">An approved return reverses physical site consumption through native stock valuation. The original issue and posted journal stay unchanged; a separate negative job-cost fact preserves the same BOQ and location.</div>
+      <div class="alert alert-warning" role="status" invisible="salvage_status != 'to_approve' or state != 'approved'">Returned at assessed value: Finance approves the salvage credit before the items are taken back into the store and the project is credited.</div>
       <group><group><field name="name" readonly="state != 'draft'"/><field name="issue_move_id" readonly="state != 'draft'" domain="[('state','=','done'),('jakh_material_request_id','!=',False),('jakh_material_return_id','=',False)]"/><field name="material_request_id"/><field name="project_id"/><field name="company_id"/></group><group><field name="contract_line_id"/><field name="wbs_id"/><field name="location_id"/><field name="product_id"/><field name="uom_id"/><field name="quantity" readonly="state != 'draft'"/><field name="approved_by"/><field name="approved_at"/></group></group>
+      <group string="Credit to the project" name="salvage">
+        <group>
+          <field name="valuation" readonly="state != 'draft'"/>
+          <field name="recoverable_percent" readonly="state != 'draft'" invisible="valuation != 'assessed'" required="valuation == 'assessed'"/>
+          <field name="salvage_status" invisible="salvage_status == 'none'"/>
+        </group>
+        <group>
+          <field name="currency_id" invisible="1"/>
+          <field name="issue_value" groups="jakh_core.group_financial"/>
+          <field name="credit_value" groups="jakh_core.group_financial"/>
+          <field name="assessed_by" invisible="not assessed_by"/>
+          <field name="assessor_ids" widget="many2many_tags" invisible="not assessor_ids"/>
+          <field name="salvage_approved_by" invisible="not salvage_approved_by"/><field name="salvage_approved_at" invisible="not salvage_approved_at"/>
+        </group>
+        <field name="assessment_note" readonly="state != 'draft'" invisible="valuation != 'assessed'" colspan="2"/>
+      </group>
       <field name="reason" readonly="state != 'draft'"/><field name="evidence_attachment_ids" widget="many2many_binary" readonly="state != 'draft'"/>
       <group string="Native return transfers"><field name="picking_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="state"/><field name="date_done"/></list></field></group>
     </sheet><chatter/></form></field>
   </record>
   <record id="action_material_returns" model="ir.actions.act_window"><field name="name">Material returns</field><field name="res_model">jakh.material.return</field><field name="view_mode">list,form</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">No material returns yet</p><p>Return unused material from a project to the store with evidence. Approval reverses its cost on the project.</p></field></record>
   <menuitem id="menu_material_returns" name="Material returns" parent="jakh_core.menu_area_stores" action="action_material_returns" sequence="12" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
+  <!-- Salvage credits (1 November 2026, plan M4; decision 9): returns at assessed value, for Finance to approve. -->
+  <record id="action_salvage_credits" model="ir.actions.act_window"><field name="name">Salvage credits</field><field name="res_model">jakh.material.return</field><field name="view_mode">list,form</field>
+    <field name="domain">[('valuation', '=', 'assessed')]</field><field name="context">{'search_default_salvage_to_approve': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No returns at assessed value</p><p>Reusables bought for a project and charged to it in full may come back at the value they are assessed to keep. Finance approves that value before the store takes them back and the project is credited.</p></field></record>
+  <menuitem id="menu_salvage_credits" name="Salvage credits" parent="account.menu_finance_entries" action="action_salvage_credits" sequence="40" groups="jakh_core.group_finance,jakh_core.group_auditor"/>
 </odoo>

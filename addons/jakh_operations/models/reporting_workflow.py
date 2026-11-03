@@ -117,6 +117,11 @@ class ProjectControlReport(models.TransientModel):
         for wbs in self.env['jakh.wbs'].search([('project_id', 'in', projects.ids)], order='sequence, code, id'):
             key = (wbs.project_id.id, wbs.id)
             facts = grouped[key]
+            if (wbs.jakh_is_summary and not wbs.budget_amount and not revenue[key] and key not in latest_forecast
+                    and key not in latest_progress and not any(facts.values())):
+                # A summary line holds nothing of its own (critique 52 of the plant plan): the lines under it are
+                # listed with it as their parent line, which is how the report rolls them up.
+                continue
             budget = Decimal(str(wbs.budget_amount))
             revised_budget = budget + facts['budget_revision']
             actual = facts['actual_cost']
@@ -126,7 +131,7 @@ class ProjectControlReport(models.TransientModel):
             earned = Decimal(str(status.earned_value)) if status else Decimal(0)
             revised_revenue = revenue[key] + facts['variation_revenue']
             rows_by_project[wbs.project_id.id].append({
-                'wbs_id': wbs.id, 'original_budget': float(budget), 'revised_budget': float(revised_budget),
+                'wbs_id': wbs.id, 'parent_wbs_id': wbs.parent_id.id, 'original_budget': float(budget), 'revised_budget': float(revised_budget),
                 'commitments': float(facts['commitment']), 'received_cost': float(facts['receipt']),
                 'actual_cost': float(actual), 'forecast_final_cost': float(final_cost),
                 'forecast_basis': 'approved' if key in latest_forecast else 'budget_fallback',

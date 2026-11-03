@@ -10,3 +10,4 @@ from . import lock_dates
 from . import global_search
 from . import approvals
 from . import budget_lines
+from . import report_catalogue

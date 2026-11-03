@@ -19,8 +19,9 @@
             <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
             <field name="company_id" invisible="1"/>
             <field name="wbs_id" readonly="state != 'draft'" options="{'no_create': True}"/>
-            <field name="contract_line_id" readonly="state != 'draft'" options="{'no_create': True}"/>
-            <field name="location_id" domain="[('project_id', '=', project_id)]" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="wbs_is_prelims" invisible="1"/>
+            <field name="contract_line_id" readonly="state != 'draft'" required="not wbs_is_prelims" options="{'no_create': True}"/>
+            <field name="location_id" domain="[('project_id', '=', project_id)]" readonly="state != 'draft'" required="not wbs_is_prelims" options="{'no_create': True}"/>
             <field name="discipline_id" readonly="state != 'draft'" options="{'no_create': True}"/>
           </group>
           <group string="Stores">
@@ -106,6 +107,8 @@
       <group string="Site store" name="jakh_site_store" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_storekeeper">
         <field name="jakh_warehouse_id" options="{'no_create': True}"/>
         <button name="action_jakh_create_store" type="object" string="Create the site store" class="btn-secondary" invisible="jakh_warehouse_id" colspan="2"/>
+        <field name="jakh_returnable_location_id" invisible="not jakh_returnable_location_id"/>
+        <field name="jakh_returnable_wbs_id" options="{'no_create': True}"/>
       </group>
     </xpath>
   </field></record>

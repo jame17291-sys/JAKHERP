@@ -89,3 +89,7 @@ wbs_budget_line_company,WBS budget line company restriction,jakh.wbs.budget.line
 wbs_budget_line_project,WBS budget line project visibility,jakh.wbs.budget.line,,crud,"[('project_id', 'access', 'read')]"
 managed_readonly_jakh_wbs_budget_line,managed readonly jakh wbs budget line,jakh.wbs.budget.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 auditor_read_jakh_wbs_budget_line,auditor read jakh wbs budget line,jakh.wbs.budget.line,jakh_core.group_auditor,r,
+report_catalogue_reader,Report catalogue readers,jakh.report.catalogue,base.group_user,r,
+report_designation_manager,Report recipient designation metadata,jakh.access.preset,jakh_core.group_manager,r,
+report_designation_finance,Finance recipient designation metadata,jakh.access.preset,jakh_core.group_finance,r,
+report_designation_pm,Project report recipient designation metadata,jakh.access.preset,jakh_core.group_project_manager,r,

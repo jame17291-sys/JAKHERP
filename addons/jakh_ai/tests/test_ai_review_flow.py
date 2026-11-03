@@ -161,10 +161,14 @@ class TestAiReviewFlow(ReviewFlowCase):
         self.assertEqual(kwargs['inference_geo'], 'global')
         self.assertEqual((kwargs['betas'], kwargs['fallbacks']), ([FALLBACK_BETA], 'default'))
         self.assertEqual(len(kwargs['system']), 2)
+        # The fixed examples quote a claim number (CLM-0012): a claim the sequence happens to number so proves nothing
+        # either way. The blocks equal the record-free ones below, which is the real guarantee.
+        fixed = ''.join(block['text'] for block in P.system_blocks('claim'))
         for block in kwargs['system']:
             self.assertEqual(block['cache_control'], {'type': 'ephemeral'})
             for volatile in (fields.Date.today().isoformat(), claim.name, claim.title, self.manager.name, '"id":%d' % claim.id):
-                self.assertNotIn(volatile, block['text'])
+                if volatile not in fixed:
+                    self.assertNotIn(volatile, block['text'])
         user_turn = kwargs['messages'][0]['content']
         self.assertTrue(user_turn.startswith('<screen>'))
         self.assertIn('Today is %s (Asia/Dubai). Write every free-text field in English.' % fields.Date.today().isoformat(), user_turn)

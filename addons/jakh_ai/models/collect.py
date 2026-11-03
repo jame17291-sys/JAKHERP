@@ -1106,6 +1106,7 @@ class AiCollector(models.AbstractModel):
             facts['independent'] = None
         if contract and form:
             names = [name for name in ('state', 'retention_percent', 'retention_cap', 'recovery_percent', 'advance_cap',
+                                       'recovery_start_percent', 'recovery_complete_percent',
                                        'certificate_review_policy', 'certificate_independent_review')
                      if name in self._jakh_ai_catalog(contract._name)]
             ref, contract_ids = pack.add_related(self.env._('Contract'), contract, names)
@@ -1151,7 +1152,8 @@ class AiCollector(models.AbstractModel):
                 for line in cert.variation_line_ids], previous.cumulative_gross or 0,
                 contract.retention_percent, contract.retention_cap, sum(approved.mapped('retention_amount')),
                 contract.recovery_percent, contract._jakh_recoverable_advance_cap(), sum(approved.mapped('recovery_amount')),
-                cert.other_deductions, currency.decimal_places, translate=self.env._)
+                cert.other_deductions, currency.decimal_places, translate=self.env._,
+                **contract._jakh_recovery_terms())
         except ValueError as error:
             return {'refused': str(error), 'evidence': evidence}
         amounts = {key: '%s (tax_exclusive)' % money_text(float(value), currency) for key, value in totals.items()}
@@ -1293,6 +1295,10 @@ class AiCollector(models.AbstractModel):
 
     def _jakh_ai_facts_wbs(self, wbs, pack, ids, form):
         facts = {'state': wbs.state, 'control': None, 'progress_percent': None, 'budget_lines': None}
+        if wbs.jakh_is_summary:
+            # A summary line (the preliminaries section, a BOQ group) is a draft forever by design: never released,
+            # charged or forecast itself; its figures are its sub-lines' totals, each reviewed on its own.
+            facts.update(summary=True, steady=True)
         if self._readable(wbs, 'control_budget', 'control_variance', 'control_remaining', 'control_committed', 'control_actual'):
             currency = wbs.currency_id
             forecast = self.env['jakh.project.forecast'].search_count([('wbs_id', '=', wbs.id), ('state', '=', 'approved')]) \

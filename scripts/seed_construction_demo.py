@@ -529,7 +529,10 @@ class Demo:
             'contract_line_id': job['boq'].id, 'location_id': job['building'].id, 'discipline_id': self.discipline.id,
             'start_at': start, 'end_at': start + timedelta(hours=8)})
         assignment.action_approve()
+        # The excavator has no internal rate, so the Director (Finance) sets the shift's cost with its
+        # reason: only Finance changes a booking's actual cost (plan E2).
         assignment.write({'actual_hours': 8, 'actual_cost': 80 if prefix else 800,
+            'actual_cost_reason': self.label_prefix + 'Verified plant shift cost',
             'completion_reference': self.label_prefix + 'Verified plant shift return'})
         assignment.action_prepare_actual(); assignment.actual_feed_id.with_env(finance).action_accept()
         self.posted(assignment.actual_feed_id.account_move_id)

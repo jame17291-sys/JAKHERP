@@ -12,6 +12,14 @@ def require_role(env, names):
         raise AccessError(env._('Your JAKH role cannot perform this action.'))
 
 
+def refuse_read_only(env):
+    """Managed users whose business records are read-only change nothing, not even through a server method that writes
+    as superuser once their role is checked: such methods call this first (plan M4)."""
+    user = env.user
+    if user.jakh_access_managed and user.jakh_access_readonly:
+        raise AccessError(env._('Your access to business records is read-only.'))
+
+
 def form_action(record):
     """Open a native record without the pre-Odoo-20 formview helper."""
     record.ensure_one()
@@ -70,20 +78,32 @@ class PurchaseRequest(models.Model):
     approved_at = fields.Datetime(readonly=True)
     reserved_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
     purchase_order_id = fields.Many2one('purchase.order', readonly=True, check_company=True, groups=FINANCIAL)
+    # Requisitions raised for an approved equipment or tool request (1 November 2026, plan E4; critique 12):
+    # the request's approvers approved the need, so approval rules may skip the project manager's review.
+    jakh_need_approved = fields.Boolean(string='Need approved on its request', readonly=True, copy=False,
+                                        help='Raised from an approved equipment or tool request, whose approvers approved the need. '
+                                             'Approval rules can skip the project manager\'s review; the price is still approved here.')
 
     @api.model_create_multi
     def create(self, values_list):
         protected = {'state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'}
-        if has_server_defaults(self.env, protected):
+        if has_server_defaults(self.env, protected | {'jakh_need_approved'}):
             raise AccessError(_('Workflow values are assigned by server actions.'))
         for vals in values_list:
             if any(key in vals for key in ('approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id')) or vals.get('state', 'draft') != 'draft':
+                raise AccessError(_('Workflow values are assigned by server actions.'))
+            if vals.get('jakh_need_approved') and not self.env.su:
                 raise AccessError(_('Workflow values are assigned by server actions.'))
         return super().create(values_list)
 
     def write(self, vals):
         if set(vals) & {'state', 'approved_by', 'approved_at', 'reserved_amount', 'purchase_order_id'}:
             raise AccessError(_('Use the requisition workflow actions.'))
+        if 'jakh_need_approved' in vals and not self.env.su:
+            raise AccessError(_('Use the requisition workflow actions.'))
+        # Its lines refuse new, removed and changed products and quantities themselves.
+        if not self.env.su and set(vals) & {'project_id', 'wbs_id'}:
+            self._jakh_refuse_need_change()
         if self.filtered(lambda rec: rec.state not in ('draft', 'submitted')):
             raise UserError(_('Approved requisitions are immutable. Cancel and create a revised request.'))
         if self.env.user.has_group('jakh_core.group_technical') and not self.env.user.has_group(FINANCIAL) and set(vals) - {'name', 'required_date', 'material_plan_reference', 'line_ids', 'attachment_ids'}:
@@ -93,7 +113,18 @@ class PurchaseRequest(models.Model):
     def unlink(self):
         if self.filtered(lambda rec: rec.state != 'draft'):
             raise UserError(_('Only draft requisitions can be deleted.'))
+        if not self.env.su:
+            self._jakh_refuse_need_change()
         return super().unlink()
+
+    def _jakh_refuse_need_change(self):
+        """A requisition raised for an approved equipment or tool request skips the project manager's review, so
+        what it asks for stays what the request approved (critique 12): its project, WBS line, products and
+        quantities change only on a new request. Procurement still chooses the supplier and prices it."""
+        frozen = self.filtered('jakh_need_approved')
+        if frozen:
+            raise UserError(_('%s was raised for an approved equipment or tool request, which approved what it asks for: procurement '
+                              'prices it, and a new request changes it.', frozen[0].name))
 
     @api.constrains('wbs_id', 'project_id')
     def _check_project(self):
@@ -117,6 +148,12 @@ class PurchaseRequest(models.Model):
             lock_records(rec); rec._check_company_scope()
             if rec.state != 'draft' or not rec.line_ids:
                 raise UserError(_('Submit a draft request containing quantities.'))
+            # Raised for an approved request, it is priced before it is submitted, so the approval rule chosen for it
+            # follows its value (amount bands) rather than nothing.
+            priced = rec.sudo()
+            if rec.jakh_need_approved and (not priced.supplier_id or set(priced.cost_ids.line_id.ids) != set(rec.line_ids.ids)):
+                raise UserError(_('Procurement chooses the supplier of %s and prices every line before it is submitted: its approval '
+                                  'rule follows its value.', rec.name))
             rec._transition(state='submitted')
         return True
 
@@ -182,7 +219,9 @@ class PurchaseRequest(models.Model):
                 if rec.purchase_order_id.picking_ids.filtered(lambda picking: picking.state == 'done') or rec.purchase_order_id.invoice_ids.filtered(lambda move: move.state == 'posted'):
                     raise UserError(_('Received or invoiced commitments require native return/credit workflows; they cannot release this reservation.'))
                 rec.purchase_order_id.button_cancel()
-            for cost in rec.cost_ids:
+            # Only an approved requisition recorded commitments; one priced but not yet approved has none to release.
+            committed = rec.cost_ids if rec.state in ('approved', 'released') else rec.cost_ids.browse()
+            for cost in committed:
                 amount = commitment([{'quantity': cost.line_id.quantity, 'unit_price': cost.unit_price}], rec.currency_id.decimal_places, translate=self.env._)
                 self.env['jakh.project.control.entry']._record(
                     name=self.env._('%s cancellation', rec.name), company=rec.company_id,
@@ -193,6 +232,8 @@ class PurchaseRequest(models.Model):
                     partner=rec.supplier_id, notes=self.env._('Approved requisition cancelled before receipt or billing.'),
                     contract=cost.line_id.contract_line_id.contract_id, contract_line=cost.line_id.contract_line_id,
                     location=cost.line_id.location_id, discipline=cost.line_id.discipline_id,
+                    # The release nets against its commitment in each cost type and source.
+                    reverses='%s:%s:approved_commitment' % (cost._name, cost.id),
                 )
             rec._transition(state='cancelled', reserved_amount=0)
         return True
@@ -222,16 +263,23 @@ class RequestLine(models.Model):
     def create(self, values):
         parents = creation_parents(self, values, 'request_id', 'jakh.purchase.request')
         lock_editable(parents, ('draft', 'submitted'), _('Approved quantities are immutable.'))
+        if not self.env.su:
+            parents._jakh_refuse_need_change()
         records = super().create(values); records._editable(); return records
 
     def write(self, values):
         self._editable()
         if 'request_id' in values:
             raise AccessError(_('Quantity lines cannot be moved between requisitions.'))
+        if not self.env.su and set(values) & {'product_id', 'uom_id', 'quantity'}:
+            self.request_id._jakh_refuse_need_change()
         return super().write(values)
 
     def unlink(self):
-        self._editable(); return super().unlink()
+        self._editable()
+        if not self.env.su:
+            self.request_id._jakh_refuse_need_change()
+        return super().unlink()
 
     @api.constrains('quantity', 'uom_id', 'product_id')
     def _check_quantity(self):

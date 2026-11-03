@@ -6,6 +6,23 @@ from . import meters
 from . import module
 from . import parts
 from . import plant
+from . import plant_categories
+from . import operators
+from . import plant_rates
+from . import diary_plant
+from . import resource_charges
+from . import transfers
+from . import returnables
+from . import equipment_requests
+from . import hire_orders
+from . import reimbursable_plant
+from . import fuel
+from . import site_closeout
+from . import month_end_pack
+# The where-is report reads the transfer tables, so its view is created after them; the plant reports read the
+# charge, transfer, write-off, asset, repair-part and fuel tables.
+from . import whereabouts
+from . import plant_reports
 from . import role_centre
 from . import timesheet
 from . import labour_costing

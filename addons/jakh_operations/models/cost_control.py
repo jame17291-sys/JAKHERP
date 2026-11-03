@@ -15,24 +15,105 @@ from markupsafe import Markup, escape
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
 from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
+from odoo.addons.jakh_core.workflow import has_server_defaults
 
 COST_FACTS = ('commitment', 'receipt', 'actual_cost')
+# How site stores and plant follow a product (31 October 2026): consumables are charged when issued;
+# tools counted by quantity and returnables are lent to projects; serialised items are followed one by one.
+TRACKING_CLASSES = [
+    ('consumable', 'Consumable'), ('quantity_tool', 'Tool counted by quantity'), ('returnable', 'Returnable'),
+    ('serialised', 'Tracked by serial number'), ('service', 'Service'),
+]
 
 
-def product_cost_type(product):
-    """Default cost type for a product: goods are material; purchased services are mostly
-    subcontracted work. People change it per line (equipment hire, other services)."""
+class BudgetExceeded(UserError):
+    """A commitment the company's budget check blocks. Callers that tell people without financial data which
+    line lacks budget, without its amounts, catch this and nothing else."""
+
+
+def product_cost_type(product, wbs=None, default=None):
+    """Default cost type for a product charged to a WBS line: the product category's cost type (or its
+    parent's). Without one, ``default`` if given, else goods are material and purchased services mostly
+    subcontracted work. People change it per line (equipment hire, other services).
+
+    A preliminaries WBS line wins over the category (critique 29): what is charged to it takes a cost
+    type that line budgets, so its budget and its costs meet by cost type (1 November 2026, review of
+    plan M1). That is the product's own cost type when the line budgets it, else the line's only budgeted
+    cost type, else preliminaries (a line without budget lines, or one that budgets several other types)."""
+    own = (product.categ_id._jakh_cost_type() or default or ('material' if product.type == 'consu' else 'subcontract')
+           if product else default or 'other')
+    if wbs and wbs.jakh_is_prelims:
+        budgeted = set(wbs.sudo().budget_line_ids.mapped('cost_type'))
+        if own in budgeted:
+            return own
+        return budgeted.pop() if len(budgeted) == 1 else 'preliminaries'
+    return own
+
+
+def line_cost_type(product, wbs, current=False):
+    """The cost type a requisition or purchase-order line takes, keeping one a person chose. A value
+    the product defaults to on some WBS line (its own cost type, or preliminaries) is a default, so it
+    follows the line's product and WBS line, whichever is picked first; any other value stays. A line
+    still being entered has no product yet and waits for one. A cost type a preliminaries line gave from
+    its budget (equipment on a mechanical plant line, say) stays like a chosen one if the line then
+    moves to another WBS line."""
     if not product:
-        return 'other'
-    return 'material' if product.type == 'consu' else 'subcontract'
+        return current
+    if current and current not in (product_cost_type(product), 'preliminaries'):
+        return current
+    return product_cost_type(product, wbs)
+
+
+class ProductCategory(models.Model):
+    _inherit = 'product.category'
+
+    jakh_cost_type = fields.Selection(COST_TYPES, string='Cost type',
+                                      help='Where products of this category are reported in project budgets. Empty: the parent category\'s, '
+                                           'or material for goods and subcontract for services.')
+    jakh_tracking_class = fields.Selection(TRACKING_CLASSES, string='Site tracking',
+                                           help='Consumable: charged to the project when issued. Tool counted by quantity: charged once when '
+                                                'assigned. Returnable: lent to a project and charged by quantity and days. Tracked by serial '
+                                                'number: each item lent and followed on its own. Service: not stocked. Empty: the parent category\'s.')
+
+    jakh_is_transport = fields.Boolean(string='Haulage and transport',
+                                       help='Purchases of these products move plant and materials between sites. Their cost is reported '
+                                            'as transport, on the project that pays for the move. Empty: the parent category\'s.')
+
+    def _jakh_is_transport(self):
+        """Whether this category, or a parent, is haulage and transport (plan E5)."""
+        category = self[:1]
+        while category:
+            if category.jakh_is_transport:
+                return True
+            category = category.parent_id
+        return False
+
+    def _jakh_cost_type(self):
+        """This category's cost type, or the nearest parent's."""
+        category = self[:1]
+        while category:
+            if category.jakh_cost_type:
+                return category.jakh_cost_type
+            category = category.parent_id
+        return False
+
+    def _jakh_tracking_class(self):
+        """This category's site tracking, or the nearest parent's."""
+        category = self[:1]
+        while category:
+            if category.jakh_tracking_class:
+                return category.jakh_tracking_class
+            category = category.parent_id
+        return False
 
 
 class ResCompany(models.Model):
     _inherit = 'res.company'
 
-    jakh_budget_check = fields.Selection([('block', 'Block over-budget orders'), ('warn', 'Warn in the order history'), ('none', 'Off')],
-                                         string='Budget check on purchase orders', default='block', required=True,
-                                         help='Applies when a purchase-order line is charged to a WBS line without a requisition.')
+    jakh_budget_check = fields.Selection([('block', 'Block over-budget commitments'), ('warn', 'Warn in the document history'), ('none', 'Off')],
+                                         string='Budget check on purchase orders and plant bookings', default='block', required=True,
+                                         help='Applies when a purchase-order line is charged to a WBS line without a requisition, '
+                                              'and when plant is allocated to a WBS line at an internal rate.')
     jakh_require_wbs_on_purchases = fields.Boolean(string='Every purchase-order line needs a WBS line',
                                                    help='Confirming an order is refused while a line has no requisition and no WBS line.')
 
@@ -50,10 +131,15 @@ class PurchaseRequestLine(models.Model):
     cost_type = fields.Selection(COST_TYPES, compute='_compute_cost_type', store=True, readonly=False, precompute=True,
                                  help='Where this cost is reported in the budget: material, labour, equipment, subcontract, preliminaries or other.')
 
-    @api.depends('product_id')
+    # Flagging a WBS line as preliminaries later changes the lines still being prepared; approved
+    # quantities keep the cost type their commitment was recorded with.
+    @api.depends('product_id', 'request_id.wbs_id.jakh_is_prelims', 'request_id.wbs_id.budget_line_ids.cost_type')
     def _compute_cost_type(self):
         for line in self:
-            line.cost_type = line.cost_type or product_cost_type(line.product_id)
+            if line.cost_type and line.request_id.state not in ('draft', 'submitted'):
+                line.cost_type = line.cost_type
+            else:
+                line.cost_type = line_cost_type(line.product_id, line.request_id.wbs_id, line.cost_type)
 
 
 class BudgetRevision(models.Model):
@@ -76,17 +162,21 @@ class PurchaseOrderLine(models.Model):
             if line.jakh_request_line_id:
                 line.jakh_wbs_id = line.jakh_request_line_id.request_id.wbs_id
 
-    @api.depends('jakh_request_line_id.cost_type', 'product_id')
+    @api.depends('jakh_request_line_id.cost_type', 'product_id', 'jakh_wbs_id.jakh_is_prelims', 'jakh_wbs_id.budget_line_ids.cost_type')
     def _compute_jakh_cost_type(self):
         for line in self:
             if line.jakh_request_line_id:
                 line.jakh_cost_type = line.jakh_request_line_id.cost_type
-            elif not line.jakh_cost_type:
-                line.jakh_cost_type = product_cost_type(line.product_id)
+            elif line.jakh_cost_type and line.order_id.state in ('purchase', 'cancel'):
+                # A confirmed order keeps the cost type its commitment was recorded with.
+                line.jakh_cost_type = line.jakh_cost_type
+            else:
+                line.jakh_cost_type = line_cost_type(line.product_id, line.jakh_wbs_id, line.jakh_cost_type)
 
     def _jakh_is_direct(self):
         self.ensure_one()
-        return bool(self.jakh_wbs_id and not self.jakh_request_line_id and not self.display_type)
+        return bool(self.jakh_wbs_id and not self.jakh_request_line_id and not self.display_type
+                    and not self.order_id.jakh_company_purchase)
 
     def _jakh_cost_target(self):
         """(project, WBS line) that this line's receipts and supplier bills are charged to: the
@@ -101,6 +191,8 @@ class PurchaseOrderLine(models.Model):
         return None
 
     def write(self, values):
+        if values.get('jakh_wbs_id') and self.order_id.filtered('jakh_company_purchase'):
+            raise UserError(_('A company purchase is charged to no project: its lines take no WBS line.'))
         if 'jakh_wbs_id' in values:
             Entry = self.env['jakh.project.control.entry'].sudo()
             for line in self:
@@ -112,24 +204,15 @@ class PurchaseOrderLine(models.Model):
             self.filtered(lambda line: line.order_id.state in ('purchase', 'done'))._jakh_sync_direct_commitment()
         return result
 
+    def _jakh_refuse_wbs_on_company_purchase(self):
+        if self.filtered(lambda line: line.jakh_wbs_id and line.order_id.jakh_company_purchase):
+            raise UserError(_('A company purchase is charged to no project: its lines take no WBS line.'))
+
     def _jakh_check_budget(self, delta):
         """Refuse or report an increase that takes the WBS line over its revised budget."""
         self.ensure_one()
-        mode = self.company_id.jakh_budget_check
-        if mode == 'none':
-            return
-        Entry = self.env['jakh.project.control.entry'].sudo()
-        wbs = self.jakh_wbs_id
-        budget = Entry._effective_budget(wbs)
-        committed = Entry._sum(wbs, ['commitment'])
-        available = budget - committed
-        if Decimal(str(delta)) > available:
-            message = _('%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s.',
-                        line=self.name or self.product_id.display_name, amount=self.currency_id.format(delta),
-                        wbs=wbs.display_name, available=self.currency_id.format(float(available)))
-            if mode == 'block':
-                raise UserError(message + ' ' + _('Revise the budget or reduce the order.'))
-            self.order_id.message_post(body=message)
+        self.jakh_wbs_id._jakh_check_budget(delta, self.name or self.product_id.display_name, self.order_id,
+                                            _('Revise the budget or reduce the order.'))
 
     def _jakh_sync_direct_commitment(self):
         """Keep each direct line's commitment equal to its untaxed value while the order is
@@ -166,9 +249,32 @@ class PurchaseOrderLine(models.Model):
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
 
+    # The company route (1 November 2026, plan E4; critique 21): capital items, long leases and yard stock
+    # bought for the company, not for one project. Its lines take no WBS line, so no project is committed;
+    # a capital item reaches projects later through internal hire, yard stock when it is lent.
+    jakh_company_purchase = fields.Boolean(string='Company purchase', readonly=True, copy=False,
+                                           help='Capital items, long leases and yard stock bought for the company. Its lines are charged to '
+                                                'no project, so no project commitment is recorded.')
+
+    @api.model_create_multi
+    def create(self, values_list):
+        # A default from the caller's context counts as a value: it would be applied after this check.
+        if has_server_defaults(self.env, {'jakh_company_purchase'}) or (
+                not self.env.su and any(values.get('jakh_company_purchase') for values in values_list)):
+            raise AccessError(_('Company purchases are raised from approved equipment and tool requests.'))
+        orders = super().create(values_list)
+        orders.filtered('jakh_company_purchase').order_line._jakh_refuse_wbs_on_company_purchase()
+        return orders
+
+    def write(self, values):
+        if 'jakh_company_purchase' in values and not self.env.su:
+            raise AccessError(_('Company purchases are raised from approved equipment and tool requests.'))
+        return super().write(values)
+
     def button_confirm(self):
+        self.filtered('jakh_company_purchase').order_line._jakh_refuse_wbs_on_company_purchase()
         for order in self:
-            if order.company_id.jakh_require_wbs_on_purchases:
+            if order.company_id.jakh_require_wbs_on_purchases and not order.jakh_company_purchase:
                 missing = order.order_line.filtered(lambda line: not line.display_type and not line.jakh_wbs_id)
                 if missing:
                     raise UserError(_('Charge every line of %(order)s to a WBS line before confirming it: %(lines)s.',
@@ -204,31 +310,69 @@ class Wbs(models.Model):
     cost_breakdown_html = fields.Html(string='By cost type', compute='_compute_control', compute_sudo=True, sanitize=False,
                                       groups='jakh_core.group_financial')
 
+    def _jakh_boq_items(self):
+        """The client's BOQ items (contract lines) on this WBS line. A preliminaries line that carries one, such as
+        a priced preliminaries item, charges its costs to that item (critique 48 of the plant plan); a heading line
+        of the preliminaries section carries none."""
+        self.ensure_one()
+        return self.env['jakh.project.contract.line'].sudo().search([('wbs_id', '=', self.id)]) if self.id else \
+            self.env['jakh.project.contract.line']
+
+    @api.model
+    def _jakh_default_boq_item(self, values):
+        """A request on a preliminaries line that carries exactly one BOQ item names it when it names none, so its
+        cost reaches that item (review of plan M1). ``values`` are create values, filled in place."""
+        if values.get('wbs_id') and not values.get('contract_line_id'):
+            wbs = self.browse(values['wbs_id'])
+            items = wbs._jakh_boq_items() if wbs.jakh_is_prelims else self.env['jakh.project.contract.line']
+            if len(items) == 1:
+                values['contract_line_id'] = items.id
+        return values
+
+    def _jakh_posting_lines(self):
+        """The lines that carry this line's budget and cost: the line itself, or for a summary line the lines
+        under it, at any depth, that are not summary lines themselves (critique 52 of the plant plan)."""
+        self.ensure_one()
+        if not self.id or not self.jakh_is_summary:
+            return self
+        return self.search([('id', 'child_of', self.id), ('jakh_is_summary', '=', False)])
+
     def _compute_control(self):
         Entry = self.env['jakh.project.control.entry'].sudo()
+        # A summary line shows the totals of the lines under it.
+        members = {row: row._jakh_posting_lines() for row in self}
+        lines = self.browse(set().union(*(set(lines.ids) for lines in members.values()))) if members else self
         totals = {}
         for wbs, entry_type, cost_type, amount in Entry._read_group(
-                [('wbs_id', 'in', self.ids), ('entry_type', 'in', COST_FACTS + ('budget_revision',))],
+                [('wbs_id', 'in', lines.ids), ('entry_type', 'in', COST_FACTS + ('budget_revision',))],
                 ['wbs_id', 'entry_type', 'cost_type'], ['amount:sum']):
             totals[(wbs.id, entry_type, cost_type or False)] = amount
         labels = dict(self.env['jakh.wbs.budget.line']._fields['cost_type']._description_selection(self.env))
         for row in self:
+            group = members[row]
             def total(entry_type, cost_type=None):
                 return sum(value for (wbs_id, kind, kind_type), value in totals.items()
-                           if wbs_id == row.id and kind == entry_type and (cost_type is None or kind_type == cost_type))
-            budget = row.budget_amount + total('budget_revision')
+                           if wbs_id in group.ids and kind == entry_type and (cost_type is None or kind_type == cost_type))
+            budget = sum(group.mapped('budget_amount')) + total('budget_revision')
             committed, received, actual = total('commitment'), total('receipt'), total('actual_cost')
-            forecast = Entry._latest_forecast(row) if row.id else Entry.browse()
-            eac = forecast.amount if forecast else max(budget, committed, actual)
+            eac = 0.0
+            for line in group:
+                forecast = Entry._latest_forecast(line) if line.id else Entry.browse()
+                line_budget = line.budget_amount + sum(value for (wbs_id, kind, _type), value in totals.items()
+                                                       if wbs_id == line.id and kind == 'budget_revision')
+                line_total = {kind: sum(value for (wbs_id, entry_kind, _type), value in totals.items() if wbs_id == line.id and entry_kind == kind)
+                              for kind in ('commitment', 'actual_cost')}
+                eac += forecast.amount if forecast else max(line_budget, line_total['commitment'], line_total['actual_cost'])
             row.control_budget, row.control_committed, row.control_received, row.control_actual = budget, committed, received, actual
             row.control_forecast, row.control_variance, row.control_remaining = eac, budget - eac, budget - committed
             row.control_spent_percent = (actual / budget * 100) if budget else 0.0
-            types = [key for key, _label in COST_TYPES if row.budget_line_ids.filtered(lambda line: line.cost_type == key)
+            types = [key for key, _label in COST_TYPES if group.budget_line_ids.filtered(lambda line: line.cost_type == key)
                      or any(total(kind, key) for kind in COST_FACTS + ('budget_revision',))]
             fmt = row.currency_id.format if row.currency_id else str
             rows = []
             for key in types + [False]:
-                planned = sum(row.budget_line_ids.filtered(lambda line: line.cost_type == key).mapped('amount')) if key else row.breakdown_difference
+                planned = (sum(group.budget_line_ids.filtered(lambda line: line.cost_type == key).mapped('amount')) if key
+                           else sum(group.mapped('breakdown_difference')))
                 planned += total('budget_revision', key)
                 values = [planned, total('commitment', key), total('receipt', key), total('actual_cost', key)]
                 if key is False and not any(values):
@@ -244,8 +388,29 @@ class Wbs(models.Model):
                 header, Markup('').join(rows))) if rows else False
 
     def action_release_selected(self):
-        """Release several draft WBS lines at once (managers)."""
-        return self.filtered(lambda row: row.state == 'draft').action_release()
+        """Release several draft WBS lines at once (managers). Summary lines are never released."""
+        return self.filtered(lambda row: row.state == 'draft' and not row.jakh_is_summary).action_release()
+
+    def _jakh_check_budget(self, delta, label, document, remedy, note_amounts=True):
+        """Refuse or report a new commitment of ``delta`` that takes this line over its revised budget,
+        as the company's budget check says (block, warn or off). Shared by purchase-order lines charged
+        to a WBS line and plant bookings (31 October 2026, plan E2). A warning goes to ``document``'s
+        history, without amounts when people without financial data read it (``note_amounts``);
+        ``remedy`` ends the refusal, which only the person committing sees."""
+        self.ensure_one()
+        mode = self.company_id.jakh_budget_check
+        if mode == 'none':
+            return
+        Entry = self.env['jakh.project.control.entry'].sudo()
+        available = Entry._effective_budget(self) - Entry._sum(self, ['commitment'])
+        if Decimal(str(delta)) > available:
+            currency = self.company_id.currency_id
+            message = _('%(line)s: %(amount)s more on %(wbs)s exceeds its remaining budget of %(available)s.',
+                        line=label, amount=currency.format(delta), wbs=self.display_name, available=currency.format(float(available)))
+            if mode == 'block':
+                raise BudgetExceeded(message + ' ' + remedy)
+            document.message_post(body=message if note_amounts else _('%(line)s takes %(wbs)s over its remaining budget.',
+                                                                      line=label, wbs=self.display_name))
 
 
 class ContractLine(models.Model):

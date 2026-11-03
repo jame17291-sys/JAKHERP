@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Equipment and tool requests (1 November 2026, plan E4): engineers ask for what the work needs; the plant team
+       sources machines and stores tools and items, internal first; approval rules route the request with step
+       conditions; Fulfil books units, raises transfers, requisitions and company purchases. -->
+  <record id="equipment_request_list" model="ir.ui.view"><field name="name">jakh.equipment.request.list</field><field name="model">jakh.equipment.request</field><field name="arch" type="xml">
+    <list decoration-muted="state in ('cancelled', 'rejected')" decoration-info="state == 'submitted'" decoration-danger="urgency == 'urgent' and state in ('submitted', 'approved')">
+      <field name="name"/><field name="project_id"/><field name="required_date"/><field name="requested_by" optional="show"/>
+      <field name="urgency" optional="show"/>
+      <field name="currency_id" column_invisible="1"/>
+      <field name="estimated_internal_cost" groups="jakh_core.group_financial" optional="hide" sum="Internal hire"/>
+      <field name="estimated_external_cost" groups="jakh_core.group_financial" optional="hide" sum="External cost"/>
+      <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+      <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state in ('submitted', 'approved')"
+             decoration-danger="state == 'rejected'"/>
+    </list></field></record>
+
+  <record id="equipment_request_line_form" model="ir.ui.view"><field name="name">jakh.equipment.request.line.form</field><field name="model">jakh.equipment.request.line</field><field name="arch" type="xml">
+    <form>
+      <field name="kind" invisible="1"/><field name="company_id" invisible="1"/><field name="project_id" invisible="1"/>
+      <field name="currency_id" invisible="1"/><field name="tracking_class" invisible="1"/><field name="request_state" invisible="1"/>
+      <field name="cancelled" invisible="1"/>
+      <!-- An approved request is fulfilled line by line if need be; a line that cannot be is cancelled. -->
+      <div class="d-flex gap-2 mb-2" invisible="request_state != 'approved' or fulfilled or cancelled">
+        <button name="action_jakh_fulfil" type="object" string="Fulfil this line" class="btn-primary"
+                groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>
+        <button name="action_jakh_cancel" type="object" string="Cancel this line" class="btn-secondary"
+                confirm="Cancel this line of the approved request? It will not be fulfilled."/>
+      </div>
+      <group>
+        <group string="What is needed">
+          <field name="equipment_category_id" invisible="product_id" options="{'no_create': True}" readonly="request_state != 'draft'"/>
+          <field name="product_id" invisible="equipment_category_id" options="{'no_create': True}" readonly="request_state != 'draft'"/>
+          <field name="quantity" readonly="request_state != 'draft'"/><field name="uom_id" invisible="not product_id"/>
+          <field name="date_from" readonly="request_state != 'draft'"/><field name="date_to" readonly="request_state != 'draft'"/>
+          <field name="wbs_id" options="{'no_create': True}" readonly="request_state != 'draft'"/>
+          <field name="operator_mode" invisible="kind != 'machine'" readonly="request_state != 'draft'"/>
+          <field name="operator_employee_id" invisible="kind != 'machine' or operator_mode != 'own'" options="{'no_create': True}"
+                 readonly="request_state not in ('draft', 'submitted', 'approved') or fulfilled or cancelled"/>
+          <field name="fuel_by" invisible="kind != 'machine'" readonly="request_state != 'draft'"/>
+        </group>
+        <group string="Where it comes from">
+          <field name="source" readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="source_resource_ids" widget="many2many_tags" invisible="kind != 'machine' or source not in ('own_fleet', 'transfer')"
+                 options="{'no_create': True}" readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="source_project_id" invisible="source != 'transfer'" options="{'no_create': True}"
+                 readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="lot_ids" widget="many2many_tags" invisible="kind != 'item' or source not in ('yard_store', 'transfer')"
+                 options="{'no_create': True}" readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="supplier_id" invisible="source not in ('borrow', 'hire', 'lease', 'purchase')" options="{'no_create': True}"
+                 readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="purchase_product_id" invisible="source not in ('borrow', 'hire', 'lease', 'purchase')" options="{'no_create': True}"
+                 readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="rejected_internal_reason" invisible="source not in ('hire', 'lease', 'purchase')"
+                 required="source in ('hire', 'lease', 'purchase') and request_state == 'submitted'"
+                 readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="estimated_unit_price" groups="jakh_core.group_financial" invisible="source not in ('borrow', 'hire', 'lease', 'purchase')"
+                 readonly="request_state not in ('draft', 'submitted')"/>
+          <field name="estimated_cost" groups="jakh_core.group_financial"/>
+          <field name="sourced_by" invisible="not sourced_by"/><field name="sourced_at" invisible="not sourced_at"/>
+        </group>
+      </group>
+      <group string="Capabilities needed" invisible="kind != 'machine'">
+        <field name="capability_ids" nolabel="1" colspan="2" readonly="request_state != 'draft'">
+          <list editable="bottom"><field name="capability_id" options="{'no_create': True}"/><field name="minimum"/><field name="unit"/></list>
+        </field>
+      </group>
+      <group><field name="specification" readonly="request_state != 'draft'" placeholder="Anything else the machine, tool or item must meet."/></group>
+      <group string="Availability">
+        <field name="availability_summary"/>
+        <field name="availability_html" nolabel="1" colspan="2"/>
+      </group>
+      <group string="Availability when sourced" groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"
+             invisible="not availability_snapshot">
+        <field name="availability_snapshot" nolabel="1" colspan="2"/>
+      </group>
+      <group string="Fulfilment" invisible="not fulfilled">
+        <field name="fulfilled"/><field name="fulfilled_by"/><field name="fulfilled_at"/>
+        <field name="assignment_ids" widget="many2many_tags" invisible="not assignment_ids"/>
+        <field name="transfer_line_ids" invisible="not transfer_line_ids">
+          <list><field name="transfer_id"/><field name="equipment_id"/><field name="product_id"/><field name="quantity"/></list>
+        </field>
+        <field name="purchase_request_id" invisible="not purchase_request_id"/>
+        <field name="purchase_line_id" invisible="not purchase_line_id"/>
+      </group>
+    </form></field></record>
+
+  <record id="equipment_request_form" model="ir.ui.view"><field name="name">jakh.equipment.request.form</field><field name="model">jakh.equipment.request</field><field name="arch" type="xml">
+    <form>
+      <header>
+        <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"
+                groups="jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_manager"/>
+        <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'"
+                groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_jakh_return" type="object" string="Return for changes" invisible="state != 'submitted'"
+                groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"
+                groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_fulfil" type="object" string="Fulfil" class="btn-primary" invisible="state != 'approved'"
+                groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"
+                confirm="Book the company units, and raise the transfers, requisitions and company purchases of the lines your team fulfils?"/>
+        <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'submitted')"/>
+        <button name="action_cancel" type="object" string="Cancel the lines not fulfilled" invisible="state != 'approved'"
+                confirm="Cancel every line of this request that is not fulfilled yet?"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,done"/>
+      </header>
+      <sheet>
+        <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+        <group>
+          <group>
+            <field name="project_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="wbs_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="required_date" readonly="state != 'draft'"/>
+            <field name="delivery_location_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="urgency" readonly="state != 'draft'"/>
+            <field name="diary_id" invisible="not diary_id" readonly="1"/>
+            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+          </group>
+          <group>
+            <field name="requested_by"/>
+            <field name="submitted_by" invisible="not submitted_by"/><field name="submitted_at" invisible="not submitted_at"/>
+            <field name="approved_by" invisible="not approved_by"/><field name="approved_at" invisible="not approved_at"/>
+            <field name="fulfilled_at" invisible="not fulfilled_at"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="estimated_internal_cost" groups="jakh_core.group_financial"/>
+            <field name="estimated_external_cost" groups="jakh_core.group_financial"/>
+          </group>
+        </group>
+        <group><field name="reason" readonly="state != 'draft'"/></group>
+        <notebook>
+          <page string="Machines and items" name="lines">
+            <field name="line_ids" readonly="state not in ('draft', 'submitted')" create="state == 'draft'" delete="state == 'draft'"
+                   context="{'default_wbs_id': wbs_id, 'default_date_from': required_date, 'default_date_to': required_date}">
+              <list>
+                <field name="sequence" widget="handle"/>
+                <field name="kind"/><field name="equipment_category_id"/><field name="product_id"/><field name="quantity"/>
+                <field name="date_from"/><field name="date_to"/><field name="wbs_id" optional="show"/>
+                <field name="source"/><field name="availability_summary" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="estimated_cost" groups="jakh_core.group_financial" optional="show" sum="Estimated"/>
+                <field name="line_state" widget="badge" decoration-success="line_state == 'fulfilled'" decoration-info="line_state == 'sourced'"
+                       decoration-muted="line_state == 'cancelled'"/>
+                <field name="request_state" column_invisible="1"/><field name="fulfilled" column_invisible="1"/>
+                <field name="cancelled" column_invisible="1"/>
+                <!-- The plant team and stores read the request and write its lines: they source a line, and name the
+                     operator of an approved machine line until it is fulfilled, in the line's own dialog. -->
+                <button name="action_jakh_open" type="object" string="Source or name the operator" icon="fa-pencil-square-o"
+                        invisible="request_state not in ('submitted', 'approved') or fulfilled or cancelled"
+                        groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>
+                <button name="action_jakh_fulfil" type="object" string="Fulfil" icon="fa-check"
+                        invisible="request_state != 'approved' or fulfilled or cancelled"
+                        groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"/>
+                <button name="action_jakh_cancel" type="object" string="Cancel line" icon="fa-times"
+                        invisible="request_state != 'approved' or fulfilled or cancelled"
+                        confirm="Cancel this line of the approved request? It will not be fulfilled."/>
+              </list>
+            </field>
+          </page>
+          <page string="Fulfilled by" name="fulfilment" invisible="state not in ('approved', 'done')">
+            <group>
+              <field name="transfer_ids" invisible="not transfer_ids"/>
+              <field name="purchase_request_ids" invisible="not purchase_request_ids"/>
+              <field name="purchase_order_ids" invisible="not purchase_order_ids"/>
+            </group>
+          </page>
+        </notebook>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+
+  <record id="equipment_request_search" model="ir.ui.view"><field name="name">jakh.equipment.request.search</field><field name="model">jakh.equipment.request</field><field name="arch" type="xml">
+    <search>
+      <field name="name"/><field name="project_id"/><field name="requested_by"/>
+      <filter name="mine" string="My requests" domain="[('requested_by', '=', uid)]"/>
+      <separator/>
+      <filter name="to_approve" string="Waiting for approval" domain="[('state', '=', 'submitted')]"/>
+      <filter name="to_fulfil" string="To fulfil" domain="[('state', '=', 'approved')]"/>
+      <filter name="done" string="Fulfilled" domain="[('state', '=', 'done')]"/>
+      <filter name="urgent" string="Urgent" domain="[('urgency', '=', 'urgent')]"/>
+      <separator/>
+      <filter name="needed" string="Needed on site" date="required_date"/>
+      <group>
+        <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+      </group>
+    </search></field></record>
+  <record id="equipment_request_pivot" model="ir.ui.view"><field name="name">jakh.equipment.request.pivot</field><field name="model">jakh.equipment.request</field><field name="arch" type="xml">
+    <pivot string="Equipment and tool requests"><field name="project_id" type="row"/><field name="state" type="col"/></pivot></field></record>
+
+  <record id="action_equipment_requests" model="ir.actions.act_window">
+    <field name="name">Equipment and tool requests</field>
+    <field name="res_model">jakh.equipment.request</field>
+    <field name="view_mode">list,form,pivot</field>
+    <field name="search_view_id" ref="equipment_request_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No equipment or tool requests yet</p>
+      <p>Ask for what the work needs: a type of plant with the capabilities it must have, or tools and items lent to projects, for your dates and WBS line. The plant team and stores source it, internal first, and fulfil it once approved.</p></field>
+  </record>
+  <menuitem id="menu_equipment_requests" name="Equipment and tool requests" parent="menu_plant_requests" action="action_equipment_requests" sequence="10"
+            groups="jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_manager,jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+
+  <!-- Raise a request from the project and from its site diary. -->
+  <record id="project_equipment_requests" model="ir.ui.view"><field name="name">project.project.jakh.equipment.requests</field><field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/><field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_jakh_equipment_requests" type="object" class="oe_stat_button" icon="construction" string="Equipment requests"
+                groups="jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_manager,jakh_core.group_plant,jakh_core.group_storekeeper"/>
+      </xpath>
+    </field></record>
+  <record id="site_diary_equipment_request" model="ir.ui.view"><field name="name">jakh.site.diary.form.equipment.request</field><field name="model">jakh.site.diary</field>
+    <field name="inherit_id" ref="jakh_operations.site_diary_form"/><field name="arch" type="xml">
+      <xpath expr="//header/field[@name='state']" position="before">
+        <button name="action_jakh_request_equipment" type="object" string="Request equipment"
+                groups="jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_manager"/>
+      </xpath>
+    </field></record>
+
+  <!-- Decision 1 and the low-value route for tools. -->
+  <record id="purchase_settings_equipment_requests" model="ir.ui.view"><field name="name">res.config.settings.jakh.equipment.requests</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="jakh_operations.purchase_settings_budget"/><field name="arch" type="xml">
+      <xpath expr="//block[@name='jakh_plant_hire']" position="inside">
+        <setting string="Equipment and tool requests"
+                 help="Purchases and leases of plant or equipment above the capital threshold go to the Construction Director; with no threshold, all of them do. Requests for tools and items only, worth less than the low-value limit, are approved by stores alone.">
+          <div class="content-group">
+            <div class="row"><label for="jakh_capex_threshold" class="col-lg-4 o_light_label"/><field name="jakh_capex_threshold"/></div>
+            <div class="row"><label for="jakh_equipment_fast_limit" class="col-lg-4 o_light_label"/><field name="jakh_equipment_fast_limit"/></div>
+          </div>
+        </setting>
+      </xpath>
+    </field></record>
+</odoo>

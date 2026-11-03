@@ -12,6 +12,7 @@
         <field name="step_budget" widget="badge" decoration-success="step_budget == 'done'" optional="show"/>
         <field name="step_team" widget="badge" decoration-success="step_team == 'done'" optional="show"/>
         <field name="step_activate" widget="badge" decoration-success="step_activate == 'done'" optional="show"/>
+        <field name="step_mobilise" widget="badge" decoration-success="step_mobilise == 'done'" decoration-muted="step_mobilise == 'na'" optional="show"/>
       </list>
     </field>
   </record>
@@ -70,6 +71,18 @@
               <button name="action_step_activate" type="object" class="btn-secondary" string="Open the contract" invisible="step_boq != 'done'"/>
             </div>
           </group>
+          <group string="6. Mobilise" col="1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <field name="step_mobilise" widget="badge" decoration-success="step_mobilise == 'done'" decoration-warning="step_mobilise == 'todo'"
+                     decoration-muted="step_mobilise == 'na'" nolabel="1"/>
+              <field name="step_mobilise_note" nolabel="1" class="flex-grow-1"/>
+              <button name="action_step_mobilise" type="object" class="btn-secondary" string="Open the mobilisation plan"
+                      invisible="step_project != 'done' or step_mobilise == 'na'"
+                      groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+              <button name="action_mobilisation_not_needed" type="object" string="No plan needed" invisible="step_mobilise != 'todo'"
+                      groups="jakh_core.group_manager" confirm="Record that this project needs no mobilisation plan?"/>
+            </div>
+          </group>
         </sheet>
         <chatter/>
       </form>
@@ -77,8 +90,8 @@
   </record>
   <record id="action_project_onboarding" model="ir.actions.act_window">
     <field name="name">Project set-up</field><field name="res_model">jakh.project.onboarding</field><field name="view_mode">list,form</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Set up a project in five steps</p>
-      <p>Project, BOQ, budget, team, then review and activate. Each step shows who does it and opens the right screen.</p></field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Set up a project in six steps</p>
+      <p>Project, BOQ, budget, team, review and activate, then mobilise. Each step shows who does it and opens the right screen.</p></field>
   </record>
   <menuitem id="menu_project_onboarding" name="Project set-up" parent="jakh_core.menu_area_projects" action="action_project_onboarding" sequence="5"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_estimator,jakh_core.group_commercial,jakh_core.group_finance"/>

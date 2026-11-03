@@ -180,3 +180,19 @@ export function searchMenus(menuService, query, limit = 8) {
             || a.key.length - b.key.length)
         .slice(0, limit);
 }
+
+/** The Reports hub search: catalogue sections keeping only entries whose code, name, purpose,
+ * audience or place contain every word of the query; sections left empty are dropped. */
+export function filterCatalogue(sections, query) {
+    const words = normalizeSearch(query).split(" ").filter(Boolean);
+    if (!words.length) return sections;
+    return sections
+        .map((section) => ({
+            ...section,
+            entries: section.entries.filter((entry) => {
+                const text = normalizeSearch([entry.code, entry.name, entry.purpose, entry.audience, entry.where, section.label].join(" "));
+                return words.every((word) => text.includes(word));
+            }),
+        }))
+        .filter((section) => section.entries.length);
+}

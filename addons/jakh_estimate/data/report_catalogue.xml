@@ -1,0 +1,27 @@
+<odoo>
+  <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
+       Tender and estimating reports.
+       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Names equal the menu or native action they open: one name per report. -->
+  <record id="report_t01" model="jakh.report.catalogue">
+    <field name="code">T01</field><field name="name">Tender register</field><field name="section">tender</field>
+    <field name="purpose">Tenders by stage, client and submission date.</field>
+    <field name="audience">Tendering</field>
+    <field name="home_menu_id" ref="menu_tender_register"/><field name="display">list,pivot</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_t02" model="jakh.report.catalogue">
+    <field name="code">T02</field><field name="name">Estimate analysis</field><field name="section">tender</field>
+    <field name="purpose">Estimate cost and price by cost type, trade and BOQ section.</field>
+    <field name="audience">Estimators</field>
+    <field name="home_menu_id" ref="menu_estimate_analysis"/><field name="display">pivot,graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_t04" model="jakh.report.catalogue">
+    <field name="code">T04</field><field name="name">Hit rate</field><field name="section">tender</field>
+    <field name="purpose">Tenders won against tenders submitted, by client and type.</field>
+    <field name="audience">Business development, Director</field>
+    <field name="display">graph</field>
+    <field name="level">company</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+</odoo>

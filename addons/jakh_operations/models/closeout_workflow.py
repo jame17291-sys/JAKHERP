@@ -8,6 +8,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .procurement import FINANCIAL, form_action, lock_records, require_role
 from .execution_controls import _has_server_defaults
+from .site_closeout import site_summary
 
 
 # Identity comparison makes this capability unavailable through RPC context.
@@ -498,16 +499,23 @@ class ProjectFinalAccount(models.Model):
             ('jakh.assurance.case', [('project_id', '=', project.id), ('state', 'not in', ['closed', 'cancelled'])]),
             ('jakh.document.revision', [('document_id.project_id', '=', project.id), ('state', 'in', ['draft', 'submitted'])]),
             ('project.task', [('project_id', '=', project.id), ('state', 'not in', ['1_done', '1_canceled'])]),
-            ('jakh.resource.assignment', [('project_id', '=', project.id), ('state', 'in', ['draft', 'approved'])]),
         ]
         for model_name, domain in checks:
             if model_name in self.env.registry and self.env[model_name].search_count(domain):
                 raise UserError(_('Resolve pending project work, approvals, field actions and document reviews before final closure.'))
+        # The site is cleared (plan M4): its store and returnable items emptied, bookings ended or cancelled (named here
+        # rather than in the list above), hire-ins closed, transfers received or cancelled, demobilisation tasks done.
+        left = project._jakh_open_on_site()
+        if left:
+            raise UserError(_('Clear the site before final closure: %s.', site_summary(self.env, left)))
         requests = self.env['jakh.purchase.request'].search([('project_id', '=', project.id), ('state', '=', 'released')])
         purchase_lines = requests.purchase_order_id.order_line.filtered(lambda line: not line.display_type)
         for line in purchase_lines:
             if line.order_id.state not in ('purchase', 'done'):
                 raise UserError(_('Complete or cancel every released purchase order before final closure.'))
+            if line._jakh_hire_closed():
+                # A hire is complete when its hire-in is closed: off hire, collected and billed (plan E6).
+                continue
             received = line.qty_received
             if line.jakh_requires_ses:
                 # Corrections reduce both accepted scope and posted billing.

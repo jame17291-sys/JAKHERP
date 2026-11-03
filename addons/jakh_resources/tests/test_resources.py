@@ -547,7 +547,7 @@ class TestJakhResources(TransactionCase):
         self.assertEqual(kpis['fleet_costs']['value'], 500)
         # Planned share and the chart measure completed work by its close date.
         gauges = {gauge['key']: gauge['value'] for gauge in centre['gauges']}
-        self.assertEqual(gauges, {'availability': 50, 'planned_share': 100})
+        self.assertEqual(gauges, {'availability': 50, 'planned_share': 100, 'utilisation': None})
         reminders = {reminder['label']: reminder['count'] for reminder in centre['reminders']}
         self.assertEqual(reminders['Open breakdowns'], 1)
         self.assertEqual(reminders['Vehicle services to complete'], 1)
@@ -728,7 +728,7 @@ class TestJakhResources(TransactionCase):
                                    'wbs_id': self.wbs[0].id, 'start_at': start + relativedelta(days=begin),
                                    'end_at': start + relativedelta(days=begin + 1), 'site_reference': 'QA tower', 'capacity_percent': 100})
             row.action_approve()
-            row.write({'actual_hours': 9, 'actual_cost': 900, 'completion_reference': 'QA crane log ' + name})
+            row.write({'actual_hours': 9, 'actual_cost': 900, 'actual_cost_reason': 'QA agreed charge', 'completion_reference': 'QA crane log ' + name})
             return row
         lift = booking('QA lift A', 0)
         lift.action_prepare_actual()

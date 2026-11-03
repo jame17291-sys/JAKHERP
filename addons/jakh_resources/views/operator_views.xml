@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Operators on bookings and fuel inside the rate (1 November 2026, plan E7; owner decision 14; critique 38 and 42).
+       Lifting equipment is booked only with an operator holding valid licences and while its inspection is valid. -->
+  <record id="resource_assignment_form_operator" model="ir.ui.view">
+    <field name="name">jakh.resource.assignment.form.operator</field><field name="model">jakh.resource.assignment</field>
+    <field name="inherit_id" ref="jakh_operations.resource_assignment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[@name='rate_terms']" position="before">
+        <group string="Operator" name="operator">
+          <field name="operator_mode" readonly="state not in ('draft', 'approved')"/>
+          <field name="operator_employee_id" invisible="operator_mode != 'own'" readonly="state not in ('draft', 'approved')"
+                 options="{'no_create': True}"/>
+          <field name="operator_assignment_id" invisible="operator_mode != 'own'" readonly="state not in ('draft', 'approved')"
+                 options="{'no_create': True}"/>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="resource_assignment_list_operator" model="ir.ui.view">
+    <field name="name">jakh.resource.assignment.list.operator</field><field name="model">jakh.resource.assignment</field>
+    <field name="inherit_id" ref="jakh_operations.resource_assignment_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='capacity_percent']" position="after">
+        <field name="operator_mode" optional="hide"/><field name="operator_employee_id" optional="show"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="resource_assignment_calendar_operator" model="ir.ui.view">
+    <field name="name">jakh.resource.assignment.calendar.operator</field><field name="model">jakh.resource.assignment</field>
+    <field name="inherit_id" ref="jakh_operations.resource_assignment_calendar"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='capacity_percent']" position="after"><field name="operator_employee_id"/></xpath>
+    </field>
+  </record>
+
+  <!-- Fuel issued to plant whose rate includes it: stores issue it to the plant-repairs consumption location. -->
+  <record id="plant_fuel_issue_list" model="ir.ui.view">
+    <field name="name">jakh.plant.fuel.issue.list</field><field name="model">jakh.plant.fuel.issue</field>
+    <field name="arch" type="xml">
+      <list decoration-muted="state == 'draft'">
+        <field name="name"/><field name="issued_at"/><field name="equipment_id"/><field name="product_id"/>
+        <field name="quantity" sum="Total"/><field name="uom_id"/><field name="project_id" optional="show"/>
+        <field name="currency_id" column_invisible="1"/><field name="cost" sum="Total" groups="jakh_core.group_financial" optional="show"/>
+        <field name="state" widget="badge" decoration-success="state == 'issued'"/>
+      </list>
+    </field>
+  </record>
+  <record id="plant_fuel_issue_form" model="ir.ui.view">
+    <field name="name">jakh.plant.fuel.issue.form</field><field name="model">jakh.plant.fuel.issue</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_jakh_issue" type="object" string="Issue fuel" class="btn-primary" invisible="state != 'draft'"
+                  groups="stock.group_stock_user"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+          <group>
+            <group string="Fuel">
+              <field name="equipment_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="product_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="quantity" readonly="state != 'draft'"/><field name="uom_id"/>
+              <field name="location_id" readonly="state != 'draft'" options="{'no_create': True}" groups="stock.group_stock_user"/>
+              <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+            </group>
+            <group string="Issue" invisible="state == 'draft'">
+              <field name="issued_at"/><field name="issued_by"/><field name="project_id"/>
+              <field name="assignment_id" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_plant,jakh_core.group_planner,jakh_core.group_auditor"/>
+              <field name="move_id" groups="stock.group_stock_user"/>
+              <field name="currency_id" invisible="1"/><field name="cost" groups="jakh_core.group_financial"/>
+            </group>
+          </group>
+          <field name="note" placeholder="Hour meter at fuelling, the fuel bowser or the tank it came from..."/>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="plant_fuel_issue_search" model="ir.ui.view">
+    <field name="name">jakh.plant.fuel.issue.search</field><field name="model">jakh.plant.fuel.issue</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="name"/><field name="equipment_id"/><field name="product_id"/><field name="project_id"/>
+        <filter name="draft" string="To issue" domain="[('state', '=', 'draft')]"/>
+        <filter name="issued" string="Issued" domain="[('state', '=', 'issued')]"/>
+        <separator/><filter name="issued_at" string="Issued on" date="issued_at"/>
+        <group>
+          <filter name="group_machine" string="Machine" context="{'group_by': 'equipment_id'}"/>
+          <filter name="group_product" string="Fuel" context="{'group_by': 'product_id'}"/>
+          <filter name="group_month" string="Month" context="{'group_by': 'issued_at:month'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_plant_fuel_issues" model="ir.actions.act_window">
+    <field name="name">Fuel issued to plant</field>
+    <field name="res_model">jakh.plant.fuel.issue</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="plant_fuel_issue_search"/>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No fuel issued to plant yet</p><p>Fuel for company plant whose internal rate includes it: stores issue it to the plant-repairs consumption location, so the plant cost centre pays for it and the project pays through the rate. Fuel a project pays for goes on a site material request.</p></field>
+  </record>
+  <menuitem id="menu_plant_fuel_issues" name="Fuel issued to plant" parent="stock.menu_stock_warehouse_mgmt" action="action_plant_fuel_issues"
+            sequence="45" groups="stock.group_stock_user"/>
+  <record id="view_equipment_form_jakh_fuel" model="ir.ui.view">
+    <field name="name">maintenance.equipment.form.jakh.fuel</field><field name="model">maintenance.equipment</field>
+    <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <!-- Stores, the plant team, Finance, Directors and auditors read fuel issues, on projects they may read. -->
+        <page string="Fuel issued" name="jakh_fuel" invisible="not jakh_fuel_issue_ids"
+              groups="stock.group_stock_user,jakh_core.group_plant,jakh_core.group_finance,jakh_core.group_manager,jakh_core.group_auditor">
+          <field name="jakh_fuel_issue_ids" readonly="1">
+            <list><field name="name"/><field name="issued_at"/><field name="product_id"/><field name="quantity"/><field name="uom_id"/>
+              <field name="project_id"/><field name="state"/></list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

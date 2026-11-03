@@ -1,0 +1,27 @@
+<odoo>
+  <!-- Report catalogue (R2, 31 October 2026): every report and where it lives. People use it through
+       the Reports hub; this screen lets directors review the whole list, including reports not built
+       yet. Each module ships its entries and an update reloads them, so the list is read-only here. -->
+  <record id="report_catalogue_list" model="ir.ui.view"><field name="name">jakh.report.catalogue.list</field><field name="model">jakh.report.catalogue</field><field name="arch" type="xml">
+    <list create="0" edit="0" delete="0" decoration-muted="status != 'standard'"><field name="sequence" column_invisible="1"/><field name="code"/><field name="name"/><field name="section"/><field name="audience" optional="show"/>
+      <field name="home_menu_id" optional="show"/><field name="display" optional="hide"/><field name="exports" optional="hide"/><field name="frequency" optional="hide"/>
+      <field name="native" optional="hide"/><field name="plan_status" optional="show"/><field name="status" widget="badge" decoration-success="status == 'standard'"/></list></field></record>
+  <record id="report_catalogue_form" model="ir.ui.view"><field name="name">jakh.report.catalogue.form</field><field name="model">jakh.report.catalogue</field><field name="arch" type="xml">
+    <form create="0" edit="0" delete="0"><sheet><div class="oe_title"><h1><field name="code" readonly="1" class="me-2"/><field name="name"/></h1></div>
+      <group><group><field name="section"/><field name="purpose"/><field name="audience"/><field name="group_ids" widget="many2many_tags"/><field name="owner_group_id"/></group>
+        <group><field name="home_menu_id"/><field name="action_ref"/><field name="display"/><field name="exports"/><field name="level"/><field name="frequency"/>
+          <field name="native"/><field name="plan_status"/><field name="status"/></group></group>
+      <label for="kpi_notes"/><field name="kpi_notes"/></sheet></form></field></record>
+  <record id="report_catalogue_search" model="ir.ui.view"><field name="name">jakh.report.catalogue.search</field><field name="model">jakh.report.catalogue</field><field name="arch" type="xml">
+    <search><field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/><field name="purpose"/><field name="audience"/>
+      <filter name="available" string="Available" domain="[('status', '=', 'standard')]"/><filter name="later" string="Not built yet" domain="[('status', '=', 'later')]"/>
+      <separator/><filter name="native" string="Odoo reports" domain="[('native', '=', True)]"/>
+      <group><filter name="group_section" string="Subject" context="{'group_by': 'section'}"/><filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+        <filter name="group_plan" string="Plan" context="{'group_by': 'plan_status'}"/></group>
+      <searchpanel><field name="section" enable_counters="1"/><field name="status" select="multi" enable_counters="1"/></searchpanel></search></field></record>
+  <record id="action_report_catalogue" model="ir.actions.act_window"><field name="name">Report catalogue</field><field name="res_model">jakh.report.catalogue</field><field name="view_mode">list,form</field>
+    <field name="context">{'search_default_group_section': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No reports catalogued</p><p>Each module lists its reports here. The Reports hub shows each person the available ones they may open.</p></field></record>
+  <menuitem id="menu_report_catalogue" name="Report catalogue" parent="menu_administration" action="action_report_catalogue" sequence="40"
+            groups="jakh_core.group_manager,base.group_system"/>
+</odoo>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Hire-ins (1 November 2026, plan E6): plant and items hired from suppliers, from their confirmed purchase order to
+       on hire, off hire and collection. Month-end runs record the days on hire as received cost; supplier bills are
+       checked against them. Extensions are new requisitions. The plant team sees quantities and dates only. -->
+  <record id="hire_order_list" model="ir.ui.view"><field name="name">jakh.hire.order.list</field><field name="model">jakh.hire.order</field><field name="arch" type="xml">
+    <list decoration-muted="state in ('closed', 'cancelled')" decoration-danger="bill_check != 'ok'" decoration-info="state == 'draft'">
+      <field name="name"/><field name="project_id"/><field name="partner_id"/><field name="product_id" optional="show"/>
+      <field name="equipment_category_id" optional="show"/><field name="units" optional="hide"/>
+      <field name="hire_from"/><field name="hire_to"/><field name="is_lease" optional="hide"/>
+      <field name="on_hire_at" optional="show"/><field name="off_hire_at" optional="show"/><field name="collected_at" optional="hide"/>
+      <field name="currency_id" column_invisible="1"/>
+      <field name="received_amount" groups="jakh_core.group_financial" optional="hide" sum="Received"/>
+      <field name="billed_amount" groups="jakh_core.group_financial" optional="hide" sum="Billed"/>
+      <field name="bill_check" optional="show" widget="badge" decoration-success="bill_check == 'ok'" decoration-danger="bill_check != 'ok'"/>
+      <field name="company_id" optional="hide" groups="base.group_multi_company"/>
+      <field name="state" widget="badge" decoration-success="state == 'on_hire'" decoration-info="state == 'draft'"
+             decoration-warning="state in ('off_hire_requested', 'collected')"/>
+    </list></field></record>
+  <record id="hire_order_form" model="ir.ui.view"><field name="name">jakh.hire.order.form</field><field name="model">jakh.hire.order</field><field name="arch" type="xml">
+    <form create="0" delete="0">
+      <header>
+        <button name="action_on_hire" type="object" string="Put on hire" class="btn-primary" invisible="state != 'draft'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="The unit arrived: it goes on hire now (or at the time entered), and a machine type books each unit to the project. Put on hire?"/>
+        <button name="action_request_off_hire" type="object" string="Request off-hire" class="btn-primary" invisible="state != 'on_hire'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"
+                confirm="The hire stops at the off-hire time entered (or now), and the units' bookings end then. Request off-hire?"/>
+        <button name="action_collect" type="object" string="Collected" class="btn-primary" invisible="state != 'off_hire_requested'"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_close" type="object" string="Close" invisible="state != 'collected'"
+                groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"
+                confirm="Close the hire-in? Its last days on hire are recorded and what it did not use is no longer committed."/>
+        <button name="action_jakh_extend" type="object" string="Raise extension requisition" invisible="state not in ('draft', 'on_hire')"
+                groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager"/>
+        <button name="action_jakh_record_exposure" type="object" string="Record days on hire to today"
+                invisible="state not in ('on_hire', 'off_hire_requested', 'collected')" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,on_hire,off_hire_requested,collected,closed"/>
+      </header>
+      <sheet>
+        <div class="alert alert-danger" role="alert" invisible="bill_check == 'ok'"><field name="bill_note"/></div>
+        <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
+        <group>
+          <group string="Hire">
+            <field name="project_id"/><field name="wbs_id"/><field name="partner_id"/><field name="product_id"/>
+            <field name="acquisition"/><field name="is_lease" invisible="not is_lease"/>
+            <field name="units"/>
+            <field name="equipment_category_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="unit_reference" readonly="state not in ('draft', 'on_hire')"/>
+            <field name="operator_included"/>
+            <field name="operator_employee_id" invisible="operator_included" readonly="state != 'draft'" options="{'no_create': True}"/>
+            <field name="fuel_by"/>
+            <field name="company_id" groups="base.group_multi_company"/>
+          </group>
+          <group string="Terms">
+            <field name="rate_basis"/><field name="currency_id" invisible="1"/>
+            <field name="unit_rate" groups="jakh_core.group_financial"/>
+            <field name="minimum_quantity"/>
+            <field name="hire_from"/><field name="hire_to"/>
+            <field name="extend_to" readonly="state not in ('draft', 'on_hire')" invisible="state not in ('draft', 'on_hire')"/>
+            <field name="purchase_order_id" groups="jakh_core.group_financial,jakh_core.group_procurement"/>
+            <field name="request_id" groups="jakh_core.group_financial,jakh_core.group_procurement"/>
+            <field name="equipment_request_id" invisible="not equipment_request_id"
+                   groups="jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_manager,jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_finance,jakh_core.group_planner,jakh_core.group_auditor"/>
+          </group>
+          <group string="On and off hire">
+            <field name="on_hire_at" readonly="state != 'draft'"/><field name="on_hire_by"/>
+            <field name="off_hire_at" readonly="state != 'on_hire'"/>
+            <field name="off_hire_reference" readonly="state != 'on_hire'" required="state == 'on_hire' and off_hire_at"/>
+            <field name="off_hire_requested_at"/><field name="off_hire_requested_by"/>
+            <field name="collected_at" readonly="state != 'off_hire_requested'"/><field name="collected_by"/>
+            <field name="closed_at"/><field name="closed_by"/>
+            <field name="close_reason" invisible="state not in ('collected', 'closed')" readonly="state != 'collected'"
+                   groups="jakh_core.group_financial"/>
+          </group>
+          <group string="Days on hire and bills">
+            <field name="on_hire_quantity"/><field name="billed_quantity"/>
+            <field name="bill_check"/><field name="bill_excess" invisible="bill_check == 'ok'"/>
+            <field name="exposure_date"/>
+            <field name="received_amount" groups="jakh_core.group_financial"/>
+            <field name="billed_amount" groups="jakh_core.group_financial"/>
+            <field name="unbilled_amount" groups="jakh_core.group_financial"/>
+          </group>
+        </group>
+        <notebook>
+          <page string="Hired units" name="units" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_plant,jakh_core.group_planner,jakh_core.group_auditor">
+            <field name="resource_ids" readonly="1">
+              <list><field name="name"/><field name="equipment_id"/><field name="ownership"/><field name="owner_partner_id"/><field name="active" widget="boolean_toggle" readonly="1"/></list>
+            </field>
+          </page>
+          <page string="Hire terms" name="terms" groups="purchase.group_purchase_user,jakh_core.group_finance">
+            <field name="term_ids" readonly="1">
+              <list><field name="order_id"/><field name="name"/><field name="product_qty"/><field name="uom_id" optional="show"/>
+                <field name="price_unit"/><field name="price_subtotal" sum="Ordered"/><field name="qty_invoiced" optional="show"/></list>
+            </field>
+          </page>
+          <page string="Extensions" name="extensions" groups="jakh_core.group_financial,jakh_core.group_procurement" invisible="not extension_ids">
+            <field name="extension_ids" readonly="1">
+              <list><field name="name"/><field name="required_date"/><field name="state"/></list>
+            </field>
+          </page>
+        </notebook>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="hire_order_search" model="ir.ui.view"><field name="name">jakh.hire.order.search</field><field name="model">jakh.hire.order</field><field name="arch" type="xml">
+    <search>
+      <field name="name"/><field name="project_id"/><field name="partner_id"/><field name="product_id"/><field name="equipment_category_id"/>
+      <filter name="waiting" string="Waiting for the unit" domain="[('state', '=', 'draft')]"/>
+      <filter name="on_hire" string="On hire" domain="[('state', '=', 'on_hire')]"/>
+      <filter name="off_hire_due" string="Off-hire due" domain="[('state', '=', 'on_hire'), ('hire_to', '&lt;=', (context_today() + relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+      <filter name="overdue" string="Off-hire overdue" domain="[('state', '=', 'on_hire'), ('hire_to', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+      <filter name="to_collect" string="Off hire, to collect" domain="[('state', '=', 'off_hire_requested')]"/>
+      <filter name="bills_to_check" string="Bills to check" domain="[('bill_check', '!=', 'ok')]"/>
+      <filter name="leases" string="Leases" domain="[('is_lease', '=', True)]"/>
+      <separator/>
+      <filter name="open" string="Open" domain="[('state', 'not in', ('closed', 'cancelled'))]"/>
+      <group>
+        <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+        <filter name="group_supplier" string="Supplier" context="{'group_by': 'partner_id'}"/>
+        <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+      </group>
+    </search></field></record>
+  <record id="hire_order_calendar" model="ir.ui.view"><field name="name">jakh.hire.order.calendar</field><field name="model">jakh.hire.order</field><field name="arch" type="xml">
+    <calendar date_start="hire_from" date_stop="hire_to" color="project_id" mode="month" quick_create="0" create="0">
+      <field name="project_id"/><field name="partner_id"/><field name="state"/>
+    </calendar></field></record>
+  <record id="action_hire_orders" model="ir.actions.act_window">
+    <field name="name">Hire-ins</field>
+    <field name="res_model">jakh.hire.order</field>
+    <field name="view_mode">list,calendar,form</field>
+    <field name="search_view_id" ref="hire_order_search"/>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No hire-ins yet</p>
+      <p>A requisition line that hires, leases for up to 12 months or borrows for a fee becomes a hire-in when its purchase order is confirmed. The plant team puts it on hire when the unit arrives and requests its off-hire with the supplier's reference. Days on hire are recorded at each month-end as received cost, and supplier bills are checked against them. A hire runs longer only on a new requisition.</p></field>
+  </record>
+  <menuitem id="menu_hire_orders" name="Hire-ins" parent="menu_plant_requests" action="action_hire_orders" sequence="30"
+            groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_procurement,jakh_core.group_planner,jakh_core.group_auditor"/>
+
+  <!-- The purchase order shows its hire-ins; a draft supplier bill warns of days billed beyond the days on hire. -->
+  <record id="purchase_order_form_hire_orders" model="ir.ui.view"><field name="name">purchase.order.form.jakh.hire.orders</field><field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/><field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_jakh_hire_orders" type="object" class="oe_stat_button" icon="fa-truck" invisible="not jakh_hire_count">
+          <field name="jakh_hire_count" widget="statinfo" string="Hire-ins"/>
+        </button>
+      </xpath>
+    </field></record>
+  <record id="vendor_bill_hire_check" model="ir.ui.view"><field name="name">account.move.form.jakh.hire.check</field><field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/><field name="arch" type="xml">
+      <xpath expr="//sheet" position="before">
+        <div class="alert alert-warning mb-0" role="alert" invisible="not jakh_hire_bill_note">
+          <field name="jakh_hire_bill_note" readonly="1"/>
+        </div>
+      </xpath>
+    </field></record>
+  <!-- An extension requisition names the hire-in it extends. -->
+  <record id="request_form_hire_extension" model="ir.ui.view"><field name="name">jakh.purchase.request.form.hire.extension</field><field name="model">jakh.purchase.request</field>
+    <field name="inherit_id" ref="jakh_operations.request_form"/><field name="arch" type="xml">
+      <xpath expr="//field[@name='material_plan_reference']" position="after">
+        <field name="jakh_hire_order_id" invisible="not jakh_hire_order_id"/>
+      </xpath>
+    </field></record>
+
+  <!-- Off-hire reminders. -->
+  <record id="purchase_settings_hire_reminders" model="ir.ui.view"><field name="name">res.config.settings.jakh.hire.reminders</field><field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="jakh_operations.purchase_settings_budget"/><field name="arch" type="xml">
+      <xpath expr="//block[@name='jakh_plant_hire']" position="inside">
+        <setting string="Hire-ins" help="The project manager and the plant team get a to-do this many days before a hire-in ends, and when a unit off hire is not collected this many days after its off-hire.">
+          <field name="jakh_hire_reminder_days"/>
+        </setting>
+      </xpath>
+    </field></record>
+</odoo>

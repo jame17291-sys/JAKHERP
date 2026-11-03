@@ -30,8 +30,12 @@ class ContractBaselineCost(models.Model):
     original_direct_unit_cost = fields.Float(digits=(16, 6), groups=FINANCIAL, string='Award direct unit cost')
     original_cost_total = fields.Monetary(groups=FINANCIAL, string='Award direct cost')
     original_budget_total = fields.Monetary(groups=FINANCIAL, string='Award cost budget',
-        help='Frozen direct cost plus allocated indirect cost; not the selling price.')
+        help='Frozen direct cost plus allocated indirect cost (an indirect cost pool), or direct cost only with itemised '
+             'preliminaries, whose budget is on the preliminaries section of the WBS; not the selling price.')
     source_line_uuid = fields.Char(copy=False, index=True, string='BOQ source identity')
+    # The client's BOQ groups items in bills or sections; an itemised handover keeps the group's name here
+    # (1 November 2026, review of plan M1).
+    boq_section = fields.Char(string='BOQ section', help="The bill or section of the client's BOQ this item is in.")
     _source_identity = models.Constraint('UNIQUE(contract_id,source_line_uuid)', 'Preserve one original BOQ source identity per contract.')
 
     @api.model_create_multi

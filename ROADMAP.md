@@ -96,6 +96,87 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    finance (Community has no asset module), straight-line monthly schedules prepared as draft entries
    that finance posts, disposal with gain or loss that retires the machine, net book value on the
    machine. Later: an internal hire rate per hour.
+5. **Plant, mobilisation and reports** (planned 31 October 2026, all default decisions accepted;
+   branch `plant-reports`). Requests for plant and tools by category, internal hire rates and charges,
+   transfers, hire-ins and off-hire, mobilisation and preliminaries, one report catalogue. Built so far:
+   S01 foundations (cost source and machine on new ledger facts, category cost types and tracking,
+   equipment categories and types with capabilities, preliminaries WBS lines); S02 reports clean-up
+   (Reports grouped and holding reports only, an Analysis card per area, one name per report, native
+   margins for finance only); S03 report catalogue and datasets (all 87 reports catalogued, a Reports
+   hub filtered by rights and workspace, a cost analysis reconciling to the CVR, portfolio summary,
+   ledger-to-accounts reconciliation, data-quality exceptions, VAT summary; My Dashboard arrives with
+   the next base image); S04 equipment register and where-is (project and status from the active
+   booking, ownership on the plant register, project managers see their own projects' machines); S05
+   internal rate cards that Finance approves, frozen on each booking, and booking commitments after the
+   budget check (opening commitments for bookings allocated before); S06 monthly internal hire charges
+   from approved site diaries and the booked period, which Finance accepts (recovery on the plant cost
+   centre, locked periods posting in the next open one, corrections appended, a unit returned early
+   charged only to its return, the day count frozen with the rate), and site diaries that name their
+   machines, with idle causes the plant team or the project manager confirms; S07 transfers between sites
+   (consent on the transfer by both project managers and the plant team, the releasing booking charged up
+   to dispatch and the receiving one from arrival, the budget check at approval counting the other
+   transfers on their way, the machines held from approval, cancel in transit to the yard, transport by
+   decision 8) and returnable items on site (held outside the store, refused by material requests, charged
+   by quantity and days, tools once, serial numbers moved by number; loss and damage charged to the project
+   that held them; a monthly write-down Finance posts, one month at a time, from the figures it was
+   prepared on); S08 equipment and tool requests (engineers ask by category and capability, the plant team
+   and stores source internal first and fulfil without new rights, approval step conditions with empty
+   steps escalating to a Director and neither submitter nor requester deciding, requisitions split by WBS
+   line and supplier that procurement prices before submitting and whose approved need cannot change,
+   capital purchases charged to no project that buy only the approved lines and need a Director above
+   what a Director approved, lines fulfilled or cancelled one by one and opened again when their
+   documents are cancelled); S09 hire-ins and off-hire (requisition hire terms that price the supplier's
+   rate per day, week or month, hire-ins from confirmed orders put on and off hire by the plant team,
+   hired machines at a zero internal rate on diaries and the where-is, extensions on new requisitions,
+   month-end days on hire as received cost exposure frozen to the day count of the order, bills that keep
+   the order's rate and are checked against the days on hire, off-hire requested when the hire stops,
+   hire-ins closed once billed (or by Finance with a reason) and their orders kept after that, off-hire
+   reminders, leases over 12 calendar months refused on projects and on their extensions); S10
+   preliminaries in the estimate and at handover (itemised preliminaries by NRM heading, fixed,
+   time-related or removal, priced as BOQ items or spread into rates, in study versions; a preliminaries
+   WBS section holding the client's priced items, no site indirects spread over measured lines; summary
+   WBS lines that take no cost and roll up; site material requests on preliminaries without a BOQ item or
+   building; pool estimates unchanged; review fixes: costs on preliminaries lines in the cost types they budget, priced
+   preliminaries items kept on material requests, BOQ groups kept in itemised handovers, exact rates compared at the
+   contract's six decimals); S11 contract measurement methods (remeasured, lump sum by milestones with evidence,
+   time-related by months or progress, % complete, reimbursable at cost plus markup with owned plant at client
+   rates; certificates propose each item's quantity, stop at the contract quantity and flag items that need a
+   variation; a mobilisation cap that warns before completion; review fixes: charges keep the card they were priced
+   with, overhead never billed on reimbursable items, milestone evidence locked and milestones certified only when
+   billed, no markups or mobilisation figures in text everyone reads); S12 mobilisation templates and plans (two seeded
+   templates with Dubai permit tasks to verify with the authority, plans approved by the project manager, Finance above a
+   band and a Director, one step that raises the equipment request without a second project manager review and draft
+   requisitions for what is bought, tasks that complete themselves from the store, guarantees, advance and team, a
+   sixth set-up step after activation that projects from before it show as not applicable; review fixes: a plan's request
+   sent back to draft is reviewed again, every item costed before submission, what a plan raised cancelled and never
+   deleted, the team task found from a tender set-up, the no-plan flag set only by a Director's button, Quality / HSE
+   tasks reachable); S13 operators and plant reports (bookings name their operator; lifting equipment booked only with
+   an operator holding valid licences and within its recorded inspection date; fuel inside the rate issued to the
+   plant-repairs location; utilisation from approved site diaries, recovery against ownership cost, cost by machine,
+   tool and returnable custody and the recharge and transfer log; plant role-centre KPIs, money for financial roles
+   only; review fixes: certificate renewals continue a licence, dry-hired and company lifting machines never worked
+   by the supplier's operator, lifting types without licences listed, operators changed on the transfer form and the
+   request line's dialog, fuel issues read on readable projects only, leased plant without a net recovery, due dates
+   from the loans still on site, the recharge log's charge status); S14 salvage credit, demobilisation and closeout
+   (material returns of reusables charged in full credited at an assessed value Finance approves, where the company's
+   policy says so; "Start demobilisation" listing the site's bookings, hire-ins, returnable items and store stock, each
+   following its records, a return transfer to the yard in one step and the removal items raised; final closure
+   refused while anything is left on the site or a demobilisation task is still to do; review fixes: nobody who set,
+   submitted, approved or decided a step of the value approves its credit, read-only users decide nothing and Finance
+   gets a to-do; a site store is one project's own, never the yard's, left only once empty, and nothing is scrapped
+   from it (what was wasted is charged on a material request); labour crews named only to readers of labour bookings;
+   each machine once on the return transfer, in the plan's company); S15 exports and month-end history (the CVR and each
+   month as XLSX and company-branded PDF; month-end cost by cost type in its own table, totalling the CVR, from the first
+   month after those approved without it; Monthly cost movement merged into Month-end cost history; a WIP schedule of
+   revenue earned against billing and an earned-value S-curve, locked with each month; a month-end project pack attached
+   to the approved month; review fixes: the pack reports the month as approved and only its roles and auditors read
+   it, omissions stay negative, plant charges totalled as accepted, the WIP schedule on the CVR's forecast and never
+   added month to month, and projects keep their "Take month-end cost snapshot" action); S16 advance thresholds, guarantee
+   alerts and the mobilisation and preliminaries reports (contract-specific advance recovery thresholds that change nothing when
+   unset; advance payment guarantees that name their advance, show what they may be reduced to and alert their owner 28
+   days before expiry while the advance is not recovered; advance recovery and guarantee balance, preliminaries recovery
+   adding up to the CVR, mobilisation status, mobilisation assets by source and cost, and demobilisation returns, off-hire
+   and write-offs). Details: `docs/PLANT.md`.
 
 ## Phase 0 — Foundations
 
@@ -237,3 +318,6 @@ Steps, in order:
 ## Not claimed (needs a specialist partner and real acceptance)
 
 Payroll/WPS, bank transfers, GCC tax e-invoicing.
+
+
+3 November continuation: S16 review fixes and S17 source are implemented; dashboards and in-app distribution are described in `docs/PLANT.md`. Z07 usage counts remain deferred; new sales demonstrations include the six validated plant workflow examples. No newer ERP source has been promoted by this work.

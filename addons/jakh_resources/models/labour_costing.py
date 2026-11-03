@@ -152,7 +152,7 @@ class LabourCharge(models.TransientModel):
                                                  ('external_id', '=like', 'timesheet:%s:%s%%' % (wbs.id, digest))])
             feed = Feed.create({
                 'name': _('Timesheet labour %(wbs)s to %(date)s', wbs=wbs.display_name, date=self.date_to),
-                'source_system': 'timesheet', 'actual_type': 'labour', 'external_id': 'timesheet:%s:%s%s' % (wbs.id, digest, ':%s' % (earlier + 1) if earlier else ''),
+                'source_system': 'timesheet', 'actual_type': 'labour', 'cost_type': 'labour', 'external_id': 'timesheet:%s:%s%s' % (wbs.id, digest, ':%s' % (earlier + 1) if earlier else ''),
                 'source_reference': _('%s timesheet lines', len(group)), 'project_id': wbs.project_id.id, 'wbs_id': wbs.id,
                 'work_date': max(group.mapped('date')), 'resource_reference': ', '.join(sorted(set(group.employee_id.mapped('name'))))[:200],
                 'quantity': sum(group.mapped('unit_amount')), 'unit_label': 'hours',

@@ -1,12 +1,12 @@
 {
     'name': 'JAKH Designer',
-    'version': '20.0.1.1.0',
+    'version': '20.0.1.2.0',
     'category': 'Administration',
     'summary': 'Controlled forms, custom screens, operational reports and owner-scoped automations',
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': ['jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance'],
-    'data': ['security/ir.access.csv', 'views/designer_views.xml', 'views/report_views.xml'],
+    'data': ['security/ir.access.csv', 'views/designer_views.xml', 'views/report_views.xml', 'data/report_catalogue.xml'],
     'assets': {'web.assets_backend': [
         'jakh_designer/static/src/layout.js',
         'jakh_designer/static/src/builders.js',

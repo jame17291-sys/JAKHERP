@@ -21,13 +21,13 @@ class TestProjectOnboarding(TransactionCase):
         cls.client = cls.env['res.partner'].create({'name': 'Synthetic set-up client'})
         cls.unit = cls.env.ref('uom.product_uom_unit')
 
-    def test_direct_project_goes_through_the_five_steps(self):
+    def test_direct_project_goes_through_the_steps(self):
         setup = self.env['jakh.project.onboarding'].with_user(self.manager).create({
             'path': 'direct', 'new_project_name': 'Synthetic onboarding tower', 'client_id': self.client.id})
         self.assertEqual((setup.step_project, setup.progress), ('todo', 0))
         setup.action_step_project()
         project = setup.project_id
-        self.assertEqual((project.name, setup.step_project, setup.progress), ('Synthetic onboarding tower', 'done', 20))
+        self.assertEqual((project.name, setup.step_project, setup.progress), ('Synthetic onboarding tower', 'done', 17))
         wbs = self.env['jakh.wbs'].with_user(self.manager).create({'name': 'Superstructure', 'code': 'SET-01',
             'project_id': project.id, 'budget_amount': 5000})
         self.assertEqual((setup.step_boq, setup.step_budget), ('todo', 'todo'))
@@ -56,7 +56,8 @@ class TestProjectOnboarding(TransactionCase):
         self.assertEqual(setup.action_step_activate()['res_id'], contract.id)
         contract.action_activate()
         setup.invalidate_recordset()
-        self.assertEqual((setup.step_activate, setup.progress), ('done', 100))
+        # Mobilisation follows activation (plan M3, critique 53): a new project still has its plan to prepare.
+        self.assertEqual((setup.step_activate, setup.step_mobilise, setup.progress), ('done', 'todo', 83))
         self.assertEqual(project.action_jakh_onboarding()['res_id'], setup.id)
 
     def test_team_needs_one_project_manager_and_tender_needs_an_estimate(self):

@@ -60,6 +60,11 @@ class TestStores(TransactionCase):
         self.assertEqual(self.project.jakh_warehouse_id, store)
         stock = self.project.with_user(self.manager).action_jakh_store_stock()
         self.assertIn(('location_id', 'child_of', store.view_location_id.id), stock['domain'])
+        # Items lent to the project are held beside the store's stock, never inside it (plan E5, critique 33).
+        lent = self.project.jakh_returnable_location_id
+        self.assertEqual((lent.usage, lent.location_id, lent.jakh_returnable_project_id), ('internal', store.view_location_id, self.project))
+        self.assertFalse(self.env['stock.location'].search_count([('id', '=', lent.id), ('id', 'child_of', store.lot_stock_id.id)]))
+        self.assertIn(('location_id.jakh_returnable_project_id', '=', False), stock['domain'])
         other = self.env['project.project'].with_user(self.manager).create({'name': 'Marina stores annex', 'company_id': self.company.id})
         other.with_user(self.manager).action_jakh_create_store()
         self.assertNotEqual(other.jakh_warehouse_id.code, store.code)

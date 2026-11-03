@@ -101,15 +101,84 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.3.0', 'jakh_estimate': '20.0.2.2.0', 'jakh_operations': '20.0.6.0.0',
-                   'jakh_assurance': '20.0.2.1.0', 'jakh_workflow': '20.0.2.2.0', 'jakh_migration': '20.0.1.1.0',
-                   'jakh_branding': '20.0.1.12.0', 'jakh_resources': '20.0.1.4.0', 'jakh_portal': '20.0.2.0.0',
-                   'jakh_designer': '20.0.1.1.0', 'jakh_mcp': '20.0.1.0.0'}
+MODULE_VERSIONS = {'jakh_core': '20.0.2.20.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.16.0',
+                   'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.9.0', 'jakh_migration': '20.0.1.1.0',
+                   'jakh_branding': '20.0.1.13.0', 'jakh_resources': '20.0.1.17.0', 'jakh_portal': '20.0.2.0.0',
+                   'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Existing business tables a reviewed install may add rows to. r15: the WBS budget lines its
 # migrations create (a new table): one per cost type of the approved estimate for a handed-over
 # WBS line, otherwise one for the line's whole budget. Local rehearsal on r13's demo seed taken
 # through r14: none to 68 (17 WBS lines by 4 cost types); the 27 other new tables stay empty.
-INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line',)
+# Plant and reports S01 (branch plant-reports, 31 October 2026; jakh_operations 20.0.6.1.0,
+# jakh_resources 20.0.1.5.0) seeds, kept on upgrade: +14 product categories, +87 equipment categories
+# and types, and 14 capabilities in its new table. To re-measure at the rehearsal of the release that
+# carries it. S02 (reports clean-up; jakh_core 20.0.2.5.0, jakh_operations 20.0.6.2.0, jakh_assurance
+# 20.0.2.2.0, jakh_branding 20.0.1.13.0) changes menus, actions and views. Its migration adds the new
+# homes of moved reports to designation workspaces an administrator customised with Reports (rows
+# in jakh_access_preset_workspace_menu_rel; none where no workspace was customised), moves saved
+# filters of the two removed screens and flags current forecasts: no other business table gains rows.
+# S03 (report catalogue and datasets; jakh_core 20.0.2.6.0, jakh_operations 20.0.6.3.0, jakh_assurance,
+# jakh_estimate, jakh_workflow 20.0.2.3.0, jakh_resources 20.0.1.6.0, jakh_designer 20.0.1.2.0) loads the
+# 87 report catalogue entries into its new table (and their group links) and moves saved filters of the
+# removed "Cost by cost type" screen; the portfolio summary's new table fills at the first hourly run.
+# S04 (equipment register and where-is; jakh_core 20.0.2.7.0, jakh_operations 20.0.6.4.0, jakh_resources
+# 20.0.1.7.0) adds columns (plant register ownership, owner; equipment register flags) and a read-only SQL
+# report, and clears one catalogue entry's stored Arabic: no business table gains rows.
+# S05 (internal rate cards and booking commitments; jakh_core 20.0.2.8.0, jakh_operations 20.0.6.5.0,
+# jakh_resources 20.0.1.8.0) adds the rate card table (empty until Finance adds cards) and booking columns.
+# Its migration appends one opening commitment fact, and its audit event, for each plant booking still
+# allocated at upgrade (critique 24); none where no plant booking is allocated or its rate is zero.
+# S06 (monthly internal hire charges; jakh_core 20.0.2.9.0, jakh_operations 20.0.6.6.0, jakh_resources
+# 20.0.1.9.0) adds the charge table and a plant-hours report, site diary line and meter reading columns
+# and a monthly scheduled run; the upgrade appends no rows (the first charges come from that run).
+# S07 (transfers between sites and returnables; jakh_core 20.0.2.10.0, jakh_operations 20.0.6.7.0,
+# jakh_resources 20.0.1.10.0) adds the transfer, write-off and write-down tables and location, quant, move,
+# company and category columns; its noupdate data add one product category (haulage, already listed), two
+# sequences and a monthly scheduled run. Returnable locations are created on first use, not at upgrade.
+# S08 (equipment and tool requests; jakh_core 20.0.2.11.0, jakh_operations 20.0.6.8.0, jakh_resources
+# 20.0.1.11.0) adds the request tables, an approval step condition column, requisition, purchase order, booking
+# and transfer columns, one sequence, and clears one catalogue entry's stored Arabic. No business table gains
+# rows at upgrade: a company's recommended request rule is loaded with its first request.
+# S09 (hire-ins; jakh_core 20.0.2.12.0, jakh_operations 20.0.6.9.0, jakh_resources 20.0.1.12.0) adds the hire-in
+# table, requisition line hire terms (existing lines take "Purchase"), order line, plant register and company
+# columns, one sequence and two scheduled runs, and clears one catalogue entry's stored Arabic. No business table
+# gains rows at upgrade: hire-ins are made when hire orders are confirmed, their facts by the month-end run.
+# S10 (preliminaries; jakh_core 20.0.2.13.0, jakh_estimate 20.0.2.4.0, jakh_operations 20.0.6.10.0, jakh_workflow
+# 20.0.2.4.0) adds the estimate preliminaries table and estimate, WBS, contract line and report columns (existing
+# estimates take the indirect cost pool; no existing WBS line is a summary line), and lets two material request
+# columns be empty. jakh_estimate now declares maintenance, installed since r4. No business table gains rows.
+# S11 (contract measurement methods; jakh_core 20.0.2.14.0, jakh_operations 20.0.6.11.0, jakh_workflow 20.0.2.5.0,
+# jakh_resources 20.0.1.13.0) adds the contract milestone table and contract, contract line, certificate line and rate
+# card columns; existing contract lines take "Remeasured", so certificates propose nothing new for them. No business
+# table gains rows at upgrade.
+# S12 (mobilisation templates and plans; jakh_core 20.0.2.15.0, jakh_workflow 20.0.2.6.0, which now declares
+# jakh_resources) adds the template, plan, task and item tables, request and project columns and one sequence. Its
+# noupdate data load the two seeded templates into their new tables (2 templates, 34 tasks, 21 items), and its
+# migration marks every existing project as needing no mobilisation plan (a new column, no new rows). A company's
+# recommended plan rules are loaded with its first plan.
+# S13 (operators, plant reports and the plant role centre; jakh_core 20.0.2.16.0, jakh_operations 20.0.6.12.0,
+# jakh_resources 20.0.1.14.0) adds the fuel issue table and booking, request line, transfer line, hire-in,
+# equipment and category columns, four SQL report views and one sequence; existing bookings take "No operator".
+# Its migration marks the two seeded lifting categories as lifting equipment (changed rows, no new ones) and clears
+# the stored Arabic of five catalogue entries. No business table gains rows at upgrade.
+# S14 (demobilisation, salvage credit and closeout; jakh_core 20.0.2.17.0, jakh_operations 20.0.6.13.0, jakh_resources
+# 20.0.1.15.0, jakh_workflow 20.0.2.7.0) adds the demobilisation line table and material return, company and plan
+# columns (existing returns take "At issue cost"). No business table gains rows at upgrade: lines are listed when a
+# plan starts demobilisation.
+# S15 (exports and month-end history; jakh_core 20.0.2.18.0, jakh_operations 20.0.6.14.0, jakh_resources 20.0.1.16.0)
+# adds the snapshot cost-type table, snapshot columns (the stored totals are computed from each snapshot's existing
+# lines; existing snapshots get no cost-type, WIP or earned-value values, and drafts get them when next refreshed) and
+# one SQL report view, and removes the Monthly cost movement menu (its action stays). No business table gains rows at
+# upgrade: month-end packs are attached when someone prepares them.
+# S16 (advance recovery thresholds, advance guarantees and the mobilisation and preliminaries reports; jakh_core
+# 20.0.2.19.0, jakh_operations 20.0.6.15.0, jakh_workflow 20.0.2.8.0, jakh_ai 20.0.1.2.0) adds contract and guarantee
+# columns (existing contracts take no thresholds, so their certificates recover exactly as before; existing advance
+# guarantees name no advance until Finance links them), four SQL report views, menus and catalogue entries. No business
+# table gains rows at upgrade.
+INSTALL_MAY_CHANGE = ('jakh_wbs_budget_line', 'product_category', 'maintenance_equipment_category', 'jakh_equipment_capability',
+                      'jakh_access_preset_workspace_menu_rel', 'jakh_report_catalogue', 'jakh_report_catalogue_group_rel',
+                      'jakh_project_portfolio_summary', 'jakh_project_control_entry', 'jakh_audit_event',
+                      'jakh_mobilisation_template', 'jakh_mobilisation_template_task', 'jakh_mobilisation_template_item')
 WEBSITE_FILES = ()   # website files rebuilt into its image; () = website unchanged
 WEBSITE_TAG = 'jakh-website:brevo-20261021-r2'
 # r15 keeps the live data as it is: no demo restore and no demo reload.
