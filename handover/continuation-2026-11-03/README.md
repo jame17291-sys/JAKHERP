@@ -31,3 +31,21 @@ and limitations. Rebuild tools using the repository's CI recipe. Generated envir
 Nothing here was deployed to the live ERP. r15 stays pinned to its recorded release commit. The newer maintained
 source requires a separately identified release, fresh host observations, matched backups, upgrade/restore evidence
 and approval of any live cutover. Do not run historical release commands against this newer checkout by assumption.
+
+
+## Latest local review demo (3 November, after the owner's review request)
+
+The running local demo uses the maintained `erp/addons` checkout. All 13 installed addon versions and all six stored
+dashboard templates were checked against implementation commit `d8cb4b8` and match. The six plant workflow examples
+were then appended to the existing fictional demonstration company through their ordinary role-controlled actions.
+No full reseed, reset or overwrite of practice records was performed. All 1,018 original ledger rows were preserved;
+the confirmed example hire added one expected commitment fact. An immediate repeat check found the six examples
+already present and made no duplicate entries. See `local-demo-verification.json`.
+
+The local-only feature marker is `jakh.local_demo.plant_examples.20261103`. Keep it with the local database; do not
+blindly rerun the bare plant-example helper against an existing demo. New sales demo installations receive these
+examples from the maintained seed automatically. Existing demo manifests remain unchanged.
+
+The review entry point is `http://127.0.0.1:10330/jakh/home`; the server is local, with cron disabled. The local
+database and private configuration remain outside Git. The explicitly deferred plan items remain deferred; this
+update makes the implemented S16/S17 work and sample records available for review, without a live deployment.

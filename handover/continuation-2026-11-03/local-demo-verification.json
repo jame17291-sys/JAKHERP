@@ -1,0 +1,20 @@
+{
+  "source_commit": "d8cb4b8e3f08bccaf8cba7c1cec33e0b681b1d97",
+  "local_only": true,
+  "all_13_installed_versions_match": true,
+  "dashboard_templates_match": {
+    "D1": true,
+    "D2": true,
+    "D4": true,
+    "D5": true,
+    "D6": true,
+    "D3": true
+  },
+  "existing_ledger_rows_before": 1018,
+  "seed_action": "appended",
+  "example_count": 6,
+  "new_ledger_rows": 1,
+  "existing_ledger_rows_preserved": true,
+  "repeat_check": "No duplicates; all six examples found; 1,019 existing ledger rows preserved.",
+  "browser_check": "Saved draft equipment request visible for Palm Crest Villas through the ordinary Plant & Equipment menu."
+}
