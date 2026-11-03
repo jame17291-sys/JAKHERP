@@ -112,7 +112,10 @@ class Dashboard(models.AbstractModel):
             reminders.append((self.env._('Timesheets without a WBS'), 'account.analytic.line',
                               project_time + [('jakh_wbs_id', '=', False)] + self._jakh_period_domain('date', period),
                               'hr_timesheet.timesheet_action_all'))
+        reminders += self._jakh_training_reminder_rows()
         reports = []
+        if user.has_group('jakh_resources.group_training_manager'):
+            reports.append((self.env._('Training & renewals'), 'jakh_resources.action_training_assignments'))
         if hr_officer:
             reports.append((self.env._('Employees'), 'hr.open_view_employee_list_my'))
         if leave_officer:
@@ -290,3 +293,20 @@ class Dashboard(models.AbstractModel):
                 (_('Equipment and tool requests'), 'jakh_resources.action_equipment_requests', 'jakh.equipment.request'),
                 (_('Tool and returnable custody'), 'jakh_resources.action_plant_custody', 'jakh.plant.custody')]
         return [(label, action) for label, action, model in rows if self._jakh_readable(model)]
+
+
+    @api.model
+    def _jakh_training_reminder_rows(self):
+        if not self.env.user.has_group('jakh_resources.group_training_manager'):
+            return []
+        today = fields.Date.context_today(self)
+        return [(self.env._('Inductions awaiting completion'), 'jakh.training.assignment',
+                 [('state', '=', 'assigned'), ('due_date', '<=', today)], 'jakh_resources.action_training_assignments'),
+                (self.env._('Training renewals due'), 'jakh.training.assignment',
+                 [('state', '=', 'completed'), ('valid_until', '<', today)], 'jakh_resources.action_training_assignments')]
+
+    @api.model
+    def _jakh_role_centre_quality_docs(self, period):
+        result = super()._jakh_role_centre_quality_docs(period)
+        result['reminders'] += self._jakh_reminders(self._jakh_training_reminder_rows(), self._jakh_scope())
+        return result

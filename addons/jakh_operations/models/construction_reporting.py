@@ -190,7 +190,10 @@ class ConstructionControl(models.AbstractModel):
     def _collections_many(self, projects, as_of):
         """_collections for each of several projects already scoped by the caller."""
         as_of = fields.Date.to_date(as_of)
-        if not self.env['account.move'].has_access('read'):
+        # Expense approvers may read only expense journals. That does not grant
+        # project AR/cash-document visibility or authority to collect its totals.
+        if (not self.env['account.move'].has_access('read')
+                or not self.env['jakh.contract.cash.document'].has_access('read')):
             return {project.id: {'amount': None, 'payment_move_ids': []} for project in projects}
         Move = self.env['account.move']
         # Each project keeps its own invoice search (either source link, within

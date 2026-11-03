@@ -189,3 +189,15 @@ auditor_read_jakh_plant_recharge_log,auditor read jakh plant recharge log,jakh.p
 plant_recharge_log_company,Internal recharge and transfer log company scope,jakh.plant.recharge.log,,r,"[('company_id', 'in', company_ids)]"
 plant_recharge_log_project,Internal recharge and transfer log project scope,jakh.plant.recharge.log,,r,"[('project_id', 'access', 'read')]"
 managed_readonly_jakh_plant_recharge_log,managed readonly jakh plant recharge log,jakh.plant.recharge.log,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+training_course_staff,Employees read published learning material,jakh.training.course,base.group_user,r,"['|', ('published', '=', True), ('assignment_ids.employee_id.user_id', '=', user.id)]"
+training_course_manager,Training managers maintain courses,jakh.training.course,jakh_resources.group_training_manager,crud,
+training_course_company,Training courses company scope,jakh.training.course,,crud,"[('company_id', 'in', company_ids)]"
+training_assignment_own,Employees read own learning,jakh.training.assignment,base.group_user,r,"[('employee_id.user_id', '=', user.id)]"
+training_assignment_manager,Training managers maintain assignments,jakh.training.assignment,jakh_resources.group_training_manager,crud,
+training_assignment_company,Training assignments company scope,jakh.training.assignment,,crud,"[('company_id', 'in', company_ids)]"
+training_assignment_project,Training assignments project scope,jakh.training.assignment,,crud,"['|', ('project_id', '=', False), ('project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+training_survey_company,Training assessment company scope,survey.survey,,crud,"[('jakh_company_id', 'in', company_ids + [False])]"
+training_response_company,Training responses company scope,survey.user_input,,crud,"[('survey_id.jakh_company_id', 'in', company_ids + [False])]"
+managed_readonly_hr_expense,Managed auditor cannot change expenses,hr.expense,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+managed_readonly_training_course,Managed auditor cannot change courses,jakh.training.course,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+managed_readonly_training_assignment,Managed auditor cannot change learning,jakh.training.assignment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

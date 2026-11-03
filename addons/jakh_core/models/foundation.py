@@ -287,8 +287,8 @@ class ModuleMenu(models.Model):
         saved_reports = self.env.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', raise_if_not_found=False)
         if saved_reports:
             saved_reports.with_context(lang='en_US').write({'parent_id': reports.id, 'name': 'Saved Dashboards', 'sequence': 60})
-        # My Dashboard (board) once the base image carries it: first in Saved Dashboards. No JAKH
-        # module depends on board; while it is missing, nothing here or in the catalogue refers to it.
+        # My Dashboard is first in Saved Dashboards. jakh_resources explicitly installs
+        # board; a core-only deployment still handles its absence safely.
         my_dashboard = self.env.ref('board.menu_board_my_dash', raise_if_not_found=False)
         if my_dashboard and saved_reports:
             my_dashboard.write({'parent_id': saved_reports.id, 'sequence': 5})

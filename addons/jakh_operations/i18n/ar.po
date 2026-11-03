@@ -23281,3 +23281,12 @@ msgstr "التالي"
 #: code:addons/jakh_operations/static/src/construction_overview.xml:71
 msgid "Spreadsheet detail"
 msgstr "تفاصيل جدول البيانات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/material_workflow.py:0
+msgid ""
+"Return only the unreturned quantity of the original issued lot, serial "
+"number and owner."
+msgstr ""
+"أرجع فقط الكمية غير المرتجعة من التشغيلة أو الرقم التسلسلي والمالك الأصليين."

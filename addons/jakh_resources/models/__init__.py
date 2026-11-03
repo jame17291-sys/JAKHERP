@@ -26,3 +26,6 @@ from . import plant_reports
 from . import role_centre
 from . import timesheet
 from . import labour_costing
+
+from . import expenses
+from . import training

@@ -58,9 +58,9 @@ PARENTS=(('jakh-access-presets-20261019-r1','/opt/jakh-access-release','8ccd5a87
  ('jakh-maintenance-20261026-r12','/opt/jakh-maintenance-r12-release','9b33ce539afa701c537f25e5d65732b99a12df6a86cb74009b51fed11dca1c55'),
  ('jakh-maintenance-20261026-r13','/opt/jakh-maintenance-r13-release','ddcaff386f121a89b730aa03c43db33ea5384260126dc3ed35671b2fdd98138d'),
  ('jakh-maintenance-20261030-r14','/opt/jakh-maintenance-r14-release','06a60a55b68e3b93fe1bb04c7d869789b3f6cfed4f671af29009621fb4a3ce60'))
-EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.21.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.17.0',
- 'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.9.0', 'jakh_migration': '20.0.1.1.0',
- 'jakh_branding': '20.0.1.14.0', 'jakh_resources': '20.0.1.17.0', 'jakh_portal': '20.0.2.0.0',
+EXPECTED_MODULE_VERSIONS={'jakh_core': '20.0.2.22.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.18.0',
+ 'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.10.0', 'jakh_migration': '20.0.1.1.0',
+ 'jakh_branding': '20.0.1.14.0', 'jakh_resources': '20.0.1.18.0', 'jakh_portal': '20.0.2.0.0',
  'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}
 # Modules later releases installed (release.NEW_MODULES, cumulative), e.g. jakh_resources from r4.
 ADDED_REQUIRED_MODULES=('hr','hr_holidays','hr_attendance','hr_timesheet','maintenance','fleet',

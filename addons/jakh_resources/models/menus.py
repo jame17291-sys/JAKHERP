@@ -8,6 +8,8 @@ from odoo import api, models
 RESOURCE_MENUS = [
     ('hr.menu_hr_root', 'People & HR', 80, None), ('hr_holidays.menu_hr_holidays_root', 'Time Off', 81, None),
     ('hr_attendance.menu_hr_attendance_root', 'Attendance', 82, None), ('hr_timesheet.timesheet_menu_root', 'Timesheets', 83, None),
+    ('hr_expense.menu_hr_expense_root', 'Expenses & reimbursements', 84, None),
+    ('survey.menu_surveys', 'Assessment administration', 40, 'jakh_resources.menu_training_root'),
     ('maintenance.menu_maintenance_title', 'Maintenance', 20, 'jakh_operations.menu_area_plant'),
     ('fleet.menu_root', 'Fleet & Vehicles', 30, 'jakh_operations.menu_area_plant'),
 ]

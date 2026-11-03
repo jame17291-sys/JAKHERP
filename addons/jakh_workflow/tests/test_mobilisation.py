@@ -531,3 +531,23 @@ class TestMobilisation(TransactionCase):
                 self.assertNotIn('jakh_workflow.menu_mobilisation_plans', self.visible(self.person(code, 'qa.mob.menu.' + code)))
         self.assertIn('jakh_workflow.menu_mobilisation_templates', self.visible(self.person('director', 'qa.mob.menu.director.two')))
         self.assertEqual(self.project.with_user(self.pm).action_jakh_mobilisation()['res_model'], 'jakh.mobilisation.plan')
+
+    def test_induction_records_connect_reviewed_training_to_the_mobilisation_task(self):
+        trainer = new_test_user(self.env, login='qa.mob.training.reviewer', groups='jakh_core.group_quality,jakh_resources.group_training_manager')
+        employee = self.env['hr.employee'].create({'name': 'QA mobilisation learner', 'user_id': self.pm.id, 'company_id': self.company.id})
+        course = self.env['jakh.training.course'].with_user(trainer).create({'name': 'QA mobilisation induction', 'content': '<p>QA approved site material</p>', 'published': True})
+        assignment = self.env['jakh.training.assignment'].with_user(trainer).create({'course_id': course.id, 'employee_id': employee.id, 'project_id': self.project.id})
+        plan = self.plan(); self.approve(plan)
+        task = plan.task_ids.filtered(lambda row: row.responsible_group_id == self.env.ref('jakh_core.group_quality') and row.check_code == 'none')[:1]
+        self.assertTrue(task)
+        task.with_user(trainer).write({'training_assignment_ids': [Command.link(assignment.id)]})
+        with self.assertRaisesRegex(UserError, 'Review the linked inductions'):
+            task.with_user(trainer).action_mark_done()
+        attendance = self.env['ir.attachment'].with_user(trainer).create({'name': 'QA training attendance.txt', 'raw': b'Fictional attendance evidence', 'res_model': assignment._name, 'res_id': assignment.id})
+        assignment.write({'note': 'QA attendance reviewed', 'attachment_ids': [Command.link(attendance.id)]})
+        assignment.action_complete()
+        proof = self.evidence(task, trainer)
+        task.with_user(trainer).write({'note': 'QA induction evidence reviewed', 'attachment_ids': [Command.link(proof.id)]})
+        task.with_user(trainer).action_mark_done()
+        self.assertEqual(task.state, 'done')
+        self.assertEqual(task.training_assignment_ids, assignment)

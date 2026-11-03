@@ -3736,3 +3736,30 @@ msgstr "المواد المرتجعة"
 #: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__store_transfer
 msgid "Site stock sent out"
 msgstr "مخزون مرسل من الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/training.py:19
+msgid ""
+"Induction evidence must belong to the mobilisation project and company."
+msgstr "يجب أن تتبع إثباتات التعريف مشروع التعبئة وشركته."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/training.py:25
+msgid ""
+"Review the linked inductions and renew expired training before marking the "
+"task done."
+msgstr ""
+"راجع الدورات التعريفية المرتبطة وجدد التدريب المنتهي قبل إكمال المهمة."
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/training.py:0
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
+msgid "Induction records"
+msgstr "سجلات التعريف"

@@ -428,6 +428,23 @@ class StockMove(models.Model):
             if document.state != 'approved' or document.uom_id.compare(sum(moves.mapped('quantity')), document._remaining_return_quantity()) > 0:
                 raise UserError(_('Combined stock returns cannot exceed the approved unreturned issue quantity.'))
             document._jakh_check_salvage_approved()
+            # A return restores the same lot/serial and owner that left stores.
+            # Locking the original issue above serializes competing returns.
+            original = document.issue_move_id
+            available = {}
+            for line in original.move_line_ids:
+                key = (line.lot_id.id, line.owner_id.id)
+                available[key] = available.get(key, 0) + line.quantity_product_uom
+            prior = self.search([('origin_returned_move_id', '=', original.id), ('state', '=', 'done')])
+            for line in prior.move_line_ids:
+                key = (line.lot_id.id, line.owner_id.id)
+                available[key] = available.get(key, 0) - line.quantity_product_uom
+            requested = {}
+            for line in moves.move_line_ids:
+                key = (line.lot_id.id, line.owner_id.id)
+                requested[key] = requested.get(key, 0) + line.quantity_product_uom
+            if any(original.product_id.uom_id.compare(quantity, available.get(key, 0)) > 0 for key, quantity in requested.items()):
+                raise UserError(self.env._('Return only the unreturned quantity of the original issued lot, serial number and owner.'))
         for move in pending:
             row = move.jakh_material_request_id
             lock_records(row, touch=True); row.project_id._jakh_assert_open()

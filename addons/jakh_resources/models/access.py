@@ -21,6 +21,11 @@ RESOURCE_GROUPS = (
     'hr_timesheet.group_hr_timesheet_user', 'hr_timesheet.group_hr_timesheet_approver',
     'maintenance.group_equipment_manager', 'jakh_resources.group_maintenance_technician',
     'fleet.fleet_group_user', 'fleet.fleet_group_manager',
+    'jakh_resources.group_stores_traceability', 'jakh_resources.group_training_manager',
+    'hr_expense.group_hr_expense_team_approver', 'hr_expense.group_hr_expense_user',
+    'survey.group_survey_user', 'stock.group_production_lot', 'stock.group_stock_multi_locations',
+    'stock.group_adv_location', 'stock.group_stock_picking_batch', 'stock.group_tracking_lot',
+    'stock.group_tracking_owner', 'stock.group_stock_sign_delivery',
 ) + SELF_SERVICE_GROUPS
 
 
@@ -71,3 +76,30 @@ class AccessPreset(models.Model):
         xmlids = self._get_external_ids()
         for preset in self.filtered(lambda row: not row.is_builtin):
             preset.is_builtin = any(xmlid.startswith('jakh_resources.access_preset_') for xmlid in xmlids.get(preset.id, ()))
+
+
+    @api.model
+    def _jakh_enable_ecosystem_presets(self):
+        from odoo.exceptions import AccessError
+        if not self.env.is_system():
+            raise AccessError(self.env._('Designation configuration requires system administration.'))
+        Parameter = self.env['ir.config_parameter'].sudo()
+        if Parameter.get_bool('jakh_resources.ecosystem_presets.v1'):
+            return True
+        choices = {
+            'storekeeper': ['jakh_resources.group_stores_traceability'],
+            'inventory_manager': ['jakh_resources.group_stores_traceability'],
+            'quality_hse': ['jakh_resources.group_training_manager'],
+            'hr_manager': ['jakh_resources.group_training_manager', 'hr_expense.group_hr_expense_team_approver'],
+            'project_manager': ['hr_expense.group_hr_expense_team_approver'],
+            'cfo': ['hr_expense.group_hr_expense_user'],
+            'accountant': ['hr_expense.group_hr_expense_user'],
+        }
+        for code, xmlids in choices.items():
+            preset = self.search([('code', '=', code)], limit=1)
+            if preset:
+                preset.write({'group_ids': [Command.link(self.env.ref(xid).id) for xid in xmlids]})
+        Parameter.set_bool('jakh_resources.ecosystem_presets.v1', True)
+        # Existing employees keep their reviewed grants until their designation
+        # is explicitly previewed/applied again through Manage Employee Access.
+        return True

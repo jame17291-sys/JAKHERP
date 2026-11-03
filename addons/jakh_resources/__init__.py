@@ -14,7 +14,11 @@ def uninstall_hook(env):
         if preset:
             preset.write({'group_ids': [Command.clear()], 'required_module': 'hr'})
     # Self-service is only reviewed while this addon is installed.
-    groups = [group.id for xmlid in SELF_SERVICE_GROUPS if (group := env.ref(xmlid, raise_if_not_found=False))]
+    ecosystem = ('hr_expense.group_hr_expense_team_approver', 'hr_expense.group_hr_expense_user')
+    env['ir.config_parameter'].sudo().set_bool('jakh_resources.ecosystem_presets.v1', False)
+    groups = [group.id for xmlid in SELF_SERVICE_GROUPS + ecosystem if (group := env.ref(xmlid, raise_if_not_found=False))]
     presets = env['jakh.access.preset'].with_context(active_test=False).search([('group_ids', 'in', groups)])
     for preset in presets:
         preset.write({'group_ids': [Command.unlink(group) for group in groups]})
+
+from . import controllers

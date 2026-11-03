@@ -20,7 +20,8 @@ FORBIDDEN = ('base.group_system', 'base.group_erp_manager', 'jakh_core.group_pla
 SELF_SERVICE = ('hr_holidays.group_hr_holidays_employee', 'hr_attendance.group_hr_attendance_own')
 PRESET_GROUPS = {
     'hr_manager': ('hr.group_hr_manager', 'hr_holidays.group_hr_holidays_manager',
-                   'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
+                   'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver',
+                   'jakh_resources.group_training_manager', 'hr_expense.group_hr_expense_team_approver') + SELF_SERVICE,
     'timekeeper': ('hr_attendance.group_hr_attendance_user', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
     'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager', 'jakh_core.group_plant') + SELF_SERVICE,
     'workshop_supervisor': ('maintenance.group_equipment_manager',) + SELF_SERVICE,
@@ -931,3 +932,46 @@ class TestJakhResources(TransactionCase):
         scrap.with_user(accountant).action_prepare_entries().with_user(accountant).action_post()
         loss = self.env['account.move'].browse(dispose(scrap, proceeds=0, loss_account_id=accounts['loss'].id)['res_id'])
         self.assertAlmostEqual({line.account_id: line.balance for line in loss.line_ids}[accounts['loss']], scrap.book_value, places=2)
+
+    def test_reviewed_stores_traceability_keeps_lot_through_repair_issue_and_return(self):
+        original, warehouse, repairs = self.stores_setup()
+        repairs.jakh_plant_repairs = True
+        product = original.copy({'name': 'QA tracked repair filter', 'tracking': 'lot', 'standard_price': 25})
+        lot = self.env['stock.lot'].create({'name': 'QA-REPAIR-LOT', 'product_id': product.id, 'company_id': self.company.id})
+        self.env['stock.quant']._update_available_quantity(product, warehouse.lot_stock_id, 5, lot_id=lot)
+        storekeeper = self.apply(self.wizard('storekeeper', 'qa.ecosystem.lot.stores'))
+        self.assertTrue(storekeeper.has_group('stock.group_production_lot'))
+        self.assertTrue(storekeeper.has_group('stock.group_stock_multi_locations'))
+        equipment = self.env['maintenance.equipment'].create({'name': 'QA tracked repair machine', 'company_id': self.company.id})
+        request = self.env['maintenance.request'].create({'name': 'QA tracked repair', 'equipment_id': equipment.id, 'company_id': self.company.id})
+        part = self.env['jakh.maintenance.part'].create({'request_id': request.id, 'product_id': product.id, 'quantity': 2})
+        request.with_user(storekeeper).action_jakh_issue_parts()
+        self.assertEqual(part.move_ids.move_line_ids.lot_id, lot)
+        self.assertEqual(part.cost, 50)
+        part.with_user(storekeeper).return_quantity = 1
+        request.with_user(storekeeper).action_jakh_return_parts()
+        returned = part.move_ids.filtered('origin_returned_move_id')
+        self.assertEqual(returned.move_line_ids.lot_id, lot)
+        self.assertEqual(part.cost, 25)
+        self.assertEqual(self.env['stock.quant']._get_available_quantity(product, warehouse.lot_stock_id, lot_id=lot), 4)
+
+    def test_multi_lot_repair_return_requires_a_source_lot_and_its_remaining_quantity(self):
+        original, warehouse, repairs = self.stores_setup(); repairs.jakh_plant_repairs = True
+        product = original.copy({'name': 'QA multi-lot repair part', 'tracking': 'lot', 'standard_price': 25})
+        lots = self.env['stock.lot'].create([{'name': name, 'product_id': product.id, 'company_id': self.company.id} for name in ['QA-REPAIR-A', 'QA-REPAIR-B']])
+        for lot, quantity in zip(lots, [3, 2]): self.env['stock.quant']._update_available_quantity(product, warehouse.lot_stock_id, quantity, lot_id=lot)
+        storekeeper = self.apply(self.wizard('storekeeper', 'qa.ecosystem.multilot.stores'))
+        machine = self.env['maintenance.equipment'].create({'name': 'QA multi-lot machine', 'company_id': self.company.id})
+        request = self.env['maintenance.request'].create({'name': 'QA multi-lot repair', 'equipment_id': machine.id, 'company_id': self.company.id})
+        part = self.env['jakh.maintenance.part'].create({'request_id': request.id, 'product_id': product.id, 'quantity': 5})
+        request.with_user(storekeeper).action_jakh_issue_parts()
+        part.with_user(storekeeper).return_quantity = 3
+        with self.assertRaisesRegex(UserError, 'Choose an original issued lot'):
+            request.with_user(storekeeper).action_jakh_return_parts()
+        part.with_user(storekeeper).return_lot_id = lots[1]
+        with self.assertRaisesRegex(UserError, 'unused quantity'):
+            request.with_user(storekeeper).action_jakh_return_parts()
+        part.with_user(storekeeper).return_lot_id = lots[0]
+        request.with_user(storekeeper).action_jakh_return_parts()
+        self.assertEqual(part.move_ids.filtered('origin_returned_move_id').move_line_ids.lot_id, lots[0])
+        self.assertEqual(part.cost, 50)

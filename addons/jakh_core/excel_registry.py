@@ -241,6 +241,8 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.training.course': 'Controlled course configuration with rich learning material and assessment settings; use the course form',
+    'jakh.training.assignment': 'Learner-specific assessment and reviewed attendance evidence; use the assignment and review workflow',
     'jakh.cost.snapshot': 'Month-end snapshot built from the project-control ledger',
     'jakh.cost.snapshot.line': 'Lines of a month-end snapshot',
     'jakh.cost.snapshot.type': 'Cost by cost type of a month-end snapshot, recorded with it',

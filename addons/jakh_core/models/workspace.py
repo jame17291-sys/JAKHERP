@@ -18,6 +18,7 @@ ESSENTIAL_MENUS = (
     'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_my_activities', 'jakh_core.menu_guides',
     'jakh_core.menu_approval_delegations', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
+    'hr_expense.menu_hr_expense_root', 'jakh_resources.menu_my_training',
     'jakh_operations.menu_project_threshold_alerts', 'board.menu_board_my_dash', 'jakh_operations.menu_report_inbox',
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
@@ -156,7 +157,7 @@ DEFAULT_WORKSPACES = {
     'planner': ('project.menu_main_pm', MOBILISATION, 'jakh_core.menu_wbs', 'jakh_operations.menu_schedule', 'jakh_operations.menu_schedule_progress',
                 'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', WHERE_IS, DIARY_PLANT_HOURS,
                 EQUIPMENT_REQUESTS, HIRE_INS, PROJECTS_ANALYSIS, PLANT_ANALYSIS, SITE_ANALYSIS, REPORTS),
-    'quality_hse': ('jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', MOBILISATION, REPORTS),
+    'quality_hse': ('jakh_resources.menu_training_root', 'jakh_core.menu_assurance', 'jakh_operations.menu_site_diaries', MOBILISATION, REPORTS),
     'document_controller': ('jakh_core.menu_assurance', 'jakh_portal.menu_client_responses',
                             'jakh_portal.menu_project_parties') + _CONTRACT_ADMIN + (REPORTS,),
     'project_accountant': ('account.menu_finance', 'jakh_operations.menu_payment_certificates',

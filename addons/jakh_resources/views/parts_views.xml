@@ -28,6 +28,7 @@
                             <field name="returned_quantity" optional="show"/>
                             <field name="remaining_quantity"/>
                             <field name="return_quantity" groups="stock.group_stock_user"/>
+                            <field name="return_lot_id" groups="stock.group_stock_user" optional="show" options="{'no_create': True}"/>
                             <field name="currency_id" column_invisible="1"/>
                             <field name="cost" groups="maintenance.group_equipment_manager,jakh_core.group_financial"/>
                         </list>

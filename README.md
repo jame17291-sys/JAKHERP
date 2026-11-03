@@ -9,6 +9,8 @@ The interrupted Claude plant/report work has been continued: S16 fixes and S17 a
 
 The local demo also has the [readability redesign and replacement video handoff](handover/readability-2026-11-03/README.md): six construction overviews, refreshed shared layouts, Arabic typography and a fully recaptured walkthrough.
 
+The [native capability integration](handover/ecosystem-2026-11-03/README.md) connects employee expenses to posted project costs, adds internal training/induction records and assessments, enables reviewed stores traceability, preserves the existing equipment repair workflow and installs personal dashboards. Its handover records the verification and preview status; it is not a production deployment.
+
 ## Start here on another laptop
 
 ```sh
@@ -42,6 +44,7 @@ certificates → posted invoices and reconciled payments → final account/close
 | `jakh_estimate` | CRM-linked estimating, reviewed multi-workbook BOQ intake, resource/direct/indirect pricing, versions, repeated buildings and idempotent handover |
 | `jakh_operations` | Controlled requisitions/POs, material receipt/AP matching, stock issues/returns, subcontract SES/certificates, variations, owner billing, advances/retention, labour/plant facts, P6/Jisr intake, CVR/cash/CPI-SPI, scheduled in-app reports and guarded closeout |
 | `jakh_workflow` | Approved frozen-estimate to contract/project/WBS handover |
+| `jakh_resources` | Role-based employee self-service, expenses, internal training/induction, plant, maintenance parts, fleet and related reports |
 | `jakh_assurance` | Controlled drawings/specifications/revisions, reviews, inspections, NCRs, incidents, permits, risks and corrective actions |
 | `jakh_migration` | Reviewed CRM intake with source identity/currency/provenance; no legacy password or opening-balance import |
 | `jakh_branding` | JAKH navigation/theme/help/demo guide, native English/Arabic switch/RTL, presentation cleanup and disabled external lead-generation guards |

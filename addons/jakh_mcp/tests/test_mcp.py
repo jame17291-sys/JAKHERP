@@ -166,7 +166,8 @@ class TestMcp(HttpCase):
         self.assertIn('sign in with your own JAKH ERP account', page.text)
         self.assertIn('href="?lang=ar_001"', page.text)
         # Arabic only once it is active; until then the page stays English and left to right.
-        self.assertIn('dir="ltr"', self.http('/jakh/mcp', headers={**browser, 'Accept-Language': 'ar-AE,ar;q=0.9'}).text)
+        direction = 'rtl' if self.env['res.lang']._lang_get('ar_001') else 'ltr'
+        self.assertIn('dir="%s"' % direction, self.http('/jakh/mcp', headers={**browser, 'Accept-Language': 'ar-AE,ar;q=0.9'}).text)
         self.env['res.lang']._activate_lang('ar_001')
         arabic = self.http('/jakh/mcp', headers={**browser, 'Accept-Language': 'ar-AE,ar;q=0.9,en;q=0.5'})
         self.assertEqual(arabic.status_code, 401)

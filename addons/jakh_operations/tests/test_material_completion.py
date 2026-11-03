@@ -487,3 +487,27 @@ class TestMaterialCompletion(TransactionCase):
         other_company = self.env['res.company'].create({'name': 'Synthetic different legal entity'})
         with self.assertRaises(ValidationError), self.cr.savepoint():
             self.project.write({'company_id': other_company.id})
+
+    def test_tracked_material_return_retains_the_original_lot_and_posted_cost(self):
+        self.product.tracking = 'lot'
+        lot = self.env['stock.lot'].create({'name': 'QA-SITE-ORIGINAL', 'product_id': self.product.id, 'company_id': self.company.id})
+        wrong = self.env['stock.lot'].create({'name': 'QA-SITE-NOT-ISSUED', 'product_id': self.product.id, 'company_id': self.company.id})
+        self.env['stock.quant']._update_available_quantity(self.product, self.store, 5, lot_id=lot)
+        demand = self._demand()
+        issue = self.env['stock.picking'].with_user(self.manager).browse(demand.action_prepare_issue()['res_id'])
+        issue.move_ids.write({'quantity': 5, 'picked': True})
+        self.assertEqual(issue.move_ids.move_line_ids.lot_id, lot)
+        issue.move_ids._action_done()
+        document = self._return_document(issue.move_ids, 2)
+        document.action_approve()
+        returned = self.env['stock.picking'].with_user(self.manager).browse(document.action_prepare_picking()['res_id'])
+        returned.move_ids.write({'quantity': 2, 'picked': True})
+        returned.move_ids.move_line_ids.write({'lot_id': wrong.id})
+        with self.assertRaisesRegex(UserError, 'original issued lot'), self.cr.savepoint():
+            returned.move_ids._action_done()
+        returned.move_ids.move_line_ids.write({'lot_id': lot.id})
+        returned.move_ids._action_done()
+        facts = self.env['jakh.project.control.entry'].search([('project_id', '=', self.project.id), ('entry_type', '=', 'actual_cost')])
+        self.assertEqual(sorted(facts.mapped('amount')), [-20, 50])
+        self.assertEqual(sum(facts.mapped('amount')), sum(facts.account_move_line_id.mapped('balance')))
+        self.assertEqual(returned.move_ids.move_line_ids.lot_id, lot)

@@ -79,6 +79,7 @@
           <field name="permit_reference" readonly="state != 'todo'" invisible="check_code not in ('site_permit', 'structure_permit', 'utilities')"/>
           <field name="note" readonly="state != 'todo'"/>
           <field name="attachment_ids" widget="many2many_binary" readonly="state != 'todo'"/>
+          <field name="training_assignment_ids" readonly="state != 'todo'" options="{'no_create': True}"/>
         </group>
       </sheet>
     </form></field></record>

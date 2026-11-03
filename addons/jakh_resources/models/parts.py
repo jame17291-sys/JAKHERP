@@ -70,6 +70,8 @@ class MaintenancePart(models.Model):
     returned_quantity = fields.Float(string='Returned', compute='_compute_quantities', store=True)
     remaining_quantity = fields.Float(string='Still to issue', compute='_compute_quantities', store=True)
     return_quantity = fields.Float(string='Return now', help='Unused quantity for stores to take back.')
+    return_lot_id = fields.Many2one('stock.lot', string='Lot / serial to return', check_company=True, groups=STORES,
+        domain="[('product_id', '=', product_id)]", help='Choose the original issued lot when more than one lot was issued.')
     cost = fields.Monetary(string='Cost', compute='_compute_quantities', store=True, groups=COST_READERS,
                            help='Stock value of the parts issued, less the parts returned.')
 
@@ -215,10 +217,24 @@ class MaintenanceRequest(models.Model):
             if destination and issue.location_id != destination:
                 raise UserError(self.env._('Return parts issued from different stores separately.'))
             destination = issue.location_id
-            moves.append({'product_id': part.product_id.id, 'product_uom_qty': part.return_quantity, 'uom_id': part.uom_id.id,
-                          'origin_returned_move_id': issue.id, 'to_refund': False, 'jakh_maintenance_part_id': part.id})
+            move_values = {'product_id': part.product_id.id, 'product_uom_qty': part.return_quantity, 'uom_id': part.uom_id.id,
+                           'origin_returned_move_id': issue.id, 'to_refund': False, 'jakh_maintenance_part_id': part.id}
+            if part.product_id.tracking in ('lot', 'serial'):
+                issued_lots = issue.move_line_ids.lot_id
+                lot = part.return_lot_id or (issued_lots if len(issued_lots) == 1 else issued_lots.browse())
+                if len(lot) != 1 or lot not in issued_lots:
+                    raise UserError(self.env._('Choose an original issued lot or serial number for the repair-part return.'))
+                issued = sum(issue.move_line_ids.filtered(lambda line: line.lot_id == lot).mapped('quantity_product_uom'))
+                returned = sum(part.move_ids.filtered(lambda move: move.state == 'done' and move.origin_returned_move_id == issue)
+                               .move_line_ids.filtered(lambda line: line.lot_id == lot).mapped('quantity_product_uom'))
+                if part.uom_id.compare(part.return_quantity, issued - returned) > 0:
+                    raise UserError(self.env._('Return no more than the unused quantity from the selected issued lot or serial.'))
+                move_values['move_line_ids'] = [Command.create({'product_id': part.product_id.id, 'uom_id': part.uom_id.id,
+                    'quantity': part.return_quantity, 'lot_id': lot.id, 'location_id': issue.location_dest_id.id,
+                    'location_dest_id': destination.id})]
+            moves.append(move_values)
         picking = self._jakh_parts_picking(company, issue.location_dest_id, destination, moves)
-        parts.write({'return_quantity': 0})
+        parts.write({'return_quantity': 0, 'return_lot_id': False})
         self.sudo().message_post(body=self.env._('Unused parts returned to stores: %(picking)s.', picking=picking.name),
                                  author_id=self.env.user.partner_id.id)
         return True
