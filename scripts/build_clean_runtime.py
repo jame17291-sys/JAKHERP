@@ -60,6 +60,8 @@ def build_clean_runtime(archive, destination, *, profile_path=None, custom_addon
         manifest['files'].append({'path': receipt_name, 'bytes': len(content),
                                   'sha256': hashlib.sha256(content).hexdigest()})
         manifest['files'].sort(key=lambda entry: entry['path'])
+        manifest['runtimePayloadBytes'] = sum(entry['bytes'] for entry in manifest['files'])
+        manifest['savedBytes'] = manifest['sourceBytes'] - manifest['runtimePayloadBytes']
         manifest['cleanBuildReceipt'] = receipt_name
         (canonical / 'runtime-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
         verify_runtime(canonical)
