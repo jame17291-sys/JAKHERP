@@ -97,7 +97,7 @@ class PrelimsRecovery(models.Model):
 
     def action_export_xlsx(self):
         """The rows selected, or all those the reader sees, by project and WBS line, in a one-off workbook."""
-        rows = self or self.search([])
+        rows = self or self.search(self.env.context.get('active_domain') or [])
         if not rows:
             raise UserError(self.env._('There are no preliminaries costs or budgets to export.'))
         if len(rows.company_id) > 1:

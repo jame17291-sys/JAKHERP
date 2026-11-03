@@ -19,12 +19,12 @@ from odoo.tests.common import new_test_user
 
 from odoo.addons.jakh_core.models.workspace import DEFAULT_WORKSPACES, REPORTS
 
-# The 87 entries of the plan (design 3.4 with critique 57's statuses, plus F05, Z08 and Z09).
-CODES = ('E01 E02 E03 E04 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 K01 K02 K03 K04 K05 K06 K07 K08 K09 K10 '
+# The 87 report entries plus six construction dashboards of the plan (design 3.4 with critique 57's statuses, plus F05, Z08 and Z09).
+CODES = ('D1 D2 D3 D4 D5 D6 E01 E02 E03 E04 C01 C02 C03 C04 C05 C06 C07 C08 C09 C10 C11 K01 K02 K03 K04 K05 K06 K07 K08 K09 K10 '
          'F01 F02 F03 F04 F05 P01 P02 P03 P04 P05 P06 S01 S02 S03 S04 S05 S06 Q01 Q02 Q03 Q04 Q05 Q06 Q07 Q08 Q09 Q10 '
          'Q11 Q12 Q13 Q14 M01 M02 M03 M04 U01 U02 U03 U04 H01 H02 H03 H04 H05 H06 L01 L02 L03 L04 T01 T02 T03 T04 '
          'Z01 Z02 Z03 Z04 Z05 Z06 Z07 Z08 Z09').split()
-PLAN = {'keep': 4, 'improve': 8, 'move': 1, 'merge': 5, 'link': 30, 'build': 29, 'later': 10}
+PLAN = {'keep': 4, 'improve': 8, 'move': 1, 'merge': 5, 'link': 30, 'build': 35, 'later': 10}
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -242,8 +242,10 @@ class TestReportCatalogue(TransactionCase):
         Menu = self.env['ir.ui.menu']
         reports = self.ref(REPORTS)
         sections = set(Menu.search([('id', 'child_of', reports.id), ('id', '!=', reports.id)]).ids)
+        certified = set(Menu.search([('id', 'child_of', self.ref('jakh_operations.menu_construction_dashboards').id)]).ids)
+        sections -= certified
         board = self.ref('board.menu_board_my_dash')
-        expected = {'plant_manager': {'Q03', 'Q11'}, 'estimator': {'T01', 'T02'}, 'procurement': {'P01'}, 'storekeeper': set()}
+        expected = {'plant_manager': {'Q03', 'Q11'}, 'estimator': {'T01', 'T02'}, 'procurement': {'P01'}, 'storekeeper': {'D4'}}
         for code, codes in expected.items():
             user = self.person(code, 'qa.catalogue.hubreach.' + code)
             shown, visible = set(self.hub(user)), self.visible(user)

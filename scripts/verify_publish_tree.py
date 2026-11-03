@@ -54,6 +54,11 @@ LOCK_PATH = 'deploy/rtlcss/package-lock.json'
 WEBSITE_RUNTIME_MANIFESTS = {'package.json', 'package-lock.json'}
 WEBSITE_NPM_CONFIG = PurePosixPath('website/.npmrc')
 WEBSITE_PRECOMPRESSED = PurePosixPath('website/public/assets')
+# Reviewed source-only spreadsheet definitions, never exported customer workbooks.
+DASHBOARD_TEMPLATES = {
+    PurePosixPath('addons/jakh_operations/data/dashboards/' + code + '.osheet.json')
+    for code in ('D1', 'D2', 'D4', 'D5', 'D6')
+} | {PurePosixPath('addons/jakh_resources/data/dashboards/D3.osheet.json')}
 
 # Patterns are deliberately high confidence. Report categories and paths only.
 SECRET_PATTERNS = [
@@ -118,7 +123,7 @@ def path_rejection(path, *, directory=False):
     if any(part in EXCLUDED_PARTS for part in lower):
         return 'excluded-runtime-or-private-path'
     if 'data' in lower and not (len(parts) >= 3 and parts[0] == 'addons' and parts[2] == 'data'
-                                and (directory or relative.suffix in {'.xml', '.csv'})):
+                                and (directory or relative.suffix in {'.xml', '.csv'} or relative in DASHBOARD_TEMPLATES)):
         return 'excluded-runtime-data'
     name = parts[-1]
     if name.lower() in PRIVATE_NAMES or relative.suffix.lower() in PRIVATE_SUFFIXES:

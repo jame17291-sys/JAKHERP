@@ -628,3 +628,10 @@ prelims_recovery_financial,Preliminaries recovery readers,jakh.prelims.recovery,
 auditor_read_jakh_prelims_recovery,auditor read jakh prelims recovery,jakh.prelims.recovery,jakh_core.group_auditor,r,
 prelims_recovery_company,Preliminaries recovery company restriction,jakh.prelims.recovery,,r,"[('company_id', 'in', company_ids)]"
 prelims_recovery_project,Preliminaries recovery project restriction,jakh.prelims.recovery,,r,"[('project_id', 'access', 'read')]"
+data_quality_advance_visibility,Advance guarantee exceptions follow guarantee roles,jakh.data.quality.issue,,r,"[] if user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_finance') or user.has_group('jakh_core.group_commercial') or user.has_group('jakh_core.group_auditor') else [('kind', '!=', 'advance_guarantee_unlinked')]"
+report_inbox_user,My scheduled report readers,jakh.report.inbox,base.group_user,r,
+report_inbox_recipient,Reports belong to their recipient,jakh.report.inbox,,r,"[('recipient_id', '=', user.id)]"
+report_inbox_company,Recipient report company restriction,jakh.report.inbox,,r,"[('company_id', 'in', company_ids)]"
+report_inbox_project,Recipient report project restriction,jakh.report.inbox,,r,"[('project_id', 'access', 'read')]"
+custom_delivery_owner,New scheduled snapshots belong to their owner,jakh.report.delivery,,r,"['|', ('report_type', 'not in', ['project_pack', 'plant_utilisation', 'prelims_recovery', 'portfolio']), ('owner_id', '=', user.id)]"
+report_inbox_current_role,Recipient reports require current report rights,jakh.report.inbox,,r,"[] if user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_finance') or user.has_group('jakh_core.group_project_manager') else [('report_type', 'in', ['plant_utilisation', 'prelims_recovery', 'portfolio'])] if user.has_group('jakh_core.group_financial') else [('report_type', 'in', ['plant_utilisation'])] if user.has_group('jakh_core.group_plant') or user.has_group('jakh_core.group_planner') else [('id', '=', 0)]"

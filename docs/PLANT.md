@@ -1273,7 +1273,7 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
   "Recovered in full by (%)", shares of the original contract value (the BOQ at award). Recovery runs at the recovery
   rate on the part of the certified gross above the start point, and the certificate that takes the certified gross to
   the end point recovers what is left of the advance, as far as its period gross allows after retention and other
-  deductions (the rest at the next certificate), FIDIC-style. Both empty, the default, every certificate recovers at the
+  deductions (the rest at the next certificate), contract-specific. Both empty, the default, every certificate recovers at the
   rate exactly as before (tested on the same certificates against the old formula); existing contracts take no
   thresholds. They are finance policy: set in draft, frozen once Finance approves the contract, which refuses a start
   point without a rate or an end point, or an end point without the advance account and ceiling. The calculation stays
@@ -1320,8 +1320,7 @@ Hired-in plant and off-hire are in scope (owner decision 13, 31 October 2026).
 - **Catalogue.** K05, M01, M02, M03 and M04 are built and listed, with their measures and conventions; their names,
   purposes and audiences are unchanged, so no Arabic migration was needed.
 - **Not yet:** mobilisation and preliminaries dashboard tiles (R4); M02 does not show what the documents raised from an
-  item committed or cost (the cost reports do, by cost source); M04 does not list store stock moved, returned to its
-  supplier or charged to the project at demobilisation (the native stock operations and material requests hold it); a
+  item committed or cost (the cost reports do, by cost source); M04 does not include supplier returns or new issues charged to the project; internal site-store transfers out and completed material returns are now included; a
   guarantee is not reduced automatically (the bank amends it, and Finance records the amendment as today); the
   month-end pack's preliminaries section stays the simple one from the CVR rows.
 
@@ -1340,3 +1339,48 @@ certificates (Phase 3's permit and expiry register). Hired-in plant and off-hire
 (no IFRS 16 claim). Borrowing plant or
 tools from a sister company is out of version 1 (owner decision 17): it is another legal entity, which
 needs intercompany invoices with 5% UAE VAT unless both companies are in one VAT group.
+
+
+### S16 review fixes — 3 November 2026
+
+Recovery is allocated oldest first only among invoiced, settled advances, matching the certificate recovery ceiling.
+Unpaid/draft/reversed advances contribute no outstanding received advance. Cancelled advance links remain visible as
+unlinked guarantees; alerts conservatively use the remaining contract advances until Finance corrects the link.
+K05 opens without hiding unlinked or fully recovered guarantees. Z09's guarantee exceptions follow guarantee-reader
+roles. Creation checks context defaults, audits new links and does not copy links; workflow transitions use an
+in-process capability rather than a caller-forgeable Boolean. Overlapping linked guarantees show their combined
+reduction figure, explicitly labelled as combined. The threshold formula remains the agreed contract-specific rule;
+it is not represented as implementing a standard form of contract.
+
+Preliminaries XLSX respects the active search domain when no rows are selected. M04 includes completed material
+returns and internal stock sent outside the project's site store, without double-counting governed plant transfers.
+It still excludes supplier returns and stock issues consumed on the project.
+
+### S17 — Construction dashboards and in-app distribution (3 November 2026)
+
+Six native spreadsheet templates are in the Construction group, with live pivots and an evaluation timestamp:
+D1 executive portfolio (hourly summary; source refresh shown separately), D2 project cost control, D3 plant hours,
+D4 stock quantities/reservations shared by procurement and stores, D5 certified/billed/actual commercial figures,
+and D6 quality/HSE case counts. D4 does not pretend to be a procurement-spend dashboard; D5 does not represent
+actual bank cash. Their detailed purchasing and cash-flow reports remain in the catalogue.
+
+Every template is restricted to the selected legal entity and its currency, and normal model/project rules still
+apply. No business values are embedded in JSON. Plant and stores receive quantity dashboards without new financial
+rights. Project control has a project filter. Labels use the native spreadsheet `_t` mechanism and Arabic catalogue.
+Customised workspaces keep their choices; the new dashboards join applicable default workspaces.
+
+Schedules add previous-month approved project packs, current-month plant utilisation, preliminaries recovery and
+portfolio snapshots. The owner keeps their own output; each active recipient selected by access preset receives a
+separate calculation under their own current company/project/model/field permissions in My Work → My scheduled
+reports. Delivery is in-app only; no email is sent. Existing CVR/cash schedules retain their export path. New types
+are readable in-app snapshots; they do not claim new scheduled PDF/XLSX generation. Project packs require an approved
+previous month-end snapshot. A denied recipient receives no financial snapshot. Repeat delivery of the same run to
+the same person is idempotent. Source refresh timestamps remain visible in portfolio rows; its scheduled output is
+not a historical reconstruction at the scheduled date.
+
+Report usage counts (Z07) remain LATER, as permitted by the brief. New sales demonstrations also include six plant examples: an excavator, a rate card submitted by the Director and approved by Finance, a draft equipment request, a draft yard-to-site transfer, a draft mobilisation plan and a hire-in created through its normally approved and confirmed purchase order. They were validated together on the fictional rehearsal company and rolled back. Existing demo manifests do not rerun these examples.
+The demo seed now blocks outbound connections throughout its transaction and suppresses upstream automatic company
+enrichment. Existing demo manifests remain idempotent; no retained practice data is reseeded.
+
+This is source development, not deployment. r15 remains pinned to its recorded release commit, and the live service
+was not changed. Prepare and rehearse a separately identified release before promoting any of this newer source.

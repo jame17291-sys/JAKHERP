@@ -2669,8 +2669,14 @@ msgstr "يجب على إدارة المشتريات اختيار مورد وتس
 msgid "Product"
 msgstr "الصنف"
 
+#: code:addons/jakh_operations/data/dashboards/D6.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
 #. module: jakh_operations
 #. odoo-python
+#. odoo-javascript
 #: code:addons/jakh_operations/models/construction_reporting.py:0
 #: code:addons/jakh_operations/models/reporting_workflow.py:0
 #: model:ir.model,name:jakh_operations.model_project_project
@@ -2810,8 +2816,10 @@ msgstr "بند أمر الشراء"
 msgid "Quantities and unit prices must be non-negative."
 msgstr "يجب ألا تكون الكميات وأسعار الوحدات سالبة."
 
+#: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
 #. module: jakh_operations
 #. odoo-python
+#. odoo-javascript
 #: code:addons/jakh_operations/services.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget_line__quantity
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision_line__quantity
@@ -4183,8 +4191,10 @@ msgstr "التوقع حتى الإكمال"
 msgid "Original Budget"
 msgstr "الميزانية الأصلية"
 
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
 #. module: jakh_operations
 #. odoo-python
+#. odoo-javascript
 #: code:addons/jakh_operations/models/project_control.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report__revised_budget
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__revised_budget
@@ -4262,6 +4272,7 @@ msgstr "الإيراد المفوتر"
 msgid "Forecast Margin"
 msgstr "الهامش المتوقع"
 
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_inbox__report_html
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_reporting.py:0
@@ -4492,18 +4503,22 @@ msgstr "بنود تقرير التنبؤ النقدي المنشأة غير قا
 msgid "Clear cash-forecast output by regenerating its report."
 msgstr "امسح مخرجات التنبؤ النقدي بإعادة إنشاء التقرير."
 
+#: code:addons/jakh_operations/models/report_distribution.py:162
+#: code:addons/jakh_operations/models/report_distribution.py:167
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "Scheduled report snapshots are created by the scheduler."
 msgstr "تُنشأ لقطات التقارير المجدولة بواسطة المجدول."
 
+#: code:addons/jakh_operations/models/report_distribution.py:171
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "Scheduled report snapshots are immutable."
 msgstr "لقطات التقارير المجدولة غير قابلة للتعديل."
 
+#: code:addons/jakh_operations/models/report_distribution.py:174
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
@@ -16113,7 +16128,13 @@ msgstr "الدفعات المقدمة"
 msgid "Archived"
 msgstr "مؤرشفة"
 
+#: code:addons/jakh_operations/data/dashboards/D6.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
 #. module: jakh_operations
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__as_of
 msgid "As of"
@@ -16124,7 +16145,9 @@ msgstr "حتى تاريخ"
 msgid "As of (month)"
 msgstr "حتى تاريخ (شهرياً)"
 
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
 #. module: jakh_operations
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__billed
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
@@ -16461,8 +16484,10 @@ msgstr "غير مصنّف حسب نوع التكلفة"
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
 #. module: jakh_operations
 #. odoo-python
+#. odoo-javascript
 #: code:addons/jakh_operations/models/cost_control.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_form_change
 msgid "Budget"
@@ -16487,8 +16512,12 @@ msgstr "الميزانية"
 msgid "Committed"
 msgstr "الملتزم به"
 
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
 #. module: jakh_operations
 #. odoo-python
+#. odoo-javascript
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Actual"
 msgstr "الفعلي"
@@ -16924,7 +16953,9 @@ msgstr "قيمة العميل المعتمدة"
 msgid "Estimated cost of the owner variations plus subcontract variations."
 msgstr "التكلفة المقدرة لتغييرات المالك زائد تغييرات مقاولي الباطن."
 
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
 #. module: jakh_operations
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__margin
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__margin
 msgid "Margin"
@@ -19850,7 +19881,10 @@ msgstr "الميزانية مضافاً إليها تعديلات الميزان
 msgid "Budget-weighted accepted progress; 0 while a funded WBS line has none."
 msgstr "التقدم المقبول مرجحاً بالميزانية؛ صفر ما دام بند ممول في هيكل تجزئة العمل بلا تقدم."
 
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
 #. module: jakh_operations
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__certified
 #: model_terms:ir.ui.view,arch_db:jakh_operations.portfolio_summary_list
 msgid "Certified"
@@ -21902,7 +21936,9 @@ msgstr "تصدير جدول الأعمال قيد التنفيذ"
 msgid "Export XLSX"
 msgstr "تصدير XLSX"
 
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
 #. module: jakh_operations
+#. odoo-javascript
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cost_snapshot_line_list
 msgid "Forecast"
 msgstr "التوقع"
@@ -22304,8 +22340,8 @@ msgstr "ضمانات دفعات مقدمة تنتهي قبل استرداد دف
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__status__not_approved
-msgid "Advance not approved yet"
-msgstr "الدفعة المقدمة غير معتمدة بعد"
+msgid "Advance not received yet"
+msgstr "لم تُستلم الدفعة المقدمة بعد"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__advance_unrecovered
@@ -22771,3 +22807,138 @@ msgstr "ينتهي هذا الضمان خلال 28 يوماً ولم تُستر�
 #: model:ir.model.fields,help:jakh_operations.field_jakh_contract_cash_document__recovered_amount
 msgid "What approved certificates recovered from this advance: their recovery is shared over the contract's advances, oldest first."
 msgstr "ما استردته الشهادات المعتمدة من هذه الدفعة المقدمة: يوزَّع استردادها على الدفعات المقدمة للعقد بدءاً بالأقدم."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__advance_reducible_by
+msgid "Combined guarantee cover can be reduced by"
+msgstr "مقدار تخفيض إجمالي تغطية الضمانات المرتبطة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D6.osheet.json:0
+msgid "  Count"
+msgstr "العدد"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D6.osheet.json:0
+#: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d6
+#: model:ir.actions.client,name:jakh_operations.action_dashboard_d6
+#: model:jakh.report.catalogue,name:jakh_operations.report_d6
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d6
+#: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d6
+msgid "Quality & HSE"
+msgstr "الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D6.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d1
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d2
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d4
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d5
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d6
+msgid "Your permitted records only"
+msgstr "السجلات المصرح لك بها فقط"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D5.osheet.json:0
+#: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d5
+#: model:ir.actions.client,name:jakh_operations.action_dashboard_d5
+#: model:jakh.report.catalogue,name:jakh_operations.report_d5
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d5
+#: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d5
+msgid "Commercial & cash"
+msgstr "العقود والتدفقات النقدية"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
+msgid "Commitment"
+msgstr "الالتزام"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
+#: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d2
+#: model:ir.actions.client,name:jakh_operations.action_dashboard_d2
+#: model:jakh.report.catalogue,name:jakh_operations.report_d2
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d2
+#: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d2
+msgid "Project control"
+msgstr "رقابة المشروع"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
+msgid "Reserved Quantity"
+msgstr "الكمية المحجوزة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
+#: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d4
+#: model:ir.actions.client,name:jakh_operations.action_dashboard_d4
+#: model:jakh.report.catalogue,name:jakh_operations.report_d4
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d4
+#: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d4
+msgid "Procurement & stores"
+msgstr "المشتريات والمخازن"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
+#: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d1
+#: model:ir.actions.client,name:jakh_operations.action_dashboard_d1
+#: model:jakh.report.catalogue,name:jakh_operations.report_d1
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d1
+#: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d1
+msgid "Executive portfolio"
+msgstr "محفظة المشاريع التنفيذية"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
+msgid "Dataset refreshed"
+msgstr "آخر تحديث للبيانات"
+
+#. module: jakh_operations
+#: model:spreadsheet.dashboard.group,name:jakh_operations.dashboard_group_construction
+msgid "Construction"
+msgstr "الإنشاءات"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_construction_dashboards
+msgid "Construction dashboards"
+msgstr "لوحات متابعة الإنشاءات"
+
+#: model:ir.model,name:jakh_operations.model_jakh_report_inbox
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_report_inbox
+#: model:ir.ui.menu,name:jakh_operations.menu_report_inbox
+msgid "My scheduled reports"
+msgstr "تقاريري المجدولة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/report_distribution.py:21
+msgid "Your projects only"
+msgstr "مشاريعك المصرح بها فقط"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/report_distribution.py:27
+msgid ""
+"Approve the previous month-end snapshot before scheduling its project pack."
+msgstr "اعتمد لقطة نهاية الشهر السابق قبل جدولة حزمة المشروع الخاصة بها."
+
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_schedule__recipient_preset_ids
+msgid "Recipient designations"
+msgstr "المسميات الوظيفية للمستلمين"

@@ -1,0 +1,212 @@
+{
+  "baseline": "746df31",
+  "existing_ledger_rows": 1018,
+  "existing_ledger_rows_unchanged": true,
+  "tables_before": 872,
+  "tables_after": 913,
+  "changed_table_counts": {
+    "ir_access": {
+      "before": 2039,
+      "after": 2373
+    },
+    "ir_act_client": {
+      "before": 32,
+      "after": 38
+    },
+    "ir_act_report_xml": {
+      "before": 47,
+      "after": 51
+    },
+    "ir_act_server": {
+      "before": 179,
+      "after": 184
+    },
+    "ir_act_server_mail_message_subtype_rel": {
+      "before": 168,
+      "after": 173
+    },
+    "ir_act_window": {
+      "before": 655,
+      "after": 697
+    },
+    "ir_act_window_group_rel": {
+      "before": 23,
+      "after": 26
+    },
+    "ir_act_window_view": {
+      "before": 313,
+      "after": 322
+    },
+    "ir_actions": {
+      "before": 917,
+      "after": 974
+    },
+    "ir_actions_server_history": {
+      "before": 179,
+      "after": 184
+    },
+    "ir_attachment": {
+      "before": 623,
+      "after": 629
+    },
+    "ir_cron": {
+      "before": 60,
+      "after": 64
+    },
+    "ir_cron_trigger": {
+      "before": 1,
+      "after": 2
+    },
+    "ir_model": {
+      "before": 750,
+      "after": 802
+    },
+    "ir_model_constraint": {
+      "before": 3864,
+      "after": 4189
+    },
+    "ir_model_data": {
+      "before": 37883,
+      "after": 41245
+    },
+    "ir_model_fields": {
+      "before": 17119,
+      "after": 18534
+    },
+    "ir_model_fields_group_rel": {
+      "before": 1710,
+      "after": 2087
+    },
+    "ir_model_fields_selection": {
+      "before": 3745,
+      "after": 4554
+    },
+    "ir_model_inherit": {
+      "before": 700,
+      "after": 738
+    },
+    "ir_model_relation": {
+      "before": 288,
+      "after": 298
+    },
+    "ir_module_module_dependency": {
+      "before": 1525,
+      "after": 1531
+    },
+    "ir_sequence": {
+      "before": 41,
+      "after": 47
+    },
+    "ir_ui_menu": {
+      "before": 592,
+      "after": 652
+    },
+    "ir_ui_menu_group_rel": {
+      "before": 519,
+      "after": 723
+    },
+    "ir_ui_view": {
+      "before": 2736,
+      "after": 2927
+    },
+    "jakh_equipment_capability": {
+      "before": 0,
+      "after": 14
+    },
+    "jakh_mobilisation_template": {
+      "before": 0,
+      "after": 2
+    },
+    "jakh_mobilisation_template_item": {
+      "before": 0,
+      "after": 21
+    },
+    "jakh_mobilisation_template_task": {
+      "before": 0,
+      "after": 34
+    },
+    "jakh_report_catalogue": {
+      "before": 0,
+      "after": 93
+    },
+    "jakh_report_catalogue_group_rel": {
+      "before": 0,
+      "after": 16
+    },
+    "mail_message": {
+      "before": 3994,
+      "after": 4352
+    },
+    "maintenance_equipment_category": {
+      "before": 6,
+      "after": 93
+    },
+    "orm_signaling_registry": {
+      "before": 133,
+      "after": 147
+    },
+    "product_category": {
+      "before": 4,
+      "after": 19
+    },
+    "res_groups_report_rel": {
+      "before": 11,
+      "after": 17
+    },
+    "res_groups_spreadsheet_dashboard_rel": {
+      "before": 7,
+      "after": 23
+    },
+    "spreadsheet_dashboard": {
+      "before": 6,
+      "after": 12
+    },
+    "spreadsheet_dashboard_group": {
+      "before": 7,
+      "after": 8
+    }
+  },
+  "new_tables": [
+    "hr_skill_maintenance_equipment_category_rel",
+    "jakh_access_preset_jakh_report_schedule_rel",
+    "jakh_contract_line_milestone",
+    "jakh_contract_milestone_evidence_rel",
+    "jakh_cost_snapshot_type",
+    "jakh_demobilisation_line",
+    "jakh_diary_cause_change",
+    "jakh_equipment_capability",
+    "jakh_equipment_capability_value",
+    "jakh_equipment_rate",
+    "jakh_equipment_request",
+    "jakh_equipment_request_capability",
+    "jakh_equipment_request_line",
+    "jakh_equipment_request_line_lot_rel",
+    "jakh_equipment_request_line_resource_rel",
+    "jakh_equipment_transfer",
+    "jakh_equipment_transfer_line",
+    "jakh_estimate_prelim",
+    "jakh_hire_order",
+    "jakh_material_return_assessor_rel",
+    "jakh_material_return_salvage_activity_rel",
+    "jakh_mobilisation_item",
+    "jakh_mobilisation_plan",
+    "jakh_mobilisation_task",
+    "jakh_mobilisation_task_attachment_rel",
+    "jakh_mobilisation_template",
+    "jakh_mobilisation_template_item",
+    "jakh_mobilisation_template_task",
+    "jakh_month_end_pack",
+    "jakh_plant_fuel_issue",
+    "jakh_project_portfolio_summary",
+    "jakh_report_catalogue",
+    "jakh_report_catalogue_group_rel",
+    "jakh_report_inbox",
+    "jakh_resource_charge",
+    "jakh_resource_charge_diary_line_rel",
+    "jakh_resource_cost_override",
+    "jakh_resource_early_return",
+    "jakh_returnable_writedown",
+    "jakh_returnable_writedown_line",
+    "jakh_returnable_writeoff"
+  ]
+}

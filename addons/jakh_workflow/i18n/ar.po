@@ -3726,3 +3726,13 @@ msgstr "أين وصلت تعبئة كل مشروع: حالة خطتها، وال
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__writeoff_id
 msgid "Write-off"
 msgstr "الشطب"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__material_return
+msgid "Material returned"
+msgstr "المواد المرتجعة"
+
+#. module: jakh_workflow
+#: model:ir.model.fields.selection,name:jakh_workflow.selection__jakh_demobilisation_return__kind__store_transfer
+msgid "Site stock sent out"
+msgstr "مخزون مرسل من الموقع"

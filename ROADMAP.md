@@ -172,7 +172,7 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    to the approved month; review fixes: the pack reports the month as approved and only its roles and auditors read
    it, omissions stay negative, plant charges totalled as accepted, the WIP schedule on the CVR's forecast and never
    added month to month, and projects keep their "Take month-end cost snapshot" action); S16 advance thresholds, guarantee
-   alerts and the mobilisation and preliminaries reports (FIDIC-style advance recovery thresholds that change nothing when
+   alerts and the mobilisation and preliminaries reports (contract-specific advance recovery thresholds that change nothing when
    unset; advance payment guarantees that name their advance, show what they may be reduced to and alert their owner 28
    days before expiry while the advance is not recovered; advance recovery and guarantee balance, preliminaries recovery
    adding up to the CVR, mobilisation status, mobilisation assets by source and cost, and demobilisation returns, off-hire
@@ -318,3 +318,6 @@ Steps, in order:
 ## Not claimed (needs a specialist partner and real acceptance)
 
 Payroll/WPS, bank transfers, GCC tax e-invoicing.
+
+
+3 November continuation: S16 review fixes and S17 source are implemented; dashboards and in-app distribution are described in `docs/PLANT.md`. Z07 usage counts remain deferred; new sales demonstrations include the six validated plant workflow examples. No newer ERP source has been promoted by this work.

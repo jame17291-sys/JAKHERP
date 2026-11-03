@@ -605,3 +605,17 @@ class TestDemobilisation(TransactionCase):
         storekeeper = hub('storekeeper')
         self.assertIn('M04', storekeeper)
         self.assertFalse({'M01', 'M02', 'M03'} & storekeeper)
+
+    def test_site_stock_sent_to_yard_is_in_demobilisation_returns(self):
+        source = self.project.jakh_warehouse_id.lot_stock_id
+        destination = self.env.ref('stock.stock_location_stock')
+        move = self.env['stock.move'].create({
+            'product_id': self.cement.id, 'product_uom_qty': 3, 'uom_id': self.cement.uom_id.id,
+            'location_id': source.id, 'location_dest_id': destination.id, 'company_id': self.company.id})
+        move._action_confirm()
+        move.write({'quantity': 3, 'picked': True})
+        move._action_done()
+        rows = self.env['jakh.demobilisation.return'].with_user(self.pm).search([
+            ('project_id', '=', self.project.id), ('kind', '=', 'store_transfer'), ('product_id', '=', self.cement.id)])
+        self.assertEqual(sum(rows.mapped('quantity')), 3)
+        self.assertTrue(all(row.status == 'received' for row in rows))

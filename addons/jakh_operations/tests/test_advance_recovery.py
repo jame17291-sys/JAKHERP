@@ -260,3 +260,65 @@ class TestAdvanceRecovery(TransactionCase):
                 shown = {entry['code'] for section in self.env['jakh.report.catalogue'].with_user(person).get_catalogue()
                          for entry in section['entries']}
                 self.assertNotIn('K05', shown)
+
+    def test_guarantee_creation_checks_defaults_and_audits_links(self):
+        contract = self.contract('CTX')
+        contract.action_activate()
+        advance = self.advance(contract)
+        template = self.guarantee(contract, 30)
+        values = template.copy_data()[0]
+        values['name'] = 'QA-context-link'
+        Guarantee = self.env['jakh.bank.guarantee']
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Guarantee.with_user(self.commercial).with_context(default_cash_document_id=advance.id).create(values)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            Guarantee.with_user(self.commercial).with_context(default_advance_alerted=True).create(values)
+        linked = Guarantee.with_user(self.finance).with_context(default_cash_document_id=advance.id).create(values)
+        self.assertTrue(self.env['jakh.audit.event'].search_count([
+            ('operation', '=', 'guarantee.advance_linked'), ('resource_model', '=', linked._name), ('resource_id', '=', linked.id)]))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            linked.with_user(self.commercial).with_context(_jakh_guarantee_transition=True).write({'state': 'active'})
+        duplicate = linked.with_user(self.commercial).with_context(default_cash_document_id=False).copy({'name': 'QA-unlinked-copy'})
+        self.assertFalse(duplicate.cash_document_id)
+
+    def test_only_settled_advances_absorb_recovery_and_unlinked_cover_is_restricted(self):
+        contract = self.contract('PAID', advance_cap=300)
+        contract.action_activate()
+        unpaid = self.advance(contract, 100, paid=False)
+        paid = self.advance(contract, 100)
+        self.certify(contract, 4)
+        self.env.invalidate_all()
+        self.assertEqual((unpaid.outstanding_amount, unpaid.recovered_amount), (0, 0))
+        self.assertEqual((paid.outstanding_amount, paid.recovered_amount), (0, 100))
+        rows = self.env['jakh.advance.recovery'].with_user(self.finance).search([('contract_id', '=', contract.id)])
+        self.assertEqual(sum(rows.mapped('outstanding')), 0)
+        self.assertEqual(rows.filtered(lambda row: row.cash_document_id == paid).recovered, 100)
+        self.advance(contract, 100)
+        self.env.invalidate_all()
+        loose = self.guarantee(contract, 20)
+        loose.action_activate()
+        loose._jakh_alert_unrecovered_advances()
+        self.assertTrue(any('50%' in (activity.summary or '') for activity in loose.activity_ids),
+                        'Unpaid advances must not dilute the unrecovered percentage')
+        domain = [('kind', '=', 'advance_guarantee_unlinked'), ('res_id', '=', loose.id)]
+        self.assertTrue(self.env['jakh.data.quality.issue'].with_user(self.finance).search(domain))
+        self.assertFalse(self.env['jakh.data.quality.issue'].with_user(self.pm).search(domain))
+
+    def test_cancelled_advance_link_remains_visible_and_alerts_for_replacement(self):
+        contract = self.contract('CANCEL')
+        contract.action_activate()
+        old = self.env['jakh.contract.cash.document'].with_user(self.manager).create({
+            'name': 'QA replaced advance', 'contract_id': contract.id, 'kind': 'advance', 'amount': 200, 'reason': 'Replaced'})
+        guarantee = self.guarantee(contract, 20, cash_document_id=old.id)
+        guarantee.action_activate()
+        old.action_cancel()
+        replacement = self.advance(contract)
+        self.env.invalidate_all()
+        self.assertEqual(guarantee.advance_outstanding, replacement.outstanding_amount)
+        self.assertEqual(guarantee.advance_reducible_by, 0)
+        guarantee._jakh_alert_unrecovered_advances()
+        self.assertTrue(guarantee.advance_alerted)
+        row = self.env['jakh.advance.recovery'].with_user(self.finance).search([('guarantee_id', '=', guarantee.id)])
+        self.assertEqual(row.status, 'unlinked')
+        self.assertTrue(self.env['jakh.data.quality.issue'].with_user(self.finance).search([
+            ('kind', '=', 'advance_guarantee_unlinked'), ('res_id', '=', guarantee.id)]))

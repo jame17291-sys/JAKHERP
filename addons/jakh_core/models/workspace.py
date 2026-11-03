@@ -18,7 +18,7 @@ ESSENTIAL_MENUS = (
     'jakh_core.menu_dashboard', 'jakh_core.menu_activities', 'jakh_core.menu_my_activities', 'jakh_core.menu_guides',
     'jakh_core.menu_approval_delegations', 'mail.menu_root_discuss', 'calendar.mail_menu_calendar',
     'project_todo.menu_todo_todos', 'hr_holidays.menu_hr_holidays_root', 'hr_attendance.menu_hr_attendance_root',
-    'jakh_operations.menu_project_threshold_alerts', 'board.menu_board_my_dash',
+    'jakh_operations.menu_project_threshold_alerts', 'board.menu_board_my_dash', 'jakh_operations.menu_report_inbox',
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
 AREA_ROOTS = (
@@ -177,6 +177,16 @@ DEFAULT_WORKSPACES = {
     'maintenance_technician': ('maintenance.menu_maintenance_title',),
     'fleet_coordinator': ('fleet.menu_root',),
 }
+
+
+# Certified dashboards join the default workspaces; customised workspaces keep their owner's selection.
+for _code, _dashboard in {
+    'plant_manager': 'jakh_resources.menu_dashboard_d3',
+    'procurement': 'jakh_operations.menu_dashboard_d4', 'purchase_manager': 'jakh_operations.menu_dashboard_d4',
+    'inventory_manager': 'jakh_operations.menu_dashboard_d4', 'storekeeper': 'jakh_operations.menu_dashboard_d4',
+    'quality_hse': 'jakh_operations.menu_dashboard_d6',
+}.items():
+    DEFAULT_WORKSPACES[_code] = DEFAULT_WORKSPACES.get(_code, ()) + (_dashboard,)
 
 
 def _menus(env, xmlids):

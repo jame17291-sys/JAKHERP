@@ -43,3 +43,5 @@ from . import test_salvage_returns
 from . import test_month_end
 from . import test_advance_recovery
 from . import test_prelims_recovery
+
+from . import test_report_distribution

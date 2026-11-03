@@ -3195,7 +3195,9 @@ msgstr "مستأجرة من الخارج وغير محجوزة"
 msgid "Scrapped"
 msgstr "مُكهّنة"
 
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
 #. module: jakh_resources
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_diary_hours__project_id
@@ -9729,3 +9731,45 @@ msgstr "رسوم الشهر للمعدات المحجوزة للمشروع وا�
 #: code:addons/jakh_resources/models/month_end_pack.py:0
 msgid "Accepted by Finance"
 msgstr "مقبول من المالية"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
+msgid "As of"
+msgstr "حتى تاريخ"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
+msgid "Recorded Hours"
+msgstr "الساعات المسجلة"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
+#: model:spreadsheet.dashboard,name:jakh_resources.dashboard_d3
+#: model:ir.actions.client,name:jakh_resources.action_dashboard_d3
+#: model:jakh.report.catalogue,name:jakh_resources.report_d3
+#: model:jakh.report.catalogue,audience:jakh_resources.report_d3
+#: model:ir.ui.menu,name:jakh_resources.menu_dashboard_d3
+msgid "Plant & equipment"
+msgstr "الآليات والمعدات"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
+msgid "Worked Hours"
+msgstr "ساعات العمل"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_d3
+msgid "Your permitted records only"
+msgstr "السجلات المصرح لك بها فقط"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
+msgid "Idle Hours"
+msgstr "ساعات التوقف"

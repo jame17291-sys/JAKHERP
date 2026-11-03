@@ -52,6 +52,13 @@ class TestPublicationCandidate(unittest.TestCase):
         self.assertEqual(report['checked_files'], 10)
         self.assertFalse(report['history_checked'])
 
+    def test_reviewed_dashboard_templates_do_not_allow_customer_exports(self):
+        path = 'addons/jakh_operations/data/dashboards/D1.osheet.json'
+        self.assertIsNone(publish.path_rejection(path))
+        self.assertIsNotNone(publish.path_rejection('addons/jakh_operations/data/dashboards/customer.osheet.json'))
+        self.assertIsNotNone(publish.path_rejection('addons/other/data/dashboards/D1.osheet.json'))
+        self.assertIn('database-dump-content', {issue.category for issue in publish.scan_content(path, b'PGDMP synthetic')})
+
     def test_private_and_runtime_names_rejected_before_content_read(self):
         bad = ['secrets/owner', '.env', 'deploy/.env.local', 'runtime/customer.conf',
                'deploy/pgdata/PG_VERSION', 'tests/__pycache__/test.pyc',

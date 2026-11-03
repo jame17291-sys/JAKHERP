@@ -25,7 +25,7 @@ from odoo.addons.jakh_resources.models.plant_reports import LOCAL_ZONE
 from .mobilisation import CHARGES, CLOSED, ITEM_STATUS, KINDS, PLAN_STATES
 
 ASSET_SOURCES = SOURCES + [('site_purchase', 'Bought for the site'), ('not_sourced', 'Not sourced yet')]
-RETURN_KINDS = [('transfer', 'Sent from the site'), ('off_hire', 'Off hire'), ('lost', 'Lost'), ('damaged', 'Damaged beyond fair wear')]
+RETURN_KINDS = [('transfer', 'Sent from the site'), ('material_return', 'Material returned'), ('store_transfer', 'Site stock sent out'), ('off_hire', 'Off hire'), ('lost', 'Lost'), ('damaged', 'Damaged beyond fair wear')]
 RETURN_STATUS = [('in_transit', 'In transit'), ('received', 'Received'), ('off_hire_requested', 'Off-hire requested'),
                  ('collected', 'Collected'), ('closed', 'Closed'), ('to_approve', 'Waiting for approval'), ('charged', 'Charged')]
 
@@ -130,6 +130,12 @@ class DemobilisationReturn(models.Model):
         'jakh.returnable.writeoff': ['state', 'company_id', 'project_id', 'product_id', 'lot_id', 'quantity', 'kind', 'approved_at',
                                      'confirmed_at', 'create_date'],
         'jakh.mobilisation.plan': ['state', 'project_id', 'demobilisation_started_at'],
+        'stock.move': ['state', 'date', 'company_id', 'product_id', 'quantity', 'location_id', 'location_dest_id', 'picking_id', 'jakh_transfer_line_id'],
+        'stock.picking': ['jakh_material_return_id'],
+        'stock.location': ['parent_path', 'usage'],
+        'stock.warehouse': ['view_location_id'],
+        'project.project': ['jakh_warehouse_id'],
+        'jakh.material.return': ['state', 'project_id'],
         'res.company': ['tz'],
     }
 
@@ -185,6 +191,33 @@ class DemobilisationReturn(models.Model):
                   FROM jakh_returnable_writeoff writeoff
                   JOIN res_company company ON company.id = writeoff.company_id
                  WHERE writeoff.state IN ('submitted', 'confirmed', 'done')
+                UNION ALL
+                SELECT move.id::bigint * 10 + 4, 'material_return', 'received', move.date,
+                       (move.date %(local)s)::date, move.company_id, returned.project_id,
+                       NULL::integer, move.product_id, NULL::integer, move.quantity,
+                       NULL::integer, NULL::integer, NULL::integer, NULL::integer, NULL::integer
+                  FROM stock_move move
+                  JOIN stock_picking picking ON picking.id = move.picking_id
+                  JOIN jakh_material_return returned ON returned.id = picking.jakh_material_return_id
+                  JOIN res_company company ON company.id = move.company_id
+                 WHERE move.state = 'done' AND returned.state = 'done'
+                UNION ALL
+                SELECT move.id::bigint * 10 + 5, 'store_transfer', 'received', move.date,
+                       (move.date %(local)s)::date, move.company_id, project.id,
+                       NULL::integer, move.product_id, NULL::integer, move.quantity,
+                       NULL::integer, NULL::integer, NULL::integer, NULL::integer, NULL::integer
+                  FROM stock_move move
+                  JOIN stock_location source ON source.id = move.location_id
+                  JOIN stock_location destination ON destination.id = move.location_dest_id
+                  JOIN project_project project ON project.company_id = move.company_id
+                  JOIN stock_warehouse warehouse ON warehouse.id = project.jakh_warehouse_id
+                  JOIN stock_location root ON root.id = warehouse.view_location_id
+                  JOIN res_company company ON company.id = move.company_id
+                  LEFT JOIN stock_picking picking ON picking.id = move.picking_id
+                 WHERE move.state = 'done' AND source.usage = 'internal' AND destination.usage = 'internal'
+                   AND source.parent_path LIKE root.parent_path || '%%'
+                   AND destination.parent_path NOT LIKE root.parent_path || '%%'
+                   AND move.jakh_transfer_line_id IS NULL AND picking.jakh_material_return_id IS NULL
             ), plans AS (
                 SELECT DISTINCT ON (project_id) id, project_id, demobilisation_started_at
                   FROM jakh_mobilisation_plan

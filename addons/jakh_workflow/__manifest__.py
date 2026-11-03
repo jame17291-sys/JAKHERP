@@ -1,5 +1,5 @@
 {
-    'name': 'JAKH Estimate-to-Commercial Handover', 'version': '20.0.2.8.0',
+    'name': 'JAKH Estimate-to-Commercial Handover', 'version': '20.0.2.9.0',
     'author': 'JAKH', 'license': 'LGPL-3',
     # jakh_resources since 1 November 2026 (plan M3): mobilisation plans raise equipment and tool requests.
     'depends': ['jakh_estimate', 'jakh_operations', 'jakh_resources'],

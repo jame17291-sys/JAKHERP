@@ -76,7 +76,7 @@
   <record id="action_advance_recovery" model="ir.actions.act_window"><field name="name">Advance recovery and guarantee balance</field>
     <field name="res_model">jakh.advance.recovery</field><field name="view_mode">list,graph,pivot</field>
     <field name="search_view_id" ref="advance_recovery_search"/>
-    <field name="context">{'search_default_outstanding_only': 1}</field>
+    <field name="context">{}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No advances yet</p>
       <p>Each client advance, what certificates have recovered from it, what is still outstanding and the live advance payment guarantees that secure it. A guarantee may be reduced to the advance not yet recovered; one that expires within 28 days while the advance is not recovered needs extending.</p></field>
   </record>

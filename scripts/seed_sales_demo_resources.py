@@ -498,4 +498,7 @@ def seed_resources(demo):
     if missing:
         from seed_construction_demo import RecoveryRejected
         raise RecoveryRejected('Designations needed for people, plant and fleet are unavailable: %s' % ', '.join(sorted(missing)))
-    return Resources(demo).run()
+    summary = Resources(demo).run()
+    from seed_sales_demo_plant import seed_plant_examples
+    summary.update(seed_plant_examples(demo))
+    return summary

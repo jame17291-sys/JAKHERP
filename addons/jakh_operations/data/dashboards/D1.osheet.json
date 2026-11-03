@@ -1,0 +1,261 @@
+{
+  "version": "19.3.10",
+  "sheets": [
+    {
+      "id": "dashboard",
+      "name": "Executive portfolio",
+      "colNumber": 12,
+      "rowNumber": 90,
+      "cells": {
+        "A1": "=_t(\"Executive portfolio\")",
+        "A2": "=_t(\"Your permitted records only\")",
+        "A70": "=_t(\"Dataset refreshed\")",
+        "B70": "=ODOO.LIST(1,1,\"refreshed_at\")",
+        "A20": "=PIVOT(1,50,true,true)"
+      },
+      "figures": [
+        {
+          "id": "D1.osheet-as-of",
+          "tag": "chart",
+          "col": 0,
+          "row": 0,
+          "width": 310,
+          "height": 75,
+          "offset": {
+            "x": 0,
+            "y": 60
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "As of"
+            },
+            "keyValue": "Data!B3",
+            "humanize": false,
+            "chartId": "D1.osheet-as-of",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D1-revised_budget",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Revised Budget"
+            },
+            "keyValue": "Data!A5",
+            "humanize": true,
+            "chartId": "D1-revised_budget",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D1-actual",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 330,
+            "y": 160
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Actual"
+            },
+            "keyValue": "Data!C5",
+            "humanize": true,
+            "chartId": "D1-actual",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D1-forecast",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 0,
+            "y": 300
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Forecast"
+            },
+            "keyValue": "Data!E5",
+            "humanize": true,
+            "chartId": "D1-forecast",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        },
+        {
+          "id": "D1-margin",
+          "tag": "chart",
+          "width": 310,
+          "height": 110,
+          "col": 0,
+          "row": 0,
+          "offset": {
+            "x": 330,
+            "y": 300
+          },
+          "data": {
+            "type": "scorecard",
+            "title": {
+              "text": "Margin"
+            },
+            "keyValue": "Data!G5",
+            "humanize": true,
+            "chartId": "D1-margin",
+            "keyDescr": {
+              "text": "",
+              "fontSize": 12
+            }
+          }
+        }
+      ],
+      "merges": [],
+      "cols": {
+        "0": {
+          "size": 280
+        }
+      },
+      "rows": {},
+      "backgroundColor": "#F9FAFB",
+      "areGridLinesVisible": false,
+      "formats": {
+        "B3": 11
+      }
+    },
+    {
+      "id": "data",
+      "name": "Data",
+      "isVisible": false,
+      "colNumber": 10,
+      "rowNumber": 30,
+      "cells": {
+        "B3": "=NOW()",
+        "A5": "=PIVOT.VALUE(1,\"revised_budget\")",
+        "C5": "=PIVOT.VALUE(1,\"actual\")",
+        "E5": "=PIVOT.VALUE(1,\"forecast\")",
+        "G5": "=PIVOT.VALUE(1,\"margin\")"
+      },
+      "styles": {},
+      "formats": {
+        "B3": 11
+      },
+      "figures": [],
+      "merges": []
+    }
+  ],
+  "pivots": {
+    "1": {
+      "type": "ODOO",
+      "id": "1",
+      "formulaId": "1",
+      "model": "jakh.project.portfolio.summary",
+      "name": "Executive portfolio",
+      "domain": [],
+      "context": {},
+      "fieldMatching": {
+        "project": {
+          "chain": "project_id",
+          "type": "many2one"
+        }
+      },
+      "measures": [
+        {
+          "id": "revised_budget",
+          "fieldName": "revised_budget"
+        },
+        {
+          "id": "actual",
+          "fieldName": "actual"
+        },
+        {
+          "id": "forecast",
+          "fieldName": "forecast"
+        },
+        {
+          "id": "margin",
+          "fieldName": "margin"
+        }
+      ],
+      "rows": [
+        {
+          "fieldName": "project_id"
+        }
+      ],
+      "columns": []
+    }
+  },
+  "pivotNextId": 2,
+  "globalFilters": [
+    {
+      "id": "project",
+      "type": "relation",
+      "label": "Project",
+      "modelName": "project.project",
+      "defaultValueDisplayNames": []
+    }
+  ],
+  "lists": {
+    "1": {
+      "id": "1",
+      "model": "jakh.project.portfolio.summary",
+      "columns": [
+        "project_id",
+        "as_of",
+        "refreshed_at"
+      ],
+      "domain": [],
+      "orderBy": [
+        {
+          "name": "refreshed_at",
+          "asc": false
+        }
+      ],
+      "context": {},
+      "fieldMatching": {
+        "project": {
+          "chain": "project_id",
+          "type": "many2one"
+        }
+      }
+    }
+  },
+  "listNextId": 2,
+  "styles": {},
+  "formats": {
+    "11": "yyyy-mm-dd hh:mm"
+  },
+  "borders": {},
+  "settings": {},
+  "revisionId": "START_REVISION"
+}

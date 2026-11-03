@@ -2,7 +2,7 @@
 catalogue K05).
 
 The advance stays a liability on the advance account, recovered by deductions from the client's certificates and
-secured by a bank guarantee; none of that changes. What this adds, FIDIC-style:
+secured by a bank guarantee; none of that changes. What this adds:
 - Recovery thresholds on the contract, as shares of its original contract value (Finance sets them with the rest of
   the finance policy, before approval): recovery runs at the recovery rate on the part of the certified gross above
   "Recovery starts at", and the certificate that takes the certified gross to "Recovered in full by" recovers what is
@@ -20,22 +20,22 @@ secured by a bank guarantee; none of that changes. What this adds, FIDIC-style:
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL
 
 from .procurement import FINANCIAL, require_role
 from .report_datasets import flush_fields
-from .site_controls import BankGuarantee as BaseGuarantee
+from .site_controls import BankGuarantee as BaseGuarantee, _GUARANTEE_TRANSITION
+from .execution_controls import _has_server_defaults
+from .closeout_workflow import _settled
 
 # Days before an advance payment guarantee expires when an unrecovered advance raises the alert.
 ADVANCE_ALERT_DAYS = 28
-# Advance documents that are advances of the contract: approved, or invoiced to the client.
-ADVANCE_STATES = ('approved', 'invoiced')
 # Certificates whose recovery counts.
 RECOVERED_STATES = ('approved', 'invoiced')
 CASH_STATES = [('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoice created'),
                ('cancelled', 'Cancelled')]
-BALANCE_STATUS = [('not_approved', 'Advance not approved yet'), ('recovered', 'Recovered'), ('unguarded', 'No live guarantee'),
+BALANCE_STATUS = [('not_approved', 'Advance not received yet'), ('recovered', 'Recovered'), ('unguarded', 'No live guarantee'),
                   ('expiring', 'Guarantee expires within 28 days'), ('short', 'Guarantee below the outstanding advance'),
                   ('covered', 'Covered'), ('unlinked', 'Guarantee names no advance')]
 
@@ -85,7 +85,8 @@ class ProjectContractAdvance(models.Model):
         left = sum(self.env['jakh.payment.certificate'].sudo().search([
             ('contract_id', '=', contract.id), ('state', 'in', RECOVERED_STATES)]).mapped('recovery_amount'))
         shares = {}
-        advances = contract.cash_document_ids.filtered(lambda row: row.kind == 'advance' and row.state in ADVANCE_STATES)
+        advances = contract.cash_document_ids.filtered(
+            lambda row: row.kind == 'advance' and row.state == 'invoiced' and _settled(row.invoice_id))
         for document in advances.sorted(lambda row: (row.date, row.id)):
             shares[document.id] = min(document.amount, max(left, 0.0))
             left -= shares[document.id]
@@ -105,7 +106,7 @@ class ContractCashDocumentAdvance(models.Model):
     def _compute_recovery(self):
         for row in self:
             document = row.sudo()
-            if document.kind != 'advance' or document.state == 'cancelled':
+            if document.kind != 'advance' or document.state != 'invoiced' or not _settled(document.invoice_id):
                 row.recovered_amount = row.outstanding_amount = 0.0
                 continue
             recovered = document.contract_id._jakh_advance_allocation().get(document.id, 0.0) if document.contract_id else 0.0
@@ -123,7 +124,7 @@ class BankGuaranteeAdvance(models.Model):
 
     cash_document_id = fields.Many2one(
         'jakh.contract.cash.document', string='Advance payment', check_company=True, ondelete='restrict', index='btree_not_null',
-        tracking=True, domain="[('kind', '=', 'advance'), ('contract_id', '=', contract_id), ('state', '!=', 'cancelled')]",
+        tracking=True, copy=False, domain="[('kind', '=', 'advance'), ('contract_id', '=', contract_id), ('state', '!=', 'cancelled')]",
         help='The advance this guarantee secures. Its advance not yet recovered is what the guarantee may be reduced to. Finance '
              'or a Director links it.')
     advance_outstanding = fields.Monetary(
@@ -131,7 +132,7 @@ class BankGuaranteeAdvance(models.Model):
         help='The secured advance less what certificates recovered from it: what the guarantee may be reduced to. A guarantee '
              'that names no advance counts the contract\'s advances together.')
     advance_reducible_by = fields.Monetary(
-        string='Can be reduced by', compute='_compute_advance_balance', groups=FINANCIAL,
+        string='Combined guarantee cover can be reduced by', compute='_compute_advance_balance', groups=FINANCIAL,
         help='The guarantee amount above the advance not yet recovered.')
     advance_unrecovered = fields.Boolean(string='Advance not fully recovered', compute='_compute_advance_balance',
                                          search='_search_advance_unrecovered')
@@ -146,18 +147,24 @@ class BankGuaranteeAdvance(models.Model):
         guarantee = self.sudo()
         if guarantee.kind != 'advance' or guarantee.direction != 'issued':
             return guarantee.cash_document_id.browse()
-        if guarantee.cash_document_id:
-            return guarantee.cash_document_id
-        return guarantee.contract_id.cash_document_ids.filtered(lambda row: row.kind == 'advance' and row.state != 'cancelled')
+        if guarantee.cash_document_id and guarantee.cash_document_id.state != 'cancelled':
+            return guarantee.cash_document_id.filtered(lambda row: row.state == 'invoiced' and _settled(row.invoice_id))
+        return guarantee.contract_id.cash_document_ids.filtered(
+            lambda row: row.kind == 'advance' and row.state == 'invoiced' and _settled(row.invoice_id))
 
     @api.depends('kind', 'direction', 'cash_document_id', 'contract_id', 'amount')
     def _compute_advance_balance(self):
         for row in self:
             guarantee = row.sudo()
-            advances = row._jakh_secured_advances()
+            advances = row._jakh_secured_advances().filtered(
+                lambda document: document.state == 'invoiced' and _settled(document.invoice_id))
             outstanding = sum(advances.mapped('outstanding_amount'))
             row.advance_outstanding = outstanding
-            row.advance_reducible_by = max(guarantee.amount - outstanding, 0.0) if advances else 0.0
+            cover = self.sudo().search([
+                ('cash_document_id', '=', guarantee.cash_document_id.id), ('kind', '=', 'advance'),
+                ('direction', '=', 'issued'), ('state', '=', 'active')]) if guarantee.cash_document_id and guarantee.cash_document_id.state != 'cancelled' else guarantee
+            row.advance_reducible_by = (max(sum(cover.mapped('amount')) - outstanding, 0.0)
+                                        if advances and guarantee.cash_document_id and guarantee.cash_document_id.state != 'cancelled' else 0.0)
             row.advance_unrecovered = bool(advances) and guarantee.currency_id.compare_amounts(outstanding, 0.0) > 0
 
     def _search_advance_unrecovered(self, operator, value):
@@ -183,12 +190,18 @@ class BankGuaranteeAdvance(models.Model):
 
     @api.model_create_multi
     def create(self, values_list):
-        if any(values.get('cash_document_id') for values in values_list):
+        if _has_server_defaults(self.env, self._server_fields):
+            raise AccessError(self.env._('Guarantee status is assigned by its actions.'))
+        if any(values.get('cash_document_id', self.env.context.get('default_cash_document_id')) for values in values_list):
             require_role(self.env, ['group_manager', 'group_finance'])
-        return super().create(values_list)
+        rows = super().create(values_list)
+        for row in rows.filtered('cash_document_id'):
+            self.env['jakh.audit.event']._append(row.company_id, 'guarantee.advance_linked', row,
+                                                {'cash_document_id': row.cash_document_id.id})
+        return rows
 
     def write(self, values):
-        transition = self.env.context.get('_jakh_guarantee_transition') is True
+        transition = self.env.context.get('_jakh_guarantee_transition') is _GUARANTEE_TRANSITION
         if 'cash_document_id' in values and not transition:
             require_role(self.env, ['group_manager', 'group_finance'])
         result = super().write(values)
@@ -236,6 +249,7 @@ class DataQualityIssue(models.Model):
     _depends = {
         'jakh.bank.guarantee': ['kind', 'direction', 'state', 'cash_document_id', 'company_id', 'project_id', 'issue_date', 'name',
                                 'amount'],
+        'jakh.contract.cash.document': ['state'],
     }
 
     kind = fields.Selection(selection_add=[('advance_guarantee_unlinked', 'Advance payment guarantee that names no advance')])
@@ -250,7 +264,10 @@ class DataQualityIssue(models.Model):
                           guarantee.amount
                      FROM jakh_bank_guarantee guarantee
                     WHERE guarantee.kind = 'advance' AND guarantee.direction = 'issued' AND guarantee.state = 'active'
-                      AND guarantee.contract_id IS NOT NULL AND guarantee.cash_document_id IS NULL"""),
+                      AND guarantee.contract_id IS NOT NULL
+                      AND (guarantee.cash_document_id IS NULL OR EXISTS (
+                          SELECT 1 FROM jakh_contract_cash_document doc
+                           WHERE doc.id = guarantee.cash_document_id AND doc.state = 'cancelled'))"""),
         ]
 
 
@@ -267,7 +284,9 @@ class AdvanceRecovery(models.Model):
         'jakh.bank.guarantee': ['kind', 'direction', 'state', 'amount', 'issue_date', 'expiry_date', 'cash_document_id', 'contract_id',
                                 'company_id', 'project_id'],
         'jakh.project.contract': ['partner_id'],
-        'account.move': ['state', 'payment_state'],
+        'account.move': ['state', 'payment_state', 'amount_residual', 'amount_total', 'reversed_entry_id'],
+        'account.move.line': ['move_id', 'account_id', 'reconciled'],
+        'account.account': ['account_type'],
     }
 
     line = fields.Selection([('advance', 'Advance'), ('unlinked', 'Guarantee naming no advance')], string='Row', readonly=True)
@@ -299,7 +318,18 @@ class AdvanceRecovery(models.Model):
     def _table_sql(self):
         alert_day = fields.Date.context_today(self) + relativedelta(days=ADVANCE_ALERT_DAYS)
         return SQL("""(
-            WITH recovered AS (
+            WITH paid_invoices AS (
+                SELECT invoice.id FROM account_move invoice
+                 WHERE invoice.state = 'posted' AND invoice.amount_residual = 0
+                   AND NOT EXISTS (SELECT 1 FROM account_move reversal
+                                    WHERE reversal.reversed_entry_id = invoice.id AND reversal.state = 'posted')
+                   AND (invoice.amount_total = 0 OR (
+                       EXISTS (SELECT 1 FROM account_move_line line JOIN account_account account ON account.id = line.account_id
+                                WHERE line.move_id = invoice.id AND account.account_type = 'asset_receivable')
+                       AND NOT EXISTS (SELECT 1 FROM account_move_line line JOIN account_account account ON account.id = line.account_id
+                                        WHERE line.move_id = invoice.id AND account.account_type = 'asset_receivable'
+                                          AND NOT COALESCE(line.reconciled, FALSE))))
+            ), recovered AS (
                 SELECT contract_id, SUM(COALESCE(recovery_amount, 0)) AS amount
                   FROM jakh_payment_certificate
                  WHERE state IN %(recovered_states)s
@@ -308,10 +338,11 @@ class AdvanceRecovery(models.Model):
                 -- Recovery is shared over a contract's advances oldest first: what earlier advances took comes first.
                 SELECT doc.id, doc.company_id, doc.project_id, doc.contract_id, doc.partner_id, doc.date, doc.state, doc.amount,
                        doc.invoice_id,
-                       COALESCE(SUM(CASE WHEN doc.state IN %(advance_states)s THEN doc.amount ELSE 0 END) OVER (
+                       COALESCE(SUM(CASE WHEN doc.state = 'invoiced' AND paid.id IS NOT NULL THEN doc.amount ELSE 0 END) OVER (
                            PARTITION BY doc.contract_id ORDER BY doc.date, doc.id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0)
                            AS before
                   FROM jakh_contract_cash_document doc
+                  LEFT JOIN paid_invoices paid ON paid.id = doc.invoice_id
                  WHERE doc.kind = 'advance' AND doc.state != 'cancelled'
             ), cover AS (
                 SELECT guarantee.cash_document_id, SUM(guarantee.amount) AS amount, COUNT(*) AS count,
@@ -322,22 +353,22 @@ class AdvanceRecovery(models.Model):
                  GROUP BY guarantee.cash_document_id
             ), balances AS (
                 SELECT adv.id, adv.company_id, adv.project_id, adv.contract_id, adv.partner_id, adv.date, adv.state, adv.amount,
-                       COALESCE(invoice.state = 'posted' AND invoice.payment_state IN ('paid', 'in_payment'), FALSE) AS paid,
-                       CASE WHEN adv.state IN %(advance_states)s
+                       (adv.state = 'invoiced' AND invoice.id IS NOT NULL) AS paid,
+                       CASE WHEN adv.state = 'invoiced' AND invoice.id IS NOT NULL
                             THEN LEAST(adv.amount, GREATEST(0, COALESCE(rec.amount, 0) - adv.before)) ELSE 0 END AS recovered,
                        cover.amount AS cover, COALESCE(cover.count, 0) AS count, cover.expiry, cover.id AS guarantee_id
                   FROM advances adv
                   LEFT JOIN recovered rec ON rec.contract_id = adv.contract_id
-                  LEFT JOIN account_move invoice ON invoice.id = adv.invoice_id
+                  LEFT JOIN paid_invoices invoice ON invoice.id = adv.invoice_id
                   LEFT JOIN cover ON cover.cash_document_id = adv.id
             )
             SELECT balances.id::bigint * 2 AS id, 'advance' AS line, balances.company_id, balances.project_id, balances.contract_id, balances.partner_id,
                    balances.id AS cash_document_id, balances.date, balances.state AS advance_state, balances.paid, balances.amount AS advance,
-                   balances.recovered, balances.amount - balances.recovered AS outstanding,
+                   balances.recovered, CASE WHEN balances.paid THEN balances.amount - balances.recovered ELSE 0 END AS outstanding,
                    CASE WHEN balances.amount > 0 THEN ROUND(100 * balances.recovered / balances.amount, 2) ELSE 0 END AS recovered_percent,
                    balances.guarantee_id, balances.count AS guarantee_count, COALESCE(balances.cover, 0) AS guarantee_amount,
-                   balances.expiry AS expiry_date, GREATEST(COALESCE(balances.cover, 0) - (balances.amount - balances.recovered), 0) AS reducible_by,
-                   CASE WHEN balances.state NOT IN %(advance_states)s THEN 'not_approved'
+                   balances.expiry AS expiry_date, CASE WHEN balances.paid THEN GREATEST(COALESCE(balances.cover, 0) - (balances.amount - balances.recovered), 0) ELSE 0 END AS reducible_by,
+                   CASE WHEN NOT balances.paid THEN 'not_approved'
                         WHEN balances.amount - balances.recovered <= 0 THEN 'recovered'
                         WHEN balances.guarantee_id IS NULL THEN 'unguarded'
                         WHEN balances.expiry <= %(alert_day)s THEN 'expiring'
@@ -351,5 +382,6 @@ class AdvanceRecovery(models.Model):
               FROM jakh_bank_guarantee guarantee
               JOIN jakh_project_contract contract ON contract.id = guarantee.contract_id
              WHERE guarantee.kind = 'advance' AND guarantee.direction = 'issued' AND guarantee.state = 'active'
-               AND guarantee.cash_document_id IS NULL
-        )""", recovered_states=RECOVERED_STATES, advance_states=ADVANCE_STATES, alert_day=alert_day, to_flush=flush_fields(self))
+               AND (guarantee.cash_document_id IS NULL OR EXISTS (SELECT 1 FROM jakh_contract_cash_document doc
+                    WHERE doc.id = guarantee.cash_document_id AND doc.state = 'cancelled'))
+        )""", recovered_states=RECOVERED_STATES, alert_day=alert_day, to_flush=flush_fields(self))

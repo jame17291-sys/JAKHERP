@@ -33,7 +33,7 @@ try:
 except ImportError:  # Odoo's requirements normally provide it; fall back to Odoo's own clocks.
     freeze_time = None
 
-from seed_construction_demo import CONTEXT, Demo, RecoveryRejected
+from seed_construction_demo import CONTEXT, Demo, RecoveryRejected, offline_only
 import seed_sales_demo_field as field_demo
 from uae_calendar import require_covered, working_day
 
@@ -196,7 +196,7 @@ class SalesDemo(Demo):
         aed = env.ref('base.AED')
         if not aed.active:
             aed.sudo().active = True
-        company = Company.create({'name': COMPANY_NAME, 'currency_id': aed.id, 'country_id': env.ref('base.ae').id,
+        company = Company.with_context(install_demo=True).create({'name': COMPANY_NAME, 'currency_id': aed.id, 'country_id': env.ref('base.ae').id,
                                   'city': 'Dubai', 'street': 'Office 1204, Business Bay Tower (Demo)', 'email': 'info@demo.invalid'})
         owner = env.user
         owner.sudo().write({'company_ids': [Command.link(company.id)]})
@@ -891,14 +891,15 @@ def run(env, commit=False):
         raise RecoveryRejected('Install first: %s' % ', '.join(sorted(REQUIRED_MODULES - installed)))
     owner = env.ref('base.user_admin')
     owner_env = env(user=owner, su=False, context=dict(CONTEXT))
-    try:
-        manifest = SalesDemo(owner_env).run()
-    except Exception:
-        env.cr.rollback()
-        raise
-    if commit:
-        env.cr.commit()
-    else:
-        env.cr.rollback()
-        manifest['rolled_back'] = True
-    return manifest
+    with offline_only():
+        try:
+            manifest = SalesDemo(owner_env).run()
+        except Exception:
+            env.cr.rollback()
+            raise
+        if commit:
+            env.cr.commit()
+        else:
+            env.cr.rollback()
+            manifest['rolled_back'] = True
+        return manifest
