@@ -1,0 +1,32 @@
+0ebe0f0e53ec3bd95592d7fb4bb28911052a4af9 2026-10-31T04:46:37+04:00 Plant and reports S01: cost source, category cost types, equipment categories, preliminaries WBS
+377d0fa3efd8ab7618635493e941b8eec27c4b20 2026-10-31T09:52:36+04:00 Plant and reports S01 review fixes: reversals net against their original, cost source on preliminaries
+ec407088566269d8efa4ecc83421c67583adfefa 2026-10-31T10:34:43+04:00 Plant and reports S02: reports clean-up, an Analysis card per area, one name per report
+5bf6d8d03994e389b4da3ec75455da1592e537a5 2026-10-31T11:18:42+04:00 Plant and reports S02 review fixes: analyses reconcile to the CVR, scoped purchase analysis, margin buttons for finance
+88416d63fa82052a1f42f749758d8433f586f80e 2026-10-31T17:43:57+04:00 Merge main (portals, meeting recording, AI review, Arabic catalogue fix) into plant-reports
+931059772e63edb7a2e905af864e2edb018ce3e9 2026-10-31T18:22:42+04:00 Plant and reports S03: report catalogue, Reports hub, cost analysis and audit datasets
+75c2cd56d8d89684557b94c0c2c5f8ff2a51bae5 2026-10-31T19:06:54+04:00 Plant and reports S03 review fixes: hub for every designation, honest catalogue, VAT and release tests
+b1ffd8f31e3a18ac605ce5ddda59b693fbd2a9cb 2026-10-31T19:41:09+04:00 Plant and reports S04: equipment register and where-is from the active booking
+1009433e986806898637cbbe2b0ca8d1e6d02f3f 2026-10-31T20:18:34+04:00 Plant and reports S04 review fixes: rates stay with finance, shared machines per project, nothing hidden
+91cebaf5604f3a9adf8de8f33b764143cdacecad 2026-10-31T21:00:46+04:00 Plant and reports S05: internal rate cards that Finance approves, booking commitments after the budget check
+da8630f3800f4a8ffcec23d8096676c709a22693 2026-10-31T21:34:30+04:00 Plant and reports S05 review fixes: typed costs kept, one cost source per booking, serialised approvals
+ca3e5e0eaeb60368ecdd484e4e592c9894918348 2026-10-31T22:20:06+04:00 Plant and reports S06: monthly internal hire charges, site diaries that name their machines
+bdb570368723de724e6a3a879812b44653bff65c 2026-10-31T23:15:32+04:00 Plant and reports S06 review fixes: each month its own evidence, returned early, recovery accounts, rejections that stick
+41cc2062f115adb61628e94768a66ec6b442c8ca 2026-11-01T00:11:04+04:00 Plant and reports S07: transfers between sites, returnable items on site, loss, damage and write-down
+baaaf7553c9258427ca38d7792ac46f7b097b188 2026-11-01T01:10:41+04:00 Plant and reports S07 review fixes: machines held until they arrive, cancel in transit, hours that count, write-downs from their own figures
+0fe2e9d394a0bf9a585d9449baf063495d262293 2026-11-01T02:02:05+04:00 Plant and reports S08: equipment and tool requests, approval step conditions
+558cb1d96c8c30ac14738b1e46ebcc3869d6e226 2026-11-01T02:50:00+04:00 Plant and reports S08 review fixes: approved needs that stay approved, capital purchases a Director confirms, one Director, lines fulfilled or cancelled
+191a3451afcddfacf4842faea8f5eb4a5b014501 2026-11-01T03:46:01+04:00 Plant and reports S09: hire-ins, off-hire, month-end days on hire, bills checked
+5235cecb8100c1d74c9de0a1c39746a1367dc6dc 2026-11-01T04:45:50+04:00 Plant and reports S09 review fixes: hire quantities to the order's decimals, bills that keep the order's rate, off-hire once requested, closed once billed
+9ece0aed166520427214595434621e31323ec173 2026-11-01T05:33:43+04:00 Plant and reports S10: preliminaries in the estimate and at handover
+707d3f2ac54b7b1523c1ac52ccfc444b0a2c5159 2026-11-01T06:31:13+04:00 Plant and reports S10 review fixes: costs in the types preliminaries lines budget, priced items kept, BOQ groups kept, exact rates at six decimals
+b3eaec405dedffeac7acdc52f47dcbc7ca7be5e1 2026-11-01T07:08:11+04:00 Plant and reports S11: contract measurement methods, proposed certificate quantities
+eb4063a4d697d82ff83931e56302f3bab6fe74a1 2026-11-01T07:47:25+04:00 Plant and reports S11 review fixes: charges keep their card, no overhead billed, milestones certified when billed, no financial figures in shared text
+8ebed24493a18c3f564aea6ccc2b8738623b314e 2026-11-01T08:29:13+04:00 Plant and reports S12: mobilisation templates and plans, a sixth set-up step after activation
+4a6d89831c1553db606880064b1d2a19385821dc 2026-11-01T09:11:27+04:00 Plant and reports S12 review fixes: plan requests reviewed again once sent back, every item costed, raised documents cancelled not deleted
+0469f2125eb6b59400303eed3f6259713475ae13 2026-11-01T09:53:57+04:00 Plant and reports S13: operators on bookings, lifting certificates, plant reports and role-centre KPIs
+95c2944f3bce57b1d718f7007e20d372ca5d9049 2026-11-01T10:44:45+04:00 Plant and reports S13 review fixes: certificate renewals, dry hire operators, operator changes in the UI, fuel issue rights, report figures
+0d15bc3ac20de0bb1b8061ac9a658920e5a09612 2026-11-01T11:28:09+04:00 Plant and reports S14: salvage credit on returns, demobilisation from the plan, closure waits for a cleared site
+a864981208ccb71a6e4e17a2e00d50952822459a 2026-11-01T12:09:03+04:00 Plant and reports S14 review fixes: salvage credit separation of duties, one store per project, no scrap from site stores, labour crews hidden from plant
+f74927d16307fbceabb27f0d9bab2878d47bb000 2026-11-01T12:53:50+04:00 Plant and reports S15: CVR and month-end exports, cost by type per month, WIP schedule, earned value, month-end pack
+4f973459227a783285ca55021a63c169e1e53d64 2026-11-01T13:47:44+04:00 Plant and reports S15 review fixes: the pack reports the month as approved and only its roles read it, omissions negative, WIP on the CVR forecast and never added month to month
+5f277a1a845f67b9a56b97565aae624c48900f97 2026-11-01T14:35:34+04:00 Plant and reports S16: advance recovery thresholds, advance guarantee alerts, mobilisation and preliminaries reports
