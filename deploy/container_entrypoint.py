@@ -1,6 +1,8 @@
 """Root-only setup, then run JAKH ERP as an unprivileged user."""
 import os
+import json
 from pathlib import Path
+import re
 import sys
 
 sys.path.insert(0, '/opt/jakh/scripts')
@@ -12,6 +14,19 @@ DATA = Path('/var/lib/jakh-odoo')
 RUNTIME = Path('/run/jakh')
 CONFIG = RUNTIME / 'jakh.conf'
 SOURCE = Path('/opt/jakh-runtime/vendor')
+
+
+def initialization_modules(runtime=Path('/opt/jakh-runtime')):
+    """Initialize the complete reviewed inventory, not an obsolete addon list."""
+    report = json.loads((runtime / 'runtime-manifest.json').read_text())
+    names = report.get('includedModules')
+    if (not isinstance(names, list) or any(not isinstance(name, str) or not re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*', name) for name in names)
+            or len(names) != len(set(names)) or not {'base', 'web'}.issubset(names)):
+        raise ValueError('Invalid runtime initialization module inventory')
+    exclusions = report.get('moduleExclusions', {})
+    if not isinstance(exclusions, dict) or set(names).intersection(exclusions):
+        raise ValueError('An excluded optional module reached initialization')
+    return sorted(names)
 
 
 def application_addons(action, runtime=Path('/opt/jakh-runtime')):
@@ -80,7 +95,7 @@ def main():
                     raise SystemExit('Refusing initialization of an already-enrolled database')
         subprocess.run([sys.executable, '-m', 'jakh_erp', '-c', str(CONFIG), '--addons-path',
             ','.join(str(path) for path in startup_addons), '-i',
-            'base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer',
+            ','.join(initialization_modules()),
             '--without-demo', '--no-http', '--stop-after-init'], check=True)
         subprocess.run([sys.executable, '/opt/jakh/scripts/bootstrap_owner.py', '--config', str(CONFIG),
             '--database', database, '--login', login, '--password-file', str(owner_file)], check=True)

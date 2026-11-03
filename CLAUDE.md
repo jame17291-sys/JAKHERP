@@ -9,6 +9,14 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 ## Latest continuation checkpoint (3 November 2026)
 
+The current source also includes the [native capability integration](handover/ecosystem-2026-11-03/README.md)
+and [dependency-aware source cleanup](docs/CLEAN-RUNTIME.md). Use
+`scripts/build_clean_runtime.py` to assemble the complete supported runtime from
+the pinned archive. `deploy/runtime-modules.json` is the operational inventory
+and optional-app exclusion policy. Keep native test samples and inert initialization
+metadata; neither is an installed business app. Do not edit generated copies as
+the maintained source or treat source publication as a live deployment.
+
 Read `handover/continuation-2026-11-03/README.md` and `verification.json` for the resumed S16/S17 source work
 (`5fda543`), tests and upgrade rehearsal. The original design and critique were recovered in full under
 `handover/recovered-design-2026-11-03/`. This work is source-only; use CURRENT-RELEASE for recorded live facts,

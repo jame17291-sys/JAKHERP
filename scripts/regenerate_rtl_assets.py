@@ -26,7 +26,10 @@ def compiler_health(cfg):
         raise ValueError('No native RTL compiler is configured; activate with --rtlcss-bin first')
     env = environment(cfg)
     compiler = Path(cfg['rtlcssBin']) / 'rtlcss'
-    native_config = Path(cfg['source']) / 'odoo/addons/base/data/rtlcss.json'
+    framework = Path(cfg['source']) / 'jakh_erp'
+    if not framework.is_dir():
+        framework = Path(cfg['source']) / 'odoo'
+    native_config = framework / 'addons/base/data/rtlcss.json'
     if not native_config.is_file():
         raise ValueError('The pinned native RTL compiler configuration is missing')
     expected = json.loads((PACKAGE / 'deploy/rtlcss/package.json').read_text())['jakhRtlcssVersion']

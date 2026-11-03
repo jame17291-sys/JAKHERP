@@ -129,7 +129,8 @@ class AiReviewStatic(unittest.TestCase):
         modules = json.loads((ROOT / 'deploy/runtime-modules.json').read_text())['installedModules']
         self.assertIn('jakh_ai', modules)
         workflow = (ROOT / '.github/workflows/quality.yml').read_text()
-        self.assertEqual(workflow.count(',jakh_ai\n'), 2, 'jakh_ai ends both native install and test lists')
+        self.assertIn("['installedModules']", workflow, 'native initialization reads the complete reviewed inventory containing jakh_ai')
+        self.assertEqual(workflow.count(',jakh_ai\n'), 1, 'jakh_ai ends the native test list')
         self.assertIn('node tests/test_ai_frontend.mjs', workflow)
         self.assertIn("'jakh_ai'", (ROOT / 'scripts/check_native_test_log.py').read_text())
 

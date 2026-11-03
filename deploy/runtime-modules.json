@@ -166,5 +166,27 @@
     "web_hierarchy",
     "web_tour",
     "web_unsplash"
-  ]
+  ],
+  "excludedOptionalModules": {
+    "base_automation": "Use the bounded JAKH Designer automation and native approval controls; no second unrestricted automation engine.",
+    "data_recycle": "No automatic archive/delete engine over controlled contracting or accounting evidence.",
+    "google_calendar": "No enrolled Google Calendar synchronization in current scope.",
+    "hr_recruitment": "Applicant tracking is outside the current reviewed internal HR/Jisr boundary; may be reviewed separately later.",
+    "im_livechat": "Public website chat is outside the internal ERP scope.",
+    "lunch": "Employee food ordering is outside contracting operations.",
+    "marketing_card": "Marketing share-card generation is outside the ERP scope.",
+    "mass_mailing": "Bulk marketing campaigns are outside the ERP scope; operational mail remains.",
+    "mass_mailing_sms": "Bulk SMS campaigns are outside the ERP scope; shared SMS foundations remain.",
+    "microsoft_calendar": "No enrolled Microsoft Calendar synchronization in current scope.",
+    "mrp": "Manufacturing and BOM execution require a separate fabrication/precast scope.",
+    "point_of_sale": "Retail checkout is outside contracting operations.",
+    "pos_restaurant": "Restaurant point-of-sale is outside contracting operations.",
+    "project_mrp": "Project manufacturing is outside the current reviewed project execution flow.",
+    "repair": "The existing JAKH maintenance parts issue/return workflow provides equipment repairs; avoid a second cost/stock engine.",
+    "website": "The maintained JAKH marketing website is a separate application; native HTTP/portal foundations remain.",
+    "website_event": "Public event publishing/ticketing is outside contracting operations.",
+    "website_hr_recruitment": "Public online recruitment is outside the current reviewed HR scope.",
+    "website_sale": "Public online retail/eCommerce is outside contracting operations.",
+    "website_slides": "Use internal JAKH courses/assignments and native Survey assessments; no public eLearning portal."
+  }
 }

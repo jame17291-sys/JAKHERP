@@ -11,6 +11,8 @@ The local demo also has the [readability redesign and replacement video handoff]
 
 The [native capability integration](handover/ecosystem-2026-11-03/README.md) connects employee expenses to posted project costs, adds internal training/induction records and assessments, enables reviewed stores traceability, preserves the existing equipment repair workflow and installs personal dashboards. Its handover records the verification and preview status; it is not a production deployment.
 
+The [clean source runtime](docs/CLEAN-RUNTIME.md) combines the required native engine and all thirteen JAKH addons in one reproducible directory. Its reviewed inventory excludes unrelated optional app code while retaining shared dependencies, Arabic/English, legal notices and the small fixtures needed for complete regression testing.
+
 ## Start here on another laptop
 
 ```sh
@@ -49,6 +51,10 @@ certificates → posted invoices and reconciled payments → final account/close
 | `jakh_migration` | Reviewed CRM intake with source identity/currency/provenance; no legacy password or opening-balance import |
 | `jakh_branding` | JAKH navigation/theme/help/demo guide, native English/Arabic switch/RTL, presentation cleanup and disabled external lead-generation guards |
 | `jakh_designer` | Optional fields/sections/tabs on twelve supported forms, owner/company-scoped operational reports and bounded activity/custom-field polling rules; original approvals and accounting controls remain in force |
+| `jakh_portal` | Scoped owner, consultant and subcontractor portal records |
+| `jakh_mcp` | Permission-controlled external tool access and reviewed record imports |
+| `jakh_meeting` | Meeting, recording and transcript workflows with native permission controls |
+| `jakh_ai` | Governed AI review with explicit context, consent and server-side verification |
 
 Standard sales, purchasing, stock, CRM, project, accounting, search/list/form,
 permissions and native translation behavior remain framework responsibilities.

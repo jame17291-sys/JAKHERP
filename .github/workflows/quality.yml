@@ -273,6 +273,8 @@ jobs:
           python -B scripts/check_pdf_browser.py --binary "$JAKH_PDF_CHROMIUM_BINARY"
       - name: Check actual native source and RTL behavior
         run: python -B -m unittest discover -s tests -p 'test_*.py'
+      - name: Assemble the dependency-complete clean canonical runtime
+        run: python -B scripts/build_clean_runtime.py --archive work/ci-vendor.tar.gz --destination work/ci-runtime
       - name: Prepare a new synthetic target and run every maintained addon
         run: |
           python -B - <<'PY'
@@ -283,8 +285,13 @@ jobs:
           assert len(str(target / 'socket').encode()) < 100, 'Choose a shorter CI socket path'
           assert any(shutil.which(name) for name in ('google-chrome', 'chromium', 'chromium-browser')), 'Native PDF regression needs a sandboxed browser; do not silently skip it'
           PY
-          python -B scripts/native_staging.py prepare --root work/ci --source "$JAKH_NATIVE_SOURCE" --postgres /usr/lib/postgresql/16 --python "$(command -v python)" --pg-port 17918 --http-base-port 8934
-          python -B scripts/native_staging.py install --root work/ci --customer a --modules base,jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_ai
+          python -B scripts/native_staging.py prepare --root work/ci --source work/ci-runtime/vendor --postgres /usr/lib/postgresql/16 --python "$(command -v python)" --pg-port 17918 --http-base-port 8934
+          python -B - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          modules = ','.join(json.loads(Path('deploy/runtime-modules.json').read_text())['installedModules'])
+          subprocess.run([sys.executable, '-B', 'scripts/native_staging.py', 'install', '--root', 'work/ci', '--customer', 'a', '--modules', modules], check=True)
+          PY
           python -B scripts/native_staging.py test --root work/ci --customer a --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_ai
       - name: Show failing native tests (error records only, synthetic secrets redacted)
         if: failure()

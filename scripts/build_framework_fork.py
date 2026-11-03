@@ -382,6 +382,10 @@ def build_framework_fork(source, destination):
     }
     (destination / RECEIPT).write_text(json.dumps(receipt, indent=2) + '\n')
     document = json.loads(original_raw)
+    for fixture in document.get('testSupport', []):
+        fixture['path'] = fixture['path'].replace('vendor/odoo/', 'vendor/jakh_erp/', 1)
+        fixture['namespaceInitializers'] = [name.replace('vendor/odoo/', 'vendor/jakh_erp/', 1)
+                                           for name in fixture['namespaceInitializers']]
     for asset in document.get('bootstrapMetadata', {}).get('assets', []):
         asset['references'] = [name.replace('vendor/odoo/', 'vendor/jakh_erp/', 1)
                                for name in asset['references']]

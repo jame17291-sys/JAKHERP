@@ -1,5 +1,11 @@
 # Native framework and local tooling
 
+Current source assembly (3 November 2026): use the [clean runtime guide](../../docs/CLEAN-RUNTIME.md)
+and `scripts/build_clean_runtime.py`. It assembles all thirteen maintained addons
+with the supported native dependency closure. The following retained R3/tooling
+notes describe the earlier laptop checkpoint; their eight-addon counts and
+generated-folder paths are historical provenance, not the current runtime authority.
+
 The maintained application is `erp/`, including its eight custom addons. The
 framework changes are maintained in `erp/scripts/build_framework_fork.py` and
 the dependency selection in `erp/scripts/build_lean_runtime.py` plus

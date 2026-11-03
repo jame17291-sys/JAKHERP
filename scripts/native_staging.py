@@ -292,10 +292,26 @@ def validate_runtime(directory, installed):
         raise ValueError('Unsupported lean runtime manifest')
     if not set(installed).issubset(manifest.get('includedModules', [])):
         raise ValueError('Runtime does not contain every currently installed addon')
+    metadata_paths = set()
+    fork = manifest.get('frameworkFork')
+    if fork:
+        if (not isinstance(fork, dict) or fork.get('canonicalPythonPackage') != 'jakh_erp'
+                or fork.get('receiptPath') != 'framework-fork-receipt.json'
+                or fork.get('upstreamManifestPath') != 'upstream-runtime-manifest.json'):
+            raise ValueError('Unsupported canonical runtime metadata')
+        metadata_paths.update(('framework-fork-receipt.json', 'upstream-runtime-manifest.json'))
+    if manifest.get('cleanBuildReceipt') is not None:
+        if not fork or manifest['cleanBuildReceipt'] != 'clean-build-receipt.json':
+            raise ValueError('Unsupported clean runtime metadata')
+        metadata_paths.add('clean-build-receipt.json')
     seen = set()
     for record in manifest['files']:
         relative = Path(record['path'])
-        if not relative.parts or relative.is_absolute() or '..' in relative.parts or relative.parts[0] not in ('vendor', 'addons', 'bootstrap_addons') or relative in seen:
+        known_metadata = relative.as_posix() in metadata_paths
+        if (not relative.parts or relative.is_absolute() or '..' in relative.parts
+                or relative.as_posix() != record['path']
+                or (relative.parts[0] not in ('vendor', 'addons', 'bootstrap_addons') and not known_metadata)
+                or relative in seen):
             raise ValueError('Unsafe or duplicate runtime manifest path')
         seen.add(relative)
         file = directory / relative
@@ -304,6 +320,8 @@ def validate_runtime(directory, installed):
         content = file.read_bytes()
         if len(content) != record['bytes'] or hashlib.sha256(content).hexdigest() != record['sha256']:
             raise ValueError('A runtime file has changed since packaging; rebuild the runtime')
+    if not {Path(name) for name in metadata_paths}.issubset(seen):
+        raise ValueError('Declared runtime metadata receipts are missing')
     actual_files = set()
     for file in directory.rglob('*'):
         if file.is_symlink():

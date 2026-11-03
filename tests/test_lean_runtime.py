@@ -44,6 +44,50 @@ class LeanRuntimeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             dependency_closure(['jakh_core'], addons)
 
+    def test_cleanup_rejects_excluding_a_transitive_dependency_before_writing(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source, custom, profile = self.fixture(root)
+            profile['excludedOptionalModules'] = {'base': 'An unsafe cleanup suggestion'}
+            with self.assertRaisesRegex(ValueError, 'required dependencies: base'):
+                build_runtime(source, custom, profile, root / 'unsafe')
+            self.assertFalse((root / 'unsafe').exists())
+            profile['excludedOptionalModules'] = {'unused': 'Outside current contracting scope'}
+            result = build_runtime(source, custom, profile, root / 'safe')
+            self.assertEqual(result['moduleExclusions'], profile['excludedOptionalModules'])
+            self.assertFalse((root / 'safe/vendor/odoo/addons/unused').exists())
+
+    def test_cleanup_rejects_malformed_exclusions(self):
+        for exclusions in ([], {'../web': 'unsafe'}, {'website': ''}, {'website': None}):
+            with self.subTest(exclusions=exclusions), self.assertRaises(ValueError):
+                build_lean_runtime.validate_module_exclusions({'excludedOptionalModules': exclusions}, {'base', 'web'})
+
+    def test_native_test_samples_do_not_restore_an_unused_app_or_its_models(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source, custom, profile = self.fixture(root)
+            account = source / 'odoo/addons/account'; account.mkdir()
+            (account / '__manifest__.py').write_text(repr({'depends': ['web']}))
+            mail = source / 'odoo/addons/test_mail'; (mail / 'data').mkdir(parents=True)
+            (mail / '__manifest__.py').write_text(repr({'depends': ['base']}))
+            (mail / '__init__.py').write_text('from . import models\n')
+            (mail / 'models.py').write_text('raise RuntimeError("must never be retained")\n')
+            (mail / 'data/test_mail_data.py').write_text('MAIL_TEMPLATE = "native sample"\n')
+            profile['installedModules'].append('account')
+            target = root / 'clean'
+            report = build_runtime(source, custom, profile, target)
+            retained = target / 'vendor/odoo/addons/test_mail'
+            self.assertEqual((retained / '__init__.py').read_bytes(), b'')
+            self.assertTrue((retained / 'data/test_mail_data.py').is_file())
+            self.assertFalse((retained / '__manifest__.py').exists())
+            self.assertFalse((retained / 'models.py').exists())
+            self.assertNotIn('test_mail', report['includedModules'])
+            self.assertEqual(report['testSupport'][0]['consumers'], ['account'])
+            (mail / 'data/test_mail_data.py').write_text('import os\n')
+            with self.assertRaisesRegex(ValueError, 'literal constants only'):
+                build_runtime(source, custom, profile, root / 'unsafe')
+            self.assertFalse((root / 'unsafe').exists())
+
     def test_only_known_translation_paths_are_stripped(self):
         selected = {'base', 'web'}
         self.assertEqual(exclusion(Path('odoo/addons/base/i18n/fr.po'), selected, vendor=True), 'otherLanguageCatalog')
@@ -150,6 +194,7 @@ class LeanRuntimeTests(unittest.TestCase):
             spec.loader.exec_module(entry)
             self.assertEqual(entry.application_addons('serve', target), [target / 'vendor/odoo/addons', target / 'addons'])
             self.assertEqual(entry.application_addons('init', target)[-1], target / 'bootstrap_addons')
+            self.assertEqual(entry.initialization_modules(target), ['base', 'web'])
             report = json.loads((target / 'runtime-manifest.json').read_text())
             report.pop('bootstrapMetadata')
             (target / 'runtime-manifest.json').write_text(json.dumps(report))
@@ -415,6 +460,27 @@ class LeanRuntimeTests(unittest.TestCase):
                     native_staging.validate_runtime(target, ['base', 'web', 'newly_installed'])
                 (target / 'vendor/odoo/__main__.py').write_text('changed\n')
                 with self.assertRaisesRegex(ValueError, 'changed since packaging'):
+                    native_staging.validate_runtime(target, ['base', 'web'])
+
+    def test_only_named_canonical_json_receipts_are_allowed_at_runtime_root(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source, custom, profile = self.fixture(root)
+            target = root / 'lean'
+            report = build_runtime(source, custom, profile, target)
+            report['frameworkFork'] = {'canonicalPythonPackage': 'jakh_erp',
+                'receiptPath': 'framework-fork-receipt.json', 'upstreamManifestPath': 'upstream-runtime-manifest.json'}
+            report['cleanBuildReceipt'] = 'clean-build-receipt.json'
+            for name in ('framework-fork-receipt.json', 'upstream-runtime-manifest.json', 'clean-build-receipt.json'):
+                (target / name).write_bytes(b'{}\n')
+                report['files'].append({'path': name, 'bytes': 3, 'sha256': hashlib.sha256(b'{}\n').hexdigest()})
+            (target / 'runtime-manifest.json').write_text(json.dumps(report))
+            with patch.object(native_staging, 'WORK_ROOT', root):
+                native_staging.validate_runtime(target, ['base', 'web'])
+                (target / 'unreviewed.py').write_bytes(b'pass\n')
+                report['files'].append({'path': 'unreviewed.py', 'bytes': 5, 'sha256': hashlib.sha256(b'pass\n').hexdigest()})
+                (target / 'runtime-manifest.json').write_text(json.dumps(report))
+                with self.assertRaisesRegex(ValueError, 'Unsafe'):
                     native_staging.validate_runtime(target, ['base', 'web'])
 
     def test_runtime_validation_rejects_unmanifested_code_and_missing_dependency_manifests(self):

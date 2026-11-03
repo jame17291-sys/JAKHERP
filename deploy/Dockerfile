@@ -35,11 +35,9 @@ RUN python scripts/prepare_source.py --archive /tmp/odoo.tar.gz --destination /o
     && chmod 755 /opt/odoo-source \
     && pip install --no-cache-dir -r /opt/odoo-source/odoo-20.0.post20261012/requirements.txt \
     && pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /opt/jakh/deploy/requirements-jakh.lock.txt \
-    && python scripts/build_lean_runtime.py \
-        --source /opt/odoo-source/odoo-20.0.post20261012 --addons /opt/jakh/addons \
-        --profile /opt/jakh/deploy/runtime-modules.json --destination /opt/jakh-runtime \
-    && python scripts/build_framework_fork.py \
-        --runtime /opt/jakh-runtime --destination /opt/jakh-framework-runtime \
+    && python scripts/build_clean_runtime.py \
+        --archive /tmp/odoo.tar.gz --profile /opt/jakh/deploy/runtime-modules.json \
+        --destination /opt/jakh-framework-runtime \
     && rm /tmp/odoo.tar.gz
 
 FROM runtime-base AS application

@@ -189,10 +189,10 @@ class DeploymentTests(unittest.TestCase):
     def test_container_uses_filtered_runtime_not_full_vendor_source(self):
         docker = (PACKAGE / 'deploy/Dockerfile').read_text()
         self.assertIn('AS source-builder', docker)
-        self.assertIn('scripts/build_lean_runtime.py', docker)
+        self.assertIn('scripts/build_clean_runtime.py', docker)
         self.assertIn('--profile /opt/jakh/deploy/runtime-modules.json', docker)
         final = docker.split('FROM runtime-base AS application', 1)[1]
-        self.assertIn('scripts/build_framework_fork.py', docker)
+        self.assertIn('--archive /tmp/odoo.tar.gz', docker)
         self.assertIn('COPY --from=source-builder /opt/jakh-framework-runtime /opt/jakh-runtime', final)
         self.assertNotIn('COPY addons', final)
         self.assertNotIn('/opt/odoo-source', final)
