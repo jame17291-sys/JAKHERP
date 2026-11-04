@@ -9,6 +9,12 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 ## Latest continuation checkpoint (4 November 2026)
 
+Publication of the new website and current ERP demo is **authorized**, but not performed.
+[Publication preparation](deploy/release/README-20261104.md) records the SSH role-policy
+block, prepared R13 website release, retained live assets and required ERP observations.
+The owner is logged into GitHub and Cloud Shell. Do not route a rejected remote shell
+through the browser terminal; use an authorized operator or deployment-enabled session.
+
 The public website now has a completed [November review rebuild](website/docs/REDESIGN-2026-11-04.md):
 58 EN/AR pages, current ERP evidence, prominent enquiry forms and USD 10/user/month.
 All three sign-ins and private OPS intake are preserved. This checkpoint is **not live**.
@@ -100,7 +106,7 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
   invoices/posting/payments → final account. Certificate approval, invoicing,
   posting and payment stay distinct. Keep document links, approvals, company/project
   scoping and least privilege.
-- Website offer: $7 USD/user/month, all apps; Google Cloud hosting is separate.
+- Website offer: $10 USD/user/month, all apps; Google Cloud hosting is separate.
   No invented customers, testimonials, addresses, phone numbers or compliance
   claims. Never display the private enquiry recipient or SMTP credentials.
 - Production (re-observe before any remote change): GCP project

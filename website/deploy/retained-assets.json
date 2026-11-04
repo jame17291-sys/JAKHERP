@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6, R7, R8 and R9 main assets (R9's served by R9 to R11) before future code changes. These intentionally retained files are not dead source code.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R12 main assets. R12 public bytes reverified 4 November 2026 before the R13 release. These intentionally retained files are not dead source code.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -399,6 +399,26 @@
       "path": "assets/project-5.webp",
       "bytes": 838,
       "sha256": "c19a3ded0f8025c0bbaedf50b3adb4dc0d18afe2a057d5d8442b2ba26b7b8658"
+    },
+    {
+      "path": "assets/index-DF0QcrTV.js",
+      "bytes": 497702,
+      "sha256": "942593c6e29d8f907221b7b97fe860e947bc3f69fbe88fd029cbe8d22bcbb45a"
+    },
+    {
+      "path": "assets/index-DF0QcrTV.js.gz",
+      "bytes": 141845,
+      "sha256": "039e19ed94b18d0b7f7e5e68ed3939d5dab05eed5db7744b95ab98d5ed40cb23"
+    },
+    {
+      "path": "assets/index-se5vPspt.css",
+      "bytes": 62456,
+      "sha256": "12dc65be6cefab0211941ce80dee517cca3dd58ad117f657a700ef43c24a66b1"
+    },
+    {
+      "path": "assets/index-se5vPspt.css.gz",
+      "bytes": 11666,
+      "sha256": "523d57a0bbca3edf88c09a51bb5ca540a09892a42a0596c6eb9411fc804a8898"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"
