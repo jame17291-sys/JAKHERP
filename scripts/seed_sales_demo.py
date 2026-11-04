@@ -7,7 +7,7 @@ a demonstration system (it also turns on Settings -> Demonstration database):
     from seed_sales_demo import run
     run(env, commit=False)   # rehearse and roll back; commit=True keeps it
 
-Everything is created in a NEW company, "JAKH Demo Contracting LLC" (Dubai,
+Everything is created in a NEW company, "JAKH Contracting LLC" (Dubai,
 AED, UAE chart of accounts and 5% VAT). Existing companies and their records
 are not changed; the owner is only given access to the new company. Every
 business record goes through the normal actions as named demonstration users
@@ -17,7 +17,7 @@ a frozen clock; database creation timestamps stay real. Dates follow the UAE
 calendar (uae_calendar.py): business happens Monday to Friday, never on an
 official UAE public holiday.
 
-Fictional names only; partners carry "(Demo)". No email, bank, payroll or
+Fictional names only; the database carries its demonstration marker. No email, bank, payroll or
 vendor transport is used, and nothing here is a statutory acceptance.
 """
 from datetime import datetime, time, timedelta
@@ -40,7 +40,7 @@ from uae_calendar import require_covered, working_day
 SCENARIO = 'jakh-sales-demo-v3'
 PREFIX = 'JSD'
 MANIFEST_KEY = 'jakh.sales_demo.manifest'
-COMPANY_NAME = 'JAKH Demo Contracting LLC'
+COMPANY_NAME = 'JAKH Contracting LLC'
 REQUIRED_MODULES = {'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance', 'jakh_workflow', 'jakh_branding', 'l10n_ae'}
 
 # Demonstration people: designation preset code -> fictional name.
@@ -61,16 +61,16 @@ ACTORS = {'director': 'director', 'estimator': 'estimator', 'technical': 'site_e
           'project_manager': 'project_manager', 'procurement': 'procurement', 'finance': 'cfo',
           'quality': 'quality_hse', 'planner': 'planner', 'commercial': 'quantity_surveyor', 'documents': 'document_controller'}
 
-CLIENTS = ['Crescent Bay Developments (Demo)', 'Sand Dune Properties (Demo)', 'Marina Gate Holdings (Demo)',
-           'Al Qudra Education Trust (Demo)', 'Harbour Logistics Parks (Demo)', 'Oasis Retail Group (Demo)',
-           'Silver Palm Investments (Demo)', 'Emirates Hills Homes (Demo)', 'Creekside Healthcare (Demo)', 'Desert Star Hospitality (Demo)']
-SUPPLIERS = ['Gulf Readymix Concrete (Demo)', 'Arabian Steel Rebar Trading (Demo)', 'Jebel Ali Blocks Factory (Demo)',
-             'Emirates Cement Supplies (Demo)', 'Coastal Timber & Formwork (Demo)', 'Delta Electrical Wholesale (Demo)',
-             'Falcon Plumbing Supplies (Demo)', 'Horizon Paints & Coatings (Demo)', 'Prime Glass & Aluminium (Demo)',
-             'Al Wasl Equipment Rental (Demo)', 'Safety First PPE Trading (Demo)', 'Metro Tiles & Ceramics (Demo)']
-SUBCONTRACTORS = ['Skyline MEP Contracting (Demo)', 'BlueShield Waterproofing (Demo)', 'Apex Facade Systems (Demo)',
-                  'Greenline Landscaping (Demo)', 'Precision Joinery (Demo)', 'Titan Piling & Shoring (Demo)']
-BANKS = ['Gulf Commercial Bank (Demo)', 'Emirates Trade Bank (Demo)']
+CLIENTS = ['Crescent Bay Developments', 'Sand Dune Properties', 'Marina Gate Holdings',
+           'Al Qudra Education Trust', 'Harbour Logistics Parks', 'Oasis Retail Group',
+           'Silver Palm Investments', 'Emirates Hills Homes', 'Creekside Healthcare', 'Desert Star Hospitality']
+SUPPLIERS = ['Gulf Readymix Concrete', 'Arabian Steel Rebar Trading', 'Jebel Ali Blocks Factory',
+             'Emirates Cement Supplies', 'Coastal Timber & Formwork', 'Delta Electrical Wholesale',
+             'Falcon Plumbing Supplies', 'Horizon Paints & Coatings', 'Prime Glass & Aluminium',
+             'Al Wasl Equipment Rental', 'Safety First PPE Trading', 'Metro Tiles & Ceramics']
+SUBCONTRACTORS = ['Skyline MEP Contracting', 'BlueShield Waterproofing', 'Apex Facade Systems',
+                  'Greenline Landscaping', 'Precision Joinery', 'Titan Piling & Shoring']
+BANKS = ['Gulf Commercial Bank', 'Emirates Trade Bank']
 
 # Awarded jobs. Values are AED; resource costs per BOQ unit (material, labour, equipment, subcontract).
 JOBS = [
@@ -197,7 +197,7 @@ class SalesDemo(Demo):
         if not aed.active:
             aed.sudo().active = True
         company = Company.with_context(install_demo=True).create({'name': COMPANY_NAME, 'currency_id': aed.id, 'country_id': env.ref('base.ae').id,
-                                  'city': 'Dubai', 'street': 'Office 1204, Business Bay Tower (Demo)', 'email': 'info@demo.invalid'})
+                                  'city': 'Dubai', 'street': 'Office 1204, Business Bay Tower', 'email': 'info@example.invalid'})
         owner = env.user
         owner.sudo().write({'company_ids': [Command.link(company.id)]})
         self.env = env = env(context=dict(env.context, allowed_company_ids=[company.id] + owner.company_ids.ids))
@@ -559,7 +559,7 @@ class SalesDemo(Demo):
             cost = round(budget * share * (1.30 if job['spec']['risk'] else 0.95), 2)
             # The register entries carry no internal rate, so Finance (the Director here) sets the month's
             # cost with its reason (plan E2: only Finance changes a booking's actual cost).
-            assignment.write({'actual_hours': 10, 'actual_cost': max(cost, 1), 'actual_cost_reason': 'Monthly verified plant cost (Demo)',
+            assignment.write({'actual_hours': 10, 'actual_cost': max(cost, 1), 'actual_cost_reason': 'Monthly verified plant cost',
                               'completion_reference': 'Monthly verified timesheet return'})
             assignment.action_prepare_actual()
             assignment.actual_feed_id.with_env(finance).action_accept()

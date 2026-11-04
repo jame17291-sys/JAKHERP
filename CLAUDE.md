@@ -7,7 +7,13 @@ works from several devices: commit and push finished, verified work as part of
 each task so the next device starts from it. Read this file, `AGENTS.md`,
 `handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
 
-## Latest continuation checkpoint (3 November 2026)
+## Latest continuation checkpoint (4 November 2026)
+
+The retained walkthrough now has [expanded operational samples and clean labels](docs/SAMPLE-COVERAGE.md).
+Read `handover/sample-coverage-2026-11-04/README.md` before maintaining its data.
+`scripts/expand_sales_demo.py` appends to the existing marked company; never reset
+the database or rerun the original sales setup to repair an empty screen.
+
 
 The current source also includes the [native capability integration](handover/ecosystem-2026-11-03/README.md)
 and [dependency-aware source cleanup](docs/CLEAN-RUNTIME.md). Use

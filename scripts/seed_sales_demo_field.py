@@ -18,13 +18,13 @@ except ImportError:  # Odoo's requirements provide Pillow
 SKY, SAND, CONCRETE, STEEL, INK = (138, 180, 214), (222, 196, 150), (176, 176, 170), (84, 92, 104), (33, 37, 41)
 # Snags found on each job, in the trade of that job's subcontractor (who fixes them).
 SNAGS = {
-    'Skyline MEP Contracting (Demo)': ['Leaking pipe joint under kitchen sink, villa 7', 'Socket outlet not working, villa 12 bedroom',
+    'Skyline MEP Contracting': ['Leaking pipe joint under kitchen sink, villa 7', 'Socket outlet not working, villa 12 bedroom',
                                        'Ceiling access panel missing, villa 3'],
-    'BlueShield Waterproofing (Demo)': ['Damp patch below roof slab, level 4 corridor', 'Membrane lap not sealed at podium',
+    'BlueShield Waterproofing': ['Damp patch below roof slab, level 4 corridor', 'Membrane lap not sealed at podium',
                                         'Water ponding on balcony, flat 302'],
-    'Apex Facade Systems (Demo)': ['Cladding panel dented at gridline C', 'Sealant gap at cladding joint, north elevation',
+    'Apex Facade Systems': ['Cladding panel dented at gridline C', 'Sealant gap at cladding joint, north elevation',
                                    'Flashing loose above roller shutter 2'],
-    'Greenline Landscaping (Demo)': ['Paving slab rocking at main entrance', 'Planter drain blocked, courtyard',
+    'Greenline Landscaping': ['Paving slab rocking at main entrance', 'Planter drain blocked, courtyard',
                                      'Kerb edge chipped at bus drop-off'],
 }
 
@@ -104,7 +104,7 @@ def delivery_note(number, supplier, order, item, quantity, unit, day):
     draw.rectangle([30, 30, 670, 870], outline=INK, width=3)
     draw.text((60, 60), _plain(supplier), fill=INK, font=_font(24))
     draw.text((60, 100), _plain('DELIVERY NOTE  ' + number), fill=INK, font=_font(30))
-    rows = [('Date', day.strftime('%d %b %Y')), ('Purchase order', order), ('Deliver to', 'Site store (Demo)')]
+    rows = [('Date', day.strftime('%d %b %Y')), ('Purchase order', order), ('Deliver to', 'Site store')]
     for index, (label, value) in enumerate(rows):
         draw.text((60, 170 + index * 36), _plain(label), fill=(90, 90, 90), font=_font(18))
         draw.text((260, 170 + index * 36), _plain(value), fill=INK, font=_font(18))
@@ -269,10 +269,10 @@ class FieldDemo:
         director = demo.actor_env('director')
         demo.env['ir.config_parameter'].sudo().set_bool('jakh_branding.demonstration_database', True)
         client = tower['contract'].partner_id
-        client_contact = director['res.partner'].create({'name': 'Rania Saeed (Demo)', 'parent_id': client.id, 'type': 'contact', 'company_id': demo.company.id,
+        client_contact = director['res.partner'].create({'name': 'Rania Saeed', 'parent_id': client.id, 'type': 'contact', 'company_id': demo.company.id,
                                                          'function': "Client's representative"})
         sub_partner = tower['agreement'].partner_id
-        sub_contact = director['res.partner'].create({'name': 'Vinod Pillai (Demo)', 'parent_id': sub_partner.id, 'type': 'contact', 'company_id': demo.company.id,
+        sub_contact = director['res.partner'].create({'name': 'Vinod Pillai', 'parent_id': sub_partner.id, 'type': 'contact', 'company_id': demo.company.id,
                                                       'function': 'Commercial manager'})
         ViewAs = demo.env['jakh.view.as']
         client_user = ViewAs._prepare_portal_persona('portal.client', client_contact)
@@ -338,17 +338,17 @@ class FieldDemo:
         pm, documents = demo.actor_env('project_manager'), demo.actor_env('documents')
         project = tower['project']
         Partner = director['res.partner']
-        firm = Partner.create({'name': 'Al Noor Engineering Consultants (Demo)', 'is_company': True, 'company_id': demo.company.id})
-        mep_firm = Partner.create({'name': 'Coastline MEP Consultants (Demo)', 'is_company': True, 'company_id': demo.company.id})
-        resident = Partner.create({'name': 'Omar Haddad (Demo)', 'parent_id': firm.id, 'type': 'contact', 'company_id': demo.company.id,
+        firm = Partner.create({'name': 'Al Noor Engineering Consultants', 'is_company': True, 'company_id': demo.company.id})
+        mep_firm = Partner.create({'name': 'Coastline MEP Consultants', 'is_company': True, 'company_id': demo.company.id})
+        resident = Partner.create({'name': 'Omar Haddad', 'parent_id': firm.id, 'type': 'contact', 'company_id': demo.company.id,
                                    'function': 'Resident Engineer'})
-        mep_contact = Partner.create({'name': 'Priya Nair (Demo)', 'parent_id': mep_firm.id, 'type': 'contact', 'company_id': demo.company.id,
-                                      'function': 'MEP sub-consultant', 'email': 'mep.subconsultant.demo@example.com'})
+        mep_contact = Partner.create({'name': 'Priya Nair', 'parent_id': mep_firm.id, 'type': 'contact', 'company_id': demo.company.id,
+                                      'function': 'MEP sub-consultant', 'email': 'mep.subconsultant@example.com'})
         engineer_user = demo.env['jakh.view.as']._prepare_portal_persona('portal.consultant', resident)
-        mep = director['jakh.discipline'].create({'name': 'MEP services (Demo)', 'code': 'DEMO-MEP', 'company_id': demo.company.id})
+        mep = director['jakh.discipline'].create({'name': 'MEP services', 'code': 'DEMO-MEP', 'company_id': demo.company.id})
         with demo.at(working_day(demo.real_today - timedelta(days=40))):
-            engineer = self.appoint(tower, firm, 'engineer', 'Engineer appointment AN-001 (Demo)')
-            sub_consultant = self.appoint(tower, mep_firm, 'sub_consultant', 'MEP sub-consultancy CM-014 (Demo)')
+            engineer = self.appoint(tower, firm, 'engineer', 'Engineer appointment AN-001')
+            sub_consultant = self.appoint(tower, mep_firm, 'sub_consultant', 'MEP sub-consultancy CM-014')
             engineer_member = self.grant(engineer, resident, 'reviewer')
             mep_member = self.grant(sub_consultant, mep_contact, 'reviewer', mep, mep_contact.email)
         Response = demo.env['jakh.client.response']
@@ -403,13 +403,13 @@ class FieldDemo:
                 engineer_says._jakh_respond(record.sudo(), 'review', 'coded', comment, member=engineer_member.sudo(), review_code=code)
                 record.with_env(documents).action_apply_code()
 
-        method = submittal(30, 'DEMO-MS-001', 'Method statement: post-tensioned slabs (Demo)', 'method')
+        method = submittal(30, 'DEMO-MS-001', 'Method statement: post-tensioned slabs', 'method')
         review(method, 22, 'A')
         method.with_env(pm).action_close()
-        pipes = submittal(26, 'DEMO-MAT-001', 'Material submittal: chilled water pipework (Demo)', 'submittal')
+        pipes = submittal(26, 'DEMO-MAT-001', 'Material submittal: chilled water pipework', 'submittal')
         review(pipes, 15, 'C', 'Submit the pressure rating certificate and the insulation data sheet.')
-        resubmitted = submittal(6, 'DEMO-MAT-001', 'Material submittal: chilled water pipework (Demo)', 'submittal', '01', pipes)
-        pending = submittal(2, 'DEMO-MAT-002', 'Material submittal: waterproofing membrane (Demo)', 'submittal')
+        resubmitted = submittal(6, 'DEMO-MAT-001', 'Material submittal: chilled water pipework', 'submittal', '01', pipes)
+        pending = submittal(2, 'DEMO-MAT-002', 'Material submittal: waterproofing membrane', 'submittal')
         for key, record in (('portal_rfi_overdue', late), ('portal_rfi_answered', answered), ('portal_rfi_mep', mep_rfi),
                             ('portal_submittal_closed', method), ('portal_submittal_resubmitted', resubmitted),
                             ('portal_submittal_pending', pending)):

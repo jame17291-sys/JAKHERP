@@ -9,7 +9,7 @@ from seed_construction_demo import RecoveryRejected
 
 
 def seed_plant_examples(demo):
-    if demo.company.name != 'JAKH Demo Contracting LLC':
+    if demo.company.name not in {'JAKH Contracting LLC', 'JAKH Demo Contracting LLC'}:
         raise RecoveryRejected('Plant examples belong only to the fictional sales demonstration.')
     director = demo.actor_env('director')
     pm = demo.actor_env('project_manager')
@@ -20,14 +20,14 @@ def seed_plant_examples(demo):
     project, wbs = job['project'], job['wbs_list'][0]
     today = demo.real_today
     category = demo.env.ref('jakh_resources.equipment_type_excavators')
-    machine = plant['maintenance.equipment'].create({'name': 'Excavator ready for mobilisation (Demo)',
+    machine = plant['maintenance.equipment'].create({'name': 'Excavator ready for mobilisation',
         'company_id': demo.company.id, 'category_id': category.id, 'serial_no': 'JSD-PL-EXAMPLE'})
     rate = director['jakh.equipment.rate'].create({'category_id': category.id, 'unit_rate': 100,
-        'basis': 'day', 'date_from': today, 'note': 'Internal hire practice rate (Demo)'})
+        'basis': 'day', 'date_from': today, 'note': 'Internal hire practice rate'})
     rate.action_submit()
     rate.with_env(finance).action_approve()
     need = pm['jakh.equipment.request'].create({'project_id': project.id, 'wbs_id': wbs.id,
-        'required_date': today, 'reason': 'Excavation for site establishment (Demo)',
+        'required_date': today, 'reason': 'Excavation for site establishment',
         'line_ids': [Command.create({'equipment_category_id': category.id, 'wbs_id': wbs.id,
             'date_from': today, 'date_to': today + timedelta(days=7)})]})
     transfer = plant['jakh.equipment.transfer'].create({'company_id': demo.company.id, 'to_project_id': project.id,
@@ -35,16 +35,16 @@ def seed_plant_examples(demo):
         'line_ids': [Command.create({'equipment_id': machine.id})]})
     plan = pm['jakh.mobilisation.plan'].create({'project_id': project.id, 'contract_id': job['contract'].id,
         'wbs_id': wbs.id, 'mobilisation_date': today, 'duration_months': 3,
-        'item_ids': [Command.create({'name': 'Excavator for site establishment (Demo)',
+        'item_ids': [Command.create({'name': 'Excavator for site establishment',
             'equipment_category_id': category.id, 'wbs_id': wbs.id, 'unit_cost': 100})]})
-    product_category = demo.env['product.category'].create({'name': 'Plant hire services (Demo)',
+    product_category = demo.env['product.category'].create({'name': 'Plant hire services',
         'jakh_tracking_class': 'service', 'jakh_cost_type': 'equipment'})
-    product = demo.env['product.product'].create({'name': 'Excavator hired for site works (Demo)',
+    product = demo.env['product.product'].create({'name': 'Excavator hired for site works',
         'type': 'service', 'categ_id': product_category.id})
-    request = pm['jakh.purchase.request'].create({'name': 'Short excavator hire (Demo)', 'project_id': project.id,
-        'wbs_id': wbs.id, 'required_date': today, 'material_plan_reference': 'Plant practice example (Demo)',
+    request = pm['jakh.purchase.request'].create({'name': 'Short excavator hire', 'project_id': project.id,
+        'wbs_id': wbs.id, 'required_date': today, 'material_plan_reference': 'Plant practice example',
         'supplier_id': demo.suppliers[-1].id,
-        'line_ids': [Command.create({'name': 'Five-day excavator hire (Demo)', 'product_id': product.id,
+        'line_ids': [Command.create({'name': 'Five-day excavator hire', 'product_id': product.id,
             'uom_id': product.uom_id.id, 'jakh_acquisition': 'hire', 'hire_units': 1,
             'hire_from': today, 'hire_to': today + timedelta(days=4), 'hire_rate_basis': 'day'})]})
     buyer['jakh.purchase.request.cost'].create({'line_id': request.line_ids.id, 'unit_price': 100})

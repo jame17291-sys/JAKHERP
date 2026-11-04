@@ -63,13 +63,14 @@ class UaeCalendar(unittest.TestCase):
         self.assertIn("'hr_work_entry.uae_public_holiday_entry_type'", resources)
 
     def test_portal_seed_dates_are_working_days_and_parties_are_fictional(self):
-        """The consultant portal seed: every frozen date is a UAE working day and every firm is marked Demo."""
+        """The consultant portal seed: every frozen date is a UAE working day and fictional firms use clean presentation labels."""
         text = (PACKAGE / 'scripts/seed_sales_demo_field.py').read_text()
         start, end = text.index('    def portals(self, tower):'), text.index('def diary_photos(')
         portals = text[start:end]
-        self.assertIn('Al Noor Engineering Consultants (Demo)', portals)
-        self.assertIn('Coastline MEP Consultants (Demo)', portals)
+        self.assertIn('Al Noor Engineering Consultants', portals)
+        self.assertIn('Coastline MEP Consultants', portals)
         self.assertIn("_prepare_portal_persona('portal.consultant'", portals)
+        self.assertIn('jakh_branding.demonstration_database', portals)
         frozen = re.findall(r'demo\.at\(([^\n]+)', portals)
         self.assertGreaterEqual(len(frozen), 8)
         for call in frozen:
@@ -77,10 +78,10 @@ class UaeCalendar(unittest.TestCase):
                 self.assertTrue(call.startswith('working_day('), call)
         for name in re.findall(r"'name': '([^']+)', 'is_company': True", portals):
             with self.subTest(name=name):
-                self.assertTrue(name.endswith('(Demo)'), name)
+                self.assertNotRegex(name, r'(?i)\bdemo\b')
         for name in re.findall(r"'name': '([^']+)', 'parent_id'", portals):
             with self.subTest(name=name):
-                self.assertTrue(name.endswith('(Demo)'), name)
+                self.assertNotRegex(name, r'(?i)\bdemo\b')
 
 
 if __name__ == '__main__':

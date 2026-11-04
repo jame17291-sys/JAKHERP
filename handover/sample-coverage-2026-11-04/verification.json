@@ -1,0 +1,498 @@
+{
+  "date": "2026-11-04",
+  "scope": "retained local fictional sales walkthrough; no production deployment",
+  "baseline_source": "b6067256415206e2806f59c9ffef09ebbadc3687",
+  "native_engine": "20.0-20261012",
+  "installed_module_changes": 0,
+  "menu_actions_audited": 342,
+  "initial_empty_menu_actions": 94,
+  "remaining_empty_menu_actions": 29,
+  "newly_populated_menu_actions": 65,
+  "new_sample_record_groups": 106,
+  "cleaned_presentation_fields": 67,
+  "original_financial_integrity": {
+    "original_rows": {
+      "account_move": 393,
+      "account_move_line": 931,
+      "jakh_project_control_entry": 1019
+    },
+    "accounting_and_project_facts_unchanged": true,
+    "invoice_partner_labels_updated": 207
+  },
+  "saved_record_ids_valid": true,
+  "training_assignments": 27,
+  "role_owned_report_snapshots": 15,
+  "original_attachment_files": 818,
+  "original_attachment_hashes_preserved": true,
+  "backup": {
+    "private_preapply_and_postupdate_database_and_filestore": true,
+    "restore_into_separate_empty_databases_verified": true,
+    "published_in_git": false
+  },
+  "tests": {
+    "portable": 533,
+    "portable_passed": true,
+    "frontend_entrypoints": 14,
+    "frontend_passed": true,
+    "frontend_native_sections_exercised": true,
+    "native_workflow_rehearsal": true,
+    "saved_copy_verified": true,
+    "repeat_call_created_no_duplicate_examples": true,
+    "existing_862_native_test_baseline": "previous clean-runtime acceptance; not rerun over retained data"
+  },
+  "browser_verified": [
+    "subcontract amendment",
+    "returnable custody",
+    "actual preview user training",
+    "actual preview user expenses",
+    "plant utilisation in English and Arabic",
+    "CFO report inbox",
+    "current portfolio snapshot dated 2026-11-04"
+  ],
+  "personal_preview_account_and_original_language_restored": true,
+  "newly_populated_screens": [
+    {
+      "model": "crm.tag",
+      "menu": "CRM & Opportunities / Configuration / Pipeline / Tags",
+      "records": 1
+    },
+    {
+      "model": "product.supplierinfo",
+      "menu": "Procurement / Purchasing / Configuration / Vendor Pricelists",
+      "records": 1
+    },
+    {
+      "model": "sale.order.template",
+      "menu": "Sales & Quotations / Configuration / Sales Orders / Templates",
+      "records": 1
+    },
+    {
+      "model": "jakh.schedule.activity",
+      "menu": "Projects & Budgets / Schedule / Schedule activities",
+      "records": 17
+    },
+    {
+      "model": "fleet.vehicle.odometer.report",
+      "menu": "Plant & Equipment / Fleet & Vehicles / Reporting / Odometers",
+      "records": 146
+    },
+    {
+      "model": "account.bank.statement.line",
+      "menu": "Finance & Accounting / Reporting / Management / Cashflow Analysis",
+      "records": 1
+    },
+    {
+      "model": "jakh.tender.clarification",
+      "menu": "Tender & Estimating / Tender clarifications",
+      "records": 1
+    },
+    {
+      "model": "jakh.schedule.import",
+      "menu": "Projects & Budgets / Schedule / Schedule imports (P6 / MS Project)",
+      "records": 5
+    },
+    {
+      "model": "hr.work.location",
+      "menu": "People & HR / Configuration / Employee / Work Locations",
+      "records": 1
+    },
+    {
+      "model": "jakh.boq.import.batch",
+      "menu": "Tender & Estimating / BOQ workbook intake",
+      "records": 1
+    },
+    {
+      "model": "crm.team.member",
+      "menu": "CRM & Opportunities / Configuration / Teams Members",
+      "records": 1
+    },
+    {
+      "model": "stock.storage.category",
+      "menu": "Stores & Inventory / Inventory / Configuration / Warehouse Management / Storage Categories",
+      "records": 1
+    },
+    {
+      "model": "jakh.approval.delegation",
+      "menu": "My Work / Delegations",
+      "records": 1
+    },
+    {
+      "model": "project.role",
+      "menu": "Projects & Budgets / Projects / Configuration / Project Roles",
+      "records": 1
+    },
+    {
+      "model": "jakh.material.request.batch",
+      "menu": "Stores & Inventory / Material requests (several items)",
+      "records": 1
+    },
+    {
+      "model": "calendar.event.type",
+      "menu": "Settings & Administration / Settings / Technical / Calendar / Tags",
+      "records": 1
+    },
+    {
+      "model": "fleet.vehicle.model.category",
+      "menu": "Plant & Equipment / Fleet & Vehicles / Configuration / Models / Categories",
+      "records": 1
+    },
+    {
+      "model": "fleet.vehicle.odometer",
+      "menu": "Plant & Equipment / Fleet & Vehicles / Fleet / Odometers",
+      "records": 5
+    },
+    {
+      "model": "hr.employee.category",
+      "menu": "People & HR / Configuration / Employee / Tags",
+      "records": 1
+    },
+    {
+      "model": "project.tags",
+      "menu": "Projects & Budgets / Projects / Configuration / Tags",
+      "records": 1
+    },
+    {
+      "model": "stock.package.type",
+      "menu": "Stores & Inventory / Inventory / Configuration / Delivery / Package Types",
+      "records": 1
+    },
+    {
+      "model": "purchase.requisition",
+      "menu": "Procurement / Purchasing / Orders / Purchase Agreements",
+      "records": 1
+    },
+    {
+      "model": "jakh.approval.rule",
+      "menu": "Settings & Administration / Approvals / Approval rules",
+      "records": 1
+    },
+    {
+      "model": "jakh.cashflow.policy",
+      "menu": "Finance & Accounting / Finance set-up / Cash-flow accounting policies",
+      "records": 1
+    },
+    {
+      "model": "jakh.resource.charge",
+      "menu": "Plant & Equipment / Hire charges / Internal hire charges",
+      "records": 1
+    },
+    {
+      "model": "jakh.training.assignment",
+      "menu": "People & HR / Training & induction / Training & renewals",
+      "records": 1
+    },
+    {
+      "model": "jakh.material.return",
+      "menu": "Stores & Inventory / Material returns",
+      "records": 1
+    },
+    {
+      "model": "hr.employee.skill.report",
+      "menu": "People & HR / Reporting / Skills Inventory",
+      "records": 1
+    },
+    {
+      "model": "jakh.contract.boq.revision",
+      "menu": "Commercial / Contracts & measured BOQ / BOQ revisions",
+      "records": 1
+    },
+    {
+      "model": "jakh.equipment.meter.reading",
+      "menu": "Plant & Equipment / Maintenance / Meter readings",
+      "records": 4
+    },
+    {
+      "model": "jakh.claim",
+      "menu": "Commercial / Claims",
+      "records": 1
+    },
+    {
+      "model": "fleet.vehicle.tag",
+      "menu": "Plant & Equipment / Fleet & Vehicles / Configuration / Vehicle / Tags",
+      "records": 1
+    },
+    {
+      "model": "jakh.approval.request",
+      "menu": "Settings & Administration / Approvals / Approval history",
+      "records": 1
+    },
+    {
+      "model": "jakh.project.budget.revision",
+      "menu": "Projects & Budgets / WBS & Budgets / Budget revisions",
+      "records": 1
+    },
+    {
+      "model": "jakh.subcontract.amendment",
+      "menu": "Subcontracts / Subcontract order amendments",
+      "records": 1
+    },
+    {
+      "model": "jakh.equipment.diary.hours",
+      "menu": "Plant & Equipment / Hire charges / Plant hours from site diaries",
+      "records": 4
+    },
+    {
+      "model": "jakh.plant.utilisation",
+      "menu": "Plant & Equipment / Analysis / Plant utilisation and idle",
+      "records": 4
+    },
+    {
+      "model": "jakh.implementation.import",
+      "menu": "Settings & Administration / Implementation workbook",
+      "records": 1
+    },
+    {
+      "model": "jakh.cost.snapshot",
+      "menu": "Reports / Commercial & cash / WIP schedule",
+      "records": 5
+    },
+    {
+      "model": "jakh.cost.allocation",
+      "menu": "Projects & Budgets / Overhead allocation",
+      "records": 1
+    },
+    {
+      "model": "stock.picking.batch",
+      "menu": "Stores & Inventory / Inventory / Operations / Jobs / Batch Transfers",
+      "records": 1
+    },
+    {
+      "model": "jakh.returnable.writedown",
+      "menu": "Plant & Equipment / Hire charges / Write-down of returnable items",
+      "records": 1
+    },
+    {
+      "model": "jakh.plant.recovery",
+      "menu": "Plant & Equipment / Analysis / Plant recovery vs ownership cost",
+      "records": 1
+    },
+    {
+      "model": "jakh.integration.binding",
+      "menu": "Settings & Administration / P6 / Jisr source mappings",
+      "records": 1
+    },
+    {
+      "model": "jakh.integration.event",
+      "menu": "Settings & Administration / Integration inbox",
+      "records": 1
+    },
+    {
+      "model": "jakh.project.cash.forecast",
+      "menu": "Projects & Budgets / WBS & Budgets / Project cash forecasts",
+      "records": 10
+    },
+    {
+      "model": "jakh.subcontract.service.reversal",
+      "menu": "Subcontracts / Subcontract work corrections",
+      "records": 1
+    },
+    {
+      "model": "jakh.landed.cost",
+      "menu": "Procurement / Landed costs",
+      "records": 1
+    },
+    {
+      "model": "jakh.fixed.asset",
+      "menu": "Finance & Accounting / Accounting / Fixed assets",
+      "records": 1
+    },
+    {
+      "model": "jakh.material.return",
+      "menu": "Finance & Accounting / Accounting / Salvage credits",
+      "records": 1
+    },
+    {
+      "model": "jakh.returnable.writeoff",
+      "menu": "Plant & Equipment / Register / Lost or damaged items",
+      "records": 1
+    },
+    {
+      "model": "jakh.prelims.recovery",
+      "menu": "Reports / Project cost & forecast / Preliminaries recovery",
+      "records": 1
+    },
+    {
+      "model": "jakh.plant.fuel.issue",
+      "menu": "Stores & Inventory / Inventory / Operations / Fuel issued to plant",
+      "records": 1
+    },
+    {
+      "model": "jakh.training.assignment",
+      "menu": "My Work / My training",
+      "records": 1
+    },
+    {
+      "model": "hr.work.location",
+      "menu": "Calendar / Configuration / Work Locations",
+      "records": 1
+    },
+    {
+      "model": "jakh.report.schedule",
+      "menu": "Reports / Scheduled reports",
+      "records": 4
+    },
+    {
+      "model": "jakh.cost.snapshot",
+      "menu": "Reports / Project cost & forecast / Month-end cost history",
+      "records": 5
+    },
+    {
+      "model": "jakh.plant.custody",
+      "menu": "Plant & Equipment / Analysis / Tool and returnable custody",
+      "records": 1
+    },
+    {
+      "model": "jakh.demobilisation.return",
+      "menu": "Projects & Budgets / Mobilisation / Demobilisation returns, off-hire and write-offs",
+      "records": 1
+    },
+    {
+      "model": "calendar.event.type",
+      "menu": "Calendar / Configuration / Tags",
+      "records": 1
+    },
+    {
+      "model": "jakh.earned.value",
+      "menu": "Reports / Project cost & forecast / Earned value and S-curve",
+      "records": 15
+    },
+    {
+      "model": "jakh.plant.recharge.log",
+      "menu": "Plant & Equipment / Analysis / Internal recharge and transfer log",
+      "records": 2
+    },
+    {
+      "model": "hr.resume.line",
+      "menu": "People & HR / Learning / Training Attendances",
+      "records": 1
+    },
+    {
+      "model": "stock.lot",
+      "menu": "Stores & Inventory / Inventory / Products / Lots / Serial Numbers",
+      "records": 1
+    },
+    {
+      "model": "stock.package",
+      "menu": "Stores & Inventory / Inventory / Products / Packages",
+      "records": 1
+    }
+  ],
+  "remaining_empty_screens": [
+    {
+      "model": "crm.iap.lead.mining.request",
+      "menu": "CRM & Opportunities / Configuration / Lead Generation / Lead Mining Requests"
+    },
+    {
+      "model": "privacy.log",
+      "menu": "Settings & Administration / Settings / Technical / Privacy / Privacy Logs"
+    },
+    {
+      "model": "sms.sms",
+      "menu": "Settings & Administration / Settings / Technical / Phone / SMS / SMS"
+    },
+    {
+      "model": "spreadsheet.dashboard.favorite.filters",
+      "menu": "Settings & Administration / Settings / Technical / Dashboards / User-defined Dashboard Filters"
+    },
+    {
+      "model": "hr.leave.accrual.plan",
+      "menu": "Time Off / Configuration / Accrual Plans"
+    },
+    {
+      "model": "quotation.document",
+      "menu": "Sales & Quotations / Configuration / Sales Orders / Headers/Footers"
+    },
+    {
+      "model": "phone.blacklist",
+      "menu": "Settings & Administration / Settings / Technical / Phone / SMS / Phone Blacklist"
+    },
+    {
+      "model": "crm.activity.report",
+      "menu": "CRM & Opportunities / Reporting / Activities"
+    },
+    {
+      "model": "hr.leave.mandatory.day",
+      "menu": "Time Off / Configuration / Mandatory Days"
+    },
+    {
+      "model": "payment.provider",
+      "menu": "Finance & Accounting / Configuration / Online Payments"
+    },
+    {
+      "model": "fetchmail.server",
+      "menu": "Settings & Administration / Settings / Technical / Email / Incoming Mail Servers"
+    },
+    {
+      "model": "account.journal.group",
+      "menu": "Finance & Accounting / Configuration / Accounting / Multi-Ledger"
+    },
+    {
+      "model": "stock.putaway.rule",
+      "menu": "Stores & Inventory / Inventory / Configuration / Warehouse Management / Putaway Rules"
+    },
+    {
+      "model": "account.cash.rounding",
+      "menu": "Finance & Accounting / Configuration / Accounting / Rounding Methods"
+    },
+    {
+      "model": "discuss.category",
+      "menu": "Team Discussions / Configuration / Categories"
+    },
+    {
+      "model": "account.analytic.distribution.model",
+      "menu": "Finance & Accounting / Configuration / Analytic Accounting / Analytic Distribution Models"
+    },
+    {
+      "model": "jakh.meeting.recording.consent",
+      "menu": "Team Discussions / Configuration / Meeting recording / Recording consents"
+    },
+    {
+      "model": "discuss.call.history",
+      "menu": "Team Discussions / Call History"
+    },
+    {
+      "model": "rating.rating",
+      "menu": "Settings & Administration / Settings / Technical / Discuss / Ratings"
+    },
+    {
+      "model": "spreadsheet.dashboard.share",
+      "menu": "Settings & Administration / Dashboard configuration / Share links"
+    },
+    {
+      "model": "payment.provider",
+      "menu": "Sales & Quotations / Configuration / Payments"
+    },
+    {
+      "model": "jakh.production.readiness",
+      "menu": "Settings & Administration / Production readiness"
+    },
+    {
+      "model": "jakh.report.inbox",
+      "menu": "My Work / My Approvals / My scheduled reports"
+    },
+    {
+      "model": "jakh.mcp.grant",
+      "menu": "Settings & Administration / AI connections"
+    },
+    {
+      "model": "jakh.ai.review",
+      "menu": "Settings & Administration / AI reviews"
+    },
+    {
+      "model": "rating.rating",
+      "menu": "Projects & Budgets / Projects / Reporting / Customer Ratings"
+    },
+    {
+      "model": "discuss.channel.rtc.session",
+      "menu": "Settings & Administration / Settings / Technical / Discuss / RTC sessions"
+    },
+    {
+      "model": "discuss.gif.favorite",
+      "menu": "Settings & Administration / Settings / Technical / Discuss / GIF favorite"
+    },
+    {
+      "model": "digest.digest",
+      "menu": "Settings & Administration / Settings / Technical / Email / Digest Emails"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+# Sample data and clean record labels
+
+The retained sales walkthrough is extended by `scripts/expand_sales_demo.py`.
+It appends examples to the existing marked sales database; it does not reset a
+company, replace practice work or rerun the original sales seeder.
+
+The original sales seed now creates natural company, partner, plant and document
+names. The database-level demonstration flag remains the authority that the
+contents are fictional. Technical scenario keys, document numbers and external
+source identifiers remain stable.
+
+## Safe application
+
+1. Select exactly the company recorded by `jakh.sales_demo.manifest` using the
+   normal enrolled platform owner. Never use a superuser business environment.
+2. Stop HTTP and cron writers and make a coordinated private database and
+   filestore backup. Do not publish either in GitHub.
+3. Restore that checkpoint into a separate empty database and copy its matching
+   filestore. Preserve the restored flags; never forge enrollment markers.
+4. In a dedicated ORM cursor call `expand_sales_demo.run(env)`. It defaults to
+   rollback. Review the returned record inventory and financial integrity checks.
+5. Rehearse `run(env, commit=True)` on the copy; reopen it and repeat the call.
+   A completed manifest is read and its IDs checked instead of creating duplicates.
+6. Apply with explicit `commit=True` to the stopped, backed-up retained database.
+   Take a matching post-update checkpoint, restart HTTP, and inspect the screens.
+
+For a later preview administrator, `refresh_personal_examples(env, commit=True)`
+adds only that account’s missing personal examples. Its default also rolls back.
+
+The entry point rejects unmarked databases, the wrong company, a superuser
+business caller and concurrent database clients. It makes no network or SMTP
+calls. All new business transactions use native role checks and workflow actions.
+The operation uses one savepoint and final commit. A failed operation rolls back
+its business changes. PostgreSQL sequence gaps from rehearsal are expected.
+
+## Examples
+
+- Scheduling: local P6-shaped XML imports matched to awarded work packages;
+  activities do not overwrite the previously accepted progress baseline.
+- Commercial: tender clarification, populated CSV BOQ intake preview, claims,
+  proposed BOQ revision, subcontract amendment and service correction.
+- Review: a project-scoped approval route, pending budget review and future
+  leave delegation between existing authorized designations.
+- Stores: multi-product request workspace, draft material return, supplier prices,
+  blanket agreement, pallet/lot records and a receiving batch.
+- Plant: named generator, approved bookings and diary hours, meter readings,
+  accepted monthly internal hire, fuel request, returnable receipt and approved
+  transfer, custody, pending condition review and calculated write-down.
+- Finance: approved month-end snapshots, cash forecasts, preliminaries budget,
+  fixed asset and depreciation schedule, overhead and landed-cost workspaces,
+  cash classification draft and manual bank reconciliation example.
+- People: role-owned induction assignments, administrator and preview-account learning/expense drafts, work location,
+  ordinary skills/experience and fleet odometer readings.
+- Reports: generated project pack, plant, preliminaries and portfolio deliveries,
+  calculated separately under each recipient's permissions. Schedules are paused
+  after the example run. Use the existing **View as** designation control for a
+  recipient's **My scheduled reports**; an administrator has no assigned preset.
+
+The generator's recovery needs the plant cost centre; returnables need a yard and
+project cost target. These empty settings are filled, never replaced. Stock,
+accounting and report records retain links to their actual native sources.
+
+## Label migration and integrity
+
+The expansion removes standalone `Demo` markers from an explicit allowlist of
+presentation fields, including names, subjects, brief descriptions and synthetic
+contact placeholders. It leaves **Demobilisation** and **Demonstration** intact.
+A normal ORM edit is attempted first. Where a submitted title is locked, a bounded
+one-time title migration retains its original value in the private database
+manifest. It does not loosen runtime edit permissions or change approval states,
+controlled file contents, document identifiers or accounting references.
+
+Every existing journal entry, journal line and project-control entry is compared
+before and after. Only a supplier's expected cleaned display name on an existing
+invoice and its write metadata may propagate; no other original financial field
+may change. New sample movements and costs are additional native records.
+
+Live service credentials, call/consent history, customer ratings, public share
+links, AI access grants and production-readiness acceptance are not fabricated.
+Optional policy/configuration screens may remain unconfigured. The coverage
+receipt distinguishes those screens from the operational examples.

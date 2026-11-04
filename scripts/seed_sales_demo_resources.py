@@ -117,9 +117,9 @@ OPEN_BREAKDOWNS = [
     (1, 1, 2, 'Slew ring noise under load', '3'),
 ]
 # Vehicles: (model key, plate, driver staff name or designation code, purchase value AED).
-MODELS = {'pickup': ('Double-cab pickup 4x4', 'Falcon Motors (Demo)', 'car', 5),
-          'bus': ('Staff bus 66 seats', 'Gulf Coachworks (Demo)', 'other', 66),
-          'tanker': ('Water tanker 5,000 gallons', 'Oasis Trucks (Demo)', 'other', 2)}
+MODELS = {'pickup': ('Double-cab pickup 4x4', 'Falcon Motors', 'car', 5),
+          'bus': ('Staff bus 66 seats', 'Gulf Coachworks', 'other', 66),
+          'tanker': ('Water tanker 5,000 gallons', 'Oasis Trucks', 'other', 2)}
 VEHICLES = [
     ('pickup', 'DXB K 48213', 'site_engineer', 135000), ('pickup', 'DXB K 48214', 'Bilal Chaudhry', 135000),
     ('pickup', 'DXB L 51907', 'Ramesh Pillai', 128000), ('pickup', 'DXB L 51908', 'Hamza Tariq', 128000),
@@ -418,9 +418,9 @@ class Resources:
         demo, env, company = self.demo, self.plant, self.company
         # Vendors are master data: the director adds them, as for the other suppliers.
         partner = demo.actor_env('director')['res.partner'].create
-        workshop = partner({'name': 'Al Quoz Auto Workshop (Demo)', 'is_company': True, 'company_id': company.id, 'supplier_rank': 1})
-        insurer = partner({'name': 'Sandstone Insurance (Demo)', 'is_company': True, 'company_id': company.id, 'supplier_rank': 1})
-        lessor = partner({'name': 'Dunes Fleet Leasing (Demo)', 'is_company': True, 'company_id': company.id, 'supplier_rank': 1})
+        workshop = partner({'name': 'Al Quoz Auto Workshop', 'is_company': True, 'company_id': company.id, 'supplier_rank': 1})
+        insurer = partner({'name': 'Sandstone Insurance', 'is_company': True, 'company_id': company.id, 'supplier_rank': 1})
+        lessor = partner({'name': 'Dunes Fleet Leasing', 'is_company': True, 'company_id': company.id, 'supplier_rank': 1})
         Type = env['fleet.service.type']
         kinds = {key: Type.create({'name': name, 'category': category, 'company_id': company.id}) for key, name, category in (
             ('service', 'Periodic service', 'service'), ('tyres', 'Tyre replacement', 'service'),
