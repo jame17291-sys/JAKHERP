@@ -3,11 +3,13 @@ FROM python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc07
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
     PYTHONPATH=/opt/jakh-runtime/vendor \
     PATH="/opt/jakh-rtlcss/node_modules/.bin:${PATH}"
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Reserve the runtime identity before packages create their own service accounts.
+RUN groupadd --gid 101 jakh \
+    && useradd --uid 101 --gid 101 --home-dir /var/lib/jakh-odoo --no-create-home jakh \
+    && apt-get update && apt-get install -y --no-install-recommends \
     libpq5 libldap-2.5-0 libsasl2-2 libssl3 libmagic1 \
     fonts-dejavu-core fonts-noto-core ca-certificates nodejs chromium chromium-sandbox \
-    && rm -rf /var/lib/apt/lists/* \
-    && groupadd --gid 101 jakh && useradd --uid 101 --gid 101 --home-dir /var/lib/jakh-odoo --no-create-home jakh
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /opt/jakh
 
 # Full vendor source and compilers exist only in this throw-away build stage.

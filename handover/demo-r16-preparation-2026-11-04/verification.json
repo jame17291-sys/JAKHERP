@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Verified parent backup successfully restored in isolated PostgreSQL sandbox; storage cleanup and latest ERP replacement pending",
+  "status": "Parent backup restore passed; journal/package-cache cleanup complete; candidate image build and ERP replacement pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -50,8 +50,8 @@
   "coverage_manifest_present": false,
   "storage": {
     "disk_total_reported": "29G (30 GB provisioned)",
-    "disk_used_reported": "24G",
-    "disk_free_reported": "4.3G",
+    "disk_used_reported": "22G",
+    "disk_free_reported": "6.6G",
     "application_data_reported": "77M",
     "postgres_volume_reported": "225M",
     "memory_total_reported": "7.7Gi",
@@ -62,7 +62,8 @@
       "/home": "3.7G",
       "/usr": "1.9G",
       "/opt": "513M"
-    }
+    },
+    "disk_use_percent_reported": 77
   },
   "timer_utc": {
     "demo_reset": "22:00 daily",
@@ -140,5 +141,24 @@
     "live_erp_changed": false,
     "erp_upgraded": false,
     "sandbox_removed": true
+  },
+  "storage_cleanup": {
+    "evidence_source": "owner-pasted Cloud Shell journal vacuum and df output",
+    "actions": [
+      "rotate system journals",
+      "vacuum archived journals to 512M",
+      "apt-get clean"
+    ],
+    "archived_journals_freed_reported": "1.9G",
+    "disk_free_after_reported": "6.6G",
+    "erp_release_or_database_deletion": false,
+    "permanent_journal_retention_configured": false
+  },
+  "candidate_build_preparation": {
+    "runtime_identity": "UID/GID 101 reserved before apt service-account creation",
+    "deployment_tests_passed": 13,
+    "test_interpreter": "project Python 3.12 environment",
+    "docker_build": "pending in owner Cloud Shell",
+    "live_erp_changed": false
   }
 }

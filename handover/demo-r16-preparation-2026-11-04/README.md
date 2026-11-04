@@ -137,3 +137,27 @@ Next: inspect the large /var and release-directory consumers before targeted
 cleanup; retain the verified archive pair and working parent runtime. The new
 ERP runtime build, restored-data/owner-access validation, PDF/RTL/browser checks,
 reset-baseline pairing and actual cutover remain pending.
+
+## Initial storage cleanup completed
+
+The owner ran journal rotation, archived-journal vacuum to 512M and apt-get clean.
+The receipt reports 1.9G archived journals reclaimed; root now reports 29G total,
+22G used, 6.6G available, 77% used. No ERP release, database, attachment archive,
+Docker image or volume was removed. This one-time vacuum is not a persistent
+journal retention policy. Active runtime directories and verified rollback remain.
+
+The next build must use a pristine git archive of a pinned source commit in Cloud
+Shell, outside the VM. The maintained multi-stage deploy/Dockerfile assembles the
+160-module clean runtime with the verified official source, all thirteen JAKH
+addons, native Linux dependencies, Chromium and the bundled RTL compiler. Build
+and offline image verification are preparation only; do not run the generic
+Compose/init path against the hosted demo. The image still needs a separately
+guarded restored/replacement-data rehearsal, owner access and PDF/RTL/browser
+acceptance, paired reset baseline and tested cutover/rollback.
+
+Build hardening: deploy/Dockerfile now reserves JAKH UID/GID 101 before apt
+installs packages that may allocate service identities. The final runtime UID/GID
+and all existing ownership contracts remain 101. All 13 deployment tests pass
+with the supported project Python environment; the first run under the system's
+older Python failed its unsupported tarfile filter API and was repeated using
+the declared Python version. Actual Linux Docker build/run remains pending.
