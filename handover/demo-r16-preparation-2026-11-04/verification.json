@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Initial backup archives created but unverified; original demo back online; corrected verification pending",
+  "status": "Existing matched backup archives verified by owner-executed helper; restore rehearsal and ERP upgrade pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -74,6 +74,24 @@
     "database_container_client": true,
     "app_pause_or_restart": false,
     "restores_or_recreates_backup": false,
-    "server_verification": "pending"
+    "server_verification": "passed"
+  },
+  "archive_verification": {
+    "at_utc": "2026-11-04T10:15:42.925387+00:00",
+    "evidence_source": "owner-pasted corrected helper output",
+    "dump_sha256": "9beade39ab87e59c2110ae12c05cd8fbae2d8e859ee437c955ad12acf4af28af",
+    "dump_bytes": 14852132,
+    "data_sha256": "09d9bff0c33e11cb83a93f9ff084414c23f0f971d0649351afb0ca9fcb5889a9",
+    "data_bytes": 77752320,
+    "dump_entries": 18076,
+    "data_files": 330,
+    "filestore_files": 319,
+    "enrollment_marker_matches": true,
+    "application_running": true,
+    "demo_paused_for_verification": false,
+    "new_backup_created": false,
+    "restore_rehearsal": "pending",
+    "erp_upgraded": false,
+    "website_changed": false
   }
 }

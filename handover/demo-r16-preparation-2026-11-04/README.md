@@ -77,6 +77,14 @@ private receipts, original stop/restart recovery and the verify-only CLI branch.
 The two reviewed R13 library pins are unchanged; the corrected standalone helper
 can still be supplied through stdin to the existing immutable R13 shipment.
 
-**Operator verification of the existing server archives is pending.** Do not repeat
-`backup`, remove its intent, or delete old rollback/data material to bypass this
-validation failure. Use the corrected helper's `verify` action first.
+**Operator verification passed at 10:15:42 UTC on 4 November 2026.** The owner's
+pasted receipt reports 18,076 dump catalogue entries, 330 application-data files
+including 319 filestore files, and the matching enrollment marker. Exact hashes
+and byte sizes are retained in verification.json; the private archives stay on
+the VM. Verification did not pause the demo or create another backup, and the
+application was running. The initial failure is retained above as history.
+
+A full isolated restore rehearsal is still pending. The hosted ERP remains r14;
+no cleanup or ERP upgrade has been performed. Check fresh storage and memory
+headroom before starting the disposable restore. Keep both existing archives and
+the working parent runtime until restoration and replacement are accepted.
