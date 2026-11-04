@@ -51,9 +51,18 @@
   "storage": {
     "disk_total_reported": "29G (30 GB provisioned)",
     "disk_used_reported": "24G",
-    "disk_free_reported": "4.4G",
+    "disk_free_reported": "4.3G",
     "application_data_reported": "77M",
-    "postgres_volume_reported": "225M"
+    "postgres_volume_reported": "225M",
+    "memory_total_reported": "7.7Gi",
+    "memory_available_reported": "6.3Gi",
+    "swap_available_reported": "3.8Gi",
+    "root_consumers_reported": {
+      "/var": "14G",
+      "/home": "3.7G",
+      "/usr": "1.9G",
+      "/opt": "513M"
+    }
   },
   "timer_utc": {
     "demo_reset": "22:00 daily",
@@ -93,5 +102,21 @@
     "restore_rehearsal": "pending",
     "erp_upgraded": false,
     "website_changed": false
+  },
+  "restore_check_preparation": {
+    "tool": "deploy/release/demo_restore_check.py",
+    "regression_tests_passed": 11,
+    "server_execution": "pending",
+    "target": "unique disposable PostgreSQL container; same pinned PostgreSQL image",
+    "network": "none",
+    "live_erp_mounted_or_started": false,
+    "validates": [
+      "pinned archive hashes and completed receipt",
+      "full pg_restore with exit-on-error",
+      "330 extracted application-data files",
+      "recorded parent critical counts",
+      "attachment presence and SHA-1 checksums"
+    ],
+    "cleanup": "only unique ownership-labelled sandbox container and newly created sandbox directory"
   }
 }

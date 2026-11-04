@@ -88,3 +88,33 @@ A full isolated restore rehearsal is still pending. The hosted ERP remains r14;
 no cleanup or ERP upgrade has been performed. Check fresh storage and memory
 headroom before starting the disposable restore. Keep both existing archives and
 the working parent runtime until restoration and replacement are accepted.
+
+## Isolated restore check prepared
+
+The owner reports 4.3G disk free, 6.3Gi available memory, and 3.8Gi free swap.
+Root consumers: /var 14G, /home 3.7G, /usr 1.9G, /opt 513M. Further inspection
+is needed to identify removable material; nothing has been deleted.
+
+`deploy/release/demo_restore_check.py` is a standalone, source-pinned operator
+helper for this exact verified backup. It checks both archive hashes and receipt,
+extracts all regular application-data files without applying archive ownership,
+and performs pg_restore into a unique PostgreSQL 16.15 container with network
+none, no published ports, a 768 MiB memory limit and one CPU. The sandbox uses
+only a new bind directory and the read-only backup. It does not mount the live
+PostgreSQL/application volumes, launch the ERP, reuse a live password or call
+external integrations. The sandbox-only bootstrap role uses trust authentication
+inside the network-disabled container.
+
+Checks include recorded parent counts (43 setup users, 2 companies, 431 journal
+entries, 1016 journal lines, 142 installed modules), no pending module operations,
+the demo marker, and every database-backed filestore attachment's checksum.
+Cleanup verifies a unique ownership label before removing only the sandbox
+container and its newly created directory. Errors retain database diagnostics
+in a root-only log without printing record values. Only a successful restore and
+cleanup produce a success receipt. This is backup recovery evidence, not a new
+ERP runtime/upgrade/PDF/browser acceptance.
+
+Eleven restore-helper regression tests and all fifteen existing backup-helper
+tests pass. Docker is unavailable on the authoring laptop; actual VM restore
+execution remains pending. Run the pinned helper on stdin with sudo, without
+modifying the immutable R13 release or repeating the backup.
