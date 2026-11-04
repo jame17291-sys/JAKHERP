@@ -49,3 +49,12 @@ launcher: preserve linked documents, approvals, actual accounting and source tra
 - Keep production/customer/SOW acceptance unsigned until its required evidence
   and authorized finance, security, identity, residency and localization approvals
   exist. Historical paths/counts in staging-verification.json are context only.
+
+## Build-stage demo clarification (4 November 2026)
+
+The owner confirms the hosted ERP demo has no real users yet and authorizes
+backup-first replacement and removal of confirmed obsolete demo material to free
+space. Keep a verified matched database/files backup and working rollback image
+until the replacement passes. Preserve owner access and the existing sign-in URLs.
+This scope does not authorize deleting OPS CRM, customer portal or other customer
+data. The general customer-data protections above continue to apply elsewhere.

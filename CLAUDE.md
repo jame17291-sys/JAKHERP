@@ -14,14 +14,17 @@ by the owner at 13:16 UAE on 4 November from `41e96a2`: 58 EN/AR pages, USD 10 p
 user/month, current ERP preview evidence, prominent forms and preserved sign-ins.
 Public EN/AR pricing and calculator were independently verified in the browser.
 
-**The ERP demo upgrade remains authorized but pending.** Next inspect it with
-`observed_demo_inventory.py`, assess the 4.4 GB last-observed disk headroom, back
-up matching database/filestore and rehearse the current source on an isolated
-restore before cutover. [Publication preparation](deploy/release/README-20261104.md)
-records the remaining sequence. Direct agent SSH was rejected by role policy;
-the owner is executing supplied commands in Cloud Shell. Do not bypass that
-restriction through a browser terminal. Do not repeat the successful website
-cutover or run an old R15 ERP cutover for current source.
+**The ERP demo replacement remains authorized but pending.** The owner confirms
+there are **no real ERP users**, only setup/demo accounts, and permits backup-first
+replacement and reclaiming obsolete material. [Current preparation](handover/demo-r16-preparation-2026-11-04/README.md)
+records the observed r14 image, 142 installed modules (all in the 160-module clean
+runtime), 77 MB app data, 225 MB PG volume and 4.4 GB free disk. The seven-test
+matched-backup helper is prepared, not yet run on the VM. Keep one verified matching
+backup and working rollback image until the new demo is verified; preserve owner
+access and all portal/OPS URLs. No deletion or ERP publication has occurred.
+Direct agent SSH remains forbidden by role policy; the owner is executing supplied
+commands in Cloud Shell. Do not bypass that restriction through a browser terminal.
+Do not repeat the successful website cutover or use an old R15 ERP cutover.
 
 The Guides area is now a [bilingual Documentation library](docs/DOCUMENTATION.md),
 with 39 knowledge articles and a live permission-filtered screen/tab/field reference.
