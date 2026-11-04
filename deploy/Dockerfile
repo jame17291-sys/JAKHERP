@@ -33,10 +33,13 @@ RUN python scripts/install_rtlcss.py --bundle /opt/jakh-rtlcss --verify-only \
     && /opt/jakh-rtlcss/node_modules/.bin/rtlcss --version
 ADD --checksum=sha256:53b2b33a58b9e0f743d2076b01b5a955a867c044de232aed109d838e45018961 \
     https://nightly.odoo.com/20.0/nightly/src/odoo_20.0.20261012.tar.gz /tmp/odoo.tar.gz
+# The dependency extraction is no longer needed when clean assembly re-extracts
+# the verified archive. Release it first to avoid two full source trees at once.
 RUN python scripts/prepare_source.py --archive /tmp/odoo.tar.gz --destination /opt/odoo-source \
     && chmod 755 /opt/odoo-source \
     && pip install --no-cache-dir -r /opt/odoo-source/odoo-20.0.post20261012/requirements.txt \
     && pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /opt/jakh/deploy/requirements-jakh.lock.txt \
+    && rm -rf /opt/odoo-source \
     && python scripts/build_clean_runtime.py \
         --archive /tmp/odoo.tar.gz --profile /opt/jakh/deploy/runtime-modules.json \
         --destination /opt/jakh-framework-runtime \

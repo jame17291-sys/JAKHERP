@@ -208,3 +208,24 @@ PDF create/read/merge and reading the merged PDF with the added pypdf package.
 All 13 deployment and 10 SDK configuration tests pass. Actual corrected Docker
 build and dependency check remain pending in Cloud Shell; rebuild under the new
 `jakh-demo-candidate:20261104-r16b` tag, then export/checksum only after it passes.
+
+## Cloud Shell disk exhaustion during corrected build
+
+The owner ran the r16b rebuild from `27cd863`. Installation reached the new pypdf
+package, but runtime assembly failed with Errno 28 (No space left on device)
+while copying the lean tree into the canonical runtime. The final-stage pip
+check, image export and transfer were not reached. This is the Cloud Shell
+Docker filesystem, separate from the live ERP VM's reported 6.6G headroom.
+
+The Dockerfile now removes /opt/odoo-source inside the disposable build stage
+after both dependency installations, before build_clean_runtime re-extracts the
+same checksum-verified archive. That avoids retaining a second 1,343,836,404-byte
+full-source extraction during assembly; no maintained source or host directory
+is removed. All 13 deployment tests pass. The archive checksum, clean assembly,
+final dependency gate and runtime manifest checks remain in force.
+
+Next the operator should remove only the rejected initial candidate tag
+`jakh-demo-candidate:20261104-r16` and unused Docker builder cache in Cloud Shell,
+then report disk headroom before the retry. Do not prune volumes, remove live VM
+images, disable checks, or transfer the rejected first image. Corrected final
+dependency consistency and application acceptance are still pending.

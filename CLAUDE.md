@@ -32,9 +32,13 @@ exact index/platform/config digests are in the preparation receipt. The subseque
 pypdf, whereas its Python 3.12 requirements installed only PyPDF2. Export was not
 reached. The source fix adds checksum-pinned pypdf 6.21.4 while retaining the
 existing PyPDF2 backend; the final Docker stage now gates on pip check. Local PDF
-round trips and 23 deployment/SDK configuration tests pass. Next rebuild the
-corrected source as `jakh-demo-candidate:20261104-r16b`; only after it passes may
-it be exported/checksummed, transferred/staged and rehearsed before cutover. Build success is
+round trips and 23 deployment/SDK configuration tests pass. The r16b rebuild from `27cd863` then failed during runtime assembly with Errno 28
+on Cloud Shell's filesystem; the final dependency gate/export were not reached.
+The Dockerfile now releases the dependency-only full source before clean assembly
+re-extracts the archive, avoiding a duplicate 1.34 GB tree (13 deployment tests
+pass). Next clear the rejected first candidate and unused builder cache in Cloud
+Shell, check headroom, then retry the corrected source. No VM cleanup is needed
+for this Cloud Shell failure. Export/transfer/rehearsal remain pending. Build success is
 not registry/schema, PDF, RTL, browser or restored-data acceptance. Keep the verified matching backup and working rollback
 image until replacement passes; preserve owner access and all portal/OPS URLs.
 The backup is retained on the same VM; separate off-host recovery is not proven.

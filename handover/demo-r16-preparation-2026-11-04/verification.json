@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Initial candidate failed dependency consistency check; missing pypdf pinned and final-image build gate added; corrected rebuild pending",
+  "status": "Corrected r16b build stopped by Cloud Shell disk exhaustion before final dependency gate; peak-space correction prepared; Cloud Shell cache cleanup and retry pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -199,7 +199,17 @@
     "deployment_tests_passed": 13,
     "sdk_configuration_tests_passed": 10,
     "final_image_pip_check_gate_added": true,
-    "corrected_image_build": "pending",
+    "corrected_image_build": "stopped: Cloud Shell Errno 28 during runtime assembly; final dependency gate not reached",
     "vm_changed": false
+  },
+  "build_space_correction": {
+    "observed_failure": "No space left on device while copying lean runtime into canonical runtime during r16b build",
+    "environment": "owner Cloud Shell; not hosted ERP VM",
+    "change": "remove dependency-only full-source extraction before clean-runtime assembly re-extracts the pinned archive",
+    "duplicate_source_bytes_avoided": 1343836404,
+    "deployment_tests_passed": 13,
+    "planned_cleanup": "Cloud Shell unused Docker builder cache and rejected initial candidate tag only; no VM commands",
+    "retry": "pending",
+    "live_vm_changed": false
   }
 }
