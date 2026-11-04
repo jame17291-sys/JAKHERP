@@ -161,3 +161,25 @@ and all existing ownership contracts remain 101. All 13 deployment tests pass
 with the supported project Python environment; the first run under the system's
 older Python failed its unsupported tarfile filter API and was repeated using
 the declared Python version. Actual Linux Docker build/run remains pending.
+
+## Candidate image built in Cloud Shell
+
+The owner built source `36777ffb5839f3254752c02eb0160cf897774a8c` using the
+reviewed multi-stage Dockerfile for linux/amd64. Build output reports the official
+archive passed its checksum, 160 operational modules assembled, 546 optional
+modules omitted, and a 158,403,622-byte clean runtime payload. RTL compiler 4.3.0
+installation passed. The final image's byte-manifest verification and engine
+import passed in a network-disabled container running as UID/GID 101.
+
+Cloud Shell build folder: `/home/jame17291/jakh-demo-build-hP9Ftb`. Tag:
+`jakh-demo-candidate:20261104-r16`. Cloud Shell image/index ID:
+`sha256:12ff7651a7aef65f016eb4fd2c73452ce920fca6ff224b5dd7f36d0ee30d46d9`.
+Platform manifest and image configuration digests are retained separately in
+verification.json because Docker engines may report different index/config IDs
+when the image is exported/loaded. Preserve the source label and exact archive
+checksum at transfer; do not assume the tag alone identifies immutable bytes.
+
+This is an image build/import success, not registry/schema or application
+acceptance. Next check dependency consistency, export/checksum the candidate,
+then stage it separately for guarded application/data/PDF/RTL/browser rehearsal.
+No image was transferred to the live VM and no ERP cutover was performed.

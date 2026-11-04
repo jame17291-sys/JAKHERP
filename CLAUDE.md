@@ -25,8 +25,13 @@ parent-backup restore passed at 10:32 UTC**: 330 data files, all 732 database
 attachment references/checksums and recorded parent counts matched; the sandbox
 was removed. No live ERP change or upgrade occurred. Do not repeat the backup.
 The owner reclaimed 1.9 GB of archived journals and cleared package caches; no
-ERP release, Docker image/volume or backup was deleted. Next build the pinned
-candidate image separately in Cloud Shell, then rehearse it before cutover. Keep the verified matching backup and working rollback
+ERP release, Docker image/volume or backup was deleted. Candidate source `36777ff` has now built successfully in Cloud Shell: 160-module
+byte-manifest verification and unprivileged engine import passed. Build folder
+`/home/jame17291/jakh-demo-build-hP9Ftb`, tag `jakh-demo-candidate:20261104-r16`;
+exact index/platform/config digests are in the preparation receipt. Next check
+Python dependency consistency, export/checksum the image, transfer/stage it
+separately and rehearse the application/data before cutover. Build success is
+not registry/schema, PDF, RTL, browser or restored-data acceptance. Keep the verified matching backup and working rollback
 image until replacement passes; preserve owner access and all portal/OPS URLs.
 The backup is retained on the same VM; separate off-host recovery is not proven.
 No ERP data/release deletion or new ERP publication has occurred.
