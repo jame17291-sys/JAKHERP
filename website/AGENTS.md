@@ -94,3 +94,10 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - The roles page "Procurement, stores and plant" group gained the task "Book plant to projects and follow maintenance and vehicles".
 - The Arabic for plant follows the ERP's term "الآليات والمعدات" (role title "مدير الآليات والمعدات"), not "المعدات والآليات".
 - ERP r14 (live 30 October 2026) added three plant designations and retired the Financial Controller. Website R12 follows: `DESIGNATION_PRESET_COUNT` is 29, the roles page lists Workshop Supervisor, Maintenance Technician and Fleet Coordinator under "Procurement, stores and plant" (with a workshop task), and the leadership group lists the CFO (with a lock-dates task) but no Financial Controller.
+
+## Owner-directed website rebuild (4 November 2026)
+- Rebuild the public English/Arabic site around the current ERP with a simple, friendly teal/white system, clear workflow navigation and genuine product screenshots. The owner explicitly permits redesign; previous concept selection is historical.
+- Software is now **USD 10 per user per month**, all apps included. This supersedes USD 7. Keep hosting separate, paid directly to Google, and do not invent support/implementation inclusions.
+- Preserve the existing header Sign in button and the exact portal, OPS and DEMO destinations in SIGN_IN_HREFS. Keep Sign in visible on mobile too.
+- Make “Fill in the form” / “عبّئ النموذج” prominent. The homepage has the existing enquiry form; dedicated demo/contact pages remain. Preserve the existing same-origin API and private OPS CRM intake, not a new browser redirect to an OPS login.
+- Use versioned optimized images of fictional records from the current product preview. Do not overwrite immutable prior public assets or imply the hosted ERP was upgraded by a website release.

@@ -4,14 +4,14 @@ export const pageCallsToAction = {
     "en": {
       "label": "START WITH YOUR COMMERCIAL REVIEW",
       "title": "See the costs and payments behind one project.",
-      "body": "Choose a BOQ, variation or subcontract certificate to review in a 30-minute demo. Software is US$7 per user per month with all apps included; Google Cloud hosting is separate.",
+      "body": "Choose a BOQ, variation or subcontract certificate to review in a 30-minute demo. Software is US$10 per user per month with all apps included; Google Cloud hosting is separate.",
       "action": "Request a contractor demo",
       "target": "demo"
     },
     "ar": {
       "label": "ابدأ بمراجعة مشروعك التجارية",
       "title": "راجع تكاليف مشروع واحد ومدفوعاته.",
-      "body": "اختر جدول كميات أو تغييرًا أو مستخلص باطن لمراجعته في عرض مدته 30 دقيقة. الاشتراك 7 دولارات أمريكية لكل مستخدم شهريًا وجميع التطبيقات مشمولة؛ واستضافة Google Cloud مستقلة.",
+      "body": "اختر جدول كميات أو تغييرًا أو مستخلص باطن لمراجعته في عرض مدته 30 دقيقة. الاشتراك 10 دولارات أمريكية لكل مستخدم شهريًا وجميع التطبيقات مشمولة؛ واستضافة Google Cloud مستقلة.",
       "action": "اطلب عرضاً لإجراءات المقاولات",
       "target": "demo"
     }

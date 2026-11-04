@@ -58,7 +58,7 @@ test('pricing and about have genuine paired routes, aliases and route-specific m
       assert.equal(page.workflow, null);
       assert.equal(page.id, route.id);
       if (key === 'pricing') {
-        assert.match(route.title, /7/);
+        assert.match(route.title, /10/);
         assert.match(route.description, /Google/);
         assert.match(route.description, locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
       } else {
@@ -129,7 +129,7 @@ test('pricing schema describes only the confirmed software unit price and separa
     assert.equal(software.offers['@type'], 'Offer');
     assert.equal(software.offers.url, `https://jakh.net${route.path}`);
     assert.equal(software.offers.price, SOFTWARE_PRICE_USD);
-    assert.equal(software.offers.price, 7);
+    assert.equal(software.offers.price, 10);
     assert.equal(software.offers.priceCurrency, 'USD');
     assert.deepEqual(software.offers.priceSpecification, {
       '@type': 'UnitPriceSpecification', price: SOFTWARE_PRICE_USD,

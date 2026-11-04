@@ -103,7 +103,7 @@ export const buyerContent = {
       },
       {
         "title": "Separate subscription from project work",
-        "body": "Software is US$7 per user per month, with all apps included. Confirm any implementation, migration, integration, training and support charges separately. Hosting is paid directly to Google."
+        "body": "Software is US$10 per user per month, with all apps included. Confirm any implementation, migration, integration, training and support charges separately. Hosting is paid directly to Google."
       }
     ],
     "privacy": {
@@ -149,12 +149,12 @@ export const buyerContent = {
     },
     "terms": {
       "title": "Website and subscription terms",
-      "intro": "JAKH software is US$7 per user per month, with all apps included. Google Cloud hosting is separate and paid directly to Google. Your written proposal defines implementation, support and other agreed work.",
+      "intro": "JAKH software is US$10 per user per month, with all apps included. Google Cloud hosting is separate and paid directly to Google. Your written proposal defines implementation, support and other agreed work.",
       "sections": [
         {
           "heading": "Software subscription",
           "paragraphs": [
-            "The software subscription price is US$7 per user per month. All JAKH apps are included in that per-user subscription.",
+            "The software subscription price is US$10 per user per month. All JAKH apps are included in that per-user subscription.",
             "Billing arrangements, taxes, payment terms and any implementation, migration, integration, training or support charges are confirmed in the written commercial agreement before proceeding."
           ]
         },
@@ -312,7 +312,7 @@ export const buyerContent = {
       },
       {
         "title": "افصل الاشتراك عن أعمال المشروع",
-        "body": "اشتراك البرنامج 7 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. تُحدد أي رسوم للتنفيذ والترحيل والربط والتدريب والدعم بصورة مستقلة. تُدفع الاستضافة مباشرة إلى Google."
+        "body": "اشتراك البرنامج 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. تُحدد أي رسوم للتنفيذ والترحيل والربط والتدريب والدعم بصورة مستقلة. تُدفع الاستضافة مباشرة إلى Google."
       }
     ],
     "privacy": {
@@ -358,12 +358,12 @@ export const buyerContent = {
     },
     "terms": {
       "title": "شروط الموقع والاشتراك",
-      "intro": "اشتراك JAKH هو 7 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. استضافة Google Cloud مستقلة وتُدفع مباشرة إلى Google. يحدد العرض المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
+      "intro": "اشتراك JAKH هو 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. استضافة Google Cloud مستقلة وتُدفع مباشرة إلى Google. يحدد العرض المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
       "sections": [
         {
           "heading": "اشتراك البرنامج",
           "paragraphs": [
-            "سعر اشتراك البرنامج 7 دولارات أمريكية لكل مستخدم شهريًا. ويشمل الاشتراك جميع تطبيقات JAKH.",
+            "سعر اشتراك البرنامج 10 دولارات أمريكية لكل مستخدم شهريًا. ويشمل الاشتراك جميع تطبيقات JAKH.",
             "تُحدد ترتيبات الفوترة والضرائب وشروط السداد وأي رسوم للتنفيذ أو الترحيل أو الربط أو التدريب أو الدعم في الاتفاق التجاري المكتوب قبل المتابعة."
           ]
         },

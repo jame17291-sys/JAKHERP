@@ -9,6 +9,11 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 ## Latest continuation checkpoint (4 November 2026)
 
+The public website now has a completed [November review rebuild](website/docs/REDESIGN-2026-11-04.md):
+58 EN/AR pages, current ERP evidence, prominent enquiry forms and USD 10/user/month.
+All three sign-ins and private OPS intake are preserved. This checkpoint is **not live**.
+Read its verification receipt before publication; use a fresh website-only release identity.
+
 The Guides area is now a [bilingual Documentation library](docs/DOCUMENTATION.md),
 with 39 knowledge articles and a live permission-filtered screen/tab/field reference.
 Read `handover/documentation-2026-11-04/README.md` and its verification receipt.

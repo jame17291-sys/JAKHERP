@@ -4,7 +4,9 @@ import { pageById } from '../scripts/site-routes.mjs';
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
 
-// Only what the live ERP does (r14, 30 October 2026): jakh.resource.assignment (booking, capacity
+// Maintained product capability: r14 foundation plus reviewed current hire-in workflow.
+// Screenshots are identified as product preview; this website does not deploy the ERP.
+// Foundation: jakh.resource.assignment (booking, capacity
 // and breakdown checks, actual-cost entry accepted before posting), the native Maintenance and
 // Fleet apps with jakh_resources' hour meters, repair parts and fixed asset register, and the Plant &
 // Equipment Manager role centre. No figures, so nothing needs a demo label.
@@ -67,6 +69,6 @@ export function PlantSection({ locale }) {
       <p>{word(locale, 'This job title gives access to plant, maintenance and fleet without purchasing, stores or finance approvals. Workshop supervisors, maintenance technicians and fleet coordinators have job titles of their own. The manager’s workspace shows:', 'يمنح هذا المسمى الوظيفي صلاحية المعدات والصيانة والأسطول دون اعتمادات المشتريات أو المخازن أو المالية. ولمشرف الورشة وفني الصيانة ومنسق الأسطول مسميات وظيفية خاصة بهم. وتعرض مساحة عمل المدير:')}</p>
       <a className="text-link" href={`${url(locale, 'roles')}#supply`}>{word(locale, 'See job titles and access', 'اطّلع على المسميات الوظيفية والصلاحيات')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
       <ul className="plant-points">{WORKSPACE.map(([en, arabic]) => <li key={en}>{ar ? arabic : en}</li>)}</ul></div>
-    <p className="plant-note">{word(locale, 'Not in the standard set-up today: off-hire dates for hired-in plant. Raise it when we scope your implementation.', 'غير مشمول في الإعداد القياسي حالياً: تواريخ إنهاء استئجار المعدات المستأجرة. اطرحه عند تحديد نطاق التطبيق.')}</p>
+    <p className="plant-note">{word(locale, 'Hired-in plant has on-hire and off-hire records, due dates and supplier-bill checks. Keep supplier hire, internal recharge and ownership cost separate.', 'تتوفر للمعدات المستأجرة سجلات بدء الاستئجار وإنهائه وتواريخ الاستحقاق وفحوص فواتير الموردين. افصل الاستئجار من المورد عن التأجير الداخلي وتكلفة الملكية.')}</p>
   </section>;
 }

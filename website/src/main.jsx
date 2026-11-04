@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App.jsx';
 import { resolvePage } from '../scripts/site-routes.mjs';
 import './styles.css';
+import './redesign.css';
 const root = document.getElementById('root');
 const embedded = document.getElementById('jakh-page-data');
 const initialPage = embedded ? JSON.parse(embedded.textContent) : null;

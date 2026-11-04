@@ -6,6 +6,13 @@ import { createMarketingDevMiddleware } from './scripts/dev-pages.mjs';
 export default defineConfig({
   build: {
     outDir: "dist/client",
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('/node_modules/')) return 'vendor';
+        },
+      },
+    },
   },
   optimizeDeps: {
     include: ["react", "react-dom/client"],

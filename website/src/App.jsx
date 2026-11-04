@@ -6,11 +6,12 @@ import { guideCovers } from './guide-covers.js';
 import { buyerContent } from './buyer-content.js';
 import { pageCallsToAction, workflowCallsToAction } from './page-cta.js';
 import { PlatformModules } from './platform-modules.jsx';
-import { OutcomeExample, ExploreBeforeDemo, ProductTour, RegionalContent, PracticalImplementation, LegalContent, EnquiryExperience, ResourceSignup } from './buyer-experience.jsx';
+import { OutcomeExample, ProductTour, RegionalContent, PracticalImplementation, LegalContent, EnquiryExperience, ResourceSignup } from './buyer-experience.jsx';
 import { safeArticleLink } from './enquiry-client.mjs';
-import { AboutContent, HeroOffer, PricingContent, SoftwarePrice, SubscriptionSummary } from './commercial-experience.jsx';
-import { RolesContent, TrustStrip } from './roles-experience.jsx';
+import { AboutContent, PricingContent, SoftwarePrice, SubscriptionSummary } from './commercial-experience.jsx';
+import { RolesContent } from './roles-experience.jsx';
 import { PLANT_SECTION_ID, PlantSection } from './plant-experience.jsx';
+import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation } from './erp-experience.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
 const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
@@ -23,7 +24,7 @@ const evidence = {
   'commercial-certificates-variations': [['product-certificate.webp', 'Measured client certificate with its linked commercial records', 'مستخلص العميل المقاس وسجلاته التجارية المرتبطة'], ['product-sales-order.webp', 'The original order keeps related contract and invoice links', 'أمر البيع الأصلي يحتفظ بروابط العقد والفواتير']],
   'cost-control-finance-reporting': [['product-dashboard-detail.webp', 'Budget, forecast, posted cost and progress in context', 'الميزانية والتوقع والتكلفة المرحلة والإنجاز في سياقها'], ['product-report.webp', 'Permission-aware report with explicit currency values', 'تقرير يراعي الصلاحيات ويظهر قيم العملات بوضوح']],
 };
-const imageDimensions = { 'product-dashboard.webp': [1600, 856], 'product-dashboard-ar.webp': [1600, 856], 'product-dashboard-detail.webp': [1600, 673], 'product-sales-order.webp': [1336, 970], 'product-designer.webp': [1600, 894], 'product-report.webp': [1600, 856], 'product-estimate.webp': [1336, 1027], 'product-materials.webp': [1336, 760], 'product-certificate.webp': [1336, 1027] };
+const imageDimensions = { 'product-portfolio-20261104.webp':[1280,720], 'product-portfolio-ar-20261104.webp':[1280,720], 'product-plant-20261104.webp':[1280,720], 'product-documentation-20261104.webp':[1280,720], 'product-dashboard.webp': [1600, 856], 'product-dashboard-ar.webp': [1600, 856], 'product-dashboard-detail.webp': [1600, 673], 'product-sales-order.webp': [1336, 970], 'product-designer.webp': [1600, 894], 'product-report.webp': [1600, 856], 'product-estimate.webp': [1336, 1027], 'product-materials.webp': [1336, 760], 'product-certificate.webp': [1336, 1027] };
 
 
 function Arrow({ size = 18 }) { return <ArrowRightIcon className="direction-arrow" size={size} aria-hidden="true"/>; }
@@ -56,7 +57,7 @@ function Header({ page, t }) {
         {open === key && <div className="nav-dropdown" id={`nav-${key}`}>{links.map(([target, text]) => <a href={pathFor(locale, target)} key={target} aria-current={page.key === target ? 'page' : undefined}>{text}<Arrow size={15}/></a>)}</div>}
       </div>)}<a className="mobile-contact" href={pathFor(locale, 'contact')}>{t.contact}</a><a className="mobile-contact" href={SIGN_IN_HREFS.portal}>{t.signIn}</a>
     </nav>
-    <div className="header-actions"><a className="language-link" href={alternateFor(page).path} hrefLang={locale === 'ar' ? 'en' : 'ar'} aria-label={locale === 'ar' ? 'Read this page in English' : 'اقرأ هذه الصفحة بالعربية'}><GlobeIcon size={17}/><span>{locale === 'ar' ? 'English' : 'English / العربية'}</span></a><a className="sign-in" href={SIGN_IN_HREFS.portal}>{t.signIn}</a><a className="button header-demo" href={pathFor(locale, 'demo')}>{t.demo}</a><button className="mobile-toggle" aria-controls="primary-navigation" aria-expanded={mobile} aria-label={mobile ? t.closeMenu : t.openMenu} onClick={() => { setMobile(!mobile);setOpen(null); }}>{mobile ? <XIcon size={25}/> : <ListIcon size={25}/>}</button></div>
+    <div className="header-actions"><a className="language-link" href={alternateFor(page).path} hrefLang={locale === 'ar' ? 'en' : 'ar'} aria-label={locale === 'ar' ? 'Read this page in English' : 'اقرأ هذه الصفحة بالعربية'}><GlobeIcon size={17}/><span>{locale === 'ar' ? 'English' : 'English / العربية'}</span></a><a className="sign-in" href={SIGN_IN_HREFS.portal}>{t.signIn}</a><a className="button header-demo" href={pathFor(locale, 'demo')+'#enquiry-form'}>{locale === 'ar' ? 'عبّئ النموذج' : 'Fill in the form'}</a><button className="mobile-toggle" aria-controls="primary-navigation" aria-expanded={mobile} aria-label={mobile ? t.closeMenu : t.openMenu} onClick={() => { setMobile(!mobile);setOpen(null); }}>{mobile ? <XIcon size={25}/> : <ListIcon size={25}/>}</button></div>
   </header>;
 }
 
@@ -87,13 +88,8 @@ function Cta({ locale, workflow, pageKey }) {
   return <><SubscriptionSummary locale={locale}/><section className="cta-band"><div className="container cta-inner"><div><p className="eyebrow">{message?.label || t.ctaLabel}</p><h2>{message?.title || t.ctaTitle}</h2><p>{message?.body || t.ctaText}</p></div><ButtonLink href={href} light>{message?.action || t.demo}</ButtonLink></div></section></>;
 }
 
-function Home({ page, t }) {
-  const locale = page.locale, ar = locale === 'ar';
-  return <><section className="home-hero" aria-labelledby="hero-title"><img className="hero-photo" src="/assets/hero-construction.webp" alt={ar ? 'هيكل مبنى قيد الإنشاء ورافعة في موقع مقاولات' : 'Building frame under construction with a tower crane on site'} width="1600" height="916" fetchPriority="high"/><div className="container hero-container"><div className="hero-copy"><p className="eyebrow">{t.eyebrow}</p><h1 id="hero-title">{t.heroTitle}{' '}<span>{t.heroAccent}</span></h1><p className="hero-intro">{t.heroIntro}</p><div className="hero-actions"><ButtonLink href={demoHref(locale)}>{t.demo}</ButtonLink><TextLink href={pathFor(locale, 'tour')}>{ar ? 'شاهد جولة المنتج' : 'Take the product tour'}</TextLink></div><HeroOffer locale={locale}/></div></div><figure className="hero-product"><a href={ar ? '/assets/product-dashboard-ar.webp' : '/assets/product-dashboard.webp'} target="_blank" rel="noopener noreferrer" aria-label={ar ? 'افتح لوحة المعلومات كاملة' : 'Open the full-size dashboard'}><img src={ar ? '/assets/product-dashboard-ar.webp' : '/assets/product-dashboard.webp'} width="1600" height="856" alt={ar ? 'لوحة معلومات JAKH مع بيانات مشاريع تجريبية' : 'JAKH project dashboard with fictional demo records'} fetchPriority="high" decoding="async"/></a><figcaption>{t.demoData}</figcaption></figure></section>
-    <TrustStrip locale={locale}/>
-    <ExploreBeforeDemo locale={locale}/><div className="container workflow-heading"><p className="eyebrow">{ar ? 'مسارات المقاولات المترابطة' : 'CONNECTED CONTRACTING WORKFLOWS'}</p><h2>{ar ? 'من التقدير إلى مراجعة تكلفة المشروع.' : 'From estimate to project cost review.'}</h2></div><WorkflowLinks locale={locale}/><RegionalContent locale={locale} summary/>
-    <section className="home-evidence"><div className="container home-evidence-inner"><div className="evidence-copy"><p className="eyebrow">{t.connected}</p><h2>{t.awardTitle}{' '}<span>{t.awardAccent}</span></h2><p>{t.awardText}</p><p>{t.awardMore}</p><TextLink href={pathFor(locale, 'workflow.projects-contracts')}>{t.exploreProjects}</TextLink></div><ProductFigure file="product-sales-order.webp" label={ar ? 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع' : 'Sales order connected to its estimate, contract, invoices and awarded project'} locale={locale}/></div></section>
-    <section className="container home-resources"><div className="section-heading"><div><p className="eyebrow">{t.resources}</p><h2>{t.resourcesTitle}</h2></div><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={['tender-to-project-handover', 'construction-budget-commitment-actual-forecast']}/></section><Cta locale={locale} pageKey="home"/></>;
+function Home({page,t}) {
+  return <RebuiltHome page={page} t={t} components={{ButtonLink,TextLink,WorkflowLinks,ResourceCards}}/>;
 }
 
 function Breadcrumbs({ page, t }) {
@@ -124,8 +120,8 @@ function PlatformPage({ page, t }) {
     <PageIntro page={page} t={t} title={t.platformTitle} intro={t.platformIntro}>
       <div className="hero-actions"><ButtonLink href={pathFor(locale, 'tour')}>{locale === 'ar' ? 'شاهد جولة المنتج ذات المراحل الست' : 'Take the six-stage product tour'}</ButtonLink><TextLink href={`/downloads/jakh-cost-report-${locale}.html`}>{locale === 'ar' ? 'راجع نموذج تقرير التكلفة' : 'Review a sample cost report'}</TextLink></div>
     </PageIntro>
-    <section className="container platform-screenshot"><ProductFigure file={locale === 'ar' ? 'product-dashboard-ar.webp' : 'product-dashboard.webp'} label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
-    <PlatformModules locale={locale} Figure={ProductFigure}/>
+    <section className="container platform-screenshot"><ProductFigure file={locale === 'ar' ? 'product-portfolio-ar-20261104.webp' : 'product-portfolio-20261104.webp'} label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
+    <Ecosystem locale={locale}/><ProductPreview locale={locale}/><PlatformModules locale={locale} Figure={ProductFigure}/>
     <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="product-designer.webp" label={locale === 'ar' ? 'سحب حقل إضافي إلى مسودة نموذج في مصمم JAKH' : 'Dragging an additional field into a draft form in JAKH Designer'} locale={locale}/></div></section>
     <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'Explore this page in English' : 'استكشف هذه الصفحة بالعربية'}</TextLink></div></section>
     <Cta locale={locale} pageKey="platform"/>
@@ -184,5 +180,5 @@ export function App({ initialPage }) {
     case 'demo-form': case 'contact-form': content = <EnquiryPage page={page} t={t}/>;break;
     default: throw new Error('Unsupported public page kind.');
   }
-  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}</main><Footer page={page} t={t}/></>;
+  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}</main>{!['home','demo-form','contact-form'].includes(page.kind)&&<FormInvitation locale={page.locale}/>}<Footer page={page} t={t}/></>;
 }

@@ -24,12 +24,12 @@ export function PricingContent({ locale }) {
   const [users, setUsers] = useState('10');
   const count = users.trim() === '' ? NaN : Number(users), total = monthlySoftwareEstimate(count);
   const faq = locale === 'ar' ? [
-    ['ما سعر JAKH؟', 'قيمة اشتراك البرنامج ٧ دولارات أمريكية لكل مستخدم شهرياً.'],
+    ['ما سعر JAKH؟', 'قيمة اشتراك البرنامج ١٠ دولارات أمريكية لكل مستخدم شهرياً.'],
     ['ما التطبيقات المشمولة؟', 'يشمل الاشتراك جميع تطبيقات JAKH. لا تحتاج إلى اختيار باقة تطبيقات منفصلة.'],
     ['كيف تُحسب الاستضافة؟', 'تكون الاستضافة على Google Cloud. تُناقش المتطلبات والتكلفة بحسب المشروع، وتُدفع رسوم الاستضافة مباشرة إلى Google، وليس إلى JAKH.'],
     ['كيف أخطّط لتنفيذ النظام؟', 'راجع معنا إجراءات العمل وترحيل البيانات والإعداد والتدريب والتكاملات المطلوبة لتحديد نطاق التنفيذ.']
   ] : [
-    ['How much does JAKH cost?', 'The software subscription is $7 USD per user per month.'],
+    ['How much does JAKH cost?', 'The software subscription is $10 USD per user per month.'],
     ['Which apps are included?', 'All JAKH apps are included in the subscription. You do not need to select a separate app bundle.'],
     ['How is hosting charged?', 'Hosting is on Google Cloud. Requirements and cost are discussed for your project, and hosting is paid directly to Google, not to JAKH.'],
     ['How do I plan implementation?', 'Review your workflows, migration, configuration, training and integration requirements with us to define the implementation scope.']

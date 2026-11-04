@@ -5,8 +5,8 @@ import { SOFTWARE_PRICE_USD, monthlySoftwareEstimate } from '../scripts/commerci
 import { ROUTES, pageFile } from '../scripts/site-routes.mjs';
 
 test('software estimates use the confirmed user price and refuse invalid counts', () => {
-  assert.equal(SOFTWARE_PRICE_USD, 7);
-  for (const [users, amount] of [[1,7],[10,70],[25,175],[50,350]]) assert.equal(monthlySoftwareEstimate(users), amount);
+  assert.equal(SOFTWARE_PRICE_USD, 10);
+  for (const [users, amount] of [[1,10],[10,100],[25,250],[50,500]]) assert.equal(monthlySoftwareEstimate(users), amount);
   for (const users of [0,-1,1.5,NaN,Infinity,'10',Number.MAX_SAFE_INTEGER]) assert.equal(monthlySoftwareEstimate(users), null);
 });
 

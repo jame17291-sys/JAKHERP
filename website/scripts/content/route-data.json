@@ -6,7 +6,7 @@
     "kind": "home",
     "key": "home",
     "title": "Construction ERP for UAE & Saudi Contractors | JAKH",
-    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates and cost control. $7 USD per user per month, all apps included."
+    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates and cost control. $10 USD per user per month, all apps included."
   },
   {
     "id": "en.platform",
@@ -185,7 +185,7 @@
     "kind": "home",
     "key": "home",
     "title": "برنامج ERP للمقاولات في الإمارات والسعودية | JAKH",
-    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات وضبط التكلفة. 7 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
+    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات وضبط التكلفة. 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
   },
   {
     "id": "ar.platform",
@@ -523,8 +523,8 @@
     "locale": "en",
     "kind": "pricing",
     "key": "pricing",
-    "title": "JAKH ERP Pricing: $7 USD per User per Month",
-    "description": "JAKH software is $7 USD per user per month, all apps included. Google Cloud hosting is scoped per project and paid directly to Google, separately."
+    "title": "JAKH ERP Pricing: $10 USD per User per Month",
+    "description": "JAKH software is $10 USD per user per month, all apps included. Google Cloud hosting is scoped per project and paid directly to Google, separately."
   },
   {
     "id": "en.about",
@@ -541,8 +541,8 @@
     "locale": "ar",
     "kind": "pricing",
     "key": "pricing",
-    "title": "أسعار JAKH ERP: 7 دولارات لكل مستخدم شهريًا",
-    "description": "اشتراك JAKH بسعر 7 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. تُحدد استضافة Google Cloud لكل مشروع وتُدفع مباشرة إلى Google بصورة منفصلة."
+    "title": "أسعار JAKH ERP: 10 دولارات لكل مستخدم شهريًا",
+    "description": "اشتراك JAKH بسعر 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. تُحدد استضافة Google Cloud لكل مشروع وتُدفع مباشرة إلى Google بصورة منفصلة."
   },
   {
     "id": "ar.about",

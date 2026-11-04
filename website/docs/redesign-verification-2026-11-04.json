@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-04",
+  "status": "review build; not deployed to jakh.net",
+  "software_offer": {
+    "usd_per_user_per_month": 10,
+    "all_apps_included": true,
+    "google_cloud_hosting": "separate, paid directly to Google"
+  },
+  "preserved_sign_in": {
+    "portal": "https://my.jakh.net/portal/",
+    "ops": "https://ops.jakh.net/",
+    "demo": "https://demo.jakh.net/web/login"
+  },
+  "routes": 58,
+  "aliases": 118,
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "automated_tests": {
+    "website": 63,
+    "release_guard": 11,
+    "failed": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "desktop_routes": 58,
+    "desktop_width": 1280,
+    "phone_routes": 58,
+    "phone_width": 390,
+    "horizontal_overflow": false,
+    "visible_phone_sign_in": true,
+    "production_build_console_errors": 0,
+    "forms": "required fields, English homepage and Arabic contact success via isolated injected local intake; unavailable delivery preserves values; no live OPS records or email sent",
+    "pricing": "25 users = USD 250/month; zero users rejected",
+    "product_tabs": "click and arrow-key selection verified",
+    "mobile_navigation": "open, disclosure, Escape and close verified"
+  },
+  "assets": [
+    {
+      "file": "product-documentation-20261104.webp",
+      "bytes": 75880,
+      "sha256": "da75f9a9f4e4f53d13398d42ae197098550cc4efda1adaeae188cbe10106588f",
+      "source": "marked fictional local product preview; captured 2026-11-04"
+    },
+    {
+      "file": "product-plant-20261104.webp",
+      "bytes": 47462,
+      "sha256": "803df60f44c89cb9d4a7592dd9d2a17ae7a5b4a6fee88af03a404decfbd0a3e8",
+      "source": "marked fictional local product preview; captured 2026-11-04"
+    },
+    {
+      "file": "product-portfolio-20261104.webp",
+      "bytes": 57826,
+      "sha256": "7915be3e4b4330f9c4bfab3f46e94613ade61b6a910e91c0af40c2f3307d15cf",
+      "source": "marked fictional local product preview; captured 2026-11-04"
+    },
+    {
+      "file": "product-portfolio-ar-20261104.webp",
+      "bytes": 51210,
+      "sha256": "c0ce060a34a5030475f34e31035a6d0242f5f04e3a84845eb812e7bd2d2732a8",
+      "source": "marked fictional local product preview; captured 2026-11-04"
+    }
+  ],
+  "intake": "same-origin /api/enquiries and existing private ERP/OPS intake contract unchanged; local final preview has no external delivery configuration"
+}

@@ -3,10 +3,11 @@
 This is the maintained English/Arabic marketing website for JAKH ERP, based on
 published subscription release R6. It contains 58 canonical pages, 118 declared
 redirects, ten practical guides per language, Pricing, About, For every role, a product tour,
-sample cost reports, and separate demo/contact forms. The selected design is
-Connected Contractor; the earlier single-page Option 2 design is superseded.
+sample cost reports, and separate demo/contact forms. The November 2026 rebuild uses the current ERP product preview, a shared teal/white
+design system, a homepage enquiry form and current workflow coverage. Historical
+concepts are preserved as provenance; see `docs/REDESIGN-2026-11-04.md`.
 
-The confirmed software offer is **$7 USD per user per month, all apps included**.
+The confirmed software offer is **$10 USD per user per month, all apps included**.
 Google Cloud hosting is separate and paid directly to Google. Implementation is
 indicatively about three months, depending on scope. Reply within one day and
 30-minute demos were owner-confirmed. Implementation charges and support terms
