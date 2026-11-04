@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Corrected r16b build stopped by Cloud Shell disk exhaustion before final dependency gate; peak-space correction prepared; Cloud Shell cache cleanup and retry pending",
+  "status": "Cloud Shell rejected image/cache removed; 11G build-filesystem and 2.4G home headroom reported; corrected candidate r16c retry pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -209,7 +209,20 @@
     "duplicate_source_bytes_avoided": 1343836404,
     "deployment_tests_passed": 13,
     "planned_cleanup": "Cloud Shell unused Docker builder cache and rejected initial candidate tag only; no VM commands",
-    "retry": "pending",
-    "live_vm_changed": false
+    "retry": "prepared after successful Cloud Shell cleanup; owner execution pending",
+    "live_vm_changed": false,
+    "retry_source": "1b03edaee80aa7db52b863d3e6d37b417333cec5"
+  },
+  "cloud_shell_cleanup": {
+    "evidence_source": "owner-pasted Docker prune and df output",
+    "rejected_r16_image_removed": true,
+    "unused_builder_cache_reclaimed_reported": "5.744GB",
+    "build_filesystem_free_reported": "11G",
+    "home_free_reported": "2.4G",
+    "remaining_images": 1,
+    "remaining_containers": 0,
+    "remaining_volumes": 0,
+    "remaining_builder_cache": 0,
+    "live_vm_contacted": false
   }
 }

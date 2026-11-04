@@ -229,3 +229,17 @@ Next the operator should remove only the rejected initial candidate tag
 then report disk headroom before the retry. Do not prune volumes, remove live VM
 images, disable checks, or transfer the rejected first image. Corrected final
 dependency consistency and application acceptance are still pending.
+
+## Cloud Shell cleanup passed; retry source pinned
+
+The owner removed the rejected r16 tag/image and pruned unused Cloud Shell
+builder cache. Docker reports 5.744GB reclaimed, no remaining build cache,
+containers or volumes; one unrelated 332.9MB image remains. df reports 11G free
+on the root/build filesystem and 2.4G free on the separate 4.8G /home mount.
+These figures describe Cloud Shell, not the hosted ERP VM.
+
+Retry source is `1b03edaee80aa7db52b863d3e6d37b417333cec5`; use a new candidate
+tag `jakh-demo-candidate:20261104-r16c` and a new source/output directory. The
+source includes both the pypdf consistency correction and reduced peak source
+extraction. The build's final dependency gate must pass before runtime verification
+and image export. The operator has not run this retry yet.

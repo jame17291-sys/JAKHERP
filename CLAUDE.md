@@ -36,8 +36,10 @@ round trips and 23 deployment/SDK configuration tests pass. The r16b rebuild fro
 on Cloud Shell's filesystem; the final dependency gate/export were not reached.
 The Dockerfile now releases the dependency-only full source before clean assembly
 re-extracts the archive, avoiding a duplicate 1.34 GB tree (13 deployment tests
-pass). Next clear the rejected first candidate and unused builder cache in Cloud
-Shell, check headroom, then retry the corrected source. No VM cleanup is needed
+pass). Cloud Shell cleanup has now succeeded: rejected r16 image removed, 5.744 GB
+unused build cache reclaimed, 11G free root/build filesystem and 2.4G free /home.
+Next retry source `1b03edaee80aa7db52b863d3e6d37b417333cec5` as the separate
+`jakh-demo-candidate:20261104-r16c` tag, verify and export only after all gates pass. No VM cleanup is needed
 for this Cloud Shell failure. Export/transfer/rehearsal remain pending. Build success is
 not registry/schema, PDF, RTL, browser or restored-data acceptance. Keep the verified matching backup and working rollback
 image until replacement passes; preserve owner access and all portal/OPS URLs.
