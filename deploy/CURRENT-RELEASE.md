@@ -1,5 +1,21 @@
 # Current source and hosted-release handover
 
+## Live website R13 — 4 November 2026, 13:16 UAE time
+
+The operator's guarded cutover receipt reports **58 pages OK, no failures**, with
+retained R12 assets, new JS/CSS and ERP sign-in checks passing. Independent public
+browser verification confirmed the new EN/AR site, USD 10/user/month and pricing
+calculator. Source: `41e96a257fb95b528823f9cdced06a939fdd2195`.
+Website image: `sha256:d4469b711650fc5dfd5a76b04364b91a18a97f8b6bbe7d70e5f4e34fa443eb35`.
+See [the live receipt and remaining ERP work](../handover/website-r13-live-2026-11-04/README.md).
+
+**Website only: the latest ERP demo source/data has not been deployed.** Fresh ERP
+inventory, disk assessment, matching backup and isolated upgraded-restore evidence
+are still required. Website R13 rollback is retained under its own release folder.
+
+### Historical source/release records below
+
+
 **Source checkpoint, 3 November 2026:** the interrupted plant/report branch was continued at `5fda543`, including S16 fixes, S17 dashboards/distribution and the new-demo examples. See [the continuation and verification record](../handover/continuation-2026-11-03/README.md). This is not a deployment: r15 remains pinned to the release commit below, and no live service was changed by this continuation.
 
 Updated 31 October 2026. Each section is dated and says whether it is live or only

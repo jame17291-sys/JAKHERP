@@ -1,0 +1,43 @@
+{
+  "release": "jakh-website-20261104-r13",
+  "status": "live website; ERP demo upgrade pending",
+  "cutover_at_utc": "2026-11-04T09:16:57.378830+00:00",
+  "cutover_at_dubai": "2026-11-04 13:16:57 Asia/Dubai",
+  "source_commit": "41e96a257fb95b528823f9cdced06a939fdd2195",
+  "website_image": "sha256:d4469b711650fc5dfd5a76b04364b91a18a97f8b6bbe7d70e5f4e34fa443eb35",
+  "parent_website_image": "sha256:e74bd5a2f4f2139368ef26e0d2b4adbbcf8fe4cb310197436d4595833d65f98c",
+  "evidence_source": "operator-provided facts, build and cutover receipts; independent public browser verification",
+  "server_rehearsal": {
+    "pages_ok": 58,
+    "failures": [],
+    "routes_added": 7
+  },
+  "server_cutover": {
+    "pages_ok": 58,
+    "failures": [],
+    "erp_login": 302,
+    "assets_ok": [
+      "/assets/index-DF0QcrTV.js",
+      "/assets/index-se5vPspt.css"
+    ],
+    "new_assets": [
+      "/assets/index-QhAqBmuo.css",
+      "/assets/index-q6Iic1z3.js",
+      "/assets/vendor-DWz1WngH.js"
+    ]
+  },
+  "public_browser": {
+    "english_home": "Connected projects. Clearer decisions.",
+    "english_pricing_usd": 10,
+    "calculator_users": 25,
+    "calculator_monthly_usd": 250,
+    "arabic_pricing_verified": true,
+    "sign_in": "https://my.jakh.net/portal/",
+    "ops": "https://ops.jakh.net/",
+    "demo": "https://demo.jakh.net/web/login",
+    "live_enquiry_submitted": false
+  },
+  "erp_database_or_runtime_upgraded": false,
+  "last_observed_free_disk_gb": 4.4,
+  "pending": "Read-only demo inventory, capacity assessment, matching backup, isolated upgrade rehearsal, reviewed ERP candidate and cutover."
+}

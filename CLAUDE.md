@@ -9,16 +9,19 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 ## Latest continuation checkpoint (4 November 2026)
 
-Publication of the new website and current ERP demo is **authorized**, but not performed.
-[Publication preparation](deploy/release/README-20261104.md) records the SSH role-policy
-block, prepared R13 website release, retained live assets and required ERP observations.
-The owner is logged into GitHub and Cloud Shell. Do not route a rejected remote shell
-through the browser terminal; use an authorized operator or deployment-enabled session.
+The [website R13 is live](handover/website-r13-live-2026-11-04/README.md), published
+by the owner at 13:16 UAE on 4 November from `41e96a2`: 58 EN/AR pages, USD 10 per
+user/month, current ERP preview evidence, prominent forms and preserved sign-ins.
+Public EN/AR pricing and calculator were independently verified in the browser.
 
-The public website now has a completed [November review rebuild](website/docs/REDESIGN-2026-11-04.md):
-58 EN/AR pages, current ERP evidence, prominent enquiry forms and USD 10/user/month.
-All three sign-ins and private OPS intake are preserved. This checkpoint is **not live**.
-Read its verification receipt before publication; use a fresh website-only release identity.
+**The ERP demo upgrade remains authorized but pending.** Next inspect it with
+`observed_demo_inventory.py`, assess the 4.4 GB last-observed disk headroom, back
+up matching database/filestore and rehearse the current source on an isolated
+restore before cutover. [Publication preparation](deploy/release/README-20261104.md)
+records the remaining sequence. Direct agent SSH was rejected by role policy;
+the owner is executing supplied commands in Cloud Shell. Do not bypass that
+restriction through a browser terminal. Do not repeat the successful website
+cutover or run an old R15 ERP cutover for current source.
 
 The Guides area is now a [bilingual Documentation library](docs/DOCUMENTATION.md),
 with 39 knowledge articles and a live permission-filtered screen/tab/field reference.
