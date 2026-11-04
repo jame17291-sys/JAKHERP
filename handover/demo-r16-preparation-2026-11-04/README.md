@@ -118,3 +118,22 @@ Eleven restore-helper regression tests and all fifteen existing backup-helper
 tests pass. Docker is unavailable on the authoring laptop; actual VM restore
 execution remains pending. Run the pinned helper on stdin with sudo, without
 modifying the immutable R13 release or repeating the backup.
+
+## Parent backup restore passed — 4 November 2026, 10:32 UTC
+
+The owner executed pinned helper commit `82d5a71` in Cloud Shell and supplied the
+success receipt. PostgreSQL restored the dump with exit-on-error; all five
+critical counts matched the recorded parent. All 330 application-data files were
+extracted and verified. All 732 database attachment references passed file
+existence/checksum checks (multiple attachment records may share the same stored
+file). The matching original archive hashes remain recorded above/in verification.json.
+
+The test used network none, did not start or change the live ERP, and removed its
+disposable sandbox. This supersedes the pending restore-check status in the
+historical preparation sections. The retained private backup is on the same VM;
+this receipt does not establish a separate off-host copy or a new ERP deployment.
+
+Next: inspect the large /var and release-directory consumers before targeted
+cleanup; retain the verified archive pair and working parent runtime. The new
+ERP runtime build, restored-data/owner-access validation, PDF/RTL/browser checks,
+reset-baseline pairing and actual cutover remain pending.

@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Existing matched backup archives verified by owner-executed helper; restore rehearsal and ERP upgrade pending",
+  "status": "Verified parent backup successfully restored in isolated PostgreSQL sandbox; storage cleanup and latest ERP replacement pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -106,7 +106,7 @@
   "restore_check_preparation": {
     "tool": "deploy/release/demo_restore_check.py",
     "regression_tests_passed": 11,
-    "server_execution": "pending",
+    "server_execution": "passed",
     "target": "unique disposable PostgreSQL container; same pinned PostgreSQL image",
     "network": "none",
     "live_erp_mounted_or_started": false,
@@ -118,5 +118,27 @@
       "attachment presence and SHA-1 checksums"
     ],
     "cleanup": "only unique ownership-labelled sandbox container and newly created sandbox directory"
+  },
+  "restore_check_result": {
+    "evidence_source": "owner-pasted Cloud Shell output from pinned helper commit 82d5a718dbf3488e949c9143c01e93037c144667",
+    "stage": "parent-backup-restore-check",
+    "passed": true,
+    "at_utc": "2026-11-04T10:32:40.658798+00:00",
+    "restored_data_files": 330,
+    "counts_match_recorded_parent": true,
+    "counts": {
+      "users": 43,
+      "companies": 2,
+      "journal_entries": 431,
+      "journal_lines": 1016,
+      "installed_modules": 142
+    },
+    "checked_database_attachments": 732,
+    "attachment_checksums_match": true,
+    "network": "none",
+    "application_started": false,
+    "live_erp_changed": false,
+    "erp_upgraded": false,
+    "sandbox_removed": true
   }
 }

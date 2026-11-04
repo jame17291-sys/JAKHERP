@@ -9,9 +9,11 @@ calculator. Source: `41e96a257fb95b528823f9cdced06a939fdd2195`.
 Website image: `sha256:d4469b711650fc5dfd5a76b04364b91a18a97f8b6bbe7d70e5f4e34fa443eb35`.
 See [the live receipt and remaining ERP work](../handover/website-r13-live-2026-11-04/README.md).
 
-**Website only: the latest ERP demo source/data has not been deployed.** Fresh ERP
-inventory, disk assessment, matching backup and isolated upgraded-restore evidence
-are still required. Website R13 rollback is retained under its own release folder.
+**Website only: the latest ERP demo source/data has not been deployed.** The parent inventory and matched backup are now verified; a full isolated
+parent-backup restore passed at 10:32 UTC (all 732 attachment references/checksums
+and recorded counts matched, sandbox removed). See the [preparation receipt](../handover/demo-r16-preparation-2026-11-04/README.md).
+Targeted storage cleanup, the replacement runtime and upgraded/replacement-data
+rehearsal are still pending. Website R13 rollback is retained under its own release folder.
 
 ### Historical source/release records below
 

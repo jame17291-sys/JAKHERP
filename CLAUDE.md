@@ -18,12 +18,17 @@ Public EN/AR pricing and calculator were independently verified in the browser.
 there are **no real ERP users**, only setup/demo accounts, and permits backup-first
 replacement and reclaiming obsolete material. [Current preparation](handover/demo-r16-preparation-2026-11-04/README.md)
 records the observed r14 image, 142 installed modules (all in the 160-module clean
-runtime), 77 MB app data, 225 MB PG volume and 4.4 GB free disk. The first matched backup
-reached validation but the ERP image lacks pg_restore; its recovery restored the
-old demo (public login HTTP 200). The corrected 15-test helper uses the DB client;
-next run **verify**, not backup, on the existing archives. Server validation is pending. Keep one verified matching
-backup and working rollback image until the new demo is verified; preserve owner
-access and all portal/OPS URLs. No deletion or ERP publication has occurred.
+runtime), 77 MB app data, 225 MB PG volume and 4.3 GB free disk. The initial
+backup validator failed because the ERP image lacks pg_restore; the corrected
+helper validated the existing archive pair at 10:15 UTC. **The full isolated
+parent-backup restore passed at 10:32 UTC**: 330 data files, all 732 database
+attachment references/checksums and recorded parent counts matched; the sandbox
+was removed. No live ERP change or upgrade occurred. Do not repeat the backup.
+Next inspect /var and release-directory storage before targeted cleanup and the
+new ERP build/rehearsal. Keep the verified matching backup and working rollback
+image until replacement passes; preserve owner access and all portal/OPS URLs.
+The backup is retained on the same VM; separate off-host recovery is not proven.
+No deletion or ERP publication has occurred.
 Direct agent SSH remains forbidden by role policy; the owner is executing supplied
 commands in Cloud Shell. Do not bypass that restriction through a browser terminal.
 Do not repeat the successful website cutover or use an old R15 ERP cutover.
