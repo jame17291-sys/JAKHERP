@@ -1,0 +1,149 @@
+{
+  "reviewed_on": "2026-11-04",
+  "purpose": "Compare the Oracle announcement and owner-supplied keynote recording with maintained JAKH source; recommendations only, not feature implementation or deployment acceptance.",
+  "sources": {
+    "requested_url": "https://www.netsuite.com/portal/company/newsroom/netsuite-helps-construction-businesses-protect-margins-and-improve-cash-flow.shtml",
+    "accessible_primary_press_release": "https://www.prnewswire.com/news-releases/netsuite-helps-construction-businesses-protect-margins-and-improve-cash-flow-302919129.html",
+    "publisher": "Oracle NetSuite",
+    "announcement_date": "2026-10-26",
+    "availability_qualification": "Planned solution, initially limited U.S. rollout; features and timing subject to change. Announcement is not independently verified shipping-product acceptance."
+  },
+  "recording_review": {
+    "owner_supplied": true,
+    "duration_seconds": 98.49,
+    "audio_track": false,
+    "method": "Visual samples at 4 seconds and every 8 seconds through 96 seconds; not a review of the full keynote. Raw recording and extracted frames retained outside GitHub.",
+    "observed": [
+      "Role dashboard with executive summary, task list, bid pipeline and contract outlook",
+      "Assistant panel beside the dashboard",
+      "Spreadsheet and PDF inputs used in a contract-creation demonstration",
+      "Extracted contract lines, total and an approval prompt",
+      "Project summary with contract values, committed cost, cost-type breakdown and action links",
+      "Comparison of progress, billing, revenue recognition and cash collection; line-level billing progress"
+    ],
+    "limitation": "A staged keynote demonstration establishes the shown interaction, not backend accuracy, production availability or comparative usability acceptance."
+  },
+  "jakh_scope": {
+    "maintained_source_reviewed": true,
+    "current_container_build_source": "1b03edaee80aa7db52b863d3e6d37b417333cec5",
+    "hosted_demo_still": "r14 at last operator observation",
+    "candidate_build": "r16c pending operator result",
+    "no_erp_code_or_current_build_changed_by_this_review": true
+  },
+  "comparison": [
+    {
+      "area": "Project workbench",
+      "jakh_evidence": [
+        "addons/jakh_operations/models/construction_overview.py",
+        "addons/jakh_operations/models/role_centre.py",
+        "addons/jakh_operations/models/project_control.py"
+      ],
+      "status": "existing foundation",
+      "recommendation": "Consolidate existing project overview, forecasts, contract figures and role action queues into one project page with source drill-through, dates, forecast freshness and accountable next actions. Reuse existing calculations and permissions."
+    },
+    {
+      "area": "Estimate to contract and budget",
+      "jakh_evidence": [
+        "addons/jakh_estimate/models/boq_intake.py",
+        "addons/jakh_estimate/models/estimate.py",
+        "addons/jakh_workflow/handover.py"
+      ],
+      "status": "controlled import and linked handover already implemented",
+      "recommendation": "Add guided document-assisted intake with source page/row references and unresolved mapping review. Reuse fingerprinted preview/review/commit and approved handover. No autonomous approval or replacement of existing import controls."
+    },
+    {
+      "area": "Payment application preparation",
+      "jakh_evidence": [
+        "addons/jakh_operations/models/contract_measurement.py",
+        "addons/jakh_operations/models/measured_billing.py",
+        "docs/MCP.md"
+      ],
+      "status": "measured billing and supervised draft infrastructure exist",
+      "recommendation": "Provide a single preparation/review journey that distinguishes verified quantities, applications, certification, invoicing and collection. Add evidence completeness and exceptions. Any AI proposal remains a draft; server calculations and existing approvals remain authoritative."
+    },
+    {
+      "area": "Changes and retention",
+      "jakh_evidence": [
+        "addons/jakh_operations/models/change_control.py",
+        "addons/jakh_operations/models/contract_revision.py",
+        "addons/jakh_operations/models/process_navigation.py"
+      ],
+      "status": "implemented foundation",
+      "recommendation": "Show change events through commercial approval, contract revision, billing and collection as one traceable status; surface pending change exposure and retention release dates without treating unapproved claims as approved income."
+    },
+    {
+      "area": "Forecasts and margin risk",
+      "jakh_evidence": [
+        "addons/jakh_operations/models/forecast_reconciliation.py",
+        "addons/jakh_operations/models/cost_snapshot.py"
+      ],
+      "status": "reconciled remaining commitments, uncommitted cost and risk allowance already implemented",
+      "recommendation": "Explain margin movement and show forecast age/basis, outstanding reconciliation and overdue decisions. Present separate committed, approved and potential amounts; add scenario comparisons only over existing reconciled facts."
+    },
+    {
+      "area": "WIP accounting and close",
+      "jakh_evidence": [
+        "addons/jakh_operations/models/cost_snapshot.py",
+        "addons/jakh_operations/models/month_end.py",
+        "addons/jakh_operations/models/report_controls.py",
+        "addons/jakh_operations/tests/test_month_end.py"
+      ],
+      "status": "WIP management reporting, approved snapshots and reconciliation found; dedicated WIP-to-general-ledger adjustment lifecycle not established in this inspection",
+      "recommendation": "Perform a focused accounting gap review before implementing policy-controlled journal proposals, finance review, period locks, reversals and ledger reconciliation. Existing cost-to-cost reporting is not proof of statutory revenue-recognition compliance."
+    },
+    {
+      "area": "AI interaction",
+      "jakh_evidence": [
+        "addons/jakh_ai/models/review.py",
+        "addons/jakh_ai/models/collect.py",
+        "docs/MCP.md"
+      ],
+      "status": "consent-based page review and permission-controlled draft APIs exist; demonstrated end-to-end embedded construction assistant not established",
+      "recommendation": "Build an embedded contextual assistant on existing permission, consent and draft controls. Start with explain-this-number, show evidence and suggest next action. Figures come from deterministic server calculations; no direct AI posting/payment/approval."
+    },
+    {
+      "area": "Market-specific payroll and forms",
+      "jakh_evidence": [
+        "README.md",
+        "requirements/acceptance-matrix.json",
+        "requirements/construction-completion-15.json"
+      ],
+      "status": "market priorities require deliberate selection",
+      "recommendation": "Prioritize English/Arabic contracting terminology, owner/consultant certificates and locally validated workflows. Do not copy U.S.-specific payroll or AIA form requirements by default; assess actual customer requirements and permissions separately."
+    }
+  ],
+  "recommended_sequence": [
+    {
+      "priority": 0,
+      "deliverable": "Finish and accept the current ERP release",
+      "acceptance": "Candidate dependency/runtime gates, isolated application/data/owner-access and PDF/RTL/browser checks, paired reset baseline and rollback before cutover. Do not add this roadmap to an in-flight build."
+    },
+    {
+      "priority": 1,
+      "deliverable": "One clear project overview and actionable exceptions",
+      "acceptance": "A project manager can explain forecast margin, billing gap and cash exposure, then navigate to the responsible source and next action; missing or stale inputs are explicit; English/Arabic and role/company scope verified."
+    },
+    {
+      "priority": 2,
+      "deliverable": "Guided evidence-to-billing journey",
+      "acceptance": "Verified progress to reviewed draft application, approved certificate, posted invoice and reconciled collection demonstrated with linked records, correct retention/advance handling and duplicate-billing prevention."
+    },
+    {
+      "priority": 3,
+      "deliverable": "Forecast explanations and WIP/close accounting gap review",
+      "acceptance": "Forecast components reconcile without double counting; WIP reports tie to approved snapshots. Any journal lifecycle has finance-approved policy, source links, locks and reversal tests before posting."
+    },
+    {
+      "priority": 4,
+      "deliverable": "Document-assisted contract setup and contextual assistant",
+      "acceptance": "Source citations and unresolved fields visible, totals server-verified, drafts reviewable and repeat-safe, consent/permissions enforced, external content cannot bypass approval or posting controls."
+    }
+  ],
+  "proposed_reference_demo": "One linked project: estimate intake, award, budget, purchase/subcontract exposure, verified site progress, reviewed application, invoice, receipt and updated margin/cash view. Include a pending variation, forecast movement, held retention and missing-evidence exception.",
+  "non_claims": [
+    "No competitive feature-parity certification",
+    "No missing capability inferred solely from a menu or old hosted demo",
+    "No automatic copying of U.S. statutory/payroll/form requirements",
+    "No new feature implementation or live changes authorized or performed by this research alone"
+  ]
+}
