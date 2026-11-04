@@ -9,6 +9,11 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 ## Latest continuation checkpoint (4 November 2026)
 
+The Guides area is now a [bilingual Documentation library](docs/DOCUMENTATION.md),
+with 39 knowledge articles and a live permission-filtered screen/tab/field reference.
+Read `handover/documentation-2026-11-04/README.md` and its verification receipt.
+The retained local preview uses core 20.0.2.23.0; no production deployment was made.
+
 The retained walkthrough now has [expanded operational samples and clean labels](docs/SAMPLE-COVERAGE.md).
 Read `handover/sample-coverage-2026-11-04/README.md` before maintaining its data.
 `scripts/expand_sales_demo.py` appends to the existing marked company; never reset

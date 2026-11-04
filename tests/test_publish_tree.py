@@ -53,6 +53,9 @@ class TestPublicationCandidate(unittest.TestCase):
         self.assertFalse(report['history_checked'])
 
     def test_reviewed_dashboard_templates_do_not_allow_customer_exports(self):
+        self.assertIsNone(publish.path_rejection('addons/jakh_core/data/documentation/handbook.json'))
+        self.assertIsNotNone(publish.path_rejection('addons/jakh_core/data/documentation/customer.json'))
+        self.assertIsNotNone(publish.path_rejection('addons/other/data/documentation/handbook.json'))
         path = 'addons/jakh_operations/data/dashboards/D1.osheet.json'
         self.assertIsNone(publish.path_rejection(path))
         self.assertIsNotNone(publish.path_rejection('addons/jakh_operations/data/dashboards/customer.osheet.json'))

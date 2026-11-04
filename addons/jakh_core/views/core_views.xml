@@ -46,8 +46,8 @@
   <menuitem id="menu_reports_cost" name="Project cost &amp; forecast" parent="menu_reports" sequence="10"/>
   <menuitem id="menu_reports_commercial" name="Commercial &amp; cash" parent="menu_reports" sequence="20"/>
   <menuitem id="menu_reports_audit" name="Audit &amp; data quality" parent="menu_reports" sequence="30"/>
-  <record id="action_guides" model="ir.actions.client"><field name="name">Guides</field><field name="tag">jakh_guides</field><field name="path">guides</field></record>
-  <menuitem id="menu_guides" name="Guides" parent="menu_construction" action="action_guides" sequence="8"/>
+  <record id="action_guides" model="ir.actions.client"><field name="name">Documentation</field><field name="tag">jakh_guides</field><field name="path">guides</field></record>
+  <menuitem id="menu_guides" name="Documentation" parent="menu_construction" action="action_guides" sequence="8"/>
   <menuitem id="menu_activities" name="My Approvals" parent="menu_construction" action="action_approvals" sequence="2"/>
   <menuitem id="menu_my_activities" name="My Activities" parent="menu_construction" action="action_my_activities" sequence="4"/>
   <menuitem id="menu_administration" name="Settings &amp; Administration" sequence="99" action="action_area_administration" groups="jakh_core.group_manager,base.group_system"/>

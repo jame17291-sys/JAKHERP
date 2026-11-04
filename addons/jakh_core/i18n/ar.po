@@ -1358,7 +1358,6 @@ msgstr ""
 "لا يمكن تغيير عملة الكيان القانوني بعد إصدار موازنة إنشائية أو تسجيل وقائع "
 "رقابة المشروع."
 
-
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid "Set Up User Access"
@@ -2030,7 +2029,6 @@ msgstr ""
 "العمالة ليس نظاماً لحضور الموظفين أو رواتبهم؛ ولا يمنح هذا القالب بمفرده "
 "صلاحيات تسجيل الدوام."
 
-
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
 msgid ""
@@ -2662,7 +2660,6 @@ msgstr "مطبّق"
 msgid "An access preset code must be unique."
 msgstr "يجب أن يكون رمز قالب الصلاحيات فريداً."
 
-
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_preset_version
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
@@ -2675,7 +2672,6 @@ msgstr "إصدار القالب المطبّق"
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
 msgid "Applied individual additions"
 msgstr "الإضافات الفردية المطبّقة"
-
 
 #. module: jakh_core
 #: model:jakh.access.preset,name:jakh_core.access_preset_inventory_manager
@@ -2703,7 +2699,6 @@ msgid ""
 msgstr ""
 "عيّن موظفي حسابات الموردين والعملاء من خلال المستخدمين والصلاحيات مع تفعيل "
 "وحدة عمليات الإنشاء."
-
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_commercial
@@ -2998,8 +2993,8 @@ msgid ""
 "Empty: every menu the user's rights allow. Dashboard, approvals, messages, "
 "tasks and self-service are always shown."
 msgstr ""
-"فارغة: كل القوائم التي تسمح بها صلاحيات المستخدم. تظهر دائمًا لوحة "
-"المعلومات والموافقات والرسائل والمهام والخدمة الذاتية."
+"فارغة: كل القوائم التي تسمح بها صلاحيات المستخدم. تظهر دائمًا لوحة المعلومات"
+" والموافقات والرسائل والمهام والخدمة الذاتية."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
@@ -3046,8 +3041,12 @@ msgstr "تاريخ الاستلام"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/controllers/export.py:0
-msgid "Your access does not include exporting data. Ask an administrator to enable Excel export in Settings."
-msgstr "لا تشمل صلاحياتك تصدير البيانات. اطلب من المسؤول تفعيل التصدير إلى Excel من الإعدادات."
+msgid ""
+"Your access does not include exporting data. Ask an administrator to enable "
+"Excel export in Settings."
+msgstr ""
+"لا تشمل صلاحياتك تصدير البيانات. اطلب من المسؤول تفعيل التصدير إلى Excel من "
+"الإعدادات."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__group_jakh_export_for_everyone
@@ -3056,14 +3055,22 @@ msgstr "التصدير إلى Excel لكل مستخدم"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_res_config_settings__group_jakh_export_for_everyone
-msgid "Every internal user can export the records and columns they can already see to Excel or CSV. Each export is recorded in Business Audit."
-msgstr "يمكن لكل مستخدم داخلي تصدير السجلات والأعمدة التي يمكنه رؤيتها أصلًا إلى Excel أو CSV. يُسجَّل كل تصدير في تدقيق الأعمال."
+msgid ""
+"Every internal user can export the records and columns they can already see "
+"to Excel or CSV. Each export is recorded in Business Audit."
+msgstr ""
+"يمكن لكل مستخدم داخلي تصدير السجلات والأعمدة التي يمكنه رؤيتها أصلًا إلى "
+"Excel أو CSV. يُسجَّل كل تصدير في تدقيق الأعمال."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "%(column)s: more than one record matches “%(value)s”; use its code or #JAKH ID."
-msgstr "%(column)s: يطابق أكثر من سجل «%(value)s»؛ استخدم رمزه أو معرّف JAKH بالصيغة ‎#123."
+msgid ""
+"%(column)s: more than one record matches “%(value)s”; use its code or #JAKH "
+"ID."
+msgstr ""
+"%(column)s: يطابق أكثر من سجل «%(value)s»؛ استخدم رمزه أو معرّف JAKH بالصيغة"
+" ‎#123."
 
 #. module: jakh_core
 #. odoo-python
@@ -3092,13 +3099,16 @@ msgstr "%(sheet)s، الصف %(row)s: %(error)s"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "%(sheet)s: %(created)s new, %(updated)s updated, %(unchanged)s unchanged"
-msgstr "%(sheet)s: %(created)s جديد، %(updated)s محدَّث، %(unchanged)s دون تغيير"
+msgid ""
+"%(sheet)s: %(created)s new, %(updated)s updated, %(unchanged)s unchanged"
+msgstr ""
+"%(sheet)s: %(created)s جديد، %(updated)s محدَّث، %(unchanged)s دون تغيير"
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "%(sheet)s: the column %(column)s was ignored; your role cannot change it."
+msgid ""
+"%(sheet)s: the column %(column)s was ignored; your role cannot change it."
 msgstr "%(sheet)s: تم تجاهل العمود %(column)s؛ لا يسمح دورك بتغييره."
 
 #. module: jakh_core
@@ -3146,8 +3156,12 @@ msgstr "يحتاج %s إلى السجل الأصل أولًا (العمود ال
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "BOQ lines of a tender study: open the study and use Import BOQ (the reviewed BOQ intake)."
-msgstr "بنود جدول الكميات لدراسة المناقصة: افتح الدراسة واستخدم «استيراد جدول الكميات» (الاستيراد المراجَع لجدول الكميات)."
+msgid ""
+"BOQ lines of a tender study: open the study and use Import BOQ (the reviewed"
+" BOQ intake)."
+msgstr ""
+"بنود جدول الكميات لدراسة المناقصة: افتح الدراسة واستخدم «استيراد جدول "
+"الكميات» (الاستيراد المراجَع لجدول الكميات)."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__can_import
@@ -3168,8 +3182,14 @@ msgstr "السجلات الحالية: الـ %s التي حددتها."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
-msgid "Download the workbook, fill it in or change it in Excel, then upload it here. Preview shows exactly what the import would do. Nothing changes until you press Import, and then only drafts change."
-msgstr "نزّل المصنف، واملأه أو عدّله في Excel، ثم ارفعه هنا. تعرض المعاينة بالضبط ما سيفعله الاستيراد. لا يتغير شيء حتى تضغط «استيراد»، وعندها تتغير المسودات فقط."
+msgid ""
+"Download the workbook, fill it in or change it in Excel, then upload it "
+"here. Preview shows exactly what the import would do. Nothing changes until "
+"you press Import, and then only drafts change."
+msgstr ""
+"نزّل المصنف، واملأه أو عدّله في Excel، ثم ارفعه هنا. تعرض المعاينة بالضبط ما"
+" سيفعله الاستيراد. لا يتغير شيء حتى تضغط «استيراد»، وعندها تتغير المسودات "
+"فقط."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
@@ -3200,7 +3220,9 @@ msgstr "اسم الملف"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_excel_transfer__include_existing
-msgid "Fill the workbook with the records you can see, to change them and import them again."
+msgid ""
+"Fill the workbook with the records you can see, to change them and import "
+"them again."
 msgstr "املأ المصنف بالسجلات التي يمكنك رؤيتها لتعدّلها وتستوردها من جديد."
 
 #. module: jakh_core
@@ -3249,14 +3271,22 @@ msgstr "يجب أن يكون معرّف JAKH رقمًا؛ اتركه فارغً�
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "JAKH ID: leave it blank for a new record. A row with an ID, or with the code of an existing record, updates that record instead of adding a duplicate."
-msgstr "معرّف JAKH: اتركه فارغًا للسجل الجديد. الصف الذي يحمل معرّفًا، أو رمز سجل موجود، يحدّث ذلك السجل بدل إضافة نسخة مكررة."
+msgid ""
+"JAKH ID: leave it blank for a new record. A row with an ID, or with the code"
+" of an existing record, updates that record instead of adding a duplicate."
+msgstr ""
+"معرّف JAKH: اتركه فارغًا للسجل الجديد. الصف الذي يحمل معرّفًا، أو رمز سجل "
+"موجود، يحدّث ذلك السجل بدل إضافة نسخة مكررة."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Links: type the code or the name exactly as in JAKH ERP; the drop-down lists show the choices. #123 means the record with JAKH ID 123."
-msgstr "الروابط: اكتب الرمز أو الاسم كما هو في JAKH ERP تمامًا؛ تعرض القوائم المنسدلة الخيارات. ‎#123 تعني السجل ذا معرّف JAKH رقم 123."
+msgid ""
+"Links: type the code or the name exactly as in JAKH ERP; the drop-down lists"
+" show the choices. #123 means the record with JAKH ID 123."
+msgstr ""
+"الروابط: اكتب الرمز أو الاسم كما هو في JAKH ERP تمامًا؛ تعرض القوائم "
+"المنسدلة الخيارات. ‎#123 تعني السجل ذا معرّف JAKH رقم 123."
 
 #. module: jakh_core
 #. odoo-python
@@ -3279,7 +3309,8 @@ msgstr "لا يوجد سجل بمعرّف JAKH رقم %s في هذه الشرك�
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "No record with this reference; leave the reference blank for a new record."
+msgid ""
+"No record with this reference; leave the reference blank for a new record."
 msgstr "لا يوجد سجل بهذا المرجع؛ اترك المرجع فارغًا للسجل الجديد."
 
 #. module: jakh_core
@@ -3290,14 +3321,22 @@ msgstr "ملاحظة"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Nothing was imported. Fix these rows and preview again:\n%s"
-msgstr "لم يُستورد شيء. صحّح هذه الصفوف ثم عاين مرة أخرى:\n%s"
+msgid ""
+"Nothing was imported. Fix these rows and preview again:\n"
+"%s"
+msgstr ""
+"لم يُستورد شيء. صحّح هذه الصفوف ثم عاين مرة أخرى:\n"
+"%s"
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Only drafts change. A row that would change a submitted, approved or active record is refused; change those on their screen."
-msgstr "تتغير المسودات فقط. يُرفض الصف الذي يغيّر سجلًا مقدَّمًا أو معتمدًا أو نشطًا؛ غيّر تلك السجلات من شاشتها."
+msgid ""
+"Only drafts change. A row that would change a submitted, approved or active "
+"record is refused; change those on their screen."
+msgstr ""
+"تتغير المسودات فقط. يُرفض الصف الذي يغيّر سجلًا مقدَّمًا أو معتمدًا أو "
+"نشطًا؛ غيّر تلك السجلات من شاشتها."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_excel_transfer_form
@@ -3307,8 +3346,11 @@ msgstr "معاينة"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Preview the workbook, fix every row it reports and confirm that you reviewed the result first."
-msgstr "عاين المصنف أولًا، وصحّح كل صف تُبلغ عنه المعاينة، وأكّد أنك راجعت النتيجة."
+msgid ""
+"Preview the workbook, fix every row it reports and confirm that you reviewed"
+" the result first."
+msgstr ""
+"عاين المصنف أولًا، وصحّح كل صف تُبلغ عنه المعاينة، وأكّد أنك راجعت النتيجة."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_excel_transfer__state__previewed
@@ -3328,13 +3370,18 @@ msgstr "النتيجة"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Row 1 holds the column names (* = required) and row 2 the Arabic names. Enter data from row 3."
-msgstr "يحمل الصف 1 أسماء الأعمدة (* = مطلوب) والصف 2 أسماءها بالعربية. أدخل البيانات من الصف 3."
+msgid ""
+"Row 1 holds the column names (* = required) and row 2 the Arabic names. "
+"Enter data from row 3."
+msgstr ""
+"يحمل الصف 1 أسماء الأعمدة (* = مطلوب) والصف 2 أسماءها بالعربية. أدخل "
+"البيانات من الصف 3."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Rows that need attention: %s. Nothing will be imported until they are fixed."
+msgid ""
+"Rows that need attention: %s. Nothing will be imported until they are fixed."
 msgstr "الصفوف التي تحتاج إلى انتباه: %s. لن يُستورد شيء حتى تُصحَّح."
 
 #. module: jakh_core
@@ -3405,8 +3452,14 @@ msgstr "ارفع المصنف المعبأ أولًا."
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "Upload the workbook, press Preview, check the result, tick \"I reviewed the preview\" and press Import. Nothing changes before Import, and Import keeps nothing unless every row is valid."
-msgstr "ارفع المصنف، واضغط «معاينة»، وراجع النتيجة، وحدد «راجعت المعاينة» ثم اضغط «استيراد». لا يتغير شيء قبل الاستيراد، ولا يحفظ الاستيراد شيئًا ما لم تكن كل الصفوف صحيحة."
+msgid ""
+"Upload the workbook, press Preview, check the result, tick \"I reviewed the "
+"preview\" and press Import. Nothing changes before Import, and Import keeps "
+"nothing unless every row is valid."
+msgstr ""
+"ارفع المصنف، واضغط «معاينة»، وراجع النتيجة، وحدد «راجعت المعاينة» ثم اضغط "
+"«استيراد». لا يتغير شيء قبل الاستيراد، ولا يحفظ الاستيراد شيئًا ما لم تكن كل"
+" الصفوف صحيحة."
 
 #. module: jakh_core
 #. odoo-python
@@ -3417,8 +3470,12 @@ msgstr "استخدم مصنف XLSX لا يتجاوز 20 ميغابايت."
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
-msgid "You import with your own rights. Columns your role cannot see are not in this workbook. Formulas are refused: paste values only."
-msgstr "تستورد بصلاحياتك أنت. الأعمدة التي لا يراها دورك ليست في هذا المصنف. تُرفض الصيغ: الصق القيم فقط."
+msgid ""
+"You import with your own rights. Columns your role cannot see are not in "
+"this workbook. Formulas are refused: paste values only."
+msgstr ""
+"تستورد بصلاحياتك أنت. الأعمدة التي لا يراها دورك ليست في هذا المصنف. تُرفض "
+"الصيغ: الصق القيم فقط."
 
 #. module: jakh_core
 #. odoo-python
@@ -3624,8 +3681,12 @@ msgstr "ابحث في التطبيقات والقوائم والمستندات"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/home.xml:0
-msgid "Type a menu name or a document number. Press Ctrl+K then / to search from anywhere; po:, inv: or prj: narrow the type."
-msgstr "اكتب اسم قائمة أو رقم مستند. اضغط Ctrl+K ثم / للبحث من أي مكان؛ وتحدد po: أو inv: أو prj: نوع المستند."
+msgid ""
+"Type a menu name or a document number. Press Ctrl+K then / to search from "
+"anywhere; po:, inv: or prj: narrow the type."
+msgstr ""
+"اكتب اسم قائمة أو رقم مستند. اضغط Ctrl+K ثم / للبحث من أي مكان؛ وتحدد po: أو"
+" inv: أو prj: نوع المستند."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3648,8 +3709,11 @@ msgstr "لم يتم العثور على نتائج. جرّب كلمة أقصر �
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/home.xml:0
-msgid "Nothing in this area is open to you yet. Your administrator decides what each job title sees."
-msgstr "لا يوجد في هذا القسم ما يمكنك فتحه بعد. يحدد المسؤول ما يراه كل مسمى وظيفي."
+msgid ""
+"Nothing in this area is open to you yet. Your administrator decides what "
+"each job title sees."
+msgstr ""
+"لا يوجد في هذا القسم ما يمكنك فتحه بعد. يحدد المسؤول ما يراه كل مسمى وظيفي."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3839,8 +3903,13 @@ msgstr "لا توجد بنود في هيكل تجزئة العمل بعد"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_wbs
-msgid "WBS lines and their budgets are created when an approved estimate is handed over to a project, or added here. Release a line before requisitions and costs can be charged to it."
-msgstr "تُنشأ بنود هيكل تجزئة العمل وميزانياتها عند تسليم تقدير معتمد إلى مشروع، أو تُضاف هنا. اعتمد البند للتنفيذ قبل تحميل طلبات الشراء والتكاليف عليه."
+msgid ""
+"WBS lines and their budgets are created when an approved estimate is handed "
+"over to a project, or added here. Release a line before requisitions and "
+"costs can be charged to it."
+msgstr ""
+"تُنشأ بنود هيكل تجزئة العمل وميزانياتها عند تسليم تقدير معتمد إلى مشروع، أو "
+"تُضاف هنا. اعتمد البند للتنفيذ قبل تحميل طلبات الشراء والتكاليف عليه."
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_cost_codes
@@ -3849,8 +3918,12 @@ msgstr "أعدّ رموز التكلفة"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_cost_codes
-msgid "Cost codes classify every budget line and cost as material, labour, equipment, subcontract or other, so the cost report can break costs down."
-msgstr "تصنّف رموز التكلفة كل بند ميزانية وكل تكلفة إلى مواد أو عمالة أو معدات أو مقاولي باطن أو غير ذلك، ليفصّل تقرير التكلفة التكاليف."
+msgid ""
+"Cost codes classify every budget line and cost as material, labour, "
+"equipment, subcontract or other, so the cost report can break costs down."
+msgstr ""
+"تصنّف رموز التكلفة كل بند ميزانية وكل تكلفة إلى مواد أو عمالة أو معدات أو "
+"مقاولي باطن أو غير ذلك، ليفصّل تقرير التكلفة التكاليف."
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_locations
@@ -3859,8 +3932,11 @@ msgstr "أضف المباني والطوابق والمناطق"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_locations
-msgid "Locations let you budget, measure and report work by building, floor and zone."
-msgstr "تتيح المواقع إعداد الميزانية والقياس والتقارير حسب المبنى والطابق والمنطقة."
+msgid ""
+"Locations let you budget, measure and report work by building, floor and "
+"zone."
+msgstr ""
+"تتيح المواقع إعداد الميزانية والقياس والتقارير حسب المبنى والطابق والمنطقة."
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_disciplines
@@ -3869,8 +3945,12 @@ msgstr "أضف التخصصات الإنشائية"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_disciplines
-msgid "Disciplines such as civil, MEP or finishes group BOQ items, costs and reports by trade."
-msgstr "تجمع التخصصات مثل المدني والكهروميكانيك والتشطيبات بنود جدول الكميات والتكاليف والتقارير حسب المهنة."
+msgid ""
+"Disciplines such as civil, MEP or finishes group BOQ items, costs and "
+"reports by trade."
+msgstr ""
+"تجمع التخصصات مثل المدني والكهروميكانيك والتشطيبات بنود جدول الكميات "
+"والتكاليف والتقارير حسب المهنة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3887,8 +3967,12 @@ msgstr "افتح الشاشة الرئيسية"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Every app you can use is an icon. Areas such as Commercial or Procurement open a page listing their sections."
-msgstr "كل تطبيق يمكنك استخدامه أيقونة. وتفتح الأقسام مثل الشؤون التجارية أو المشتريات صفحة تعرض أجزاءها."
+msgid ""
+"Every app you can use is an icon. Areas such as Commercial or Procurement "
+"open a page listing their sections."
+msgstr ""
+"كل تطبيق يمكنك استخدامه أيقونة. وتفتح الأقسام مثل الشؤون التجارية أو "
+"المشتريات صفحة تعرض أجزاءها."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3899,8 +3983,12 @@ msgstr "ابحث من أي مكان"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Click Search at the top, or press Ctrl+K then /. Type part of a menu name or a document number; po:, inv: or prj: narrow the search to one type."
-msgstr "انقر بحث في الأعلى، أو اضغط Ctrl+K ثم /. اكتب جزءاً من اسم قائمة أو رقم مستند؛ وتحصر po: أو inv: أو prj: البحث في نوع واحد."
+msgid ""
+"Click Search at the top, or press Ctrl+K then /. Type part of a menu name or"
+" a document number; po:, inv: or prj: narrow the search to one type."
+msgstr ""
+"انقر بحث في الأعلى، أو اضغط Ctrl+K ثم /. اكتب جزءاً من اسم قائمة أو رقم "
+"مستند؛ وتحصر po: أو inv: أو prj: البحث في نوع واحد."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3911,8 +3999,13 @@ msgstr "رشّح القوائم وجمّعها"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Every list has filters such as Waiting for approval and Created by me, group-bys and a filter panel by project and status. Save a search as a favourite."
-msgstr "لكل قائمة مرشحات مثل بانتظار الاعتماد وأنشأتها أنا، وتجميع، ولوحة ترشيح حسب المشروع والحالة. احفظ البحث في المفضلة."
+msgid ""
+"Every list has filters such as Waiting for approval and Created by me, "
+"group-bys and a filter panel by project and status. Save a search as a "
+"favourite."
+msgstr ""
+"لكل قائمة مرشحات مثل بانتظار الاعتماد وأنشأتها أنا، وتجميع، ولوحة ترشيح حسب "
+"المشروع والحالة. احفظ البحث في المفضلة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3941,8 +4034,12 @@ msgstr "حمّل جدول كميات العميل"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Upload the BOQ workbook, preview the rows JAKH reads, review and commit them to a tender study."
-msgstr "ارفع ملف جدول الكميات، واستعرض الصفوف التي يقرأها JAKH، وراجعها وأضفها إلى دراسة المناقصة."
+msgid ""
+"Upload the BOQ workbook, preview the rows JAKH reads, review and commit them"
+" to a tender study."
+msgstr ""
+"ارفع ملف جدول الكميات، واستعرض الصفوف التي يقرأها JAKH، وراجعها وأضفها إلى "
+"دراسة المناقصة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3953,8 +4050,12 @@ msgstr "ابنِ الأسعار"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "In the tender study, give each line a cost code and its resources: material, labour, equipment and subcontract. Set indirect cost, overhead and profit."
-msgstr "في دراسة المناقصة، أعطِ كل بند رمز تكلفة وموارده: المواد والعمالة والمعدات ومقاولي الباطن. حدّد التكاليف غير المباشرة والمصاريف العامة والربح."
+msgid ""
+"In the tender study, give each line a cost code and its resources: material,"
+" labour, equipment and subcontract. Set indirect cost, overhead and profit."
+msgstr ""
+"في دراسة المناقصة، أعطِ كل بند رمز تكلفة وموارده: المواد والعمالة والمعدات "
+"ومقاولي الباطن. حدّد التكاليف غير المباشرة والمصاريف العامة والربح."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3965,8 +4066,12 @@ msgstr "اعتمد وسلّم"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Submit, approve and lock the study, then Create quotation & project. JAKH creates the project, its WBS budget lines and the contract."
-msgstr "قدّم الدراسة واعتمدها واقفلها، ثم أنشئ عرض السعر والمشروع. ينشئ JAKH المشروع وبنود ميزانية هيكل تجزئة العمل والعقد."
+msgid ""
+"Submit, approve and lock the study, then Create quotation & project. JAKH "
+"creates the project, its WBS budget lines and the contract."
+msgstr ""
+"قدّم الدراسة واعتمدها واقفلها، ثم أنشئ عرض السعر والمشروع. ينشئ JAKH المشروع"
+" وبنود ميزانية هيكل تجزئة العمل والعقد."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -3977,7 +4082,9 @@ msgstr "أعدّ المشروع"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Follow the project set-up checklist: contract finance terms, team and access."
+msgid ""
+"Follow the project set-up checklist: contract finance terms, team and "
+"access."
 msgstr "اتبع قائمة إعداد المشروع: الشروط المالية للعقد والفريق والصلاحيات."
 
 #. module: jakh_core
@@ -3989,8 +4096,10 @@ msgstr "اعتمد الميزانية للتنفيذ"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Release the WBS lines so requisitions and costs can be charged to them."
-msgstr "اعتمد بنود هيكل تجزئة العمل للتنفيذ لتُحمَّل عليها طلبات الشراء والتكاليف."
+msgid ""
+"Release the WBS lines so requisitions and costs can be charged to them."
+msgstr ""
+"اعتمد بنود هيكل تجزئة العمل للتنفيذ لتُحمَّل عليها طلبات الشراء والتكاليف."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4001,8 +4110,12 @@ msgstr "تابع التكلفة والتوقعات"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "The project cost report (CVR) shows budget, commitments, actual cost, forecast at completion and margin per WBS line."
-msgstr "يعرض تقرير تكلفة المشروع (CVR) الميزانية والالتزامات والتكلفة الفعلية والتكلفة المتوقعة عند الإنجاز والهامش لكل بند في هيكل تجزئة العمل."
+msgid ""
+"The project cost report (CVR) shows budget, commitments, actual cost, "
+"forecast at completion and margin per WBS line."
+msgstr ""
+"يعرض تقرير تكلفة المشروع (CVR) الميزانية والالتزامات والتكلفة الفعلية "
+"والتكلفة المتوقعة عند الإنجاز والهامش لكل بند في هيكل تجزئة العمل."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4019,8 +4132,12 @@ msgstr "ارفع طلب شراء"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Request what the site needs against a released WBS line. Approval checks the remaining budget."
-msgstr "اطلب ما يحتاجه الموقع على بند معتمد في هيكل تجزئة العمل. يتحقق الاعتماد من الميزانية المتبقية."
+msgid ""
+"Request what the site needs against a released WBS line. Approval checks the"
+" remaining budget."
+msgstr ""
+"اطلب ما يحتاجه الموقع على بند معتمد في هيكل تجزئة العمل. يتحقق الاعتماد من "
+"الميزانية المتبقية."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4055,8 +4172,12 @@ msgstr "اصرف للأعمال"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Stores issue material from stock to a WBS line and BOQ item at stock value; returns reverse the cost."
-msgstr "يصرف المخزن المواد إلى بند في هيكل تجزئة العمل وبند في جدول الكميات بقيمة المخزون؛ وتعكس المرتجعات التكلفة."
+msgid ""
+"Stores issue material from stock to a WBS line and BOQ item at stock value; "
+"returns reverse the cost."
+msgstr ""
+"يصرف المخزن المواد إلى بند في هيكل تجزئة العمل وبند في جدول الكميات بقيمة "
+"المخزون؛ وتعكس المرتجعات التكلفة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4073,8 +4194,12 @@ msgstr "راجع العقد"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "The contract holds the measured BOQ, retention and advance terms approved by finance."
-msgstr "يتضمن العقد جدول الكميات المقاس وشروط المحتجزات والدفعة المقدمة المعتمدة من المالية."
+msgid ""
+"The contract holds the measured BOQ, retention and advance terms approved by"
+" finance."
+msgstr ""
+"يتضمن العقد جدول الكميات المقاس وشروط المحتجزات والدفعة المقدمة المعتمدة من "
+"المالية."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4085,7 +4210,9 @@ msgstr "سجّل التغييرات"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Record each change to the scope, price it and approve it before it can be certified."
+msgid ""
+"Record each change to the scope, price it and approve it before it can be "
+"certified."
 msgstr "سجّل كل تغيير في النطاق، وسعّره واعتمده قبل إدراجه في المستخلص."
 
 #. module: jakh_core
@@ -4097,8 +4224,12 @@ msgstr "أصدر شهادة دفع"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Measure cumulative progress per BOQ line, submit and approve. Invoicing and payment stay separate steps."
-msgstr "قِس التقدم التراكمي لكل بند في جدول الكميات، وقدّمه واعتمده. تبقى الفوترة والدفع خطوتين منفصلتين."
+msgid ""
+"Measure cumulative progress per BOQ line, submit and approve. Invoicing and "
+"payment stay separate steps."
+msgstr ""
+"قِس التقدم التراكمي لكل بند في جدول الكميات، وقدّمه واعتمده. تبقى الفوترة "
+"والدفع خطوتين منفصلتين."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4151,7 +4282,9 @@ msgstr "اعتمد وفوتر"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Issue the supplier certificate from approved work; finance then posts the bill."
+msgid ""
+"Issue the supplier certificate from approved work; finance then posts the "
+"bill."
 msgstr "أصدر مستخلص المورد من الأعمال المعتمدة؛ ثم ترحّل المالية الفاتورة."
 
 #. module: jakh_core
@@ -4181,8 +4314,12 @@ msgstr "احجز الآليات للمشاريع"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Book a machine to a project and WBS line for set dates; approval checks capacity and breakdowns."
-msgstr "احجز معدة لمشروع وبند في هيكل تجزئة العمل لفترة محددة؛ يتحقق الاعتماد من السعة والأعطال."
+msgid ""
+"Book a machine to a project and WBS line for set dates; approval checks "
+"capacity and breakdowns."
+msgstr ""
+"احجز معدة لمشروع وبند في هيكل تجزئة العمل لفترة محددة؛ يتحقق الاعتماد من "
+"السعة والأعطال."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4193,8 +4330,12 @@ msgstr "حافظ على جاهزيتها"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Plan servicing by date or hour meter, record breakdowns and issue spare parts from stores."
-msgstr "خطّط الصيانة حسب التاريخ أو عداد الساعات، وسجّل الأعطال واصرف قطع الغيار من المخازن."
+msgid ""
+"Plan servicing by date or hour meter, record breakdowns and issue spare "
+"parts from stores."
+msgstr ""
+"خطّط الصيانة حسب التاريخ أو عداد الساعات، وسجّل الأعطال واصرف قطع الغيار من "
+"المخازن."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4207,7 +4348,9 @@ msgstr "الأدلة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.xml:0
-msgid "The main journeys through JAKH, step by step. Each button opens the screen for that step."
+msgid ""
+"The main journeys through JAKH, step by step. Each button opens the screen "
+"for that step."
 msgstr "الرحلات الرئيسية في JAKH خطوة بخطوة. يفتح كل زر شاشة تلك الخطوة."
 
 #. module: jakh_core
@@ -4283,7 +4426,9 @@ msgstr "الاعتماد"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "The amount band of an approval rule must run from a lower to a higher amount."
+msgid ""
+"The amount band of an approval rule must run from a lower to a higher "
+"amount."
 msgstr "يجب أن يبدأ نطاق المبلغ في قاعدة الاعتماد من مبلغ أقل إلى مبلغ أعلى."
 
 #. module: jakh_core
@@ -4379,14 +4524,19 @@ msgstr "(نيابةً عن %s)"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "The last step of “%s” must be approved by a group that may approve this document: %s."
-msgstr "يجب أن تعتمد الخطوة الأخيرة من «%s» مجموعةٌ يحق لها اعتماد هذا المستند: %s."
+msgid ""
+"The last step of “%s” must be approved by a group that may approve this "
+"document: %s."
+msgstr ""
+"يجب أن تعتمد الخطوة الأخيرة من «%s» مجموعةٌ يحق لها اعتماد هذا المستند: %s."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "The last step of “%s” must name a group or people, not the project manager."
-msgstr "يجب أن تحدد الخطوة الأخيرة من «%s» مجموعة أو أشخاصاً، وليس مدير المشروع."
+msgid ""
+"The last step of “%s” must name a group or people, not the project manager."
+msgstr ""
+"يجب أن تحدد الخطوة الأخيرة من «%s» مجموعة أو أشخاصاً، وليس مدير المشروع."
 
 #. module: jakh_core
 #. odoo-python
@@ -4397,8 +4547,12 @@ msgstr "للاعتماد: %s"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "%(document)s waits for your decision (%(step)s). Open My Approvals to approve, return or reject it."
-msgstr "%(document)s بانتظار قرارك (%(step)s). افتح اعتماداتي لاعتماده أو إعادته أو رفضه."
+msgid ""
+"%(document)s waits for your decision (%(step)s). Open My Approvals to "
+"approve, return or reject it."
+msgstr ""
+"%(document)s بانتظار قرارك (%(step)s). افتح اعتماداتي لاعتماده أو إعادته أو "
+"رفضه."
 
 #. module: jakh_core
 #. odoo-python
@@ -4439,12 +4593,16 @@ msgstr "اعتماد الإدارة"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "%s cannot be in the last step of “%s”: they may not approve this document."
-msgstr "لا يمكن أن يكون %s في الخطوة الأخيرة من «%s»: لا يحق له اعتماد هذا المستند."
+msgid ""
+"%s cannot be in the last step of “%s”: they may not approve this document."
+msgstr ""
+"لا يمكن أن يكون %s في الخطوة الأخيرة من «%s»: لا يحق له اعتماد هذا المستند."
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__sequence
-msgid "Rules are tried in this order; the first rule that matches a document applies."
+msgid ""
+"Rules are tried in this order; the first rule that matches a document "
+"applies."
 msgstr "تُجرَّب القواعد بهذا الترتيب؛ وتُطبَّق أول قاعدة تنطبق على المستند."
 
 #. module: jakh_core
@@ -4464,8 +4622,12 @@ msgstr "من مبلغ"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__amount_min
-msgid "Applies to documents of at least this amount (company currency). Zero: no lower limit."
-msgstr "تنطبق على المستندات التي لا يقل مبلغها عن هذا (بعملة الشركة). صفر: بلا حد أدنى."
+msgid ""
+"Applies to documents of at least this amount (company currency). Zero: no "
+"lower limit."
+msgstr ""
+"تنطبق على المستندات التي لا يقل مبلغها عن هذا (بعملة الشركة). صفر: بلا حد "
+"أدنى."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__amount_max
@@ -4484,8 +4646,11 @@ msgstr "لا يعتمد مقدّم المستند"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__separate_submitter
-msgid "The person who submitted a document cannot approve any of its steps, and nobody approves two steps of the same document."
-msgstr "لا يعتمد مقدّم المستند أي خطوة منه، ولا يعتمد أي شخص خطوتين من المستند نفسه."
+msgid ""
+"The person who submitted a document cannot approve any of its steps, and "
+"nobody approves two steps of the same document."
+msgstr ""
+"لا يعتمد مقدّم المستند أي خطوة منه، ولا يعتمد أي شخص خطوتين من المستند نفسه."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__step_ids
@@ -4530,8 +4695,11 @@ msgstr "يجب أن يعتمد الجميع"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_step__require_all
-msgid "Named people only: every person listed must approve. Otherwise one approval is enough."
-msgstr "للأشخاص المحددين فقط: يجب أن يعتمد كل شخص مدرج. وإلا يكفي اعتماد واحد."
+msgid ""
+"Named people only: every person listed must approve. Otherwise one approval "
+"is enough."
+msgstr ""
+"للأشخاص المحددين فقط: يجب أن يعتمد كل شخص مدرج. وإلا يكفي اعتماد واحد."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__due_days
@@ -4606,7 +4774,9 @@ msgstr "يُحتسب لـ"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_decision__acting_for_id
-msgid "The approver the decision counts for; differs from the person when they acted as a delegate."
+msgid ""
+"The approver the decision counts for; differs from the person when they "
+"acted as a delegate."
 msgstr "المعتمد الذي يُحتسب له القرار؛ ويختلف عن الشخص عندما يتصرف بالتفويض."
 
 #. module: jakh_core
@@ -4698,8 +4868,14 @@ msgstr "مثال: طلبات الشراء فوق 50,000"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
-msgid "Steps run in order. The last step runs the document's own approval, so its approvers must be allowed to approve the document. Documents that match no rule keep their own approval."
-msgstr "تُنفَّذ الخطوات بالترتيب. تُشغّل الخطوة الأخيرة اعتماد المستند نفسه، لذا يجب أن يحق لمعتمديها اعتماد المستند. وتحتفظ المستندات التي لا تنطبق عليها أي قاعدة باعتمادها المعتاد."
+msgid ""
+"Steps run in order. The last step runs the document's own approval, so its "
+"approvers must be allowed to approve the document. Documents that match no "
+"rule keep their own approval."
+msgstr ""
+"تُنفَّذ الخطوات بالترتيب. تُشغّل الخطوة الأخيرة اعتماد المستند نفسه، لذا يجب"
+" أن يحق لمعتمديها اعتماد المستند. وتحتفظ المستندات التي لا تنطبق عليها أي "
+"قاعدة باعتمادها المعتاد."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
@@ -4724,8 +4900,13 @@ msgstr "حدّد من يعتمد ماذا"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_approval_rules
-msgid "Route documents by type, amount band and project through ordered steps, with separation of duties. Use Load recommended rules to start from best practice."
-msgstr "وجّه المستندات حسب النوع ونطاق المبلغ والمشروع عبر خطوات مرتبة مع فصل المهام. استخدم تحميل القواعد الموصى بها للبدء من أفضل الممارسات."
+msgid ""
+"Route documents by type, amount band and project through ordered steps, with"
+" separation of duties. Use Load recommended rules to start from best "
+"practice."
+msgstr ""
+"وجّه المستندات حسب النوع ونطاق المبلغ والمشروع عبر خطوات مرتبة مع فصل "
+"المهام. استخدم تحميل القواعد الموصى بها للبدء من أفضل الممارسات."
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_approval_delegations
@@ -4734,8 +4915,11 @@ msgstr "ستغيب؟"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_approval_delegations
-msgid "Name who approves instead of you, and for which days. They approve on your behalf, and the history says so."
-msgstr "حدّد من يعتمد بدلاً منك وفي أي أيام. يعتمد نيابةً عنك، ويُذكر ذلك في السجل."
+msgid ""
+"Name who approves instead of you, and for which days. They approve on your "
+"behalf, and the history says so."
+msgstr ""
+"حدّد من يعتمد بدلاً منك وفي أي أيام. يعتمد نيابةً عنك، ويُذكر ذلك في السجل."
 
 #. module: jakh_core
 #: model:ir.actions.server,name:jakh_core.action_approval_load_recommended
@@ -4790,8 +4974,12 @@ msgstr "تعذّر تسجيل هذا القرار."
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/approvals.xml:0
-msgid "Documents waiting for your decision, from every part of JAKH. Each decision runs the document's own checks."
-msgstr "المستندات التي تنتظر قرارك من كل أجزاء JAKH. يُشغّل كل قرار فحوصات المستند نفسه."
+msgid ""
+"Documents waiting for your decision, from every part of JAKH. Each decision "
+"runs the document's own checks."
+msgstr ""
+"المستندات التي تنتظر قرارك من كل أجزاء JAKH. يُشغّل كل قرار فحوصات المستند "
+"نفسه."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4922,8 +5110,12 @@ msgstr "رفض"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/budget_lines.py:0
-msgid "WBS line %s is released: change its budget through an approved budget revision."
-msgstr "بند هيكل تجزئة العمل %s معتمد للتنفيذ: غيّر ميزانيته عبر مراجعة ميزانية معتمدة."
+msgid ""
+"WBS line %s is released: change its budget through an approved budget "
+"revision."
+msgstr ""
+"بند هيكل تجزئة العمل %s معتمد للتنفيذ: غيّر ميزانيته عبر مراجعة ميزانية "
+"معتمدة."
 
 #. module: jakh_core
 #. odoo-python
@@ -4938,8 +5130,11 @@ msgstr "بند هيكل تجزئة العمل"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs_budget_line__product_id
-msgid "For material: the product this quantity budget is for. Stores compare issues with it."
-msgstr "للمواد: المنتج الذي تخصّه ميزانية الكمية هذه. تقارن المخازن الصرف بها."
+msgid ""
+"For material: the product this quantity budget is for. Stores compare issues"
+" with it."
+msgstr ""
+"للمواد: المنتج الذي تخصّه ميزانية الكمية هذه. تقارن المخازن الصرف بها."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__uom_id
@@ -4989,8 +5184,12 @@ msgstr "ميزانية لم تُخصص بعد لنوع تكلفة."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
-msgid "The budget by cost type, from the approved estimate's resources or entered here. Released lines change only through approved budget revisions."
-msgstr "الميزانية حسب نوع التكلفة، من موارد التقدير المعتمد أو المُدخلة هنا. لا تتغير البنود المعتمدة للتنفيذ إلا عبر مراجعات ميزانية معتمدة."
+msgid ""
+"The budget by cost type, from the approved estimate's resources or entered "
+"here. Released lines change only through approved budget revisions."
+msgstr ""
+"الميزانية حسب نوع التكلفة، من موارد التقدير المعتمد أو المُدخلة هنا. لا "
+"تتغير البنود المعتمدة للتنفيذ إلا عبر مراجعات ميزانية معتمدة."
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_wbs_budget_line
@@ -5108,14 +5307,22 @@ msgstr "سجّل المناقصة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Record the invitation with its deadline, decide to bid or not with your reasons, and track the bid bond and clarifications."
-msgstr "سجّل الدعوة وموعدها النهائي، وقرّر التقدم أو عدمه مع أسبابك، وتابع ضمان العطاء والاستيضاحات."
+msgid ""
+"Record the invitation with its deadline, decide to bid or not with your "
+"reasons, and track the bid bond and clarifications."
+msgstr ""
+"سجّل الدعوة وموعدها النهائي، وقرّر التقدم أو عدمه مع أسبابك، وتابع ضمان "
+"العطاء والاستيضاحات."
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Upload the BOQ workbook or a CSV export (CANDY and similar), preview the rows JAKH reads, review and commit them to a tender study."
-msgstr "ارفع ملف جدول الكميات أو ملف CSV مصدَّراً (من CANDY وما يشبهه)، وعاين الصفوف التي يقرؤها JAKH، ثم راجعها واعتمدها في دراسة المناقصة."
+msgid ""
+"Upload the BOQ workbook or a CSV export (CANDY and similar), preview the "
+"rows JAKH reads, review and commit them to a tender study."
+msgstr ""
+"ارفع ملف جدول الكميات أو ملف CSV مصدَّراً (من CANDY وما يشبهه)، وعاين الصفوف"
+" التي يقرؤها JAKH، ثم راجعها واعتمدها في دراسة المناقصة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5126,8 +5333,12 @@ msgstr "استورد الجدول الزمني"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Upload the P6 (XER or XML) or MS Project schedule: JAKH matches its WBS, keeps the activities and prepares progress for earned value."
-msgstr "ارفع الجدول الزمني من P6 (XER أو XML) أو من MS Project: يطابق JAKH هيكل تجزئة العمل فيه، ويحفظ الأنشطة، ويُعدّ التقدم للقيمة المكتسبة."
+msgid ""
+"Upload the P6 (XER or XML) or MS Project schedule: JAKH matches its WBS, "
+"keeps the activities and prepares progress for earned value."
+msgstr ""
+"ارفع الجدول الزمني من P6 (XER أو XML) أو من MS Project: يطابق JAKH هيكل "
+"تجزئة العمل فيه، ويحفظ الأنشطة، ويُعدّ التقدم للقيمة المكتسبة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5138,8 +5349,12 @@ msgstr "أضف الشحن والجمارك"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Spread freight, customs and handling bills over the received goods: into stock value, or straight to the WBS line."
-msgstr "وزّع فواتير الشحن والجمارك والمناولة على البضائع المستلمة: إلى قيمة المخزون، أو مباشرة إلى بند هيكل تجزئة العمل."
+msgid ""
+"Spread freight, customs and handling bills over the received goods: into "
+"stock value, or straight to the WBS line."
+msgstr ""
+"وزّع فواتير الشحن والجمارك والمناولة على البضائع المستلمة: إلى قيمة المخزون،"
+" أو مباشرة إلى بند هيكل تجزئة العمل."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5150,8 +5365,12 @@ msgstr "اطلب المواد من المخزن"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Ask the project's store for several materials at once for a WBS line and BOQ item."
-msgstr "اطلب من مخزن المشروع عدة مواد دفعة واحدة لبند من هيكل تجزئة العمل وبند من جدول الكميات."
+msgid ""
+"Ask the project's store for several materials at once for a WBS line and BOQ"
+" item."
+msgstr ""
+"اطلب من مخزن المشروع عدة مواد دفعة واحدة لبند من هيكل تجزئة العمل وبند من "
+"جدول الكميات."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5162,7 +5381,9 @@ msgstr "قارن بالموازنة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "See the budgeted quantity of each material against what was issued, with a wastage allowance."
+msgid ""
+"See the budgeted quantity of each material against what was issued, with a "
+"wastage allowance."
 msgstr "اعرض الكمية الموازَنة لكل مادة مقابل ما صُرف، مع سماح للهدر."
 
 #. module: jakh_core
@@ -5174,14 +5395,22 @@ msgstr "سجّل التغييرات فور حدوثها"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Record each instruction, RFI answer or drawing revision as a change event, with its contract basis and time."
-msgstr "سجّل كل تعليمات أو رد على استفسار أو تعديل مخطط كحدث تغيير، مع أساسه التعاقدي والمدة."
+msgid ""
+"Record each instruction, RFI answer or drawing revision as a change event, "
+"with its contract basis and time."
+msgstr ""
+"سجّل كل تعليمات أو رد على استفسار أو تعديل مخطط كحدث تغيير، مع أساسه "
+"التعاقدي والمدة."
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Price each change for the client and the subcontractors and approve it; approval moves the budget and the revenue."
-msgstr "سعّر كل تغيير للعميل ولمقاولي الباطن واعتمده؛ يحرّك الاعتماد الموازنة والإيراد."
+msgid ""
+"Price each change for the client and the subcontractors and approve it; "
+"approval moves the budget and the revenue."
+msgstr ""
+"سعّر كل تغيير للعميل ولمقاولي الباطن واعتمده؛ يحرّك الاعتماد الموازنة "
+"والإيراد."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5192,8 +5421,12 @@ msgstr "قدّم المطالبات في وقتها"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "The claims register warns before the 28-day notice and 84-day detailed claim time bars."
-msgstr "ينبّه سجل المطالبات قبل انقضاء مهلة الإشعار البالغة 28 يوماً ومهلة المطالبة المفصلة البالغة 84 يوماً."
+msgid ""
+"The claims register warns before the 28-day notice and 84-day detailed claim"
+" time bars."
+msgstr ""
+"ينبّه سجل المطالبات قبل انقضاء مهلة الإشعار البالغة 28 يوماً ومهلة المطالبة "
+"المفصلة البالغة 84 يوماً."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5210,8 +5443,12 @@ msgstr "حمّل عمالة الجداول الزمنية"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Turn the period's timesheet hours on WBS lines into labour cost at each employee's hourly cost; finance accepts it."
-msgstr "حوّل ساعات الجداول الزمنية للفترة على بنود هيكل تجزئة العمل إلى تكلفة عمالة بتكلفة ساعة كل موظف؛ وتعتمدها المالية."
+msgid ""
+"Turn the period's timesheet hours on WBS lines into labour cost at each "
+"employee's hourly cost; finance accepts it."
+msgstr ""
+"حوّل ساعات الجداول الزمنية للفترة على بنود هيكل تجزئة العمل إلى تكلفة عمالة "
+"بتكلفة ساعة كل موظف؛ وتعتمدها المالية."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5222,8 +5459,11 @@ msgstr "سعّر المعدات بالساعة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Give each machine or crew an internal hourly rate; completed bookings take their cost from it."
-msgstr "حدّد لكل آلة أو طاقم سعر ساعة داخلياً؛ وتأخذ الحجوزات المكتملة تكلفتها منه."
+msgid ""
+"Give each machine or crew an internal hourly rate; completed bookings take "
+"their cost from it."
+msgstr ""
+"حدّد لكل آلة أو طاقم سعر ساعة داخلياً؛ وتأخذ الحجوزات المكتملة تكلفتها منه."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5234,8 +5474,12 @@ msgstr "وزّع التكاليف العامة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Spread head-office cost over the projects by direct cost, labour hours, equally or by fixed shares."
-msgstr "وزّع تكلفة المكتب الرئيسي على المشاريع حسب التكلفة المباشرة أو ساعات العمالة أو بالتساوي أو بحصص ثابتة."
+msgid ""
+"Spread head-office cost over the projects by direct cost, labour hours, "
+"equally or by fixed shares."
+msgstr ""
+"وزّع تكلفة المكتب الرئيسي على المشاريع حسب التكلفة المباشرة أو ساعات العمالة"
+" أو بالتساوي أو بحصص ثابتة."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5246,14 +5490,21 @@ msgstr "أقفل الشهر"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
-msgid "Approve each project's month-end cost snapshot to see the month's movement and forecast change."
-msgstr "اعتمد لقطة تكلفة نهاية الشهر لكل مشروع لعرض حركة الشهر وتغيّر التوقعات."
+msgid ""
+"Approve each project's month-end cost snapshot to see the month's movement "
+"and forecast change."
+msgstr ""
+"اعتمد لقطة تكلفة نهاية الشهر لكل مشروع لعرض حركة الشهر وتغيّر التوقعات."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/budget_lines.py:0
-msgid "Only directors change budget lines; project managers and buyers may link their products."
-msgstr "يغيّر المديرون فقط بنود الموازنة؛ ويجوز لمديري المشاريع والمشترين ربط منتجاتها."
+msgid ""
+"Only directors change budget lines; project managers and buyers may link "
+"their products."
+msgstr ""
+"يغيّر المديرون فقط بنود الموازنة؛ ويجوز لمديري المشاريع والمشترين ربط "
+"منتجاتها."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__jakh_is_prelims
@@ -5263,8 +5514,12 @@ msgstr "الأعمال التمهيدية"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__jakh_is_prelims
-msgid "Site establishment, staff, temporary works and other preliminaries. Costs charged here count as preliminaries."
-msgstr "تجهيز الموقع والطاقم والأعمال المؤقتة وغيرها من الأعمال التمهيدية. تُحتسب التكاليف المحمّلة هنا أعمالاً تمهيدية."
+msgid ""
+"Site establishment, staff, temporary works and other preliminaries. Costs "
+"charged here count as preliminaries."
+msgstr ""
+"تجهيز الموقع والطاقم والأعمال المؤقتة وغيرها من الأعمال التمهيدية. تُحتسب "
+"التكاليف المحمّلة هنا أعمالاً تمهيدية."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__prelims_charge_type
@@ -5273,8 +5528,13 @@ msgstr "نوع رسوم الأعمال التمهيدية"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__prelims_charge_type
-msgid "Fixed: once, such as setting up the site. Time-related: for as long as the site runs, such as staff and cabins. Removal: at the end, such as clearing the site."
-msgstr "ثابتة: مرة واحدة، مثل تجهيز الموقع. مرتبطة بالمدة: طوال تشغيل الموقع، مثل الطاقم والكبائن. الإزالة: في النهاية، مثل إخلاء الموقع."
+msgid ""
+"Fixed: once, such as setting up the site. Time-related: for as long as the "
+"site runs, such as staff and cabins. Removal: at the end, such as clearing "
+"the site."
+msgstr ""
+"ثابتة: مرة واحدة، مثل تجهيز الموقع. مرتبطة بالمدة: طوال تشغيل الموقع، مثل "
+"الطاقم والكبائن. الإزالة: في النهاية، مثل إخلاء الموقع."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_charge_type__fixed
@@ -5298,14 +5558,16 @@ msgstr "استبعاد من نسبة الإنجاز"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__jakh_exclude_from_progress
-msgid "Not measured for physical progress, such as preliminaries spread over time."
+msgid ""
+"Not measured for physical progress, such as preliminaries spread over time."
 msgstr "لا يُقاس ضمن الإنجاز الفعلي، مثل الأعمال التمهيدية الموزعة على المدة."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Only a preliminaries WBS line has a preliminaries charge."
-msgstr "لا تُحدَّد رسوم الأعمال التمهيدية إلا لبند تمهيدي في هيكل تجزئة العمل."
+msgstr ""
+"لا تُحدَّد رسوم الأعمال التمهيدية إلا لبند تمهيدي في هيكل تجزئة العمل."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
@@ -5339,8 +5601,12 @@ msgstr "تحليل الفاتورة"
 
 #. module: jakh_core
 #: model:jakh.report.catalogue,purpose:jakh_core.report_f03
-msgid "Invoiced amounts by customer, supplier, product and month. Cashflow Analysis and Analytic Report sit beside it."
-msgstr "المبالغ المفوترة حسب العميل والمورد والمنتج والشهر. ويجاورها تحليل التدفق النقدي والتقرير التحليلي."
+msgid ""
+"Invoiced amounts by customer, supplier, product and month. Cashflow Analysis"
+" and Analytic Report sit beside it."
+msgstr ""
+"المبالغ المفوترة حسب العميل والمورد والمنتج والشهر. ويجاورها تحليل التدفق "
+"النقدي والتقرير التحليلي."
 
 #. module: jakh_core
 #: model:jakh.report.catalogue,name:jakh_core.report_p02
@@ -5349,7 +5615,8 @@ msgstr "تحليل المشتريات"
 
 #. module: jakh_core
 #: model:jakh.report.catalogue,purpose:jakh_core.report_p02
-msgid "Ordered, received and billed quantities and amounts by supplier and product."
+msgid ""
+"Ordered, received and billed quantities and amounts by supplier and product."
 msgstr "الكميات والمبالغ المطلوبة والمستلمة والمفوترة حسب المورد والمنتج."
 
 #. module: jakh_core
@@ -5481,8 +5748,12 @@ msgstr "الملفات التي يقدمها، مفصولة بفواصل: xlsx،
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__display
-msgid "Comma-separated: list, pivot, graph, form, calendar, kanban, dashboard, spreadsheet, board."
-msgstr "مفصولة بفواصل: list، pivot، graph، form، calendar، kanban، dashboard، spreadsheet، board."
+msgid ""
+"Comma-separated: list, pivot, graph, form, calendar, kanban, dashboard, "
+"spreadsheet, board."
+msgstr ""
+"مفصولة بفواصل: list، pivot، graph، form، calendar، kanban، dashboard، "
+"spreadsheet، board."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__commercial
@@ -5496,8 +5767,12 @@ msgstr "يومي"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_report_catalogue
-msgid "Each module lists its reports here. The Reports hub shows each person the available ones they may open."
-msgstr "تُدرج كل وحدة تقاريرها هنا. ويعرض مركز التقارير لكل شخص التقارير المتاحة التي يمكنه فتحها."
+msgid ""
+"Each module lists its reports here. The Reports hub shows each person the "
+"available ones they may open."
+msgstr ""
+"تُدرج كل وحدة تقاريرها هنا. ويعرض مركز التقارير لكل شخص التقارير المتاحة "
+"التي يمكنه فتحها."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5523,7 +5798,9 @@ msgstr "نموذج"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__kpi_notes
-msgid "Formulas, signs and which direction is good, for the figures this report shows."
+msgid ""
+"Formulas, signs and which direction is good, for the figures this report "
+"shows."
 msgstr "المعادلات والإشارات واتجاه التحسن للأرقام التي يعرضها هذا التقرير."
 
 #. module: jakh_core
@@ -5629,7 +5906,9 @@ msgstr "من Odoo"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/home.xml:0
-msgid "No report is open to you yet. Your administrator decides what each job title sees."
+msgid ""
+"No report is open to you yet. Your administrator decides what each job title"
+" sees."
 msgstr "لا يوجد تقرير متاح لك بعد. يحدد المسؤول ما يراه كل مسمى وظيفي."
 
 #. module: jakh_core
@@ -5743,8 +6022,12 @@ msgstr "يظهر لـ"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__group_ids
-msgid "Shown to people with one of these groups (empty: everyone). Their rights, the report's own access and their workspace still decide."
-msgstr "يظهر لمن يملك إحدى هذه المجموعات (فارغ: الجميع). وتبقى صلاحياتهم وصلاحيات التقرير نفسه ومساحة عملهم هي الحاكمة."
+msgid ""
+"Shown to people with one of these groups (empty: everyone). Their rights, "
+"the report's own access and their workspace still decide."
+msgstr ""
+"يظهر لمن يملك إحدى هذه المجموعات (فارغ: الجميع). وتبقى صلاحياتهم وصلاحيات "
+"التقرير نفسه ومساحة عملهم هي الحاكمة."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__site_quality
@@ -5785,7 +6068,8 @@ msgstr "المناقصات والتقدير"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__home_menu_id
-msgid "The menu the report opens from. Empty: the first menu that opens its action."
+msgid ""
+"The menu the report opens from. Empty: the first menu that opens its action."
 msgstr "القائمة التي يُفتح منها التقرير. فارغ: أول قائمة تفتح إجراءه."
 
 #. module: jakh_core
@@ -5796,8 +6080,12 @@ msgstr "تعذر تحميل قائمة التقارير."
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__name
-msgid "The report's one name: the same in its menu, the hub, role centres and its PDF."
-msgstr "الاسم الوحيد للتقرير: هو نفسه في قائمته ومركز التقارير ومراكز الأدوار وملف PDF."
+msgid ""
+"The report's one name: the same in its menu, the hub, role centres and its "
+"PDF."
+msgstr ""
+"الاسم الوحيد للتقرير: هو نفسه في قائمته ومركز التقارير ومراكز الأدوار وملف "
+"PDF."
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__owner_group_id
@@ -5849,19 +6137,35 @@ msgstr "من يستخدمه:"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__action_ref
-msgid "XML ID of the action to open, read when the hub loads. Empty: the menu's action."
-msgstr "معرّف XML للإجراء الذي يُفتح، ويُقرأ عند تحميل مركز التقارير. فارغ: إجراء القائمة."
+msgid ""
+"XML ID of the action to open, read when the hub loads. Empty: the menu's "
+"action."
+msgstr ""
+"معرّف XML للإجراء الذي يُفتح، ويُقرأ عند تحميل مركز التقارير. فارغ: إجراء "
+"القائمة."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "%(user)s cannot give the final approval of %(document)s: it runs the document's own approval, which they may not give."
-msgstr "لا يمكن لـ %(user)s إعطاء الاعتماد النهائي لـ %(document)s: فهو يُجري اعتماد المستند نفسه، وهو ليس من صلاحياته."
+msgid ""
+"%(user)s cannot give the final approval of %(document)s: it runs the "
+"document's own approval, which they may not give."
+msgstr ""
+"لا يمكن لـ %(user)s إعطاء الاعتماد النهائي لـ %(document)s: فهو يُجري اعتماد"
+" المستند نفسه، وهو ليس من صلاحياته."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
-msgid "A step with a condition runs only when the document meets it, checked when the route reaches the step. A step nobody else may decide waits for a Construction Director, and the last step always runs while nobody but the submitter has approved."
-msgstr "لا تُنفّذ الخطوة ذات الشرط إلا إذا استوفاه المستند، ويُتحقق من ذلك عند وصول المسار إلى الخطوة. والخطوة التي لا يحق لأحد غير ذلك البتّ فيها تنتظر مدير الإنشاءات، وتُنفّذ الخطوة الأخيرة دائمًا ما دام لم يعتمد أحد غير مقدّم المستند."
+msgid ""
+"A step with a condition runs only when the document meets it, checked when "
+"the route reaches the step. A step nobody else may decide waits for a "
+"Construction Director, and the last step always runs while nobody but the "
+"submitter has approved."
+msgstr ""
+"لا تُنفّذ الخطوة ذات الشرط إلا إذا استوفاه المستند، ويُتحقق من ذلك عند وصول "
+"المسار إلى الخطوة. والخطوة التي لا يحق لأحد غير ذلك البتّ فيها تنتظر مدير "
+"الإنشاءات، وتُنفّذ الخطوة الأخيرة دائمًا ما دام لم يعتمد أحد غير مقدّم "
+"المستند."
 
 #. module: jakh_core
 #. odoo-python
@@ -5871,8 +6175,16 @@ msgstr "خطوات اعتماد غير لازمة: %s."
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_step__condition_code
-msgid "Empty: the step always runs. Otherwise it runs only when the document meets the condition, checked when the route reaches the step; a skipped step is written to the approval history. The last step still runs while nobody but the submitter has approved."
-msgstr "فارغ: تُنفّذ الخطوة دائمًا. وإلا فلا تُنفّذ إلا إذا استوفى المستند الشرط، ويُتحقق من ذلك عند وصول المسار إلى الخطوة؛ وتُسجَّل الخطوة المتخطاة في سجل الاعتمادات. وتبقى الخطوة الأخيرة تُنفّذ ما دام لم يعتمد أحد غير مقدّم المستند."
+msgid ""
+"Empty: the step always runs. Otherwise it runs only when the document meets "
+"the condition, checked when the route reaches the step; a skipped step is "
+"written to the approval history. The last step still runs while nobody but "
+"the submitter has approved."
+msgstr ""
+"فارغ: تُنفّذ الخطوة دائمًا. وإلا فلا تُنفّذ إلا إذا استوفى المستند الشرط، "
+"ويُتحقق من ذلك عند وصول المسار إلى الخطوة؛ وتُسجَّل الخطوة المتخطاة في سجل "
+"الاعتمادات. وتبقى الخطوة الأخيرة تُنفّذ ما دام لم يعتمد أحد غير مقدّم "
+"المستند."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__skipped
@@ -5899,8 +6211,14 @@ msgstr "للخطوة «%s» شرط لا يتيحه مستندها."
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
-msgid "Nobody can decide “%(step)s” of %(document)s: the people it names and the Construction Directors who would stand in submitted or raised it, or there are none. Have someone else submit it, or change the approval rule."
-msgstr "لا أحد يستطيع أن يقرر «%(step)s» من %(document)s: من تسمّيهم الخطوة ومديرو الإنشاءات الذين يحلّون محلهم قدّموه أو أنشؤوه، أو لا يوجد أحد منهم. اجعل شخصًا آخر يقدّمه، أو غيّر قاعدة الاعتماد."
+msgid ""
+"Nobody can decide “%(step)s” of %(document)s: the people it names and the "
+"Construction Directors who would stand in submitted or raised it, or there "
+"are none. Have someone else submit it, or change the approval rule."
+msgstr ""
+"لا أحد يستطيع أن يقرر «%(step)s» من %(document)s: من تسمّيهم الخطوة ومديرو "
+"الإنشاءات الذين يحلّون محلهم قدّموه أو أنشؤوه، أو لا يوجد أحد منهم. اجعل "
+"شخصًا آخر يقدّمه، أو غيّر قاعدة الاعتماد."
 
 #. module: jakh_core
 #. odoo-python
@@ -5911,8 +6229,12 @@ msgstr "أنت من أنشأ %s، لذا يجب أن يقرره شخص آخر."
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/budget_lines.py:0
-msgid "%s holds a budget: a summary line holds none of its own, its budget is the total of the lines under it."
-msgstr "%s يحمل ميزانية: البند التجميعي لا يحمل ميزانية خاصة به، وميزانيته هي مجموع البنود التي تحته."
+msgid ""
+"%s holds a budget: a summary line holds none of its own, its budget is the "
+"total of the lines under it."
+msgstr ""
+"%s يحمل ميزانية: البند التجميعي لا يحمل ميزانية خاصة به، وميزانيته هي مجموع "
+"البنود التي تحته."
 
 #. module: jakh_core
 #. odoo-python
@@ -5923,13 +6245,22 @@ msgstr "%s بند تجميعي: ضع الميزانية على البنود ال
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
-msgid "%s is a summary line: release the lines under it. It holds no budget and nothing is charged to it."
-msgstr "%s بند تجميعي: اعتمد البنود التي تحته. لا يحمل ميزانية ولا تُحمَّل عليه أي تكلفة."
+msgid ""
+"%s is a summary line: release the lines under it. It holds no budget and "
+"nothing is charged to it."
+msgstr ""
+"%s بند تجميعي: اعتمد البنود التي تحته. لا يحمل ميزانية ولا تُحمَّل عليه أي "
+"تكلفة."
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__jakh_is_summary
-msgid "A heading for the lines under it, such as the preliminaries section. It holds no budget of its own and nothing is charged to it: its figures are the totals of the lines under it."
-msgstr "عنوان للبنود التي تحته، مثل قسم الأعمال التمهيدية. لا يحمل ميزانية خاصة به ولا تُحمَّل عليه أي تكلفة: أرقامه هي مجاميع البنود التي تحته."
+msgid ""
+"A heading for the lines under it, such as the preliminaries section. It "
+"holds no budget of its own and nothing is charged to it: its figures are the"
+" totals of the lines under it."
+msgstr ""
+"عنوان للبنود التي تحته، مثل قسم الأعمال التمهيدية. لا يحمل ميزانية خاصة به "
+"ولا تُحمَّل عليه أي تكلفة: أرقامه هي مجاميع البنود التي تحته."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__prelims_heading__cleaning
@@ -5990,7 +6321,8 @@ msgstr "التعبئة والحشد"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Only a preliminaries WBS line has a preliminaries heading."
-msgstr "بند الأعمال التمهيدية في هيكل تجزئة العمل وحده له عنوان أعمال تمهيدية."
+msgstr ""
+"بند الأعمال التمهيدية في هيكل تجزئة العمل وحده له عنوان أعمال تمهيدية."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__prelims_heading
@@ -6051,13 +6383,21 @@ msgstr "الأعمال المؤقتة"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__prelims_heading
-msgid "The preliminaries heading this line budgets, such as site establishment or management and staff."
-msgstr "عنوان الأعمال التمهيدية الذي يضع هذا البند ميزانيته، مثل تجهيز الموقع أو الإدارة والموظفين."
+msgid ""
+"The preliminaries heading this line budgets, such as site establishment or "
+"management and staff."
+msgstr ""
+"عنوان الأعمال التمهيدية الذي يضع هذا البند ميزانيته، مثل تجهيز الموقع أو "
+"الإدارة والموظفين."
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
-msgid "This summary line holds no budget of its own and nothing is charged to it. Its figures are the totals of the lines below."
-msgstr "لا يحمل هذا البند التجميعي ميزانية خاصة به ولا تُحمَّل عليه أي تكلفة. أرقامه هي مجاميع البنود أدناه."
+msgid ""
+"This summary line holds no budget of its own and nothing is charged to it. "
+"Its figures are the totals of the lines below."
+msgstr ""
+"لا يحمل هذا البند التجميعي ميزانية خاصة به ولا تُحمَّل عليه أي تكلفة. أرقامه"
+" هي مجاميع البنود أدناه."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -6100,3 +6440,53 @@ msgstr "مواضيع التقارير"
 #: code:addons/jakh_core/static/src/home.xml:83
 msgid "All reports"
 msgstr "جميع التقارير"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+#: model:ir.actions.client,name:jakh_core.action_guides
+#: model:ir.ui.menu,name:jakh_core.menu_guides
+msgid "Documentation"
+msgstr "الوثائق"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Documentation and knowledge for every feature."
+msgstr "الوثائق والمعرفة لكل ميزة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Documentation could not be loaded."
+msgstr "تعذر تحميل الوثائق."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/guides.js:0
+msgid "Try again"
+msgstr "إعادة المحاولة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:64
+msgid "Documentation is available to internal users only."
+msgstr "الوثائق متاحة للمستخدمين الداخليين فقط."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:202
+msgid "This screen is outside your current workspace."
+msgstr "هذه الشاشة خارج مساحة عملك الحالية."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:215
+msgid "This screen is not available."
+msgstr "هذه الشاشة غير متاحة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/documentation.py:233
+msgid "This view is not available for this screen or your permissions."
+msgstr "هذا العرض غير متاح لهذه الشاشة أو ضمن صلاحياتك."

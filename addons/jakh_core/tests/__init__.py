@@ -7,3 +7,4 @@ from . import test_workspace
 from . import test_export
 from . import test_excel
 from . import test_navigation
+from . import test_documentation

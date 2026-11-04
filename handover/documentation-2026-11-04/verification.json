@@ -1,0 +1,55 @@
+{
+  "date": "2026-11-04",
+  "core_version": "20.0.2.23.0",
+  "scope": "local preview and maintained source; no live deployment",
+  "knowledge_articles": 39,
+  "languages": [
+    "en_US",
+    "ar_001"
+  ],
+  "reference_rehearsal": {
+    "menu_references": 484,
+    "tabs": 619,
+    "field_references": 11840,
+    "limitations": [],
+    "seconds": 2.747
+  },
+  "tests": {
+    "portable": {
+      "passed": 536,
+      "failed": 0
+    },
+    "frontend_entrypoints": {
+      "passed": 15,
+      "failed": 0
+    },
+    "full_native_candidate_v2": {
+      "passed": 867,
+      "failed": 0,
+      "errors": 0
+    },
+    "final_candidate_v4_documentation_native": {
+      "passed": 5,
+      "failed": 0,
+      "errors": 0
+    }
+  },
+  "browser": {
+    "retained_preview": "verified final runtime",
+    "english_arabic": true,
+    "tab_name_search": "Finance policy finds Contracts & measured BOQ",
+    "native_contract_tabs_and_help": true,
+    "narrow_screen": {
+      "width": 428,
+      "horizontal_overflow": false
+    },
+    "visible_screens_current_preview_persona": 395,
+    "counts_depend_on_access": true
+  },
+  "preservation": {
+    "checked_business_and_membership_table_hashes_unchanged": true,
+    "business_attachment_contents_unchanged": true,
+    "expected_upgrade_metadata": "six built-in spreadsheet dashboard attachment write_date timestamps refreshed; all their contents and other metadata unchanged",
+    "private_matching_backup_created": true
+  }
+}

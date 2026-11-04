@@ -8,7 +8,7 @@
           aria-label="Search apps, menus and documents" t-att-value="this.state.query"
           t-on-input="this.onInput" t-on-keydown="this.onKeydown"/>
         <small class="jakh-home-hint">Type a menu name or a document number. Press Ctrl+K then / to search from anywhere; po:, inv: or prj: narrow the type.</small>
-        <a href="#" class="jakh-home-guides" t-on-click.prevent="() => this.openGuides()">New to JAKH? Follow the guides.</a>
+        <a href="#" class="jakh-home-guides" t-on-click.prevent="() => this.openGuides()">Documentation and knowledge for every feature.</a>
       </div>
       <t t-if="this.state.query">
         <section class="jakh-home-results" aria-live="polite">
