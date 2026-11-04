@@ -183,3 +183,28 @@ This is an image build/import success, not registry/schema or application
 acceptance. Next check dependency consistency, export/checksum the candidate,
 then stage it separately for guarded application/data/PDF/RTL/browser rehearsal.
 No image was transferred to the live VM and no ERP cutover was performed.
+
+## Dependency check rejected the first image; corrected rebuild pending
+
+The owner ran pip check against the initial candidate. It reported `odoo
+20.0.post20261012 requires pypdf, which is not installed`. The shell stopped
+before image export. This image must not be promoted despite passing the earlier
+byte-manifest/import check. The pip cache warning is incidental; the missing
+distribution is the blocking result. No live VM changes occurred.
+
+Inspection of the checksum-verified official archive found Python 3.12 source
+requirements select PyPDF2 2.12.1, while setup.py/odoo.egg-info declare pypdf
+without that version marker. The maintained JAKH dependency lock now additionally
+pins pypdf 6.21.4 and its official universal wheel SHA-256 (source: official PyPI
+release metadata, https://pypi.org/pypi/pypdf/6.21.4/json). PyPDF2 and the engine's
+normal Python 3.12 backend selection are retained. No vendor metadata is hidden
+or edited to silence the error.
+
+The final Docker stage now runs pip check after the full runtime has been copied,
+so the engine metadata on PYTHONPATH participates in the build gate. A check
+only in the source-builder stage would miss this runtime metadata. Local checks
+verified the new wheel hash/version, unchanged PyPDF2 backend selection, native
+PDF create/read/merge and reading the merged PDF with the added pypdf package.
+All 13 deployment and 10 SDK configuration tests pass. Actual corrected Docker
+build and dependency check remain pending in Cloud Shell; rebuild under the new
+`jakh-demo-candidate:20261104-r16b` tag, then export/checksum only after it passes.

@@ -28,9 +28,13 @@ The owner reclaimed 1.9 GB of archived journals and cleared package caches; no
 ERP release, Docker image/volume or backup was deleted. Candidate source `36777ff` has now built successfully in Cloud Shell: 160-module
 byte-manifest verification and unprivileged engine import passed. Build folder
 `/home/jame17291/jakh-demo-build-hP9Ftb`, tag `jakh-demo-candidate:20261104-r16`;
-exact index/platform/config digests are in the preparation receipt. Next check
-Python dependency consistency, export/checksum the image, transfer/stage it
-separately and rehearse the application/data before cutover. Build success is
+exact index/platform/config digests are in the preparation receipt. The subsequent pip check rejected this first image: the engine metadata requires
+pypdf, whereas its Python 3.12 requirements installed only PyPDF2. Export was not
+reached. The source fix adds checksum-pinned pypdf 6.21.4 while retaining the
+existing PyPDF2 backend; the final Docker stage now gates on pip check. Local PDF
+round trips and 23 deployment/SDK configuration tests pass. Next rebuild the
+corrected source as `jakh-demo-candidate:20261104-r16b`; only after it passes may
+it be exported/checksummed, transferred/staged and rehearsed before cutover. Build success is
 not registry/schema, PDF, RTL, browser or restored-data acceptance. Keep the verified matching backup and working rollback
 image until replacement passes; preserve owner access and all portal/OPS URLs.
 The backup is retained on the same VM; separate off-host recovery is not proven.

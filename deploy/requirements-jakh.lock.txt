@@ -1,6 +1,11 @@
 # Optional governed Chromium PDF transport; official PyPI wheel checksum.
 websocket-client==1.9.0 --hash=sha256:af248a825037ef591efbf6ed20cc5faa03d3b47b9e5a2230a529eeee1c1fc3ef
 
+# The pinned engine metadata declares pypdf even where its Python 3.12 source
+# requirements select PyPDF2. Keep that native backend and satisfy metadata too.
+# Official PyPI universal wheel; verified 4 November 2026.
+pypdf==6.21.4 --hash=sha256:33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c
+
 # Claude page review (31 October 2026): the official Anthropic Python SDK and its dependencies,
 # each released at least two weeks before it was pinned. Official PyPI wheel checksums for
 # CPython 3.12 on Linux x86_64 (image, CI) and macOS arm64 (development). idna replaces the

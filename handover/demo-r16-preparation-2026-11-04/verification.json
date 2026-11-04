@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Candidate Linux image built and manifest/import check passed in Cloud Shell; full application rehearsal, transfer and cutover pending",
+  "status": "Initial candidate failed dependency consistency check; missing pypdf pinned and final-image build gate added; corrected rebuild pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -176,10 +176,30 @@
     "runtime_byte_manifest_verified": true,
     "engine_import_as_uid_101": "passed",
     "rtlcss_version": "4.3.0",
-    "dependency_consistency_check": "pending",
-    "image_export": "pending",
+    "dependency_consistency_check": "failed: odoo metadata requires pypdf; not installed",
+    "image_export": "not reached: stopped by failed dependency check",
     "vm_transfer": "pending",
     "erp_upgraded": false,
     "registry_schema_pdf_browser_rehearsal": "pending"
+  },
+  "dependency_correction": {
+    "package": "pypdf",
+    "version": "6.21.4",
+    "wheel_sha256": "33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c",
+    "metadata_source": "https://pypi.org/pypi/pypdf/6.21.4/json",
+    "upstream_python312_pdf_requirement": "PyPDF2==2.12.1",
+    "upstream_distribution_metadata_pdf_requirement": "pypdf",
+    "native_backend_retained": "jakh_erp.tools.pdf._pypdf2_2",
+    "local_pdf_checks": [
+      "wheel hash and version",
+      "native backend selection",
+      "PDF create/read/merge",
+      "merged PDF read by added pypdf package"
+    ],
+    "deployment_tests_passed": 13,
+    "sdk_configuration_tests_passed": 10,
+    "final_image_pip_check_gate_added": true,
+    "corrected_image_build": "pending",
+    "vm_changed": false
   }
 }
