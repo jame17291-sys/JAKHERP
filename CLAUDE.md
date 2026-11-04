@@ -18,8 +18,10 @@ Public EN/AR pricing and calculator were independently verified in the browser.
 there are **no real ERP users**, only setup/demo accounts, and permits backup-first
 replacement and reclaiming obsolete material. [Current preparation](handover/demo-r16-preparation-2026-11-04/README.md)
 records the observed r14 image, 142 installed modules (all in the 160-module clean
-runtime), 77 MB app data, 225 MB PG volume and 4.4 GB free disk. The seven-test
-matched-backup helper is prepared, not yet run on the VM. Keep one verified matching
+runtime), 77 MB app data, 225 MB PG volume and 4.4 GB free disk. The first matched backup
+reached validation but the ERP image lacks pg_restore; its recovery restored the
+old demo (public login HTTP 200). The corrected 15-test helper uses the DB client;
+next run **verify**, not backup, on the existing archives. Server validation is pending. Keep one verified matching
 backup and working rollback image until the new demo is verified; preserve owner
 access and all portal/OPS URLs. No deletion or ERP publication has occurred.
 Direct agent SSH remains forbidden by role policy; the owner is executing supplied

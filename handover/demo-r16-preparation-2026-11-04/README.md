@@ -51,3 +51,32 @@ demo replacement rather than preserving unnecessary intermediate demo states;
 owner access, correct runtime/data pairing and a tested reversal remain required.
 Container/PDF/RTL checks, an isolated restore/rehearsal and actual cutover are still
 pending. Do not run the historical R15 cutover for the current source.
+
+## Backup validation correction
+
+The owner ran the initial backup helper. It reached archive validation, reported
+`Backup archive validation failed`, and its recovery path brought the original
+demo back online (independent public sign-in probe: HTTP 200). The direct
+validator diagnostic showed the ERP image cannot execute `pg_restore`. The
+historical backup primitive had attempted to list the dump using that ERP image
+with a suppressed command failure; the new guard rejected its empty catalogue.
+No cleanup, restore or ERP cutover was performed.
+
+The current helper uses the **database container's own pg_restore** to read the
+dump catalogue, preserving the client/dump version pairing. Its `verify` action
+checks the original intent and active parent identities, reads the existing dump,
+checks the complete application-data tar for traversal/links/truncation, validates
+the retained enrollment marker and matching filestore, and calculates SHA-256
+receipts. It does not stop/restart the application, create another backup or
+restore into any database. A full restored rehearsal remains a separate pending
+step. Real validation errors are now surfaced.
+
+All 15 backup regression checks pass, including database-client selection and
+errors, empty-catalogue refusal, correct marker/filestore, unsafe archive paths,
+private receipts, original stop/restart recovery and the verify-only CLI branch.
+The two reviewed R13 library pins are unchanged; the corrected standalone helper
+can still be supplied through stdin to the existing immutable R13 shipment.
+
+**Operator verification of the existing server archives is pending.** Do not repeat
+`backup`, remove its intent, or delete old rollback/data material to bypass this
+validation failure. Use the corrected helper's `verify` action first.

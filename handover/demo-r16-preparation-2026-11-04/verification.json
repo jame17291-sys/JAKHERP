@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "ERP demo still r14; no backup or replacement performed by this source checkpoint",
+  "status": "Initial backup archives created but unverified; original demo back online; corrected verification pending",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -59,7 +59,21 @@
     "demo_reset": "22:00 daily",
     "backup": "as scheduled by jakh-backup.timer"
   },
-  "prepared_backup_tests": 7,
+  "prepared_backup_tests": 15,
   "backup_tool": "deploy/release/demo_upgrade_backup.py",
-  "owner_authority": "Build-stage demo: permits backup-first replacement and reclaiming confirmed obsolete material. Keep a verified matching backup and working rollback image; preserve OPS/customer portal and owner access."
+  "owner_authority": "Build-stage demo: permits backup-first replacement and reclaiming confirmed obsolete material. Keep a verified matching backup and working rollback image; preserve OPS/customer portal and owner access.",
+  "initial_backup_validation": {
+    "passed": false,
+    "diagnostic": "ERP image cannot execute pg_restore; use database container client",
+    "recovery_public_demo_login_http": 200,
+    "backup_repeated": false,
+    "cleanup_performed": false
+  },
+  "corrected_helper": {
+    "action": "verify",
+    "database_container_client": true,
+    "app_pause_or_restart": false,
+    "restores_or_recreates_backup": false,
+    "server_verification": "pending"
+  }
 }
