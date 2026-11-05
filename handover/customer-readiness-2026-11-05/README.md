@@ -56,14 +56,29 @@ This is an explicit managed-onboarding rehearsal; OPS does not execute remote
 provisioning automatically. Real customer acceptance remains a customer decision.
 
 The new GitHub Actions `customer-onboarding-container` job builds the real image
-and runs this journey. At this preparation checkpoint that job has not yet
-completed; do not mark Docker/customer-production acceptance passed from native
-results. No raw database, application files, secrets or private logs are uploaded.
+and runs this journey. The first real run caught an entrypoint permission error:
+after initialization the data volume belongs to UID 101, and root without
+CAP_FOWNER cannot chmod it when serving. Commit
+`df529dca63b3e3b1b05640058bbf0f5ec7c42881` moves that permission enforcement
+after switching to the owning user, preserving the restricted capabilities.
+The next run still timed out at fresh owner sign-in. Initialization passed,
+but Docker acceptance remains held pending application-log diagnosis. That run is
+https://github.com/JameelKhab/JAKH/actions/runs/41984491435 .
+Do not mark Docker/customer-production acceptance passed from native results.
+No raw database, application files, secrets or private logs are uploaded.
+
+Local verification of that fix: 581 Python tests and 117 CRM tests passed.
+The Docker restore additionally compares relation/function/extension ownership
+and access privileges, then signs into the recovered application using the
+original owner credential and untouched enrollment marker.
 
 ## Deployment boundary
 
 The live OPS price is verified. The new activation enforcement is source/local
 work until the updated CRM image is deployed and checked. The existing website,
 OPS records, portal and hosted demo have not been changed by these rehearsals.
-The owner-operated R17 ERP build remains separate. Container evidence must name
-its actual immutable image; a CI result is not a cutover of the owner's VM.
+The owner-operated R17 ERP build remains separate and must not be deployed as-is:
+it predates the restart fix. `deploy/release/build_demo_candidate_r18.py` pins the
+fix commit, uses a new tag/archive and retains all the R17 builder guards.
+Container evidence must name its actual immutable image; a CI result is not a
+cutover of the owner's VM.

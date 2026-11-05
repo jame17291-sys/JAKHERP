@@ -187,6 +187,13 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
     except Exception as error:
         proof.update(stage='failed',failed_phase=proof['stage'],error_type=type(error).__name__)
         (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+        # A sign-in timeout alone cannot distinguish startup, routing or identity
+        # failures. Keep bounded service diagnostics private and redact below.
+        commands=[('source-app',command)]
+        if recovery_command:commands.append(('restored-app',recovery_command))
+        for name, diagnostic_command in commands:
+            diagnostic=subprocess.run(diagnostic_command+['logs','--no-color','--tail','40','app'],env=env,capture_output=True,text=True,check=False)
+            (directory/(name+'.private.log')).write_text(diagnostic.stdout+diagnostic.stderr)
         for log in directory.glob('*.private.log'):
             tail='\n'.join(log.read_text(errors='replace').splitlines()[-12:])
             for secret in secret_dir.iterdir():tail=tail.replace(secret.read_text().strip(),'[redacted]')

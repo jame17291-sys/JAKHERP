@@ -104,6 +104,9 @@ def export_image(image, destination):
 
 
 def build(checkout, parent):
+    release_name = TAG.rsplit('-', 1)[-1]
+    if not re.fullmatch(r'r[0-9]+', release_name):
+        raise ValueError('Candidate tag must end with an explicit release number')
     checkout = checkout.resolve(strict=True)
     parent = parent.resolve(strict=True)
     if output(['git', '-C', str(checkout), 'cat-file', '-t', SOURCE]) != 'commit':
@@ -120,7 +123,7 @@ def build(checkout, parent):
     if shutil.disk_usage(parent).free < 1024**3:
         raise ValueError('Export storage has less than 1 GiB free; choose a work parent with space')
     os.umask(0o077)
-    work = Path(tempfile.mkdtemp(prefix='jakh-demo-r17-', dir=parent))
+    work = Path(tempfile.mkdtemp(prefix='jakh-demo-' + release_name + '-', dir=parent))
     print('Build folder: ' + str(work), flush=True)
     source_tar = work / 'source.tar'
     run(['git', '-C', str(checkout), 'archive', '--format=tar', '--output=' + str(source_tar), SOURCE])
@@ -139,7 +142,7 @@ def build(checkout, parent):
     verify_image(image)  # Immutable identity: never verify/export a moving tag.
     receipt.update(stage='verified-before-export', image=image, addon_versions=VERSIONS)
     receipt_path.write_text(json.dumps(receipt, indent=2) + '\n')
-    receipt.update(export_image(image, work / 'jakh-demo-candidate-r17.tar.gz'))
+    receipt.update(export_image(image, work / ('jakh-demo-candidate-' + release_name + '.tar.gz')))
     receipt['stage'] = 'candidate-export-verified'
     receipt_path.write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps(receipt, indent=2), flush=True)

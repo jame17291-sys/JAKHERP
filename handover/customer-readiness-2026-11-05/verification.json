@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "date": "2026-11-05",
+  "source_commit": "df529dca63b3e3b1b05640058bbf0f5ec7c42881",
+  "scope": "first-customer readiness; synthetic acceptance only",
+  "live_ops": {
+    "price_usd_per_user_per_month": 10,
+    "verified_in_owner_authenticated_settings": true,
+    "settings_changed": false,
+    "activation_update_deployed": false
+  },
+  "local_tests": {
+    "python_passed": 581,
+    "crm_passed": 117
+  },
+  "native_fresh_customer": {
+    "scope": "isolated freshly enrolled native customer B",
+    "fresh_transaction_counts": {
+      "account_move": 0,
+      "jakh_wip_policy": 0,
+      "jakh_payment_certificate": 0,
+      "jakh_project_contract": 0,
+      "purchase_order": 0,
+      "sale_order": 0,
+      "jakh_estimate": 0
+    },
+    "owner_http_login_passed": true,
+    "default_admin_rejected": true,
+    "cross_database_http_routing_rejected": true,
+    "database_role_cannot_connect_other_customer": true,
+    "erp_home_http": 200,
+    "runtime_manifest_sha256": "a3c9243490a01310f1e5e2822d7d25c4aa519e86ce4f454a5e1a9e0beb2506cc"
+  },
+  "native_recovery": {
+    "status": "passed",
+    "canonicalDatabaseSHA256": "5bd269a7f7c94e072812228a68d37627764a125e7e64151c510d64a16045d75e",
+    "exactFilestoreSHA256": "077b0f70599cf64afb98297c024f188123c72399e024ae5538337bcb23fd55ff",
+    "fileAttachmentsChecked": 243,
+    "nativeCustomerPermissionsVerified": true,
+    "sourceUnmodified": true,
+    "cloneEnrolledOrServed": false,
+    "productionAcceptance": false
+  },
+  "docker_customer_journey": {
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41984491435",
+    "status": "failed",
+    "failed_phase": "fresh owner sign-in",
+    "follow_up": "Bounded private application diagnostics added; acceptance remains held."
+  },
+  "release": {
+    "r17_deployable_as_is": false,
+    "r18_source_commit": "df529dca63b3e3b1b05640058bbf0f5ec7c42881",
+    "cloud_demo_changed": false,
+    "real_customer_provisioned": false
+  }
+}
