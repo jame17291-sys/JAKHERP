@@ -11,8 +11,8 @@ Every person has their own account and permissions in their customer's ERP.
 Subscription seats count people, not their permitted devices. Customer accounts
 and credentials are never copied between customer databases.
 
-Proposed default, pending the owner's device-category answer: one computer
-session plus one mobile/tablet session per user. A successfully authenticated new
+Owner confirmed 5 November 2026: one computer session plus one mobile/tablet
+session per user. A successfully authenticated new
 computer login revokes the previous computer session only; a successfully
 authenticated new mobile/tablet login revokes the previous mobile/tablet session
 only. Laptop plus phone/tablet therefore works concurrently. Failed logins and
@@ -148,8 +148,8 @@ preservation/compatibility gate on populated customer upgrades remains required.
 
 ## Implementation order and evidence
 
-1. Confirm computer/mobile/tablet slot semantics, then implement the session
-   registry and native HTTP/MFA/revocation regressions in isolated fixtures.
+1. Implement the confirmed computer plus mobile/tablet session rule and the
+   session registry and native HTTP/MFA/revocation regressions in isolated fixtures.
 2. Harden and rehearse scheduled matched backups; add independent cloud
    freshness monitoring and tested escalation before claiming the 24-hour target.
 3. Add the Studio inventory/preservation gate to the existing per-customer
