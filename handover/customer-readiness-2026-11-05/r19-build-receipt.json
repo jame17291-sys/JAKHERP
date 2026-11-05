@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "evidence": "Owner-pasted Cloud Shell build/export receipt, received 5 November 2026; not independently inspected on the host",
+  "candidate": {
+    "stage": "candidate-export-verified",
+    "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
+    "tag": "jakh-demo-candidate:20261105-r19",
+    "work": "jakh-demo-r19-c95dc714",
+    "source_tar_sha256": "ceff537c327e191e87b8d79e2c584f028533d0c6a286a7f6929abdb8eb78e178",
+    "deployed": false,
+    "image": "sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140",
+    "addon_versions": {
+      "jakh_core": "20.0.2.24.0",
+      "jakh_operations": "20.0.6.19.0",
+      "jakh_estimate": "20.0.2.5.0",
+      "jakh_ai": "20.0.1.3.0"
+    },
+    "archive": "jakh-demo-candidate-r19.tar.gz",
+    "bytes": 465908414,
+    "sha256": "c80e5ed064a0e267c46ec5ca57283dd9bb2607dda34201475c0360c1be6517f1"
+  },
+  "vm_transfer_verified": false,
+  "populated_demo_upgrade_accepted": false,
+  "cutover_completed": false
+}

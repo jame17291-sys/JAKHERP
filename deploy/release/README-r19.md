@@ -43,3 +43,15 @@ verified parent backup and working rollback image until VM acceptance passes.
 For a real customer, follow `deploy/CUSTOMER-ONBOARDING.md`: their own hosting,
 reviewed release facts, fresh enrollment, private owner access, implementation
 configuration and actual customer acceptance remain required.
+
+## Owner build/export receipt received 5 November 2026
+
+The owner completed the Cloud Shell build from the pinned source above. The
+receipt reports image
+`sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140`
+and a 465,908,414-byte archive with SHA-256
+`c80e5ed064a0e267c46ec5ca57283dd9bb2607dda34201475c0360c1be6517f1`.
+The sanitized owner-reported receipt is retained in
+`handover/customer-readiness-2026-11-05/r19-build-receipt.json`.
+VM transfer/checksum, isolated populated-demo upgrade and live cutover remain
+pending; the build receipt explicitly says `deployed: false`.
