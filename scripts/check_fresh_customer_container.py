@@ -1,0 +1,172 @@
+"""Fresh synthetic container enrollment and matched restore; no customer/VM deployment.
+
+Requires Docker on an isolated Linux runner. Creates only a new random Compose
+project and private work directory. Retains volumes/backups; stops its own services.
+No production secrets, gateway routing, cloud credentials or demo reset are used.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import socket
+import subprocess
+import sys
+import time
+from urllib.request import Request, build_opener, HTTPCookieProcessor
+from http.cookiejar import CookieJar
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def checked(args, **kwargs):
+    kwargs.setdefault('check', True)
+    return subprocess.run(args, **kwargs)
+
+
+def jsonrpc(client, url, params):
+    request = Request(url, data=json.dumps({'jsonrpc':'2.0','method':'call','id':1,'params':params}).encode(), headers={'Content-Type':'application/json'})
+    with client.open(request, timeout=30) as response:
+        return json.load(response)
+
+
+def authenticate(base, database, login, password):
+    client = build_opener(HTTPCookieProcessor(CookieJar()))
+    answer = jsonrpc(client, base+'/web/session/authenticate', {'db':database,'login':login,'password':password})
+    return client, bool(answer.get('result', {}).get('uid'))
+
+
+def digest(path):
+    value=hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''):value.update(block)
+    return value.hexdigest()
+
+
+def verify_candidate(image):
+    sys.path.insert(0,str(ROOT/'deploy/release'))
+    from build_demo_candidate import CHECK, VERSIONS
+    base=['docker','run','--rm','--pull','never','--network','none','--user','101:101','--entrypoint','python',image]
+    checked(base+['-m','pip','--disable-pip-version-check','--no-cache-dir','check'],stdout=sys.stderr)
+    checked(base+['-c',CHECK,json.dumps(VERSIONS)],stdout=sys.stderr)
+
+
+def run(image):
+    if not re.fullmatch(r'sha256:[a-f0-9]{64}',image):
+        raise ValueError('Use the immutable locally inspected candidate image ID')
+    verify_candidate(image)
+    os.umask(0o077)
+    token=secrets.token_hex(6);project='jakh-fresh-'+token
+    directory=ROOT/'work'/project;directory.mkdir(mode=0o700,parents=True,exist_ok=False)
+    secret_dir=directory/'secrets'
+    checked([sys.executable,'-B',str(ROOT/'scripts/generate_secrets.py'),'--destination',str(secret_dir)],stdout=subprocess.DEVNULL)
+    database='jakh_fresh_'+token;role='jakh_app_'+token;owner='owner-'+token+'@jakh.example'
+    with socket.socket() as sock:
+        sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+    env=dict(os.environ,JAKH_DATABASE=database,JAKH_DB_USER=role,JAKH_OWNER_LOGIN=owner,
+             JAKH_SECRETS_DIR=str(secret_dir),JAKH_HTTP_PORT=str(port),COMPOSE_PROJECT_NAME=project)
+    override=directory/'compose-override.json'
+    override.write_text(json.dumps({'services':{'app':{'image':image,'pull_policy':'never','restart':'no'},'db':{'restart':'no'}},'networks':{'private':{'internal':True}}}))
+    command=['docker','compose','--project-name',project,'-f',str(ROOT/'deploy/compose.yaml'),'-f',str(override)]
+    def compose(*args,**kwargs):return checked(command+list(args),env=env,**kwargs)
+    def cid(service):return compose('ps','-q',service,capture_output=True,text=True).stdout.strip()
+    def sql(query,db=None):
+        return checked(['docker','exec',cid('db'),'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
+    def fingerprint(db):
+        # All public rows and sequences, including credentials/configuration, are hashed privately.
+        tables=sql("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename",db).splitlines()
+        result={}
+        for table in tables:
+            assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',table)
+            result[table]=sql(f'''SELECT count(*)||':'||md5(coalesce(string_agg(to_jsonb(t)::text, E'\\n' ORDER BY to_jsonb(t)::text COLLATE "C"),'')) FROM "{table}" t''',db)
+        for name in sql("SELECT sequencename FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename",db).splitlines():
+            assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',name)
+            result['sequence:'+name]=sql(f"SELECT last_value::text||':'||is_called::text FROM \"{name}\"",db)
+        return result
+    proof={'stage':'started','scope':'isolated synthetic Docker customer only','image':image,'project':project,'deployed':False}
+    try:
+        compose('up','-d','db',stdout=subprocess.DEVNULL)
+        for _ in range(120):
+            if checked(['docker','exec',cid('db'),'pg_isready','-U','jakh_cluster_admin'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False).returncode==0:break
+            time.sleep(1)
+        else:raise RuntimeError('Fresh PostgreSQL did not become ready')
+        proof['stage']='fresh-initialization'
+        with (directory/'init.private.log').open('w') as log:
+            compose('run','--rm','--no-deps','-T','app','init',stdout=log,stderr=subprocess.STDOUT)
+        assert sql('SELECT count(*) FROM account_move')=='0'
+        assert sql('SELECT count(*) FROM jakh_wip_policy')=='0'
+        assert sql('SELECT count(*) FROM jakh_payment_certificate')=='0'
+        assert sql("SELECT count(*) FROM res_users WHERE login='admin'")=='0'
+        assert sql(f"SELECT rolsuper::text||':'||rolcreatedb::text||':'||rolcreaterole::text FROM pg_roles WHERE rolname='{role}'",'postgres')=='false:false:false'
+        sql('CREATE ROLE jakh_other_customer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE','postgres')
+        assert sql(f"SELECT has_database_privilege('jakh_other_customer','{database}','CONNECT')",'postgres')=='f'
+        with (directory/'repeat-init.private.log').open('w') as log:
+            second=subprocess.run(command+['run','--rm','--no-deps','-T','app','init'],env=env,stdout=log,stderr=subprocess.STDOUT)
+        assert second.returncode!=0,'Initialization must refuse an enrolled database'
+        proof['stage']='owner-access'
+        compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
+        base=f'http://127.0.0.1:{port}'
+        password=(secret_dir/'owner-password').read_text().strip()
+        for _ in range(120):
+            try:
+                client,ok=authenticate(base,database,owner,password)
+                if ok:break
+            except (OSError,ValueError):pass
+            time.sleep(1)
+        else:raise RuntimeError('Fresh owner sign-in failed')
+        assert not authenticate(base,database,'admin','admin')[1]
+        result=jsonrpc(client,base+'/web/session/get_session_info',{})
+        assert result.get('result',{}).get('username')==owner
+        wrong=authenticate(base,'postgres',owner,password)[1];assert not wrong
+        compose('stop','app',stdout=subprocess.DEVNULL)
+        proof['stage']='matched-backup-and-restore'
+        before=fingerprint(database)
+        dump=directory/'database.dump'
+        with dump.open('wb') as stream:checked(['docker','exec',cid('db'),'pg_dump','-U','jakh_cluster_admin','-Fc',database],stdout=stream)
+        data=directory/'application-data'
+        checked(['docker','cp',cid('app')+':/var/lib/jakh-odoo',str(data)],stdout=subprocess.DEVNULL)
+        # Root-owned volume files require a read-only helper to inventory consistently.
+        store_inventory='''import hashlib,json;from pathlib import Path
+p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()},sort_keys=True))'''
+        volume=project+'_filestore'
+        def inventory(vol):
+            return checked(['docker','run','--rm','--network','none','--mount',f'type=volume,src={vol},dst=/data,readonly','--entrypoint','python',image,'-c',store_inventory],capture_output=True,text=True).stdout.strip()
+        original_files=inventory(volume)
+        recovered=database+'_restore'
+        sql(f'CREATE DATABASE "{recovered}" OWNER "{role}" TEMPLATE template0','postgres')
+        sql(f'REVOKE ALL ON DATABASE "{recovered}" FROM PUBLIC','postgres')
+        with dump.open('rb') as stream:checked(['docker','exec','-i',cid('db'),'pg_restore','-U','jakh_cluster_admin','--exit-on-error','-d',recovered],stdin=stream)
+        assert fingerprint(recovered)==before
+        restored_volume=project+'_recovered_files'
+        checked(['docker','volume','create',restored_volume],stdout=subprocess.DEVNULL)
+        checked(['docker','run','--rm','--network','none','--mount',f'type=volume,src={volume},dst=/source,readonly','--mount',f'type=volume,src={restored_volume},dst=/target','--entrypoint','python',image,'-c',"import shutil;shutil.copytree('/source','/target',dirs_exist_ok=True)"],stdout=subprocess.DEVNULL)
+        assert inventory(restored_volume)==original_files
+        assert sql(f"SELECT has_database_privilege('jakh_other_customer','{recovered}','CONNECT')",'postgres')=='f'
+        assert fingerprint(database)==before,'Source changed during restore test'
+        proof.update(stage='passed',fresh_empty=True,default_admin_removed=True,owner_login_passed=True,
+                     database_isolation=True,reinitialization_refused=True,restored_rows_and_sequences_match=True,
+                     restored_application_files_match=True,source_unchanged=True,dump_sha256=digest(dump),
+                     application_files_sha256=hashlib.sha256(original_files.encode()).hexdigest())
+        (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+        print(json.dumps(proof,indent=2))
+        return proof
+    except Exception as error:
+        proof.update(stage='failed',failed_phase=proof['stage'],error_type=type(error).__name__)
+        (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+        for log in directory.glob('*.private.log'):
+            tail='\n'.join(log.read_text(errors='replace').splitlines()[-12:])
+            for secret in secret_dir.iterdir():tail=tail.replace(secret.read_text().strip(),'[redacted]')
+            print(log.name+':\n'+tail,file=sys.stderr)
+        raise
+    finally:
+        compose('stop','app','db' ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--image',required=True)
+    args=parser.parse_args();run(args.image)
+
+
+if __name__=='__main__':main()

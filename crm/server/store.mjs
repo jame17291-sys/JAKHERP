@@ -448,6 +448,7 @@ export function winDeal(ctx, id, input) {
       status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', users: deal.users, price_cents: deal.price_cents,
       currency: deal.currency, start_date: today(ctx), ...input,
     });
+    if (values.status !== 'onboarding') throw new HttpError(400, 'Won deals start in onboarding. Use Activate to start service.');
     const quoteId = r.id()(input.quote_id, 'quote_id', 'Quotation');
     const quote = quoteId ? need(get(ctx.db, 'SELECT id, company_id, term_months FROM quotes WHERE id = ?', quoteId), 'quotation') : null;
     if (quote && quote.company_id !== deal.company_id) throw new FieldError('quote_id', 'That quotation is for another company.');
@@ -513,6 +514,7 @@ export function getSubscription(ctx, id) {
 export function createSubscription(ctx, input) {
   const base = defaults(ctx);
   const values = validate(SUBSCRIPTION, { status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', price_cents: base.price_cents, currency: base.currency, ...input });
+  if (values.status === 'active') throw new HttpError(400, 'Create the subscription in onboarding, then use Activate.');
   const companyId = r.id({ required: true })(input.company_id, 'company_id', 'Company');
   return transaction(ctx.db, () => {
     need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', companyId), 'company');
@@ -528,6 +530,7 @@ export function updateSubscription(ctx, id, input) {
   const values = validate(SUBSCRIPTION, input, { partial: true });
   return transaction(ctx.db, () => {
     const before = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
+    if (values.status === 'active' && before.status !== 'active') throw new HttpError(400, 'Use Activate so order, payment and any exception are verified and logged.');
     update(ctx.db, 'subscriptions', id, version, values, iso(ctx));
     const links = { company_id: before.company_id, subscription_id: id };
     if (values.status && values.status !== before.status) log(ctx, 'system', `Status: ${SUBSCRIPTION_STATUSES[before.status]} → ${SUBSCRIPTION_STATUSES[values.status]}.`, links);

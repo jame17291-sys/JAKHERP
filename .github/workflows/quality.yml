@@ -322,3 +322,25 @@ jobs:
           fi
       - name: Record acceptance boundary
         run: echo 'Synthetic native/source/RTL regression only; no production secrets, customer DB, business sign-off, localization or service-SLA acceptance. Private logs/configuration/state are not uploaded.'
+
+  customer-onboarding-container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the exact candidate source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Set up Node for the isolated CRM
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Build the real ERP application image
+        run: docker build --platform linux/amd64 --label org.opencontainers.image.revision=${{ github.sha }} -f deploy/Dockerfile -t jakh-onboarding-ci .
+      - name: Rehearse sale, payment, fresh enrollment, owner access and restored backup
+        working-directory: crm
+        run: |
+          IMAGE=$(docker image inspect --format '{{.Id}}' jakh-onboarding-ci)
+          node scripts/rehearse-onboarding.mjs --image "$IMAGE"
+      - name: Record scope
+        run: echo 'Disposable synthetic customer only. No live OPS/VM changes, cloud credentials, actual bank transfer or customer acceptance. Private databases, files, secrets and logs are not uploaded.'

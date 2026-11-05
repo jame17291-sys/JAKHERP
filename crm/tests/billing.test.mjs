@@ -13,7 +13,7 @@ describe('billing: proforma, tax invoice, credit note, payment, receipt, stateme
   before(async () => {
     crm = await startCrm({ mailer, renderPdf });
     await crm.login();
-    const deal = await crm.request('POST', '/api/deals', { company: { name: 'Billing Contracting LLC', emirate: 'dubai' }, title: 'Billing deal', stage: 'proposal',
+    const deal = await crm.request('POST', '/api/deals', { company: { name: 'Billing Contracting LLC', emirate: 'dubai' }, title: 'Billing deal', price_cents: 700, stage: 'proposal',
       source: 'referral', users: 10, implementation_cents: 200000 });
     companyId = (await crm.request('GET', `/api/deals/${deal.data.id}`)).data.company.id;
     await crm.request('POST', '/api/contacts', { company_id: companyId, name: 'Accounts Person', email: 'accounts@example.com' });

@@ -862,8 +862,9 @@ function lifecycleCards(c) {
   return html`
     ${sub.status === 'onboarding' || sub.status === 'paused' ? html`<section class="card activation"><header class="card-head"><h3>Activate the subscription</h3></header>
       <ul class="plain">${[['Order accepted', life.checks.order], ['First invoice paid', life.checks.payment]].map(([text, ok]) => html`<li>${tick(ok)} ${text}</li>`)}</ul>
-      <p class="muted small">Activation starts the term (12 months unless the order says otherwise) and its renewal date.${life.checks.order && life.checks.payment ? '' : ' One of the usual conditions is not met yet; you can still activate.'}</p>
-      <button class="button button-primary" data-action="customer-activate">Activate</button></section>` : ''}
+      <p class="muted small">Activation starts the commercial term. It requires an accepted order and a fully paid first invoice linked to this subscription. It does not provision an ERP database.</p>
+      <button class="button button-primary" data-action="customer-activate" ${life.checks.order && life.checks.payment ? '' : raw('disabled')}>Activate</button>
+      ${isAdmin() ? html`<button class="button" data-action="customer-activate-exception">Approve activation exception</button>` : ''}</section>` : ''}
     <section class="card"><header class="card-head"><h3>Term and renewal</h3>${life.renewal_due ? badge('Renewal due soon', 'amber') : ''}</header>${details([
       ['Term', sub.term_end ? `${sub.term_months} months` : 'Starts at activation'], ['Started', sub.start_date ? fmtDate(sub.start_date) : null],
       ['Current term ends', sub.term_end ? fmtDate(sub.term_end) : null], ['Notice deadline', life.notice_deadline ? fmtDate(life.notice_deadline) : null],
@@ -938,7 +939,7 @@ async function viewCustomer({ id }) {
 }
 
 const subscriptionFields = ({ withStatus = true } = {}) => [
-  ...(withStatus ? [{ name: 'status', label: 'Status', type: 'select', required: true, options: state.meta.subscriptionStatuses }] : []),
+  ...(withStatus ? [{ name: 'status', label: 'Status', type: 'select', required: true, options: Object.entries(state.meta.subscriptionStatuses).filter(([key]) => key !== 'active' || current?.subscription?.status === 'active') }] : []),
   { name: 'implementation_stage', label: 'Implementation', type: 'select', required: true, options: state.meta.implementationStages },
   { name: 'users', label: 'Users', type: 'number', required: true, min: 1, max: 100000 },
   { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
@@ -2227,8 +2228,7 @@ ${state.settings.legal_name}` });
   }),
   'impl-stage': async button => {
     if (button.dataset.stage === current.subscription.implementation_stage) return;
-    await api('PATCH', `/api/customers/${current.subscription.id}`, { version: current.subscription.version, implementation_stage: button.dataset.stage,
-      ...(button.dataset.stage === 'complete' && current.subscription.status === 'onboarding' ? { status: 'active' } : {}) });
+    await api('PATCH', `/api/customers/${current.subscription.id}`, { version: current.subscription.version, implementation_stage: button.dataset.stage });
     toast(`Implementation: ${label('implementationStages', button.dataset.stage)}.`);
     rerender();
   },
@@ -2239,6 +2239,16 @@ ${state.settings.legal_name}` });
     fields: [{ name: 'start_date', label: 'Start date', type: 'date', required: true }, { name: 'term_months', label: 'First term', type: 'select', numeric: true, required: true, options: state.meta.termMonths }],
     submitLabel: 'Activate',
     onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/activate`, { ...values, version: current.subscription.version }); toast('Active.'); rerender(); },
+  }),
+  'customer-activate-exception': () => openForm({
+    title: 'Approve activation exception',
+    intro: 'Admin approval bypasses missing commercial conditions. Explain why service may begin; your identity, missing conditions and reason are retained in the activation history. This does not provision an ERP database.',
+    values: { start_date: current.subscription.start_date || todayUae(), term_months: current.subscription.term_months || 12 },
+    fields: [{ name: 'start_date', label: 'Start date', type: 'date', required: true },
+      { name: 'term_months', label: 'First term (months)', type: 'number', min: 1, max: 60, required: true },
+      { name: 'override_reason', label: 'Exception reason', type: 'textarea', required: true, max: 2000 }],
+    submitLabel: 'Approve exception and activate',
+    onSubmit: async values => { await api('POST', `/api/customers/${current.subscription.id}/activate`, { ...values, override: true, version: current.subscription.version }); toast('Exception recorded; subscription active.'); rerender(); },
   }),
   'customer-renew': async () => {
     if (!(await confirmDialog({ title: 'Renew the subscription?', message: `The term is extended by ${current.subscription.term_months} months. Invoice the new periods as usual.`, confirmLabel: 'Renew' }))) return;

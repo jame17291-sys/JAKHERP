@@ -90,12 +90,23 @@ export function tenantRecord(company, contact, name) {
   };
 }
 
+export function activationEvidence(ctx, sub) {
+  const quote = sub.quote_id
+    ? get(ctx.db, "SELECT id FROM quotes WHERE id=? AND company_id=? AND status='accepted'", sub.quote_id, sub.company_id)
+    : sub.deal_id ? get(ctx.db, "SELECT id FROM quotes WHERE deal_id=? AND company_id=? AND status='accepted' ORDER BY id DESC LIMIT 1", sub.deal_id, sub.company_id) : null;
+  // An unrelated paid invoice of the same company cannot unlock this subscription.
+  const invoice = get(ctx.db, `SELECT * FROM invoices WHERE company_id=? AND kind='invoice'
+    AND status IN ('sent','paid') AND currency=?
+    AND (subscription_id=? OR (subscription_id IS NULL AND quote_id=?))
+    ORDER BY issue_date,id LIMIT 1`, sub.company_id, sub.currency, sub.id, quote?.id ?? null);
+  const paid = invoice ? billing.settled(ctx, invoice.id).paid_cents : 0;
+  return { order: Boolean(quote), payment: Boolean(invoice && invoice.amount_cents > 0 && paid >= invoice.amount_cents),
+    order_id: quote?.id ?? null, invoice_id: invoice?.id ?? null };
+}
+
 function checks(ctx, sub) {
-  const order = Boolean(get(ctx.db, `SELECT id FROM quotes WHERE status = 'accepted' AND company_id = ? AND (id = ? OR deal_id = ? OR ? IS NULL)`,
-    sub.company_id, sub.quote_id, sub.deal_id, sub.deal_id));
-  const payment = Boolean(get(ctx.db, "SELECT id FROM invoices WHERE kind = 'invoice' AND status = 'paid' AND company_id = ? AND (subscription_id = ? OR subscription_id IS NULL)", sub.company_id, sub.id));
   const usage = Boolean((sub.usage_connected ?? sub.usage_key) && sub.usage_checked_at && !sub.usage_error);
-  return { order, payment, notice: Boolean(sub.non_renewal_at), usage };
+  return { ...activationEvidence(ctx, sub), notice: Boolean(sub.non_renewal_at), usage };
 }
 
 export function lifecycle(ctx, sub) {
@@ -115,6 +126,10 @@ export function lifecycle(ctx, sub) {
   const notice = sub.term_end ? addDays(sub.term_end, -Number(settings.notice_days || 30)) : null;
   return {
     tenant: name, record: tenantRecord(company, contact, name), tasks, checks: auto, usage,
+    activation_events: all(ctx.db, "SELECT id,body,user_id,occurred_at FROM activities WHERE subscription_id=? AND kind='system' AND body LIKE 'Activation review: %' ORDER BY id DESC", sub.id).flatMap(row => {
+      try { const event=JSON.parse(row.body.slice('Activation review: '.length)); return event.schema === 1 ? [{...event,id:row.id,actor_id:row.user_id,occurred_at:row.occurred_at}] : []; }
+      catch { return []; }
+    }),
     latest_usage: usage[0] || null, over_contract: Boolean(usage[0] && usage[0].active_users > sub.users),
     notice_deadline: notice, renewal_due: Boolean(sub.term_end && sub.term_end <= addDays(today(ctx), 60) && sub.status === 'active'),
   };
@@ -129,9 +144,22 @@ export function activate(ctx, id, input) {
   return transaction(ctx.db, () => {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
     if (!['onboarding', 'paused'].includes(sub.status)) throw new HttpError(400, 'Only an onboarding or paused subscription can be activated.');
+    const evidence = activationEvidence(ctx, sub);
+    const missing = [!evidence.order && 'accepted order', !evidence.payment && 'fully paid first invoice'].filter(Boolean);
+    const override = input.override === true;
+    if (input.override !== undefined && typeof input.override !== 'boolean') throw new FieldError('override', 'Choose the explicit exception action.');
+    if (override && ctx.user?.role !== 'admin') throw new HttpError(403, 'Only an admin may approve an activation exception.');
+    const reason = override ? r.text(2000, { required: true })(input.override_reason, 'override_reason', 'Exception reason') : null;
+    if (override && reason.length < 15) throw new FieldError('override_reason', 'Explain the exception in at least 15 characters.');
+    if (missing.length && !override) throw new HttpError(400, 'Activation requires an accepted order and a fully paid first invoice linked to this subscription. An admin may approve a documented exception.');
     const termEnd = monthsLater(values.start_date, values.term_months);
     update(ctx.db, 'subscriptions', id, version, { status: 'active', start_date: values.start_date, term_months: values.term_months, term_end: termEnd,
       activated_at: sub.activated_at || iso(ctx) }, iso(ctx));
+    log(ctx, 'system', 'Activation review: '+JSON.stringify({schema:1,actor_role:ctx.user.role,
+      order_id:evidence.order_id,invoice_id:evidence.invoice_id,missing_conditions:JSON.stringify(missing),
+      exception_reason:override ? reason : null,start_date:values.start_date,term_months:values.term_months}),
+      {company_id:sub.company_id,subscription_id:id});
+    if (override) log(ctx, 'system', `Activation exception approved by admin. Missing: ${missing.join(', ') || 'none'}. Reason: ${reason}`, { company_id: sub.company_id, subscription_id: id });
     log(ctx, 'system', `Subscription active from ${values.start_date}; the first term ends ${termEnd}.`, { company_id: sub.company_id, subscription_id: id });
     syncMrr(ctx, id, values.start_date);
     return { id };

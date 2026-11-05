@@ -6,7 +6,7 @@ or a signed document). Nothing here is claimed done yet.
 
 ## 1. Commercial and legal (owner)
 
-- [ ] Written proposal: users, apps (all included at US$7 per user per month),
+- [ ] Written proposal: users, apps (all included at US$10 per user per month),
       implementation scope and timeline (about three months, subject to scope),
       support, and that Google Cloud hosting is paid directly to Google.
 - [ ] Terms and a data-processing agreement covering hosting location, access

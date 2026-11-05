@@ -28,6 +28,10 @@ describe('running a customer: activation, renewal, users, checklists', () => {
     assert.equal(c.lifecycle.checks.order, true, 'the accepted quotation counts');
     assert.equal(c.lifecycle.checks.payment, false);
     assert.equal(c.lifecycle.tasks.onboarding.find(item => item.key === 'order_signed').done, true);
+    const first = (await crm.request('POST', '/api/invoices', { company_id: c.subscription.company_id, subscription_id: subId, description: 'Implementation kickoff', amount_cents: 10000, currency: 'USD' })).data.id;
+    const draft = (await crm.request('GET', `/api/invoices/${first}`)).data.invoice;
+    assert.equal((await crm.request('POST', `/api/invoices/${first}/issue`, { version: draft.version })).status, 200);
+    assert.equal((await crm.request('POST', '/api/payments', { company_id: c.subscription.company_id, amount_cents: draft.amount_cents, currency: 'USD', allocations: [{invoice_id: first, amount_cents: draft.amount_cents}] })).status, 200);
     const active = await crm.request('POST', `/api/customers/${subId}/activate`, { version: c.subscription.version, start_date: '2026-11-01', term_months: 24 });
     assert.equal(active.status, 200, JSON.stringify(active.data));
     c = await sub();
@@ -66,7 +70,7 @@ describe('running a customer: activation, renewal, users, checklists', () => {
     assert.equal(changed.status, 200, JSON.stringify(changed.data));
     const prorata = (await crm.request('GET', `/api/invoices/${changed.data.invoiceId}`)).data;
     assert.equal(prorata.lines[0].quantity, 5);
-    assert.equal(prorata.lines[0].unit_cents, 350, '15 of 30 days of $7');
+    assert.equal(prorata.lines[0].unit_cents, 500, '15 of 30 days of $10');
     assert.match(prorata.lines[0].description, /pro rata, 15 of 30 days/);
     c = await sub();
     assert.equal(c.subscription.users, 25);

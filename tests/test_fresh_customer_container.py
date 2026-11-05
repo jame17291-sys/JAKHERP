@@ -1,0 +1,28 @@
+"""Guard the disposable container rehearsal without assuming local Docker exists."""
+import importlib.util
+from pathlib import Path
+import subprocess
+import unittest
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+SPEC=importlib.util.spec_from_file_location('fresh_container',ROOT/'scripts/check_fresh_customer_container.py')
+M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
+
+
+class FreshCustomerContainer(unittest.TestCase):
+    def test_mutable_image_names_are_refused_before_any_resource_creation(self):
+        with patch.object(M,'checked') as checked:
+            for name in ['latest','jakh-demo-candidate:20261105-r17','sha256:short']:
+                with self.assertRaises(ValueError):M.run(name)
+            checked.assert_not_called()
+
+    def test_negative_readiness_probe_may_return_nonzero_without_masking_it(self):
+        with patch.object(M.subprocess,'run',return_value=subprocess.CompletedProcess(['probe'],1)) as run:
+            self.assertEqual(M.checked(['probe'],check=False).returncode,1)
+            self.assertFalse(run.call_args.kwargs['check'])
+
+    def test_validated_image_is_required_before_secrets_or_compose_resources(self):
+        with patch.object(M,'verify_candidate',side_effect=RuntimeError('integrity failed')), patch.object(M.Path,'mkdir') as mkdir:
+            with self.assertRaisesRegex(RuntimeError,'integrity failed'):M.run('sha256:'+'a'*64)
+            mkdir.assert_not_called()

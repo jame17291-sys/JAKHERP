@@ -193,7 +193,7 @@ describe('the subscription report for AI connections', () => {
 
   test('active and paid: open until the agreement would allow a suspension; each change is sent', async () => {
     let s = await record();
-    await crm.request('POST', `/api/customers/${sub}/activate`, { version: s.version, start_date: '2026-11-01', term_months: 12 });
+    await crm.request('POST', `/api/customers/${sub}/activate`, { version: s.version, start_date: '2026-11-01', term_months: 12, override: true, override_reason: 'Synthetic entitlement timing fixture; no order is asserted.' });
     await tick();
     // Nothing invoiced yet: the first period's invoice as if due 14 days after 1 November, 30 overdue days, 10 days' notice.
     assert.deepEqual(sent.at(-1).body, { status: 'active', valid_until: '2026-12-25' });
@@ -219,7 +219,7 @@ describe('the subscription report for AI connections', () => {
     assert.equal((await record()).mcp_state, 'closed');
     assert.ok(crm.db.prepare("SELECT 1 FROM activities WHERE subscription_id = ? AND body = 'AI connections closed in their system.'").get(sub));
     s = await record();
-    await crm.request('POST', `/api/customers/${sub}/activate`, { version: s.version, start_date: '2026-11-01', term_months: 12 });
+    await crm.request('POST', `/api/customers/${sub}/activate`, { version: s.version, start_date: '2026-11-01', term_months: 12, override: true, override_reason: 'Synthetic entitlement timing fixture; no order is asserted.' });
     await tick();
     assert.equal((await record()).mcp_state, 'open');
   });

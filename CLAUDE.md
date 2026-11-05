@@ -9,6 +9,14 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 
 ## Latest continuation checkpoint (5 November 2026)
 
+The [first-customer readiness work](handover/customer-readiness-2026-11-05/README.md)
+adds USD 10 CRM defaults and enforced/audited activation. Live OPS already shows
+USD 10 (owner-authenticated browser check; unchanged). Native fresh-customer
+initialization, HTTP access isolation and matched restore passed. The new Docker
+journey job must be observed before claiming container acceptance; CRM enforcement
+has not yet been deployed to OPS. Existing pricing agreements are preserved.
+
+
 The owner approved the NetSuite-inspired improvements and selected **prepare draft
 WIP adjustments after Finance configuration**. See
 [implementation and acceptance](handover/project-decisions-2026-11-05/README.md).

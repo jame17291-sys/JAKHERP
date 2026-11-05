@@ -1,10 +1,12 @@
 {
   "name": "jakh-crm",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
   "description": "JAKH CRM for JAKH's own sales at ops.jakh.net: website enquiries, deals, customers and billing.",
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node server/index.mjs",
     "dev": "node scripts/dev-seed.mjs && PORT=8766 node server/index.mjs",

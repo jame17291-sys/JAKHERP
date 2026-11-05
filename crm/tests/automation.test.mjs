@@ -25,7 +25,7 @@ describe('the daily round', () => {
     await crm.request('POST', '/api/contacts', { company_id: companyId, name: 'Accounts Round', email: 'accounts@round.example' });
     subId = (await crm.request('POST', `/api/deals/${deal}/won`, { version: d.deal.version, users: 10 })).data.subscriptionId;
     const sub = (await crm.request('GET', `/api/customers/${subId}`)).data.subscription;
-    await crm.request('POST', `/api/customers/${subId}/activate`, { version: sub.version, start_date: '2026-12-01', term_months: 12 });
+    await crm.request('POST', `/api/customers/${subId}/activate`, { version: sub.version, start_date: '2026-12-01', term_months: 12, override: true, override_reason: 'Synthetic renewal automation fixture with approved deferred payment.' });
   });
   after(() => crm.stop());
 
