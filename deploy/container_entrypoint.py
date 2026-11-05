@@ -58,7 +58,6 @@ def main():
         if directory.is_symlink():
             raise SystemExit('Application directories cannot be symbolic links')
         directory.mkdir(mode=0o700, exist_ok=True)
-        os.chmod(directory, 0o700)
     os.chown(DATA, UID, GID)
     content = config_text(database=database, db_user=os.environ['JAKH_DB_USER'],
         db_password=secret_file('/run/secrets/db_password'),
@@ -78,6 +77,10 @@ def main():
     os.setgroups([])
     os.setgid(GID)
     os.setuid(UID)
+    # Existing volumes belong to UID 101. Root with CAP_FOWNER dropped cannot
+    # chmod them on restart; enforce permissions as their owner before serving.
+    for directory in (DATA, RUNTIME):
+        os.chmod(directory, 0o700)
     os.umask(0o077)
     os.chdir(SOURCE)
     if action == 'init':

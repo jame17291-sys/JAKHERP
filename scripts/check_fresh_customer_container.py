@@ -85,6 +85,10 @@ def run(image):
         for name in query("SELECT sequencename FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename",db).splitlines():
             assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',name)
             result['sequence:'+name]=query(f"SELECT last_value::text||':'||is_called::text FROM \"{name}\"",db)
+        result['permissions:relations']=query("SELECT md5(coalesce(string_agg(c.relname||':'||pg_get_userbyid(c.relowner)||':'||coalesce(c.relacl::text,''), ',' ORDER BY c.relname),'')) FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='public'",db)
+        result['permissions:functions']=query("SELECT md5(coalesce(string_agg(p.proname||':'||pg_get_function_identity_arguments(p.oid)||':'||pg_get_userbyid(p.proowner)||':'||coalesce(p.proacl::text,''), ',' ORDER BY p.proname,pg_get_function_identity_arguments(p.oid)),'')) FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public'",db)
+        result['permissions:extensions']=query("SELECT md5(coalesce(string_agg(extname||':'||pg_get_userbyid(extowner), ',' ORDER BY extname),'')) FROM pg_extension",db)
+        result['permissions:database']=query("SELECT pg_get_userbyid(datdba)||':'||coalesce(datacl::text,'') FROM pg_database WHERE datname=current_database()",db)
         return result
     proof={'stage':'started','scope':'isolated synthetic Docker customer only','image':image,'project':project,'deployed':False}
     recovery_command=None
@@ -153,7 +157,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         def recovery_sql(query,db=None):
             return checked(['docker','exec',recovery_db,'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
         assert recovery_sql("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")=='0'
-        with dump.open('rb') as stream:checked(['docker','exec','-i',recovery_db,'pg_restore','-U','jakh_cluster_admin','--exit-on-error','-d',database],stdin=stream)
+        with dump.open('rb') as stream:checked(['docker','exec','-i',recovery_db,'pg_restore','-U',role,'--exit-on-error','-d',database],stdin=stream)
         assert fingerprint(database,recovery_sql)==before
         recovery_compose('create','--no-build','app',stdout=subprocess.DEVNULL)
         restored_volume=recovery_project+'_filestore'
@@ -174,7 +178,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         assert restored_session.get('result',{}).get('username')==owner
         assert fingerprint(database)==before,'Source changed during restore test'
         proof.update(stage='passed',fresh_empty=True,default_admin_removed=True,owner_login_passed=True,
-                     database_isolation=True,reinitialization_refused=True,restored_rows_and_sequences_match=True,
+                     database_isolation=True,reinitialization_refused=True,restored_rows_and_sequences_match=True,restored_database_permissions_match=True,
                      restored_application_files_match=True,restored_owner_login_passed=True,source_unchanged=True,dump_sha256=digest(dump),
                      application_files_sha256=hashlib.sha256(original_files.encode()).hexdigest())
         (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')

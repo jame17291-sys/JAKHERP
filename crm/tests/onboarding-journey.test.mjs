@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {rehearseOnboarding} from '../scripts/rehearse-onboarding.mjs';
 
-const fixture=()=>({stage:'passed',scope:'explicit unit fixture; not container acceptance',fresh_empty:true,owner_login_passed:true,database_isolation:true,restored_rows_and_sequences_match:true,restored_application_files_match:true,restored_owner_login_passed:true,source_unchanged:true,dump_sha256:'a'.repeat(64)});
+const fixture=()=>({stage:'passed',scope:'explicit unit fixture; not container acceptance',fresh_empty:true,owner_login_passed:true,database_isolation:true,restored_rows_and_sequences_match:true,restored_database_permissions_match:true,restored_application_files_match:true,restored_owner_login_passed:true,source_unchanged:true,dump_sha256:'a'.repeat(64)});
 
 test('managed sale-to-acceptance orchestration uses real CRM APIs and an explicit provisioning handoff',async()=>{
  let calls=0;const result=await rehearseOnboarding(async()=>{calls++;return fixture();});

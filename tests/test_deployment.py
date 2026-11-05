@@ -22,6 +22,32 @@ import native_staging
 
 
 class DeploymentTests(unittest.TestCase):
+    def test_restarting_app_owned_volume_chmods_as_owner_without_extra_capabilities(self):
+        spec = importlib.util.spec_from_file_location('entrypoint_restart_test', PACKAGE/'deploy/container_entrypoint.py')
+        module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+        real_chmod = os.chmod
+        with tempfile.TemporaryDirectory() as tmp:
+            data, runtime = Path(tmp)/'data', Path(tmp)/'runtime'
+            data.mkdir(); (data/'.owner-enrolled').write_text('synthetic_customer\n')
+            effective = [0]; owners = {data: module.UID}; calls = []
+            def chown(path, uid, gid): owners[Path(path)] = uid
+            def chmod(path, mode):
+                path=Path(path);calls.append((path,effective[0]))
+                if effective[0] != owners.get(path,effective[0]):
+                    raise PermissionError('CAP_FOWNER is intentionally absent')
+                real_chmod(path,mode)
+            with patch.object(module,'DATA',data), patch.object(module,'RUNTIME',runtime), patch.object(module,'CONFIG',runtime/'jakh.conf'), \
+                    patch.object(module.sys,'argv',['entrypoint','serve']), patch.dict(os.environ,{'JAKH_DATABASE':'synthetic_customer','JAKH_DB_USER':'synthetic_app'}), \
+                    patch.object(module,'application_addons',return_value=['/synthetic/addons']), patch.object(module,'secret_file',return_value='synthetic-secret-file-value-for-testing'), \
+                    patch.object(module,'config_text',return_value='[options]\n'), patch.object(module.os,'getuid',return_value=0), \
+                    patch.object(module.os,'chown',side_effect=chown), patch.object(module.os,'chmod',side_effect=chmod), \
+                    patch.object(module.os,'setgroups'), patch.object(module.os,'setgid'), patch.object(module.os,'setuid',side_effect=lambda uid:effective.__setitem__(0,uid)), \
+                    patch.object(module.os,'umask'), patch.object(module.os,'chdir'), patch.object(module.os,'execv') as serve:
+                module.main()
+            self.assertEqual(effective[0],module.UID)
+            self.assertTrue(all(uid==module.UID for path,uid in calls if path in (data,runtime)))
+            serve.assert_called_once()
+
     def test_customer_metadata_updates_preserve_the_other_customer(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary) / 'staging'
