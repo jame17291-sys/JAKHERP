@@ -84,7 +84,8 @@ commit and pinned release `3ef8ddc`; the latter adds the separately tested offli
 OPS preflight gate. Real-customer acceptance remains separate. The runner reconciles all public rows/sequences and checked database
 permissions, restores the saved files, and authenticates the recovered owner
 with the untouched enrollment marker. No raw database, application files,
-credentials or private logs are uploaded.
+credentials or full private logs are uploaded; failure diagnostics are bounded
+and redacted.
 
 Local checks: 584 Python tests with no skips; 119 CRM tests. The additional
 noninteractive child-input regression was reproduced failing, then fixed. The

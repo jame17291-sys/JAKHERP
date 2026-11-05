@@ -1,0 +1,45 @@
+# R19 ERP candidate — accepted source, build/export only
+
+Source: `e9b54f34f2ae71900acfcbcee1db288a4c756327`.
+All six [acceptance jobs passed](https://github.com/JameelKhab/JAKH/actions/runs/41993769501),
+including fresh enrollment, owner access, isolation and a matched database/files
+restore with recovered owner sign-in. CRM and ERP images were built from source
+extracted with private permissions. R17/R18 predate the complete packaging fixes
+and are superseded. The hosted ERP is still r14 at the last operator observation.
+
+The owner can run the following in Cloud Shell.
+It does not change a VM, database, route or live service. It uses a new tag and
+work folder and refuses an existing candidate tag. Docker build storage needs at
+least 8 GiB free and export storage at least 1 GiB; the helper checks both.
+
+```sh
+(
+  set -e
+  umask 077
+  cd "$HOME/jakh-publish-dcwaWA/source"
+  git fetch origin main
+  JAKH_R19_TOOLS=$(mktemp -d "$HOME/jakh-r19-tools-XXXXXX")
+  git show ebc4cf40eac6b17acb253d422a49277713fd251a:deploy/release/build_demo_candidate.py > "$JAKH_R19_TOOLS/build_demo_candidate.py"
+  git show ebc4cf40eac6b17acb253d422a49277713fd251a:deploy/release/build_demo_candidate_r19.py > "$JAKH_R19_TOOLS/build_demo_candidate_r19.py"
+  printf '%s  %s\n' '8793c4ce5b0b2cc309bfa72370768e8f28d0768ac7bf5216d73bc94ff31a4986' "$JAKH_R19_TOOLS/build_demo_candidate.py" '133d8017f15d8135141204ce0fad5e0bc9b8d165a5f3888161990b9654a1f348' "$JAKH_R19_TOOLS/build_demo_candidate_r19.py" | sha256sum --check -
+  python3 -B "$JAKH_R19_TOOLS/build_demo_candidate_r19.py" --checkout "$PWD" --work-parent "$HOME"
+)
+```
+
+The receipt must show `candidate-export-verified`, source `e9b54f3`, tag
+`jakh-demo-candidate:20261105-r19`, immutable image identity and archive SHA-256.
+The checks run as UID/GID 101 without networking: pip dependencies, byte manifest,
+160 included modules, engine/PDF imports and the four reviewed addon versions.
+The gzip export is verified and published without overwriting an archive.
+Keep the complete receipt and archive, together with the retained r16c baseline.
+
+After export, transfer to a new VM release folder and rehearse the existing demo's
+matched parent database/files on an isolated copy, including module upgrade,
+owner access, browser workflows, PDF output and rollback. Fresh-customer CI is
+not evidence that a populated demo upgrade or Cloudflare cutover has happened.
+Do not reuse historical launcher/image facts as if they describe R19. Keep the
+verified parent backup and working rollback image until VM acceptance passes.
+
+For a real customer, follow `deploy/CUSTOMER-ONBOARDING.md`: their own hosting,
+reviewed release facts, fresh enrollment, private owner access, implementation
+configuration and actual customer acceptance remain required.
