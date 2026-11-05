@@ -84,6 +84,14 @@ export class ConstructionOverview extends Component {
     }
     search(event) { this.state.query = event.target.value; this.state.page = 1; }
     openLabel(name) { return _t("Open records: %s", name); }
+    openProjectOverview(row) {
+        if (this.state.loading || !["D1", "D2", "D5"].includes(this.state.data?.code)) return;
+        const projectId = Number(row.key);
+        if (!Number.isInteger(projectId) || projectId <= 0) return;
+        return this.action.doAction({ type: "ir.actions.client", tag: "jakh_project_workspace",
+            name: _t("Project overview"), params: { project_id: projectId },
+            context: { active_id: projectId, active_model: "project.project" } });
+    }
     openKpi(kpi) { return this.openSource({ domain: kpi.domain || this.state.data.domain }); }
     openSource(row = null) {
         if (this.state.loading) return;

@@ -5,6 +5,15 @@ published website. Consolidation was completed on 20 October 2026 for Claude
 Code. Production facts below are recorded release checkpoints, not a new cloud
 inspection during cleanup.
 
+## 5 November 2026 continuation
+
+The owner-approved [project decisions and WIP/PDF workflows](../project-decisions-2026-11-05/README.md)
+are the latest source/local-preview work. They add three bilingual articles
+(42 total), preserve native approvals and leave WIP journals in draft until
+Finance posts. Cloud ERP replacement remains pending; r16c built/exported but
+predates these changes. Read that checkpoint and deploy/CURRENT-RELEASE.md before
+continuing. Historical release facts below retain their original dates.
+
 ## ERP
 
 Eight addons cover core/project control, estimating, operations, assurance,

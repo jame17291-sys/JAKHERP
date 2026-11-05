@@ -1,5 +1,18 @@
 # Current source and hosted-release handover
 
+## Local feature checkpoint — 5 November 2026
+
+[Project decision workflows](../handover/project-decisions-2026-11-05/README.md)
+are implemented and locally verified. The owner chose Finance-configured
+WIP adjustment drafts; posting remains a separate native Finance action. The
+local preview is updated without resetting retained practice records.
+
+The owner successfully exported the r16c baseline from `1b03eda` after dependency
+and runtime checks. This baseline predates the new features. No ERP cloud
+replacement is established: build a new pinned candidate and perform the guarded
+restored-data/PDF/RTL/browser/reset rehearsal before any ERP cutover. The old R15
+controller is not a deployment controller for this release.
+
 ## Live website R13 — 4 November 2026, 13:16 UAE time
 
 The operator's guarded cutover receipt reports **58 pages OK, no failures**, with
@@ -12,8 +25,8 @@ See [the live receipt and remaining ERP work](../handover/website-r13-live-2026-
 **Website only: the latest ERP demo source/data has not been deployed.** The parent inventory and matched backup are now verified; a full isolated
 parent-backup restore passed at 10:32 UTC (all 732 attachment references/checksums
 and recorded counts matched, sandbox removed). See the [preparation receipt](../handover/demo-r16-preparation-2026-11-04/README.md).
-Targeted storage cleanup, the replacement runtime and upgraded/replacement-data
-rehearsal are still pending. Website R13 rollback is retained under its own release folder.
+Targeted storage cleanup and the r16c baseline build/export have since passed.
+A new feature candidate and upgraded/replacement-data rehearsal are still pending. Website R13 rollback is retained under its own release folder.
 
 ### Historical source/release records below
 

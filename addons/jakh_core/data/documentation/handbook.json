@@ -2407,6 +2407,194 @@
           "يقيد المرشح النتيجة دون تغيير المصدر أو حذفه."
         ]
       }
+    },
+    {
+      "key": "project-overview",
+      "title": {
+        "en": "Project overview, forecast explanations and billing journey",
+        "ar": "نظرة المشروع وتفسير التوقعات ومسار الفوترة"
+      },
+      "models": [],
+      "purpose": {
+        "en": "A project overview connects the existing CVR calculation, forecast sources, decision queues and billing stages. It reads the selected company and your permitted project records; it does not create transactions when opened.",
+        "ar": "تجمع نظرة المشروع حسابات تقرير التكلفة والقيمة ومصادر التوقعات وقوائم القرارات ومراحل الفوترة. تقرأ الشركة المختارة وسجلات المشروع المسموح بها ولا تنشئ معاملات عند فتحها."
+      },
+      "steps": {
+        "en": [
+          "Open a project and choose Project overview, or use Project overview beside a project in the construction dashboards. Select the correct company first. Financial Data access and a permitted report role are required.",
+          "Read the as-of date and currency. Cards reuse the controlled CVR: approved contract value, forecast final cost, forecast margin, posted actual cost, certification and posted gross billing. No WBS calculation basis is shown as unavailable, not zero.",
+          "Review Your next decisions. Source links open forecasts, pending variations, claim notice dates and applications under your own rights. A missing permission is not evidence of a zero balance.",
+          "Follow the billing stages from verified milestones to application drafts, approval, draft invoices and open posted client invoices. Milestones are one progress method; review measured quantities and other methods in the contract.",
+          "Choose Prepare application for an active contract. JAKH reopens an accessible draft if one exists; otherwise it opens the native application form with that contract selected. Saving, measuring, approving and invoicing still use the original controls.",
+          "Use Understand your figures to explain the difference from revised-budget margin, certification versus gross billing, or changes from the latest approved detailed month-end snapshot. These answers are deterministic calculations, not generated forecasts.",
+          "Review each WBS forecast basis. Revised budget fallback is labelled explicitly; approved forecasts older than 30 days are marked for review. An old forecast is not automatically invalidated or replaced.",
+          "Open WIP and month-end evidence to inspect the approved reporting basis. The latest approved WIP period may differ from the current-day CVR. The existing AI review button reviews the saved project only after the normal consent and provider-readiness checks."
+        ],
+        "ar": [
+          "افتح المشروع واختر نظرة عامة على المشروع، أو استخدم الرابط بجوار المشروع في لوحات الإنشاءات. اختر الشركة الصحيحة أولاً؛ يلزم حق البيانات المالية ودور تقارير مسموح.",
+          "اقرأ تاريخ القطع والعملة. تعيد البطاقات استخدام حسابات التقرير المنضبط لقيمة العقد والتكلفة النهائية والهامش والتكلفة المرحّلة والتصديق وإجمالي الفوترة. يظهر غياب أساس بنود العمل كقيمة غير متاحة وليس صفراً.",
+          "راجع قراراتك القادمة. تفتح الروابط التوقعات والتغييرات المعلّقة ومواعيد الإشعارات والطلبات بصلاحياتك. غياب الصلاحية ليس دليلاً على رصيد صفري.",
+          "اتبع مراحل الفوترة من المراحل المتحقق منها إلى مسودات الطلبات والاعتماد ومسودات الفواتير وفواتير العملاء المرحّلة المفتوحة. المراحل إحدى طرق إثبات التقدم؛ راجع قياس الكميات والطرق الأخرى في العقد.",
+          "اختر إعداد طلب دفعة لعقد نشط. يُفتح طلب مسودة متاح إن وجد، وإلا يُفتح النموذج الأصلي مع تحديد العقد. يبقى الحفظ والقياس والاعتماد والفوترة ضمن الضوابط الأصلية.",
+          "استخدم افهم أرقامك لتفسير الفرق عن هامش الميزانية المعدّلة، أو التصديق مقابل إجمالي الفوترة، أو التغيّر عن أحدث نهاية شهر معتمدة مفصّلة. هذه حسابات محددة وليست توقعات مولّدة.",
+          "راجع أساس توقع كل بند عمل. يُذكر استخدام الميزانية بديلاً بوضوح، وتُعلّم التوقعات المعتمدة الأقدم من 30 يوماً للمراجعة دون إبطالها أو استبدالها تلقائياً.",
+          "افتح أدلة الأعمال تحت التنفيذ ونهاية الشهر لفحص الأساس المعتمد؛ قد تختلف فترته عن تقرير اليوم. يراجع زر الذكاء الاصطناعي الموجود سجل المشروع المحفوظ فقط بعد الموافقة المعتادة والتحقق من جاهزية المزود."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Certified value less gross billing is not cash due. Retention, advances, tax, credits and reconciled payments must be reviewed separately.",
+          "Invoice residuals or a Paid status alone are not a calculation of cash receipts; credits and other settlements may affect them.",
+          "The overview neither approves claims nor treats pending variations as approved revenue. Open the underlying change record before making a commercial decision.",
+          "Unknown history, missing WIP detail and inaccessible sources remain explicit. Check the company, record dates and access before concluding that the project is healthy."
+        ],
+        "ar": [
+          "القيمة المصدّقة ناقص إجمالي الفوترة ليست نقداً مستحقاً. راجع المحتجزات والمقدمات والضرائب والإشعارات الدائنة والمدفوعات المسوّاة بشكل منفصل.",
+          "رصيد الفاتورة أو حالة مدفوع ليسا وحدهما حساباً للمقبوضات النقدية؛ فقد تؤثر التسويات والإشعارات الدائنة.",
+          "لا تعتمد النظرة المطالبات ولا تعتبر التغييرات المعلّقة إيراداً معتمداً. افتح سجل التغيير قبل القرار التجاري.",
+          "تظهر السجلات التاريخية المفقودة وتفاصيل الأعمال تحت التنفيذ غير المتاحة والمصادر المحجوبة بوضوح. راجع الشركة والتواريخ والصلاحيات قبل الحكم على سلامة المشروع."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Budget fallback: revised WBS budget used where there is no approved forecast; it is not a new forecast approval.",
+          "Margin comparison: revenue less forecast cost compared against the stated baseline, with its date shown.",
+          "Billing journey: linked queues and native forms, not an automatic posting pipeline.",
+          "Source date: the cutoff or approved period used for a figure; generation time alone does not make its evidence current."
+        ],
+        "ar": [
+          "بديل الميزانية: استخدام ميزانية البند المعدّلة عند غياب توقع معتمد؛ ولا يمثل اعتماد توقع جديد.",
+          "مقارنة الهامش: الإيراد ناقص التكلفة المتوقعة مقارنة بالأساس المحدد مع بيان تاريخه.",
+          "مسار الفوترة: قوائم مترابطة ونماذج أصلية، وليس سلسلة ترحيل تلقائية.",
+          "تاريخ المصدر: تاريخ القطع أو الفترة المعتمدة المستخدمة للرقم؛ ولا يكفي وقت التوليد وحده لإثبات حداثة الأدلة."
+        ]
+      }
+    },
+    {
+      "key": "wip-adjustments",
+      "title": {
+        "en": "Finance WIP policies and adjustment drafts",
+        "ar": "سياسات المالية للأعمال تحت التنفيذ ومسودات التعديل"
+      },
+      "models": [
+        "jakh.wip.policy"
+      ],
+      "purpose": {
+        "en": "Finance can prepare a balanced adjustment draft from an approved detailed month-end snapshot after explicitly configuring its accounting policy and dedicated accounts. Preparation does not post. Finance remains responsible for the applicable recognition method and approval.",
+        "ar": "تستطيع المالية إعداد مسودة تعديل متوازنة من لقطة نهاية شهر معتمدة ومفصّلة بعد تحديد السياسة المحاسبية والحسابات المخصصة صراحةً. الإعداد لا يرحّل القيد، وتبقى المالية مسؤولة عن طريقة الاعتراف المنطبقة والاعتماد."
+      },
+      "steps": {
+        "en": [
+          "Open Commercial → WIP adjustment policies with a Finance or Construction Director role. AP/AR clerk capabilities cannot configure or post these adjustments.",
+          "Create a configuration draft in the selected company. Document the approved method, assumptions and permitted use of the WIP snapshot. Choose a company-currency general journal.",
+          "Choose three distinct active accounts: an under-billing asset, an over-billing liability and an income adjustment counterpart. The asset and liability accounts must be dedicated, without unattributed posted history. Reconcile legacy balances separately before activation.",
+          "Approve the Finance policy. One policy may be active in a company. Approved mappings and the documented basis are frozen.",
+          "Prepare, review and approve the project month-end snapshot through its existing workflow. WIP detail must be available. Open the approved snapshot and choose Prepare WIP adjustment draft.",
+          "JAKH compares the approved under/over-billing targets against posted project balances attributed to this policy through the snapshot period. It prepares only the difference and a balancing counterpart. An earlier draft for the project must be resolved first.",
+          "Review the draft, period, accounts, source snapshot and amounts. Repeated preparation opens the existing journal. The journal stays Draft with automatic posting disabled; an already matched target needs no adjustment.",
+          "Post using the native journal action after Finance review. Posting rechecks the source, delta, policy, period and project. Native reversals preserve project/policy attribution for subsequent balance calculations. Retire a policy only after drafts are resolved and every project WIP balance is cleared."
+        ],
+        "ar": [
+          "افتح التجاري ← سياسات تعديل الأعمال تحت التنفيذ بدور المالية أو مدير الإنشاءات. لا تسمح صلاحيات كتبة الدائنين أو المدينين بإعداد السياسة أو ترحيل هذه التعديلات.",
+          "أنشئ مسودة إعداد في الشركة المختارة. وثّق الطريقة المعتمدة وافتراضاتها والاستخدام المسموح للقطة، واختر دفتر يومية عاماً بعملة الشركة.",
+          "اختر ثلاثة حسابات نشطة ومنفصلة: أصل للإيراد غير المفوتر، والتزام للفوترة الزائدة، وحساب إيراد مقابل للتعديل. يجب تخصيص حسابي الأصل والالتزام دون تاريخ مرحّل غير مسند؛ وتسوّى الأرصدة القديمة منفصلة قبل التفعيل.",
+          "اعتمد السياسة المالية. يمكن تفعيل سياسة واحدة في الشركة؛ وتُقفل التعيينات والأساس الموثق بعد الاعتماد.",
+          "أعد لقطة نهاية الشهر وراجعها واعتمدها من مسارها المعتاد، مع توفر تفاصيل الأعمال تحت التنفيذ. افتح اللقطة المعتمدة واختر إعداد مسودة تعديل الأعمال تحت التنفيذ.",
+          "يقارن النظام الأرصدة المستهدفة المعتمدة بالأرصدة المرحّلة المسندة للمشروع والسياسة حتى فترة اللقطة. يُعد الفرق فقط مع حساب مقابل متوازن. يجب معالجة مسودة المشروع السابقة أولاً.",
+          "راجع المسودة والفترة والحسابات ولقطة المصدر والمبالغ. يفتح الإعداد المتكرر القيد نفسه. تبقى الحالة مسودة مع تعطيل الترحيل التلقائي، ولا يُنشأ تعديل إذا كانت الأرصدة متطابقة.",
+          "رحّل من إجراء اليومية الأصلي بعد المراجعة المالية. يُعاد التحقق من المصدر والفرق والسياسة والفترة والمشروع. يحافظ العكس الأصلي على الإسناد للمشروع والسياسة للحسابات اللاحقة. لا توقف السياسة قبل معالجة المسودات وتصفية رصيد كل مشروع."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A later posted adjustment blocks preparation for an earlier period. Follow the reviewed close sequence.",
+          "Changing a draft amount, period, journal or source attribution cannot bypass the posting recheck. Regenerate or reconcile the basis rather than forcing a posting.",
+          "A locked snapshot period cannot be silently moved to another date. Resolve the accounting close with Finance.",
+          "Postings to active policy asset/liability accounts require controlled WIP attribution. Do not reuse these accounts for unrelated manual entries.",
+          "This workflow is not a declaration that cost-to-cost revenue recognition is suitable for every contract or jurisdiction. Finance must approve the method before enabling the policy."
+        ],
+        "ar": [
+          "يمنع التعديل المرحّل لفترة لاحقة إعداد فترة أقدم؛ اتبع تسلسل الإقفال المُراجع.",
+          "لا يتجاوز تعديل مبلغ المسودة أو تاريخها أو يوميتها أو إسنادها إعادة التحقق عند الترحيل. أعد إعداد الأساس أو سوِّه بدلاً من فرض الترحيل.",
+          "لا تُنقل فترة لقطة مقفلة بصمت إلى تاريخ آخر. عالج الإقفال المحاسبي مع المالية.",
+          "تتطلب قيود حسابي الأصل والالتزام في السياسة النشطة إسناداً منضبطاً للأعمال تحت التنفيذ؛ فلا تستخدمهما لقيود يدوية غير مرتبطة.",
+          "لا يقرر المسار ملاءمة الاعتراف بالإيراد على أساس التكلفة لكل عقد أو دولة. يجب على المالية اعتماد الطريقة قبل تفعيل السياسة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Target balance: under/over-billing amount frozen in the approved snapshot.",
+          "Adjustment delta: target less the actual attributed posted balance, not another full cumulative target.",
+          "Reversal: a native reversing journal whose copied lines retain the original project and policy.",
+          "Dedicated account: a policy-controlled asset or liability account with no unattributed posted history at activation."
+        ],
+        "ar": [
+          "الرصيد المستهدف: مبلغ الإيراد غير المفوتر أو الفوترة الزائدة المثبت في اللقطة المعتمدة.",
+          "فرق التعديل: المستهدف ناقص الرصيد المسند المرحّل فعلياً، وليس إثبات كامل المستهدف التراكمي مرة أخرى.",
+          "العكس: قيد عكسي أصلي تحتفظ بنوده المنسوخة بالمشروع والسياسة الأصليين.",
+          "الحساب المخصص: حساب أصل أو التزام تضبطه السياسة، دون تاريخ مرحّل غير مسند عند التفعيل."
+        ]
+      }
+    },
+    {
+      "key": "pdf-estimate-evidence",
+      "title": {
+        "en": "PDF evidence and guided estimate intake",
+        "ar": "أدلة PDF والاستيراد الموجّه للتقدير"
+      },
+      "models": [
+        "jakh.boq.source.document"
+      ],
+      "purpose": {
+        "en": "Supporting PDFs preserve scope and mapping evidence beside the reviewed BOQ workbook intake. Page-referenced text helps the estimator inspect terms and resolve questions; it is not automatic OCR, a priced BOQ or an approved contract.",
+        "ar": "تحفظ ملفات PDF الداعمة أدلة النطاق والتعيين بجانب استيراد مصنف جدول الكميات المُراجع. يساعد النص المرفق بمراجع الصفحات على فحص الشروط وحسم الأسئلة، ولا يمثل تعرّفاً بصرياً تلقائياً أو جدولاً مسعّراً أو عقداً معتمداً."
+      },
+      "steps": {
+        "en": [
+          "Create or open a draft Reviewed BOQ intake linked to the intended estimate and company.",
+          "In Read and reference the source documents, attach a PDF and describe the scope or mapping question it supports. Save the source record.",
+          "Choose Read PDF evidence. JAKH accepts an unlocked PDF with a text layer, up to 20 MiB, 60 pages and 50,000 extracted characters. Scans need a separately reviewed transcription.",
+          "Review the extracted page references against the original PDF. The original bytes and SHA-256 remain the evidence; extraction does not resolve contract interpretation.",
+          "Use the existing BOQ workbook template or CSV structure to prepare quantities, units and rates. Use the existing English/Arabic heading detection and column mapping. Resolve product references, cost codes, formulas and expected totals.",
+          "Preview and reconcile all structured files. Supporting document bytes and the mapping question participate in the review fingerprint. Source documents freeze when the intake leaves Draft.",
+          "Confirm the reviewed intake and add its reviewed rows to the draft BOQ through the existing action. Estimate approval and contract/project handover remain separate controlled steps."
+        ],
+        "ar": [
+          "أنشئ أو افتح مسودة استيراد جدول كميات مُراجع مرتبطة بالتقدير والشركة المقصودين.",
+          "أرفق ملف PDF في قسم قراءة مستندات المصدر، وبيّن النطاق أو سؤال التعيين الذي يثبته، ثم احفظ سجل المصدر.",
+          "اختر قراءة أدلة PDF. يُقبل ملف غير مشفّر ذي طبقة نصية حتى 20 ميبيبايت و60 صفحة و50,000 حرف مستخرج. تتطلب الصور الممسوحة تفريغاً نصياً مستقلاً مُراجعاً.",
+          "طابق النص ومراجع الصفحات مع PDF الأصلي. تبقى البيانات الأصلية وبصمة SHA-256 دليل المصدر؛ ولا يحسم الاستخراج تفسير العقد.",
+          "استخدم قالب المصنف أو CSV لإعداد الكميات والوحدات والأسعار. استفد من كشف العناوين العربية والإنجليزية والتعيين الحاليين، واحسم مراجع المنتجات ورموز التكلفة والصيغ والإجماليات المتوقعة.",
+          "عاين جميع الملفات المنظمة وسوِّها. تدخل بيانات المستند الداعم وسؤال التعيين في بصمة المراجعة، وتُقفل المستندات بعد مغادرة حالة المسودة.",
+          "أكد الاستيراد المُراجع وأضف صفوفه إلى مسودة جدول الكميات من الإجراء المعتاد. يظل اعتماد التقدير وتسليم العقد والمشروع خطوات منفصلة ومنضبطة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Extracting evidence never creates estimate lines, contracts, budgets or approvals.",
+          "Reset the preview before replacing a PDF or changing its purpose. Never change committed source evidence.",
+          "Technical users cannot use the financial source-extraction action without the required intake permissions."
+        ],
+        "ar": [
+          "لا ينشئ استخراج الأدلة بنود تقدير أو عقوداً أو ميزانيات أو اعتمادات.",
+          "أعد ضبط المعاينة قبل استبدال PDF أو تغيير غرضه، ولا تغيّر أدلة مصدر الاستيراد المثبت نهائياً.",
+          "لا يستطيع المستخدم الفني تنفيذ استخراج الأدلة المالية دون صلاحيات الاستيراد اللازمة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Source fingerprint: hash of reviewed inputs used to detect changes before commit.",
+          "Page reference: location of the supporting text, not proof of interpretation or approval.",
+          "Structured intake: reviewed workbook/CSV rows validated by the original BOQ controls.",
+          "Unresolved mapping question: the scope, unit, quantity or rate issue a person must resolve against the original source before approval."
+        ],
+        "ar": [
+          "بصمة المصدر: تجزئة المدخلات المُراجعة لكشف التغييرات قبل التثبيت.",
+          "مرجع الصفحة: موضع النص الداعم، وليس إثباتاً للتفسير أو الاعتماد.",
+          "الاستيراد المنظم: صفوف مصنف أو CSV مُراجعة تخضع لضوابط جدول الكميات الأصلية.",
+          "سؤال التعيين غير المحسوم: مسألة نطاق أو وحدة أو كمية أو سعر يجب على الشخص حسمها بمراجعة الأصل قبل الاعتماد."
+        ]
+      }
     }
   ]
 }

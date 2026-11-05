@@ -45,3 +45,5 @@ from . import test_advance_recovery
 from . import test_prelims_recovery
 
 from . import test_report_distribution
+from . import test_project_workspace
+from . import test_wip_close

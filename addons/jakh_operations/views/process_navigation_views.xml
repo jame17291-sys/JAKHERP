@@ -2,6 +2,7 @@
   <record id="project_process_navigation" model="ir.ui.view">
     <field name="name">project.project.jakh.process.navigation</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/>
     <field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside">
+      <button name="action_jakh_project_workspace" type="object" class="oe_stat_button" icon="space_dashboard" string="Project overview" groups="jakh_core.group_financial"/>
       <button name="action_jakh_process_wbs" type="object" class="oe_stat_button" icon="account_tree"><field name="jakh_process_wbs_count" widget="statinfo" string="WBS / Budgets"/></button>
       <button name="action_jakh_process_contracts" type="object" class="oe_stat_button" icon="description" groups="jakh_core.group_financial,jakh_core.group_technical,stock.group_stock_user"><field name="jakh_process_contract_count" widget="statinfo" string="Contracts"/></button>
       <button name="action_jakh_process_requests" type="object" class="oe_stat_button" icon="shopping_cart" groups="jakh_core.group_financial,jakh_core.group_technical,stock.group_stock_user"><field name="jakh_process_request_count" widget="statinfo" string="Requisitions"/></button>

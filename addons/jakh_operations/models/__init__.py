@@ -49,3 +49,5 @@ from . import prelims_recovery
 
 from . import report_distribution
 from . import construction_overview
+from . import project_workspace
+from . import wip_close

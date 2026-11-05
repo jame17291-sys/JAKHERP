@@ -241,6 +241,8 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.wip.policy': 'Finance-reviewed account mappings and policy approval; configure through the WIP policy form, not bulk import',
+    'jakh.boq.source.document': 'Original PDF evidence, bounded extraction and immutable review provenance; attach through the reviewed BOQ intake',
     'jakh.training.course': 'Controlled course configuration with rich learning material and assessment settings; use the course form',
     'jakh.training.assignment': 'Learner-specific assessment and reviewed attendance evidence; use the assignment and review workflow',
     'jakh.cost.snapshot': 'Month-end snapshot built from the project-control ledger',

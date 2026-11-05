@@ -145,5 +145,13 @@
     "No missing capability inferred solely from a menu or old hosted demo",
     "No automatic copying of U.S. statutory/payroll/form requirements",
     "No new feature implementation or live changes authorized or performed by this research alone"
-  ]
+  ],
+  "implementation_followup": {
+    "authorized_by_owner": true,
+    "date": "2026-11-05",
+    "checkpoint": "../project-decisions-2026-11-05/README.md",
+    "wip_choice": "Prepare draft adjustment journals after Finance configuration",
+    "research_record_retained": true,
+    "hosting": "Local preview verification; no ERP cloud cutover"
+  }
 }

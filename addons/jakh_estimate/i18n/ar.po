@@ -402,6 +402,7 @@ msgid "Code"
 msgstr "رمز"
 
 #. module: jakh_estimate
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_file__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_row__company_id
@@ -412,6 +413,7 @@ msgstr "رمز"
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_resource__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_version__company_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_prelim__company_id
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1927,6 +1929,7 @@ msgstr "يجب أن يكون مؤشر البند الرئيسي قيمة منط�
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_list
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__batch_id
 msgid "BOQ intake"
 msgstr "استيراد جدول الكميات"
 
@@ -2904,6 +2907,7 @@ msgstr "رفع الملف"
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_list
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__filename
 msgid "Filename"
 msgstr "اسم الملف"
 
@@ -3328,6 +3332,7 @@ msgstr ""
 " الكمية، الوحدة) تلقائيًا."
 
 #. module: jakh_estimate
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 msgid ""
 "Upload XLSX workbooks or CSV exports (for example from CANDY). Common "
@@ -3339,13 +3344,14 @@ msgid ""
 "together only after a clean reconciliation."
 msgstr ""
 "ارفع ملفات إكسل أو ملفات CSV المصدَّرة (مثلاً من CANDY). تُتعرَّف العناوين "
-"الشائعة بالإنجليزية والعربية وعناوين CANDY تلقائيًا أينما كان صف "
-"العناوين ضمن أول 20 صفًا؛ اربط العمود يدويًا فقط إذا اختلف عنوانه. يجب أن "
-"يرتبط كل بند فرعي بوحدة ومنتج ورمز تكلفة موجودة. تحدد المجموعات الأب قيم "
-"الأبناء ولا تُحتسب مرتين. تُرفض خلايا المعادلات؛ أدخل قيمًا مراجعة. تُعتمد "
-"جميع الملفات معًا فقط بعد مطابقة سليمة."
+"الشائعة بالإنجليزية والعربية وعناوين CANDY تلقائيًا أينما كان صف العناوين "
+"ضمن أول 20 صفًا؛ اربط العمود يدويًا فقط إذا اختلف عنوانه. يجب أن يرتبط كل "
+"بند فرعي بوحدة ومنتج ورمز تكلفة موجودة. تحدد المجموعات الأب قيم الأبناء ولا "
+"تُحتسب مرتين. تُرفض خلايا المعادلات؛ أدخل قيمًا مراجعة. تُعتمد جميع الملفات "
+"معًا فقط بعد مطابقة سليمة."
 
 #. module: jakh_estimate
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
 msgid "Download BOQ template"
 msgstr "تنزيل قالب جدول الكميات"
@@ -3392,14 +3398,22 @@ msgid "Tender & Estimating"
 msgstr "المناقصات والتقدير"
 
 #. module: jakh_estimate
+#. odoo-python
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_boq_intake
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.action_boq_intake
 msgid "Load a BOQ workbook"
 msgstr "حمّل ملف جدول كميات"
 
 #. module: jakh_estimate
+#. odoo-python
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_boq_intake
-msgid "Upload the client's BOQ in Excel, preview the rows JAKH reads, review them and commit them to a tender study."
-msgstr "ارفع جدول كميات العميل بصيغة Excel، واستعرض الصفوف التي يقرأها JAKH، وراجعها ثم أضفها إلى دراسة المناقصة."
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.action_boq_intake
+msgid ""
+"Upload the client's BOQ in Excel, preview the rows JAKH reads, review them "
+"and commit them to a tender study."
+msgstr ""
+"ارفع جدول كميات العميل بصيغة Excel، واستعرض الصفوف التي يقرأها JAKH، وراجعها"
+" ثم أضفها إلى دراسة المناقصة."
 
 #. module: jakh_estimate
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_estimate_versions
@@ -3408,8 +3422,12 @@ msgstr "لا توجد نسخ للدراسة بعد"
 
 #. module: jakh_estimate
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_estimate_versions
-msgid "A version is saved each time a tender study is submitted, so you can compare what changed between rounds."
-msgstr "تُحفظ نسخة في كل مرة تُقدَّم فيها دراسة المناقصة، لتقارن ما تغيّر بين الجولات."
+msgid ""
+"A version is saved each time a tender study is submitted, so you can compare"
+" what changed between rounds."
+msgstr ""
+"تُحفظ نسخة في كل مرة تُقدَّم فيها دراسة المناقصة، لتقارن ما تغيّر بين "
+"الجولات."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__opportunity_id
@@ -3423,18 +3441,30 @@ msgstr "المقدّر المسؤول عن هذه الدراسة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__unit_count
-msgid "How many identical buildings this study prices. Each line's quantity per building is multiplied by this number, except for buildings with their own quantity override."
-msgstr "عدد المباني المتطابقة التي تسعّرها هذه الدراسة. تُضرب كمية كل بند لكل مبنى في هذا العدد، باستثناء المباني التي لها كمية خاصة."
+msgid ""
+"How many identical buildings this study prices. Each line's quantity per "
+"building is multiplied by this number, except for buildings with their own "
+"quantity override."
+msgstr ""
+"عدد المباني المتطابقة التي تسعّرها هذه الدراسة. تُضرب كمية كل بند لكل مبنى "
+"في هذا العدد، باستثناء المباني التي لها كمية خاصة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__header_markup_percent
-msgid "A markup applied to every line's selling rate, after overhead, profit and the line's own markup."
-msgstr "نسبة إضافة تُطبَّق على سعر بيع كل بند، بعد المصاريف العامة والربح ونسبة إضافة البند نفسه."
+msgid ""
+"A markup applied to every line's selling rate, after overhead, profit and "
+"the line's own markup."
+msgstr ""
+"نسبة إضافة تُطبَّق على سعر بيع كل بند، بعد المصاريف العامة والربح ونسبة "
+"إضافة البند نفسه."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__overhead_percent
-msgid "Head-office overhead added to every line's cost to reach the selling rate."
-msgstr "المصاريف العامة للمكتب الرئيسي التي تُضاف إلى تكلفة كل بند للوصول إلى سعر البيع."
+msgid ""
+"Head-office overhead added to every line's cost to reach the selling rate."
+msgstr ""
+"المصاريف العامة للمكتب الرئيسي التي تُضاف إلى تكلفة كل بند للوصول إلى سعر "
+"البيع."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__profit_percent
@@ -3443,8 +3473,12 @@ msgstr "الربح المضاف إلى كل بند بعد المصاريف ال�
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__cost_amount
-msgid "The sum of all lines' direct cost (quantity × direct unit cost), without indirect cost."
-msgstr "مجموع التكلفة المباشرة لكل البنود (الكمية × التكلفة المباشرة للوحدة)، دون التكاليف غير المباشرة."
+msgid ""
+"The sum of all lines' direct cost (quantity × direct unit cost), without "
+"indirect cost."
+msgstr ""
+"مجموع التكلفة المباشرة لكل البنود (الكمية × التكلفة المباشرة للوحدة)، دون "
+"التكاليف غير المباشرة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__sell_amount
@@ -3458,28 +3492,46 @@ msgstr "مبلغ البيع ناقص التكلفة المباشرة والتك�
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__budget_amount
-msgid "The cost budget handed to the project: direct cost plus the indirect cost spread over the lines."
-msgstr "ميزانية التكلفة التي تُسلَّم للمشروع: التكلفة المباشرة زائد التكاليف غير المباشرة الموزعة على البنود."
+msgid ""
+"The cost budget handed to the project: direct cost plus the indirect cost "
+"spread over the lines."
+msgstr ""
+"ميزانية التكلفة التي تُسلَّم للمشروع: التكلفة المباشرة زائد التكاليف غير "
+"المباشرة الموزعة على البنود."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__unallocated_indirect_amount
-msgid "Indirect cost that could not be spread because no line has a positive direct cost."
-msgstr "التكاليف غير المباشرة التي تعذّر توزيعها لعدم وجود بند بتكلفة مباشرة موجبة."
+msgid ""
+"Indirect cost that could not be spread because no line has a positive direct"
+" cost."
+msgstr ""
+"التكاليف غير المباشرة التي تعذّر توزيعها لعدم وجود بند بتكلفة مباشرة موجبة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__version_label
-msgid "A short label for the next saved study version, for example \"Round 2 after clarifications\"."
-msgstr "تسمية قصيرة لنسخة الدراسة التالية التي ستُحفظ، مثل \"الجولة الثانية بعد الاستيضاحات\"."
+msgid ""
+"A short label for the next saved study version, for example \"Round 2 after "
+"clarifications\"."
+msgstr ""
+"تسمية قصيرة لنسخة الدراسة التالية التي ستُحفظ، مثل \"الجولة الثانية بعد "
+"الاستيضاحات\"."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__is_group
-msgid "A heading or summary line that groups the lines under it. Its value caps the total of its children."
-msgstr "بند عنوان أو ملخص يجمع البنود التي تحته. قيمته حدّ أعلى لمجموع البنود التابعة."
+msgid ""
+"A heading or summary line that groups the lines under it. Its value caps the"
+" total of its children."
+msgstr ""
+"بند عنوان أو ملخص يجمع البنود التي تحته. قيمته حدّ أعلى لمجموع البنود "
+"التابعة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__allocation_percent
-msgid "Price this line as a percentage of its parent group's value instead of quantity × rate."
-msgstr "تسعير هذا البند كنسبة من قيمة المجموعة الأعلى بدلاً من الكمية × السعر."
+msgid ""
+"Price this line as a percentage of its parent group's value instead of "
+"quantity × rate."
+msgstr ""
+"تسعير هذا البند كنسبة من قيمة المجموعة الأعلى بدلاً من الكمية × السعر."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__code
@@ -3488,7 +3540,8 @@ msgstr "رقم البند في جدول الكميات كما في جدول ال
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__cost_code_id
-msgid "The cost code this line's budget and costs are reported under after award."
+msgid ""
+"The cost code this line's budget and costs are reported under after award."
 msgstr "رمز التكلفة الذي تُعرض تحته ميزانية هذا البند وتكاليفه بعد الترسية."
 
 #. module: jakh_estimate
@@ -3503,13 +3556,19 @@ msgstr "الوحدة التي تُقاس بها كمية جدول الكميات
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__quantity
-msgid "Quantity for one building. The study multiplies it by the number of repeated buildings."
+msgid ""
+"Quantity for one building. The study multiplies it by the number of repeated"
+" buildings."
 msgstr "الكمية لمبنى واحد. تضربها الدراسة في عدد المباني المتكررة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__unit_cost
-msgid "Direct cost of one unit. When resources are listed below, it is their total and cannot be typed."
-msgstr "التكلفة المباشرة لوحدة واحدة. عند إدراج الموارد أدناه تكون مجموعها ولا يمكن كتابتها يدوياً."
+msgid ""
+"Direct cost of one unit. When resources are listed below, it is their total "
+"and cannot be typed."
+msgstr ""
+"التكلفة المباشرة لوحدة واحدة. عند إدراج الموارد أدناه تكون مجموعها ولا يمكن "
+"كتابتها يدوياً."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__item_markup_percent
@@ -3518,12 +3577,18 @@ msgstr "نسبة إضافة خاصة بهذا البند فقط، فوق الم�
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__resource_ids
-msgid "Material, labour, equipment, subcontract and other resources needed for one unit. Their total is the direct unit cost."
-msgstr "المواد والعمالة والمعدات ومقاولو الباطن والموارد الأخرى اللازمة لوحدة واحدة. مجموعها هو التكلفة المباشرة للوحدة."
+msgid ""
+"Material, labour, equipment, subcontract and other resources needed for one "
+"unit. Their total is the direct unit cost."
+msgstr ""
+"المواد والعمالة والمعدات ومقاولو الباطن والموارد الأخرى اللازمة لوحدة واحدة."
+" مجموعها هو التكلفة المباشرة للوحدة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__secondary_uom_id
-msgid "An optional second unit, for example tonnes for reinforcement measured in kilograms."
+msgid ""
+"An optional second unit, for example tonnes for reinforcement measured in "
+"kilograms."
 msgstr "وحدة ثانية اختيارية، مثل الطن لحديد التسليح المقاس بالكيلوغرام."
 
 #. module: jakh_estimate
@@ -3538,33 +3603,57 @@ msgstr "الكمية لكل المباني بعد الكميات الخاصة ب
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__effective_unit_cost
-msgid "The direct unit cost used in the calculation, from the resources or the typed rate."
-msgstr "التكلفة المباشرة للوحدة المستخدمة في الحساب، من الموارد أو السعر المكتوب."
+msgid ""
+"The direct unit cost used in the calculation, from the resources or the "
+"typed rate."
+msgstr ""
+"التكلفة المباشرة للوحدة المستخدمة في الحساب، من الموارد أو السعر المكتوب."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__selling_unit_rate
-msgid "Selling rate per unit: (direct unit cost + indirect share) × overhead × profit × item markup × header markup."
-msgstr "سعر البيع للوحدة: (التكلفة المباشرة للوحدة + حصة غير المباشرة) × المصاريف العامة × الربح × إضافة البند × إضافة الدراسة."
+msgid ""
+"Selling rate per unit: (direct unit cost + indirect share) × overhead × "
+"profit × item markup × header markup."
+msgstr ""
+"سعر البيع للوحدة: (التكلفة المباشرة للوحدة + حصة غير المباشرة) × المصاريف "
+"العامة × الربح × إضافة البند × إضافة الدراسة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__indirect_allocated
-msgid "This line's share of the study's indirect cost, in proportion to its direct cost."
-msgstr "حصة هذا البند من التكاليف غير المباشرة للدراسة، بنسبة تكلفته المباشرة."
+msgid ""
+"This line's share of the study's indirect cost, in proportion to its direct "
+"cost."
+msgstr ""
+"حصة هذا البند من التكاليف غير المباشرة للدراسة، بنسبة تكلفته المباشرة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_line__budget_total
-msgid "The cost budget this line hands to the project: direct cost plus its indirect share with an indirect cost pool; direct cost only with itemised preliminaries, whose budget is on the preliminaries section."
-msgstr "ميزانية التكلفة التي يسلّمها هذا البند للمشروع: التكلفة المباشرة زائد حصته من غير المباشرة مع إجمالي التكاليف غير المباشرة؛ والتكلفة المباشرة وحدها مع الأعمال التمهيدية المفصّلة، التي تقع ميزانيتها في قسم الأعمال التمهيدية."
+msgid ""
+"The cost budget this line hands to the project: direct cost plus its "
+"indirect share with an indirect cost pool; direct cost only with itemised "
+"preliminaries, whose budget is on the preliminaries section."
+msgstr ""
+"ميزانية التكلفة التي يسلّمها هذا البند للمشروع: التكلفة المباشرة زائد حصته "
+"من غير المباشرة مع إجمالي التكاليف غير المباشرة؛ والتكلفة المباشرة وحدها مع "
+"الأعمال التمهيدية المفصّلة، التي تقع ميزانيتها في قسم الأعمال التمهيدية."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__resource_type
-msgid "Material, labour, equipment, subcontract or other. Used to break the cost down after award."
-msgstr "مواد أو عمالة أو معدات أو مقاول باطن أو غير ذلك. يُستخدم لتفصيل التكلفة بعد الترسية."
+msgid ""
+"Material, labour, equipment, subcontract or other. Used to break the cost "
+"down after award."
+msgstr ""
+"مواد أو عمالة أو معدات أو مقاول باطن أو غير ذلك. يُستخدم لتفصيل التكلفة بعد "
+"الترسية."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__quantity
-msgid "How much of this resource one unit of the BOQ line needs (for example 0.12 m³ of concrete per m²)."
-msgstr "الكمية التي تحتاجها وحدة واحدة من بند جدول الكميات من هذا المورد (مثلاً 0.12 م³ خرسانة لكل م²)."
+msgid ""
+"How much of this resource one unit of the BOQ line needs (for example 0.12 "
+"m³ of concrete per m²)."
+msgstr ""
+"الكمية التي تحتاجها وحدة واحدة من بند جدول الكميات من هذا المورد (مثلاً 0.12"
+" م³ خرسانة لكل م²)."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_resource__unit_cost
@@ -3598,8 +3687,11 @@ msgstr "اكتب أولاً أسباب قرار التقديم على %s."
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/tender.py:0
-msgid "The bid bond of %s does not cover the bid validity. Extend or provide it before submission."
-msgstr "ضمان العطاء لـ %s لا يغطي مدة صلاحية العطاء. مدّده أو قدّمه قبل التقديم."
+msgid ""
+"The bid bond of %s does not cover the bid validity. Extend or provide it "
+"before submission."
+msgstr ""
+"ضمان العطاء لـ %s لا يغطي مدة صلاحية العطاء. مدّده أو قدّمه قبل التقديم."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -3918,8 +4010,13 @@ msgstr "سجّل دعوة مناقصة"
 
 #. module: jakh_estimate
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_register
-msgid "Record each invitation with its deadline, decide to bid or not with reasons, track the bid bond and clarifications, then prepare the BOQ estimate from it."
-msgstr "سجّل كل دعوة بموعدها النهائي، وقرّر التقدم أو عدمه مع الأسباب، وتابع ضمان العطاء والاستيضاحات، ثم أعدّ منها تقدير جدول الكميات."
+msgid ""
+"Record each invitation with its deadline, decide to bid or not with reasons,"
+" track the bid bond and clarifications, then prepare the BOQ estimate from "
+"it."
+msgstr ""
+"سجّل كل دعوة بموعدها النهائي، وقرّر التقدم أو عدمه مع الأسباب، وتابع ضمان "
+"العطاء والاستيضاحات، ثم أعدّ منها تقدير جدول الكميات."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -3946,8 +4043,12 @@ msgstr "لا توجد استيضاحات بعد"
 
 #. module: jakh_estimate
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_tender_clarifications
-msgid "Questions to the client and their notices during tendering, with the answers and addenda that changed the tender documents."
-msgstr "الأسئلة الموجهة إلى العميل وإشعاراته أثناء المناقصة، مع الردود والملاحق التي غيّرت مستندات المناقصة."
+msgid ""
+"Questions to the client and their notices during tendering, with the answers"
+" and addenda that changed the tender documents."
+msgstr ""
+"الأسئلة الموجهة إلى العميل وإشعاراته أثناء المناقصة، مع الردود والملاحق التي"
+" غيّرت مستندات المناقصة."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -3968,7 +4069,8 @@ msgstr "المناقصات"
 #. module: jakh_estimate
 #: model:jakh.report.catalogue,purpose:jakh_estimate.report_t02
 msgid "Estimate cost and price by cost type, trade and BOQ section."
-msgstr "تكلفة دراسات التكاليف وسعرها حسب نوع التكلفة والتخصص وقسم جدول الكميات."
+msgstr ""
+"تكلفة دراسات التكاليف وسعرها حسب نوع التكلفة والتخصص وقسم جدول الكميات."
 
 #. module: jakh_estimate
 #: model:jakh.report.catalogue,audience:jakh_estimate.report_t02
@@ -3998,20 +4100,32 @@ msgstr "يجب أن يكون %(label)s عدداً صحيحاً موجباً أو
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__uom
-msgid "A fixed or removal charge is priced per item; a time-related one per month or per week."
-msgstr "تُسعَّر الرسوم الثابتة ورسوم الإزالة بالبند، والرسوم المرتبطة بالمدة بالشهر أو بالأسبوع."
+msgid ""
+"A fixed or removal charge is priced per item; a time-related one per month "
+"or per week."
+msgstr ""
+"تُسعَّر الرسوم الثابتة ورسوم الإزالة بالبند، والرسوم المرتبطة بالمدة بالشهر "
+"أو بالأسبوع."
 
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/services/costing.py:0
-msgid "A preliminaries line recovered as a priced BOQ item names that item; one spread into rates names none."
-msgstr "بند الأعمال التمهيدية المسترد كبند مسعّر في جدول الكميات يحدد ذلك البند، والموزع على الأسعار لا يحدد أي بند."
+msgid ""
+"A preliminaries line recovered as a priced BOQ item names that item; one "
+"spread into rates names none."
+msgstr ""
+"بند الأعمال التمهيدية المسترد كبند مسعّر في جدول الكميات يحدد ذلك البند، "
+"والموزع على الأسعار لا يحدد أي بند."
 
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/services/costing.py:0
-msgid "A time-related preliminaries line is priced per month or per week; a fixed or removal charge per item."
-msgstr "يُسعَّر بند الأعمال التمهيدية المرتبط بالمدة بالشهر أو بالأسبوع، والرسوم الثابتة ورسوم الإزالة بالبند."
+msgid ""
+"A time-related preliminaries line is priced per month or per week; a fixed "
+"or removal charge per item."
+msgstr ""
+"يُسعَّر بند الأعمال التمهيدية المرتبط بالمدة بالشهر أو بالأسبوع، والرسوم "
+"الثابتة ورسوم الإزالة بالبند."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -4023,7 +4137,8 @@ msgstr "تدعم دراسة التكاليف 500 بند من الأعمال ال
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "Calculated preliminaries amounts are assigned by the costing service."
-msgstr "تُحدَّد مبالغ الأعمال التمهيدية المحسوبة من خلال خدمة احتساب التكاليف."
+msgstr ""
+"تُحدَّد مبالغ الأعمال التمهيدية المحسوبة من خلال خدمة احتساب التكاليف."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_prelim__charge_type
@@ -4033,8 +4148,12 @@ msgstr "نوع الرسوم"
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
-msgid "Choose itemised preliminaries on the estimate before adding preliminaries lines."
-msgstr "اختر الأعمال التمهيدية المفصّلة في دراسة التكاليف قبل إضافة بنود الأعمال التمهيدية."
+msgid ""
+"Choose itemised preliminaries on the estimate before adding preliminaries "
+"lines."
+msgstr ""
+"اختر الأعمال التمهيدية المفصّلة في دراسة التكاليف قبل إضافة بنود الأعمال "
+"التمهيدية."
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_estimate_prelim__heading__cleaning
@@ -4070,8 +4189,12 @@ msgstr "التسريح وإخلاء الموقع"
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
-msgid "Direct + itemised preliminaries (priced items, the rest spread into rates); overhead then profit then legacy item/header markup"
-msgstr "التكلفة المباشرة + الأعمال التمهيدية المفصّلة (البنود المسعّرة، والباقي موزع على الأسعار)؛ ثم المصاريف العامة ثم الربح ثم هامش البند/الرأس القديم"
+msgid ""
+"Direct + itemised preliminaries (priced items, the rest spread into rates); "
+"overhead then profit then legacy item/header markup"
+msgstr ""
+"التكلفة المباشرة + الأعمال التمهيدية المفصّلة (البنود المسعّرة، والباقي موزع"
+" على الأسعار)؛ ثم المصاريف العامة ثم الربح ثم هامش البند/الرأس القديم"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate__duration_months
@@ -4117,14 +4240,23 @@ msgstr "رسوم ثابتة"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__charge_type
-msgid "Fixed: once, such as setting up the site. Time-related: for as long as the site runs, such as staff and cabins. Removal: at the end, such as clearing the site."
-msgstr "ثابتة: مرة واحدة، مثل تجهيز الموقع. مرتبطة بالمدة: طوال تشغيل الموقع، مثل الطاقم والكبائن. الإزالة: في النهاية، مثل إخلاء الموقع."
+msgid ""
+"Fixed: once, such as setting up the site. Time-related: for as long as the "
+"site runs, such as staff and cabins. Removal: at the end, such as clearing "
+"the site."
+msgstr ""
+"ثابتة: مرة واحدة، مثل تجهيز الموقع. مرتبطة بالمدة: طوال تشغيل الموقع، مثل "
+"الطاقم والكبائن. الإزالة: في النهاية، مثل إخلاء الموقع."
 
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
-msgid "Give the estimate's duration, or the months of each time-related preliminaries line, before submitting it."
-msgstr "أدخل مدة دراسة التكاليف، أو أشهر كل بند من الأعمال التمهيدية المرتبطة بالمدة، قبل تقديمها."
+msgid ""
+"Give the estimate's duration, or the months of each time-related "
+"preliminaries line, before submitting it."
+msgstr ""
+"أدخل مدة دراسة التكاليف، أو أشهر كل بند من الأعمال التمهيدية المرتبطة "
+"بالمدة، قبل تقديمها."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_prelim__heading
@@ -4133,8 +4265,12 @@ msgstr "العنوان"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__cost_type
-msgid "How its budget is broken down after award: preliminaries, or labour for staff, equipment for plant and so on."
-msgstr "كيف تُوزَّع ميزانيته بعد الترسية: أعمال تمهيدية، أو عمالة للموظفين، أو معدات للآليات، وهكذا."
+msgid ""
+"How its budget is broken down after award: preliminaries, or labour for "
+"staff, equipment for plant and so on."
+msgstr ""
+"كيف تُوزَّع ميزانيته بعد الترسية: أعمال تمهيدية، أو عمالة للموظفين، أو معدات"
+" للآليات، وهكذا."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__months
@@ -4148,8 +4284,16 @@ msgstr "العدد: الموظفون، والكبائن، والمولدات، �
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__prelims_mode
-msgid "Indirect cost pool: one amount spread over the BOQ lines, in their budgets and selling rates. Itemised: preliminaries lines by heading, either priced as BOQ items or spread into the rates, which hand over to a preliminaries section of the WBS with its own budget."
-msgstr "إجمالي التكاليف غير المباشرة: مبلغ واحد موزع على بنود جدول الكميات ضمن ميزانياتها وأسعار بيعها. المفصّلة: بنود أعمال تمهيدية حسب العنوان، إما مسعّرة كبنود في جدول الكميات أو موزعة على الأسعار، وتنتقل عند التسليم إلى قسم للأعمال التمهيدية في هيكل تجزئة العمل بميزانية خاصة به."
+msgid ""
+"Indirect cost pool: one amount spread over the BOQ lines, in their budgets "
+"and selling rates. Itemised: preliminaries lines by heading, either priced "
+"as BOQ items or spread into the rates, which hand over to a preliminaries "
+"section of the WBS with its own budget."
+msgstr ""
+"إجمالي التكاليف غير المباشرة: مبلغ واحد موزع على بنود جدول الكميات ضمن "
+"ميزانياتها وأسعار بيعها. المفصّلة: بنود أعمال تمهيدية حسب العنوان، إما "
+"مسعّرة كبنود في جدول الكميات أو موزعة على الأسعار، وتنتقل عند التسليم إلى "
+"قسم للأعمال التمهيدية في هيكل تجزئة العمل بميزانية خاصة به."
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_estimate_prelim__heading__insurances_bonds
@@ -4168,8 +4312,12 @@ msgstr "أعمال تمهيدية مفصّلة"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__sell_total
-msgid "Its share of the selling price: of its priced BOQ item, or of the part of the rates that recovers preliminaries."
-msgstr "حصته من سعر البيع: من بند جدول الكميات المسعّر الخاص به، أو من جزء الأسعار الذي يسترد الأعمال التمهيدية."
+msgid ""
+"Its share of the selling price: of its priced BOQ item, or of the part of "
+"the rates that recovers preliminaries."
+msgstr ""
+"حصته من سعر البيع: من بند جدول الكميات المسعّر الخاص به، أو من جزء الأسعار "
+"الذي يسترد الأعمال التمهيدية."
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_estimate_prelim__heading__management_staff
@@ -4302,8 +4450,12 @@ msgstr "مرجع المنتج"
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/services/costing.py:0
-msgid "Recover preliminaries only through a priced BOQ item with a positive quantity, no resources and no share of a parent."
-msgstr "استرد الأعمال التمهيدية فقط من خلال بند مسعّر في جدول الكميات بكمية موجبة، دون موارد ودون حصة من بند رئيسي."
+msgid ""
+"Recover preliminaries only through a priced BOQ item with a positive "
+"quantity, no resources and no share of a parent."
+msgstr ""
+"استرد الأعمال التمهيدية فقط من خلال بند مسعّر في جدول الكميات بكمية موجبة، "
+"دون موارد ودون حصة من بند رئيسي."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_prelim__recovery
@@ -4350,8 +4502,18 @@ msgstr "تجهيز الموقع"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__indirect_amount
-msgid "Site indirect costs (preliminaries) for the whole study, spread over the BOQ lines in proportion to each line's direct cost and priced into their selling rates. With an indirect cost pool they are also part of each line's budget. With itemised preliminaries this is the total of the lines spread into rates, and their budget goes to the preliminaries WBS lines."
-msgstr "التكاليف غير المباشرة للموقع (الأعمال التمهيدية) للدراسة كاملة، موزعة على بنود جدول الكميات بنسبة التكلفة المباشرة لكل بند ومُدرجة في أسعار بيعها. مع إجمالي التكاليف غير المباشرة تكون أيضاً جزءاً من ميزانية كل بند. ومع الأعمال التمهيدية المفصّلة يكون هذا مجموع البنود الموزعة على الأسعار، وتذهب ميزانيتها إلى بنود الأعمال التمهيدية في هيكل تجزئة العمل."
+msgid ""
+"Site indirect costs (preliminaries) for the whole study, spread over the BOQ"
+" lines in proportion to each line's direct cost and priced into their "
+"selling rates. With an indirect cost pool they are also part of each line's "
+"budget. With itemised preliminaries this is the total of the lines spread "
+"into rates, and their budget goes to the preliminaries WBS lines."
+msgstr ""
+"التكاليف غير المباشرة للموقع (الأعمال التمهيدية) للدراسة كاملة، موزعة على "
+"بنود جدول الكميات بنسبة التكلفة المباشرة لكل بند ومُدرجة في أسعار بيعها. مع "
+"إجمالي التكاليف غير المباشرة تكون أيضاً جزءاً من ميزانية كل بند. ومع الأعمال"
+" التمهيدية المفصّلة يكون هذا مجموع البنود الموزعة على الأسعار، وتذهب "
+"ميزانيتها إلى بنود الأعمال التمهيدية في هيكل تجزئة العمل."
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_estimate_prelim__heading__site_records
@@ -4370,8 +4532,14 @@ msgstr "موزعة على الأسعار"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__recovery
-msgid "Spread into rates: priced into the measured lines' rates in proportion to their direct cost. Priced BOQ item: the client pays for it as an item of the BOQ, which costs what its lines cost."
-msgstr "موزعة على الأسعار: تُدرج في أسعار البنود المقاسة بنسبة تكلفتها المباشرة. بند مسعّر في جدول الكميات: يدفعه العميل كبند في جدول الكميات، وتكلفته هي تكلفة بنوده."
+msgid ""
+"Spread into rates: priced into the measured lines' rates in proportion to "
+"their direct cost. Priced BOQ item: the client pays for it as an item of the"
+" BOQ, which costs what its lines cost."
+msgstr ""
+"موزعة على الأسعار: تُدرج في أسعار البنود المقاسة بنسبة تكلفتها المباشرة. بند"
+" مسعّر في جدول الكميات: يدفعه العميل كبند في جدول الكميات، وتكلفته هي تكلفة "
+"بنوده."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -4396,8 +4564,12 @@ msgstr "الأعمال المؤقتة"
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate__duration_months
-msgid "The construction period. Time-related preliminaries run for it unless a line gives its own months."
-msgstr "مدة التنفيذ. تمتد الأعمال التمهيدية المرتبطة بالمدة طوالها ما لم يحدد البند أشهره الخاصة."
+msgid ""
+"The construction period. Time-related preliminaries run for it unless a line"
+" gives its own months."
+msgstr ""
+"مدة التنفيذ. تمتد الأعمال التمهيدية المرتبطة بالمدة طوالها ما لم يحدد البند "
+"أشهره الخاصة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__unit_cost
@@ -4406,13 +4578,21 @@ msgstr "تكلفة الوحدة الواحدة، لكل بند أو شهر أو 
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__equipment_category_id
-msgid "The kind of plant or site facility it needs, if any, such as site cabins or generators."
-msgstr "نوع المعدات أو مرافق الموقع التي يحتاجها، إن وجدت، مثل كبائن الموقع أو المولدات."
+msgid ""
+"The kind of plant or site facility it needs, if any, such as site cabins or "
+"generators."
+msgstr ""
+"نوع المعدات أو مرافق الموقع التي يحتاجها، إن وجدت، مثل كبائن الموقع أو "
+"المولدات."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,help:jakh_estimate.field_jakh_estimate_prelim__heading
-msgid "The preliminaries heading, in the order of NRM2 work section 1. Handover makes one WBS line per heading."
-msgstr "عنوان الأعمال التمهيدية، بترتيب القسم 1 من أعمال NRM2. يُنشئ التسليم بنداً واحداً في هيكل تجزئة العمل لكل عنوان."
+msgid ""
+"The preliminaries heading, in the order of NRM2 work section 1. Handover "
+"makes one WBS line per heading."
+msgstr ""
+"عنوان الأعمال التمهيدية، بترتيب القسم 1 من أعمال NRM2. يُنشئ التسليم بنداً "
+"واحداً في هيكل تجزئة العمل لكل عنوان."
 
 #. module: jakh_estimate
 #. odoo-python
@@ -4449,17 +4629,179 @@ msgstr "أسبوع"
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
-msgid "What the site needs to run, by heading. A priced BOQ item costs what its lines cost; the rest are spread into the measured lines' rates. After award each heading becomes a line of the preliminaries section of the WBS, with its own budget."
-msgstr "ما يحتاجه الموقع للعمل، حسب العنوان. البند المسعّر في جدول الكميات تكلفته هي تكلفة بنوده، والباقي يوزع على أسعار البنود المقاسة. بعد الترسية يصبح كل عنوان بنداً في قسم الأعمال التمهيدية من هيكل تجزئة العمل، بميزانية خاصة به."
+msgid ""
+"What the site needs to run, by heading. A priced BOQ item costs what its "
+"lines cost; the rest are spread into the measured lines' rates. After award "
+"each heading becomes a line of the preliminaries section of the WBS, with "
+"its own budget."
+msgstr ""
+"ما يحتاجه الموقع للعمل، حسب العنوان. البند المسعّر في جدول الكميات تكلفته هي"
+" تكلفة بنوده، والباقي يوزع على أسعار البنود المقاسة. بعد الترسية يصبح كل "
+"عنوان بنداً في قسم الأعمال التمهيدية من هيكل تجزئة العمل، بميزانية خاصة به."
 
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
-msgid "With itemised preliminaries the indirect cost pool is the total of the preliminaries spread into rates: change those lines instead."
-msgstr "مع الأعمال التمهيدية المفصّلة يكون إجمالي التكاليف غير المباشرة مجموع الأعمال التمهيدية الموزعة على الأسعار: عدّل تلك البنود بدلاً من ذلك."
+msgid ""
+"With itemised preliminaries the indirect cost pool is the total of the "
+"preliminaries spread into rates: change those lines instead."
+msgstr ""
+"مع الأعمال التمهيدية المفصّلة يكون إجمالي التكاليف غير المباشرة مجموع "
+"الأعمال التمهيدية الموزعة على الأسعار: عدّل تلك البنود بدلاً من ذلك."
 
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
-msgid "Preliminaries lines %s are recovered through a BOQ item that is no longer in the study: recover them through another priced item, or spread them into the rates."
-msgstr "بنود الأعمال التمهيدية %s تُسترد من خلال بند في جدول الكميات لم يعد في الدراسة: استردها من خلال بند مسعّر آخر، أو وزعها على الأسعار."
+msgid ""
+"Preliminaries lines %s are recovered through a BOQ item that is no longer in"
+" the study: recover them through another priced item, or spread them into "
+"the rates."
+msgstr ""
+"بنود الأعمال التمهيدية %s تُسترد من خلال بند في جدول الكميات لم يعد في "
+"الدراسة: استردها من خلال بند مسعّر آخر، أو وزعها على الأسعار."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid "Generate source excerpts from the uploaded document."
+msgstr "استخرج مقتطفات المصدر من المستند المرفوع."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid "Source identity and generated excerpts cannot be reassigned."
+msgstr "لا يمكن تغيير هوية المصدر والمقتطفات المولّدة."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid "Use a PDF document no larger than 20 MiB."
+msgstr "استخدم مستند PDF لا يتجاوز حجمه 20 ميبيبايت."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid "Reset the intake preview before changing source documents."
+msgstr "أعد ضبط معاينة الاستيراد قبل تغيير مستندات المصدر."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid "Choose a saved BOQ intake before attaching evidence."
+msgstr "اختر عملية استيراد جدول كميات محفوظة قبل إرفاق الأدلة."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid "Attach source documents to a draft intake."
+msgstr "أرفق مستندات المصدر بمسودة استيراد."
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid ""
+"Page %(page)s\n"
+"%(text)s"
+msgstr ""
+"الصفحة %(page)s\n"
+"%(text)s"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/source_documents.py:0
+msgid ""
+"This PDF cannot provide a bounded text excerpt. Use an unlocked PDF with a "
+"text layer, at most 60 pages and 50,000 characters. Scanned documents need a"
+" reviewed transcription."
+msgstr ""
+"لا يمكن استخراج مقتطف نصي ضمن الحدود من هذا الملف. استخدم PDF غير مشفّر "
+"يتضمن طبقة نصية وبحد أقصى 60 صفحة و50,000 حرف. تتطلب المستندات الممسوحة "
+"تفريغاً نصياً مُراجعاً."
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__upload
+msgid "Source PDF"
+msgstr "ملف PDF المصدر"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__purpose
+msgid "Scope or mapping question"
+msgstr "النطاق أو سؤال التعيين"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,help:jakh_estimate.field_jakh_boq_source_document__purpose
+msgid ""
+"Identify what this document supports or what must be resolved before the BOQ"
+" is reviewed."
+msgstr ""
+"حدد ما يثبته المستند أو المسألة المطلوب حسمها قبل مراجعة جدول الكميات."
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__source_sha256
+msgid "Source SHA-256"
+msgstr "بصمة المصدر SHA-256"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__page_count
+msgid "Pages"
+msgstr "الصفحات"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_source_document__extracted_text
+msgid "Page-referenced text"
+msgstr "نص مع مراجع الصفحات"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__source_document_ids
+msgid "Supporting PDF evidence"
+msgstr "أدلة PDF الداعمة"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid "1. Read and reference the source documents"
+msgstr "١. قراءة مستندات المصدر وتوثيق مراجعها"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid ""
+"Attach the contract scope or priced PDF, extract page-referenced text, and "
+"record unresolved mapping questions. Use the workbook template to prepare "
+"structured quantities and rates. Extracted text is evidence to review; it "
+"does not create or approve a contract."
+msgstr ""
+"أرفق نطاق العقد أو ملف PDF المسعّر، واستخرج النص مع مراجع الصفحات وسجّل "
+"أسئلة التعيين غير المحسومة. استخدم قالب المصنف لإعداد الكميات والأسعار "
+"المنظمة. النص المستخرج دليل للمراجعة ولا ينشئ عقداً أو يعتمده."
+
+#. module: jakh_estimate
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid "Read PDF evidence"
+msgstr "قراءة أدلة PDF"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid "2. Map structured BOQ rows and reconcile the totals"
+msgstr "٢. تعيين صفوف جدول الكميات المنظمة وتسوية الإجماليات"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.boq_intake_form
+msgid "3. Review the evidence before creating draft BOQ lines"
+msgstr "٣. مراجعة الأدلة قبل إنشاء مسودة بنود جدول الكميات"
+
+#. module: jakh_estimate
+#. odoo-python
+#: model:ir.model,name:jakh_estimate.model_jakh_boq_source_document
+msgid "BOQ source document evidence"
+msgstr "أدلة مستندات مصدر جدول الكميات"

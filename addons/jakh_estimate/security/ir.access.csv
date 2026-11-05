@@ -94,3 +94,8 @@ managed_readonly_jakh_estimate_prelim,managed readonly jakh estimate prelim,jakh
 auditor_read_jakh_estimate_prelim,auditor read jakh estimate prelim,jakh.estimate.prelim,jakh_core.group_auditor,r,
 commercial_jakh_estimate_prelim,commercial jakh estimate prelim,jakh.estimate.prelim,jakh_core.group_commercial,crud,
 managed_parent_jakh_estimate_prelim,managed parent jakh estimate prelim,jakh.estimate.prelim,,crud,"[('estimate_id', 'access', 'read')] if user.jakh_access_managed else []"
+boq_doc_manager,BOQ PDF evidence manager,jakh.boq.source.document,jakh_core.group_manager,crud,
+boq_doc_estimator,BOQ PDF evidence estimator,jakh.boq.source.document,jakh_core.group_estimator,crud,
+boq_doc_commercial,BOQ PDF evidence commercial,jakh.boq.source.document,jakh_core.group_commercial,crud,
+boq_doc_company,BOQ PDF evidence company,jakh.boq.source.document,,crud,"[('company_id', 'in', company_ids)]"
+boq_doc_parent,BOQ PDF evidence intake scope,jakh.boq.source.document,,crud,"[('batch_id', 'access', 'read')]"

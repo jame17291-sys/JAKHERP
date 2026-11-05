@@ -1,0 +1,48 @@
+.jakh-project-workspace {
+    --jakh-ink: #183e42; --jakh-muted: #5e7375; --jakh-line: #dce8e6;
+    color: var(--jakh-ink); background: #f4f8f6; padding: clamp(18px, 3vw, 40px);
+    overflow: auto; height: 100%; line-height: 1.6;
+    > * { max-width: 1440px; margin-inline: auto; }
+    h1 { font-size: clamp(25px, 3vw, 38px); margin: 6px 0; font-weight: 650; }
+    h2 { font-size: 20px; font-weight: 650; margin: 0 0 8px; }
+    button { text-align: start; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #2d8c7d; outline-offset: 3px; }
+    small { color: var(--jakh-muted); }
+}
+.jakh-project-header { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+.jakh-project-header p { color: var(--jakh-muted); margin-bottom: 8px; }
+.jakh-project-eyebrow { color: #327c70; font-size: 13px; font-weight: 650; }
+.jakh-project-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.jakh-project-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+.jakh-project-card { background: white; border: 1px solid var(--jakh-line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+.jakh-project-card strong { font-size: clamp(22px, 2vw, 30px); line-height: 1.25; }
+.jakh-project-card-featured { background: #174d45; color: white; }
+.jakh-project-card-loss { background: #713f36; color: white; }
+.jakh-project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.jakh-project-panel { padding: clamp(18px, 2vw, 28px); border: 1px solid var(--jakh-line); border-radius: 20px; background: white; margin-bottom: 22px; min-width: 0; }
+.jakh-project-muted { color: var(--jakh-muted); font-size: 13px; }
+.jakh-project-task { border: 0; background: #f3f8f6; border-radius: 10px; display: flex; width: 100%; justify-content: space-between; gap: 15px; padding: 12px 14px; margin-top: 8px; color: #24564e; }
+.jakh-project-task:hover { background: #e4f1eb; }
+.jakh-project-count { font-weight: 700; flex-shrink: 0; }
+.jakh-project-question-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.jakh-project-question-buttons button { background: white; border: 1px solid #c9dcd5; color: #215c50; padding: 7px 12px; border-radius: 20px; }
+.jakh-project-question-buttons button.selected { background: #e3f1ea; border-color: #428c77; }
+.jakh-project-answer { padding: 16px; border-radius: 12px; background: #f3f7f2; margin: 16px 0 10px; }
+.jakh-project-journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.jakh-project-journey button { display: flex; flex-direction: column; gap: 8px; align-items: start; border: 1px solid var(--jakh-line); padding: 15px; background: #f9fbfa; border-radius: 13px; color: var(--jakh-ink); }
+.jakh-project-journey button:disabled { opacity: .7; }
+.jakh-project-journey strong { font-size: 28px; }
+.jakh-project-step { border-radius: 50%; background: #e0efe7; color: #235f50; width: 25px; height: 25px; text-align: center; }
+.jakh-project-forecast-summary, .jakh-project-source-links { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.jakh-project-forecast-summary > span { background: #fff6e8; color: #765422; padding: 7px 12px; border-radius: 8px; }
+.jakh-project-table { overflow-x: auto; }
+.jakh-project-table table { width: 100%; min-width: 650px; }
+.jakh-project-table th, .jakh-project-table td { padding: 12px; text-align: start; border-bottom: 1px solid #e8efec; }
+.jakh-project-table th { font-size: 12px; color: var(--jakh-muted); background: #f7faf8; }
+.jakh-project-table small, .jakh-project-warning { display: block; font-size: 12px; }
+.jakh-project-warning { color: #97631f; }
+.jakh-project-notice, .jakh-project-empty, .jakh-project-message { padding: 20px; border-radius: 12px; background: #fff7e8; margin-bottom: 20px; }
+.jakh-project-source-links button span { margin-inline-start: 10px; color: #387160; font-weight: 650; }
+.jakh-project-wip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-block: 20px; div { display: flex; flex-direction: column; gap: 6px; } strong { font-size: 20px; } }
+@media (max-width: 1000px) { .jakh-project-journey { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .jakh-project-cards, .jakh-project-grid { grid-template-columns: 1fr; } .jakh-project-header { flex-direction: column; } .jakh-project-journey, .jakh-project-wip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

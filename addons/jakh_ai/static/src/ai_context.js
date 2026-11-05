@@ -108,6 +108,14 @@ export function clientScreen(tag, params = {}, title = "") {
     return { v: 1, kind: "client", client_tag: String(tag || ""), params, title, context: { allowed_company_ids: companies() } };
 }
 
+/** Project overview reviews the saved project, validated again by the server. */
+export function projectWorkspaceScreen(projectId) {
+    return { v: 1, kind: "window", model: "project.project", view_type: "form",
+        res_id: Number.isInteger(projectId) && projectId > 0 ? projectId : false,
+        selected_ids: [], domain: [], dirty: false,
+        context: { allowed_company_ids: companies() } };
+}
+
 /** The current screen: the last published one, else the current client action's tag. */
 export async function currentScreen(actionService) {
     const published = latestScreen();

@@ -84,6 +84,17 @@ class TestArabicCatalogs(unittest.TestCase):
                         self.assertIn('odoo-python', messages[message].comment or '',
                                       f'{source}:{node.lineno}: Arabic term not marked odoo-python: {message}')
 
+    def test_project_overview_includes_multiline_explanations_and_form_shortcut(self):
+        module = ADDONS / 'jakh_operations'
+        catalog = {entry.msgid: entry for entry in polib.pofile(str(module / 'i18n/ar.po'))}
+        source = module / 'static/src/project_workspace.js'
+        for literal in re.findall(r'_t\(\s*("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')', source.read_text()):
+            message = ast.literal_eval(literal)
+            self.assertIn(message, catalog, message)
+            self.assertIn('odoo-javascript', catalog[message].comment, message)
+        self.assertIn(('model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation', ''),
+                      catalog['Project overview'].occurrences)
+
     def test_frontend_messages_use_native_javascript_catalog_markers(self):
         for module in ('jakh_core', 'jakh_branding', 'jakh_meeting', 'jakh_ai'):
             catalog = {entry.msgid: entry for entry in polib.pofile(str(ADDONS / module / 'i18n/ar.po'))}

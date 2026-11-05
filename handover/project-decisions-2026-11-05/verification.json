@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-05",
+  "status": "implemented; local preview verified; hosted ERP unchanged",
+  "owner_wip_choice": "Prepare draft adjustment journals after Finance configuration",
+  "versions": {
+    "jakh_core": "20.0.2.24.0",
+    "jakh_estimate": "20.0.2.5.0",
+    "jakh_operations": "20.0.6.19.0",
+    "jakh_ai": "20.0.1.3.0"
+  },
+  "tests": {
+    "portable": {
+      "count": 569,
+      "failures": 0,
+      "skips": 0,
+      "native_source_and_real_rtl_compiler": true,
+      "path": "work/decision-portable-final-569.log",
+      "sha256": "6c468537f7bad7939d1b56987100f70e2e4ebf02ef67ef3b4ed525432ddbbf9c"
+    },
+    "frontend": {
+      "suites": 16,
+      "failures": 0,
+      "native_source_supplied": true,
+      "path": "work/decision-frontend-publication.log",
+      "sha256": "7c2b2aca378d5bd8a6ae70b35aed7cca8845f12e4061d3204c34f26cddaf021d"
+    },
+    "native_full": {
+      "count": 888,
+      "failures": 0,
+      "errors": 0,
+      "scope": "All JAKH tagged tests on isolated synthetic database, v5 implementation; before later reload/retirement/Arabic refinements",
+      "path": "work/documentation-acceptance/tests-a-317e422d.log",
+      "sha256": "cef304421c3afd81e8a997cd876ee44fc5b0b4be8bd5acc030fdb701c527c0a7"
+    },
+    "native_final_focused": {
+      "count": 26,
+      "failures": 0,
+      "errors": 0,
+      "scope": "Final business logic including scoped Finance retirement blocker, WIP reversals/posting/drafts, workspace, PDF evidence, documentation; v9. Final v10 changes are translation-catalogue-only.",
+      "path": "work/documentation-acceptance/decision-final-v9-c2426030.log",
+      "sha256": "b6fa4148f3c78d5e14fe0a6c89d0eb4ad4c08cf2532f43aaa22207da0dce1c74"
+    }
+  },
+  "runtime": {
+    "operational_modules": 160,
+    "vendor_version": "20.0.post20261012",
+    "assembly": "clean byte-manifest-verified v10 runtime",
+    "path": "work/decision-runtime-20261105-v10/runtime-manifest.json",
+    "sha256": "a3c9243490a01310f1e5e2822d7d25c4aa519e86ce4f454a5e1a9e0beb2506cc"
+  },
+  "local_preview": {
+    "url": "http://127.0.0.1:10330/jakh/project/6/jakh_project_workspace",
+    "upgraded_without_reset": true,
+    "existing_accounting_moves_unchanged": 395,
+    "existing_journal_lines_unchanged": 935,
+    "wip_sample_state": "draft; auto_post=no; no sample posting",
+    "pdf_sample_pages": 2,
+    "bilingual_articles": 42,
+    "browser_checks": [
+      "English overview and source figures",
+      "Arabic RTL overview including multiline explanations",
+      "Language switch and reload preserve project",
+      "Fresh-tab project route works",
+      "390px Arabic layout: document/workspace width equals viewport; no global horizontal overflow",
+      "Native draft application form opens with matching contract; discarded unsaved",
+      "Approved WIP policy has frozen account mappings",
+      "WIP draft is balanced, unposted and linked to approved snapshot",
+      "Repeated preparation returns same journal",
+      "BOQ intake PDF modal displays SHA-256 and both page excerpts",
+      "No captured browser console errors"
+    ],
+    "private_backup": {
+      "before_and_after_retained": true,
+      "final_application_files": 354,
+      "attachment_references_checksum_verified": 750,
+      "pg_restore_archive_index": "passed",
+      "final_archive_full_restore_rehearsal": "not performed",
+      "off_host_backup": "not established",
+      "sensitive_content_in_git": false
+    }
+  },
+  "fixes_during_acceptance": [
+    "Use read-authorized company row locks instead of requiring Finance to edit company configuration",
+    "Respect existing subcontract-finance posting access boundary",
+    "Classify new controlled models in Excel import registry",
+    "Use modern locked pypdf reader for supporting PDFs",
+    "Do not invent profit or period movement without contract/history basis",
+    "Protect native reversal attribution from caller default context",
+    "Company/account-pair protection for batched posting",
+    "Preserve selected project in native client-action reload context",
+    "Enforce policy retirement blockers across all company projects without revealing hidden values",
+    "Include multiline JavaScript narratives and project-form shortcut in native Arabic catalogue"
+  ],
+  "remaining_cloud_work": [
+    "New pinned candidate build; r16c baseline predates these features",
+    "Dependency/import/manifest gates on actual host",
+    "Restored-data upgrade and PDF/Arabic/browser/owner access acceptance",
+    "Nightly demo reset baseline and restore rehearsal",
+    "Guarded ERP cutover preserving OPS/portal/sign-in URLs and parent rollback"
+  ],
+  "limitations": [
+    "No promise of bug-free software or completed production/customer acceptance",
+    "PDF extraction is page-referenced text evidence, not OCR or automatic contract/BOQ generation",
+    "No external AI provider acceptance or calls in this verification",
+    "No autonomous journal posting or customer statutory policy approval",
+    "No new promotional video produced in this checkpoint"
+  ]
+}

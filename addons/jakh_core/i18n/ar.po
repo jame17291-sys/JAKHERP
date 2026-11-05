@@ -6490,3 +6490,23 @@ msgstr "هذه الشاشة غير متاحة."
 #: code:addons/jakh_core/models/documentation.py:233
 msgid "This view is not available for this screen or your permissions."
 msgstr "هذا العرض غير متاح لهذه الشاشة أو ضمن صلاحياتك."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/excel_registry.py:0
+msgid ""
+"Finance-reviewed account mappings and policy approval; configure through the"
+" WIP policy form, not bulk import"
+msgstr ""
+"تعيين الحسابات واعتماد السياسة بمراجعة المالية؛ يتم الإعداد من نموذج السياسة"
+" وليس بالاستيراد الجماعي"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/excel_registry.py:0
+msgid ""
+"Original PDF evidence, bounded extraction and immutable review provenance; "
+"attach through the reviewed BOQ intake"
+msgstr ""
+"أدلة PDF الأصلية والاستخراج المحدود ومراجع المراجعة الثابتة؛ تُرفق من "
+"استيراد جدول الكميات المُراجع"

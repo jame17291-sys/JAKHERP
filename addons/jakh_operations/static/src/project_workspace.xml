@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_operations.ProjectWorkspace">
+    <main class="jakh-project-workspace" aria-label="Project overview">
+      <div t-if="this.state.loading" class="jakh-project-message" role="status">Preparing your project overview…</div>
+      <div t-elif="this.state.error" class="jakh-project-message" role="alert">
+        <p t-out="this.state.error"/><button class="btn btn-primary" t-on-click="() => this.load()">Try again</button>
+      </div>
+      <t t-elif="this.state.data">
+        <t t-set="d" t-value="this.state.data"/>
+        <header class="jakh-project-header">
+          <div><span class="jakh-project-eyebrow" t-out="d.company"/><h1 t-out="d.project"/>
+            <p>One place for your forecast, billing and next decisions.</p>
+            <small><span>As of</span> <t t-out="d.as_of"/> · <t t-out="d.currency"/> · <span>Updated</span> <t t-out="d.generated_at"/> UTC</small>
+          </div>
+          <div class="jakh-project-tools"><button class="btn btn-light" t-on-click="() => this.openProject()">Project records</button><button class="btn btn-outline-primary" t-on-click="() => this.load()">Refresh</button></div>
+        </header>
+        <div t-if="!d.has_basis" class="jakh-project-notice">The project has no WBS calculation basis yet. Missing figures are shown as unavailable.</div>
+        <div t-elif="!d.has_contract_basis" class="jakh-project-notice">Contract value and profit need an active or closed contract basis. Project cost remains available.</div>
+        <section class="jakh-project-cards" aria-label="Project figures">
+          <article t-foreach="d.cards" t-as="card" t-key="card.key" t-att-class="'jakh-project-card ' + (card.key === 'forecast_margin' ? (card.value !== null and card.value &lt; 0 ? 'jakh-project-card-loss' : 'jakh-project-card-featured') : '')">
+            <span t-out="card.label"/><strong t-out="this.money(card.value)"/>
+          </article>
+        </section>
+        <div class="jakh-project-grid">
+          <section class="jakh-project-panel">
+            <h2>Your next decisions</h2><p class="jakh-project-muted">Open the evidence, then use the record’s normal review and approval steps.</p>
+            <div t-if="!d.tasks.length" class="jakh-project-empty">No pending items were found in the queues you can access.</div>
+            <button t-foreach="d.tasks" t-as="task" t-key="task.label" class="jakh-project-task" t-on-click="() => this.open(task)">
+              <span t-out="task.label"/><span class="jakh-project-count" t-out="task.count"/>
+            </button>
+          </section>
+          <section class="jakh-project-panel jakh-project-questions">
+            <h2>Understand your figures</h2><p class="jakh-project-muted">Answers use the current project’s controlled records.</p>
+            <div class="jakh-project-question-buttons"><button t-foreach="this.questions" t-as="q" t-key="q.key" t-att-aria-pressed="this.state.question === q.key ? 'true' : 'false'" t-att-class="this.state.question === q.key ? 'selected' : ''" t-on-click="() => this.question(q.key)" t-out="q.label"/></div>
+            <p class="jakh-project-answer" role="status" t-out="this.explanation"/>
+            <small>Open a source below to inspect the records behind the answer.</small>
+          </section>
+        </div>
+        <section class="jakh-project-panel">
+          <h2>From verified work to collection</h2><p class="jakh-project-muted">Milestones are one progress evidence source. Quantities, lump sums and other measurement methods are reviewed in their contract records.</p>
+          <div class="jakh-project-source-links"><t t-foreach="d.contracts" t-as="contract" t-key="contract.id"><button t-if="contract.can_prepare" class="btn btn-outline-primary" t-on-click="() => this.prepareApplication(contract)"><span>Prepare application</span> · <t t-out="contract.name"/></button></t></div>
+          <div class="jakh-project-journey">
+            <button t-foreach="d.journey" t-as="step" t-key="step.key" t-att-disabled="!step.available" t-on-click="() => this.open(step)">
+              <span class="jakh-project-step" t-out="step_index + 1"/><strong t-out="step.available ? step.count : '—'"/><span t-out="step.label"/>
+              <small t-if="!step.available">Access not available</small><small t-else="">Open records</small>
+            </button>
+          </div>
+        </section>
+        <section class="jakh-project-panel">
+          <h2>What is behind the forecast?</h2>
+          <p class="jakh-project-muted">A budget fallback is not an approved forecast. Forecasts older than 30 days are flagged for review.</p>
+          <div class="jakh-project-forecast-summary"><span><t t-out="d.fallback_count"/> <span>using budget fallback</span></span><span><t t-out="d.stale_count"/> <span>forecasts to refresh</span></span></div>
+          <div class="jakh-project-table"><table><thead><tr><th>Work breakdown</th><th>Posted cost</th><th>Cost to complete</th><th>Forecast final cost</th><th>Basis</th></tr></thead>
+            <tbody><tr t-foreach="d.forecasts" t-as="row" t-key="row.id"><td t-out="row.name"/><td t-out="this.money(row.actual)"/><td t-out="this.money(row.remaining)"/><td t-out="this.money(row.forecast)"/><td><span t-out="row.basis"/><small t-if="row.date" t-out="row.date"/><span t-if="row.stale" class="jakh-project-warning">Review forecast date</span></td></tr></tbody>
+          </table></div>
+        </section>
+        <section class="jakh-project-panel"><h2>Source records and month-end evidence</h2>
+          <div t-if="d.wip.available" class="jakh-project-wip"><div><span>Approved WIP period</span><strong t-out="d.wip.period"/></div><div><span>Earned revenue</span><strong t-out="this.money(d.wip.earned)"/></div><div><span>Under-billing</span><strong t-out="this.money(d.wip.under_billing)"/></div><div><span>Over-billing</span><strong t-out="this.money(d.wip.over_billing)"/></div></div>
+          <div class="jakh-project-source-links"><button t-foreach="d.sources" t-as="item" t-key="item.label" class="btn btn-light" t-on-click="() => this.open(item)"><t t-out="item.label"/> <span t-out="item.count"/></button></div>
+          <details><summary>How these figures are calculated</summary><p t-out="d.basis_note"/><p>WIP follows the latest approved snapshot available to you. Forecast and billing figures above use today’s controlled sources. Cash collection must be checked through reconciled accounting records.</p></details>
+        </section>
+      </t>
+    </main>
+  </t>
+</templates>

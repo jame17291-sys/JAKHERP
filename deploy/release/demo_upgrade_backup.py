@@ -31,11 +31,18 @@ LIBRARY_HASHES = {
     'release.py': 'e5aff5e0684c12f5597a7b0c79a0a849eb0bbc282e35e0287947d00b6fce9161',
     'observed_demo_inventory.py': '9659cf22a0548febd1030204ffca0e388aebff0e2f19aef5e3718413401aca88',
 }
+# The maintained controller differs from the immutable R13 copy only in its
+# source-module version expectations. Its backup/restart primitives are unchanged.
+# Retain the original pin so the operator's existing R13 library-root still works.
+CURRENT_RELEASE_LIBRARY = '054a5fc8efbcac8bcf05894e9291dee5d379743541c13601823d8e1fd02c20f1'
 
 
 def load(name, filename):
     path = HERE / filename
-    if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != LIBRARY_HASHES[filename]:
+    accepted = {LIBRARY_HASHES[filename]}
+    if filename == 'release.py':
+        accepted.add(CURRENT_RELEASE_LIBRARY)
+    if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() not in accepted:
         raise RuntimeError('Backup library differs from the reviewed source: ' + filename)
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)

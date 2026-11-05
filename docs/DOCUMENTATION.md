@@ -7,7 +7,7 @@ valid. Home and the workspace menu point to the same library.
 ## Contents and ownership
 
 `addons/jakh_core/data/documentation/handbook.json` is the maintained bilingual
-English/Arabic handbook. Its 39 articles explain purpose, prerequisites and
+English/Arabic handbook. Its 42 articles explain purpose, prerequisites and
 workflow, permissions/troubleshooting, terms and calculations. Topics include
 commercial and finance, project execution, plant/custody, people/learning,
 communications, configuration, Studio, integrations and optional AI boundaries.

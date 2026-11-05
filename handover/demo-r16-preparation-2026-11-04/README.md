@@ -243,3 +243,16 @@ tag `jakh-demo-candidate:20261104-r16c` and a new source/output directory. The
 source includes both the pypdf consistency correction and reduced peak source
 extraction. The build's final dependency gate must pass before runtime verification
 and image export. The operator has not run this retry yet.
+
+## r16c baseline build and export passed
+
+The subsequent owner transcript confirms the build from `1b03eda` passed pip
+consistency, the 160-module byte manifest and unprivileged engine import. The
+445M compressed image export passed gzip validation; exact archive, image and
+configuration digests are retained in verification.json. No transfer, data
+rehearsal or ERP cutover is established by that transcript. Keep it as a baseline.
+
+The owner then authorized the project overview, guided billing, Finance-configured
+WIP draft and PDF evidence improvements. Those later source changes are absent
+from r16c. Build a new pinned candidate after the implementation checkpoint; do
+not deploy r16c as the latest feature release or reuse the historical R15 cutover.

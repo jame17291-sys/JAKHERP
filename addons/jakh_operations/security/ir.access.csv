@@ -635,3 +635,7 @@ report_inbox_company,Recipient report company restriction,jakh.report.inbox,,r,"
 report_inbox_project,Recipient report project restriction,jakh.report.inbox,,r,"[('project_id', 'access', 'read')]"
 custom_delivery_owner,New scheduled snapshots belong to their owner,jakh.report.delivery,,r,"['|', ('report_type', 'not in', ['project_pack', 'plant_utilisation', 'prelims_recovery', 'portfolio']), ('owner_id', '=', user.id)]"
 report_inbox_current_role,Recipient reports require current report rights,jakh.report.inbox,,r,"[] if user.has_group('jakh_core.group_manager') or user.has_group('jakh_core.group_finance') or user.has_group('jakh_core.group_project_manager') else [('report_type', 'in', ['plant_utilisation', 'prelims_recovery', 'portfolio'])] if user.has_group('jakh_core.group_financial') else [('report_type', 'in', ['plant_utilisation'])] if user.has_group('jakh_core.group_plant') or user.has_group('jakh_core.group_planner') else [('id', '=', 0)]"
+wip_policy_finance,WIP policy Finance,jakh.wip.policy,jakh_core.group_finance,crud,
+wip_policy_manager,WIP policy management,jakh.wip.policy,jakh_core.group_manager,crud,
+wip_policy_company,WIP policy company,jakh.wip.policy,,crud,"[('company_id', 'in', company_ids)]"
+managed_link_account_move_wip_project,WIP journal assigned project,account.move,,crud,"['|', ('jakh_wip_project_id', '=', False), ('jakh_wip_project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"

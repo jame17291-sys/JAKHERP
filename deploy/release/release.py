@@ -101,7 +101,7 @@ NEW_MODULES = ()          # installed with -i in the same run
 # -i too, not required by the guard).
 INSTALL_FROM_RUNTIME = ()
 # Installed versions the guard requires; equal to promoted_launcher.EXPECTED_MODULE_VERSIONS.
-MODULE_VERSIONS = {'jakh_core': '20.0.2.23.0', 'jakh_estimate': '20.0.2.4.0', 'jakh_operations': '20.0.6.18.0',
+MODULE_VERSIONS = {'jakh_core': '20.0.2.24.0', 'jakh_estimate': '20.0.2.5.0', 'jakh_operations': '20.0.6.19.0',
                    'jakh_assurance': '20.0.2.3.0', 'jakh_workflow': '20.0.2.10.0', 'jakh_migration': '20.0.1.1.0',
                    'jakh_branding': '20.0.1.14.0', 'jakh_resources': '20.0.1.18.0', 'jakh_portal': '20.0.2.0.0',
                    'jakh_designer': '20.0.1.2.0', 'jakh_mcp': '20.0.1.0.0'}

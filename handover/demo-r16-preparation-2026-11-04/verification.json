@@ -1,7 +1,7 @@
 {
   "observed_at_utc": "2026-11-04T09:28:17.593981+00:00",
   "evidence_source": "owner-executed read-only VM inventory and subsequent storage/timer output",
-  "status": "Cloud Shell rejected image/cache removed; 11G build-filesystem and 2.4G home headroom reported; corrected candidate r16c retry pending",
+  "status": "r16c baseline build/export passed in owner Cloud Shell; not transferred or deployed; later project-workspace source requires a new candidate build",
   "parent_app": "jakh-maintenance-r14-live",
   "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
   "installed_module_count": 142,
@@ -224,5 +224,21 @@
     "remaining_volumes": 0,
     "remaining_builder_cache": 0,
     "live_vm_contacted": false
+  },
+  "r16c_export": {
+    "source_commit": "1b03edaee80aa7db52b863d3e6d37b417333cec5",
+    "tag": "jakh-demo-candidate:20261104-r16c",
+    "dependency_check": "passed",
+    "manifest_modules": 160,
+    "unprivileged_engine_import": "passed",
+    "gzip_validation": "passed",
+    "archive_bytes_display": "445M",
+    "archive_path": "/home/jame17291/jakh-demo-build-awlQ9C/jakh-demo-candidate-r16c.tar.gz",
+    "archive_sha256": "32aa170ee1d7ee5f41ee268d449b6cc118b70b581246e2f9da33eda07870629f",
+    "image_index": "sha256:6898967ec308449462d86ffb45ec4db8a7af34188c87f2606b4cd28b687dd251",
+    "platform_manifest": "sha256:b573d558c021ed3f408928719fbf1d0985735c10b1b4e198bca3b10bf17327ec",
+    "image_config": "sha256:15fbc79857003982e04574f056bbfd3289b892dee0f7e44a6344bb783cfc4861",
+    "evidence": "Owner supplied build/export terminal transcript",
+    "cloud_deployed": false
   }
 }
