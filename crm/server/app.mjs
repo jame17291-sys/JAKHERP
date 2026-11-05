@@ -28,7 +28,7 @@ import * as tickets from './tickets.mjs';
 import * as store from './store.mjs';
 import { HttpError } from './validate.mjs';
 
-export const VERSION = '3.0.0';
+export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 const MAX_API_BYTES = 256 * 1024;
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',

@@ -103,8 +103,13 @@ jobs:
       - name: Test JAKH CRM (no npm packages; synthetic data only)
         working-directory: crm
         run: npm test
+      - name: Build and start the packaged CRM under production restrictions
+        run: |
+          docker build -t jakh-crm-ci crm
+          IMAGE=$(docker image inspect --format '{{.Id}}' jakh-crm-ci)
+          python3 -B scripts/check_crm_container.py --image "$IMAGE"
       - name: Record scope
-        run: echo 'JAKH CRM source checks only. Tests use throwaway databases and injected mail; nothing is deployed.'
+        run: echo 'JAKH CRM tests use throwaway databases, isolated tmpfs and injected mail; nothing is deployed.'
 
   pdf-service:
     # The production PDF path: the sandboxed service under the exact container restrictions.
