@@ -6,6 +6,12 @@ or a signed document). Each actual customer needs its own evidence. Synthetic
 release-readiness results are recorded in
 `handover/customer-readiness-2026-11-05/`; they are not customer sign-off.
 
+The owner's next managed-service requirements (named-user device sessions,
+24-hour recovery-point monitoring, JAKH-controlled releases and preserved Studio
+customizations) are recorded with current gaps and acceptance gates in
+[MANAGED-SERVICE-POLICY.md](MANAGED-SERVICE-POLICY.md). These are not yet deployed
+controls; include their agreed service terms and evidence in customer onboarding.
+
 ## 1. Commercial and legal (owner)
 
 - [ ] Written proposal: users, apps (all included at US$10 per user per month),
