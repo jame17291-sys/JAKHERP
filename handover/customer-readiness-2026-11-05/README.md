@@ -55,30 +55,62 @@ records the operator handoff evidence and synthetic implementation acceptance.
 This is an explicit managed-onboarding rehearsal; OPS does not execute remote
 provisioning automatically. Real customer acceptance remains a customer decision.
 
-The new GitHub Actions `customer-onboarding-container` job builds the real image
-and runs this journey. The first real run caught an entrypoint permission error:
-after initialization the data volume belongs to UID 101, and root without
-CAP_FOWNER cannot chmod it when serving. Commit
-`df529dca63b3e3b1b05640058bbf0f5ec7c42881` moves that permission enforcement
-after switching to the owning user, preserving the restricted capabilities.
-The next run still timed out at fresh owner sign-in. Initialization passed,
-but Docker acceptance remains held pending application-log diagnosis. That run is
-https://github.com/JameelKhab/JAKH/actions/runs/41984491435 .
-Do not mark Docker/customer-production acceptance passed from native results.
-No raw database, application files, secrets or private logs are uploaded.
+The real Linux runs caught and corrected the following before acceptance:
 
-Local verification of that fix: 581 Python tests and 117 CRM tests passed.
-The Docker restore additionally compares relation/function/extension ownership
-and access privileges, then signs into the recovered application using the
-original owner credential and untouched enrollment marker.
+- On restart root without CAP_FOWNER cannot chmod the app-owned data directory.
+  Permission enforcement now runs after switching to UID 101; no capabilities
+  were added.
+- The internal-only test network must be accessed through its private bridge IP,
+  with proxy use disabled. Owner sign-in, default-admin rejection and wrong-DB
+  rejection then passed. No network isolation was relaxed.
+- Stopped source containers must be selected with Compose `ps --all` for the
+  matched backup. Missing/ambiguous container identities now stop the runner.
+- The provisioning process must run asynchronously: blocking Node's event loop
+  leaves the local CRM's HTTP connections stale after the long recovery drill.
+  A real child-process/parent-HTTP regression now covers this.
+- Private release extraction (umask 077) yields root-only source directories.
+  Docker COPY preserves these modes. Both images normalize code read/traverse
+  permissions before running as the application user; data/secrets stay private.
+  CRM CI deliberately reproduces the prior EACCES without that fix, then proves
+  the corrected image healthy from the same privately extracted source. ERP CI
+  also builds from private extraction.
 
-## Deployment boundary
+CRM private-archive acceptance passed at
+https://github.com/JameelKhab/JAKH/actions/runs/41991311327 .
+The combined ERP/journey job in that run is still pending at this checkpoint.
+Do not mark full Docker or real-customer acceptance passed from component/native
+results. The runner reconciles all public rows/sequences and checked database
+permissions, restores the saved files, and authenticates the recovered owner
+with the untouched enrollment marker. No raw database, application files,
+credentials or private logs are uploaded.
 
-The live OPS price is verified. The new activation enforcement is source/local
-work until the updated CRM image is deployed and checked. The existing website,
-OPS records, portal and hosted demo have not been changed by these rehearsals.
-The owner-operated R17 ERP build remains separate and must not be deployed as-is:
-it predates the restart fix. `deploy/release/build_demo_candidate_r18.py` pins the
-fix commit, uses a new tag/archive and retains all the R17 builder guards.
-Container evidence must name its actual immutable image; a CI result is not a
-cutover of the owner's VM.
+Local checks: 584 Python tests with no skips; 118 CRM tests. The additional OPS
+update gate passes 29 targeted release tests, including refusal before any live
+stop when offline health, reconciliation or candidate identity fails.
+
+## Live OPS update boundary
+
+The first owner-operated update failed startup health and automatically restored
+the previous healthy CRM. The offline VM probe reproduced EACCES against a
+private backup copy; original backup and live health remained intact. The
+private-source CI control above reproduced the packaging cause and verified the
+fix. No schema migration was introduced.
+
+`crm_release.py update` now builds, makes its checked off-VM backup, and must start
+the candidate offline on a private copy of that exact backup with the desired
+configuration before stopping live OPS. A failure leaves the live container and
+environment alone. Successful preflight names the immutable image, reconciles
+the source backup, checks live health, and records a private receipt. Existing
+replacement health/gateway checks and rollback remain.
+
+The corrected owner handoff is `deploy/release/update_ops_readiness.sh`. It pins
+`3ef8ddcac3ae422d3a68e96523f55a4c99f77716`, creates a new release directory, runs
+plan/update/status and then off-VM backup/restore verification. It uses two SSH
+sessions instead of prompting separately for every stage. The new activation
+controls are not live until that handoff succeeds and the browser is checked.
+
+The website and hosted ERP demo remain unchanged. R17 and R18 predate the complete
+packaging fixes and are superseded. `build_demo_candidate_r19.py` pins the new
+source and a separate candidate tag/archive; building/exporting it is not an ERP
+cutover or a customer deployment. Keep real customer/SOW acceptance unsigned
+until its own configuration, routing, owner access and acceptance are completed.

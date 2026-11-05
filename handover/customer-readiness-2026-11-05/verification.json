@@ -7,11 +7,25 @@
     "price_usd_per_user_per_month": 10,
     "verified_in_owner_authenticated_settings": true,
     "settings_changed": false,
-    "activation_update_deployed": false
+    "activation_update_deployed": false,
+    "failed_update_rolled_back_healthy": true,
+    "offline_candidate_probe": {
+      "candidate_image": "sha256:78c1f78e68923b031d8d20b606dc45d429e40a3f3f617344ea197b44b7b7c136",
+      "candidate_health": false,
+      "error_codes": [
+        "EACCES"
+      ],
+      "schema": 11,
+      "node": "v24.22.0",
+      "source_backup_unchanged": true,
+      "live_health_after": true
+    }
   },
   "local_tests": {
-    "python_passed": 581,
-    "crm_passed": 117
+    "python_passed": 584,
+    "python_skipped": 0,
+    "crm_passed": 118,
+    "crm_update_gate_tests_passed": 29
   },
   "native_fresh_customer": {
     "scope": "isolated freshly enrolled native customer B",
@@ -42,15 +56,28 @@
     "productionAcceptance": false
   },
   "docker_customer_journey": {
-    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41984491435",
-    "status": "failed",
-    "failed_phase": "fresh owner sign-in",
-    "follow_up": "Bounded private application diagnostics added; acceptance remains held."
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41991311327",
+    "status": "pending",
+    "latest_correction": "Nonblocking provisioning process; private archive source modes; stopped application backup lookup."
   },
   "release": {
     "r17_deployable_as_is": false,
     "r18_source_commit": "df529dca63b3e3b1b05640058bbf0f5ec7c42881",
     "cloud_demo_changed": false,
-    "real_customer_provisioned": false
+    "real_customer_provisioned": false,
+    "r18_deployable_as_is": false,
+    "r19_source_commit": "3ef8ddcac3ae422d3a68e96523f55a4c99f77716",
+    "ops_update_source_commit": "3ef8ddcac3ae422d3a68e96523f55a4c99f77716"
+  },
+  "crm_packaged_ci": {
+    "source_commit": "3ed663c49c260e449634fa7d379782613d700b88",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41991311327",
+    "private_archive_permission_control_reproduced": true,
+    "proof": {
+      "status": "passed",
+      "image": "sha256:8d235d34b9ea288079e3bd87668caca0a650cadf0a485101d01e1b40937ef2cd",
+      "health": "ok",
+      "scope": "empty synthetic CRM container; production restrictions; no live volume or external network"
+    }
   }
 }
