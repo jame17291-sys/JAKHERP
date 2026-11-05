@@ -1,13 +1,13 @@
 {
   "schema": 1,
   "date": "2026-11-05",
-  "source_commit": "df529dca63b3e3b1b05640058bbf0f5ec7c42881",
+  "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
   "scope": "first-customer readiness; synthetic acceptance only",
   "live_ops": {
     "price_usd_per_user_per_month": 10,
     "verified_in_owner_authenticated_settings": true,
     "settings_changed": false,
-    "activation_update_deployed": false,
+    "activation_update_deployed": null,
     "failed_update_rolled_back_healthy": true,
     "offline_candidate_probe": {
       "candidate_image": "sha256:78c1f78e68923b031d8d20b606dc45d429e40a3f3f617344ea197b44b7b7c136",
@@ -19,12 +19,17 @@
       "node": "v24.22.0",
       "source_backup_unchanged": true,
       "live_health_after": true
-    }
+    },
+    "last_browser_observed_version": "3.0.0",
+    "corrected_handoff_result": "awaiting owner",
+    "helper_commit": "f35cd91d073245f38c34c0e4f947229b98de5ff1",
+    "helper_sha256": "1bcb38f68ed38c594a34d034e7004f0684797cdf5025f15e5d314ff209d22383",
+    "expected_new_crm_tag": "jakh-crm:7a651a90cca8"
   },
   "local_tests": {
     "python_passed": 584,
     "python_skipped": 0,
-    "crm_passed": 118,
+    "crm_passed": 119,
     "crm_update_gate_tests_passed": 29
   },
   "native_fresh_customer": {
@@ -56,9 +61,41 @@
     "productionAcceptance": false
   },
   "docker_customer_journey": {
-    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41991311327",
-    "status": "pending",
-    "latest_correction": "Nonblocking provisioning process; private archive source modes; stopped application backup lookup."
+    "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41993769501",
+    "proof": {
+      "scope": "synthetic managed customer onboarding; not live deployment",
+      "stages": [
+        "website enquiry received",
+        "quotation issued and accepted as order",
+        "recorded transfer allocated; normal activation passed without exception",
+        "fresh database and owner enrolled; owner sign-in and isolation passed",
+        "matched database/files backup restored and reconciled",
+        "operator handoff and synthetic implementation acceptance recorded with evidence reference"
+      ],
+      "environment": {
+        "stage": "passed",
+        "scope": "isolated synthetic Docker customer only",
+        "image": "sha256:ded474b61ebef927248aa072bfd4f13ffc6bc6bb46b0e32f723d108f8de6438a",
+        "project": "jakh-fresh-1db297b3938b",
+        "deployed": false,
+        "fresh_empty": true,
+        "default_admin_removed": true,
+        "owner_login_passed": true,
+        "database_isolation": true,
+        "http_access_scope": "runner to isolated internal bridge IP",
+        "reinitialization_refused": true,
+        "restored_rows_and_sequences_match": true,
+        "restored_database_permissions_match": true,
+        "restored_application_files_match": true,
+        "restored_owner_login_passed": true,
+        "source_unchanged": true,
+        "dump_sha256": "58845be29ce026c648d7f67f9fd0d230a7e71c9b26418bd3d5c85a6c547c2cfc",
+        "application_files_sha256": "2d0ce444a4716fea20dbf540f430bafc899554b182eabac78ed0d5eab9196fc3"
+      },
+      "activation_events": 1,
+      "status": "passed"
+    }
   },
   "release": {
     "r17_deployable_as_is": false,
@@ -66,18 +103,57 @@
     "cloud_demo_changed": false,
     "real_customer_provisioned": false,
     "r18_deployable_as_is": false,
-    "r19_source_commit": "3ef8ddcac3ae422d3a68e96523f55a4c99f77716",
+    "r19_source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
     "ops_update_source_commit": "3ef8ddcac3ae422d3a68e96523f55a4c99f77716"
   },
   "crm_packaged_ci": {
-    "source_commit": "3ed663c49c260e449634fa7d379782613d700b88",
-    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41991311327",
+    "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41993769501",
     "private_archive_permission_control_reproduced": true,
     "proof": {
       "status": "passed",
-      "image": "sha256:8d235d34b9ea288079e3bd87668caca0a650cadf0a485101d01e1b40937ef2cd",
+      "image": "sha256:f0bfcaee8896d8945f9f2d2303ea07557309f9e59007d276d5a8d6f63be5b704",
       "health": "ok",
       "scope": "empty synthetic CRM container; production restrictions; no live volume or external network"
     }
+  },
+  "accepted_ci_run": {
+    "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41993769501",
+    "conclusion": "success",
+    "jobs_passed": [
+      "crm",
+      "pdf-service",
+      "native-regression",
+      "source-checks",
+      "website-and-gateway",
+      "customer-onboarding-container"
+    ]
+  },
+  "pinned_release_payload_equivalence": {
+    "accepted_source": "3ed663c49c260e449634fa7d379782613d700b88",
+    "pinned_release_source": "3ef8ddcac3ae422d3a68e96523f55a4c99f77716",
+    "erp_image_inputs": true,
+    "crm_image_inputs": true,
+    "scope": "Git source bytes and executable bits for image inputs; independently built images still have their own immutable identity."
+  },
+  "latest_driver_recheck": {
+    "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41993769501",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "earlier_accepted_ci_run": {
+    "source_commit": "3ed663c49c260e449634fa7d379782613d700b88",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/41991311327",
+    "conclusion": "success",
+    "jobs_passed": [
+      "crm",
+      "pdf-service",
+      "native-regression",
+      "source-checks",
+      "website-and-gateway",
+      "customer-onboarding-container"
+    ]
   }
 }

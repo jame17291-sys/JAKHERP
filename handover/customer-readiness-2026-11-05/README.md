@@ -77,14 +77,20 @@ The real Linux runs caught and corrected the following before acceptance:
 
 CRM private-archive acceptance passed at
 https://github.com/JameelKhab/JAKH/actions/runs/41991311327 .
-The combined ERP/journey job in that run is still pending at this checkpoint.
-Do not mark full Docker or real-customer acceptance passed from component/native
-results. The runner reconciles all public rows/sequences and checked database
+All six jobs passed, including the combined ERP/journey. Its immutable image is
+`sha256:0ff9a02c74f781117e38c91cd8d22413dd6bebaf747ba737768a980d6fc5521d`.
+The source inputs to both product images are unchanged between that accepted
+commit and pinned release `3ef8ddc`; the latter adds the separately tested offline
+OPS preflight gate. Real-customer acceptance remains separate. The runner reconciles all public rows/sequences and checked database
 permissions, restores the saved files, and authenticates the recovered owner
 with the untouched enrollment marker. No raw database, application files,
 credentials or private logs are uploaded.
 
-Local checks: 584 Python tests with no skips; 118 CRM tests. The additional OPS
+Local checks: 584 Python tests with no skips; 119 CRM tests. The additional
+noninteractive child-input regression was reproduced failing, then fixed. The
+latest full recheck passed all six jobs at `e9b54f3`:
+https://github.com/JameelKhab/JAKH/actions/runs/41993769501 .
+Its exact image/dump/file hashes and stage results are in `verification.json`. The additional OPS
 update gate passes 29 targeted release tests, including refusal before any live
 stop when offline health, reconciliation or candidate identity fails.
 
@@ -110,7 +116,28 @@ sessions instead of prompting separately for every stage. The new activation
 controls are not live until that handoff succeeds and the browser is checked.
 
 The website and hosted ERP demo remain unchanged. R17 and R18 predate the complete
-packaging fixes and are superseded. `build_demo_candidate_r19.py` pins the new
-source and a separate candidate tag/archive; building/exporting it is not an ERP
+packaging fixes and are superseded. `build_demo_candidate_r19.py` pins fully accepted source `e9b54f3` and a separate candidate tag/archive; building/exporting it is not an ERP
 cutover or a customer deployment. Keep real customer/SOW acceptance unsigned
 until its own configuration, routing, owner access and acceptance are completed.
+
+## Resume from another device
+
+The corrected OPS helper is immutable at commit
+`f35cd91d073245f38c34c0e4f947229b98de5ff1`, SHA-256
+`1bcb38f68ed38c594a34d034e7004f0684797cdf5025f15e5d314ff209d22383`.
+Its pinned source is `3ef8ddc`; the expected CRM content tag is
+`jakh-crm:7a651a90cca8`. The owner has been asked to run it; its result has not yet
+been received. Last browser observation: OPS 3.0.0 and USD 10.
+
+If the new release folder already exists, inspect status before repeating any
+shipment. From the owner's Cloud Shell:
+
+```sh
+gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'sudo python3 -B .jakh-releases/customer-readiness-20261105-3ef8ddc/source/deploy/release/crm_release.py status'
+```
+
+A successful result must include new-image health, unchanged source-backup
+preflight, preserved prior container, gateway checks and post-update off-VM
+backup/restore verification. Then reload OPS Settings and verify version 3.1.0,
+price 10 and USD. Do not seed fake business records in live OPS to prove the guard;
+the isolated accepted journey and API regressions provide that evidence.

@@ -10,11 +10,28 @@ each task so the next device starts from it. Read this file, `AGENTS.md`,
 ## Latest continuation checkpoint (5 November 2026)
 
 The [first-customer readiness work](handover/customer-readiness-2026-11-05/README.md)
-adds USD 10 CRM defaults and enforced/audited activation. Live OPS already shows
-USD 10 (owner-authenticated browser check; unchanged). Native fresh-customer
-initialization, HTTP access isolation and matched restore passed. The new Docker
-journey job must be observed before claiming container acceptance; CRM enforcement
-has not yet been deployed to OPS. Existing pricing agreements are preserved.
+implements USD 10 defaults and accepted-order/full-first-invoice-payment activation,
+with a deliberate Admin exception recorded in automatic history. Live OPS price
+USD 10 was owner-authenticated and unchanged. **All six Linux CI jobs passed** at
+`e9b54f3`, including private-source CRM/ERP builds, native/RTL/PDF checks and the
+complete synthetic enquiry-to-implementation-acceptance journey with fresh
+customer enrollment, isolation, matched backup/restore and recovered owner login.
+119 CRM tests pass; the offline OPS update gate has 29 targeted passing tests.
+
+The first owner-operated OPS update failed startup health and rolled back to the
+healthy prior CRM. Its offline backup-copy probe reproduced EACCES. Private archive
+extraction had left source code root-only; both Dockerfiles now normalize code
+read/traverse permissions while data/secrets stay private. CI reproduces that old
+failure, then proves the corrected CRM healthy. The updater now must pass an
+offline check against a COPY of its checked off-VM backup before stopping live OPS.
+
+**Await the corrected owner handoff result**: helper commit `f35cd91`, source
+`3ef8ddc`, target CRM tag `jakh-crm:7a651a90cca8`. Direct agent SSH is blocked by
+automatic approval review. The last browser check still showed OPS 3.0.0 / USD 10;
+do not claim 3.1.0 activation enforcement live without the update/backup/restore
+receipt and refreshed browser check. Never repeat the failed initial handoff.
+Existing records/prices and the retained local ERP preview were preserved. See the
+readiness handover for the exact continuation point.
 
 
 The owner approved the NetSuite-inspired improvements and selected **prepare draft
@@ -28,11 +45,12 @@ last operator observation; a new candidate build and guarded rehearsal are requi
 The r16c baseline from `1b03eda` built/exported successfully (445M, checksum
 recorded in the preparation receipt); it does not contain these later changes.
 
-The next owner-operated step is the [R17 candidate build](deploy/release/README-r17.md).
-Its helper pins feature commit `10fc3c2`, rejects old tags, verifies the immutable
-image and exports a checked archive; it never deploys. Eight helper tests and the
-full 577-test portable suite pass. Actual R17 Docker build/export remains pending
-in Cloud Shell; no Docker daemon is available on this laptop.
+For the hosted ERP demo, use the [R19 candidate build](deploy/release/README-r19.md)
+from accepted source `e9b54f3`. R17/R18 predate the complete packaging fixes and are
+superseded. The build helper verifies the immutable image and exports a checked
+archive; it does not deploy. Actual Cloud Shell R19 export and a guarded VM demo
+rehearsal/cutover remain pending. The hosted ERP remains r14 at the last observation;
+website R13 is live. Do not confuse CI acceptance with a VM cutover.
 
 ### Earlier 4 November preparation details
 
