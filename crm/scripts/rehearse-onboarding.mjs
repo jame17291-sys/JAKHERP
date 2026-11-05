@@ -9,14 +9,13 @@ import {startCrm,submission} from '../tests/helpers.mjs';
 
 const execFileAsync=promisify(execFile);
 export async function runProvisioningProcess(command,args,options) {
- try {
-  const child=await execFileAsync(command,args,options);
-  if(child.stderr)process.stderr.write(child.stderr);
-  return JSON.parse(child.stdout);
- } catch(error) {
-  if(error.stderr)process.stderr.write(error.stderr);
-  throw error;
- }
+ const pending=execFileAsync(command,args,options);
+ // The operator-free runner uses generated secret files, never interactive
+ // input. Docker's stdin attachment must receive EOF instead of an open pipe.
+ pending.child?.stdin?.end();
+ pending.child?.stderr?.on('data',chunk=>process.stderr.write(chunk));
+ const child=await pending;
+ return JSON.parse(child.stdout);
 }
 
 export async function rehearseOnboarding(provision) {

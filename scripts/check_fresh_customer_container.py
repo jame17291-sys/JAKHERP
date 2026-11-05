@@ -118,6 +118,9 @@ def run(image):
         result['permissions:database']=query("SELECT pg_get_userbyid(datdba)||':'||coalesce(datacl::text,'') FROM pg_database WHERE datname=current_database()",db)
         return result
     proof={'stage':'started','scope':'isolated synthetic Docker customer only','image':image,'project':project,'deployed':False}
+    def phase(name):
+        proof['stage']=name
+        print('Fresh customer acceptance: '+name,file=sys.stderr,flush=True)
     recovery_command=None
     try:
         compose('up','-d','db',stdout=subprocess.DEVNULL)
@@ -125,7 +128,7 @@ def run(image):
             if checked(['docker','exec',cid('db'),'pg_isready','-h','127.0.0.1','-U','jakh_cluster_admin'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False).returncode==0:break
             time.sleep(1)
         else:raise RuntimeError('Fresh PostgreSQL did not become ready')
-        proof['stage']='fresh-initialization'
+        phase('fresh-initialization')
         with (directory/'init.private.log').open('w') as log:
             compose('run','--rm','--no-deps','-T','app','init',stdout=log,stderr=subprocess.STDOUT)
         assert sql('SELECT count(*) FROM account_move')=='0'
@@ -138,7 +141,7 @@ def run(image):
         with (directory/'repeat-init.private.log').open('w') as log:
             second=subprocess.run(command+['run','--rm','--no-deps','-T','app','init'],env=env,stdout=log,stderr=subprocess.STDOUT)
         assert second.returncode!=0,'Initialization must refuse an enrolled database'
-        proof['stage']='owner-access'
+        phase('owner-access')
         compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
         base=endpoint(cid('app'),project)
         password=(secret_dir/'owner-password').read_text().strip()
@@ -154,7 +157,7 @@ def run(image):
         assert result.get('result',{}).get('username')==owner
         wrong=authenticate(base,'postgres',owner,password)[1];assert not wrong
         compose('stop','app',stdout=subprocess.DEVNULL)
-        proof['stage']='matched-backup-and-restore'
+        phase('matched-backup-and-restore')
         before=fingerprint(database)
         dump=directory/'database.dump'
         with dump.open('wb') as stream:checked(['docker','exec',cid('db'),'pg_dump','-U','jakh_cluster_admin','-Fc',database],stdout=stream)
@@ -185,6 +188,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
             return checked(['docker','exec',recovery_db,'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
         assert recovery_sql("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")=='0'
         with dump.open('rb') as stream:checked(['docker','exec','-i',recovery_db,'pg_restore','-U',role,'--exit-on-error','-d',database],stdin=stream)
+        phase('restore-reconciliation')
         assert fingerprint(database,recovery_sql)==before
         recovery_compose('create','--no-build','app',stdout=subprocess.DEVNULL)
         restored_volume=recovery_project+'_filestore'
@@ -192,7 +196,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         assert inventory(restored_volume)==original_files
         recovery_sql('CREATE ROLE jakh_other_customer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE','postgres')
         assert recovery_sql(f"SELECT has_database_privilege('jakh_other_customer','{database}','CONNECT')",'postgres')=='f'
-        proof['stage']='restored-owner-access'
+        phase('restored-owner-access')
         recovery_compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
         recovered_app=selected_container_id(recovery_compose,'app')
         base=endpoint(recovered_app,recovery_project)
@@ -205,6 +209,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         else:raise RuntimeError('Restored owner sign-in failed')
         restored_session=jsonrpc(recovered_client,base+'/web/session/get_session_info',{})
         assert restored_session.get('result',{}).get('username')==owner
+        phase('source-reconciliation')
         assert fingerprint(database)==before,'Source changed during restore test'
         proof.update(stage='passed',fresh_empty=True,default_admin_removed=True,owner_login_passed=True,
                      database_isolation=True,http_access_scope='runner to isolated internal bridge IP',reinitialization_refused=True,restored_rows_and_sequences_match=True,restored_database_permissions_match=True,

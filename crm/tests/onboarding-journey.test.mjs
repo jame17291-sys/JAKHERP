@@ -3,6 +3,12 @@ import {test} from 'node:test';
 import {createServer} from 'node:http';
 import {rehearseOnboarding,runProvisioningProcess} from '../scripts/rehearse-onboarding.mjs';
 
+test('noninteractive provisioning closes unused child input',async()=>{
+ const child="process.stdin.on('end',()=>console.log(JSON.stringify({input_closed:true})));process.stdin.resume();";
+ const proof=await runProvisioningProcess(process.execPath,['-e',child],{encoding:'utf8',timeout:4000});
+ assert.equal(proof.input_closed,true);
+});
+
 test('external provisioning leaves the local CRM event loop responsive',async()=>{
  const server=createServer((_req,res)=>res.end('available'));
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
