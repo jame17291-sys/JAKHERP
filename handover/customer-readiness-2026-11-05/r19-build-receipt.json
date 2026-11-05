@@ -19,7 +19,15 @@
     "bytes": 465908414,
     "sha256": "c80e5ed064a0e267c46ec5ca57283dd9bb2607dda34201475c0360c1be6517f1"
   },
-  "vm_transfer_verified": false,
+  "vm_transfer_verified": true,
   "populated_demo_upgrade_accepted": false,
-  "cutover_completed": false
+  "cutover_completed": false,
+  "vm_transfer": {
+    "evidence": "Owner-pasted Cloud Shell scp completion and VM sha256sum OK, received 5 November 2026",
+    "directory_relative_to_operator_home": ".jakh-releases/demo-r19-transfer-dqq2iT",
+    "archive": "candidate.tar.gz",
+    "sha256": "c80e5ed064a0e267c46ec5ca57283dd9bb2607dda34201475c0360c1be6517f1",
+    "disk_free_reported": "5.3G",
+    "docker_image_loaded_verified": false
+  }
 }

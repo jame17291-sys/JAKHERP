@@ -53,5 +53,7 @@ and a 465,908,414-byte archive with SHA-256
 `c80e5ed064a0e267c46ec5ca57283dd9bb2607dda34201475c0360c1be6517f1`.
 The sanitized owner-reported receipt is retained in
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json`.
-VM transfer/checksum, isolated populated-demo upgrade and live cutover remain
-pending; the build receipt explicitly says `deployed: false`.
+The subsequent owner-pasted transfer output confirms VM SHA-256 verification
+in `.jakh-releases/demo-r19-transfer-dqq2iT` under the operator home. The VM
+reported 5.3G free. Docker image import/identity verification, isolated populated-demo
+upgrade and live cutover remain pending; the build receipt says `deployed: false`.
