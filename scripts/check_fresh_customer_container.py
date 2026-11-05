@@ -131,9 +131,10 @@ def run(image):
         store_inventory='''import hashlib,json;from pathlib import Path
 p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_bytes()).hexdigest() for x in p.rglob('*') if x.is_file()},sort_keys=True))'''
         volume=project+'_filestore'
-        def inventory(vol):
-            return checked(['docker','run','--rm','--network','none','--mount',f'type=volume,src={vol},dst=/data,readonly','--entrypoint','python',image,'-c',store_inventory],capture_output=True,text=True).stdout.strip()
+        def inventory(source,kind='volume'):
+            return checked(['docker','run','--rm','--network','none','--mount',f'type={kind},src={source},dst=/data,readonly','--entrypoint','python',image,'-c',store_inventory],capture_output=True,text=True).stdout.strip()
         original_files=inventory(volume)
+        assert inventory(str(data),'bind')==original_files,'Saved application checkpoint differs from stopped source'
         recovered=database+'_restore'
         sql(f'CREATE DATABASE "{recovered}" OWNER "{role}" TEMPLATE template0','postgres')
         sql(f'REVOKE ALL ON DATABASE "{recovered}" FROM PUBLIC','postgres')
@@ -141,7 +142,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         assert fingerprint(recovered)==before
         restored_volume=project+'_recovered_files'
         checked(['docker','volume','create',restored_volume],stdout=subprocess.DEVNULL)
-        checked(['docker','run','--rm','--network','none','--mount',f'type=volume,src={volume},dst=/source,readonly','--mount',f'type=volume,src={restored_volume},dst=/target','--entrypoint','python',image,'-c',"import shutil;shutil.copytree('/source','/target',dirs_exist_ok=True)"],stdout=subprocess.DEVNULL)
+        checked(['docker','run','--rm','--network','none','--mount',f'type=bind,src={data},dst=/source,readonly','--mount',f'type=volume,src={restored_volume},dst=/target','--entrypoint','python',image,'-c',"import shutil,os;from pathlib import Path;shutil.copytree('/source','/target',dirs_exist_ok=True);[os.chown(p,101,101) for p in [Path('/target'),*Path('/target').rglob('*')]]"],stdout=subprocess.DEVNULL)
         assert inventory(restored_volume)==original_files
         assert sql(f"SELECT has_database_privilege('jakh_other_customer','{recovered}','CONNECT')",'postgres')=='f'
         assert fingerprint(database)==before,'Source changed during restore test'

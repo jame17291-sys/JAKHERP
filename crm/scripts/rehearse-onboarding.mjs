@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {startCrm,submission} from '../tests/helpers.mjs';
 
-const image=process.argv[process.argv.indexOf('--image')+1];
-assert.match(image||'',/^sha256:[a-f0-9]{64}$/);
+export async function rehearseOnboarding(provision) {
+assert.equal(typeof provision,'function');
 const crm=await startCrm();
 const proof={scope:'synthetic managed customer onboarding; not live deployment',stages:[]};
 async function call(method,path,body){const answer=await crm.request(method,path,body);assert.equal(answer.status,200,`${method} ${path}: ${JSON.stringify(answer.data)}`);return answer.data;}
@@ -14,7 +15,8 @@ try{
  await crm.login();
  await crm.intake(submission({company:'First Customer Rehearsal Contracting',email:'buyer@customer.example'}));
  const entries=await call('GET','/api/enquiries');
- const enquiry=entries.enquiries[0];assert.ok(enquiry);proof.stages.push('website enquiry received');
+ assert.ok(entries.enquiries[0]);
+ const enquiry=(await call('GET',`/api/enquiries/${entries.enquiries[0].id}`)).enquiry;proof.stages.push('website enquiry received');
  const wonDeal=await call('POST',`/api/enquiries/${enquiry.id}/convert`,{version:enquiry.version,company:{name:'First Customer Rehearsal Contracting'},contact:{name:'Customer Owner',email:'buyer@customer.example'},deal:{title:'ERP implementation',stage:'proposal',users:20}});
  const dealId=wonDeal.dealId;const q=(await call('POST','/api/quotes',{deal_id:dealId})).id;
  let quote=(await call('GET',`/api/quotes/${q}`)).quote;
@@ -31,10 +33,10 @@ try{
  await call('POST','/api/payments',{company_id:c.subscription.company_id,currency:'USD',amount_cents:invoice.amount_cents,method:'bank_transfer',reference:'SYNTHETIC-TRANSFER',allocations:[{invoice_id:inv,amount_cents:invoice.amount_cents}]});
  c=await record();await call('POST',`/api/customers/${sub}/activate`,{version:c.subscription.version,start_date:'2026-11-05',term_months:12});proof.stages.push('recorded transfer allocated; normal activation passed without exception');
  // This explicit operator action provisions the isolated environment. OPS itself never executes remote shell commands.
- const container=spawnSync('python3',['-B','scripts/check_fresh_customer_container.py','--image',image],{cwd:resolve('..'),encoding:'utf8',maxBuffer:8*1024*1024,timeout:35*60*1000});
- if(container.stderr)process.stderr.write(container.stderr);
- assert.equal(container.status,0,'Fresh-container rehearsal failed');
- const environment=JSON.parse(container.stdout);assert.equal(environment.stage,'passed');proof.environment=environment;
+ const environment=await provision();
+ assert.equal(environment.stage,'passed');
+ for(const key of ['fresh_empty','owner_login_passed','database_isolation','restored_rows_and_sequences_match','restored_application_files_match','source_unchanged'])assert.equal(environment[key],true,key);
+ proof.environment=environment;
  proof.stages.push('fresh database and owner enrolled; owner sign-in and isolation passed','matched database/files backup restored and reconciled');
  c=await record();
  for(const item of c.lifecycle.tasks.onboarding){
@@ -46,5 +48,17 @@ try{
  for(const key of ['tenant_setup','backups','owner_access','acceptance','go_live'])assert.ok(c.lifecycle.tasks.onboarding.find(x=>x.key===key).done);
  proof.stages.push('operator handoff and synthetic implementation acceptance recorded with evidence reference');
  proof.activation_events=c.lifecycle.activation_events.length;assert.equal(proof.activation_events,1);
- proof.status='passed';mkdirSync('../work',{recursive:true});writeFileSync('../work/customer-onboarding-proof.json',JSON.stringify(proof,null,2)+'\n',{mode:0o600});console.log(JSON.stringify(proof,null,2));
+ proof.status='passed';return proof;
 }finally{await crm.stop();}
+}
+
+if(process.argv[1]===fileURLToPath(import.meta.url)){
+ const image=process.argv[process.argv.indexOf('--image')+1];assert.match(image||'',/^sha256:[a-f0-9]{64}$/);
+ const proof=await rehearseOnboarding(async()=>{
+  const container=spawnSync('python3',['-B','scripts/check_fresh_customer_container.py','--image',image],{cwd:resolve('..'),encoding:'utf8',maxBuffer:8*1024*1024,timeout:35*60*1000});
+  if(container.stderr)process.stderr.write(container.stderr);
+  assert.equal(container.status,0,'Fresh-container rehearsal failed');
+  return JSON.parse(container.stdout);
+ });
+ mkdirSync('../work',{recursive:true});writeFileSync('../work/customer-onboarding-proof.json',JSON.stringify(proof,null,2)+'\n',{mode:0o600});console.log(JSON.stringify(proof,null,2));
+}
