@@ -11,6 +11,14 @@ M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
 
 
 class FreshCustomerContainer(unittest.TestCase):
+    def test_http_target_is_the_selected_customers_private_bridge(self):
+        networks={'customer_private':{'IPAddress':'172.24.0.3'},'other_private':{'IPAddress':'172.25.0.3'}}
+        self.assertEqual(M.bridge_http_base(networks,'customer_private'),'http://172.24.0.3:8069')
+        with self.assertRaises(KeyError):M.bridge_http_base(networks,'missing_private')
+        for address in ['8.8.8.8','127.0.0.1','0.0.0.0','224.0.0.1','not-an-ip']:
+            with self.subTest(address=address),self.assertRaises(ValueError):
+                M.bridge_http_base({'customer_private':{'IPAddress':address}},'customer_private')
+
     def test_mutable_image_names_are_refused_before_any_resource_creation(self):
         with patch.object(M,'checked') as checked:
             for name in ['latest','jakh-demo-candidate:20261105-r17','sha256:short']:

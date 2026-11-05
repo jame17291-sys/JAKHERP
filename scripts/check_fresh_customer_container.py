@@ -6,6 +6,7 @@ No production secrets, gateway routing, cloud credentials or demo reset are used
 """
 import argparse
 import hashlib
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -15,7 +16,7 @@ import socket
 import subprocess
 import sys
 import time
-from urllib.request import Request, build_opener, HTTPCookieProcessor
+from urllib.request import Request, build_opener, HTTPCookieProcessor, ProxyHandler
 from http.cookiejar import CookieJar
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,9 +34,21 @@ def jsonrpc(client, url, params):
 
 
 def authenticate(base, database, login, password):
-    client = build_opener(HTTPCookieProcessor(CookieJar()))
+    client = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
     answer = jsonrpc(client, base+'/web/session/authenticate', {'db':database,'login':login,'password':password})
     return client, bool(answer.get('result', {}).get('uid'))
+
+
+def bridge_http_base(networks, network):
+    """Use the selected isolated Linux bridge, never a guessed/public endpoint.
+
+    Docker internal networks permit host access to container IPs. A published
+    localhost port is not the acceptance path for this internal-only fixture.
+    """
+    address=ipaddress.IPv4Address(networks[network]['IPAddress'])
+    if not address.is_private or address.is_loopback or address.is_unspecified or address.is_multicast:
+        raise ValueError('Expected the private address of the isolated customer bridge')
+    return f'http://{address}:8069'
 
 
 def digest(path):
@@ -72,8 +85,14 @@ def run(image):
     command=['docker','compose','--project-name',project,'-f',str(ROOT/'deploy/compose.yaml'),'-f',str(override)]
     def compose(*args,**kwargs):return checked(command+list(args),env=env,**kwargs)
     def cid(service):return compose('ps','-q',service,capture_output=True,text=True).stdout.strip()
+    database_container=None
     def sql(query,db=None):
-        return checked(['docker','exec',cid('db'),'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
+        nonlocal database_container
+        if database_container is None:database_container=cid('db')
+        return checked(['docker','exec',database_container,'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
+    def endpoint(container,own_project):
+        networks=json.loads(checked(['docker','inspect','--format','{{json .NetworkSettings.Networks}}',container],capture_output=True,text=True).stdout)
+        return bridge_http_base(networks,own_project+'_private')
     def fingerprint(db,query=None):
         query=query or sql
         # All public rows and sequences, including credentials/configuration, are hashed privately.
@@ -113,7 +132,7 @@ def run(image):
         assert second.returncode!=0,'Initialization must refuse an enrolled database'
         proof['stage']='owner-access'
         compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
-        base=f'http://127.0.0.1:{port}'
+        base=endpoint(cid('app'),project)
         password=(secret_dir/'owner-password').read_text().strip()
         for _ in range(120):
             try:
@@ -167,6 +186,8 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         assert recovery_sql(f"SELECT has_database_privilege('jakh_other_customer','{database}','CONNECT')",'postgres')=='f'
         proof['stage']='restored-owner-access'
         recovery_compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
+        recovered_app=recovery_compose('ps','-q','app',capture_output=True,text=True).stdout.strip()
+        base=endpoint(recovered_app,recovery_project)
         for _ in range(120):
             try:
                 recovered_client,ok=authenticate(base,database,owner,password)
@@ -178,7 +199,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         assert restored_session.get('result',{}).get('username')==owner
         assert fingerprint(database)==before,'Source changed during restore test'
         proof.update(stage='passed',fresh_empty=True,default_admin_removed=True,owner_login_passed=True,
-                     database_isolation=True,reinitialization_refused=True,restored_rows_and_sequences_match=True,restored_database_permissions_match=True,
+                     database_isolation=True,http_access_scope='runner to isolated internal bridge IP',reinitialization_refused=True,restored_rows_and_sequences_match=True,restored_database_permissions_match=True,
                      restored_application_files_match=True,restored_owner_login_passed=True,source_unchanged=True,dump_sha256=digest(dump),
                      application_files_sha256=hashlib.sha256(original_files.encode()).hexdigest())
         (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
