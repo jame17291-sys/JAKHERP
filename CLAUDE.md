@@ -20,6 +20,12 @@ last operator observation; a new candidate build and guarded rehearsal are requi
 The r16c baseline from `1b03eda` built/exported successfully (445M, checksum
 recorded in the preparation receipt); it does not contain these later changes.
 
+The next owner-operated step is the [R17 candidate build](deploy/release/README-r17.md).
+Its helper pins feature commit `10fc3c2`, rejects old tags, verifies the immutable
+image and exports a checked archive; it never deploys. Eight helper tests and the
+full 577-test portable suite pass. Actual R17 Docker build/export remains pending
+in Cloud Shell; no Docker daemon is available on this laptop.
+
 ### Earlier 4 November preparation details
 
 The [website R13 is live](handover/website-r13-live-2026-11-04/README.md), published

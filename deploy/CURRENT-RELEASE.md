@@ -13,6 +13,10 @@ replacement is established: build a new pinned candidate and perform the guarded
 restored-data/PDF/RTL/browser/reset rehearsal before any ERP cutover. The old R15
 controller is not a deployment controller for this release.
 
+The [R17 build-only procedure](release/README-r17.md) is prepared and tested.
+It pins the accepted feature source `10fc3c2`; the actual Cloud Shell candidate
+build/export is still pending. It does not execute any hosted ERP cutover.
+
 ## Live website R13 — 4 November 2026, 13:16 UAE time
 
 The operator's guarded cutover receipt reports **58 pages OK, no failures**, with
