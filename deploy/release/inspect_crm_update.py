@@ -25,7 +25,10 @@ def inspect(name):
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    result=hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(1024*1024),b''):result.update(block)
+    return result.hexdigest()
 
 
 HEALTH="fetch('http://127.0.0.1:8090/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
@@ -37,7 +40,7 @@ version:JSON.parse(fs.readFileSync('package.json','utf8')).version,node:process.
 data_directory:info('/data'),database_file:info(p)}));db.close();"""
 
 
-def main(tag):
+def main(tag, backup_directory=None, environment=None):
     if os.geteuid()!=0:raise SystemExit('Run with sudo from the owner account')
     if not re.fullmatch(r'jakh-crm:[a-f0-9]{12}',tag):raise ValueError('Use the built CRM candidate tag')
     image=inspect(tag)['Id']
@@ -48,7 +51,10 @@ def main(tag):
     parent=Path('/var/backups/jakh/crm')
     folders=sorted(p for p in parent.iterdir() if re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{6}Z',p.name) and p.is_dir() and not p.is_symlink())
     if not folders:raise ValueError('No existing checked local backup; nothing was changed')
-    databases=sorted(p for p in folders[-1].iterdir() if re.fullmatch(r'crm-\d{8}T\d{6}Z\.sqlite',p.name) and p.is_file() and not p.is_symlink())
+    selected=Path(backup_directory) if backup_directory is not None else folders[-1]
+    if selected.is_symlink() or selected.parent.resolve()!=parent.resolve() or selected not in folders:
+        raise ValueError('Select an existing checked local CRM backup folder')
+    databases=sorted(p for p in selected.iterdir() if re.fullmatch(r'crm-\d{8}T\d{6}Z\.sqlite',p.name) and p.is_file() and not p.is_symlink())
     if len(databases)!=1:raise ValueError('Expected one SQLite backup in the latest backup folder')
     backup=databases[0];before=digest(backup)
     os.umask(0o077)
@@ -56,7 +62,8 @@ def main(tag):
     directory=root/secrets.token_hex(6);directory.mkdir(mode=0o700)
     data=directory/'data';data.mkdir(mode=0o700);os.chown(data,1000,1000)
     copied=data/'crm.sqlite';shutil.copy2(backup,copied);copied.chmod(0o600);os.chown(copied,1000,1000)
-    env_file=Path('/var/lib/jakh-crm/crm.env')
+    env_file=directory/'candidate.env'
+    env_file.write_text(environment if environment is not None else Path('/var/lib/jakh-crm/crm.env').read_text())
     values=dict(line.split('=',1) for line in env_file.read_text().splitlines() if '=' in line)
     if values.get('CRM_DB')!='/data/crm.sqlite':raise ValueError('Unexpected CRM_DB configuration; diagnostic stopped')
     old_values=dict(line.split('=',1) for line in live['Config']['Env'] if '=' in line)
@@ -89,6 +96,7 @@ def main(tag):
     proof['live_health_after']=command('docker','exec','jakh-crm-live','node','-e',HEALTH,check=False).returncode==0
     (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
     print(json.dumps(proof,indent=2))
+    return proof
 
 
 if __name__=='__main__':

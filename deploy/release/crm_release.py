@@ -617,7 +617,7 @@ def backup():
         require(any(line.split()[:1] == [str(size)] and line.endswith('/' + name) for line in listed), '%s is not in the bucket as copied' % name)
     for old in sorted(path for path in LOCAL_BACKUPS.iterdir() if re.fullmatch(r'\d{4}-\d{2}-\d{2}T\d{6}Z', path.name))[:-KEEP_LOCAL]:
         shutil.rmtree(old)
-    return {'destination': destination, 'bytes': {name: (local / name).stat().st_size for name in files}, 'records': made['records'],
+    return {'destination': destination, 'local_directory': str(local), 'bytes': {name: (local / name).stat().st_size for name in files}, 'records': made['records'],
             'integrity': made['integrity']}
 
 
@@ -700,6 +700,21 @@ def stage_stripe(args):
             'webhook_url': 'https://%s/jakh-payments/stripe' % HOSTNAME})
 
 
+def candidate_preflight(tag, backup_info, environment):
+    # Run the new application offline on a COPY of the already checked/off-VM
+    # backup. A failure here must leave the running CRM and its volume alone.
+    try:
+        checker = load('jakh_crm_candidate_preflight', HERE / 'inspect_crm_update.py')
+        proof = checker.main(tag, backup_directory=backup_info['local_directory'], environment=environment)
+    except Exception as error:
+        raise Stop('Offline candidate preflight failed (%s); live CRM was not stopped' % type(error).__name__) from None
+    require(proof.get('candidate_health') is True and proof.get('source_backup_unchanged') is True
+            and proof.get('live_health_after') is True,
+            'Offline candidate did not pass; live CRM was not stopped. Inspect its private preflight proof/log.')
+    receipt('candidate-preflight', proof)
+    return proof
+
+
 def stage_update(args):
     release, _gateway_config = modules()
     read_receipt('install')
@@ -710,8 +725,11 @@ def stage_update(args):
         report({'update': 'nothing to do', 'image': image})
         return
     done = backup()
+    desired_environment = env_text()
+    preflight = candidate_preflight(tag, done, desired_environment)
+    require(preflight.get('image') == image, 'Candidate image changed during preflight; live CRM was not stopped')
     pdf_image = ensure_pdf(release)
-    private_file(ENV_FILE, env_text())
+    private_file(ENV_FILE, desired_environment)
     if inspect(PREVIOUS):
         require(not running(PREVIOUS), '%s is running; inspect it first' % PREVIOUS)
         run('docker', 'rm', PREVIOUS)
@@ -732,7 +750,7 @@ def stage_update(args):
         run('docker', 'update', '--restart', 'unless-stopped', CONTAINER)
         run('docker', 'start', CONTAINER)
         raise Stop('Update failed (%s); the previous CRM runs again (%s)' % (error, 'healthy' if healthy() else 'NOT healthy: check it now'))
-    report(receipt('update', {'from_image': current, 'image': image, 'tag': tag, 'backup': done['destination'], 'previous_kept_stopped': PREVIOUS, 'pdf_image': pdf_image}))
+    report(receipt('update', {'from_image': current, 'image': image, 'tag': tag, 'backup': done['destination'], 'previous_kept_stopped': PREVIOUS, 'pdf_image': pdf_image, 'candidate_preflight_image': preflight['image']}))
 
 
 def stage_update_rollback(_args):
