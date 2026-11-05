@@ -6,7 +6,7 @@
 set -euo pipefail
 JAKH_SOURCE_COMMIT=df529dca63b3e3b1b05640058bbf0f5ec7c42881
 JAKH_CHECKOUT="$HOME/jakh-publish-dcwaWA/source"
-JAKH_REMOTE_RELEASE=/home/jame17291/.jakh-releases/customer-readiness-20261105-df529dc
+JAKH_REMOTE_RELEASE=.jakh-releases/customer-readiness-20261105-df529dc
 JAKH_PROJECT=project-ac4b53c4-ae4e-44ca-a52
 JAKH_VM=jame17291@instance-20261015-185136
 JAKH_ZONE=us-central1-a
