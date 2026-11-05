@@ -105,7 +105,26 @@ jobs:
         run: npm test
       - name: Build and start the packaged CRM under production restrictions
         run: |
-          docker build -t jakh-crm-ci crm
+          umask 077
+          mkdir -p work/crm-private-context
+          git archive --format=tar --output=work/crm-private-source.tar HEAD crm
+          tar -C work/crm-private-context -xf work/crm-private-source.tar
+          python3 - <<'PY'
+          from pathlib import Path
+          folder=Path('work/crm-private-context/crm')
+          source=(folder/'Dockerfile').read_text()
+          control=source.replace('RUN chmod -R a+rX /app \\\n    && mkdir', 'RUN mkdir')
+          assert control!=source
+          (folder/'Dockerfile.permission-control').write_text(control)
+          PY
+          docker build -f work/crm-private-context/crm/Dockerfile.permission-control -t jakh-crm-permission-control work/crm-private-context/crm
+          CONTROL=$(docker image inspect --format '{{.Id}}' jakh-crm-permission-control)
+          if python3 -B scripts/check_crm_container.py --image "$CONTROL" > work/crm-permission-control.private.log 2>&1; then
+            echo 'Permission regression control unexpectedly started'
+            exit 1
+          fi
+          python3 -c "from pathlib import Path; assert 'EACCES' in Path('work/crm-permission-control.private.log').read_text(); print('Original private-source EACCES reproduced')"
+          docker build -t jakh-crm-ci work/crm-private-context/crm
           IMAGE=$(docker image inspect --format '{{.Id}}' jakh-crm-ci)
           python3 -B scripts/check_crm_container.py --image "$IMAGE"
       - name: Record scope
@@ -341,7 +360,12 @@ jobs:
         with:
           node-version: '24'
       - name: Build the real ERP application image
-        run: docker build --platform linux/amd64 --label org.opencontainers.image.revision=${{ github.sha }} -f deploy/Dockerfile -t jakh-onboarding-ci .
+        run: |
+          umask 077
+          mkdir -p work/erp-private-context
+          git archive --format=tar --output=work/erp-private-source.tar HEAD
+          tar -C work/erp-private-context -xf work/erp-private-source.tar
+          docker build --platform linux/amd64 --label org.opencontainers.image.revision=${{ github.sha }} -f work/erp-private-context/deploy/Dockerfile -t jakh-onboarding-ci work/erp-private-context
       - name: Rehearse sale, payment, fresh enrollment, owner access and restored backup
         working-directory: crm
         run: |

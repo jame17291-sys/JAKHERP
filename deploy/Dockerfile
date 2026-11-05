@@ -55,7 +55,8 @@ COPY scripts ./scripts
 COPY deploy/container_entrypoint.py ./deploy/container_entrypoint.py
 # Check the final payload, including the engine metadata exposed by PYTHONPATH.
 # Checking only source-builder packages would miss metadata in the runtime tree.
-RUN python -m pip --disable-pip-version-check --no-cache-dir check
+RUN chmod -R a+rX /opt/jakh /opt/jakh-rtlcss \
+    && python -m pip --disable-pip-version-check --no-cache-dir check
 EXPOSE 8069
 # The small entrypoint reads root-only secrets and initializes volume ownership, then
 # irreversibly drops to UID/GID 101 before importing or executing Odoo.

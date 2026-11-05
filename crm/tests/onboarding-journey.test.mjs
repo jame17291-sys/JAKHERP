@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {rehearseOnboarding} from '../scripts/rehearse-onboarding.mjs';
+import {createServer} from 'node:http';
+import {rehearseOnboarding,runProvisioningProcess} from '../scripts/rehearse-onboarding.mjs';
+
+test('external provisioning leaves the local CRM event loop responsive',async()=>{
+ const server=createServer((_req,res)=>res.end('available'));
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ try {
+  const child="const r=await fetch(process.argv[1],{signal:AbortSignal.timeout(4000)});console.log(JSON.stringify({parent_available:(await r.text())==='available'}));";
+  const proof=await runProvisioningProcess(process.execPath,['--input-type=module','-e',child,`http://127.0.0.1:${server.address().port}`],{encoding:'utf8',timeout:8000});
+  assert.equal(proof.parent_available,true);
+ } finally {await new Promise(resolve=>server.close(resolve));}
+});
 
 const fixture=()=>({stage:'passed',scope:'explicit unit fixture; not container acceptance',fresh_empty:true,owner_login_passed:true,database_isolation:true,restored_rows_and_sequences_match:true,restored_database_permissions_match:true,restored_application_files_match:true,restored_owner_login_passed:true,source_unchanged:true,dump_sha256:'a'.repeat(64)});
 

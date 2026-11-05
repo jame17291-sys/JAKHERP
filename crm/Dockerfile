@@ -8,7 +8,10 @@ COPY --chown=root:root server ./server
 COPY --chown=root:root public ./public
 COPY --chown=root:root bin ./bin
 # An empty named volume takes this folder's owner on first use.
-RUN mkdir -p /data && chown node:node /data && chmod 700 /data
+# A root-owned release may be extracted with umask 077. COPY preserves those
+# modes; normalize code read/traverse access before switching to Node's UID.
+RUN chmod -R a+rX /app \
+    && mkdir -p /data && chown node:node /data && chmod 700 /data
 USER node
 EXPOSE 8090
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

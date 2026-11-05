@@ -1,10 +1,23 @@
 // Synthetic managed-onboarding rehearsal. No live OPS, email, payments or cloud APIs.
 import assert from 'node:assert/strict';
-import {spawnSync} from 'node:child_process';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import {writeFileSync,mkdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {startCrm,submission} from '../tests/helpers.mjs';
+
+const execFileAsync=promisify(execFile);
+export async function runProvisioningProcess(command,args,options) {
+ try {
+  const child=await execFileAsync(command,args,options);
+  if(child.stderr)process.stderr.write(child.stderr);
+  return JSON.parse(child.stdout);
+ } catch(error) {
+  if(error.stderr)process.stderr.write(error.stderr);
+  throw error;
+ }
+}
 
 export async function rehearseOnboarding(provision) {
 assert.equal(typeof provision,'function');
@@ -55,10 +68,7 @@ try{
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const image=process.argv[process.argv.indexOf('--image')+1];assert.match(image||'',/^sha256:[a-f0-9]{64}$/);
  const proof=await rehearseOnboarding(async()=>{
-  const container=spawnSync('python3',['-B','scripts/check_fresh_customer_container.py','--image',image],{cwd:resolve('..'),encoding:'utf8',maxBuffer:8*1024*1024,timeout:35*60*1000});
-  if(container.stderr)process.stderr.write(container.stderr);
-  assert.equal(container.status,0,'Fresh-container rehearsal failed');
-  return JSON.parse(container.stdout);
+  return runProvisioningProcess('python3',['-B','scripts/check_fresh_customer_container.py','--image',image],{cwd:resolve('..'),encoding:'utf8',maxBuffer:8*1024*1024,timeout:35*60*1000});
  });
  mkdirSync('../work',{recursive:true});writeFileSync('../work/customer-onboarding-proof.json',JSON.stringify(proof,null,2)+'\n',{mode:0o600});console.log(JSON.stringify(proof,null,2));
 }
