@@ -27,7 +27,8 @@ def run(image):
         for _ in range(30):
             result=call(['docker','exec',name,'node','-e',health],check=False)
             if result.returncode==0:
-                proof={'status':'passed','image':image,'health':json.loads(result.stdout),'scope':'empty synthetic CRM container; production restrictions; no live volume or external network'}
+                assert result.stdout.strip()=='ok','Unexpected health response'
+                proof={'status':'passed','image':image,'health':result.stdout.strip(),'scope':'empty synthetic CRM container; production restrictions; no live volume or external network'}
                 print(json.dumps(proof,indent=2));return proof
             state=json.loads(call(['docker','inspect','--format','{{json .State}}',name]).stdout)
             if not state['Running']:break
