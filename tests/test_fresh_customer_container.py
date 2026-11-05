@@ -11,6 +11,18 @@ M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
 
 
 class FreshCustomerContainer(unittest.TestCase):
+    def test_stopped_app_remains_selectable_for_its_matched_backup(self):
+        def compose(*args,**kwargs):
+            # Model Compose's default exclusion of stopped containers.
+            identity='a'*64 if '--all' in args else ''
+            return subprocess.CompletedProcess(args,0,identity+'\n','')
+        self.assertEqual(M.selected_container_id(compose,'app'),'a'*64)
+
+    def test_missing_or_ambiguous_containers_stop_before_copy(self):
+        for identity in ['', 'a'*64+'\n'+'b'*64, 'not-a-container-id']:
+            with self.subTest(identity=identity),self.assertRaises(RuntimeError):
+                M.selected_container_id(lambda *a,**k:subprocess.CompletedProcess(a,0,identity,''),'app')
+
     def test_http_target_is_the_selected_customers_private_bridge(self):
         networks={'customer_private':{'IPAddress':'172.24.0.3'},'other_private':{'IPAddress':'172.25.0.3'}}
         self.assertEqual(M.bridge_http_base(networks,'customer_private'),'http://172.24.0.3:8069')

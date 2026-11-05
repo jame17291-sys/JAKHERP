@@ -51,6 +51,14 @@ def bridge_http_base(networks, network):
     return f'http://{address}:8069'
 
 
+def selected_container_id(compose, service):
+    # Backup intentionally stops the app. Compose ps without --all omits it.
+    identity=compose('ps','--all','-q',service,capture_output=True,text=True).stdout.strip()
+    if not re.fullmatch(r'[a-f0-9]{64}',identity):
+        raise RuntimeError('Expected exactly one container in the selected synthetic project')
+    return identity
+
+
 def digest(path):
     value=hashlib.sha256()
     with path.open('rb') as stream:
@@ -84,7 +92,7 @@ def run(image):
     override.write_text(json.dumps({'services':{'app':{'image':image,'pull_policy':'never','restart':'no'},'db':{'restart':'no'}},'networks':{'private':{'internal':True}}}))
     command=['docker','compose','--project-name',project,'-f',str(ROOT/'deploy/compose.yaml'),'-f',str(override)]
     def compose(*args,**kwargs):return checked(command+list(args),env=env,**kwargs)
-    def cid(service):return compose('ps','-q',service,capture_output=True,text=True).stdout.strip()
+    def cid(service):return selected_container_id(compose,service)
     database_container=None
     def sql(query,db=None):
         nonlocal database_container
@@ -167,7 +175,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         recovery_command=command.copy();recovery_command[recovery_command.index('--project-name')+1]=recovery_project
         def recovery_compose(*args,**kwargs):return checked(recovery_command+list(args),env=env,**kwargs)
         recovery_compose('up','-d','db',stdout=subprocess.DEVNULL)
-        recovery_db=recovery_compose('ps','-q','db',capture_output=True,text=True).stdout.strip()
+        recovery_db=selected_container_id(recovery_compose,'db')
         for _ in range(120):
             ready=checked(['docker','exec',recovery_db,'pg_isready','-h','127.0.0.1','-U','jakh_cluster_admin'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
             if ready.returncode==0:break
@@ -186,7 +194,7 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
         assert recovery_sql(f"SELECT has_database_privilege('jakh_other_customer','{database}','CONNECT')",'postgres')=='f'
         proof['stage']='restored-owner-access'
         recovery_compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
-        recovered_app=recovery_compose('ps','-q','app',capture_output=True,text=True).stdout.strip()
+        recovered_app=selected_container_id(recovery_compose,'app')
         base=endpoint(recovered_app,recovery_project)
         for _ in range(120):
             try:
