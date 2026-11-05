@@ -270,14 +270,30 @@ reserved in `deploy/release/tenant_records.py`, so no customer system can take
   `sudo python3 deploy/release/tenant.py --tenant ops retire-undo`: the ops ERP serves
   `ops.jakh.net` and the enquiries again. Enquiries received by the CRM meanwhile stay in
   the CRM (Settings → Your data → Enquiries CSV).
-- **A CRM update that misbehaves:** `sudo python3 deploy/release/crm_release.py update-rollback`.
+- **A CRM update that misbehaves:** use the current source helper, then
+  `sudo python3 deploy/release/crm_release.py update-rollback`. It checks the
+  previous image's supported schema against the data through a read-only,
+  network-isolated probe before removing the live container. If the database is
+  newer, image-only rollback is refused; restore its matching pre-upgrade backup
+  only in a reviewed recovery window after preserving any later writes.
+
+  The 5 November OPS update applied the previously pending migration 11 → 12
+  (nullable subscription AI-state columns). CRM 3.1.0/schema 12 is running with
+  checked SQL/JSON backup and restore evidence. The retained CRM 3.0.0 image
+  supports schema 11 and cannot directly use the schema 12 database. Archived
+  older release helpers do not contain the new pre-removal guard; do not use
+  their image-only rollback for this upgrade.
 
 ## Later CRM releases
 
 Ship the new checkout as in step 1, then on the VM
 `sudo python3 deploy/release/crm_release.py update`: backup first, the new image on the
-same volume, health and gateway checks, the previous container back on failure (kept
-stopped as `jakh-crm-previous` otherwise).
+same volume, health and gateway checks. Before any live stop, the new image must
+start offline against a copy of the checked/off-VM backup. On failure, the previous
+container is used only if its schema supports the current data. If schema
+compatibility is unknown or the data is newer, current data/new container and
+the previous image are preserved for reviewed recovery. Successful updates keep
+the prior image stopped as `jakh-crm-previous`.
 
 ## Restoring a backup
 

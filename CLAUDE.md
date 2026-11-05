@@ -16,7 +16,7 @@ USD 10 was owner-authenticated and unchanged. **All six Linux CI jobs passed** a
 `e9b54f3`, including private-source CRM/ERP builds, native/RTL/PDF checks and the
 complete synthetic enquiry-to-implementation-acceptance journey with fresh
 customer enrollment, isolation, matched backup/restore and recovered owner login.
-119 CRM tests pass; the offline OPS update gate has 29 targeted passing tests.
+119 CRM tests pass; the offline OPS update gate has 35 targeted passing tests.
 
 The first owner-operated OPS update failed startup health and rolled back to the
 healthy prior CRM. Its offline backup-copy probe reproduced EACCES. Private archive
@@ -25,13 +25,24 @@ read/traverse permissions while data/secrets stay private. CI reproduces that ol
 failure, then proves the corrected CRM healthy. The updater now must pass an
 offline check against a COPY of its checked off-VM backup before stopping live OPS.
 
-**Await the corrected owner handoff result**: helper commit `f35cd91`, source
-`3ef8ddc`, target CRM tag `jakh-crm:7a651a90cca8`. Direct agent SSH is blocked by
-automatic approval review. The last browser check still showed OPS 3.0.0 / USD 10;
-do not claim 3.1.0 activation enforcement live without the update/backup/restore
-receipt and refreshed browser check. Never repeat the failed initial handoff.
-Existing records/prices and the retained local ERP preview were preserved. See the
-readiness handover for the exact continuation point.
+**OPS 3.1.0 is live and browser-verified at USD 10.** The owner ran corrected
+helper `f35cd91` / source `3ef8ddc`: offline candidate health passed, preflight
+backup stayed unchanged, update/gateway checks passed, the prior image was kept,
+and new off-VM SQL/JSON backup and restore checks passed (integrity OK, zero FK
+problems, same records). Update receipt: 2026-11-05 09:13:26 UTC. Live image is
+`sha256:3b95c144cefdc832db1ef112745b6e476658df81b47f864a7daaf1b66eeb3dd7`,
+tag `jakh-crm:7a651a90cca8`. No live demo/company records were reseeded.
+
+The rollout also applied previously pending migration **11 → 12**, adding nullable
+subscription AI-state columns. Activation itself added no migration, but the
+release was not schema-neutral. The old CRM 3.0.0 image cannot directly read the
+schema 12 DB. Matching pre-upgrade backup is retained; current schema 12 SQL/JSON
+restoration passed. Current source now refuses incompatible/unknown code-only
+rollback before removal; archived `3ef8ddc` maintenance code predates that guard.
+Use current source for future maintenance, never the old image directly against
+newer data. Direct agent SSH remains blocked by automatic approval review; VM
+commands remain owner-run. Existing records/prices and local ERP preview were
+preserved. See the readiness handover for the accepted evidence.
 
 
 The owner approved the NetSuite-inspired improvements and selected **prepare draft

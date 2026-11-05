@@ -7,7 +7,7 @@
     "price_usd_per_user_per_month": 10,
     "verified_in_owner_authenticated_settings": true,
     "settings_changed": false,
-    "activation_update_deployed": null,
+    "activation_update_deployed": true,
     "failed_update_rolled_back_healthy": true,
     "offline_candidate_probe": {
       "candidate_image": "sha256:78c1f78e68923b031d8d20b606dc45d429e40a3f3f617344ea197b44b7b7c136",
@@ -20,17 +20,50 @@
       "source_backup_unchanged": true,
       "live_health_after": true
     },
-    "last_browser_observed_version": "3.0.0",
-    "corrected_handoff_result": "awaiting owner",
+    "last_browser_observed_version": "3.1.0",
+    "corrected_handoff_result": "passed",
     "helper_commit": "f35cd91d073245f38c34c0e4f947229b98de5ff1",
     "helper_sha256": "1bcb38f68ed38c594a34d034e7004f0684797cdf5025f15e5d314ff209d22383",
-    "expected_new_crm_tag": "jakh-crm:7a651a90cca8"
+    "expected_new_crm_tag": "jakh-crm:7a651a90cca8",
+    "version": "3.1.0",
+    "image": "sha256:3b95c144cefdc832db1ef112745b6e476658df81b47f864a7daaf1b66eeb3dd7",
+    "tag": "jakh-crm:7a651a90cca8",
+    "update_at_utc": "2026-11-05T09:13:26.839895+00:00",
+    "schema_from": 11,
+    "schema": 12,
+    "prior_image_retained": true,
+    "prior_image_schema_compatible": false,
+    "preflight": {
+      "candidate_health": true,
+      "source_backup_unchanged": true,
+      "live_health_after": true,
+      "backup_sha256": "f343ea047dc8054c6dedc82245e12ad79382fd32d0fa9f8ae4aa2478c578b6c3",
+      "error_codes": []
+    },
+    "post_update_recovery": {
+      "backup_at_utc": "2026-11-05T09:13:32.631733+00:00",
+      "restore_at_utc": "2026-11-05T09:13:38.061477+00:00",
+      "off_vm_copy_checked": true,
+      "integrity": "ok",
+      "foreign_key_problems": 0,
+      "file_contents_match": true,
+      "json": "restored, same records",
+      "schema_from": 12,
+      "schema": 12,
+      "existing_enquiries_preserved": 5,
+      "existing_companies_preserved": 1,
+      "existing_contacts_preserved": 1,
+      "no_live_test_subscriptions_created": true
+    },
+    "rollback_note": "Previous image supports schema 11; code-only rollback with schema 12 is unsafe. Matching pre-upgrade backup must be restored in a reviewed recovery window. New source guards this; archived deployment helpers do not.",
+    "rollback_guard": "Current repository maintenance helper checks exact schema equality with an offline read-only probe before manual/automatic image swap; incompatible or unknown data stays preserved. Archived deployed helpers predate this guard."
   },
   "local_tests": {
     "python_passed": 584,
     "python_skipped": 0,
     "crm_passed": 119,
-    "crm_update_gate_tests_passed": 29
+    "crm_update_gate_tests_passed": 29,
+    "crm_release_tests_passed": 35
   },
   "native_fresh_customer": {
     "scope": "isolated freshly enrolled native customer B",

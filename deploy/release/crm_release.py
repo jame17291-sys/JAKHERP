@@ -27,13 +27,14 @@ Run on the VM as root from the shipped checkout:  sudo python3 deploy/release/cr
                   throwaway container of the live image (no network, nothing mounted from the live volume):
                   integrity, foreign keys, attachment hashes, and the JSON export restored into an empty
                   CRM with the same records; failures are emailed like backup failures
-  update          a newer CRM from this checkout: backup, new image and container on the same volume,
-                  health and gateway checks; on failure the previous container runs again.
+  update          checked/off-VM backup and offline candidate preflight, then the new image on
+                  the same volume; health/gateway checks. Code rollback requires a compatible
+                  data schema; newer/unknown data is preserved for reviewed recovery.
                   --restart: the same image again, after its settings changed (stripe)
   stripe          card payments: the Stripe secret key and webhook signing secret, typed into hidden
                   prompts and kept root-only in /var/lib/jakh-crm/stripe.env (never printed);
                   --remove turns card payments off. Then: update --restart
-  update-rollback the previous container again (only while the database schema is unchanged)
+  update-rollback the previous image only after its schema capacity is checked read-only
   status          read-only
 Receipts (counts and hashes, no personal data) and private files are in /var/lib/jakh-crm (root only).
 """
@@ -715,6 +716,26 @@ def candidate_preflight(tag, backup_info, environment):
     return proof
 
 
+def rollback_schema_state(image):
+    """Inspect schema capacity and current data through an offline, read-only probe."""
+    require(re.fullmatch(r'sha256:[a-f0-9]{64}', image or ''), 'Rollback needs an immutable local image')
+    out('docker', 'volume', 'inspect', VOLUME)  # Never implicitly create a data volume.
+    code = """import {SCHEMA_VERSION} from './server/db.mjs';
+import {DatabaseSync} from 'node:sqlite';
+const db=new DatabaseSync('/rollback-data/crm.sqlite',{readOnly:true});
+console.log(JSON.stringify({image_schema:SCHEMA_VERSION,database_schema:db.prepare('PRAGMA user_version').get().user_version}));db.close();"""
+    raw = out('docker', 'run', '--rm', '--pull', 'never', '--network', 'none', '--read-only', '--user', '1000:1000',
+              '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--memory', '256m', '--pids-limit', '64',
+              '--mount', 'type=volume,src=%s,dst=/rollback-data,readonly' % VOLUME,
+              '--entrypoint', 'node', image, '--input-type=module', '-e', code)
+    value = json.loads(raw.splitlines()[-1])
+    require(all(type(value.get(key)) is int and value[key] >= 0 for key in ('image_schema', 'database_schema')),
+            'Could not verify rollback schema compatibility')
+    # A lower schema would also trigger migrations when the image starts: that
+    # is not an image-only rollback. Require the exact existing schema version.
+    return {**value, 'compatible': value['database_schema'] == value['image_schema']}
+
+
 def stage_update(args):
     release, _gateway_config = modules()
     read_receipt('install')
@@ -745,6 +766,15 @@ def stage_update(args):
             failed = sorted(key for key, value in results.items() if value is not True)
             require(not failed, 'gateway checks failed (%s)' % ', '.join(failed))
     except Stop as error:
+        try:
+            compatibility = rollback_schema_state(current)
+        except Exception:
+            raise Stop('Update failed (%s); schema compatibility is unknown. Current data/new container and previous image were preserved; inspect before recovery.' % error) from None
+        if not compatibility['compatible']:
+            receipt('update-schema-hold', {'from_image': current, 'image': image, 'backup': done['destination'],
+                    **compatibility, 'current_container_retained': CONTAINER, 'previous_kept_stopped': PREVIOUS})
+            raise Stop('Update failed (%s); database schema %s differs from previous image schema %s. Data/new container were preserved; recovery requires the matching schema/backup and a reviewed window.' %
+                       (error, compatibility['database_schema'], compatibility['image_schema']))
         run('docker', 'rm', '--force', CONTAINER, check=False)
         run('docker', 'rename', PREVIOUS, CONTAINER)
         run('docker', 'update', '--restart', 'unless-stopped', CONTAINER)
@@ -754,7 +784,11 @@ def stage_update(args):
 
 
 def stage_update_rollback(_args):
-    require(inspect(PREVIOUS), 'There is no previous CRM container')
+    previous = inspect(PREVIOUS)
+    require(previous, 'There is no previous CRM container')
+    compatibility = rollback_schema_state(previous['Image'])
+    require(compatibility['compatible'], 'Image-only rollback refused: database schema %s differs from previous image schema %s. Live CRM was not stopped; recovery needs the matching schema/backup.' %
+            (compatibility['database_schema'], compatibility['image_schema']))
     run('docker', 'rm', '--force', CONTAINER, check=False)
     run('docker', 'rename', PREVIOUS, CONTAINER)
     run('docker', 'update', '--restart', 'unless-stopped', CONTAINER)
