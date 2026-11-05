@@ -24,7 +24,16 @@ export function log(ctx, kind, body, links) {
 export function activities(ctx, column, id) {
   return all(ctx.db, `SELECT activities.*, users.name AS user_name, deals.title AS deal_title FROM activities
     LEFT JOIN users ON users.id = activities.user_id LEFT JOIN deals ON deals.id = activities.deal_id
-    WHERE activities.${column} = ? ORDER BY activities.occurred_at DESC, activities.id DESC LIMIT 500`, id);
+    WHERE activities.${column} = ? ORDER BY activities.occurred_at DESC, activities.id DESC LIMIT 500`, id).map(row => {
+    // Keep structured audit evidence in storage/export; present readable history in the app.
+    if (row.kind === 'system' && row.body.startsWith('Activation review: ')) {
+      try {
+        const event=JSON.parse(row.body.slice('Activation review: '.length));
+        if(event.schema===1) return {...row,body:`Activation review: ${event.exception_reason ? 'Documented exception approved' : 'Accepted order and full first payment verified'} by ${event.actor_name || event.actor_role}. Service starts ${event.start_date}.`};
+      } catch { /* Historical or nonmatching system text remains readable as stored. */ }
+    }
+    return row;
+  });
 }
 
 export function like(q) {

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {startCrm} from './helpers.mjs';
+import {exportAll,restoreAll} from '../server/backup.mjs';
+import {lifecycle} from '../server/lifecycle.mjs';
 import {openDatabase,setSetting} from '../server/db.mjs';
 import {join} from 'node:path';
 
@@ -88,4 +90,22 @@ test('new pricing defaults are USD 10; negotiated quotations and saved settings 
    assert.equal(c.db.prepare("SELECT value FROM settings WHERE key='default_price_cents'").get().value,'1200');
    assert.equal((await c.request('GET',`/api/quotes/${c.q}`)).data.lines[0].unit_cents,700);
  }finally{await c.stop();}
+});
+
+test('activation evidence survives JSON backup restore even when the original staff account is absent',async()=>{
+ const c=await setup({accepted:false});let restored;
+ try{
+   await c.activate({override:true,override_reason:'Approved initial implementation on documented credit terms.'});
+   const before=(await c.record()).lifecycle.activation_events[0];
+   restored=openDatabase(join(c.folder,'restored.sqlite'));
+   restoreAll(restored,exportAll(c.db,Date.now()));
+   const sub=restored.prepare('SELECT * FROM subscriptions WHERE id=?').get(c.sub);
+   const after=lifecycle({db:restored,now:Date.now()},sub).activation_events[0];
+   assert.equal(after.actor_id,before.actor_id);assert.equal(after.actor_name,before.actor_name);
+   assert.equal(after.exception_reason,before.exception_reason);
+   assert.equal(after.missing_conditions,before.missing_conditions);
+   assert.equal(restored.prepare("SELECT user_id FROM activities WHERE body LIKE 'Activation review: %'").get().user_id,null);
+   const visible=(await c.record()).activities.find(x=>x.body.startsWith('Activation review:'));
+   assert.doesNotMatch(visible.body,/schema|actor_user_id/);
+ }finally{restored?.close();await c.stop();}
 });

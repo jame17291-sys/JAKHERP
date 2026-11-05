@@ -127,7 +127,7 @@ export function lifecycle(ctx, sub) {
   return {
     tenant: name, record: tenantRecord(company, contact, name), tasks, checks: auto, usage,
     activation_events: all(ctx.db, "SELECT id,body,user_id,occurred_at FROM activities WHERE subscription_id=? AND kind='system' AND body LIKE 'Activation review: %' ORDER BY id DESC", sub.id).flatMap(row => {
-      try { const event=JSON.parse(row.body.slice('Activation review: '.length)); return event.schema === 1 ? [{...event,id:row.id,actor_id:row.user_id,occurred_at:row.occurred_at}] : []; }
+      try { const event=JSON.parse(row.body.slice('Activation review: '.length)); return event.schema === 1 ? [{...event,id:row.id,actor_id:event.actor_user_id ?? row.user_id,occurred_at:row.occurred_at}] : []; }
       catch { return []; }
     }),
     latest_usage: usage[0] || null, over_contract: Boolean(usage[0] && usage[0].active_users > sub.users),
@@ -155,7 +155,7 @@ export function activate(ctx, id, input) {
     const termEnd = monthsLater(values.start_date, values.term_months);
     update(ctx.db, 'subscriptions', id, version, { status: 'active', start_date: values.start_date, term_months: values.term_months, term_end: termEnd,
       activated_at: sub.activated_at || iso(ctx) }, iso(ctx));
-    log(ctx, 'system', 'Activation review: '+JSON.stringify({schema:1,actor_role:ctx.user.role,
+    log(ctx, 'system', 'Activation review: '+JSON.stringify({schema:1,actor_user_id:ctx.user.id,actor_name:ctx.user.name,actor_role:ctx.user.role,
       order_id:evidence.order_id,invoice_id:evidence.invoice_id,missing_conditions:JSON.stringify(missing),
       exception_reason:override ? reason : null,start_date:values.start_date,term_months:values.term_months}),
       {company_id:sub.company_id,subscription_id:id});

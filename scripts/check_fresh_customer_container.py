@@ -74,22 +74,24 @@ def run(image):
     def cid(service):return compose('ps','-q',service,capture_output=True,text=True).stdout.strip()
     def sql(query,db=None):
         return checked(['docker','exec',cid('db'),'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
-    def fingerprint(db):
+    def fingerprint(db,query=None):
+        query=query or sql
         # All public rows and sequences, including credentials/configuration, are hashed privately.
-        tables=sql("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename",db).splitlines()
+        tables=query("SELECT tablename FROM pg_tables WHERE schemaname='public' ORDER BY tablename",db).splitlines()
         result={}
         for table in tables:
             assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',table)
-            result[table]=sql(f'''SELECT count(*)||':'||md5(coalesce(string_agg(to_jsonb(t)::text, E'\\n' ORDER BY to_jsonb(t)::text COLLATE "C"),'')) FROM "{table}" t''',db)
-        for name in sql("SELECT sequencename FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename",db).splitlines():
+            result[table]=query(f'''SELECT count(*)||':'||md5(coalesce(string_agg(to_jsonb(t)::text, E'\\n' ORDER BY to_jsonb(t)::text COLLATE "C"),'')) FROM "{table}" t''',db)
+        for name in query("SELECT sequencename FROM pg_sequences WHERE schemaname='public' ORDER BY sequencename",db).splitlines():
             assert re.fullmatch(r'[a-zA-Z_][a-zA-Z_0-9]*',name)
-            result['sequence:'+name]=sql(f"SELECT last_value::text||':'||is_called::text FROM \"{name}\"",db)
+            result['sequence:'+name]=query(f"SELECT last_value::text||':'||is_called::text FROM \"{name}\"",db)
         return result
     proof={'stage':'started','scope':'isolated synthetic Docker customer only','image':image,'project':project,'deployed':False}
+    recovery_command=None
     try:
         compose('up','-d','db',stdout=subprocess.DEVNULL)
         for _ in range(120):
-            if checked(['docker','exec',cid('db'),'pg_isready','-U','jakh_cluster_admin'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False).returncode==0:break
+            if checked(['docker','exec',cid('db'),'pg_isready','-h','127.0.0.1','-U','jakh_cluster_admin'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False).returncode==0:break
             time.sleep(1)
         else:raise RuntimeError('Fresh PostgreSQL did not become ready')
         proof['stage']='fresh-initialization'
@@ -135,20 +137,45 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
             return checked(['docker','run','--rm','--network','none','--mount',f'type={kind},src={source},dst=/data,readonly','--entrypoint','python',image,'-c',store_inventory],capture_output=True,text=True).stdout.strip()
         original_files=inventory(volume)
         assert inventory(str(data),'bind')==original_files,'Saved application checkpoint differs from stopped source'
-        recovered=database+'_restore'
-        sql(f'CREATE DATABASE "{recovered}" OWNER "{role}" TEMPLATE template0','postgres')
-        sql(f'REVOKE ALL ON DATABASE "{recovered}" FROM PUBLIC','postgres')
-        with dump.open('rb') as stream:checked(['docker','exec','-i',cid('db'),'pg_restore','-U','jakh_cluster_admin','--exit-on-error','-d',recovered],stdin=stream)
-        assert fingerprint(recovered)==before
-        restored_volume=project+'_recovered_files'
-        checked(['docker','volume','create',restored_volume],stdout=subprocess.DEVNULL)
+        # Restore the same customer identity on a completely separate stack.
+        # Database name, enrollment marker and filestore path remain matched;
+        # no marker editing or re-enrollment of populated data is permitted.
+        recovery_project=project+'-restore'
+        recovery_command=command.copy();recovery_command[recovery_command.index('--project-name')+1]=recovery_project
+        def recovery_compose(*args,**kwargs):return checked(recovery_command+list(args),env=env,**kwargs)
+        recovery_compose('up','-d','db',stdout=subprocess.DEVNULL)
+        recovery_db=recovery_compose('ps','-q','db',capture_output=True,text=True).stdout.strip()
+        for _ in range(120):
+            ready=checked(['docker','exec',recovery_db,'pg_isready','-h','127.0.0.1','-U','jakh_cluster_admin'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
+            if ready.returncode==0:break
+            time.sleep(1)
+        else:raise RuntimeError('Recovery PostgreSQL did not become ready')
+        def recovery_sql(query,db=None):
+            return checked(['docker','exec',recovery_db,'psql','-X','-v','ON_ERROR_STOP=1','-U','jakh_cluster_admin','-d',db or database,'-At','-c',query],capture_output=True,text=True).stdout.strip()
+        assert recovery_sql("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")=='0'
+        with dump.open('rb') as stream:checked(['docker','exec','-i',recovery_db,'pg_restore','-U','jakh_cluster_admin','--exit-on-error','-d',database],stdin=stream)
+        assert fingerprint(database,recovery_sql)==before
+        recovery_compose('create','--no-build','app',stdout=subprocess.DEVNULL)
+        restored_volume=recovery_project+'_filestore'
         checked(['docker','run','--rm','--network','none','--mount',f'type=bind,src={data},dst=/source,readonly','--mount',f'type=volume,src={restored_volume},dst=/target','--entrypoint','python',image,'-c',"import shutil,os;from pathlib import Path;shutil.copytree('/source','/target',dirs_exist_ok=True);[os.chown(p,101,101) for p in [Path('/target'),*Path('/target').rglob('*')]]"],stdout=subprocess.DEVNULL)
         assert inventory(restored_volume)==original_files
-        assert sql(f"SELECT has_database_privilege('jakh_other_customer','{recovered}','CONNECT')",'postgres')=='f'
+        recovery_sql('CREATE ROLE jakh_other_customer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE','postgres')
+        assert recovery_sql(f"SELECT has_database_privilege('jakh_other_customer','{database}','CONNECT')",'postgres')=='f'
+        proof['stage']='restored-owner-access'
+        recovery_compose('up','-d','--no-build','app',stdout=subprocess.DEVNULL)
+        for _ in range(120):
+            try:
+                recovered_client,ok=authenticate(base,database,owner,password)
+                if ok:break
+            except (OSError,ValueError):pass
+            time.sleep(1)
+        else:raise RuntimeError('Restored owner sign-in failed')
+        restored_session=jsonrpc(recovered_client,base+'/web/session/get_session_info',{})
+        assert restored_session.get('result',{}).get('username')==owner
         assert fingerprint(database)==before,'Source changed during restore test'
         proof.update(stage='passed',fresh_empty=True,default_admin_removed=True,owner_login_passed=True,
                      database_isolation=True,reinitialization_refused=True,restored_rows_and_sequences_match=True,
-                     restored_application_files_match=True,source_unchanged=True,dump_sha256=digest(dump),
+                     restored_application_files_match=True,restored_owner_login_passed=True,source_unchanged=True,dump_sha256=digest(dump),
                      application_files_sha256=hashlib.sha256(original_files.encode()).hexdigest())
         (directory/'proof.json').write_text(json.dumps(proof,indent=2)+'\n')
         print(json.dumps(proof,indent=2))
@@ -162,6 +189,8 @@ p=Path('/data');print(json.dumps({str(x.relative_to(p)):hashlib.sha256(x.read_by
             print(log.name+':\n'+tail,file=sys.stderr)
         raise
     finally:
+        if recovery_command:
+            subprocess.run(recovery_command+['stop','app','db'],env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=False)
         compose('stop','app','db' ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 
 

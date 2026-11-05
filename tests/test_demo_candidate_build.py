@@ -71,6 +71,14 @@ class CandidateBuild(unittest.TestCase):
         real_run = subprocess.run
         with tempfile.TemporaryDirectory() as tmp:
             parent = Path(tmp)
+            checkout = parent/'fixture';checkout.mkdir()
+            feature = checkout/'addons/jakh_operations/models/project_workspace.py'
+            feature.parent.mkdir(parents=True);feature.write_text('# isolated Git archive fixture\n')
+            (checkout/'deploy').mkdir();(checkout/'deploy/Dockerfile').write_text('FROM scratch\n')
+            real_run(['git','init','--quiet',str(checkout)],check=True)
+            real_run(['git','-C',str(checkout),'add','.'],check=True)
+            real_run(['git','-C',str(checkout),'-c','user.name=Synthetic Test','-c','user.email=fixture@example.invalid','-c','commit.gpgsign=false','commit','--quiet','-m','Synthetic build fixture'],check=True)
+            fixture_commit=subprocess.check_output(['git','-C',str(checkout),'rev-parse','HEAD'],text=True).strip()
             def execute(args, **kwargs):
                 if args[0] == 'git':
                     return real_run(args, **kwargs)
@@ -80,9 +88,9 @@ class CandidateBuild(unittest.TestCase):
                 elif args[:3] == ['docker', 'image', 'inspect']:
                     value = 'sha256:' + 'c'*64
                 return subprocess.CompletedProcess(args, 0, value, '')
-            with patch.object(M, 'run', side_effect=execute), patch.object(M.shutil, 'disk_usage', return_value=Mock(free=20*1024**3)), patch.object(M, 'verify_image', side_effect=RuntimeError('candidate validation failed')), patch.object(M, 'export_image') as export:
+            with patch.object(M, 'SOURCE', fixture_commit), patch.object(M, 'run', side_effect=execute), patch.object(M.shutil, 'disk_usage', return_value=Mock(free=20*1024**3)), patch.object(M, 'verify_image', side_effect=RuntimeError('candidate validation failed')), patch.object(M, 'export_image') as export:
                 with self.assertRaisesRegex(RuntimeError, 'validation failed'):
-                    M.build(ROOT, parent)
+                    M.build(checkout, parent)
                 export.assert_not_called()
             contexts = list(parent.glob('jakh-demo-r17-*/source'))
             self.assertEqual(len(contexts), 1)

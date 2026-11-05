@@ -35,7 +35,7 @@ try{
  // This explicit operator action provisions the isolated environment. OPS itself never executes remote shell commands.
  const environment=await provision();
  assert.equal(environment.stage,'passed');
- for(const key of ['fresh_empty','owner_login_passed','database_isolation','restored_rows_and_sequences_match','restored_application_files_match','source_unchanged'])assert.equal(environment[key],true,key);
+ for(const key of ['fresh_empty','owner_login_passed','database_isolation','restored_rows_and_sequences_match','restored_application_files_match','restored_owner_login_passed','source_unchanged'])assert.equal(environment[key],true,key);
  proof.environment=environment;
  proof.stages.push('fresh database and owner enrolled; owner sign-in and isolation passed','matched database/files backup restored and reconciled');
  c=await record();
