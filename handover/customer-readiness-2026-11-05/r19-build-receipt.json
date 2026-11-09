@@ -1020,8 +1020,10 @@
   "readability_correction": {
     "implemented_in_source": true,
     "verification": "handover/readability-2026-11-09/verification.json",
-    "hosted_preview_updated": false,
+    "hosted_preview_updated": true,
     "public_cutover_performed": false,
-    "note": "Browser findings addressed in later source patch; accepted original R19 image does not include the patch. Owner-operated small derived-image update and host browser confirmation pending."
+    "note": "Authenticated hosted private browser now shows patched attention panel, readable amounts, cleaned company name and revised banner. Owner interrupted terminal and retry refused the old-container guard. Need existing completion receipt/status only, no updater rerun.",
+    "hosted_browser_confirmation": true,
+    "vm_completion_receipt_received": false
   }
 }

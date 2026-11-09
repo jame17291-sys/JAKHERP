@@ -9,8 +9,11 @@ truthful pending-approval values and sample-label/task refinement. See
 `handover/readability-2026-11-09/README.md`.
 All 16 frontend suites, compiled/native restored-fixture checks and five private
 update guard/rollback/manifest tests pass. Actual local browser confirmed English/Arabic
-presentation. The HOSTED private copy still has the original R19 UI until the
-owner runs the pinned `deploy/release/run_private_preview_readability.sh`.
+presentation. The HOSTED private copy now independently shows the applied UI correction.
+The owner interrupted the terminal and the retry correctly refuses the original
+image guard; do not rerun or bypass it. Obtain the saved VM completion receipt
+and running image/status in a read-only owner-operated check before final host
+acceptance. The private app responds and no restoration is currently indicated.
 Do not ship the original R19 image as though these new product changes are in it.
 No public ERP/OPS/website change or cutover has occurred. Direct agent SSH remains
 blocked; VM execution is owner-operated. Preserve the signed-in private tab.

@@ -65,8 +65,9 @@ Versions: operations `20.0.6.20.0`, branding `20.0.1.15.0`.
 
 ## Hosted status / owner step
 
-The already-open hosted private preview still uses the accepted original R19
-image until the owner runs the pinned `run_private_preview_readability.sh`.
+The hosted private preview now displays the applied correction. See the latest
+browser follow-up below; the VM completion receipt is still pending. The owner
+ran the pinned `run_private_preview_readability.sh`.
 The tool derives a small local image from that R19 base, verifies the original
 runtime manifest, updates the changed-file hashes and records the exact source
 overlay. It copies only the listed
@@ -79,8 +80,8 @@ No new 445MB image upload or new preview creation is needed.
 The operation refuses any target other than the exact retained preview. Failure
 restores the old application AND its matched database/files checkpoint, rather
 than treating a source rollback as a database rollback. Private diagnostics and
-receipts remain on the VM. The derived image/build, host update and subsequent
-browser confirmation remain pending owner execution. This update does not perform
+receipts remain on the VM. The exact derived image/build and saved VM receipt await owner confirmation;
+authenticated browser presentation has been independently confirmed. This update does not perform
 public cutover or establish original SQL owner/ACL recovery.
 
 After success, refresh the existing private-preview tab and use the same review
@@ -88,3 +89,20 @@ credentials. Do not rerun the original account setup: its guard deliberately
 expects the old unmodified image. The original preview stop helper still checks
 lifecycle labels, but the retained `-before-readability` container/checkpoint also
 need deliberate cleanup only after review. Do not reset/recreate the copy.
+
+
+### Hosted browser follow-up — 9 November 2026
+
+The owner terminal history shows Ctrl+C during the first run and a later retry
+refused by the original-image/container guard. The first run's outcome must not
+be inferred from that retry alone. An independently reopened authenticated
+private preview DOES now show the patched red attention panel, whole monetary
+figures, cleaned JAKH Contracting LLC name and revised sample banner. Its figures
+match the previous hosted observations. This confirms presentation is applied
+and the private application responds. Do not rerun or weaken the old-container
+guard; the derived image is expected to fail that old identity check.
+
+The exact running image, retained checkpoint and completion receipt still need
+an owner-operated read-only status/receipt check. Do not claim full VM update
+acceptance or a public cutover from browser presentation alone. No restoration
+or new update is justified while this private preview is already responding.

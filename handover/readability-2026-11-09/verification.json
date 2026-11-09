@@ -36,5 +36,20 @@
     "skipped": 36,
     "failures": 0,
     "errors": 0
+  },
+  "hosted_browser_followup": {
+    "date": "2026-11-09",
+    "intended_patch_source": "2035dec4f0ef2aa418cd2787f602002325f3c17c",
+    "authenticated_private_preview_loaded": true,
+    "red_attention_panel_observed": true,
+    "whole_card_amounts_observed": true,
+    "company_label_cleaned": true,
+    "revised_sample_banner_observed": true,
+    "owner_terminal_interruption_observed": true,
+    "retry_refused_before_changes": true,
+    "retry_reason": "Validator requires original accepted R19 image and running exact original container; updated derived-image target is intentionally refused. Do not bypass or rerun updater.",
+    "vm_completion_receipt_received": false,
+    "final_host_update_acceptance_pending": true,
+    "public_cutover_performed": false
   }
 }
