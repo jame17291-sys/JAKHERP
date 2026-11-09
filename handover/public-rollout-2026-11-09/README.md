@@ -1,0 +1,58 @@
+# Authorized public R19 rollout and speed checks — 9 November 2026
+
+The owner has already authorized publishing the latest ERP demo to demo.jakh.net.
+Do not ask for the same publication approval again. The readability private update
+is complete; the actual public rollout still needs to be carried through. The
+owner specifically reports slow public-demo speed and requires performance checks
+as part of this release. Website R13 and OPS must remain in service.
+
+Accepted candidate: patched R19 image
+`sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a`,
+product source e9b54f34f2ae71900acfcbcee1db288a4c756327 plus readability source
+2035dec4f0ef2aa418cd2787f602002325f3c17c. Do not rebuild/upload the 445MB base.
+The retained private preview is a test configuration (one CPU cap, two workers,
+cron disabled, isolated PostgreSQL/Unix socket); its settings are not the final
+public runtime configuration. It also contains a preview-only review account
+which must not be copied as a new public account.
+
+## Concrete remaining work
+
+1. Compare current public and preview performance, VM CPU/memory/disk and DB
+   activity. Inspect actual mounted public gateway, backup and reset identities
+   without printing secrets or customer data. `inspect_public_upgrade_readiness.py`
+   is an owner-operated, read-only report for this purpose; its tests cover
+   redaction, wrong-host rejection and bounded read-only SQL/HTTP behavior.
+2. Prepare and rehearse a distinct R19 public release path using the accepted
+   image and current public data, preserving original users/credentials, Studio
+   records, native financial controls and original SQL role/ownership. The old
+   R15 controller is not an R19 cutover controller. Private normalized-role
+   restore evidence is not original-role recovery evidence.
+3. Take a fresh matched final database/files checkpoint, verify the original
+   application's restart and rollback path, then upgrade/switch the demo only.
+   Existing customer/OPS/website data and routing must not be replaced.
+4. Bind backups and the nightly reset golden copy to the new runtime/data so
+   reset cannot restore the old R14 schema. Preserve the original backup/image
+   until checks pass; source rollback alone does not roll back the database.
+5. Check actual public login, core signed-in workflows, governed English/Arabic
+   reports, access boundaries, websocket and response times after switch. A
+   technical demo release is not customer/statutory/SLA acceptance.
+
+## Initial measured baseline
+
+Small anonymous GET sample from the agent machine through Cloudflare, 9 Nov:
+login TTFB **534–1,356ms**, three concurrent logins **1,107–1,163ms**, no errors.
+This includes WAN, TLS and edge overhead; it is not server-only capacity proof.
+Two public font assets were served in 1,196–1,429ms and marked edge BYPASS despite
+immutable public cache headers. That alone does not establish a cache defect.
+
+The signed-in PUBLIC R14 dashboard refresh returned its native get_data request
+HTTP 200 with **2,357ms** response-header timing observed through CDP. No cookies,
+request headers, payloads or business record contents were saved. This is one
+sample in its existing multi-company owner scope, not a statistical percentile.
+Collect server-local and upgraded workflow measurements before asserting cause
+or improvement. Do not solve speed by caching private/session/RPC responses,
+weakening access rules, or guessing worker counts from an unrelated machine.
+
+Direct agent SSH remains blocked by earlier automatic approval review. VM
+inspection and final operations therefore need the owner-run Cloud Shell path.
+This is an access limitation, not missing user authorization to publish.

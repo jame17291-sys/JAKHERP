@@ -1,0 +1,88 @@
+{
+  "at_utc": "2026-11-09T12:49:56.613347+00:00",
+  "scope": "Public anonymous GETs from agent machine; includes WAN/TLS/Cloudflare. Login is not an authenticated dashboard benchmark. Three concurrent requests only. No writes.",
+  "sequential": [
+    {
+      "path": "/web/login",
+      "status": 200,
+      "ttfb_ms": 1356,
+      "total_ms": 1357,
+      "transfer_bytes": 3334,
+      "content_encoding": "gzip",
+      "edge_cache": "DYNAMIC",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/web/login",
+      "status": 200,
+      "ttfb_ms": 1083,
+      "total_ms": 1085,
+      "transfer_bytes": 3336,
+      "content_encoding": "gzip",
+      "edge_cache": "DYNAMIC",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/web/login",
+      "status": 200,
+      "ttfb_ms": 534,
+      "total_ms": 536,
+      "transfer_bytes": 3335,
+      "content_encoding": "gzip",
+      "edge_cache": "DYNAMIC",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/web/assets/33645ae/web.material_symbols_outlined.min.woff2",
+      "status": 200,
+      "ttfb_ms": 1371,
+      "total_ms": 1429,
+      "transfer_bytes": 38596,
+      "content_encoding": null,
+      "edge_cache": "BYPASS",
+      "cache_control": "public, max-age=31536000, immutable"
+    },
+    {
+      "path": "/web/assets/df23856/web.odoo_ui_icons.min.woff2",
+      "status": 200,
+      "ttfb_ms": 1147,
+      "total_ms": 1196,
+      "transfer_bytes": 39616,
+      "content_encoding": null,
+      "edge_cache": "BYPASS",
+      "cache_control": "public, max-age=31536000, immutable"
+    }
+  ],
+  "three_concurrent_logins": [
+    {
+      "path": "/web/login",
+      "status": 200,
+      "ttfb_ms": 1107,
+      "total_ms": 1109,
+      "transfer_bytes": 3333,
+      "content_encoding": "gzip",
+      "edge_cache": "DYNAMIC",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/web/login",
+      "status": 200,
+      "ttfb_ms": 1163,
+      "total_ms": 1164,
+      "transfer_bytes": 3333,
+      "content_encoding": "gzip",
+      "edge_cache": "DYNAMIC",
+      "cache_control": "no-cache"
+    },
+    {
+      "path": "/web/login",
+      "status": 200,
+      "ttfb_ms": 1148,
+      "total_ms": 1150,
+      "transfer_bytes": 3333,
+      "content_encoding": "gzip",
+      "edge_cache": "DYNAMIC",
+      "cache_control": "no-cache"
+    }
+  ]
+}

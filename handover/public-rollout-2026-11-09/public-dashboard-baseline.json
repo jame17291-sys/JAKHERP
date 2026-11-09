@@ -1,0 +1,11 @@
+{
+  "scope": "Authenticated public R14 dashboard refresh, observed browser response timing; no request headers, payloads, cookies or record contents saved",
+  "results": [
+    {
+      "path": "/web/dataset/call_kw/jakh.dashboard/get_data",
+      "status": 200,
+      "headerWaitMs": 2357.234,
+      "networkEncodedBytes": 2544
+    }
+  ]
+}
