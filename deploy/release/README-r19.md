@@ -396,3 +396,15 @@ The next owner transport is `run_demo_r19_preview.sh` from the full immutable
 source `25e5dc6400dfad99cf9cf9942c2e191598efcd52`. VM preview execution, actual owner
 password sign-in, browser workflows/visual report review and original SQL ACL
 recovery remain pending. Live demo is still r14; no cutover has occurred.
+
+### Owner VM preview stopped at image inspection
+
+The owner ran the corrected `25e5dc6` transport. All four payload checksums
+passed and the known prior upgrade failure matched. It then stopped with
+`Sandbox command failed: docker image inspect`, before the runtime-inventory
+phase and before creating a database sandbox. The terse failure does not say
+which of R19, PostgreSQL or the private gateway image inspections failed, or
+whether the daemon itself returned an error. No preview/cutover was established.
+Next is a read-only owner diagnostic of those three immutable IDs, current
+container status/free space and the already transferred archive's presence.
+Do not rebuild, re-upload, prune images or restart services based on a guess.

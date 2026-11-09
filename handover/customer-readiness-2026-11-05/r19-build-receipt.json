@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "137 local demo-tool tests and focused Linux gateway regression passed; owner VM execution pending",
+    "status": "Owner VM attempt stopped at an unspecified docker image inspect before database copy creation; read-only image diagnostics pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -409,5 +409,18 @@
     ],
     "customer_journey_step": "passed: fresh provisioning, owner access, matched backup and restore",
     "failed_step": "Private gateway preflight asserted a synthetic fixture image ID, not observed/verified runtime identity; no VM deployment"
+  },
+  "vm_private_preview_attempt": {
+    "evidence": "Owner-pasted Cloud Shell output received 9 November 2026",
+    "transport_source": "25e5dc6400dfad99cf9cf9942c2e191598efcd52",
+    "payload_hashes_verified": 4,
+    "previous_failure_signature_confirmed": true,
+    "result": "stopped: Sandbox command failed: docker image inspect",
+    "failure_before_database_sandbox_creation": true,
+    "runtime_inventory_probe_reached": false,
+    "private_preview_started": false,
+    "cutover_performed": false,
+    "failed_image_identity": "not yet known; inspect R19, PostgreSQL and preview gateway separately before repairing",
+    "next_action": "Owner-run read-only image inspection, running container status, free space and retained candidate archive presence"
   }
 }

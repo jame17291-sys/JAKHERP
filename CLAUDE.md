@@ -46,6 +46,14 @@ NGINX private login/database-block/websocket checks (200/403/101). Use that full
 source for the next owner transport `run_demo_r19_preview.sh`. This does not
 prove VM owner-password login, browser/PDF visual acceptance or original SQL ACL
 recovery; those remain pending.
+The owner ran that preview transport: all four payload hashes passed and the
+prior upgrade-failure signature matched, but it stopped with `Sandbox command
+failed: docker image inspect` before runtime inventory/sandbox creation. The
+message does not identify whether R19, PostgreSQL or the newly pinned private
+gateway inspect failed. Do not assume the ERP archive needs a rebuild/retransfer.
+Next: owner-run read-only inspection of those three image IDs, daemon/live
+container status, disk and retained candidate archive presence. No preview or
+cutover was established by this attempt.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
