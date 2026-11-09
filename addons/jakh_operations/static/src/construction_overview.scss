@@ -94,7 +94,7 @@
     .jakh-overview-header h1 { font-size: 29px; }
     .jakh-overview-tools { width: 100%; justify-content: space-between; }
     .jakh-company-pill { font-size: 11px; }
-    .jakh-overview-kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .jakh-overview-kpis { grid-template-columns: repeat(auto-fit, minmax(#{'min(100%, 230px)'}, 1fr)); gap: 12px; }
     .jakh-overview-kpi { padding: 16px 14px 12px; gap: 12px; border-radius: 13px; strong { font-size: 26px; } }
     .jakh-overview-kpi-link { font-size: 10px; }
     .jakh-overview-context { gap: 10px; }
@@ -108,3 +108,5 @@
 @media (prefers-reduced-motion: reduce) { .jakh-overview *, .jakh-overview *::before { transition: none !important; } }
 
 .jakh-overview-pagination { display: flex; justify-content: flex-end; gap: 8px; align-items: center; padding: 15px 24px; border-top: 1px solid #edf1f3; span { margin-inline-end: auto; color: #7b9299; font-size: 12px; } }
+
+.jakh-overview-kpi strong bdi { white-space: nowrap; }

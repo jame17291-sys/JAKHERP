@@ -93,3 +93,13 @@ body.o_web_client.jakh-sidebar-enabled .o_form_view .o_form_sheet {
     h1 .o_field_widget, h1 .o_input { font-size: inherit; font-weight: inherit; line-height: inherit; }
     .oe_title { margin-bottom: 20px; }
 }
+
+// Consistent severity, with borders and text as well as colour. Do not promote informational notices to errors.
+body.o_web_client.jakh-sidebar-enabled {
+    .o_form_view .alert { border-radius: 12px; padding: 16px 20px; line-height: 1.65; border-inline-start-width: 4px; }
+    .o_form_view .alert-danger { color: #852330; background: #fff0f1; border-color: #dfa0a8; border-inline-start-color: #b52d3d; }
+    .o_form_view .alert-warning { color: #765015; background: #fff8e9; border-color: #e7c986; border-inline-start-color: #aa741e; }
+    .o_form_view .alert-info { color: #255765; background: #eef7fa; border-color: #bad9e2; }
+    .o_form_view .o_horizontal_separator { font-size: 14px; font-weight: 650; padding-block: 10px; border-bottom: 1px solid #dce7e4; }
+    .o_form_view .o_form_label { color: #49646c; font-size: 13px; }
+}

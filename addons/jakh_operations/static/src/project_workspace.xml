@@ -17,19 +17,23 @@
         </header>
         <div t-if="!d.has_basis" class="jakh-project-notice">The project has no WBS calculation basis yet. Missing figures are shown as unavailable.</div>
         <div t-elif="!d.has_contract_basis" class="jakh-project-notice">Contract value and profit need an active or closed contract basis. Project cost remains available.</div>
+        <section t-if="this.needsAttention" class="jakh-project-attention" aria-label="Needs attention">
+          <header><span class="jakh-project-alert-icon" aria-hidden="true">!</span><div><h2>Needs attention</h2><p>Review these items, then follow the normal approval steps.</p></div></header>
+          <p t-if="d.cards.some(card => card.key === 'forecast_margin' and card.value !== null and card.value &lt; 0)" class="jakh-project-loss-note"><strong>Forecast loss</strong> · Review the cost basis and contract changes below.</p>
+          <div class="jakh-project-attention-items">
+            <button t-foreach="d.tasks" t-as="task" t-key="task.label" class="jakh-project-task" t-on-click="() => this.open(task)">
+              <span t-out="task.label"/><span class="jakh-project-count" t-out="task.count"/><span aria-hidden="true">↗</span>
+            </button>
+            <button t-if="d.stale_count" class="jakh-project-task" t-on-click="() => this.reviewForecasts()"><span>Refresh older cost forecasts</span><span class="jakh-project-count" t-out="d.stale_count"/><span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section t-else="" class="jakh-project-clear" role="status"><strong>No pending decisions</strong><span>No pending items were found in the queues you can access.</span></section>
         <section class="jakh-project-cards" aria-label="Project figures">
           <article t-foreach="d.cards" t-as="card" t-key="card.key" t-att-class="'jakh-project-card ' + (card.key === 'forecast_margin' ? (card.value !== null and card.value &lt; 0 ? 'jakh-project-card-loss' : 'jakh-project-card-featured') : '')">
-            <span t-out="card.label"/><strong t-out="this.money(card.value)"/>
+            <span class="jakh-project-card-label" t-out="card.label"/><small class="jakh-project-currency" t-if="card.value !== null" t-out="d.currency"/><strong><bdi t-out="this.amount(card.value)"/></strong>
           </article>
         </section>
-        <div class="jakh-project-grid">
-          <section class="jakh-project-panel">
-            <h2>Your next decisions</h2><p class="jakh-project-muted">Open the evidence, then use the record’s normal review and approval steps.</p>
-            <div t-if="!d.tasks.length" class="jakh-project-empty">No pending items were found in the queues you can access.</div>
-            <button t-foreach="d.tasks" t-as="task" t-key="task.label" class="jakh-project-task" t-on-click="() => this.open(task)">
-              <span t-out="task.label"/><span class="jakh-project-count" t-out="task.count"/>
-            </button>
-          </section>
+        <div class="jakh-project-explanations">
           <section class="jakh-project-panel jakh-project-questions">
             <h2>Understand your figures</h2><p class="jakh-project-muted">Answers use the current project’s controlled records.</p>
             <div class="jakh-project-question-buttons"><button t-foreach="this.questions" t-as="q" t-key="q.key" t-att-aria-pressed="this.state.question === q.key ? 'true' : 'false'" t-att-class="this.state.question === q.key ? 'selected' : ''" t-on-click="() => this.question(q.key)" t-out="q.label"/></div>
@@ -50,9 +54,9 @@
         <section class="jakh-project-panel">
           <h2>What is behind the forecast?</h2>
           <p class="jakh-project-muted">A budget fallback is not an approved forecast. Forecasts older than 30 days are flagged for review.</p>
-          <div class="jakh-project-forecast-summary"><span><t t-out="d.fallback_count"/> <span>using budget fallback</span></span><span><t t-out="d.stale_count"/> <span>forecasts to refresh</span></span></div>
+          <div t-if="d.fallback_count or d.stale_count" class="jakh-project-forecast-summary"><span t-if="d.fallback_count"><t t-out="d.fallback_count"/> <span>using budget fallback</span></span><span t-if="d.stale_count"><t t-out="d.stale_count"/> <span>forecasts to refresh</span></span></div>
           <div class="jakh-project-table"><table><thead><tr><th>Work breakdown</th><th>Posted cost</th><th>Cost to complete</th><th>Forecast final cost</th><th>Basis</th></tr></thead>
-            <tbody><tr t-foreach="d.forecasts" t-as="row" t-key="row.id"><td t-out="row.name"/><td t-out="this.money(row.actual)"/><td t-out="this.money(row.remaining)"/><td t-out="this.money(row.forecast)"/><td><span t-out="row.basis"/><small t-if="row.date" t-out="row.date"/><span t-if="row.stale" class="jakh-project-warning">Review forecast date</span></td></tr></tbody>
+            <tbody><tr t-foreach="d.forecasts" t-as="row" t-key="row.id"><td t-out="row.name"/><td class="jakh-project-number"><bdi t-out="this.money(row.actual)"/></td><td class="jakh-project-number"><bdi t-out="this.money(row.remaining)"/></td><td class="jakh-project-number"><bdi t-out="this.money(row.forecast)"/></td><td><span t-out="row.basis"/><small t-if="row.date" t-out="row.date"/><span t-if="row.stale" class="jakh-project-warning">Review forecast date</span></td></tr></tbody>
           </table></div>
         </section>
         <section class="jakh-project-panel"><h2>Source records and month-end evidence</h2>

@@ -58,3 +58,28 @@ view.state.loading = true;
 view.open({ action: {} });
 assert.equal(opened.length, 1);
 console.log("Project overview: unavailable data, honest explanations, scoped calls, refresh races and navigation passed");
+
+// Alert state comes only from scoped pending queues, stale forecasts or an actual loss.
+view.state.loading = false;
+view.state.data = {currency:'AED',currency_digits:2,tasks:[],cards:[],sources:[],stale_count:0};
+assert.equal(view.needsAttention,false);
+view.state.data.tasks = [{label:'Pending application',count:1,action:{res_model:'jakh.payment.certificate'}}];
+assert.equal(view.needsAttention,true);
+view.state.data.tasks=[];
+view.state.data.stale_count=4;
+assert.equal(view.needsAttention,true);
+view.state.data.stale_count=0;
+view.state.data.cards=[{key:'forecast_margin',value:-1}];
+assert.equal(view.needsAttention,true);
+view.state.data.cards=[{key:'forecast_margin',value:null}];
+assert.equal(view.needsAttention,false);
+assert.equal(view.amount(32149946.4),'32,149,946.40');
+context.localization.code='ar_001';
+assert.equal(view.amount(32149946.4),new Intl.NumberFormat('ar-001',{minimumFractionDigits:2,maximumFractionDigits:2}).format(32149946.4));
+assert.equal(view.amount(null),'Not available');
+context.localization.code='en_US';
+const forecastAction={res_model:'jakh.project.forecast',domain:[['project_id','=',12]]};
+view.state.data.sources=[{action:forecastAction}];
+view.reviewForecasts();
+assert.equal(opened.at(-1),forecastAction);
+console.log('Project overview: pending/loss/stale alerts, exact bilingual amounts and forecast navigation passed');

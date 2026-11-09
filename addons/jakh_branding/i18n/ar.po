@@ -3287,3 +3287,13 @@ msgstr "التطبيقات"
 #: code:addons/jakh_branding/models/dashboard_sharing.py:0
 msgid "Only dashboard administrators can publish a dashboard to a public link."
 msgstr "يمكن لمسؤولي لوحات المعلومات فقط نشر لوحة معلومات عبر رابط عام."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/demo_banner.xml:0
+msgid ""
+"Sample workspace. Use fictional information only. Changes may be reset and "
+"other visitors may see what you enter."
+msgstr ""
+"مساحة عمل نموذجية. استخدم معلومات افتراضية فقط. قد تُعاد تهيئة التغييرات وقد"
+" يرى الزوار الآخرون ما تُدخله."

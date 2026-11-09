@@ -1,5 +1,21 @@
 # Current source and hosted-release handover
 
+## Latest source correction — 9 November 2026 readability patch
+
+The owner requested fixes to the authenticated review findings and clear red
+attention alerts. Operations 20.0.6.20.0 / branding 20.0.1.15.0 now implement
+responsive readable cards, scoped red review queues, clearer shared forms,
+truthful pending-approval values and sample-label/task refinement. See
+[verification and owner update](../handover/readability-2026-11-09/README.md).
+All 16 frontend suites, compiled/native restored-fixture checks and five private
+update guard/rollback/manifest tests pass. Actual local browser confirmed English/Arabic
+presentation. The HOSTED private copy still has the original R19 UI until the
+owner runs the pinned `deploy/release/run_private_preview_readability.sh`.
+Do not ship the original R19 image as though these new product changes are in it.
+No public ERP/OPS/website change or cutover has occurred. Direct agent SSH remains
+blocked; VM execution is owner-operated. Preserve the signed-in private tab.
+
+
 ## R19 private preview running — 9 November 2026, 10:35 UTC
 
 The owner returned a successful retained-copy preview receipt: all 160 modules,

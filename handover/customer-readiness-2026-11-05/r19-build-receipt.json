@@ -1016,5 +1016,12 @@
       "Fresh final matched backup and public reset baseline review"
     ],
     "credentials_or_cookies_saved": false
+  },
+  "readability_correction": {
+    "implemented_in_source": true,
+    "verification": "handover/readability-2026-11-09/verification.json",
+    "hosted_preview_updated": false,
+    "public_cutover_performed": false,
+    "note": "Browser findings addressed in later source patch; accepted original R19 image does not include the patch. Owner-operated small derived-image update and host browser confirmation pending."
   }
 }

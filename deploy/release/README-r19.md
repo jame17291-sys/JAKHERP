@@ -1,5 +1,11 @@
 # R19 ERP candidate and private-preview continuation
 
+Latest product correction: [9 November readability patch](../../handover/readability-2026-11-09/README.md).
+The source fixes the review findings; the hosted private copy is awaiting the
+owner-operated small derived-image update. Do not rebuild/recreate the preview or
+confuse the original R19 image with the later presentation patch. Public remains r14.
+
+
 ## Current status — private preview passed and retained
 
 Owner receipt: **9 November 2026, 10:35:58 UTC** (14:35 UAE), transport

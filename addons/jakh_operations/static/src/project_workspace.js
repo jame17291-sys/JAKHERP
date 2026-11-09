@@ -40,6 +40,22 @@ export class ProjectWorkspace extends Component {
             minimumFractionDigits: digits, maximumFractionDigits: digits,
         }).format(value);
     }
+    amount(value) {
+        if (value === null || value === undefined) return _t("Not available");
+        const rawDigits = this.state.data.currency_digits;
+        const digits = Number.isInteger(rawDigits) && rawDigits >= 0 && rawDigits <= 20 ? rawDigits : 2;
+        return new Intl.NumberFormat((localization.code || "en_US").replace("_", "-"), {
+            minimumFractionDigits: digits, maximumFractionDigits: digits,
+        }).format(value);
+    }
+    get needsAttention() {
+        const d = this.state.data;
+        return Boolean(d && (d.tasks.length || d.stale_count || d.cards.some(card => card.key === "forecast_margin" && card.value !== null && card.value < 0)));
+    }
+    reviewForecasts() {
+        const target = this.state.data.sources.find(item => item.action?.res_model === "jakh.project.forecast");
+        return this.open(target);
+    }
     open(item) { if (!this.state.loading && item?.action) return this.action.doAction(item.action); }
     async prepareApplication(contract) {
         if (this.state.loading || !contract.can_prepare || this.preparing) return;

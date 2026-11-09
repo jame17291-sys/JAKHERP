@@ -25409,3 +25409,57 @@ msgstr ""
 " والفوترة وليست نقداً مستحقاً. استخدم المسار لمراجعة الطلبات والمستخلصات "
 "المعتمدة ومسودات الفواتير؛ وتُراجع المقدمات والمحتجزات والضرائب والإشعارات "
 "الدائنة بشكل مستقل."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.xml:0
+msgid "Review these items, then follow the normal approval steps."
+msgstr "راجع هذه البنود ثم اتبع خطوات الاعتماد المعتادة."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.xml:0
+msgid " · Review the cost basis and contract changes below."
+msgstr " · راجع أساس التكلفة وتغييرات العقد أدناه."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.xml:0
+msgid "Refresh older cost forecasts"
+msgstr "تحديث توقعات التكلفة القديمة"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.xml:0
+msgid "No pending decisions"
+msgstr "لا توجد قرارات معلقة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_list
+msgid "Next review"
+msgstr "المراجعة التالية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_list
+msgid "Approved period gross"
+msgstr "إجمالي الفترة المعتمد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_list
+msgid "Approved net before tax"
+msgstr "الصافي المعتمد قبل الضريبة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_form
+msgid "Other deductions"
+msgstr "استقطاعات أخرى"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_form
+msgid ""
+"Awaiting Finance approval. Review the cumulative and current quantities "
+"below. Certified amounts are calculated at approval; no invoice or journal "
+"has been posted by this submission."
+msgstr ""
+"بانتظار اعتماد المالية. راجع الكميات التراكمية والحالية. تُحسب المبالغ "
+"المعتمدة عند الاعتماد؛ ولا يؤدي هذا التقديم إلى ترحيل فاتورة أو قيد محاسبي."

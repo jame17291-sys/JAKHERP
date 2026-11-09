@@ -1,0 +1,40 @@
+{
+  "native_forms_and_lists": 8,
+  "tasks_added": 17,
+  "labels_cleaned": 2,
+  "idempotent": true,
+  "project_stages_reused": true,
+  "existing_users_and_groups_unchanged": true,
+  "financial_integrity": {
+    "original_rows": {
+      "account_move": 395,
+      "account_move_line": 935,
+      "jakh_project_control_entry": 1031
+    },
+    "accounting_and_project_facts_unchanged": true,
+    "invoice_partner_labels_updated": 20
+  },
+  "scope": "New restored fictional sales fixture; not public or retained database",
+  "hosted_update_accepted": false,
+  "frontend_suites_passed": 16,
+  "compiled_layout_tests_passed": 8,
+  "private_update_guard_tests_passed": 5,
+  "browser": {
+    "attention_panel_observed": true,
+    "english_888_amounts_fit": true,
+    "english_390_amounts_fit": true,
+    "arabic_888_actual_rtl_and_translations": true,
+    "arabic_300_amounts_fit": true,
+    "arabic_300_root_scroll_extent_px": 7,
+    "pending_certificate_approved_totals_hidden": true,
+    "pending_quantity_snapshots_hidden": true,
+    "approval_actions_invoked": false
+  },
+  "portable_python_suite": {
+    "run": 662,
+    "passed": 626,
+    "skipped": 36,
+    "failures": 0,
+    "errors": 0
+  }
+}
