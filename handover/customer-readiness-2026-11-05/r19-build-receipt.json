@@ -199,7 +199,8 @@
       "network": "none",
       "root_filesystem": "read-only",
       "tmpfs_mib": 64,
-      "broader_run_still_in_progress_at_checkpoint": true
+      "broader_run_still_in_progress_at_checkpoint": false,
+      "broader_run_conclusion": "success; all six jobs passed on 729b273"
     },
     "corrected_vm_retry_pending": true,
     "local_native_owner_form_check": {
@@ -226,5 +227,40 @@
     "form_and_login_checks_reached": false,
     "passed": false,
     "cutover_attempted": false
+  },
+  "protected_user_review": {
+    "evidence": "Owner-pasted tool-generated review JSON received 9 November 2026",
+    "token": "8b132ef2a78149ac8f6e13bc46947974",
+    "changed_tables": [
+      "res_users"
+    ],
+    "credentials_changed": false,
+    "changed_user_columns": "not yet observed on VM",
+    "actual_change_not_assumed_safe": true
+  },
+  "exact_ui_migration_review": {
+    "source_migration": "addons/jakh_branding/migrations/20.0.1.12.0/post-migrate.py",
+    "allowed_transform": "tour_enabled true to false only; null remains null",
+    "version_gate": "installed jakh_branding below 20.0.1.12.0, candidate at/above it, original column present",
+    "comparison": "whole original-column user-row fingerprint against read-only expected projection; all row identities, other fields and password fingerprints must match",
+    "unexpected_changes_still_blocked": true,
+    "private_failure_report": "changed field names/counts, user additions/removals; no raw values or password hashes",
+    "local_demo_tests_passed": 127,
+    "real_isolated_postgresql_test": "passed: exact UI transform only; nulls preserved; login/active/MFA/unrelated-null changes rejected; fixture removed",
+    "vm_result_pending": true
+  },
+  "latest_complete_ci": {
+    "source": "729b273c2ae594fa1821e406d671851c5db64b5e",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/42579628459",
+    "conclusion": "success",
+    "jobs": [
+      "crm",
+      "pdf-service",
+      "customer-onboarding-container",
+      "native-regression",
+      "source-checks",
+      "website-and-gateway"
+    ],
+    "scope": "before exact UI-migration guard refinement; product image inputs remain unchanged"
   }
 }

@@ -273,3 +273,33 @@ known schema contains `changed_tables` and `credentials_changed`, never row
 values or passwords. Table names/that flag are not yet known. The guard remains
 in force; expected module seeds/backfills must be distinguished from unintended
 data changes with specific evidence before any acceptance or retry.
+
+### Protected-user review: scope narrowed, exact migration rule tested
+
+The owner read review token `8b132ef2a78149ac8f6e13bc46947974`: only `res_users`
+changed and `credentials_changed` is false. The original report contains no
+column details, so the change is not assumed harmless.
+
+The source's existing branding 20.0.1.12.0 migration executes exactly
+`UPDATE res_users SET tour_enabled = FALSE WHERE tour_enabled`. This disables
+obsolete native tours in favor of JAKH documentation; it does not change access.
+The next runner can recognize only this exact transform when installed branding
+is older than 20.0.1.12.0 and the candidate crosses that boundary. It computes a
+read-only expected projection before upgrade, then requires the full original
+user-column/row fingerprint to match that projection and passwords to remain
+unchanged. Null tour flags stay null. Added/deleted users and changes to any
+other original field cannot match. No general res_users exception was added.
+
+If it matches, the receipt records the reviewed migration and affected-row count;
+that table is reconciled, not falsely counted as unchanged. Otherwise the guard
+still stops and its private JSON adds field-name/count diagnostics (including
+added/removed users), never original values, names or credential hashes. The
+source SQL itself is pinned by a regression assertion. 127 demo-tool tests pass.
+A newly created PostgreSQL 16 fixture verified the projection and null semantics,
+and rejected login, active, MFA and extra null-to-false changes. It was removed.
+The VM's exact difference still needs confirmation by that guarded comparison.
+
+Separately, [run 42579628459](https://github.com/JameelKhab/JAKH/actions/runs/42579628459)
+completed all six jobs successfully on `729b273`; the exact UI-migration guard
+refinement above is tested locally and remains pending VM rehearsal. Product
+image inputs and the loaded R19 image are unchanged; no rebuild is needed.

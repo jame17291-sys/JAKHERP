@@ -229,13 +229,53 @@ def protected_columns(base, db, tables):
     return columns
 
 
-def fingerprints(base, db, columns):
+def fingerprints(base, db, columns, *, expected_tour_backfill=False):
     result = {}
     for table, names in columns.items():
         identifier(table)
-        select = ','.join('"' + identifier(name) + '"' for name in names)
+        select = ','.join('CASE WHEN "tour_enabled" THEN FALSE ELSE "tour_enabled" END AS "tour_enabled"'
+                         if expected_tour_backfill and table == 'res_users' and name == 'tour_enabled'
+                         else '"' + identifier(name) + '"' for name in names)
         result[table] = base.sql(db, 'SELECT count(*)::text || \':\' || md5(coalesce(string_agg(row_text, \'\' ORDER BY row_text),\'\')) FROM (SELECT to_jsonb(row_values)::text AS row_text FROM (SELECT ' + select + ' FROM "' + table + '") AS row_values) AS fingerprint_rows')
     return result
+
+
+def tour_backfill_due(installed_versions, candidate_versions, user_columns):
+    """Only the existing reviewed UI migration, never an arbitrary user override."""
+    if 'tour_enabled' not in user_columns:
+        return False
+    old, new = installed_versions.get('jakh_branding'), candidate_versions.get('jakh_branding')
+    if not all(isinstance(v, str) and re.fullmatch(r'[0-9]+(?:\.[0-9]+){1,4}', v) for v in (old, new)):
+        return False
+    def version(value):
+        parts = tuple(map(int, value.split('.')))
+        return parts + (0,) * (5 - len(parts))
+    return version(old) < (20, 0, 1, 12, 0) <= version(new)
+
+
+def user_field_fingerprints(base, db, names):
+    fields = ','.join("'" + identifier(name) + "'" for name in names)
+    if not fields:
+        raise RuntimeError('Original user columns required for comparison')
+    # Only hashes enter process memory; values, names and credential hashes are
+    # never included in review output or persistent evidence.
+    return json.loads(base.sql(db, "SELECT coalesce(json_object_agg(id,field_hashes),'{}'::json) FROM "
+        "(SELECT u.id,(SELECT jsonb_object_agg(c.key,md5(c.value::text)) FROM jsonb_each(to_jsonb(u)) c "
+        "WHERE c.key=ANY(ARRAY[" + fields + "])) AS field_hashes FROM res_users u) AS user_hashes"))
+
+
+def summarize_user_changes(before, after):
+    fields = {}
+    changed = 0
+    for uid in before.keys() & after.keys():
+        differences = {name for name in before[uid].keys() | after[uid].keys()
+                       if before[uid].get(name) != after[uid].get(name)}
+        changed += bool(differences)
+        for name in differences:
+            identifier(name)
+            fields[name] = fields.get(name, 0) + 1
+    return {'added_users': len(after.keys() - before.keys()), 'removed_users': len(before.keys() - after.keys()),
+            'changed_existing_users': changed, 'changed_columns': dict(sorted(fields.items()))}
 
 
 def password_fingerprint(base, db):
@@ -314,6 +354,10 @@ def run():
         update = scoped_update_plan(installed, runtime['versions'])
         columns = protected_columns(base, db, tables)
         before = fingerprints(base, db, columns)
+        user_before = user_field_fingerprints(base, db, columns['res_users'])
+        expected_users = None
+        if tour_backfill_due(installed, runtime['versions'], columns['res_users']):
+            expected_users = fingerprints(base, db, {'res_users': columns['res_users']}, expected_tour_backfill=True)['res_users']
         passwords = password_fingerprint(base, db)
         marker = base.digest(work / 'data/.owner-enrolled')
         import secrets
@@ -327,12 +371,24 @@ def run():
         logged(app_args(IMAGE, operation, token, work) + ['upgrade'], root / ('upgrade-' + token + '.private.log'))
         remove_owned(base, operation, token)
         after = fingerprints(base, db, columns)
+        user_changes = summarize_user_changes(user_before, user_field_fingerprints(base, db, columns['res_users']))
         changed = sorted(name for name in before if before[name] != after[name])
         credentials_changed = password_fingerprint(base, db) != passwords
+        reviewed_backfills = []
+        if ('res_users' in changed and expected_users is not None and after['res_users'] == expected_users
+                and not credentials_changed):
+            # Whole original-column fingerprint comparison above proves every
+            # row/other field unchanged, including active/login/company/MFA.
+            reviewed_backfills.append({'migration': 'jakh_branding/20.0.1.12.0', 'field': 'tour_enabled',
+                'change': 'true to false only', 'affected_existing_users': user_changes['changed_columns'].get('tour_enabled', 0)})
+            before['res_users'] = expected_users
+            changed.remove('res_users')
         if changed or credentials_changed:
-            (root / ('data-review-' + token + '.private.json')).write_text(json.dumps({
-                'changed_tables': changed, 'credentials_changed': credentials_changed}))
-            raise RuntimeError('Existing protected business data or credentials changed; review required')
+            review = root / ('data-review-' + token + '.private.json')
+            review.write_text(json.dumps({
+                'changed_tables': changed, 'credentials_changed': credentials_changed,
+                'user_field_changes': user_changes, 'reviewed_backfills': reviewed_backfills}))
+            raise RuntimeError('Existing protected business data or credentials changed; review required at ' + str(review))
         if base.digest(work / 'data/.owner-enrolled') != marker:
             raise RuntimeError('Original restored enrollment marker changed')
         if base.sql(db, "SELECT count(*) FROM ir_module_module WHERE state IN ('to install','to upgrade','to remove')") != '0':
@@ -377,7 +433,9 @@ def run():
                   'at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   'image': IMAGE, 'source': SOURCE, 'snapshot': 'r19-20261109',
                   'previous_failure_signature_confirmed': True,
-                  'protected_tables_unchanged': len(before), 'existing_credentials_unchanged': True,
+                  'protected_tables_reconciled': len(before), 'protected_tables_unchanged': len(before) - bool(reviewed_backfills),
+                  'reviewed_user_backfills': reviewed_backfills, 'user_field_changes': user_changes,
+                  'existing_credentials_unchanged': True,
                   'original_marker_unchanged': True, 'source_archives_unchanged': True,
                   'installed_modules': len(after_modules), 'updated_modules': update,
                   'new_modules': install, 'jakh_versions': versions,

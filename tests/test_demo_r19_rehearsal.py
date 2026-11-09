@@ -1,4 +1,5 @@
 """R19 rehearsal plans may mutate only an owned, disconnected backup copy."""
+import ast
 import importlib.util
 import json
 from pathlib import Path
@@ -15,6 +16,36 @@ SPEC.loader.exec_module(M)
 
 
 class R19Rehearsal(unittest.TestCase):
+    def test_expected_ui_transform_matches_the_shipped_migration_sql(self):
+        source=(ROOT/'addons/jakh_branding/migrations/20.0.1.12.0/post-migrate.py').read_text()
+        calls=[node for node in ast.walk(ast.parse(source)) if isinstance(node,ast.Call)]
+        self.assertEqual(len(calls),1)
+        self.assertEqual(calls[0].func.attr,'execute')
+        self.assertEqual(ast.literal_eval(calls[0].args[0]),'UPDATE res_users SET tour_enabled = FALSE WHERE tour_enabled')
+
+    def test_reviewed_tour_backfill_requires_the_actual_migration_version_boundary(self):
+        self.assertTrue(M.tour_backfill_due({'jakh_branding':'20.0.1.11.0'}, {'jakh_branding':'20.0.1.14.0'}, ['id','tour_enabled']))
+        for old, new, cols in [('20.0.1.12.0','20.0.1.14.0',['tour_enabled']),
+                               ('20.0.1.11.0','20.0.1.11.0',['tour_enabled']),
+                               ('20.0.1.11.0','20.0.1.14.0',['id']), (None,'20.0.1.14.0',['tour_enabled'])]:
+            with self.subTest(old=old,new=new,cols=cols):
+                self.assertFalse(M.tour_backfill_due({'jakh_branding':old}, {'jakh_branding':new}, cols))
+
+    def test_user_diff_reports_only_field_counts_and_account_additions_or_removals(self):
+        before = {'2': {'id':'a','login':'b','tour_enabled':'c'}, '3': {'id':'d'}}
+        after = {'2': {'id':'a','login':'b','tour_enabled':'e'}, '4': {'id':'f'}}
+        self.assertEqual(M.summarize_user_changes(before, after), {'added_users':1,'removed_users':1,
+            'changed_existing_users':1,'changed_columns':{'tour_enabled':1}})
+        self.assertEqual(M.summarize_user_changes(before,before)['changed_columns'], {})
+
+    def test_user_expected_fingerprint_applies_only_the_exact_true_to_false_ui_expression(self):
+        base=Mock();base.sql.return_value='1:expected'
+        M.fingerprints(base,'sandbox',{'res_users':['id','login','active','tour_enabled']},expected_tour_backfill=True)
+        sql=base.sql.call_args.args[1]
+        self.assertIn('CASE WHEN "tour_enabled" THEN FALSE ELSE "tour_enabled" END AS "tour_enabled"',sql)
+        self.assertIn('SELECT "id","login","active",',sql)
+        self.assertNotIn('UPDATE',sql)
+
     def test_failed_inventory_probe_does_not_create_a_database_sandbox(self):
         class Failure(Exception):
             diagnostic = b'FileNotFoundError: synthetic missing temporary directory'

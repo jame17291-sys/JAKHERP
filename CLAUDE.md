@@ -50,8 +50,16 @@ then the module-update command returned zero but the protected-data/credential
 fingerprint guard stopped the run for review. Native forms/login were not reached.
 Next read only `data-review-*.private.json` in the fixed R19 preparation directory:
 the tool writes changed table names and a credentials-changed boolean only.
-Those values are not yet known. Do not bypass the guard or infer safe migrations.
-No cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
+The owner returned token `8b132ef2a78149ac8f6e13bc46947974`: only res_users
+changed, password fingerprint unchanged. Exact fields are not yet known. Source
+has a reviewed tour_enabled true-to-false UI migration at branding 20.0.1.12.0.
+The next runner accepts only its exact whole-row expected fingerprint when that
+version boundary is crossed; every other original user field/row and passwords
+remain protected. Unknown changes now produce field-name/count diagnostics only.
+127 local demo-tool tests and an actual isolated PostgreSQL positive/negative
+comparison passed. This rule has not yet been confirmed on the VM dataset.
+The six-job CI run for 729b273 completed successfully; the new guard refinement
+is separate from that run. No cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains
