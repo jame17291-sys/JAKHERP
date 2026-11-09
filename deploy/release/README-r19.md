@@ -500,3 +500,19 @@ host-route overlaps before the copy operation, and does not prune networks,
 restart/reconfigure VM Docker or change live routes. VM retry and its host-route
 check, owner-password/browser/PDF visual acceptance and original SQL ACL recovery
 remain pending. Public ERP is still r14.
+
+### VM passed explicit subnet stage; technical container probe stopped
+
+Owner transport `769a82f` passed payload/runtime preflight, restored-copy upgrade,
+owner forms and explicit network creation. It stopped at a direct application
+`docker exec` before the governed-PDF phase. Token:
+`c206d0f8737849a5acf70ef45964582f`. By source branch, the direct probes here are
+the evented-port TCP check and unauthenticated PDF-service HTTP request, after
+application and private-gateway login-page guards. This is not owner browser
+sign-in evidence. The exact probe/error has not yet been returned.
+
+Read ONLY the matching root-only `rehearsal-error-<token>.private.log` next.
+This file holds stderr of the Python socket/urllib technical probe, not the
+separate native application/upgrade log or customer records. Do not read general
+Docker application logs, guess a fix or rerun the copy upgrade before diagnosis.
+No successful private preview or live cutover has been established.

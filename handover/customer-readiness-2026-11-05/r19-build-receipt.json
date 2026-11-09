@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "141 local demo-tool tests and exhausted-pool classic/containerd regressions passed; explicit-subnet owner retry pending",
+    "status": "VM passed explicit network creation and reached private HTTP technical probes; one application-container exec failed; exact diagnostic pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -593,5 +593,21 @@
     "host_route_overlap_check_on_vm": "pending; new preflight performs this before restoring/upgrading a copy",
     "existing_networks_removed": false,
     "vm_docker_daemon_reconfigured_or_restarted": false
+  },
+  "vm_private_preview_exec_attempt": {
+    "evidence": "Owner-pasted Cloud Shell output received 9 November 2026",
+    "transport_source": "769a82fbe5a6dba347357a963e5640718db606ac",
+    "payload_hashes_verified": 4,
+    "runtime_and_network_preflight_passed": true,
+    "copy_restore_upgrade_and_owner_forms_passed": true,
+    "explicit_network_creation_passed": true,
+    "failed_command_prefix": "docker exec jakh-r19-rehearsal-app-c206d0f87378",
+    "diagnostic_token": "c206d0f8737849a5acf70ef45964582f",
+    "diagnostic_relative_to_preparation": "rehearsal-error-c206d0f8737849a5acf70ef45964582f.private.log",
+    "failure_stage_in_source": "Direct application-container technical probe in start_gateway: evented-port connection or unauthenticated PDF access; exact error pending",
+    "private_http_login_checks": "Source path reaches these direct probes only after app and private gateway login-page guards pass; not browser owner sign-in",
+    "governed_pdf_render_phase_reached": false,
+    "cutover_performed": false,
+    "next_action": "Read only this technical docker-exec stderr; do not dump application logs or rerun upgrade before identifying the failed probe"
   }
 }

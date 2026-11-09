@@ -88,6 +88,16 @@ exhausted automatic pools and then passed explicit-subnet private gateway
 transport uses that full source and `run_demo_r19_preview.sh`. Host route safety
 on the actual VM remains a checked preflight gate, not an assumption. No preview
 or cutover is established until the owner returns its successful result.
+The owner ran 769a82f: payload/runtime/route-overlap preflight, copy upgrade,
+owner forms and explicit network creation passed. It then stopped at a direct
+`docker exec jakh-r19-rehearsal-app-c206d0f87378` technical check, token
+`c206d0f8737849a5acf70ef45964582f`. Source path narrows this to the evented-port
+socket check OR unauthenticated PDF-service request in start_gateway, after both
+app/private-gateway HTTP login guards; governed PDF rendering was not reached.
+The exact error is still pending. That root-only rehearsal-error log contains
+stderr of this Python socket/urllib probe, not native application/business logs.
+Next owner step reads ONLY that file; do not guess a fix or repeat the upgrade.
+Actual owner-password/browser acceptance remains untested; no cutover occurred.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
