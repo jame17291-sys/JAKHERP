@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "Updated VM attempt passed image/runtime/upgrade/owner-form gates, then stopped at creation of the isolated preview network; exact Docker error pending",
+    "status": "Explicit preview subnet with Docker/host-route overlap checks implemented; 141 local demo-tool tests passed; exhausted-pool classic/containerd CI pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -457,6 +457,15 @@
         "vm_docker_configuration_changed": false,
         "vm_private_preview_retry_pending": true
       }
+    },
+    "explicit_network_allocation": {
+      "subnet": "10.81.19.0/28",
+      "checks": "All current Docker network subnets and non-default IPv4 host routes; before copy creation and again at network creation",
+      "network_internal": true,
+      "published_ports": [],
+      "daemon_address_pools_changed_on_vm": false,
+      "old_networks_pruned": false,
+      "linux_exhaustion_regression": "pending"
     }
   },
   "preview_initial_ci": {
@@ -513,8 +522,18 @@
     "failed_command": "docker network create",
     "diagnostic_token": "fb8747bd63a34bcd8515b50c884568dc",
     "diagnostic_relative_to_preparation": "rehearsal-error-fb8747bd63a34bcd8515b50c884568dc.private.log",
-    "network_failure_reason": "not yet returned",
+    "network_failure_reason": "Docker: all predefined address pools have been fully subnetted; owner returned Docker-only network error and subnet inventory",
     "cutover_performed": false,
     "next_action": "Read only this Docker network-create stderr and existing network/subnet inventory; do not retry upgrade or prune networks before diagnosis"
+  },
+  "vm_network_pool_diagnostic": {
+    "evidence": "Owner-pasted read-only Docker error and existing subnet inventory received 9 November 2026",
+    "automatic_address_pools_exhausted": true,
+    "not_disk_space_error": true,
+    "reserved_preview_subnet": "10.81.19.0/28",
+    "reserved_subnet_absent_from_reported_docker_inventory": true,
+    "host_route_overlap_check_on_vm": "pending; new preflight performs this before restoring/upgrading a copy",
+    "existing_networks_removed": false,
+    "vm_docker_daemon_reconfigured_or_restarted": false
   }
 }

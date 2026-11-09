@@ -17,6 +17,31 @@ TOKEN = 'a' * 32
 
 
 class PrivatePreview(unittest.TestCase):
+    def test_explicit_subnet_rejects_docker_and_host_route_overlaps(self):
+        self.assertEqual(M.validate_preview_subnet(['172.17.0.0/16', '10.79.0.0/28'],
+            [{'dst': 'default'}, {'dst': '10.128.0.0/9'}, {'dst': '169.254.169.254/32'}]), M.PREVIEW_SUBNET)
+        for subnets, routes in (([M.PREVIEW_SUBNET], []), (['10.81.0.0/16'], []),
+                                 ([], [{'dst': '10.0.0.0/8'}]), ([], [{'dst': '10.81.19.3/32'}])):
+            with self.assertRaisesRegex(RuntimeError, 'overlaps'):
+                M.validate_preview_subnet(subnets, routes)
+
+    def test_inventory_reads_all_networks_and_routes_and_refuses_incomplete_evidence(self):
+        base = Mock()
+        base.command.side_effect = ['a'*12, json.dumps([{'IPAM': {'Config': [{'Subnet': '172.17.0.0/16'}]}}]),
+                                    json.dumps([{'dst': 'default'}])]
+        self.assertEqual(M.require_preview_subnet(base), M.PREVIEW_SUBNET)
+        self.assertEqual(base.command.call_args.args, ('ip', '-j', '-4', 'route', 'show', 'table', 'all'))
+        base = Mock();base.command.return_value = ''
+        with self.assertRaisesRegex(RuntimeError, 'inventory'):
+            M.require_preview_subnet(base)
+
+    def test_subnet_conflict_stops_before_network_creation_or_secret_files(self):
+        preview = M.Preview(M.load_rehearsal());base = Mock()
+        with patch.object(M, 'require_preview_subnet', side_effect=RuntimeError('overlaps')):
+            with self.assertRaisesRegex(RuntimeError, 'overlaps'):
+                preview.prepare(base, TOKEN, Path('/not-created'), Path('/not-created/control.json'))
+        base.command.assert_not_called()
+
     def test_gateway_pull_uses_exact_official_manifest_without_retagging_live_images(self):
         base = Mock()
         info = json.dumps([{'Id': M.NGINX_CONFIG, 'RepoDigests': [M.NGINX_PULL], 'Architecture': 'amd64', 'Os': 'linux'}])
@@ -86,8 +111,10 @@ class PrivatePreview(unittest.TestCase):
         r = M.load_rehearsal()
         preview = M.Preview(r)
         base = Mock()
-        base.command.side_effect = ['network-id', json.dumps([{'Internal': True, 'Containers': {}}]), 'pdf-id']
-        with tempfile.TemporaryDirectory() as temp, patch.object(M.os, 'chown'):
+        base.command.side_effect = ['network-id', json.dumps([{'Internal': True, 'Containers': {},
+            'IPAM': {'Config': [{'Subnet': M.PREVIEW_SUBNET}]}}]), 'pdf-id']
+        with tempfile.TemporaryDirectory() as temp, patch.object(M.os, 'chown'), \
+             patch.object(M, 'require_preview_subnet', return_value=M.PREVIEW_SUBNET):
             work = Path(temp)
             (work / 'control').mkdir()
             control = work / 'control/control.json'
@@ -101,6 +128,7 @@ class PrivatePreview(unittest.TestCase):
             self.assertNotIn('-p', args)
             self.assertIn('apparmor=jakh-pdf', args)
             self.assertIn('--internal', base.command.call_args_list[0].args)
+            self.assertIn(M.PREVIEW_SUBNET, base.command.call_args_list[0].args)
 
     def test_preview_only_changes_serving_network_not_copy_mounts_or_permissions(self):
         r = M.load_rehearsal()

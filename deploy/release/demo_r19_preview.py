@@ -31,6 +31,32 @@ NGINX_REFS = {name + '@' + NGINX_PULL.split('@')[1]
 SECCOMP_SHA = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 APPARMOR_SHA = '0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157'
 PREVIEW_LABEL = 'jakh.r19-preview'
+PREVIEW_SUBNET = '10.81.19.0/28'
+
+
+def validate_preview_subnet(docker_subnets, routes):
+    """Reject overlaps, including broader private host/VPC/VPN routes."""
+    target = ipaddress.ip_network(PREVIEW_SUBNET)
+    for value in [*docker_subnets, *(row.get('dst', 'default') for row in routes)]:
+        if value in ('default', '0.0.0.0/0'):
+            continue
+        network = ipaddress.ip_network(value, strict=False)
+        if network.version == 4 and network.overlaps(target):
+            raise RuntimeError('Reserved preview subnet overlaps an existing Docker subnet or host route; no network created')
+    return str(target)
+
+
+def require_preview_subnet(base):
+    ids = base.command('docker', 'network', 'ls', '-q').splitlines()
+    if not ids or any(not re.fullmatch('[a-f0-9]{12,64}', value) for value in ids):
+        raise RuntimeError('Cannot verify Docker network inventory; no preview network created')
+    networks = json.loads(base.command('docker', 'network', 'inspect', *ids))
+    routes = json.loads(base.command('ip', '-j', '-4', 'route', 'show', 'table', 'all'))
+    if not isinstance(networks, list) or len(networks) != len(ids) or not isinstance(routes, list):
+        raise RuntimeError('Incomplete Docker/host route inventory; no preview network created')
+    subnets = [item['Subnet'] for network in networks
+               for item in (network.get('IPAM', {}).get('Config') or []) if item.get('Subnet')]
+    return validate_preview_subnet(subnets, routes)
 
 
 def ensure_gateway_image(base):
@@ -166,13 +192,17 @@ class Preview:
         if base.command('docker', 'ps', '-a', '--filter', 'label=' + PREVIEW_LABEL + '=true', '--format', '{{.Names}}'):
             raise RuntimeError('An earlier private preview exists; retain or explicitly stop it first')
         self.gateway_image = ensure_gateway_image(base)
+        require_preview_subnet(base)  # Fail before restoring/upgrading another copy.
 
     def prepare(self, base, token, work, control):
         self.resources = names(token)
         network = self.resources['network']
-        base.command('docker', 'network', 'create', '--internal', '--label', self.rehearsal.LABEL + '=' + token, network)
+        subnet = require_preview_subnet(base)  # Recheck after upgrade; Docker also rejects racing overlaps.
+        base.command('docker', 'network', 'create', '--internal', '--subnet', subnet,
+                     '--label', self.rehearsal.LABEL + '=' + token, network)
         info = json.loads(base.command('docker', 'network', 'inspect', network))[0]
-        if info.get('Internal') is not True or info.get('Containers'):
+        if (info.get('Internal') is not True or info.get('Containers')
+                or [row.get('Subnet') for row in info.get('IPAM', {}).get('Config', [])] != [subnet]):
             raise RuntimeError('Expected a new, empty, internal preview network')
         secret = work / 'control/pdf-token'
         secret.write_text(secrets.token_urlsafe(48))
@@ -255,6 +285,7 @@ else:raise RuntimeError('PDF service accepted an unauthenticated render')
             '-4', '-f', '-N', '-L', '127.0.0.1:8819:' + ip + ':8080',
             '-o', 'ExitOnForwardFailure=yes', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3']
         return {'token': token, **self.resources, 'gateway_private_ip': ip,
+                'subnet': PREVIEW_SUBNET,
                 'gateway_image': self.gateway_image,
                 'published_ports': [], 'gateway_login_http': 200, 'evented_listener': True,
                 'unauthenticated_pdf_http': 403,

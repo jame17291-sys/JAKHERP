@@ -461,3 +461,25 @@ Next: owner reads this exact network error and existing network/subnet inventory
 No ERP rebuild/upload or repeat upgrade is justified. Do not prune networks,
 restart Docker or change daemon address pools based on a guess. This is not
 browser/PDF acceptance and no live cutover was performed.
+
+### Confirmed network cause and explicit subnet fix
+
+Owner returned the exact Docker error: automatic address pools are fully
+subnetted. Its network inventory covers the default allocation ranges. This
+failure is separate from disk capacity. No network has been pruned.
+
+The new preview network explicitly uses `10.81.19.0/28`, which is absent from the
+reported Docker subnet inventory. Before restoring/upgrading a copy, the helper
+reads all current Docker subnets AND non-default IPv4 host routes and refuses
+any overlap, including a wider VPC/VPN route. It checks again immediately before
+creation. Docker also refuses racing overlaps. The resulting network must be
+new, empty, internal and match the exact requested subnet; no ports are published.
+See [Docker's explicit subnet option](https://docs.docker.com/reference/cli/docker/network/create/).
+No VM Docker configuration/restart, automatic pruning or live network change is
+part of the fix. Host-route safety still needs the VM's actual preflight result.
+
+141 local demo-tool tests pass, including broad/subnet/host-route collision
+refusal before mutation. The two-backend Linux matrix now gives each disposable
+runner exactly one automatic pool, consumes it, requires the SAME automatic-pool
+failure as the VM, then creates/tests the explicit-subnet gateway. This changes
+only disposable CI daemon settings. Matrix acceptance is pending here.

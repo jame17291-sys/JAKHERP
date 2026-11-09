@@ -33,6 +33,10 @@ jobs:
           path=Path('/etc/docker/daemon.json')
           value=json.loads(path.read_text()) if path.exists() else {}
           value.setdefault('features', {})['containerd-snapshotter']=os.environ['PREVIEW_TEST_STORE']=='containerd'
+          # Reproduce the VM's exhausted default pools with one disposable pool.
+          # This is CI only; the owner transport never changes daemon settings.
+          value['bip']='172.17.0.1/16'
+          value['default-address-pools']=[{'base':'172.30.240.0/24','size':24}]
           path.write_text(json.dumps(value))
           PY
           sudo systemctl restart docker
@@ -72,6 +76,6 @@ jobs:
       - name: Exercise read-only UID101 private HTTP and websocket proxy
         run: |
           IMAGE=$(docker image inspect --format '{{.Id}}' python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e)
-          python3 -B deploy/release/check_r19_preview_gateway.py --image "$IMAGE"
+          python3 -B deploy/release/check_r19_preview_gateway.py --image "$IMAGE" --exhausted-pool
       - name: Record scope
         run: echo 'Synthetic HTTP workers only; verifies private gateway routing and restrictions, not real ERP owner login or browser/PDF acceptance. No VM/customer data touched.'

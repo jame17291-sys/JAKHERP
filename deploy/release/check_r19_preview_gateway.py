@@ -14,7 +14,7 @@ import urllib.error
 import urllib.request
 import uuid
 
-from demo_r19_preview import NGINX, address, gateway_config
+from demo_r19_preview import NGINX, PREVIEW_SUBNET, address, gateway_config, require_preview_subnet
 
 
 class Commands:
@@ -23,12 +23,21 @@ class Commands:
         return subprocess.check_output(args, text=True, timeout=120).strip()
 
 
-def check(image):
+def check(image, exhausted_pool=False):
     base = Commands()
     token = uuid.uuid4().hex[:12]
     network, app, gateway = ('jakh-preview-ci-' + key + '-' + token for key in ('net', 'app', 'gateway'))
+    holder, control = ('jakh-preview-ci-' + key + '-' + token for key in ('holder', 'control'))
     try:
-        base.command('docker', 'network', 'create', '--internal', network)
+        if exhausted_pool:
+            # The dedicated workflow gives this disposable daemon exactly one
+            # automatic pool. Consume it, then reproduce the VM's exact error.
+            base.command('docker', 'network', 'create', '--internal', holder)
+            failure = subprocess.run(['docker', 'network', 'create', '--internal', control],
+                                     capture_output=True, text=True, timeout=30)
+            assert failure.returncode != 0 and 'all predefined address pools have been fully subnetted' in failure.stderr
+        subnet = require_preview_subnet(base)
+        base.command('docker', 'network', 'create', '--internal', '--subnet', subnet, network)
         with tempfile.TemporaryDirectory(prefix='jakh-preview-ci-') as temp:
             folder = Path(temp)
             source = folder / 'fake.py'
@@ -83,16 +92,21 @@ ThreadingHTTPServer(("0.0.0.0",8069),Handler).serve_forever()
                 assert connection.recv(4096).startswith(b'HTTP/1.1 101'), 'Evented worker route failed'
             info = json.loads(base.command('docker', 'network', 'inspect', network))[0]
             assert info['Internal'] and len(info['Containers']) == 2
+            assert [row['Subnet'] for row in info['IPAM']['Config']] == [PREVIEW_SUBNET]
             print(json.dumps({'stage': 'r19-private-gateway-regression', 'passed': True,
+                'automatic_pool_exhaustion_reproduced': exhausted_pool, 'explicit_subnet': subnet,
                 'network_internal': True, 'published_ports': [], 'uid': 101, 'read_only': True,
                 'login_http': 200, 'database_management_http': 403, 'websocket_http': 101}))
     finally:
         for name in (gateway, app):
             subprocess.run(['docker', 'rm', '-f', name], capture_output=True, timeout=30)
-        subprocess.run(['docker', 'network', 'rm', network], capture_output=True, timeout=30)
+        for name in (network, control, holder):
+            subprocess.run(['docker', 'network', 'rm', name], capture_output=True, timeout=30)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--image', required=True)
-    check(parser.parse_args().image)
+    parser.add_argument('--exhausted-pool', action='store_true')
+    args = parser.parse_args()
+    check(args.image, args.exhausted_pool)

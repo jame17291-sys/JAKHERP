@@ -72,6 +72,17 @@ handler writes CommandFailure.diagnostic, not the separate upgrade/forms logs).
 Next owner step reads that exact network error and network/subnet inventory.
 Do not guess pool exhaustion, prune networks, alter the VM Docker daemon or
 repeat the copy upgrade before receiving the actual error. No cutover occurred.
+The owner returned the network diagnostic: Docker's automatic address pools
+are fully subnetted. Existing networks cover its default pools; this is not a
+disk-space error. The preview now reserves `10.81.19.0/28`, absent from the
+reported Docker inventory, and verifies ALL Docker subnets and non-default IPv4
+host routes before restoring/upgrading a copy and again before network creation.
+It passes an explicit subnet and still requires internal-only/empty/new network
+identity. Overlaps stop safely; no automatic network pruning, VM daemon settings
+or Docker restarts. 141 local demo-tool tests passed. The classic/containerd
+CI matrix now intentionally exhausts its disposable automatic pool, then checks
+that the explicit preview network/gateway work. This matrix is pending. Host
+route safety on the actual VM remains a checked preflight gate, not an assumption.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
