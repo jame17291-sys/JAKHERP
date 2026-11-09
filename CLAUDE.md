@@ -36,21 +36,23 @@ merged into live ERP. Public ERP, website and OPS were unchanged by this run.
 
 **Browser connection is now open.** The owner created the Cloud Shell SSH
 forward on 8819 to `10.81.19.4:8080`. The in-app browser independently reached
-JAKH ERP `/web/login` (tab 11), showing the branded login, email/password fields,
-login button and Arabic/English links. No ERP owner login has been submitted or
-verified. Do not rerun preview creation or the existing local-forward command.
-The owner reports no preview username/password. New review access is prepared
-with login `review.owner@jakh.test`: owner-operated
-`deploy/release/open_preview_review_access.py --source FULL_REVIEWED_COMMIT`
-creates/verifies ONLY the marked private copy account. It uses hidden local
-getpass prompts, encrypted stdin and native ORM, never argv/password files/chat.
-It clones the retained owner's groups/companies and preserves all existing users;
-it does not rotate passwords or queue mail. Existing owner password remains
-untested. 151 local demo tests and a new native restored fixture passed account
-creation and repeat verification with all original accounts unchanged, no mail;
-fixture PG/processes removed and source backup unchanged. VM setup is pending.
-Next: owner runs that checked driver from a saved file in interactive Cloud Shell,
-chooses the password privately, then signs into the private preview.
+JAKH ERP login. The owner subsequently ran the pinned access driver from
+`8e3ef446637a424aa674125e38e48cb168e00e9e`: review account created, owner
+permissions/password verified, existing accounts unchanged, no mail or live
+changes. The owner signed in; tab 15 independently showed authenticated home,
+six connected sample projects after session company selection, project form/
+overview, a project-filtered application list and submitted application form.
+The review password remains private; original-owner password is still untested.
+151 local demo-tool tests and the isolated native account fixture passed earlier.
+
+Browser acceptance is incomplete: narrow-view currency card wrapping, legacy
+Demo labels, empty actual task board/native example placeholders, zero-valued
+submitted sample application and an inherited reset banner need review. See
+R19-BROWSER-01 through 05 in the sanitized receipt and README-r19's latest
+section. No business-record edits, approvals, posting or email were performed.
+Next: scoped presentation/sample-data fixes and remaining browser/RTL/visual PDF
+checks; original SQL ACL recovery, fresh final backup/reset baseline remain gates.
+Do not rerun account creation, preview creation or the existing local forward.
 
 The agent-created IAB tabs had been closing at turn cleanup because retention
 was missing. This was an assistant UI handling error, not an ERP failure. New

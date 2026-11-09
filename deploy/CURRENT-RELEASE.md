@@ -10,6 +10,11 @@ Private gateway is `10.81.19.4:8080` on an internal Docker network with no publi
 ports. The review copy remains running. Connect using an owner-operated Cloud
 Shell SSH forward/Web Preview port 8819; do not rerun preview creation.
 
+Owner review access setup passed and the owner signed in. Authenticated home,
+project overview and project-filtered application/form navigation now pass.
+Responsive number wrapping and sample-data gaps remain open (R19-BROWSER-01–05
+in the sanitized receipt); this is not complete browser acceptance.
+
 **Public ERP remains r14; no cutover occurred.** Existing-owner password sign-in,
 browser workflows/visual reports, original SQL ACL recovery, final fresh backup
 and the old r14 reset baseline remain release gates. See the current

@@ -22,7 +22,8 @@ tools are `.jakh-releases/r19-rehearsal-tools-08H8XH/deploy/release/`.
 The owner has now created the SSH forward from Cloud Shell 8819 to that private
 address. The in-app browser independently reached the branded JAKH login page
 via [Cloud Shell Web Preview](https://docs.cloud.google.com/shell/docs/using-web-preview).
-Next is existing ERP owner sign-in privately in that open tab; do not recreate
+The owner has signed in with the private review account; authenticated checks
+and findings are recorded in the latest section below. Do not recreate
 the preview or duplicate the active local forward. Review edits
 are disposable and are not merged into live ERP. Keep the copy running through
 review; its root-only private-preview receipt contains the exact stop action.
@@ -647,5 +648,33 @@ creation and repeat password verification, owner permissions, unchanged original
 accounts and no mail. It also passed login-page/worker startup; all owned PG/app
 processes stopped, PG directory removed, source backup unchanged. This is native
 local-fixture evidence, not VM execution or real original-owner password proof.
-Owner VM setup and subsequent browser sign-in remain pending. Do not ask the
-owner to post the password; only the safe final JSON receipt is needed.
+At this historical preparation checkpoint VM setup was pending. It subsequently
+passed; see the authenticated review below. Never ask for the password.
+
+### Authenticated private review — 9 November 2026
+
+Owner executed the pinned `8e3ef446637a424aa674125e38e48cb168e00e9e` access
+driver successfully: the review account was created with owner permissions,
+password verification passed, existing accounts stayed unchanged, no mail was
+queued and no live service changed. The password was entered privately and is
+not recorded. The owner then signed in. Browser tab 15 independently displayed
+authenticated home and business screens; retain it between turns. Original
+owner password authentication remains untested.
+
+Read-only browser checks passed: home/category navigation; six connected
+construction projects after selecting the sample contracting company; project
+form and linked overview; approval decision opening the correctly project-filtered
+application list; submitted application form. No approval, posting, email or
+business-record edit was performed. The initial My Company session showed a
+separate retained practice project; do not overwrite it.
+
+**Acceptance remains incomplete.** At the observed approximately 888px browser
+width, overview currency figures break across lines. Legacy company/client
+Demo labels remain. The reviewed project has zero actual tasks and displays native
+empty-board example cards. Its submitted application shows zero period gross/net
+values, requiring sample measurement review. The inherited nightly reset banner
+is not evidence of a running reset in this cron-disabled private copy. These
+findings are recorded as R19-BROWSER-01 through 05 in the sanitized build receipt.
+No new product build or public replacement has been performed. Next: scoped
+responsive/sample-data corrections, remaining workflow/RTL/visual PDF review,
+original SQL owner/ACL proof, and a fresh final backup/reset-baseline review.

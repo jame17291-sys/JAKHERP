@@ -891,8 +891,8 @@
     "cloud_shell_port": 8819,
     "vm_destination": "10.81.19.4:8080",
     "preview_opened_in_app_browser": true,
-    "browser_tab": "11",
-    "observed_page": "JAKH ERP sign-in, /web/login redirecting to /jakh",
+    "browser_tab": "15",
+    "observed_page": "Authenticated home, construction projects, project form, project overview, filtered application list and submitted application form",
     "ui_elements_observed": [
       "JAKH branding",
       "Login heading",
@@ -904,10 +904,10 @@
     "existing_owner_password_login_tested": false,
     "browser_workflows_and_pdf_visual_review_accepted": false,
     "public_cutover_performed": false,
-    "next_action": "Owner signs in to the already-open private preview with existing ERP credentials; then resume browser workflow and report review"
+    "next_action": "Resolve recorded presentation/sample-data findings; continue bounded browser and visual PDF acceptance"
   },
   "private_preview_access_setup": {
-    "status": "Prepared and tested; owner VM execution pending",
+    "status": "Owner VM setup passed; authenticated browser review started",
     "request": "Owner has no private-preview credentials; reports preview tab closes after assistant turn",
     "browser_fix": "Agent-created IAB tabs are temporary unless retained; new preview tab 15 explicitly marked for handoff",
     "review_login": "review.owner@jakh.test",
@@ -953,6 +953,68 @@
       "fixture_servers_stopped": true,
       "postgres_directory_removed": true
     },
-    "vm_setup_pending": true
+    "vm_setup_pending": false,
+    "vm_result": {
+      "stage": "private-preview-review-access",
+      "passed": true,
+      "login": "review.owner@jakh.test",
+      "created": true,
+      "owner_permissions": true,
+      "password_verified": true,
+      "existing_accounts_unchanged": true,
+      "mail_queued": false,
+      "original_owner_password_tested": false,
+      "live_services_changed": false
+    },
+    "vm_evidence": "Owner-pasted successful receipt on 9 November 2026; password remained private"
+  },
+  "authenticated_browser_review": {
+    "date": "2026-11-09",
+    "scope": "Private retained R19 copy only; read-only business-record navigation and session company selection",
+    "owner_reported_signed_in": true,
+    "authenticated_home_observed": true,
+    "company_session_switched_to_connected_sample": true,
+    "construction_projects_visible": 6,
+    "project_form_and_overview_loaded": true,
+    "application_decision_link_project_filtered": true,
+    "submitted_application_form_loaded": true,
+    "business_records_changed": false,
+    "public_cutover_performed": false,
+    "acceptance_complete": false,
+    "findings": [
+      {
+        "id": "R19-BROWSER-01",
+        "finding": "At the observed approximately 888px-wide browser viewport, large currency amounts split across lines inside project overview metric cards.",
+        "next_action": "Correct responsive card sizing and number layout, then verify English and Arabic at supported widths."
+      },
+      {
+        "id": "R19-BROWSER-02",
+        "finding": "Retained connected sample has legacy company/client names containing Demo.",
+        "next_action": "Plan scoped demo-label cleanup preserving identifiers, user access, practice project and accounting links."
+      },
+      {
+        "id": "R19-BROWSER-03",
+        "finding": "Reviewed connected project has zero actual tasks; native empty kanban displays illustrative placeholder cards.",
+        "next_action": "Add meaningful linked sample tasks; do not mistake native placeholder cards for database records."
+      },
+      {
+        "id": "R19-BROWSER-04",
+        "finding": "Project-filtered submitted application has zero period gross and net values. Its form loads successfully.",
+        "next_action": "Review sample quantities and prior/current measurement basis before preparing a coherent walkthrough; no approval or posting performed."
+      },
+      {
+        "id": "R19-BROWSER-05",
+        "finding": "Inherited public-demo nightly reset banner is visible in private preview, whose scheduled jobs are disabled.",
+        "next_action": "Ensure private-review presentation does not imply an active nightly reset; separately review public reset baseline before cutover."
+      }
+    ],
+    "pending": [
+      "English/Arabic governed PDF visual acceptance",
+      "Arabic/RTL authenticated screens",
+      "Remaining cross-module browser workflows and Studio preservation",
+      "Original SQL owner/ACL recovery",
+      "Fresh final matched backup and public reset baseline review"
+    ],
+    "credentials_or_cookies_saved": false
   }
 }
