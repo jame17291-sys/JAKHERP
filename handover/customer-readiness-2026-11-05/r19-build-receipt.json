@@ -45,6 +45,30 @@
     "website_reported_healthy": true,
     "gateway_reported_healthy": true,
     "r19_container_started": false,
-    "fresh_r19_parent_backup_verified": false
+    "fresh_r19_parent_backup_verified": true
+  },
+  "fresh_parent_backup": {
+    "evidence": "Owner-pasted matched-parent-backup receipt, received 9 November 2026; archive validation, not restore acceptance",
+    "stage": "matched-parent-backup",
+    "at_utc": "2026-11-09T06:22:11.431365+00:00",
+    "parent_app": "jakh-maintenance-r14-live",
+    "parent_image": "sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452",
+    "directory_relative_to_operator_home": ".jakh-releases/demo-20261109-r19-preparation/parent-backup",
+    "application_restarted": true,
+    "paused_seconds": 113.6,
+    "erp_upgraded": false,
+    "website_changed": false,
+    "backup": {
+      "dump_sha256": "353bd1de93471d4cdaced6d5a8aad437e1c6873e6ffd39c36daa38b4f2177dc0",
+      "dump_bytes": 14852833,
+      "data_sha256": "0e717b9421a9ee3f2c91bd92d7e57a19d4776ba381cced6dd5553b1e70067e5d",
+      "data_bytes": 78233600,
+      "dump_entries": 18076,
+      "data_files": 327,
+      "filestore_files": 322,
+      "enrollment_marker_matches": true,
+      "validation_client": "pg_restore (PostgreSQL) 16.15 (Debian 16.15-1.pgdg12+2)"
+    },
+    "restore_accepted": false
   }
 }

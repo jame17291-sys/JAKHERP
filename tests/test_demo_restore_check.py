@@ -17,6 +17,85 @@ SPEC.loader.exec_module(M)
 
 
 class RestoreCheck(unittest.TestCase):
+    def test_release_specific_hashes_cannot_be_confused_with_the_old_snapshot(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            backup = root / 'parent-backup'
+            backup.mkdir(mode=0o700)
+            hashes = {}
+            for name in ('jakh_prod.dump', 'data.tar'):
+                (backup / name).write_bytes(b'new snapshot fixture:' + name.encode())
+                hashes[name] = M.digest(backup / name)
+            (root / 'parent-backup.private.json').write_text(json.dumps({'backup': {
+                'dump_sha256': hashes['jakh_prod.dump'], 'data_sha256': hashes['data.tar']}}))
+            self.assertEqual(M.check_archives(root, hashes), backup)
+            with self.assertRaisesRegex(RuntimeError, 'pinned verification'):
+                M.check_archives(root, M.SNAPSHOTS['r19-20261109']['hashes'])
+
+    def test_new_snapshot_file_count_is_explicit_and_does_not_relax_the_old_check(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            entries = [('.owner-enrolled', b'jakh_prod\n', tarfile.REGTYPE)]
+            entries += [('filestore/jakh_prod/%s' % i, b'content', tarfile.REGTYPE) for i in range(326)]
+            self.archive(root / 'data.tar', entries)
+            for name in ('new', 'old'):
+                (root / name).mkdir()
+            self.assertEqual(M.restore_files(root / 'data.tar', root / 'new', 327), 327)
+            with self.assertRaisesRegex(RuntimeError, 'file count'):
+                M.restore_files(root / 'data.tar', root / 'old')
+
+    def test_private_inventory_requires_the_completed_correct_parent_and_safe_counts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            counts = {key: 1 for key in ('res_users', 'res_company', 'account_move', 'account_move_line', 'ir_module_module')}
+            receipt = {'parent_app': 'jakh-maintenance-r14-live', 'parent_image':
+                'sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452',
+                'application_restarted': True, 'backup': {'counts': counts}}
+            file = root / 'parent-backup.private.json'
+            file.write_text(json.dumps(receipt))
+            self.assertEqual(M.recorded_table_counts(root), counts)
+            for key, value in (('res_users', True), ('bad;sql', 1), ('res_users', -1)):
+                with self.subTest(key=key, value=value):
+                    changed = dict(counts)
+                    changed[key] = value
+                    receipt['backup']['counts'] = changed
+                    file.write_text(json.dumps(receipt))
+                    with self.assertRaisesRegex(RuntimeError, 'parent table inventory'):
+                        M.recorded_table_counts(root)
+            receipt['application_restarted'] = False
+            file.write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(RuntimeError, 'completed r14'):
+                M.recorded_table_counts(root)
+
+    def test_all_restored_tables_and_counts_must_match_not_only_headline_totals(self):
+        expected = {'account_move': 431, 'custom_records': 7}
+        with patch.object(M, 'sql', side_effect=[json.dumps(sorted(expected)), json.dumps(expected)]):
+            self.assertEqual(M.validate_table_counts('sandbox', expected), 2)
+        with patch.object(M, 'sql', side_effect=[json.dumps(sorted(expected)), json.dumps({**expected, 'custom_records': 6})]):
+            with self.assertRaisesRegex(RuntimeError, 'table counts differ'):
+                M.validate_table_counts('sandbox', expected)
+        with patch.object(M, 'sql', return_value='["account_move"]') as query:
+            with self.assertRaisesRegex(RuntimeError, 'tables differ'):
+                M.validate_table_counts('sandbox', expected)
+            self.assertEqual(query.call_count, 1)
+
+    def test_restored_counts_follow_the_fresh_private_inventory(self):
+        expected = {'res_users': 44, 'res_company': 2, 'account_move': 432, 'account_move_line': 1018}
+        actual = {'users': 44, 'companies': 2, 'journal_entries': 432, 'journal_lines': 1018, 'installed_modules': 142}
+        with patch.object(M, 'sql', side_effect=[json.dumps(actual), 'True', '0', '[]']), \
+             patch.object(M, 'validate_table_counts', return_value=600) as tables:
+            result = M.validate_database('sandbox', Path('/unused'), expected)
+            self.assertEqual(result['checked_public_tables'], 600)
+            tables.assert_called_once_with('sandbox', expected)
+
+    def test_unknown_snapshot_is_rejected_before_docker(self):
+        with patch.object(M.os, 'getuid', return_value=0), \
+             patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), \
+             patch.object(M, 'command') as run:
+            with self.assertRaisesRegex(RuntimeError, 'Unknown backup snapshot'):
+                M.main('unreviewed-backup')
+            run.assert_not_called()
+
     def test_changed_archives_or_unverified_receipt_refused(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

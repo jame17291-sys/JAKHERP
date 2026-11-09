@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Restore only the verified 4 November parent backup into a disposable sandbox.
+"""Restore a pinned, verified parent backup into a disposable sandbox.
 
 Run manually with sudo on the recorded VM. No live database/volume is mounted,
 no network/ports are enabled, and the ERP application is never launched/stopped.
 This tests backup recovery, not the replacement ERP's functional acceptance.
 """
+import argparse
 import datetime
 import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
 import pwd
+import re
 import shutil
 import socket
 import stat
@@ -28,6 +30,14 @@ ROLE = 'jakh_restore_probe'
 DATABASE = 'jakh_prod'
 EXPECTED_COUNTS = {'users': 43, 'companies': 2, 'journal_entries': 431,
                    'journal_lines': 1016, 'installed_modules': 142}
+SNAPSHOTS = {
+    'r16-20261104': {'preparation': 'demo-20261104-r16-preparation',
+                     'hashes': HASHES, 'data_files': 330},
+    'r19-20261109': {'preparation': 'demo-20261109-r19-preparation', 'data_files': 327,
+                    'hashes': {
+                        'jakh_prod.dump': '353bd1de93471d4cdaced6d5a8aad437e1c6873e6ffd39c36daa38b4f2177dc0',
+                        'data.tar': '0e717b9421a9ee3f2c91bd92d7e57a19d4776ba381cced6dd5553b1e70067e5d'}},
+}
 
 
 def digest(path, algorithm='sha256'):
@@ -52,7 +62,7 @@ class CommandFailure(RuntimeError):
         self.diagnostic = diagnostic
 
 
-def check_archives(root):
+def check_archives(root, hashes=None):
     if root.is_symlink() or not root.is_dir():
         raise RuntimeError('Expected ordinary preparation directory')
     backup = root / 'parent-backup'
@@ -62,7 +72,7 @@ def check_archives(root):
     if receipt.is_symlink() or not receipt.is_file():
         raise RuntimeError('Completed backup verification receipt required')
     details = json.loads(receipt.read_text())['backup']
-    for name, expected in HASHES.items():
+    for name, expected in (HASHES if hashes is None else hashes).items():
         path = backup / name
         info = path.lstat()
         key = 'dump_sha256' if name.endswith('.dump') else 'data_sha256'
@@ -72,7 +82,7 @@ def check_archives(root):
     return backup
 
 
-def restore_files(archive_path, destination):
+def restore_files(archive_path, destination, expected_files=330):
     """Copy only regular files/directories; never apply archive ownership or links."""
     count = 0
     seen = set()
@@ -103,7 +113,7 @@ def restore_files(archive_path, destination):
             count += 1
     if (destination / '.owner-enrolled').read_text().strip() != DATABASE:
         raise RuntimeError('Restored enrollment marker differs')
-    if count != 330:
+    if count != expected_files:
         raise RuntimeError('Restored file count differs from verified archive')
     return count
 
@@ -113,15 +123,50 @@ def sql(container, query):
                    '-d', DATABASE, '-v', 'ON_ERROR_STOP=1', '-Atc', query)
 
 
-def validate_database(container, data):
+def recorded_table_counts(root):
+    """Use the stopped parent's private inventory, never guessed future counts."""
+    receipt = json.loads((root / 'parent-backup.private.json').read_text())
+    if (receipt.get('parent_app') != 'jakh-maintenance-r14-live'
+            or receipt.get('parent_image') != 'sha256:c27f8cbb186ec99c01ce68e597c7452dd631a5bad5d950daa1c01cdc5e511452'
+            or receipt.get('application_restarted') is not True):
+        raise RuntimeError('Expected the completed r14 parent backup receipt')
+    counts = receipt['backup'].get('counts')
+    if (not isinstance(counts, dict)
+            or not {'res_users', 'res_company', 'account_move', 'account_move_line', 'ir_module_module'}.issubset(counts)
+            or any(not isinstance(key, str) or not re.fullmatch(r'[a-z_][a-z_0-9]*', key)
+                   or type(value) is not int or value < 0 for key, value in counts.items())):
+        raise RuntimeError('Expected the complete private parent table inventory')
+    return counts
+
+
+def validate_table_counts(container, expected):
+    names = json.loads(sql(container, "SELECT coalesce(json_agg(tablename ORDER BY tablename), '[]'::json) FROM pg_tables WHERE schemaname='public'"))
+    if sorted(expected) != names:
+        raise RuntimeError('Restored tables differ from the parent inventory')
+    # Names came from the validated private receipt; never interpolate arbitrary SQL.
+    if any(not re.fullmatch(r'[a-z_][a-z_0-9]*', name) for name in names):
+        raise RuntimeError('Unexpected restored table identifier')
+    union = ' UNION ALL '.join("SELECT '%s' AS name, count(*) AS total FROM \"%s\"" % (name, name) for name in names)
+    actual = json.loads(sql(container, 'SELECT json_object_agg(name,total) FROM (' + union + ') AS counts'))
+    if actual != expected:
+        raise RuntimeError('Restored table counts differ from the parent inventory')
+    return len(names)
+
+
+def validate_database(container, data, expected_tables=None):
     counts = json.loads(sql(container, """SELECT json_build_object(
         'users',(SELECT count(*) FROM res_users),
         'companies',(SELECT count(*) FROM res_company),
         'journal_entries',(SELECT count(*) FROM account_move),
         'journal_lines',(SELECT count(*) FROM account_move_line),
         'installed_modules',(SELECT count(*) FROM ir_module_module WHERE state='installed'))"""))
-    if counts != EXPECTED_COUNTS:
+    expected = EXPECTED_COUNTS if expected_tables is None else {
+        name: expected_tables[table] for name, table in (
+            ('users', 'res_users'), ('companies', 'res_company'),
+            ('journal_entries', 'account_move'), ('journal_lines', 'account_move_line'))}
+    if {name: counts.get(name) for name in expected} != expected:
         raise RuntimeError('Restored counts differ from the recorded parent inventory')
+    checked_tables = validate_table_counts(container, expected_tables) if expected_tables is not None else None
     if sql(container, "SELECT value FROM ir_config_parameter WHERE key='jakh_branding.demonstration_database'") != 'True':
         raise RuntimeError('Restored demo flag differs')
     if sql(container, "SELECT count(*) FROM ir_module_module WHERE state IN ('to install','to upgrade','to remove')") != '0':
@@ -135,6 +180,7 @@ def validate_database(container, data):
         if not path.is_file() or not checksum or digest(path, 'sha1') != checksum:
             raise RuntimeError('Restored database attachment is missing or has a checksum mismatch')
     return {'counts_match_recorded_parent': True, 'counts': counts,
+            'checked_public_tables': checked_tables,
             'checked_database_attachments': len(rows), 'attachment_checksums_match': True}
 
 
@@ -165,14 +211,18 @@ def cleanup(name, token, work):
     shutil.rmtree(work)
 
 
-def main():
+def main(snapshot='r16-20261104'):
     global ROOT
     if os.getuid() != 0 or socket.gethostname().split('.')[0] != 'instance-20261015-185136':
         raise RuntimeError('Run with sudo only on the recorded VM')
+    if snapshot not in SNAPSHOTS:
+        raise RuntimeError('Unknown backup snapshot')
+    profile = SNAPSHOTS[snapshot]
     if ROOT is None:
-        ROOT = Path(pwd.getpwnam('jame17291').pw_dir) / '.jakh-releases' / 'demo-20261104-r16-preparation'
+        ROOT = Path(pwd.getpwnam('jame17291').pw_dir) / '.jakh-releases' / profile['preparation']
     os.umask(0o077)
-    backup = check_archives(ROOT)
+    backup = check_archives(ROOT, profile['hashes'])
+    expected_tables = recorded_table_counts(ROOT) if snapshot == 'r19-20261109' else None
     if shutil.disk_usage(ROOT).free < 2 * 1024**3:
         raise RuntimeError('At least 2 GiB free required; no sandbox created')
     command('docker', 'image', 'inspect', PG_IMAGE)
@@ -184,7 +234,7 @@ def main():
         (work / 'pg').mkdir(mode=0o700)
         data = work / 'data'
         data.mkdir(mode=0o700)
-        files = restore_files(backup / 'data.tar', data)
+        files = restore_files(backup / 'data.tar', data, profile['data_files'])
         command(*sandbox_args(name, token, work, backup))
         command('docker', 'start', name)
         for _ in range(90):
@@ -200,11 +250,15 @@ def main():
         command('docker', 'exec', name, 'pg_restore', '-U', ROLE, '--no-owner',
                 '--no-privileges', '--exit-on-error', '-d', DATABASE,
                 '/backup/jakh_prod.dump', timeout=1200)
-        checks = validate_database(name, data)
+        checks = validate_database(name, data, expected_tables)
+        check_archives(ROOT, profile['hashes'])  # The read-only source archives must stay unchanged.
         result = {'stage': 'parent-backup-restore-check', 'passed': True,
+                  'snapshot': snapshot,
                   'at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                  'archive_sha256': HASHES, 'restored_data_files': files, **checks,
+                  'archive_sha256': profile['hashes'], 'restored_data_files': files, **checks,
                   'network': 'none', 'application_started': False,
+                  'database_ownership_and_privileges_rehearsed': False,
+                  'source_archives_unchanged': True,
                   'live_erp_changed': False, 'erp_upgraded': False}
     except CommandFailure as error:
         log = ROOT / ('restore-error-' + token + '.private.log')
@@ -222,7 +276,10 @@ def main():
 
 
 if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--snapshot', choices=sorted(SNAPSHOTS), default='r16-20261104')
+    args = parser.parse_args()
     try:
-        main()
+        main(args.snapshot)
     except Exception as error:
         raise SystemExit('RESTORE CHECK STOPPED: ' + str(error))

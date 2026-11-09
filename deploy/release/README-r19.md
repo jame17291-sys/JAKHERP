@@ -64,8 +64,8 @@ image ID above. The image was exported by immutable ID, so the archive does not
 retain the Cloud Shell tag; verification and subsequent guarded operations must
 use the ID directly or explicitly check a newly assigned tag. No rebuild/re-upload
 is needed. The next owner receipt confirms the exact image via inspect (1,909,334,753
-bytes), r14 still serving, OPS/website/gateway healthy and 3.9G free. A fresh matched
-backup, populated-demo rehearsal and cutover are still pending.
+bytes), r14 still serving, OPS/website/gateway healthy and 3.9G free. The fresh matched
+backup is recorded below; populated-demo rehearsal and cutover remain pending.
 
 ## Fresh R19 backup preparation, 9 November 2026
 
@@ -89,3 +89,24 @@ modules, seed/reset data, or replace website, OPS, gateway, or the demo image.
 A successful backup receipt establishes archive validation only. The isolated
 restore/upgrade, attachment/permission reconciliation, owner/browser/PDF checks
 and recovery rehearsal must still pass before any live cutover.
+
+### Fresh backup receipt received
+
+At 06:22 UTC (10:22 UAE) on 9 November, the owner supplied a successful
+`matched-parent-backup` receipt. The r14 ERP restarted after a 113.6-second
+pause; `erp_upgraded` and `website_changed` are false. The private backup is in
+the R19 preparation folder above: 14,852,833-byte database dump, 78,233,600-byte
+data archive, 18,076 dump entries, 327 files, 322 filestore files and the matching
+enrollment marker. Hashes and sanitized evidence are retained in the R19 receipt.
+
+Next is `demo_restore_check.py --snapshot r19-20261109`. The explicit snapshot
+selector pins these new hashes and 327-file expectation without weakening the
+older 4 November snapshot checks. It reads the stopped parent's private table
+inventory, requires every restored public table and row count to match, checks
+the demonstration flag/pending modules and hashes every referenced attachment.
+An independent, resource-limited PostgreSQL container has no networking, no
+published ports and no live data volumes mounted. Only its labelled sandbox is
+removed; original backups remain read-only and are rehashed after verification.
+17 targeted tests pass; this is tooling validation, not a claim that the VM
+restore has run. It deliberately restores without database ownership/ACLs, so
+permission/owner-login recovery and the actual R19 upgrade remain later gates.
