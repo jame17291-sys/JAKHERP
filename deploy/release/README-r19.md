@@ -613,3 +613,39 @@ This establishes browser reachability through the secure proxy, not ERP owner
 password authentication or authenticated workflow/visual PDF acceptance. Owner
 sign-in is next. The Cloud Shell proxy hostname is ephemeral; the running VM
 copy identity and forwarding port are the durable continuation facts.
+
+### Private review access prepared for owner who has no preview credentials
+
+The owner reports no private-preview credentials and repeated tab closure. The
+GitHub checkout has no ERP account; the running copy inherited the hosted backup.
+Tabs created by the assistant are temporary unless retained: preview tab 15 is
+now explicitly marked for handoff. This fixes the earlier assistant tab-lifecycle
+mistake; it is not an application crash. Re-mark retention in subsequent turns.
+
+The owner-operated `open_preview_review_access.py --source FULL_REVIEWED_COMMIT`
+driver must be saved to a temporary file and run in an interactive Cloud Shell
+terminal. It checks the root tool's SHA-256 before prompting via getpass for a
+16–256-character password and confirmation. The username is
+`review.owner@jakh.test`. The secret crosses encrypted SSH stdin and container
+stdin only; it is never printed, saved, placed in argv/environment or sent to chat.
+The driver itself is selected by the full immutable Git commit.
+
+Root tool `preview_review_access.py` targets ONLY active preview token
+`11930ae619fb4154ae0a75420ac10bcd`, verified against its root-owned successful
+receipt, exact app/image/label/UID and private data/socket/control bind mounts.
+Native ORM creates one review user with the retained owner's groups/companies.
+It verifies the password, all existing user records/groups and zero new mail
+before commit. A preexisting login without the exact review marker is refused.
+Repeating the tool verifies the SAME password; it never resets or rotates any
+account's password, never re-enrolls or touches live ERP/OPS. The copy's account
+addition is an explicit review action after the unchanged-user migration proof,
+not a migration difference or a customer account to copy into production.
+
+151 local demo tests pass (wrong targets, secret handling/transport/schema and
+hash guards included). A new isolated native restore fixture passed actual
+creation and repeat password verification, owner permissions, unchanged original
+accounts and no mail. It also passed login-page/worker startup; all owned PG/app
+processes stopped, PG directory removed, source backup unchanged. This is native
+local-fixture evidence, not VM execution or real original-owner password proof.
+Owner VM setup and subsequent browser sign-in remain pending. Do not ask the
+owner to post the password; only the safe final JSON receipt is needed.

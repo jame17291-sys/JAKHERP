@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "Successful private preview and owner tunnel; independently opened JAKH sign-in page in browser; owner sign-in and workflow/visual PDF review pending",
+    "status": "Private preview running; tab persistence corrected; private review-account setup tested and awaiting owner password entry in Cloud Shell",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -905,5 +905,54 @@
     "browser_workflows_and_pdf_visual_review_accepted": false,
     "public_cutover_performed": false,
     "next_action": "Owner signs in to the already-open private preview with existing ERP credentials; then resume browser workflow and report review"
+  },
+  "private_preview_access_setup": {
+    "status": "Prepared and tested; owner VM execution pending",
+    "request": "Owner has no private-preview credentials; reports preview tab closes after assistant turn",
+    "browser_fix": "Agent-created IAB tabs are temporary unless retained; new preview tab 15 explicitly marked for handoff",
+    "review_login": "review.owner@jakh.test",
+    "tool": "deploy/release/preview_review_access.py",
+    "cloud_shell_driver": "deploy/release/open_preview_review_access.py",
+    "scope": "Only token 11930ae619fb4154ae0a75420ac10bcd; exact immutable image, container label/name/user and three private copy bind mounts must match root-owned successful preview receipt",
+    "password_handling": "Owner enters and confirms privately with getpass in interactive Cloud Shell; secret travels over encrypted SSH stdin and container stdin; never in argv, files, logs or chat",
+    "operation": "Create one new review user with retained owner groups/companies; existing review setup only verifies same password, never rotates any account",
+    "existing_owner_authentication_proved": false,
+    "public_erp_or_ops_changed": false,
+    "local_demo_tests_passed": 151,
+    "native_synthetic_fixture": {
+      "scope": "new Unix-socket-only native fixtures restored from retained synthetic backup; no retained database accessed",
+      "upgrade_exit_code": 0,
+      "owner_forms_exit_code": 0,
+      "review_access_results": [
+        {
+          "stage": "private-preview-review-access",
+          "passed": true,
+          "login": "review.owner@jakh.test",
+          "created": true,
+          "owner_permissions": true,
+          "password_verified": true,
+          "existing_accounts_unchanged": true,
+          "mail_queued": false,
+          "original_owner_password_tested": false,
+          "live_services_changed": false
+        },
+        {
+          "stage": "private-preview-review-access",
+          "passed": true,
+          "login": "review.owner@jakh.test",
+          "created": false,
+          "owner_permissions": true,
+          "password_verified": true,
+          "existing_accounts_unchanged": true,
+          "mail_queued": false,
+          "original_owner_password_tested": false,
+          "live_services_changed": false
+        }
+      ],
+      "source_backup_unchanged": true,
+      "fixture_servers_stopped": true,
+      "postgres_directory_removed": true
+    },
+    "vm_setup_pending": true
   }
 }

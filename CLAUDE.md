@@ -39,8 +39,24 @@ forward on 8819 to `10.81.19.4:8080`. The in-app browser independently reached
 JAKH ERP `/web/login` (tab 11), showing the branded login, email/password fields,
 login button and Arabic/English links. No ERP owner login has been submitted or
 verified. Do not rerun preview creation or the existing local-forward command.
-Next: owner signs in privately in that open tab and reports signed in; continue
-browser workflows and report review. The ephemeral Cloud Shell proxy URL is not
+The owner reports no preview username/password. New review access is prepared
+with login `review.owner@jakh.test`: owner-operated
+`deploy/release/open_preview_review_access.py --source FULL_REVIEWED_COMMIT`
+creates/verifies ONLY the marked private copy account. It uses hidden local
+getpass prompts, encrypted stdin and native ORM, never argv/password files/chat.
+It clones the retained owner's groups/companies and preserves all existing users;
+it does not rotate passwords or queue mail. Existing owner password remains
+untested. 151 local demo tests and a new native restored fixture passed account
+creation and repeat verification with all original accounts unchanged, no mail;
+fixture PG/processes removed and source backup unchanged. VM setup is pending.
+Next: owner runs that checked driver from a saved file in interactive Cloud Shell,
+chooses the password privately, then signs into the private preview.
+
+The agent-created IAB tabs had been closing at turn cleanup because retention
+was missing. This was an assistant UI handling error, not an ERP failure. New
+preview tab 15 is explicitly marked for handoff; re-mark a retained agent tab in
+any later turn where it must remain open. Do not repeatedly create temporary
+login tabs and end the turn without retention. The ephemeral Cloud Shell proxy URL is not
 a permanent public release URL. Agent SSH remains blocked; VM/tunnel actions
 are owner-operated.
 
