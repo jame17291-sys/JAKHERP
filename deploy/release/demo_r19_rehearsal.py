@@ -27,6 +27,7 @@ SOURCE = 'e9b54f34f2ae71900acfcbcee1db288a4c756327'
 BASE_SHA = '7378593a2b052f353354fcb8d1a6e9d3c04a3d33d3edfc1ceccc33e38d3687d2'
 APP_ROLE = 'jakh_r19_probe'
 LABEL = 'jakh.restore-check'
+PREVIOUS_FAILURE = 'a79164cd8076411ba7bfcc1f978c3184'
 PROTECTED = {'res_users', 'res_company', 'res_partner', 'account_move', 'account_move_line',
              'project_project', 'sale_order', 'sale_order_line', 'purchase_order',
              'purchase_order_line', 'stock_move', 'stock_move_line', 'stock_picking'}
@@ -70,7 +71,7 @@ if mode=='check':
     raise SystemExit(0)
 args=[sys.executable,'-m','jakh_erp','-c',str(config)]
 if mode=='upgrade':
-    args+=['-u','all','--without-demo','--no-http','--stop-after-init']
+    args+=['-u',','.join(p['update']),'--without-demo','--no-http','--stop-after-init']
     if p['install']:args+=['-i',','.join(p['install'])]
 elif mode!='serve':raise SystemExit('Unknown rehearsal action')
 os.execv(sys.executable,args)
@@ -103,6 +104,29 @@ def module_plan(installed, available):
     if missing:
         raise RuntimeError('Installed modules absent from R19; upgrade refused: ' + ', '.join(missing))
     return sorted(set(available) - set(installed))
+
+
+def scoped_update_plan(installed_versions, candidate_versions):
+    """Reload maintained addon data, never unchanged native XML during partial setup."""
+    for name in installed_versions:
+        identifier(name)
+        if name not in candidate_versions:
+            raise RuntimeError('Installed module absent from candidate version inventory')
+    changed_native = sorted(name for name, version in installed_versions.items()
+                            if not name.startswith('jakh_') and candidate_versions[name] != version)
+    if changed_native:
+        raise RuntimeError('Native module versions differ; a separate core upgrade plan is required: ' + ', '.join(changed_native))
+    update = sorted(name for name in installed_versions if name.startswith('jakh_'))
+    if 'jakh_core' not in update or 'jakh_operations' not in update:
+        raise RuntimeError('Expected the existing JAKH contracting addon set')
+    return update
+
+
+def require_known_failure(raw):
+    """Refuse a retry based on a guessed cause or an unrelated source error."""
+    if (not re.search(r'''KeyError:\s*['"]jakh_material_request_id['"]''', raw)
+            or 'stock_move_views.xml' not in raw or 'groups_satisfying' not in raw):
+        raise RuntimeError('Previous failure does not match the reproduced upgrade-order defect; no retry started')
 
 
 def phase(name):
@@ -192,6 +216,13 @@ def run():
     root = Path(pwd.getpwnam('jame17291').pw_dir) / '.jakh-releases' / profile['preparation']
     backup = base.check_archives(root, profile['hashes'])
     tables = base.recorded_table_counts(root)
+    previous = root / ('upgrade-' + PREVIOUS_FAILURE + '.private.log')
+    previous_info = previous.lstat()
+    if (not previous.is_file() or previous.is_symlink() or previous_info.st_uid != 0
+            or previous_info.st_mode & 0o077 or previous_info.st_size > 16 * 1024**2):
+        raise RuntimeError('Expected the private original rehearsal diagnostic')
+    require_known_failure(previous.read_text(errors='replace'))
+    phase('prior failure matches the reproduced addon loading-order defect')
     if shutil.disk_usage(root).free < 3 * 1024**3:
         raise RuntimeError('At least 3 GiB free required; no rehearsal created')
     info = json.loads(base.command('docker', 'image', 'inspect', IMAGE))[0]
@@ -237,17 +268,18 @@ def run():
         runtime = json.loads(base.command('docker', 'run', '--rm', '--pull', 'never', '--network', 'none',
             '--user', '101:101', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
             '--entrypoint', 'python', IMAGE, '-c',
-            "import ast,json;from pathlib import Path;p=Path('/opt/jakh-runtime');names=json.loads((p/'runtime-manifest.json').read_text())['includedModules'];print(json.dumps({'modules':names,'jakh_versions':{n:ast.literal_eval((p/'addons'/n/'__manifest__.py').read_text())['version'] for n in names if n.startswith('jakh_')}}))"))
+            "import ast,json;from pathlib import Path;from jakh_erp.modules.module import adapt_version;p=Path('/opt/jakh-runtime');names=json.loads((p/'runtime-manifest.json').read_text())['includedModules'];paths={n:next(v/n/'__manifest__.py' for v in (p/'vendor/jakh_erp/addons',p/'addons') if (v/n/'__manifest__.py').is_file()) for n in names};versions={n:adapt_version(ast.literal_eval(v.read_text()).get('version','1.0')) for n,v in paths.items()};print(json.dumps({'modules':names,'versions':versions,'jakh_versions':{n:v for n,v in versions.items() if n.startswith('jakh_')}}))"))
         available = runtime['modules']
-        installed = json.loads(base.sql(db, "SELECT json_agg(name ORDER BY name) FROM ir_module_module WHERE state='installed'"))
+        installed = json.loads(base.sql(db, "SELECT json_object_agg(name,latest_version) FROM ir_module_module WHERE state='installed'"))
         install = module_plan(installed, available)
+        update = scoped_update_plan(installed, runtime['versions'])
         columns = protected_columns(base, db, tables)
         before = fingerprints(base, db, columns)
         passwords = password_fingerprint(base, db)
         marker = base.digest(work / 'data/.owner-enrolled')
         import secrets
         control = work / 'control/control.json'
-        control.write_text(json.dumps({'install': install, 'db_password': secrets.token_urlsafe(48),
+        control.write_text(json.dumps({'install': install, 'update': update, 'db_password': secrets.token_urlsafe(48),
                                        'master_password': secrets.token_urlsafe(48)}))
         os.chown(work / 'control', 101, 101)
         os.chown(control, 101, 101)
@@ -305,9 +337,11 @@ def run():
         result = {'stage': 'r19-populated-copy-rehearsal', 'passed': True,
                   'at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   'image': IMAGE, 'source': SOURCE, 'snapshot': 'r19-20261109',
+                  'previous_failure_signature_confirmed': True,
                   'protected_tables_unchanged': len(before), 'existing_credentials_unchanged': True,
                   'original_marker_unchanged': True, 'source_archives_unchanged': True,
-                  'installed_modules': len(after_modules), 'new_modules': install, 'jakh_versions': versions,
+                  'installed_modules': len(after_modules), 'updated_modules': update,
+                  'new_modules': install, 'jakh_versions': versions,
                   'native_checks': native, 'login_page_http': http['status'],
                   'application_role_unprivileged': True, 'database_privileges_normalized_in_sandbox': True,
                   'original_database_acls_reconciled': False, 'existing_owner_password_login_tested': False,

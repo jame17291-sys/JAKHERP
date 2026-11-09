@@ -113,9 +113,47 @@
     "last_progress_seconds": 100,
     "token": "a79164cd8076411ba7bfcc1f978c3184",
     "diagnostic_log_relative_to_preparation": "upgrade-a79164cd8076411ba7bfcc1f978c3184.private.log",
-    "root_cause": "not yet diagnosed",
+    "root_cause": "Source trace matches a locally reproduced broad-core-update loading-order defect: stored stock access conditions reference JAKH fields before their addon is loaded. Exact original VM KeyError argument will be checked by the corrected runner before a retry.",
     "passed": false,
     "live_cutover_attempted": false,
-    "filtered_diagnostic_pending": true
+    "filtered_diagnostic_pending": false
+  },
+  "vm_upgrade_diagnostic": {
+    "evidence": "Owner-pasted successful SSH filtered diagnostic, received 9 November 2026",
+    "log_bytes": 129600,
+    "exception_classes": [
+      "ParseError",
+      "KeyError"
+    ],
+    "xml_source": "vendor/jakh_erp/addons/stock/views/stock_move_views.xml:4",
+    "access_source": "vendor/jakh_erp/addons/base/models/ir_access.py:383 groups_satisfying",
+    "live_r14_ops_website_gateway_running": true,
+    "live_services_changed": false,
+    "ssh_exit_status": 0
+  },
+  "upgrade_order_regression": {
+    "scope": "two new Unix-socket-only native fixtures restored from a retained synthetic backup; no retained customer database accessed",
+    "broad_all_module_update": {
+      "exit_code": 255,
+      "seconds": 18.3,
+      "key_error_field": "jakh_material_request_id",
+      "parse_error": true
+    },
+    "targeted_jakh_addon_update": {
+      "exit_code": 0,
+      "seconds": 13.6,
+      "parse_error": false
+    },
+    "source_backup_unchanged": true,
+    "fixture_servers_stopped": true,
+    "fixture_databases_removed": true,
+    "candidate_runtime_version_probe": {
+      "modules": 160,
+      "jakh_addons": 13,
+      "normalization_passed": true
+    },
+    "demo_tool_tests_passed": 118,
+    "corrected_vm_rehearsal_pending": true,
+    "transport": "Owner-run shell wrapper with a full immutable source commit and two payload checksum checks"
   }
 }

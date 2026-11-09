@@ -14,6 +14,22 @@ SPEC.loader.exec_module(M)
 
 
 class R19Rehearsal(unittest.TestCase):
+    def test_update_scope_excludes_unchanged_native_modules_but_preserves_jakh_updates(self):
+        installed = {'base': '20.0.1.0', 'stock': '20.0.1.0', 'jakh_core': '20.0.2.19.0', 'jakh_operations': '20.0.6.15.0'}
+        candidate = {**installed, 'jakh_core': '20.0.2.24.0', 'jakh_operations': '20.0.6.19.0'}
+        self.assertEqual(M.scoped_update_plan(installed, candidate), ['jakh_core', 'jakh_operations'])
+        with self.assertRaisesRegex(RuntimeError, 'separate core upgrade plan'):
+            M.scoped_update_plan(installed, {**candidate, 'stock': '20.0.2.0'})
+        with self.assertRaisesRegex(RuntimeError, 'absent'):
+            M.scoped_update_plan({**installed, 'retained_module': '20.0.1.0'}, candidate)
+
+    def test_prior_failure_signature_is_required_and_unknown_errors_cannot_trigger_retry(self):
+        M.require_known_failure("groups_satisfying\nKeyError: 'jakh_material_request_id'\nstock_move_views.xml:4")
+        for raw in ("KeyError: 'another_field'\nstock_move_views.xml", 'MemoryError:',
+                    "KeyError: 'jakh_material_request_id'\nother_views.xml", ''):
+            with self.subTest(raw=raw), self.assertRaisesRegex(RuntimeError, 'no retry started'):
+                M.require_known_failure(raw)
+
     def test_module_plan_refuses_removal_and_installs_only_the_pinned_inventory(self):
         self.assertEqual(M.module_plan(['base', 'web', 'jakh_core'], ['base', 'web', 'jakh_core', 'hr_expense']), ['hr_expense'])
         with self.assertRaisesRegex(RuntimeError, 'Installed modules absent'):

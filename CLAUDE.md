@@ -24,9 +24,16 @@ hash-pinned `demo_restore_check.py` companion: a network-less, unprivileged,
 populated copy-upgrade and native form/login-page checks. 108 demo-tool tests and
 an actual isolated PostgreSQL fingerprint SQL probe pass. The first owner VM execution restored the copy but failed in the upgrade
 operation after about 100 seconds (token `a79164cd8076411ba7bfcc1f978c3184`).
-Root cause is not yet known. A filtered diagnostic via
-`deploy/release/inspect_demo_rehearsal.py` is the next owner step; do not rerun or
-cut over before inspecting it. Live ERP is still r14. See
+The owner then supplied its filtered diagnostic: ParseError in native stock
+view validation and KeyError in `ir_access.groups_satisfying`; all four live
+services were running and SSH worked. Native restore fixtures reproduced the
+error on `jakh_material_request_id` with broad `-u all` (exit 255), while targeted
+JAKH updates passed on a separate restore (exit 0). The rehearsal command was
+too broad. The corrected runner updates existing JAKH addons only and installs
+missing approved modules, refusing native version changes and refusing a retry
+unless the old VM log matches that exact failure signature. 118 demo-tool tests
+and the candidate version-normalization probe pass. This is a tooling fix; R19
+image remains unchanged. Corrected VM execution is pending; no cutover occurred. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains

@@ -164,3 +164,42 @@ Raw lines, exception arguments, SQL parameters and XML record values stay privat
 It checks only the fixed preparation directory and an exact 32-hex token, and
 requires an ordinary root-owned private log on the recorded VM. Six privacy and
 refusal tests pass. The cause remains unknown until the owner supplies its JSON.
+
+### Diagnostic returned; scoped-upgrade correction ready
+
+SSH succeeded on the next attempt. The owner diagnostic shows ParseError while
+loading native `stock_move_views.xml:4`, with KeyError at
+`ir_access.py:383` in `groups_satisfying`. r14, OPS, website and gateway were all
+running. This is distinct from the earlier transient SSH closure.
+
+The broad rehearsal command `-u all` was inappropriate for this same-engine
+maintenance release: native stock XML reload happens before JAKH's added stock
+fields are registered, while stored JAKH access domains refer to those fields.
+On separate new native restore fixtures, `-u all` reproduces KeyError on
+`jakh_material_request_id` (exit 255, 18.3 seconds); the targeted JAKH addon update
+passes (exit 0, 13.6 seconds). The retained synthetic backup stayed unchanged;
+only new fixture clusters were used and both were stopped/removed.
+
+The corrected `demo_r19_rehearsal.py` updates the existing maintained JAKH addon
+set and installs only missing reviewed runtime modules. It compares the installed
+native module versions to the immutable candidate's normalized manifests and
+refuses a native-version change requiring a separate core migration plan. This
+matches the targeted update approach already used by the native regression job.
+It never disables access rules, bypasses view validation, changes enrollment or
+resets credentials. Before any new sandbox is created it requires the old private
+VM log to contain the exact reproduced KeyError/stock-view/access-group signature;
+if the original error is different it stops instead of applying a guessed fix.
+
+118 demo-tool tests pass. The candidate runtime inventory/version probe also ran
+against the reviewed native runtime: all 160 module versions normalize correctly,
+including all 13 JAKH addons. Native fixture proof is summarized in the sanitized
+R19 receipt. The R19 image itself is unchanged: no rebuild or transfer is needed.
+The corrected runner still needs actual VM acceptance on the populated backup,
+and owner-password/browser/PDF/recovery/cutover gates remain pending.
+
+The owner transport is `run_demo_r19_rehearsal.sh <full-reviewed-source-commit>`.
+It builds only the two-file tool archive, checks both payload hashes on the VM
+before sudo, uses a new tools directory and calls only the copy-only runner.
+A full immutable Git source commit is mandatory. The pinned R19 image is not
+rebuilt, re-exported, loaded again or retagged. The transport passes the bundle on
+a separate stdin redirect so authentication cannot consume the helper source.
