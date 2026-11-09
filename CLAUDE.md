@@ -45,8 +45,13 @@ all 160 versions and 13 JAKH addons. Run: `42579628459`; the broader run was sti
 in progress at this checkpoint. A separate local native restore also passed
 targeted upgrade and the retained-owner group/five-form check (not actual owner
 password login). Next owner command is the immutable `729b273` transport.
-Corrected VM execution remains pending; no cutover occurred and R19 remains
-unaccepted. Live ERP is still r14. See
+The owner ran `729b273`: runtime preflight and restored-copy validation passed,
+then the module-update command returned zero but the protected-data/credential
+fingerprint guard stopped the run for review. Native forms/login were not reached.
+Next read only `data-review-*.private.json` in the fixed R19 preparation directory:
+the tool writes changed table names and a credentials-changed boolean only.
+Those values are not yet known. Do not bypass the guard or infer safe migrations.
+No cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains

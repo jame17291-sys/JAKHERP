@@ -258,3 +258,18 @@ owner's password, browser workflows or governed PDFs on the VM.
 The next owner action is the immutable transport from `729b273` with that same
 full source commit argument. The archive/image and fresh backup are retained;
 there is no rebuild, transfer or live-service replacement in this step.
+
+### Tmpfs-corrected VM attempt reached protected-data review
+
+The owner ran `729b273`. Runtime inventory preflight and the restored copy's
+validation passed. The upgrade operation emitted progress through 100 seconds
+and returned zero (the data-review branch is after `logged` completes), but
+existing-table/credential fingerprints differed. The runner stopped before
+native owner forms and login-page checks. This is not full upgrade acceptance.
+
+The next read-only owner action is to read only the tool-generated
+`data-review-*.private.json` files in this R19 preparation directory. Their
+known schema contains `changed_tables` and `credentials_changed`, never row
+values or passwords. Table names/that flag are not yet known. The guard remains
+in force; expected module seeds/backfills must be distinguished from unintended
+data changes with specific evidence before any acceptance or retry.

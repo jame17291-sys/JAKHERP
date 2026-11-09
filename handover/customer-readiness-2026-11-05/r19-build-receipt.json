@@ -210,5 +210,21 @@
       "real_owner_password_login_tested": false,
       "fixture_server_stopped_and_database_removed": true
     }
+  },
+  "tmpfs_corrected_vm_attempt": {
+    "evidence": "Owner-pasted transport 729b273 output received 9 November 2026",
+    "source": "729b273c2ae594fa1821e406d671851c5db64b5e",
+    "prior_failure_signature_confirmed": true,
+    "candidate_runtime_preflight_passed": true,
+    "parent_copy_restored_and_validated": true,
+    "module_update_command_returned_zero": true,
+    "module_update_exit_evidence": "Data-review branch is reached only after logged upgrade returns zero; not full application acceptance",
+    "last_progress_seconds": 100,
+    "result": "stopped at protected-data/credentials review gate",
+    "changed_tables": "not yet returned",
+    "credentials_changed": "not yet returned",
+    "form_and_login_checks_reached": false,
+    "passed": false,
+    "cutover_attempted": false
   }
 }
