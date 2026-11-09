@@ -23,7 +23,7 @@ EXCEPTIONS = ('ParseError', 'ValidationError', 'UserError', 'AccessError', 'KeyE
               'InsufficientPrivilege', 'InvalidTextRepresentation', 'StopIteration', 'NameError')
 IDENTIFIER = r'[a-zA-Z_][a-zA-Z_0-9.]*'
 SOURCE_PREFIXES = ('/opt/jakh-runtime/', '/opt/jakh/scripts/', '/usr/local/lib/python3.12/')
-LOG_KINDS = ('upgrade', 'rehearsal-error', 'forms')
+LOG_KINDS = ('upgrade', 'rehearsal-error', 'forms', 'worker-startup')
 
 
 def source_path(value):
@@ -63,6 +63,8 @@ def summarize(raw):
                         'view_validation_failed': 'error while validating view' in lowered,
                         'read_only_filesystem': 'read-only file system' in lowered,
                         'permission_denied': 'permission denied' in lowered,
+                        'evented_listener_announced': 'evented/websocket service running on' in lowered,
+                        'unknown_gevent_command': "unknown command 'gevent'" in lowered,
                         'memory_error_mentioned': 'out of memory' in lowered or 'memoryerror:' in lowered}}
 
 

@@ -98,6 +98,18 @@ The exact error is still pending. That root-only rehearsal-error log contains
 stderr of this Python socket/urllib probe, not native application/business logs.
 Next owner step reads ONLY that file; do not guess a fix or repeat the upgrade.
 Actual owner-password/browser acceptance remains untested; no cutover occurred.
+The owner returned the direct probe trace: ConnectionRefusedError errno 111 from
+the 8072 socket check. This proves refusal at that instant, not a permanent worker
+crash. A new local native no-database fixture reproduced distinct readiness:
+HTTP at 1.37s, evented at 2.51s; no exceptions and all owned processes stopped.
+The preview now waits up to 90s for the separate listener, without accepting a
+missing listener. It captures only token-owned worker startup logs privately
+and emits allowlisted diagnostics before cleanup on failure. The transport adds
+a hash-pinned diagnostic companion; no raw worker logs/record values go to chat.
+144 local demo-tool tests passed. A new Linux CI job builds unchanged ERP image
+inputs and tests actual native canonical/delayed-child workers with no database,
+UID101/read-only/network-none. That job is pending; do not retry on VM until it
+passes. This is a serving-readiness tooling fix, not an ERP rebuild requirement.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt

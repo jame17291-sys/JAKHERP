@@ -15,7 +15,7 @@ JAKH_REHEARSAL_BUNDLE=$(mktemp)
 trap 'rm -f -- "$JAKH_REHEARSAL_BUNDLE"' EXIT
 git -C "$JAKH_REHEARSAL_CHECKOUT" archive "$JAKH_REHEARSAL_SOURCE" \
   deploy/release/demo_r19_rehearsal.py deploy/release/demo_restore_check.py \
-  deploy/release/demo_r19_preview.py deploy/pdf/chromium-seccomp.json > "$JAKH_REHEARSAL_BUNDLE"
+  deploy/release/demo_r19_preview.py deploy/release/inspect_demo_rehearsal.py deploy/pdf/chromium-seccomp.json > "$JAKH_REHEARSAL_BUNDLE"
 
 gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 \
@@ -29,7 +29,8 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "$JAKH_R19_TOOLS/deploy/release/demo_r19_rehearsal.py" \
       "7378593a2b052f353354fcb8d1a6e9d3c04a3d33d3edfc1ceccc33e38d3687d2" \
       "$JAKH_R19_TOOLS/deploy/release/demo_restore_check.py" | sha256sum --check -
-    printf "%s  %s\n" "8e137cd7c26fbf5939a5242cf65edf5d175faef39ec930ca4e5caeb76c3efa41" "$JAKH_R19_TOOLS/deploy/release/demo_r19_preview.py" | sha256sum --check -
+    printf "%s  %s\n" "5a2e724e18320bc20a6791c75db69193ef4d99c318a78998e91e7e635af391f8" "$JAKH_R19_TOOLS/deploy/release/demo_r19_preview.py" | sha256sum --check -
     printf "%s  %s\n" "fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76" "$JAKH_R19_TOOLS/deploy/pdf/chromium-seccomp.json" | sha256sum --check -
+    printf "%s  %s\n" "bfb23bf1b0127d8b49ea7c007a22e8e4f68e916acd4698740579fb107ef84d5f" "$JAKH_R19_TOOLS/deploy/release/inspect_demo_rehearsal.py" | sha256sum --check -
     sudo python3 -B "$JAKH_R19_TOOLS/deploy/release/demo_r19_preview.py" start
   ' < "$JAKH_REHEARSAL_BUNDLE"

@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "VM passed explicit network creation and reached private HTTP technical probes; one application-container exec failed; exact diagnostic pending",
+    "status": "Bounded native evented readiness and filtered startup diagnostics implemented; 144 local tests passed; real Linux worker regression pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -524,6 +524,21 @@
         "vm_daemon_changed": false,
         "vm_retry_pending": true
       }
+    },
+    "evented_readiness_fix": {
+      "change": "Wait up to 90 seconds for separately spawned evented listener; never treat missing listener as success; capture token-owned worker logs privately and allowlisted diagnostic on failure",
+      "previous_source_behavior": "One TCP probe immediately after HTTP login success",
+      "fresh_native_no_database_fixture": {
+        "scope": "New empty data directory, new private loopback ports and nonexistent PostgreSQL socket; actual canonical native workers, no retained database accessed",
+        "http_ready_seconds": 1.37,
+        "evented_ready_seconds": 2.51,
+        "parent_exited": false,
+        "exception_classes": [],
+        "fixture_processes_stopped": true
+      },
+      "local_demo_tests_passed": 144,
+      "linux_actual_native_workers": "pending; canonical and delayed-child cases under UID101/read-only/network-none and no database",
+      "vm_retry_pending": true
     }
   },
   "preview_initial_ci": {
@@ -608,6 +623,17 @@
     "private_http_login_checks": "Source path reaches these direct probes only after app and private gateway login-page guards pass; not browser owner sign-in",
     "governed_pdf_render_phase_reached": false,
     "cutover_performed": false,
-    "next_action": "Read only this technical docker-exec stderr; do not dump application logs or rerun upgrade before identifying the failed probe"
+    "next_action": "Read only this technical docker-exec stderr; do not dump application logs or rerun upgrade before identifying the failed probe",
+    "confirmed_error": "ConnectionRefusedError errno 111 connecting to the native evented listener at 127.0.0.1:8072; owner returned socket-only traceback"
+  },
+  "vm_evented_probe_diagnostic": {
+    "evidence": "Owner-pasted socket traceback received 9 November 2026",
+    "native_evented_connection_refused": true,
+    "errno": 111,
+    "http_login_guards_previously_passed": true,
+    "listener_never_started_proved": false,
+    "failure_was_one_shot_probe": true,
+    "actual_owner_browser_login_proved": false,
+    "live_cutover_performed": false
   }
 }

@@ -17,6 +17,39 @@ TOKEN = 'a' * 32
 
 
 class PrivatePreview(unittest.TestCase):
+    def test_evented_readiness_retries_refused_connections_then_requires_a_real_listener(self):
+        base = Mock();base.command.side_effect = ['{"ready":false,"errno":111}', '{"ready":false,"errno":111}', '{"ready":true}']
+        with patch.object(M.time, 'monotonic', side_effect=[0,1,2,3]), patch.object(M.time, 'sleep') as sleep, \
+             patch.object(M, 'preserve_worker_diagnostic') as diagnostic:
+            result = M.wait_for_evented(base, 'owned-app', TOKEN, Path('/private/root'))
+        self.assertEqual(result, {'ready':True,'attempts':3,'waited_seconds':3})
+        self.assertEqual(sleep.call_count, 2)
+        diagnostic.assert_not_called()
+
+    def test_evented_deadline_keeps_filtered_evidence_and_never_calls_failure_success(self):
+        base = Mock();base.command.return_value = '{"ready":false,"errno":111}'
+        with patch.object(M.time, 'monotonic', side_effect=[0,1]), \
+             patch.object(M, 'preserve_worker_diagnostic', return_value=Path('/private/filtered.json')) as diagnostic:
+            with self.assertRaisesRegex(RuntimeError, 'readiness failed'):
+                M.wait_for_evented(base, 'owned-app', TOKEN, Path('/private/root'), timeout=0)
+        diagnostic.assert_called_once_with(base, 'owned-app', TOKEN, Path('/private/root'))
+
+    def test_worker_log_capture_checks_ownership_and_never_returns_raw_customer_content(self):
+        base = Mock()
+        base.command.return_value = json.dumps({'owner':TOKEN,'status':'running','exit_code':0,'oom_killed':False})
+        with tempfile.TemporaryDirectory() as temp, patch.object(M.subprocess, 'run',
+                return_value=subprocess.CompletedProcess([],0,b'ValueError: CUSTOMER_CANARY\n',b'')):
+            path = M.preserve_worker_diagnostic(base, 'owned-app', TOKEN, Path(temp))
+            text = path.read_text()
+            self.assertNotIn('CUSTOMER_CANARY',text)
+            self.assertIn('ValueError',text)
+            self.assertEqual(path.stat().st_mode & 0o777,0o600)
+        base.command.return_value = json.dumps({'owner':'other'})
+        with patch.object(M.subprocess,'run') as run:
+            with self.assertRaisesRegex(RuntimeError,'ownership differs'):
+                M.preserve_worker_diagnostic(base,'other-app',TOKEN,Path('/not-written'))
+            run.assert_not_called()
+
     def test_explicit_subnet_rejects_docker_and_host_route_overlaps(self):
         self.assertEqual(M.validate_preview_subnet(['172.17.0.0/16', '10.79.0.0/28'],
             [{'dst': 'default'}, {'dst': '10.128.0.0/9'}, {'dst': '169.254.169.254/32'}]), M.PREVIEW_SUBNET)

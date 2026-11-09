@@ -16,6 +16,7 @@ import re
 import secrets
 import shlex
 import socket
+import subprocess
 import time
 import urllib.error
 import urllib.request
@@ -32,6 +33,74 @@ SECCOMP_SHA = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 APPARMOR_SHA = '0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157'
 PREVIEW_LABEL = 'jakh.r19-preview'
 PREVIEW_SUBNET = '10.81.19.0/28'
+DIAGNOSTIC_SHA = 'bfb23bf1b0127d8b49ea7c007a22e8e4f68e916acd4698740579fb107ef84d5f'
+
+EVENTED_PROBE = r'''
+import json,socket
+try:
+    with socket.create_connection(('127.0.0.1',8072),timeout=2):pass
+except OSError as error:
+    print(json.dumps({'ready':False,'errno':error.errno}))
+else:print(json.dumps({'ready':True}))
+'''
+
+
+def load_diagnostic():
+    path = Path(__file__).with_name('inspect_demo_rehearsal.py')
+    if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != DIAGNOSTIC_SHA:
+        raise RuntimeError('Worker diagnostic differs from reviewed companion')
+    spec = importlib.util.spec_from_file_location('r19_worker_diagnostic', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def preserve_worker_diagnostic(base, app, token, root):
+    """Keep only this token's worker log private; return allowlisted diagnostics."""
+    names(token)
+    state = json.loads(base.command('docker', 'inspect', '--format',
+        '{"owner":{{json (index .Config.Labels "jakh.restore-check")}},"status":{{json .State.Status}},'
+        '"exit_code":{{json .State.ExitCode}},"oom_killed":{{json .State.OOMKilled}}}', app))
+    if state.pop('owner') != token:
+        raise RuntimeError('Worker diagnostic container ownership differs; refusing to read logs')
+    log = root / ('worker-startup-' + token + '.private.log')
+    result = subprocess.run(['docker', 'logs', '--tail', '400', app], capture_output=True, timeout=30)
+    raw = (result.stdout + result.stderr)[-2 * 1024**2:]
+    with log.open('xb') as stream:
+        stream.write(raw)
+    log.chmod(0o600)
+    summary = {'stage': 'r19-worker-startup-diagnostic', 'token': token,
+               'container': state, 'diagnostic': load_diagnostic().summarize(raw.decode(errors='replace'))}
+    safe = root / ('worker-startup-' + token + '.private.json')
+    with safe.open('x') as stream:
+        json.dump(summary, stream, indent=2)
+    safe.chmod(0o600)
+    return safe
+
+
+def wait_for_evented(base, app, token, root, timeout=90, interval=2):
+    """HTTP readiness does not imply the separately spawned evented worker is ready."""
+    started = time.monotonic()
+    deadline = started + timeout
+    attempts = 0
+    try:
+        while True:
+            attempts += 1
+            value = json.loads(base.command('docker', 'exec', app, 'python', '-c', EVENTED_PROBE, timeout=10))
+            if value == {'ready': True}:
+                return {'ready': True, 'attempts': attempts, 'waited_seconds': round(time.monotonic() - started, 2)}
+            if (set(value) != {'ready', 'errno'} or value['ready'] is not False
+                    or value['errno'] not in (None, 111, 61, 110, 60)):
+                raise RuntimeError('Unexpected evented readiness response')
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise RuntimeError('Native evented listener did not start within the readiness deadline')
+            if attempts % 10 == 0:
+                print('R19 preview: waiting for native notification listener', flush=True)
+            time.sleep(min(interval, remaining))
+    except Exception:
+        safe = preserve_worker_diagnostic(base, app, token, root)
+        raise RuntimeError('Native notification listener readiness failed; filtered diagnostic retained at ' + str(safe)) from None
 
 
 def validate_preview_subnet(docker_subnets, routes):
@@ -264,8 +333,8 @@ class Preview:
         else:
             raise RuntimeError('Private gateway login page did not become ready')
         # Check the real evented listener rather than just the primary HTTP worker.
-        base.command('docker', 'exec', app, 'python', '-c',
-            "import socket;s=socket.create_connection(('127.0.0.1',8072),10);s.close()")
+        self.rehearsal.phase('wait for the separately spawned native notification listener')
+        evented = wait_for_evented(base, app, token, work.parent)
         base.command('docker', 'exec', app, 'python', '-c', '''import urllib.request,urllib.error
 try:
     urllib.request.urlopen(urllib.request.Request('http://pdf:8070/render',data=b'{}',headers={'Content-Type':'application/json'}),timeout=10)
@@ -288,6 +357,7 @@ else:raise RuntimeError('PDF service accepted an unauthenticated render')
                 'subnet': PREVIEW_SUBNET,
                 'gateway_image': self.gateway_image,
                 'published_ports': [], 'gateway_login_http': 200, 'evented_listener': True,
+                'evented_readiness': evented,
                 'unauthenticated_pdf_http': 403,
                 'governed_pdf_render': pdf, 'browser_pdf_visual_review_accepted': False,
                 'cloud_shell_tunnel': shlex.join(tunnel),

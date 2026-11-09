@@ -14,7 +14,8 @@ class R19Transport(unittest.TestCase):
         subprocess.run(['bash', '-n', str(script)], check=True)
         text = script.read_text()
         for name in ('deploy/release/demo_r19_rehearsal.py', 'deploy/release/demo_restore_check.py',
-                     'deploy/release/demo_r19_preview.py', 'deploy/pdf/chromium-seccomp.json'):
+                     'deploy/release/demo_r19_preview.py', 'deploy/release/inspect_demo_rehearsal.py',
+                     'deploy/pdf/chromium-seccomp.json'):
             self.assertIn(name, text)
             self.assertIn(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), text)
         self.assertIn('demo_r19_preview.py" start', text)

@@ -9,6 +9,28 @@ permissions:
   contents: read
 
 jobs:
+  real-native-workers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out exact serving-tool source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the unchanged ERP product inputs for Linux
+        run: |
+          umask 077
+          mkdir -p work/erp-worker-context
+          git archive --format=tar --output=work/erp-worker-source.tar HEAD
+          tar -C work/erp-worker-context -xf work/erp-worker-source.tar
+          docker build --platform linux/amd64 -f work/erp-worker-context/deploy/Dockerfile -t jakh-worker-ci work/erp-worker-context
+      - name: Exercise real HTTP/evented workers and delayed-child readiness without a database
+        run: |
+          IMAGE=$(docker image inspect --format '{{.Id}}' jakh-worker-ci)
+          sudo python3 -B deploy/release/check_r19_evented_runtime.py --image "$IMAGE"
+      - name: Record scope
+        run: echo 'Real native serving processes only; empty data, no DB access, no published ports and no hosted VM/customer credentials. Does not accept owner browser login or PDFs.'
+
   preview-gateway:
     runs-on: ubuntu-24.04
     strategy:

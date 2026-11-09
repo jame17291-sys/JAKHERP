@@ -516,3 +516,26 @@ This file holds stderr of the Python socket/urllib technical probe, not the
 separate native application/upgrade log or customer records. Do not read general
 Docker application logs, guess a fix or rerun the copy upgrade before diagnosis.
 No successful private preview or live cutover has been established.
+
+### Confirmed evented refusal; bounded readiness and real-worker regression
+
+Owner returned a socket-only traceback: errno 111 on the single 8072 connection
+probe. The app/private-gateway HTTP checks had passed. This does not distinguish
+a later-starting child from a permanently crashed child. A fresh local fixture
+using the real canonical native entry point, two HTTP workers, cron disabled,
+an empty data directory and no accessible database observed HTTP at 1.37s and
+evented readiness at 2.51s. Its processes were stopped; no exceptions or retained
+database access occurred. The one-shot guard was insufficient for separate
+process startup.
+
+The new guard waits up to 90s and still fails if the native listener never starts.
+Before failure cleanup it captures only token-owned worker logs in a root-private
+file and writes allowlisted exception/source/state diagnostics; raw logs/record
+values are not emitted. Its diagnostic companion is hash-pinned in the transport.
+144 local tests pass, including delayed readiness, hard deadline failure and
+privacy/ownership checks. The focused Linux workflow now also builds unchanged
+ERP product inputs and starts actual native prefork/evented workers, including
+a deliberately delayed child to reproduce the old guard's failure. These cases
+have no database, no published ports, UID101/read-only/network-none and empty
+private data. This is serving-process coverage, not owner login/PDF acceptance.
+Linux acceptance is pending here; do not retry on the VM yet.
