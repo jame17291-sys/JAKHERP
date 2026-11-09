@@ -539,3 +539,31 @@ a deliberately delayed child to reproduce the old guard's failure. These cases
 have no database, no published ports, UID101/read-only/network-none and empty
 private data. This is serving-process coverage, not owner login/PDF acceptance.
 Linux acceptance is pending here; do not retry on the VM yet.
+
+### Real native readiness fix accepted — restored fixture and Linux container
+
+A new isolated PostgreSQL fixture restored from the retained synthetic backup
+passed targeted upgrade (exit 0), retained-owner forms (exit 0), login HTTP 200,
+and reproduced the old evented refusal immediately after login. The new helper
+then reached real native evented readiness in 2.41 seconds (8 local probe attempts).
+Its servers stopped, PostgreSQL directory was removed and source backup stayed
+unchanged. The fixture's serving-total timing is not represented as an HTTP-only
+timing; only the verified login status and readiness wait are recorded here.
+No actual retained owner password was used.
+
+[Linux run 42600087190](https://github.com/JameelKhab/JAKH/actions/runs/42600087190)
+on `f8286cabbb9321487d574b220f4cfe18fff26f05` passed the actual native worker job
+and both gateway jobs. The native job built unchanged ERP product inputs and
+started the canonical native processes under UID101/read-only/network-none,
+empty data, no database access and zero published ports. Both canonical and
+artificially delayed child cases reproduced one-shot refusal; bounded waits
+passed at 2.52s and 10.49s, with the real engine announcing evented startup.
+Each gateway backend passed 39 release guards and the existing exhausted-pool,
+pinned-image and 200/403/101 routing checks. Local demo-tool suite: 144 passed.
+
+Next owner preview transport is from that full source. It reuses the VM's
+existing R19 image and matched backup; no product rebuild/upload, live changes
+or VM Docker reconfiguration. Five payload hashes are checked, including the
+private-log diagnostic companion. The VM preview result, actual owner browser
+sign-in, governed/visual PDF acceptance, SQL ACL recovery and a fresh final
+cutover checkpoint remain pending. Public ERP is still r14.

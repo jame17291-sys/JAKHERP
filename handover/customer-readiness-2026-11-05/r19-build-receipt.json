@@ -100,7 +100,7 @@
   },
   "rehearsal_tooling": {
     "runner": "deploy/release/demo_r19_rehearsal.py",
-    "tested_demo_regressions": 141,
+    "tested_demo_regressions": 144,
     "isolated_postgresql_16_fingerprint_sql_probe": "passed: unchanged under added columns/audit timestamps, changed under changed business amount; temporary cluster removed",
     "vm_upgrade_rehearsal_run": true,
     "owner_password_login_and_browser_pdf_acceptance_pending": true,
@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "Bounded native evented readiness and filtered startup diagnostics implemented; 144 local tests passed; real Linux worker regression pending",
+    "status": "144 local tests, restored synthetic DB readiness reproduction, real Linux native worker regression and both Docker gateway regressions passed; owner retry pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -394,7 +394,7 @@
         }
       }
     },
-    "transport_source": "769a82fbe5a6dba347357a963e5640718db606ac",
+    "transport_source": "f8286cabbb9321487d574b220f4cfe18fff26f05",
     "gateway_storage_compatibility": {
       "finding": "Old helper inspected/runs by OCI configuration ID; newer Docker containerd image stores use target manifest IDs. VM failure is consistent with this; actual VM store not separately queried.",
       "references": [
@@ -537,8 +537,117 @@
         "fixture_processes_stopped": true
       },
       "local_demo_tests_passed": 144,
-      "linux_actual_native_workers": "pending; canonical and delayed-child cases under UID101/read-only/network-none and no database",
-      "vm_retry_pending": true
+      "linux_actual_native_workers": {
+        "source": "f8286cabbb9321487d574b220f4cfe18fff26f05",
+        "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/42600087190",
+        "conclusion": "success",
+        "results": {
+          "classic": {
+            "release_guard_tests": 39,
+            "proofs": [
+              {
+                "stage": "preview-gateway-store-regression",
+                "store": "classic",
+                "old_config_lookup_failed": false,
+                "immutable_reference_resolved": true,
+                "image_id": "sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4"
+              },
+              {
+                "stage": "r19-private-gateway-regression",
+                "passed": true,
+                "automatic_pool_exhaustion_reproduced": true,
+                "explicit_subnet": "10.81.19.0/28",
+                "network_internal": true,
+                "published_ports": [],
+                "uid": 101,
+                "read_only": true,
+                "login_http": 200,
+                "database_management_http": 403,
+                "websocket_http": 101
+              }
+            ]
+          },
+          "containerd": {
+            "release_guard_tests": 39,
+            "proofs": [
+              {
+                "stage": "preview-gateway-store-regression",
+                "store": "containerd",
+                "old_config_lookup_failed": true,
+                "immutable_reference_resolved": true,
+                "image_id": "sha256:bb8f722b4be005fcd7827816a136ab779fd40185d85b5171be915cc7fc0575c7"
+              },
+              {
+                "stage": "r19-private-gateway-regression",
+                "passed": true,
+                "automatic_pool_exhaustion_reproduced": true,
+                "explicit_subnet": "10.81.19.0/28",
+                "network_internal": true,
+                "published_ports": [],
+                "uid": 101,
+                "read_only": true,
+                "login_http": 200,
+                "database_management_http": 403,
+                "websocket_http": 101
+              }
+            ]
+          },
+          "real-native-workers": {
+            "stage": "r19-real-native-worker-readiness",
+            "passed": true,
+            "image": "sha256:bfa746d23e8d7b12fca829e9a645c9c97828fe0d12ba7538b7ccd0258e3f307e",
+            "database_access": "none; empty db_name, nonexistent Unix socket, network none",
+            "uid": 101,
+            "read_only": true,
+            "workers": 2,
+            "cron_threads": 0,
+            "cases": [
+              {
+                "case": "canonical",
+                "http_ready_seconds": 2.86,
+                "old_one_shot_refused": true,
+                "evented_readiness": {
+                  "ready": true,
+                  "attempts": 4,
+                  "waited_seconds": 2.52
+                },
+                "real_native_evented_running": true
+              },
+              {
+                "case": "delayed-child",
+                "http_ready_seconds": 2.7,
+                "old_one_shot_refused": true,
+                "evented_readiness": {
+                  "ready": true,
+                  "attempts": 17,
+                  "waited_seconds": 10.49
+                },
+                "real_native_evented_running": true
+              }
+            ],
+            "published_ports": [],
+            "customer_or_vm_access": false
+          }
+        },
+        "hosted_vm_access": false,
+        "vm_retry_pending": true
+      },
+      "vm_retry_pending": true,
+      "restored_synthetic_native_fixture": {
+        "scope": "New Unix-socket PostgreSQL cluster restored from retained synthetic backup, targeted JAKH upgrade and actual native HTTP/evented workers; no retained DB accessed",
+        "upgrade_exit_code": 0,
+        "native_owner_forms_exit_code": 0,
+        "http_login": 200,
+        "old_one_shot_evented_ready": false,
+        "new_wait": {
+          "ready": true,
+          "attempts": 8,
+          "waited_seconds": 2.41
+        },
+        "source_backup_unchanged": true,
+        "fixture_servers_stopped_and_postgres_directory_removed": true,
+        "real_owner_password_tested": false
+      }
     }
   },
   "preview_initial_ci": {

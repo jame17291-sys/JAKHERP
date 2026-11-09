@@ -108,8 +108,18 @@ and emits allowlisted diagnostics before cleanup on failure. The transport adds
 a hash-pinned diagnostic companion; no raw worker logs/record values go to chat.
 144 local demo-tool tests passed. A new Linux CI job builds unchanged ERP image
 inputs and tests actual native canonical/delayed-child workers with no database,
-UID101/read-only/network-none. That job is pending; do not retry on VM until it
-passes. This is a serving-readiness tooling fix, not an ERP rebuild requirement.
+UID101/read-only/network-none. Linux run `42600087190` on
+`f8286cabbb9321487d574b220f4cfe18fff26f05` passed all three jobs: real native
+canonical and delayed-child worker startup, plus both Docker gateway backends.
+Both real-worker cases reproduced old one-shot refusal; bounded waits passed at
+2.52s and 10.49s respectively. Each gateway backend passed 39 release guards.
+A separate new restored synthetic DB fixture also passed upgrade/owner forms,
+HTTP login 200, old refusal and a 2.41s successful wait; source backup unchanged,
+servers stopped and PostgreSQL directory removed. No existing owner password
+was tested. Next owner transport uses that full source and run_demo_r19_preview.sh
+(now five hash-pinned payload checks including the diagnostic companion).
+This is a serving-readiness tooling fix, not an ERP rebuild/upload requirement.
+No VM retry or live cutover is yet established.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
