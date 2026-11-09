@@ -239,3 +239,22 @@ Linux image, with a negative control that omits tmpfs and must reproduce
 FileNotFoundError, followed by the corrected positive probe. Wait for that
 regression before another VM retry. This changes tooling/workflow only; product
 image inputs, the pinned R19 image and live services are unchanged.
+
+### Read-only runtime regression passed on Linux
+
+The new container regression step at source `729b273c2ae594fa1821e406d671851c5db64b5e`
+passed in [run 42579628459](https://github.com/JameelKhab/JAKH/actions/runs/42579628459).
+The negative control reproduced FileNotFoundError without writable temporary
+storage. The corrected UID101/read-only/network-none container returned all 160
+module versions and 13 JAKH addons using the bounded tmpfs. The broader CI run
+was still in progress at this checkpoint; this is the specific probe step's
+acceptance, not a claim that every job has finished or a VM upgrade occurred.
+
+A separate new native restore fixture also passed targeted JAKH update and the
+retained-owner group/five-form-check payload. Its database and server were removed;
+no retained native customer database was modified. This does not prove the real
+owner's password, browser workflows or governed PDFs on the VM.
+
+The next owner action is the immutable transport from `729b273` with that same
+full source commit argument. The archive/image and fresh backup are retained;
+there is no rebuild, transfer or live-service replacement in this step.

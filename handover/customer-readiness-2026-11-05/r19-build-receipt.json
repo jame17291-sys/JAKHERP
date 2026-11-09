@@ -186,7 +186,29 @@
     "read_only_root_network_none_uid101_preserved": true,
     "local_demo_tool_tests_passed": 123,
     "workflow_yaml_and_embedded_python_parsed": true,
-    "linux_container_regression": "pending: original missing-tempdir failure control plus corrected metadata probe",
-    "corrected_vm_retry_pending": true
+    "linux_container_regression": {
+      "status": "passed",
+      "source_commit": "729b273c2ae594fa1821e406d671851c5db64b5e",
+      "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/42579628459",
+      "job": "customer-onboarding-container",
+      "step": "Verify runtime inventory under read-only UID101 restrictions with a failing control",
+      "old_missing_tempdir_failure_reproduced": true,
+      "corrected_probe_returned_modules": 160,
+      "corrected_probe_returned_jakh_addons": 13,
+      "uid": 101,
+      "network": "none",
+      "root_filesystem": "read-only",
+      "tmpfs_mib": 64,
+      "broader_run_still_in_progress_at_checkpoint": true
+    },
+    "corrected_vm_retry_pending": true,
+    "local_native_owner_form_check": {
+      "status": "passed",
+      "scope": "new native restore fixture only, after targeted JAKH update",
+      "upgrade_exit_code": 0,
+      "owner_identity_groups_and_five_forms_exit_code": 0,
+      "real_owner_password_login_tested": false,
+      "fixture_server_stopped_and_database_removed": true
+    }
   }
 }

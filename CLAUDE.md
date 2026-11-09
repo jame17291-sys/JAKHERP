@@ -39,9 +39,14 @@ upgrade phase. Its token is `3e0e3d13869e4907b32290a72e5d5e98`; next is the
 read-only diagnostic with `--kind rehearsal-error`. The filtered diagnostic confirms FileNotFoundError in Python tempfile: the
 read-only metadata probe had no writable temp directory. It now has a 64 MiB
 tmpfs and runs before database sandbox creation. 123 local demo-tool tests pass.
-A new Linux container CI regression must reproduce the old failure and pass the
-corrected probe before asking the owner to retry. CI and corrected VM execution
-remain pending; no cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
+The Linux container regression at `729b273` passed: the control reproduced
+FileNotFoundError and the corrected UID101/read-only/network-none probe returned
+all 160 versions and 13 JAKH addons. Run: `42579628459`; the broader run was still
+in progress at this checkpoint. A separate local native restore also passed
+targeted upgrade and the retained-owner group/five-form check (not actual owner
+password login). Next owner command is the immutable `729b273` transport.
+Corrected VM execution remains pending; no cutover occurred and R19 remains
+unaccepted. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains
