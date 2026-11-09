@@ -143,7 +143,24 @@ Only its token-labelled containers and temporary copy are removed.
 108 demo-tool regression tests passed, including 11 runner guard tests. The actual
 fingerprint SQL also passed on a newly created, Unix-socket-only PostgreSQL 16
 fixture: added columns and audit timestamps did not change it; a changed business
-amount did. The fixture was removed. Docker execution of the new runner is still
-pending the owner's VM command; do not call it an accepted R19 upgrade yet.
+amount did. The fixture was removed. Tooling checks were completed before VM execution; the first owner attempt
+is recorded below. Do not call it an accepted R19 upgrade yet.
 A successful runner receipt still leaves real owner-password sign-in, browser
 workflow/PDF checks and populated recovery/cutover acceptance as explicit gates.
+
+### First R19 copy upgrade stopped; diagnosis pending
+
+The owner ran the pinned `f46bd5e` rehearsal. It restored the matched backup and
+started the copy's upgrade, then stopped after about 100 seconds with a failed
+operation. This is a failed rehearsal, not an accepted ERP release. No live
+cutover code ran. The private log token is
+`a79164cd8076411ba7bfcc1f978c3184`; the original backup remains the source.
+Do not rebuild, retry the same mutation or weaken guards before diagnosis.
+
+Next is `inspect_demo_rehearsal.py --token <that token>`, a read-only log and
+container-status diagnostic. It emits only allowlisted exception classes, bounded
+source-code locations, XML IDs, quoted database/model identifiers and signals.
+Raw lines, exception arguments, SQL parameters and XML record values stay private.
+It checks only the fixed preparation directory and an exact 32-hex token, and
+requires an ordinary root-owned private log on the recorded VM. Six privacy and
+refusal tests pass. The cause remains unknown until the owner supplies its JSON.

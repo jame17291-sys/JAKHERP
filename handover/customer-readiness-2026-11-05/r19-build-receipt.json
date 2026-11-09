@@ -102,7 +102,20 @@
     "runner": "deploy/release/demo_r19_rehearsal.py",
     "tested_demo_regressions": 108,
     "isolated_postgresql_16_fingerprint_sql_probe": "passed: unchanged under added columns/audit timestamps, changed under changed business amount; temporary cluster removed",
-    "vm_upgrade_rehearsal_run": false,
-    "owner_password_login_and_browser_pdf_acceptance_pending": true
+    "vm_upgrade_rehearsal_run": true,
+    "owner_password_login_and_browser_pdf_acceptance_pending": true,
+    "filtered_diagnostic_guard_tests": 6
+  },
+  "vm_upgrade_attempt": {
+    "evidence": "Owner-pasted guarded runner output received 9 November 2026",
+    "runner_source": "f46bd5e9d74044afb64ac7c51a51bae60b7ea360",
+    "result": "stopped: upgrade operation failed on isolated copy",
+    "last_progress_seconds": 100,
+    "token": "a79164cd8076411ba7bfcc1f978c3184",
+    "diagnostic_log_relative_to_preparation": "upgrade-a79164cd8076411ba7bfcc1f978c3184.private.log",
+    "root_cause": "not yet diagnosed",
+    "passed": false,
+    "live_cutover_attempted": false,
+    "filtered_diagnostic_pending": true
   }
 }

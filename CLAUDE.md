@@ -22,8 +22,11 @@ sign-in were not tested by that restore. Website and OPS were unchanged.
 The next owner step is the guarded `deploy/release/demo_r19_rehearsal.py` with its
 hash-pinned `demo_restore_check.py` companion: a network-less, unprivileged,
 populated copy-upgrade and native form/login-page checks. 108 demo-tool tests and
-an actual isolated PostgreSQL fingerprint SQL probe pass; VM execution of this
-new runner has NOT yet happened. Live ERP is still r14. See
+an actual isolated PostgreSQL fingerprint SQL probe pass. The first owner VM execution restored the copy but failed in the upgrade
+operation after about 100 seconds (token `a79164cd8076411ba7bfcc1f978c3184`).
+Root cause is not yet known. A filtered diagnostic via
+`deploy/release/inspect_demo_rehearsal.py` is the next owner step; do not rerun or
+cut over before inspecting it. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains
