@@ -55,8 +55,13 @@ The old helper incorrectly used a config ID for both lookup/run, which is not
 portable to containerd's manifest IDs. The correction uses the pinned official
 repository manifest reference throughout, verifies repo digest/platform and
 accepts only the verified config-or-manifest identity. 138 local demo tests
-pass. A classic/containerd CI matrix is pending; it changes Docker storage ONLY
-on disposable GitHub runners, never on the VM. Do not rebuild or retransfer ERP.
+pass. Linux matrix run `42591791455` on
+`dbab48db33b4714b75ea38e4d0d0179103927b8d` passed both classic and containerd:
+33 release guards each, old config lookup failure reproduced only on containerd,
+and pinned-reference gateway 200/403/101 plus no published ports on both.
+Storage selection/restarts occurred ONLY on disposable CI runners; never change
+the VM's Docker storage backend. Next owner retry uses that full source and
+`run_demo_r19_preview.sh`. Do not rebuild or retransfer ERP.
 No private preview or cutover has been established yet.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14

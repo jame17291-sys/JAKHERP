@@ -431,3 +431,18 @@ classic and containerd and reproduces the old config-ID failure as a negative
 control on containerd. Storage selection/restarts occur only on disposable CI
 runners; the VM helper never edits/restarts Docker. 138 local demo-tool tests
 pass; matrix acceptance is pending at this checkpoint.
+
+### Docker-store matrix passed; updated owner retry ready
+
+[Run 42591791455](https://github.com/JameelKhab/JAKH/actions/runs/42591791455) on
+`dbab48db33b4714b75ea38e4d0d0179103927b8d` passed classic and containerd.
+Each ran 33 release-guard tests. The old config-ID lookup succeeds on classic
+but reproduces “no such image” on containerd; the same immutable repository
+reference resolves on both, to the expected config/manifest identity respectively.
+Both actual NGINX regressions passed UID101/read-only/internal networking, zero
+published ports, login 200, blocked database-management 403 and websocket 101.
+
+The updated owner preview transport is from that full source commit. It reuses
+R19 and the existing backup/archive. No VM daemon configuration, storage backend,
+live container or route is changed. VM retry, retained-owner password login,
+browser/visual PDF checks and original SQL ACL recovery remain pending.
