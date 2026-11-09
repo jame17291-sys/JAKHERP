@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import shutil
 import stat
 import subprocess
@@ -35,6 +36,13 @@ LIBRARY_HASHES = {
 # source-module version expectations. Its backup/restart primitives are unchanged.
 # Retain the original pin so the operator's existing R13 library-root still works.
 CURRENT_RELEASE_LIBRARY = '054a5fc8efbcac8bcf05894e9291dee5d379743541c13601823d8e1fd02c20f1'
+
+
+def preparation_name(value):
+    """A later candidate needs a new backup, without replacing earlier evidence."""
+    if not re.fullmatch(r'demo-[0-9]{8}-r[0-9]+-preparation', value):
+        raise argparse.ArgumentTypeError('Expected demo-YYYYMMDD-rN-preparation, without a path')
+    return value
 
 
 def load(name, filename):
@@ -266,6 +274,8 @@ def main():
     parser.add_argument('action', choices=('plan', 'backup', 'verify'))
     parser.add_argument('--library-root', type=Path,
                         help='Reviewed release-library directory when the pinned helper is delivered on stdin')
+    parser.add_argument('--preparation', type=preparation_name, default=PREPARATION,
+                        help='New release-specific backup folder; existing archives/intents are never overwritten')
     args = parser.parse_args()
     if args.library_root:
         HERE = args.library_root.resolve(strict=True)
@@ -275,7 +285,7 @@ def main():
         print(json.dumps({'stage': 'plan', 'parent_matches': True, 'capacity': capacity,
                           'demo_changed': False, 'backup_created': False}, indent=2))
         return
-    root = controller.RELEASES / PREPARATION
+    root = controller.RELEASES / args.preparation
     # Shipping source may already have created the preparation root; never replace it.
     if root.is_symlink():
         raise RuntimeError('Preparation directory cannot be a link')

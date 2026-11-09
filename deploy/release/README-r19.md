@@ -63,5 +63,29 @@ On 9 November the owner supplied VM `docker load` output with the exact R19
 image ID above. The image was exported by immutable ID, so the archive does not
 retain the Cloud Shell tag; verification and subsequent guarded operations must
 use the ID directly or explicitly check a newly assigned tag. No rebuild/re-upload
-is needed. Post-import free space, current live-service inventory, populated-demo
-rehearsal and cutover are still pending.
+is needed. The next owner receipt confirms the exact image via inspect (1,909,334,753
+bytes), r14 still serving, OPS/website/gateway healthy and 3.9G free. A fresh matched
+backup, populated-demo rehearsal and cutover are still pending.
+
+## Fresh R19 backup preparation, 9 November 2026
+
+The earlier verified parent snapshot is dated 4 November and must not be treated
+as a current cutover backup. The reviewed `demo_upgrade_backup.py` now accepts
+`--preparation demo-20261109-r19-preparation`, retaining its original default for
+historical verification. This is a bounded folder name, not a filesystem path.
+No earlier archive or intent is overwritten. Its 19 targeted guard tests pass,
+including release-specific target isolation and preservation of the older archive.
+
+The next owner-operated action is `backup` with this preparation name and the
+existing R13 library root. Before a brief demo-only stop it checks the running
+r14 identity, marked database, pending operations, scheduled reset/backup state,
+disk headroom, and the original launcher's restart guard. It holds the reset lock,
+checks for remaining database clients and always attempts to restart r14 after
+a stop attempt. Dumps are catalogued with the running PostgreSQL container's
+client, never with the ERP image. Files and the enrollment marker are checked.
+The backup/intent and counts remain private on the VM. This step does not upgrade
+modules, seed/reset data, or replace website, OPS, gateway, or the demo image.
+
+A successful backup receipt establishes archive validation only. The isolated
+restore/upgrade, attachment/permission reconciliation, owner/browser/PDF checks
+and recovery rehearsal must still pass before any live cutover.

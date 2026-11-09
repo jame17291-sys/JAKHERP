@@ -34,6 +34,17 @@
     "evidence": "Owner-pasted VM docker load output received 9 November 2026; loaded image ID exactly matches build receipt",
     "image": "sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140",
     "tag_verified": false,
-    "post_import_disk_and_live_status_verified": false
+    "post_import_disk_and_live_status_verified": true
+  },
+  "vm_post_import": {
+    "evidence": "Owner-pasted immutable docker inspect, running-container list and df, received 9 November 2026",
+    "image_size_bytes": 1909334753,
+    "disk_free_reported": "3.9G",
+    "demo_app": "jakh-maintenance-r14-live",
+    "ops_reported_healthy": true,
+    "website_reported_healthy": true,
+    "gateway_reported_healthy": true,
+    "r19_container_started": false,
+    "fresh_r19_parent_backup_verified": false
   }
 }

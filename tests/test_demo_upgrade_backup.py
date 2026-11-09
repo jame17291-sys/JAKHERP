@@ -1,5 +1,6 @@
 """The matched backup refuses wrong targets and recovers after every stop failure."""
 import importlib.util
+import argparse
 import io
 from contextlib import nullcontext, redirect_stdout
 from pathlib import Path
@@ -16,6 +17,71 @@ SPEC.loader.exec_module(M)
 
 
 class DemoUpgradeBackup(unittest.TestCase):
+    def test_preparation_name_cannot_escape_or_target_an_arbitrary_folder(self):
+        self.assertEqual(M.preparation_name('demo-20261109-r19-preparation'), 'demo-20261109-r19-preparation')
+        for value in ('../demo-20261109-r19-preparation', '/tmp/demo-20261109-r19-preparation',
+                      'demo-20261109-r19-preparation/child', 'customer-live', '', 'demo-20261109-r19-preparation\n'):
+            with self.subTest(value=value), self.assertRaises(argparse.ArgumentTypeError):
+                M.preparation_name(value)
+
+    def test_release_specific_verify_uses_new_folder_without_changing_default(self):
+        controller = self.controller()
+        with tempfile.TemporaryDirectory() as folder:
+            controller.RELEASES = Path(folder)
+            name = 'demo-20261109-r19-preparation'
+            with patch('sys.argv', ['backup-tool', 'verify', '--preparation', name]), \
+                 patch.object(M, 'prepare', return_value=(controller, {}, {})), \
+                 patch.object(M, 'reset_lock', return_value=nullcontext()), \
+                 patch.object(M, 'verify_existing', return_value={'verified': True}) as verify, \
+                 patch.object(M, 'stop_backup_restart') as stop, \
+                 patch.object(M.os, 'umask'), redirect_stdout(io.StringIO()):
+                M.main()
+            verify.assert_called_once_with(controller, {}, Path(folder) / name)
+            stop.assert_not_called()
+            self.assertEqual(M.PREPARATION, 'demo-20261104-r16-preparation')
+
+    def test_release_specific_backup_never_overwrites_an_existing_intent(self):
+        controller = self.controller()
+        with tempfile.TemporaryDirectory() as folder:
+            controller.RELEASES = Path(folder)
+            name = 'demo-20261109-r19-preparation'
+            root = Path(folder) / name
+            root.mkdir()
+            intent = root / 'backup-intent.private.json'
+            intent.write_text('original private evidence')
+            with patch('sys.argv', ['backup-tool', 'backup', '--preparation', name]), \
+                 patch.object(M, 'prepare', return_value=(controller, {}, {})), \
+                 patch.object(M, 'stop_backup_restart') as stop, patch.object(M.os, 'umask'):
+                with self.assertRaisesRegex(RuntimeError, 'already exists'):
+                    M.main()
+            self.assertEqual(intent.read_text(), 'original private evidence')
+            stop.assert_not_called()
+
+    def test_new_release_backup_preserves_the_old_archive_and_uses_new_target(self):
+        controller = self.controller()
+        with tempfile.TemporaryDirectory() as folder:
+            controller.RELEASES = Path(folder)
+            old = Path(folder) / M.PREPARATION / 'parent-backup'
+            old.mkdir(parents=True)
+            retained = old / 'jakh_prod.dump'
+            retained.write_bytes(b'earlier matched backup')
+            facts = {'application': {'id': 'same-parent'}, 'database': {}, 'website': {}, 'gateway': {}}
+            controller.inspect.return_value = {'Id': 'same-parent'}
+            name = 'demo-20261109-r19-preparation'
+            def create_backup(_controller, target, _port):
+                target.mkdir()
+                (target / 'jakh_prod.dump').write_bytes(b'fresh matched backup')
+                return {'dump_entries': 20, 'dump_bytes': 100, 'data_bytes': 2048}
+            with patch('sys.argv', ['backup-tool', 'backup', '--preparation', name]), \
+                 patch.object(M, 'prepare', return_value=(controller, facts, {})), \
+                 patch.object(M, 'reset_lock', return_value=nullcontext()), \
+                 patch.object(M, 'stop_backup_restart', side_effect=create_backup) as stop, \
+                 patch.object(M.os, 'umask'), redirect_stdout(io.StringIO()):
+                M.main()
+            self.assertEqual(stop.call_args.args[1], Path(folder) / name / 'parent-backup')
+            self.assertEqual(retained.read_bytes(), b'earlier matched backup')
+            self.assertTrue((Path(folder) / name / 'parent-backup.private.json').is_file())
+
     def controller(self):
         value = Mock()
         value.psql.return_value = '0'
