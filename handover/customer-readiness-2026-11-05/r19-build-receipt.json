@@ -69,6 +69,40 @@
       "enrollment_marker_matches": true,
       "validation_client": "pg_restore (PostgreSQL) 16.15 (Debian 16.15-1.pgdg12+2)"
     },
-    "restore_accepted": false
+    "restore_accepted": true,
+    "restore_scope": "All public table row counts and referenced attachment checksums; not original database ACLs or owner-password login"
+  },
+  "vm_restore_check": {
+    "evidence": "Owner-pasted VM restore-check receipt, received 9 November 2026",
+    "stage": "parent-backup-restore-check",
+    "passed": true,
+    "snapshot": "r19-20261109",
+    "at_utc": "2026-11-09T06:29:52.002703+00:00",
+    "restored_data_files": 327,
+    "counts_match_recorded_parent": true,
+    "counts": {
+      "users": 43,
+      "companies": 2,
+      "journal_entries": 431,
+      "journal_lines": 1016,
+      "installed_modules": 142
+    },
+    "checked_public_tables": 823,
+    "checked_database_attachments": 732,
+    "attachment_checksums_match": true,
+    "network": "none",
+    "application_started": false,
+    "database_ownership_and_privileges_rehearsed": false,
+    "source_archives_unchanged": true,
+    "live_erp_changed": false,
+    "erp_upgraded": false,
+    "sandbox_removed": true
+  },
+  "rehearsal_tooling": {
+    "runner": "deploy/release/demo_r19_rehearsal.py",
+    "tested_demo_regressions": 108,
+    "isolated_postgresql_16_fingerprint_sql_probe": "passed: unchanged under added columns/audit timestamps, changed under changed business amount; temporary cluster removed",
+    "vm_upgrade_rehearsal_run": false,
+    "owner_password_login_and_browser_pdf_acceptance_pending": true
   }
 }

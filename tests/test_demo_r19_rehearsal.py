@@ -1,0 +1,119 @@
+"""R19 rehearsal plans may mutate only an owned, disconnected backup copy."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location('r19_rehearsal', ROOT / 'deploy/release/demo_r19_rehearsal.py')
+M = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(M)
+
+
+class R19Rehearsal(unittest.TestCase):
+    def test_module_plan_refuses_removal_and_installs_only_the_pinned_inventory(self):
+        self.assertEqual(M.module_plan(['base', 'web', 'jakh_core'], ['base', 'web', 'jakh_core', 'hr_expense']), ['hr_expense'])
+        with self.assertRaisesRegex(RuntimeError, 'Installed modules absent'):
+            M.module_plan(['base', 'web', 'jakh_core', 'retained_custom_app'], ['base', 'web', 'jakh_core'])
+        with self.assertRaisesRegex(RuntimeError, 'inventory differs'):
+            M.module_plan(['base'], ['base', 'web', 'jakh_core', 'base'])
+        with self.assertRaisesRegex(RuntimeError, 'identifier'):
+            M.module_plan(['base', 'bad;sql'], ['base', 'web', 'jakh_core'])
+
+    def test_identifiers_cannot_inject_sql_or_paths(self):
+        for name in ('../other', '"table"', 'table;DROP DATABASE', '', None, 'res_users\n'):
+            with self.subTest(name=name), self.assertRaises(RuntimeError):
+                M.identifier(name)
+
+    def test_application_cannot_reach_network_or_mount_live_data(self):
+        args = M.app_args(M.IMAGE, 'owned', 'token', Path('/private/owned-sandbox'))
+        self.assertEqual(args[args.index('--network') + 1], 'none')
+        self.assertEqual(args[args.index('--user') + 1], '101:101')
+        self.assertIn('--read-only', args)
+        self.assertEqual(args[args.index('--cap-drop') + 1], 'ALL')
+        self.assertNotIn('-p', args)
+        mounts = [args[i+1] for i, value in enumerate(args) if value == '--mount']
+        self.assertTrue(all('src=/private/owned-sandbox/' in value for value in mounts))
+        self.assertTrue(mounts[-1].endswith(',readonly'))
+        self.assertNotIn('jakh-access-presets', ' '.join(args))
+
+    def test_library_hash_is_checked_against_the_actual_reviewed_companion(self):
+        base = M.load_base()
+        self.assertEqual(base.SNAPSHOTS['r19-20261109']['data_files'], 327)
+        with patch.object(M, 'BASE_SHA', '0' * 64):
+            with self.assertRaisesRegex(RuntimeError, 'differs from reviewed'):
+                M.load_base()
+
+    def test_cleanup_does_not_remove_a_container_with_different_ownership(self):
+        base = Mock()
+        with patch.object(M.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, b'another-token\n', b'')):
+            with self.assertRaisesRegex(RuntimeError, 'ownership differs'):
+                M.remove_owned(base, 'collision', 'own-token')
+        base.command.assert_not_called()
+
+    def test_owned_container_is_removed_and_ambiguous_absence_is_not_assumed(self):
+        base = Mock()
+        with patch.object(M.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, b'own-token\n', b'')):
+            M.remove_owned(base, 'owned', 'own-token')
+        base.command.assert_called_once_with('docker', 'rm', '-f', 'owned')
+        base = Mock()
+        base.command.return_value = 'owned\n'
+        with patch.object(M.subprocess, 'run', return_value=subprocess.CompletedProcess([], 1, b'', b'error')):
+            with self.assertRaisesRegex(RuntimeError, 'absence'):
+                M.remove_owned(base, 'owned', 'own-token')
+        self.assertEqual(base.command.call_count, 1)
+
+    def test_financial_and_customization_fingerprints_keep_original_columns(self):
+        base = Mock()
+        base.sql.return_value = json.dumps(['id', 'amount_total', 'write_uid', 'write_date'])
+        result = M.protected_columns(base, 'sandbox', {'account_move': 2, 'x_custom_screen': 1,
+            'jakh_designer_design': 1, 'ir_metadata': 8})
+        self.assertEqual(set(result), {'account_move', 'x_custom_screen', 'jakh_designer_design'})
+        self.assertEqual(result['account_move'], ['id', 'amount_total'])
+        base.sql.return_value = '2:stable-fingerprint'
+        self.assertEqual(M.fingerprints(base, 'sandbox', {'account_move': ['id', 'amount_total']}),
+                         {'account_move': '2:stable-fingerprint'})
+        query = base.sql.call_args.args[1]
+        self.assertIn('SELECT "id","amount_total" FROM "account_move"', query)
+        self.assertNotIn('write_date', query)
+        with self.assertRaisesRegex(RuntimeError, 'identifier'):
+            M.fingerprints(base, 'sandbox', {'account_move;drop': ['id']})
+
+    def test_wrong_host_refuses_before_any_docker_or_copy(self):
+        with patch.object(M.os, 'getuid', return_value=0), patch.object(M.socket, 'gethostname', return_value='other'), \
+             patch.object(M, 'load_base') as load:
+            with self.assertRaisesRegex(RuntimeError, 'recorded VM'):
+                M.run()
+            load.assert_not_called()
+
+    def test_native_launch_payload_compiles_without_host_execution(self):
+        compile(M.LAUNCH, '<candidate-only-payload>', 'exec')
+
+    def test_long_operation_closes_stdin_and_reports_a_safe_heartbeat(self):
+        process = Mock()
+        process.wait.side_effect = [subprocess.TimeoutExpired(['fixture'], 20), 0]
+        process.poll.return_value = 0
+        with tempfile.TemporaryDirectory() as temp, patch.object(M.subprocess, 'Popen', return_value=process) as start, \
+             patch.object(M.time, 'monotonic', side_effect=[0, 21]), patch.object(M, 'phase') as phase:
+            M.logged(['fixture'], Path(temp) / 'private.log', timeout=100)
+            self.assertEqual(start.call_args.kwargs['stdin'], subprocess.DEVNULL)
+            phase.assert_called_once_with('operation running (21s)')
+            process.terminate.assert_not_called()
+
+    def test_failed_operation_keeps_private_diagnostic_and_never_retries_mutation(self):
+        process = Mock()
+        process.wait.return_value = 1
+        process.poll.return_value = 1
+        with tempfile.TemporaryDirectory() as temp, patch.object(M.subprocess, 'Popen', return_value=process) as start:
+            log = Path(temp) / 'private.log'
+            with self.assertRaisesRegex(RuntimeError, 'diagnostic retained privately'):
+                M.logged(['fixture'], log)
+            self.assertTrue(log.is_file())
+            self.assertEqual(start.call_count, 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

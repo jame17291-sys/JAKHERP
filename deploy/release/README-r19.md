@@ -107,6 +107,43 @@ the demonstration flag/pending modules and hashes every referenced attachment.
 An independent, resource-limited PostgreSQL container has no networking, no
 published ports and no live data volumes mounted. Only its labelled sandbox is
 removed; original backups remain read-only and are rehashed after verification.
-17 targeted tests pass; this is tooling validation, not a claim that the VM
-restore has run. It deliberately restores without database ownership/ACLs, so
+17 targeted tests passed before the owner ran it. The subsequent VM result
+is recorded below. It deliberately restores without database ownership/ACLs, so
 permission/owner-login recovery and the actual R19 upgrade remain later gates.
+
+## Restore passed; actual R19 copy-upgrade rehearsal is next
+
+At 06:29 UTC (10:29 UAE) on 9 November the owner supplied a passed
+`parent-backup-restore-check` for `r19-20261109`: 823 public-table row counts
+match, all 732 database attachment references pass checksum verification, 327
+archive files were restored, source archives are unchanged and the sandbox was
+removed. The retained data has 43 users, two companies, 431 journal entries,
+1,016 journal lines and 142 installed modules. No app was started or upgraded.
+
+The next operator tool is `demo_r19_rehearsal.py`, shipped with its hash-pinned
+`demo_restore_check.py` companion. It uses only the pinned fresh backup, exact
+R19 image and a new labelled sandbox. It checks 3 GiB free before creation.
+The clone database and unprivileged application communicate over a private Unix
+socket with `--network none` and no published port, live volume, cron, gateway or
+production configuration. The original restored enrollment marker stays unchanged.
+Sandbox DB grants/ownership are deliberately normalized to its new restricted
+application role; this does not prove recovery of the original SQL ACLs.
+
+After validating the restore again it refuses installed modules absent from the
+reviewed R19 inventory; it never silently uninstalls them. It upgrades installed
+modules and installs only missing modules in that inventory, without demo data.
+It checks all installed JAKH versions, financial/project/sales/stock/customer and
+custom-screen/form records using original-column fingerprints (excluding audit
+write timestamps/actor), retained password hashes and the authentic marker.
+It compiles five forms using the retained owner's permissions and starts a
+network-less HTTP login-page smoke test. Credentials, full logs and data-change
+diagnostics remain private. Long operations emit safe 20-second heartbeats.
+Only its token-labelled containers and temporary copy are removed.
+
+108 demo-tool regression tests passed, including 11 runner guard tests. The actual
+fingerprint SQL also passed on a newly created, Unix-socket-only PostgreSQL 16
+fixture: added columns and audit timestamps did not change it; a changed business
+amount did. The fixture was removed. Docker execution of the new runner is still
+pending the owner's VM command; do not call it an accepted R19 upgrade yet.
+A successful runner receipt still leaves real owner-password sign-in, browser
+workflow/PDF checks and populated recovery/cutover acceptance as explicit gates.

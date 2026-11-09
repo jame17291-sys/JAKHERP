@@ -7,7 +7,34 @@ works from several devices: commit and push finished, verified work as part of
 each task so the next device starts from it. Read this file, `AGENTS.md`,
 `handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
 
-## Latest continuation checkpoint (5 November 2026)
+## Latest hosted-demo checkpoint (9 November 2026)
+
+R19 source is accepted `e9b54f3`. The owner completed Cloud Shell build/export,
+VM transfer SHA-256 verification and exact image import/inspect. Image is
+`sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140`.
+It was exported by image ID, so do not assume the Cloud Shell tag survived import.
+The owner created a new matched r14 backup at 06:22 UTC on 9 November; r14
+restarted after 113.6 seconds. Its isolated restore passed at 06:29 UTC: all 823
+public-table row counts and 732 attachment references match; 327 archive files,
+source unchanged and sandbox removed. Database ACLs and actual owner-password
+sign-in were not tested by that restore. Website and OPS were unchanged.
+
+The next owner step is the guarded `deploy/release/demo_r19_rehearsal.py` with its
+hash-pinned `demo_restore_check.py` companion: a network-less, unprivileged,
+populated copy-upgrade and native form/login-page checks. 108 demo-tool tests and
+an actual isolated PostgreSQL fingerprint SQL probe pass; VM execution of this
+new runner has NOT yet happened. Live ERP is still r14. See
+`deploy/release/README-r19.md` and sanitized
+`handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
+Do not run the historical r15 controller as if it targets R19. Agent SSH remains
+blocked; the owner operates VM commands in Cloud Shell.
+
+The owner's confirmed policy is one computer plus one mobile/tablet session per
+named user. This, stricter monitored 24-hour recovery-point protection, mandatory
+fleet updates and Studio preservation gates are requirements in
+`deploy/MANAGED-SERVICE-POLICY.md`, not newly deployed controls.
+
+## First-customer readiness checkpoint (5 November 2026)
 
 The [first-customer readiness work](handover/customer-readiness-2026-11-05/README.md)
 implements USD 10 defaults and accepted-order/full-first-invoice-payment activation,
@@ -59,8 +86,8 @@ recorded in the preparation receipt); it does not contain these later changes.
 For the hosted ERP demo, use the [R19 candidate build](deploy/release/README-r19.md)
 from accepted source `e9b54f3`. R17/R18 predate the complete packaging fixes and are
 superseded. The build helper verifies the immutable image and exports a checked
-archive; it does not deploy. Actual Cloud Shell R19 export and a guarded VM demo
-rehearsal/cutover remain pending. The hosted ERP remains r14 at the last observation;
+archive; it does not deploy. Cloud Shell export, VM import and fresh backup/restore now passed; the actual
+populated R19 upgrade rehearsal and cutover remain pending. The hosted ERP remains r14 at the last observation;
 website R13 is live. Do not confuse CI acceptance with a VM cutover.
 
 ### Earlier 4 November preparation details
