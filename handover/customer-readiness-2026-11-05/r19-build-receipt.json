@@ -100,7 +100,7 @@
   },
   "rehearsal_tooling": {
     "runner": "deploy/release/demo_r19_rehearsal.py",
-    "tested_demo_regressions": 136,
+    "tested_demo_regressions": 137,
     "isolated_postgresql_16_fingerprint_sql_probe": "passed: unchanged under added columns/audit timestamps, changed under changed business amount; temporary cluster removed",
     "vm_upgrade_rehearsal_run": true,
     "owner_password_login_and_browser_pdf_acceptance_pending": true,
@@ -311,7 +311,56 @@
     "network": "none; database via sandbox Unix socket",
     "live_services_changed": false,
     "cutover_performed": false,
-    "sandbox_removed": true
+    "sandbox_removed": true,
+    "previous_failure_signature_confirmed": true,
+    "updated_modules": [
+      "jakh_assurance",
+      "jakh_branding",
+      "jakh_core",
+      "jakh_designer",
+      "jakh_estimate",
+      "jakh_mcp",
+      "jakh_migration",
+      "jakh_operations",
+      "jakh_portal",
+      "jakh_resources",
+      "jakh_workflow"
+    ],
+    "new_modules": [
+      "account_debit_note",
+      "board",
+      "gamification",
+      "gamification_sale_crm",
+      "hr_expense",
+      "hr_gamification",
+      "hr_skills_survey",
+      "jakh_ai",
+      "jakh_meeting",
+      "l10n_account_withholding_tax",
+      "l10n_sa",
+      "project_hr_expense",
+      "project_sale_expense",
+      "sale_expense",
+      "sale_expense_margin",
+      "spreadsheet_dashboard_hr_expense",
+      "survey",
+      "survey_crm"
+    ],
+    "jakh_versions": {
+      "jakh_meeting": "20.0.1.0.0",
+      "jakh_ai": "20.0.1.3.0",
+      "jakh_designer": "20.0.1.2.0",
+      "jakh_migration": "20.0.1.1.0",
+      "jakh_resources": "20.0.1.18.0",
+      "jakh_workflow": "20.0.2.10.0",
+      "jakh_core": "20.0.2.24.0",
+      "jakh_assurance": "20.0.2.3.0",
+      "jakh_branding": "20.0.1.14.0",
+      "jakh_estimate": "20.0.2.5.0",
+      "jakh_mcp": "20.0.1.0.0",
+      "jakh_operations": "20.0.6.19.0",
+      "jakh_portal": "20.0.2.0.0"
+    }
   },
   "private_preview_tooling": {
     "status": "prepared; VM execution pending",
@@ -320,6 +369,28 @@
     "owner_password_reset": false,
     "existing_owner_login_browser_pdf_visual_review_pending": true,
     "original_database_acl_recovery_pending": true,
-    "final_fresh_backup_required_before_cutover": true
+    "final_fresh_backup_required_before_cutover": true,
+    "gateway_identity_correction": {
+      "source": "Official Docker Hub NGINX registry; manifest and image-config SHA-256 verified independently on 9 November 2026",
+      "registry_index_sha256": "583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311",
+      "linux_amd64_manifest_sha256": "bb8f722b4be005fcd7827816a136ab779fd40185d85b5171be915cc7fc0575c7",
+      "image": "sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4",
+      "pull_policy": "Immutable official manifest only if missing; never retag or recreate the live gateway",
+      "focused_linux_regression": "pending"
+    }
+  },
+  "preview_initial_ci": {
+    "source": "f23aec382dfabe0cab4684687c476c80280de7e9",
+    "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/42586403872",
+    "conclusion": "failure in new gateway image assertion only",
+    "passed_jobs": [
+      "crm",
+      "pdf-service",
+      "native-regression",
+      "source-checks",
+      "website-and-gateway"
+    ],
+    "customer_journey_step": "passed: fresh provisioning, owner access, matched backup and restore",
+    "failed_step": "Private gateway preflight asserted a synthetic fixture image ID, not observed/verified runtime identity; no VM deployment"
   }
 }

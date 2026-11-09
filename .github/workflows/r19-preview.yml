@@ -1,0 +1,37 @@
+name: Isolated R19 preview gateway
+
+# Fast, manually requested regression for release tooling only. The ordinary
+# quality workflow retains all ERP/native/customer journey checks unchanged.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview-gateway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the exact preview tooling source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check private preview guards and payload hashes
+        run: python3 -B -m unittest discover -s tests -p 'test_demo_r19_*.py'
+      - name: Pull only the verified immutable official gateway and Python fixture
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, 'deploy/release')
+          from demo_r19_preview import ensure_gateway_image
+          from check_r19_preview_gateway import Commands
+          ensure_gateway_image(Commands())
+          PY
+          docker pull python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+      - name: Exercise read-only UID101 private HTTP and websocket proxy
+        run: |
+          IMAGE=$(docker image inspect --format '{{.Id}}' python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e)
+          python3 -B deploy/release/check_r19_preview_gateway.py --image "$IMAGE"
+      - name: Record scope
+        run: echo 'Synthetic HTTP workers only; verifies private gateway routing and restrictions, not real ERP owner login or browser/PDF acceptance. No VM/customer data touched.'

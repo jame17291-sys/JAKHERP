@@ -35,6 +35,12 @@ its app/PDF/gateway to a new internal network, publishes no ports, keeps cron of
 and retains the copy for owner review through a Cloud Shell SSH tunnel. It does
 not update live ERP, OPS, website, customer settings or the owner password.
 Its VM execution is pending; do not infer browser acceptance from source tests.
+The first preview CI caught an incorrect NGINX hash copied from a synthetic test
+fixture. The corrected helper verifies the official Linux/amd64 manifest and
+pulls that small private-preview image only if absent; it never replaces the
+live gateway. The full run on f23aec3 passed native/source/CRM/website/PDF and
+its fresh customer journey step; only the new gateway image assertion failed.
+137 local demo-tool tests pass. The focused manual Linux gateway check is pending.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt

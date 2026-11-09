@@ -17,6 +17,19 @@ TOKEN = 'a' * 32
 
 
 class PrivatePreview(unittest.TestCase):
+    def test_gateway_pull_uses_exact_official_manifest_without_retagging_live_images(self):
+        base = Mock()
+        info = json.dumps([{'Id': M.NGINX, 'Architecture': 'amd64', 'Os': 'linux'}])
+        base.command.side_effect = ['unrelated-image', 'pulled', info]
+        M.ensure_gateway_image(base)
+        self.assertEqual(base.command.call_args_list[1].args,
+                         ('docker', 'pull', '--platform', 'linux/amd64', M.NGINX_PULL))
+        self.assertNotIn('970364228b1e4f9', M.NGINX)
+        base = Mock()
+        base.command.side_effect = [M.NGINX, info]
+        M.ensure_gateway_image(base)
+        self.assertEqual(base.command.call_count, 2)
+
     def test_hash_pinned_rehearsal_and_pdf_payload_compile(self):
         r = M.load_rehearsal()
         compile(r.LAUNCH, '<private-preview-launch>', 'exec')

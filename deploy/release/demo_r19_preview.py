@@ -21,10 +21,23 @@ import urllib.error
 import urllib.request
 
 REHEARSAL_SHA = 'da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b18'
-NGINX = 'sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5'
+# Verified official registry Linux/amd64 manifest and its configuration digest.
+# The old hash in gateway unit fixtures is synthetic, not observed VM identity.
+NGINX_PULL = 'docker.io/library/nginx@sha256:bb8f722b4be005fcd7827816a136ab779fd40185d85b5171be915cc7fc0575c7'
+NGINX = 'sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4'
 SECCOMP_SHA = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 APPARMOR_SHA = '0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157'
 PREVIEW_LABEL = 'jakh.r19-preview'
+
+
+def ensure_gateway_image(base):
+    # A separate preview image; this never retags/recreates the live gateway.
+    ids = base.command('docker', 'image', 'ls', '--no-trunc', '--format', '{{.ID}}').splitlines()
+    if NGINX not in ids:
+        base.command('docker', 'pull', '--platform', 'linux/amd64', NGINX_PULL)
+    info = json.loads(base.command('docker', 'image', 'inspect', NGINX))[0]
+    if info['Id'] != NGINX or info.get('Architecture') != 'amd64' or info.get('Os') != 'linux':
+        raise RuntimeError('Official immutable preview gateway image differs')
 
 
 def load_rehearsal():
@@ -141,11 +154,9 @@ class Preview:
             raise RuntimeError('Existing PDF AppArmor profile must be enforced')
         if Path('/proc/sys/kernel/apparmor_restrict_unprivileged_userns').read_text().strip() != '1':
             raise RuntimeError('Expected the existing host namespace restriction to remain enabled')
-        info = json.loads(base.command('docker', 'image', 'inspect', NGINX))[0]
-        if info['Id'] != NGINX:
-            raise RuntimeError('Existing immutable gateway image differs')
         if base.command('docker', 'ps', '-a', '--filter', 'label=' + PREVIEW_LABEL + '=true', '--format', '{{.Names}}'):
             raise RuntimeError('An earlier private preview exists; retain or explicitly stop it first')
+        ensure_gateway_image(base)
 
     def prepare(self, base, token, work, control):
         self.resources = names(token)

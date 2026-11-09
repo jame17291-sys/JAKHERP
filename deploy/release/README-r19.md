@@ -325,7 +325,7 @@ sandbox role. Browser workflows and visual PDF acceptance are still outstanding.
 the reviewed PDF seccomp profile. It reuses the loaded R19 image and matched
 backup, runs the same guarded upgrade on a NEW copy, then retains that copy.
 The normal `run_demo_r19_rehearsal.sh` still cleans its disconnected sandbox.
-No rebuild/re-upload, password reset, live mount, live routing, public port,
+No ERP rebuild/re-upload, password reset, live mount, live routing, public port,
 host-security relaxation or scheduled business job is involved.
 
 The preview app uses two native workers and the canonical executable (including
@@ -354,3 +354,29 @@ original owner/ACL recovery, collect browser/PDF acceptance, take another fresh
 matched backup and review the legacy r14 demo-reset/baseline schedule. The
 website and OPS retain their current releases. Future session-limit, fleet-update
 and monitored backup-service requirements are separate unfinished work.
+
+### Preview image identity correction (before any VM preview execution)
+
+The full CI run `42586403872` passed source checks, native ERP regression,
+CRM, website/gateway and PDF service. Its real customer journey step passed fresh
+provisioning, owner login and backup/restore. The newly added private-gateway
+step then stopped at the image assertion: its initial pin had been copied from
+a synthetic gateway test fixture, not an observed host image. No private gateway
+container was launched and no VM state changed.
+
+The preview now uses the official NGINX 1.30.6 Alpine Linux/amd64 manifest
+`sha256:bb8f722b4be005fcd7827816a136ab779fd40185d85b5171be915cc7fc0575c7`,
+verified against the official registry and image config
+`sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4`.
+It pulls this small preview image by immutable manifest only if absent. The
+existing live gateway is neither retagged nor replaced. See the
+[official image source](https://hub.docker.com/_/nginx). The ERP image stays pinned
+and does not need another build/transfer.
+
+137 local demo-tool tests pass. A focused manual Linux workflow,
+`.github/workflows/r19-preview.yml`, tests the corrected private gateway with
+synthetic HTTP/evented workers, UID101, read-only roots, an internal network and
+no published ports. It avoids repeating the already passed unchanged native ERP
+and customer journey tests for an image-pin-only correction. Its execution is
+pending at this checkpoint. The normal full quality workflow retains the new
+private gateway regression for future complete runs.
