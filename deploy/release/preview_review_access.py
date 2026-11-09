@@ -14,10 +14,10 @@ import socket
 import stat
 import subprocess
 
-TOKEN = '11930ae619fb4154ae0a75420ac10bcd'
+PREVIEW_ID = '11930ae619fb4154ae0a75420ac10bcd'
 IMAGE = 'sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140'
 LOGIN = 'review.owner@jakh.test'
-APP = 'jakh-r19-rehearsal-app-' + TOKEN[:12]
+APP = 'jakh-r19-rehearsal-app-' + PREVIEW_ID[:12]
 
 ACCOUNT_PAYLOAD = r'''
 import json,logging,sys
@@ -112,14 +112,14 @@ def validate_answer(answer):
 def private_receipt():
     home=Path(pwd.getpwnam('jame17291').pw_dir)
     root=home/'.jakh-releases/demo-20261109-r19-preparation'
-    path=root/('private-preview-'+TOKEN+'.private.json')
+    path=root/('private-preview-'+PREVIEW_ID+'.private.json')
     info=path.lstat()
     if (root.is_symlink() or not stat.S_ISREG(info.st_mode) or info.st_uid!=0 or info.st_mode&0o077):
         raise RuntimeError('Expected the root-owned private preview receipt')
     receipt=json.loads(path.read_text())
     if (receipt.get('image')!=IMAGE or receipt.get('passed') is not True
             or receipt.get('cutover_performed') is not False or receipt.get('sandbox_removed') is not False
-            or receipt.get('private_preview',{}).get('token')!=TOKEN):
+            or receipt.get('private_preview',{}).get('token')!=PREVIEW_ID):
         raise RuntimeError('This is not the running disposable preview')
     work=Path(receipt['private_preview']['work'])
     if work.parent!=root or work.is_symlink() or not work.is_dir() or not work.name.startswith('r19-rehearsal-'):
@@ -133,7 +133,7 @@ def validate_container(info, work):
     actual={item['Destination']:item['Source'] for item in mounts if item.get('Type')=='bind'}
     if (info.get('Name')!='/'+APP or info.get('Image')!=IMAGE
             or info.get('Config',{}).get('User')!='101:101'
-            or info.get('Config',{}).get('Labels',{}).get('jakh.restore-check')!=TOKEN
+            or info.get('Config',{}).get('Labels',{}).get('jakh.restore-check')!=PREVIEW_ID
             or info.get('State',{}).get('Running') is not True or actual!=expected
             or any(item.get('Type')!='bind' and not (item.get('Type')=='tmpfs' and item.get('Destination')=='/tmp') for item in mounts)):
         raise RuntimeError('Refusing account changes outside the exact private preview container')
@@ -164,6 +164,6 @@ def run(password):
         detail=detail if isinstance(detail,str) and re.fullmatch('[a-z_]+',detail) else 'unspecified_guard'
         raise RuntimeError('Private review setup stopped: '+code+'/'+detail+'; no credential output')
     validate_answer(answer)
-    path=root/('review-access-'+TOKEN+'.private.json')
+    path=root/('review-access-'+PREVIEW_ID+'.private.json')
     path.write_text(json.dumps(answer,indent=2)+'\n');path.chmod(0o600)
     print(json.dumps(answer,indent=2))

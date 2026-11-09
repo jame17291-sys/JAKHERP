@@ -11,7 +11,7 @@ import shlex
 import subprocess
 import sys
 
-TOOL_SHA='755f39032a3197530befad23a7b20c9d92462ea8de0448a77ece55f5fab3a4d6'
+TOOL_SHA='21a50f8f907c6bf7936fe1506f6d1b68d2f103751017e2fddd9fe2b0b3b9dcae'
 
 
 def main(ref):

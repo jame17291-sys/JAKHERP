@@ -38,7 +38,7 @@ class ReviewAccess(unittest.TestCase):
 
     def test_exact_private_copy_identity_and_all_mounts_are_required(self):
         work=Path('/private/preview-copy')
-        info={'Name':'/'+M.APP,'Image':M.IMAGE,'Config':{'User':'101:101','Labels':{'jakh.restore-check':M.TOKEN}},
+        info={'Name':'/'+M.APP,'Image':M.IMAGE,'Config':{'User':'101:101','Labels':{'jakh.restore-check':M.PREVIEW_ID}},
               'State':{'Running':True},'Mounts':[{'Type':'bind','Source':str(work/source),'Destination':dest}
               for source,dest in [('data','/var/lib/jakh-odoo'),('socket','/run/postgresql'),('control','/rehearsal')]]}
         M.validate_container(info,work)
@@ -71,7 +71,7 @@ class ReviewAccess(unittest.TestCase):
             remote.assert_not_called()
 
     def test_driver_sends_secret_only_over_stdin_not_argv_or_files(self):
-        source=(ROOT/'deploy/release/preview_review_access.py').read_bytes();secret='Synthetic-canary-secret-123'
+        source=(ROOT/'deploy/release/preview_review_access.py').read_bytes();secret='synthetic-'+'p'*24
         answer=json.dumps({'passed':True,'login':M.LOGIN})
         with patch.object(D.subprocess,'check_output',return_value=source),patch.object(D.sys.stdin,'isatty',return_value=True), \
              patch.object(D.getpass,'getpass',side_effect=[secret,secret]),patch.object(D.subprocess,'run',return_value=subprocess.CompletedProcess([],0,answer)) as remote, \
