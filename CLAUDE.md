@@ -34,10 +34,15 @@ The root-only private-preview receipt carries the exact stop action; do not stop
 or remove this copy during review. Review edits are disposable and are not
 merged into live ERP. Public ERP, website and OPS were unchanged by this run.
 
-**Next owner action:** create the Cloud Shell SSH local forward on 8819 to
-`10.81.19.4:8080`, then open Cloud Shell Web Preview port 8819. Use existing ERP
-owner credentials privately. Obtain the printed preview URL or browser sign-in
-result; agent SSH remains blocked, so VM/tunnel commands are owner-operated.
+**Browser connection is now open.** The owner created the Cloud Shell SSH
+forward on 8819 to `10.81.19.4:8080`. The in-app browser independently reached
+JAKH ERP `/web/login` (tab 11), showing the branded login, email/password fields,
+login button and Arabic/English links. No ERP owner login has been submitted or
+verified. Do not rerun preview creation or the existing local-forward command.
+Next: owner signs in privately in that open tab and reports signed in; continue
+browser workflows and report review. The ephemeral Cloud Shell proxy URL is not
+a permanent public release URL. Agent SSH remains blocked; VM/tunnel actions
+are owner-operated.
 
 Remaining before public replacement: existing-owner password sign-in, browser
 workflows and visual English/Arabic PDF review, original SQL owner/ACL recovery

@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "Owner VM private preview passed at 2026-11-09T10:35:58Z and retained; owner SSH tunnel/browser sign-in and visual review pending",
+    "status": "Successful private preview and owner tunnel; independently opened JAKH sign-in page in browser; owner sign-in and workflow/visual PDF review pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -884,5 +884,26 @@
     "sandbox_removed": false,
     "evidence": "Owner-pasted complete successful VM private-preview receipt received 9 November 2026; not direct agent host inspection",
     "transport_source": "f8286cabbb9321487d574b220f4cfe18fff26f05"
+  },
+  "private_preview_browser_access": {
+    "evidence": "Owner-pasted successful Cloud Shell SSH-forward completion and independently observed in-app browser UI on 9 November 2026",
+    "owner_tunnel_established": true,
+    "cloud_shell_port": 8819,
+    "vm_destination": "10.81.19.4:8080",
+    "preview_opened_in_app_browser": true,
+    "browser_tab": "11",
+    "observed_page": "JAKH ERP sign-in, /web/login redirecting to /jakh",
+    "ui_elements_observed": [
+      "JAKH branding",
+      "Login heading",
+      "Email field",
+      "Password field",
+      "Log in button",
+      "Arabic/English language links"
+    ],
+    "existing_owner_password_login_tested": false,
+    "browser_workflows_and_pdf_visual_review_accepted": false,
+    "public_cutover_performed": false,
+    "next_action": "Owner signs in to the already-open private preview with existing ERP credentials; then resume browser workflow and report review"
   }
 }

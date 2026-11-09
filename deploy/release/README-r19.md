@@ -19,9 +19,11 @@ is the fixed 06:22 UTC matched backup, not a fresh final cutover backup. Data is
 operator-home-relative `.jakh-releases/demo-20261109-r19-preparation/r19-rehearsal-lpm4wzn0`;
 tools are `.jakh-releases/r19-rehearsal-tools-08H8XH/deploy/release/`.
 
-Next: owner creates the SSH forward from Cloud Shell 8819 to that private
-address, then opens [Cloud Shell Web Preview](https://docs.cloud.google.com/shell/docs/using-web-preview)
-on port 8819 and signs in with existing ERP credentials privately. Review edits
+The owner has now created the SSH forward from Cloud Shell 8819 to that private
+address. The in-app browser independently reached the branded JAKH login page
+via [Cloud Shell Web Preview](https://docs.cloud.google.com/shell/docs/using-web-preview).
+Next is existing ERP owner sign-in privately in that open tab; do not recreate
+the preview or duplicate the active local forward. Review edits
 are disposable and are not merged into live ERP. Keep the copy running through
 review; its root-only private-preview receipt contains the exact stop action.
 Before public replacement, complete owner/browser/visual PDF checks, original
@@ -601,3 +603,13 @@ or VM Docker reconfiguration. Five payload hashes are checked, including the
 private-log diagnostic companion. The VM preview result, actual owner browser
 sign-in, governed/visual PDF acceptance, SQL ACL recovery and a fresh final
 cutover checkpoint remain pending. Public ERP is still r14.
+
+### Owner tunnel and browser entry verified
+
+The owner returned successful SSH forwarding on Cloud Shell 8819 to the private
+gateway. In-app browser tab 11 independently reached JAKH ERP `/web/login`, with
+the branded page, email/password controls, login button and language links.
+This establishes browser reachability through the secure proxy, not ERP owner
+password authentication or authenticated workflow/visual PDF acceptance. Owner
+sign-in is next. The Cloud Shell proxy hostname is ephemeral; the running VM
+copy identity and forwarding port are the durable continuation facts.
