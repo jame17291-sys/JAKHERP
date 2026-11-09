@@ -11,9 +11,14 @@ All 16 frontend suites, compiled/native restored-fixture checks and five private
 update guard/rollback/manifest tests pass. Actual local browser confirmed English/Arabic
 presentation. The HOSTED private copy now independently shows the applied UI correction.
 The owner interrupted the terminal and the retry correctly refuses the original
-image guard; do not rerun or bypass it. Obtain the saved VM completion receipt
-and running image/status in a read-only owner-operated check before final host
-acceptance. The private app responds and no restoration is currently indicated.
+image guard; do not rerun or bypass it. The owner has now returned the saved
+passed receipt and running status. Derived image:
+`sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a`.
+All 13 patch source hashes match Git. Added 17 tasks, cleaned 16 labels; 431
+accounting documents, 1,016 lines and 1,068 cost entries preserved. Users/groups,
+existing tasks and credentials unchanged. Matched checkpoint and stopped old app
+are retained; see `handover/readability-2026-11-09/hosted-update-receipt.json`.
+Full browser/PDF acceptance and public replacement remain pending.
 Do not ship the original R19 image as though these new product changes are in it.
 No public ERP/OPS/website change or cutover has occurred. Direct agent SSH remains
 blocked; VM execution is owner-operated. Preserve the signed-in private tab.

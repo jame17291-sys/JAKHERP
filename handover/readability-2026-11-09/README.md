@@ -66,7 +66,7 @@ Versions: operations `20.0.6.20.0`, branding `20.0.1.15.0`.
 ## Hosted status / owner step
 
 The hosted private preview now displays the applied correction. See the latest
-browser follow-up below; the VM completion receipt is still pending. The owner
+browser follow-up and final saved receipt below. The owner
 ran the pinned `run_private_preview_readability.sh`.
 The tool derives a small local image from that R19 base, verifies the original
 runtime manifest, updates the changed-file hashes and records the exact source
@@ -80,8 +80,8 @@ No new 445MB image upload or new preview creation is needed.
 The operation refuses any target other than the exact retained preview. Failure
 restores the old application AND its matched database/files checkpoint, rather
 than treating a source rollback as a database rollback. Private diagnostics and
-receipts remain on the VM. The exact derived image/build and saved VM receipt await owner confirmation;
-authenticated browser presentation has been independently confirmed. This update does not perform
+receipts remain on the VM. The owner has now confirmed the exact derived image/build and saved passed VM
+receipt; authenticated overview presentation is independently confirmed. This update does not perform
 public cutover or establish original SQL owner/ACL recovery.
 
 After success, refresh the existing private-preview tab and use the same review
@@ -102,7 +102,29 @@ match the previous hosted observations. This confirms presentation is applied
 and the private application responds. Do not rerun or weaken the old-container
 guard; the derived image is expected to fail that old identity check.
 
-The exact running image, retained checkpoint and completion receipt still need
-an owner-operated read-only status/receipt check. Do not claim full VM update
-acceptance or a public cutover from browser presentation alone. No restoration
-or new update is justified while this private preview is already responding.
+At that browser-only checkpoint, the saved VM receipt was still pending. The
+following owner receipt closes the update-operation check, without accepting
+all remaining browser/PDF workflows or public cutover.
+
+
+### Owner saved completion receipt confirmed
+
+The owner returned `passed: true` for source `2035dec4f0ef2aa418cd2787f602002325f3c17c`.
+The app runs derived image `sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a`;
+private gateway, PDF and PostgreSQL are running. The old app is stopped and retained.
+The matched private checkpoint is in operator-home-relative
+`.jakh-releases/demo-20261109-r19-preparation/r19-readability-p_ycrtei`,
+SHA-256 `a13af12fc81c0b50ac633b84693cb104101bb73393adc3c64817d151673e4728`.
+All 13 owner-reported patch input hashes independently match the pinned Git source.
+
+Seventeen tasks added and sixteen labels cleaned. All 431 original accounting
+documents, 1,016 journal lines and 1,068 cost entries are preserved. The 215 invoice
+partner display labels updated are presentation propagation, not new postings.
+Existing users/groups, tasks and credentials are unchanged; no accounting posted.
+Private gateway address and port isolation are unchanged; public services were
+not changed. The original receipt still flags browser acceptance pending. Keep
+original SQL ACL recovery, full host browser/PDF review, fresh final checkpoint
+and reset-baseline review as gates before public replacement. Do not rerun the
+updater or account setup on the derived image, or remove rollback material yet.
+
+See [sanitized saved receipt](hosted-update-receipt.json).

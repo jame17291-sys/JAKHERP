@@ -1,8 +1,9 @@
 # R19 ERP candidate and private-preview continuation
 
 Latest product correction: [9 November readability patch](../../handover/readability-2026-11-09/README.md).
-The hosted private browser now shows the applied correction; its exact image
-and saved completion receipt still require owner read-only confirmation. Do not rebuild/recreate the preview or
+The hosted private correction is confirmed by the owner saved passed receipt,
+running derived image and authenticated overview. All 13 patch hashes match Git.
+Full browser/PDF acceptance and public replacement remain pending. Do not rebuild/recreate the preview or
 confuse the original R19 image with the later presentation patch. Public remains r14.
 
 

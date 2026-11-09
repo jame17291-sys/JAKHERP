@@ -1,0 +1,59 @@
+{
+  "evidence": "Owner-pasted VM status and saved completion receipt received 9 November 2026; all 13 patch input SHA-256 values independently match the pinned Git source. Not direct agent VM inspection.",
+  "source_hashes_verified": true,
+  "receipt": {
+    "stage": "private-preview-readability-update",
+    "passed": true,
+    "source": "2035dec4f0ef2aa418cd2787f602002325f3c17c",
+    "image": "sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a",
+    "base_image": "sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140",
+    "private_checkpoint_sha256": "a13af12fc81c0b50ac633b84693cb104101bb73393adc3c64817d151673e4728",
+    "private_checkpoint_directory": "/home/jame17291/.jakh-releases/demo-20261109-r19-preparation/r19-readability-p_ycrtei",
+    "source_files_sha256": {
+      "addons/jakh_operations/__manifest__.py": "861ca0ddcdbae71aee0568fabbb4a73961e9cf1d22db5cb08796fbc3fd13cacd",
+      "addons/jakh_operations/i18n/ar.po": "64fdb89ad37414fb7b1f2635bfea4f8caae8d23d79ac54acebf9d0468b0f3fdd",
+      "addons/jakh_operations/static/src/project_workspace.js": "c126f392465b8a4e4d28b1e8932cefda44cf38af29866577545fba37e050d76c",
+      "addons/jakh_operations/static/src/project_workspace.xml": "031d369034f7a624f18f0c238a0e1f67ede831b20e4349fce197d7492934c62f",
+      "addons/jakh_operations/static/src/project_workspace.scss": "d503bd161fea000675121bd304bd0068803a9abe777c2ee7aa83aeeac8c815c6",
+      "addons/jakh_operations/static/src/construction_overview.scss": "e947e4372b94c75612abedf43a44ef641edbebd69ce20cee7f7cc04c27a532b0",
+      "addons/jakh_operations/views/operations_views.xml": "07aaeea2c6084cff266a3af1f4724afd75b7ff9b42d0918ef745a35aeb6c986f",
+      "addons/jakh_operations/views/certificate_completion_views.xml": "c5ea8217d482eb81a8b0f9692932c95e60176b87fd3e22de59d5f93915a6dbfa",
+      "addons/jakh_branding/__manifest__.py": "d04881c53d46ab98cfd74f18bf83d3d96568b5cedd281c0b9d1b7e708f776219",
+      "addons/jakh_branding/i18n/ar.po": "f6a04e5f4a5b917d253121c87b4f478e0c8d3fa6cfdd0cce860d4ba92e2795d5",
+      "addons/jakh_branding/static/src/readability.scss": "5d94a6509518cd69219401bfac70b9e0b25b305c9a8db6f3c7bba17dd1abc1d0",
+      "addons/jakh_branding/static/src/demo_banner.xml": "e4cd40eb1605666a815b30040991cf2ad73f404631a92017faf8b122e959863d",
+      "scripts/refine_sales_demo.py": "3ce6ffb7627570124a23927b2d81ac478234450f16e20aca29c59b1108f145ce"
+    },
+    "sample": {
+      "tasks_added": 17,
+      "labels_cleaned": 16,
+      "financial_integrity": {
+        "original_rows": {
+          "account_move": 431,
+          "account_move_line": 1016,
+          "jakh_project_control_entry": 1068
+        },
+        "accounting_and_project_facts_unchanged": true,
+        "invoice_partner_labels_updated": 215
+      },
+      "existing_tasks_changed": false,
+      "existing_users_and_groups_unchanged": true,
+      "accounting_posted": false
+    },
+    "previous_container": "jakh-r19-rehearsal-app-11930ae619fb-before-readability",
+    "gateway_private_address_unchanged": true,
+    "published_ports": [],
+    "credentials_changed": false,
+    "live_services_changed": false,
+    "browser_acceptance_pending": true
+  },
+  "status_observed": {
+    "app": "running on derived image 68a508aaa469",
+    "gateway": "running",
+    "pdf": "running",
+    "database": "running",
+    "previous_app": "stopped and retained"
+  },
+  "public_cutover_performed": false,
+  "full_browser_and_pdf_acceptance_complete": false
+}

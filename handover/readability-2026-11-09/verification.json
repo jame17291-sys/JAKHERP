@@ -15,7 +15,7 @@
     "invoice_partner_labels_updated": 20
   },
   "scope": "New restored fictional sales fixture; not public or retained database",
-  "hosted_update_accepted": false,
+  "hosted_update_accepted": true,
   "frontend_suites_passed": 16,
   "compiled_layout_tests_passed": 8,
   "private_update_guard_tests_passed": 5,
@@ -48,8 +48,11 @@
     "owner_terminal_interruption_observed": true,
     "retry_refused_before_changes": true,
     "retry_reason": "Validator requires original accepted R19 image and running exact original container; updated derived-image target is intentionally refused. Do not bypass or rerun updater.",
-    "vm_completion_receipt_received": false,
-    "final_host_update_acceptance_pending": true,
-    "public_cutover_performed": false
-  }
+    "vm_completion_receipt_received": true,
+    "final_host_update_acceptance_pending": false,
+    "public_cutover_performed": false,
+    "derived_image": "sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a"
+  },
+  "hosted_update_acceptance_scope": "Update operation, retained checkpoint and authenticated overview only; full browser/PDF acceptance and public cutover remain pending.",
+  "hosted_receipt": "handover/readability-2026-11-09/hosted-update-receipt.json"
 }
