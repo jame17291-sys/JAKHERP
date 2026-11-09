@@ -40,7 +40,12 @@ fixture. The corrected helper verifies the official Linux/amd64 manifest and
 pulls that small private-preview image only if absent; it never replaces the
 live gateway. The full run on f23aec3 passed native/source/CRM/website/PDF and
 its fresh customer journey step; only the new gateway image assertion failed.
-137 local demo-tool tests pass. The focused manual Linux gateway check is pending.
+137 local demo-tool tests pass. The focused Linux run `42589049505` on
+`25e5dc6400dfad99cf9cf9942c2e191598efcd52` passed 32 release-guard tests and real
+NGINX private login/database-block/websocket checks (200/403/101). Use that full
+source for the next owner transport `run_demo_r19_preview.sh`. This does not
+prove VM owner-password login, browser/PDF visual acceptance or original SQL ACL
+recovery; those remain pending.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt

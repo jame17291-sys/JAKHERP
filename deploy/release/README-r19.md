@@ -380,3 +380,19 @@ no published ports. It avoids repeating the already passed unchanged native ERP
 and customer journey tests for an image-pin-only correction. Its execution is
 pending at this checkpoint. The normal full quality workflow retains the new
 private gateway regression for future complete runs.
+
+### Corrected private gateway accepted on Linux
+
+Focused [run 42589049505](https://github.com/JameelKhab/JAKH/actions/runs/42589049505)
+on `25e5dc6400dfad99cf9cf9942c2e191598efcd52` passed 32 release-guard tests and
+the real NGINX proxy regression: internal network, no published ports, UID101,
+read-only root, login HTTP 200, database-management HTTP 403 and evented websocket
+HTTP 101. Local demo-tool suite: 137 passed. This is combined with the passed
+native/source/CRM/website/PDF jobs and real customer journey step of full run
+`42586403872`; that full run itself is accurately retained as failed at the
+superseded gateway assertion, not relabelled successful.
+
+The next owner transport is `run_demo_r19_preview.sh` from the full immutable
+source `25e5dc6400dfad99cf9cf9942c2e191598efcd52`. VM preview execution, actual owner
+password sign-in, browser workflows/visual report review and original SQL ACL
+recovery remain pending. Live demo is still r14; no cutover has occurred.
