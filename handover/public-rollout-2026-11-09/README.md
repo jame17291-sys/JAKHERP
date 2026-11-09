@@ -56,3 +56,19 @@ weakening access rules, or guessing worker counts from an unrelated machine.
 Direct agent SSH remains blocked by earlier automatic approval review. VM
 inspection and final operations therefore need the owner-run Cloud Shell path.
 This is an access limitation, not missing user authorization to publish.
+
+## Owner-run host report at 17:02 UAE, 9 November
+
+The sanitized evidence is in `host-readiness-20261109T130205Z.json`. Two CPUs
+were nearly idle; available RAM was about 5.6 GiB. Warm server-local login was
+41–66ms public and 25–49ms private; all six concurrent samples returned 200.
+There were no active competing DB queries or reported DB deadlocks. This does
+not explain the observed signed-in dashboard latency or prove production capacity.
+
+Only 1.57 GiB disk remained, below the existing 3 GiB rehearsal floor. Reclaim
+rebuildable build/package cache first and inspect remaining usage; do not delete
+rollback images, matched checkpoints, data volumes, logs or customer material.
+The active nightly golden remains R14. A new public release must replace that
+golden consistently and prove the backup/restore path; active timers alone are
+not successful-backup evidence. Do not increase workers to address an unprofiled
+dashboard request when this host has only two CPUs.

@@ -1,0 +1,70 @@
+{
+  "source": "Owner-run inspect_public_upgrade_readiness.py at commit 8b0f7203e453472aa0d44247c6b68f1977ad0ee7",
+  "at_utc": "2026-11-09T13:02:05.442008+00:00",
+  "changes_performed": false,
+  "host": {
+    "logical_cpus": 2,
+    "disk_free_bytes": 1687793664,
+    "disk_total_bytes": 30083776512,
+    "memory_available_kb": 5896492,
+    "load_average": [
+      0.0,
+      0.03857421875,
+      0.1201171875
+    ]
+  },
+  "anonymous_local_login_ms": {
+    "public": {
+      "sequential": [
+        253,
+        41,
+        66
+      ],
+      "three_concurrent": [
+        66,
+        98,
+        60
+      ]
+    },
+    "private": {
+      "sequential": [
+        463,
+        49,
+        25
+      ],
+      "three_concurrent": [
+        43,
+        67,
+        41
+      ]
+    }
+  },
+  "http_errors": 0,
+  "database": {
+    "public": {
+      "cache_hit_percent": 99.93,
+      "deadlocks": 0,
+      "active_other": 0
+    },
+    "private": {
+      "cache_hit_percent": 99.7,
+      "deadlocks": 0,
+      "active_other": 0
+    }
+  },
+  "reset_golden_release": "jakh-maintenance-20261030-r14",
+  "reset_timer_active": true,
+  "backup_timer_active": true,
+  "cloud_backup_bucket_configured": true,
+  "cloud_backup_freshness_verified": false,
+  "blocking_findings": [
+    "Less than existing 3 GiB rehearsal headroom floor",
+    "Reset golden still points to R14; must replace consistently with upgrade"
+  ],
+  "limitations": [
+    "Anonymous login timings do not measure signed-in dashboards or report generation",
+    "Idle host snapshot is not sustained capacity proof",
+    "Timer active and bucket configured do not prove successful backup or restore",
+    "Private runtime is capped at one CPU; measurements are not a controlled public-upgrade comparison"
+  ]
+}
