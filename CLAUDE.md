@@ -7,131 +7,57 @@ works from several devices: commit and push finished, verified work as part of
 each task so the next device starts from it. Read this file, `AGENTS.md`,
 `handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
 
-## Latest hosted-demo checkpoint (9 November 2026)
+## Latest hosted-demo checkpoint — 9 November 2026, 10:35 UTC
 
-R19 source is accepted `e9b54f3`. The owner completed Cloud Shell build/export,
-VM transfer SHA-256 verification and exact image import/inspect. Image is
+**R19 private preview is running and retained; public ERP remains r14.** The
+owner returned a complete successful receipt from transport
+`f8286cabbb9321487d574b220f4cfe18fff26f05` at 10:35:58 UTC (14:35 UAE).
+App source `e9b54f34f2ae71900acfcbcee1db288a4c756327`; immutable image
 `sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140`.
-It was exported by image ID, so do not assume the Cloud Shell tag survived import.
-The owner created a new matched r14 backup at 06:22 UTC on 9 November; r14
-restarted after 113.6 seconds. Its isolated restore passed at 06:29 UTC: all 823
-public-table row counts and 732 attachment references match; 327 archive files,
-source unchanged and sandbox removed. Database ACLs and actual owner-password
-sign-in were not tested by that restore. Website and OPS were unchanged.
+Do not rebuild/retransfer ERP or rerun the preview-start transport: a second
+start deliberately refuses an existing preview, and review work must be retained.
 
-The owner completed the populated-copy rehearsal at 08:04:41 UTC on 9 November,
-using transport source `92ab7e283933c600ee1798e4390f49e348ee92ee`. It passed:
-160 installed modules, 20 protected tables reconciled (19 unchanged; only the
-reviewed true-to-false tour flag migration for two users), no added/removed
-users, unchanged credentials and original enrollment marker, retained-owner
-groups and five native forms, HTTP 200 login page. Source archives stayed
-unchanged and the sandbox was removed. Live services were not changed.
+Passed on the VM: 160 installed modules, 20 protected tables reconciled (19
+unchanged; exactly two tour flags backfilled true to false), no added/removed
+users, credentials/original marker/source archives unchanged, retained owner
+groups and five native forms, app/private gateway login HTTP 200. Notification
+listener passed after 3 probes/5.57s. Unauthenticated PDF requests returned 403.
+Real governed PDFs rendered in English (70,974 bytes) and Arabic (99,640 bytes).
+These are rendering checks, not owner sign-in or visual report acceptance.
 
-Remaining gates: actual existing-owner password sign-in, browser workflows and
-visual English/Arabic PDF review, original SQL owner/ACL recovery (the rehearsal
-normalizes these), and a new matched checkpoint immediately before any cutover.
-The prepared private-preview transport recreates/upgrades a copy, connects only
-its app/PDF/gateway to a new internal network, publishes no ports, keeps cron off
-and retains the copy for owner review through a Cloud Shell SSH tunnel. It does
-not update live ERP, OPS, website, customer settings or the owner password.
-Its VM execution is pending; do not infer browser acceptance from source tests.
-The first preview CI caught an incorrect NGINX hash copied from a synthetic test
-fixture. The corrected helper verifies the official Linux/amd64 manifest and
-pulls that small private-preview image only if absent; it never replaces the
-live gateway. The full run on f23aec3 passed native/source/CRM/website/PDF and
-its fresh customer journey step; only the new gateway image assertion failed.
-137 local demo-tool tests pass. The focused Linux run `42589049505` on
-`25e5dc6400dfad99cf9cf9942c2e191598efcd52` passed 32 release-guard tests and real
-NGINX private login/database-block/websocket checks (200/403/101). Use that full
-source for the next owner transport `run_demo_r19_preview.sh`. This does not
-prove VM owner-password login, browser/PDF visual acceptance or original SQL ACL
-recovery; those remain pending.
-The owner ran that preview transport: all four hashes passed, then a pre-sandbox
-`docker image inspect` failed. Owner diagnostics now confirm R19 and PostgreSQL
-present on linux/amd64, all existing live services running, 3.6G free and the
-445M ERP archive retained. Only the gateway config-ID lookup (`1390db6...`)
-is missing. Its repository reference/VM Docker store has not been queried.
-The old helper incorrectly used a config ID for both lookup/run, which is not
-portable to containerd's manifest IDs. The correction uses the pinned official
-repository manifest reference throughout, verifies repo digest/platform and
-accepts only the verified config-or-manifest identity. 138 local demo tests
-pass. Linux matrix run `42591791455` on
-`dbab48db33b4714b75ea38e4d0d0179103927b8d` passed both classic and containerd:
-33 release guards each, old config lookup failure reproduced only on containerd,
-and pinned-reference gateway 200/403/101 plus no published ports on both.
-Storage selection/restarts occurred ONLY on disposable CI runners; never change
-the VM's Docker storage backend. Next owner retry uses that full source and
-`run_demo_r19_preview.sh`. Do not rebuild or retransfer ERP.
-No private preview or cutover has been established yet.
-The owner retried dbab48d: gateway lookup, runtime preflight, parent restore,
-copy upgrade and retained-owner native form checks passed. It then failed at
-`docker network create` before starting the preview HTTP server. Token:
-`fb8747bd63a34bcd8515b50c884568dc`; the root-only `rehearsal-error-<token>.private.log`
-contains ONLY stderr from that failed Docker network command (the exception
-handler writes CommandFailure.diagnostic, not the separate upgrade/forms logs).
-Next owner step reads that exact network error and network/subnet inventory.
-Do not guess pool exhaustion, prune networks, alter the VM Docker daemon or
-repeat the copy upgrade before receiving the actual error. No cutover occurred.
-The owner returned the network diagnostic: Docker's automatic address pools
-are fully subnetted. Existing networks cover its default pools; this is not a
-disk-space error. The preview now reserves `10.81.19.0/28`, absent from the
-reported Docker inventory, and verifies ALL Docker subnets and non-default IPv4
-host routes before restoring/upgrading a copy and again before network creation.
-It passes an explicit subnet and still requires internal-only/empty/new network
-identity. Overlaps stop safely; no automatic network pruning, VM daemon settings
-or Docker restarts. 141 local demo-tool tests passed. The classic/containerd
-CI matrix now intentionally exhausts its disposable automatic pool, then checks
-that the explicit preview network/gateway work. Linux run `42597430882` on
-`769a82fbe5a6dba347357a963e5640718db606ac` passed both stores: each reproduced
-exhausted automatic pools and then passed explicit-subnet private gateway
-200/403/101 with no published ports, plus 36 release guards each. Next owner
-transport uses that full source and `run_demo_r19_preview.sh`. Host route safety
-on the actual VM remains a checked preflight gate, not an assumption. No preview
-or cutover is established until the owner returns its successful result.
-The owner ran 769a82f: payload/runtime/route-overlap preflight, copy upgrade,
-owner forms and explicit network creation passed. It then stopped at a direct
-`docker exec jakh-r19-rehearsal-app-c206d0f87378` technical check, token
-`c206d0f8737849a5acf70ef45964582f`. Source path narrows this to the evented-port
-socket check OR unauthenticated PDF-service request in start_gateway, after both
-app/private-gateway HTTP login guards; governed PDF rendering was not reached.
-The exact error is still pending. That root-only rehearsal-error log contains
-stderr of this Python socket/urllib probe, not native application/business logs.
-Next owner step reads ONLY that file; do not guess a fix or repeat the upgrade.
-Actual owner-password/browser acceptance remains untested; no cutover occurred.
-The owner returned the direct probe trace: ConnectionRefusedError errno 111 from
-the 8072 socket check. This proves refusal at that instant, not a permanent worker
-crash. A new local native no-database fixture reproduced distinct readiness:
-HTTP at 1.37s, evented at 2.51s; no exceptions and all owned processes stopped.
-The preview now waits up to 90s for the separate listener, without accepting a
-missing listener. It captures only token-owned worker startup logs privately
-and emits allowlisted diagnostics before cleanup on failure. The transport adds
-a hash-pinned diagnostic companion; no raw worker logs/record values go to chat.
-144 local demo-tool tests passed. A new Linux CI job builds unchanged ERP image
-inputs and tests actual native canonical/delayed-child workers with no database,
-UID101/read-only/network-none. Linux run `42600087190` on
-`f8286cabbb9321487d574b220f4cfe18fff26f05` passed all three jobs: real native
-canonical and delayed-child worker startup, plus both Docker gateway backends.
-Both real-worker cases reproduced old one-shot refusal; bounded waits passed at
-2.52s and 10.49s respectively. Each gateway backend passed 39 release guards.
-A separate new restored synthetic DB fixture also passed upgrade/owner forms,
-HTTP login 200, old refusal and a 2.41s successful wait; source backup unchanged,
-servers stopped and PostgreSQL directory removed. No existing owner password
-was tested. Next owner transport uses that full source and run_demo_r19_preview.sh
-(now five hash-pinned payload checks including the diagnostic companion).
-This is a serving-readiness tooling fix, not an ERP rebuild/upload requirement.
-No VM retry or live cutover is yet established.
-R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
-schedule must be reviewed before a future switch so it cannot restore an r14
-baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
-`handover/customer-readiness-2026-11-05/r19-build-receipt.json`.
+Active preview identity: token `11930ae619fb4154ae0a75420ac10bcd`, internal subnet
+`10.81.19.0/28`, private gateway `10.81.19.4:8080`; no published ports. PostgreSQL
+uses the copy's Unix socket and an unprivileged normalized role. Preview data is
+under operator-home `.jakh-releases/demo-20261109-r19-preparation/r19-rehearsal-lpm4wzn0`.
+Tools are `.jakh-releases/r19-rehearsal-tools-08H8XH/deploy/release/`.
+The root-only private-preview receipt carries the exact stop action; do not stop
+or remove this copy during review. Review edits are disposable and are not
+merged into live ERP. Public ERP, website and OPS were unchanged by this run.
 
-Do not run the historical r15 controller as if it targets R19. Agent SSH remains
-blocked; the owner operates VM commands in Cloud Shell.
+**Next owner action:** create the Cloud Shell SSH local forward on 8819 to
+`10.81.19.4:8080`, then open Cloud Shell Web Preview port 8819. Use existing ERP
+owner credentials privately. Obtain the printed preview URL or browser sign-in
+result; agent SSH remains blocked, so VM/tunnel commands are owner-operated.
 
-The owner's confirmed policy is one computer plus one mobile/tablet session per
-named user. This, stricter monitored 24-hour recovery-point protection, mandatory
-fleet updates and Studio preservation gates are requirements in
-`deploy/MANAGED-SERVICE-POLICY.md`, not newly deployed controls.
+Remaining before public replacement: existing-owner password sign-in, browser
+workflows and visual English/Arabic PDF review, original SQL owner/ACL recovery
+(the current sandbox deliberately normalizes these), a fresh matched final
+backup, and review/update of the legacy r14 nightly demo-reset baseline. Source
+rollback does not roll back the database. The 06:22 UTC matched backup is the
+preview's fixed snapshot, not a final cutover checkpoint. Do not run the old r15
+controller as though it targets R19.
+
+144 local demo-tool tests and focused Linux run `42600087190` passed real native
+canonical/delayed workers plus classic/containerd exhausted-pool gateway checks
+(39 release guards per backend). Earlier failures and fixes, build/backup
+hashes and exact sanitized receipts remain in `deploy/release/README-r19.md` and
+`handover/customer-readiness-2026-11-05/r19-build-receipt.json`. Do not infer
+independent host inspection from owner-pasted evidence.
+
+The owner's one computer plus one mobile/tablet session policy, monitored
+24-hour recovery-point protection, mandatory fleet updates and Studio
+preservation gates are requirements in `deploy/MANAGED-SERVICE-POLICY.md`, not
+newly deployed controls in this preview.
 
 ## First-customer readiness checkpoint (5 November 2026)
 

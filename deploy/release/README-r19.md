@@ -1,4 +1,38 @@
-# R19 ERP candidate — accepted source, build/export only
+# R19 ERP candidate and private-preview continuation
+
+## Current status — private preview passed and retained
+
+Owner receipt: **9 November 2026, 10:35:58 UTC** (14:35 UAE), transport
+`f8286cabbb9321487d574b220f4cfe18fff26f05`. The review copy is running; do not
+rebuild, retransfer or rerun preview creation. Public ERP remains r14.
+
+VM checks passed: 160 modules; 20 protected tables reconciled (19 unchanged,
+only the exact two-user tour-flag backfill); unchanged users/credentials/marker
+and source archives; owner groups/five forms; app and gateway login 200; evented
+ready after 3 probes/5.57s; unauthenticated PDF requests 403; English and Arabic
+governed reports rendered (70,974 and 99,640 bytes). Original SQL ACLs, actual
+owner-password/browser workflows and visual PDFs are not accepted by these checks.
+
+Active preview token `11930ae619fb4154ae0a75420ac10bcd`; private gateway
+`10.81.19.4:8080`, internal subnet `10.81.19.0/28`, no published ports. Snapshot
+is the fixed 06:22 UTC matched backup, not a fresh final cutover backup. Data is
+operator-home-relative `.jakh-releases/demo-20261109-r19-preparation/r19-rehearsal-lpm4wzn0`;
+tools are `.jakh-releases/r19-rehearsal-tools-08H8XH/deploy/release/`.
+
+Next: owner creates the SSH forward from Cloud Shell 8819 to that private
+address, then opens [Cloud Shell Web Preview](https://docs.cloud.google.com/shell/docs/using-web-preview)
+on port 8819 and signs in with existing ERP credentials privately. Review edits
+are disposable and are not merged into live ERP. Keep the copy running through
+review; its root-only private-preview receipt contains the exact stop action.
+Before public replacement, complete owner/browser/visual PDF checks, original
+SQL owner/ACL recovery, a fresh matched checkpoint and review of the old r14
+nightly reset baseline. Website/OPS releases were unchanged.
+
+The sections below preserve dated build/test history, including earlier failures
+and their reproduced fixes. Historical build/start instructions are not the
+next action for this already-running preview.
+
+## Historical build/export procedure (completed)
 
 Source: `e9b54f34f2ae71900acfcbcee1db288a4c756327`.
 All six [acceptance jobs passed](https://github.com/JameelKhab/JAKH/actions/runs/41993769501),

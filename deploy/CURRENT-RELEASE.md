@@ -1,14 +1,20 @@
 # Current source and hosted-release handover
 
-## Hosted R19 technical rehearsal — 9 November 2026
+## R19 private preview running — 9 November 2026, 10:35 UTC
 
-The owner-reported populated-copy rehearsal passed at 08:04 UTC: 160 modules,
-20 protected tables reconciled, unchanged credentials/marker, retained owner
-permissions and five forms, login HTTP 200. The disposable sandbox was removed.
-Live ERP remains r14; no cutover occurred. Actual owner-password/browser/PDF
-acceptance and original database ACL recovery remain pending. The next prepared
-step is a private browser preview on another copy; see
-[the R19 continuation](release/README-r19.md) and its sanitized receipt.
+The owner returned a successful retained-copy preview receipt: all 160 modules,
+20 protected tables reconciled, unchanged credentials/marker/archive, retained
+owner permissions/five forms, login HTTP 200, notification listener ready and
+real governed English/Arabic PDF bytes. Unauthenticated PDF access returned 403.
+Private gateway is `10.81.19.4:8080` on an internal Docker network with no published
+ports. The review copy remains running. Connect using an owner-operated Cloud
+Shell SSH forward/Web Preview port 8819; do not rerun preview creation.
+
+**Public ERP remains r14; no cutover occurred.** Existing-owner password sign-in,
+browser workflows/visual reports, original SQL ACL recovery, final fresh backup
+and the old r14 reset baseline remain release gates. See the current
+[R19 continuation](release/README-r19.md) and sanitized receipt. Older dated
+build checkpoints below are historical; no new ERP build/upload is needed.
 
 ## Local feature checkpoint — 5 November 2026
 
