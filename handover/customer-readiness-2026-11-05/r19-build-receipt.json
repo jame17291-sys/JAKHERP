@@ -100,7 +100,7 @@
   },
   "rehearsal_tooling": {
     "runner": "deploy/release/demo_r19_rehearsal.py",
-    "tested_demo_regressions": 138,
+    "tested_demo_regressions": 141,
     "isolated_postgresql_16_fingerprint_sql_probe": "passed: unchanged under added columns/audit timestamps, changed under changed business amount; temporary cluster removed",
     "vm_upgrade_rehearsal_run": true,
     "owner_password_login_and_browser_pdf_acceptance_pending": true,
@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "Explicit preview subnet with Docker/host-route overlap checks implemented; 141 local demo-tool tests passed; exhausted-pool classic/containerd CI pending",
+    "status": "141 local demo-tool tests and exhausted-pool classic/containerd regressions passed; explicit-subnet owner retry pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -394,7 +394,7 @@
         }
       }
     },
-    "transport_source": "dbab48db33b4714b75ea38e4d0d0179103927b8d",
+    "transport_source": "769a82fbe5a6dba347357a963e5640718db606ac",
     "gateway_storage_compatibility": {
       "finding": "Old helper inspected/runs by OCI configuration ID; newer Docker containerd image stores use target manifest IDs. VM failure is consistent with this; actual VM store not separately queried.",
       "references": [
@@ -465,7 +465,65 @@
       "published_ports": [],
       "daemon_address_pools_changed_on_vm": false,
       "old_networks_pruned": false,
-      "linux_exhaustion_regression": "pending"
+      "linux_exhaustion_regression": {
+        "source": "769a82fbe5a6dba347357a963e5640718db606ac",
+        "run_url": "https://github.com/JameelKhab/JAKH/actions/runs/42597430882",
+        "conclusion": "success",
+        "store_results": {
+          "classic": {
+            "release_guard_tests": 36,
+            "proofs": [
+              {
+                "stage": "preview-gateway-store-regression",
+                "store": "classic",
+                "old_config_lookup_failed": false,
+                "immutable_reference_resolved": true,
+                "image_id": "sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4"
+              },
+              {
+                "stage": "r19-private-gateway-regression",
+                "passed": true,
+                "automatic_pool_exhaustion_reproduced": true,
+                "explicit_subnet": "10.81.19.0/28",
+                "network_internal": true,
+                "published_ports": [],
+                "uid": 101,
+                "read_only": true,
+                "login_http": 200,
+                "database_management_http": 403,
+                "websocket_http": 101
+              }
+            ]
+          },
+          "containerd": {
+            "release_guard_tests": 36,
+            "proofs": [
+              {
+                "stage": "preview-gateway-store-regression",
+                "store": "containerd",
+                "old_config_lookup_failed": true,
+                "immutable_reference_resolved": true,
+                "image_id": "sha256:bb8f722b4be005fcd7827816a136ab779fd40185d85b5171be915cc7fc0575c7"
+              },
+              {
+                "stage": "r19-private-gateway-regression",
+                "passed": true,
+                "automatic_pool_exhaustion_reproduced": true,
+                "explicit_subnet": "10.81.19.0/28",
+                "network_internal": true,
+                "published_ports": [],
+                "uid": 101,
+                "read_only": true,
+                "login_http": 200,
+                "database_management_http": 403,
+                "websocket_http": 101
+              }
+            ]
+          }
+        },
+        "vm_daemon_changed": false,
+        "vm_retry_pending": true
+      }
     }
   },
   "preview_initial_ci": {

@@ -483,3 +483,20 @@ refusal before mutation. The two-backend Linux matrix now gives each disposable
 runner exactly one automatic pool, consumes it, requires the SAME automatic-pool
 failure as the VM, then creates/tests the explicit-subnet gateway. This changes
 only disposable CI daemon settings. Matrix acceptance is pending here.
+
+### Exhausted-pool reproduction and explicit-subnet fix accepted on Linux
+
+[Run 42597430882](https://github.com/JameelKhab/JAKH/actions/runs/42597430882) on
+`769a82fbe5a6dba347357a963e5640718db606ac` passed classic and containerd. Each
+ran 36 release-guard tests, consumed the disposable automatic pool and reproduced
+the exact VM pool-exhaustion error, then created the explicit `10.81.19.0/28`
+internal network and passed actual private gateway 200/403/101, UID101/read-only
+and zero published ports. Local demo-tool suite: 141 passed. The old image-ID
+negative control remains covered on both stores.
+
+The next owner transport is `run_demo_r19_preview.sh` from that full source.
+It reuses the loaded ERP image and existing matched backup, checks Docker AND
+host-route overlaps before the copy operation, and does not prune networks,
+restart/reconfigure VM Docker or change live routes. VM retry and its host-route
+check, owner-password/browser/PDF visual acceptance and original SQL ACL recovery
+remain pending. Public ERP is still r14.

@@ -81,8 +81,13 @@ It passes an explicit subnet and still requires internal-only/empty/new network
 identity. Overlaps stop safely; no automatic network pruning, VM daemon settings
 or Docker restarts. 141 local demo-tool tests passed. The classic/containerd
 CI matrix now intentionally exhausts its disposable automatic pool, then checks
-that the explicit preview network/gateway work. This matrix is pending. Host
-route safety on the actual VM remains a checked preflight gate, not an assumption.
+that the explicit preview network/gateway work. Linux run `42597430882` on
+`769a82fbe5a6dba347357a963e5640718db606ac` passed both stores: each reproduced
+exhausted automatic pools and then passed explicit-subnet private gateway
+200/403/101 with no published ports, plus 36 release guards each. Next owner
+transport uses that full source and `run_demo_r19_preview.sh`. Host route safety
+on the actual VM remains a checked preflight gate, not an assumption. No preview
+or cutover is established until the owner returns its successful result.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
