@@ -303,3 +303,54 @@ Separately, [run 42579628459](https://github.com/JameelKhab/JAKH/actions/runs/42
 completed all six jobs successfully on `729b273`; the exact UI-migration guard
 refinement above is tested locally and remains pending VM rehearsal. Product
 image inputs and the loaded R19 image are unchanged; no rebuild is needed.
+
+
+### Populated-copy rehearsal passed on the VM — 9 November, 08:04 UTC
+
+The owner ran transport `92ab7e283933c600ee1798e4390f49e348ee92ee` successfully.
+All 160 modules are installed, including all 13 maintained JAKH addons. All 20
+protected tables reconcile: 19 stayed unchanged and the exact reviewed tour
+migration changed two existing tour flags only. No users were added/removed;
+credentials, the original enrollment marker and source archives stayed unchanged.
+The retained owner identity/groups and five native forms passed; login returned
+HTTP 200. The sandbox was removed; live services and routes stayed unchanged.
+
+This accepts the technical copy-upgrade, not live cutover or the existing owner's
+password. Original database ownership/ACL recovery is not proved by a normalized
+sandbox role. Browser workflows and visual PDF acceptance are still outstanding.
+
+### Next prepared owner step: private browser preview
+
+`run_demo_r19_preview.sh FULL_REVIEWED_COMMIT` transports hash-pinned helpers and
+the reviewed PDF seccomp profile. It reuses the loaded R19 image and matched
+backup, runs the same guarded upgrade on a NEW copy, then retains that copy.
+The normal `run_demo_r19_rehearsal.sh` still cleans its disconnected sandbox.
+No rebuild/re-upload, password reset, live mount, live routing, public port,
+host-security relaxation or scheduled business job is involved.
+
+The preview app uses two native workers and the canonical executable (including
+its evented listener); its PDF renderer keeps UID101, sandbox, AppArmor and
+reviewed seccomp. A new internal-only Docker network contains only this copy's
+app, PDF service and private gateway. PostgreSQL remains network-less via a
+private Unix socket. The gateway blocks database-management routes. Automated
+checks require login HTTP 200, evented listener, unauthenticated PDF denial and
+real governed English/Arabic PDF bytes. Failures clean only token-labelled owned
+resources; diagnostics stay private. Existing private previews block a second
+start rather than silently replacing a review session.
+
+On success, paste the result. Run its `cloud_shell_tunnel` command in Cloud
+Shell, then open Web Preview on port 8819 (or `https://8819-$WEB_HOST`). Cloud
+Shell requires your Google account for that HTTPS preview. Sign in using your
+existing ERP owner credentials; never paste them into chat. This is a disposable
+copy: review edits will not be copied to live ERP. Review dashboards, project
+workspace, customer-to-cash, procurement, stock, approvals, WIP draft policy,
+Designer customizations, documentation, Arabic/RTL and downloaded report layout.
+Automated PDF bytes are not visual PDF acceptance. A root-only receipt records
+the preview token and exact cleanup identity. After review, its `stop_command`
+may be run on the VM to remove only this copy; retain anything needed beforehand.
+
+VM private-preview execution remains pending. Before public replacement: prove
+original owner/ACL recovery, collect browser/PDF acceptance, take another fresh
+matched backup and review the legacy r14 demo-reset/baseline schedule. The
+website and OPS retain their current releases. Future session-limit, fleet-update
+and monitored backup-service requirements are separate unfinished work.

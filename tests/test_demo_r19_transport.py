@@ -9,6 +9,16 @@ SCRIPT = ROOT / 'deploy/release/run_demo_r19_rehearsal.sh'
 
 
 class R19Transport(unittest.TestCase):
+    def test_private_preview_transport_pins_every_executable_and_security_payload(self):
+        script = SCRIPT.with_name('run_demo_r19_preview.sh')
+        subprocess.run(['bash', '-n', str(script)], check=True)
+        text = script.read_text()
+        for name in ('deploy/release/demo_r19_rehearsal.py', 'deploy/release/demo_restore_check.py',
+                     'deploy/release/demo_r19_preview.py', 'deploy/pdf/chromium-seccomp.json'):
+            self.assertIn(name, text)
+            self.assertIn(hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), text)
+        self.assertIn('demo_r19_preview.py" start', text)
+
     def test_shell_parses_and_both_payload_hashes_match_checked_source(self):
         subprocess.run(['bash', '-n', str(SCRIPT)], check=True)
         text = SCRIPT.read_text()

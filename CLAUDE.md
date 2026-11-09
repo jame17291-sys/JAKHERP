@@ -19,49 +19,27 @@ public-table row counts and 732 attachment references match; 327 archive files,
 source unchanged and sandbox removed. Database ACLs and actual owner-password
 sign-in were not tested by that restore. Website and OPS were unchanged.
 
-The next owner step is the guarded `deploy/release/demo_r19_rehearsal.py` with its
-hash-pinned `demo_restore_check.py` companion: a network-less, unprivileged,
-populated copy-upgrade and native form/login-page checks. 108 demo-tool tests and
-an actual isolated PostgreSQL fingerprint SQL probe pass. The first owner VM execution restored the copy but failed in the upgrade
-operation after about 100 seconds (token `a79164cd8076411ba7bfcc1f978c3184`).
-The owner then supplied its filtered diagnostic: ParseError in native stock
-view validation and KeyError in `ir_access.groups_satisfying`; all four live
-services were running and SSH worked. Native restore fixtures reproduced the
-error on `jakh_material_request_id` with broad `-u all` (exit 255), while targeted
-JAKH updates passed on a separate restore (exit 0). The rehearsal command was
-too broad. The corrected runner updates existing JAKH addons only and installs
-missing approved modules, refusing native version changes and refusing a retry
-unless the old VM log matches that exact failure signature. 118 demo-tool tests
-and the candidate version-normalization probe pass. This is a tooling fix; R19
-image remains unchanged. The owner ran corrected source `98e2b7e`: the old failure signature matched,
-but the candidate module-inventory probe failed (`docker run --rm`) before the
-upgrade phase. Its token is `3e0e3d13869e4907b32290a72e5d5e98`; next is the
-read-only diagnostic with `--kind rehearsal-error`. The filtered diagnostic confirms FileNotFoundError in Python tempfile: the
-read-only metadata probe had no writable temp directory. It now has a 64 MiB
-tmpfs and runs before database sandbox creation. 123 local demo-tool tests pass.
-The Linux container regression at `729b273` passed: the control reproduced
-FileNotFoundError and the corrected UID101/read-only/network-none probe returned
-all 160 versions and 13 JAKH addons. Run: `42579628459`; the broader run was still
-in progress at this checkpoint. A separate local native restore also passed
-targeted upgrade and the retained-owner group/five-form check (not actual owner
-password login). Next owner command is the immutable `729b273` transport.
-The owner ran `729b273`: runtime preflight and restored-copy validation passed,
-then the module-update command returned zero but the protected-data/credential
-fingerprint guard stopped the run for review. Native forms/login were not reached.
-Next read only `data-review-*.private.json` in the fixed R19 preparation directory:
-the tool writes changed table names and a credentials-changed boolean only.
-The owner returned token `8b132ef2a78149ac8f6e13bc46947974`: only res_users
-changed, password fingerprint unchanged. Exact fields are not yet known. Source
-has a reviewed tour_enabled true-to-false UI migration at branding 20.0.1.12.0.
-The next runner accepts only its exact whole-row expected fingerprint when that
-version boundary is crossed; every other original user field/row and passwords
-remain protected. Unknown changes now produce field-name/count diagnostics only.
-127 local demo-tool tests and an actual isolated PostgreSQL positive/negative
-comparison passed. This rule has not yet been confirmed on the VM dataset.
-The six-job CI run for 729b273 completed successfully; the new guard refinement
-is separate from that run. No cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
-`deploy/release/README-r19.md` and sanitized
-`handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
+The owner completed the populated-copy rehearsal at 08:04:41 UTC on 9 November,
+using transport source `92ab7e283933c600ee1798e4390f49e348ee92ee`. It passed:
+160 installed modules, 20 protected tables reconciled (19 unchanged; only the
+reviewed true-to-false tour flag migration for two users), no added/removed
+users, unchanged credentials and original enrollment marker, retained-owner
+groups and five native forms, HTTP 200 login page. Source archives stayed
+unchanged and the sandbox was removed. Live services were not changed.
+
+Remaining gates: actual existing-owner password sign-in, browser workflows and
+visual English/Arabic PDF review, original SQL owner/ACL recovery (the rehearsal
+normalizes these), and a new matched checkpoint immediately before any cutover.
+The prepared private-preview transport recreates/upgrades a copy, connects only
+its app/PDF/gateway to a new internal network, publishes no ports, keeps cron off
+and retains the copy for owner review through a Cloud Shell SSH tunnel. It does
+not update live ERP, OPS, website, customer settings or the owner password.
+Its VM execution is pending; do not infer browser acceptance from source tests.
+R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
+schedule must be reviewed before a future switch so it cannot restore an r14
+baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
+`handover/customer-readiness-2026-11-05/r19-build-receipt.json`.
+
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains
 blocked; the owner operates VM commands in Cloud Shell.
 

@@ -389,5 +389,17 @@ jobs:
         run: |
           IMAGE=$(docker image inspect --format '{{.Id}}' jakh-onboarding-ci)
           node scripts/rehearse-onboarding.mjs --image "$IMAGE"
+      - name: Verify the private R19 gateway with isolated synthetic HTTP and evented workers
+        run: |
+          docker pull nginx:1.30.6-alpine
+          python3 - <<'PY'
+          import subprocess, sys
+          sys.path.insert(0, 'deploy/release')
+          from demo_r19_preview import NGINX
+          actual=subprocess.check_output(['docker','image','inspect','--format','{{.Id}}','nginx:1.30.6-alpine'],text=True).strip()
+          assert actual==NGINX, 'Existing reviewed gateway image differs; do not substitute it'
+          PY
+          IMAGE=$(docker image inspect --format '{{.Id}}' jakh-onboarding-ci)
+          python3 -B deploy/release/check_r19_preview_gateway.py --image "$IMAGE"
       - name: Record scope
         run: echo 'Disposable synthetic customer only. No live OPS/VM changes, cloud credentials, actual bank transfer or customer acceptance. Private databases, files, secrets and logs are not uploaded.'

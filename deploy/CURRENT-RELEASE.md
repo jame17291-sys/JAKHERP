@@ -1,5 +1,15 @@
 # Current source and hosted-release handover
 
+## Hosted R19 technical rehearsal — 9 November 2026
+
+The owner-reported populated-copy rehearsal passed at 08:04 UTC: 160 modules,
+20 protected tables reconciled, unchanged credentials/marker, retained owner
+permissions and five forms, login HTTP 200. The disposable sandbox was removed.
+Live ERP remains r14; no cutover occurred. Actual owner-password/browser/PDF
+acceptance and original database ACL recovery remain pending. The next prepared
+step is a private browser preview on another copy; see
+[the R19 continuation](release/README-r19.md) and its sanitized receipt.
+
 ## Local feature checkpoint — 5 November 2026
 
 [Project decision workflows](../handover/project-decisions-2026-11-05/README.md)

@@ -1,0 +1,135 @@
+"""Private preview may retain only its own copy and must keep host ports closed."""
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location('r19_private_preview', ROOT / 'deploy/release/demo_r19_preview.py')
+M = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(M)
+TOKEN = 'a' * 32
+
+
+class PrivatePreview(unittest.TestCase):
+    def test_hash_pinned_rehearsal_and_pdf_payload_compile(self):
+        r = M.load_rehearsal()
+        compile(r.LAUNCH, '<private-preview-launch>', 'exec')
+        compile(M.PDF_CHECK, '<private-preview-pdf>', 'exec')
+        with patch.object(M, 'REHEARSAL_SHA', '0' * 64):
+            with self.assertRaisesRegex(RuntimeError, 'differs'):
+                M.load_rehearsal()
+
+    def test_names_and_upstream_cannot_inject_commands_or_nginx_directives(self):
+        for token in ('', '../outside', TOKEN + '\n', None):
+            with self.assertRaises(RuntimeError):
+                M.names(token)
+        for ip in ('127.0.0.1;include /other;', '8.8.8.8', '::1', 'localhost'):
+            with self.assertRaises((RuntimeError, ValueError)):
+                M.gateway_config(ip)
+        text = M.gateway_config('172.25.0.2')
+        self.assertIn('http://172.25.0.2:8069', text)
+        self.assertIn('http://172.25.0.2:8072', text)
+        self.assertIn('location ~* ^/web/database { return 403; }', text)
+        self.assertIn('X-Forwarded-Proto https', text)
+
+    def test_address_rejects_published_ports_or_extra_networks(self):
+        base = Mock()
+        state = {'HostConfig': {'PortBindings': {}}, 'NetworkSettings': {'Networks': {'own': {'IPAddress': '172.25.0.2'}}}}
+        base.command.return_value = json.dumps([state])
+        self.assertEqual(M.address(base, 'app', 'own'), '172.25.0.2')
+        state['HostConfig']['PortBindings'] = {'8069/tcp': [{'HostPort': '8069'}]}
+        base.command.return_value = json.dumps([state])
+        with self.assertRaisesRegex(RuntimeError, 'publish'):
+            M.address(base, 'app', 'own')
+        state['HostConfig']['PortBindings'] = {}
+        state['NetworkSettings']['Networks']['live-network'] = {'IPAddress': '172.26.0.2'}
+        base.command.return_value = json.dumps([state])
+        with self.assertRaisesRegex(RuntimeError, 'unexpected network'):
+            M.address(base, 'app', 'own')
+
+    def test_pdf_service_receives_only_its_token_not_database_secrets_or_data(self):
+        r = M.load_rehearsal()
+        preview = M.Preview(r)
+        base = Mock()
+        base.command.side_effect = ['network-id', json.dumps([{'Internal': True, 'Containers': {}}]), 'pdf-id']
+        with tempfile.TemporaryDirectory() as temp, patch.object(M.os, 'chown'):
+            work = Path(temp)
+            (work / 'control').mkdir()
+            control = work / 'control/control.json'
+            control.write_text(json.dumps({'db_password': 'synthetic-placeholder'}))
+            preview.prepare(base, TOKEN, work, control)
+            self.assertTrue(json.loads(control.read_text())['private_preview'])
+            self.assertEqual((work / 'control/pdf-token').stat().st_mode & 0o777, 0o400)
+            args = base.command.call_args.args
+            mounts = [args[i+1] for i, arg in enumerate(args) if arg == '--mount']
+            self.assertEqual(mounts, ['type=bind,src=%s,dst=/run/pdf-token,readonly' % (work / 'control/pdf-token')])
+            self.assertNotIn('-p', args)
+            self.assertIn('apparmor=jakh-pdf', args)
+            self.assertIn('--internal', base.command.call_args_list[0].args)
+
+    def test_preview_only_changes_serving_network_not_copy_mounts_or_permissions(self):
+        r = M.load_rehearsal()
+        preview = M.Preview(r)
+        preview.resources = M.names(TOKEN)
+        original = r.app_args(r.IMAGE, 'own-app', TOKEN, Path('/private/copy'))
+        args = preview.application_args(original)
+        self.assertEqual(original[original.index('--network')+1], 'none')
+        self.assertEqual(args[args.index('--network')+1], preview.resources['network'])
+        self.assertEqual(args[args.index('--user')+1], '101:101')
+        self.assertIn('--read-only', args)
+        self.assertNotIn('-p', args)
+        self.assertIn('JAKH_PDF_SERVICE_URL=http://pdf:8070/render', args)
+        for i, value in enumerate(original):
+            if value == '--mount':
+                self.assertIn(original[i+1], args)
+
+    def test_workers_and_proxy_are_enabled_only_for_explicit_private_serving(self):
+        r = M.load_rehearsal()
+        class Executed(Exception):
+            pass
+        for enabled in (False, True):
+            config = Mock(return_value='[synthetic]')
+            module = SimpleNamespace(config_text=config, write_private=Mock())
+            def read(path, *args, **kwargs):
+                if str(path) == '/rehearsal/control.json':
+                    return json.dumps({'private_preview': enabled, 'db_password': 'synthetic', 'master_password': 'synthetic'})
+                return 'jakh_prod'
+            with patch.dict(sys.modules, {'runtime_config': module}), patch.object(sys, 'argv', ['launch', 'serve']), \
+                 patch.object(sys, 'path', sys.path[:]), patch.object(Path, 'read_text', read), \
+                 patch('os.execv', side_effect=Executed()) as execute:
+                with self.assertRaises(Executed):
+                    exec(r.LAUNCH, {})
+            self.assertEqual(config.call_args.kwargs['workers'], 2 if enabled else 0)
+            self.assertEqual(config.call_args.kwargs['proxy_mode'], enabled)
+            self.assertEqual(config.call_args.kwargs['max_cron_threads'], 0)
+            argv = execute.call_args.args[1]
+            self.assertEqual(argv[1], '/opt/jakh-runtime/vendor/jakh-erp' if enabled else '-m')
+
+    def test_network_cleanup_refuses_foreign_label_or_connected_containers(self):
+        preview = M.Preview(M.load_rehearsal())
+        preview.resources = M.names(TOKEN)
+        for info in ({'Labels': {'jakh.restore-check': 'other'}, 'Containers': {}},
+                     {'Labels': {'jakh.restore-check': TOKEN}, 'Containers': {'live': {}}}):
+            base = Mock()
+            base.command.side_effect = [preview.resources['network'], json.dumps([info])]
+            with self.assertRaisesRegex(RuntimeError, 'retained'):
+                preview.remove_network(base, TOKEN)
+            self.assertEqual(base.command.call_count, 2)
+
+    def test_stop_wrong_host_refuses_before_reading_or_removing_anything(self):
+        r = M.load_rehearsal()
+        with patch.object(M.os, 'getuid', return_value=0), patch.object(M.socket, 'gethostname', return_value='another-host'), \
+             patch.object(r, 'load_base') as load:
+            with self.assertRaisesRegex(RuntimeError, 'recorded VM'):
+                M.stop(r, TOKEN)
+            load.assert_not_called()
+
+
+if __name__ == '__main__':
+    unittest.main()

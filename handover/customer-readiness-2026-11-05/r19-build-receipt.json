@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "evidence": "Owner-pasted Cloud Shell build/export receipt, received 5 November 2026; not independently inspected on the host",
+  "evidence": "Owner-pasted Cloud Shell build, transfer, restore and populated-copy rehearsal receipts; latest received 9 November 2026; not direct agent VM inspection",
   "candidate": {
     "stage": "candidate-export-verified",
     "source_commit": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
@@ -100,7 +100,7 @@
   },
   "rehearsal_tooling": {
     "runner": "deploy/release/demo_r19_rehearsal.py",
-    "tested_demo_regressions": 108,
+    "tested_demo_regressions": 136,
     "isolated_postgresql_16_fingerprint_sql_probe": "passed: unchanged under added columns/audit timestamps, changed under changed business amount; temporary cluster removed",
     "vm_upgrade_rehearsal_run": true,
     "owner_password_login_and_browser_pdf_acceptance_pending": true,
@@ -153,7 +153,7 @@
       "normalization_passed": true
     },
     "demo_tool_tests_passed": 118,
-    "corrected_vm_rehearsal_pending": true,
+    "corrected_vm_rehearsal_pending": false,
     "transport": "Owner-run shell wrapper with a full immutable source commit and two payload checksum checks"
   },
   "corrected_vm_attempt": {
@@ -202,7 +202,7 @@
       "broader_run_still_in_progress_at_checkpoint": false,
       "broader_run_conclusion": "success; all six jobs passed on 729b273"
     },
-    "corrected_vm_retry_pending": true,
+    "corrected_vm_retry_pending": false,
     "local_native_owner_form_check": {
       "status": "passed",
       "scope": "new native restore fixture only, after targeted JAKH update",
@@ -235,7 +235,9 @@
       "res_users"
     ],
     "credentials_changed": false,
-    "changed_user_columns": "not yet observed on VM",
+    "changed_user_columns": {
+      "tour_enabled": 2
+    },
     "actual_change_not_assumed_safe": true
   },
   "exact_ui_migration_review": {
@@ -247,7 +249,8 @@
     "private_failure_report": "changed field names/counts, user additions/removals; no raw values or password hashes",
     "local_demo_tests_passed": 127,
     "real_isolated_postgresql_test": "passed: exact UI transform only; nulls preserved; login/active/MFA/unrelated-null changes rejected; fixture removed",
-    "vm_result_pending": true
+    "vm_result_pending": false,
+    "vm_result": "Exact whole-row expected migration confirmed: two true-to-false tour flags, no other original user fields or credentials changed"
   },
   "latest_complete_ci": {
     "source": "729b273c2ae594fa1821e406d671851c5db64b5e",
@@ -262,5 +265,61 @@
       "website-and-gateway"
     ],
     "scope": "before exact UI-migration guard refinement; product image inputs remain unchanged"
+  },
+  "populated_copy_technical_rehearsal_passed": true,
+  "vm_populated_copy_rehearsal": {
+    "evidence": "Owner-pasted full successful VM receipt received 9 November 2026",
+    "runner_source": "92ab7e283933c600ee1798e4390f49e348ee92ee",
+    "stage": "r19-populated-copy-rehearsal",
+    "passed": true,
+    "at_utc": "2026-11-09T08:04:41.629106+00:00",
+    "image": "sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140",
+    "source": "e9b54f34f2ae71900acfcbcee1db288a4c756327",
+    "snapshot": "r19-20261109",
+    "protected_tables_reconciled": 20,
+    "protected_tables_unchanged": 19,
+    "reviewed_user_backfills": [
+      {
+        "migration": "jakh_branding/20.0.1.12.0",
+        "field": "tour_enabled",
+        "change": "true to false only",
+        "affected_existing_users": 2
+      }
+    ],
+    "user_field_changes": {
+      "added_users": 0,
+      "removed_users": 0,
+      "changed_existing_users": 2,
+      "changed_columns": {
+        "tour_enabled": 2
+      }
+    },
+    "existing_credentials_unchanged": true,
+    "original_marker_unchanged": true,
+    "source_archives_unchanged": true,
+    "installed_modules": 160,
+    "native_checks": {
+      "owner_identity_and_groups": true,
+      "native_owner_forms": 5
+    },
+    "login_page_http": 200,
+    "application_role_unprivileged": true,
+    "database_privileges_normalized_in_sandbox": true,
+    "original_database_acls_reconciled": false,
+    "existing_owner_password_login_tested": false,
+    "browser_workflows_and_pdf_accepted": false,
+    "network": "none; database via sandbox Unix socket",
+    "live_services_changed": false,
+    "cutover_performed": false,
+    "sandbox_removed": true
+  },
+  "private_preview_tooling": {
+    "status": "prepared; VM execution pending",
+    "transport": "deploy/release/run_demo_r19_preview.sh",
+    "scope": "New restored/upgraded disposable copy, no public ports or live routes",
+    "owner_password_reset": false,
+    "existing_owner_login_browser_pdf_visual_review_pending": true,
+    "original_database_acl_recovery_pending": true,
+    "final_fresh_backup_required_before_cutover": true
   }
 }

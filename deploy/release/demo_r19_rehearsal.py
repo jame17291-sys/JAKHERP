@@ -40,15 +40,16 @@ from pathlib import Path
 sys.path.insert(0,'/opt/jakh/scripts')
 from runtime_config import config_text,write_private
 p=json.loads(Path('/rehearsal/control.json').read_text())
+mode=sys.argv[1]
+preview=mode=='serve' and p.get('private_preview') is True
 data=Path('/var/lib/jakh-odoo')
 if (data/'.owner-enrolled').read_text().strip()!='jakh_prod':raise SystemExit('Original restored marker required')
 config=Path('/tmp/rehearsal.conf')
 write_private(config,config_text(database='jakh_prod',db_user='jakh_r19_probe',
     db_password=p['db_password'],master_password=p['master_password'],
     addons=['/opt/jakh-runtime/vendor/jakh_erp/addons','/opt/jakh-runtime/addons'],
-    data_dir=data,db_host='/run/postgresql',db_port=5432,http_host='127.0.0.1',
-    http_port=8069,workers=0,max_cron_threads=0))
-mode=sys.argv[1]
+    data_dir=data,db_host='/run/postgresql',db_port=5432,http_host='0.0.0.0' if preview else '127.0.0.1',
+    http_port=8069,proxy_mode=preview,workers=2 if preview else 0,max_cron_threads=0))
 if mode=='check':
     import jakh_erp
     from jakh_erp import api,SUPERUSER_ID
@@ -70,6 +71,9 @@ if mode=='check':
     print('R19_CHECK_JSON:'+json.dumps({'owner_identity_and_groups':True,'native_owner_forms':5}))
     raise SystemExit(0)
 args=[sys.executable,'-m','jakh_erp','-c',str(config)]
+if preview:
+    # The canonical script is required by the native evented worker's respawn.
+    args=[sys.executable,'/opt/jakh-runtime/vendor/jakh-erp','-c',str(config)]
 if mode=='upgrade':
     args+=['-u',','.join(p['update']),'--without-demo','--no-http','--stop-after-init']
     if p['install']:args+=['-i',','.join(p['install'])]
@@ -283,7 +287,7 @@ def password_fingerprint(base, db):
     return base.sql(db, "SELECT md5(coalesce(string_agg(id::text||':'||coalesce(password,''),',' ORDER BY id),'')) FROM res_users")
 
 
-def run():
+def run(preview=None):
     if os.getuid() != 0 or socket.gethostname().split('.')[0] != 'instance-20261015-185136':
         raise RuntimeError('Run with sudo only on the recorded VM')
     os.umask(0o077)
@@ -305,6 +309,8 @@ def run():
     if info['Id'] != IMAGE or info['Config'].get('Labels', {}).get('org.opencontainers.image.revision') != SOURCE:
         raise RuntimeError('Candidate image/source identity differs')
     base.command('docker', 'image', 'inspect', base.PG_IMAGE)
+    if preview is not None:
+        preview.preflight(base)
     token = uuid.uuid4().hex
     phase('check candidate runtime before creating a database sandbox')
     try:
@@ -319,6 +325,7 @@ def run():
     operation = 'jakh-r19-rehearsal-op-' + token[:12]
     work = Path(tempfile.mkdtemp(prefix='r19-rehearsal-', dir=root))
     result = None
+    retained = False
     try:
         phase('restore matched parent into isolated PostgreSQL')
         for name in ('pg', 'data', 'socket', 'control'):
@@ -412,6 +419,9 @@ def run():
         native = json.loads(checks[0].split(':', 1)[1])
         phase('start isolated R19 HTTP and check login pages')
         args = app_args(IMAGE, app, token, work)
+        if preview is not None:
+            preview.prepare(base, token, work, control)
+            args = preview.application_args(args)
         args.insert(2, '-d')
         base.command(*(args + ['serve']))
         http_code = "import json,urllib.request;op=urllib.request.build_opener(urllib.request.ProxyHandler({}));r=op.open('http://127.0.0.1:8069/web/login',timeout=10);print(json.dumps({'status':r.status,'bytes':len(r.read())}))"
@@ -444,16 +454,35 @@ def run():
                   'original_database_acls_reconciled': False, 'existing_owner_password_login_tested': False,
                   'browser_workflows_and_pdf_accepted': False, 'network': 'none; database via sandbox Unix socket',
                   'live_services_changed': False, 'cutover_performed': False}
+        if preview is not None:
+            result['private_preview'] = preview.start_gateway(base, app, token, work)
+            if (fingerprints(base, db, columns) != before or password_fingerprint(base, db) != passwords
+                    or base.digest(work / 'data/.owner-enrolled') != marker):
+                raise RuntimeError('Private preview checks changed protected data or credentials')
+            base.check_archives(root, profile['hashes'])
+            result['network'] = 'private internal Docker network; database via sandbox Unix socket; no published ports'
+            result['sandbox_removed'] = False
+            result['private_preview']['work'] = str(work)
+            # Write the recovery/cleanup receipt before deciding to retain anything.
+            with (root / ('private-preview-' + token + '.private.json')).open('x') as stream:
+                json.dump(result, stream, indent=2)
+                stream.write('\n')
+            retained = True
     except base.CommandFailure as error:
         log = root / ('rehearsal-error-' + token + '.private.log')
         log.write_bytes(error.diagnostic)
         raise RuntimeError(str(error) + '; diagnostic retained privately at ' + str(log)) from None
     finally:
         # A cleanup identity failure deliberately retains the data and DB for review.
-        remove_owned(base, app, token)
-        remove_owned(base, operation, token)
-        base.cleanup(db, token, work)
-    result['sandbox_removed'] = True
+        if not retained:
+            if preview is not None:
+                preview.remove_containers(base, token)
+            remove_owned(base, app, token)
+            remove_owned(base, operation, token)
+            base.cleanup(db, token, work)
+            if preview is not None:
+                preview.remove_network(base, token)
+    result['sandbox_removed'] = not retained
     receipt = root / ('rehearsal-' + token + '.private.json')
     with receipt.open('x') as stream:
         json.dump(result, stream, indent=2)
