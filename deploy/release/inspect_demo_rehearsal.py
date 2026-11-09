@@ -20,9 +20,10 @@ EXCEPTIONS = ('ParseError', 'ValidationError', 'UserError', 'AccessError', 'KeyE
               'SyntaxError', 'AssertionError', 'OperationalError', 'IntegrityError',
               'UndefinedColumn', 'UndefinedTable', 'NotNullViolation', 'UniqueViolation',
               'ForeignKeyViolation', 'CheckViolation', 'InvalidColumnReference',
-              'InsufficientPrivilege', 'InvalidTextRepresentation')
+              'InsufficientPrivilege', 'InvalidTextRepresentation', 'StopIteration', 'NameError')
 IDENTIFIER = r'[a-zA-Z_][a-zA-Z_0-9.]*'
-SOURCE_PREFIXES = ('/opt/jakh-runtime/', '/opt/jakh/scripts/', '/usr/local/lib/python3.12/site-packages/')
+SOURCE_PREFIXES = ('/opt/jakh-runtime/', '/opt/jakh/scripts/', '/usr/local/lib/python3.12/')
+LOG_KINDS = ('upgrade', 'rehearsal-error', 'forms')
 
 
 def source_path(value):
@@ -54,7 +55,7 @@ def summarize(raw):
         values = re.findall(r'\b' + kind + r'\s+[\"\'](' + IDENTIFIER + r')[\"\']', raw, flags=re.IGNORECASE)
         identifiers[kind] = sorted(set(values))[:20]
     lowered = raw.lower()
-    return {'exception_classes': [name for name in EXCEPTIONS if re.search(r'\b' + name + r'\s*:', raw)],
+    return {'exception_classes': [name for name in EXCEPTIONS if re.search(r'\b' + name + r'(?:[ \t]*:|[ \t]*$)', raw, re.MULTILINE)],
             'source_frames': frames[-18:], 'xml_sources': xml[-8:], 'xmlids': xmlids[-12:],
             'identifiers': identifiers,
             'signals': {'registry_load_failed': 'failed to load registry' in lowered,
@@ -65,13 +66,15 @@ def summarize(raw):
                         'memory_error_mentioned': 'out of memory' in lowered or 'memoryerror:' in lowered}}
 
 
-def inspect(token):
+def inspect(token, kind='upgrade'):
     if os.getuid() != 0 or socket.gethostname().split('.')[0] != 'instance-20261015-185136':
         raise RuntimeError('Run with sudo only on the recorded VM')
     if not re.fullmatch(r'[a-f0-9]{32}', token):
         raise RuntimeError('Expected the exact 32-character rehearsal token')
+    if kind not in LOG_KINDS:
+        raise RuntimeError('Unknown rehearsal log kind')
     root = Path(pwd.getpwnam('jame17291').pw_dir) / '.jakh-releases/demo-20261109-r19-preparation'
-    path = root / ('upgrade-' + token + '.private.log')
+    path = root / (kind + '-' + token + '.private.log')
     info = path.lstat()
     if (not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o077
             or root.is_symlink() or not root.is_dir()):
@@ -85,7 +88,7 @@ def inspect(token):
             '{"image":{{json .Image}},"running":{{json .State.Running}},"status":{{json .State.Status}}}', name],
             capture_output=True, timeout=30)
         live[name] = json.loads(value.stdout) if value.returncode == 0 else {'inspection_failed': True}
-    return {'stage': 'r19-upgrade-log-diagnostic', 'read_only': True, 'token': token,
+    return {'stage': 'r19-upgrade-log-diagnostic', 'read_only': True, 'token': token, 'log_kind': kind,
             'log_bytes': info.st_size, 'log_tail_bytes_inspected': min(info.st_size, 2 * 1024**2),
             'diagnostic': summarize(raw), 'live_containers': live, 'live_services_changed': False}
 
@@ -93,8 +96,9 @@ def inspect(token):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--token', required=True)
+    parser.add_argument('--kind', choices=LOG_KINDS, default='upgrade')
     args = parser.parse_args()
     try:
-        print(json.dumps(inspect(args.token), indent=2))
+        print(json.dumps(inspect(args.token, args.kind), indent=2))
     except Exception as error:
         raise SystemExit('DIAGNOSTIC STOPPED: ' + str(error))

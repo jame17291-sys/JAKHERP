@@ -12,6 +12,19 @@ SPEC.loader.exec_module(M)
 
 
 class Diagnostic(unittest.TestCase):
+    def test_bare_exception_names_and_standard_library_frames_remain_filtered(self):
+        result = M.summarize('File "/usr/local/lib/python3.12/ast.py", line 71, in _raise_malformed_node\nStopIteration\nNameError: PRIVATE_ARGUMENT')
+        self.assertEqual(set(result['exception_classes']), {'StopIteration', 'NameError'})
+        self.assertEqual(result['source_frames'][0]['line'], 71)
+        self.assertNotIn('PRIVATE_ARGUMENT', json.dumps(result))
+
+    def test_arbitrary_log_kind_is_rejected_before_path_or_docker_access(self):
+        with patch.object(M.os, 'getuid', return_value=0), \
+             patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), patch.object(M.subprocess, 'run') as run:
+            with self.assertRaisesRegex(RuntimeError, 'log kind'):
+                M.inspect('a' * 32, '../private')
+            run.assert_not_called()
+
     def test_parse_error_returns_source_and_identifier_not_xml_or_record_data(self):
         raw = '''File "/opt/jakh-runtime/vendor/jakh_erp/tools/convert.py", line 574, in convert_file
 jakh_erp.tools.convert.ParseError: while parsing /opt/jakh-runtime/addons/jakh_core/views/project.xml:35

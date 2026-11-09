@@ -203,3 +203,18 @@ before sudo, uses a new tools directory and calls only the copy-only runner.
 A full immutable Git source commit is mandatory. The pinned R19 image is not
 rebuilt, re-exported, loaded again or retagged. The transport passes the bundle on
 a separate stdin redirect so authentication cannot consume the helper source.
+
+### Corrected attempt: candidate inventory probe failed before upgrade
+
+The owner ran `98e2b7e`. The prior log passed the exact reproduced failure-signature
+guard. After restoring/validating the copy, the candidate module-inventory/version
+probe (`docker run --rm`) failed. The actual upgrade phase did not start. Its
+private diagnostic token is `3e0e3d13869e4907b32290a72e5d5e98`. Do not rebuild or
+retry before inspecting this new error.
+
+`inspect_demo_rehearsal.py` now accepts an explicit bounded `--kind` (`upgrade`,
+`rehearsal-error`, `forms`) and also recognizes bare StopIteration/NameError lines
+and standard-library source frames. Unknown kinds/traversal are refused before
+filesystem or Docker access. Eight diagnostic privacy/refusal tests pass. The
+next owner command uses `--kind rehearsal-error` for this token; it still reads
+only the fixed private log and current live-container status.

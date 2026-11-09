@@ -33,7 +33,11 @@ too broad. The corrected runner updates existing JAKH addons only and installs
 missing approved modules, refusing native version changes and refusing a retry
 unless the old VM log matches that exact failure signature. 118 demo-tool tests
 and the candidate version-normalization probe pass. This is a tooling fix; R19
-image remains unchanged. Corrected VM execution is pending; no cutover occurred. Live ERP is still r14. See
+image remains unchanged. The owner ran corrected source `98e2b7e`: the old failure signature matched,
+but the candidate module-inventory probe failed (`docker run --rm`) before the
+upgrade phase. Its token is `3e0e3d13869e4907b32290a72e5d5e98`; next is the
+read-only diagnostic with `--kind rehearsal-error`. Cause is not yet known;
+no cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains
