@@ -55,5 +55,13 @@ The sanitized owner-reported receipt is retained in
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json`.
 The subsequent owner-pasted transfer output confirms VM SHA-256 verification
 in `.jakh-releases/demo-r19-transfer-dqq2iT` under the operator home. The VM
-reported 5.3G free. Docker image import/identity verification, isolated populated-demo
-upgrade and live cutover remain pending; the build receipt says `deployed: false`.
+reported 5.3G free at transfer. The subsequent image import is recorded below.
+Isolated populated-demo upgrade and live cutover remain pending; the build receipt
+says `deployed: false`.
+
+On 9 November the owner supplied VM `docker load` output with the exact R19
+image ID above. The image was exported by immutable ID, so the archive does not
+retain the Cloud Shell tag; verification and subsequent guarded operations must
+use the ID directly or explicitly check a newly assigned tag. No rebuild/re-upload
+is needed. Post-import free space, current live-service inventory, populated-demo
+rehearsal and cutover are still pending.

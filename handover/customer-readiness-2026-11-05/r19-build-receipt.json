@@ -28,6 +28,12 @@
     "archive": "candidate.tar.gz",
     "sha256": "c80e5ed064a0e267c46ec5ca57283dd9bb2607dda34201475c0360c1be6517f1",
     "disk_free_reported": "5.3G",
-    "docker_image_loaded_verified": false
+    "docker_image_loaded_verified": true
+  },
+  "vm_image_import": {
+    "evidence": "Owner-pasted VM docker load output received 9 November 2026; loaded image ID exactly matches build receipt",
+    "image": "sha256:45271849babf30fbf8a954c083628068b5b9c14f138f438ebfd738b3f2620140",
+    "tag_verified": false,
+    "post_import_disk_and_live_status_verified": false
   }
 }
