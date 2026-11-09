@@ -408,3 +408,26 @@ whether the daemon itself returned an error. No preview/cutover was established.
 Next is a read-only owner diagnostic of those three immutable IDs, current
 container status/free space and the already transferred archive's presence.
 Do not rebuild, re-upload, prune images or restart services based on a guess.
+
+### Read-only owner diagnostic and store-independent gateway correction
+
+Owner output confirms R19 and PostgreSQL are present (linux/amd64), existing
+live services run, the candidate archive remains (445M) and root has 3.6G free.
+Only inspection by the gateway configuration digest `1390db6...` says no image.
+The gateway repository reference and VM Docker storage backend were not queried.
+
+The prior helper assumed config IDs work as image lookups everywhere. As the
+[containerd runtime documentation](https://github.com/containerd/nerdctl/blob/main/docs/command-reference.md)
+explains, containerd uses target manifest/index IDs while the classic Docker
+store uses config IDs. The observed failure is consistent with that mismatch;
+it is not evidence that the ERP needs another build or transfer.
+
+The corrected helper inspects AND runs the exact same immutable official NGINX
+repository manifest reference. It verifies its RepoDigest, linux/amd64 and one
+of the two already verified manifest/config identities; it does not substitute
+a floating tag. It pulls that reference only if it is not present. The receipt
+will include the resolved gateway identity. A focused Linux matrix now tests
+classic and containerd and reproduces the old config-ID failure as a negative
+control on containerd. Storage selection/restarts occur only on disposable CI
+runners; the VM helper never edits/restarts Docker. 138 local demo-tool tests
+pass; matrix acceptance is pending at this checkpoint.

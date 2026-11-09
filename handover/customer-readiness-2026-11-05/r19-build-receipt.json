@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "Owner VM attempt stopped at an unspecified docker image inspect before database copy creation; read-only image diagnostics pending",
+    "status": "Store-independent pinned repository lookup implemented; 138 local demo-tool tests passed; classic/containerd Linux regression pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -394,7 +394,18 @@
         }
       }
     },
-    "transport_source": "25e5dc6400dfad99cf9cf9942c2e191598efcd52"
+    "transport_source": "25e5dc6400dfad99cf9cf9942c2e191598efcd52",
+    "gateway_storage_compatibility": {
+      "finding": "Old helper inspected/runs by OCI configuration ID; newer Docker containerd image stores use target manifest IDs. VM failure is consistent with this; actual VM store not separately queried.",
+      "references": [
+        "https://github.com/containerd/nerdctl/blob/main/docs/command-reference.md",
+        "https://docs.docker.com/engine/storage/containerd/"
+      ],
+      "fix": "Inspect and run the same immutable official repository manifest reference; verify repository digest, linux/amd64 and expected config-or-manifest identity",
+      "negative_control": "Reproduce original configuration-ID lookup on containerd in disposable CI only",
+      "vm_docker_configuration_changed": false,
+      "linux_matrix_result": "pending"
+    }
   },
   "preview_initial_ci": {
     "source": "f23aec382dfabe0cab4684687c476c80280de7e9",
@@ -422,5 +433,18 @@
     "cutover_performed": false,
     "failed_image_identity": "not yet known; inspect R19, PostgreSQL and preview gateway separately before repairing",
     "next_action": "Owner-run read-only image inspection, running container status, free space and retained candidate archive presence"
+  },
+  "vm_preview_image_diagnostic": {
+    "evidence": "Owner-pasted read-only image/container/disk diagnostic received 9 November 2026",
+    "r19_image_present": true,
+    "postgresql_image_present": true,
+    "r19_and_postgresql_platform": "linux/amd64",
+    "preview_gateway_config_digest_lookup": "No such image",
+    "preview_gateway_registry_reference_checked_on_vm": false,
+    "live_r14_running": true,
+    "ops_website_public_gateway_reported_healthy": true,
+    "free_space_reported": "3.6G",
+    "retained_erp_archive": "present; 445M; original owner home transfer directory",
+    "repair_scope": "Preview gateway lookup by immutable repository reference; no ERP rebuild/transfer, live restart or Docker-store change"
   }
 }

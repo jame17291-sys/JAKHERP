@@ -29,7 +29,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "$JAKH_R19_TOOLS/deploy/release/demo_r19_rehearsal.py" \
       "7378593a2b052f353354fcb8d1a6e9d3c04a3d33d3edfc1ceccc33e38d3687d2" \
       "$JAKH_R19_TOOLS/deploy/release/demo_restore_check.py" | sha256sum --check -
-    printf "%s  %s\n" "4a08454f26be02d584c5f7976d091ba4f6c29415204814e4cbde1aca38efdd83" "$JAKH_R19_TOOLS/deploy/release/demo_r19_preview.py" | sha256sum --check -
+    printf "%s  %s\n" "2eff3db964804145c36978735b85e39177d6b57b2a501680fe98359d90bf26da" "$JAKH_R19_TOOLS/deploy/release/demo_r19_preview.py" | sha256sum --check -
     printf "%s  %s\n" "fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76" "$JAKH_R19_TOOLS/deploy/pdf/chromium-seccomp.json" | sha256sum --check -
     sudo python3 -B "$JAKH_R19_TOOLS/deploy/release/demo_r19_preview.py" start
   ' < "$JAKH_REHEARSAL_BUNDLE"

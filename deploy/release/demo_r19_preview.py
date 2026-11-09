@@ -24,7 +24,10 @@ REHEARSAL_SHA = 'da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b1
 # Verified official registry Linux/amd64 manifest and its configuration digest.
 # The old hash in gateway unit fixtures is synthetic, not observed VM identity.
 NGINX_PULL = 'docker.io/library/nginx@sha256:bb8f722b4be005fcd7827816a136ab779fd40185d85b5171be915cc7fc0575c7'
-NGINX = 'sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4'
+NGINX_CONFIG = 'sha256:1390db6b01a8b0c865b157c7f036b0772534418b1701f598737de546d208b6e4'
+NGINX = NGINX_PULL  # Run/inspect the immutable repository reference on either Docker store.
+NGINX_REFS = {name + '@' + NGINX_PULL.split('@')[1]
+              for name in ('nginx', 'library/nginx', 'docker.io/library/nginx')}
 SECCOMP_SHA = 'fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76'
 APPARMOR_SHA = '0d87c02ef87f861b5912d10449ca31ab08f334d6450e5d65688f92a0aeeb2157'
 PREVIEW_LABEL = 'jakh.r19-preview'
@@ -32,12 +35,18 @@ PREVIEW_LABEL = 'jakh.r19-preview'
 
 def ensure_gateway_image(base):
     # A separate preview image; this never retags/recreates the live gateway.
-    ids = base.command('docker', 'image', 'ls', '--no-trunc', '--format', '{{.ID}}').splitlines()
-    if NGINX not in ids:
+    refs = base.command('docker', 'image', 'ls', '--digests', '--no-trunc',
+                        '--format', '{{.Repository}}@{{.Digest}}').splitlines()
+    if not NGINX_REFS.intersection(refs):
         base.command('docker', 'pull', '--platform', 'linux/amd64', NGINX_PULL)
-    info = json.loads(base.command('docker', 'image', 'inspect', NGINX))[0]
-    if info['Id'] != NGINX or info.get('Architecture') != 'amd64' or info.get('Os') != 'linux':
+    info = json.loads(base.command('docker', 'image', 'inspect', NGINX_PULL))[0]
+    # Classic Docker reports config ID; containerd reports the manifest ID.
+    # Both must resolve through the SAME pinned official repository digest.
+    if (info['Id'] not in {NGINX_CONFIG, NGINX_PULL.split('@')[1]}
+            or not NGINX_REFS.intersection(info.get('RepoDigests') or [])
+            or info.get('Architecture') != 'amd64' or info.get('Os') != 'linux'):
         raise RuntimeError('Official immutable preview gateway image differs')
+    return {'reference': NGINX_PULL, 'image_id': info['Id'], 'platform': 'linux/amd64'}
 
 
 def load_rehearsal():
@@ -156,7 +165,7 @@ class Preview:
             raise RuntimeError('Expected the existing host namespace restriction to remain enabled')
         if base.command('docker', 'ps', '-a', '--filter', 'label=' + PREVIEW_LABEL + '=true', '--format', '{{.Names}}'):
             raise RuntimeError('An earlier private preview exists; retain or explicitly stop it first')
-        ensure_gateway_image(base)
+        self.gateway_image = ensure_gateway_image(base)
 
     def prepare(self, base, token, work, control):
         self.resources = names(token)
@@ -246,6 +255,7 @@ else:raise RuntimeError('PDF service accepted an unauthenticated render')
             '-4', '-f', '-N', '-L', '127.0.0.1:8819:' + ip + ':8080',
             '-o', 'ExitOnForwardFailure=yes', '-o', 'ServerAliveInterval=30', '-o', 'ServerAliveCountMax=3']
         return {'token': token, **self.resources, 'gateway_private_ip': ip,
+                'gateway_image': self.gateway_image,
                 'published_ports': [], 'gateway_login_http': 200, 'evented_listener': True,
                 'unauthenticated_pdf_http': 403,
                 'governed_pdf_render': pdf, 'browser_pdf_visual_review_accepted': False,

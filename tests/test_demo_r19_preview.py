@@ -19,16 +19,32 @@ TOKEN = 'a' * 32
 class PrivatePreview(unittest.TestCase):
     def test_gateway_pull_uses_exact_official_manifest_without_retagging_live_images(self):
         base = Mock()
-        info = json.dumps([{'Id': M.NGINX, 'Architecture': 'amd64', 'Os': 'linux'}])
+        info = json.dumps([{'Id': M.NGINX_CONFIG, 'RepoDigests': [M.NGINX_PULL], 'Architecture': 'amd64', 'Os': 'linux'}])
         base.command.side_effect = ['unrelated-image', 'pulled', info]
         M.ensure_gateway_image(base)
         self.assertEqual(base.command.call_args_list[1].args,
                          ('docker', 'pull', '--platform', 'linux/amd64', M.NGINX_PULL))
         self.assertNotIn('970364228b1e4f9', M.NGINX)
         base = Mock()
-        base.command.side_effect = [M.NGINX, info]
+        base.command.side_effect = [M.NGINX_PULL, info]
         M.ensure_gateway_image(base)
         self.assertEqual(base.command.call_count, 2)
+
+    def test_gateway_accepts_both_store_ids_only_through_the_same_pinned_repository_digest(self):
+        for identity in (M.NGINX_CONFIG, M.NGINX_PULL.split('@')[1]):
+            base = Mock()
+            info = {'Id': identity, 'RepoDigests': ['nginx@' + M.NGINX_PULL.split('@')[1]],
+                    'Architecture': 'amd64', 'Os': 'linux'}
+            base.command.side_effect = [M.NGINX_PULL, json.dumps([info])]
+            result = M.ensure_gateway_image(base)
+            self.assertEqual(result['image_id'], identity)
+            self.assertEqual(base.command.call_args.args, ('docker', 'image', 'inspect', M.NGINX_PULL))
+        for changes in ({'Id': 'sha256:' + '0' * 64}, {'RepoDigests': []},
+                        {'RepoDigests': ['nginx@sha256:' + '0' * 64]}, {'Architecture': 'arm64'}):
+            base = Mock()
+            base.command.side_effect = [M.NGINX_PULL, json.dumps([{**info, **changes}])]
+            with self.assertRaisesRegex(RuntimeError, 'differs'):
+                M.ensure_gateway_image(base)
 
     def test_hash_pinned_rehearsal_and_pdf_payload_compile(self):
         r = M.load_rehearsal()

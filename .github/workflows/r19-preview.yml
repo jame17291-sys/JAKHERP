@@ -11,6 +11,10 @@ permissions:
 jobs:
   preview-gateway:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [classic, containerd]
     timeout-minutes: 10
     steps:
       - name: Check out the exact preview tooling source
@@ -19,6 +23,26 @@ jobs:
           persist-credentials: false
       - name: Check private preview guards and payload hashes
         run: python3 -B -m unittest discover -s tests -p 'test_demo_r19_*.py'
+      - name: Select Docker storage only on this disposable GitHub runner
+        env:
+          PREVIEW_TEST_STORE: ${{ matrix.store }}
+        run: |
+          sudo env PREVIEW_TEST_STORE="$PREVIEW_TEST_STORE" python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path=Path('/etc/docker/daemon.json')
+          value=json.loads(path.read_text()) if path.exists() else {}
+          value.setdefault('features', {})['containerd-snapshotter']=os.environ['PREVIEW_TEST_STORE']=='containerd'
+          path.write_text(json.dumps(value))
+          PY
+          sudo systemctl restart docker
+          python3 - <<'PY'
+          import json, os, subprocess
+          value=json.loads(subprocess.check_output(['docker','info','--format','{{json .DriverStatus}}'],text=True))
+          actual=any(row==['driver-type','io.containerd.snapshotter.v1'] for row in (value or []))
+          assert actual==(os.environ['PREVIEW_TEST_STORE']=='containerd'), 'Wrong isolated runner image store'
+          print('Disposable runner store verified:',os.environ['PREVIEW_TEST_STORE'])
+          PY
       - name: Pull only the verified immutable official gateway and Python fixture
         run: |
           python3 - <<'PY'
@@ -29,6 +53,22 @@ jobs:
           ensure_gateway_image(Commands())
           PY
           docker pull python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+      - name: Reproduce the old config-ID lookup failure on containerd
+        env:
+          PREVIEW_TEST_STORE: ${{ matrix.store }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          sys.path.insert(0, 'deploy/release')
+          from demo_r19_preview import NGINX_PULL, NGINX_CONFIG
+          old=subprocess.run(['docker','image','inspect',NGINX_CONFIG],capture_output=True,text=True)
+          info=json.loads(subprocess.check_output(['docker','image','inspect',NGINX_PULL],text=True))[0]
+          containerd=os.environ['PREVIEW_TEST_STORE']=='containerd'
+          assert (old.returncode!=0)==containerd, 'Original config lookup negative control differs'
+          assert info['Id']==(NGINX_PULL.split('@')[1] if containerd else NGINX_CONFIG)
+          print(json.dumps({'stage':'preview-gateway-store-regression','store':os.environ['PREVIEW_TEST_STORE'],
+              'old_config_lookup_failed':old.returncode!=0,'immutable_reference_resolved':True,'image_id':info['Id']}))
+          PY
       - name: Exercise read-only UID101 private HTTP and websocket proxy
         run: |
           IMAGE=$(docker image inspect --format '{{.Id}}' python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e)

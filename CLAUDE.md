@@ -46,14 +46,18 @@ NGINX private login/database-block/websocket checks (200/403/101). Use that full
 source for the next owner transport `run_demo_r19_preview.sh`. This does not
 prove VM owner-password login, browser/PDF visual acceptance or original SQL ACL
 recovery; those remain pending.
-The owner ran that preview transport: all four payload hashes passed and the
-prior upgrade-failure signature matched, but it stopped with `Sandbox command
-failed: docker image inspect` before runtime inventory/sandbox creation. The
-message does not identify whether R19, PostgreSQL or the newly pinned private
-gateway inspect failed. Do not assume the ERP archive needs a rebuild/retransfer.
-Next: owner-run read-only inspection of those three image IDs, daemon/live
-container status, disk and retained candidate archive presence. No preview or
-cutover was established by this attempt.
+The owner ran that preview transport: all four hashes passed, then a pre-sandbox
+`docker image inspect` failed. Owner diagnostics now confirm R19 and PostgreSQL
+present on linux/amd64, all existing live services running, 3.6G free and the
+445M ERP archive retained. Only the gateway config-ID lookup (`1390db6...`)
+is missing. Its repository reference/VM Docker store has not been queried.
+The old helper incorrectly used a config ID for both lookup/run, which is not
+portable to containerd's manifest IDs. The correction uses the pinned official
+repository manifest reference throughout, verifies repo digest/platform and
+accepts only the verified config-or-manifest identity. 138 local demo tests
+pass. A classic/containerd CI matrix is pending; it changes Docker storage ONLY
+on disposable GitHub runners, never on the VM. Do not rebuild or retransfer ERP.
+No private preview or cutover has been established yet.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt
