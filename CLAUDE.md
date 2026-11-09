@@ -36,8 +36,12 @@ and the candidate version-normalization probe pass. This is a tooling fix; R19
 image remains unchanged. The owner ran corrected source `98e2b7e`: the old failure signature matched,
 but the candidate module-inventory probe failed (`docker run --rm`) before the
 upgrade phase. Its token is `3e0e3d13869e4907b32290a72e5d5e98`; next is the
-read-only diagnostic with `--kind rehearsal-error`. Cause is not yet known;
-no cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
+read-only diagnostic with `--kind rehearsal-error`. The filtered diagnostic confirms FileNotFoundError in Python tempfile: the
+read-only metadata probe had no writable temp directory. It now has a 64 MiB
+tmpfs and runs before database sandbox creation. 123 local demo-tool tests pass.
+A new Linux container CI regression must reproduce the old failure and pass the
+corrected probe before asking the owner to retry. CI and corrected VM execution
+remain pending; no cutover occurred and R19 remains unaccepted. Live ERP is still r14. See
 `deploy/release/README-r19.md` and sanitized
 `handover/customer-readiness-2026-11-05/r19-build-receipt.json` for precise state.
 Do not run the historical r15 controller as if it targets R19. Agent SSH remains

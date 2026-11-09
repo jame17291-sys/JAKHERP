@@ -167,7 +167,26 @@
     "diagnostic_log_relative_to_preparation": "rehearsal-error-3e0e3d13869e4907b32290a72e5d5e98.private.log",
     "candidate_upgrade_started": false,
     "live_cutover_attempted": false,
-    "root_cause": "pending filtered diagnostic",
+    "root_cause": "Candidate metadata probe imported native framework in a read-only container without a writable temp directory; FileNotFoundError in tempfile._get_default_tempdir, confirmed by filtered diagnostic",
     "passed": false
+  },
+  "inventory_probe_diagnostic": {
+    "evidence": "Owner-pasted filtered rehearsal-error diagnostic received 9 November 2026",
+    "token": "3e0e3d13869e4907b32290a72e5d5e98",
+    "log_bytes": 2198,
+    "exception_classes": [
+      "FileNotFoundError"
+    ],
+    "source": "Python tempfile._get_default_tempdir via framework config initialization",
+    "all_four_live_containers_running": true,
+    "live_services_changed": false
+  },
+  "inventory_probe_correction": {
+    "change": "64 MiB temporary tmpfs in metadata probe; move metadata check before database sandbox creation",
+    "read_only_root_network_none_uid101_preserved": true,
+    "local_demo_tool_tests_passed": 123,
+    "workflow_yaml_and_embedded_python_parsed": true,
+    "linux_container_regression": "pending: original missing-tempdir failure control plus corrected metadata probe",
+    "corrected_vm_retry_pending": true
   }
 }

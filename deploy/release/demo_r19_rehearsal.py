@@ -133,6 +133,42 @@ def phase(name):
     print('R19 rehearsal: ' + name, file=sys.stderr, flush=True)
 
 
+RUNTIME_PROBE = r'''
+import ast,json
+from pathlib import Path
+from jakh_erp.modules.module import adapt_version
+p=Path('/opt/jakh-runtime')
+names=json.loads((p/'runtime-manifest.json').read_text())['includedModules']
+paths={n:next(v/n/'__manifest__.py' for v in (p/'vendor/jakh_erp/addons',p/'addons') if (v/n/'__manifest__.py').is_file()) for n in names}
+versions={n:adapt_version(ast.literal_eval(v.read_text()).get('version','1.0')) for n,v in paths.items()}
+print(json.dumps({'modules':names,'versions':versions,'jakh_versions':{n:v for n,v in versions.items() if n.startswith('jakh_')}}))
+'''
+
+
+def runtime_probe_args(image):
+    if not re.fullmatch(r'sha256:[a-f0-9]{64}', image):
+        raise ValueError('Use an immutable local image for runtime preflight')
+    return ['docker', 'run', '--rm', '--pull', 'never', '--network', 'none',
+            '--user', '101:101', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
+            '--memory', '512m', '--pids-limit', '64',
+            '--tmpfs', '/tmp:rw,noexec,nosuid,mode=1777,size=64m',
+            '--entrypoint', 'python', image, '-c', RUNTIME_PROBE]
+
+
+def candidate_runtime(base, image):
+    runtime = json.loads(base.command(*runtime_probe_args(image)))
+    if (not isinstance(runtime, dict) or set(runtime) != {'modules', 'versions', 'jakh_versions'}
+            or not isinstance(runtime['modules'], list) or not isinstance(runtime['versions'], dict)
+            or not isinstance(runtime['jakh_versions'], dict)):
+        raise RuntimeError('Invalid candidate runtime preflight receipt')
+    module_plan([], runtime['modules'])
+    if (set(runtime['versions']) != set(runtime['modules'])
+            or runtime['jakh_versions'] != {n: v for n, v in runtime['versions'].items() if n.startswith('jakh_')}
+            or any(not isinstance(v, str) or not v for v in runtime['versions'].values())):
+        raise RuntimeError('Incomplete candidate runtime version inventory')
+    return runtime
+
+
 def app_args(image, name, token, work):
     return ['docker', 'run', '--name', name, '--label', LABEL + '=' + token,
             '--pull', 'never', '--network', 'none', '--user', '101:101', '--read-only',
@@ -230,6 +266,14 @@ def run():
         raise RuntimeError('Candidate image/source identity differs')
     base.command('docker', 'image', 'inspect', base.PG_IMAGE)
     token = uuid.uuid4().hex
+    phase('check candidate runtime before creating a database sandbox')
+    try:
+        runtime = candidate_runtime(base, IMAGE)
+    except base.CommandFailure as error:
+        log = root / ('rehearsal-error-' + token + '.private.log')
+        log.write_bytes(error.diagnostic)
+        raise RuntimeError('Runtime preflight failed; no database sandbox created; diagnostic retained privately at ' + str(log)) from None
+    available = runtime['modules']
     db = 'jakh-r19-rehearsal-db-' + token[:12]
     app = 'jakh-r19-rehearsal-app-' + token[:12]
     operation = 'jakh-r19-rehearsal-op-' + token[:12]
@@ -265,11 +309,6 @@ def run():
                      '--no-owner', '--no-privileges', '--exit-on-error', '-d', base.DATABASE,
                      '/backup/jakh_prod.dump', timeout=1200)
         base.validate_database(db, work / 'data', tables)
-        runtime = json.loads(base.command('docker', 'run', '--rm', '--pull', 'never', '--network', 'none',
-            '--user', '101:101', '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-            '--entrypoint', 'python', IMAGE, '-c',
-            "import ast,json;from pathlib import Path;from jakh_erp.modules.module import adapt_version;p=Path('/opt/jakh-runtime');names=json.loads((p/'runtime-manifest.json').read_text())['includedModules'];paths={n:next(v/n/'__manifest__.py' for v in (p/'vendor/jakh_erp/addons',p/'addons') if (v/n/'__manifest__.py').is_file()) for n in names};versions={n:adapt_version(ast.literal_eval(v.read_text()).get('version','1.0')) for n,v in paths.items()};print(json.dumps({'modules':names,'versions':versions,'jakh_versions':{n:v for n,v in versions.items() if n.startswith('jakh_')}}))"))
-        available = runtime['modules']
         installed = json.loads(base.sql(db, "SELECT json_object_agg(name,latest_version) FROM ir_module_module WHERE state='installed'"))
         install = module_plan(installed, available)
         update = scoped_update_plan(installed, runtime['versions'])

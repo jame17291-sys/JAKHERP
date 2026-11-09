@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
 
@@ -14,6 +15,56 @@ SPEC.loader.exec_module(M)
 
 
 class R19Rehearsal(unittest.TestCase):
+    def test_failed_inventory_probe_does_not_create_a_database_sandbox(self):
+        class Failure(Exception):
+            diagnostic = b'FileNotFoundError: synthetic missing temporary directory'
+        base = Mock()
+        base.CommandFailure = Failure
+        base.command.side_effect = [json.dumps([{'Id': M.IMAGE, 'Config': {'Labels': {
+            'org.opencontainers.image.revision': M.SOURCE}}}]), '[]']
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp) / '.jakh-releases/demo-20261109-r19-preparation'
+            root.mkdir(parents=True)
+            old = root / ('upgrade-' + M.PREVIOUS_FAILURE + '.private.log')
+            old.write_text("groups_satisfying\nKeyError: 'jakh_material_request_id'\nstock_move_views.xml:4")
+            with patch.object(M.os, 'getuid', return_value=0), patch.object(M.os, 'umask'), \
+                 patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), \
+                 patch.object(M, 'load_base', return_value=base), patch.object(M.pwd, 'getpwnam', return_value=SimpleNamespace(pw_dir=temp)), \
+                 patch.object(M.Path, 'lstat', return_value=SimpleNamespace(st_uid=0, st_mode=0o100600, st_size=100)), \
+                 patch.object(M.shutil, 'disk_usage', return_value=SimpleNamespace(free=4*1024**3)), \
+                 patch.object(M, 'candidate_runtime', side_effect=Failure()), patch.object(M.tempfile, 'mkdtemp') as create, \
+                 patch.object(M, 'phase'):
+                base.SNAPSHOTS = {'r19-20261109': {'preparation': root.name, 'hashes': {}}}
+                with self.assertRaisesRegex(RuntimeError, 'no database sandbox created'):
+                    M.run()
+                create.assert_not_called()
+            self.assertEqual(len(list(root.glob('rehearsal-error-*.private.log'))), 1)
+            self.assertEqual(base.command.call_count, 2)
+
+    def test_metadata_probe_has_private_writable_temp_without_root_or_network(self):
+        args = M.runtime_probe_args(M.IMAGE)
+        self.assertEqual(args[args.index('--user')+1], '101:101')
+        self.assertEqual(args[args.index('--network')+1], 'none')
+        self.assertIn('--read-only', args)
+        self.assertIn('no-new-privileges', args)
+        self.assertIn('/tmp:rw,noexec,nosuid,mode=1777,size=64m', args)
+        self.assertNotIn('--mount', args)
+        with self.assertRaises(ValueError):
+            M.runtime_probe_args('jakh:latest')
+        compile(M.RUNTIME_PROBE, '<metadata-only-probe>', 'exec')
+
+    def test_metadata_receipt_requires_all_versions_and_the_jakh_subset(self):
+        value = {'modules': ['base', 'web', 'jakh_core'],
+                 'versions': {'base': '20.0.1.0', 'web': '20.0.1.0', 'jakh_core': '20.0.2.24.0'},
+                 'jakh_versions': {'jakh_core': '20.0.2.24.0'}}
+        base = Mock()
+        base.command.return_value = json.dumps(value)
+        self.assertEqual(M.candidate_runtime(base, M.IMAGE), value)
+        value['versions'].pop('web')
+        base.command.return_value = json.dumps(value)
+        with self.assertRaisesRegex(RuntimeError, 'Incomplete candidate'):
+            M.candidate_runtime(base, M.IMAGE)
+
     def test_update_scope_excludes_unchanged_native_modules_but_preserves_jakh_updates(self):
         installed = {'base': '20.0.1.0', 'stock': '20.0.1.0', 'jakh_core': '20.0.2.19.0', 'jakh_operations': '20.0.6.15.0'}
         candidate = {**installed, 'jakh_core': '20.0.2.24.0', 'jakh_operations': '20.0.6.19.0'}

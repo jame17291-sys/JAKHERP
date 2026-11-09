@@ -218,3 +218,24 @@ and standard-library source frames. Unknown kinds/traversal are refused before
 filesystem or Docker access. Eight diagnostic privacy/refusal tests pass. The
 next owner command uses `--kind rehearsal-error` for this token; it still reads
 only the fixed private log and current live-container status.
+
+### Inventory failure diagnosed: writable temporary directory missing
+
+The owner's new filtered diagnostic confirms FileNotFoundError in Python's
+`tempfile._get_default_tempdir`, reached during native framework configuration
+initialization. The inventory container's read-only filesystem had no writable
+temporary directory. All four live services were still running.
+
+The probe now receives only a bounded 64 MiB `/tmp` tmpfs (noexec/nosuid), retains
+read-only root, UID101, no network, no capabilities and no live mounts. The check
+runs before a database sandbox is created; failure preserves a private diagnostic
+and stops without a restore attempt. All 160 versions and the JAKH subset must
+be returned completely. The transport checksum was updated. 123 demo-tool tests
+pass, including a preflight-failure test proving no database work directory is
+created. Workflow YAML and embedded Python parse successfully.
+
+The customer-container CI job now runs the identical inventory probe on its real
+Linux image, with a negative control that omits tmpfs and must reproduce
+FileNotFoundError, followed by the corrected positive probe. Wait for that
+regression before another VM retry. This changes tooling/workflow only; product
+image inputs, the pinned R19 image and live services are unchanged.
