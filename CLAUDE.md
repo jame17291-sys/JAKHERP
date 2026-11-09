@@ -63,6 +63,15 @@ Storage selection/restarts occurred ONLY on disposable CI runners; never change
 the VM's Docker storage backend. Next owner retry uses that full source and
 `run_demo_r19_preview.sh`. Do not rebuild or retransfer ERP.
 No private preview or cutover has been established yet.
+The owner retried dbab48d: gateway lookup, runtime preflight, parent restore,
+copy upgrade and retained-owner native form checks passed. It then failed at
+`docker network create` before starting the preview HTTP server. Token:
+`fb8747bd63a34bcd8515b50c884568dc`; the root-only `rehearsal-error-<token>.private.log`
+contains ONLY stderr from that failed Docker network command (the exception
+handler writes CommandFailure.diagnostic, not the separate upgrade/forms logs).
+Next owner step reads that exact network error and network/subnet inventory.
+Do not guess pool exhaustion, prune networks, alter the VM Docker daemon or
+repeat the copy upgrade before receiving the actual error. No cutover occurred.
 R19 remains pending final acceptance; live ERP remains r14. The old demo-reset
 schedule must be reviewed before a future switch so it cannot restore an r14
 baseline over R19. See `deploy/release/README-r19.md` and the sanitized receipt

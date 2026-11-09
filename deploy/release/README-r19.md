@@ -446,3 +446,18 @@ The updated owner preview transport is from that full source commit. It reuses
 R19 and the existing backup/archive. No VM daemon configuration, storage backend,
 live container or route is changed. VM retry, retained-owner password login,
 browser/visual PDF checks and original SQL ACL recovery remain pending.
+
+### VM retry passed application gates; private network creation stopped
+
+Owner run `dbab48d` passed all four payload checksums, image/runtime preflight,
+parent-copy restore, targeted copy-upgrade and retained-owner form compilation.
+During preview preparation, `docker network create` failed, before the app HTTP
+server was started. Token `fb8747bd63a34bcd8515b50c884568dc` identifies its retained
+root-only `rehearsal-error-<token>.private.log`. By the source exception handler,
+this file contains stderr of the failed Docker network command only, not the
+separate native upgrade/forms logs. The actual reason has not been returned.
+
+Next: owner reads this exact network error and existing network/subnet inventory.
+No ERP rebuild/upload or repeat upgrade is justified. Do not prune networks,
+restart Docker or change daemon address pools based on a guess. This is not
+browser/PDF acceptance and no live cutover was performed.

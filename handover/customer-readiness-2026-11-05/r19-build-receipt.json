@@ -363,7 +363,7 @@
     }
   },
   "private_preview_tooling": {
-    "status": "138 local demo-tool tests and classic/containerd Linux matrix passed; updated owner VM retry pending",
+    "status": "Updated VM attempt passed image/runtime/upgrade/owner-form gates, then stopped at creation of the isolated preview network; exact Docker error pending",
     "transport": "deploy/release/run_demo_r19_preview.sh",
     "scope": "New restored/upgraded disposable copy, no public ports or live routes",
     "owner_password_reset": false,
@@ -498,5 +498,23 @@
     "free_space_reported": "3.6G",
     "retained_erp_archive": "present; 445M; original owner home transfer directory",
     "repair_scope": "Preview gateway lookup by immutable repository reference; no ERP rebuild/transfer, live restart or Docker-store change"
+  },
+  "vm_private_preview_network_attempt": {
+    "evidence": "Owner-pasted Cloud Shell output received 9 November 2026",
+    "transport_source": "dbab48db33b4714b75ea38e4d0d0179103927b8d",
+    "payload_hashes_verified": 4,
+    "gateway_lookup_preflight_passed": true,
+    "runtime_inventory_preflight_passed": true,
+    "parent_copy_restored": true,
+    "copy_upgrade_command_passed": true,
+    "retained_owner_form_check_passed": true,
+    "last_phase": "start isolated R19 HTTP and check login pages",
+    "http_server_started": false,
+    "failed_command": "docker network create",
+    "diagnostic_token": "fb8747bd63a34bcd8515b50c884568dc",
+    "diagnostic_relative_to_preparation": "rehearsal-error-fb8747bd63a34bcd8515b50c884568dc.private.log",
+    "network_failure_reason": "not yet returned",
+    "cutover_performed": false,
+    "next_action": "Read only this Docker network-create stderr and existing network/subnet inventory; do not retry upgrade or prune networks before diagnosis"
   }
 }
