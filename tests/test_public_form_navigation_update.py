@@ -128,3 +128,17 @@ class PublicFormUpdate(unittest.TestCase):
             arguments=json.loads(capture.read_text());remote=arguments[arguments.index('--command')+1]
             self.assertIn('--source "'+ref+'"',remote)
             subprocess.run(['bash','-n'],input=remote,text=True,check=True)
+
+    def test_remote_checksum_pipeline_actually_verifies_every_file(self):
+        import os, re, subprocess
+        script=(ROOT/'deploy/release/run_public_form_navigation.sh').read_text()
+        begin=script.index('    printf "%s  %s\\n"')
+        end=script.index('| sha256sum --check -',begin)+len('| sha256sum --check -')
+        block=script[begin:end]
+        expected=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"',block)
+        result=subprocess.run(['bash','-euo','pipefail','-c',block],
+                              env={**os.environ,'JAKH_FORM_TOOLS':str(ROOT)},
+                              text=True,capture_output=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+        self.assertEqual(len(result.stdout.splitlines()),len(expected))
+        self.assertTrue(all(line.endswith(': OK') for line in result.stdout.splitlines()),result.stdout)

@@ -73,7 +73,6 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "99cacb1b39813bd97f2f734655b70466e336e56394fa27a08faf72e35017e631" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/construction_overview.xml" \
       "26070eb09634bcdef180583ae8ee70ea41463b6ff60479cd6243e44b884652ba" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/construction_overview.scss" \
       "374d0b17d2b9754813ddcdd132229fea48482c1d5e658513759b5877dafff6ab" "$JAKH_FORM_TOOLS/scripts/complete_demo_showcase.py" \
-
       "3cfd485ea8ba9bb5f3fc3e1862abe2d0b8be7f0bcd70671c56eb0cf208296be1" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/home.scss" \
       "9dd45c0da805ff5acd74a25fd69fddcfb95eb3dda3e3184e6335cf9dddbb91d3" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \

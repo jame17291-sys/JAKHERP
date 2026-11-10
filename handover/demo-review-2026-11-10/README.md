@@ -1,3 +1,9 @@
+The owner also attempted the original R23 command at `a311818`. It stopped
+in checksum validation, before systemd job creation: a blank line terminated a
+continued `printf`. The wrapper is corrected and a regression now executes the
+actual checksum pipeline against all 47 files, rather than relying on Bash
+syntax validation. This transport correction does not lift the menu-access hold.
+
 # Deployment hold after owner R22 output
 
 The owner subsequently supplied the older `8fc10b6` R22 run, not R23.
