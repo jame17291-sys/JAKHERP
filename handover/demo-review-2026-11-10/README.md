@@ -2,18 +2,39 @@ The owner also attempted the original R23 command at `a311818`. It stopped
 in checksum validation, before systemd job creation: a blank line terminated a
 continued `printf`. The wrapper is corrected and a regression now executes the
 actual checksum pipeline against all 47 files, rather than relying on Bash
-syntax validation. This transport correction does not lift the menu-access hold.
+syntax validation. The corrected menu preflight below is now prepared for a
+controlled retry; it must prove hosted access preservation before publication.
 
-# Deployment hold after owner R22 output
+# Corrected preflight after saved R22 review
 
-The owner subsequently supplied the older `8fc10b6` R22 run, not R23.
-It failed the isolated menu/action reachability comparison again. No public
-upgrade/cutover was reached. R23 is on hold because it includes that same
-navigation source. The saved reader `inspect_saved_menu_mismatch.py` inspects
-`public-r22-live-b2d28c152157` without rerunning any rehearsal, stopping services
-or copying a database. Do not interpret the local 27-user proof as proof of the
-hosted 38-user state. Earlier parent-path hypothesis has not resolved the hosted
-failure and must not be presented as its confirmed cause.
+The owner supplied the saved R22 comparison: 38 users checked, 27 affected,
+75 menu/action types added and none removed; original parent running. This
+narrows the problem to newly visible shortcuts; it does not by itself prove
+that every addition is authorized.
+
+The revised comparison records the original visible shortcuts, then runs a
+canonical baseline probe under the original image. Only derived `parent_path`
+values are reconstructed from unchanged parent links inside a SAVEPOINT. All
+other menu columns must fingerprint identically, and ROLLBACK must restore the
+exact original rows before the probe returns. No role, menu group, action,
+workspace selection or account is changed by the probe.
+
+The candidate must match the original image's canonical action scope exactly;
+every originally visible shortcut must remain. A difference without stale paths,
+an unaccounted addition/removal, failed rollback or changed policy still blocks
+publication. The four previously reviewed landing headings remain the only
+excluded actions. This is not an allowlist of the 75 observed additions.
+
+`local-canonical-menu-proof.json` records a native reproduction: 22 deliberately
+bad Fleet paths, 14 recovered preexisting shortcuts, canonical baseline equal
+to the healthy original, exact rollback, and zero post-upgrade differences across
+27 synthetic internal users. The 14 native navigation/workspace tests passed.
+The hosted 38-user explanation remains pending; the owner-run preflight must
+prove it before any public database upgrade is allowed.
+
+R22 has no accepted hosted receipt and is explicitly refused as a parent or
+rollback destination. Automatic review rejected expanding rollback selection to
+R22; that expansion was not applied. The confirmed R19 parent remains supported.
 
 # Consolidated demo review — source R23
 
@@ -67,7 +88,7 @@ unchanged; no mail queued. Every change rolls back on a failed invariant.
 18 native activity-report rows and 60 earned-value rows exist after completion.
 Native tests: 38 report/snapshot workflow tests, zero failures/errors. Phased
 navigation test: 27 internal users, zero changed action scopes before explicit
-feature activation. Publication/controller tests: 54; diagnostic tests: 5;
+feature activation. Publication/controller tests: 59; diagnostic tests: 5;
 scroll tests: 7; actual RTL tests: 6; navigation frontend: 50 assertions. Dashboard
 loader and overview search/pagination/drilldown/error regressions passed.
 
@@ -80,7 +101,7 @@ alone cannot establish public browser speed or capacity.
 ## Guarded owner-run update
 
 Use `deploy/release/run_public_form_navigation.sh` at the exact published R23
-commit. It accepts only known completed R19/R20/R21/R22 parents, refuses an
+commit. It accepts only known completed R19/R20/R21 parents; explicitly refuses unverified R22, refuses an
 in-flight maintenance lock, verifies every transported file, creates cloud-
 verified matched recovery copies, rehearses original roles/ACLs and strict
 business/Studio/action preservation, then runs the explicitly authorized demo

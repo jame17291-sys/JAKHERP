@@ -1,0 +1,11 @@
+{
+  "users_checked": 38,
+  "affected_users": 27,
+  "original_parent_running": true,
+  "public_services_changed": false,
+  "saved_comparison_sha256": "47b5cf4e2841d8d8f448333a3818f8bd235b4105f6dc69255763a18b29a15974",
+  "added_menu_action_types": 75,
+  "removed_menu_action_types": 0,
+  "stage": "owner-supplied-saved-r22-menu-review",
+  "cause_confirmed": false
+}

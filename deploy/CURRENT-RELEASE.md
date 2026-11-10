@@ -1,25 +1,25 @@
-Deployment hold — owner output received after preparing R23: the older R22
-source `8fc10b6` failed its isolated action-scope preservation check under
-`public-r22-live-b2d28c152157` (unit `jakh-form-navigation-20261110T115410`).
-Public database upgrade/cutover were not reached. Do not run R23 until this
-remaining navigation discrepancy is understood; it includes the same grouping
-changes. Use the saved-comparison reader, not another deployment/rehearsal.
-
-Combined source follow-up: [R23 demo review](../handover/demo-review-2026-11-10/README.md)
-includes every recent screenshot issue, the demo completion profile, and all
-pending R21/R22 form/navigation/scroll changes. Hosted execution and browser
-acceptance remain pending. Use the single latest R23 command; never run older
-updates concurrently. Last confirmed hosted release remains R19.
-
 # Current source and hosted-release handover
 
-Source-only follow-up: [report scrolling correction](../handover/report-scroll-2026-11-10/README.md)
-joins the navigation grouping, menu-index and earlier form fixes in combined R22,
-core 20.0.2.27.0. Actual live DOM testing verified a temporary browser-only patch;
-the patch was removed. Hosted R22 deployment and its receipt are pending. The
-controller accepts only verified known completed R19/R20/R21 parents. Last
-confirmed public release below remains R19; no R21 success receipt was supplied.
-Use the latest combined command, not superseded R20/R21 commands.
+Last confirmed public release is R19, as recorded below. The owner-supplied R22
+run failed its isolated menu/action check before public upgrade or cutover. Its
+saved comparison contains 75 added shortcut types, none removed, across 27/38
+users; the original parent was confirmed running. The original R23 attempt
+stopped before job creation because of a checksum-wrapper defect, now fixed.
+
+The latest combined R23 source includes all form, navigation, scrolling,
+report-readability, sample-data and reviewed demo-feature changes. Its corrected
+preflight records original visible actions and compares the candidate against
+the original image on a canonical derived menu index inside a rolled-back probe.
+It requires unchanged menu policy, exact rollback, retention of every originally
+visible shortcut, and exact canonical role/action equality. Local native damaged-
+index reproduction passed. The hosted 38-user explanation is still unverified;
+preflight must prove it before public database upgrade. Unverified R22 is refused
+as a parent/rollback destination. Use only the newest pinned combined command.
+
+See [the combined R23 handover](../handover/demo-review-2026-11-10/README.md)
+for the full worklist, 59 publication tests, native evidence and limits. Full
+signed-in desktop/mobile/Arabic visual acceptance remains pending. Do not run
+older update commands concurrently or equate source publication with deployment.
 
 ## Public R19 is live — verified 10 November 2026
 

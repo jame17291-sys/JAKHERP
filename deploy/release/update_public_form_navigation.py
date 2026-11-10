@@ -118,6 +118,70 @@ print('MENU_SCOPE_JSON:'+json.dumps(result,sort_keys=True))
 
 
 
+# Compare effective menu policy against a valid derived hierarchy on both sides.
+# An old image can carry stale parent_path values. Rebuilding those paths only
+# inside a rolled-back probe avoids mistaking their repair for a role grant.
+MENU_INDEX_PROBE_SETUP = r'''
+import json
+cr=env.cr
+Menu=env['ir.ui.menu']
+Menu.flush_model(['parent_id','parent_path'])
+def menu_fingerprint(with_paths=True):
+    expression="to_jsonb(m)" if with_paths else "to_jsonb(m)-'parent_path'"
+    cr.execute("SELECT md5(coalesce(string_agg(("+expression+")::text, '' ORDER BY id),'')) FROM ir_ui_menu m")
+    return cr.fetchone()[0]
+def invalid_paths():
+    cr.execute("""SELECT count(*) FROM ir_ui_menu child LEFT JOIN ir_ui_menu parent ON parent.id=child.parent_id
+        WHERE child.parent_path IS DISTINCT FROM coalesce(parent.parent_path,'') || child.id::text || '/'""")
+    return cr.fetchone()[0]
+original_all=menu_fingerprint()
+original_policy=menu_fingerprint(False)
+invalid_before=invalid_paths()
+cr.execute('SAVEPOINT jakh_menu_index_probe')
+'''
+MENU_INDEX_PROBE_REPAIR = r'''
+if invalid_before:
+    Menu._parent_store_compute()
+    env.transaction.invalidate_ormcache()
+if invalid_paths() or menu_fingerprint(False)!=original_policy:
+    raise RuntimeError('Derived menu probe changed menu policy or could not repair the hierarchy')
+'''
+MENU_INDEX_PROBE_FINALLY = r'''
+cr.execute('ROLLBACK TO SAVEPOINT jakh_menu_index_probe')
+cr.execute('RELEASE SAVEPOINT jakh_menu_index_probe')
+Menu.invalidate_model(['parent_path'],flush=False)
+env.transaction.invalidate_ormcache()
+if menu_fingerprint()!=original_all:
+    raise RuntimeError('Menu baseline probe did not restore the exact original rows')
+print('MENU_INDEX_PROBE_JSON:'+json.dumps({'invalid_paths_before':invalid_before,'policy_unchanged':True,'rollback_verified':True}))
+'''
+
+
+def canonical_menu_snapshot_code():
+    readonly="cr.execute('SET TRANSACTION READ ONLY')"
+    if MENU_SNAPSHOT.count(readonly)!=1:raise RuntimeError('Exact menu snapshot boundary required')
+    tail="print('MENU_SCOPE_JSON:'+json.dumps(result,sort_keys=True))"
+    if MENU_SNAPSHOT.count(tail)!=1:raise RuntimeError('Exact menu snapshot output required')
+    body=MENU_INDEX_PROBE_REPAIR+'\n'+MENU_SNAPSHOT.replace(readonly,'').replace(tail,'')
+    return MENU_INDEX_PROBE_SETUP+'\ntry:\n'+''.join('    '+line+'\n' for line in body.splitlines())+'finally:\n'+''.join('    '+line+'\n' for line in MENU_INDEX_PROBE_FINALLY.splitlines())+"\nprint('MENU_SCOPE_JSON:'+json.dumps(result,sort_keys=True),flush=True)\n"
+
+
+def compare_menu_scopes(observed,canonical,candidate,probe):
+    if not probe.get('policy_unchanged') or not probe.get('rollback_verified'):
+        raise RuntimeError('Menu baseline probe was not read back and rolled back')
+    for uid in set(observed)|set(canonical):
+        old={tuple(row) for row in observed.get(uid,[])}
+        permitted={tuple(row) for row in canonical.get(uid,[])}
+        if not old.issubset(permitted):
+            raise RuntimeError('Canonical hierarchy removes an existing shortcut; review required')
+    if observed!=canonical and not probe.get('invalid_paths_before'):
+        raise RuntimeError('Menu baseline changed without a stale hierarchy index')
+    if canonical!=candidate:
+        raise RuntimeError('Existing user menu/action reachability changed beyond the four affected grouping containers')
+    return sum(len({tuple(row) for row in canonical[uid]}-{tuple(row) for row in observed.get(uid,[])}) for uid in canonical)
+
+
+
 def build_overlay(source,root,ref):
     context=root/'build';context.mkdir(mode=0o700)
     hashes={}
@@ -178,10 +242,11 @@ def updated_guard(original,image):return derive_guard(original,image,RELEASE,VER
 
 def select_parent(home):
     candidates=(
-        ('r22','8fc10b686beb309e5ca7504f0efc4e5e76bf049a',{**FORM_VERSIONS,'jakh_estimate':'20.0.2.7.0','jakh_core':'20.0.2.27.0','jakh_resources':'20.0.1.19.0'}),
         ('r21',NAV_SOURCE,{**FORM_VERSIONS,'jakh_estimate':'20.0.2.7.0','jakh_core':'20.0.2.26.0','jakh_resources':'20.0.1.19.0'}),
         ('r20',FORM_SOURCE,FORM_VERSIONS),
     )
+    if P.exists('jakh-demo-r22-live'):
+        raise RuntimeError('R22 has no verified acceptance receipt; inspect instead of adopting it')
     for revision,source,versions in candidates:
         name='jakh-demo-'+revision+'-live'
         if not P.exists(name):continue
@@ -244,7 +309,10 @@ def upgrade_checked(db,user,config,data,socket_dir=None,name=None):
         if names:columns[table]=[P.valid_name(name) for name in names]
     before=P.business_hashes(db,user,columns)
     scalar=P.scalar_state(db,user);audit=P.audit_state(db,user)
-    visible_before=C.marker_json(cli(BASE,config,data,MENU_SNAPSHOT,socket_dir=socket_dir),'MENU_SCOPE_JSON:')
+    observed_before=C.marker_json(cli(BASE,config,data,MENU_SNAPSHOT,socket_dir=socket_dir),'MENU_SCOPE_JSON:')
+    baseline_probe=cli(BASE,config,data,canonical_menu_snapshot_code(),socket_dir=socket_dir)
+    visible_before=C.marker_json(baseline_probe,'MENU_SCOPE_JSON:')
+    index_probe=C.marker_json(baseline_probe,'MENU_INDEX_PROBE_JSON:')
     start=R.sql(db,user,"SELECT timezone('UTC',clock_timestamp())::text")
     cli(R.IMAGE,config,data,socket_dir=socket_dir,name=name,update=True)
     end=R.sql(db,user,"SELECT timezone('UTC',clock_timestamp())::text")
@@ -252,9 +320,11 @@ def upgrade_checked(db,user,config,data,socket_dir=None,name=None):
     if P.business_hashes(db,user,columns)!=before:raise RuntimeError('Original business values or custom fields changed')
     P.check_scalar(scalar,P.scalar_state(db,user))
     visible_after=C.marker_json(cli(R.IMAGE,config,data,MENU_SNAPSHOT,socket_dir=socket_dir),'MENU_SCOPE_JSON:')
-    if visible_before!=visible_after:
-        P.save(R.WORK/('menu-mismatch-'+uuid.uuid4().hex[:12]+'.private.json'),{'before':visible_before,'after':visible_after})
-        raise RuntimeError('Existing user menu/action reachability changed beyond the four affected grouping containers')
+    try:
+        recovered=compare_menu_scopes(observed_before,visible_before,visible_after,index_probe)
+    except RuntimeError:
+        P.save(R.WORK/('menu-mismatch-'+uuid.uuid4().hex[:12]+'.private.json'),{'before':visible_before,'after':visible_after,'observed_before':observed_before,'baseline_index_probe':index_probe})
+        raise
     R.phase('existing menu actions preserved for %d internal users' % len(visible_before))
     forms=C.marker_json(cli(R.IMAGE,config,data,FORM_CHECK,socket_dir=socket_dir),'FORM_NAV_JSON:')
     # The authorized demo enrichment is separate from module migrations: the
@@ -286,7 +356,7 @@ print('SHOWCASE_JSON:'+json.dumps(summary,sort_keys=True))
 '''.replace('SOURCE',repr(source))
     showcase=C.marker_json(cli(R.IMAGE,config,data,code,socket_dir=socket_dir),'SHOWCASE_JSON:')
     return {**forms,'existing_user_action_scope_preserved_before_explicit_demo_feature_enablement':True,
-            'internal_users_checked':len(visible_before),'showcase':showcase}
+            'internal_users_checked':len(visible_before),'baseline_index_probe':index_probe,'recovered_preexisting_shortcuts':recovered,'showcase':showcase}
 
 
 def main():

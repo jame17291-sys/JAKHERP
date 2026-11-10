@@ -1,0 +1,13 @@
+{
+  "users_checked": 27,
+  "affected_users_after_canonical_comparison": 0,
+  "baseline_index_probe": {
+    "invalid_paths_before": 22,
+    "policy_unchanged": true,
+    "rollback_verified": true
+  },
+  "recovered_preexisting_shortcuts": 14,
+  "canonical_matches_healthy_original": true,
+  "probe_persisted_changes": false,
+  "scope": "isolated local synthetic fixture with deliberately damaged Fleet subtree paths; hosted result pending"
+}

@@ -142,3 +142,37 @@ class PublicFormUpdate(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(len(result.stdout.splitlines()),len(expected))
         self.assertTrue(all(line.endswith(': OK') for line in result.stdout.splitlines()),result.stdout)
+
+    def test_stale_index_recovery_requires_exact_canonical_action_scope(self):
+        old={'2':[[10,'ir.actions.client',20]]}
+        canonical={'2':[[10,'ir.actions.client',20],[11,'ir.actions.act_window',21]]}
+        probe={'invalid_paths_before':3,'policy_unchanged':True,'rollback_verified':True}
+        self.assertEqual(M.compare_menu_scopes(old,canonical,canonical,probe),1)
+        for candidate in (old,{'2':canonical['2']+[[12,'ir.actions.client',22]]}):
+            with self.assertRaises(RuntimeError):M.compare_menu_scopes(old,canonical,candidate,probe)
+
+    def test_index_probe_does_not_allow_a_policy_change_or_missing_rollback(self):
+        old={'2':[[10,'ir.actions.client',20]]}
+        expanded={'2':old['2']+[[11,'ir.actions.act_window',21]]}
+        for probe in ({'invalid_paths_before':0,'policy_unchanged':True,'rollback_verified':True},
+                      {'invalid_paths_before':2,'policy_unchanged':False,'rollback_verified':True},
+                      {'invalid_paths_before':2,'policy_unchanged':True,'rollback_verified':False}):
+            with self.assertRaises(RuntimeError):M.compare_menu_scopes(old,expanded,expanded,probe)
+        with self.assertRaises(RuntimeError):
+            M.compare_menu_scopes(expanded,old,old,{'invalid_paths_before':2,'policy_unchanged':True,'rollback_verified':True})
+
+    def test_canonical_probe_always_rolls_back_and_keeps_regular_snapshot_read_only(self):
+        import ast
+        code=M.canonical_menu_snapshot_code();tree=ast.parse(code)
+        self.assertIn('SET TRANSACTION READ ONLY',M.MENU_SNAPSHOT)
+        blocks=[n for n in ast.walk(tree) if isinstance(n,ast.Try)]
+        self.assertTrue(blocks)
+        self.assertIn('ROLLBACK TO SAVEPOINT jakh_menu_index_probe',ast.unparse(ast.Module(body=blocks[0].finalbody,type_ignores=[])))
+        self.assertNotIn('.commit(',code)
+        self.assertNotIn('.write(',code)
+
+    def test_unverified_r22_is_refused_without_inspecting_or_adopting_it(self):
+        with patch.object(M.P,'exists',side_effect=lambda name:name=='jakh-demo-r22-live'),patch.object(M.R,'inspect') as inspect:
+            with self.assertRaisesRegex(RuntimeError,'R22 has no verified acceptance receipt'):
+                M.select_parent(Path('/unneeded'))
+            inspect.assert_not_called()

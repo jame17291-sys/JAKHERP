@@ -4,7 +4,7 @@
   "native_failed": 0,
   "native_errors": 0,
   "bilingual_report_views": 8,
-  "publication_controller_tests": 54,
+  "publication_controller_tests": 59,
   "diagnostic_tests": 5,
   "compiled_scroll_tests": 7,
   "actual_rtl_tests": 6,
@@ -16,5 +16,6 @@
     "construction_overview"
   ],
   "hosted_receipt_received": false,
-  "signed_in_visual_acceptance": false
+  "signed_in_visual_acceptance": false,
+  "canonical_menu_probe": "native damaged-index reproduction passed; 27 users, exact rollback, zero policy differences; hosted verification pending"
 }
