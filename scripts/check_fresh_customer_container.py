@@ -5,6 +5,7 @@ project and private work directory. Retains volumes/backups; stops its own servi
 No production secrets, gateway routing, cloud credentials or demo reset are used.
 """
 import argparse
+import ast
 import hashlib
 import ipaddress
 import json
@@ -66,12 +67,26 @@ def digest(path):
     return value.hexdigest()
 
 
+def source_addon_versions():
+    """Compare CI's newly built image with its exact checkout, not an old release."""
+    versions={}
+    for manifest in sorted((ROOT/'addons').glob('*/__manifest__.py')):
+        value=ast.literal_eval(manifest.read_text())['version']
+        if not isinstance(value,str) or not value:
+            raise ValueError('Expected an explicit source addon version')
+        versions[manifest.parent.name]=value
+    if not versions:
+        raise ValueError('No maintained source addon manifests found')
+    return versions
+
+
 def verify_candidate(image):
     sys.path.insert(0,str(ROOT/'deploy/release'))
-    from build_demo_candidate import CHECK, VERSIONS
+    from build_demo_candidate import CHECK
+    versions=source_addon_versions()
     base=['docker','run','--rm','--pull','never','--network','none','--user','101:101','--entrypoint','python',image]
     checked(base+['-m','pip','--disable-pip-version-check','--no-cache-dir','check'],stdout=sys.stderr)
-    checked(base+['-c',CHECK,json.dumps(VERSIONS)],stdout=sys.stderr)
+    checked(base+['-c',CHECK,json.dumps(versions)],stdout=sys.stderr)
 
 
 def run(image):

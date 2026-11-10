@@ -261,3 +261,22 @@ customer data and current logs are outside this cleanup. Cleanup failure retains
 material and reports a warning; it never rolls back committed R19. The controller
 supports `cleanup --work public-r19-live-HEX12` for a reviewed retry. Cloud recovery
 archives contain secrets/data and must remain private; none belong in GitHub.
+
+
+## GitHub run 42781564700: onboarding version assertion
+
+The authenticated run summary showed five successful jobs, including native
+regression. Customer onboarding ran for 5m59s and failed in its runtime version
+assertion: actual `jakh_operations` 20.0.6.20.0, expected 20.0.6.19.0. This run
+was not refused for a minutes quota or account lockout. Remaining account billing
+allowance has not been verified; the owner's conditional repository relocation
+has not been applied on the basis of this assertion failure.
+
+The fresh-customer checker now compares every maintained addon version with the
+exact checkout used to build the candidate image. The historical pinned R17
+builder retains its original source/version expectations. Runtime closure,
+engine/PDF versions, pip checks and mismatch rejection remain enforced. Portable
+regressions cover source-version advancement and missing manifest refusal. Full
+fresh-customer Docker acceptance still requires the next Linux CI run; local
+portable tests are not that acceptance. The running VM publication job uses its
+already packaged immutable source and is unaffected by this CI-only fix.

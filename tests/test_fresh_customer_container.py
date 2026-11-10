@@ -2,10 +2,12 @@
 import importlib.util
 from pathlib import Path
 import subprocess
+import sys
 import unittest
 from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'deploy/release'))
 SPEC=importlib.util.spec_from_file_location('fresh_container',ROOT/'scripts/check_fresh_customer_container.py')
 M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
 
@@ -46,3 +48,23 @@ class FreshCustomerContainer(unittest.TestCase):
         with patch.object(M,'verify_candidate',side_effect=RuntimeError('integrity failed')), patch.object(M.Path,'mkdir') as mkdir:
             with self.assertRaisesRegex(RuntimeError,'integrity failed'):M.run('sha256:'+'a'*64)
             mkdir.assert_not_called()
+
+    def test_image_versions_follow_exact_checkout_instead_of_archived_release(self):
+        import json,tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            manifest=root/'addons/jakh_operations/__manifest__.py'
+            manifest.parent.mkdir(parents=True)
+            manifest.write_text("{'version':'20.0.6.21.0'}")
+            with patch.object(M,'ROOT',root),patch.object(M,'checked') as checked:
+                M.verify_candidate('sha256:'+'a'*64)
+                arguments=checked.call_args_list[-1].args[0]
+                self.assertEqual(json.loads(arguments[-1]),{'jakh_operations':'20.0.6.21.0'})
+                self.assertIn('assert actual == version',arguments[-2])
+                self.assertIn('verify_runtime(root)',arguments[-2])
+
+    def test_missing_manifest_inventory_refuses_before_docker(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory,patch.object(M,'ROOT',Path(directory)),patch.object(M,'checked') as checked:
+            with self.assertRaisesRegex(ValueError,'No maintained'):M.verify_candidate('sha256:'+'a'*64)
+            checked.assert_not_called()
