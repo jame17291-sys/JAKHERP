@@ -3763,3 +3763,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
 msgid "Induction records"
 msgstr "سجلات التعريف"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.project_journey
+msgid "Workflow"
+msgstr "سير العمل"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.project_journey
+msgid "Location"
+msgstr "الموقع"

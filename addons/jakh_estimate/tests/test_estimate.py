@@ -29,6 +29,32 @@ class TestEstimateWorkflow(TransactionCase):
         estimate.with_user(self.manager).action_approve()
         return estimate.with_user(self.manager)
 
+    def test_opportunity_shortcuts_open_only_its_awarded_records(self):
+        lead = self.env['crm.lead'].with_user(self.manager).create({'name': 'Linked award', 'type': 'opportunity', 'partner_id': self.partner.id, 'company_id': self.company.id})
+        estimate = self._estimate()
+        estimate.write({'opportunity_id': lead.id})
+        estimate = self._approve(estimate)
+        estimate.action_handover()
+        contract = self.env['jakh.project.contract'].with_user(self.manager).search([('project_id', '=', estimate.project_id.id)])
+        self.assertEqual(len(contract), 1)
+        self.assertEqual(lead.jakh_linked_project_count, 1)
+        self.assertEqual(lead.jakh_linked_contract_count, 1)
+        self.assertEqual(lead.action_jakh_linked_projects()['res_id'], estimate.project_id.id)
+        self.assertEqual(lead.action_jakh_linked_contracts()['res_id'], contract.id)
+        unrelated = self.env['crm.lead'].with_user(self.manager).create({'name': 'Unrelated opportunity', 'type': 'opportunity', 'company_id': self.company.id})
+        self.assertEqual(unrelated.jakh_linked_project_count, 0)
+        self.assertEqual(unrelated.jakh_linked_contract_count, 0)
+        self.assertFalse(self.env['jakh.project.contract'].search(unrelated.action_jakh_linked_contracts()['domain']))
+        self.assertEqual(estimate.sale_order_id.state, 'draft', 'Navigation must not confirm an order')
+        self.assertEqual(contract.state, 'draft', 'Navigation must not approve a contract')
+
+    def test_opportunity_shortcuts_preserve_source_read_access(self):
+        lead = self.env['crm.lead'].with_user(self.manager).create({'name': 'Restricted source', 'type': 'opportunity', 'company_id': self.company.id})
+        public = self.env.ref('base.public_user')
+        for method in ('action_jakh_linked_contracts', 'action_jakh_linked_projects'):
+            with self.subTest(method=method), self.assertRaises(AccessError):
+                getattr(lead.with_user(public), method)()
+
     def test_dashboard_counts_and_opens_estimates_in_review(self):
         dashboard = self.env['jakh.dashboard'].with_user(self.manager)
         action = 'jakh_estimate.action_estimate'

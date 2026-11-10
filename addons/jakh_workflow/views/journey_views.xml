@@ -1,4 +1,17 @@
 <odoo>
-  <record id="project_journey" model="ir.ui.view"><field name="name">project.project.jakh.journey</field><field name="model">project.project</field><field name="inherit_id" ref="project.edit_project"/>
-    <field name="arch" type="xml"><xpath expr="//div[hasclass('oe_title')]" position="before"><field name="jakh_journey" widget="jakh_journey" nolabel="1"/></xpath></field></record>
+  <record id="project_journey" model="ir.ui.view">
+    <field name="name">project.project.jakh.journey</field><field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes"><attribute name="class" add="jakh-project-form" separator=" "/></xpath>
+      <xpath expr="//notebook" position="inside">
+        <xpath expr="//page[@name='map']" position="move"/>
+        <page string="Workflow" name="jakh_workflow"><field name="jakh_journey" widget="jakh_journey" nolabel="1"/></page>
+      </xpath>
+      <xpath expr="//page[@name='map']" position="attributes"><attribute name="string">Location</attribute></xpath>
+      <xpath expr="//field[@name='google_map_iframe']" position="replace">
+        <div class="jakh-project-location"><field name="google_map_iframe" nolabel="1"/></div>
+      </xpath>
+    </field>
+  </record>
 </odoo>

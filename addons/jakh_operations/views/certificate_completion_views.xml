@@ -2,7 +2,13 @@
   <record id="contract_certificate_review_form" model="ir.ui.view">
     <field name="name">jakh.project.contract.certificate.review.form</field><field name="model">jakh.project.contract</field>
     <field name="inherit_id" ref="jakh_operations.contract_form"/>
-    <field name="arch" type="xml"><xpath expr="//field[@name='finance_approved_by']" position="after"><field name="certificate_review_policy" readonly="state != 'draft'"/><field name="certificate_independent_review" readonly="state != 'draft'"/><div class="alert alert-warning" role="status" invisible="certificate_independent_review">This contract uses role-based approval. A user with several roles may complete several stages. Enable independent review before activation when separate people must approve.</div></xpath></field>
+    <field name="arch" type="xml"><xpath expr="//sheet/group[1]" position="after">
+      <group string="Certificate approvals" name="certificate_approvals" col="2">
+        <field name="certificate_review_policy" readonly="state != 'draft'"/>
+        <field name="certificate_independent_review" readonly="state != 'draft'"/>
+        <div class="text-muted" colspan="2" invisible="certificate_independent_review">Role-based review: one person may approve multiple stages. Require different people before activating the contract if independent reviewers are needed.</div>
+      </group>
+    </xpath></field>
   </record>
   <record id="certificate_completion_form" model="ir.ui.view">
     <field name="name">jakh.payment.certificate.completion.form</field><field name="model">jakh.payment.certificate</field>

@@ -9,10 +9,10 @@
         <button name="action_jakh_tender_won" type="object" string="Tender won" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
         <button name="action_jakh_tender_lost" type="object" string="Tender lost" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
       </xpath>
-      <xpath expr="//div[hasclass('oe_title')]" position="before">
-        <field name="jakh_journey" widget="jakh_journey" nolabel="1" invisible="type != 'opportunity'"/>
-      </xpath>
       <xpath expr="//notebook" position="inside">
+        <page string="Workflow" name="jakh_workflow" invisible="type != 'opportunity'">
+          <field name="jakh_journey" widget="jakh_journey" nolabel="1"/>
+        </page>
         <page string="Tender" name="jakh_tender" invisible="type != 'opportunity'">
           <group>
             <group string="Tender"><field name="jakh_is_tender"/><field name="jakh_tender_reference"/><field name="jakh_submission_deadline"/><field name="jakh_estimator_id"/><field name="jakh_tender_status"/></group>

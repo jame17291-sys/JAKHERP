@@ -1,0 +1,89 @@
+"""Publication invariants for the small form/navigation overlay."""
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import tempfile
+import types
+import unittest
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'deploy/release'))
+SPEC=importlib.util.spec_from_file_location('public_form_update',ROOT/'deploy/release/update_public_form_navigation.py')
+M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
+
+class PublicFormUpdate(unittest.TestCase):
+    def test_child_guard_preserves_engine_and_security_and_changes_only_release_identity(self):
+        before=(ROOT/'deploy/release/public_r19_launcher.py').read_text()
+        after=M.updated_guard(before,'sha256:'+'a'*64)
+        scope={};exec(compile(after,'<guard>','exec'),scope)
+        self.assertEqual(scope['IMAGE'],'sha256:'+'a'*64)
+        self.assertEqual(scope['RELEASE'],M.RELEASE)
+        self.assertEqual(scope['ENTRY_SHA256'],M.P.guard.ENTRY_SHA256)
+        self.assertEqual(scope['VERSIONS'],{**M.P.guard.VERSIONS,**M.VERSIONS})
+        self.assertIn('Private preview/probe accounts cannot be promoted',after)
+        with self.assertRaises(RuntimeError):M.updated_guard(before.replace(M.BASE,'other'),'sha256:'+'a'*64)
+
+    def test_overlay_json_is_valid_and_inventory_hashes_cover_every_replaced_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);runtime=root/'runtime';runtime.mkdir()
+            files=[]
+            for name in M.FILES:
+                p=runtime/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('parent')
+                files.append({'path':name,'bytes':6,'sha256':hashlib.sha256(b'parent').hexdigest()})
+            manifest=runtime/'runtime-manifest.json';manifest.write_text(json.dumps({'files':files}))
+            def verify(path):
+                doc=json.loads((path/'runtime-manifest.json').read_text())
+                for row in doc['files']:
+                    data=(path/row['path']).read_bytes()
+                    self.assertEqual(row['sha256'],hashlib.sha256(data).hexdigest())
+                return doc,[]
+            fake=types.SimpleNamespace(verify_runtime=verify,root_module_names=lambda p:set(),transform_python=lambda data,*a:(data,False))
+            def run(*args,**kwargs):
+                if args[:2]==('docker','build'):
+                    context=args[-1]
+                    for name in M.FILES:(runtime/name).write_bytes((context/name).read_bytes())
+                    program=(context/'overlay.py').read_text().replace("Path('/opt/jakh-runtime')",'Path('+repr(str(runtime))+')')
+                    with patch.dict(sys.modules,{'build_framework_fork':fake}),patch.object(sys,'argv',['overlay.py','apply']):
+                        exec(compile(program,'<overlay>','exec'),{})
+                if args[:3]==('docker','image','inspect'):return ('sha256:'+'a'*64+'\n').encode()
+                return b''
+            with patch.object(M.R,'run',side_effect=run):
+                image,hashes=M.build_overlay(ROOT,root,'b'*40)
+            self.assertEqual(image,'sha256:'+'a'*64)
+            self.assertEqual(set(hashes),set(M.FILES))
+            self.assertEqual(len(json.loads(manifest.read_text())['sourceOverlays']),1)
+
+    def test_overlay_inputs_are_only_the_three_reviewed_addons(self):
+        self.assertEqual(len(M.FILES),13)
+        self.assertEqual({Path(name).parts[1] for name in M.FILES},set(M.VERSIONS))
+        self.assertFalse(any('/security/' in n or '/migrations/' in n for n in M.FILES))
+
+    def test_compile_check_exercises_both_languages_without_business_writes(self):
+        self.assertIn("('en_US','ar_001')",M.FORM_CHECK)
+        self.assertIn('SET TRANSACTION READ ONLY',M.FORM_CHECK)
+        self.assertNotIn('.sudo(',M.FORM_CHECK)
+        self.assertNotIn('.write(',M.FORM_CHECK)
+
+    def test_transport_pins_every_source_and_control_file(self):
+        import re
+        script=(ROOT/'deploy/release/run_public_form_navigation.sh').read_text()
+        pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^"]+)"',script)
+        self.assertEqual(len(pins),25)
+        for sha,path in pins:
+            with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
+        self.assertIn('StandardOutput=journal',script)
+        self.assertNotIn('--pipe',script)
+
+    def test_transport_passes_the_validated_ref_to_a_syntactically_valid_remote_shell(self):
+        import os,subprocess
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);capture=root/'capture.json'
+            (root/'git').write_text('#!/bin/sh\nexit 0\n');(root/'git').chmod(0o755)
+            (root/'gcloud').write_text('#!'+sys.executable+'\nimport json,sys,os\nopen(os.environ["JAKH_CAPTURE"],"w").write(json.dumps(sys.argv[1:]))\n');(root/'gcloud').chmod(0o755)
+            ref='b'*40
+            env={**os.environ,'PATH':str(root)+os.pathsep+os.environ['PATH'],'JAKH_CAPTURE':str(capture)}
+            subprocess.run(['bash',str(ROOT/'deploy/release/run_public_form_navigation.sh'),ref],env=env,check=True)
+            arguments=json.loads(capture.read_text());remote=arguments[arguments.index('--command')+1]
+            self.assertIn('--source "'+ref+'"',remote)
+            subprocess.run(['bash','-n'],input=remote,text=True,check=True)

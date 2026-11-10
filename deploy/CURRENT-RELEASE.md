@@ -1,5 +1,7 @@
 # Current source and hosted-release handover
 
+Source-only follow-up: [form simplification and direct CRM shortcuts](../handover/form-navigation-2026-11-10/README.md) are tested and packaged for R20. Hosted application is pending its owner-run receipt; the accepted live release below is R19.
+
 ## Public R19 is live — verified 10 November 2026
 
 The final owner-run publication receipt reports `passed: true`, release

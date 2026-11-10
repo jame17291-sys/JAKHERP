@@ -1,0 +1,28 @@
+{
+  "scope": "New restored local fictional fixture; no retained/live database modified",
+  "native_shortcut_acl_tests": {
+    "run": 2,
+    "failed": 0,
+    "errors": 0
+  },
+  "native_compiled_forms_and_lists": 8,
+  "hosted_bilingual_check_payload": {
+    "compiled_owner_forms": 8,
+    "languages": [
+      "en_US",
+      "ar_001"
+    ],
+    "actual_arabic_workflow_location_labels": true,
+    "journeys_secondary": true,
+    "map_not_first": true,
+    "approval_guidance_full_width": true,
+    "direct_link_actions": true
+  },
+  "portable_view_tests": 4,
+  "release_guard_tests": 52,
+  "project_workspace_frontend_suite": "passed",
+  "scss": "libsass compile passed",
+  "rtlcss": "actual bundled 4.3.0 compile passed; map height 280 px",
+  "hosted_update_accepted": false,
+  "browser_acceptance_completed": false
+}

@@ -4805,3 +4805,36 @@ msgstr "٣. مراجعة الأدلة قبل إنشاء مسودة بنود جد
 #: model:ir.model,name:jakh_estimate.model_jakh_boq_source_document
 msgid "BOQ source document evidence"
 msgstr "أدلة مستندات مصدر جدول الكميات"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Workflow"
+msgstr "سير العمل"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_jakh_estimates
+msgid "Contracts"
+msgstr "العقود"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_jakh_estimates
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/crm_lead.py:0
+msgid "Awarded projects"
+msgstr "المشاريع المسندة"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/crm_lead.py:0
+msgid "Project contracts"
+msgstr "عقود المشاريع"
+
+#. module: jakh_estimate
+#. odoo-python
+#: code:addons/jakh_estimate/models/crm_lead.py:0
+msgid "Unsupported linked document."
+msgstr "المستند المرتبط غير مدعوم."

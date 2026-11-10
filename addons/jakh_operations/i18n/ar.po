@@ -25463,3 +25463,26 @@ msgid ""
 msgstr ""
 "بانتظار اعتماد المالية. راجع الكميات التراكمية والحالية. تُحسب المبالغ "
 "المعتمدة عند الاعتماد؛ ولا يؤدي هذا التقديم إلى ترحيل فاتورة أو قيد محاسبي."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_certificate_review_form
+msgid "Certificate approvals"
+msgstr "اعتمادات المستخلصات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_certificate_review_form
+msgid ""
+"Role-based review: one person may approve multiple stages. Require different"
+" people before activating the contract if independent reviewers are needed."
+msgstr ""
+"مراجعة حسب الأدوار: يمكن لشخص واحد اعتماد عدة مراحل. اشترط أشخاصاً مختلفين "
+"قبل تفعيل العقد إذا كانت المراجعة المستقلة مطلوبة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_form
+msgid ""
+"Finance approves the accounts, taxes and deduction limits before activation."
+" The advance limit is not a record of payment received."
+msgstr ""
+"تعتمد المالية الحسابات والضرائب وحدود الاستقطاعات قبل التفعيل. حد الدفعة "
+"المقدمة لا يُعد إثباتاً لاستلام مبلغ."

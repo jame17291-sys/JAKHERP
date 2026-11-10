@@ -1,5 +1,16 @@
 # JAKH ERP — continuation instructions
 
+## Pending hosted form/navigation update — 10 November 2026
+
+The owner requested removing duplicate opening journey cards, direct opportunity
+contract/project shortcuts, compact approval guidance and a secondary bounded map.
+Source and native/bilingual checks are complete; see
+`handover/form-navigation-2026-11-10/README.md`. Operations 6.21.0, estimate 2.6.0,
+workflow 2.11.0 are the new source versions. The owner-run R20 overlay/rehearsal/
+cutover package is ready. Do not claim these changes live before its receipt;
+the accepted public image/release below remains R19 until then.
+
+
 ## Public R19 is live — verified 10 November 2026
 
 The final owner-run publication receipt reports `passed: true`, release
