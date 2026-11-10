@@ -210,3 +210,54 @@ category. Seven candidate tests pass, including the 0600-source/0400-copy
 ownership regression and diagnostic redaction. Hosted confirmation remains
 pending; retry only the candidate check on the retained copy, not recovery or
 the native schema upgrade.
+
+
+## 10 November: hosted candidate passed; actual publication controller prepared
+
+The owner supplied successful `f4e9380` candidate output (sanitized receipt:
+`candidate-readiness-20261110.json`). Original SQL role, owner, startup guard,
+five native forms, governed English/Arabic PDFs and custom-field/view preservation
+passed. Warm native dashboard medians were R14 172.34 ms and R19 174.31 ms.
+These are bounded server checks, not signed-in browser or capacity/SLA acceptance.
+Public R19 publication has **not** yet been evidenced.
+
+`run_public_r19_publish.sh FULL_COMMIT` packages eleven checksum-pinned files and
+runs `publish_public_r19.py publish` under systemd on the exact VM. This is an
+actual authorized publication job, not another rehearsal. It backs up and reads
+back immutable R14/R19/PostgreSQL images and private launch controls before
+maintenance. It then pauses only public ERP/PDF, takes and cloud-verifies a fresh
+cold PostgreSQL/files pair, upgrades the original public volumes with the accepted
+image, and tests preserved original values, custom stored fields/views, bounded
+native audit backfills, owner forms, HTTP/evented, PDF authentication and timing.
+Sample refinement uses only the marked sample company; it keeps existing tasks,
+users and financial facts. The private review account is never copied live.
+
+The job creates a matching R19 nightly golden copy, restores it on the disposable
+original-role environment and checks its startup guard, then performs daily cloud
+backup/restore. It attaches the public alias last and reloads the unchanged nginx
+configuration to refresh Docker DNS. Website/OPS identities are checked and their
+containers remain running. Original active timers resume; new app/PDF restart
+policies and container log limits are explicit. Public result remains
+`browser_acceptance_completed=false` until actual browser checks are recorded.
+
+Failure before commit removes only this job's identified candidate containers,
+retains failed-candidate state, physically restores the matched original pair
+when the database changed, restores backup helper/golden pointer and starts R14.
+It does not downgrade an upgraded database in place. The exact root printed as
+`release journal` contains `state.private.json` and recovery files. If the SSH
+viewer disconnects, do not start a second publication: the systemd unit continues.
+Use `systemctl status UNIT --no-pager` or its journal to inspect the existing job.
+For an interrupted uncommitted job, run the printed tools controller with
+`rollback --work public-r19-live-HEX12`; a committed release refuses this rollback.
+A future live-data rollback requires fresh review to retain later user writes.
+
+After commit, `cleanup_public_history.py` privately archives, uploads and verifies
+eligible old demo controls/container logs and cold preview/verification copies
+before removing them. All remaining mounts, service/config references, active
+services, named volumes and R14 fast rollback remain protected. The redundant
+445 MB base-image transfer is removed only after verified offsite storage.
+Unreferenced retired images and known empty test networks are eligible; OPS,
+customer data and current logs are outside this cleanup. Cleanup failure retains
+material and reports a warning; it never rolls back committed R19. The controller
+supports `cleanup --work public-r19-live-HEX12` for a reviewed retry. Cloud recovery
+archives contain secrets/data and must remain private; none belong in GitHub.

@@ -1,0 +1,27 @@
+{
+  "stage": "r19-original-role-candidate-readiness",
+  "evidence": "Owner-supplied Cloud Shell output, 10 November 2026, service jakh-r19-candidate-check-20261110T065627",
+  "source": "f4e938042045f87077274d4a265fa19bc33422cd",
+  "passed": true,
+  "image": "sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a",
+  "other_original_business_fields_unchanged": true,
+  "studio_manual_fields_and_published_views_unchanged": true,
+  "new_public_guard_verified": true,
+  "native_owner_forms": 5,
+  "login_status": 200,
+  "evented_ready": true,
+  "governed_pdf_bytes": {
+    "en_US": 70973,
+    "ar_001": 99638
+  },
+  "pdf_refuses_without_token": true,
+  "native_dashboard_median_ms": {
+    "r14": 172.34,
+    "r19": 174.31
+  },
+  "performance_scope": "ordinary owner, retained companies, shared ORM process/cache, one warmup then three reads; not browser or SLA evidence",
+  "existing_owner_password_login_tested": false,
+  "browser_acceptance_completed": false,
+  "public_cutover_performed": false,
+  "public_services_changed": false
+}
