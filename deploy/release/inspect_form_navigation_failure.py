@@ -54,7 +54,25 @@ actions={}
 for model in sorted({row[1] for rows in result.values() for row in rows}):
     action_ids=sorted({row[2] for rows in result.values() for row in rows if row[1]==model})
     for key,value in env[model].browse(action_ids).get_external_id().items():actions[model+':'+str(key)]=value or '<unmapped action>'
-print('MENU_REVIEW_JSON:'+json.dumps({'users':result,'menus':menus,'actions':actions},sort_keys=True))
+roots=('jakh_core.menu_area_sales','jakh_core.menu_area_people','jakh_core.menu_area_productivity','jakh_core.menu_area_projects','jakh_estimate.menu_estimates')
+layout={}
+for xmlid in roots:
+    menu=env.ref(xmlid,raise_if_not_found=False)
+    if not menu:layout[xmlid]={'exists':False};continue
+    layout[xmlid]={'exists':True,'active':menu.active,'parent':menu.parent_id.get_external_id().get(menu.parent_id.id,False),
+        'action':menu.action.get_external_id().get(menu.action.id,False) if menu.action else False,
+        'groups':sorted(menu.group_ids.get_external_id().values())}
+visibility={}
+for person in people:
+    scoped=api.Environment(cr,person.id,{'allowed_company_ids':person.company_ids.ids,'lang':'en_US'},su=False)
+    model=scoped['ir.ui.menu'];allowed=set(model._visible_menu_ids());hidden=set(model._load_menus_blacklist())
+    flags=[]
+    for xmlid in roots:
+        menu=scoped.ref(xmlid,raise_if_not_found=False)
+        flags.append([xmlid,bool(menu and menu.id in allowed),bool(menu and menu.id in hidden)])
+    key=json.dumps(flags,sort_keys=True);visibility[key]=visibility.get(key,0)+1
+print('MENU_REVIEW_JSON:'+json.dumps({'users':result,'menus':menus,'actions':actions,'layout':layout,
+    'root_visibility':[{'users':count,'roots':json.loads(key)} for key,count in sorted(visibility.items())]},sort_keys=True))
 ''')
 
 
@@ -108,7 +126,18 @@ def main():
         for name,image in protected.items():
             info=R.inspect(name)
             if info['Image']!=image or not info['State']['Running']:raise RuntimeError('Public service identity/running state differs after private inspection')
-        P.save(work/'summary.private.json',result);print(json.dumps(result,indent=2),flush=True)
+        P.save(work/'summary.private.json',result)
+        # Compact source-only metadata avoids another truncated terminal tail.
+        counts={}
+        for group in result['differences']:
+            for direction in ('removed','added'):
+                for menu,_model,_action in group[direction]:
+                    counts[(direction,menu)]=counts.get((direction,menu),0)+group['users']
+        concise={'stage':result['stage'],'users_checked':result['users_checked'],'affected_users':result['affected_users'],
+                 'menu_counts':[[direction,menu,count] for (direction,menu),count in sorted(counts.items())],
+                 'layout_before':answer['before'].get('layout'), 'layout_after':answer['after'].get('layout'),
+                 'root_visibility_after':answer['after'].get('root_visibility'),'public_services_changed':False}
+        P.save(work/'layout-summary.private.json',concise);print(json.dumps(concise,separators=(',',':')),flush=True)
     finally:
         for name in containers:
             if P.exists(name) and R.inspect(name)['Config'].get('Labels',{}).get('jakh.menu-review')==work.name:R.run('docker','rm','-f',name)

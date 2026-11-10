@@ -97,3 +97,20 @@ container stop/start/restart. All five diagnostic tests and transport hashes pas
 The initial diagnostic created no comparison database and changed no public ERP.
 Its startup failure does not resolve the original menu-access difference; rerun
 only the corrected diagnostic, not the publication controller.
+
+### Hosted menu comparison and focused layout review
+
+The corrected diagnostic completed successfully. The owner-returned summary
+shows only removals, including tender/estimating, employee services, timesheets,
+calendar and discussions for multiple role sets. The local 27-user old-to-new
+parent comparison was insufficient to establish hosted acceptance. A second
+fresh native test now explicitly initialized all installed JAKH addons from R19
+source 2035dec, captured menus, replaced source, upgraded only the five R21 addons
+and captured menus again. It still reported 27 users / zero differences; see
+local-phased-upgrade.json. Do not infer a hosted fix from this local result.
+
+The extended diagnostic reports the affected headings' active status, parent,
+action and group XMLIDs, plus aggregate native-visible/blacklisted flags. Its
+read-only payload was executed successfully on the fresh native fixture. Output
+is compact to avoid another journal-tail truncation. No permissions, access
+guards or product behavior were changed while this difference remains unresolved.

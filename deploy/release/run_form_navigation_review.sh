@@ -55,7 +55,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/form-navigation-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
-      "774562e7719dff17d3e8691bfd637987368056c75e37ad004cd6ed24bd9e6df6" "$JAKH_FORM_TOOLS/deploy/release/inspect_form_navigation_failure.py" \
+      "81fe8de5f99cbc945563036885f986253d7e2fd25902bbcc86b8f83fe5abe896" "$JAKH_FORM_TOOLS/deploy/release/inspect_form_navigation_failure.py" \
       "a2bf0f789c7c3e7b00ed4e65bc478a6113cc71e627e5446268a04e44c0a0a93e" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "137b42b86a065e074d25653d6c4442802fb7fb25e176e4691b8a058155e249e6" "$JAKH_FORM_TOOLS/deploy/release/cleanup_public_history.py" \

@@ -1,0 +1,13 @@
+{
+  "scope": "Fresh synthetic local restore; baseline R19 source then update only the five R21 addons",
+  "baseline_source": "2035dec4f0ef2aa418cd2787f602002325f3c17c",
+  "result": {
+    "users_checked": 27,
+    "affected_users": 0,
+    "differences": [],
+    "user_identifiers_or_record_values_printed": false
+  },
+  "extended_read_only_layout_payload": "executed successfully for 27 internal synthetic users",
+  "retained_or_hosted_data_changed": false,
+  "hosted_difference_reproduced": false
+}
