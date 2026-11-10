@@ -1,3 +1,14 @@
+# Deployment hold after owner R22 output
+
+The owner subsequently supplied the older `8fc10b6` R22 run, not R23.
+It failed the isolated menu/action reachability comparison again. No public
+upgrade/cutover was reached. R23 is on hold because it includes that same
+navigation source. The saved reader `inspect_saved_menu_mismatch.py` inspects
+`public-r22-live-b2d28c152157` without rerunning any rehearsal, stopping services
+or copying a database. Do not interpret the local 27-user proof as proof of the
+hosted 38-user state. Earlier parent-path hypothesis has not resolved the hosted
+failure and must not be presented as its confirmed cause.
+
 # Consolidated demo review — source R23
 
 The owner's 10 November messages are one release batch. Last confirmed hosted

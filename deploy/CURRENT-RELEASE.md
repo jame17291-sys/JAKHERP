@@ -1,3 +1,10 @@
+Deployment hold — owner output received after preparing R23: the older R22
+source `8fc10b6` failed its isolated action-scope preservation check under
+`public-r22-live-b2d28c152157` (unit `jakh-form-navigation-20261110T115410`).
+Public database upgrade/cutover were not reached. Do not run R23 until this
+remaining navigation discrepancy is understood; it includes the same grouping
+changes. Use the saved-comparison reader, not another deployment/rehearsal.
+
 Combined source follow-up: [R23 demo review](../handover/demo-review-2026-11-10/README.md)
 includes every recent screenshot issue, the demo completion profile, and all
 pending R21/R22 form/navigation/scroll changes. Hosted execution and browser
