@@ -25,8 +25,8 @@ blocked; VM execution is owner-operated. Preserve the signed-in private tab.
 
 
 GitHub (`jame17291-sys/JAKHERP`, **private**) is the owner-selected canonical
-repository from 10 November 2026. It is being restored from its archived state
-with complete published branches and history, without forced pushes. The former
+repository from 10 November 2026. It has been restored from its archived state
+with all 20 published branches and history verified, without forced pushes. The former
 `JameelKhab/JAKH` remains a fallback; its Actions jobs now fail to start because
 of account billing/spending restrictions. See
 `handover/repository-return-2026-11-10/README.md` for verified migration status.

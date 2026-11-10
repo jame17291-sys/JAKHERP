@@ -23,7 +23,9 @@ secrets, database dumps or filestores belong in this repository. Git refs do not
 transfer GitHub issues/PRs, Actions secrets, repository settings or run history;
 old run links remain authoritative for their original receipts.
 
-Migration is pending until the completion receipt is recorded beside this file.
+Migration of all 20 published branches is verified in `migration-receipt.json`.
+All existing destination branches advanced without rewriting history. Original
+commit IDs remain intact. CI acceptance is recorded separately from source copy.
 The running public R19 VM job is independent and is not restarted by this change.
 After successful migration, an owner can update the existing Cloud Shell checkout
 without deleting/recloning it or disturbing a running release:
