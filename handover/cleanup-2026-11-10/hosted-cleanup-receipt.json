@@ -1,0 +1,10 @@
+{
+  "evidence": "Owner-pasted VM output; cleanup helper at 76cd8526c768ed14c00b2f799fa8d1517a43711f",
+  "eligible_bytes": 177209344,
+  "removed_bytes": 177209344,
+  "complete_archive_verified": true,
+  "partial_matches_retained_prefix": true,
+  "complete_archive_retained": true,
+  "services_changed": false,
+  "current_disk_free_not_measured": true
+}

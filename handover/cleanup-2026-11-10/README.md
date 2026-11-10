@@ -20,8 +20,10 @@ archive's prefix, rejects links or changed files, and refuses any container moun
 covering the partial path, including stopped rollback containers. An unrelated
 file, a full archive or checksum mismatch is retained. Default is report-only;
 `--apply` deletes only the proven partial file. No release directory, image,
-container, log, database, attachment or backup is removed. Report freed bytes
-only after actual owner output; the partial file was not inspected on the VM yet.
+container, log, database, attachment or backup is removed. The owner subsequently ran the pinned helper successfully: 177,209,344 bytes
+(169 MiB) removed. The complete archive checksum and partial-prefix comparison
+passed; the complete archive was retained and services were unchanged. See
+`hosted-cleanup-receipt.json`. Current free disk space was not remeasured.
 
 Validation: three cleanup guard tests and three existing clean-runtime tests pass
 under the project's Python environment. Initial local attempts exposed the Mac
