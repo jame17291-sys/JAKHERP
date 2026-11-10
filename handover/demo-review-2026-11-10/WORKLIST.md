@@ -13,7 +13,8 @@ All source items below are implemented and locally verified as recorded in READM
 - [x] CRM activity analysis: native completed sample interactions without external mail.
 - [x] Demo settings: inspect and enable compatible useful capabilities; record exact changes.
 - [x] Carry forward form fixes: linked CRM records, secondary workflow, compact approval guidance, secondary map.
-- [ ] Hosted navigation access preservation: saved R22 additions reviewed; rolled-back canonical baseline reproduced locally and strict comparison corrected. Hosted 38-user preflight must still pass before publication.
+- [x] Hosted canonical navigation access preservation passed for all 38 internal users at c141f95.
+- [ ] Hosted demo-completion rehearsal failed at a separate CLI step; saved-log reason required before retry.
 - [ ] Hosted backup/restore, nightly reset, speed and signed-in browser acceptance of the combined release (guarded execution still required).
 
 Earlier operational requirements also remain tracked in their existing handovers: pricing/activation, isolated customer provisioning and journey, one computer plus one mobile/tablet session, daily cloud recovery, centrally managed updates and preserved Studio customization. This visual/demo batch must not replace those acceptance requirements.

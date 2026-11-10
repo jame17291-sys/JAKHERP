@@ -1,3 +1,11 @@
+R23 hosted preflight update — owner run at source `c141f95`:
+all transport checks passed; original business/audit checks and canonical menu
+preservation passed for all 38 internal users. The bilingual form check also
+returned before the isolated demo-completion CLI failed. Public upgrade/cutover
+were not reached. Private evidence is in `public-r23-live-085b6f24fe7d`, operation
+`3431b1ab156d43868e601c08cf8640ea`. Hold another deployment until the bounded
+saved-log reader identifies this separate demo-preparation failure.
+
 # Current source and hosted-release handover
 
 Last confirmed public release is R19, as recorded below. The owner-supplied R22

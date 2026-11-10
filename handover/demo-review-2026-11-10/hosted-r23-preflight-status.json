@@ -1,0 +1,12 @@
+{
+  "source": "c141f95c5c5411531154c5d2acc838c8a630b26c",
+  "unit": "jakh-form-navigation-20261110T124453",
+  "users_checked": 38,
+  "menu_actions_preserved": true,
+  "form_check_returned": true,
+  "failed_step": "isolated demo-completion CLI",
+  "public_upgrade_reached": false,
+  "cutover_performed": false,
+  "cause_confirmed": false,
+  "evidence": "owner-supplied terminal output"
+}

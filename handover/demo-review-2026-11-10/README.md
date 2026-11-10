@@ -1,3 +1,14 @@
+# Hosted R23 preflight: menu scope passed; demo completion stopped
+
+The owner-run `c141f95` job `jakh-form-navigation-20261110T124453` passed
+canonical action preservation for all 38 hosted internal users. It also passed
+FORM_CHECK before failing at the separate demo-completion CLI. The trace points
+to `upgrade_checked` line 357, not the earlier menu mismatch. Public upgrade or
+routing were not reached. Do not rerun the whole release to read this error.
+`inspect_demo_showcase_failure.py` reads only the recorded operation log and
+parent status, exporting software frames and whitelisted non-record reasons.
+The cause is unconfirmed until that saved diagnostic is supplied.
+
 The owner also attempted the original R23 command at `a311818`. It stopped
 in checksum validation, before systemd job creation: a blank line terminated a
 continued `printf`. The wrapper is corrected and a regression now executes the
