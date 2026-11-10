@@ -72,3 +72,35 @@ The active nightly golden remains R14. A new public release must replace that
 golden consistently and prove the backup/restore path; active timers alone are
 not successful-backup evidence. Do not increase workers to address an unprofiled
 dashboard request when this host has only two CPUs.
+
+## Original-role recovery rehearsal prepared 10 November
+
+`rehearse_public_r19_recovery.py` is a distinct recovery stage, not the historical
+R15 cutover controller. It briefly stops the original R14 application and its
+PostgreSQL, takes matched physical PG/data archives, and restarts the originals
+in a finally block. It checks the original launcher's restart guard before the
+pause and confirms the original login through the gateway afterward. Reset is
+locked for the operation. No external tablespaces or custom PGDATA are accepted.
+
+After restart it uploads each archive to the existing private backup bucket and
+reads it back for SHA-256 verification. The same PG image recovers an isolated
+physical copy, preserving the original roles, passwords, database owner and ACLs.
+The rehearsal compares original catalog/record fingerprints, upgrades that copy
+with the accepted patched R19 image and the already-tested scoped module plan,
+then compares retained business records, Designer records, manual field identities
+and published custom views. The only permitted original-user field backfill is
+onboarding tours true to false. No preview-only user is copied into public data.
+
+Successful rehearsal deletes only its labelled sandbox containers, network and
+extracted files; matched local/cloud recovery archives and private receipts remain.
+A failure retains evidence and stops its owned sandbox DB. It never changes public
+routing, public schema or the nightly golden pointer. The transport runs it under
+systemd so an SSH disconnect does not stop the operation; progress-output pipe
+failure is handled. Local checks: seven recovery-safety/transport tests, twenty existing scoped
+R19-plan tests and transport shell syntax pass. Hosted recovery is still pending.
+
+The public launcher/cutover, golden replacement, browser/PDF acceptance and speed
+comparison remain dependent release work. Do not announce R19 live after a passing
+recovery-only receipt. Broad historical-folder deletion still requires private
+archival verification and current mount/reference checks; the 169 MiB interrupted
+upload deletion alone does not constitute that broader cleanup.
