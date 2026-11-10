@@ -32,5 +32,15 @@
   "public_website_repository_changed": false,
   "vm_services_changed": false,
   "actions_temporarily_paused_for_bulk_copy": true,
-  "ci_acceptance": "pending current-source dispatch"
+  "ci_acceptance": "pending current-source dispatch",
+  "actions_original_policy_restored": true,
+  "canonical_local_remote": "https://github.com/jame17291-sys/JAKHERP.git",
+  "fallback_local_remote": "previous-origin",
+  "ci_run": {
+    "url": "https://github.com/jame17291-sys/JAKHERP/actions/runs/42787699387",
+    "source": "d9c7c4741eadf77b63cb0c62167a5cd2db97bfd3",
+    "status_observed": "in_progress",
+    "all_six_jobs_started": true,
+    "acceptance": "pending completion"
+  }
 }

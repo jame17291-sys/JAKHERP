@@ -26,6 +26,10 @@ old run links remain authoritative for their original receipts.
 Migration of all 20 published branches is verified in `migration-receipt.json`.
 All existing destination branches advanced without rewriting history. Original
 commit IDs remain intact. CI acceptance is recorded separately from source copy.
+The original Actions policy is restored; all six jobs actually started in
+[current-source run 42787699387](https://github.com/jame17291-sys/JAKHERP/actions/runs/42787699387).
+Their final results remain pending. Local `origin` points to this private
+repository; `previous-origin` retains the old repository.
 The running public R19 VM job is independent and is not restarted by this change.
 After successful migration, an owner can update the existing Cloud Shell checkout
 without deleting/recloning it or disturbing a running release:
