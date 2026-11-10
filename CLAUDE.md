@@ -1,6 +1,31 @@
 # JAKH ERP — continuation instructions
 
-## Latest source correction — 9 November 2026 readability patch
+## Public R19 is live — verified 10 November 2026
+
+The final owner-run publication receipt reports `passed: true`, release
+`jakh-demo-20261110-r19`, app `jakh-demo-r19-live`, accepted image
+`sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a`.
+Public login and notification websocket passed; Studio and original business
+preservation checks passed. Governed PDFs: English 70,941 bytes, Arabic 99,603.
+Native warm dashboard median is 173.32 ms versus R14 172.34 ms; this is not a
+browser speed or SLA claim. Daily backup restore and the matching nightly golden
+restore passed. All three backup/reset/verification timers are active. Website
+and OPS remain unchanged; the matched rollback checkpoint is retained.
+
+Archive-first cleanup passed: 20 obsolete folders and 22 stopped historical
+containers retired; old private preview retired. Named customer volumes were not
+removed. Final owner `df` reports 6.5 GB available, 77% used on the 29 GB root.
+The new public review location is https://demo.jakh.net/; retired private preview
+URLs are no longer the acceptance target. No passwords were reset or printed.
+
+Full signed-in browser acceptance remains pending; the final receipt explicitly
+says `browser_acceptance_completed: false`. This technical demo cutover does not
+establish customer/statutory or capacity/SLA acceptance. Private host recovery
+controls and state are retained under `.jakh-releases/public-r19-live-1ecde7de5a73`.
+Read the sanitized `public-cutover-20261110.json` in the rollout handover.
+
+
+## Previous review checkpoint — 9 November 2026 readability patch
 
 The owner requested fixes to the authenticated review findings and clear red
 attention alerts. Operations 20.0.6.20.0 / branding 20.0.1.15.0 now implement
@@ -20,7 +45,7 @@ existing tasks and credentials unchanged. Matched checkpoint and stopped old app
 are retained; see `handover/readability-2026-11-09/hosted-update-receipt.json`.
 Full browser/PDF acceptance and public replacement remain pending.
 Do not ship the original R19 image as though these new product changes are in it.
-No public ERP/OPS/website change or cutover has occurred. Direct agent SSH remains
+At that earlier review checkpoint, no public cutover had occurred; the completed R19 cutover above supersedes that status. Direct agent SSH remains
 blocked; VM execution is owner-operated. Preserve the signed-in private tab.
 
 

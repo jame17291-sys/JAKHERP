@@ -1,0 +1,55 @@
+{
+  "evidence": "Final public-result.private.json printed by owner-run Cloud Shell command and read from browser DOM on 10 November 2026; no agent SSH execution",
+  "publication_source": "3e850883154dc2dbbd9c402a7c49eb081d0ccb5e",
+  "stage": "public-r19-cutover",
+  "passed": true,
+  "release": "jakh-demo-20261110-r19",
+  "image": "sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a",
+  "new_app": "jakh-demo-r19-live",
+  "public_login_http": 200,
+  "public_websocket_upgrade_verified": true,
+  "studio_preserved": true,
+  "original_business_values_preserved_before_sample_label_refinement": true,
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 172.34,
+    "candidate_median_ms": 173.32,
+    "limit_ms": 422.34,
+    "scope": "three warm shared-process ORM reads; not browser/SLA evidence"
+  },
+  "governed_pdfs": {
+    "en_US": {
+      "pdf": true,
+      "bytes": 70941
+    },
+    "ar_001": {
+      "pdf": true,
+      "bytes": 99603
+    }
+  },
+  "nightly_golden": "2026-11-10T082931Z",
+  "nightly_restore_guard_verified": true,
+  "daily_backup_restore_verified": true,
+  "website_ops_unchanged": true,
+  "rollback_checkpoint_retained": true,
+  "receipt_directory": "/home/jame17291/.jakh-releases/public-r19-live-1ecde7de5a73",
+  "browser_acceptance_completed": false,
+  "timers_active": {
+    "jakh-demo-reset.timer": true,
+    "jakh-backup.timer": true,
+    "jakh-backup-verify.timer": true
+  },
+  "cleanup": {
+    "passed": true,
+    "archived_folders": 20,
+    "retired_containers": 22,
+    "retired_private_preview": true,
+    "disk_free_bytes": 6927777792
+  },
+  "owner_df": {
+    "root_size": "29G",
+    "used": "22G",
+    "available": "6.5G",
+    "used_percent": 77
+  }
+}
