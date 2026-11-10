@@ -104,3 +104,12 @@ comparison remain dependent release work. Do not announce R19 live after a passi
 recovery-only receipt. Broad historical-folder deletion still requires private
 archival verification and current mount/reference checks; the 169 MiB interrupted
 upload deletion alone does not constitute that broader cleanup.
+
+The new `public_r19_launcher.py` is also prepared, separately from the R15
+launcher. It checks the immutable accepted image facts, verifies the clean runtime
+files, exact 160-module inventory and all thirteen JAKH versions, original
+unprivileged PostgreSQL role/ownership, enrollment marker, owner membership and
+native owner roles. It refuses private review/probe accounts and performs only
+read-only SQL at startup. Two HTTP workers use the canonical evented entry point;
+cron is explicit. Five targeted startup-guard tests pass locally. This guard has
+not yet been run on the hosted candidate and is not public-cutover acceptance.
