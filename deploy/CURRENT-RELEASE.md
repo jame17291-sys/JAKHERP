@@ -1,3 +1,9 @@
+Combined source follow-up: [R23 demo review](../handover/demo-review-2026-11-10/README.md)
+includes every recent screenshot issue, the demo completion profile, and all
+pending R21/R22 form/navigation/scroll changes. Hosted execution and browser
+acceptance remain pending. Use the single latest R23 command; never run older
+updates concurrently. Last confirmed hosted release remains R19.
+
 # Current source and hosted-release handover
 
 Source-only follow-up: [report scrolling correction](../handover/report-scroll-2026-11-10/README.md)

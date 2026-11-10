@@ -9,6 +9,15 @@ JAKH_FORM_CHECKOUT="${JAKH_SOURCE_CHECKOUT:-$HOME/jakh-publish-dcwaWA/source}"
 JAKH_FORM_BUNDLE=$(mktemp)
 trap 'rm -f "$JAKH_FORM_BUNDLE"' EXIT
 git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
+  addons/jakh_operations/views/project_control_views.xml \
+  addons/jakh_operations/views/report_dataset_views.xml \
+  addons/jakh_operations/views/reporting_workflow_views.xml \
+  addons/jakh_operations/views/construction_reporting_views.xml \
+  addons/jakh_operations/static/src/construction_overview.js \
+  addons/jakh_operations/static/src/construction_overview.xml \
+  addons/jakh_operations/static/src/construction_overview.scss \
+  addons/jakh_operations/views/forecast_reconciliation_views.xml \
+  scripts/complete_demo_showcase.py \
   deploy/release/update_public_form_navigation.py \
   deploy/release/publish_public_r19.py \
   deploy/release/cleanup_public_history.py \
@@ -55,8 +64,18 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/form-navigation-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
+      "7409f9634f32a371c80365aa4bf7e4c9adb4a5e53956d2dbb938d60b0cfdfa4e" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/forecast_reconciliation_views.xml" \
+      "03d14261032d9954a66cb3a3c6a9b5a771ffecd101bd6f3893106673aeda8044" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/project_control_views.xml" \
+      "6ef7dc10fd329836844963058ad8d412288a9dcb5df5bde5638caaad7babeb91" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/report_dataset_views.xml" \
+      "d411fe52aacae775d0aa23c98c2fb4edf52ffac0b03a126874fc02cf97f2e0c8" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/reporting_workflow_views.xml" \
+      "ec178d48f540ff9e9518b7e3b83841dc8a68cc2562f8cc6fbe25307a2b66727c" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/construction_reporting_views.xml" \
+      "253b16994c99b93048bf9919da54e4f521867226b6b5015fed21f3a49567a771" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/construction_overview.js" \
+      "99cacb1b39813bd97f2f734655b70466e336e56394fa27a08faf72e35017e631" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/construction_overview.xml" \
+      "26070eb09634bcdef180583ae8ee70ea41463b6ff60479cd6243e44b884652ba" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/construction_overview.scss" \
+      "374d0b17d2b9754813ddcdd132229fea48482c1d5e658513759b5877dafff6ab" "$JAKH_FORM_TOOLS/scripts/complete_demo_showcase.py" \
+
       "3cfd485ea8ba9bb5f3fc3e1862abe2d0b8be7f0bcd70671c56eb0cf208296be1" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/home.scss" \
-      "ebfa4b9c9f1fdb694ec9d54e976ce9b3ddaa72422c073f407a5fabfe76c8942d" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
+      "9dd45c0da805ff5acd74a25fd69fddcfb95eb3dda3e3184e6335cf9dddbb91d3" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "137b42b86a065e074d25653d6c4442802fb7fb25e176e4691b8a058155e249e6" "$JAKH_FORM_TOOLS/deploy/release/cleanup_public_history.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
@@ -68,11 +87,11 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "0cc793758b3895f2f91bcedd670a28845892da9a9290dd4e70bab38840a749bc" "$JAKH_FORM_TOOLS/deploy/release/demo_reset.py" \
       "665a9ff9c8c7d5a5f0b0813c7cd1c9ec0f4a3c143a5d066a85137dd4b8b6fbf6" "$JAKH_FORM_TOOLS/deploy/offsite/jakh_backup.py" \
       "fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76" "$JAKH_FORM_TOOLS/deploy/pdf/chromium-seccomp.json" \
-      "6fca2fa9717c88c64cc0376dfd7c426284cf91bf4344a3ec19ea17cba710acb1" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
-      "2b3772db5cd1f048955004b5dc7fdef9e8be7cb9f96ad8bf5d69e0dbcaddb0c1" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
+      "09310980007dd8a108670abde74489a587e855f54ca55e2de97ebf418a0ddacc" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
+      "bcc1d48a6cd94969aa98fd44046afdd07938e34de1bb4cded46badd3d567278c" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
       "5899262d091e8c68f395c901a27ec30d35f4b814f1e956ff51bada2af97fbe56" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/operations_views.xml" \
       "a422e442012c3b2551ea0852d089726b0588cbea9cdb9fcd8bfe68c54b5eee53" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/certificate_completion_views.xml" \
-      "d288d32207226ba3e0abbe99ad99df44ba6b1deaa075cddead4626d1476d27e3" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/project_workspace.scss" \
+      "2c2a418d6f65b4e29e8a52fc29b86b795199117471569ad19dab1da08e69e257" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/project_workspace.scss" \
       "748beaa1e308f171c927b762bc383781d27af9a69f0da0eb0051a5850f1125a3" "$JAKH_FORM_TOOLS/addons/jakh_estimate/__manifest__.py" \
       "6be4bbec516fa2a35c3cec82076c66bf3c6d0c406cb4de68d91fb99a7cea5409" "$JAKH_FORM_TOOLS/addons/jakh_estimate/i18n/ar.po" \
       "83add02c8018f9629da7da7f74adff6337a3e482f93d7cbded71f183496be69e" "$JAKH_FORM_TOOLS/addons/jakh_estimate/models/crm_lead.py" \

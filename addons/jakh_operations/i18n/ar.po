@@ -25486,3 +25486,27 @@ msgid ""
 msgstr ""
 "تعتمد المالية الحسابات والضرائب وحدود الاستقطاعات قبل التفعيل. حد الدفعة "
 "المقدمة لا يُعد إثباتاً لاستلام مبلغ."
+
+#. module: jakh_operations
+msgid "Attention required"
+msgstr "يتطلب الانتباه"
+
+#. module: jakh_operations
+msgid "Margin below original plan"
+msgstr "الهامش أقل من الخطة الأصلية"
+
+#. module: jakh_operations
+msgid "open exceptions"
+msgstr "استثناءات مفتوحة"
+
+#. module: jakh_operations
+msgid "Open project figures"
+msgstr "فتح أرقام المشروع"
+
+#. module: jakh_operations
+msgid "Cost and margin"
+msgstr "التكلفة والهامش"
+
+#. module: jakh_operations
+msgid "Progress and billing"
+msgstr "التقدم والفوترة"

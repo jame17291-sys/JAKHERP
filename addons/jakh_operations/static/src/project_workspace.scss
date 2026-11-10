@@ -72,3 +72,40 @@
     .o_field_widget { width: 100%; }
     iframe { width: 100% !important; height: 280px !important; max-height: 280px; border: 0; border-radius: 12px; }
 }
+
+// Reports use the working area; large monetary values must never become ellipses.
+.o_form_view.jakh-report-form {
+    .o_form_sheet_bg { max-width: none; }
+    .o_form_sheet { width: 100%; max-width: none !important; margin: 0; padding: 20px 24px; }
+    .o_group { margin-block: 8px 16px; }
+    .o_inner_group { row-gap: 8px; }
+    .o_horizontal_separator { margin-block: 12px 8px; }
+    .alert { padding: 12px 16px; border-radius: 8px; margin-block: 12px; }
+    .o_field_text { line-height: 1.5; }
+}
+.jakh-report-table {
+    overflow-x: auto;
+    .o_list_table { width: max-content; min-width: 100%; table-layout: auto; }
+    .o_list_table th { white-space: normal; min-width: 160px; line-height: 1.4; }
+    .o_list_table td.o_data_cell { white-space: nowrap; text-overflow: clip; max-width: none; padding: 12px; font-size: 15px; }
+    .o_list_table td.o_data_cell.o_list_many2one { white-space: normal; min-width: 240px; }
+    .o_list_table .o_field_widget { text-overflow: clip; }
+}
+.jakh-portfolio-cards {
+    .o_kanban_record { width: 380px !important; flex: 1 1 340px; max-width: 540px; padding: 22px !important; }
+    h3 { font-size: 20px; line-height: 1.4; white-space: normal; margin-bottom: 8px; }
+    .jakh-portfolio-metrics { display: grid; grid-template-columns: minmax(140px, 1fr) auto; gap: 12px; margin-block: 20px; }
+    dt { font-weight: 500; color: #455e66; }
+    dd { margin: 0; text-align: end; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    footer { border-top: 1px solid #dce5e7; padding-top: 12px; color: #176e64; font-weight: 600; }
+}
+@media (max-width: 600px) {
+    .o_form_view.jakh-report-form .o_form_sheet { padding: 12px; }
+    .jakh-portfolio-cards .o_kanban_record { min-width: 0; width: 100% !important; }
+    .jakh-portfolio-cards .jakh-portfolio-metrics { grid-template-columns: 1fr; gap: 6px; }
+    .jakh-portfolio-cards dd { text-align: start; margin-bottom: 8px; }
+}
+.jakh-report-table .o_list_table {
+    td.o_data_cell, tfoot td { overflow: visible; white-space: nowrap; }
+    .o_field_monetary { min-width: max-content; max-width: none; overflow: visible; }
+}

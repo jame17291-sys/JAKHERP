@@ -63,6 +63,7 @@ export class ConstructionOverview extends Component {
     changePage(delta) { this.state.page = Math.min(this.pages, Math.max(1, this.state.page + delta)); }
     get showEmpty() { return !this.state.data?.rows.length; }
 
+    isProjectRow(row) { return Number(row.key) > 0; }
     number(value, compact = false) {
         const locale = (localization.code || "en_US").replace("_", "-");
         return new Intl.NumberFormat(locale, {

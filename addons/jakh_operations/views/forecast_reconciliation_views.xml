@@ -30,12 +30,12 @@
     <field name="name">jakh.project.control.forecast.basis.form</field>
     <field name="model">jakh.project.control.report</field>
     <field name="inherit_id" ref="jakh_operations.control_report_form"/>
-    <field name="arch" type="xml"><xpath expr="//field[@name='line_ids']/list/field[@name='forecast_final_cost']" position="after"><field name="forecast_basis" optional="show"/><field name="forecast_date" optional="hide"/></xpath></field>
+    <field name="arch" type="xml"><xpath expr="//field[@name='line_ids']/list/field[@name='forecast_final_cost']" position="after"><field name="forecast_basis" optional="hide"/><field name="forecast_date" optional="hide"/></xpath></field>
   </record>
   <record id="control_forecast_basis_list" model="ir.ui.view">
     <field name="name">jakh.project.control.forecast.basis.list</field>
     <field name="model">jakh.project.control.report.line</field>
     <field name="inherit_id" ref="jakh_operations.control_report_line_list"/>
-    <field name="arch" type="xml"><xpath expr="//field[@name='forecast_final_cost']" position="after"><field name="forecast_basis" optional="show"/><field name="forecast_date" optional="hide"/></xpath></field>
+    <field name="arch" type="xml"><xpath expr="//field[@name='forecast_final_cost']" position="after"><field name="forecast_basis" optional="hide"/><field name="forecast_date" optional="hide"/></xpath></field>
   </record>
 </odoo>

@@ -1,0 +1,56 @@
+{
+  "completed_activities": 18,
+  "deadlines_filled": 5,
+  "features": {
+    "project.group_project_stages": {
+      "after": true,
+      "before": false
+    },
+    "sale.group_discount_per_so_line": {
+      "after": true,
+      "before": false
+    },
+    "sale.group_proforma_sales": {
+      "after": true,
+      "before": false
+    },
+    "stock.group_production_lot": {
+      "after": true,
+      "before": false
+    },
+    "stock.group_tracking_lot": {
+      "after": true,
+      "before": false
+    },
+    "stock.group_warning_stock": {
+      "after": true,
+      "before": false
+    }
+  },
+  "financial_facts_unchanged": true,
+  "mail_queued": false,
+  "periods": [
+    "2026-07-31",
+    "2026-08-31",
+    "2026-09-30",
+    "2026-10-31"
+  ],
+  "protected_model_access_unchanged": true,
+  "settings": {
+    "display_product_images_on_so": {
+      "after": true,
+      "before": false
+    },
+    "quotation_validity_days": {
+      "after": 30,
+      "before": 30
+    },
+    "show_sol_numbers": {
+      "after": true,
+      "before": false
+    }
+  },
+  "snapshot_basis": "Reconstructed now from dated native source facts; approved now",
+  "snapshots_added": 15,
+  "stage": "demo-showcase-completion"
+}

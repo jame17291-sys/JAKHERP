@@ -19,3 +19,8 @@ view.openSource({domain:[['project_id','=',6]]});assert.equal(calls[1].domain[0]
 view.openSpreadsheet();assert.equal(calls[2].params.jakh_spreadsheet_detail,true);
 view.orm={call:async()=>{throw Error('access');}};await view.load();assert.equal(view.state.loading,false);assert.ok(view.state.error);
 console.log('Construction overview race handling, search, pagination, unit-safe comparison and drilldowns passed');
+assert.equal(view.isProjectRow({key:'7'}),true);
+assert.equal(view.isProjectRow({key:'all'}),false);
+assert.equal(view.isProjectRow({key:'0'}),false);
+const template=readFileSync(new URL('../addons/jakh_operations/static/src/construction_overview.xml',import.meta.url),'utf8');
+assert.ok(!template.includes('Number('),'Owl expressions cannot use an unbound global constructor');

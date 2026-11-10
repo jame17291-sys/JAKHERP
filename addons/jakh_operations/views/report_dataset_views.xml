@@ -3,28 +3,27 @@
        reconciliation, data-quality exceptions and the VAT summary. Read-only screens over figures
        the system keeps; nothing here is entered. -->
 
-  <!-- Portfolio health (E01), refreshed each hour with the project exceptions. -->
+  <record id="portfolio_summary_kanban" model="ir.ui.view"><field name="name">jakh.project.portfolio.summary.kanban</field><field name="model">jakh.project.portfolio.summary</field><field name="arch" type="xml"><kanban create="false" edit="false" delete="false" class="jakh-portfolio-cards"><field name="margin"/><field name="fade"/><field name="open_alerts"/><templates><t t-name="card"><h3><field name="project_id"/></h3><div class="text-muted"><field name="company_id"/> · <field name="as_of"/></div><div t-if="record.margin.raw_value &lt; 0 or record.fade.raw_value &lt; 0 or record.open_alerts.raw_value &gt; 0" class="alert alert-danger mt-2" role="status"><strong>Attention required</strong><div t-if="record.margin.raw_value &lt; 0">Forecast loss</div><div t-if="record.fade.raw_value &lt; 0">Margin below original plan</div><div t-if="record.open_alerts.raw_value &gt; 0"><field name="open_alerts"/> open exceptions</div></div><dl class="jakh-portfolio-metrics"><dt>Revised budget</dt><dd><field name="revised_budget"/></dd><dt>Actual cost</dt><dd><field name="actual"/></dd><dt>Forecast at completion</dt><dd><field name="forecast"/></dd><dt>Forecast margin</dt><dd><field name="margin"/></dd></dl><footer>Open project figures <i class="fa fa-arrow-right" role="img" aria-label="Open"/></footer></t></templates></kanban></field></record><record id="portfolio_summary_form" model="ir.ui.view"><field name="name">jakh.project.portfolio.summary.form</field><field name="model">jakh.project.portfolio.summary</field><field name="arch" type="xml"><form create="false" edit="false" delete="false" class="jakh-report-form"><sheet><h1><field name="project_id"/></h1><group col="4"><field name="company_id"/><field name="as_of"/><field name="refreshed_at"/><field name="currency_id" invisible="1"/></group><notebook><page string="Cost and margin"><group col="4"><field name="revised_budget"/><field name="committed"/><field name="actual"/><field name="forecast"/><field name="contract_value"/><field name="original_margin"/><field name="margin"/><field name="fade" decoration-danger="fade &lt; 0"/></group></page><page string="Progress and billing"><group col="4"><field name="certified"/><field name="billed"/><field name="physical_percent"/><field name="margin_percent"/><field name="cpi"/><field name="spi"/><field name="open_alerts" decoration-danger="open_alerts &gt; 0"/></group></page></notebook></sheet></form></field></record><!-- Portfolio health (E01), refreshed each hour with the project exceptions. -->
   <record id="portfolio_summary_list" model="ir.ui.view"><field name="name">jakh.project.portfolio.summary.list</field><field name="model">jakh.project.portfolio.summary</field><field name="arch" type="xml">
-    <list create="0" edit="0" delete="0">
+    <list create="0" edit="0" delete="0" class="jakh-report-table">
       <header><button name="action_refresh_now" type="object" string="Refresh now" display="always" groups="jakh_core.group_manager,jakh_core.group_finance"/></header>
-      <field name="project_id"/><field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="revised_budget" sum="Revised budget"/>
-      <field name="committed" sum="Committed" optional="show"/><field name="actual" sum="Actual cost"/><field name="forecast" sum="Forecast at completion"/>
-      <field name="contract_value" sum="Revised contract value"/><field name="certified" sum="Certified" optional="show"/><field name="billed" sum="Billed" optional="show"/>
-      <field name="margin" sum="Forecast margin" decoration-danger="margin &lt; 0"/><field name="margin_percent" optional="show"/>
-      <field name="fade" sum="Margin fade or gain" decoration-danger="fade &lt; 0" decoration-success="fade &gt; 0" optional="show"/>
-      <field name="cpi" optional="show"/><field name="spi" optional="show"/><field name="physical_percent" optional="hide"/>
-      <field name="open_alerts" decoration-warning="open_alerts &gt; 0"/><field name="refreshed_at" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
+      <field name="project_id"/><field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="revised_budget" optional="hide"/>
+      <field name="committed" optional="hide"/><field name="actual"/><field name="forecast"/>
+      <field name="contract_value" optional="hide"/><field name="certified" optional="hide"/><field name="billed" optional="hide"/>
+      <field name="margin" decoration-danger="margin &lt; 0"/><field name="margin_percent" optional="hide"/>
+      <field name="fade" decoration-danger="fade &lt; 0" decoration-success="fade &gt; 0" optional="hide"/>
+      <field name="cpi" optional="hide"/><field name="spi" optional="hide"/><field name="physical_percent" optional="hide"/>
+      <field name="open_alerts" decoration-warning="open_alerts &gt; 0" decoration-danger="open_alerts &gt; 0"/><field name="refreshed_at" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="portfolio_summary_pivot" model="ir.ui.view"><field name="name">jakh.project.portfolio.summary.pivot</field><field name="model">jakh.project.portfolio.summary</field><field name="arch" type="xml">
     <pivot string="Portfolio health"><field name="project_id" type="row"/><field name="revised_budget" type="measure"/><field name="actual" type="measure"/>
       <field name="forecast" type="measure"/><field name="margin" type="measure"/></pivot></field></record>
   <record id="portfolio_summary_search" model="ir.ui.view"><field name="name">jakh.project.portfolio.summary.search</field><field name="model">jakh.project.portfolio.summary</field><field name="arch" type="xml">
-    <search><field name="project_id"/><filter name="fade" string="Margin fade" domain="[('fade', '&lt;', 0)]"/>
+    <search><field name="project_id"/><filter name="funded" string="Projects with financial activity" domain="['|','|',('revised_budget','&gt;',0),('contract_value','&gt;',0),('actual','!=',0)]"/><filter name="fade" string="Margin fade" domain="[('fade', '&lt;', 0)]"/>
       <filter name="loss" string="Forecast loss" domain="[('margin', '&lt;', 0)]"/><filter name="alerts" string="With open exceptions" domain="[('open_alerts', '&gt;', 0)]"/>
       <group><filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/></group></search></field></record>
-  <record id="action_portfolio_summary" model="ir.actions.act_window"><field name="name">Portfolio health</field><field name="res_model">jakh.project.portfolio.summary</field><field name="view_mode">list,pivot</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No portfolio figures yet</p><p>Each active project's budget, cost, forecast, contract value, margin, fade and indices, as the dashboard portfolio shows them. Refreshed every hour.</p></field></record>
-  <menuitem id="menu_portfolio_summary" name="Portfolio health" parent="jakh_core.menu_reports_cost" action="action_portfolio_summary" sequence="5"
-            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <record id="action_portfolio_summary" model="ir.actions.act_window"><field name="name">Portfolio health</field><field name="res_model">jakh.project.portfolio.summary</field><field name="view_mode">kanban,list,form,pivot</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No portfolio figures yet</p><p>Each active project's budget, cost, forecast, contract value, margin, fade and indices, as the dashboard portfolio shows them. Refreshed every hour.</p></field><field name="context">{'search_default_funded':1}</field></record>
+  <menuitem id="menu_portfolio_summary" name="Portfolio health" parent="jakh_core.menu_reports_cost" action="action_portfolio_summary" sequence="5" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <!-- Ledger-to-accounts reconciliation (Z08). -->
   <record id="ledger_reconciliation_list" model="ir.ui.view"><field name="name">jakh.ledger.reconciliation.list</field><field name="model">jakh.ledger.reconciliation</field><field name="arch" type="xml">
@@ -42,8 +41,7 @@
   <record id="action_ledger_reconciliation" model="ir.actions.act_window"><field name="name">Ledger-to-accounts reconciliation</field><field name="res_model">jakh.ledger.reconciliation</field><field name="view_mode">list,pivot</field>
     <field name="context">{'search_default_unmatched': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Nothing to reconcile</p><p>Per project and month, cost posted to the project's analytic account against actual cost in project control. A difference is cost one of them has and the other has not. Labour charged from timesheets is shown apart: the timesheet is its analytic cost.</p></field></record>
-  <menuitem id="menu_ledger_reconciliation" name="Ledger-to-accounts reconciliation" parent="jakh_core.menu_reports_audit" action="action_ledger_reconciliation" sequence="20"
-            groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_ledger_reconciliation" name="Ledger-to-accounts reconciliation" parent="jakh_core.menu_reports_audit" action="action_ledger_reconciliation" sequence="20" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <!-- Data-quality exceptions (Z09). -->
   <record id="data_quality_list" model="ir.ui.view"><field name="name">jakh.data.quality.issue.list</field><field name="model">jakh.data.quality.issue</field><field name="arch" type="xml">
@@ -56,8 +54,7 @@
       <searchpanel><field name="kind" enable_counters="1"/></searchpanel></search></field></record>
   <record id="action_data_quality" model="ir.actions.act_window"><field name="name">Data-quality exceptions</field><field name="res_model">jakh.data.quality.issue</field><field name="view_mode">list</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No exceptions</p><p>Records that cost reports cannot classify: costs without a cost type and released budgets not broken down by cost type.</p></field></record>
-  <menuitem id="menu_data_quality" name="Data-quality exceptions" parent="jakh_core.menu_reports_audit" action="action_data_quality" sequence="30"
-            groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_data_quality" name="Data-quality exceptions" parent="jakh_core.menu_reports_audit" action="action_data_quality" sequence="30" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
 
   <!-- VAT summary by return box (F05): working figures, not a return. -->
   <record id="vat_summary_list" model="ir.ui.view"><field name="name">jakh.vat.return.summary.list</field><field name="model">jakh.vat.return.summary</field><field name="arch" type="xml">
@@ -72,6 +69,5 @@
         <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/></group></search></field></record>
   <record id="action_vat_summary" model="ir.actions.act_window"><field name="name">VAT summary by return box</field><field name="res_model">jakh.vat.return.summary</field><field name="view_mode">pivot,list</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No tax-tagged entries yet</p><p>Posted amounts and VAT by box of the UAE VAT return, from the tax tags on journal items. Working figures for the accountant to check: the return itself is prepared and filed outside JAKH.</p></field></record>
-  <menuitem id="menu_vat_summary" name="VAT summary by return box" parent="jakh_core.menu_reports_commercial" action="action_vat_summary" sequence="30"
-            groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <menuitem id="menu_vat_summary" name="VAT summary by return box" parent="jakh_core.menu_reports_commercial" action="action_vat_summary" sequence="30" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
 </odoo>

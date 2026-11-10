@@ -1,0 +1,54 @@
+{
+  "views": [
+    {
+      "model": "jakh.project.portfolio.summary",
+      "type": "kanban",
+      "language": "en_US",
+      "compiled": true
+    },
+    {
+      "model": "jakh.project.portfolio.summary",
+      "type": "form",
+      "language": "en_US",
+      "compiled": true
+    },
+    {
+      "model": "jakh.project.control.report",
+      "type": "form",
+      "language": "en_US",
+      "compiled": true
+    },
+    {
+      "model": "jakh.construction.report",
+      "type": "form",
+      "language": "en_US",
+      "compiled": true
+    },
+    {
+      "model": "jakh.project.portfolio.summary",
+      "type": "kanban",
+      "language": "ar_001",
+      "compiled": true
+    },
+    {
+      "model": "jakh.project.portfolio.summary",
+      "type": "form",
+      "language": "ar_001",
+      "compiled": true
+    },
+    {
+      "model": "jakh.project.control.report",
+      "type": "form",
+      "language": "ar_001",
+      "compiled": true
+    },
+    {
+      "model": "jakh.construction.report",
+      "type": "form",
+      "language": "ar_001",
+      "compiled": true
+    }
+  ],
+  "sample_activities": 18,
+  "earned_value_rows": 60
+}

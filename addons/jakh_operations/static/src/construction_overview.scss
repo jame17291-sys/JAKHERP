@@ -110,3 +110,21 @@
 .jakh-overview-pagination { display: flex; justify-content: flex-end; gap: 8px; align-items: center; padding: 15px 24px; border-top: 1px solid #edf1f3; span { margin-inline-end: auto; color: #7b9299; font-size: 12px; } }
 
 .jakh-overview-kpi strong bdi { white-space: nowrap; }
+
+// Compact, readable overview: the main navigation already provides dashboard switching.
+.jakh-overview {
+    padding: 20px 24px;
+    font-size: 16px;
+    .jakh-overview-inner { max-width: 1600px; }
+    .jakh-overview-tabs { display: none; }
+    .jakh-overview-kpi { padding: 16px; gap: 10px; border-radius: 10px; }
+    .jakh-overview-kpi-label, .jakh-comparison-name, .jakh-comparison-value { font-size: 16px; color: #344f58; }
+    .jakh-overview-kpi-link, .jakh-overview-description, .jakh-overview-context { font-size: 14px; }
+    .jakh-overview-comparison, .jakh-overview-detail { border-radius: 10px; margin-bottom: 16px; }
+    .jakh-comparison-grid { gap: 14px 28px; padding: 8px 20px 20px; }
+    .jakh-overview-table-wrap th, .jakh-overview-table-wrap td { font-size: 15px; padding: 12px 20px; }
+    .jakh-overview-table-wrap thead th { font-size: 14px; color: #344f58; }
+    .jakh-overview-kpi.is-danger { background: #fff1f1; border-color: #cf4949; }
+    .jakh-overview-kpi.is-danger::before { background: #ba2424; }
+    .jakh-overview-kpi.is-danger strong, .jakh-overview-kpi.is-danger .jakh-overview-kpi-label { color: #9e2020; }
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "local disposable synthetic fixture; not hosted acceptance",
+  "native_report_tests": 38,
+  "native_failed": 0,
+  "native_errors": 0,
+  "bilingual_report_views": 8,
+  "publication_controller_tests": 54,
+  "diagnostic_tests": 5,
+  "compiled_scroll_tests": 7,
+  "actual_rtl_tests": 6,
+  "navigation_frontend_assertions": 50,
+  "overview_frontend": "passed including unbound constructor regression",
+  "dashboard_loader_frontend": "passed",
+  "source_stylesheets_compiled": [
+    "project_workspace",
+    "construction_overview"
+  ],
+  "hosted_receipt_received": false,
+  "signed_in_visual_acceptance": false
+}
