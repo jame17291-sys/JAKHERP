@@ -22,13 +22,19 @@
   <record id="action_area_reports" model="ir.actions.client"><field name="name">Reports</field><field name="tag">jakh_report_hub</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_reports'}"/></record>
   <record id="action_area_administration" model="ir.actions.client"><field name="name">Settings &amp; Administration</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_administration'}"/></record>
   <record id="action_area_assurance" model="ir.actions.client"><field name="name">Site, Quality &amp; HSE</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_assurance'}"/></record>
-  <record id="action_area_projects" model="ir.actions.client"><field name="name">Projects &amp; Budgets</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_projects'}"/></record>
+  <record id="action_area_projects" model="ir.actions.client"><field name="name">Projects</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_projects'}"/></record>
   <record id="action_area_procurement" model="ir.actions.client"><field name="name">Procurement</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_procurement'}"/></record>
   <record id="action_area_stores" model="ir.actions.client"><field name="name">Stores &amp; Inventory</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_stores'}"/></record>
+  <record id="action_area_sales" model="ir.actions.client"><field name="name">Sales &amp; tenders</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_sales'}"/></record>
+  <record id="action_area_people" model="ir.actions.client"><field name="name">People &amp; HR</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_people'}"/></record>
+  <record id="action_area_productivity" model="ir.actions.client"><field name="name">Productivity</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_core.menu_area_productivity'}"/></record>
+  <menuitem id="menu_area_sales" name="Sales &amp; tenders" sequence="15" action="action_area_sales"/>
+  <menuitem id="menu_area_people" name="People &amp; HR" sequence="80" action="action_area_people"/>
+  <menuitem id="menu_area_productivity" name="Productivity" sequence="85" action="action_area_productivity"/>
   <menuitem id="menu_construction" name="My Work" sequence="5" action="action_dashboard"/>
   <!-- Native apps with a group of their own (Projects, Purchase, Inventory) sit inside these
        areas, so JAKH documents beside them follow only their own groups. -->
-  <menuitem id="menu_area_projects" name="Projects &amp; Budgets" sequence="30" action="action_area_projects"/>
+  <menuitem id="menu_area_projects" name="Projects" sequence="30" action="action_area_projects"/>
   <menuitem id="menu_area_procurement" name="Procurement" sequence="50" action="action_area_procurement"/>
   <menuitem id="menu_area_stores" name="Stores &amp; Inventory" sequence="60" action="action_area_stores"/>
   <menuitem id="menu_assurance" name="Site, Quality &amp; HSE" sequence="70" action="action_area_assurance"/>

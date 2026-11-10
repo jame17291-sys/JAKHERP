@@ -1,6 +1,6 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.18.0',
+    'version': '20.0.1.19.0',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',

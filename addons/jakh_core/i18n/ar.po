@@ -780,7 +780,8 @@ msgstr "هيكل تقسيم أعمال المشروع"
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_projects
 #: model:ir.ui.menu,name:jakh_core.menu_projects
-#: model:ir.ui.menu,name:project.menu_main_pm
+#: model:ir.ui.menu,name:jakh_core.menu_area_projects
+#: model:ir.actions.client,name:jakh_core.action_area_projects
 msgid "Projects"
 msgstr "المشاريع"
 
@@ -3886,12 +3887,6 @@ msgid "Status"
 msgstr "الحالة"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_area_projects
-#: model:ir.actions.client,name:jakh_core.action_area_projects
-msgid "Projects & Budgets"
-msgstr "المشاريع والميزانيات"
-
-#. module: jakh_core
 #: model:ir.ui.menu,name:stock.menu_stock_root
 msgid "Inventory"
 msgstr "المخزون"
@@ -6510,3 +6505,26 @@ msgid ""
 msgstr ""
 "أدلة PDF الأصلية والاستخراج المحدود ومراجع المراجعة الثابتة؛ تُرفق من "
 "استيراد جدول الكميات المُراجع"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_area_sales
+#: model:ir.actions.client,name:jakh_core.action_area_sales
+msgid "Sales & tenders"
+msgstr "المبيعات والمناقصات"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_area_people
+#: model:ir.actions.client,name:jakh_core.action_area_people
+msgid "People & HR"
+msgstr "الأفراد والموارد البشرية"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_area_productivity
+#: model:ir.actions.client,name:jakh_core.action_area_productivity
+msgid "Productivity"
+msgstr "الإنتاجية"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:project.menu_main_pm
+msgid "Project register"
+msgstr "سجل المشاريع"

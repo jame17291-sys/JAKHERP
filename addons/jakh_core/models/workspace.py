@@ -23,6 +23,7 @@ ESSENTIAL_MENUS = (
 )
 # JAKH areas whose root opens a landing page: shown only when one of their sections is.
 AREA_ROOTS = (
+    'jakh_core.menu_area_sales', 'jakh_core.menu_area_people', 'jakh_core.menu_area_productivity',
     'jakh_core.menu_area_projects', 'jakh_core.menu_area_procurement', 'jakh_core.menu_area_stores', 'jakh_core.menu_reports', 'jakh_core.menu_administration', 'jakh_core.menu_assurance', 'jakh_estimate.menu_estimates',
     'jakh_operations.menu_area_commercial', 'jakh_operations.menu_area_subcontracts', 'jakh_operations.menu_area_plant',
     'jakh_designer.menu_area_studio', 'jakh_portal.menu_area_contract_administration',
@@ -169,7 +170,7 @@ DEFAULT_WORKSPACES = {
                            SITE_ANALYSIS, REPORTS),
     'ap_clerk': ('account.menu_finance',),
     'ar_clerk': ('account.menu_finance',),
-    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', SITE_ANALYSIS, REPORTS),
+    'hr_manager': ('hr.menu_hr_root', 'hr_timesheet.timesheet_menu_root', 'jakh_resources.menu_training_root', SITE_ANALYSIS, REPORTS),
     'timekeeper': ('hr_timesheet.timesheet_menu_root',),
     'plant_manager': ('maintenance.menu_maintenance_title', 'fleet.menu_root', 'jakh_operations.menu_resource_assignments',
                       WHERE_IS, 'jakh_operations.menu_plant_register', HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS,

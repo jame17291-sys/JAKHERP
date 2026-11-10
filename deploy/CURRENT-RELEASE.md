@@ -1,6 +1,10 @@
 # Current source and hosted-release handover
 
-Source-only follow-up: [form simplification and direct CRM shortcuts](../handover/form-navigation-2026-11-10/README.md) are tested and packaged for R20. Hosted application is pending its owner-run receipt; the accepted live release below is R19.
+Source-only follow-up: [functional navigation grouping](../handover/navigation-groups-2026-11-10/README.md)
+and [form simplification/direct CRM shortcuts](../handover/form-navigation-2026-11-10/README.md)
+are combined in the tested R21 package. Hosted application is pending its owner-run
+receipt; the last accepted live release below is R19. Use the latest combined
+helper, not the separate older R20 command.
 
 ## Public R19 is live — verified 10 November 2026
 

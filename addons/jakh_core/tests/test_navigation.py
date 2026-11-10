@@ -39,7 +39,7 @@ class TestJakhNavigation(TransactionCase):
         menus = self.env['ir.ui.menu'].with_user(user).load_menus(False)
         return {menus[menu_id]['xmlid'] for menu_id in menus['root']['children']}
 
-    def test_native_apps_are_apps_of_their_own_with_jakh_documents_inside(self):
+    def test_native_apps_follow_functional_groups_with_jakh_documents_inside(self):
         for xmlid, name, _sequence, area in NATIVE_APPS:
             menu = self.ref(xmlid)
             if menu:
@@ -66,13 +66,34 @@ class TestJakhNavigation(TransactionCase):
                 with self.subTest(menu=xmlid):
                     self.assertEqual(menu.parent_id, area)
 
+    def test_grouping_is_idempotent_and_preserves_native_actions_and_groups(self):
+        menus=[self.ref(xmlid) for xmlid, _name, _seq, _area in NATIVE_APPS]
+        before={menu.id:(menu.action,menu.group_ids) for menu in menus if menu}
+        for _ in range(2):self.env['ir.ui.menu']._jakh_configure_module_menus()
+        for menu in menus:
+            if menu:self.assertEqual((menu.action,menu.group_ids),before[menu.id])
+        for xmlid in ('crm.crm_menu_root','sale.sale_menu_root','jakh_estimate.menu_estimates'):
+            menu=self.ref(xmlid)
+            if menu:self.assertEqual(menu.parent_id,self.ref('jakh_core.menu_area_sales'))
+
+    def test_custom_hr_workspace_keeps_training_after_reparenting(self):
+        training=self.ref('jakh_resources.menu_training_root')
+        hr=self.ref('hr.menu_hr_root')
+        preset=self.env['jakh.access.preset'].search([('code','=','hr_manager')],limit=1)
+        if not (training and hr and preset):self.skipTest('Optional HR resources are not installed')
+        preset.write({'workspace_customized':True,'workspace_menu_ids':[Command.set(hr.ids)]})
+        self.env['ir.ui.menu']._jakh_configure_module_menus()
+        self.assertIn(training,preset.workspace_menu_ids)
+        self.assertIn(hr,preset.workspace_menu_ids)
+        self.assertEqual(training.parent_id,self.ref('jakh_core.menu_area_people'))
+
     def test_nothing_installed_stays_folded_into_administration(self):
         administration = self.env.ref('jakh_core.menu_administration')
         # Simulate a database configured before 30 October 2026: a native app folded away.
         calendar = self.ref('calendar.mail_menu_calendar')
         calendar.write({'parent_id': administration.id})
         self.env['ir.ui.menu']._jakh_configure_module_menus()
-        self.assertFalse(calendar.parent_id, 'The folded native app is back on the home screen')
+        self.assertEqual(calendar.parent_id, self.ref('jakh_core.menu_area_productivity'), 'Calendar returns to Productivity')
         allowed = {self.ref(xmlid) for xmlid, _sequence in ADMINISTRATION_APPS} - {None}
         for child in administration.child_id:
             xmlid = child.get_external_id().get(child.id, '')
@@ -83,12 +104,12 @@ class TestJakhNavigation(TransactionCase):
         owner = new_test_user(self.env, login='qa.navigation.owner', groups='jakh_core.group_platform_owner',
                               company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
         roots = self.roots(owner)
-        for xmlid in ('jakh_core.menu_construction', 'jakh_estimate.menu_estimates', 'jakh_core.menu_area_projects',
+        for xmlid in ('jakh_core.menu_construction', 'jakh_core.menu_area_sales', 'jakh_core.menu_area_people', 'jakh_core.menu_area_productivity', 'jakh_core.menu_area_projects',
                       'jakh_operations.menu_area_commercial', 'jakh_core.menu_area_procurement',
                       'jakh_operations.menu_area_subcontracts', 'jakh_core.menu_area_stores', 'jakh_operations.menu_area_plant',
                       'jakh_core.menu_assurance', 'account.menu_finance', 'jakh_core.menu_reports',
                       'jakh_designer.menu_area_studio', 'jakh_core.menu_administration'):
-            if self.ref(xmlid):
+            if self.ref(xmlid) and self.ref(xmlid).child_id:
                 self.assertIn(xmlid, roots)
 
     def test_areas_without_an_open_section_are_hidden(self):
@@ -106,7 +127,8 @@ class TestJakhNavigation(TransactionCase):
         surveyor = self.person('quantity_surveyor', 'qa.navigation.qs')
         roots = self.roots(surveyor)
         self.assertIn('jakh_operations.menu_area_commercial', roots, 'A commercial designation sees its area')
-        self.assertIn('calendar.mail_menu_calendar', roots, 'Calendar is in every workspace')
+        self.assertIn('jakh_core.menu_area_productivity', roots)
+        self.assertIn('calendar.mail_menu_calendar', self.visible(surveyor), 'Calendar remains in every workspace')
 
     def test_native_margins_are_for_finance_only(self):
         """Owner decision 15: outside finance, the CVR is the only project margin anyone sees."""

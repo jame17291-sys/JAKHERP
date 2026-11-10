@@ -1,3 +1,8 @@
+> Superseded delivery package: the immutable R20 command remains historical.
+> Use the combined R21 navigation/form update described in
+> [the functional grouping handover](../navigation-groups-2026-11-10/README.md).
+> It includes all changes below and the new left-hand groups in one execution.
+
 # Simplify opportunity, contract and project forms — 10 November 2026
 
 Owner requested removal of duplicate smart navigation, a compact contract approval

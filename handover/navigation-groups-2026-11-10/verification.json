@@ -1,0 +1,43 @@
+{
+  "scope": "New restored synthetic local database; no retained or hosted data changed",
+  "native_tests": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0
+  },
+  "native_navigation": {
+    "grouped_roots_visible": true,
+    "old_standalone_roots_absent": 12,
+    "actual_arabic_group_labels": 5,
+    "native_menu_actions_and_groups_preserved": true,
+    "retained_or_live_data_changed": false,
+    "root_count": 16,
+    "scope": "New restored native fixture, no retained/live database changed"
+  },
+  "compiled_bilingual_forms": {
+    "compiled_owner_forms": 8,
+    "journey_secondary": true,
+    "map_not_first": true,
+    "approval_guidance_full_width": true,
+    "direct_link_actions": true,
+    "grouped_navigation": true,
+    "languages": [
+      "en_US",
+      "ar_001"
+    ]
+  },
+  "old_to_new_role_reachability": {
+    "existing_internal_users": 27,
+    "native_action_visibility_preserved": true,
+    "old_to_new_parent_rehearsal": true,
+    "transaction_rolled_back": true
+  },
+  "portable_release_tests": 53,
+  "portable_form_layout_tests": 4,
+  "navigation_frontend_assertions": 50,
+  "documentation_frontend": "passed",
+  "hosted_r21_applied": false,
+  "hosted_image_build_and_restore_gates": "owner-run execution pending",
+  "last_confirmed_hosted_release": "jakh-demo-20261110-r19",
+  "browser_acceptance": "pending after hosted update"
+}

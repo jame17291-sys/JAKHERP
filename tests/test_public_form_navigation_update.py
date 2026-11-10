@@ -54,8 +54,31 @@ class PublicFormUpdate(unittest.TestCase):
             self.assertEqual(set(hashes),set(M.FILES))
             self.assertEqual(len(json.loads(manifest.read_text())['sourceOverlays']),1)
 
-    def test_overlay_inputs_are_only_the_three_reviewed_addons(self):
-        self.assertEqual(len(M.FILES),13)
+    def test_parent_selection_accepts_only_original_or_exact_completed_form_update(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home=Path(directory).resolve()
+            with patch.object(M.P,'exists',return_value=False):
+                self.assertEqual(M.select_parent(home)[:2],('jakh-demo-r19-live',M.BASE_R19))
+            label='public-r20-live-'+'a'*12
+            folder=home/label;folder.mkdir(mode=0o700)
+            state={'committed':True,'source':M.FORM_SOURCE,'image':'sha256:'+'b'*64}
+            (folder/'state.private.json').write_text(json.dumps(state))
+            info={'Config':{'Labels':{'jakh.public-release':label}},'State':{'Running':True},'Image':state['image']}
+            with patch.object(M.P,'exists',return_value=True),patch.object(M.R,'inspect',return_value=info):
+                chosen=M.select_parent(home)
+                self.assertEqual(chosen[:3],('jakh-demo-r20-live',state['image'],'jakh-demo-20261110-r20'))
+                self.assertEqual(chosen[3],{**M.P.guard.VERSIONS,**M.FORM_VERSIONS})
+                for field,value in (('committed',False),('source','c'*40),('image','sha256:'+'d'*64)):
+                    (folder/'state.private.json').write_text(json.dumps({**state,field:value}))
+                    with self.subTest(field=field),self.assertRaises(RuntimeError):M.select_parent(home)
+                (folder/'state.private.json').write_text(json.dumps(state))
+                info['State']['Running']=False
+                with self.assertRaises(RuntimeError):M.select_parent(home)
+                info['State']['Running']=True;folder.chmod(0o755)
+                with self.assertRaises(RuntimeError):M.select_parent(home)
+
+    def test_overlay_inputs_are_only_the_five_reviewed_addons(self):
+        self.assertEqual(len(M.FILES),25)
         self.assertEqual({Path(name).parts[1] for name in M.FILES},set(M.VERSIONS))
         self.assertFalse(any('/security/' in n or '/migrations/' in n for n in M.FILES))
 
@@ -69,7 +92,7 @@ class PublicFormUpdate(unittest.TestCase):
         import re
         script=(ROOT/'deploy/release/run_public_form_navigation.sh').read_text()
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^"]+)"',script)
-        self.assertEqual(len(pins),25)
+        self.assertEqual(len(pins),37)
         for sha,path in pins:
             with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
         self.assertIn('StandardOutput=journal',script)

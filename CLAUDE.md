@@ -1,14 +1,16 @@
 # JAKH ERP — continuation instructions
 
-## Pending hosted form/navigation update — 10 November 2026
+## Pending combined R21 navigation/form update — 10 November 2026
 
-The owner requested removing duplicate opening journey cards, direct opportunity
-contract/project shortcuts, compact approval guidance and a secondary bounded map.
-Source and native/bilingual checks are complete; see
-`handover/form-navigation-2026-11-10/README.md`. Operations 6.21.0, estimate 2.6.0,
-workflow 2.11.0 are the new source versions. The owner-run R20 overlay/rehearsal/
-cutover package is ready. Do not claim these changes live before its receipt;
-the accepted public image/release below remains R19 until then.
+Functional left navigation now groups Sales & tenders, Projects, People & HR and
+Productivity. See `handover/navigation-groups-2026-11-10/README.md` and its evidence.
+Core 2.25.0 / resources 1.19.0 / estimate 2.7.0 join the earlier operations 6.21.0 /
+workflow 2.11.0 form fixes and CRM shortcuts. Native role actions, ACLs and custom
+HR training workspaces are preserved. Eleven native tests and 27-user hierarchy
+comparison passed on a new synthetic copy. The combined R21 owner-run helper
+accepts verified R19 or exact completed R20; it refuses incomplete/unknown parents.
+Do not run the separate old R20 command or claim R21 live before its final receipt.
+Last accepted hosted release is R19 below. Direct SSH remains owner-operated.
 
 
 ## Public R19 is live — verified 10 November 2026

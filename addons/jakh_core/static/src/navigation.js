@@ -3,7 +3,7 @@
 /**
  * Navigation helpers shared by the home screen, area pages, sidebar and dashboard. They read
  * the native, permission-filtered menu tree only: no synthetic menus, actions or access.
- * Since 30 October 2026 each area (JAKH or native app) is a root menu of its own.
+ * Related native apps share functional areas; all trees remain permission-filtered.
  */
 
 // Icons from the native Material Symbols subset, by root or section menu XML ID.
@@ -15,6 +15,9 @@ export const MENU_ICONS = Object.freeze({
     "jakh_estimate.menu_estimates": "calculate",
     "crm.crm_menu_root": "handshake",
     "sale.sale_menu_root": "sell",
+    "jakh_core.menu_area_sales": "handshake",
+    "jakh_core.menu_area_people": "badge",
+    "jakh_core.menu_area_productivity": "apps",
     "jakh_core.menu_area_projects": "account_tree",
     "project.menu_main_pm": "assignment",
     "jakh_core.menu_wbs": "account_tree",

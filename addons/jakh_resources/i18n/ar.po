@@ -72,6 +72,7 @@ msgstr "محمّلة على هيكل تقسيم العمل"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
+#: model:ir.ui.menu,name:hr.menu_hr_root
 msgid "Employees"
 msgstr "الموظفون"
 
@@ -188,11 +189,6 @@ msgstr "طلبات صيانة مفتوحة"
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Overdue maintenance"
 msgstr "صيانة متأخرة"
-
-#. module: jakh_resources
-#: model:ir.ui.menu,name:hr.menu_hr_root
-msgid "People & HR"
-msgstr "الأفراد والموارد البشرية"
 
 #. module: jakh_resources
 #. odoo-python

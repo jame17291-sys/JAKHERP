@@ -402,15 +402,16 @@ class TestJakhResources(TransactionCase):
                 self.assertIn('jakh_wbs_id', arch)
 
     def test_resource_apps_are_placed_in_jakh_navigation_with_native_groups(self):
-        # People apps are apps of their own; Maintenance and Fleet sit in the Plant & Equipment area.
+        # Employee services are grouped without changing their native menu groups.
         plant = self.env.ref('jakh_operations.menu_area_plant')
-        empty = self.env['ir.ui.menu']
+        people = self.env.ref('jakh_core.menu_area_people')
+        projects = self.env.ref('jakh_core.menu_area_projects')
         expected = {
-            'hr.menu_hr_root': ('People & HR', empty, ('hr.group_hr_manager', 'hr.group_hr_user', 'base.group_user')),
-            'hr_holidays.menu_hr_holidays_root': ('Time Off', empty, ('base.group_user',)),
-            'hr_attendance.menu_hr_attendance_root': ('Attendance', empty, (
+            'hr.menu_hr_root': ('Employees', people, ('hr.group_hr_manager', 'hr.group_hr_user', 'base.group_user')),
+            'hr_holidays.menu_hr_holidays_root': ('Time Off', people, ('base.group_user',)),
+            'hr_attendance.menu_hr_attendance_root': ('Attendance', people, (
                 'hr_attendance.group_hr_attendance_own', 'hr_attendance.group_hr_attendance_officer')),
-            'hr_timesheet.timesheet_menu_root': ('Timesheets', empty, ('hr_timesheet.group_hr_timesheet_user',)),
+            'hr_timesheet.timesheet_menu_root': ('Timesheets', projects, ('hr_timesheet.group_hr_timesheet_user',)),
             'maintenance.menu_maintenance_title': ('Maintenance', plant, ('base.group_user_regular',)),
             'fleet.menu_root': ('Fleet & Vehicles', plant, ('fleet.fleet_group_user',)),
         }
@@ -437,8 +438,8 @@ class TestJakhResources(TransactionCase):
         self.env['jakh.access.preset']._jakh_reset_translations(hr_manager.ids, 'description')
         # Native loading without overwrite, as during installation.
         self.env.ref('base.module_jakh_resources')._update_translations(['ar_001'])
-        self.assertFalse(menu.parent_id, 'People & HR is an app of its own')
-        self.assertEqual(menu.with_context(lang='ar_001').name, 'الأفراد والموارد البشرية')
+        self.assertEqual(menu.parent_id,self.env.ref('jakh_core.menu_area_people'))
+        self.assertEqual(menu.with_context(lang='ar_001').name, 'الموظفون')
         self.assertIn('الموظفين', hr_manager.with_context(lang='ar_001').description)
         self.assertNotIn('غير متاح', hr_manager.with_context(lang='ar_001').description)
         expected = {

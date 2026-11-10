@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-11-04",
+  "reviewed_on": "2026-11-10",
   "articles": [
     {
       "key": "workspace",
@@ -23,14 +23,16 @@
           "Open an area, then choose its section. Use the breadcrumb or Back to return without opening duplicate records.",
           "Search a menu or document from the top search button. Ctrl+K then / starts menu search; po:, inv: and prj: narrow document search.",
           "Filter a list before exporting it. Combine project, status and date; clear saved favourites when investigating missing records.",
-          "My Work contains your approvals, activities, tasks, training and report inbox. A personal page can be empty while colleagues have records."
+          "My Work contains approvals, activities and the report inbox. Employee learning and requests are in People & HR. A personal page can be empty while colleagues have records.",
+          "Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules."
         ],
         "ar": [
           "اختر الشركة النشطة من ملفك قبل إدخال المعاملات؛ فهذا يغيّر السجلات المعروضة أيضاً.",
           "افتح المجال ثم القسم. استخدم مسار التنقل أو الرجوع دون إنشاء سجلات مكررة.",
           "ابحث من زر البحث العلوي. يبدأ Ctrl+K ثم / البحث في القوائم؛ وتضيّق البادئات po: وinv: وprj: نطاق البحث.",
           "رشّح القائمة قبل تصديرها حسب المشروع والحالة والتاريخ، وأزل المفضلات المحفوظة عند البحث عن سجل مفقود.",
-          "يضم عملي الموافقات والأنشطة والمهام والتدريب والتقارير الخاصة بك. قد تكون صفحتك فارغة رغم وجود سجلات لزملائك."
+          "يضم عملي الاعتمادات والأنشطة وصندوق التقارير. يوجد التعلم وطلبات الموظفين في الأفراد والموارد البشرية. قد تكون صفحتك الشخصية فارغة بينما توجد سجلات لزملائك.",
+          "استخدم المبيعات والمناقصات للفرص وعروض الأسعار والتقدير، والمشاريع للتنفيذ وسجلات الوقت، والأفراد والموارد البشرية لخدمات الموظفين، والإنتاجية لجهات الاتصال ومناقشات الفريق والتقويم والمهام الشخصية. موقع القائمة لا يغير الصلاحيات أو قواعد الاعتماد."
         ]
       },
       "checks": {
@@ -1218,6 +1220,7 @@
       },
       "steps": {
         "en": [
+          "Open People & HR, then Employees, Time Off, Attendance or Training.",
           "HR creates the employee in the correct company and links the intended user, manager, department, job, work location and calendar.",
           "Maintain ordinary skills/levels and experience separately from certifications and their validity evidence.",
           "Employees record attendance through the enabled attendance interface; authorized managers investigate missing or overlapping entries using actual source evidence.",
@@ -1226,6 +1229,7 @@
           "Keep sensitive personal and employment fields within HR access. Review who owns each personal request rather than broadening access to make a page appear full."
         ],
         "ar": [
+          "افتح الأفراد والموارد البشرية ثم الموظفين أو الإجازات أو الحضور أو التدريب.",
           "تنشئ الموارد البشرية الموظف في شركته وتربطه بالمستخدم والمدير والقسم والوظيفة والموقع والتقويم الصحيحين.",
           "سجّل المهارات والمستويات والخبرة منفصلة عن الشهادات وصلاحيتها وأدلتها.",
           "يسجل الموظف حضوره بالواجهة المفعّلة، ويتحقق المختص من النقص أو التداخل بأدلة فعلية.",
@@ -1278,6 +1282,7 @@
       },
       "steps": {
         "en": [
+          "Open Projects → Timesheets. Project time remains linked to the employee, project and work package; recording hours does not approve or post labour costs.",
           "Enter the employee, date, project/task and eligible WBS with actual work description and hours.",
           "Review company, working calendar, absence and duplicate/source consistency before preparing a period charge.",
           "Select the period and eligible scope in labour charging; inspect priced hours, employee cost availability and generated source references.",
@@ -1285,6 +1290,7 @@
           "Trace the resulting project cost back to its timesheet period and posted journal line. Use controlled feed corrections when the source needs adjustment."
         ],
         "ar": [
+          "افتح المشاريع ← الجداول الزمنية. يبقى الوقت مرتبطاً بالموظف والمشروع وحزمة العمل؛ تسجيل الساعات لا يعتمد تكاليف العمالة ولا يرحّلها.",
           "أدخل الموظف والتاريخ والمشروع أو المهمة وبند العمل ووصف العمل الفعلي وساعاته.",
           "راجع الشركة والتقويم والإجازات والتكرار واتساق المصدر قبل التحميل.",
           "حدد الفترة والنطاق، وافحص الساعات المسعّرة وتوفر التكلفة ومراجع المصادر.",
@@ -1334,6 +1340,7 @@
       },
       "steps": {
         "en": [
+          "Open People & HR → Expenses & reimbursements. Employees submit their expenses; managers review them there. Finance retains accounting and payment controls.",
           "Open My Expenses as the employee’s linked user. Create the claim with date, expense product/category, currency, amount, taxes and payment mode.",
           "Select the correct company and construction WBS where the expense belongs to a project.",
           "Attach the actual receipt and complete the explanation before submitting.",
@@ -1342,6 +1349,7 @@
           "For a posted error, use the controlled credit/reversal and source correction rather than changing the approved WBS or amount."
         ],
         "ar": [
+          "افتح الأفراد والموارد البشرية ← المصروفات والتعويضات. يقدم الموظفون مصروفاتهم ويراجعها المديرون هناك، وتبقى ضوابط المحاسبة والسداد لدى المالية.",
           "افتح مصروفاتي بالمستخدم المرتبط بالموظف، وأدخل التاريخ والمنتج أو الفئة والعملة والقيمة والضريبة وطريقة الدفع.",
           "اختر الشركة وبند العمل الصحيح لمصروف المشروع.",
           "أرفق الإيصال الفعلي واشرح المصروف قبل التقديم.",

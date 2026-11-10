@@ -1,4 +1,4 @@
-"""Owner-run R20 form/navigation update of the exact adopted R19 demo only.
+"""Owner-run R21 form/navigation update of the verified R19 demo or its completed R20 form update.
 
 Builds a small immutable overlay without network access, rehearses it on a cold
 physical copy, then backs up fresh live data and switches the unchanged gateway.
@@ -8,6 +8,7 @@ import argparse
 import ast
 import configparser
 import fcntl
+import hashlib
 import importlib.util
 import json
 import os
@@ -26,19 +27,27 @@ R=P.R
 reset=P.reset
 C=P.C
 review=P.review
-BASE=R.IMAGE
+BASE_R19=P.guard.IMAGE
+BASE=BASE_R19
 OLD='jakh-demo-r19-live'
-APP='jakh-demo-r20-live'
+APP='jakh-demo-r21-live'
+FORM_SOURCE='1a4e120e26fd04bd1b14c04f020cc02cdc295692'
+FORM_VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.6.0','jakh_workflow':'20.0.2.11.0'}
 PDF='jakh-pdf-r19'
-RELEASE='jakh-demo-20261110-r20'
-VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.6.0','jakh_workflow':'20.0.2.11.0'}
+RELEASE='jakh-demo-20261110-r21'
+VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.7.0','jakh_workflow':'20.0.2.11.0',
+          'jakh_core':'20.0.2.25.0','jakh_resources':'20.0.1.19.0'}
 FILES=(
  'addons/jakh_operations/__manifest__.py','addons/jakh_operations/i18n/ar.po',
  'addons/jakh_operations/views/operations_views.xml','addons/jakh_operations/views/certificate_completion_views.xml',
  'addons/jakh_operations/static/src/project_workspace.scss',
  'addons/jakh_estimate/__manifest__.py','addons/jakh_estimate/i18n/ar.po','addons/jakh_estimate/models/crm_lead.py',
  'addons/jakh_estimate/views/crm_views.xml','addons/jakh_estimate/views/tender_views.xml',
- 'addons/jakh_workflow/__manifest__.py','addons/jakh_workflow/i18n/ar.po','addons/jakh_workflow/views/journey_views.xml')
+ 'addons/jakh_workflow/__manifest__.py','addons/jakh_workflow/i18n/ar.po','addons/jakh_workflow/views/journey_views.xml',
+ 'addons/jakh_core/__manifest__.py','addons/jakh_core/models/foundation.py','addons/jakh_core/models/workspace.py',
+ 'addons/jakh_core/static/src/navigation.js','addons/jakh_core/views/core_views.xml','addons/jakh_core/i18n/ar.po',
+ 'addons/jakh_core/data/documentation/handbook.json','addons/jakh_resources/__manifest__.py','addons/jakh_resources/models/menus.py',
+ 'addons/jakh_resources/i18n/ar.po','addons/jakh_resources/views/ecosystem_views.xml','addons/jakh_estimate/views/estimate_views.xml')
 FORM_CHECK=r'''
 import json
 from lxml import etree
@@ -65,8 +74,33 @@ assert lead
 for method in ('action_jakh_linked_contracts','action_jakh_linked_projects'):
     action=getattr(lead,method)()
     assert action['res_model'] in ('jakh.project.contract','project.project')
-print('FORM_NAV_JSON:'+json.dumps({'compiled_owner_forms':8,'journey_secondary':True,'map_not_first':True,'approval_guidance_full_width':True,'direct_link_actions':True,'languages':['en_US','ar_001']}))
+menus=user['ir.ui.menu'].load_menus(False)
+roots={menus[i]['xmlid'] for i in menus['root']['children']}
+assert {'jakh_core.menu_area_sales','jakh_core.menu_area_people','jakh_core.menu_area_productivity'}.issubset(roots)
+for xmlid in ('hr.menu_hr_root','hr_holidays.menu_hr_holidays_root','hr_attendance.menu_hr_attendance_root','hr_timesheet.timesheet_menu_root','hr_expense.menu_hr_expense_root','contacts.menu_contacts','mail.menu_root_discuss','calendar.mail_menu_calendar','project_todo.menu_todo_todos','crm.crm_menu_root','sale.sale_menu_root','jakh_estimate.menu_estimates'):
+    assert xmlid not in roots
+for xmlid,name in {'jakh_core.menu_area_people':'الأفراد والموارد البشرية','jakh_core.menu_area_productivity':'الإنتاجية','jakh_core.menu_area_sales':'المبيعات والمناقصات'}.items():
+    assert user.ref(xmlid).with_context(lang='ar_001').name==name
+print('FORM_NAV_JSON:'+json.dumps({'compiled_owner_forms':8,'journey_secondary':True,'map_not_first':True,'approval_guidance_full_width':True,'direct_link_actions':True,'grouped_navigation':True,'languages':['en_US','ar_001']}))
 '''
+
+MENU_SNAPSHOT=r'''
+import json
+from jakh_erp import api
+cr=env.cr
+cr.execute('SET TRANSACTION READ ONLY')
+people=env['res.users'].with_context(active_test=False).search([('share','=',False),('active','=',True),('id','>',1)],limit=101)
+if len(people)>100:raise RuntimeError('More than 100 internal users; review the bounded demo migration first')
+# Project-time users now gain the Projects landing heading, not extra business screens.
+# Compare existing action menus, excluding only these four affected group landings.
+result={}
+for person in people:
+    scoped=api.Environment(cr,person.id,{'allowed_company_ids':person.company_ids.ids,'lang':'en_US'},su=False)
+    tree=scoped['ir.ui.menu'].load_menus(False)
+    result[str(person.id)]=sorted([key,row['action_model'],row['action_id']] for key,row in tree.items() if isinstance(key,int) and row.get('action_id') and row['xmlid'] not in ('jakh_core.menu_area_sales','jakh_core.menu_area_people','jakh_core.menu_area_productivity','jakh_core.menu_area_projects'))
+print('MENU_SCOPE_JSON:'+json.dumps(result,sort_keys=True))
+'''
+
 
 
 def build_overlay(source,root,ref):
@@ -113,10 +147,10 @@ else:
     return image,hashes
 
 
-def updated_guard(original,image):
-    if original.count(BASE)!=1 or original.count(P.guard.RELEASE)!=1:raise RuntimeError('Exact accepted parent guard required')
-    text=original.replace(BASE,image).replace(P.guard.RELEASE,RELEASE)
-    for name,version in VERSIONS.items():
+def derive_guard(original,image,release,changes):
+    if original.count(BASE_R19)!=1 or original.count(P.guard.RELEASE)!=1:raise RuntimeError('Exact accepted foundation guard required')
+    text=original.replace(BASE_R19,image).replace(P.guard.RELEASE,release)
+    for name,version in changes.items():
         old=P.guard.VERSIONS[name]
         if text.count(repr(old))!=1:raise RuntimeError('Parent maintained version differs')
         text=text.replace(repr(old),repr(version))
@@ -124,9 +158,26 @@ def updated_guard(original,image):
     return text
 
 
+def updated_guard(original,image):return derive_guard(original,image,RELEASE,VERSIONS)
+
+
+def select_parent(home):
+    name='jakh-demo-r20-live'
+    if not P.exists(name):return 'jakh-demo-r19-live',BASE_R19,P.guard.RELEASE,dict(P.guard.VERSIONS)
+    info=R.inspect(name)
+    label=info.get('Config',{}).get('Labels',{}).get('jakh.public-release','')
+    if not re.fullmatch('public-r20-live-[a-f0-9]{12}',label):raise RuntimeError('Unknown prior form-update container')
+    parent=home/label
+    if parent.resolve()!=parent or parent.stat().st_mode & 0o077:raise RuntimeError('Private original form-update controls required')
+    state=json.loads((parent/'state.private.json').read_text())
+    if state.get('committed') is not True or state.get('source')!=FORM_SOURCE or state.get('image')!=info['Image'] or not info['State']['Running']:
+        raise RuntimeError('Prior form update is unfinished or differs; inspect its existing job first')
+    return name,info['Image'],'jakh-demo-20261110-r20',{**P.guard.VERSIONS,**FORM_VERSIONS}
+
+
 def configure(image):
     R.PARENT=BASE;R.IMAGE=image;R.OLD=OLD
-    P.APP=APP;P.PDF='jakh-pdf-r20-unused';P.OLD_PDF=PDF
+    P.APP=APP;P.PDF='jakh-pdf-r21-unused';P.OLD_PDF=PDF
     P.UPGRADE_APP='jakh-form-navigation-upgrade';P.REFINE_APP='jakh-form-navigation-unused'
 
 
@@ -171,16 +222,20 @@ def upgrade_checked(db,user,config,data,socket_dir=None,name=None):
         if names:columns[table]=[P.valid_name(name) for name in names]
     before=P.business_hashes(db,user,columns)
     scalar=P.scalar_state(db,user);audit=P.audit_state(db,user)
+    visible_before=C.marker_json(cli(BASE,config,data,MENU_SNAPSHOT,socket_dir=socket_dir),'MENU_SCOPE_JSON:')
     start=R.sql(db,user,"SELECT timezone('UTC',clock_timestamp())::text")
     cli(R.IMAGE,config,data,socket_dir=socket_dir,name=name,update=True)
     end=R.sql(db,user,"SELECT timezone('UTC',clock_timestamp())::text")
     P.verify_audit(audit,P.audit_state(db,user),start,end)
     if P.business_hashes(db,user,columns)!=before:raise RuntimeError('Original business values or custom fields changed')
     P.check_scalar(scalar,P.scalar_state(db,user))
+    visible_after=C.marker_json(cli(R.IMAGE,config,data,MENU_SNAPSHOT,socket_dir=socket_dir),'MENU_SCOPE_JSON:')
+    if visible_before!=visible_after:raise RuntimeError('Existing user menu/action reachability changed beyond the four affected grouping containers')
     return C.marker_json(cli(R.IMAGE,config,data,FORM_CHECK,socket_dir=socket_dir),'FORM_NAV_JSON:')
 
 
 def main():
+    global BASE,OLD
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',required=True);parser.add_argument('--rollback')
     args=parser.parse_args()
@@ -190,22 +245,26 @@ def main():
     lock=open('/var/lib/jakh-demo-reset/reset.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     home=Path(pwd.getpwnam('jame17291').pw_dir)/'.jakh-releases'
     if args.rollback:
-        if not re.fullmatch('public-r20-live-[a-f0-9]{12}',args.rollback):raise RuntimeError('Exact interrupted release folder required')
+        if not re.fullmatch('public-r21-live-[a-f0-9]{12}',args.rollback):raise RuntimeError('Exact interrupted release folder required')
         root=home/args.rollback;R.WORK=root
-        state=json.loads((root/'state.private.json').read_text());configure(state['image']);P.rollback(root,state)
+        state=json.loads((root/'state.private.json').read_text())
+        OLD=state['parent_app'];BASE=state['parent_image']
+        if OLD not in ('jakh-demo-r19-live','jakh-demo-r20-live') or R.inspect(OLD)['Image']!=BASE:raise RuntimeError('Recorded rollback parent differs')
+        configure(state['image']);P.rollback(root,state)
         for name,active in state['timers'].items():
             if active:R.run('systemctl','start',name)
-        print(json.dumps({'rollback_passed':True,'restored_release':'R19'}));return
-    if P.exists(APP):raise RuntimeError('R20 already exists; inspect its receipt instead of rerunning')
+        print(json.dumps({'rollback_passed':True,'restored_release':state['parent_release']}));return
+    if P.exists(APP):raise RuntimeError('R21 already exists; inspect its receipt instead of rerunning')
+    OLD,BASE,parent_release,parent_versions=select_parent(home)
     source=Path(__file__).resolve().parents[2]
-    root=home/('public-r20-live-'+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
+    root=home/('public-r21-live-'+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
     R.phase('form/navigation release journal '+str(root))
     old=R.inspect(OLD);db=R.inspect(R.DB)
     if old['Image']!=BASE or not old['State']['Running'] or db['Image']!=R.PG_IMAGE or not db['State']['Running']:
-        raise RuntimeError('Exact running R19/PG parent required')
+        raise RuntimeError('Exact running accepted ERP/PG parent required')
     cfg=reset.config();P.require_reset_target(cfg)
-    if reset.demo_app(cfg)!=OLD:raise RuntimeError('Exclusive public R19 alias required')
-    if reset.golden_pointer().get('erp',{}).get('image')!=BASE:raise RuntimeError('Matching R19 nightly golden required')
+    if reset.demo_app(cfg)!=OLD:raise RuntimeError('Exclusive adopted public ERP alias required')
+    if reset.golden_pointer().get('erp',{}).get('image')!=BASE:raise RuntimeError('Matching current-release nightly golden required')
     R.legacy.require_restartable(OLD)
     mounts={m['Destination']:Path(m['Source']) for m in old['Mounts'] if m.get('Type')=='bind'}
     config=mounts['/run/control/clone.conf'];facts_path=mounts['/run/control/facts.json'];facts=json.loads(facts_path.read_text())
@@ -216,6 +275,9 @@ def main():
     if R.VOLUMES['data'] not in {m.get('Name') for m in old['Mounts']} or R.VOLUMES['pg'] not in {m.get('Name') for m in db['Mounts']}:
         raise RuntimeError('Original public named volumes required')
     if db['NetworkSettings']['Networks'][P.DB_NET]['IPAddress']!=P.DB_IP:raise RuntimeError('Recorded public DB address differs')
+    if facts['release']!=parent_release or facts['module_versions']!=parent_versions:raise RuntimeError('Recorded parent release versions differ')
+    expected_parent_guard=derive_guard((source/'deploy/release/public_r19_launcher.py').read_text(),BASE,parent_release,{k:v for k,v in parent_versions.items() if v!=P.guard.VERSIONS[k]})
+    if R.digest(mounts['/run/control/promoted_launcher.py'])!=hashlib.sha256(expected_parent_guard.encode()).hexdigest():raise RuntimeError('Original parent guard recipe differs')
     user=dict(v.split('=',1) for v in db['Config']['Env'] if '=' in v)['POSTGRES_USER']
     bcfg=json.loads(Path('/etc/jakh-backup/config.json').read_text())
     if any(bcfg.get(k)!=cfg[k] for k in ('db_container','database','data_volume')) or bcfg['bucket'].rstrip('/')!=cfg['bucket'].rstrip('/'):
@@ -226,13 +288,14 @@ def main():
     gateway=R.legacy.gateway_conf_path()
     if R.digest(gateway)!=P.GATEWAY_SHA:raise RuntimeError('Recorded gateway configuration differs')
     baseline=P.shell(OLD,C.NATIVE_CHECK,'R19_NATIVE_JSON:')
-    R.phase('build verified thirteen-file overlay without downloading or changing services')
+    R.phase('build verified reviewed form/sidebar overlay without downloading or changing services')
     image,hashes=build_overlay(source,root,args.source);configure(image)
     (root/'public_r19_launcher.py').write_text(updated_guard((source/'deploy/release/public_r19_launcher.py').read_text(),image))
     os.chown(root/'public_r19_launcher.py',101,101);(root/'public_r19_launcher.py').chmod(0o400)
     shutil.copyfile(mounts['/run/control/pdf-token'],root/'pdf-token');os.chown(root/'pdf-token',101,101);(root/'pdf-token').chmod(0o400)
     state={'release':RELEASE,'image':image,'source':args.source,'root':root.name,'bootstrap_user':user,'bucket':bcfg['bucket'].rstrip('/'),
-           'committed':False,'database_changed':False,'original_stopped':False,'source_files_sha256':hashes}
+           'committed':False,'database_changed':False,'original_stopped':False,'source_files_sha256':hashes,
+           'parent_app':OLD,'parent_image':BASE,'parent_release':parent_release}
     P.save(root/'state.private.json',state)
     reset.private_write(root/'golden-before.private.json',(reset.STATE/'golden.json').read_text())
     controls={'serving.conf':config,'facts.json':facts_path,'launcher.py':mounts['/run/control/promoted_launcher.py'],
@@ -249,7 +312,7 @@ def main():
     clone_db='jakh-form-navigation-'+root.name.rsplit('-',1)[-1]+'-db'
     try:
         for timer in timers:R.run('systemctl','stop',timer)
-        R.phase('briefly pause demo for a matched private rehearsal copy, then restart R19')
+        R.phase('briefly pause demo for a matched private rehearsal copy, then restart the accepted parent')
         cold_copy(root,root/'preflight-before',user,bucket,restart=True)
         R.legacy.HOSTNAME='demo.jakh.net'
         if not R.legacy.wait_http(R.legacy.gateway_port(),attempts=60):raise RuntimeError('Original demo restart failed')
@@ -281,7 +344,7 @@ def main():
         performance=C.performance_guard(baseline['dashboard_ms'],native['dashboard_ms'])
         if not R.legacy.pdf_refuses_without_token(APP):raise RuntimeError('Governed PDF authentication failed')
         R.run('docker','stop','--time','60',APP)
-        R.phase('create matching R20 nightly golden and rehearse its restore on the disposable copy')
+        R.phase('create matching updated nightly golden and rehearse its restore on the disposable copy')
         stamp=reset.stamp();golden=reset.STATE/'golden'/stamp;manifest=reset.take_copy(cfg,golden)
         destination=bcfg['bucket'].rstrip('/')+'/demo-golden/'+stamp+'/'
         for name in ('database.dump','filestore.tar','manifest.json'):R.verify_cloud(golden/name,destination+name)
@@ -294,7 +357,7 @@ def main():
         backup.backup(backup.load_config());backup.verify(backup.load_config())
         reset.private_write(reset.STATE/'golden.json',json.dumps({'stamp':stamp,'bucket':destination,'erp':{'app':APP,'image':image,'release':RELEASE}})+'\n')
         reset.receipt('golden',{'stamp':stamp,'bucket':destination,'erp':{'app':APP,'image':image,'release':RELEASE},'source':'authorized form/navigation update','cloud_readback_verified':True})
-        state['new_controls']=P.control_archive(root,{'serving.conf':config,'facts.json':nf,'launcher.py':root/'public_r19_launcher.py','pdf-token':root/'pdf-token'},bucket,'r20-control.tar.gz')
+        state['new_controls']=P.control_archive(root,{'serving.conf':config,'facts.json':nf,'launcher.py':root/'public_r19_launcher.py','pdf-token':root/'pdf-token'},bucket,'r21-control.tar.gz')
         R.run('docker','rm',APP)
         R.run(*P.app_args(root,config,nf,R.VOLUMES['data'],P.DB_NET,P.DB_IP,APP,1))
         R.run('docker','network','connect',P.PDF_NET,APP);P.wait_app(APP)
@@ -312,7 +375,7 @@ def main():
                      governed_pdfs=pdfs,studio_and_business_values_preserved=True,website_ops_unchanged=True,browser_acceptance_completed=False)
         P.save(root/'state.private.json',state)
     except BaseException:
-        R.phase('update stopped; restore original R19 when required')
+        R.phase('update stopped; restore the accepted parent when required')
         P.rollback(root,state)
         raise
     finally:
@@ -329,7 +392,7 @@ def main():
     output={'stage':'public-form-navigation-update','passed':True,'release':RELEASE,'image':image,'source':args.source,
             'preflight':preflight,'live_forms':live_forms,'governed_pdfs':pdfs,'native_performance_guard':performance,
             'studio_and_business_values_preserved':True,'nightly_golden':stamp,'nightly_restore_verified':True,'daily_backup_restore_verified':True,
-            'timers_active':True,'website_ops_unchanged':True,'r19_rollback_retained':True,'browser_acceptance_completed':False,'receipt_directory':str(root)}
+            'timers_active':True,'website_ops_unchanged':True,'previous_release_rollback_retained':True,'browser_acceptance_completed':False,'receipt_directory':str(root)}
     P.save(root/'public-result.private.json',output);R.verify_cloud(root/'public-result.private.json',bucket+'public-result.private.json')
     print(json.dumps(output,indent=2),flush=True)
 

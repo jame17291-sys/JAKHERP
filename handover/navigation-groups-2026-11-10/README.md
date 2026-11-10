@@ -1,0 +1,66 @@
+# Functional navigation groups — 10 November 2026
+
+The owner requested fewer standalone left-hand apps, grouped by the work people do.
+
+| Group | Sections |
+| --- | --- |
+| Sales & tenders | CRM & Opportunities; Sales & Quotations; Tender & Estimating |
+| Projects | Project register; WBS/budgets; Timesheets; existing project planning and controls |
+| People & HR | Employees; Time Off; Attendance; Expenses & reimbursements; My training; Training & induction |
+| Productivity | Contacts; Team Discussions; Calendar; My Tasks |
+
+Timesheets record time against projects. Expenses belong to employee services;
+Finance retains its existing approval, posting and payment controls. Sales teams
+remain in CRM, while Team Discussions means messaging. Customer/supplier views
+remain available in their business areas. Procurement, Stores, Commercial,
+Plant, Finance and the other existing functional areas remain separate.
+Studio stays available to its own authorized design roles.
+
+Twelve former standalone app roots move into these groups. The restored fixture
+owner sees 16 top-level areas. Ordinary users see their designation workspace and
+existing native permissions; empty group headings are hidden. Native menu IDs,
+actions and group restrictions are retained. Customized HR workspaces explicitly
+retain the training section that used to be under the HR root. No access groups,
+record rules, financial workflows or existing records are changed.
+
+English/Arabic labels and the in-product knowledge handbook explain the new paths.
+Source versions: core 20.0.2.25.0, resources 20.0.1.19.0 and estimate 20.0.2.7.0.
+Operations 20.0.6.21.0 / workflow 20.0.2.11.0 carry the previous form simplification.
+
+## Verification and hosted execution
+
+A newly restored synthetic database passed 11 native navigation, workspace and
+resource translation tests. The exact hosted read-only check compiled eight owner
+forms across English/Arabic and checked group labels, map placement and direct
+CRM actions. A rolled-back old-to-new hierarchy comparison checked all 27 active
+internal fixture users: their existing business action menus match exactly after
+excluding only the four affected grouping/landing actions. The shared navigation
+and handbook frontend suites also passed. These checks use no retained/live data.
+See verification.json for the sanitized evidence.
+
+The R21 owner-run package combines these groups with the earlier form changes.
+It accepts the exact verified R19 public parent or the exact completed R20 update
+from commit 1a4e120e26fd04bd1b14c04f020cc02cdc295692. An unfinished or unexpected
+R20 is refused. The same reset/release lock prevents concurrent execution.
+Twenty-five product files across five addons are overlaid on the accepted image;
+37 product/control files are transported with checked hashes. The native engine,
+PDF image, website and OPS remain the accepted versions.
+
+The controller verifies the parent guard/config/versions, builds without network,
+takes a cloud-verified matched cold checkpoint, restarts the parent and rehearses
+on an isolated physical clone. It checks original business/custom fields, Studio,
+credentials, menu action visibility for existing users and audit changes. A fresh
+matched recovery pair precedes the real upgrade. HTTP, websocket, governed PDFs,
+scoped native response times, daily backup restore and matching nightly golden
+restore gate public routing. The job journals to systemd and survives SSH loss.
+It preserves the old app and final recovery pair; pre-commit failures recover the
+matched parent when necessary. A source rollback alone must not downgrade the DB.
+
+Use the current commit's deploy/release/run_public_form_navigation.sh with the
+same full commit as its argument. Do not run the older separate R20 command.
+If disconnected, inspect the printed service journal instead of launching again.
+
+**Hosted application is pending the R21 owner-run receipt.** Last confirmed public
+release is R19. Signed-in browser acceptance remains a separate check after the
+hosted update. Direct agent SSH was rejected by automatic approval review, so
+execution on this VM remains owner-operated in Cloud Shell.

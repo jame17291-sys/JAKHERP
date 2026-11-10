@@ -1,14 +1,18 @@
-from odoo import api, models
+from odoo import Command, api, models
 
 
 # Native resource apps placed in JAKH navigation with contracting names. Their
 # own menu groups, actions and sub-menus stay exactly as the apps define them.
-# People apps are apps of their own on the home screen; Maintenance and Fleet sit in the
-# Plant & Equipment area beside the plant register and plant bookings.
+# Employee services share People & HR; project time belongs to Projects. Native
+# actions, menu group restrictions, access rules and existing record links remain intact.
 RESOURCE_MENUS = [
-    ('hr.menu_hr_root', 'People & HR', 80, None), ('hr_holidays.menu_hr_holidays_root', 'Time Off', 81, None),
-    ('hr_attendance.menu_hr_attendance_root', 'Attendance', 82, None), ('hr_timesheet.timesheet_menu_root', 'Timesheets', 83, None),
-    ('hr_expense.menu_hr_expense_root', 'Expenses & reimbursements', 84, None),
+    ('hr.menu_hr_root', 'Employees', 10, 'jakh_core.menu_area_people'),
+    ('hr_holidays.menu_hr_holidays_root', 'Time Off', 20, 'jakh_core.menu_area_people'),
+    ('hr_attendance.menu_hr_attendance_root', 'Attendance', 30, 'jakh_core.menu_area_people'),
+    ('hr_expense.menu_hr_expense_root', 'Expenses & reimbursements', 40, 'jakh_core.menu_area_people'),
+    ('jakh_resources.menu_my_training', 'My training', 50, 'jakh_core.menu_area_people'),
+    ('jakh_resources.menu_training_root', 'Training & induction', 60, 'jakh_core.menu_area_people'),
+    ('hr_timesheet.timesheet_menu_root', 'Timesheets', 25, 'jakh_core.menu_area_projects'),
     ('survey.menu_surveys', 'Assessment administration', 40, 'jakh_resources.menu_training_root'),
     ('maintenance.menu_maintenance_title', 'Maintenance', 20, 'jakh_operations.menu_area_plant'),
     ('fleet.menu_root', 'Fleet & Vehicles', 30, 'jakh_operations.menu_area_plant'),
@@ -33,4 +37,13 @@ class ModuleMenu(models.Model):
                 # Upstream translations describe the replaced app name. Clearing
                 # them lets this addon's native ar.po supply the contracting name.
                 menu.update_field_translations('name', dict.fromkeys(translated, False))
+        # A custom workspace selecting the old HR app included its training
+        # administration child. Keep that same visible scope after reparenting.
+        hr=self.env.ref('hr.menu_hr_root',raise_if_not_found=False)
+        training=self.env.ref('jakh_resources.menu_training_root',raise_if_not_found=False)
+        if hr and training:
+            presets=self.env['jakh.access.preset'].search([('workspace_customized','=',True),('workspace_menu_ids','in',hr.ids)])
+            for preset in presets:
+                if training not in preset.workspace_menu_ids:
+                    preset.write({'workspace_menu_ids':[Command.link(training.id)]})
         return result
