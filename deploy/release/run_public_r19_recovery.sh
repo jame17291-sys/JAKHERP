@@ -21,7 +21,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_RECOVERY_TOOLS=$(mktemp -d "$HOME/.jakh-releases/public-r19-tools-XXXXXX")
     tar -C "$JAKH_RECOVERY_TOOLS" -xf -
     printf "%s  %s\n" \
-      "131346a8a32cab1ac09d76b0ac4684bfda147241c1482f231f37828d220f97d5" "$JAKH_RECOVERY_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
+      "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_RECOVERY_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_RECOVERY_TOOLS/deploy/release/release.py" \
       "da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b18" "$JAKH_RECOVERY_TOOLS/deploy/release/demo_r19_rehearsal.py" | sha256sum --check -
     JAKH_RECOVERY_UNIT="jakh-r19-recovery-$(date -u +%Y%m%dT%H%M%S)"

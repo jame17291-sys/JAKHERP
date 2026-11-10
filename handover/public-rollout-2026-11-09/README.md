@@ -113,3 +113,19 @@ native owner roles. It refuses private review/probe accounts and performs only
 read-only SQL at startup. Two HTTP workers use the canonical evented entry point;
 cron is explicit. Five targeted startup-guard tests pass locally. This guard has
 not yet been run on the hosted candidate and is not public-cutover acceptance.
+
+### Hosted attempt at 05:53 UTC / 09:53 UAE, 10 November
+
+The owner ran the e7135ce recovery transport. Checksums passed, but preflight
+stopped with TypeError before the demo-pause phase. No backup/upgrade was reached.
+The old catch printed only the exception type, so the exact hosted line is not
+proven. The Docker-subnet expression was independently reproduced failing on
+`IPAM.Config: null`. Null IPAM/config arrays are now normalized; malformed
+non-array metadata still blocks. Host route and occupied-subnet refusal remain.
+
+Failure output now contains source basename, line, function, phase and whether
+public stop/restart steps were reached. It omits exception values, locals and
+source lines. Root-only failure receipts retain the same sanitized summary.
+Ten recovery-tool tests pass, including null metadata, redaction and pinned
+transport hashes. Hosted confirmation remains pending; do not claim this local
+reproduction proves the precise cause of the earlier hosted failure.

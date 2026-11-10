@@ -22,6 +22,7 @@ import tarfile
 import time
 import threading
 import uuid
+import traceback
 
 import release as legacy
 import demo_r19_rehearsal as plans
@@ -50,9 +51,15 @@ ACL_SQL = """SELECT md5(coalesce(string_agg(v, '' ORDER BY v),'')) FROM (
  UNION ALL SELECT json_build_array(rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,rolpassword)::text FROM pg_authid
 ) s"""
 WORK = None
+CURRENT_PHASE = 'not started'
+PUBLIC_STOP_STARTED = False
+ORIGINAL_RESTART_CONFIRMED = False
 
 
 def phase(text):
+    global CURRENT_PHASE
+    if not text.startswith('operation running'):
+        CURRENT_PHASE = text
     try:
         print('R19 original-role recovery: ' + text, flush=True)
     except BrokenPipeError:
@@ -139,6 +146,33 @@ def verify_cloud(path, destination):
         if remote.poll() is None: remote.kill(); remote.wait()
 
 
+def docker_subnets(networks):
+    """Host/none networks can report null IPAM/Config instead of an array."""
+    if not isinstance(networks,list): raise RuntimeError('Expected a Docker network array')
+    result=[]
+    for network in networks:
+        if not isinstance(network,dict): raise RuntimeError('Invalid Docker network metadata')
+        ipam=network.get('IPAM')
+        if ipam is None: ipam={}
+        if not isinstance(ipam,dict): raise RuntimeError('Invalid Docker IPAM metadata')
+        configs=ipam.get('Config')
+        if configs is None: configs=[]
+        if not isinstance(configs,list): raise RuntimeError('Expected a Docker subnet array')
+        for config in configs:
+            if not isinstance(config,dict): raise RuntimeError('Invalid Docker subnet metadata')
+            if config.get('Subnet'): result.append(config['Subnet'])
+    return result
+
+
+def failure_report(error):
+    # No exception message, locals, configuration bodies or source lines: those
+    # can contain customer values. File/line/function locate a software defect.
+    return {'error_type':type(error).__name__,'phase':CURRENT_PHASE,
+            'public_stop_started':PUBLIC_STOP_STARTED,'original_restart_confirmed':ORIGINAL_RESTART_CONFIRMED,
+            'frames':[{'file':Path(frame.filename).name,'line':frame.lineno,'function':frame.name}
+                      for frame in traceback.extract_tb(error.__traceback__)]}
+
+
 def require_free_subnet(networks, routes):
     candidate = ipaddress.ip_network(SUBNET)
     for text in [*networks, *routes]:
@@ -160,7 +194,7 @@ def restore_pair(archives, destination):
 
 
 def main():
-    global WORK
+    global WORK, PUBLIC_STOP_STARTED, ORIGINAL_RESTART_CONFIRMED
     parser = argparse.ArgumentParser(description=__doc__); parser.parse_args()
     if os.getuid() != 0 or socket.gethostname() != 'instance-20261015-185136':
         raise RuntimeError('Run as root on the exact hosted ERP VM')
@@ -197,11 +231,13 @@ def main():
     runtime = json.loads(run(*plans.runtime_probe_args(IMAGE)))
     expected = dict(legacy.MODULE_VERSIONS, jakh_ai='20.0.1.3.0', jakh_meeting='20.0.1.0.0')
     if runtime['jakh_versions'] != expected: raise RuntimeError('Candidate addon versions differ')
+    phase('verify canonical runtime file hashes')
     run('docker', 'run', '--rm', '--network', 'none', '--user', '101:101', '--entrypoint', 'python', IMAGE,
         '-B', '-c', "import sys; from pathlib import Path; sys.path.insert(0,'/opt/jakh/scripts'); from build_framework_fork import verify_runtime; verify_runtime(Path('/opt/jakh-runtime'))")
+    phase('check Docker subnet inventory and host routes')
     networks = json.loads(run('docker', 'network', 'inspect', *run('docker','network','ls','-q').decode().split()))
     routes = json.loads(run('ip','-j','route','show'))
-    require_free_subnet([c['Subnet'] for n in networks for c in n.get('IPAM',{}).get('Config',[]) if c.get('Subnet')],
+    require_free_subnet(docker_subnets(networks),
                         [r['dst'] for r in routes if r.get('dst')])
     archives = WORK / 'checkpoint'; archives.mkdir(mode=0o700)
     bucket = json.loads(Path('/etc/jakh-backup/config.json').read_text())['bucket'].rstrip('/')
@@ -210,6 +246,7 @@ def main():
     stopped = time.monotonic()
     app_stopped = db_stopped = False
     try:
+        PUBLIC_STOP_STARTED = True
         run('docker','stop','--time','60',OLD); app_stopped = True
         if sql(DB,user,"SELECT count(*) FROM pg_stat_activity WHERE datname='jakh_prod' AND pid<>pg_backend_pid() AND backend_type='client backend'") != '0':
             raise RuntimeError('Other clients still use the public database; checkpoint refused')
@@ -246,6 +283,7 @@ def main():
     legacy.HOSTNAME = 'demo.jakh.net'
     if not legacy.wait_http(legacy.gateway_port(), attempts=60):
         raise RuntimeError('Original demo did not answer after checkpoint; no upgrade attempted')
+    ORIGINAL_RESTART_CONFIRMED = True
     hashes = {}
     for name in VOLUMES:
         path = archives / (name+'.tar'); safe_archive(path); hashes[path.name] = digest(path)
@@ -318,5 +356,10 @@ if __name__ == '__main__':
     signal.signal(signal.SIGTERM,terminate)
     try: main()
     except (Exception,KeyboardInterrupt) as error:
+        report=failure_report(error)
+        if WORK is not None and WORK.is_dir():
+            try: (WORK/'failure.private.json').write_text(json.dumps(report,indent=2)+'\n')
+            except OSError: pass
+        print(json.dumps(report,indent=2),flush=True)
         phase('STOPPED: '+(str(error) if isinstance(error,RuntimeError) else type(error).__name__))
         raise SystemExit(1)

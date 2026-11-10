@@ -54,6 +54,23 @@ class PublicRecovery(unittest.TestCase):
             self.assertEqual(logs[0].stat().st_mode & 0o777,0o600)
             self.assertIn('synthetic private record',logs[0].read_text())
 
+    def test_docker_null_ipam_arrays_are_normalized_without_losing_real_subnets(self):
+        values=[{'Name':'host','IPAM':{'Config':None}}, {'Name':'none','IPAM':None},
+                {'Name':'working','IPAM':{'Config':[{'Subnet':'10.64.0.64/28'}]}}]
+        self.assertEqual(M.docker_subnets(values),['10.64.0.64/28'])
+
+    def test_invalid_network_metadata_is_refused_before_any_service_stop(self):
+        for values in (None,[{'IPAM':{'Config':'unexpected'}}],[{'IPAM':{'Config':[None]}}]):
+            with self.subTest(values=values),self.assertRaises(RuntimeError):M.docker_subnets(values)
+
+    def test_failure_report_locates_source_without_exception_values_or_locals(self):
+        try: raise TypeError('never-print-this-private-value')
+        except TypeError as error: report=M.failure_report(error)
+        self.assertEqual(report['error_type'],'TypeError')
+        self.assertTrue(report['frames'])
+        self.assertNotIn('never-print-this-private-value',json.dumps(report))
+        self.assertTrue(all(set(frame)=={'file','line','function'} for frame in report['frames']))
+
     def test_transport_pins_the_actual_recovery_and_shared_source_bytes(self):
         transport=(ROOT/'deploy/release/run_public_r19_recovery.sh').read_text()
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_RECOVERY_TOOLS/([^"\n]+)"',transport)

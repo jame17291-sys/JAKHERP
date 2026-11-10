@@ -1,0 +1,13 @@
+{
+  "evidence": "Owner-pasted systemd output",
+  "unit": "jakh-r19-recovery-20261110T055336.service",
+  "source": "e7135ce4e4c90dbdfbfee77d2fcd9472a40f2ea0",
+  "passed": false,
+  "error_type": "TypeError",
+  "last_reported_phase": "verify accepted candidate runtime before stopping the original demo",
+  "demo_pause_phase_reached": false,
+  "backup_or_upgrade_performed": false,
+  "exact_host_failure_line_available": false,
+  "local_reproduction": "Original subnet expression raises TypeError when Docker IPAM.Config is null",
+  "correction": "Normalize null IPAM/Config; preserve subnet overlap checks; add sanitized source location and pause/restart-state diagnostics"
+}
