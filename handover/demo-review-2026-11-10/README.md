@@ -1,3 +1,24 @@
+# Company-context correction for demo preparation
+
+The owner-supplied saved traceback identifies `protected access` verification,
+not demo account permission failure: `with_user` retained the owner's selected
+demo company for other users. Native company validation correctly rejected a
+user who did not belong to that company. The audit now selects each user's own
+`company_ids` explicitly before checking protected models. It does not use sudo
+for that check, grant a company or remove any record rule.
+
+`local-company-scope-proof.json` records the exact release payload on a native
+synthetic fixture with a new manager restricted to another company: the old
+context reproduced AccessError, corrected completion passed, wrong-company
+access remained denied, identities/companies and posted financial facts were
+unchanged, no mail was queued, and the repeat was idempotent. The identity
+baseline flushes pending native computed fields before taking its fingerprint.
+The portable company-context regression and all 59 publication tests passed.
+
+The combined update is ready for an owner-run retry. Its hosted completion and
+public cutover are still unconfirmed; all backup, canonical-menu, identity,
+financial, restore, PDF, speed and routing gates remain in force.
+
 # Hosted R23 preflight: menu scope passed; demo completion stopped
 
 The owner-run `c141f95` job `jakh-form-navigation-20261110T124453` passed
@@ -7,7 +28,7 @@ to `upgrade_checked` line 357, not the earlier menu mismatch. Public upgrade or
 routing were not reached. Do not rerun the whole release to read this error.
 `inspect_demo_showcase_failure.py` reads only the recorded operation log and
 parent status, exporting software frames and whitelisted non-record reasons.
-The cause is unconfirmed until that saved diagnostic is supplied.
+That subsequent diagnostic identified the company-context issue described above.
 
 The owner also attempted the original R23 command at `a311818`. It stopped
 in checksum validation, before systemd job creation: a blank line terminated a

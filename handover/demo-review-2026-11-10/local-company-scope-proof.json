@@ -1,0 +1,9 @@
+{
+  "original_error_reproduced": true,
+  "exact_release_payload_passed": true,
+  "other_company_access_still_denied": true,
+  "allowed_companies_unchanged": true,
+  "idempotent": true,
+  "financial_facts_unchanged": true,
+  "mail_queued": false
+}

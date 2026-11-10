@@ -7,6 +7,8 @@
   "failed_step": "isolated demo-completion CLI",
   "public_upgrade_reached": false,
   "cutover_performed": false,
-  "cause_confirmed": false,
-  "evidence": "owner-supplied terminal output"
+  "cause_confirmed": true,
+  "evidence": "owner-supplied terminal output",
+  "cause": "access audit inherited owner allowed_company_ids when checking other users",
+  "local_correction_verified": true
 }

@@ -1,3 +1,11 @@
+Latest R23 correction: the saved demo-preparation traceback identified an
+access-audit context error: checking other users inherited the owner's selected
+company. The audit now checks each identity using its own allowed companies;
+no permissions or record rules are relaxed. Native separate-company regression
+and exact release demo payload passed, including continued wrong-company denial,
+financial preservation, no queued mail and idempotence. Ready for owner-run
+combined retry; the last confirmed public release remains R19.
+
 R23 hosted preflight update — owner run at source `c141f95`:
 all transport checks passed; original business/audit checks and canonical menu
 preservation passed for all 38 internal users. The bilingual form check also

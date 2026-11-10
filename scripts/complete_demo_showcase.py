@@ -25,6 +25,17 @@ def financial_hashes(env):
     return result
 
 
+def protected_access_matrix(env, users):
+    """Evaluate each identity in its own allowed companies, never the owner's."""
+    models = ('account.move', 'hr.employee', 'crm.lead', 'project.project', 'jakh.project.contract')
+    result = {}
+    for user in users:
+        for model in models:
+            scoped = env[model].with_user(user).with_context(allowed_company_ids=user.company_ids.ids)
+            result[user.id, model] = scoped.has_access('read')
+    return result
+
+
 def run(env):
     if env.su or not env.user.has_group('jakh_core.group_platform_owner'):
         raise AccessError('Use the normal platform owner for the selected demo company.')
@@ -55,13 +66,11 @@ def run(env):
     feature_ids = ('project.group_project_stages', 'sale.group_discount_per_so_line',
                    'sale.group_proforma_sales', 'stock.group_production_lot',
                    'stock.group_tracking_lot', 'stock.group_warning_stock')
+    env.flush_all()
     env.cr.execute("SELECT id, (to_jsonb(u) - 'write_date' - 'write_uid')::text FROM res_users u ORDER BY id")
     identities = env.cr.fetchall()
     users = env['res.users'].sudo().search([('active', '=', True), ('share', '=', False), ('id', '>', 1)])
-    protected_models = ('account.move', 'hr.employee', 'crm.lead', 'project.project', 'jakh.project.contract')
-    def access_matrix():
-        return {(user.id, model): env[model].with_user(user).has_access('read') for user in users for model in protected_models}
-    access_before = access_matrix()
+    access_before = protected_access_matrix(env, users)
     baseline = financial_hashes(env)
     mail_before = set(env['mail.mail'].sudo().search([]).ids)
     dates, interactions, snapshots = [], [], []
@@ -118,7 +127,7 @@ def run(env):
     env.cr.execute("SELECT id, (to_jsonb(u) - 'write_date' - 'write_uid')::text FROM res_users u ORDER BY id")
     if identities != env.cr.fetchall():
         raise UserError('Existing account identity, credentials or company access changed.')
-    if access_before != access_matrix():
+    if access_before != protected_access_matrix(env, users):
         raise UserError('Demo feature flags changed access to protected business models.')
     if baseline != financial_hashes(env):
         raise UserError('Existing posted accounting or project-control facts changed.')
