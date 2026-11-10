@@ -114,3 +114,35 @@ action and group XMLIDs, plus aggregate native-visible/blacklisted flags. Its
 read-only payload was executed successfully on the fresh native fixture. Output
 is compact to avoid another journal-tail truncation. No permissions, access
 guards or product behavior were changed while this difference remains unresolved.
+
+### Guarded hierarchy-index correction — core 20.0.2.26.0
+
+The full hosted layout output reports 38 internal users, 36 affected. The new
+headings exist, are active, have actions and no restrictive menu groups. Many
+existing child actions disappear and the tender heading becomes blacklisted.
+See hosted-layout-review.json. The stored subtree path is used by workspace
+child/ancestor searches; it must agree with the actual parent links. The native
+subtree move uses text-range ordering, which can vary by database collation.
+The exact hosted trigger has not yet been proven: do not claim the next release
+accepted until the hosted rehearsal succeeds.
+
+Core now verifies the derived menu parent_path index after native moves and menu
+configuration. If inconsistent, it invokes the native full index calculation,
+verifies consistency and invalidates transaction menu caches. It does not change
+actual parents, action links, menu groups, users, ACLs or record rules. Valid
+paths need no rebuild. This also protects subsequent menu moves made by Studio.
+A native regression deliberately damages one descendant path, moves its branch
+and checks exact corrected paths plus unchanged actions/groups. All 14 native
+navigation/workspace tests pass. The R19-to-five-addon synthetic sequence still
+preserves all 27 test users' action menus. Eight bilingual forms and the exact
+read-only hierarchy check pass; see menu-index-repair-verification.json.
+
+The R21 controller additionally requires consistent menu paths, still compares
+all existing users' action menus exactly, and now retains private before/after
+menu snapshots on a refusal. It reports the checked user count on success. No
+access-difference allowlist was broadened. The original four group-landings are
+the only comparison exclusions. Publication wrapper progress now reads the
+systemd journal every ten seconds using cursors while preserving the actual
+service exit status. Job output remains in the journal and independent of SSH.
+The latest owner-run publication command supersedes earlier attempts; it must
+first pass an isolated fresh checkpoint rehearsal before reaching public upgrade.

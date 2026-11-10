@@ -1,5 +1,17 @@
 # JAKH ERP — continuation instructions
 
+## Corrected R21 retry prepared: core 2.26.0
+
+See handover/navigation-groups-2026-11-10/menu-index-repair-verification.json.
+Core validates/rebuilds only inconsistent derived menu subtree paths after moves;
+14 native tests (including damaged-index regression), 27-user phased comparison
+and eight bilingual forms pass locally. Hosted layout showed valid new headings
+but lost child actions (38 users, 36 affected). Exact hosted trigger and fix remain
+unaccepted until the new rehearsal passes. Keep exact menu/action preservation,
+original business/Studio/credential checks and backup/restore gates. Wrapper now
+streams journal progress. Use latest combined publication helper; do not claim
+live R21 before its final owner receipt. Earlier failed R21 remains private evidence.
+
 ## R21 hosted rehearsal stopped: inspect before retry
 
 The owner returned the R21 journal: source 9b381d5, service

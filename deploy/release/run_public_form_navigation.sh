@@ -54,7 +54,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/form-navigation-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
-      "a2bf0f789c7c3e7b00ed4e65bc478a6113cc71e627e5446268a04e44c0a0a93e" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
+      "57bd288c7177cef75c4dc9b7e62aaaee6b1adf8c9bdb413fccfec559109990d0" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "137b42b86a065e074d25653d6c4442802fb7fb25e176e4691b8a058155e249e6" "$JAKH_FORM_TOOLS/deploy/release/cleanup_public_history.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
@@ -79,12 +79,12 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "c67c2125684fe5f10bdc47c40993510e3e3670d3a57b8edfd476a6bef3de5624" "$JAKH_FORM_TOOLS/addons/jakh_workflow/__manifest__.py" \
       "b519dd660ce40e8a07d209ae493bb9079489981cec19804b4bca0c73fdb5c35e" "$JAKH_FORM_TOOLS/addons/jakh_workflow/i18n/ar.po" \
       "1f25e42b0c83f54bafc1d8a3f0bc3aafc5c55d622eb42c96bee32341bffe4f5a" "$JAKH_FORM_TOOLS/addons/jakh_workflow/views/journey_views.xml" \
-      "c82323a8a78b3c887c1573416cf9ec6ff154fcd0092bfaf403a64d59bd00096b" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
-      "4774b1409b74ec0b770ba89450dd9ef90c6f8aa901c419bd453209bc498aa672" "$JAKH_FORM_TOOLS/addons/jakh_core/models/foundation.py" \
+      "00d296e31757648e22404284d46da9f164207d08f21db614cfb9fee6b97d66b3" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
+      "317f1091465e6232fbaaae484cf25945c9ef10f5bbb3c4c9b754f9c2ba9c3dae" "$JAKH_FORM_TOOLS/addons/jakh_core/models/foundation.py" \
       "067ab7234227bb1cbba51dfceb1bac88ad34b6cea52d596757b3347884bc56ec" "$JAKH_FORM_TOOLS/addons/jakh_core/models/workspace.py" \
       "028722faa2248b076b93c79c01ad8b220023ecd35f29fbfeeb819de00a7e6a9a" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \
       "952464d9d271f95c1af5f47a1cc7d036a9abea4b0b6c21476ad55a4785c3917f" "$JAKH_FORM_TOOLS/addons/jakh_core/views/core_views.xml" \
-      "84a9f14d6d0245729dbe238cb610b613843c2027a71b1c98c641c42eb1399b04" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
+      "56013e413bec2f565795bf5313429732237eef504ab627ef8791c5a1acb63848" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
       "b7198d3d4ac47877210f4ac0b9181949590560d258eb0066f952104b6a42e735" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
       "d0f06b5b24df0e2df22f3c93a165de6c235ff93dfeabb503b104b1a44a3dc7f2" "$JAKH_FORM_TOOLS/addons/jakh_resources/__manifest__.py" \
       "f5a4957e1205a559d973e2868201c8b4861af435de1ad13638413e4e7e4302f3" "$JAKH_FORM_TOOLS/addons/jakh_resources/models/menus.py" \
@@ -95,10 +95,25 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_UNIT="jakh-form-navigation-$(date -u +%Y%m%dT%H%M%S)"
     echo "Form update service: $JAKH_FORM_UNIT"
     echo "Progress is recorded in the VM journal; this job survives a Cloud Shell disconnect."
-    if sudo systemd-run --wait --collect --unit "$JAKH_FORM_UNIT" \
+    sudo systemd-run --wait --collect --unit "$JAKH_FORM_UNIT" \
       --property=StandardOutput=journal --property=StandardError=journal \
       /usr/bin/python3 -B "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
-      --source "'"$JAKH_FORM_REF"'"; then
+      --source "'"$JAKH_FORM_REF"'" &
+    JAKH_FORM_WAIT_PID=$!
+    JAKH_FORM_CURSOR=
+    while kill -0 "$JAKH_FORM_WAIT_PID" 2>/dev/null; do
+      if [ -n "$JAKH_FORM_CURSOR" ]; then
+        JAKH_FORM_LOG=$(sudo journalctl -u "$JAKH_FORM_UNIT" --after-cursor "$JAKH_FORM_CURSOR" --show-cursor --no-pager -o cat) || JAKH_FORM_LOG=
+      else
+        JAKH_FORM_LOG=$(sudo journalctl -u "$JAKH_FORM_UNIT" --show-cursor --no-pager -o cat) || JAKH_FORM_LOG=
+      fi
+      if [ -n "$JAKH_FORM_LOG" ]; then
+        printf "%s\n" "$JAKH_FORM_LOG" | sed "/^-- cursor: /d"
+        JAKH_FORM_CURSOR=$(printf "%s\n" "$JAKH_FORM_LOG" | sed -n "s/^-- cursor: //p" | tail -n 1)
+      fi
+      sleep 10
+    done
+    if wait "$JAKH_FORM_WAIT_PID"; then
       JAKH_FORM_STATUS=0
     else
       JAKH_FORM_STATUS=$?

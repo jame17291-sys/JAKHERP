@@ -76,6 +76,25 @@ class TestJakhNavigation(TransactionCase):
             menu=self.ref(xmlid)
             if menu:self.assertEqual(menu.parent_id,self.ref('jakh_core.menu_area_sales'))
 
+    def test_menu_move_repairs_stale_subtree_paths_without_changing_actions_or_groups(self):
+        Menu = self.env['ir.ui.menu']
+        first = Menu.create({'name': 'Synthetic source folder'})
+        second = Menu.create({'name': 'Synthetic destination folder'})
+        branch = Menu.create({'name': 'Synthetic branch', 'parent_id': first.id})
+        leaf = Menu.create({'name': 'Synthetic leaf', 'parent_id': branch.id,
+                            'action': self.env.ref('jakh_core.action_dashboard')._name + ',' + str(self.env.ref('jakh_core.action_dashboard').id),
+                            'group_ids': [Command.set(self.env.ref('base.group_user').ids)]})
+        before = (leaf.action, leaf.group_ids)
+        # Reproduce the stored-path failure independently of platform collation.
+        self.env.cr.execute("UPDATE ir_ui_menu SET parent_path='999999999/' WHERE id=%s", [leaf.id])
+        leaf.invalidate_recordset(['parent_path'])
+        branch.write({'parent_id': second.id})
+        self.assertEqual(branch.parent_path, second.parent_path + str(branch.id) + '/')
+        self.assertEqual(leaf.parent_path, branch.parent_path + str(leaf.id) + '/')
+        self.assertEqual((leaf.action, leaf.group_ids), before)
+        self.assertEqual(leaf.parent_id, branch)
+        self.assertEqual(Menu._jakh_repair_menu_paths(), 0, 'A consistent tree needs no rebuild')
+
     def test_custom_hr_workspace_keeps_training_after_reparenting(self):
         training=self.ref('jakh_resources.menu_training_root')
         hr=self.ref('hr.menu_hr_root')

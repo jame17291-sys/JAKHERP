@@ -1,0 +1,32 @@
+{
+  "scope": "Disposable synthetic local restore; R19 source baseline then five-addon update",
+  "core_version": "20.0.2.26.0",
+  "native_tests": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0
+  },
+  "damaged_submenu_index_regression": "passed; derived index repaired, native parents/actions/groups retained",
+  "role_reachability": {
+    "users_checked": 27,
+    "affected_users": 0,
+    "differences": [],
+    "user_identifiers_or_record_values_printed": false
+  },
+  "bilingual_forms_and_menu_index": {
+    "compiled_owner_forms": 8,
+    "journey_secondary": true,
+    "map_not_first": true,
+    "approval_guidance_full_width": true,
+    "direct_link_actions": true,
+    "grouped_navigation": true,
+    "menu_paths_consistent": true,
+    "languages": [
+      "en_US",
+      "ar_001"
+    ]
+  },
+  "portable_release_tests": 53,
+  "hosted_retry": "pending; no hosted success claimed",
+  "publication_guard": "unchanged exact before/after existing action comparison"
+}

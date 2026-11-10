@@ -3,7 +3,8 @@
 Source-only follow-up: [functional navigation grouping](../handover/navigation-groups-2026-11-10/README.md)
 and [form simplification/direct CRM shortcuts](../handover/form-navigation-2026-11-10/README.md)
 are combined in the tested R21 package. Hosted R21 rehearsal stopped at the isolated menu-access guard; public upgrade
-was not reached. Compare the saved copies before retrying. The last accepted
+was not reached. Core 2.26.0 now carries a tested menu-index consistency correction;
+the guarded retry and hosted acceptance are pending. The last accepted
 live release below is R19. Use the latest combined
 helper, not the separate older R20 command.
 

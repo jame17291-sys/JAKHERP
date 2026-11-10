@@ -269,6 +269,35 @@ class AuditEvent(models.Model):
 class ModuleMenu(models.Model):
     _inherit = 'ir.ui.menu'
 
+    def _jakh_repair_menu_paths(self):
+        """Keep the stored subtree index consistent with the actual menu parents.
+
+        Native subtree moves use a text range whose ordering can depend on the
+        database collation. A stale descendant path hides existing menu actions
+        from designation workspaces. Rebuild only the derived index when needed;
+        never change parents, actions, menu groups or user permissions here.
+        """
+        self.flush_model(['parent_id', 'parent_path'])
+        check = """SELECT count(*) FROM ir_ui_menu child
+                   LEFT JOIN ir_ui_menu parent ON parent.id = child.parent_id
+                   WHERE child.parent_path IS DISTINCT FROM
+                         coalesce(parent.parent_path, '') || child.id::text || '/'"""
+        self.env.cr.execute(check)
+        changed = self.env.cr.fetchone()[0]
+        if changed:
+            self._parent_store_compute()
+            self.env.cr.execute(check)
+            if self.env.cr.fetchone()[0]:
+                raise ValidationError(self.env._('The menu hierarchy is inconsistent. Review the menu parents before continuing.'))
+            self.env.transaction.invalidate_ormcache()
+        return changed
+
+    def _parent_store_update(self):
+        result = super()._parent_store_update()
+        if self:
+            self._jakh_repair_menu_paths()
+        return result
+
     @api.model
     def _jakh_configure_module_menus(self):
         if not self.env.is_system():
@@ -328,4 +357,5 @@ class ModuleMenu(models.Model):
             xmlid = menu.get_external_id().get(menu.id, '')
             if xmlid and not xmlid.startswith('jakh_') and xmlid not in admin_xmlids:
                 menu.write({'parent_id': False})
+        self._jakh_repair_menu_paths()
         return True

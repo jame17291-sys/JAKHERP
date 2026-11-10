@@ -96,6 +96,8 @@ class PublicFormUpdate(unittest.TestCase):
         for sha,path in pins:
             with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
         self.assertIn('StandardOutput=journal',script)
+        self.assertIn('--after-cursor',script)
+        self.assertIn('if wait "$JAKH_FORM_WAIT_PID"; then',script)
         self.assertNotIn('--pipe',script)
 
     def test_transport_passes_the_validated_ref_to_a_syntactically_valid_remote_shell(self):

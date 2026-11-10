@@ -1,0 +1,704 @@
+{
+  "stage": "failed-navigation-menu-review",
+  "users_checked": 38,
+  "affected_users": 36,
+  "menu_counts": [
+    [
+      "removed",
+      "board.menu_board_my_dash",
+      5
+    ],
+    [
+      "removed",
+      "calendar.calendar_event_menu",
+      24
+    ],
+    [
+      "removed",
+      "calendar.calendar_menu_config",
+      24
+    ],
+    [
+      "removed",
+      "calendar.calendar_submenu_event_type",
+      24
+    ],
+    [
+      "removed",
+      "calendar.menu_calendar_calendars",
+      24
+    ],
+    [
+      "removed",
+      "contacts.res_partner_menu_contacts",
+      3
+    ],
+    [
+      "removed",
+      "crm.crm_activity_report_menu",
+      2
+    ],
+    [
+      "removed",
+      "crm.crm_lead_menu_my_activities",
+      2
+    ],
+    [
+      "removed",
+      "crm.crm_menu_forecast",
+      2
+    ],
+    [
+      "removed",
+      "crm.crm_opportunity_report_menu",
+      2
+    ],
+    [
+      "removed",
+      "crm.crm_opportunity_report_menu_lead",
+      2
+    ],
+    [
+      "removed",
+      "crm.menu_crm_opportunities",
+      2
+    ],
+    [
+      "removed",
+      "crm.res_partner_menu_customer",
+      2
+    ],
+    [
+      "removed",
+      "crm.sales_team_menu_team_pipeline",
+      2
+    ],
+    [
+      "removed",
+      "hr.menu_config_plan_plan",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_hr_department_kanban",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_hr_departure_reason_tree",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_hr_employee",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_hr_employee_contract_templates",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_hr_employee_payroll",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_hr_work_location_tree",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_resource_calendar_view",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_view_hr_contract_type",
+      1
+    ],
+    [
+      "removed",
+      "hr.menu_view_hr_job",
+      1
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_action_open_form",
+      2
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_attendance_reporting",
+      2
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_employee",
+      2
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_management_list",
+      2
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_my_attendances",
+      24
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_onboarding",
+      1
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_time_rules",
+      1
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_view_dashboard",
+      2
+    ],
+    [
+      "removed",
+      "hr_attendance.menu_hr_attendance_work_entry_type",
+      1
+    ],
+    [
+      "removed",
+      "hr_calendar.menu_hr_homeworking_location_menu",
+      24
+    ],
+    [
+      "removed",
+      "hr_expense.menu_hr_expense_all_expenses",
+      24
+    ],
+    [
+      "removed",
+      "hr_expense.menu_hr_expense_expenses_to_process",
+      24
+    ],
+    [
+      "removed",
+      "hr_expense.menu_hr_expense_my_expenses_all",
+      24
+    ],
+    [
+      "removed",
+      "hr_gamification.gamification_badge_menu_hr",
+      1
+    ],
+    [
+      "removed",
+      "hr_gamification.gamification_challenge_menu_hr",
+      1
+    ],
+    [
+      "removed",
+      "hr_gamification.gamification_goal_menu_hr",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.hr_holidays_accrual_menu_configuration",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.hr_holidays_mandatory_day_menu_configuration",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.hr_holidays_menu_manager_approve_allocations",
+      5
+    ],
+    [
+      "removed",
+      "hr_holidays.hr_holidays_public_time_off_menu_configuration",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.hr_holidays_status_menu_configuration",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.hr_leave_menu_new_request",
+      24
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_hr_available_holidays_report_tree",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_hr_holidays_balance",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_hr_holidays_dashboard",
+      24
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_hr_holidays_summary_all",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_hr_holidays_time_rules",
+      1
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_open_allocation",
+      24
+    ],
+    [
+      "removed",
+      "hr_holidays.menu_open_department_leave_approve",
+      5
+    ],
+    [
+      "removed",
+      "hr_holidays_attendance.hr_leave_attendance_report",
+      1
+    ],
+    [
+      "removed",
+      "hr_skills.hr_certification_menu",
+      1
+    ],
+    [
+      "removed",
+      "hr_skills.hr_employee_skill_inventory_report_menu",
+      1
+    ],
+    [
+      "removed",
+      "hr_skills.hr_skill_type_menu",
+      1
+    ],
+    [
+      "removed",
+      "hr_skills.menu_learnings_training_attendances",
+      1
+    ],
+    [
+      "removed",
+      "hr_timesheet.menu_hr_activity_analysis",
+      2
+    ],
+    [
+      "removed",
+      "hr_timesheet.timesheet_menu_activity_all",
+      2
+    ],
+    [
+      "removed",
+      "hr_timesheet.timesheet_menu_activity_mine",
+      2
+    ],
+    [
+      "removed",
+      "hr_timesheet.timesheet_menu_report_timesheet_by_project",
+      2
+    ],
+    [
+      "removed",
+      "hr_timesheet.timesheet_menu_report_timesheet_by_task",
+      2
+    ],
+    [
+      "removed",
+      "hr_work_entry.menu_hr_work_entry_type_view_employee",
+      1
+    ],
+    [
+      "removed",
+      "jakh_core.menu_reports",
+      5
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_boq_estimates",
+      12
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_boq_intake",
+      4
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_estimate_analysis",
+      12
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_estimate_versions",
+      12
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_estimates",
+      16
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_tender_clarifications",
+      16
+    ],
+    [
+      "removed",
+      "jakh_estimate.menu_tender_register",
+      7
+    ],
+    [
+      "removed",
+      "mail.discuss_call_history_menu",
+      24
+    ],
+    [
+      "removed",
+      "mail.main_menu_discuss",
+      24
+    ],
+    [
+      "removed",
+      "mail.menu_call_settings",
+      24
+    ],
+    [
+      "removed",
+      "mail.menu_canned_responses",
+      24
+    ],
+    [
+      "removed",
+      "mail.menu_channel",
+      24
+    ],
+    [
+      "removed",
+      "mail.menu_discuss_category",
+      24
+    ],
+    [
+      "removed",
+      "mail.menu_notification_settings",
+      24
+    ],
+    [
+      "removed",
+      "mail.menu_roles",
+      24
+    ],
+    [
+      "removed",
+      "sale.menu_product_pricelist_main",
+      1
+    ],
+    [
+      "removed",
+      "sale.menu_product_template_action",
+      1
+    ],
+    [
+      "removed",
+      "sale.menu_sale_order",
+      1
+    ],
+    [
+      "removed",
+      "sale.menu_sale_quotations",
+      1
+    ],
+    [
+      "removed",
+      "sale.res_partner_menu",
+      1
+    ],
+    [
+      "removed",
+      "sale_crm.sale_order_menu_quotations_crm",
+      2
+    ],
+    [
+      "removed",
+      "sale_timesheet.menu_timesheet_billing_analysis",
+      2
+    ],
+    [
+      "removed",
+      "spreadsheet_dashboard.spreadsheet_dashboard_menu_root",
+      5
+    ]
+  ],
+  "layout_before": {
+    "jakh_core.menu_area_people": {
+      "exists": false
+    },
+    "jakh_core.menu_area_productivity": {
+      "exists": false
+    },
+    "jakh_core.menu_area_projects": {
+      "action": "jakh_core.action_area_projects",
+      "active": true,
+      "exists": true,
+      "groups": [],
+      "parent": false
+    },
+    "jakh_core.menu_area_sales": {
+      "exists": false
+    },
+    "jakh_estimate.menu_estimates": {
+      "action": "jakh_estimate.action_area_tender",
+      "active": true,
+      "exists": true,
+      "groups": [
+        "jakh_core.group_auditor",
+        "jakh_core.group_commercial",
+        "jakh_core.group_financial",
+        "jakh_core.group_quality",
+        "jakh_core.group_technical"
+      ],
+      "parent": false
+    }
+  },
+  "layout_after": {
+    "jakh_core.menu_area_people": {
+      "action": "jakh_core.action_area_people",
+      "active": true,
+      "exists": true,
+      "groups": [],
+      "parent": false
+    },
+    "jakh_core.menu_area_productivity": {
+      "action": "jakh_core.action_area_productivity",
+      "active": true,
+      "exists": true,
+      "groups": [],
+      "parent": false
+    },
+    "jakh_core.menu_area_projects": {
+      "action": "jakh_core.action_area_projects",
+      "active": true,
+      "exists": true,
+      "groups": [],
+      "parent": false
+    },
+    "jakh_core.menu_area_sales": {
+      "action": "jakh_core.action_area_sales",
+      "active": true,
+      "exists": true,
+      "groups": [],
+      "parent": false
+    },
+    "jakh_estimate.menu_estimates": {
+      "action": "jakh_estimate.action_area_tender",
+      "active": true,
+      "exists": true,
+      "groups": [
+        "jakh_core.group_auditor",
+        "jakh_core.group_commercial",
+        "jakh_core.group_financial",
+        "jakh_core.group_quality",
+        "jakh_core.group_technical"
+      ],
+      "parent": "jakh_core.menu_area_sales"
+    }
+  },
+  "root_visibility_after": [
+    {
+      "roots": [
+        [
+          "jakh_core.menu_area_sales",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_people",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_productivity",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_projects",
+          true,
+          false
+        ],
+        [
+          "jakh_estimate.menu_estimates",
+          true,
+          true
+        ]
+      ],
+      "users": 18
+    },
+    {
+      "roots": [
+        [
+          "jakh_core.menu_area_sales",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_people",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_productivity",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_projects",
+          true,
+          true
+        ],
+        [
+          "jakh_estimate.menu_estimates",
+          true,
+          true
+        ]
+      ],
+      "users": 1
+    },
+    {
+      "roots": [
+        [
+          "jakh_core.menu_area_sales",
+          true,
+          true
+        ],
+        [
+          "jakh_core.menu_area_people",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_productivity",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_projects",
+          true,
+          false
+        ],
+        [
+          "jakh_estimate.menu_estimates",
+          false,
+          true
+        ]
+      ],
+      "users": 5
+    },
+    {
+      "roots": [
+        [
+          "jakh_core.menu_area_sales",
+          true,
+          true
+        ],
+        [
+          "jakh_core.menu_area_people",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_productivity",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_projects",
+          true,
+          false
+        ],
+        [
+          "jakh_estimate.menu_estimates",
+          true,
+          true
+        ]
+      ],
+      "users": 4
+    },
+    {
+      "roots": [
+        [
+          "jakh_core.menu_area_sales",
+          true,
+          true
+        ],
+        [
+          "jakh_core.menu_area_people",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_productivity",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_projects",
+          true,
+          true
+        ],
+        [
+          "jakh_estimate.menu_estimates",
+          false,
+          true
+        ]
+      ],
+      "users": 6
+    },
+    {
+      "roots": [
+        [
+          "jakh_core.menu_area_sales",
+          true,
+          true
+        ],
+        [
+          "jakh_core.menu_area_people",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_productivity",
+          true,
+          false
+        ],
+        [
+          "jakh_core.menu_area_projects",
+          true,
+          true
+        ],
+        [
+          "jakh_estimate.menu_estimates",
+          true,
+          true
+        ]
+      ],
+      "users": 4
+    }
+  ],
+  "public_services_changed": false
+}

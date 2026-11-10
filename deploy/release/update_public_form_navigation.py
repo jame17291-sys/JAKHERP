@@ -36,7 +36,7 @@ FORM_VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.6.0','jak
 PDF='jakh-pdf-r19'
 RELEASE='jakh-demo-20261110-r21'
 VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.7.0','jakh_workflow':'20.0.2.11.0',
-          'jakh_core':'20.0.2.25.0','jakh_resources':'20.0.1.19.0'}
+          'jakh_core':'20.0.2.26.0','jakh_resources':'20.0.1.19.0'}
 FILES=(
  'addons/jakh_operations/__manifest__.py','addons/jakh_operations/i18n/ar.po',
  'addons/jakh_operations/views/operations_views.xml','addons/jakh_operations/views/certificate_completion_views.xml',
@@ -54,6 +54,9 @@ from lxml import etree
 from jakh_erp import api
 cr=env.cr
 cr.execute('SET TRANSACTION READ ONLY')
+cr.execute("""SELECT count(*) FROM ir_ui_menu child LEFT JOIN ir_ui_menu parent ON parent.id=child.parent_id
+ WHERE child.parent_path IS DISTINCT FROM coalesce(parent.parent_path,'') || child.id::text || '/'""")
+assert cr.fetchone()[0]==0, 'Menu subtree paths differ from their actual parents'
 owner=env.ref('base.user_admin')
 user=api.Environment(cr,owner.id,{'allowed_company_ids':owner.company_ids.ids,'lang':'en_US'})
 for lang in ('en_US','ar_001'):
@@ -81,7 +84,7 @@ for xmlid in ('hr.menu_hr_root','hr_holidays.menu_hr_holidays_root','hr_attendan
     assert xmlid not in roots
 for xmlid,name in {'jakh_core.menu_area_people':'الأفراد والموارد البشرية','jakh_core.menu_area_productivity':'الإنتاجية','jakh_core.menu_area_sales':'المبيعات والمناقصات'}.items():
     assert user.ref(xmlid).with_context(lang='ar_001').name==name
-print('FORM_NAV_JSON:'+json.dumps({'compiled_owner_forms':8,'journey_secondary':True,'map_not_first':True,'approval_guidance_full_width':True,'direct_link_actions':True,'grouped_navigation':True,'languages':['en_US','ar_001']}))
+print('FORM_NAV_JSON:'+json.dumps({'compiled_owner_forms':8,'journey_secondary':True,'map_not_first':True,'approval_guidance_full_width':True,'direct_link_actions':True,'grouped_navigation':True,'menu_paths_consistent':True,'languages':['en_US','ar_001']}))
 '''
 
 MENU_SNAPSHOT=r'''
@@ -230,8 +233,12 @@ def upgrade_checked(db,user,config,data,socket_dir=None,name=None):
     if P.business_hashes(db,user,columns)!=before:raise RuntimeError('Original business values or custom fields changed')
     P.check_scalar(scalar,P.scalar_state(db,user))
     visible_after=C.marker_json(cli(R.IMAGE,config,data,MENU_SNAPSHOT,socket_dir=socket_dir),'MENU_SCOPE_JSON:')
-    if visible_before!=visible_after:raise RuntimeError('Existing user menu/action reachability changed beyond the four affected grouping containers')
-    return C.marker_json(cli(R.IMAGE,config,data,FORM_CHECK,socket_dir=socket_dir),'FORM_NAV_JSON:')
+    if visible_before!=visible_after:
+        P.save(R.WORK/('menu-mismatch-'+uuid.uuid4().hex[:12]+'.private.json'),{'before':visible_before,'after':visible_after})
+        raise RuntimeError('Existing user menu/action reachability changed beyond the four affected grouping containers')
+    R.phase('existing menu actions preserved for %d internal users' % len(visible_before))
+    return {**C.marker_json(cli(R.IMAGE,config,data,FORM_CHECK,socket_dir=socket_dir),'FORM_NAV_JSON:'),
+            'existing_user_action_scope_preserved':True,'internal_users_checked':len(visible_before)}
 
 
 def main():
