@@ -85,3 +85,15 @@ prints source menu/action XMLIDs and aggregate affected-user counts, and removes
 only its new comparison containers/folders. It does not update or restart public
 services. Raw menu snapshots stay in private operation logs; no user identities,
 credentials or customer values are printed. The failed sandbox/checkpoints remain.
+
+### Diagnostic startup correction
+
+The first owner-run diagnostic (`jakh-menu-review-20261110T110624`) exited in
+257 ms, before its first Docker inspection: shared R.run logging had no WORK
+path. Initialize R.WORK to the validated private failed-release root before any
+host probe. A full mocked-controller regression reproduced the missing path,
+then passed after correction, including private-copy cleanup and no public
+container stop/start/restart. All five diagnostic tests and transport hashes pass.
+The initial diagnostic created no comparison database and changed no public ERP.
+Its startup failure does not resolve the original menu-access difference; rerun
+only the corrected diagnostic, not the publication controller.

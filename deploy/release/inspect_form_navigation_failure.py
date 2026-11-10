@@ -66,6 +66,8 @@ def main():
     lock=open('/var/lib/jakh-demo-reset/reset.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     root=Path(pwd.getpwnam('jame17291').pw_dir)/'.jakh-releases'/('public-r21-live-'+args.token)
     state=json.loads((root/'state.private.json').read_text());require_state(root,state)
+    # Every host probe logs through R.run; initialize its private destination first.
+    R.WORK=root
     old=R.inspect(state['parent_app'])
     if old['Image']!=state['parent_image'] or not old['State']['Running']:raise RuntimeError('Original demo is not running on its recorded image')
     if set(state.get('source_files_sha256',{}))!=set(M.FILES):raise RuntimeError('Exact product overlay inventory required')
