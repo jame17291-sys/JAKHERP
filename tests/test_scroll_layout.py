@@ -32,6 +32,9 @@ class TestCompiledScrollLayout(unittest.TestCase):
         cls.theme = tuple(compiled_rules(sass.compile(
             filename=str(ADDONS / 'jakh_core/static/src/theme.scss'), output_style='expanded',
         )))
+        cls.home = tuple(compiled_rules(sass.compile(
+            filename=str(ADDONS / 'jakh_core/static/src/home.scss'), output_style='expanded',
+        )))
         cls.sidebar = tuple(compiled_rules(sass.compile(
             filename=str(ADDONS / 'jakh_branding/static/src/sidebar.scss'), output_style='expanded',
         )))
@@ -45,6 +48,22 @@ class TestCompiledScrollLayout(unittest.TestCase):
                 if name not in result or declaration[1] or not result[name][1]:
                     result[name] = declaration
         return result
+
+    def test_home_area_and_report_hub_own_scrolling_without_flex_shrink(self):
+        for kind in ('jakh-home', 'jakh-area'):
+            selector = f'body.o_web_client > .o_action_manager > .{kind}.o_action'
+            declarations = self.declarations(self.home, selector)
+            for name, value in {'display': 'block', 'height': '100%', 'min-height': '0',
+                                'min-width': '0', 'overflow-y': 'auto', 'overflow-x': 'hidden',
+                                'scrollbar-width': 'auto', 'scrollbar-gutter': 'stable'}.items():
+                self.assertEqual(declarations.get(name), (value, False), (kind, name))
+            self.assertGreater(action_specificity(selector), action_specificity(NATIVE_ACTION))
+            self.assertEqual(action_specificity(selector), action_specificity(NATIVE_MOBILE_ACTION))
+            self.assertEqual(self.declarations(self.home, selector + '::-webkit-scrollbar')['display'], ('block', False))
+        template = ET.parse(ADDONS / 'jakh_core/static/src/home.xml')
+        hub = template.find("./t[@t-name='jakh_core.ReportHub']/main")
+        self.assertIn('jakh-area', hub.get('class').split())
+        self.assertIn('o_action', hub.get('class').split())
 
     def test_dashboard_is_a_constrained_natural_flow_scroll_container(self):
         declarations = self.declarations(self.theme, DASHBOARD)

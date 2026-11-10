@@ -1,0 +1,42 @@
+{
+  "issue_url": "https://demo.jakh.net/jakh/action-873",
+  "source_core_version": "20.0.2.27.0",
+  "live_observation_before": {
+    "display": "flex",
+    "overflow": "hidden",
+    "client_height": 645,
+    "scroll_height": 9045
+  },
+  "temporary_browser_patch": {
+    "desktop": {
+      "display": "block",
+      "overflow_y": "auto",
+      "client_height": 645,
+      "scroll_height": 9125,
+      "maximum_scroll": 8480,
+      "actual_scroll_at_end": 8480,
+      "report_cards": 78,
+      "sections": 13,
+      "last_section": "System and governance"
+    },
+    "narrow_rtl": {
+      "viewport_width": 390,
+      "container_width": 380,
+      "content_width": 380,
+      "direction": "rtl",
+      "maximum_scroll": 16452,
+      "actual_scroll_at_end": 16452,
+      "last_section_bottom": 750.93,
+      "container_bottom": 806.5
+    },
+    "stylesheet_and_viewport_override_removed": true,
+    "test_tab_closed": true
+  },
+  "compiled_scroll_tests": 7,
+  "actual_native_rtl_compiler_tests": 6,
+  "portable_public_release_tests": 54,
+  "navigation_frontend_assertions": 50,
+  "documentation_frontend": "passed",
+  "temporary_browser_patch_deployed_to_server": false,
+  "hosted_r22_receipt": "pending"
+}

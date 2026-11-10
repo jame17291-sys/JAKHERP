@@ -38,6 +38,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   addons/jakh_core/models/foundation.py \
   addons/jakh_core/models/workspace.py \
   addons/jakh_core/static/src/navigation.js \
+  addons/jakh_core/static/src/home.scss \
   addons/jakh_core/views/core_views.xml \
   addons/jakh_core/i18n/ar.po \
   addons/jakh_core/data/documentation/handbook.json \
@@ -54,7 +55,8 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/form-navigation-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
-      "57bd288c7177cef75c4dc9b7e62aaaee6b1adf8c9bdb413fccfec559109990d0" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
+      "3cfd485ea8ba9bb5f3fc3e1862abe2d0b8be7f0bcd70671c56eb0cf208296be1" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/home.scss" \
+      "ebfa4b9c9f1fdb694ec9d54e976ce9b3ddaa72422c073f407a5fabfe76c8942d" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "137b42b86a065e074d25653d6c4442802fb7fb25e176e4691b8a058155e249e6" "$JAKH_FORM_TOOLS/deploy/release/cleanup_public_history.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
@@ -79,7 +81,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "c67c2125684fe5f10bdc47c40993510e3e3670d3a57b8edfd476a6bef3de5624" "$JAKH_FORM_TOOLS/addons/jakh_workflow/__manifest__.py" \
       "b519dd660ce40e8a07d209ae493bb9079489981cec19804b4bca0c73fdb5c35e" "$JAKH_FORM_TOOLS/addons/jakh_workflow/i18n/ar.po" \
       "1f25e42b0c83f54bafc1d8a3f0bc3aafc5c55d622eb42c96bee32341bffe4f5a" "$JAKH_FORM_TOOLS/addons/jakh_workflow/views/journey_views.xml" \
-      "00d296e31757648e22404284d46da9f164207d08f21db614cfb9fee6b97d66b3" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
+      "c48074fca875611bd0c1450fdd1fa4cd93019362e5862fe74efb6f5be67d8d1c" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
       "317f1091465e6232fbaaae484cf25945c9ef10f5bbb3c4c9b754f9c2ba9c3dae" "$JAKH_FORM_TOOLS/addons/jakh_core/models/foundation.py" \
       "067ab7234227bb1cbba51dfceb1bac88ad34b6cea52d596757b3347884bc56ec" "$JAKH_FORM_TOOLS/addons/jakh_core/models/workspace.py" \
       "028722faa2248b076b93c79c01ad8b220023ecd35f29fbfeeb819de00a7e6a9a" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \

@@ -1,12 +1,12 @@
 # Current source and hosted-release handover
 
-Source-only follow-up: [functional navigation grouping](../handover/navigation-groups-2026-11-10/README.md)
-and [form simplification/direct CRM shortcuts](../handover/form-navigation-2026-11-10/README.md)
-are combined in the tested R21 package. Hosted R21 rehearsal stopped at the isolated menu-access guard; public upgrade
-was not reached. Core 2.26.0 now carries a tested menu-index consistency correction;
-the guarded retry and hosted acceptance are pending. The last accepted
-live release below is R19. Use the latest combined
-helper, not the separate older R20 command.
+Source-only follow-up: [report scrolling correction](../handover/report-scroll-2026-11-10/README.md)
+joins the navigation grouping, menu-index and earlier form fixes in combined R22,
+core 20.0.2.27.0. Actual live DOM testing verified a temporary browser-only patch;
+the patch was removed. Hosted R22 deployment and its receipt are pending. The
+controller accepts only verified known completed R19/R20/R21 parents. Last
+confirmed public release below remains R19; no R21 success receipt was supplied.
+Use the latest combined command, not superseded R20/R21 commands.
 
 ## Public R19 is live — verified 10 November 2026
 

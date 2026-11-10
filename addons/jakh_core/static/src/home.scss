@@ -10,6 +10,22 @@
     background: #f6f8f7;
     color: var(--jakh-home-ink);
 }
+// These client actions render their own content, so the root must own scrolling.
+// Match native desktop/mobile action specificity without changing native forms.
+body.o_web_client > .o_action_manager > .jakh-home.o_action,
+body.o_web_client > .o_action_manager > .jakh-area.o_action {
+    display: block;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: auto;
+    scrollbar-gutter: stable;
+    &::-webkit-scrollbar { display: block; width: 10px; }
+    &::-webkit-scrollbar-thumb { background: #93aaa7; border: 2px solid #f4f7f8; border-radius: 8px; }
+    &::-webkit-scrollbar-track { background: #f4f7f8; }
+}
 .jakh-home-welcome { max-width: 1250px; margin: 0 auto 26px;
     .jakh-home-eyebrow { color: #438575; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 9px; }
     h1 { font-size: clamp(28px, 2.8vw, 36px); letter-spacing: -.8px; font-weight: 650; margin: 0 0 10px; }

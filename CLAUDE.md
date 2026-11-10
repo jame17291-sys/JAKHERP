@@ -1,5 +1,19 @@
 # JAKH ERP — continuation instructions
 
+## Combined R22 report scrolling follow-up — source core 2.27.0
+
+The live report hub action-873 loaded all 78 report cards but native action CSS
+clipped content and disabled scrolling. Scoped home/area root rules now own
+vertical scrolling. Actual signed-in DOM was tested with a temporary CSS patch:
+desktop and 390 px RTL-direction layout reach the last report without horizontal
+overflow. Temporary browser modifications were removed. See
+handover/report-scroll-2026-11-10/README.md and verification.json. Seven scroll,
+six actual compiler RTL and 54 portable release tests pass. This is source/test
+acceptance, not hosted R22 success. Latest controller targets R22 and can adopt
+verified R19, exact completed R20 or exact completed R21 f7e0dbf, with all original
+access/business/backup/PDF/timing gates. No concurrent/unknown parent is allowed.
+Do not run superseded R21 commands. Wait for the owner-run R22 receipt.
+
 ## Corrected R21 retry prepared: core 2.26.0
 
 See handover/navigation-groups-2026-11-10/menu-index-repair-verification.json.

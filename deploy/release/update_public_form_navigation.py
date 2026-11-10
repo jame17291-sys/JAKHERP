@@ -1,4 +1,4 @@
-"""Owner-run R21 form/navigation update of the verified R19 demo or its completed R20 form update.
+"""Owner-run R22 form/navigation/scroll update of a verified R19, R20 or R21 parent.
 
 Builds a small immutable overlay without network access, rehearses it on a cold
 physical copy, then backs up fresh live data and switches the unchanged gateway.
@@ -30,13 +30,14 @@ review=P.review
 BASE_R19=P.guard.IMAGE
 BASE=BASE_R19
 OLD='jakh-demo-r19-live'
-APP='jakh-demo-r21-live'
+APP='jakh-demo-r22-live'
 FORM_SOURCE='1a4e120e26fd04bd1b14c04f020cc02cdc295692'
+NAV_SOURCE='f7e0dbf776f5e2f7df48d702a063af59554a6e5f'
 FORM_VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.6.0','jakh_workflow':'20.0.2.11.0'}
 PDF='jakh-pdf-r19'
-RELEASE='jakh-demo-20261110-r21'
+RELEASE='jakh-demo-20261110-r22'
 VERSIONS={'jakh_operations':'20.0.6.21.0','jakh_estimate':'20.0.2.7.0','jakh_workflow':'20.0.2.11.0',
-          'jakh_core':'20.0.2.26.0','jakh_resources':'20.0.1.19.0'}
+          'jakh_core':'20.0.2.27.0','jakh_resources':'20.0.1.19.0'}
 FILES=(
  'addons/jakh_operations/__manifest__.py','addons/jakh_operations/i18n/ar.po',
  'addons/jakh_operations/views/operations_views.xml','addons/jakh_operations/views/certificate_completion_views.xml',
@@ -46,7 +47,7 @@ FILES=(
  'addons/jakh_workflow/__manifest__.py','addons/jakh_workflow/i18n/ar.po','addons/jakh_workflow/views/journey_views.xml',
  'addons/jakh_core/__manifest__.py','addons/jakh_core/models/foundation.py','addons/jakh_core/models/workspace.py',
  'addons/jakh_core/static/src/navigation.js','addons/jakh_core/views/core_views.xml','addons/jakh_core/i18n/ar.po',
- 'addons/jakh_core/data/documentation/handbook.json','addons/jakh_resources/__manifest__.py','addons/jakh_resources/models/menus.py',
+ 'addons/jakh_core/static/src/home.scss','addons/jakh_core/data/documentation/handbook.json','addons/jakh_resources/__manifest__.py','addons/jakh_resources/models/menus.py',
  'addons/jakh_resources/i18n/ar.po','addons/jakh_resources/views/ecosystem_views.xml','addons/jakh_estimate/views/estimate_views.xml')
 FORM_CHECK=r'''
 import json
@@ -165,22 +166,28 @@ def updated_guard(original,image):return derive_guard(original,image,RELEASE,VER
 
 
 def select_parent(home):
-    name='jakh-demo-r20-live'
-    if not P.exists(name):return 'jakh-demo-r19-live',BASE_R19,P.guard.RELEASE,dict(P.guard.VERSIONS)
-    info=R.inspect(name)
-    label=info.get('Config',{}).get('Labels',{}).get('jakh.public-release','')
-    if not re.fullmatch('public-r20-live-[a-f0-9]{12}',label):raise RuntimeError('Unknown prior form-update container')
-    parent=home/label
-    if parent.resolve()!=parent or parent.stat().st_mode & 0o077:raise RuntimeError('Private original form-update controls required')
-    state=json.loads((parent/'state.private.json').read_text())
-    if state.get('committed') is not True or state.get('source')!=FORM_SOURCE or state.get('image')!=info['Image'] or not info['State']['Running']:
-        raise RuntimeError('Prior form update is unfinished or differs; inspect its existing job first')
-    return name,info['Image'],'jakh-demo-20261110-r20',{**P.guard.VERSIONS,**FORM_VERSIONS}
+    candidates=(
+        ('r21',NAV_SOURCE,{**FORM_VERSIONS,'jakh_estimate':'20.0.2.7.0','jakh_core':'20.0.2.26.0','jakh_resources':'20.0.1.19.0'}),
+        ('r20',FORM_SOURCE,FORM_VERSIONS),
+    )
+    for revision,source,versions in candidates:
+        name='jakh-demo-'+revision+'-live'
+        if not P.exists(name):continue
+        info=R.inspect(name)
+        label=info.get('Config',{}).get('Labels',{}).get('jakh.public-release','')
+        if not re.fullmatch('public-'+revision+'-live-[a-f0-9]{12}',label):raise RuntimeError('Unknown prior update container')
+        parent=home/label
+        if parent.resolve()!=parent or parent.stat().st_mode & 0o077:raise RuntimeError('Private original update controls required')
+        state=json.loads((parent/'state.private.json').read_text())
+        if state.get('committed') is not True or state.get('source')!=source or state.get('image')!=info['Image'] or not info['State']['Running']:
+            raise RuntimeError('Prior update is unfinished or differs; inspect its existing job first')
+        return name,info['Image'],'jakh-demo-20261110-'+revision,{**P.guard.VERSIONS,**versions}
+    return 'jakh-demo-r19-live',BASE_R19,P.guard.RELEASE,dict(P.guard.VERSIONS)
 
 
 def configure(image):
     R.PARENT=BASE;R.IMAGE=image;R.OLD=OLD
-    P.APP=APP;P.PDF='jakh-pdf-r21-unused';P.OLD_PDF=PDF
+    P.APP=APP;P.PDF='jakh-pdf-r22-unused';P.OLD_PDF=PDF
     P.UPGRADE_APP='jakh-form-navigation-upgrade';P.REFINE_APP='jakh-form-navigation-unused'
 
 
@@ -252,19 +259,19 @@ def main():
     lock=open('/var/lib/jakh-demo-reset/reset.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     home=Path(pwd.getpwnam('jame17291').pw_dir)/'.jakh-releases'
     if args.rollback:
-        if not re.fullmatch('public-r21-live-[a-f0-9]{12}',args.rollback):raise RuntimeError('Exact interrupted release folder required')
+        if not re.fullmatch('public-r22-live-[a-f0-9]{12}',args.rollback):raise RuntimeError('Exact interrupted release folder required')
         root=home/args.rollback;R.WORK=root
         state=json.loads((root/'state.private.json').read_text())
         OLD=state['parent_app'];BASE=state['parent_image']
-        if OLD not in ('jakh-demo-r19-live','jakh-demo-r20-live') or R.inspect(OLD)['Image']!=BASE:raise RuntimeError('Recorded rollback parent differs')
+        if OLD not in ('jakh-demo-r19-live','jakh-demo-r20-live','jakh-demo-r21-live') or R.inspect(OLD)['Image']!=BASE:raise RuntimeError('Recorded rollback parent differs')
         configure(state['image']);P.rollback(root,state)
         for name,active in state['timers'].items():
             if active:R.run('systemctl','start',name)
         print(json.dumps({'rollback_passed':True,'restored_release':state['parent_release']}));return
-    if P.exists(APP):raise RuntimeError('R21 already exists; inspect its receipt instead of rerunning')
+    if P.exists(APP):raise RuntimeError('R22 already exists; inspect its receipt instead of rerunning')
     OLD,BASE,parent_release,parent_versions=select_parent(home)
     source=Path(__file__).resolve().parents[2]
-    root=home/('public-r21-live-'+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
+    root=home/('public-r22-live-'+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
     R.phase('form/navigation release journal '+str(root))
     old=R.inspect(OLD);db=R.inspect(R.DB)
     if old['Image']!=BASE or not old['State']['Running'] or db['Image']!=R.PG_IMAGE or not db['State']['Running']:
@@ -364,7 +371,7 @@ def main():
         backup.backup(backup.load_config());backup.verify(backup.load_config())
         reset.private_write(reset.STATE/'golden.json',json.dumps({'stamp':stamp,'bucket':destination,'erp':{'app':APP,'image':image,'release':RELEASE}})+'\n')
         reset.receipt('golden',{'stamp':stamp,'bucket':destination,'erp':{'app':APP,'image':image,'release':RELEASE},'source':'authorized form/navigation update','cloud_readback_verified':True})
-        state['new_controls']=P.control_archive(root,{'serving.conf':config,'facts.json':nf,'launcher.py':root/'public_r19_launcher.py','pdf-token':root/'pdf-token'},bucket,'r21-control.tar.gz')
+        state['new_controls']=P.control_archive(root,{'serving.conf':config,'facts.json':nf,'launcher.py':root/'public_r19_launcher.py','pdf-token':root/'pdf-token'},bucket,'r22-control.tar.gz')
         R.run('docker','rm',APP)
         R.run(*P.app_args(root,config,nf,R.VOLUMES['data'],P.DB_NET,P.DB_IP,APP,1))
         R.run('docker','network','connect',P.PDF_NET,APP);P.wait_app(APP)

@@ -84,7 +84,7 @@ class MenuReview(unittest.TestCase):
     def test_transport_pins_all_existing_controls_and_product_files(self):
         script=(ROOT/'deploy/release/run_form_navigation_review.sh').read_text()
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"',script)
-        self.assertEqual(len(pins),38)
+        self.assertEqual(len(pins),39)
         for sha,path in pins:
             with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
         self.assertIn('--token 0d480002286d',script);self.assertNotIn('--source',script)
