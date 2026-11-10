@@ -1,0 +1,19 @@
+{
+  "evidence": "Owner-pasted candidate output and subsequent structured-refusal grep result",
+  "source": "23b6075362ab86fafa23bd2da513334e223da38b",
+  "token": "a9bf2208e7cd",
+  "unit": "jakh-r19-candidate-check-20261110T064755.service",
+  "passed": false,
+  "record_comparison_rechecked": true,
+  "exact_reviewed_audit_differences_matched": true,
+  "failed_phase": "startup guard invocation",
+  "structured_guard_refusal_found": false,
+  "http_forms_pdf_and_timing_checks_reached": false,
+  "public_services_changed": false,
+  "packaging_defect_reproduced_locally": {
+    "git_archive_extracted_under_umask": "0077",
+    "launcher_mode": "0600",
+    "readable_by_unrelated_application_uid": false
+  },
+  "correction": "Copy the pinned launcher into private control storage, set owner 101:101 and mode 0400, hash the actual copy and bind only that copy. Keep the original source/configuration permissions unchanged."
+}

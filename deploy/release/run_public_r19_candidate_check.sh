@@ -22,7 +22,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_REVIEW_TOOLS=$(mktemp -d "$HOME/.jakh-releases/r19-candidate-tools-XXXXXX")
     tar -C "$JAKH_REVIEW_TOOLS" -xf -
     printf "%s  %s\n" \
-      "5946a9ad3a063a72ad25d222dad22b0322aa41decf39b44e562eaffe81fac944" "$JAKH_REVIEW_TOOLS/deploy/release/verify_public_r19_candidate.py" \
+      "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_REVIEW_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "78398c5f30bfdd8374e4060ac3e775dd33e8217519fe93a82c0b280c5e7ccc32" "$JAKH_REVIEW_TOOLS/deploy/release/public_r19_launcher.py" \
       "85d99e2a2453edf68706123b0f53632fbfaa2c5ac4e63ac2e4b7b667686b9cd2" "$JAKH_REVIEW_TOOLS/deploy/release/inspect_public_r19_records.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_REVIEW_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \

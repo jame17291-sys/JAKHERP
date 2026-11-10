@@ -5,6 +5,7 @@ native forms, evented HTTP, governed bilingual PDF and scoped dashboard timings.
 No public stop, upgrade, new account, password reset or routing change occurs.
 """
 import argparse
+import ast
 import fcntl
 import socket
 import signal
@@ -88,6 +89,31 @@ def performance_guard(public,candidate):
             'basis':'median of three warm shared-process ORM reads; budget is baseline plus greater of 250ms or 50%; not browser/SLA evidence'}
 
 
+def private_launcher_copy(source,target):
+    if source.is_symlink() or not source.is_file():raise RuntimeError('Ordinary reviewed launcher source required')
+    content=source.read_bytes()
+    with target.open('xb') as stream:stream.write(content)
+    os.chown(target,101,101);target.chmod(0o400)
+    if target.read_bytes()!=content:raise RuntimeError('Private launcher copy differs')
+    return target
+
+
+def guard_failure_reason(text):
+    # Every Hold message in this pinned guard is a literal, not a record value.
+    # Forward only that finite message set or an exception class, never raw logs.
+    allowed={node.args[0].value for node in ast.walk(ast.parse(Path(guard.__file__).read_text()))
+             if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id=='Hold'
+             and node.args and isinstance(node.args[0],ast.Constant) and isinstance(node.args[0].value,str)}
+    allowed.update({'TypeError','ValueError','KeyError','PermissionError','OperationalError','ProgrammingError',
+                    'ModuleNotFoundError','ImportError','OSError','RuntimeError','AttributeError','IndexError','MemoryError'})
+    for line in text.splitlines():
+        prefix='PROMOTION_START_REFUSED '
+        if line.startswith(prefix) and line[len(prefix):] in allowed:return line[len(prefix):]
+    if 'Permission denied' in text and '/run/control/promoted_launcher.py' in text:
+        return 'Private launcher file is not readable by the ERP identity'
+    return None
+
+
 def marker_json(raw,marker):
     matches=[line[len(marker):] for line in raw.decode(errors='replace').splitlines() if line.startswith(marker)]
     if len(matches)!=1:raise RuntimeError('Expected one bounded native check receipt')
@@ -139,7 +165,7 @@ def main():
         probe="import json,hashlib;from pathlib import Path;p=Path('/opt/jakh-runtime/runtime-manifest.json');m=json.loads(p.read_bytes());marker=Path('/var/lib/jakh-odoo/.owner-enrolled').read_bytes();print(json.dumps({'modules':m['includedModules'],'runtime_sha':hashlib.sha256(p.read_bytes()).hexdigest(),'marker_sha':hashlib.sha256(marker).hexdigest()}))"
         runtime=json.loads(R.run('docker','run','--rm','--network','none','--user','101:101','-v',str(work/'sandbox/data')+':/var/lib/jakh-odoo:ro','--entrypoint','python',R.IMAGE,'-B','-c',probe))
         facts={key:parent[key] for key in ('database','db_role','owner_uid','owner_login','company_id','company_name','currency')}
-        launcher=source/'deploy/release/public_r19_launcher.py'
+        launcher=private_launcher_copy(source/'deploy/release/public_r19_launcher.py',control/'public_r19_launcher.py')
         facts.update(schema=1,release=guard.RELEASE,candidate_image_id=R.IMAGE,runtime_manifest_sha256=runtime['runtime_sha'],
                      config_sha256=R.digest(cfg),launcher_sha256=R.digest(launcher),marker_sha256=runtime['marker_sha'],
                      db_ip=R.DB_IP,module_versions=guard.VERSIONS,required_modules=runtime['modules'])
@@ -151,7 +177,13 @@ def main():
         launcher_args=['-B','/run/control/promoted_launcher.py','check','--facts','/run/control/facts.json','--facts-sha256',R.digest(path),
               '--config','/run/control/clone.conf','--workers','2','--cron-threads','0']
         R.phase('check new public startup guard with original database role and native owner')
-        checked=R.run('docker','run','--rm',*common,'--entrypoint','python',R.IMAGE,*launcher_args)
+        try:
+            checked=R.run('docker','run','--rm',*common,'--entrypoint','python',R.IMAGE,*launcher_args)
+        except RuntimeError:
+            logs=sorted(control.glob('operation-*.private.log'),key=lambda path:path.stat().st_mtime_ns)
+            reason=guard_failure_reason(logs[-1].read_text(errors='replace')) if logs else None
+            if reason:raise RuntimeError('Startup guard: '+reason) from None
+            raise
         if b'JAKH_PROMOTION_START_GUARD' not in checked:raise RuntimeError('Startup guard did not return verified result')
         R.legacy.RELEASE_ROOT=control;R.legacy.SOURCE=source
         R.phase('start isolated governed PDF service and two-worker R19 HTTP')

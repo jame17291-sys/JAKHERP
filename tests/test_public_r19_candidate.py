@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import sys
 import unittest
+import tempfile
+from unittest.mock import patch
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'deploy/release'))
 SPEC=importlib.util.spec_from_file_location('candidate_check',ROOT/'deploy/release/verify_public_r19_candidate.py')
 M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
@@ -45,3 +47,21 @@ class CandidateReview(unittest.TestCase):
         self.assertTrue(M.performance_guard([50,60,55],[70,80,75])['passed'])
         for values in ([900,1000,1100],[float('nan'),20,30],[1,2]):
             with self.subTest(values=values),self.assertRaises(RuntimeError):M.performance_guard([50,60,55],values)
+
+    def test_private_extracted_source_is_copied_for_the_application_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source=Path(directory)/'source.py';source.write_bytes(b'print("guard")\n');source.chmod(0o600)
+            target=Path(directory)/'runtime.py'
+            with patch.object(M.os,'chown') as chown:
+                self.assertEqual(M.private_launcher_copy(source,target),target)
+                chown.assert_called_once_with(target,101,101)
+            self.assertEqual(target.read_bytes(),source.read_bytes())
+            self.assertEqual(target.stat().st_mode & 0o777,0o400)
+            self.assertEqual(source.stat().st_mode & 0o777,0o600)
+            with self.assertRaises(FileExistsError):M.private_launcher_copy(source,target)
+
+    def test_guard_diagnostic_never_forwards_arbitrary_log_or_record_values(self):
+        self.assertEqual(M.guard_failure_reason('PROMOTION_START_REFUSED Original enrollment marker differs'), 'Original enrollment marker differs')
+        self.assertIsNone(M.guard_failure_reason('PROMOTION_START_REFUSED synthetic private record value'))
+        self.assertEqual(M.guard_failure_reason("python: cannot open /run/control/promoted_launcher.py: Permission denied"),
+                         'Private launcher file is not readable by the ERP identity')

@@ -188,3 +188,25 @@ The native timing regression screen blocks a candidate median above its paired
 R14 baseline plus the greater of 250ms or 50%, using three warm reads each. This
 is a conservative engineering comparison, not a browser latency or SLA promise.
 Timings are saved privately before that check so a failed budget is inspectable.
+
+### Candidate invocation at 06:47 UTC / 10:47 UAE
+
+The 23b6075 hosted check repeated and matched the exact reviewed record audit
+differences, then failed invoking the new guard. HTTP, forms, PDFs and timings
+were not reached. No structured PROMOTION_START_REFUSED line was present in the
+private command log; public services stayed running.
+
+A transport permission defect is reproduced locally: git archive extraction
+under the remote umask 077 yields a 0600 launcher owned by the transport user.
+Binding that source directly does not make it readable by container UID101.
+The checker now copies the exact pinned source bytes into its private control
+directory, sets UID/GID101 and mode0400, hashes that actual copy and binds it
+read-only. The original source and private configurations are unchanged.
+
+The guard command wrapper can now forward only literal Hold messages present
+in the pinned guard or a finite exception-class list; arbitrary log/record
+values are never forwarded. A known launcher permission error receives a fixed
+category. Seven candidate tests pass, including the 0600-source/0400-copy
+ownership regression and diagnostic redaction. Hosted confirmation remains
+pending; retry only the candidate check on the retained copy, not recovery or
+the native schema upgrade.
