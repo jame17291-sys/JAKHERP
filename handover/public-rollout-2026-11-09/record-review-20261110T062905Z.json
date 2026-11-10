@@ -1,0 +1,58 @@
+{
+  "evidence": "Owner-pasted successful read-only field comparison output",
+  "source": "56d4cfaf95247aa5807a7a6cbdccd66d6a1a0c94",
+  "token": "a9bf2208e7cd",
+  "comparison_original_matches_checkpoint": true,
+  "changed_tables": {
+    "res_users": {
+      "added_rows": 0,
+      "removed_rows": 0,
+      "changed_existing_rows": 43,
+      "changed_columns": {
+        "write_date": 43,
+        "write_uid": 1
+      }
+    },
+    "res_company": {
+      "added_rows": 0,
+      "removed_rows": 0,
+      "changed_existing_rows": 1,
+      "changed_columns": {
+        "write_date": 1,
+        "write_uid": 1
+      }
+    },
+    "res_partner": {
+      "added_rows": 0,
+      "removed_rows": 0,
+      "changed_existing_rows": 2,
+      "changed_columns": {
+        "write_date": 2,
+        "write_uid": 1
+      }
+    },
+    "account_move": {
+      "added_rows": 0,
+      "removed_rows": 0,
+      "changed_existing_rows": 431,
+      "changed_columns": {
+        "write_date": 431,
+        "write_uid": 430
+      }
+    },
+    "purchase_order_line": {
+      "added_rows": 0,
+      "removed_rows": 0,
+      "changed_existing_rows": 52,
+      "changed_columns": {
+        "write_date": 52,
+        "write_uid": 52
+      }
+    }
+  },
+  "unchanged_table_count": 16,
+  "values_or_record_ids_printed": false,
+  "public_services_changed": false,
+  "source_archives_unchanged": true,
+  "review": "Expected native upgrade audit stamps, scoped to this exact immutable candidate/checkpoint; do not rewrite audit history or exclude these fields globally. Other original protected values, including credential fields, matched. Tour preference is checked separately."
+}

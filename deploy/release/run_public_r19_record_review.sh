@@ -21,7 +21,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_REVIEW_TOOLS=$(mktemp -d "$HOME/.jakh-releases/r19-record-review-tools-XXXXXX")
     tar -C "$JAKH_REVIEW_TOOLS" -xf -
     printf "%s  %s\n" \
-      "c8c91ec56533ceb81de9844e33d921cb6a292a3111b49d0e5a06701b8fa064e6" "$JAKH_REVIEW_TOOLS/deploy/release/inspect_public_r19_records.py" \
+      "85d99e2a2453edf68706123b0f53632fbfaa2c5ac4e63ac2e4b7b667686b9cd2" "$JAKH_REVIEW_TOOLS/deploy/release/inspect_public_r19_records.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_REVIEW_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_REVIEW_TOOLS/deploy/release/release.py" \
       "da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b18" "$JAKH_REVIEW_TOOLS/deploy/release/demo_r19_rehearsal.py" | sha256sum --check -

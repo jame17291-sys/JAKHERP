@@ -153,3 +153,38 @@ The first recovery check includes write_date/write_uid in its fingerprints; the
 earlier normalized-role R19 rehearsal excluded those audit columns. This is a
 possible explanation, not permission to ignore them. Inspect the actual
 field-level evidence before accepting an expected migration or correcting a bug.
+
+### Field comparison at 06:29 UTC / 10:29 UAE
+
+The successful read-only review identifies only write_date/write_uid changes:
+43 original users, one company, two partners, 431 journal entries and 52 PO lines.
+No rows were added/removed and no other original protected column differed; the
+other sixteen protected tables matched exactly. See the aggregate receipt in
+`record-review-20261110T062905Z.json`. Credentials and original financial values
+are included in the compared columns; tour_enabled is separately checked.
+These are native upgrade audit stamps, not accounting postings. Preserve the
+new audit fields rather than falsifying them to match pre-upgrade metadata.
+
+`verify_public_r19_candidate.py` requires a fresh read-only re-comparison of
+this exact token and its exact field/count summary. Any other table, field,
+added/deleted row, count, archive or token refuses acceptance. No generic audit
+column exclusion or silent business-field allowance is introduced. It then
+checks installed versions, Studio manual fields/published view contents, the
+new R19 startup guard with the original role/owner, two-worker HTTP/evented
+readiness, five native owner forms and governed English/Arabic PDFs. Temporary
+report creation rolls back. Dashboard timings use the original owner and all
+retained companies, one warmup and three shared-process ORM reads on each source;
+they are neither browser timings nor a capacity test. Password sign-in/browser
+acceptance remain distinct. No public stop, upgrade, reset or routing change
+occurs in this stage. Temporary readiness app/PDF containers are removed and the
+failed-copy PG returns to stopped state; the matched checkpoint remains.
+
+Five candidate-check tests, four record-review tests and five startup-guard tests
+pass locally. Hosted confirmation is pending. The transport pins all seven
+source/security inputs, uses the per-checkpoint review lock and runs under
+systemd. No live R19 publication is claimed by these preparation checks.
+
+The native timing regression screen blocks a candidate median above its paired
+R14 baseline plus the greater of 250ms or 50%, using three warm reads each. This
+is a conservative engineering comparison, not a browser latency or SLA promise.
+Timings are saved privately before that check so a failed budget is inspectable.

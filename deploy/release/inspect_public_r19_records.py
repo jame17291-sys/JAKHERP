@@ -5,6 +5,7 @@ both copies in read-only transactions; report field names/counts, never values,
 record identities, credentials or field hashes. No acceptance override exists.
 """
 import argparse
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -56,7 +57,7 @@ def ready(name,user):
     raise RuntimeError('Private comparison PostgreSQL did not become ready')
 
 
-def main():
+def main(*, lock_held=False):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--token',required=True)
     args=parser.parse_args()
@@ -66,6 +67,9 @@ def main():
     work=root/('public-r19-recovery-'+args.token)
     if work.resolve()!=work or not work.is_dir() or work.stat().st_mode & 0o077:
         raise RuntimeError('Exact ordinary private recovery directory required')
+    if not lock_held:
+        operation_lock=open(work/'review.lock','a')
+        fcntl.flock(operation_lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
     baseline=json.loads((work/'baseline.private.json').read_text())
     checkpoint=json.loads((work/'checkpoint.private.json').read_text())
     if checkpoint.get('cloud_readback_verified') is not True or checkpoint.get('original_demo_restarted') is not True:
@@ -123,6 +127,7 @@ def main():
             R.run('docker','rm','-f',source)
         shutil.rmtree(pg)
     print(json.dumps(output,indent=2),flush=True)
+    return output
 
 
 if __name__=='__main__':
