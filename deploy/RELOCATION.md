@@ -14,8 +14,8 @@ The repository is published with `addons/`, `scripts/`, `deploy/`, `requirements
 After the repository owner publishes the source and grants any required GitHub access:
 
 ```sh
-git clone https://github.com/JameelKhab/JAKH
-cd JAKH
+git clone https://github.com/jame17291-sys/JAKHERP
+cd JAKHERP
 git rev-parse HEAD
 git status --short
 ```
@@ -157,7 +157,7 @@ Historical native regression counts and synthetic recovery evidence remain usefu
 Clone the repository first, open that checkout in the destination workspace, then paste this prompt. It supplies context without transferring credentials or relying on the original chat history.
 
 ```text
-Continue the JAKH ERP source project from https://github.com/JameelKhab/JAKH on this laptop. The repository root contains addons/, scripts/, deploy/, requirements/ and tests/. Inspect the checkout, current commit, local instructions and destination environment first.
+Continue the JAKH ERP source project from https://github.com/jame17291-sys/JAKHERP on this laptop. The repository root contains addons/, scripts/, deploy/, requirements/ and tests/. Inspect the checkout, current commit, local instructions and destination environment first.
 
 Read README.md, deploy/RELOCATION.md, deploy/DEPLOYMENT.md, deploy/demo-walkthrough.html, vendor.lock.json, deploy/runtime-modules.json, deploy/requirements-jakh.lock.txt, deploy/staging-verification.json, requirements/construction-completion-15.json, requirements/acceptance-matrix.json and requirements/traceability.json. Treat private evidence paths from the original machine as historical references, not accessible or freshly reproduced proof.
 

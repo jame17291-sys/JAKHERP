@@ -1,5 +1,15 @@
 # Current source and hosted-release handover
 
+## Repository destination — 10 November 2026
+
+The owner selected private `jame17291-sys/JAKHERP` as the source destination after
+GitHub refused new Actions jobs under `JameelKhab/JAKH` for account billing or
+spending restrictions. See [the migration record](../handover/repository-return-2026-11-10/README.md)
+for verified status. Historical links/receipts below keep their original provenance.
+This repository change does not restart, cancel or prove completion of the hosted
+R19 publication job `jakh-public-r19-20261110T081955.service`, last confirmed
+active by the owner. Public cutover success still requires its final receipt.
+
 ## Latest source correction — 9 November 2026 readability patch
 
 The owner requested fixes to the authenticated review findings and clear red

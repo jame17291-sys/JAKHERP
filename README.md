@@ -13,11 +13,13 @@ The [native capability integration](handover/ecosystem-2026-11-03/README.md) con
 
 The [clean source runtime](docs/CLEAN-RUNTIME.md) combines the required native engine and all thirteen JAKH addons in one reproducible directory. Its reviewed inventory excludes unrelated optional app code while retaining shared dependencies, Arabic/English, legal notices and the small fixtures needed for complete regression testing.
 
+The owner selected the private `jame17291-sys/JAKHERP` repository on 10 November 2026 after the former account began refusing Actions jobs for a billing/spending restriction. The public `jakh.net` repository remains separate. See [the repository migration record](handover/repository-return-2026-11-10/README.md).
+
 ## Start here on another laptop
 
 ```sh
-git clone https://github.com/JameelKhab/JAKH.git
-cd JAKH
+git clone https://github.com/jame17291-sys/JAKHERP.git
+cd JAKHERP
 ```
 
 Read [the relocation guide](deploy/RELOCATION.md) for the complete installation

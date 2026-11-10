@@ -24,9 +24,13 @@ No public ERP/OPS/website change or cutover has occurred. Direct agent SSH remai
 blocked; VM execution is owner-operated. Preserve the signed-in private tab.
 
 
-GitHub (`JameelKhab/JAKH`, **private**) is the source of truth. It moved there on 26 October
-2026 with its full history from `jame17291-sys/JAKHERP`, which is kept only as an archive;
-`jame17291-sys` pushes as a collaborator. The owner
+GitHub (`jame17291-sys/JAKHERP`, **private**) is the owner-selected canonical
+repository from 10 November 2026. It is being restored from its archived state
+with complete published branches and history, without forced pushes. The former
+`JameelKhab/JAKH` remains a fallback; its Actions jobs now fail to start because
+of account billing/spending restrictions. See
+`handover/repository-return-2026-11-10/README.md` for verified migration status.
+Do not use the separate public `jakh.net` repository for private ERP code. The owner
 works from several devices: commit and push finished, verified work as part of
 each task so the next device starts from it. Read this file, `AGENTS.md`,
 `handover/docs/HANDOVER.md` and `deploy/CURRENT-RELEASE.md` before editing.
