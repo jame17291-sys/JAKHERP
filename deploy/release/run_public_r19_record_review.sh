@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+if [ "$#" -ne 2 ] || [[ ! "$1" =~ ^[a-f0-9]{40}$ ]] || [[ ! "$2" =~ ^[a-f0-9]{12}$ ]]; then
+  echo 'Expected reviewed full Git commit and retained recovery token.' >&2
+  exit 2
+fi
+JAKH_REVIEW_REF="$1"
+JAKH_REVIEW_TOKEN="$2"
+JAKH_REVIEW_CHECKOUT="${JAKH_SOURCE_CHECKOUT:-$HOME/jakh-publish-dcwaWA/source}"
+JAKH_REVIEW_BUNDLE=$(mktemp)
+trap 'rm -f "$JAKH_REVIEW_BUNDLE"' EXIT
+git -C "$JAKH_REVIEW_CHECKOUT" archive "$JAKH_REVIEW_REF" \
+  deploy/release/inspect_public_r19_records.py deploy/release/rehearse_public_r19_recovery.py \
+  deploy/release/release.py deploy/release/demo_r19_rehearsal.py > "$JAKH_REVIEW_BUNDLE"
+gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 \
+  --command "JAKH_REVIEW_TOKEN=$JAKH_REVIEW_TOKEN"'
+    set -eu
+    umask 077
+    JAKH_REVIEW_TOOLS=$(mktemp -d "$HOME/.jakh-releases/r19-record-review-tools-XXXXXX")
+    tar -C "$JAKH_REVIEW_TOOLS" -xf -
+    printf "%s  %s\n" \
+      "c8c91ec56533ceb81de9844e33d921cb6a292a3111b49d0e5a06701b8fa064e6" "$JAKH_REVIEW_TOOLS/deploy/release/inspect_public_r19_records.py" \
+      "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_REVIEW_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
+      "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_REVIEW_TOOLS/deploy/release/release.py" \
+      "da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b18" "$JAKH_REVIEW_TOOLS/deploy/release/demo_r19_rehearsal.py" | sha256sum --check -
+    sudo systemd-run --wait --pipe --collect --unit "jakh-r19-record-review-$(date -u +%Y%m%dT%H%M%S)" \
+      /usr/bin/python3 -B "$JAKH_REVIEW_TOOLS/deploy/release/inspect_public_r19_records.py" --token "$JAKH_REVIEW_TOKEN"
+  ' < "$JAKH_REVIEW_BUNDLE"

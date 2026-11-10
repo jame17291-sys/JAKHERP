@@ -129,3 +129,27 @@ source lines. Root-only failure receipts retain the same sanitized summary.
 Ten recovery-tool tests pass, including null metadata, redaction and pinned
 transport hashes. Hosted confirmation remains pending; do not claim this local
 reproduction proves the precise cause of the earlier hosted failure.
+
+### Hosted recovery and preservation stop at 06:02 UTC / 10:02 UAE
+
+The corrected 276457c run passed runtime/subnet preflight, took the matched cold
+checkpoint, restarted R14, verified both cloud archives by readback, restored
+the original-role physical copy and matched its role/ACL and protected baseline.
+The isolated upgrade process completed, then protected-record fingerprints
+differed. The run correctly refused acceptance and retained its copy; its DB was
+stopped. Token: `a9bf2208e7cd`. No public schema upgrade or cutover occurred.
+
+The next tool `inspect_public_r19_records.py` recovers only PostgreSQL from the
+verified retained archive into a temporary network-less comparison instance and
+checks its original baseline. It briefly starts only the exact labelled failed
+sandbox DB for read-only queries, then returns it to stopped state. It prints
+only changed table/column names and row counts. Original values, identities and
+field hashes remain private. The temporary comparison copy is removed in a
+finally block. No guard override, extra public checkpoint, public service stop,
+role normalization or second upgrade is performed. Four targeted tests pass,
+including identifier/mount safety, value-free summaries and transport pins.
+
+The first recovery check includes write_date/write_uid in its fingerprints; the
+earlier normalized-role R19 rehearsal excluded those audit columns. This is a
+possible explanation, not permission to ignore them. Inspect the actual
+field-level evidence before accepting an expected migration or correcting a bug.

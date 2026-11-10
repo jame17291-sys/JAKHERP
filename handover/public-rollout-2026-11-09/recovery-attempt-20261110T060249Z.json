@@ -1,0 +1,17 @@
+{
+  "evidence": "Owner-pasted systemd output; facts below follow the pinned helper control flow",
+  "source": "276457c333ac6bfd12b3476500e5c736b79f4597",
+  "unit": "jakh-r19-recovery-20261110T060249.service",
+  "token": "a9bf2208e7cd",
+  "passed": false,
+  "original_restart_confirmed": true,
+  "cloud_archives_readback_verified": true,
+  "physical_original_role_acl_and_record_recovery_check_passed": true,
+  "isolated_upgrade_command_completed": true,
+  "post_upgrade_protected_fingerprints_match": false,
+  "changed_tables_and_columns_known": false,
+  "public_cutover_performed": false,
+  "failed_sandbox_retained": true,
+  "failed_sandbox_db_stopped": true,
+  "next_action": "Read-only field/hash comparison against the matched retained cold archive; no new public pause or upgrade"
+}
