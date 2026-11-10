@@ -1,0 +1,13 @@
+{
+  "source": "9b381d5f3f9b9ddf4f07b35f7e23991db195faab",
+  "service": "jakh-form-navigation-20261110T103602.service",
+  "release_folder": "public-r21-live-0d480002286d",
+  "outcome": "failed",
+  "phase": "isolated physical-copy rehearsal, menu/action reachability comparison",
+  "business_data_checks_before_menu_check": "passed",
+  "public_r21_upgrade_started": false,
+  "public_cutover_performed": false,
+  "refusal": "Existing user menu/action reachability changed beyond the four affected grouping containers",
+  "next": "Compare saved cold checkpoint and failed sandbox; do not weaken guard or rerun publication yet",
+  "evidence": "Owner-supplied service journal. Final failure lines supersede systemctl defaults for collected transient unit."
+}

@@ -1,5 +1,15 @@
 # JAKH ERP — continuation instructions
 
+## R21 hosted rehearsal stopped: inspect before retry
+
+The owner returned the R21 journal: source 9b381d5, service
+jakh-form-navigation-20261110T103602, private folder public-r21-live-0d480002286d.
+The isolated menu/action visibility comparison failed; original business/custom
+and audit checks passed before it. Public R21 upgrade was not reached. Do not
+weaken the guard or rerun publication yet. Run the new read-only-copy menu review
+helper and inspect its aggregate source-XMLID differences. See the grouping
+handover and hosted-preflight-stop.json. Last confirmed public release remains R19.
+
 ## Pending combined R21 navigation/form update — 10 November 2026
 
 Functional left navigation now groups Sales & tenders, Projects, People & HR and

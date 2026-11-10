@@ -64,3 +64,24 @@ If disconnected, inspect the printed service journal instead of launching again.
 release is R19. Signed-in browser acceptance remains a separate check after the
 hosted update. Direct agent SSH was rejected by automatic approval review, so
 execution on this VM remains owner-operated in Cloud Shell.
+
+## Hosted preflight stopped — 10 November 2026
+
+The owner returned the actual journal of `jakh-form-navigation-20261110T103602`.
+It exited 1 in `upgrade_checked`, on the isolated menu/action comparison. The
+original business/custom-value and audit checks before that line passed. The
+public database upgrade and public routing step were not reached. Parent restart
+and rollback safety ran; signed-in public status is not independently reaccepted.
+See hosted-preflight-stop.json. A collected transient unit can show not-found /
+inactive and default Result=success; those properties do not override the saved
+journal's explicit failed exit. The earlier full native test results remain valid
+for their synthetic fixture but did not reproduce this hosted difference.
+
+Do not bypass or broaden the access guard. The next owner-run helper is
+`deploy/release/run_form_navigation_review.sh`: it only copies the existing cold
+checkpoint and stopped failed sandbox into disposable private comparison folders.
+It runs the original and candidate native menu loaders without live data mounts,
+prints source menu/action XMLIDs and aggregate affected-user counts, and removes
+only its new comparison containers/folders. It does not update or restart public
+services. Raw menu snapshots stay in private operation logs; no user identities,
+credentials or customer values are printed. The failed sandbox/checkpoints remain.
