@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <!-- Final presentation inheritance: move existing controls, retain their modifiers and groups. -->
+  <record id="project_interior" model="ir.ui.view">
+    <field name="name">project.project.jakh.interior</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//notebook/page[1]" position="before">
+        <page name="jakh_overview" string="Overview">
+          <div class="jakh-work-summary">
+            <group>
+              <group>
+                <field name="last_update_status" readonly="1" widget="status_with_color" string="Project status"/>
+                <field name="task_completion_percentage" widget="percentage" readonly="1" string="Task completion"/>
+              </group>
+              <group>
+                <field name="closed_task_count" readonly="1" string="Completed tasks"/>
+                <field name="task_count" readonly="1" string="All tasks"/>
+              </group>
+            </group>
+            <div class="jakh-next-actions">
+              <button name="action_view_tasks" type="object" string="Open tasks" class="btn-primary"/>
+              <button name="action_jakh_project_workspace" type="object" string="Cost, billing and approvals" class="btn-secondary" groups="jakh_core.group_financial"/>
+              <button name="project_update_all_action" type="object" string="Project updates" class="btn-secondary" groups="project.group_project_user" context="{'active_id': id}"/>
+            </div>
+          </div>
+          <p class="text-muted">Task completion is based on tasks closed. It is separate from approved physical progress and certified value.</p>
+          <p class="jakh-guidance" invisible="task_ids">No tasks have been recorded for this project. Open tasks to plan and assign the work.</p>
+          <field name="task_ids" readonly="1" nolabel="1" invisible="not task_ids">
+            <list create="0" edit="0" delete="0" limit="10" default_order="date_deadline asc, priority desc, id desc" decoration-danger="date_deadline and date_deadline &lt; current_date and state not in ('1_done', '1_canceled')">
+              <field name="name"/>
+              <field name="user_ids" widget="many2many_avatar_user"/>
+              <field name="date_deadline"/>
+              <field name="stage_id"/>
+              <field name="state" widget="badge"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page name="jakh_project_setup" string="Construction setup" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_storekeeper,jakh_core.group_planner"/>
+      </xpath>
+      <xpath expr="//page[@name='jakh_project_setup']" position="inside">
+        <xpath expr="//sheet/group[button[@name='action_jakh_prepare_cost_centre']]" position="move"/>
+        <xpath expr="//group[@name='jakh_site_store']" position="move"/>
+        <xpath expr="//group[@name='jakh_schedule']" position="move"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="contract_interior" model="ir.ui.view">
+    <field name="name">jakh.project.contract.interior</field>
+    <field name="model">jakh.project.contract</field>
+    <field name="inherit_id" ref="contract_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="attributes">
+        <attribute name="col">2</attribute>
+        <attribute name="class">jakh-identity-grid</attribute>
+      </xpath>
+      <xpath expr="//sheet/group[1]/field[@name='partner_id']" position="attributes">
+        <attribute name="string">Client</attribute>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="after">
+        <group class="jakh-work-summary" col="4" groups="jakh_core.group_financial" name="jakh_interior_slot_1"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_interior_slot_1']" position="inside">
+        <xpath expr="//field[@name='original_contract_value']" position="move"/>
+        <xpath expr="//field[@name='current_contract_value']" position="move"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page name="jakh_approval_policy" string="Approval policy"/>
+      </xpath>
+      <xpath expr="//page[@name='jakh_approval_policy']" position="inside">
+        <xpath expr="//group[@name='certificate_approvals']" position="move"/>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='boq_section']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='wbs_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='location_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='discipline_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='measurement_method']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='original_direct_unit_cost']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='original_cost_total']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='original_budget_total']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='boq_budget']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='boq_committed']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='boq_actual']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list" position="attributes">
+        <attribute name="open_form_view">1</attribute>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="attributes">
+        <attribute name="col">2</attribute>
+        <attribute name="name">jakh_contract_interior_identity</attribute>
+      </xpath>
+      <xpath expr="//group[@name='jakh_contract_interior_identity']" position="inside">
+        <group name="jakh_contract_interior_left"/>
+        <group name="jakh_contract_interior_right"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_contract_interior_left']" position="inside">
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='name']" position="move"/>
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='project_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='partner_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='sale_order_id']" position="move"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_contract_interior_right']" position="inside">
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='company_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='currency_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_contract_interior_identity']/field[@name='finance_approved_by']" position="move"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="request_interior" model="ir.ui.view">
+    <field name="name">jakh.purchase.request.interior</field>
+    <field name="model">jakh.purchase.request</field>
+    <field name="inherit_id" ref="request_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="attributes">
+        <attribute name="col">2</attribute>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <field name="jakh_has_hire" invisible="1"/>
+      </xpath>
+      <xpath expr="//button[@name='action_release']" position="attributes">
+        <attribute name="string">Create purchase order</attribute>
+        <attribute name="invisible">state != 'approved' or purchase_order_id</attribute>
+        <attribute name="class">btn-primary</attribute>
+      </xpath>
+      <xpath expr="//header/field[@name='state']" position="before">
+        <button name="action_jakh_process_orders" type="object" string="Open purchase order" class="btn-primary" invisible="not purchase_order_id" groups="jakh_core.group_manager,jakh_core.group_procurement"/>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list" position="attributes">
+        <attribute name="open_form_view">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='product_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='hire_units']" position="attributes">
+        <attribute name="column_invisible">not parent.jakh_has_hire</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='hire_from']" position="attributes">
+        <attribute name="column_invisible">not parent.jakh_has_hire</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='hire_to']" position="attributes">
+        <attribute name="column_invisible">not parent.jakh_has_hire</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='hire_rate_basis']" position="attributes">
+        <attribute name="column_invisible">not parent.jakh_has_hire</attribute>
+      </xpath>
+      <xpath expr="//sheet/div[@role='status']" position="replace">
+        <details class="jakh-guidance">
+          <summary>How budget reservation works</summary>
+          <p>Approved company-currency, tax-exclusive prices reserve the released WBS budget. Reference the approved planning demand; native PO receipts and bills retain their standard workflow.</p>
+        </details>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="attributes">
+        <attribute name="col">2</attribute>
+        <attribute name="name">jakh_request_interior_identity</attribute>
+      </xpath>
+      <xpath expr="//group[@name='jakh_request_interior_identity']" position="inside">
+        <group name="jakh_request_interior_left"/>
+        <group name="jakh_request_interior_right"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_request_interior_left']" position="inside">
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='name']" position="move"/>
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='project_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='wbs_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='company_id']" position="move"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_request_interior_right']" position="inside">
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='currency_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='required_date']" position="move"/>
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='material_plan_reference']" position="move"/>
+        <xpath expr="//group[@name='jakh_request_interior_identity']/field[@name='attachment_ids']" position="move"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="order_interior" model="ir.ui.view">
+    <field name="name">sale.order.jakh.interior</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/list//field[@name='qty_delivered']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/list//field[@name='qty_invoiced']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='order_line']" position="before">
+        <details class="jakh-guidance">
+          <summary>Construction billing and quantities</summary>
+          <p>Measured construction work is billed through approved contract certificates. Delivered and invoiced sales quantities may differ from certified progress. Use the linked certificates and invoices to review billing; optional quantity columns remain available.</p>
+        </details>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/list/column[field[@name='qty_delivered']]" position="attributes">
+        <attribute name="name">jakh_delivered_quantities</attribute>
+      </xpath>
+      <xpath expr="//column[@name='jakh_delivered_quantities']" position="before">
+        <xpath expr="//column[@name='jakh_delivered_quantities']/field[@name='qty_delivered']" position="move"/>
+        <xpath expr="//column[@name='jakh_delivered_quantities']/field[@name='qty_delivered_percent']" position="move"/>
+      </xpath>
+      <xpath expr="//column[@name='jakh_delivered_quantities']" position="replace"/>
+      <xpath expr="//field[@name='order_line']/list/field[@name='qty_delivered']" position="attributes">
+        <attribute name="column_invisible">parent.state != 'sale'</attribute>
+      </xpath>
+      <xpath expr="//field[@name='order_line']/list/field[@name='qty_delivered_percent']" position="attributes">
+        <attribute name="column_invisible">parent.state != 'sale'</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="invoice_interior" model="ir.ui.view">
+    <field name="name">account.move.jakh.interior</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//header/button[@name='action_invoice_sent']" position="attributes">
+        <attribute name="class">btn-secondary</attribute>
+      </xpath>
+      <xpath expr="//header/button[@name='action_print_pdf']" position="attributes">
+        <attribute name="class">btn-secondary</attribute>
+      </xpath>
+      <xpath expr="//header/field[@name='state']" position="before">
+        <details class="jakh-corrections">
+          <summary>Corrections</summary>
+          <div name="jakh_interior_slot_2"/>
+        </details>
+      </xpath>
+      <xpath expr="//div[@name='jakh_interior_slot_2']" position="inside">
+        <xpath expr="//header/button[@name='action_reverse']" position="move"/>
+        <xpath expr="//header/button[@name='button_draft']" position="move"/>
+        <xpath expr="//header/button[@name='action_debit_note']" position="move"/>
+      </xpath>
+      <xpath expr="//field[@name='invoice_line_ids']" position="before">
+        <details class="jakh-guidance">
+          <summary>Payments and reconciliation</summary>
+          <p>Recording a payment does not confirm bank clearance. Review the payment status, outstanding balance and reconciliation before treating an invoice as settled.</p>
+        </details>
+      </xpath>
+      <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='account_id'][not(@column_invisible)]" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='product_uom_id'][not(@column_invisible)]" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="budget_interior" model="ir.ui.view">
+    <field name="name">jakh.wbs.interior</field>
+    <field name="model">jakh.wbs</field>
+    <field name="inherit_id" ref="jakh_core.view_wbs_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//field[@name='cost_breakdown_html']" position="before">
+        <p class="jakh-guidance">Red remaining amounts show a cost category over its budget. The overall forecast variance compares the total revised budget with forecast final cost; savings in other categories can offset a category overrun. Received exposure and posted actual cost are shown separately.</p>
+      </xpath>
+      <xpath expr="//sheet/group" position="attributes">
+        <attribute name="col">4</attribute>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="attributes">
+        <attribute name="col">2</attribute>
+        <attribute name="name">jakh_budget_interior_identity</attribute>
+      </xpath>
+      <xpath expr="//group[@name='jakh_budget_interior_identity']" position="inside">
+        <group name="jakh_budget_interior_left"/>
+        <group name="jakh_budget_interior_right"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_budget_interior_left']" position="inside">
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='name']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='code']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='project_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='company_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='parent_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='jakh_is_summary']" position="move"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_budget_interior_right']" position="inside">
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='cost_code_id']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='jakh_is_prelims']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='prelims_heading']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='prelims_charge_type']" position="move"/>
+        <xpath expr="//group[@name='jakh_budget_interior_identity']/field[@name='jakh_exclude_from_progress']" position="move"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="construction_report_interior" model="ir.ui.view">
+    <field name="name">jakh.construction.report.interior</field>
+    <field name="model">jakh.construction.report</field>
+    <field name="inherit_id" ref="construction_report_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="attributes">
+        <attribute name="col">2</attribute>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="after">
+        <group name="jakh_report_summary" class="jakh-work-summary" col="4" invisible="not generated_at"/>
+      </xpath>
+      <xpath expr="//group[@name='jakh_report_summary']" position="inside">
+        <xpath expr="//field[@name='revised_budget']" position="move"/>
+        <xpath expr="//field[@name='actual_cost']" position="move"/>
+        <xpath expr="//field[@name='forecast_final_cost']" position="move"/>
+        <xpath expr="//field[@name='forecast_margin']" position="move"/>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page name="jakh_progress_basis" string="Progress and billing"/>
+        <page name="jakh_forecast_basis" string="Forecast review"/>
+        <page name="jakh_data_quality" string="Data quality"/>
+      </xpath>
+      <xpath expr="//page[@name='jakh_progress_basis']" position="inside">
+        <xpath expr="//sheet/group[group/field[@name='commitments']]" position="move"/>
+      </xpath>
+      <xpath expr="//page[@name='jakh_forecast_basis']" position="inside">
+        <xpath expr="//sheet/group[group/field[@name='forecast_position']]" position="move"/>
+      </xpath>
+      <xpath expr="//page[@name='jakh_data_quality']" position="inside">
+        <xpath expr="//sheet/group[field[@name='unallocated_row_count']]" position="move"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

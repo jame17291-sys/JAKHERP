@@ -1,0 +1,8 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_resources.EmployeeAvatar">
+    <div class="jakh-employee-avatar">
+      <img t-if="this.showPhoto" t-att-src="this.url" t-att-alt="this.label" t-on-error="this.imageFailed" loading="lazy"/>
+      <span t-else="" role="img" t-att-aria-label="this.label"><t t-out="this.initials"/></span>
+    </div>
+  </t>
+</templates>

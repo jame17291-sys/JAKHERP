@@ -1,3 +1,13 @@
+## R25 interior candidate — awaiting owner-run publication
+
+R24 below remains the confirmed live release. R25 implements the reviewed native
+form/table, stage-aware action and employee-directory refinements. See
+`handover/interior-r25-2026-11-11/README.md` and verification.json for source,
+local native/browser coverage and explicit limits. Its only entry point is
+`run_public_interior.sh` from the pinned reviewed commit. It accepts exact R24,
+retains every recovery/preservation gate, and performs no demo enrichment.
+Do not claim R25 deployed or rerun an earlier completed helper.
+
 ## Live R24 — owner receipt confirmed 11 November 2026
 
 R24 completed from source `a3ca92a997a5081d2c1efdc8ae36a3bb8e0fbea8`, image

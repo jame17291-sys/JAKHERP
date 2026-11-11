@@ -4838,3 +4838,31 @@ msgstr "عقود المشاريع"
 #: code:addons/jakh_estimate/models/crm_lead.py:0
 msgid "Unsupported linked document."
 msgstr "المستند المرتبط غير مدعوم."
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.estimate_interior
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.estimate_interior
+msgid "Pricing setup"
+msgstr "إعداد التسعير"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
+msgid "Open awarded project"
+msgstr "فتح المشروع الذي تمت ترسيته"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
+msgid "Open contract"
+msgstr "فتح العقد"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
+msgid "Open sales order"
+msgstr "فتح أمر البيع"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
+msgid "Additional quotation"
+msgstr "عرض سعر إضافي"

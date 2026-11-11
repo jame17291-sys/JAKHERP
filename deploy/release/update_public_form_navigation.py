@@ -187,6 +187,9 @@ def compare_menu_scopes(observed,canonical,candidate,probe):
 
 
 
+ADDED_FILES = ()  # Exact new addon files admitted only by a reviewed child release.
+
+
 def build_overlay(source,root,ref):
     context=root/'build';context.mkdir(mode=0o700)
     hashes={}
@@ -206,7 +209,12 @@ else:
     path=root/'runtime-manifest.json';before=path.read_bytes();m=json.loads(before)
     rows={r['path']:r for r in m['files']}
     changed=PATCH_FILES
-    if not set(changed).issubset(rows):raise RuntimeError('Overlay adds an unreviewed runtime file')
+    added=NEW_ADDON_FILES
+    if set(changed)-set(rows)!=set(added):raise RuntimeError('Overlay adds an unreviewed runtime file')
+    for name in added:
+        if not name.startswith('addons/') or '..' in Path(name).parts or name in rows:
+            raise RuntimeError('New addon file is not an exact additive path')
+        row={'path':name};rows[name]=row;m['files'].append(row)
     roots=root_module_names(root/'vendor/jakh_erp')
     for name in changed:
         p=root/name
@@ -214,8 +222,10 @@ else:
         content=p.read_bytes();rows[name].update(bytes=len(content),sha256=hashlib.sha256(content).hexdigest())
     m['sourceOverlays']=list(m.get('sourceOverlays',[]))+[{'release':RELEASE_NAME,'source_commit':SOURCE_REF,'parent_image_id':BASE_IMAGE,
       'parent_runtime_manifest_sha256':hashlib.sha256(before).hexdigest(),'files':[rows[n] for n in changed]}]
+    m['files'].sort(key=lambda row:row['path'])
+    m['runtimePayloadBytes']=sum(row['bytes'] for row in m['files'])
     path.write_text(json.dumps(m,indent=2)+'\n');verify_runtime(root)
-'''.replace('PATCH_FILES',repr(FILES)).replace('RELEASE_NAME',repr(RELEASE)).replace('SOURCE_REF',repr(ref)).replace('BASE_IMAGE',repr(BASE))
+'''.replace('PATCH_FILES',repr(FILES)).replace('NEW_ADDON_FILES',repr(ADDED_FILES)).replace('RELEASE_NAME',repr(RELEASE)).replace('SOURCE_REF',repr(ref)).replace('BASE_IMAGE',repr(BASE))
     (context/'overlay.py').write_text(script)
     tag='jakh-form-navigation-base:'+root.name.rsplit('-',1)[-1]
     R.run('docker','tag',BASE,tag)

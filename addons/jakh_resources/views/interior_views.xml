@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="employee_directory_interior" model="ir.ui.view">
+    <field name="name">hr.employee.jakh.directory.interior</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//aside" position="replace">
+        <aside class="o_card_aside_full">
+          <field name="image_256" widget="jakh_employee_avatar"/>
+        </aside>
+      </xpath>
+    </field>
+  </record>
+  <record id="public_employee_directory_interior" model="ir.ui.view">
+    <field name="name">hr.employee.public.jakh.directory.interior</field>
+    <field name="model">hr.employee.public</field>
+    <field name="inherit_id" ref="hr.hr_employee_public_view_kanban"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//aside" position="replace">
+        <aside class="o_card_aside_full">
+          <field name="image_256" widget="jakh_employee_avatar"/>
+        </aside>
+      </xpath>
+    </field>
+  </record>
+</odoo>

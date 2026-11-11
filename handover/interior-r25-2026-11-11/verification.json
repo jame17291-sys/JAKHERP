@@ -1,0 +1,42 @@
+{
+  "browser_acceptance_completed": false,
+  "business_writes_tested": false,
+  "client_and_server_actions_inventoried_not_executed": 47,
+  "controls_and_modifiers_retained": true,
+  "interior_forms_compiled": 18,
+  "native_jakh_models_compiled_bilingually": 183,
+  "native_rtl_asset_transform_verified": true,
+  "visible_window_actions_compiled_bilingually": 404,
+  "menu_preservation": {
+    "users_checked": 27,
+    "affected_users": 0,
+    "differences": [],
+    "user_identifiers_or_record_values_printed": false
+  },
+  "stage": "r25-source-and-isolated-acceptance",
+  "live_deployment_completed": false,
+  "portable_tests": {
+    "passed": 778,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "frontend_suites_passed": 18,
+  "focused_native_tests_passed": 12,
+  "native_project_workflow_actions_checked": 58,
+  "browser_tab_visits": 81,
+  "browser_scope": "Synthetic isolated copy; reviewed EN/AR forms, linked navigation and directory. Not every ERP tab, role, record or transaction.",
+  "directory_cards": {
+    "public": 61,
+    "private": 61
+  },
+  "amount_clipping": "No numeric-cell clipping in measured invoice/order/contract/report tables; horizontal scrolling retained when required. Invoice fits 1094px content width at measured 1440px viewport.",
+  "limitations": [
+    "No live R25 receipt or browser acceptance yet",
+    "47 visible client/server actions inventoried, not blindly executed",
+    "Posting, approvals, reversals, payments and external deliveries not executed by this UI change",
+    "No authenticated load/SLA or fresh-customer acceptance",
+    "Local fixture has 27 users; live gate must check its actual user population",
+    "Earlier 33-row requirement register remains authoritative for demo/service gaps"
+  ]
+}

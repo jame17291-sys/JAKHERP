@@ -1,5 +1,13 @@
 # JAKH ERP — continuation instructions
 
+## R25 interior candidate — 11 November 2026
+
+Read `handover/interior-r25-2026-11-11/README.md` and verification.json. The
+reviewed interior changes passed local portable/frontend/native and scoped
+browser checks. Only the new `run_public_interior.sh` targets exact accepted R24.
+R25 is not live until its owner-run receipt and fresh browser checks arrive.
+Earlier completed helpers must not be rerun. Direct VM SSH remains owner-run.
+
 ## Live R24 — 11 November 2026
 
 The owner supplied the successful R24 receipt: see deploy/CURRENT-RELEASE.md and

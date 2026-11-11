@@ -8,6 +8,7 @@ import { patch } from "@web/core/utils/patch";
 import { WebClient } from "@web/webclient/webclient";
 import { _t } from "@web/core/l10n/translation";
 import { getSectionEntries, hasUniqueBranchAction, iconForMenu } from "@jakh_core/navigation";
+import { employeeShortcuts } from "@jakh_branding/interior_navigation";
 const COLLAPSED_STORAGE_KEY = "jakh.sidebar.collapsed.v1";
 
 /** A native-menu presentation: no additional actions, routing or access grants. */
@@ -85,7 +86,8 @@ export class JakhSidebar extends Component {
     }
 
     get entries() {
-        return getSectionEntries(this.menuService, this.currentApp?.id);
+        const entries = getSectionEntries(this.menuService, this.currentApp?.id);
+        return this.currentApp?.xmlid === "jakh_core.menu_area_people" ? employeeShortcuts(entries) : entries;
     }
 
     get sectionLabel() {

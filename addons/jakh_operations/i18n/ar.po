@@ -464,6 +464,8 @@ msgstr "اعتمده"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.request_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_interior
 msgid ""
 "Approved company-currency, tax-exclusive prices reserve the released WBS "
 "budget. Reference the approved planning demand; native PO receipts and bills"
@@ -25508,6 +25510,8 @@ msgid "Cost and margin"
 msgstr "التكلفة والهامش"
 
 #. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_interior
 msgid "Progress and billing"
 msgstr "التقدم والفوترة"
 
@@ -25520,11 +25524,169 @@ msgstr "تجاوز ميزانية فئة التكلفة"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/cost_control.py:0
-msgid "Review the highlighted cost types even when the overall forecast variance is positive."
+msgid ""
+"Review the highlighted cost types even when the overall forecast variance is"
+" positive."
 msgstr "راجع فئات التكلفة المميزة حتى عندما يكون فرق التوقع الإجمالي موجباً."
 
 #. module: jakh_operations
 #. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
-msgid "The approved final-cost forecast is below posted actual cost. Review the forecast before relying on the reported margin."
-msgstr "توقع التكلفة النهائية المعتمد أقل من التكلفة الفعلية المرحلة. راجع التوقع قبل الاعتماد على الهامش المعروض."
+msgid ""
+"The approved final-cost forecast is below posted actual cost. Review the "
+"forecast before relying on the reported margin."
+msgstr ""
+"توقع التكلفة النهائية المعتمد أقل من التكلفة الفعلية المرحلة. راجع التوقع "
+"قبل الاعتماد على الهامش المعروض."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Cost, billing and approvals"
+msgstr "التكاليف والفوترة والاعتمادات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Construction setup"
+msgstr "إعداد المشروع الإنشائي"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Open tasks"
+msgstr "فتح المهام"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Project updates"
+msgstr "تحديثات المشروع"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.contract_interior
+msgid "Approval policy"
+msgstr "سياسة الاعتماد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_interior
+msgid "Open purchase order"
+msgstr "فتح أمر الشراء"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.request_interior
+msgid "How budget reservation works"
+msgstr "كيف يعمل حجز الميزانية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_interior
+msgid "Construction billing and quantities"
+msgstr "فوترة أعمال المقاولات والكميات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.order_interior
+msgid ""
+"Measured construction work is billed through approved contract certificates."
+" Delivered and invoiced sales quantities may differ from certified progress."
+" Use the linked certificates and invoices to review billing; optional "
+"quantity columns remain available."
+msgstr ""
+"تُفوتر أعمال المقاولات المقاسة من خلال المستخلصات المعتمدة للعقد. قد تختلف "
+"كميات المبيعات المسلّمة والمفوترة عن نسب الإنجاز المعتمدة. راجع المستخلصات "
+"والفواتير المرتبطة للتحقق من الفوترة؛ وتبقى أعمدة الكميات الاختيارية متاحة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+msgid "Corrections"
+msgstr "التصحيحات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+msgid ""
+"Recording a payment does not confirm bank clearance. Review the payment "
+"status, outstanding balance and reconciliation before treating an invoice as"
+" settled."
+msgstr ""
+"لا يعني تسجيل دفعة أنها قُيدت نهائياً في البنك. راجع حالة الدفع والرصيد "
+"المستحق والتسوية قبل اعتبار الفاتورة مسددة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_interior
+msgid "Payments and reconciliation"
+msgstr "الدفعات والتسوية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.budget_interior
+msgid ""
+"Red remaining amounts show a cost category over its budget. The overall "
+"forecast variance compares the total revised budget with forecast final "
+"cost; savings in other categories can offset a category overrun. Received "
+"exposure and posted actual cost are shown separately."
+msgstr ""
+"تشير المبالغ المتبقية باللون الأحمر إلى تجاوز ميزانية بند التكلفة. يقارن "
+"انحراف التوقع الإجمالي بين الميزانية المعدلة والتكلفة النهائية المتوقعة؛ وقد"
+" تعوّض وفورات بنود أخرى هذا التجاوز. تُعرض قيمة الأعمال المستلمة والتكلفة "
+"الفعلية المرحلة كلٌّ على حدة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_interior
+msgid "Data quality"
+msgstr "جودة البيانات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_interior
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_interior
+msgid "Forecast review"
+msgstr "مراجعة التوقعات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid ""
+"No tasks have been recorded for this project. Open tasks to plan and assign "
+"the work."
+msgstr "لم تُسجل مهام لهذا المشروع بعد. افتح المهام لتخطيط العمل وتوزيعه."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Task completion"
+msgstr "إكمال المهام"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Completed tasks"
+msgstr "المهام المكتملة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "All tasks"
+msgstr "كل المهام"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid ""
+"Task completion is based on tasks closed. It is separate from approved "
+"physical progress and certified value."
+msgstr ""
+"يستند إكمال المهام إلى المهام المغلقة، وهو منفصل عن الإنجاز الفعلي المعتمد "
+"والقيمة المعتمدة في المستخلصات."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
+msgid "Project status"
+msgstr "حالة المشروع"

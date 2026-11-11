@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="estimate_interior" model="ir.ui.view">
+    <field name="name">jakh.estimate.interior</field>
+    <field name="model">jakh.estimate</field>
+    <field name="inherit_id" ref="view_estimate_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//sheet/group[1]" position="before">
+        <group class="jakh-work-summary" col="4" groups="jakh_core.group_financial">
+          <field name="cost_amount"/>
+          <field name="budget_amount"/>
+          <field name="sell_amount"/>
+          <field name="margin_amount" decoration-danger="margin_amount &lt; 0"/>
+        </group>
+      </xpath>
+      <xpath expr="//notebook" position="inside">
+        <page name="jakh_pricing_setup" string="Pricing setup">
+          <group col="4" name="jakh_interior_slot_1"/>
+        </page>
+      </xpath>
+      <xpath expr="//group[@name='jakh_interior_slot_1']" position="inside">
+        <xpath expr="//sheet/group/group/field[@name='duration_months']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='prelims_mode']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='header_markup_percent']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='indirect_amount']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='unallocated_indirect_amount']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='overhead_percent']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='profit_percent']" position="move"/>
+        <xpath expr="//sheet/group/group/field[@name='pricing_basis']" position="move"/>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='name']" position="attributes">
+        <attribute name="width">300px</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='is_group']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='parent_line_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='cost_code_id']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='allocation_percent']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='item_markup_percent']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="attributes">
+        <attribute name="optional">hide</attribute>
+      </xpath>
+      <xpath expr="//page[@name='boq']/group[contains(@class,'oe_subtotal_footer')]" position="replace"/>
+    </field>
+  </record>
+  <record id="crm_interior" model="ir.ui.view">
+    <field name="name">crm.lead.jakh.interior</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="priority">190</field>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class" add="jakh-interior-form" separator=" "/>
+      </xpath>
+      <xpath expr="//header/button[@name='action_sale_quotations_new']" position="attributes">
+        <attribute name="class">oe_highlight</attribute>
+        <attribute name="invisible">type == 'lead' or probability == 100 or probability == 0 and not active</attribute>
+      </xpath>
+      <xpath expr="//header/button[@name='action_jakh_new_estimate']" position="attributes">
+        <attribute name="invisible">type != 'opportunity' or probability == 100</attribute>
+      </xpath>
+      <xpath expr="//header" position="inside">
+        <button name="action_sale_quotations_new" type="object" string="Additional quotation" class="btn-secondary" invisible="type != 'opportunity' or probability != 100"/>
+        <button name="action_view_sale_order" type="object" string="Open sales order" class="btn-primary" invisible="probability != 100 or jakh_linked_project_count or not sale_order_count"/>
+        <button name="action_jakh_linked_projects" type="object" string="Open awarded project" class="btn-primary" invisible="probability != 100 or not jakh_linked_project_count"/>
+        <button name="action_jakh_linked_contracts" type="object" string="Open contract" invisible="probability != 100 or not jakh_linked_contract_count"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
