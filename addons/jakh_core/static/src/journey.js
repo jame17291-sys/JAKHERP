@@ -13,7 +13,6 @@ export class JakhJourney extends Component {
     props = useProps(standardFieldProps);
 
     setup() {
-        this.orm = useService("orm");
         this.action = useService("action");
     }
 
@@ -28,9 +27,19 @@ export class JakhJourney extends Component {
     async open(step) {
         const record = this.props.record;
         if (!record.resId) return;
-        if (record.isDirty) await record.save();
-        const action = await this.orm.call(record.resModel, "action_jakh_journey", [[record.resId], step.key]);
-        if (action) await this.action.doAction(action);
+        if (record.isDirty && !(await record.save())) return;
+        // Native object buttons run clean_action on the server. A plain ORM
+        // call skips that processing, leaving view_mode-only actions without
+        // the views array required by the action manager.
+        await this.action.doActionButton({
+            type: "object",
+            name: "action_jakh_journey",
+            resModel: record.resModel,
+            resId: record.resId,
+            resIds: [record.resId],
+            context: { ...record.context },
+            args: JSON.stringify([step.key]),
+        });
     }
 }
 

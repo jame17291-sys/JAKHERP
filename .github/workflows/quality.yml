@@ -48,6 +48,7 @@ jobs:
       - name: Check native navigation and language behavior
         run: |
           node tests/test_navigation_frontend.mjs
+          node tests/test_journey_frontend.mjs
           node tests/test_dashboard_frontend.mjs
           node tests/test_language_switch_frontend.mjs
           node tests/test_routes_frontend.mjs
@@ -296,7 +297,9 @@ jobs:
           "$JAKH_PDF_CHROMIUM_BINARY" --version
           python -B scripts/check_pdf_browser.py --binary "$JAKH_PDF_CHROMIUM_BINARY"
       - name: Check actual native source and RTL behavior
-        run: python -B -m unittest discover -s tests -p 'test_*.py'
+        run: |
+          python -B -m unittest discover -s tests -p 'test_*.py'
+          node tests/test_journey_frontend.mjs
       - name: Assemble the dependency-complete clean canonical runtime
         run: python -B scripts/build_clean_runtime.py --archive work/ci-vendor.tar.gz --destination work/ci-runtime
       - name: Prepare a new synthetic target and run every maintained addon

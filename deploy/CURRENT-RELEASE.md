@@ -1,5 +1,12 @@
 ## Current checkpoint — 11 November 2026 audit
 
+**Workflow navigation defect:** a later owner report and fresh browser check
+confirmed six of eight Project → Workflow cards fail with an incomplete-action
+client error. The shared widget correction is tested in source only; see
+`handover/workflow-navigation-2026-11-11/README.md`. Do not treat the earlier
+working direct shortcuts as acceptance of these cards, or rerun the R23 helper
+to ship the fix: it omits the changed journey asset and its release already exists.
+
 The owner returned a successful R23 run from source
 `1d912265709ee59a0d929fc47908c7db32bf660e`, unit
 `jakh-form-navigation-20261110T130704.service`, receipt directory
