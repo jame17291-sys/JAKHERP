@@ -25,7 +25,7 @@ service capabilities or demo-data acceptance by assertion.
   selectors cover classes placed on either native view root or renderer, allow
   monetary widths, and retain row identity during horizontal scrolling.
 
-Local checks: 764 Python tests, zero failures/errors/skips, with actual pinned
+Local checks: 765 Python tests, zero failures/errors/skips, with actual pinned
 native source and RTL compilation; all 17 frontend suites pass. These do not
 constitute a new native business-database regression or deployed acceptance.
 No claim is made that a new GitHub Actions run has passed.
@@ -65,3 +65,16 @@ customer provisioning, device sessions, strict monitored recovery-point age,
 fleet orchestration and owner commercial settings remain open requirements.
 They are listed explicitly in the 33-row coverage register and are not declared
 implemented by this UI release.
+
+## Initial R24 startup failure and correction
+
+Owner-run source cf693fd2e609d626b325f395fb34066b729fd025 stopped in
+jakh-erp-review-20261111T075540.service with TypeError during select_parent.
+The command logger had WORK=None before its first docker inspect. The receipt
+reports phase not started and public_stop_started=false; no cutover occurred.
+The controller now creates its private operation journal before parent selection.
+A regression executes main startup through the real inspection runner with a
+local subprocess fixture, verifies private directory/log permissions, and stops
+before any service mutation. The full 765-test suite passes with this correction.
+The accepted parent and every deployment gate remain unchanged. R24 still needs
+owner-run execution and live browser acceptance.

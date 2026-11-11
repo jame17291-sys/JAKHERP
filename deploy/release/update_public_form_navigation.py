@@ -388,10 +388,12 @@ def main():
             if active:R.run('systemctl','start',name)
         print(json.dumps({'rollback_passed':True,'restored_release':state['parent_release']}));return
     if P.exists(APP):raise RuntimeError('Target release already exists; inspect its receipt instead of rerunning')
-    OLD,BASE,parent_release,parent_versions=select_parent(home)
-    source=Path(__file__).resolve().parents[2]
+    # Parent inspection uses R.run, which writes a private diagnostic per command.
+    # Establish that journal before the first inspection, including failed checks.
     root=home/(RELEASE_DIR_PREFIX+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
     R.phase('form/navigation release journal '+str(root))
+    OLD,BASE,parent_release,parent_versions=select_parent(home)
+    source=Path(__file__).resolve().parents[2]
     old=R.inspect(OLD);db=R.inspect(R.DB)
     if old['Image']!=BASE or not old['State']['Running'] or db['Image']!=R.PG_IMAGE or not db['State']['Running']:
         raise RuntimeError('Exact running accepted ERP/PG parent required')

@@ -10,6 +10,8 @@ import re
 import subprocess
 import tempfile
 import unittest
+import builtins
+from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,48 @@ spec.loader.exec_module(M)
 
 
 class PublicErpReview(unittest.TestCase):
+    def test_first_parent_inspection_has_a_private_operation_journal(self):
+        # Exercise the real command runner from main's startup, without Docker.
+        class StopAfterInspection(Exception):
+            pass
+        real_open = builtins.open
+        real_popen = subprocess.Popen
+        lock_handles = []
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory)
+            (home / '.jakh-releases').mkdir()
+            def local_open(path, *args, **kwargs):
+                if str(path) == '/var/lib/jakh-demo-reset/reset.lock':
+                    path = home / 'reset.lock'
+                    handle = real_open(path, *args, **kwargs)
+                    lock_handles.append(handle)
+                    return handle
+                return real_open(path, *args, **kwargs)
+            def inspect_parent(root):
+                self.assertTrue(M.U.R.WORK.is_dir())
+                self.assertEqual(M.U.R.WORK.stat().st_mode & 0o777, 0o700)
+                self.assertEqual(M.U.R.inspect(M.PARENT_APP), {'State': {'Running': True}})
+                logs = list(M.U.R.WORK.glob('operation-*.private.log'))
+                self.assertEqual(len(logs), 1)
+                self.assertEqual(logs[0].stat().st_mode & 0o777, 0o600)
+                raise StopAfterInspection
+            def local_process(arguments, **kwargs):
+                self.assertEqual(arguments, ['docker', 'inspect', M.PARENT_APP])
+                return real_popen([sys.executable, '-c', 'print(\'[ {"State":{"Running":true}} ]\')'], **kwargs)
+            with patch.object(M.U.os, 'getuid', return_value=0), \
+                 patch.object(M.U.socket, 'gethostname', return_value='instance-20261015-185136'), \
+                 patch.object(M.U.pwd, 'getpwnam', return_value=SimpleNamespace(pw_dir=str(home))), \
+                 patch.object(M.U.fcntl, 'flock'), patch('builtins.open', side_effect=local_open), \
+                 patch.object(M.U.P, 'exists', return_value=False), \
+                 patch.object(M.U, 'select_parent', side_effect=inspect_parent), \
+                 patch.object(M.U.R, 'WORK', None), \
+                 patch.object(M.U.R.subprocess, 'Popen', side_effect=local_process), \
+                 patch.object(sys, 'argv', ['update', '--source', 'b' * 40]):
+                with self.assertRaises(StopAfterInspection):
+                    M.U.main()
+            for handle in lock_handles:
+                handle.close()
+
     def test_only_the_verified_completed_r23_parent_is_accepted(self):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory).resolve()

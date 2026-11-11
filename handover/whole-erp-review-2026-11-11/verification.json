@@ -217,7 +217,7 @@
     },
     {
       "requirement": "Remove unused data/code safely",
-      "evidence": "Earlier archive-first cleanup recorded. Native dependency closure must remain. Today\u2019s disk/in-use inventory unavailable due SSH failure; no live cleanup performed.",
+      "evidence": "Earlier archive-first cleanup recorded. Native dependency closure must remain. Today’s disk/in-use inventory unavailable due SSH failure; no live cleanup performed.",
       "status": "Fresh host check blocked",
       "tracked": true,
       "current_scope": "Owner confirms 3.5 GB free; no new destructive cleanup; recovery headroom guard retained"
@@ -917,7 +917,7 @@
   ],
   "source_action_contracts_checked": 70,
   "regression": {
-    "python_tests": 764,
+    "python_tests": 765,
     "frontend_suites": 17,
     "native_source_and_rtl": true,
     "live_database_rehearsal_completed": false,
@@ -947,5 +947,14 @@
     "EN/AR governed PDFs and bounded native response-time guard",
     "Cloud readback, final matched recovery checkpoint, nightly/daily restore and active timers",
     "Website and OPS preserved; prior running image retained for rollback"
-  ]
+  ],
+  "r24_initial_attempt": {
+    "source": "cf693fd2e609d626b325f395fb34066b729fd025",
+    "service": "jakh-erp-review-20261111T075540.service",
+    "result": "TypeError before operation journal initialization",
+    "public_stop_started": false,
+    "cutover_performed": false,
+    "correction": "Create private operation journal before parent inspection; real runner startup regression added",
+    "retry_completed": false
+  }
 }
