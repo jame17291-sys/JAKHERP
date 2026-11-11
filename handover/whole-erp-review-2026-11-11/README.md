@@ -1,3 +1,16 @@
+# R24 hosted deployment and targeted browser checks completed
+
+The owner supplied the full successful receipt and systemd completion for
+`jakh-erp-review-20261111T082939.service`, source
+`a3ca92a997a5081d2c1efdc8ae36a3bb8e0fbea8`. See hosted-r24-receipt.json.
+Native checks compiled 183 JAKH models in both languages and checked 66 project
+Workflow actions, preserving all 38 users' menu scope. EN/AR PDFs, nightly/daily
+restore, active timers and Studio/financial preservation passed. Targeted browser checks now pass all eight Marina Gate Workflow boxes in both
+languages and the exact reported red budget rows. The first fresh navigation
+timeout recovered; broader screen coverage and browser performance remain open.
+Do not rerun this completed R24 helper. The candidate/failure notes below are
+historical and preserve the evidence trail.
+
 # Systemic ERP review — R24 candidate, not live acceptance
 
 The owner asked that yesterday's and today's observations become ERP-wide
@@ -114,3 +127,19 @@ images, named volumes and active/rollback releases remain. A cleanup receipt
 records the cloud archives and resulting free bytes. The unchanged rollout
 headroom guard then decides whether the new rehearsal may proceed. Six cleanup
 regressions plus the full 775-test suite pass. Hosted cleanup and R24 are pending.
+
+## Targeted live browser acceptance
+
+All eight Marina Gate Project Workflow boxes opened in Arabic at the default
+narrow browser size and again in English at a desktop viewport (16 clicks, no
+error dialogs). Mobilisation opened an unsaved new form; nothing was submitted.
+The exact reported MEP budget row now displays both negative category balances
+in red, on shaded rows, with translated explicit labels and a warning. Actual
+computed amount colour: rgb(210,63,58). EN/AR screenshots are in the user-facing
+output folder. The original Arabic preference and default viewport were restored.
+
+A sampled desktop BOQ report showed 12 numeric cells fitting their widths.
+Public login returned HTTP 200 in 1.22 seconds. These targeted checks do not
+accept every screen, all demo data, the browser-speed SLA, provisioning or fleet
+management. The host receipt remains unmodified with its original browser flag;
+separate targeted browser evidence records the later checks.

@@ -1,6 +1,13 @@
 # JAKH ERP — continuation instructions
 
-## Current systemic correction — 11 November 2026
+## Live R24 — 11 November 2026
+
+The owner supplied the successful R24 receipt: see deploy/CURRENT-RELEASE.md and
+handover/whole-erp-review-2026-11-11/hosted-r24-receipt.json. Do not rerun R24.
+Targeted live browser checks pass 16 Workflow clicks and red budget rows in
+EN/AR. Initial navigation timeout recovered; broader coverage/speed remain open.
+
+## Earlier systemic correction — 11 November 2026
 
 Read `handover/whole-erp-review-2026-11-11/README.md` and its 33-row
 verification register first. Exact R23 parent is confirmed running, with 3.5 GB

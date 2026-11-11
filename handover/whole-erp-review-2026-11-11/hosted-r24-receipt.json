@@ -1,0 +1,88 @@
+{
+  "provenance": "Normalized from the complete owner-supplied Cloud Shell receipt on 11 November 2026; no direct agent VM access",
+  "service": "jakh-erp-review-20261111T082939.service",
+  "service_result": "Deactivated successfully",
+  "receipt": {
+    "stage": "public-form-navigation-update",
+    "passed": true,
+    "release": "jakh-demo-20261111-r24",
+    "image": "sha256:6fc3254a438a3de78b067faeb1cd025f26a18a873756ef8039298cd1d68f5c3d",
+    "source": "a3ca92a997a5081d2c1efdc8ae36a3bb8e0fbea8",
+    "demo_completion_tool_sha256": "17c2ae4e759a6924588c900c1fa1b852a2fc2450af31c52110cf1d77e2727626",
+    "preflight": {
+      "compiled_owner_forms": 8,
+      "journey_secondary": true,
+      "map_not_first": true,
+      "approval_guidance_full_width": true,
+      "direct_link_actions": true,
+      "grouped_navigation": true,
+      "menu_paths_consistent": true,
+      "languages": [
+        "en_US",
+        "ar_001"
+      ],
+      "internal_users_checked": 38,
+      "existing_user_action_scope_preserved": true,
+      "acceptance": {
+        "native_models_compiled_bilingually": 183,
+        "project_workflow_actions_checked": 66,
+        "window_views_valid": true,
+        "budget_alerts_bilingual": true,
+        "transient_changes_rolled_back": true,
+        "browser_acceptance_completed": false
+      },
+      "demo_enrichment_applied": false
+    },
+    "live_forms": {
+      "compiled_owner_forms": 8,
+      "journey_secondary": true,
+      "map_not_first": true,
+      "approval_guidance_full_width": true,
+      "direct_link_actions": true,
+      "grouped_navigation": true,
+      "menu_paths_consistent": true,
+      "languages": [
+        "en_US",
+        "ar_001"
+      ],
+      "internal_users_checked": 38,
+      "existing_user_action_scope_preserved": true,
+      "acceptance": {
+        "native_models_compiled_bilingually": 183,
+        "project_workflow_actions_checked": 66,
+        "window_views_valid": true,
+        "budget_alerts_bilingual": true,
+        "transient_changes_rolled_back": true,
+        "browser_acceptance_completed": false
+      },
+      "demo_enrichment_applied": false
+    },
+    "governed_pdfs": {
+      "en_US": {
+        "pdf": true,
+        "bytes": 70935
+      },
+      "ar_001": {
+        "pdf": true,
+        "bytes": 99600
+      }
+    },
+    "native_performance_guard": {
+      "passed": true,
+      "public_median_ms": 184.08,
+      "candidate_median_ms": 182.52,
+      "limit_ms": 434.08000000000004,
+      "basis": "median of three warm shared-process ORM reads; budget is baseline plus greater of 250ms or 50%; not browser/SLA evidence"
+    },
+    "studio_and_original_financial_facts_preserved": true,
+    "explicit_demo_enrichment_applied": false,
+    "nightly_golden": "2026-11-11T084621Z",
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false,
+    "receipt_directory": "/home/jame17291/.jakh-releases/public-r24-live-a14dde2933bd"
+  }
+}

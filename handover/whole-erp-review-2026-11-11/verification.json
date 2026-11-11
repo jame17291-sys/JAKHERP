@@ -2,7 +2,7 @@
   "date": "2026-11-11",
   "timezone": "Asia/Dubai",
   "release_candidate": "jakh-demo-20261111-r24",
-  "live_correction_deployed": false,
+  "live_correction_deployed": true,
   "parent": {
     "app": "jakh-demo-r23-live",
     "image": "sha256:7e30bbb9a47a537d83b628abb234951ca27d2d3b302c161b3c519d0e9d6c9907",
@@ -28,7 +28,7 @@
     },
     {
       "requirement": "Fresh separate customer DB, enrollment, backup and restore",
-      "evidence": "Existing runner and earlier Linux acceptance exist. Current R23 image not freshly provisioned in this audit; Docker absent locally.",
+      "evidence": "Existing runner and earlier Linux acceptance exist. Current R24 image not freshly provisioned in this audit; Docker absent locally.",
       "status": "Current-release acceptance pending",
       "tracked": true,
       "current_scope": "Retained requirement; not silently closed by this UI release"
@@ -49,7 +49,7 @@
     },
     {
       "requirement": "Daily cloud backup and loss of no more than one day",
-      "evidence": "Timers/recovery passed at release; scheduled consistency and independent freshness gap remain; fresh host SSH failed.",
+      "evidence": "R24 receipt verifies daily and nightly restore, active timers and a new golden at 2026-11-11T084621Z. Independent backup-age monitoring and the strict recovery-point guarantee remain open.",
       "status": "Strict target unproven",
       "tracked": true,
       "current_scope": "Retained requirement; not silently closed by this UI release"
@@ -157,7 +157,7 @@
       "evidence": "Generated results and totals agree with CVR; wide summary/scroll identity issues remain.",
       "status": "Partial",
       "tracked": true,
-      "current_scope": "Systemic source correction included; VM rehearsal and live browser acceptance pending"
+      "current_scope": "R24 is live; desktop BOQ report sampled 12 numeric cells without actual truncation. Full report-family visual acceptance remains open."
     },
     {
       "requirement": "Month-end sample reports",
@@ -168,10 +168,10 @@
     },
     {
       "requirement": "Earned value sample chart",
-      "evidence": "July-October PV/EV/AC visible; misleading stacked default remains.",
+      "evidence": "Earlier July–October PV/EV/AC data remains; earlier stacked-default finding is addressed by the R24 source change, not asserted as a fresh chart screenshot.",
       "status": "Populated; chart partial",
       "tracked": true,
-      "current_scope": "Populated data retained; explicit non-stacked comparison default added in source"
+      "current_scope": "R24 explicitly disables stacking for earned-value comparison lines; this chart was not recaptured in the targeted post-release browser check."
     },
     {
       "requirement": "Executive Portfolio error and repeated left menu",
@@ -210,17 +210,17 @@
     },
     {
       "requirement": "Address slow demo performance",
-      "evidence": "Public login three samples 495-1009 ms; native release guard passed. No authenticated capacity or browser-perceived SLA proof.",
+      "evidence": "R24 warm shared-process ORM medians: parent 184.08 ms, candidate 182.52 ms. Public login HTTP 200 in 1.22 s. First project navigation timed out before recovering; authenticated browser speed and load capacity remain unaccepted.",
       "status": "Bounded evidence only",
       "tracked": true,
       "current_scope": "Retained requirement; not silently closed by this UI release"
     },
     {
       "requirement": "Remove unused data/code safely",
-      "evidence": "Earlier archive-first cleanup recorded. Native dependency closure must remain. Today’s disk/in-use inventory unavailable due SSH failure; no live cleanup performed.",
-      "status": "Fresh host check blocked",
+      "evidence": "Recovered terminal showed cleanup receipt with services_changed=false, live_data_or_images_removed=false and free_bytes=3631304704 before deployment. Final post-deployment disk free was not freshly measured.",
+      "status": "Exact failed-copy cleanup completed",
       "tracked": true,
-      "current_scope": "Owner confirms 3.5 GB free; no new destructive cleanup; recovery headroom guard retained"
+      "current_scope": "Only failed R24 sandbox and preflight-before copies were removed after archive/cloud readback verification; live volumes/images and rollback retained."
     },
     {
       "requirement": "Private ERP repository and GitHub quota migration",
@@ -232,14 +232,16 @@
     {
       "requirement": "All clickable boxes, not only reported Workflow cards",
       "tracked": true,
-      "status": "Candidate regression passed; live acceptance pending",
-      "current_scope": "53 incomplete action definitions corrected across 31 files; all 70 literal window actions now checked; native action switch-to-form kept consistent"
+      "status": "R24 live; targeted browser and broader native checks passed",
+      "current_scope": "53 action definitions across 31 files corrected; 70 literal action contracts checked. Native check exercised 66 Workflow actions; browser opened all eight Marina Gate boxes in both languages without error dialogs.",
+      "evidence": "All other clickable product paths remain subject to broader acceptance, rather than assumed correct from these 16 clicks."
     },
     {
       "requirement": "Negative cost-type Remaining figures highlighted",
       "tracked": true,
-      "status": "Candidate regression passed; not live",
-      "current_scope": "Red amount, red row, explicit over-budget label, bilingual warning; posted facts and exposure formula unchanged"
+      "status": "Live browser verified in English and Arabic",
+      "current_scope": "Exact reported Labour -107,455.51 AED and Equipment -827,714.50 AED now show red amounts, red rows, explicit over-budget labels and a warning; total forecast variance remains separately positive.",
+      "evidence": "Computed amount colour rgb(210,63,58); live EN/AR screenshots retained. Posted amounts and exposure formula unchanged."
     }
   ],
   "window_action_corrections": [
@@ -920,7 +922,7 @@
     "python_tests": 775,
     "frontend_suites": 17,
     "native_source_and_rtl": true,
-    "live_database_rehearsal_completed": false,
+    "live_database_rehearsal_completed": true,
     "live_browser_acceptance_completed": false
   },
   "release_scope": [
@@ -978,6 +980,35 @@
     ],
     "archive_and_cloud_readback_before_removal": true,
     "all_container_references_checked": true,
-    "hosted_cleanup_completed": false
+    "hosted_cleanup_completed": true
+  },
+  "hosted_r24": {
+    "completed": true,
+    "source": "a3ca92a997a5081d2c1efdc8ae36a3bb8e0fbea8",
+    "image": "sha256:6fc3254a438a3de78b067faeb1cd025f26a18a873756ef8039298cd1d68f5c3d",
+    "receipt_directory": "/home/jame17291/.jakh-releases/public-r24-live-a14dde2933bd",
+    "models_compiled_bilingually": 183,
+    "workflow_actions_checked": 66,
+    "menu_users_preserved": 38,
+    "pdf_backup_restore_timers_passed": true,
+    "browser_acceptance_completed": false
+  },
+  "targeted_live_browser_acceptance": {
+    "passed": true,
+    "scope": "Marina Gate project: all eight Workflow boxes in both languages; exact reported MEP budget overrun in both languages",
+    "workflow_clicks": 16,
+    "dialog_errors": 0,
+    "budget_amount_color": "rgb(210, 63, 58)",
+    "labour_remaining": "-107,455.51 AED",
+    "equipment_remaining": "-827,714.50 AED",
+    "red_shading_and_explicit_labels": true,
+    "desktop_report_numeric_cells_sampled": 12,
+    "sampled_values_fit_cells": true,
+    "initial_navigation_timeout_recovered": true,
+    "public_login_http": 200,
+    "public_login_seconds": 1.219352,
+    "browser_performance_sla_proven": false,
+    "original_arabic_and_default_viewport_restored": true,
+    "all_33_requirements_accepted": false
   }
 }

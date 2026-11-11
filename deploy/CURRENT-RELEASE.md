@@ -1,3 +1,20 @@
+## Live R24 — owner receipt confirmed 11 November 2026
+
+R24 completed from source `a3ca92a997a5081d2c1efdc8ae36a3bb8e0fbea8`, image
+`sha256:6fc3254a438a3de78b067faeb1cd025f26a18a873756ef8039298cd1d68f5c3d`.
+Receipt: `public-r24-live-a14dde2933bd`; systemd unit
+`jakh-erp-review-20261111T082939.service` deactivated successfully.
+See `handover/whole-erp-review-2026-11-11/hosted-r24-receipt.json`.
+183 JAKH models compiled in EN/AR, 66 project Workflow actions checked, 38-user
+menu scope preserved, governed PDFs and nightly/daily restores verified, timers
+active, website/OPS and Studio/financial facts preserved. Demo enrichment was
+not rerun. Targeted live browser checks subsequently passed all eight Marina Gate Workflow
+boxes in both languages and the exact red budget overrun rows. Initial navigation
+timeout recovered; broader browser coverage and speed remain unaccepted. Native
+response medians are not external browser/SLA evidence.
+**Do not rerun the completed R24 helper.** Older candidate notes below are
+historical; demo/service gaps in the 33-row register are still open.
+
 ## Current checkpoint — 11 November 2026 audit
 
 **R24 systemic correction candidate:** the owner subsequently confirmed the full
